@@ -1,18 +1,6 @@
 {% include 'admin/overall_header.html.twig' %}
 <div class="stack">
-<nav class="tabs" aria-label="{{ LNG.ad_editor_title }}">
-  <a href="{{ path('admin_account_editor_show') }}">{{ icon('layout-dashboard') }}{{ LNG.ad_editor_title }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'buildings'}) }}">{{ icon('building-2') }}{{ LNG.ad_editor_buildings }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'ships'}) }}">{{ icon('rocket') }}{{ LNG.ad_editor_ships }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'defenses'}) }}">{{ icon('shield') }}{{ LNG.ad_editor_defenses }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'researchs'}) }}" aria-current="page">{{ icon('flask-conical') }}{{ LNG.ad_editor_researchs }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'resources'}) }}">{{ icon('database') }}{{ LNG.ad_editor_resources }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'planets'}) }}">{{ icon('orbit') }}{{ LNG.ad_editor_planets }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'personal'}) }}">{{ icon('user') }}{{ LNG.ad_editor_personal }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'alliances'}) }}">{{ icon('handshake') }}{{ LNG.ad_editor_alliances }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'achievements'}) }}">{{ icon('award') }}{{ LNG.ad_editor_achievements }}</a>
-  <a href="{{ path('admin_account_editor_tab', {tab: 'relics'}) }}">{{ icon('star') }}{{ LNG.ad_editor_relics }}</a>
-</nav>
+{% include 'admin/AccountEditorTabs.html.twig' with {'editorTab': 'researchs'} %}
   <form action="" method="post" data-track-dirty>
     <div class="stack">
       <section class="card">

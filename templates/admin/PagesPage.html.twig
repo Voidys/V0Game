@@ -29,25 +29,33 @@
   </form>
   {% endif %}
 
-  {% for page in pages %}
   <section class="card card--flush">
-    <header class="card__head">
-      <h2 class="card__title">{{ icon('file-text') }}{{ page.label }}</h2>
-      <div class="card__actions"><a class="button btn--small" href="{{ page.url }}" target="_blank" rel="noopener">{{ icon('external-link') }}{{ LNG.cms_view }}</a></div>
-    </header>
+    <header class="card__head"><h2 class="card__title">{{ icon('file-text') }}{{ LNG.adm_tab_pages }}</h2></header>
     <div class="card__body">
       <div class="table-wrap">
-        <table class="data">
+        <table class="data data--compact pages-matrix table--stack">
           <thead>
-            <tr><th>{{ LNG.cms_language }}</th><th>{{ LNG.cms_status }}</th><th>{{ LNG.cms_last_edit }}</th><th class="actions"></th></tr>
+            <tr>
+              <th scope="col">{{ LNG.cms_language }}</th>
+              {% for page in pages %}
+              <th scope="col">{{ page.label }} <a class="button btn--small" href="{{ page.url }}" target="_blank" rel="noopener" title="{{ LNG.cms_view }}" aria-label="{{ LNG.cms_view }}: {{ page.label|e('html_attr') }}">{{ icon('external-link') }}</a></th>
+              {% endfor %}
+            </tr>
           </thead>
           <tbody>
-            {% for row in page.rows %}
+            {% for row in pages[0].rows %}
+            {% set rowIndex = loop.index0 %}
             <tr>
-              <td>{{ row.name|e }} <span class="muted">({{ row.lang }})</span></td>
-              <td>{% if row.edited %}<span class="badge badge--success">{{ LNG.cms_status_edited }}</span>{% else %}<span class="badge badge--muted">{{ LNG.cms_status_default }}</span>{% endif %}</td>
-              <td class="nowrap">{% if row.edited %}{{ row.date }} &middot; {{ row.by|e }}{% else %}&ndash;{% endif %}</td>
-              <td class="actions nowrap"><a class="button btn--small" href="{{ path('admin_pages_edit', {slug: page.slug, lang: row.lang}) }}" title="{{ LNG.adm_edit }}" aria-label="{{ LNG.adm_edit }}">{{ icon('pencil') }}</a></td>
+              <th scope="row">{{ row.name|e }} <span class="muted">({{ row.lang }})</span></th>
+              {% for page in pages %}
+              {% set cell = page.rows[rowIndex] %}
+              <td data-label="{{ page.label|e('html_attr') }}">
+                <a class="pages-matrix__cell" href="{{ path('admin_pages_edit', {slug: page.slug, lang: cell.lang}) }}" title="{{ LNG.adm_edit }}{% if cell.edited %}: {{ cell.date }} &middot; {{ cell.by|e('html_attr') }}{% endif %}">
+                  <span class="badge {{ cell.edited ? 'badge--ok' : 'badge--muted' }}">{{ cell.edited ? LNG.cms_status_edited : LNG.cms_status_default }}</span>
+                  {{ icon('pencil') }}<span class="visually-hidden">{{ LNG.adm_edit }}</span>
+                </a>
+              </td>
+              {% endfor %}
             </tr>
             {% endfor %}
           </tbody>
@@ -55,6 +63,5 @@
       </div>
     </div>
   </section>
-  {% endfor %}
 </div>
 {% include 'admin/overall_footer.html.twig' %}

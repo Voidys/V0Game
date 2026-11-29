@@ -190,6 +190,7 @@
         </div>
       </div>
 
+      <div class="cols">
       <div>
         <h3 class="subhead">{{ LNG.adm_info_reg_chart }} <span class="badge badge--muted">{{ game.registrations.total }}</span></h3>
         {% if game.registrations.total > 0 %}
@@ -223,6 +224,7 @@
           </table>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -242,16 +244,19 @@
             <dt class="mono">{{ dir }}</dt><dd>{% if d.size %}{{ d.partial ? '≥ ' : '' }}{{ d.size }} ({{ d.files }} {{ LNG.adm_info_files }}){% else %}{{ dash }}{% endif %}</dd>
           {% endfor %}
         </dl>
-        <div>
-          <h3 class="subhead">{{ LNG.adm_info_last_errors }}</h3>
-          {% if logs.game.last %}
+        {% if logs.game.last %}
+          <details class="fold">
+            <summary class="subhead">{{ LNG.adm_info_last_errors }} <span class="badge badge--danger">{{ logs.game.last|length }}</span></summary>
             <ul class="logtail">
               {% for line in logs.game.last %}<li class="mono small">{{ line }}</li>{% endfor %}
             </ul>
-          {% else %}
+          </details>
+        {% else %}
+          <div>
+            <h3 class="subhead">{{ LNG.adm_info_last_errors }}</h3>
             <p class="empty">{{ LNG.adm_info_no_errors }}</p>
-          {% endif %}
-        </div>
+          </div>
+        {% endif %}
       </div>
     </section>
 

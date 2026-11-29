@@ -55,7 +55,7 @@
 
 <div class="topbar-tools">
   <button class="search-btn" type="button" data-action="palette" aria-label="{{ LNG.shell_jump }}" data-tip="{{ LNG.shell_jump_tip }}" data-tip-kbd="Ctrl K">
-    {{ icon('search') }}<span>{{ LNG.shell_jump }}</span><kbd>Ctrl K</kbd>
+    {{ icon('search') }}<kbd>Ctrl K</kbd>
   </button>
   {% if isModuleAvailable(constant('MODULE_MESSAGES')) %}
     <a class="icon-btn" href="{{ path('game_messages_show') }}" aria-label="{{ LNG.ui_messages|default('Messages') }}{% if new_message > 0 %} ({{ new_message }}){% endif %}" data-tip="{{ LNG.ui_messages|default('Messages') }}">

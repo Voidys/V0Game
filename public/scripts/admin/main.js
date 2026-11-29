@@ -4,6 +4,8 @@
  *
  *   [data-menu-filter]      filters the side navigation as you type; "/" focuses it, Enter opens the
  *                           first match, Esc clears it
+ *   [data-nav-group]        collapsible menu group (<details>); the open groups are kept in the adm_nav cookie so the
+ *                           server renders the menu the same way on the next page
  *   [data-admin-universe]   switches the emulated universe and reloads the current page with ?uni=
  *   [data-confirm]          question before a link / submit button acts, asked in the themed modal
  *                           (Dialog.confirm via app/actions.js; an empty value is replaced by the generic admin
@@ -20,6 +22,7 @@
  *   [data-reveal]           link: reveals (and focuses) the element given by the selector, hides itself
  *   select[data-filter-select] and friends: see filterSelect.js
  *   form[data-ajax-dialog]  background POST with the answer in the dialog: see ajaxForm.js
+ *   [data-settings]         settings with a section list, one section at a time and a search: see settings.js
  *
  * Turbo Drive swaps the <body> between admin pages and this module runs once per tab (../app/page.js): behaviours of
  * the page elements are inits registered with onRender() (listeners on the replaced elements go away with them,
@@ -29,6 +32,7 @@ import { Dialog } from '../app/dialog.js';
 import { onRender, visit } from '../app/page.js';
 import { initFilterSelect } from './filterSelect.js';
 import { initAjaxForms } from './ajaxForm.js';
+import { initSettings } from './settings.js';
 
 const confirmText = () => window.confirmText || '';
 
@@ -45,6 +49,7 @@ function menuFilter() {
   const empty = document.querySelector('.admin-nav__empty');
   const labels = new Map(links.map((link) => [link, link.querySelector('.admin-nav__label')]));
   const original = new Map(links.map((link) => [link, labels.get(link).textContent]));
+  let openBefore = null; // open state of the groups before the filter opened them all
 
   /** Filters the admin sidebar links by the search term, highlights the match and hides empty groups. */
   const apply = () => {
@@ -67,6 +72,14 @@ function menuFilter() {
     });
     groups.forEach((group) => { group.hidden = !group.querySelector('li:not([hidden])'); });
     if (empty) empty.hidden = visible > 0;
+    // matches inside collapsed groups must be visible: open all while filtering, restore afterwards
+    if (term && openBefore === null) {
+      openBefore = groups.map((group) => group.open);
+      groups.forEach((group) => { group.open = true; });
+    } else if (!term && openBefore !== null) {
+      groups.forEach((group, i) => { group.open = openBefore[i]; });
+      openBefore = null;
+    }
   };
 
   input.addEventListener('input', apply);
@@ -91,6 +104,23 @@ function menuFilter() {
     }
   }, { signal: ac.signal });
   return () => ac.abort();
+}
+
+/**
+ * Collapsible menu groups: a toggle by the admin is written to the `adm_nav` cookie (open group keys joined by "."),
+ * which AdminShell reads to render the next page's menu the same way (no jump after the page change). Toggles made by
+ * the filter (it opens every group while a term is typed) are not saved.
+ */
+function navGroups() {
+  const groups = [...document.querySelectorAll('[data-nav-group]')];
+  const save = () => {
+    if (document.querySelector('[data-menu-filter]')?.value.trim()) return;
+    const open = groups.filter((group) => group.open).map((group) => group.dataset.navGroup);
+    document.cookie = `adm_nav=${open.join('.')}; path=/admin; max-age=31536000; SameSite=Lax`;
+  };
+  // only the admin's own clicks (Enter/Space on the heading are clicks too): Chrome also fires "toggle" for groups that
+  // are rendered open, and the filter opens groups; the open state flips after the click, hence the deferred save
+  groups.forEach((group) => group.querySelector('summary')?.addEventListener('click', () => setTimeout(save)));
 }
 
 /** The universe selector reloads the current admin page with `?uni=<value>` (the emulated universe). */
@@ -123,7 +153,8 @@ function dirtyForms() {
   let submitting = false;
   const dirty = () => !submitting && forms.some((form) => form.classList.contains('form-dirty'));
   forms.forEach((form) => {
-    const mark = () => form.classList.add('form-dirty');
+    // [data-no-dirty]: helper controls that change nothing (e.g. the settings search)
+    const mark = (event) => { if (!event.target.closest('[data-no-dirty]')) form.classList.add('form-dirty'); };
     form.addEventListener('input', mark);
     form.addEventListener('change', mark);
     form.addEventListener('submit', () => { submitting = true; });
@@ -235,6 +266,8 @@ initAjaxForms();
 // behaviours of the page's own elements: on every page (first load and after every Turbo visit)
 onRender(() => {
   universeSwitch();
+  navGroups();
+  initSettings();
   tableFilters();
   charCounters();
   tabsIntoView();

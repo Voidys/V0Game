@@ -1,11 +1,11 @@
 ac_account_data: Account-Daten
-ac_act_time: Letzten Aktivit&auml;t
+ac_act_time: Letzte Aktivität
 ac_ali_idid: 'ID:'
 ac_alliance: Allianz
 ac_ally_ranking: Statistik der Allianz
 ac_ally_web: Website der Allianz
 ac_auth_level: Rang
-ac_banned: 'Gesperrt:'
+ac_banned: Gesperrt
 ac_checkip_title: IP-Check
 ac_coords: Koordinaten
 ac_detailed_planet_moon_info: Planeten- und Monddetails
@@ -18,8 +18,8 @@ ac_home_planet_coord: Koordinaten des Hauptplaneten
 ac_home_planet_id: ID des Hauptplaneten
 ac_id_names_coords: ID, Name und Koordinaten
 ac_image: Allianzlogo
-ac_info_ally: 'Allianzinformation '
-ac_int_text: Internet Allianzseite
+ac_info_ally: Allianzinformation
+ac_int_text: Interne Allianzseite
 ac_last_ip: IP bei letzter Aktivit&auml;t
 ac_leader: Führer
 ac_leyend: '[ Legende ]'
@@ -42,21 +42,21 @@ ac_note_k: >-
   class="colorPositive">M</font></th><th>Million</th></tr><tr><th
   width=10%><font
   class="colorPositive">K</font></th><th>Tausend</th></tr></table>
-ac_on_vacation: 'Urlaubsmodus:'
-ac_points_count: Score | Count
+ac_on_vacation: Urlaubsmodus
+ac_points_count: Punkte | Anzahl
 ac_ranking: Statistik
 ac_recent_destroyed_planets: Kürzliche zerstörte Planeten
 ac_reg_ip: IP bei Registrierung
 ac_register_ally_time: Gr&uml;ndungsdatum
-ac_register_time: Registiert seit
+ac_register_time: Registriert seit
 ac_research: Forschung
-ac_see_ranking: Zeige Statistik
+ac_see_ranking: Statistik anzeigen
 ac_select_id_num: Manuelle Eingabe der ID (Optional)
 ac_sol_text: Bewerbungstext
-ac_suspended_autor: Gesperrt für
+ac_suspended_autor: Gesperrt von
 ac_suspended_longer: Bis
 ac_suspended_reason: Grund
-ac_suspended_time: Gesperrt
+ac_suspended_time: Gesperrt am
 ac_suspended_title: Sperre
 ac_swap_invalid: Ungültige Auswahl, bitte wählen Sie zwei verschiedene Benutzer!
 ac_swap_no_entry: Für einen oder beide Benutzer wurde kein Account gefunden.
@@ -69,7 +69,7 @@ ac_tag: Tag
 ac_temperature: Temp.
 ac_time_destruyed: Datum der Zerstörung
 ac_total_members: Mitgliederanzahl
-ac_total_points: 'Gesamt: '
+ac_total_points: Gesamtpunkte
 ac_user_ranking: Statistik des Spielers
 ac_user_system: User-Agent
 ac_username_doesnt: Spieler existiert nicht!
@@ -96,16 +96,16 @@ ad_ally_text2: Interner Text
 ad_ally_text3: Bewerbungsvorlage
 ad_ally_title: Allianz bearbeiten
 ad_ally_user_id: (UserID Eingeben)
-ad_authlevel_aa: '[Zeige Administratoren]'
-ad_authlevel_auth: Rank
+ad_authlevel_aa: "Administratoren"
+ad_authlevel_auth: "Rang"
 ad_authlevel_error_3: Du kannst nicht den Rank vom Ersteller ändern!
-ad_authlevel_insert_id: 'Gebe ID ein (Optional):'
-ad_authlevel_jj: '[Zeige Spieler]'
-ad_authlevel_mm: '[Zeige Moderratoren]'
-ad_authlevel_oo: '[Zeige Operatoren]'
+ad_authlevel_insert_id: "ID eingeben (optional)"
+ad_authlevel_jj: "Spieler"
+ad_authlevel_mm: "Moderatoren"
+ad_authlevel_oo: "Operatoren"
 ad_authlevel_succes: Rank wurde erfolgreich geändert
 ad_authlevel_title: 'Ränge'
-ad_authlevel_tt: '[Zeige Alle]'
+ad_authlevel_tt: "Alle"
 ad_buildings: Gebäude
 ad_buildings_title: Gebäude bearbeiten
 ad_count: Anzahl
@@ -157,13 +157,13 @@ ad_research: Forschung
 ad_research_title: Forschungen bearbeiten
 ad_ships: Schiffe
 ad_ships_title: Schiffe bearbeiten
-adm_absenden: Absenden
+adm_absenden: "Anmelden"
 adm_cp_index: Startseite
 adm_cp_title: Administrationszentrum
 adm_email: E-Mail
-adm_login: Login
+adm_login: "Admin-Anmeldung"
 adm_password: Passwort
-adm_password_info: Gebe dein Passwort ein, um dich zu vertifizeren!
+adm_password_info: "Gib dein Passwort ein, um dich zu bestätigen."
 adm_username: Username
 an_analyzed_list: Analysierte Spieler
 an_btn_disable: Analyse deaktivieren und Daten löschen
@@ -179,18 +179,18 @@ ap_entfernen: ' entfernen möchtest?'
 ap_id: ID
 ap_ip: IP
 ap_nicht_aktivierte: ' nicht aktivierte User vorhanden.'
-ap_nicht_aktivierte_user: Nicht aktivierte User
+ap_nicht_aktivierte_user: Nicht aktivierte Spieler
 ap_sicher: 'Bist du dir sicher das du '
 ap_status: Status
 ap_username: Benutzername
 bo_accountname: Accountname
 bo_ban: Sperren
 bo_ban_change: Ändern
-bo_ban_player: Sperre aufheben/verändern
+bo_ban_player: Spieler sperren
 bo_banned: ' Sperren erfolgreich'
-bo_bbb_title_1: Suspension system
+bo_bbb_title_1: Sperrsystem
 bo_bbb_title_2: Wann soll die Sperre aufgehoben werden
-bo_bbb_title_3: Suspension System &bull; <font color=red>Dieser Spieler ist bereits gesperrt
+bo_bbb_title_3: "Sperrsystem &bull; <font color=red>Dieser Spieler ist bereits gesperrt"
 bo_bbb_title_4: >-
   Um die Dauer der Sperre zu verkürzen, füge ein Minus vor den Zeiten hinzu,
   Beispiel: -5<br>Bei vorheriger Perma-Sperre wird die Sperre auf die
@@ -212,7 +212,7 @@ bo_total_accs_banned: 'gesperrte Accounts: '
 bo_total_banneds: 'gesperrte Spieler: '
 bo_total_users: 'Spieler insgesamt: '
 bo_unban: Entsperren
-bo_unban_player: Suspension List
+bo_unban_player: Sperrliste
 bo_unbanned: ' Sperre erfolgreich aufgehoben.'
 bo_username: Spielername
 bo_vacaations: Urlaubsmodus
@@ -224,7 +224,7 @@ button_delete: Löschen
 button_des_se: alles auswählen/abwählen
 button_deselect: Auswahl Entfernen
 button_filter: Filter
-button_reset: Restart
+button_reset: Zurücksetzen
 button_submit: Senden
 button_test: Testen
 button_test_negative: Test fehlgeschlagen
@@ -279,18 +279,18 @@ cronName_tracking: Statistik an globalen Server senden.
 cs_time_between_updates: Zeitinterval der Aktualisierungen der Statistiken
 defenses_title: Verteidigung
 du_choose_tables: Tabellen auswählen
-du_not_tables_selected: Du hast keine Tabellen zum sichern ausgewählt!
+du_not_tables_selected: Du hast keine Tabellen zum Sichern ausgewählt!
 du_select_all_tables: Alle Tabellen
-du_submit: Absenden
+du_submit: Backup erstellen
 du_success: 'Backup erfolgreich erstellt! Datei: %s'
 email_reg: E-Mail Adresse
 email2_reg: E-Mail Adresse wiederholen
 empty_account_field: Keine Account ID angegeben
 er_dlte_all: Alle löschen
-et_encript: Generieren
-et_md5_encripter: PW Generator
-et_pass: Eingabe
-et_result: Ergebniss
+et_encript: "Hash erzeugen"
+et_md5_encripter: "Passwort-Hash"
+et_pass: "Passwort"
+et_result: "Ergebnis"
 exp_deck_cards: Karten
 exp_deck_count_desc: Anzahl der Karten dieses Typs im Deck
 exp_deck_count_label: count
@@ -355,7 +355,7 @@ input_text: 'Beschreibung:'
 lang_reg: Sprache
 log_admin: Administrator
 log_alliance: Bearbeitete Allianzen
-log_cat: 'Bitte w&auml;hle eine Log-Kategorie:'
+log_cat: "Log-Kategorien"
 log_disclamersettings: Impressum
 log_element: Element
 log_id: ID
@@ -368,16 +368,16 @@ log_planet: Bearbeitete Planeten
 log_player: Bearbeitete Spieler
 log_present: Verteilte Geschenke
 log_settings: Bearbeitete Einstellungen
-log_ssettings: Server Konfiguration
+log_ssettings: "Server-Konfiguration"
 log_statsettings: Statistik-Optionen
-log_target_alliance: Ge&auml;nderte Allianz
-log_target_planet: Ge&auml;nderter Planet
+log_target_alliance: "Geänderte Allianz"
+log_target_planet: "Geänderter Planet"
 log_target_universe: Geänderter Einstellungsbereich
-log_target_user: Ge&auml;nderter Spieler
+log_target_user: "Geänderter Spieler"
 log_time: Zeitpunkt
 log_uni_short: Uni
 log_universe: Universum
-log_usettings: Uni Konfiguration
+log_usettings: "Universums-Konfiguration"
 log_view: Ansehen
 ma_all: Alle
 ma_characters: Zeichen
@@ -419,7 +419,7 @@ mod_active: AKTIV
 mod_change_active: Aktivieren
 mod_change_deactive: Deaktivieren
 mod_deactive: NICHT AKTIV
-mod_info: Module im Game. Admins können weiterhin die Bereiche betreten!
+mod_info: Hier schaltest du Spielbereiche ein oder aus. Admins können deaktivierte Bereiche weiterhin betreten.
 mod_module: Module
 modul_0: Allianz
 modul_1: Mission - Angreifen
@@ -486,14 +486,14 @@ mu_global_message: 'Globale Nachricht'
 mu_info_account_page: Account-Informationen
 mu_logs: Admin-Log
 mu_manual_points_update: 'Punkte aktualisieren'
-mu_md5_encripter: Passwort-Hash
+mu_md5_encripter: "Passwort-Hash"
 mu_mess_list: Nachrichtenliste
 mu_moderation_page: Rechte
 mu_module: Module
 mu_mpu_confirmation: >-
   Die Punkte werden automatisch aktualisiert. Um sie manuell zu aktualisieren,
   klicke OK
-mu_multiip_page: MultiIP
+mu_multiip_page: "Mehrfach-IPs"
 mu_news: News
 mu_search_page: Erweiterte Suche
 mu_support: Support-Tickets
@@ -508,11 +508,11 @@ new_coord: Koordinaten
 new_creator_coor: Koordinaten
 new_creator_go_back: '[ Zurück zum Menü ]'
 new_creator_refresh: '[ Neu Laden ]'
-new_creator_title_a: Erstelle Account
-new_creator_title_l: Erstelle Monde
-new_creator_title_p: Erstelle Planeten
+new_creator_title_a: Account erstellen
+new_creator_title_l: Mond erstellen
+new_creator_title_p: Planet erstellen
 new_creator_title_t: Testbenutzer erstellen
-new_creator_title_u: Erstelle User
+new_creator_title_u: Spieler erstellen
 new_range: Rang
 new_title: Erstelle neuen Spieler
 new_title_acc: Erstelle neuen Account
@@ -520,7 +520,7 @@ new_user_success: 'Neuer Spieler erstellt. ID: %d, Planet= %d'
 nws_confirm: Bist du sicher, dass du die Nachricht %s entfernen willst?
 nws_content: Inhalt
 nws_create: News erstellen
-nws_del: Del
+nws_del: "Löschen"
 nws_from: Von
 nws_head_create: News erstellen
 nws_head_edit: News %s bearbeiten
@@ -582,46 +582,42 @@ qe_submit: Absenden
 qe_tech: Forschung
 qe_temp: Temperatur
 qe_username: Spielername
-re_buildings_lu: Reset Mondgebäude
-re_buildings_pl: Reset Gebäude
+re_buildings_lu: "Mondgebäude zurücksetzen"
+re_buildings_pl: "Gebäude zurücksetzen"
 re_buldings: Gebäude
-re_defenses: Reset Verteidigungen
+re_defenses: "Verteidigung zurücksetzen"
 re_defenses_and_ships: Schiffe und Verteidigung
-re_general: General
+re_general: "Allgemein"
 re_inve: Forschungen
-re_investigations: Reset Forschung
+re_investigations: "Forschung zurücksetzen"
 re_player_and_planets: Spieler und Planeten
-re_reset_all: Reset Universum
-re_reset_allys: Reset Allianzen
-re_reset_banned: Reset Bans
-re_reset_buddies: Reset Buddyliste
-re_reset_buldings: Reset Gebäudebauschleife
+re_reset_all: "Alle Optionen auswählen"
+re_reset_allys: "Allianzen zurücksetzen"
+re_reset_banned: "Sperren zurücksetzen"
+re_reset_buddies: "Buddylisten zurücksetzen"
+re_reset_buldings: "Gebäudebauschleifen zurücksetzen"
 re_reset_errors: Reset Fehlerlisten
 re_reset_excess: Options restarted successfully
-re_reset_fleets: Reset Flotten
-re_reset_hangar: Reset Schiffs- und Verteidigungsbauschleife
-re_reset_invest: Reset Forschungsbauschleife
-re_reset_messages: Reset Nachrichten
-re_reset_moons: Reset Monde
-re_reset_notes: Reset Notizen
-re_reset_planets: Reset Planets (lösche Kolonien)
-re_reset_player: Reset Spieler (lösche alle)
-re_reset_rw: Reset Kampfberichte
-re_reset_statpoints: Reset Statistiken
-re_reset_universe: 'Universum zurücksetzen'
-re_reset_universe_confirmation: >-
-  ACHTUNG: Dieser Vorgang kann nicht rückgänig gemacht werden. Vergewissen Sie
-  sich, dass sie ein Backup der aktuellen Datenbank haben, bevor Sie OK klicken.
+re_reset_fleets: "Flotten zurücksetzen"
+re_reset_hangar: "Werft- und Verteidigungsbauschleifen zurücksetzen"
+re_reset_invest: "Forschungsbauschleifen zurücksetzen"
+re_reset_messages: "Nachrichten zurücksetzen"
+re_reset_moons: "Monde zurücksetzen"
+re_reset_notes: "Notizen zurücksetzen"
+re_reset_planets: "Planeten zurücksetzen (Kolonien werden gelöscht)"
+re_reset_player: "Spieler zurücksetzen (alle werden gelöscht)"
+re_reset_rw: "Kampfberichte zurücksetzen"
+re_reset_statpoints: "Statistiken zurücksetzen"
+re_reset_universe: "Uni zurücksetzen"
+re_reset_universe_confirmation: "Achtung: Das kann nicht rückgängig gemacht werden. Lege vorher ein Backup der Datenbank an. Mit OK wird alles Angehakte unwiderruflich zurückgesetzt."
 re_resources: Rohstoffe
-re_resources_met_cry: Reset Rohstoffe
-re_ships: Reset Schiffe
+re_resources_met_cry: "Rohstoffe zurücksetzen"
+re_ships: "Schiffe zurücksetzen"
 researchs_title: Forschung
 resources_title: Rohstoffe
 rp_done: Planeten erfolgreich neu gesetzt!
-rp_explain: >-
-  Nach dem klicken auf Senden, bitte warten bis das popup erscheint. Das
-  Neuplatzieren kann mehrere Sekunden dauern!
-rp_header: Planeten neu setzen
+rp_explain: "Würfelt die Positionen aller Planeten des gewählten Universums neu. Voraussetzungen: Das Universum ist vollständig geschlossen, es sind keine Flotten unterwegs und jeder Spieler hat nur einen Planeten. Das kann einige Sekunden dauern, danach erscheint eine Meldung."
+rp_header: "Planeten neu verteilen"
 rp_planet_error: Pro Spieler gibt es mehr als einen Planeten!
 rp_rights_error: Keine Administratorenrechte!
 rp_universe_error: Das Universum ist nicht vollständig geschlossen!
@@ -643,7 +639,7 @@ se_all_planet_pictures_info: Ermöglicht alle Planetenbidler auf auf allen Posit
 se_alliance_create_min_points: Mindestpunktzahl, um eine Allianz gründen zu können
 se_allys: Allianzen
 se_asc_desc: Auf- / Absteigend
-se_attacks: Angriffseinstellungen
+se_attacks: Angriffe
 se_auth: Rang
 se_authlevels: Administratoren
 se_ban: Sperren
@@ -670,8 +666,8 @@ se_block_planet_creation: Block
 se_board_enabled: Community-Board aktivieren
 se_board_enabled_info: "Aus: Alle Board-Links werden ausgeblendet und die Board-Seiten sind nicht erreichbar."
 se_building_speed: Bauspeed
-se_buildings: Gebäudeeinstellungen
-se_buildlist: Bauliste Einstellungen
+se_buildings: Gebäude
+se_buildlist: Bauliste
 se_cascading_moon_chance: Kaskadierende Mondchance
 se_cascading_moon_chance_info: >-
   Zusätzliche Mondchance die pro fehlgeschlagenem MV mit maximaler Mondchance
@@ -686,7 +682,7 @@ se_catch_up_info: >-
   1.0 bis max 0.5 umgerechnet.
 se_catchup_percent: Maximaler Aufhol-Bonus in Prozent
 se_close_reason: Schließ-Grund
-se_colonisation_config: Kolonisationseinstellungen
+se_colonisation_config: Kolonisation
 se_configuration_title: Konfiguration
 se_confirm_planet: >-
   Der gew&auml;hlte Planet wird komplett zurückgesetzt. Möchtest du fortfahren?
@@ -703,11 +699,10 @@ se_crystal_start_info: Gibt an, wieviel Kristall auf neuen Planeten vorhanden is
 se_days: Tagen
 se_debris_moon: Lösche TF nach Mond
 se_debris_moon_info: Löscht das TF, nachdem ein Mond entstanden ist.
-se_debug: Debug mode
+se_debug: Debug-Modus
 se_debug_info: >-
-  Der Debug Modus aktiviert dass Aufzeichen aller SQL-Befehle. Administratoren
-  bekommen eine Statusleiste eingezeigt mit der Anzahl der SQL Abfragen und
-  Scriptlaufzeit.
+  Der Debug-Modus zeichnet alle SQL-Befehle auf. Administratoren sehen eine
+  Statusleiste mit der Anzahl der SQL-Abfragen und der Laufzeit des Skripts.
 se_def_debris_percentage: Verteidigung ins TF
 se_def_debris_percentage_info: Prozent der zerstörten Veteidigung, die in TF geht.
 se_del_oldstuff: 'Lösche Nachrichten nach '
@@ -729,7 +724,7 @@ se_deuterium_cost_galaxy: Galaxiegebühren
 se_deuterium_cost_galaxy_info: Kosten Deuterium / Klick in der Galaxy
 se_deuterium_start: Start Deuterium
 se_deuterium_start_info: Gibt an, wieviel Deuterium auf neuen Planeten vorhanden ist.
-se_disclaimer: Impressum-Einstellungen
+se_disclaimer: Impressum
 se_disclamer_address: Adresse
 se_disclamer_mail: E-Mail-Adresse
 se_disclamer_notice: Weitere Informationen
@@ -749,7 +744,7 @@ se_end_time: Endzeit
 se_energy_basic_income: Grundlegende Energieerzeugung
 se_energy_multiplier: Energie-Factor
 se_expand: Ausklappen
-se_expedition_parameters: Expeditions-Einstellungen
+se_expedition_parameters: Expeditionen
 se_expo_hold_multiplier: Expedition-Factor
 se_expo_hold_multiplier_info: 'Normaler Expospeed: 1 <br> Maximal empfohlene Einstellungen: 20'
 se_expo_ress_crys_chance: Chance auf Kristall bei Expeditionen
@@ -764,11 +759,11 @@ se_filter_title: Filter
 se_fleet_debris_percentage: Flotte ins TF
 se_fleet_speed: Flottenspeed
 se_fleet_speed_info: 'Normaler Flottenspeed: 1 <br> Maximal empfohlene Einstellungen: 20'
-se_forum_url: Forum link
+se_forum_url: Forum-Link
 se_galaxy: Galaxie
 se_galaxy_distance_factor: Galaxienentfernungsfaktor
 se_galaxy_distance_factor_info: 'Standard: 20000, Berechnung: Galaxiendifferenz * Galaxienentfernungsfaktor'
-se_galaxy_parameters: Galaxie-Einstellungen
+se_galaxy_parameters: Galaxie
 se_galaxy_type: Galaxien-Typ
 se_galaxy_type_info: >-
   <TABLE><tr><td>Linear-Galaxien</td><td>Abstand zum System 1 wird mit jedem
@@ -789,8 +784,8 @@ se_rules_default: Standardregeln verwenden
 se_rules_default_info: "Aus: Die Regelseite bleibt leer, bis du eigene Regeln unter Seiten schreibst. Bereits bearbeitete Regeln bleiben erhalten."
 se_source_url: Quellcode-URL
 se_source_url_info: 'Öffentliches Repository des Codes, den dieser Server ausführt; im Footer als „Quellcode“ verlinkt (die AGPL verlangt, Spielern deine Änderungen anzubieten). Leer blendet den Link aus.'
-se_game_name: Name (Game)
-se_git_issues_link: Link zur Code Issues Seite
+se_game_name: Spielname
+se_git_issues_link: Link zur Fehlerseite (Issues)
 se_git_issues_link_info: >-
   Der Link zur Code Issues Seite, wo du Bugs, Fehler oder
   Verbesserungsvorschlägefinden kannst.
@@ -838,12 +833,12 @@ se_lang: Sprache
 se_limit: Limit
 se_line_galaxy: Linear-Galaxien (Standard)
 se_line_uni: Linear-Uni (Standard)
-se_mail_active: Mail aktivieren
+se_mail_active: E-Mails aktivieren
 se_mail_sel:
   - PHP mail() Function
   - Sendmail / Qmail
   - SMTP Auth
-se_mail_use: 'Mail versand:'
+se_mail_use: E-Mail-Versand über
 se_max_additional_planets: Max. zusätzliche Planetenzahl durch Foschung. (0 = deaktiviert Limit)
 se_max_additional_planets_info: >-
   Durch Forschung von Astrophysik hat der Spieler die Möglichkeit maximal die
@@ -868,7 +863,7 @@ se_max_overflow: Speicher Overflow
 se_max_overflow_info: Faktor, wieviele Ressoucen noch mit vollen Lagern produziert werden können
 se_max_participants_per_acs: Max. Teilnehmer / AKS
 se_max_participants_per_acs_info: Maximale Teilnehmer in einem Verbund (AKS)
-se_max_planets: Max. Planets
+se_max_planets: Max. Planeten
 se_max_planets_info: Maximale Anzahl der Planeten in einem System
 se_max_player_planets: Max. Planeten / Spieler
 se_max_player_planets_info: Anzahl der max. Kolonien ohne Forschung
@@ -894,7 +889,7 @@ se_moon_size_factor: Mondgrößen-Faktor
 se_moon_size_factor_info: Faktor um die Mondgröße zu beeinflussen, 1 = default
 se_moons: Monde
 se_name: Name
-se_news: News-Einstellungen
+se_news: News
 se_no_data: Keine Ergebnisse/Daten vorhanden
 se_noob_inactives: Noob-Schutzfaktor auf inaktive Spieler anwenden
 se_noob_protection: Noobschutz
@@ -944,7 +939,7 @@ se_planet_distance_factor_info: 'Standard: 5, Berechnung: Planetendifferenz * Pl
 se_planet_distance_info: >-
   Standard: 1000, Berechnung: Planetendifferenz * Planetenentfernungsfaktor +
   minimale Planetenentfernung
-se_planet_parameters: Planeteneinstellungen
+se_planet_parameters: Planeten
 se_planet_ressource_bonus: Planetenpositionsbezogener Ressourcenboost
 se_planet_ressource_bonus_info: >-
   Erhöht die Menge der Produzierten Ressourcen auf dem Planeten um x %, in
@@ -1005,7 +1000,7 @@ se_rebuild_protection_info: >-
   Der Nutzer kann den Modus vorzeitig beenden.
 se_redis_connection_url: Redis - URL
 se_redis_connection_url_info: redis[s]://[[username][:password]@][host][:port][/db-number]
-se_ref: Referallink
+se_ref: Werbelink
 se_ref_active: Aktiviere Referallink
 se_ref_active_info: >-
   Referallink gibt den Spieler die Möglichkeit, weitere Freunde zu werben. Diese
@@ -1063,25 +1058,25 @@ se_search_users_7: Gesperrt
 se_search_users_8: Urlaubsmodus
 se_sendmail_inactive: Aktiviere Erinnerungsmails
 se_server_naame: Gamename
-se_server_parameters: Server Einstellungen
+se_server_parameters: Allgemein
 se_session_handler: Sitzungshandler
 se_several_parameters: Diverse Parameter
 se_shipyard_speed: Werftspeed
 se_silo_factor: Raketensilogröße
 se_silo_factor_info: Faktor für die größe des Silos
 se_smail_path: Pfad zu Sendmail / Qmail
-se_smtp: Mail-Einstellungen
-se_smtp_host: 'SMTP Host:'
+se_smtp: E-Mail-Versand
+se_smtp_host: SMTP-Host
 se_smtp_host_info: Trage hier die Adresse deines SMTP-Servers ein.
-se_smtp_info: Hier können die Einstellungen zum Mail Versand eingestellt werden.
-se_smtp_pass: 'SMTP Passwort:'
-se_smtp_port: 'SMTP Port:'
+se_smtp_info: Hier stellst du den Versand von E-Mails ein.
+se_smtp_pass: SMTP-Passwort
+se_smtp_port: SMTP-Port
 se_smtp_port_info: 'Trage hier den Port deines SMTP-Servers ein.<br>Standard: 25'
-se_smtp_sendmail: 'Absender Adresse:'
+se_smtp_sendmail: Absender-Adresse
 se_smtp_sendmail_info: >-
-  Hier die Absender Adresse eintragen. Muss nicht identisch mit der anmelde
-  Adresse sein
-se_smtp_ssl: 'SMTP SSL/TLS :'
+  Absender-Adresse der E-Mails. Sie muss nicht mit der Anmelde-Adresse
+  übereinstimmen.
+se_smtp_ssl: SMTP-Verschlüsselung (SSL/TLS)
 se_smtp_ssl_info: >-
   Hier kannst du auswählen, ob eine sichere Verbindung zwischen deinem Server
   und dem Webserver aufgebaut werden soll. Wird in den seltensten Fällen
@@ -1090,7 +1085,7 @@ se_smtp_ssl_sel:
   - Keine Verschlüsselung
   - SSL
   - TLS
-se_smtp_user: 'SMTP Username:'
+se_smtp_user: SMTP-Benutzername
 se_sphere_galaxy: Kugel-Galaxien
 se_sphere_uni: Kugel-Uni
 se_start: Startdatum
@@ -1102,7 +1097,7 @@ se_stat_sel:
   - Ja
   - Admins ausblenden
 se_stat_settings: 1 Punkt als Wert
-se_statistics: Einstellungen der Parameter der Statistik
+se_statistics: Statistik
 se_statsjson_delay: Stats.json Verzögerung
 se_storage_multiplier: Speicher Factor
 se_suspended: Sperren
@@ -1116,10 +1111,10 @@ se_system_distance_info: >-
 se_tag: Tag
 se_temp: Grad
 se_time_of_page: 'Seite erstellt: '
-se_timezone: Zeitzone des Unis
+se_timezone: Zeitzone des Universums
 se_trade_allowed_ships: 'Erlaubte Schiffe:'
 se_trade_charge: 'Handlergebühr:'
-se_trader: Schrotthändler-Einstellungen
+se_trader: Schrotthändler
 se_ttf_file: Schriftart (TTF/OTF)
 se_ttf_file_info: >-
   Schriftdateien aus public/styles/resource/fonts/ (neue Dateien dort ablegen).
@@ -1181,8 +1176,8 @@ user_reg: Spielername
 uvs_actions: Aktionen
 uvs_back: Zurück
 uvs_delete: Löschen
-uvs_id: Universum ID
-uvs_inactive: Inaktive Spieler
+uvs_id: "ID"
+uvs_inactive: "Inaktiv"
 uvs_name: Name
 uvs_new: Universum hinzufügen
 uvs_off: geschlossen
@@ -1191,8 +1186,8 @@ uvs_open: Status
 uvs_planets: Planeten
 uvs_players: Spieler
 uvs_reload: Neuladen
-uvs_speeds: Spiel Faktoren (G/F/R/E/E)
-uvs_speeds_full: Spiel Faktoren (Game/Fleet/Resource/Expedition/Energy)
+uvs_speeds: "Faktoren"
+uvs_speeds_full: "Reihenfolge: Bau / Werft / Forschung / Flotte / Rohstoffe / Expeditionsladung / Energie"
 vt_all: Überprüfe Alle Dateien
 vt_head: Überprüfe Spieldateien
 vt_info: >-
@@ -1200,7 +1195,7 @@ vt_info: >-
   entsprechen.<br>Wenn Sie selbst nichts am Spiel geändert haben, sollte Sie die
   Dateien mit dem Orginalen ersetzten.
 adm_comments: Kommentare
-adm_analytics: Analytics
+adm_analytics: "Auswertung"
 ad_system: System
 adm_menu_filter: Menü filtern …
 adm_menu_empty: Kein Menüpunkt gefunden
@@ -1811,11 +1806,11 @@ abuse_player: "Spieler"
 abuse_launches: "Starts"
 abuse_peak: "Spitze / Stunde"
 adm_dash_unprotected: "In diesem Universum sind Schutzmaßnahmen gegen Missbrauch deaktiviert:"
-adm_dash_unprotected_push: "Push-Schutz für Transport, Halten und Übergabe ist aus (transport_push_check / transport_push_limit)."
-adm_dash_unprotected_honor: "Ehrenpunkte-Limit pro Paar ist 0 (unbegrenzt Ehre zwischen denselben zwei Spielern)."
-adm_dash_unprotected_bash: "Erklärte Kriege heben das Bash-Limit auf (bash_war_exempt)."
-adm_dash_unprotected_depot: "Depot-Haltezeiten kosten nur den günstigen Grundverbrauch (depot_cost_real_consumption aus)."
-adm_dash_unprotected_market: "Markt-Push-Toleranz liegt über 10 % (market_push_tolerance)."
+adm_dash_unprotected_push: "Der Push-Schutz für Transport, Halten und Übergabe ist ausgeschaltet."
+adm_dash_unprotected_honor: "Das Ehrenpunkte-Limit pro Spielerpaar ist 0 (unbegrenzt Ehre zwischen denselben zwei Spielern)."
+adm_dash_unprotected_bash: "Erklärte Kriege heben das Bash-Limit auf."
+adm_dash_unprotected_depot: "Depot-Haltezeiten kosten nur den günstigen Grundverbrauch."
+adm_dash_unprotected_market: "Die Markt-Push-Toleranz liegt über 10 %."
 modul_57: "Vote-Seiten"
 modul_58: Chat
 adm_nav_voting: "Vote-Seiten"
@@ -1960,7 +1955,7 @@ chat_admin_no_reports: "Keine offenen Meldungen."
 chat_admin_text: "Text"
 chat_admin_from: "Von"
 chat_admin_to: "Bis"
-chat_admin_alliance_id: "Allianz-ID (leer = global)"
+chat_admin_alliance_id: "Allianz-ID"
 chat_admin_deleted_only: "Nur gelöschte"
 chat_admin_filter: "Filtern"
 chat_admin_time: "Zeit"
@@ -2149,14 +2144,14 @@ map_content_spawned: "Erzeugt: %s"
 map_content_nothing_spawned: "Nichts erzeugt (kein freier Platz, ein Mutterschiff lebt, oder keine Spielerdaten)."
 map_content_live_derelicts: "Aktive Wrackfelder"
 map_content_live_mothership: "Aktives Mutterschiff"
-map_content_none: "Keine."
+map_content_none: "Zurzeit nichts auf der Karte."
 map_content_position: "Position"
 map_content_metal: "Metall"
 map_content_crystal: "Kristall"
 map_content_expires: "Läuft ab"
 map_content_hp: "HP"
 map_content_damage: "Verursachter Schaden"
-map_content_disclaimer: "Die Buttons ignorieren das Intervall. Das Feature muss in den Universumseinstellungen aktiviert sein."
+map_content_disclaimer: "Die Buttons erzeugen sofort neue Inhalte, unabhängig vom eingestellten Zeitabstand. Dafür muss die Funktion in den Universumseinstellungen eingeschaltet sein."
 # engagement: seasons and cosmetics
 se_seasons: "Saisons"
 se_seasons_enabled: "Saisons aktiv"
@@ -2433,3 +2428,17 @@ se_season_daily_full_fights: "Volle Kämpfe pro Tag"
 se_season_daily_full_fights_info: "Pro Spieler und Tag zählen so viele Kämpfe voll (0 = unbegrenzt); weitere Kämpfe an dem Tag zählen 10 %. Wirkt zusammen mit der Regel pro Gegner (das niedrigere Gewicht gilt)."
 se_derelicts_player_daily_cap: "Tageslimit pro Spieler"
 se_derelicts_player_daily_cap_info: "Metall + Kristall, das ein Spieler pro Tag aus Wrackfeldern einsammeln darf (vor Skalierung nach Wirtschaftsgeschwindigkeit). 0 = kein Limit. Die Feldgrößen skalieren mit der Wirtschaftsgeschwindigkeit."
+adm_group_overview: "Übersicht"
+adm_group_content: "Inhalte & Events"
+adm_group_setup: "Spiel einrichten"
+adm_settings_search: "Einstellung suchen …"
+adm_settings_none: "Keine Einstellung gefunden."
+adm_c_filter_reset: "Filter zurücksetzen"
+adm_c_no_results: "Keine Einträge gefunden."
+adm_c_tickets_open: "Offene Tickets"
+adm_c_tickets_none: "Keine offenen Tickets. Neue Anfragen von Spielern erscheinen hier."
+adm_c_none_inactive: "Alle Spieler sind aktiviert."
+adm_dash_reviews: "Offene Prüfungen"
+adm_dash_new_24h: "neu in 24 Std."
+adm_rank_save: "Rang speichern"
+rp_confirm: "Alle Planeten dieses Universums neu verteilen? Das kann nicht rückgängig gemacht werden."

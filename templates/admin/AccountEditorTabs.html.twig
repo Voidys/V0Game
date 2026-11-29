@@ -1,0 +1,7 @@
+{# account editor sub navigation; expects editorTab (buildings|ships|defenses|researchs|resources|planets|personal|alliances|achievements|relics, '' = overview) #}
+<nav class="tabs tabs--scroll" aria-label="{{ LNG.ad_editor_title }}">
+  <a href="{{ path('admin_account_editor_show') }}"{% if editorTab == '' %} aria-current="page"{% endif %}>{{ icon('layout-dashboard') }}{{ LNG.ad_editor_title }}</a>
+  {% for tab, ic in {buildings: 'building-2', ships: 'rocket', defenses: 'shield', researchs: 'flask-conical', resources: 'database', planets: 'orbit', personal: 'user', alliances: 'handshake', achievements: 'award', relics: 'star'} %}
+    <a href="{{ path('admin_account_editor_tab', {tab: tab}) }}"{% if editorTab == tab %} aria-current="page"{% endif %}>{{ icon(ic) }}{{ attribute(LNG, 'ad_editor_' ~ tab) }}</a>
+  {% endfor %}
+</nav>

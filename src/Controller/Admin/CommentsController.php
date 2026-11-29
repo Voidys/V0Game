@@ -29,23 +29,43 @@ class CommentsController extends AbstractAdminController
     {
         $LNG = $this->state->LNG;
         $db = $this->db;
+        $perPage = 50;
+        $query = trim((string) $this->input()->rawString('q'));
 
-        $sql = 'SELECT uc.user_id, u.username, a.ally_name, uc.comment, uc.info, uc.created_at 
-                FROM %%USERS_COMMENTS%% AS uc 
-                LEFT JOIN %%USERS%% AS u ON u.id = uc.user_id 
-                LEFT JOIN %%ALLIANCE%% AS a ON a.id = u.ally_id 
-                WHERE u.universe = :uni ORDER BY created_at DESC;';
+        $where = 'u.universe = :uni';
+        $params = [':uni' => $this->universe()->getEmulated()];
+        if ($query !== '') {
+            $where .= ' AND (u.username LIKE :q OR a.ally_name LIKE :q OR uc.comment LIKE :q OR uc.info LIKE :q)';
+            $params[':q'] = '%' . addcslashes($query, '%_\\') . '%';
+        }
 
-        $comments = $db->select($sql, [
-            ':uni' => $this->universe()->getEmulated(),
-        ]);
+        $from = 'FROM %%USERS_COMMENTS%% AS uc
+                LEFT JOIN %%USERS%% AS u ON u.id = uc.user_id
+                LEFT JOIN %%ALLIANCE%% AS a ON a.id = u.ally_id
+                WHERE ' . $where;
+
+        $total = (int) $db->selectSingle('SELECT COUNT(*) AS cnt ' . $from . ';', $params, 'cnt');
+        $pages = max(1, (int) ceil($total / $perPage));
+        $page = min($pages, max(1, $this->input()->int('side', 1)));
+
+        $comments = $db->select(
+            'SELECT uc.user_id, u.username, a.ally_name, uc.comment, uc.info, uc.created_at ' . $from
+            . ' ORDER BY uc.created_at DESC LIMIT ' . (($page - 1) * $perPage) . ', ' . $perPage . ';',
+            $params,
+        );
 
         foreach ($comments as &$Data) {
             $Data['created_at'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $Data['created_at']);
         }
+        unset($Data);
 
         return $this->render('admin/Comments.html.twig', [
-            'comments'     => $comments,
+            'comments' => $comments,
+            'total' => $total,
+            'query' => $query,
+            'page' => $page,
+            'pages' => $pages,
+            'pageUrl' => $this->router->generate('admin_comments_show', $query !== '' ? ['q' => $query] : []) . ($query !== '' ? '&' : '?') . 'side=',
         ]);
     }
 }

@@ -1,13 +1,7 @@
 {% include 'admin/overall_header.html.twig' %}
 {% import 'admin/AdminPicker.macros.html.twig' as picker %}
 <div class="stack">
-  <nav class="tabs">
-    <a href="{{ path('admin_rights_rights') }}">{{ ad_authlevel_tt|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_rights', {get: 'adm'}) }}">{{ ad_authlevel_aa|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_rights', {get: 'ope'}) }}">{{ ad_authlevel_oo|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_rights', {get: 'mod'}) }}">{{ ad_authlevel_mm|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_rights', {get: 'pla'}) }}">{{ ad_authlevel_jj|trim('[] ') }}</a>
-  </nav>
+  {{ picker.level_tabs('admin_rights_rights', pickerGet, {'': ad_authlevel_tt, 'adm': ad_authlevel_aa, 'ope': ad_authlevel_oo, 'mod': ad_authlevel_mm, 'pla': ad_authlevel_jj}) }}
   <form action="" method="post" name="users" class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('lock') }}{{ LNG.mu_moderation_page }}</h2></header>
     <div class="card__body stack">

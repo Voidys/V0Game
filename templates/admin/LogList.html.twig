@@ -1,13 +1,19 @@
 {% include 'admin/overall_header.html.twig' %}
+{% set categories = {planet: LNG.log_planet, player: LNG.log_player, settings: LNG.log_settings, alliance: LNG.log_alliance, present: LNG.log_present} %}
 <div class="stack">
+  <nav class="tabs" aria-label="{{ LNG.log_cat }}">
+    {% for kind, label in categories %}<a href="{{ path('admin_log_' ~ kind) }}"{% if kind == logKind %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </nav>
   <section class="card card--flush">
     <header class="card__head">
-      <h2 class="card__title">{{ icon('scroll-text') }}{{ log_target }} <span class="badge badge--muted">{{ LogArray|length }}</span></h2>
+      <h2 class="card__title">{{ icon('scroll-text') }}{{ log_target }} <span class="badge badge--muted">{{ logTotal }}</span></h2>
       <div class="card__actions">
         <input type="search" class="table-filter" data-table-filter="#log-table" placeholder="{{ LNG.adm_filter_page }}">
-        <a class="button btn--small" href="{{ path('admin_log_show') }}">{{ icon('arrow-left') }}{{ LNG.log_cat }}</a>
       </div>
     </header>
+    {% if logTotal == 0 %}
+    <div class="card__body"><div class="empty">{{ icon('scroll-text') }}<p>{{ LNG.log_no_data }}</p></div></div>
+    {% else %}
     <div class="card__body">
       <div class="table-wrap">
         <table class="data" id="log-table" data-sortable>
@@ -36,6 +42,22 @@
         </table>
       </div>
     </div>
+    {% endif %}
+    {% if pages > 1 %}
+    <footer class="card__foot">
+      <nav class="pager" aria-label="{{ LNG.adm_pagination }}">
+        {% if page > 1 %}<a class="button btn--small" href="{{ pageUrl }}{{ page - 1 }}" aria-label="{{ LNG.se__before }}">{{ icon('chevron-left') }}</a>{% endif %}
+        {% for i in 1..pages %}
+          {% if i == 1 or i == pages or (i >= page - 2 and i <= page + 2) %}
+            {% if i == page %}<span class="pager__current" aria-current="page">{{ i }}</span>{% else %}<a href="{{ pageUrl }}{{ i }}">{{ i }}</a>{% endif %}
+          {% elseif i == page - 3 or i == page + 3 %}
+            <span class="pager__gap">…</span>
+          {% endif %}
+        {% endfor %}
+        {% if page < pages %}<a class="button btn--small" href="{{ pageUrl }}{{ page + 1 }}" aria-label="{{ LNG.se__next }}">{{ icon('chevron-right') }}</a>{% endif %}
+      </nav>
+    </footer>
+    {% endif %}
   </section>
 </div>
 {% include 'admin/overall_footer.html.twig' %}

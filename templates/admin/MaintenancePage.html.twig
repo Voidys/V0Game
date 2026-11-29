@@ -1,5 +1,5 @@
 {% include 'admin/overall_header.html.twig' %}
-<div class="grid grid--even">
+<div class="grid grid--even grid--pair">
   {% if canClearCache %}
     <section class="card">
       <header class="card__head"><h2 class="card__title">{{ icon('eraser') }}{{ LNG.mu_clear_cache }}</h2></header>
@@ -25,7 +25,7 @@
           <p>{{ LNG.adm_maint_log_missing }}</p>
         {% endif %}
       </div>
-      <footer class="card__foot"><a data-method="post" class="button btn--primary" href="{{ path('admin_clear_log_show') }}" data-confirm="{{ LNG.adm_maint_log_confirm|e('html_attr') }}">{{ icon('eraser') }}{{ LNG.adm_maint_log_clear }}</a></footer>
+      <footer class="card__foot"><a data-method="post" class="button btn--danger" href="{{ path('admin_clear_log_show') }}" data-confirm="{{ LNG.adm_maint_log_confirm|e('html_attr') }}">{{ icon('eraser') }}{{ LNG.adm_maint_log_clear }}</a></footer>
     </section>
   {% endif %}
   {% if canUpdateStats %}

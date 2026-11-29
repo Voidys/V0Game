@@ -2,7 +2,7 @@
 {% import 'admin/AdminPicker.macros.html.twig' as picker %}
 {% set banRoute = ban.mode == 'user' ? 'admin_ban_players' : 'admin_ban_accounts' %}
 <div class="stack">
-  <nav class="tabs">
+  <nav class="tabs tabs--scroll">
     <a href="{{ path('admin_ban_accounts') }}"{% if ban.mode == 'account' %} aria-current="page"{% endif %}>{{ icon('id-card') }}{{ LNG.adm_ban_accounts }}</a>
     <a href="{{ path('admin_ban_players') }}"{% if ban.mode == 'user' %} aria-current="page"{% endif %}>{{ icon('user') }}{{ LNG.adm_ban_users }}</a>
   </nav>
@@ -94,7 +94,7 @@
         </select>
       </div>
       <footer class="card__foot">
-        <button type="submit" value="{{ LNG.bo_unban }}" class="btn--danger" data-confirm-danger data-confirm="">{{ icon('shield-check') }}{{ LNG.bo_unban }}</button>
+        <button type="submit" value="{{ LNG.bo_unban }}" data-confirm-danger data-confirm="">{{ icon('shield-check') }}{{ LNG.bo_unban }}</button>
         <button type="submit" name="panel_change" value="{{ LNG.bo_ban_change }}">{{ icon('pencil') }}{{ LNG.bo_ban_change }}</button>
         <span class="muted small">{{ ban.bannedLabel }}<strong>{{ ban.bancount }}</strong></span>
       </footer>

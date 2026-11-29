@@ -1,11 +1,11 @@
 ac_account_data: Account details
-ac_act_time: Date of last activity
+ac_act_time: Last activity
 ac_ali_idid: 'ID:'
 ac_alliance: Alliance
 ac_ally_ranking: Alliance statistics
 ac_ally_web: Alliance website
 ac_auth_level: Rank
-ac_banned: Banned?
+ac_banned: Banned
 ac_checkip_title: IP check
 ac_coords: Coordinates
 ac_diameter: Diameter
@@ -39,7 +39,7 @@ ac_note_k: >-
   class="colorPositive">M</font></th><th>Million or more</th></tr><tr><th
   width=10%><font class="colorPositive">K</font></th><th>Thousand or
   more</th></tr></table>
-ac_on_vacation: Vacation?
+ac_on_vacation: Vacation mode
 ac_points_count: Score | Count
 ac_ranking: Ranking
 ac_recent_destroyed_planets: Recently destroyed planets
@@ -53,7 +53,7 @@ ac_sol_text: Application text
 ac_suspended_autor: Banned by
 ac_suspended_longer: Until
 ac_suspended_reason: Reason
-ac_suspended_time: Banned
+ac_suspended_time: Banned on
 ac_suspended_title: Ban details
 ac_swap_invalid: Invalid selection, please choose two different users!
 ac_swap_no_entry: No account entry found for one or both users.
@@ -66,7 +66,7 @@ ac_tag: TAG
 ac_temperature: Temp.
 ac_time_destruyed: Date of destruction
 ac_total_members: Number of members
-ac_total_points: 'Total:'
+ac_total_points: Total points
 ac_user_ranking: Player statistics
 ac_user_system: Player system
 ac_username_doesnt: The player does not exist!
@@ -93,16 +93,16 @@ ad_ally_text2: Internal text
 ad_ally_text3: Application template
 ad_ally_title: Alliance
 ad_ally_user_id: (Enter user ID)
-ad_authlevel_aa: '[Show administrators]'
-ad_authlevel_auth: Rank
+ad_authlevel_aa: "Administrators"
+ad_authlevel_auth: "Rank"
 ad_authlevel_error_3: You cannot change the game creator's rank!
 ad_authlevel_insert_id: Enter ID manually (optional)
-ad_authlevel_jj: '[Show players]'
-ad_authlevel_mm: '[Show moderators]'
-ad_authlevel_oo: '[Show operators]'
+ad_authlevel_jj: "Players"
+ad_authlevel_mm: "Moderators"
+ad_authlevel_oo: "Operators"
 ad_authlevel_succes: Rank changed successfully
 ad_authlevel_title: Ranks
-ad_authlevel_tt: '[Show all]'
+ad_authlevel_tt: "All"
 ad_buildings: Buildings
 ad_buildings_title: Buildings
 ad_count: Number
@@ -153,11 +153,11 @@ ad_research: Research
 ad_research_title: Research
 ad_ships: Ships
 ad_ships_title: Ships
-adm_absenden: Submit
+adm_absenden: "Sign in"
 adm_cp_index: Home
 adm_cp_title: Administration Panel
 adm_email: Email
-adm_login: Login
+adm_login: "Admin login"
 adm_password: Password
 adm_username: Username
 an_analyzed_list: Analyzed players
@@ -181,7 +181,7 @@ ap_username: Username
 bo_accountname: Account name
 bo_ban: Ban
 bo_ban_change: Change
-bo_ban_player: Ban / unban
+bo_ban_player: Ban a player
 bo_banned: ' has been banned.'
 bo_bbb_title_1: Ban system
 bo_bbb_title_2: Ban expires
@@ -277,10 +277,10 @@ du_success: 'Backup created successfully! File: %s'
 email_reg: Email
 email2_reg: Confirm email
 empty_account_field: No account ID given
-et_encript: Generate
-et_md5_encripter: MD5 generator
-et_pass: Password
-et_result: Result
+et_encript: "Generate hash"
+et_md5_encripter: "Password hash"
+et_pass: "Password"
+et_result: "Result"
 exp_deck_cards: Cards
 exp_deck_count_desc: Number of cards of this type in the deck
 exp_deck_count_label: count
@@ -343,7 +343,7 @@ input_id_user: Player ID
 lang_reg: Language
 log_admin: Administrator
 log_alliance: Edited alliances
-log_cat: 'Choose a category:'
+log_cat: "Log categories"
 log_disclamersettings: Legal notice
 log_element: Element
 log_id: ID
@@ -356,7 +356,7 @@ log_planet: Edited planets
 log_player: Edited players
 log_present: Distributed gifts
 log_settings: Edited settings
-log_ssettings: Server configuration
+log_ssettings: "Server settings"
 log_statsettings: Statistics settings
 log_target_alliance: Changed alliance
 log_target_planet: Changed planet
@@ -365,7 +365,7 @@ log_target_user: Changed player
 log_time: Time
 log_uni_short: Uni
 log_universe: Universe
-log_usettings: Universe configuration
+log_usettings: "Universe settings"
 log_view: View
 ma_all: All
 ma_characters: Characters
@@ -460,32 +460,32 @@ modul_53: Tutorial
 modul_54: Tutorial rewards
 modul_55: Honor points
 modul_56: Pirate bases
-mu_active_planets: 'Active Planets'
+mu_active_planets: "Active planets"
 mu_clear_cache: 'Clear Cache'
 mu_connected: Online
 mu_cronjob: 'Cron Jobs'
-mu_dump: 'Database Backup'
-mu_flying_fleets: 'Fleets in Flight'
+mu_dump: "Database backup"
+mu_flying_fleets: "Fleets in flight"
 mu_game_info: Information
 mu_general: General
 mu_giveaway: Giveaways
-mu_global_message: 'Global Message'
-mu_info_account_page: 'Account Info'
-mu_logs: 'Admin Log'
+mu_global_message: "Global message"
+mu_info_account_page: "Account info"
+mu_logs: "Admin log"
 mu_manual_points_update: 'Update Points'
-mu_md5_encripter: Password Hash
-mu_mess_list: 'Message List'
+mu_md5_encripter: "Password hash"
+mu_mess_list: "Message list"
 mu_moderation_page: Permissions
 mu_module: Modules
 mu_mpu_confirmation: Points are updated automatically. Click OK to update them now.
-mu_multiip_page: 'Multiple IPs'
+mu_multiip_page: "Multiple IPs"
 mu_news: News
-mu_search_page: 'Advanced Search'
-mu_support: 'Support Tickets'
+mu_search_page: "Advanced search"
+mu_support: "Support tickets"
 mu_tools: Tools
-mu_universe: Universe
+mu_universe: "Universes"
 mu_users_settings: 'Players'
-mu_vaild_users: 'Active Users'
+mu_vaild_users: "Active users"
 new_account_success: 'New account created. ID: %d'
 new_add_account: Add new account
 new_add_user: Add new player
@@ -493,11 +493,11 @@ new_coord: Coordinates
 new_creator_coor: Coordinates
 new_creator_go_back: '[ Return to menu ]'
 new_creator_refresh: '[ Refresh ]'
-new_creator_title_a: Create/delete accounts
-new_creator_title_l: Create/delete moons
-new_creator_title_p: Create/delete planets
+new_creator_title_a: Create account
+new_creator_title_l: Create moon
+new_creator_title_p: Create planet
 new_creator_title_t: Create test user
-new_creator_title_u: Create/delete users
+new_creator_title_u: Create player
 new_range: Rank
 new_title: Create new player
 new_title_acc: Create a new account
@@ -574,7 +574,7 @@ re_general: General
 re_inve: Research
 re_investigations: Reset research
 re_player_and_planets: Players and planets
-re_reset_all: Reset the entire universe
+re_reset_all: "Select all options"
 re_reset_allys: Reset all alliances
 re_reset_banned: Reset bans
 re_reset_buddies: Reset buddy lists
@@ -591,20 +591,16 @@ re_reset_planets: Reset planets (delete colonies)
 re_reset_player: Reset players (delete all)
 re_reset_rw: Reset battle reports
 re_reset_statpoints: Reset statistics
-re_reset_universe: Reset Universe
-re_reset_universe_confirmation: >-
-  This cannot be undone. Make sure you have a database backup before you click
-  OK.
+re_reset_universe: "Reset universe"
+re_reset_universe_confirmation: "This cannot be undone. Make sure you have a database backup first. OK resets everything that is ticked."
 re_resources: Resources
 re_resources_met_cry: Reset all resources (metal/crystal/deuterium)
 re_ships: Reset fleets
 researchs_title: Research
 resources_title: Resources
 rp_done: Planets reshuffled successfully
-rp_explain: >-
-  After you click Send, wait until the pop-up appears. Repositioning can take
-  several seconds.
-rp_header: 'Reshuffle Planets'
+rp_explain: "Shuffles the positions of all planets of the chosen universe. Requirements: the universe is fully closed, no fleets are in flight and every player has only one planet. This can take a few seconds; a message appears when it is done."
+rp_header: "Reshuffle planets"
 rp_planet_error: There is more than one planet per player!
 rp_rights_error: No administrator rights!
 rp_universe_error: The universe is not fully closed!
@@ -624,7 +620,7 @@ se_all_planet_pictures_info: Allow all planet pictures at all positions.
 se_alliance_create_min_points: Minimum points required to found an alliance
 se_allys: Alliances
 se_asc_desc: Ascending / descending
-se_attacks: Attack settings
+se_attacks: Attacks
 se_auth: Rank
 se_authlevels: Administrators
 se_ban: Banned?
@@ -651,8 +647,8 @@ se_block_planet_creation: Block
 se_board_enabled: Enable community board
 se_board_enabled_info: "Off: all board links are hidden and the board pages are not available."
 se_building_speed: Building speed
-se_buildings: Building settings
-se_buildlist: Queue settings
+se_buildings: Buildings
+se_buildlist: Build queue
 se_cascading_moon_chance: Cascading moon chance
 se_cascading_moon_chance_info: >-
   Extra moon chance added after each failed moon attempt at the maximum chance.
@@ -665,7 +661,7 @@ se_catch_up_info: >-
   at 11% it is 7.5. This is converted to a range of 1.0 down to 0.5.
 se_catchup_percent: Maximum catch-up bonus in percent
 se_close_reason: Closed-server message
-se_colonisation_config: Colonization settings
+se_colonisation_config: Colonization
 se_configuration_title: Server configuration
 se_confirm_planet: >-
   The selected planet will be completely reset. Do you want to continue? Planet
@@ -702,7 +698,7 @@ se_deuterium_cost_galaxy: Galaxy deuterium cost
 se_deuterium_cost_galaxy_info: 'Deuterium cost per galaxy click (default: 10)'
 se_deuterium_start: Starting deuterium
 se_deuterium_start_info: Deuterium given to new players on their home planet.
-se_disclaimer: Legal notice settings
+se_disclaimer: Legal notice
 se_disclamer_address: Address
 se_disclamer_mail: Email address
 se_disclamer_notice: More information
@@ -722,7 +718,7 @@ se_end_time: End time
 se_energy_basic_income: Base energy production
 se_energy_multiplier: Energy factor
 se_expand: Expand
-se_expedition_parameters: Expedition settings
+se_expedition_parameters: Expeditions
 se_expo_hold_multiplier: Expedition speed
 se_expo_hold_multiplier_info: 'Normal speed: 1'
 se_expo_ress_crys_chance: Chance of crystal from expeditions
@@ -739,7 +735,7 @@ se_forum_url: Forum link
 se_galaxy: Galaxy
 se_galaxy_distance_factor: Galaxy distance factor
 se_galaxy_distance_factor_info: 'Default: 20000, calculation: galaxy difference × galaxy distance factor'
-se_galaxy_parameters: Galaxy settings
+se_galaxy_parameters: Galaxy
 se_galaxy_type: Galaxy type
 se_galaxy_type_info: >-
   <TABLE><tr><td>Linear galaxies</td><td>Distance to system 1 increases with
@@ -811,7 +807,7 @@ se_mail_sel:
   - PHP mail()
   - Sendmail / Qmail
   - SMTP Auth
-se_mail_use: 'Mail method:'
+se_mail_use: Mail method
 se_max_additional_planets: Max extra planets from astrophysics
 se_max_additional_planets_info: Additional planets a player can colonize through astrophysics
 se_max_elements_build: Max. building queue
@@ -857,7 +853,7 @@ se_moon_size_factor: Moon size factor
 se_moon_size_factor_info: Multiplier for moon size, 1 = default
 se_moons: Moons
 se_name: Name
-se_news: News settings
+se_news: News
 se_no_data: No data
 se_noob_inactives: Apply noob protection factor to inactive players
 se_noob_protection: Noob protection
@@ -905,7 +901,7 @@ se_planet_distance_factor_info: >-
 se_planet_distance_info: >-
   Default: 1000, calculation: planet difference × planet distance factor + min.
   planet distance
-se_planet_parameters: Planet settings
+se_planet_parameters: Planets
 se_planet_ressource_bonus: Position-based resource bonus
 se_planet_ressource_bonus_info: Increases resource production on the planet by x%, depending on its position.
 se_planet_size_factor: Planet size factor
@@ -1016,29 +1012,29 @@ se_search_users_7: Banned?
 se_search_users_8: Vacation?
 se_sendmail_inactive: Enable reminder emails
 se_server_naame: Game name
-se_server_parameters: Universe settings
+se_server_parameters: General
 se_session_handler: Session handler
 se_several_parameters: Other settings
 se_shipyard_speed: Shipyard speed
 se_silo_factor: Missile silo size
 se_silo_factor_info: Multiplier for missile silo size
 se_smail_path: Path to Sendmail / Qmail
-se_smtp: SMTP settings
-se_smtp_host: 'SMTP host:'
+se_smtp: Email sending
+se_smtp_host: SMTP host
 se_smtp_host_info: Address of your SMTP server.
 se_smtp_info: SMTP settings used to send mail from the {game_name} server to players.
-se_smtp_pass: 'SMTP password:'
-se_smtp_port: 'SMTP port:'
+se_smtp_pass: SMTP password
+se_smtp_port: SMTP port
 se_smtp_port_info: SMTP server port. Usually 25.
-se_smtp_sendmail: 'SMTP sender:'
+se_smtp_sendmail: Sender address
 se_smtp_sendmail_info: Sender address. It does not have to match the login address.
-se_smtp_ssl: 'SMTP SSL/TLS:'
+se_smtp_ssl: SMTP encryption (SSL/TLS)
 se_smtp_ssl_info: Encryption used between this server and the mail server. Rarely required.
 se_smtp_ssl_sel:
   - None
   - SSL
   - TLS
-se_smtp_user: 'SMTP username:'
+se_smtp_user: SMTP username
 se_sphere_galaxy: Sphere galaxies
 se_sphere_uni: Sphere universe
 se_start: Start date
@@ -1069,7 +1065,7 @@ se_time_of_page: Page created
 se_timezone: Universe time zone
 se_trade_allowed_ships: 'Allowed ships:'
 se_trade_charge: 'Merchant fee:'
-se_trader: Scrap merchant settings
+se_trader: Scrap merchant
 se_ttf_file: Font (TTF/OTF)
 se_ttf_file_info: >-
   Font files found in public/styles/resource/fonts/ (drop new files there).
@@ -1131,7 +1127,7 @@ user_reg: Name
 uvs_actions: Actions
 uvs_back: Back
 uvs_delete: Delete
-uvs_id: Universe ID
+uvs_id: "ID"
 uvs_inactive: Inactive
 uvs_name: Name
 uvs_new: Add universe
@@ -1141,8 +1137,8 @@ uvs_open: Status
 uvs_planets: Planets
 uvs_players: Players
 uvs_reload: Reload
-uvs_speeds: Speed factors (G/F/R/E)
-uvs_speeds_full: Speed factors (Game/Fleet/Resource/Expedition)
+uvs_speeds: "Factors"
+uvs_speeds_full: "Order: build / shipyard / research / fleet / resources / expedition hold / energy"
 vt_all: All files
 vt_head: Verify game files
 vt_info: >-
@@ -1231,7 +1227,7 @@ adm_ml_from: from
 adm_ml_to: to
 ac_detailed_planet_moon_info: Planet and moon details
 ad_max: (max. %d)
-adm_password_info: Enter your password to verify your identity!
+adm_password_info: "Enter your password to confirm it is you."
 button_des_se: select/deselect all
 er_dlte_all: Delete all
 input_id_moon: Moon ID
@@ -1308,10 +1304,10 @@ adm_nav_moderation: Moderation
 adm_nav_players: Players
 adm_nav_settings: Settings
 adm_tab_bans: Bans
-adm_tab_card_deck: Card Deck
+adm_tab_card_deck: "Card deck"
 adm_tab_create: Create
 adm_tab_editor: Editor
-adm_tab_findable_ships: Findable Ships
+adm_tab_findable_ships: "Findable ships"
 adm_tab_moons: Moons
 adm_tab_planets: Planets
 adm_tab_players: Players
@@ -1767,11 +1763,11 @@ abuse_player: "Player"
 abuse_launches: "Launches"
 abuse_peak: "Peak / hour"
 adm_dash_unprotected: "Anti-abuse protections are off in this universe:"
-adm_dash_unprotected_push: "Push guard for transport, hold and transfer is off (transport_push_check / transport_push_limit)."
-adm_dash_unprotected_honor: "Honor pair cap is 0 (unlimited honor between the same two players)."
-adm_dash_unprotected_bash: "Declared wars lift the bash limit (bash_war_exempt)."
-adm_dash_unprotected_depot: "Depot holds cost the cheap base consumption (depot_cost_real_consumption off)."
-adm_dash_unprotected_market: "Market push tolerance is above 10 % (market_push_tolerance)."
+adm_dash_unprotected_push: "The push guard for transport, hold and transfer is off."
+adm_dash_unprotected_honor: "The honor limit per player pair is 0 (unlimited honor between the same two players)."
+adm_dash_unprotected_bash: "Declared wars lift the bash limit."
+adm_dash_unprotected_depot: "Depot holds only cost the cheap base consumption."
+adm_dash_unprotected_market: "The market push tolerance is above 10 %."
 modul_57: "Vote sites"
 modul_58: Chat
 adm_nav_voting: "Vote sites"
@@ -1916,7 +1912,7 @@ chat_admin_no_reports: "No open reports."
 chat_admin_text: "Text"
 chat_admin_from: "From"
 chat_admin_to: "To"
-chat_admin_alliance_id: "Alliance ID (empty = global)"
+chat_admin_alliance_id: "Alliance ID"
 chat_admin_deleted_only: "Deleted only"
 chat_admin_filter: "Filter"
 chat_admin_time: "Time"
@@ -2105,14 +2101,14 @@ map_content_spawned: "Spawned: %s"
 map_content_nothing_spawned: "Nothing was spawned (no free slot, a mothership is alive, or no player data)."
 map_content_live_derelicts: "Live derelict fields"
 map_content_live_mothership: "Live mothership"
-map_content_none: "None."
+map_content_none: "Nothing on the map right now."
 map_content_position: "Position"
 map_content_metal: "Metal"
 map_content_crystal: "Crystal"
 map_content_expires: "Expires"
 map_content_hp: "HP"
 map_content_damage: "Damage dealt"
-map_content_disclaimer: "Spawn buttons ignore the spawn interval. The feature has to be enabled in the universe settings."
+map_content_disclaimer: "The buttons create new content right away, regardless of the configured interval. The feature has to be switched on in the universe settings."
 # engagement: seasons and cosmetics
 se_seasons: "Seasons"
 se_seasons_enabled: "Seasons enabled"
@@ -2389,3 +2385,17 @@ se_season_daily_full_fights: "Full-value fights per day"
 se_season_daily_full_fights_info: "Per player and day, this many fight scores count fully (0 = no limit); further fights that day count 10%. Combines with the per-opponent rule (the lower weight applies)."
 se_derelicts_player_daily_cap: "Daily collection cap per player"
 se_derelicts_player_daily_cap_info: "Metal + crystal one player may collect from derelict fields per day (before economy scaling). 0 = no cap. Field sizes are scaled by the economy speed."
+adm_group_overview: "Overview"
+adm_group_content: "Content & events"
+adm_group_setup: "Game setup"
+adm_settings_search: "Search settings …"
+adm_settings_none: "No setting found."
+adm_c_filter_reset: "Reset filter"
+adm_c_no_results: "No entries found."
+adm_c_tickets_open: "Open tickets"
+adm_c_tickets_none: "No open tickets. New requests from players will show up here."
+adm_c_none_inactive: "All players are activated."
+adm_dash_reviews: "Open reviews"
+adm_dash_new_24h: "new in 24 h"
+adm_rank_save: "Save rank"
+rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."

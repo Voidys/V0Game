@@ -3,12 +3,12 @@
   <section class="card card--flush">
     <header class="card__head">
       <h2 class="card__title">{{ icon('user-plus') }}{{ LNG.ap_nicht_aktivierte_user }}</h2>
-      <div class="card__actions"><span class="badge badge--muted">{{ accounts|length }} {{ LNG.ap_nicht_aktivierte }}</span></div>
+      <div class="card__actions"><span class="badge badge--muted">{{ accounts|length }}</span></div>
     </header>
     {% if accounts|length > 0 %}
     <div class="card__body">
       <div class="table-wrap">
-        <table class="data" data-sortable>
+        <table class="data data--compact" data-sortable>
           <thead>
             <tr>
               <th class="num">{{ LNG.ap_id }}</th>
@@ -38,7 +38,7 @@
       </div>
     </div>
     {% else %}
-    <div class="card__body"><div class="empty">{{ icon('user-check') }}<p>0 {{ LNG.ap_nicht_aktivierte }}</p></div></div>
+    <div class="card__body"><div class="empty">{{ icon('user-check') }}<p>{{ LNG.adm_c_none_inactive }}</p></div></div>
     {% endif %}
   </section>
 </div>

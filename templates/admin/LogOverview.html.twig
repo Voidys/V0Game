@@ -1,14 +1,19 @@
 {% include 'admin/overall_header.html.twig' %}
+{% set categories = [
+  {route: 'admin_log_planet', icon: 'globe', label: LNG.log_planet, mode: 2},
+  {route: 'admin_log_player', icon: 'user-cog', label: LNG.log_player, mode: 1},
+  {route: 'admin_log_settings', icon: 'settings', label: LNG.log_settings, mode: 3},
+  {route: 'admin_log_alliance', icon: 'building-2', label: LNG.log_alliance, mode: 6},
+  {route: 'admin_log_present', icon: 'gift', label: LNG.log_present, mode: 4},
+] %}
 <div class="stack">
   <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('scroll-text') }}{{ LNG.log_cat }}</h2></header>
     <div class="card__body">
-      <div class="quick-links">
-        <a class="quick-link" href="{{ path('admin_log_planet') }}">{{ icon('globe') }}<span>{{ LNG.log_planet }}</span></a>
-        <a class="quick-link" href="{{ path('admin_log_player') }}">{{ icon('user-cog') }}<span>{{ LNG.log_player }}</span></a>
-        <a class="quick-link" href="{{ path('admin_log_settings') }}">{{ icon('settings') }}<span>{{ LNG.log_settings }}</span></a>
-        <a class="quick-link" href="{{ path('admin_log_alliance') }}">{{ icon('building-2') }}<span>{{ LNG.log_alliance }}</span></a>
-        <a class="quick-link" href="{{ path('admin_log_present') }}">{{ icon('gift') }}<span>{{ LNG.log_present }}</span></a>
+      <div class="quick-links quick-links--even">
+        {% for cat in categories %}
+          <a class="quick-link" href="{{ path(cat.route) }}">{{ icon(cat.icon) }}<span>{{ cat.label }}</span><span class="badge badge--muted">{{ pretty_number(logCounts[cat.mode] ?? 0) }}</span></a>
+        {% endfor %}
       </div>
     </div>
   </section>

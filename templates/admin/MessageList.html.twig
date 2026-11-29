@@ -34,23 +34,23 @@
           <label for="receiver">{{ LNG.ml_receiver }}</label>
           <input type="text" id="receiver" name="receiver" value="{{ receiver }}">
         </div>
-        <div class="field field--md">
-          <label for="dateStartDay">{{ LNG.ml_date_range }}: {{ LNG.adm_ml_from }} {{ LNG.adm_date_format }}</label>
-          <div class="toolbar">
+        <div class="field field--date">
+          <label for="dateStartDay">{{ LNG.ml_date_range }} {{ LNG.adm_ml_from }}</label>
+          <div class="date-triple">
             <input value="{{ dateStart.day|default('') }}" type="text" id="dateStartDay" name="dateStart[day]" size="2" maxlength="2" placeholder="{{ LNG.adm_date_dd }}" inputmode="numeric" aria-label="{{ LNG.adm_ml_start_day }}">
             <input value="{{ dateStart.month|default('') }}" type="text" id="dateStartMonth" name="dateStart[month]" size="2" maxlength="2" placeholder="{{ LNG.adm_date_mm }}" inputmode="numeric" aria-label="{{ LNG.adm_ml_start_month }}">
             <input value="{{ dateStart.year|default('') }}" type="text" id="dateStartYear" name="dateStart[year]" size="4" maxlength="4" placeholder="{{ LNG.adm_date_yyyy }}" inputmode="numeric" aria-label="{{ LNG.adm_ml_start_year }}">
           </div>
         </div>
-        <div class="field field--md">
-          <label for="dateEndDay">{{ LNG.adm_ml_to }} {{ LNG.adm_date_format }}</label>
-          <div class="toolbar">
+        <div class="field field--date">
+          <label for="dateEndDay">{{ LNG.adm_ml_to }}</label>
+          <div class="date-triple">
             <input value="{{ dateEnd.day|default('') }}" type="text" id="dateEndDay" name="dateEnd[day]" size="2" maxlength="2" placeholder="{{ LNG.adm_date_dd }}" inputmode="numeric" aria-label="{{ LNG.adm_ml_end_day }}">
             <input value="{{ dateEnd.month|default('') }}" type="text" id="dateEndMonth" name="dateEnd[month]" size="2" maxlength="2" placeholder="{{ LNG.adm_date_mm }}" inputmode="numeric" aria-label="{{ LNG.adm_ml_end_month }}">
             <input value="{{ dateEnd.year|default('') }}" type="text" id="dateEndYear" name="dateEnd[year]" size="4" maxlength="4" placeholder="{{ LNG.adm_date_yyyy }}" inputmode="numeric" aria-label="{{ LNG.adm_ml_end_year }}">
           </div>
         </div>
-        <button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.ml_type_submit }}</button>
+        <button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.se_search }}</button>
       </div>
     </div>
   </section>

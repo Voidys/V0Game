@@ -8,7 +8,7 @@
       </div>
     </header>
     <div class="table-wrap">
-      <table class="data">
+      <table class="data table--stack">
         <thead>
           <tr>
             <th class="num">{{ LNG.uvs_id }}</th>
@@ -24,9 +24,9 @@
         <tbody>
           {% for uniID, uniRow in uniList %}
             <tr>
-              <td class="num">{{ uniID }}</td>
-              <td><strong>{{ uniRow.uni_name }}</strong></td>
-              <td class="num nowrap" title="{{ LNG.uvs_speeds_full }}">
+              <td class="num" data-label="{{ LNG.uvs_id|e('html_attr') }}">{{ uniID }}</td>
+              <td data-label="{{ LNG.uvs_name|e('html_attr') }}"><strong>{{ uniRow.uni_name }}</strong></td>
+              <td class="num nowrap" data-label="{{ LNG.uvs_speeds|e('html_attr') }}" title="{{ LNG.uvs_speeds_full }}">
                 {{ pretty_number(uniRow.building_speed / 2500) }} /
                 {{ pretty_number(uniRow.shipyard_speed / 2500) }} /
                 {{ pretty_number(uniRow.research_speed / 2500) }} /
@@ -35,17 +35,17 @@
                 {{ pretty_number(uniRow.expo_hold_multiplier) }} /
                 {{ pretty_number(uniRow.energy_multiplier) }}
               </td>
-              <td class="num">{{ pretty_number(uniRow.users_amount) }}</td>
-              <td class="num">{{ pretty_number(uniRow.planet) }}</td>
-              <td class="num">{{ pretty_number(uniRow.inactive) }}</td>
-              <td>
+              <td class="num" data-label="{{ LNG.uvs_players|e('html_attr') }}">{{ pretty_number(uniRow.users_amount) }}</td>
+              <td class="num" data-label="{{ LNG.uvs_planets|e('html_attr') }}">{{ pretty_number(uniRow.planet) }}</td>
+              <td class="num" data-label="{{ LNG.uvs_inactive|e('html_attr') }}">{{ pretty_number(uniRow.inactive) }}</td>
+              <td data-label="{{ LNG.uvs_open|e('html_attr') }}">
                 {% if uniRow.uni_status == 0 %}
                   <span class="badge badge--ok">{{ LNG.uvs_on }}</span>
                 {% else %}
                   <span class="badge badge--danger">{{ LNG.uvs_off }}</span>
                 {% endif %}
               </td>
-              <td class="actions">
+              <td class="actions" data-label="">
                 {% if uniRow.uni_status == 0 %}
                   <a data-method="post" class="button btn--small" href="{{ path('admin_universe_close', {uniID: uniID}) }}" title="{{ LNG.adm_uni_close }}">{{ icon('lock') }}<span class="visually-hidden">{{ LNG.adm_uni_close }}</span></a>
                 {% else %}
@@ -60,6 +60,7 @@
         </tbody>
       </table>
     </div>
+    <footer class="card__foot"><p class="muted small">{{ LNG.uvs_speeds }}: {{ LNG.uvs_speeds_full }}</p></footer>
   </section>
 </div>
 {% include 'admin/overall_footer.html.twig' %}

@@ -26,13 +26,21 @@ class AnalyticsController extends AbstractAdminController
 
         [$userSelect, $usercount, $bancount] = $this->playerLists($ORDER, $ORDER2);
 
-        $analytics = $this->visits();
+        $perPage = 50;
+        $total = (int) $this->db->selectSingle('SELECT COUNT(*) AS cnt FROM %%USERS_ANALYTICS%% AS ac LEFT JOIN %%USERS%% AS u ON u.`id` = ac.`userID` WHERE u.`universe` = :uni;', [':uni' => $this->universe()->getEmulated()], 'cnt');
+        $pages = max(1, (int) ceil($total / $perPage));
+        $page = min($pages, max(1, $this->input()->int('side', 1)));
+        $analytics = $this->visits(($page - 1) * $perPage, $perPage);
 
         return $this->render('admin/Analytics.html.twig', [
             'UserSelect'      => array_map(static fn(string $options) => new Markup($options, 'UTF-8'), $userSelect),
             'usercount'       => $usercount,
             'bancount'        => $bancount,
             'analytics'       => $analytics,
+            'total'           => $total,
+            'page'            => $page,
+            'pages'           => $pages,
+            'pageUrl'         => $this->router->generate('admin_analytics_show') . '?side=',
             'bo_select_title' => $LNG['bo_select_title'],
         ]);
     }
@@ -135,9 +143,9 @@ class AnalyticsController extends AbstractAdminController
     /**
      * The recorded visits of the emulated universe (player, alliance, time, URL), newest first.
      *
-     * @return array<int, array<string, mixed>>
+     * @return array<int, array<string, mixed>> one page of visits
      */
-    private function visits(): array
+    private function visits(int $offset, int $limit): array
     {
         $LNG = $this->state->LNG;
         $db = $this->db;
@@ -146,7 +154,7 @@ class AnalyticsController extends AbstractAdminController
         FROM %%USERS_ANALYTICS%% AS ac
         LEFT JOIN %%USERS%% AS u ON u.`id` = ac.`userID`
         LEFT JOIN %%ALLIANCE%% AS a ON a.`id` = u.`ally_id`
-        WHERE u.`universe` = :uni ORDER BY `onlinetime` DESC;';
+        WHERE u.`universe` = :uni ORDER BY `onlinetime` DESC LIMIT ' . $offset . ', ' . $limit . ';';
 
         $analytics = $db->select($sql, [
             ':uni' => $this->universe()->getEmulated(),

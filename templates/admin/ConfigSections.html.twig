@@ -1,35 +1,47 @@
 {#
-  Settings form shared by ConfigBasic and ConfigUni: one card per section with a jump list on top
-  and a sticky save bar (unsaved changes are flagged). extraSectionActions: section name => html
-  rendered in that card's footer (e.g. the SMTP test button).
+  Settings form shared by ConfigBasic and ConfigUni: the sections are listed in a sticky navigation next to the form,
+  one section is shown at a time (admin/settings.js; without script all sections stay visible and the list jumps), a
+  search shows the matching settings of all sections. One sticky save bar for the whole form (unsaved changes are
+  flagged, also per section in the list). extraSectionActions: section name => html rendered in that card's footer
+  (e.g. the SMTP test button).
 #}
-<form action="" method="post" class="stack" data-track-dirty>
+<form action="" method="post" data-track-dirty>
   <input type="hidden" name="opt_save" value="1">
   {# Enter in a field saves (the first submit button is the default one, not a section's extra action) #}
   <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true"></button>
 
-  {% if configSchema|length > 2 %}
-    <nav class="jumplist" aria-label="{{ LNG.adm_sections }}">
-      <span class="jumplist__label">{{ LNG.adm_sections }}</span>
-      {% for categoryName, fields in configSchema %}
-        <a href="#section-{{ categoryName }}">{{ LNG[('se_' ~ categoryName)] }}</a>
-      {% endfor %}
-    </nav>
-  {% endif %}
+  <div class="settings{% if configSchema|length < 2 %} settings--single{% endif %}" data-settings>
+    {% if configSchema|length > 1 %}
+      <nav class="settings__nav" aria-label="{{ LNG.adm_sections }}">
+        <div class="settings__search">
+          {{ icon('search') }}
+          <input type="search" data-settings-search data-no-dirty placeholder="{{ LNG.adm_settings_search }}" aria-label="{{ LNG.adm_settings_search }}" autocomplete="off">
+        </div>
+        <ul class="settings__list">
+          {% for categoryName, fields in configSchema %}
+            <li><a href="#section-{{ categoryName }}"><span>{{ LNG[('se_' ~ categoryName)] }}</span><span class="settings__hits" aria-hidden="true"></span></a></li>
+          {% endfor %}
+        </ul>
+        <p class="settings__none muted" hidden>{{ LNG.adm_settings_none }}</p>
+      </nav>
+    {% endif %}
 
-  {% for categoryName, fields in configSchema %}
-    <section class="card" id="section-{{ categoryName }}">
-      <header class="card__head"><h2 class="card__title">{{ LNG[('se_' ~ categoryName)] }}</h2></header>
-      <div class="card__body form-grid">
-        {% for fieldName, fieldConfig in fields %}
-          {% include 'admin/ConfigFieldInclude.html.twig' with {'fieldName': fieldName, 'fieldConfig': fieldConfig} %}
-        {% endfor %}
-      </div>
-      {% if extraSectionActions[categoryName] is defined %}
-        <footer class="card__foot">{{ extraSectionActions[categoryName] }}</footer>
-      {% endif %}
-    </section>
-  {% endfor %}
+    <div class="settings__panes stack">
+      {% for categoryName, fields in configSchema %}
+        <section class="card" id="section-{{ categoryName }}">
+          <header class="card__head"><h2 class="card__title">{{ LNG[('se_' ~ categoryName)] }}</h2></header>
+          <div class="card__body form-grid form-grid--cols">
+            {% for fieldName, fieldConfig in fields %}
+              {% include 'admin/ConfigFieldInclude.html.twig' with {'fieldName': fieldName, 'fieldConfig': fieldConfig} %}
+            {% endfor %}
+          </div>
+          {% if extraSectionActions[categoryName] is defined %}
+            <footer class="card__foot">{{ extraSectionActions[categoryName] }}</footer>
+          {% endif %}
+        </section>
+      {% endfor %}
+    </div>
+  </div>
 
   <div class="form-actions">
     <span class="form-actions__hint">{{ LNG.adm_unsaved_hint }}</span>

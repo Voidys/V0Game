@@ -689,6 +689,8 @@ class SearchController extends AbstractAdminController
         $LNG = $this->state->LNG;
         $yes = new \Twig\Markup('<span class="badge badge--ok">' . $LNG['one_is_yes_1'] . '</span>', 'UTF-8');
         $no = new \Twig\Markup('<span class="muted">' . $LNG['one_is_yes_0'] . '</span>', 'UTF-8');
+        $banned = new \Twig\Markup('<span class="badge badge--danger">' . $LNG['one_is_yes_1'] . '</span>', 'UTF-8');
+        $vacation = new \Twig\Markup('<span class="badge badge--warn">' . $LNG['one_is_yes_1'] . '</span>', 'UTF-8');
 
         if ($Table === 'USERS') {
             if ($this->input()->string('search') == 'online') {
@@ -698,8 +700,8 @@ class SearchController extends AbstractAdminController
             }
             $WhileResult['register_time'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $WhileResult['register_time'], $USER['timezone']);
             $WhileResult['authlevel'] = $LNG['se_rank'][$WhileResult['authlevel']];
-            $WhileResult['bana'] = $WhileResult['bana'] == '1' ? $yes : $no;
-            $WhileResult['urlaubs_modus'] = $WhileResult['urlaubs_modus'] == '1' ? $yes : $no;
+            $WhileResult['bana'] = $WhileResult['bana'] == '1' ? $banned : $no;
+            $WhileResult['urlaubs_modus'] = $WhileResult['urlaubs_modus'] == '1' ? $vacation : $no;
         }
 
         if ($Table === 'USERS_BANNED') {

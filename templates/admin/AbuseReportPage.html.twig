@@ -11,7 +11,7 @@
   <form action="" method="get" class="card">
     <div class="card__body">
       <div class="toolbar">
-        <div class="field field--fixed-8">
+        <div class="field field--days">
           <label for="abuse-days">{{ LNG.abuse_days }}</label>
           <input id="abuse-days" type="number" name="days" min="1" max="{{ maxDays }}" value="{{ days }}">
         </div>
@@ -31,8 +31,6 @@
     </header>
     <div class="card__body">
       <p class="muted small">{{ LNG.format('abuse_transfers_info', minTransfer, returnShare ~ ' %') }}</p>
-    </div>
-    <div class="card__body">
       {% if report.transfers %}
       <div class="table-wrap">
         <table class="data data--compact">
@@ -58,7 +56,7 @@
         </table>
       </div>
       {% else %}
-      <div class="empty">{{ icon('arrow-left-right') }}<p>{{ LNG.abuse_none }}</p></div>
+      <div class="empty empty--inline">{{ icon('arrow-left-right') }}<p>{{ LNG.abuse_none }}</p></div>
       {% endif %}
     </div>
   </section>
@@ -70,8 +68,6 @@
     </header>
     <div class="card__body">
       <p class="muted small">{{ LNG.format('abuse_trades_info', minTrades, outlierPercent ~ ' %') }}</p>
-    </div>
-    <div class="card__body">
       {% if report.trades %}
       <div class="table-wrap">
         <table class="data data--compact">
@@ -99,7 +95,7 @@
         </table>
       </div>
       {% else %}
-      <div class="empty">{{ icon('shuffle') }}<p>{{ LNG.abuse_none }}</p></div>
+      <div class="empty empty--inline">{{ icon('shuffle') }}<p>{{ LNG.abuse_none }}</p></div>
       {% endif %}
     </div>
   </section>
@@ -111,8 +107,6 @@
     </header>
     <div class="card__body">
       <p class="muted small">{{ LNG.abuse_protections_info }}</p>
-    </div>
-    <div class="card__body">
       {% if report.protections %}
       <div class="table-wrap">
         <table class="data data--compact">
@@ -141,7 +135,7 @@
         </table>
       </div>
       {% else %}
-      <div class="empty">{{ icon('shield') }}<p>{{ LNG.abuse_none }}</p></div>
+      <div class="empty empty--inline">{{ icon('shield') }}<p>{{ LNG.abuse_none }}</p></div>
       {% endif %}
     </div>
   </section>
@@ -153,8 +147,6 @@
     </header>
     <div class="card__body">
       <p class="muted small">{{ LNG.abuse_recalls_info }}</p>
-    </div>
-    <div class="card__body">
       {% if report.recalls %}
       <div class="table-wrap">
         <table class="data data--compact">
@@ -177,7 +169,7 @@
         </table>
       </div>
       {% else %}
-      <div class="empty">{{ icon('arrow-left') }}<p>{{ LNG.abuse_none }}</p></div>
+      <div class="empty empty--inline">{{ icon('arrow-left') }}<p>{{ LNG.abuse_none }}</p></div>
       {% endif %}
     </div>
     <div class="card__body"><p class="muted small">{{ LNG.abuse_missiles_skipped }}</p></div>
@@ -190,8 +182,6 @@
     </header>
     <div class="card__body">
       <p class="muted small">{{ LNG.format('abuse_graph_info', graphDays, graphMinValue, graphMinFlows, graphMaxClusters) }}</p>
-    </div>
-    <div class="card__body">
       {% if report.graph %}
       <div class="table-wrap">
         <table class="data data--compact">
@@ -219,7 +209,7 @@
         </table>
       </div>
       {% else %}
-      <div class="empty">{{ icon('network') }}<p>{{ LNG.abuse_none }}</p></div>
+      <div class="empty empty--inline">{{ icon('network') }}<p>{{ LNG.abuse_none }}</p></div>
       {% endif %}
     </div>
   </section>
@@ -231,8 +221,6 @@
     </header>
     <div class="card__body">
       <p class="muted small">{{ LNG.abuse_activity_info }}</p>
-    </div>
-    <div class="card__body">
       {% if report.activity %}
       <div class="table-wrap">
         <table class="data data--compact">
@@ -251,7 +239,7 @@
         </table>
       </div>
       {% else %}
-      <div class="empty">{{ icon('activity') }}<p>{{ LNG.abuse_none }}</p></div>
+      <div class="empty empty--inline">{{ icon('activity') }}<p>{{ LNG.abuse_none }}</p></div>
       {% endif %}
     </div>
   </section>

@@ -79,6 +79,7 @@ class OverviewController extends AbstractAdminController
             'cronWarning'       => $cronWarning,
             'cronDocsUrl'       => InstallService::CRON_DOCS_URL,
             'stats'             => $stats,
+            'canReviews'        => $this->viewHelpers()->allowedTo('ShowAbuseReportPage'),
             'system'            => $system,
             'nextCronTime'      => $system['nextCron'] ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], (int) $system['nextCron']['nextTime'], $USER['timezone']) : '–',
             'date'              => date('m\_Y', $this->state->runtime->timestamp),
@@ -88,7 +89,7 @@ class OverviewController extends AbstractAdminController
     }
 
     /**
-     * Counts online players (last 15 minutes), players and fleets of the universe.
+     * Counts online players (last 15 minutes), players, new registrations (24 h), open abuse reviews and fleets of the universe.
      *
      * @return array<string, int>
      */
@@ -100,6 +101,8 @@ class OverviewController extends AbstractAdminController
             'online' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND onlinetime >= :since;', [':uni' => $universe, ':since' => $now - 15 * 60], 'c'),
             'players' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
             'fleets' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
+            'registered' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND register_time >= :since;', [':uni' => $universe, ':since' => $now - 86400], 'c'),
+            'reviews' => (int) $db->selectSingle("SELECT COUNT(*) AS c FROM %%ABUSE_REVIEWS%% WHERE universe = :uni AND `status` = 'open';", [':uni' => $universe], 'c'),
         ];
     }
 

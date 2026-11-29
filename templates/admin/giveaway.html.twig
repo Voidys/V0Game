@@ -1,9 +1,9 @@
 {% include 'admin/overall_header.html.twig' %}
-{% macro amounts(title, icon_name, ids, LNG) %}
+{% macro amounts(title, icon_name, ids, LNG, three = false) %}
   <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon(icon_name) }}{{ title }}</h2></header>
     <div class="card__body">
-      <div class="fields">
+      <div class="fields fields--tight{{ three ? ' fields--three' : '' }}">
         {% for Element in ids %}
           <div class="field"><label for="element_{{ Element }}">{{ LNG.tech[Element] }}</label><input type="text" id="element_{{ Element }}" name="element_{{ Element }}" value="0" pattern="[0-9]*" inputmode="numeric"></div>
         {% endfor %}
@@ -19,6 +19,7 @@
     <div>{{ LNG.adm_giveaway_hint }}</div>
   </div>
 
+  <div class="cols giveaway-top">
   <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('compass') }}{{ LNG.ga_definetarget }}</h2></header>
     <div class="card__body form-grid">
@@ -40,7 +41,8 @@
     </div>
   </section>
 
-  {{ ui.amounts(LNG.tech[900], 'database', reslist.resstype[1]|merge(reslist.resstype[3]), LNG) }}
+  {{ ui.amounts(LNG.tech[900], 'database', reslist.resstype[1]|merge(reslist.resstype[3]), LNG, true) }}
+  </div>
   {{ ui.amounts(LNG.tech[0], 'building-2', reslist.build, LNG) }}
   {{ ui.amounts(LNG.tech[100], 'flask-conical', reslist.tech, LNG) }}
   {{ ui.amounts(LNG.tech[200], 'rocket', reslist.fleet, LNG) }}

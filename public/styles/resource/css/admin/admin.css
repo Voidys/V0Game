@@ -13,6 +13,11 @@
  *   .stats > .stat (__label __value __meta)          key figures
  *   .table-wrap > table.data (.num .actions .nowrap, --compact, --wrap-head)   lists
  *   .form-grid > .field-row (> label + .field-control + .field-help), .form-actions (sticky save bar)
+ *     compact rows, controls sized by type; .form-grid--cols = two rows side by side when the card is wide
+ *     (.field-row--wide and rows with a textarea span both)
+ *   .field (label over control, fills its column) / .fields (auto-fit row of .field)
+ *   .settings (> .settings__nav + .settings__panes)   section list + one section at a time + search (admin/settings.js)
+ *   details.fold                directly in a .card: foldable card; elsewhere a small disclosure line
  *   .toolbar                    filter/search row above a list
  *   .tabs > a[aria-current]     sub pages (segmented strip)
  *   .badge (--ok --warn --danger --muted)           status
@@ -219,27 +224,45 @@ body.admin {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-2);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--space-2) var(--space-3) var(--space-5);
   scrollbar-width: thin;
 }
+/* collapsible groups (<details>, open state kept in the adm_nav cookie, see AdminShell::groupOpen()); a collapsed group
+   shows the sum of its badges (open tickets) on its heading */
 .admin-nav__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
-  padding: 0 0.6rem var(--space-2);
+  padding: var(--space-2) 0.6rem;
+  border-radius: var(--r);
   color: var(--c-muted);
   font-size: var(--fs-xs);
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--t-fast) var(--ease);
 }
-.admin-nav ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.admin-nav__heading::-webkit-details-marker { display: none; }
+.admin-nav__heading > span:first-child { flex: 1; }
+.admin-nav__heading > .icon { flex: none; width: 0.9rem; height: 0.9rem; transition: rotate var(--t-fast) var(--ease); }
+.admin-nav__group:not([open]) > .admin-nav__heading > .icon { rotate: -90deg; }
+.admin-nav__group[open] > .admin-nav__heading > .admin-nav__badge { display: none; }
+@media (pointer: coarse) { .admin-nav__link { block-size: 2.75rem; } .admin-nav__heading { min-block-size: 2.75rem; } }
+.admin-nav__heading:hover { color: var(--c-text); }
+.admin-nav__heading:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.admin-nav ul { display: grid; gap: 1px; margin: 0 0 var(--space-2); padding: 0; list-style: none; }
 .admin-nav__link {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  block-size: var(--control-h);
+  block-size: 2rem;
   padding-inline: 0.6rem;
   border-radius: var(--r);
   line-height: 1.35;
@@ -414,6 +437,7 @@ body.admin {
 /* ------------------------------------------------------------------------------------ stats */
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--gap); }
+@media (max-width: 30rem) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); } } /* phones: two figures per row */
 .admin .stat {
   display: grid;
   gap: var(--space-1);
@@ -491,30 +515,106 @@ body.admin {
 
 /* ------------------------------------------------------------------------------------ forms */
 
+/* labelled rows: label | control, help text under the control. Compact: controls get the width of what they hold
+   (numbers short, text and selects medium, text areas wide) instead of one long field each; the label sits on the
+   control's first line. .form-grid--cols puts two rows side by side on wide screens (rows with a text area, and
+   .field-row--wide, span both columns). */
 .form-grid { display: grid; gap: 0; }
 .card__body.form-grid { padding-block: var(--space-1); }
+.card__body.form-grid > * + * { margin-block-start: 0; } /* rows are spaced by their padding, not the card rhythm */
 .field-row {
   display: grid;
-  grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr);
-  gap: var(--space-1) var(--space-4);
-  align-items: center;
-  padding: var(--space-3) 0;
+  grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+  gap: 0.2rem var(--space-4);
+  align-items: start;
+  align-content: start; /* next to a taller row: help text stays under its control */
+  padding: var(--space-2) 0;
   border-bottom: 1px solid var(--c-border);
 }
 .field-row:last-child { border-bottom: 0; }
 .field-row > label,
-.field-row > .field-label { font-weight: 500; }
-.field-control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
-.field-control > input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]),
-.field-control > select,
-.field-control > textarea { flex: 1 1 14rem; max-width: 36rem; }
+.field-row > .field-label { display: flex; align-items: center; min-height: var(--control-h); font-weight: 500; line-height: 1.3; }
+.field-control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--control-h); }
+.field-control > input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="range"]),
+.field-control > select { flex: 0 1 22rem; max-width: 100%; }
+.field-control > input:is([type="number"], [inputmode="decimal"], [inputmode="numeric"]) { flex-basis: 9rem; }
+.field-control > input[type="range"] { flex: 0 1 16rem; }
+.field-control > textarea { flex: 1 1 100%; max-width: 44rem; }
 .field-control > :is(input, select, textarea) { min-width: 0; }
 .field-control > input[type="file"] { max-width: 100%; }
 .field-row > * { min-width: 0; }
-.field-help { grid-column: 2; color: var(--c-muted); font-size: var(--fs-sm); }
+.field-help { grid-column: 2; color: var(--c-muted); font-size: var(--fs-sm); line-height: 1.4; }
 .field-help:empty { display: none; }
+.card:has(> .form-grid--cols) { container-type: inline-size; }
+@container (min-width: 62rem) {
+  .form-grid--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; }
+  .form-grid--cols > :is(.field-row:has(textarea), .field-row--wide) { grid-column: 1 / -1; }
+  .form-grid--cols > .field-row:nth-last-child(2):nth-child(odd) { border-bottom: 0; } /* bottom row of two */
+}
+
+/* settings with many sections (admin/settings.js): sticky section list | one section at a time; a search shows the
+   matching settings of all sections. Without script: all sections, the list jumps. Narrow screens: the list becomes a
+   scrollable strip above the form. */
+.settings { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.settings--single { grid-template-columns: minmax(0, 1fr); }
+.settings__nav {
+  position: sticky;
+  top: calc(var(--adm-topbar-h) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: calc(100dvh - var(--adm-topbar-h) - var(--space-4) * 2);
+  min-width: 0;
+}
+.settings__search { position: relative; flex: none; }
+.settings__search > .icon { position: absolute; left: 0.6rem; top: 50%; translate: 0 -50%; width: 1rem; height: 1rem; color: var(--c-muted); pointer-events: none; }
+.settings__search input { width: 100%; padding-left: 2rem; }
+.settings__list {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: var(--space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r);
+  background: var(--c-panel);
+  scrollbar-width: thin;
+}
+.admin .settings__list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--r);
+  color: color-mix(in oklab, var(--c-text) 82%, var(--c-muted));
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.settings__list a > span:first-child { flex: 1; min-width: 0; }
+.admin .settings__list a:hover { background: var(--c-panel-2); color: var(--c-text); }
+.admin .settings__list a[aria-current] { background: var(--tint); color: var(--c-text); box-shadow: inset 2px 0 0 var(--c-accent); }
+.settings__list a.is-dirty::after { content: ""; flex: none; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--c-warning); }
+.settings__list a.is-empty { opacity: 0.45; }
+.settings__hits { color: var(--c-muted); font: 600 var(--fs-xs) / 1 var(--font-mono); }
+.settings__hits:empty { display: none; }
+.settings--searching .settings__list a[aria-current] { background: none; box-shadow: none; }
+.settings__none { margin: 0; font-size: var(--fs-sm); }
+@media (max-width: 64rem) {
+  .settings { grid-template-columns: minmax(0, 1fr); }
+  .settings__nav { position: static; max-height: none; }
+  .settings__list { display: flex; overflow-x: auto; overflow-y: hidden; }
+  .settings__list li { flex: none; }
+  .admin .settings__list a { white-space: nowrap; }
+}
+
 .field { display: grid; gap: var(--space-1); min-width: 0; }
 .field > label { font-weight: 500; }
+/* a stacked field's control fills its column and may shrink below its natural width (a select is as wide as its longest
+   option, a text input ~20 characters): without this, narrow toolbar fields pushed their controls into the neighbour */
+.field > :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { inline-size: 100%; min-inline-size: 0; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-3); }
 .fields > .field { align-content: end; } /* inputs line up when a label wraps */
 
@@ -696,6 +796,7 @@ details.disclosure[open] > summary::after { content: "–"; }
 .badge {
   display: inline-flex;
   align-items: center;
+  vertical-align: middle; /* badges with and without icon sit on one line */
   gap: 0.25rem;
   padding: 0 0.3rem;
   border: 1px solid currentColor;
@@ -916,3 +1017,88 @@ details.disclosure[open] > summary::after { content: "–"; }
 
 /* preformatted blocks scroll inside their card instead of widening the page */
 .admin pre { max-width: 100%; overflow-x: auto; }
+
+/* ---- game setup pages (w1): module tiles, dump checkbox grid, folding cards, social card grid ---- */
+.tile-table { display: block; inline-size: 100%; }
+.tile-table tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); column-gap: 0; }
+.tile-table tbody tr { box-sizing: border-box; display: flex; padding-inline: var(--space-3); min-width: 0; align-items: center; min-height: var(--control-h); gap: var(--space-3); border-bottom: 1px solid var(--c-line, var(--c-border, currentColor)); }
+.tile-table tbody tr[hidden] { display: none; }
+.admin .tile-table tbody td { display: block; min-width: 0; padding: 0; width: auto; border: 0; block-size: auto; }
+.admin .tile-table tbody td:first-child { flex: 1; min-width: 0; }
+.admin .tile-table tbody td.actions { margin-inline-start: auto; width: auto; flex: none; }
+
+.dump-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-1) var(--space-4); }
+.dump-grid .dump-table { display: flex; align-items: center; gap: var(--space-2); min-height: 1.75rem; cursor: pointer; overflow-wrap: anywhere; }
+.dump-grid .dump-table[hidden] { display: none; }
+
+/* .fold = a <details>: directly in a card it is a foldable card (the summary is the card head, chevron at the end);
+   elsewhere a small disclosure line (browser marker) */
+.fold > summary { cursor: pointer; }
+.fold > summary::marker { color: var(--c-muted); }
+.fold:not(.card > .fold)[open] > summary { margin-bottom: var(--space-2); }
+.card > .fold { border-bottom: 1px solid var(--c-border); }
+.card > .fold:last-child { border-bottom: 0; }
+.card > .fold > summary { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); list-style: none; font-weight: 600; }
+.card > .fold > summary::-webkit-details-marker { display: none; }
+.card > .fold > summary::after { content: ""; margin-inline-start: auto; inline-size: 0.5rem; block-size: 0.5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform var(--t-fast) var(--ease); }
+.card > .fold[open] > summary::after { transform: rotate(225deg); }
+.card > .fold > summary .icon { opacity: 0.7; }
+
+.social-grid { display: grid; gap: var(--gap); align-items: start; }
+@media (min-width: 72rem) { .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.social-grid .field-control input[type="text"], .social-grid .field-control input[type="password"] { inline-size: 100%; max-inline-size: none; }
+.social-grid .field-control > .field-help { margin: var(--space-1) 0 0; }
+.social-grid .field-link { overflow-wrap: anywhere; }
+
+/* ---- community: players, accounts, moderation, messages ---- */
+.toolbar .field--date { flex: 0 0 auto; }
+.date-triple { display: flex; gap: var(--space-1); }
+.date-triple input { inline-size: 3.25rem; text-align: center; }
+.date-triple input:last-child { inline-size: 4.75rem; }
+.empty--inline { grid-auto-flow: column; justify-content: start; align-items: center; padding: var(--space-1) 0; text-align: start; }
+.empty--inline .icon { width: 1.25rem; height: 1.25rem; }
+.empty--inline p { margin: 0; }
+.toolbar > .field--days { flex: 0 0 7rem; }
+.json-area { inline-size: 100%; max-inline-size: none; }
+.fields--sm { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }
+.override-form { flex-wrap: nowrap; min-inline-size: 18rem; }
+.override-form select { flex: 1 1 6rem; min-inline-size: 0; }
+.override-form input[type="number"] { flex: 0 0 6rem; min-inline-size: 0; inline-size: 6rem; }
+.override-form button { flex: 0 0 auto; }
+.fields--tight { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: var(--space-2) var(--space-3); }
+.admin table.data--tight td { padding-block: var(--space-1); block-size: auto; }
+.az { gap: var(--space-1); }
+.az .button { min-inline-size: 1.6rem; padding-inline: 0.25rem; justify-content: center; }
+.toolbar--search > .field--lg { flex: 2 1 12rem; }
+.toolbar--search > .field--sel { flex: 1 1 8.5rem; }
+.toolbar--search > .field--fixed-6 { flex: 0 0 5.5rem; }
+.toolbar--fit > .check { align-self: end; block-size: var(--control-h); display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* ---- overview, content & events, system (w3) ---- */
+.quick-links--dash, .quick-links--even { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.admin .quick-link span.badge { flex: none; }
+@media (min-width: 48rem) { .grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pages-matrix th, .pages-matrix td { white-space: nowrap; }
+.pages-matrix thead th .button { margin-inline-start: var(--space-2); }
+.pages-matrix__cell { display: inline-flex; align-items: center; gap: var(--space-2); }
+.pages-matrix__cell .icon { width: 0.9rem; height: 0.9rem; color: var(--c-muted); }
+.pages-matrix__cell:hover .icon { color: var(--c-text); }
+.tabs--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.admin .tabs--scroll a { flex: none; padding-inline: var(--space-3); }
+.admin .kv dd form.inline { display: block; margin-top: var(--space-2); }
+/* tables that turn into one card per row on phones: cells carry data-label, the row header (th scope=row) or first cell is the title */
+@media (max-width: 40rem) {
+  .table--stack thead { display: none; }
+  .table--stack, .table--stack tbody, .table--stack tr, .table--stack td, .table--stack th { display: block; }
+  .table--stack tr { padding: var(--space-3); border-bottom: 1px solid var(--c-border); }
+  .table--stack th, .table--stack td { padding: 0.15rem 0; border: 0; white-space: normal; }
+  .table--stack td { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); text-align: end; }
+  .table--stack td::before { content: attr(data-label); color: var(--c-muted); font-size: var(--fs-sm); text-align: start; }
+  .admin table.data.table--stack td.actions { width: auto; display: flex; justify-content: flex-end; gap: var(--space-2); padding-top: var(--space-2); text-align: end; }
+  .stats > .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.card__foot--wrap > button { max-inline-size: 100%; white-space: normal; }
+.card--flush > .toolbar { padding: var(--space-2) var(--space-3); }
+.fields--tight.fields--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 79.99rem) { .cols.giveaway-top { grid-template-columns: minmax(0, 1fr); } }
+.fields--tight .field { grid-template-columns: minmax(0, 1fr); }

@@ -2,13 +2,17 @@
 <div class="stack">
   <section class="card card--flush">
     <header class="card__head">
-      <h2 class="card__title">{{ icon('message-circle') }}{{ LNG.adm_comments }} <span class="badge badge--muted">{{ comments|length }}</span></h2>
-      <div class="card__actions"><input type="search" class="table-filter" data-table-filter="#comments-table" placeholder="{{ LNG.adm_filter_page }}"></div>
+      <h2 class="card__title">{{ icon('message-circle') }}{{ LNG.adm_comments }} <span class="badge badge--muted">{{ total }}</span></h2>
+      <form class="card__actions" method="get" action="{{ path('admin_comments_show') }}" role="search">
+        <input type="search" name="q" value="{{ query }}" placeholder="{{ LNG.adm_filter_page }}" aria-label="{{ LNG.adm_filter_page }}">
+        <button type="submit" class="btn--primary btn--small">{{ icon('search') }}{{ LNG.se_search }}</button>
+        {% if query != '' %}<a class="button btn--small" href="{{ path('admin_comments_show') }}">{{ LNG.adm_c_filter_reset }}</a>{% endif %}
+      </form>
     </header>
     {% if comments|length > 0 %}
     <div class="card__body">
       <div class="table-wrap">
-        <table class="data" id="comments-table" data-sortable>
+        <table class="data data--compact" id="comments-table" data-sortable>
           <thead>
             <tr>
               <th class="num">{{ LNG.input_id_user }}</th>
@@ -34,8 +38,23 @@
         </table>
       </div>
     </div>
+    {% if pages > 1 %}
+    <footer class="card__foot">
+      <nav class="pager" aria-label="{{ LNG.adm_pagination }}">
+        {% if page > 1 %}<a class="button btn--small" href="{{ pageUrl }}{{ page - 1 }}" aria-label="{{ LNG.se__before }}">{{ icon('chevron-left') }}</a>{% endif %}
+        {% for i in 1..pages %}
+          {% if i == 1 or i == pages or (i >= page - 2 and i <= page + 2) %}
+            {% if i == page %}<span class="pager__current" aria-current="page">{{ i }}</span>{% else %}<a href="{{ pageUrl }}{{ i }}">{{ i }}</a>{% endif %}
+          {% elseif i == page - 3 or i == page + 3 %}
+            <span class="pager__gap">…</span>
+          {% endif %}
+        {% endfor %}
+        {% if page < pages %}<a class="button btn--small" href="{{ pageUrl }}{{ page + 1 }}" aria-label="{{ LNG.se__next }}">{{ icon('chevron-right') }}</a>{% endif %}
+      </nav>
+    </footer>
+    {% endif %}
     {% else %}
-    <div class="card__body"><div class="empty">{{ icon('message-circle') }}<p>–</p></div></div>
+    <div class="card__body"><div class="empty">{{ icon('message-circle') }}<p>{{ LNG.adm_c_no_results }}</p></div></div>
     {% endif %}
   </section>
 </div>

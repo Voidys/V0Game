@@ -20,30 +20,30 @@
 <div class="stack">
   <form action="{{ path('admin_search_show') }}" method="get" class="card">
     <div class="card__body">
-      <div class="toolbar">
+      <div class="toolbar toolbar--search toolbar--fit">
         <div class="field field--lg">
           <label for="search-key">{{ se_intro }}</label>
           <input id="search-key" type="search" name="key_user" value="{{ search }}" autofocus>
         </div>
-        <div class="field">
+        <div class="field field--sel">
           <label for="search-type">{{ se_type_typee }}</label>
           {{ forms.html_options({'name': 'search', 'id': 'search-type', 'options': Selector.list, 'selected': SearchFile}) }}
         </div>
-        <div class="field">
+        <div class="field field--sel">
           <label for="search-in">{{ se_search_in }}</label>
           {{ forms.html_options({'name': 'search_in', 'id': 'search-in', 'options': Selector.search, 'selected': SearchFor}) }}
         </div>
-        <div class="field">
+        <div class="field field--sel">
           <label for="search-filter">{{ se_filter_title }}</label>
           {{ forms.html_options({'name': 'fucki', 'id': 'search-filter', 'options': Selector.filter, 'selected': SearchMethod}) }}
         </div>
         {% if OrderBYParse %}
-          <div class="field">
+          <div class="field field--sel">
             <label for="search-order">{{ se_search_order }}</label>
             {{ forms.html_options({'name': 'key_order', 'id': 'search-order', 'options': OrderBYParse, 'selected': Order}) }}
           </div>
         {% endif %}
-        <div class="field field--fixed-8">
+        <div class="field field--sel">
           <label for="search-dir">{{ se_asc_desc }}</label>
           {{ forms.html_options({'name': 'key_acc', 'id': 'search-dir', 'options': Selector.order, 'selected': OrderBY}) }}
         </div>

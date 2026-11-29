@@ -5,7 +5,7 @@
  */
 
 :root {
-  --res-w: 13.5rem; /* one resource box in the top bar (fixed, see .resource) */
+  --res-w: 12rem; /* one resource box in the top bar (fixed, see .resource); 4 boxes + brand, planet switch and tools fit the 98rem bar of the 100rem shell */
   --planet-switch-w: 12rem;
   --topbar-h: 3.75rem; /* ui.js keeps it equal to the measured bar height */
   --nav-w: 13.5rem;
@@ -160,9 +160,11 @@ kbd {
 
 /* resources: icon, label, value, rate; the storage meter is the 2px line at the bottom. Every box has the same fixed
    width (--res-w per breakpoint, sized for the largest values), so the bar keeps one even layout on every planet;
-   a value that is still too long is cut with an ellipsis (the full numbers are in the tooltip) */
+   a value that is still too long is cut with an ellipsis (the full numbers are in the tooltip). The boxes may only
+   shrink (never grow), so the bar can never get wider than the shell below it */
 .resources {
   display: flex;
+  min-inline-size: 0;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -173,7 +175,8 @@ kbd {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  inline-size: var(--res-w);
+  flex: 0 1 var(--res-w);
+  inline-size: var(--res-w); /* the bar's intrinsic width counts this, not flex-basis */
   min-inline-size: 0;
   padding: 0.35rem var(--space-3);
   cursor: default;
@@ -512,12 +515,6 @@ kbd {
 
 /* ------------------------------------------------------------------------------------ responsive */
 
-@media (max-width: 110rem) {
-  .search-btn span { display: none; }
-}
-@media (max-width: 100rem) {
-  :root { --res-w: 12rem; }
-}
 @media (max-width: 90rem) {
   :root { --res-w: 9.5rem; }
   .resource__name, .clock { display: none; }
@@ -532,7 +529,7 @@ kbd {
   .planet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
   .planet-list li + li { border-block-start: 0; }
   .planet-list li { border-block-end: 1px solid var(--theme-line); }
-  .search-btn span, .search-btn kbd { display: none; }
+  .search-btn kbd { display: none; }
   .footer-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 60rem) {

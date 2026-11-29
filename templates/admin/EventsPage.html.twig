@@ -49,51 +49,51 @@
   {% if not eventsOn %}<div class="notice notice--warning" role="alert">{{ icon('circle-alert') }}<div>{{ LNG.ev_feature_off }} <a href="{{ path('admin_config_uni_show') }}">{{ LNG.adm_tab_universe }}</a></div></div>{% endif %}
 
   <section class="card">
-    <header class="card__head"><h2 class="card__title">{{ icon('plus') }}{{ LNG.ev_new }}</h2></header>
-    <div class="card__body">
-      {% for key in eventPresetKeys %}<a class="button btn--small" href="{{ path('admin_events_create', {preset: key}) }}">{{ LNG['ev_preset_' ~ key] }}</a> {% endfor %}
-    </div>
-  </section>
-
-  {% for group, rows in eventGroups %}
-  <section class="card card--flush">
-    <header class="card__head"><h2 class="card__title">{{ icon('clock') }}{{ LNG['ev_group_' ~ group] }} <span class="badge badge--muted">{{ rows|length }}</span></h2></header>
-    {% if rows|length > 0 %}
-    <div class="card__body">
-      <div class="table-wrap">
-        <table class="data">
-          <thead><tr><th>{{ LNG.ev_title }}</th><th>{{ LNG.ev_effects }}</th><th>{{ LNG.ev_starts }}</th><th>{{ LNG.ev_ends }}</th><th class="actions"></th></tr></thead>
-          <tbody>
-            {% for row in rows %}
-            <tr>
-              <td><a href="{{ path('admin_events_edit', {id: row.id}) }}">{{ row.name }}</a></td>
-              <td>{% for effect in row.effects %}{{ effect }}<br>{% endfor %}</td>
-              <td class="nowrap">{{ row.start }}</td>
-              <td class="nowrap">{{ row.end }}</td>
-              <td class="actions nowrap">
-                <a class="button btn--small" href="{{ path('admin_events_edit', {id: row.id}) }}" title="{{ LNG.adm_edit }}" aria-label="{{ LNG.adm_edit }}">{{ icon('pencil') }}</a>
-                {% if group == 'running' %}
-                <form method="POST" action="{{ path('admin_events_end') }}" class="inline-form">
-                  <input type="hidden" name="id" value="{{ row.id }}">
-                  <button type="submit" class="btn--small" data-confirm="{{ LNG.format('ev_confirm_end', row.name)|e('html_attr') }}">{{ LNG.ev_end_now }}</button>
-                </form>
-                {% endif %}
-                <form method="POST" action="{{ path('admin_events_delete') }}" class="inline-form">
-                  <input type="hidden" name="id" value="{{ row.id }}">
-                  <button type="submit" class="btn--small btn--danger" title="{{ LNG.ev_delete }}" data-confirm-danger data-confirm="{{ LNG.format('ev_confirm_delete', row.name)|e('html_attr') }}" aria-label="{{ LNG.ev_delete }}">{{ icon('trash-2') }}</button>
-                </form>
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+    <header class="card__head"><h2 class="card__title">{{ icon('timer') }}{{ LNG.adm_nav_events }}</h2></header>
+    <div class="card__body stack">
+      <div class="toolbar">
+        <strong>{{ LNG.ev_new }}:</strong>
+        {% for key in eventPresetKeys %}<a class="button btn--small" href="{{ path('admin_events_create', {preset: key}) }}">{{ icon('plus') }}{{ LNG['ev_preset_' ~ key] }}</a>{% endfor %}
       </div>
+      {% for group, rows in eventGroups %}
+      <div class="stack">
+        <h3 class="subhead">{{ LNG['ev_group_' ~ group] }} <span class="badge badge--muted">{{ rows|length }}</span></h3>
+        {% if rows|length > 0 %}
+        <div class="table-wrap">
+          <table class="data data--compact">
+            <thead><tr><th>{{ LNG.ev_title }}</th><th>{{ LNG.ev_effects }}</th><th>{{ LNG.ev_starts }}</th><th>{{ LNG.ev_ends }}</th><th class="actions"></th></tr></thead>
+            <tbody>
+              {% for row in rows %}
+              <tr>
+                <td><a href="{{ path('admin_events_edit', {id: row.id}) }}">{{ row.name }}</a></td>
+                <td>{% for effect in row.effects %}{{ effect }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+                <td class="nowrap">{{ row.start }}</td>
+                <td class="nowrap">{{ row.end }}</td>
+                <td class="actions nowrap">
+                  <a class="button btn--small" href="{{ path('admin_events_edit', {id: row.id}) }}" title="{{ LNG.adm_edit }}" aria-label="{{ LNG.adm_edit }}">{{ icon('pencil') }}</a>
+                  {% if group == 'running' %}
+                  <form method="POST" action="{{ path('admin_events_end') }}" class="inline-form">
+                    <input type="hidden" name="id" value="{{ row.id }}">
+                    <button type="submit" class="btn--small" data-confirm="{{ LNG.format('ev_confirm_end', row.name)|e('html_attr') }}">{{ LNG.ev_end_now }}</button>
+                  </form>
+                  {% endif %}
+                  <form method="POST" action="{{ path('admin_events_delete') }}" class="inline-form">
+                    <input type="hidden" name="id" value="{{ row.id }}">
+                    <button type="submit" class="btn--small btn--danger" title="{{ LNG.ev_delete }}" data-confirm-danger data-confirm="{{ LNG.format('ev_confirm_delete', row.name)|e('html_attr') }}" aria-label="{{ LNG.ev_delete }}">{{ icon('trash-2') }}</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <p class="muted">{{ LNG.ev_empty }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
     </div>
-    {% else %}
-    <div class="card__body"><div class="empty">{{ icon('clock') }}<p>{{ LNG.ev_empty }}</p></div></div>
-    {% endif %}
   </section>
-  {% endfor %}
   {% endif %}
 </div>
 {% include 'admin/overall_footer.html.twig' %}

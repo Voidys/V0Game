@@ -7,7 +7,8 @@
 
   <form method="POST" action="{{ path('admin_relics_save') }}" class="stack" data-track-dirty>
     <section class="card card--flush">
-      <header class="card__head"><h2 class="card__title">{{ icon('layers') }}{{ LNG.rl_adm_slots }}</h2></header>
+    <details class="fold" open>
+      <summary>{{ icon('layers') }}{{ LNG.rl_adm_slots }}</summary>
       <div class="card__body"><p class="field-help">{{ LNG.rl_adm_slots_help }}</p></div>
       <div class="table-wrap">
         <table class="data data--compact">
@@ -24,10 +25,12 @@
           </tbody>
         </table>
       </div>
+    </details>
     </section>
 
     <section class="card card--flush">
-      <header class="card__head"><h2 class="card__title">{{ icon('sliders-horizontal') }}{{ LNG.rl_adm_subs }}</h2></header>
+    <details class="fold">
+      <summary>{{ icon('sliders-horizontal') }}{{ LNG.rl_adm_subs }}</summary>
       <div class="card__body"><p class="field-help">{{ LNG.rl_adm_subs_help }}</p></div>
       <div class="table-wrap">
         <table class="data data--compact">
@@ -45,10 +48,12 @@
           </tbody>
         </table>
       </div>
+    </details>
     </section>
 
     <section class="card card--flush">
-      <header class="card__head"><h2 class="card__title">{{ icon('star') }}{{ LNG.rl_adm_rarities }}</h2></header>
+    <details class="fold">
+      <summary>{{ icon('star') }}{{ LNG.rl_adm_rarities }}</summary>
       <div class="card__body"><p class="field-help">{{ LNG.rl_adm_rarities_help }}</p></div>
       <div class="table-wrap">
         <table class="data data--compact data--wrap-head">
@@ -88,10 +93,12 @@
           </div>
         </div>
       </div>
+    </details>
     </section>
 
     <section class="card card--flush">
-      <header class="card__head"><h2 class="card__title">{{ icon('orbit') }}{{ LNG.rl_adm_sets }}</h2></header>
+    <details class="fold">
+      <summary>{{ icon('orbit') }}{{ LNG.rl_adm_sets }}</summary>
       <div class="card__body"><p class="field-help">{{ LNG.rl_adm_sets_help }}</p></div>
       <div class="table-wrap">
         <table class="data data--compact">
@@ -120,10 +127,12 @@
           </tbody>
         </table>
       </div>
+    </details>
     </section>
 
     <section class="card card--flush">
-      <header class="card__head"><h2 class="card__title">{{ icon('shield') }}{{ LNG.rl_adm_caps }}</h2></header>
+    <details class="fold">
+      <summary>{{ icon('shield') }}{{ LNG.rl_adm_caps }}</summary>
       <div class="card__body"><p class="field-help">{{ LNG.rl_adm_caps_help }}</p></div>
       <div class="table-wrap">
         <table class="data data--compact">
@@ -135,6 +144,7 @@
           </tbody>
         </table>
       </div>
+    </details>
     </section>
     <div class="form-actions"><button type="submit" class="btn--primary">{{ icon('save') }}{{ LNG.button_submit }}</button></div>
   </form>
@@ -152,7 +162,7 @@
     <header class="card__head"><h2 class="card__title">{{ icon('file-text') }}{{ LNG.rl_adm_json }}</h2></header>
     <div class="card__body stack">
       <p class="field-help">{{ LNG.rl_adm_json_help }}</p>
-      <textarea name="json" class="mono" style="width:100%;max-width:none" rows="18" spellcheck="false">{{ relicJson }}</textarea>
+      <textarea name="json" class="mono json-area" rows="18" spellcheck="false">{{ relicJson }}</textarea>
     </div>
     <div class="form-actions"><button type="submit">{{ icon('save') }}{{ LNG.rl_adm_json_save }}</button></div>
   </form>

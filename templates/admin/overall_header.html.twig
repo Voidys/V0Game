@@ -74,14 +74,14 @@
     </div>
     <nav class="admin-nav">
       {% for group in adminMenu %}
-        <section class="admin-nav__group">
-          <h2 class="admin-nav__heading">{{ group.label }}</h2>
+        <details class="admin-nav__group" data-nav-group="{{ group.key }}"{% if group.open %} open{% endif %}>
+          <summary class="admin-nav__heading"><span>{{ group.label }}</span>{% if group.badge %}<span class="admin-nav__badge">{{ group.badge }}</span>{% endif %}{{ icon('chevron-down') }}</summary>
           <ul>
             {% for item in group.items %}
               <li><a class="admin-nav__link" href="{{ item.href }}" data-keywords="{{ item.keywords|e('html_attr') }}"{% if item.active %} aria-current="page"{% endif %}{% if item.confirm %} data-confirm="{{ item.confirm|e('html_attr') }}"{% endif %}>{{ icon(item.icon) }}<span class="admin-nav__label">{{ item.label }}</span>{% if item.badge %}<span class="admin-nav__badge">{{ item.badge }}</span>{% endif %}</a></li>
             {% endfor %}
           </ul>
-        </section>
+        </details>
       {% endfor %}
       <p class="admin-nav__empty" hidden>{{ LNG.adm_menu_empty }}</p>
     </nav>

@@ -243,6 +243,7 @@ class RightsController extends AbstractAdminController
                 3 => $LNG['se_rank'][3],
             ],
             'UserList'               => new \Twig\Markup($UserList, 'UTF-8'),
+            'pickerGet'              => in_array($this->input()->string('get'), ['adm', 'ope', 'mod', 'pla'], true) ? $this->input()->string('get') : '',
             'ad_authlevel_title'     => $LNG['ad_authlevel_title'],
             'bo_select_title'        => $LNG['bo_select_title'],
             'button_submit'          => $LNG['button_submit'],

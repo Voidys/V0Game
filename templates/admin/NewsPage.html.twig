@@ -77,7 +77,7 @@
     {% if NewsList|length > 0 %}
     <div class="card__body">
       <div class="table-wrap">
-        <table class="data">
+        <table class="data table--stack">
           <thead>
             <tr>
               <th>{{ LNG.nws_title }}</th>
@@ -90,16 +90,16 @@
           <tbody>
             {% for NewsRow in NewsList %}
             <tr>
-              <td><a href="{{ path('admin_news_edit', {id: NewsRow.id}) }}">{{ NewsRow.title }}</a></td>
-              <td class="nowrap">
+              <td data-label="{{ LNG.nws_title|e('html_attr') }}"><a href="{{ path('admin_news_edit', {id: NewsRow.id}) }}">{{ NewsRow.title }}</a></td>
+              <td class="nowrap" data-label="{{ LNG.nws_status|e('html_attr') }}">
                 {% if NewsRow.draft %}<span class="badge badge--muted">{{ LNG.nws_status_draft }}</span>
                 {% elseif NewsRow.scheduled %}<span class="badge badge--warn">{{ LNG.nws_status_scheduled }}</span>
                 {% else %}<span class="badge badge--ok">{{ LNG.nws_status_published }}</span>{% endif %}
                 {% if NewsRow.pinned %}<span class="badge">{{ LNG.nws_pinned }}</span>{% endif %}
               </td>
-              <td class="nowrap">{{ NewsRow.date }}</td>
-              <td>{{ NewsRow.user }}</td>
-              <td class="actions nowrap">
+              <td class="nowrap" data-label="{{ LNG.nws_publish_date|e('html_attr') }}">{{ NewsRow.date }}</td>
+              <td data-label="{{ LNG.nws_from|e('html_attr') }}">{{ NewsRow.user }}</td>
+              <td class="actions nowrap" data-label="">
                 <a class="button btn--small" href="{{ path('admin_news_edit', {id: NewsRow.id}) }}" title="{{ LNG.adm_edit }}" aria-label="{{ LNG.adm_edit }}">{{ icon('pencil') }}</a>
                 <form method="POST" action="{{ path('admin_news_delete') }}" class="inline-form">
                   <input type="hidden" name="id" value="{{ NewsRow.id }}">

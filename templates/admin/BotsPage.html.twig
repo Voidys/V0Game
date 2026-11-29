@@ -165,7 +165,7 @@
               {% if not p.is_default %}
               <form method="POST" action="{{ path('admin_bots_delete_profile') }}" class="inline">
                 <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ p.id }}">
-                <button data-confirm-danger data-confirm="{{ LNG.bot_confirm_delete }}" type="submit" class="btn--danger btn--small">{{ icon('trash-2') }}{{ LNG.bot_delete }}</button>
+                <button data-confirm-danger data-confirm="{{ LNG.bot_confirm_delete }}" type="submit" class="btn--danger btn--small" title="{{ LNG.bot_delete }}">{{ icon('trash-2') }}<span class="visually-hidden">{{ LNG.bot_delete }}</span></button>
               </form>
               {% endif %}
             </td>
@@ -217,15 +217,15 @@
             <td>{{ b.username }} <span class="small muted">(#{{ b.user_id }})</span>{% if b.bio %}<div class="small muted">{{ b.bio }}</div>{% endif %}</td>
             <td>{{ b.profile_name }}</td>
             <td>
-              <form method="POST" action="{{ path('admin_bots_set_override') }}" class="toolbar">
+              <form method="POST" action="{{ path('admin_bots_set_override') }}" class="toolbar override-form">
                 <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="user_id" value="{{ b.user_id }}">
                 <select name="preset" aria-label="{{ LNG.bot_override_preset }}">
                   <option value="">{{ LNG.bot_override_universe }}</option>
                   {% for p in botPresets %}<option value="{{ p }}"{% if b.preset == p %} selected{% endif %}>{{ LNG[('se_bots_preset_' ~ p)] }}</option>{% endfor %}
                 </select>
                 <input type="number" name="aggression" value="{{ b.aggression }}" min="0" max="100" placeholder="{{ LNG.bot_override_aggression }}" aria-label="{{ LNG.bot_override_aggression }}" class="narrow">
-                <button type="submit" class="btn--small">{{ icon('save') }}{{ LNG.bot_override_save }}</button>
-                <button type="submit" name="reset" value="1" class="btn--small">{{ icon('undo-2') }}{{ LNG.bot_override_reset }}</button>
+                <button type="submit" class="btn--small" title="{{ LNG.bot_override_save }}">{{ icon('save') }}<span class="visually-hidden">{{ LNG.bot_override_save }}</span></button>
+                <button type="submit" name="reset" value="1" class="btn--small" title="{{ LNG.bot_override_reset }}">{{ icon('undo-2') }}<span class="visually-hidden">{{ LNG.bot_override_reset }}</span></button>
               </form>
             </td>
             <td class="num">{{ b.skill }}%</td>
@@ -236,7 +236,7 @@
             <td class="actions">
               <form method="POST" action="{{ path('admin_bots_remove_bot') }}">
                 <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="user_id" value="{{ b.user_id }}">
-                <button data-confirm-danger data-confirm="{{ LNG.bot_confirm_delete }}" type="submit" class="btn--danger btn--small">{{ icon('trash-2') }}{{ LNG.bot_delete }}</button>
+                <button data-confirm-danger data-confirm="{{ LNG.bot_confirm_delete }}" type="submit" class="btn--danger btn--small" title="{{ LNG.bot_delete }}">{{ icon('trash-2') }}<span class="visually-hidden">{{ LNG.bot_delete }}</span></button>
               </form>
             </td>
           </tr>
@@ -249,7 +249,8 @@
   </section>
 
   <section class="card card--flush">
-    <header class="card__head"><h2 class="card__title">{{ icon('scroll-text') }}{{ LNG.bot_log }}</h2></header>
+    <details class="fold">
+    <summary>{{ icon('scroll-text') }}{{ LNG.bot_log }}</summary>
     <div class="table-wrap">
       <table class="data">
         <thead><tr><th>{{ LNG.bot_time }}</th><th>{{ LNG.bot_player }}</th><th>{{ LNG.bot_action }}</th><th>{{ LNG.bot_detail }}</th></tr></thead>
@@ -262,6 +263,7 @@
         </tbody>
       </table>
     </div>
+    </details>
   </section>
 {% endif %}
 </div>

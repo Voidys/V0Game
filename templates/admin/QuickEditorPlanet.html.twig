@@ -28,7 +28,7 @@
   <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('building-2') }}{{ LNG.qe_build }}</h2></header>
     <div class="card__body">
-      <div class="fields">
+      <div class="fields fields--sm">
         {% for Element in build %}
         <div class="field">
           <label for="qe-{{ Element.type }}">{{ Element.name }} <span class="muted small">({{ LNG.qe_level }} {{ Element.count }})</span></label>
@@ -41,7 +41,7 @@
   <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('rocket') }}{{ LNG.qe_fleet }}</h2></header>
     <div class="card__body">
-      <div class="fields">
+      <div class="fields fields--sm">
         {% for Element in fleet %}
         <div class="field">
           <label for="qe-{{ Element.type }}">{{ Element.name }} <span class="muted small">({{ LNG.qe_count }} {{ Element.count }})</span></label>
@@ -54,7 +54,7 @@
   <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('shield') }}{{ LNG.qe_defensive }}</h2></header>
     <div class="card__body">
-      <div class="fields">
+      <div class="fields fields--sm">
         {% for Element in defense %}
         <div class="field">
           <label for="qe-{{ Element.type }}">{{ Element.name }} <span class="muted small">({{ LNG.qe_count }} {{ Element.count }})</span></label>

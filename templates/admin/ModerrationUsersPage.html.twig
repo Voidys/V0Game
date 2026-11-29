@@ -2,13 +2,7 @@
 {% include 'admin/overall_header.html.twig' %}
 {% import 'admin/AdminPicker.macros.html.twig' as picker %}
 <div class="stack">
-  <nav class="tabs">
-    <a href="{{ path('admin_rights_users') }}">{{ ad_authlevel_tt|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_users', {get: 'adm'}) }}">{{ ad_authlevel_aa|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_users', {get: 'ope'}) }}">{{ ad_authlevel_oo|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_users', {get: 'mod'}) }}">{{ ad_authlevel_mm|trim('[] ') }}</a>
-    <a href="{{ path('admin_rights_users', {get: 'pla'}) }}">{{ ad_authlevel_jj|trim('[] ') }}</a>
-  </nav>
+  {{ picker.level_tabs('admin_rights_users', pickerGet, {'': ad_authlevel_tt, 'adm': ad_authlevel_aa, 'ope': ad_authlevel_oo, 'mod': ad_authlevel_mm, 'pla': ad_authlevel_jj}) }}
   <form action="" method="post" name="users" class="card" data-track-dirty>
     <header class="card__head"><h2 class="card__title">{{ icon('shield-check') }}{{ ad_authlevel_title }}</h2></header>
     <div class="card__body stack">
@@ -28,7 +22,7 @@
       </div>
     </div>
     <footer class="card__foot">
-      <button type="submit" class="btn--primary" data-confirm="">{{ icon('save') }}{{ button_submit }}</button>
+      <button type="submit" class="btn--primary" data-confirm="">{{ icon('save') }}{{ LNG.adm_rank_save }}</button>
     </footer>
   </form>
 </div>

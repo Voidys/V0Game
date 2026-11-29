@@ -2,3 +2,11 @@
 {% macro filter(selectName, placeholder) %}
   <input type="search" autocomplete="off" placeholder="{{ placeholder }}" aria-label="{{ placeholder }}" data-filter-select="{{ selectName }}">
 {% endmacro %}
+{# level filter tabs above the player picker (query `get`), `current` is the active filter ('' = all) #}
+{% macro level_tabs(route, current, labels) %}
+  <nav class="tabs">
+    {% for get, label in labels %}
+      <a href="{{ path(route, get ? {get: get} : {}) }}"{% if get == current %} aria-current="page"{% endif %}>{{ label|trim('[] ') }}</a>
+    {% endfor %}
+  </nav>
+{% endmacro %}

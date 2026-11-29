@@ -30,27 +30,11 @@ final class AdminShell
      * hidden when the admin may open none of its tabs.
      */
     private const MENU = [
-        'mu_general' => [
+        'adm_group_overview' => [
             ['adm_cp_index', 'layout-dashboard', [['overview', '', 'adm_cp_index', null, 'admin_overview_show']]],
             ['mu_game_info', 'info', [['information', '', 'mu_game_info', 'ShowInformationPage', 'admin_information_show']]],
-            ['adm_nav_settings', 'sliders-horizontal', [
-                ['configBasic', '', 'adm_tab_server', 'ShowConfigBasicPage', 'admin_config_basic_show'],
-                ['configUni', '', 'adm_tab_universe', 'ShowConfigUniPage', 'admin_config_uni_show'],
-                ['configPlanets', '', 'adm_tab_planets', 'ShowMultiIPPage', 'admin_config_planets_show'],
-                ['module', '', 'mu_module', 'ShowModulePage', 'admin_module_show'],
-            ]],
-            ['adm_nav_social', 'log-in', [['configSocial', '', 'adm_nav_social', 'ShowConfigSocialPage', 'admin_config_social_show']]],
-            ['adm_nav_expeditions', 'compass', [
-                ['expeditionDeck', '', 'adm_tab_card_deck', 'ShowExpeditionDeckPage', 'admin_expedition_deck_show'],
-                ['expeditionShips', '', 'adm_tab_findable_ships', 'ShowExpeditionShipsPage', 'admin_expedition_ships_show'],
-            ]],
-            ['adm_nav_map_content', 'orbit', [['mapContent', '', 'adm_nav_map_content', 'ShowMapContentPage', 'admin_map_content_show']]],
-            ['adm_nav_bots', 'user-cog', [
-                ['bots', 'mode=providers', 'adm_tab_bot_providers', 'ShowBotsPage', 'admin_bots_providers'],
-                ['bots', 'mode=profiles', 'adm_tab_bot_profiles', 'ShowBotsPage', 'admin_bots_profiles'],
-                ['bots', 'mode=bots', 'adm_tab_bot_list', 'ShowBotsPage', 'admin_bots_bots'],
-            ]],
-            ['mu_cronjob', 'calendar-clock', [['cronjob', '', 'mu_cronjob', 'ShowCronjobPage', 'admin_cronjob_show']]],
+            ['mu_support', 'ticket', [['support', '', 'mu_support', 'ShowSupportPage', 'admin_support_show']]],
+            ['mu_logs', 'scroll-text', [['log', '', 'mu_logs', 'ShowLogPage', 'admin_log_show']]],
         ],
         'adm_group_community' => [
             ['adm_nav_players', 'users', [
@@ -77,28 +61,48 @@ final class AdminShell
                 ['comments', '', 'adm_comments', 'ShowMultiIPPage', 'admin_comments_show'],
                 ['analytics', '', 'adm_analytics', 'ShowMultiIPPage', 'admin_analytics_show'],
             ]],
-            ['mu_support', 'ticket', [['support', '', 'mu_support', 'ShowSupportPage', 'admin_support_show']]],
             ['adm_nav_messages', 'messages-square', [
                 ['messageList', '', 'mu_mess_list', 'ShowMessageListPage', 'admin_message_list_show'],
                 ['sendMessages', '', 'mu_global_message', 'ShowSendMessagesPage', 'admin_send_messages_show'],
             ]],
+            ['mu_flying_fleets', 'send', [['flyingFleet', '', 'mu_flying_fleets', 'ShowFlyingFleetPage', 'admin_flying_fleet_show']]],
+        ],
+        'adm_group_content' => [
             ['adm_nav_content', 'file-text', [
                 ['pages', '', 'adm_tab_pages', 'ShowPagesPage', 'admin_pages_show'],
                 ['news', '', 'mu_news', 'ShowNewsPage', 'admin_news_show'],
                 ['hallOfFame', '', 'mu_hall_of_fame', 'ShowHallOfFamePage', 'admin_hall_of_fame_show'],
                 ['team', '', 'adm_tab_team', 'ShowTeamPage', 'admin_team_show'],
             ]],
-            ['adm_nav_voting', 'gift', [['votes', '', 'adm_nav_voting', 'ShowVotesPage', 'admin_votes_show']]],
             ['adm_nav_events', 'timer', [['events', '', 'adm_nav_events', 'ShowEventsPage', 'admin_events_show']]],
             ['adm_nav_relics', 'star', [['relics', '', 'adm_nav_relics', 'ShowRelicsPage', 'admin_relics_show']]],
-            ['mu_flying_fleets', 'send', [['flyingFleet', '', 'mu_flying_fleets', 'ShowFlyingFleetPage', 'admin_flying_fleet_show']]],
-        ],
-        'mu_tools' => [
-            ['mu_logs', 'scroll-text', [['log', '', 'mu_logs', 'ShowLogPage', 'admin_log_show']]],
+            ['adm_nav_voting', 'heart', [['votes', '', 'adm_nav_voting', 'ShowVotesPage', 'admin_votes_show']]],
             ['mu_giveaway', 'gift', [['giveaway', '', 'mu_giveaway', 'ShowGiveawayPage', 'admin_giveaway_show']]],
+        ],
+        'adm_group_setup' => [
+            ['adm_nav_settings', 'sliders-horizontal', [
+                ['configBasic', '', 'adm_tab_server', 'ShowConfigBasicPage', 'admin_config_basic_show'],
+                ['configUni', '', 'adm_tab_universe', 'ShowConfigUniPage', 'admin_config_uni_show'],
+                ['configPlanets', '', 'adm_tab_planets', 'ShowMultiIPPage', 'admin_config_planets_show'],
+                ['module', '', 'mu_module', 'ShowModulePage', 'admin_module_show'],
+            ]],
+            ['adm_nav_social', 'log-in', [['configSocial', '', 'adm_nav_social', 'ShowConfigSocialPage', 'admin_config_social_show']]],
+            ['adm_nav_expeditions', 'compass', [
+                ['expeditionDeck', '', 'adm_tab_card_deck', 'ShowExpeditionDeckPage', 'admin_expedition_deck_show'],
+                ['expeditionShips', '', 'adm_tab_findable_ships', 'ShowExpeditionShipsPage', 'admin_expedition_ships_show'],
+            ]],
+            ['adm_nav_map_content', 'orbit', [['mapContent', '', 'adm_nav_map_content', 'ShowMapContentPage', 'admin_map_content_show']]],
+            ['adm_nav_bots', 'user-cog', [
+                ['bots', 'mode=providers', 'adm_tab_bot_providers', 'ShowBotsPage', 'admin_bots_providers'],
+                ['bots', 'mode=profiles', 'adm_tab_bot_profiles', 'ShowBotsPage', 'admin_bots_profiles'],
+                ['bots', 'mode=bots', 'adm_tab_bot_list', 'ShowBotsPage', 'admin_bots_bots'],
+            ]],
+        ],
+        'ad_system' => [
+            ['mu_cronjob', 'calendar-clock', [['cronjob', '', 'mu_cronjob', 'ShowCronjobPage', 'admin_cronjob_show']]],
+            ['adm_nav_maintenance', 'wrench', [['maintenance', '', 'adm_nav_maintenance', 'ShowClearCachePage|ShowStatUpdatePage', 'admin_maintenance_show']]],
             ['mu_dump', 'hard-drive-download', [['dump', '', 'mu_dump', 'ShowDumpPage', 'admin_dump_show']]],
             ['mu_md5_encripter', 'key-round', [['passEncripter', '', 'mu_md5_encripter', 'ShowPassEncripterPage', 'admin_pass_encripter_show']]],
-            ['adm_nav_maintenance', 'wrench', [['maintenance', '', 'adm_nav_maintenance', 'ShowClearCachePage|ShowStatUpdatePage', 'admin_maintenance_show']]],
             ['rp_header', 'shuffle', [['reshuffle', '', 'rp_header', 'ShowReshufflePage', 'admin_reshuffle_show']]],
         ],
     ];
@@ -240,11 +244,27 @@ final class AdminShell
                 ];
             }
             if ($items !== []) {
-                $menu[] = ['label' => $LNG[$groupKey], 'items' => $items];
+                $active = in_array(true, array_column($items, 'active'), true);
+                $menu[] = ['key' => $groupKey, 'label' => $LNG[$groupKey], 'items' => $items, 'open' => $active || $this->groupOpen($groupKey), 'badge' => array_sum(array_column($items, 'badge'))];
             }
         }
 
         return [$menu, $currentTitle, $currentTab, $tabs];
+    }
+
+    /**
+     * Whether the admin left this menu group open (cookie `adm_nav`, written by admin/main.js when a group is toggled:
+     * the open group keys joined by "."). Without the cookie only the overview group starts open; the group of the
+     * current page is always open.
+     */
+    private function groupOpen(string $groupKey): bool
+    {
+        $cookie = $this->state->requestCookies['adm_nav'] ?? null;
+        if (!is_string($cookie)) {
+            return $groupKey === 'adm_group_overview';
+        }
+
+        return in_array($groupKey, explode('.', $cookie), true);
     }
 
     /**
@@ -259,6 +279,7 @@ final class AdminShell
         $groups = self::MENU;
         if ($isAdmin) {
             $groups['ad_system'] = [
+                ...$groups['ad_system'],
                 ['mu_universe', 'server', [['universe', '', 'mu_universe', null, 'admin_universe_show']]],
                 ['mu_moderation_page', 'lock', [
                     ['rights', 'mode=rights', 'mu_moderation_page', null, 'admin_rights_rights'],

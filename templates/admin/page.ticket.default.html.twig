@@ -19,19 +19,21 @@
   {% endfor %}
 {% endmacro %}
 {% import _self as t %}
+{% set openCount = ticketList|filter(row => row.status < 2)|length %}
+{% set closedCount = ticketList|length - openCount %}
 <div class="stack">
   <section class="card card--flush">
     <header class="card__head">
-      <h2 class="card__title">{{ icon('ticket') }}{{ LNG.ti_header }}</h2>
+      <h2 class="card__title">{{ icon('ticket') }}{{ LNG.adm_c_tickets_open }} <span class="badge badge--muted">{{ openCount }}</span></h2>
       <div class="card__actions">
         <label for="categoryID" class="muted small">{{ LNG.ti_category }}</label>
         <select id="categoryID">{{ forms.html_options({'options': categories}) }}</select>
       </div>
     </header>
-    {% if ticketList|length == 0 %}<div class="card__body"><div class="empty">{{ icon('ticket') }}<p>{{ LNG.ti_header }}: 0</p></div></div>{% endif %}
-    <div class="card__body">
+    {% if openCount == 0 %}<div class="card__body"><div class="empty">{{ icon('ticket') }}<p>{{ LNG.adm_c_tickets_none }}</p></div></div>{% endif %}
+    <div class="card__body"{% if openCount == 0 %} hidden{% endif %}>
       <div class="table-wrap">
-        <table class="data" id="openTickets">
+        <table class="data data--compact" id="openTickets">
           <thead>
             <tr>
               <th class="num">{{ LNG.ti_id }}</th>
@@ -49,10 +51,10 @@
   </section>
 
   <details class="card card--flush disclosure">
-    <summary class="card__head"><h2 class="card__title">{{ icon('circle-check') }}{{ LNG.ti_status_closed }}</h2></summary>
+    <summary class="card__head"><h2 class="card__title">{{ icon('circle-check') }}{{ LNG.ti_status_closed }} <span class="badge badge--muted">{{ closedCount }}</span></h2></summary>
     <div class="card__body">
       <div class="table-wrap">
-        <table class="data" data-sortable>
+        <table class="data data--compact" data-sortable>
           <thead>
             <tr>
               <th class="num">{{ LNG.ti_id }}</th>

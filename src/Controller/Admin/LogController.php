@@ -33,7 +33,12 @@ class LogController extends AbstractAdminController
     #[GameRoute('admin', 'admin/logs', 'log')]
     public function show(): Response
     {
-        return $this->render('admin/LogOverview.html.twig');
+        $counts = [];
+        foreach ($this->db->select('SELECT `mode`, COUNT(*) AS c FROM %%LOG%% GROUP BY `mode`;') as $row) {
+            $counts[(int) $row['mode']] = (int) $row['c'];
+        }
+
+        return $this->render('admin/LogOverview.html.twig', ['logCounts' => $counts]);
     }
 
     /**
@@ -256,6 +261,40 @@ class LogController extends AbstractAdminController
         }
     }
 
+    /** Entries per page of the log lists. */
+    private const PER_PAGE = 50;
+
+    /**
+     * Renders one page (request `side`) of a log list with the category tabs and the pager.
+     *
+     * @param list<array<string, mixed>> $logArray all entries, newest first
+     * @param string $kind the category (route suffix: planet, player, settings, alliance, present)
+     * @param string $targetKey language key of the target column
+     */
+    private function renderList(array $logArray, string $kind, string $targetKey): Response
+    {
+        $LNG = $this->state->LNG;
+        $total = count($logArray);
+        $pages = max(1, (int) ceil($total / self::PER_PAGE));
+        $page = min($pages, max(1, $this->input()->int('side', 1)));
+
+        return $this->render('admin/LogList.html.twig', [
+            'LogArray'   => array_slice($logArray, ($page - 1) * self::PER_PAGE, self::PER_PAGE),
+            'logTotal'   => $total,
+            'logKind'    => $kind,
+            'page'       => $page,
+            'pages'      => $pages,
+            'pageUrl'    => $this->router->generate('admin_log_' . $kind) . '?side=',
+            'log_log'    => $LNG['log_log'],
+            'log_admin'  => $LNG['log_admin'],
+            'log_time'   => $LNG['log_time'],
+            'log_uni'    => $LNG['log_uni_short'],
+            'log_target' => $LNG[$targetKey],
+            'log_id'     => $LNG['log_id'],
+            'log_view'   => $LNG['log_view'],
+        ]);
+    }
+
     /**
      * Log entries of universe settings changes with the acting admin; a message when there are none.
      */
@@ -270,7 +309,7 @@ class LogController extends AbstractAdminController
             . " ORDER BY id DESC");
 
         if (empty($result)) {
-            return $this->messageResponse($LNG['log_no_data'], $this->router->generate('admin_log_show'));
+            return $this->renderList([], 'settings', 'log_target_universe');
         }
 
         $targetkey = [
@@ -282,6 +321,7 @@ class LogController extends AbstractAdminController
             5 => $LNG['log_disclamersettings'],
         ];
 
+        $LogArray = [];
         foreach ($result as $LogRow) {
             $LogArray[] = [
                 'id'         => $LogRow['id'],
@@ -292,19 +332,7 @@ class LogController extends AbstractAdminController
             ];
         }
 
-        if (!isset($LogArray)) {
-            $LogArray = [];
-        }
-        return $this->render('admin/LogList.html.twig', [
-            'LogArray'   => $LogArray,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_universe'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
+        return $this->renderList($LogArray, 'settings', 'log_target_universe');
     }
 
     /**
@@ -322,9 +350,10 @@ class LogController extends AbstractAdminController
              LEFT JOIN %%PLANETS%% as p ON p.id = l.target LEFT JOIN %%USERS%% as u_t ON u_t.id = p.id_owner
              WHERE mode = 2 ORDER BY id DESC");
         if (empty($result)) {
-            return $this->messageResponse($LNG['log_no_data'], $this->router->generate('admin_log_show'));
+            return $this->renderList([], 'planet', 'log_target_planet');
         }
 
+        $LogArray = [];
         foreach ($result as $LogRow) {
             $LogArray[] = [
                 'id'         => $LogRow['id'],
@@ -336,19 +365,7 @@ class LogController extends AbstractAdminController
             ];
         }
 
-        if (!isset($LogArray)) {
-            $LogArray = [];
-        }
-        return $this->render('admin/LogList.html.twig', [
-            'LogArray'     => $LogArray,
-            'log_log'      => $LNG['log_log'],
-            'log_admin'    => $LNG['log_admin'],
-            'log_time'     => $LNG['log_time'],
-            'log_uni'      => $LNG['log_uni_short'],
-            'log_target'   => $LNG['log_target_planet'],
-            'log_id'       => $LNG['log_id'],
-            'log_view'     => $LNG['log_view'],
-        ]);
+        return $this->renderList($LogArray, 'planet', 'log_target_planet');
     }
 
     /**
@@ -368,9 +385,10 @@ class LogController extends AbstractAdminController
              ORDER BY l.id DESC");
 
         if (empty($result)) {
-            return $this->messageResponse($LNG['log_no_data'], $this->router->generate('admin_log_show'));
+            return $this->renderList([], 'player', 'log_target_user');
         }
 
+        $LogArray = [];
         foreach ($result as $LogRow) {
             $LogArray[] = [
                 'id'         => $LogRow['id'],
@@ -381,19 +399,7 @@ class LogController extends AbstractAdminController
             ];
         }
 
-        if (!isset($LogArray)) {
-            $LogArray = [];
-        }
-        return $this->render('admin/LogList.html.twig', [
-            'LogArray'   => $LogArray,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_user'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
+        return $this->renderList($LogArray, 'player', 'log_target_user');
     }
 
     /**
@@ -409,9 +415,10 @@ class LogController extends AbstractAdminController
              as admin_username FROM %%LOG%% as l LEFT JOIN %%USERS%% as u_a ON  u_a.id = l.admin WHERE mode = 4
             ORDER BY l.id DESC;");
         if (empty($result)) {
-            return $this->messageResponse($LNG['log_no_data'], $this->router->generate('admin_log_show'));
+            return $this->renderList([], 'present', 'log_target_user');
         }
 
+        $LogArray = [];
         foreach ($result as $LogRow) {
             $LogArray[] = [
                 'id'         => $LogRow['id'],
@@ -421,19 +428,7 @@ class LogController extends AbstractAdminController
                 'time'       => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $LogRow['time'], $USER['timezone']),
             ];
         }
-        if (!isset($LogArray)) {
-            $LogArray = [];
-        }
-        return $this->render('admin/LogList.html.twig', [
-            'LogArray'   => $LogArray,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_user'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
+        return $this->renderList($LogArray, 'present', 'log_target_user');
     }
 
     /**
@@ -454,9 +449,10 @@ class LogController extends AbstractAdminController
         $result = $this->db->select($sql);
 
         if (empty($result)) {
-            return $this->messageResponse($LNG['log_no_data'], $this->router->generate('admin_log_show'));
+            return $this->renderList([], 'alliance', 'log_target_alliance');
         }
 
+        $LogArray = [];
         foreach ($result as $LogRow) {
             $LogArray[] = [
                 'id'         => $LogRow['id'],
@@ -466,18 +462,6 @@ class LogController extends AbstractAdminController
                 'time'       => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $LogRow['time'], $USER['timezone']),
             ];
         }
-        if (!isset($LogArray)) {
-            $LogArray = [];
-        }
-        return $this->render('admin/LogList.html.twig', [
-            'LogArray'   => $LogArray,
-            'log_log'    => $LNG['log_log'],
-            'log_admin'  => $LNG['log_admin'],
-            'log_time'   => $LNG['log_time'],
-            'log_uni'    => $LNG['log_uni_short'],
-            'log_target' => $LNG['log_target_alliance'],
-            'log_id'     => $LNG['log_id'],
-            'log_view'   => $LNG['log_view'],
-        ]);
+        return $this->renderList($LogArray, 'alliance', 'log_target_alliance');
     }
 }

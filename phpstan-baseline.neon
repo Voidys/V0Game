@@ -163,12 +163,6 @@ parameters:
 			path: src/Controller/Admin/LogController.php
 
 		-
-			message: '#^Variable \$LogArray in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.variable
-			count: 5
-			path: src/Controller/Admin/LogController.php
-
-		-
 			message: '#^Parameter \#4 \$mode of class App\\Game\\Core\\Log constructor expects string, int given\.$#'
 			identifier: argument.type
 			count: 1

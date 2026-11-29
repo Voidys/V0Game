@@ -41,6 +41,16 @@
   {% endif %}
 
   <div class="stats">
+    <a class="stat{% if adminOpenTickets > 0 %} stat--alert{% endif %}" href="{{ path('admin_support_show') }}">
+      <span class="stat__label">{{ icon('ticket') }}{{ LNG.adm_dash_tickets }}</span>
+      <span class="stat__value">{{ pretty_number(adminOpenTickets) }}</span>
+    </a>
+    {% if canReviews %}
+    <a class="stat{% if stats.reviews > 0 %} stat--alert{% endif %}" href="{{ path('admin_abuse_reviews_show') }}">
+      <span class="stat__label">{{ icon('shield-check') }}{{ LNG.adm_dash_reviews }}</span>
+      <span class="stat__value">{{ pretty_number(stats.reviews) }}</span>
+    </a>
+    {% endif %}
     <a class="stat" href="{{ path('admin_search_show', {search: 'online'}) }}">
       <span class="stat__label">{{ icon('wifi') }}{{ LNG.adm_dash_online }}</span>
       <span class="stat__value">{{ pretty_number(stats.online) }}</span>
@@ -48,10 +58,7 @@
     <a class="stat" href="{{ path('admin_search_show', {search: 'users'}) }}">
       <span class="stat__label">{{ icon('users') }}{{ LNG.adm_dash_players }}</span>
       <span class="stat__value">{{ pretty_number(stats.players) }}</span>
-    </a>
-    <a class="stat{% if adminOpenTickets > 0 %} stat--alert{% endif %}" href="{{ path('admin_support_show') }}">
-      <span class="stat__label">{{ icon('ticket') }}{{ LNG.adm_dash_tickets }}</span>
-      <span class="stat__value">{{ pretty_number(adminOpenTickets) }}</span>
+      <span class="stat__meta">+{{ pretty_number(stats.registered) }} {{ LNG.adm_dash_new_24h }}</span>
     </a>
     <a class="stat" href="{{ path('admin_flying_fleet_show') }}">
       <span class="stat__label">{{ icon('send') }}{{ LNG.adm_dash_fleets }}</span>
@@ -63,8 +70,8 @@
     <section class="card">
       <header class="card__head"><h2 class="card__title">{{ icon('layout-dashboard') }}{{ LNG.adm_dash_quick }}</h2></header>
       <div class="card__body">
-        {% set quickPages = ['search', 'accountData', 'ban', 'support', 'messageList', 'log', 'giveaway', 'clearCache'] %}
-        <div class="quick-links">
+        {% set quickPages = ['search', 'accountData', 'ban', 'support', 'messageList', 'log', 'giveaway', 'maintenance'] %}
+        <div class="quick-links quick-links--dash">
           {% for group in adminMenu %}
             {% for item in group.items %}
               {% set itemPage = item.page %}
@@ -82,8 +89,7 @@
       <div class="card__body">
         <dl class="kv">
           <dt>{{ LNG.adm_dash_version }}</dt><dd class="mono">{{ system.version }}</dd>
-          {% if update and not update.newer %}<dt>{{ LNG.adm_update_check }}</dt><dd><span class="badge badge--ok">{{ LNG.adm_update_up_to_date }}</span> <span class="muted small">{{ update.checkedText }}</span>
-            <form method="post" action="{{ path('admin_overview_update_check') }}" class="inline"><button type="submit" class="btn btn--small">{{ icon('refresh-cw') }} {{ LNG.adm_update_check_now }}</button></form></dd>{% endif %}
+          {% if update and not update.newer %}<dt>{{ LNG.adm_update_check }}</dt><dd><span class="badge badge--ok">{{ LNG.adm_update_up_to_date }}</span> <span class="muted small">{{ update.checkedText }}</span></dd>{% endif %}
           <dt>{{ LNG.adm_dash_php }}</dt><dd class="mono">{{ system.php }}</dd>
           <dt>{{ LNG.adm_dash_uni_status }}</dt>
           <dd><span class="badge {{ system.uniStatusOpen ? 'badge--ok' : 'badge--warn' }}">{{ system.uniStatus }}</span></dd>
@@ -92,6 +98,7 @@
         </dl>
       </div>
       <footer class="card__foot">
+        {% if update and not update.newer %}<form method="post" action="{{ path('admin_overview_update_check') }}" class="inline"><button type="submit" class="btn btn--small">{{ icon('refresh-cw') }} {{ LNG.adm_update_check_now }}</button></form>{% endif %}
         <a href="https://github.com/Voidys/V0Game" target="_blank" rel="noopener">{{ icon('external-link') }} {{ LNG.adm_dash_project }}</a>
       </footer>
     </section>

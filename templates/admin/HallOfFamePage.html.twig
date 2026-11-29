@@ -2,6 +2,7 @@
 <div class="stack">
   {% if hofFlash %}<div class="notice notice--{{ hofFlash.ok ? 'success' : 'danger' }}"{% if not hofFlash.ok %} role="alert"{% endif %}>{{ icon(hofFlash.ok ? 'circle-check' : 'circle-alert') }}<div>{{ hofFlash.message }}</div></div>{% endif %}
 
+  <div class="grid grid--even">
   <section class="card">
     <header class="card__head">
       <h2 class="card__title">{{ icon('trophy') }}{{ LNG.hof_head }} <span class="badge badge--muted">{{ hofUni }}</span></h2>
@@ -47,5 +48,6 @@
     </div>
     <div class="form-actions"><button type="submit" class="btn--primary"{% if hofExists %} data-confirm="{{ LNG.hof_confirm_import|e('html_attr') }}"{% endif %}>{{ icon('upload') }}{{ LNG.hof_import }}</button></div>
   </form>
+  </div>
 </div>
 {% include 'admin/overall_footer.html.twig' %}

@@ -7,7 +7,7 @@
       <div class="card__actions"><input type="search" class="table-filter" data-table-filter="#module-table" placeholder="{{ LNG.adm_filter_page }}"></div>
     </header>
     <div class="table-wrap">
-      <table class="data" id="module-table">
+      <table class="data tile-table" id="module-table">
         <tbody>
         {% for ID, Info in Modules %}
           {% if Info.state == 1 %}

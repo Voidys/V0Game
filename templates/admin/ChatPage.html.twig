@@ -49,14 +49,18 @@
     <section class="card"><div class="card__body"><div class="empty">{{ icon('shield-check') }}<p>{{ LNG.chat_admin_no_reports }}</p></div></div></section>
   {% endif %}
   {% else %}
-  <form method="get" action="{{ path('admin_chat_show') }}" class="toolbar">
-    <input type="search" name="name" value="{{ filters.name }}" placeholder="{{ LNG.chat_admin_player }}" aria-label="{{ LNG.chat_admin_player }}">
-    <input type="search" name="text" value="{{ filters.text }}" placeholder="{{ LNG.chat_admin_text }}" aria-label="{{ LNG.chat_admin_text }}">
-    <input type="date" name="from" value="{{ filters.from }}" aria-label="{{ LNG.chat_admin_from }}">
-    <input type="date" name="to" value="{{ filters.to }}" aria-label="{{ LNG.chat_admin_to }}">
-    <input type="number" name="ally" value="{{ ally ?: '' }}" min="1" placeholder="{{ LNG.chat_admin_alliance_id }}" aria-label="{{ LNG.chat_admin_alliance_id }}" class="narrow">
-    <label><input type="checkbox" name="deleted" value="1"{% if filters.deleted %} checked{% endif %}> {{ LNG.chat_admin_deleted_only }}</label>
-    <button type="submit" class="btn">{{ icon('search') }}{{ LNG.chat_admin_filter }}</button>
+  <form method="get" action="{{ path('admin_chat_show') }}" class="card">
+    <div class="card__body">
+      <div class="toolbar toolbar--fit">
+        <div class="field field--sm"><label for="chat-name">{{ LNG.chat_admin_player }}</label><input id="chat-name" type="search" name="name" value="{{ filters.name }}"></div>
+        <div class="field field--md"><label for="chat-text">{{ LNG.chat_admin_text }}</label><input id="chat-text" type="search" name="text" value="{{ filters.text }}"></div>
+        <div class="field field--fixed-10"><label for="chat-from">{{ LNG.chat_admin_from }}</label><input id="chat-from" type="date" name="from" value="{{ filters.from }}"></div>
+        <div class="field field--fixed-10"><label for="chat-to">{{ LNG.chat_admin_to }}</label><input id="chat-to" type="date" name="to" value="{{ filters.to }}"></div>
+        <div class="field field--fixed-8"><label for="chat-ally">{{ LNG.chat_admin_alliance_id }}</label><input id="chat-ally" type="number" name="ally" value="{{ ally ?: '' }}" min="1" placeholder="{{ LNG.chat_global }}"></div>
+        <label class="check"><input type="checkbox" name="deleted" value="1"{% if filters.deleted %} checked{% endif %}> {{ LNG.chat_admin_deleted_only }}</label>
+        <button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.chat_admin_filter }}</button>
+      </div>
+    </div>
   </form>
 
   <section class="card">

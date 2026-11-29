@@ -53,8 +53,8 @@
       <span class="stat__label">{{ icon('clock') }}{{ LNG.ac_act_time }}</span>
       <span class="stat__value small">{{ onlinetime }}</span>
       <span class="stat__meta">
-        {% if mas %}<span class="badge badge--danger">{{ LNG.ac_banned }} {{ suspen }}</span>{% endif %}
-        <span class="badge {{ vacas == LNG.one_is_yes_1 ? 'badge--warn' : 'badge--muted' }}">{{ LNG.ac_on_vacation }} {{ vacas }}</span>
+        {% if mas %}<span class="badge badge--danger">{{ LNG.ac_banned }}: {{ suspen }}</span>{% endif %}
+        <span class="badge {{ vacas == LNG.one_is_yes_1 ? 'badge--warn' : 'badge--muted' }}">{{ LNG.ac_on_vacation }}: {{ vacas }}</span>
       </span>
     </div>
   </div>

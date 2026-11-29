@@ -2,7 +2,7 @@
 <div class="stack">
   {% if message %}<div class="notice notice--success" role="status">{{ message }}</div>{% endif %}
 
-  <form method="POST" action="{{ path('admin_team_save') }}" class="card card--flush" id="team-form" data-track-dirty>
+  <form method="POST" action="{{ path('admin_team_save') }}" class="card" id="team-form" data-track-dirty>
     <header class="card__head">
       <h2 class="card__title">{{ icon('users') }}{{ LNG.adm_tab_team }} <span class="badge badge--muted" data-team-count>{{ members|length }}</span></h2>
       <div class="card__actions"><button type="button" class="button btn--small" data-team-add>{{ icon('plus') }}{{ LNG.team_add }}</button></div>
@@ -10,7 +10,7 @@
     <div class="card__body">
       <p class="muted">{{ LNG.team_hint }}</p>
       <div class="table-wrap">
-        <table class="data" id="team-table">
+        <table class="data table--stack" id="team-table">
           <thead>
             <tr>
               <th>{{ LNG.team_name }}</th>
@@ -23,11 +23,11 @@
           <tbody data-team-rows>
             {% for m in members %}
             <tr data-team-row>
-              <td><input type="hidden" name="id[]" value="{{ m.id }}"><input type="text" name="name[]" maxlength="64" value="{{ m.name|e('html_attr') }}" aria-label="{{ LNG.team_name|e('html_attr') }}"></td>
-              <td><input type="text" name="position[]" maxlength="128" value="{{ m.position|e('html_attr') }}" aria-label="{{ LNG.team_position|e('html_attr') }}"></td>
-              <td><input type="text" name="contact[]" maxlength="128" value="{{ m.contact|e('html_attr') }}" aria-label="{{ LNG.team_contact|e('html_attr') }}"></td>
-              <td><textarea name="description[]" rows="2" aria-label="{{ LNG.team_description|e('html_attr') }}">{{ m.description|e }}</textarea></td>
-              <td class="actions nowrap">
+              <td data-label="{{ LNG.team_name|e('html_attr') }}"><input type="hidden" name="id[]" value="{{ m.id }}"><input type="text" name="name[]" maxlength="64" value="{{ m.name|e('html_attr') }}" aria-label="{{ LNG.team_name|e('html_attr') }}"></td>
+              <td data-label="{{ LNG.team_position|e('html_attr') }}"><input type="text" name="position[]" maxlength="128" value="{{ m.position|e('html_attr') }}" aria-label="{{ LNG.team_position|e('html_attr') }}"></td>
+              <td data-label="{{ LNG.team_contact|e('html_attr') }}"><input type="text" name="contact[]" maxlength="128" value="{{ m.contact|e('html_attr') }}" aria-label="{{ LNG.team_contact|e('html_attr') }}"></td>
+              <td data-label="{{ LNG.team_description|e('html_attr') }}"><textarea name="description[]" rows="2" aria-label="{{ LNG.team_description|e('html_attr') }}">{{ m.description|e }}</textarea></td>
+              <td class="actions nowrap" data-label="">
                 <button type="button" class="button btn--small" data-team-up title="{{ LNG.team_move_up|e('html_attr') }}" aria-label="{{ LNG.team_move_up|e('html_attr') }}"><span class="icon-flip">{{ icon('chevron-down') }}</span></button>
                 <button type="button" class="button btn--small" data-team-down title="{{ LNG.team_move_down|e('html_attr') }}" aria-label="{{ LNG.team_move_down|e('html_attr') }}">{{ icon('chevron-down') }}</button>
                 <button type="button" class="button btn--small btn--danger" data-team-delete title="{{ LNG.team_delete|e('html_attr') }}" aria-label="{{ LNG.team_delete|e('html_attr') }}">{{ icon('trash-2') }}</button>
@@ -44,11 +44,11 @@
 
   <template id="team-row-template">
     <tr data-team-row>
-      <td><input type="hidden" name="id[]" value=""><input type="text" name="name[]" maxlength="64" aria-label="{{ LNG.team_name|e('html_attr') }}"></td>
-      <td><input type="text" name="position[]" maxlength="128" aria-label="{{ LNG.team_position|e('html_attr') }}"></td>
-      <td><input type="text" name="contact[]" maxlength="128" aria-label="{{ LNG.team_contact|e('html_attr') }}"></td>
-      <td><textarea name="description[]" rows="2" aria-label="{{ LNG.team_description|e('html_attr') }}"></textarea></td>
-      <td class="actions nowrap">
+      <td data-label="{{ LNG.team_name|e('html_attr') }}"><input type="hidden" name="id[]" value=""><input type="text" name="name[]" maxlength="64" aria-label="{{ LNG.team_name|e('html_attr') }}"></td>
+      <td data-label="{{ LNG.team_position|e('html_attr') }}"><input type="text" name="position[]" maxlength="128" aria-label="{{ LNG.team_position|e('html_attr') }}"></td>
+      <td data-label="{{ LNG.team_contact|e('html_attr') }}"><input type="text" name="contact[]" maxlength="128" aria-label="{{ LNG.team_contact|e('html_attr') }}"></td>
+      <td data-label="{{ LNG.team_description|e('html_attr') }}"><textarea name="description[]" rows="2" aria-label="{{ LNG.team_description|e('html_attr') }}"></textarea></td>
+      <td class="actions nowrap" data-label="">
         <button type="button" class="button btn--small" data-team-up title="{{ LNG.team_move_up|e('html_attr') }}" aria-label="{{ LNG.team_move_up|e('html_attr') }}"><span class="icon-flip">{{ icon('chevron-down') }}</span></button>
         <button type="button" class="button btn--small" data-team-down title="{{ LNG.team_move_down|e('html_attr') }}" aria-label="{{ LNG.team_move_down|e('html_attr') }}">{{ icon('chevron-down') }}</button>
         <button type="button" class="button btn--small btn--danger" data-team-delete title="{{ LNG.team_delete|e('html_attr') }}" aria-label="{{ LNG.team_delete|e('html_attr') }}">{{ icon('trash-2') }}</button>
