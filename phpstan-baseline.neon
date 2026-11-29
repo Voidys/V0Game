@@ -3919,12 +3919,6 @@ parameters:
 			path: src/Game/Tutorials/AbstractTutorialSupport.php
 
 		-
-			message: '#^Property App\\Game\\Tutorials\\AbstractTutorialSupport\:\:\$tutorialUniverse in isset\(\) is not nullable nor uninitialized\.$#'
-			identifier: isset.initializedProperty
-			count: 1
-			path: src/Game/Tutorials/AbstractTutorialSupport.php
-
-		-
 			message: '#^Right side of && is always true\.$#'
 			identifier: booleanAnd.rightAlwaysTrue
 			count: 1

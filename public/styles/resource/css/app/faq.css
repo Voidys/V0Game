@@ -38,8 +38,6 @@
 	gap: 0.5rem;
 }
 
-.faq-lead { color: var(--faq-muted); line-height: 1.5; max-inline-size: 48rem; }
-
 .faq-search { display: grid; gap: 0.25rem; max-inline-size: 40rem; }
 .faq-search__label {
 	position: absolute;
@@ -295,7 +293,6 @@
 
 .faq-article__main { min-inline-size: 0; max-inline-size: 46rem; }
 
-.faq-article__head { margin-block-end: 1rem; }
 .faq-article__cat {
 	display: inline-flex;
 	align-items: center;
@@ -313,8 +310,6 @@
 }
 
 .faq-heading > :first-child { overflow-wrap: anywhere; }
-
-.faq-article__title { font-size: 1.625rem; font-weight: 700; line-height: 1.2; }
 
 .faq-anchor {
 	display: inline-grid;

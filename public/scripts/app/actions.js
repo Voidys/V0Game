@@ -27,7 +27,7 @@
  * Built-in actions (below) cover what many pages need: the dialogs, popups, auto-submitting selects,
  * collapsible table sections, character counters.
  */
-import { qsa, OpenPopup } from './core.js';
+import { qsa, store, OpenPopup } from './core.js';
 import { onRender, reload } from './page.js';
 import { Dialog } from './dialog.js';
 import { DestroyMissiles } from './ui.js';
@@ -164,7 +164,7 @@ registerActions({
     if (show) qsa(show).forEach((row) => { row.style.display = ''; });
     qsa(`[data-filter-group="${filterGroup}"]`).forEach((other) => other.classList.toggle('selected', other === button));
     if (button.id && filterGroup) {
-      try { localStorage.setItem(`filter:${window.location.pathname}:${filterGroup}`, button.id); } catch (e) { /* storage unavailable */ }
+      store.set(`filter:${window.location.pathname}:${filterGroup}`, button.id);
     }
   },
   /** missile silo information page: destroy the missiles typed into .missile fields */
@@ -195,8 +195,7 @@ function initMarkup(root) {
 function restoreRowFilters() {
   const groups = new Set(qsa('[data-action="filter-rows"][data-filter-group]').map((button) => button.dataset.filterGroup));
   groups.forEach((group) => {
-    let stored = null;
-    try { stored = localStorage.getItem(`filter:${window.location.pathname}:${group}`); } catch (e) { /* storage unavailable */ }
+    const stored = store.get(`filter:${window.location.pathname}:${group}`);
     const button = stored ? document.getElementById(stored) : null;
     if (button && button.dataset.filterGroup === group && !button.classList.contains('selected')) {
       registry.get('filter-rows')(button);

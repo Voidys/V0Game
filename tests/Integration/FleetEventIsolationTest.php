@@ -97,6 +97,22 @@ final class FleetEventIsolationTest extends GameTestCase
         $this->assertSame('live-worker', $lock($fresh), 'a recent claim stays');
         $this->assertSame('ADM_LOCK', $lock($admin), 'admin locks have no claim time and stay');
     }
+
+    public function testCronDriverReclaimsStaleLocksButPageRequestsDoNot(): void
+    {
+        [$user, $planet] = $this->createPlayer();
+        $now = $this->state->runtime->timestamp;
+        $stale = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'dead-worker', $now + 5000);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [':t' => $now - FlyingFleetHandler::STALE_LOCK_SECONDS - 5, ':id' => $stale]);
+        $lock = fn() => $this->db->selectSingle('SELECT `lock` FROM %%FLEETS_EVENT%% WHERE fleetID = :id;', [':id' => $stale], 'lock');
+
+        $handler = new FlyingFleetHandler($this->db, $this->configs, $this->state, self::container()->get(ErrorReporter::class));
+        $handler->processDue(1);
+        $this->assertSame('dead-worker', $lock(), 'the page path (processDue) leaves the claim alone');
+
+        self::container()->get(\App\Game\Cronjob\FleetEventCronjob::class)->processDueEvents();
+        $this->assertNull($lock(), 'the cron driver releases the abandoned claim');
+    }
 }
 
 /** Mission that always fails (test double for FleetEventIsolationTest). */

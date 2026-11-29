@@ -152,19 +152,21 @@ class TutorialUtil
         $supportClass = $this->getSupportClass($tutorialStep, $USER);
         $translationKey = $tutorialStep['translation_key'];
 
+        // "last" = no enabled step with a higher order: total minus the steps up to this one (saves the next-step query)
+        $position = $this->stepPosition((int) $tutorialStep['order'], (int) $USER['universe']);
         $tutorial = [
             'title' => new \Twig\Markup((string) $LNG['tutorial_title'][$translationKey], 'UTF-8'),
             'text' => new \Twig\Markup((string) $LNG['tutorial_text'][$translationKey], 'UTF-8'),
             'fullfilled' => $supportClass->isFullfilled(),
             'goals' => $supportClass->listGoals(),
             'rewards' => $supportClass->listRewards(),
-            'last' => !$supportClass->hasNext(),
+            'last' => $position['position'] >= $position['total'],
             'skippable' => $tutorialStep['skippable'],
             'order' => $tutorialStep['order'],
             'id' => $tutorialStep['id'],
         ];
 
-        return $tutorial + $this->stepPosition((int) $tutorialStep['order'], (int) $USER['universe']);
+        return $tutorial + $position;
     }
 
     /**

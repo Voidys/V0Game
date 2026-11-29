@@ -146,8 +146,6 @@
 .rl-cmp { display: grid; gap: var(--space-2); }
 .rl-cmp__card { display: grid; gap: var(--space-1); padding: var(--space-2) var(--space-3); border: 1px solid color-mix(in oklab, var(--rl) 55%, var(--c-border)); border-radius: var(--r); }
 .rl-cmp__card.is-none { border-style: dashed; color: var(--c-muted); }
-.rl-cmp__name { font-size: var(--fs-sm); }
-.rl-cmp__name span { color: var(--rl); font-size: var(--fs-xs); }
 .rl-diff { display: grid; gap: 0.15rem; margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
 .rl-diff li { display: flex; justify-content: space-between; gap: var(--space-2); }
 .rl-diff b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; }

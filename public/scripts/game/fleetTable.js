@@ -1,4 +1,4 @@
-import { qs, qsa, now, pad, pretty_number, shortly_number, getRestTimeFormat, setVisibleInterval, clearVisibleInterval, NotifyBox, pageData } from '../app/core.js';
+import { zoneOffset, qs, qsa, now, pad, pretty_number, shortly_number, getRestTimeFormat, setVisibleInterval, clearVisibleInterval, NotifyBox, pageData } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
 import { env } from '../app/env.js';
@@ -40,10 +40,7 @@ const refreshTimers = () => {
   });
 
   for (const fleet of qsa('.aborttime')) {
-    const current = new Date(Date.now());
-    const serverBase = new Date(current.toLocaleString('en-us', { timeZone: env.serverTimezone })).getTime();
-    const localBase = new Date(current.toLocaleString('en-us', { timeZone: env.localTimezone })).getTime();
-    const timeOffset = localBase - serverBase;
+    const timeOffset = zoneOffset(env.serverTimezone, env.localTimezone);
     const cdate = new Date(now().getTime() + timeOffset);
     const startdate = new Date(new Date(1000 * parseInt(fleet.getAttribute('starttime'))).toLocaleString('en-US', { timeZone: env.localTimezone }));
     cdate.setMilliseconds(cdate.getMilliseconds() + (cdate - startdate));

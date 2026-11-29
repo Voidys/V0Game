@@ -125,7 +125,8 @@ class FlyingFleetHandler
      * Claims the due events of a universe (sets a fresh random lock token on all unlocked `fleets_event` rows with
      * time <= now) in a short transaction of their own, runs them (run()) and releases the events that were not
      * reached. Atomic claims make parallel callers (page requests, the cron task, `app:fleets:run`) safe: no event is
-     * processed twice. A deadlock that outlasts the retries of Database::transactional() is thrown.
+     * processed twice. Does not reclaim stale locks (the cron callers call reclaimStaleLocks() first). A deadlock that
+     * outlasts the retries of Database::transactional() is thrown.
      *
      * @return int number of claimed events
      */
@@ -134,7 +135,7 @@ class FlyingFleetHandler
         $token = getRandomString();
         $db = $this->db;
 
-        $this->reclaimStaleLocks($universe);
+        // Stale locks are released by the cron callers (reclaimStaleLocks()), not on every page request.
 
         // Nothing due is the usual case on a page request: one plain read instead of transaction + UPDATE + commit.
         // An event that becomes due right after this read is claimed by the next caller, as before.

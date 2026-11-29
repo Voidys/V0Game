@@ -769,7 +769,6 @@ kbd {
   .alert__body { padding-inline-end: 3.75rem; }
   .galaxy-mark { padding: 0.65rem; margin: -0.65rem; }
   .queue-strip .build-queue__action button { inline-size: 2.5rem; block-size: 2.5rem; }
-  .build-queue__requeue { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: var(--space-1); }
   .pl-moon { position: relative; }
   .pl-moon::after { content: ""; position: absolute; inset: -0.7rem; }
   :where(.content, .modal) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"], [type="reset"]), select, textarea) { font-size: max(1rem, 16px); }
@@ -789,7 +788,7 @@ kbd {
   }
   .card__watch { padding: 0.75rem; margin: -0.75rem; }
   /* message tools, simulator clear/toolbar buttons, cargo "max" */
-  .content .message-tools .msg-act, .content .mail__tools .msg-act, .sim .sim-clear.sim-clear { inline-size: 2.5rem; block-size: 2.5rem; min-block-size: 2.5rem; }
+  .content .mail__tools .msg-act, .sim .sim-clear.sim-clear { inline-size: 2.5rem; block-size: 2.5rem; min-block-size: 2.5rem; }
   .sim .sim-toolbar :is(button, a, input) { min-block-size: 2.5rem; }
   .content .sim-dock :is(button, a) { min-block-size: 2.5rem; }
   .content .notes-table td.ctr { padding-block: 0.5rem; }
@@ -812,7 +811,6 @@ kbd {
   .content, .alert, .alert__body > .icon, .sidenav, .resource__bar::after, .skip-link, .sidebar-backdrop, .tabbar__item, .tabbar__item .icon { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
-
 
 /* "x new messages" after login (layout.full, once per login) */
 .login-notice {
@@ -921,7 +919,6 @@ kbd {
   .shell { display: block; }
 }
 
-
 /* filled signal buttons: the head's unlayered .colorPositive (text colour) must not paint the label in the same
    colour as the accent background (base.css fills button.colorPositive with the accent) */
 :is(button, input[type="submit"], input[type="button"], a.btn, .btn).colorPositive { color: var(--c-accent-ink); }
@@ -937,13 +934,10 @@ kbd {
   filter: none;
 }
 .card__foot .build_submit--locked,
-.tt-locked .tt-node > :not(.tt-info),
 .prod-zero,
 .is-gone > *,
 .flyingFleets .fl-res__item.is-zero,
-.mail-cat.is-empty:not(.is-active),
-.msg-cats > .is-empty { opacity: 1; color: var(--c-muted); }
-.tt-locked .tt-node .tt-name { color: var(--c-muted); }
+.mail-cat.is-empty:not(.is-active) { opacity: 1; color: var(--c-muted); }
 input.fleet-amount::placeholder { opacity: 1; }
 .card__watch, .tt-info { opacity: 1; color: var(--c-muted); }
 .card__watch:hover, .tt-info:is(:hover, :focus-visible) { color: var(--c-text); }

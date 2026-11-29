@@ -3,7 +3,7 @@
  * static durations (.statictime[timestamp]), arrival clocks (.statictimer[data-time]) and the missile
  * flight time (#irakFlyTime). All derive from absolute server time, so hidden tabs can skip ticks.
  */
-import { qsa, now, pad, getFormatedDate, getFormatedTime, getRestTimeFormat } from './core.js';
+import { qsa, now, arrivalClock, getFormatedDate, getFormatedTime, getRestTimeFormat } from './core.js';
 
 const startTime = () => window.startTime ?? now().getTime();
 const elapsed = () => (now().getTime() - startTime()) / 1000;
@@ -32,10 +32,7 @@ function staticTimes() {
   qsa('.statictime').forEach((el) => { el.textContent = getRestTimeFormat(el.getAttribute('timestamp')); });
 
   qsa('.statictimer').forEach((el) => {
-    const arrival = new Date(new Date(parseInt(el.dataset.time, 10) * 1000)
-      .toLocaleString('en-US', { timeZone: window.localtimezonestring }));
-    const days = Math.floor((arrival - now()) / 864e5);
-    el.textContent = `${days > 0 ? `${days}T ` : ''}${pad(arrival.getHours(), 2)}:${pad(arrival.getMinutes(), 2)}:${pad(arrival.getSeconds(), 2)}`;
+    el.textContent = arrivalClock(parseInt(el.dataset.time, 10), window.localtimezonestring);
   });
 
   const missile = document.getElementById('irakFlyTime');

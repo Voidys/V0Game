@@ -5,6 +5,7 @@
  * Panels without JS stay readable: the template renders all panels, the first one visible.
  */
 import { onRender } from './page.js';
+import { store } from './core.js';
 
 /** Activates one tab and shows its panel, moving focus if asked and remembering the choice. */
 function select(root, key, focus) {
@@ -22,7 +23,7 @@ function select(root, key, focus) {
   for (const panel of root.querySelectorAll('.tabs__panel')) {
     panel.hidden = panel.dataset.tab !== key;
   }
-  try { localStorage.setItem(`tabs:${root.dataset.tabs}`, key); } catch { /* storage unavailable */ }
+  store.set(`tabs:${root.dataset.tabs}`, key);
 }
 
 /** Sets up a tab group and restores the last saved tab, falling back to the first one. */
@@ -31,10 +32,8 @@ function init(root) {
   if (!tabs.length) return;
   const keys = tabs.map((tab) => tab.dataset.tab);
   let start = keys[0];
-  try {
-    const saved = localStorage.getItem(`tabs:${root.dataset.tabs}`);
-    if (keys.includes(saved)) start = saved;
-  } catch { /* storage unavailable */ }
+  const saved = store.get(`tabs:${root.dataset.tabs}`);
+  if (keys.includes(saved)) start = saved;
   const hash = location.hash.startsWith('#tab-') ? location.hash.slice(5) : '';
   if (keys.includes(hash)) start = hash;
   select(root, start, false);

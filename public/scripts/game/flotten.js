@@ -1,4 +1,4 @@
-import { qsa, on, getJSON, post, serialize, pretty_number, dezInt, pad, getFormatedDate, setVisibleInterval, clearVisibleInterval, NotifyBox, now, show, hide, pageData } from '../app/core.js';
+import { zoneOffset, qsa, on, getJSON, post, serialize, pretty_number, dezInt, pad, getFormatedDate, setVisibleInterval, clearVisibleInterval, NotifyBox, now, show, hide, pageData } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
 import { env } from '../app/env.js';
@@ -1008,10 +1008,7 @@ const showMissionInSummary = (radio) => {
 /** Live arrival time of the flight in the player's timezone (page element #arr_time, `duration` attribute in seconds), with a day prefix "nT" for more than a day. */
 const updateArrival = () => {
   const arrival = document.getElementById('arr_time');
-  const current = new Date(Date.now());
-  const serverOffsetBase = new Date(current.toLocaleString('en-us', { timeZone: env.serverTimezone })).getTime();
-  const localBase = new Date(current.toLocaleString('en-us', { timeZone: env.localTimezone })).getTime();
-  const timeOffset = localBase - serverOffsetBase;
+  const timeOffset = zoneOffset(env.serverTimezone, env.localTimezone);
   const formatAt = (seconds) => {
     const nd = new Date(now().getTime() + timeOffset + seconds * 1000);
     const days = Math.floor((nd - now()) / (1000 * 60 * 60 * 24));

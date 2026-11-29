@@ -196,6 +196,12 @@ export function shortly_number(number, significant = false) {
   return pretty_number(negate * value, decimal ? 1 : 0) + (key !== 0 ? `&nbsp;${units[key]}` : '');
 }
 
+/** localStorage that never throws (private mode, blocked storage): get() gives null, set() does nothing. */
+export const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* storage unavailable */ } },
+};
+
 // ---------------------------------------------------------------------------------------- time
 
 /** Left-pads the number to `size` digits with zeros. */
@@ -211,6 +217,24 @@ export function dezInt(num, size, prefix = '0') {
 
 /** current server time (window.serverTime is defined by the layout) */
 export const now = () => (window.serverTime instanceof Date ? window.serverTime : new Date());
+
+/**
+ * Arrival clock "2T 14:03:09" (day prefix when more than a day away) of a unix timestamp in the given time zone.
+ * @param {number} seconds unix timestamp
+ * @param {string} [timeZone] IANA zone, default the browser's
+ */
+export function arrivalClock(seconds, timeZone) {
+  const arrival = new Date(new Date(seconds * 1000).toLocaleString('en-US', { timeZone: timeZone || undefined }));
+  const days = Math.floor((arrival - now()) / 864e5);
+  return `${days > 0 ? `${days}T ` : ''}${pad(arrival.getHours(), 2)}:${pad(arrival.getMinutes(), 2)}:${pad(arrival.getSeconds(), 2)}`;
+}
+
+/** Milliseconds the local zone is ahead of the server zone right now. */
+export function zoneOffset(serverZone, localZone) {
+  const current = new Date();
+  const wall = (timeZone) => new Date(current.toLocaleString('en-us', { timeZone })).getTime();
+  return wall(localZone) - wall(serverZone);
+}
 
 /**
  * Formats a point in time with the placeholders [d] [D] [m] [M] [j] [Y] [y] [G] [H] [i] [s] (day, weekday name,

@@ -1597,3 +1597,12 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 - Bots ignore recalled attacks/probes in `stepThreats`; ACS invitations respect "block private messages", the PM rate limit and max 15 invitees (`fl_acs_full`); alliance settings clamp stats/diplo flags and minimum points.
 - Installer steps 1-4 redirect once an admin exists; `source_url` validated as http(s) and only rendered as such; admin renames (account editor, quick editor, alliances) use the player name rules and uniqueness check (`ad_name_invalid`, `ad_name_exists`); quick editor scoped to the emulated universe.
 - Account lobby: correct page titles, no empty "your universes" section, one h1.
+
+## 199. Performance round
+
+- Measured per page with performance_schema digests: game pages 65-90 ms, no N+1 left on any game/admin/account page (page-specific queries run once each; empire updates each planet once by design).
+- Per-request overhead -6 queries on every game page (buildings 32 → 26): stale fleet-event locks are reclaimed by the cron task only (`FleetEventCronjob`), not by every page; tutorial `tutorial_universe` loaded lazily in `isEnabled()`, "last step" derived from the position query; the player's own account id and deletion notice reuse the account row loaded at authentication.
+- Turbo 8.0.23 minified with esbuild (204 → 94 KB, gzip 45 → 26 KB).
+- Shared JS helpers in `app/core.js`: `arrivalClock()`, `zoneOffset()`, `store` (localStorage that never throws) replace copies in timers, live events, fleet table/fleet steps, actions, tabs, techtree, overview; unused `readChartData` removed.
+- Dead CSS selectors removed from 11 app stylesheets (content.css old messages/galaxy grid/tutorial/repair blocks, duplicate `.center`), -14 KB raw.
+- Empire: no empty `class=""` attributes (-6 KB per page).

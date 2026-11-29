@@ -191,7 +191,6 @@
   input[type="checkbox"], input[type="radio"] { accent-color: var(--c-accent); }
   textarea { width: 100%; resize: vertical; }
 
-
   /* tables keep the classic header/cell grid */
   table { width: 100%; }
   th, td { padding: 0.35rem var(--space-3); }
@@ -338,7 +337,6 @@
     &.is-active { background: var(--c-accent-soft); }
   }
   .build-queue__item--free { background: transparent; color: var(--c-muted); }
-  .build-queue__pos { text-align: center; color: var(--c-muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
   .build-queue__name {
     min-width: 0;
     overflow: hidden;
@@ -348,12 +346,6 @@
     font-size: var(--fs-md);
     text-align: start;
     form { display: inline; }
-  }
-  .build-queue__requeue {
-    all: unset;
-    cursor: pointer;
-    &:hover { color: var(--c-text); }
-    &:focus-visible { outline: 0.125rem solid var(--focus-color); }
   }
   .build-queue__time { text-align: end; font-family: var(--font-mono); font-size: var(--fs-sm); }
   .build-queue__end { text-align: end; font-family: var(--font-mono); font-size: var(--fs-xs); white-space: nowrap; }
@@ -383,7 +375,6 @@
     .build-queue { --row-h: 2.75rem; }
     .build-queue__item { grid-template-columns: 1.25rem minmax(0, 1fr) auto auto; gap: var(--space-1) var(--space-2); padding-inline: var(--space-3); }
     .build-queue__end { display: none; }
-    .build-queue__cancel-label { display: none; }
   }
 
   /* ---------------------------------------------------------------- modal (native <dialog>) */
@@ -410,9 +401,8 @@
   .modal--alert { width: min(28rem, calc(100vw - 2rem)); padding: var(--space-3) var(--space-4); }
   .modal__message { margin: 0 0 var(--space-4); white-space: pre-line; overflow-wrap: anywhere; }
   .modal__actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
-  .modal__header, .modal__foot { padding: var(--space-3) var(--space-4); }
+  .modal__header { padding: var(--space-3) var(--space-4); }
   .modal__header { border-block-end: 0.0625rem solid var(--c-border); }
-  .modal__foot { border-block-start: 0.0625rem solid var(--c-border); }
   .modal__input { box-sizing: border-box; width: 100%; margin: 0 0 var(--space-4); }
   /* destructive confirmation (Dialog.confirm danger): the OK button carries the negative colour */
   .modal__actions .btn--danger { border-color: var(--c-negative); background: var(--c-negative); color: var(--c-accent-ink, #fff); }
@@ -615,18 +605,11 @@
   .text-right { text-align: right; }
   .nowrap { white-space: nowrap; }
   .bold { font-weight: 700; }
-  .float-left { float: left; }
-  .float-right { float: right; }
   .clickable { cursor: pointer; }
   .block { display: block; }
-  .inline-block { display: inline-block; }
   .table-fixed { table-layout: fixed; }
-  .w-50 { width: 50%; }
   .w-100 { width: 100%; }
   .m-0 { margin: 0; }
-  .mt-2 { margin-top: var(--space-2); }
-  .mb-2 { margin-bottom: var(--space-2); }
-  .p-0 { padding: 0; }
 }
 
 /* bot check (scripts/app/pow.js): honeypot field out of sight for humans and screen readers */

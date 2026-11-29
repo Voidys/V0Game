@@ -24,7 +24,7 @@ abstract class AbstractTutorialSupport
      * @var Database
      */
     protected array $tutorialStep;
-    /** @var array<mixed> */
+    /** @var array<mixed> loaded on first use (isEnabled()), not on every page */
     protected array $tutorialUniverse;
     /** @var array<mixed> */
     protected array $tutorialGoals;
@@ -36,7 +36,7 @@ abstract class AbstractTutorialSupport
     protected array $planet;
 
     /**
-     * Loads tutorial_universe, the player's tutorial goals and the still unclaimed rewards of the step; the goals are checked against the player's main planet.
+     * Loads the player's tutorial goals and the still unclaimed rewards of the step; the goals are checked against the player's main planet.
      *
      * @param array<string, mixed> $USER
      * @param array<mixed> $tutorialStep
@@ -53,13 +53,6 @@ abstract class AbstractTutorialSupport
 
         $this->tutorialStep = $tutorialStep;
         $tutorialID = $tutorialStep['id'];
-
-        $sql = "SELECT * FROM %%TUTORIAL_UNIVERSE%% WHERE `tutorialID` = :tutorialID AND `universe` = :universe;";
-        $result = $this->db->selectSingle($sql, [
-            ':tutorialID' => $tutorialID,
-            ':universe' => $this->user['universe'],
-        ]);
-        $this->tutorialUniverse = is_array($result) ? $result : [];
 
         $sql = "SELECT tg.*, ug.`fullfilled`, ug.`skipped` FROM %%TUTORIAL_GOALS%% tg
             JOIN %%USERS_TUTORIAL_GOAL%% ug ON ug.`tutorialGoalID` = tg.`id`
@@ -349,8 +342,15 @@ abstract class AbstractTutorialSupport
      */
     public function isEnabled(): bool
     {
-        return $this->tutorialStep['enabled'] == 1
-            && (!isset($this->tutorialUniverse) || $this->tutorialUniverse['enabled'] == 1);
+        if (!isset($this->tutorialUniverse)) {
+            $result = $this->db->selectSingle('SELECT * FROM %%TUTORIAL_UNIVERSE%% WHERE `tutorialID` = :tutorialID AND `universe` = :universe;', [
+                ':tutorialID' => $this->tutorialStep['id'],
+                ':universe' => $this->user['universe'],
+            ]);
+            $this->tutorialUniverse = is_array($result) ? $result : [];
+        }
+
+        return $this->tutorialStep['enabled'] == 1 && ($this->tutorialUniverse['enabled'] ?? 0) == 1;
     }
 
     /**

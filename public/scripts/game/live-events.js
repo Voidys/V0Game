@@ -1,4 +1,4 @@
-import { qs, qsa, now, pad, getRestTimeFormat, getJSON, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
+import { qs, qsa, now, arrivalClock, getRestTimeFormat, getJSON, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
 import { onPage } from '../app/page.js';
 import { env } from '../app/env.js';
 
@@ -29,11 +29,7 @@ const elapsed = () => (now().getTime() - env.startTime) / 1000;
 const listedKeys = (list) => qsa('[data-event-key]', list).map((li) => li.dataset.eventKey);
 
 /** Arrival clock text in the player's time zone ("2T 14:03:09" with a day prefix), as app/timers.js writes it. */
-function arrivalText(timestamp) {
-  const arrival = new Date(new Date(timestamp * 1000).toLocaleString('en-US', { timeZone: window.localtimezonestring || undefined }));
-  const days = Math.floor((arrival - now()) / 864e5);
-  return `${days > 0 ? `${days}T ` : ''}${pad(arrival.getHours(), 2)}:${pad(arrival.getMinutes(), 2)}:${pad(arrival.getSeconds(), 2)}`;
-}
+const arrivalText = (timestamp) => arrivalClock(timestamp, window.localtimezonestring);
 
 /** One list row from the template. */
 function buildRow(template, event, highlight) {

@@ -4,7 +4,7 @@
  * Data: the `techtree-data` island (nodes with requirements, labels); the cards are rendered by the template.
  * The page state below is rebuilt by the init for every Turbo visit; its listeners and observer are removed on leaving.
  */
-import { pageData } from '../app/core.js';
+import { pageData, store } from '../app/core.js';
 import { onPage } from '../app/page.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -292,7 +292,7 @@ function showPanel(group, focusTab) {
   layoutEdges(graphs.get(state.panel));
   highlight();
   renderDetail();
-  try { localStorage.setItem(STORAGE_KEY, group); } catch (error) { /* storage unavailable */ }
+  store.set(STORAGE_KEY, group);
 }
 
 onPage(import.meta.url, () => {
@@ -314,10 +314,8 @@ onPage(import.meta.url, () => {
   const ac = new AbortController();
   const tabs = [...root.querySelectorAll('.tt-tab')];
   let start = tabs[0].dataset.group;
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (tabs.some((tab) => tab.dataset.group === saved)) start = saved;
-  } catch (error) { /* storage unavailable */ }
+  const saved = store.get(STORAGE_KEY);
+  if (tabs.some((tab) => tab.dataset.group === saved)) start = saved;
 
   root.addEventListener('click', (event) => {
     const tab = event.target.closest('.tt-tab');

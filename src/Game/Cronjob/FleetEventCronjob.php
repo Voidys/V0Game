@@ -51,6 +51,7 @@ class FleetEventCronjob extends AbstractCronjobTask
                 }
 
                 $this->useUniverse($universe);
+                $this->fleetHandler->reclaimStaleLocks($universe);
                 $claimed += $this->fleetHandler->processDue($universe);
             }
         } finally {

@@ -1,4 +1,4 @@
-import { qs, qsa, now, getRestTimeFormat, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
+import { qs, store, qsa, now, getRestTimeFormat, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
 import { onPage } from '../app/page.js';
 import { env } from '../app/env.js';
 
@@ -21,16 +21,14 @@ function initAccordions() {
     const key = 'accordion:' + details.dataset.key;
     const forced = details.dataset.forceOpen === '1';
     const closedByDefault = details.dataset.default === 'closed';
-    try {
-      const stored = localStorage.getItem(key);
-      if (forced) details.open = true;
-      else if (stored === 'closed') details.open = false;
-      else if (stored === 'open') details.open = true;
-      else details.open = !closedByDefault;
-    } catch (e) { details.open = forced || !closedByDefault; }
+    const stored = store.get(key);
+    if (forced) details.open = true;
+    else if (stored === 'closed') details.open = false;
+    else if (stored === 'open') details.open = true;
+    else details.open = !closedByDefault;
     details.addEventListener('toggle', () => {
       if (forced) { details.open = true; return; }
-      try { localStorage.setItem(key, details.open ? 'open' : 'closed'); } catch (e) { /* ignore */ }
+      store.set(key, details.open ? 'open' : 'closed');
     });
   });
 }

@@ -203,7 +203,8 @@
         <td class="num">{{ pretty_number(avgBuildings[elementID], 1) }}</td>
         {% for planetID, build in buildArray %}
           <td class="num">
-            <span {% if empireList.buildable[elementID][planetID] %}class="{% if enableHiglightBuildable == "true" %}colorPositive{% endif %}"{% else %}class="{% if enableHiglightNonBuildable == "true" %}colorNegative{% endif %}"{% endif %}>{{ pretty_number(build) }}</span>
+            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
+            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(build) }}</span>
             {% if empireList.currentBuilding[planetID]==elementID %}
               <span class="colorNeutral"> ⬆ {{ empireList.currentBuildinglvl[planetID] }}</span>
             {% endif %}
@@ -226,7 +227,8 @@
         {% for planetID, tech in techArray %}
           {% if empireList.tech[elementID][planetID] >= 0 %}
             <td class="num">
-              <span {% if empireList.buildable[elementID][planetID] %}class="{% if enableHiglightBuildable == "true" %}colorPositive{% endif %}"{% else %}class="{% if enableHiglightNonBuildable == "true" %}colorNegative{% endif %}"{% endif %}>{{ pretty_number(tech) }}</span>
+              {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
+              <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(tech) }}</span>
               {% if planetID==researchq_planet and elementID== researchq_id %}<span class="colorNeutral"> ⬆ {{ researchq_lvl }}</span>{% endif %}
             </td>
           {% else %}
@@ -254,7 +256,8 @@
         </td>
         {% for planetID, fleet in fleetArray %}
           <td class="num">
-            <span {% if empireList.buildable[elementID][planetID] %}class="{% if enableHiglightBuildable == "true" %}colorPositive{% endif %}"{% else %}class="{% if enableHiglightNonBuildable == "true" %}colorNegative{% endif %}"{% endif %}>{{ pretty_number(fleet) }}</span>
+            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
+            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(fleet) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
               <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}
@@ -281,7 +284,8 @@
         </td>
         {% for planetID, defence in defenceArray %}
           <td class="num">
-            <span {% if empireList.buildable[elementID][planetID] %}class="{% if enableHiglightBuildable == "true" %}colorPositive{% endif %}"{% else %}class="{% if enableHiglightNonBuildable == "true" %}colorNegative{% endif %}"{% endif %}>{{ pretty_number(defence) }}</span>
+            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
+            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(defence) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
               <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}
@@ -308,7 +312,8 @@
         </td>
         {% for planetID, missile in missileArray %}
           <td class="num">
-            <span {% if empireList.buildable[elementID][planetID] %}class="{% if enableHiglightBuildable == "true" %}colorPositive{% endif %}"{% else %}class="{% if enableHiglightNonBuildable == "true" %}colorNegative{% endif %}"{% endif %}>{{ pretty_number(missile) }}</span>
+            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
+            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(missile) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
               <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}

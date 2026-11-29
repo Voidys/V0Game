@@ -81,10 +81,6 @@ textarea {
 	text-align: end;
 }
 
-.center {
-	text-align: center;
-}
-
 .top {
 	vertical-align: top;
 }
@@ -208,18 +204,6 @@ textarea {
 	cursor: pointer;
 }
 
-.hoverinfo {
-	min-inline-size: 9.375rem;
-	max-inline-size: 15.625rem;
-	min-block-size: 1.25rem;
-	max-block-size: 2.5rem;
-
-	& img {
-		inline-size: 5.25rem;
-		block-size: 5.25rem;
-	}
-}
-
 .tip {
 	display: none;
 	padding: 0.4375rem;
@@ -258,13 +242,6 @@ textarea {
 	block-size: 1rem;
 	cursor: pointer;
 	background: url(../../images/false.webp) scroll no-repeat 0 0 transparent;
-}
-
-.watchlist-fav-button {
-	position: absolute;
-	inset-block-start: 0.1875rem;
-	inset-inline-end: 0.3125rem;
-	cursor: pointer;
 }
 
 /* ------------------------------------------------------------------ spy report */
@@ -376,35 +353,6 @@ textarea {
 	inline-size: 65%;
 }
 
-.repairShipHeader {
-	border-radius: var(--radius) var(--radius) 0 0;
-	padding: 0.375rem;
-	overflow: auto;
-	background: #256b99;
-
-	& a:hover {
-		color: #e62cf7;
-		font-weight: bold;
-	}
-}
-
-.repairShipContainer {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	background: #212121;
-}
-
-.repairShipContainerContent {
-	inline-size: 50%;
-	line-height: 1.4;
-	padding: 0.625rem;
-	text-align: center;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
 /* ------------------------------------------------------------------ tutorial */
 
 .tutorial {
@@ -428,85 +376,7 @@ textarea {
 	cursor: pointer;
 }
 
-.tutorial-text {
-	text-align: start;
-	grid-column: 1 / auto;
-	grid-row: 1 / 1;
-}
-
-.tutorial-goals,
-.tutorial-goals ul {
-	text-align: start;
-	grid-column: 2 / 2;
-	grid-row: 1 / 1;
-	padding: 0 0 0 1.25rem;
-}
-
-.tutorial-text a,
-.tutorial-goals a {
-	text-decoration: underline;
-}
-
-.tutorial-buttons {
-	grid-column: 1 / 3;
-	grid-row: 2 / 2;
-	padding: 0.625rem 0 0;
-}
-
 /* ------------------------------------------------------------------ messages */
-
-/* Page layout: category tabs, toolbar (search + filters), bulk bar (select all, action, pages), message list.
-   Each category and message carries its colour as --cat (set in the template). Message headers share one
-   column grid, so sender, subject and date line up from message to message like a table. */
-.msg-title {
-	margin: 0 0 0.75rem;
-	text-align: center;
-	font-size: 1.2em;
-}
-
-.msg-nav { container-type: inline-size; }
-
-/* 14 categories: two even rows of seven; three compact columns on narrow screens */
-.msg-cats {
-	display: grid;
-	grid-template-columns: repeat(7, minmax(0, 1fr));
-	gap: 0.25rem;
-}
-
-@container (max-width: 44rem) {
-	.msg-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.msg-cat { min-height: 2.75rem; padding: 0.25rem; font-size: var(--fs-sm); }
-}
-
-.msg-cat {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.125rem;
-	min-height: 3.25rem;
-	padding: 0.375rem 0.5rem;
-	border-bottom: 0.125rem solid transparent;
-	background-color: color-mix(in srgb, var(--cat) 7%, transparent);
-	color: var(--cat);
-	text-align: center;
-	text-decoration: none;
-	overflow-wrap: break-word;
-	hyphens: auto;
-	transition: background-color 0.15s;
-
-	&:hover,
-	&:focus-visible { background-color: color-mix(in srgb, var(--cat) 20%, transparent); text-decoration: none; }
-	&.active { border-bottom-color: var(--cat); background-color: color-mix(in srgb, var(--cat) 24%, transparent); font-weight: bold; }
-	&.is-empty { opacity: 0.55; }
-}
-
-.msg-cat__count {
-	font-size: var(--fs-sm);
-	font-variant-numeric: tabular-nums;
-
-	& b { font-weight: normal; }
-	.has-unread & b { font-weight: bold; }
-}
 
 .msg-quick {
 	display: flex;
@@ -530,7 +400,6 @@ textarea {
 }
 
 /* toolbar and bulk bar: start | end, wrapping on narrow screens */
-.msg-toolbar,
 .msg-bulk {
 	display: flex;
 	flex-wrap: wrap;
@@ -539,105 +408,10 @@ textarea {
 	padding-block: 0.375rem;
 }
 
-.msg-toolbar { border-block: 0.0625rem solid rgb(128 128 128 / 0.3); }
 .msg-search { flex: 1 1 18rem; }
-.msg-filters { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-inline-start: auto; }
-.msg-filters .button.active { font-weight: bold; text-decoration: underline; }
-.msg-select-all { display: inline-flex; align-items: center; white-space: nowrap; cursor: pointer; }
 .msg-bulk .control-group { flex-wrap: wrap; }
-.msg-pages { margin-inline-start: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.msg-pages > * { margin-inline-start: 0.125rem; }
-
-/* list */
-.messages-container {
-	display: flex;
-	flex-direction: column;
-	gap: 0.375rem;
-	padding-block: 0.25rem;
-}
-
-.message-group {
-	display: flex;
-	flex-direction: column;
-	gap: 0.375rem;
-}
-
-/* a real conversation/group (two or more messages) gets a frame; single messages don't */
-.message-group:has(> .message-item + .message-item) {
-	padding: 0.25rem;
-	border: 0.0625rem dashed rgb(128 128 128 / 0.5);
-}
-
-.message-item {
-	border: 0.0625rem solid color-mix(in srgb, var(--cat) 45%, transparent);
-	border-inline-start: 0.25rem solid color-mix(in srgb, var(--cat) 45%, transparent);
-
-	&.message-unread {
-		border-inline-start-color: var(--cat);
-		background-color: color-mix(in srgb, var(--cat) 8%, transparent);
-	}
-}
-
-.message-head {
-	display: grid;
-	grid-template-columns: auto 10rem minmax(0, 1fr) minmax(0, 1.5fr) 10.5rem 6rem;
-	grid-template-areas: "sel type from subj date tools";
-	align-items: center;
-	gap: 0.25rem 0.75rem;
-	padding: 0.375rem 0.5rem;
-	background-color: color-mix(in srgb, var(--cat) 6%, transparent);
-}
 
 .message-select { grid-area: sel; }
-.message-type { grid-area: type; color: var(--cat); }
-.message-details { display: contents; }
-.message-from { grid-area: from; overflow-wrap: anywhere; }
-.message-subject { grid-area: subj; font-weight: bold; overflow-wrap: anywhere; }
-.message-head .spy-report-collapsed-title { grid-row: 1; grid-column: from-start / subj-end; padding: 0; }
-.message-date { grid-area: date; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.message-receiver { grid-column: from-start / -1; font-size: var(--fs-sm); opacity: 0.8; }
-.message-fw { color: #FF6699; }
-
-.message-tools {
-	grid-area: tools;
-	display: flex;
-	justify-content: flex-end;
-	align-items: center;
-	gap: 0.375rem;
-
-	& img { display: block; }
-}
-
-.message-new {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.125rem;
-	color: red;
-	font-weight: bold;
-	font-size: var(--fs-sm);
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-
-.message-content {
-	padding: 0.5rem 0.75rem 0.625rem;
-	border-top: 0.0625rem dashed color-mix(in srgb, var(--cat) 30%, transparent);
-	overflow-wrap: anywhere;
-}
-
-@media (max-width: 64rem) {
-	/* tablets and phones: type + tools on top, sender + date, subject below */
-	.message-head {
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		grid-template-areas:
-			"sel type tools"
-			". from date"
-			". subj subj";
-	}
-
-	.message-head .spy-report-collapsed-title { grid-row: auto; grid-area: subj; }
-	.msg-pages { margin-inline-start: 0; }
-}
 
 /* receiver search (write message) */
 
@@ -696,42 +470,6 @@ textarea {
 .galaxy-pos--taken { --signal-positive-local: var(--galaxy-pos-taken); --signal-negative-local: var(--galaxy-pos-taken); }
 .galaxy-pos--own { --signal-positive-local: var(--galaxy-pos-own); --signal-negative-local: var(--galaxy-pos-own); }
 
-.galaxy-grid-container {
-	display: grid;
-	grid-template-columns: 2.1875rem 1fr 3.3125rem 0.8fr 1fr 0.7fr;
-}
-
-.galaxy-grid-row {
-	display: grid;
-	grid-template-columns: subgrid;
-	gap: 0.125rem;
-	margin-block-end: 0.125rem;
-	grid-column: span 8;
-
-	&.legende {
-		grid-template-columns: 1fr auto;
-	}
-
-	&.info {
-		grid-template-columns: 1fr 1fr;
-	}
-
-	&.sync {
-		grid-template-columns: 1fr 1fr 1fr 3fr;
-	}
-
-}
-
-.galaxy-grid-header {
-	display: flex;
-	align-items: center;
-	font-weight: bold;
-	text-align: center;
-	background: linear-gradient(180deg, rgba(20, 30, 38, 1) 43%, rgb(6 7 8) 100%);
-	color: #fff;
-	padding: 0.3125rem;
-}
-
 .galaxy-grid-item {
 	display: flex;
 	column-gap: 0.3125rem;
@@ -761,18 +499,6 @@ textarea {
 		justify-content: flex-start;
 		gap: 0.3rem;
 		flex-wrap: wrap;
-	}
-
-	&.span2 {
-		grid-column: span 2;
-	}
-
-	&.span3 {
-		grid-column: span 3;
-	}
-
-	&.span5 {
-		grid-column: span 5;
 	}
 
 	&.span6 {
@@ -895,9 +621,6 @@ textarea {
 		display: block;
 	}
 
-	.tutorial-goals {
-		padding: 0.625rem 0 0;
-	}
 }
 
 @media screen and (max-width: 43.6875rem) {
@@ -915,10 +638,6 @@ textarea {
 
 	.tutorial {
 		display: block;
-	}
-
-	.tutorial-goals {
-		padding: 0.625rem 0 0;
 	}
 
 	/* mobile menu: shown while the invisible checkbox is checked */
@@ -953,50 +672,6 @@ textarea {
 		& .fleet-col-mission {
 			inset-inline-start: 2.25rem;
 			min-inline-size: 4.5rem;
-		}
-	}
-
-	/* overview: with a moon, keep the planet on the left (like the no-moon layout) and move the
-	   moon below it, so the info text keeps its column */
-	.infos.infos-with-moon {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		align-items: center;
-	}
-
-	.infos-with-moon > .planeto {
-		grid-column: 1 / -1;
-	}
-
-	.infos-with-moon > .moon {
-		grid-column: 1;
-		grid-row: 3;
-		float: none;
-		inline-size: auto;
-		padding-block-start: 0;
-
-		& img {
-			/* override the inline "margin: 20% 0 5px" from the template */
-			margin: 0 0 0.3125rem !important;
-		}
-
-		& + .planeth {
-			grid-column: 1;
-			grid-row: 2;
-			/* flex centres the image and neutralises its inline float */
-			display: flex;
-			justify-content: center;
-
-			/* same size as the moon image, so the text column gets more room */
-			& img {
-				inline-size: 6.25rem;
-				block-size: 6.25rem;
-			}
-
-			& + .planeth {
-				grid-column: 2;
-				grid-row: 2 / span 2;
-			}
 		}
 	}
 }
@@ -1124,8 +799,6 @@ textarea {
 	padding-left: 15px;
 }
 
-
-
 /* changelog */
 .changelog-text {
 	padding: 0 10px;
@@ -1173,11 +846,6 @@ textarea {
 .fleet-noreturn { min-block-size: 3.125rem; }
 
 /* fleet overview: slot counters in three columns, running fleet times, resource tooltip */
-.fleet-slots { display: flex; }
-.fleet-slot { flex: 1 1 0; }
-.fleet-slot--start { text-align: left; }
-.fleet-slot--center { text-align: center; }
-.fleet-slot--end { text-align: right; }
 .fleet-active-time { color: lime; }
 .tt-fleet-res { width: 12.5rem; }
 .tt-fleet-res td { width: 50%; color: white; }
@@ -1192,17 +860,14 @@ textarea {
 .news-title { font-size: 1.25rem; font-weight: 700; text-decoration: underline; }
 .event-list { list-style-type: none; }
 .event-list li { padding: 0.1875rem; }
-.timer-muted { color: #7F7F7F; }
 .planet-thumb { display: inline-block; margin: 0.3125rem; }
-.infos .planeth img { float: left; }
 .infos .moon img { margin: 20% 0 0.3125rem; }
 
 /* galaxy */
 .galaxy-rank-leader { color: yellow; }
 .galaxy-rank-diplo { color: orange; }
 .tt-galaxy { width: 15rem; }
-.tt-galaxy-icon, .tt-galaxy-label { width: 5rem; }
-.tt-galaxy-label { width: 13.75rem; }
+.tt-galaxy-icon { width: 5rem; }
 
 /* fleet dealer */
 .fleet-dealer-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.25rem; align-items: start; }
@@ -1211,14 +876,10 @@ textarea {
 .fleet-dealer-body p { margin-block: 0 0.625rem; }
 @media (max-width: 40rem) { .fleet-dealer-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* shipyard / repair dock: info box, wreck list link */
-.repair-infobox { border: 0.125rem solid red; text-align: center; background: transparent; padding: 0.3125rem; margin: 0 0 1rem; }
-
 /* mission choice of fleet step 2 (formerly a one-column table) */
 .mission-list { display: grid; gap: 0.75rem; padding: 0.5rem 0.75rem; }
 .mission-option { display: block; }
 .mission-option .fleet-alert { margin-block: 0.5rem; }
-.repair-element-link { padding: 0.625rem; }
 
 /* buildings: dismantle tooltip, compact: cost rows label/value, full-width confirm button */
 #tooltip:has(.tt-destroy) { padding: 0.375rem 0.5rem; }
@@ -1265,7 +926,6 @@ textarea {
 
 /* empire */
 .empire-col { width: 6.25rem; }
-.empire-sigma { font-size: 3.125rem; }
 
 /* ---- tech tree (page techtree): tabs, graph of cards with SVG connectors, detail panel */
 .tt {
@@ -1347,9 +1007,6 @@ textarea {
 }
 .tt-info { position: absolute; inset-block-start: 0; inset-inline-end: 0; display: flex; padding: 0.125rem; opacity: 0.55; & .icon { inline-size: 0.875rem; block-size: 0.875rem; } &:hover, &:focus-visible { opacity: 1; } }
 @media (pointer: coarse) { .tt-info { padding: 0.5rem; & .icon { inline-size: 1rem; block-size: 1rem; } } }
-.tt-owned .tt-node { border-color: color-mix(in srgb, var(--tt-met) 55%, var(--tt-line)); }
-.tt-available .tt-node { border-color: var(--tt-accent); }
-.tt-locked .tt-node > :not(.tt-info) { opacity: 0.55; }
 .tt-ghost .tt-node { padding: 0.1875rem 0.0625rem; border-style: dashed; font-size: var(--fs-xs); & img { inline-size: 1.5rem; block-size: 1.5rem; } }
 .tt-ghost { --tt-cell-w: 4.25rem; }
 .tt-edge { fill: none; stroke-width: 0.0625rem; stroke-linecap: round; opacity: 0.28; }
@@ -1396,9 +1053,6 @@ textarea {
 .hangar-filter-menu button { display: block; width: 100%; text-align: left; }
 .hangar-filter-remove { margin-left: 0.25rem; cursor: pointer; }
 
-
-
-.empire-sigma { text-align: end; }
 .search-receiver { display: block; }
 .search-receiver .select-box { inset-inline-start: 0; }
 #receiver-list .receiver { margin-inline-start: 0; }

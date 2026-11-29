@@ -205,9 +205,16 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
     /** @var array<int, int> account id per user id, looked up once per request (navigation and page data) */
     private array $accountIds = [];
 
+    /** Account of a player; the logged-in player's account comes from authentication, others from accounts_to_users. */
     private function accountIdOfUser(int $userId): int
     {
-        return $this->accountIds[$userId] ??= $this->playerLookup()->get_account_id($userId);
+        if (isset($this->accountIds[$userId])) {
+            return $this->accountIds[$userId];
+        }
+        // the logged-in player was loaded through its account (GameBootstrap::loadSessionUser): no lookup needed
+        $ownAccount = $userId === (int) ($this->state->USER['id'] ?? 0) ? (int) $this->state->auth?->accountId() : 0;
+
+        return $this->accountIds[$userId] = $ownAccount !== 0 ? $ownAccount : $this->playerLookup()->get_account_id($userId);
     }
 
     /**
@@ -696,7 +703,11 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         if ($accountId === 0) {
             return false; // guests (public battle report)
         }
-        $ACCOUNT = $this->accountUtil()->get_account($accountId);
+        // game pages never change the account's deletion flag or timezone: the row read at authentication is current
+        $ACCOUNT = $this->state->auth?->loadedAccountRow();
+        if ($ACCOUNT === null || (int) $ACCOUNT['id'] !== $accountId) {
+            $ACCOUNT = $this->accountUtil()->get_account($accountId);
+        }
         if (!empty($this->state->USER['db_deaktjava']) || !empty($ACCOUNT['db_deaktjava'])) {
             $timestamp = $this->state->USER['db_deaktjava'] ? $this->state->USER['db_deaktjava'] : $ACCOUNT['db_deaktjava'];
             $deletion = $LNG->format('tn_delete_mode', $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->accountUtil()->getDeletionDate($timestamp, $config), $ACCOUNT['timezone']));

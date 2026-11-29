@@ -142,11 +142,6 @@
   html:has(dialog[open]),
   html:has(.pop:popover-open) { overflow: hidden; }
   .notify .icon { color: var(--c-accent); }
-  .notify .toast-action {
-    margin-inline-start: auto; padding: var(--space-1) var(--space-2); background: none; color: var(--c-text);
-    border: 1px solid var(--c-border-strong); border-radius: var(--r); font-size: var(--fs-xs); font-weight: 600; cursor: pointer;
-  }
-  .notify .toast-action:hover { border-color: var(--c-accent); color: var(--c-accent); }
   @keyframes toast-in { from { opacity: 0; translate: 0 12px; scale: 0.96; } }
 
   @media (prefers-reduced-motion: reduce) {

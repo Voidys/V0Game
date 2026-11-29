@@ -15,7 +15,6 @@
 
 /* ---- hints under forms and page intros */
 .form-note { margin: 0.5rem 0; }
-.page-intro { margin: 0 0 0.6rem; color: var(--c-muted); font-size: var(--fs-sm); }
 
 /* ---- dangerous buttons (dissolve, transfer, leave, delete): negative colour, filled on hover */
 :is(input, button).btn--danger {
@@ -48,15 +47,11 @@ input.btn--danger { display: inline-block; }
 	.rank-delta-col { padding-inline: 0.25rem; }
 	.rank-delta { font-size: var(--fs-xs); }
 }
-.stats-filter .control-group .button { flex: 0 0 auto; margin-inline-start: 0.25rem; display: inline-flex; align-items: center; text-decoration: none; }
-.stats-jump { margin: 0 0 0.5rem; }
-.stats-jump .button { display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.6rem 0; color: var(--c-muted); font-size: var(--fs-xs); }
 tr.my-row > td { background: color-mix(in oklab, transparent, var(--c-positive) 10%); }
 html { scroll-padding-block-start: 4.5rem; }
 
 /* ---- advanced stats: all-empty rows hidden until asked for */
-.advanced-stats__toggle { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.5rem; color: var(--c-muted); font-size: var(--fs-sm); cursor: pointer; }
 .advanced-stats:not(:has(#as-show-empty:checked)) tr.is-empty { display: none; }
 body:not(:has(#rec-show-empty:checked)) .records-page tr.is-empty { display: none; }
 
@@ -74,7 +69,6 @@ td.empty-state-cell { padding: 0; }
 	padding: 0.25rem 0.7rem; border: 0.0625rem solid var(--btn-border, var(--c-border-strong)); border-radius: var(--pill-radius);
 	background: var(--btn-bg, transparent); color: var(--c-text); font-size: var(--fs-sm); text-decoration: none;
 	&:hover { border-color: var(--c-accent); }
-	&.jumplist__danger { margin-inline-start: auto; border-color: color-mix(in oklab, var(--c-negative), var(--btn-border) 50%); color: var(--c-negative); }
 }
 .settings-save {
 	position: sticky; inset-block-end: 0; z-index: 5;
@@ -99,7 +93,6 @@ td.empty-state-cell { padding: 0; }
 .changelog-text, .changelog-entry { overflow-wrap: anywhere; }
 .changelog-text :is(pre, code) { max-inline-size: 100%; }
 .changelog-text pre { overflow-x: auto; }
-.changelog-list { display: grid; gap: 0.35rem; margin-block: 0.5rem; }
 .changelog-entry {
 	border: 0.0625rem solid var(--c-border, #233142); border-radius: var(--radius-sm); background: var(--c-panel, transparent);
 	summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; padding: 0.5rem 0.75rem; font-weight: 600; cursor: pointer; }
@@ -110,15 +103,9 @@ td.empty-state-cell { padding: 0; }
 .changelog-entry__commit { color: var(--c-muted); font-size: var(--fs-xs); font-weight: 400; }
 
 /* ---- player card: who and what to do first, the numbers below */
-.pcard-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 0.75rem; padding: 0.75rem 1rem; border: 0.0625rem solid var(--c-border-strong, #33475e); border-radius: var(--radius); background: var(--c-panel, transparent); }
-.pcard-head__name { margin: 0; font-size: 1.35rem; line-height: 1.2; }
-.pcard-head__meta { margin: 0.2rem 0 0; color: var(--c-muted); font-size: var(--fs-sm); }
-.pcard-head__actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.pcard-head__actions .button { display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none; }
 
 @media (max-width: 40rem) {
 	.settings-save { margin-inline: -0.25rem; }
-	.jumplist a.jumplist__danger { margin-inline-start: 0; }
 	table.danger-zone tr:has(> td) { display: flex; flex-wrap: wrap; }
 	table.danger-zone td { flex: 1 1 100%; }
 }

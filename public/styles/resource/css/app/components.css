@@ -58,16 +58,6 @@ input.fleet-amount--fill { min-width: 0; }
 
 /* ---- tables & forms: economy, messages, reports */
 /* resources page: planet header with actions, production table with one tint per resource */
-.prod-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem 1rem;
-	margin-block-end: 0.5rem;
-
-	& h2 { margin: 0; font-size: 1rem; }
-}
 .prod-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .prod-table {
 	--res-901: #b4bcc6;
@@ -79,7 +69,6 @@ input.fleet-amount--fill { min-width: 0; }
 	border-spacing: 0;
 
 	& select { width: 5rem; font-family: var(--font-mono, monospace); }
-	& .prod-level { opacity: 0.7; white-space: nowrap; }
 	& .prod-pct { opacity: 0.7; font-size: 0.85em; }
 	& :is(.prod-zero) { opacity: 0.55; }
 	& .prod-pos::before { content: "+"; }
@@ -105,16 +94,6 @@ input.fleet-amount--fill { min-width: 0; }
 		z-index: 1;
 		background-color: var(--prod-sticky-bg, Canvas);
 	}
-}
-
-/* ---- tables & forms: alliance, community, help */
-.stats-filter { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
-.stats-filter .control-group { display: flex; flex: 1 1 12rem; }
-.stats-filter .control-group select { flex: 1 1 auto; min-width: 0; }
-.search-bar { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-.search-bar #searchtext { flex: 1 1 10rem; min-width: 0; }
-@media (max-width: 40rem) {
-	.stats-filter .control-group label { flex: 0 0 4.5rem; }
 }
 
 /* market place */

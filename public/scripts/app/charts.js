@@ -5,12 +5,6 @@ import { shortly_number } from './core.js';
 
 export { Chart, Interaction, getRelativePosition };
 
-/** chart data the template printed as <script type="application/json" id="…"> */
-export function readChartData(id) {
-  const el = document.getElementById(id);
-  return el ? JSON.parse(el.textContent) : null;
-}
-
 function colorWithAlpha(color, alpha) {
   const match = String(color).match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
   return match ? `rgba(${match[1]}, ${match[2]}, ${match[3]}, ${alpha})` : color;
