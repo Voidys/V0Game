@@ -43,13 +43,14 @@ More in [`public/styles/resource/images/login/screens/`](public/styles/resource/
 ## Features
 
 - **Modern, phone-friendly interface:** one shared layout with top bar and side menu, bottom tab bar and sheets on
-  phones, Ctrl+K quick jump, eight themes, clean URLs (`/game/fleet`).
+  phones, page changes without full reloads, Ctrl+K quick jump, eight themes, clean URLs (`/game/fleet`).
 - **Player tools:** push and Discord notifications, live event list, fleet templates, fleet save finder, raid planner
   and farm list, empire hub, combat reports with profit, a read-only API.
 - **Alliances and community:** shared target lists, ACS board, alliance wiki, optional in-game chat, a built-in board,
   news with scheduling, optional toplist voting.
-- **Admin panel:** a dashboard that flags problems (e.g. a missing cron job), health checks, a mini CMS for rules and
-  legal texts, social login (Discord, Google, GitHub, Facebook).
+- **Admin panel:** a dashboard that flags what needs attention (open tickets, reviews, a missing cron job), health
+  checks, a grouped menu, settings with a section list and search, compact forms that also work on phones, a mini CMS
+  for rules and legal texts, social login (Discord, Google, GitHub, Facebook).
 - **Optional bots** with five personalities and difficulty presets to fill a young universe, optionally voiced by an AI
   service.
 - **Optional engagement features**, each switched on and tuned in the admin panel (all off by default):
@@ -263,7 +264,8 @@ First visits download 41–71 % less (both gzip-compressed; no jQuery, WebP imag
 
 ## Development
 
-PHP 8.4 + Symfony 8.1, Twig templates, plain CSS and native ES modules, game core in `src/Game/`. Battles run in a
+PHP 8.4 + Symfony 8.1, Twig templates, plain CSS and native ES modules on Turbo Drive (no build step), game core in
+`src/Game/`. Battles run in a
 bundled Rust engine (40–110× faster, identical results) with an automatic PHP fallback. Local setup with
 [DDEV](https://ddev.readthedocs.io/):
 
