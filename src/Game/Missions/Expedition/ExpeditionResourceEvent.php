@@ -26,19 +26,19 @@ class ExpeditionResourceEvent extends ExpeditionEvent
 
         switch ($sizeCategory) {
             case 0:
-                $Message = $LNG['sys_expe_found_ress_1_' . random_int(1, 4)];
+                $Message = ExpeditionTexts::random($LNG, 'sys_expe_found_ress_1_');
                 $factor = random_int(10, 50);
                 $this->ctx->stats->increment($this->fleet['owner'], AdvancedStatsEnum::EXPO_RES_SMALL, 1);
                 $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_RES_SMALL, $this->fleet['stay_time']);
                 break;
             case 1:
-                $Message = $LNG['sys_expe_found_ress_2_' . random_int(1, 3)];
+                $Message = ExpeditionTexts::random($LNG, 'sys_expe_found_ress_2_');
                 $factor = random_int(50, 100);
                 $this->ctx->stats->increment($this->fleet['owner'], AdvancedStatsEnum::EXPO_RES_MEDIUM, 1);
                 $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_RES_MEDIUM, $this->fleet['stay_time']);
                 break;
             case 2:
-                $Message = $LNG['sys_expe_found_ress_3_' . random_int(1, 2)];
+                $Message = ExpeditionTexts::random($LNG, 'sys_expe_found_ress_3_');
                 $factor = random_int(100, 200);
                 $this->ctx->stats->increment($this->fleet['owner'], AdvancedStatsEnum::EXPO_RES_LARGE, 1);
                 $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_RES_LARGE, $this->fleet['stay_time']);
@@ -106,7 +106,7 @@ class ExpeditionResourceEvent extends ExpeditionEvent
                 $this->viewHelpers()->prettyNumber($foundResources),
                 $LNG['tech'][$resourceId],
             );
-            $this->ctx->logbook = $LNG['sys_expe_found_ress_logbook_' . random_int(1, 4)] . '<br>' . $this->ctx->logbook;
+            $this->ctx->logbook = ExpeditionTexts::random($LNG, 'sys_expe_found_ress_logbook_') . '<br>' . $this->ctx->logbook;
         } else {
             $Message .= '<br><br>' . $LNG->format(
                 'sys_expe_found_goods',

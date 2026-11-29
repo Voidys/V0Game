@@ -459,7 +459,8 @@ CREATE TABLE `%PREFIX%trades` (
   `resource_amount` double(50,0) unsigned NOT NULL DEFAULT '0',
   `marketplace_galaxy` tinyint unsigned NOT NULL DEFAULT 0,
   `marketplace_system` smallint unsigned NOT NULL DEFAULT 0,
-	PRIMARY KEY (`seller_fleet_id`)
+	PRIMARY KEY (`seller_fleet_id`),
+	KEY `buyer_fleet_id` (`buyer_fleet_id`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE `%PREFIX%fuel_log` (
@@ -1117,6 +1118,7 @@ CREATE TABLE `%PREFIX%users_settings` (
   `hof` tinyint(1) NOT NULL DEFAULT '1',
   `spyMessagesMode` tinyint(1) NOT NULL DEFAULT '1',
   `spyReportsCollapsed` tinyint(1) NOT NULL DEFAULT '0',
+  `rapidfireDisplay` tinyint(1) unsigned NOT NULL DEFAULT '1',
   `inactive_mail` tinyint(1) unsigned NOT NULL DEFAULT '0',
   `colorMission2friend` varchar(7) NOT NULL DEFAULT '#ff00ff',
   `colorMission1Own` varchar(7) NOT NULL DEFAULT '#66cc33',

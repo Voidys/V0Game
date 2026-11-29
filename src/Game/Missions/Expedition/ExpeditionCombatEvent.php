@@ -72,7 +72,7 @@ class ExpeditionCombatEvent extends ExpeditionEvent
         switch ($sizeCategory) {
             case 0:
                 $Message = $pirates
-                    ? $LNG['sys_expe_attack_1_1_' . rand(1, 5)] : $LNG['sys_expe_attack_2_1_' . rand(1, 4)];
+                    ? ExpeditionTexts::random($LNG, 'sys_expe_attack_1_1_') : ExpeditionTexts::random($LNG, 'sys_expe_attack_2_1_');
                 $attackFactor = $pirates ? (30 + random_int(-3, 3)) / 100 : (40 + random_int(-4, 4)) / 100;
                 $bonusShip = $pirates ? SHIP_LIGHT_FIGHTER : SHIP_HEAVY_FIGHTER;
                 $targetFleetData[$bonusShip] = 5;
@@ -81,7 +81,7 @@ class ExpeditionCombatEvent extends ExpeditionEvent
                 break;
             case 1:
                 $Message = $pirates
-                    ? $LNG['sys_expe_attack_1_2_' . rand(1, 3)] : $LNG['sys_expe_attack_2_2_' . rand(1, 3)];
+                    ? ExpeditionTexts::random($LNG, 'sys_expe_attack_1_2_') : ExpeditionTexts::random($LNG, 'sys_expe_attack_2_2_');
                 $attackFactor = $pirates ? (50 + random_int(-5, 5)) / 100 : (60 + random_int(-6, 6)) / 100;
                 $bonusShip = $pirates ? SHIP_CRUISER : SHIP_BATTLECRUISER;
                 $targetFleetData[$bonusShip] = 3;
@@ -90,7 +90,7 @@ class ExpeditionCombatEvent extends ExpeditionEvent
                 break;
             case 2:
                 $Message = $pirates
-                    ? $LNG['sys_expe_attack_1_3_' . rand(1, 3)] : $LNG['sys_expe_attack_2_3_' . rand(1, 3)];
+                    ? ExpeditionTexts::random($LNG, 'sys_expe_attack_1_3_') : ExpeditionTexts::random($LNG, 'sys_expe_attack_2_3_');
                 $attackFactor = $pirates ? (80 + random_int(-8, 8)) / 100 : (90 + random_int(-9, 9)) / 100;
                 $bonusShip = $pirates ? SHIP_BATTLESHIP : SHIP_DESTROYER;
                 $targetFleetData[$bonusShip] = 2;

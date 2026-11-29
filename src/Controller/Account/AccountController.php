@@ -26,6 +26,11 @@ class AccountController extends AbstractAccountController
         $ACCOUNT = $this->state->ACCOUNT;
         $newUniverses = $this->accountUtil()->get_non_player_universes($ACCOUNT['id']);
         $playerUniverses = $this->accountUtil()->get_player_universes($ACCOUNT['id']);
+        // enterable universes (open, login only, or an admin player) first, then by name
+        $canEnter = static fn(array $u): bool => in_array($u['uni_status'], [STATUS_OPEN, STATUS_LOGIN_ONLY])
+            || $u['authlevel'] == AuthLevel::Admin->value;
+        usort($playerUniverses, static fn(array $a, array $b): int => ($canEnter($b) <=> $canEnter($a))
+            ?: strcasecmp((string) $a['uni_name'], (string) $b['uni_name']));
 
         // right after the login (?enter=1 from the login redirect) a single, open universe is entered directly; the plain lobby URL always shows the lobby
         if ($this->input()->int('enter') === 1 && count($playerUniverses) === 1 && empty($newUniverses)) {

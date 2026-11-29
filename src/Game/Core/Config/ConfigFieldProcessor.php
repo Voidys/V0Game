@@ -84,6 +84,7 @@ class ConfigFieldProcessor
             'string' => (string) $value,
             'bool' => (bool) $value,
             'int_multiply_2500' => (int) $value * 2500,
+            'hours_to_seconds' => (int) $value * 3600,
             default => $value,
         };
     }
@@ -94,7 +95,7 @@ class ConfigFieldProcessor
     public static function applyTypeTransform(mixed $value, string $transform): mixed
     {
         return match ($transform) {
-            'int', 'int_multiply_2500' => (int) $value,
+            'int', 'int_multiply_2500', 'hours_to_seconds' => (int) $value,
             'float' => (float) $value,
             'string' => (string) $value,
             'bool' => (bool) $value,
@@ -119,6 +120,8 @@ class ConfigFieldProcessor
             // Reverse transform for certain fields
             if ($transform === 'int_multiply_2500') {
                 $value = $value / 2500;
+            } elseif ($transform === 'hours_to_seconds') {
+                $value = $value / 3600;
             }
 
             if (!empty($fieldConfig['secret'])) {

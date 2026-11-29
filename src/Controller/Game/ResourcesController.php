@@ -112,11 +112,6 @@ class ResourcesController extends AbstractGameController
             $this->fusionDeuterium($productionList),
         );
 
-        $dailyProduction = $this->periodProduction($totalProduction, 24);
-        $weeklyProduction = $this->periodProduction($totalProduction, 168);
-
-        $fullIn = $this->secondsUntilFull($totalProduction);
-
         $productionList = $this->withoutBonusFusionEnergy($productionList, $bonusProduction);
 
         return $this->render('game/page.resources.default.html.twig', [
@@ -128,10 +123,11 @@ class ResourcesController extends AbstractGameController
             'bonusProduction'                   => $bonusProduction,
             'positionBasedRessourceBonus'       => $positionBasedRessourceBonus,
             'bonusProductionPositionBased'      => $bonusProductionPositionBased,
-            'dailyProduction'                   => $dailyProduction,
-            'weeklyProduction'                  => $weeklyProduction,
+            'dailyProduction'                   => $this->periodProduction($totalProduction, 24),
+            'energyShortage'                    => $this->energyShortage($totalProduction, $config),
+            'weeklyProduction'                  => $this->periodProduction($totalProduction, 168),
             'storage'                           => $this->storageList(),
-            'fullIn'                            => $fullIn,
+            'fullIn'                            => $this->secondsUntilFull($totalProduction),
             ...$this->processingTechs(),
             'metalBonusPercent'                 => $metal_bonus_percent * 100,
             'crystalBonusPercent'               => $crystal_bonus_percent * 100,
@@ -605,6 +601,35 @@ class ResourcesController extends AbstractGameController
             $this->state->runtime->timestamp,
             is_array($notice) ? ['text' => (string) ($notice['text'] ?? ''), 'error' => !empty($notice['error'])] : null,
         );
+    }
+
+    /**
+     * Production lost to missing energy on the current planet: what the mines would make at full energy, the loss and the
+     * efficiency per resource, and the solar satellites needed. Null when the planet has enough energy.
+     *
+     * @param array<int, int|float> $totalProduction hourly production by resource id
+     * @return array{target: array<int, float>, loss: array<int, float>, efficiency: array<int, float>, satellites: int}|null
+     */
+    private function energyShortage(array $totalProduction, object $config): ?array
+    {
+        $shortage = $this->resourceProduction()->energyShortage(
+            $this->models()->user($this->state->USER),
+            $this->models()->planet($this->state->PLANET),
+            $config,
+        );
+        if ($shortage === null) {
+            return null;
+        }
+
+        $result = ['target' => [], 'loss' => [], 'efficiency' => [], 'satellites' => $shortage['satellites']];
+        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $id) {
+            $target = $totalProduction[$id] + $shortage['loss'][$id];
+            $result['target'][$id] = $target;
+            $result['loss'][$id] = -$shortage['loss'][$id];
+            $result['efficiency'][$id] = $target > 0 ? max(0, min(100, $totalProduction[$id] / $target * 100)) : 100;
+        }
+
+        return $result;
     }
 
     /** Multiplier of the late-joiner boost for the player (1.0 when off or not eligible), rounded to whole percent like ResourceProduction. */

@@ -18,15 +18,15 @@ bonus:
   ShipTime: Thời gian đóng tàu
   SpyPower: Sức mạnh do thám
 longDescription:
-  '1': Mỏ kim loại khai thác quặng làm nền móng cho mọi đế chế, dù mới nổi hay đã vững mạnh.
-  '2': Tinh thể là nguyên liệu then chốt cho mạch điện tử và một số hợp kim.
-  '3': Deuterium là nhiên liệu cho tàu vũ trụ, được thu hoạch từ biển sâu. Đây là chất hiếm nên khá đắt.
+  '1': 'Mỏ kim loại khai thác quặng làm nền móng cho mọi đế chế, dù mới nổi hay đã vững mạnh. Sản lượng tăng 2% mỗi cấp Sản xuất kim loại và giảm nếu hành tinh của bạn không sản xuất đủ năng lượng.'
+  '2': 'Tinh thể là nguyên liệu then chốt cho mạch điện tử và một số hợp kim. Sản lượng tăng 2% mỗi cấp Sản xuất tinh thể và giảm nếu hành tinh của bạn không sản xuất đủ năng lượng.'
+  '3': 'Deuterium là nhiên liệu cho tàu vũ trụ, được thu hoạch từ biển sâu. Đây là chất hiếm nên khá đắt. Sản lượng tăng 2% mỗi cấp Sản xuất deuterium và giảm nếu hành tinh của bạn không sản xuất đủ năng lượng.'
   '4': Nhà máy điện mặt trời biến ánh sáng mặt trời thành năng lượng. Mỏ nào cũng cần năng lượng để vận hành.
   '6': Theo mặc định, mỗi cấp rút ngắn thời gian nghiên cứu 8%.
-  '12': Nhà máy điện nhiệt hạch tạo năng lượng bằng cách nung chảy deuterium. Nó cho nhiều năng lượng hơn Nhà máy điện mặt trời nhưng xây tốn kém hơn. Sản lượng tăng theo Công nghệ năng lượng và theo cấp của chính nhà máy. Công thức tính năng lượng:<br> Năng lượng tạo ra = 30 x cấp Nhà máy điện nhiệt hạch x (1,05 + (0,01 * cấp Công nghệ năng lượng))^cấp Nhà máy điện nhiệt hạch
+  '12': 'Nhà máy điện nhiệt hạch tạo năng lượng bằng cách nung chảy deuterium. Nó cho nhiều năng lượng hơn Nhà máy điện mặt trời nhưng xây tốn kém hơn. Sản lượng tăng theo Công nghệ năng lượng và theo cấp của chính nhà máy. Công thức tính năng lượng:<br> Năng lượng tạo ra = 30 x cấp Nhà máy điện nhiệt hạch x (1,05 + (0,01 * cấp Công nghệ năng lượng))^cấp Nhà máy điện nhiệt hạch<br><br>Mỗi cấp Công nghệ năng lượng tăng hệ số tăng trưởng của nhà máy thêm 0,01 (1,05 + 0,01 mỗi cấp).'
   '14': Nhà máy robot cung cấp robot xây dựng giúp bạn nâng cấp công trình. Mỗi cấp đẩy nhanh việc nâng cấp công trình.
   '15': Đỉnh cao của ngành robot. Mỗi cấp giảm một nửa thời gian xây công trình, tàu và phòng thủ.
-  '21': Mọi tàu và công trình phòng thủ đều được đóng tại xưởng đóng tàu của hành tinh.
+  '21': 'Mọi tàu và công trình phòng thủ đều được đóng tại xưởng đóng tàu của hành tinh. Mỗi cấp rút ngắn thời gian đóng tàu và công trình phòng thủ (thời gian chia cho 1 + cấp).'
   '22': Chứa phần kim loại dư thừa.
   '23': Chứa phần tinh thể dư thừa.
   '24': Chứa phần deuterium dư thừa.
@@ -43,7 +43,7 @@ longDescription:
   '109': Công nghệ vũ khí giúp hệ thống vũ khí hiệu quả hơn. Mỗi cấp tăng sức mạnh vũ khí của mọi đơn vị thêm 10% giá trị gốc.
   '110': Công nghệ khiên giúp khiên của tàu và công trình phòng thủ hiệu quả hơn. Mỗi cấp tăng sức mạnh khiên thêm 10% giá trị gốc.
   '111': Hợp kim đặc biệt cải thiện lớp giáp của tàu và công trình phòng thủ. Mỗi cấp tăng hiệu quả giáp thêm 10%.
-  '113': Làm chủ các dạng năng lượng là chìa khóa của nhiều công nghệ mới. Mỗi cấp Công nghệ năng lượng cũng tăng sản lượng của Nhà máy điện nhiệt hạch.
+  '113': 'Làm chủ các dạng năng lượng là chìa khóa của nhiều công nghệ mới. Mỗi cấp Công nghệ năng lượng tăng hệ số tăng trưởng của Nhà máy điện nhiệt hạch thêm 0,01 (1,05 + 0,01 x cấp), từ đó tăng sản lượng năng lượng của nó.'
   '114': Tích hợp chiều không gian thứ 4 và thứ 5, bạn có thể nghiên cứu loại động cơ mới tiết kiệm và hiệu quả hơn.
   '115': 'Phát triển động cơ này làm một số tàu nhanh hơn, nhưng mỗi cấp chỉ cộng thêm 10% tốc độ gốc. Tàu bị ảnh hưởng: Tàu vận tải nhẹ, Tàu vận tải nặng, Chiến đấu cơ nhẹ, Tàu tái chế và Tàu do thám (Tàu vận tải nhẹ và Tàu tái chế sau này chuyển sang động cơ tốt hơn).'
   '117': 'Động cơ xung hoạt động theo nguyên lý phản lực. Phát triển thêm làm một số tàu nhanh hơn, nhưng mỗi cấp chỉ cộng thêm 20% tốc độ gốc: Máy bay ném bom, Tàu tuần dương, Chiến đấu cơ nặng và Tàu thực dân, cùng Tàu vận tải nhẹ và Tàu tái chế khi chúng đã chuyển sang động cơ này. Tên lửa liên hành tinh cũng bay xa hơn theo từng cấp.'
@@ -59,23 +59,23 @@ longDescription:
   '134': Giảm chi phí bay 2% mỗi cấp.
   '199': Bắn một xung hạt graviton cô đặc tạo ra trường trọng lực nhân tạo có thể phá hủy tàu và cả mặt trăng. Yêu cầu Phòng nghiên cứu (cấp 12).
   '202': Tàu vận tải nhẹ là con tàu nhanh nhẹn, chở tài nguyên đến các hành tinh khác thật nhanh.<br>Nó bay bằng động cơ đốt cháy cho đến khi Động cơ xung của bạn đạt cấp 5. Từ đó nó chuyển sang động cơ xung, nhân đôi tốc độ gốc.
-  '203': Tàu vận tải này chở được nhiều hơn hẳn tàu vận tải nhẹ và nhìn chung nhanh hơn nhờ động cơ cải tiến.
-  '204': Chiến hạm đầu tiên mà mọi hoàng đế đều đóng. Chiến đấu cơ nhẹ nhanh nhẹn nhưng yếu khi đơn độc; số lượng lớn thì trở thành mối đe dọa thực sự cho mọi đế chế. Chúng là những tàu đầu tiên hộ tống tàu vận tải nhẹ và nặng đến các hành tinh thù địch phòng thủ yếu.
-  '205': Chiến đấu cơ này có giáp tốt hơn và đánh mạnh hơn chiến đấu cơ nhẹ.
-  '206': Tàu tuần dương có giáp gấp gần ba lần chiến đấu cơ nặng và hỏa lực gấp hơn hai lần. Chúng cũng rất nhanh.
-  '207': Thiết giáp hạm là xương sống của hạm đội. Pháo nặng, tốc độ cao và khoang chứa lớn khiến chúng trở thành đối thủ đáng gờm.
-  '208': 'Con tàu bọc giáp dày này chinh phục những hành tinh mới, thứ mà một đế chế đang lên cần để phát triển. Tại thuộc địa mới, con tàu được tháo dỡ và toàn bộ vật liệu tái chế được dùng để xây dựng thế giới mới. Số hành tinh bạn có thể thực dân hóa phụ thuộc trực tiếp vào Nghiên cứu vật lý thiên văn: cấp đầu tiên và cứ mỗi hai cấp sau đó cho phép thêm một thuộc địa (theo mặc định).'
+  '203': 'Tàu vận tải này chở được nhiều hơn hẳn tàu vận tải nhẹ và bay bằng động cơ đốt cháy: mỗi cấp Động cơ đốt cháy cộng thêm 10% tốc độ cơ bản.'
+  '204': 'Chiến hạm đầu tiên mà mọi hoàng đế đều đóng. Chiến đấu cơ nhẹ nhanh nhẹn nhưng yếu khi đơn độc; số lượng lớn thì trở thành mối đe dọa thực sự cho mọi đế chế. Chúng là những tàu đầu tiên hộ tống tàu vận tải nhẹ và nặng đến các hành tinh thù địch phòng thủ yếu. Nó bay bằng động cơ đốt cháy: mỗi cấp Động cơ đốt cháy cộng thêm 10% tốc độ cơ bản.'
+  '205': 'Chiến đấu cơ này có giáp tốt hơn và đánh mạnh hơn chiến đấu cơ nhẹ. Nó bay bằng động cơ xung: mỗi cấp Động cơ xung cộng thêm 20% tốc độ cơ bản.'
+  '206': 'Tàu tuần dương có giáp gấp gần ba lần chiến đấu cơ nặng và hỏa lực gấp hơn hai lần. Chúng cũng rất nhanh. Nó bay bằng động cơ xung: mỗi cấp Động cơ xung cộng thêm 20% tốc độ cơ bản.'
+  '207': 'Thiết giáp hạm là xương sống của hạm đội. Pháo nặng, tốc độ cao và khoang chứa lớn khiến chúng trở thành đối thủ đáng gờm. Nó bay bằng động cơ siêu không gian: mỗi cấp Động cơ siêu không gian cộng thêm 30% tốc độ cơ bản.'
+  '208': 'Con tàu bọc giáp dày này chinh phục những hành tinh mới, thứ mà một đế chế đang lên cần để phát triển. Tại thuộc địa mới, con tàu được tháo dỡ và toàn bộ vật liệu tái chế được dùng để xây dựng thế giới mới. Số hành tinh bạn có thể thực dân hóa phụ thuộc trực tiếp vào Nghiên cứu vật lý thiên văn: cấp đầu tiên và cứ mỗi hai cấp sau đó cho phép thêm một thuộc địa (theo mặc định). Nó bay bằng động cơ xung: mỗi cấp Động cơ xung cộng thêm 20% tốc độ cơ bản.'
   '209': Tàu tái chế thu hoạch nguyên liệu từ các trường mảnh vỡ. Sức chứa của nó là 20.000. Ban đầu nó dùng động cơ đốt cháy, chuyển sang động cơ xung khi Động cơ xung của bạn đạt cấp 17, và sang động cơ siêu không gian khi Động cơ siêu không gian đạt cấp 15.
-  '210': Tàu do thám là những drone nhỏ, nhanh nhẹn, gửi dữ liệu về hạm đội và hành tinh từ khoảng cách rất xa.
+  '210': 'Tàu do thám là những drone nhỏ, nhanh nhẹn, gửi dữ liệu về hạm đội và hành tinh từ khoảng cách rất xa. Nó bay bằng động cơ đốt cháy: mỗi cấp Động cơ đốt cháy cộng thêm 10% tốc độ cơ bản.'
   '211': Máy bay ném bom được chế tạo chuyên để phá hủy phòng thủ của hành tinh.<br>Nó bay bằng động cơ xung và chuyển sang động cơ siêu không gian khi Động cơ siêu không gian của bạn đạt cấp 8.
   '212': Vệ tinh mặt trời là những giàn pin mặt trời đơn giản đặt ở quỹ đạo cao, đứng yên. Chúng thu ánh sáng mặt trời và truyền xuống trạm mặt đất bằng laser.
-  '213': 'Tàu hủy diệt là vua của các chiến hạm. Nó có hỏa lực liên thanh chống Tháp laser nhẹ: sau mỗi phát trúng, nó có 9 trên 10 khả năng bắn thêm một phát.'
-  '214': Sức công phá của Tử Tinh không gì sánh bằng, và nó có thể phá hủy mặt trăng.
-  '215': Tuần dương chiến đấu chuyên đánh chặn các hạm đội thù địch.
-  '216': 'Người kế nhiệm của Tử Tinh nổi tiếng: nhanh hơn và cứng cáp hơn nhiều, có khoang chứa khổng lồ, nhưng đánh yếu hơn đôi chút.'
+  '213': 'Tàu hủy diệt là vua của các chiến hạm. Nó có hỏa lực liên thanh chống Tháp laser nhẹ: sau mỗi phát trúng, nó có 9 trên 10 khả năng bắn thêm một phát. Nó bay bằng động cơ siêu không gian: mỗi cấp Động cơ siêu không gian cộng thêm 30% tốc độ cơ bản.'
+  '214': 'Sức công phá của Tử Tinh không gì sánh bằng, và nó có thể phá hủy mặt trăng. Nó bay bằng động cơ siêu không gian: mỗi cấp Động cơ siêu không gian cộng thêm 30% tốc độ cơ bản.'
+  '215': 'Tuần dương chiến đấu chuyên đánh chặn các hạm đội thù địch. Nó bay bằng động cơ siêu không gian: mỗi cấp Động cơ siêu không gian cộng thêm 30% tốc độ cơ bản.'
+  '216': 'Người kế nhiệm của Tử Tinh nổi tiếng: nhanh hơn và cứng cáp hơn nhiều, có khoang chứa khổng lồ, nhưng đánh yếu hơn đôi chút. Nó bay bằng động cơ siêu không gian: mỗi cấp Động cơ siêu không gian cộng thêm 30% tốc độ cơ bản.'
   '217': Bản phát triển của tàu vận tải nặng với sức chở lớn hơn nhiều. Nó chạy bằng động cơ siêu không gian nên ban đầu chậm hơn tàu vận tải nặng nhưng sẽ vượt lên khi Động cơ siêu không gian của bạn lên cấp.
-  '218': Kịch bản tồi tệ nhất, dù là một kịch bản rất chậm.
-  '219': Khoang chứa khổng lồ và động cơ mới giúp nó bay nhanh hơn và thu được nhiều hơn từ các trường mảnh vỡ.
+  '218': 'Kịch bản tồi tệ nhất, dù là một kịch bản rất chậm. Nó bay bằng động cơ siêu không gian: mỗi cấp Động cơ siêu không gian cộng thêm 30% tốc độ cơ bản.'
+  '219': 'Khoang chứa khổng lồ và động cơ mới giúp nó bay nhanh hơn và thu được nhiều hơn từ các trường mảnh vỡ. Nó bay bằng động cơ siêu không gian: mỗi cấp Động cơ siêu không gian cộng thêm 30% tốc độ cơ bản.'
   '220': 'Cự Thép là một pháo đài thực sự giữa không gian, được che chắn bằng những lớp khiên kiên cố và giáp dày. Những đòn tấn công dữ dội nhất cũng dội lại khi nó lặng lẽ tiến lên. Nhưng ưu thế phòng thủ này phải trả giá: vũ khí gần như không đáng kể, và động cơ ì ạch khiến nó là gã khổng lồ chậm chạp. Thay vì tấn công chớp nhoáng hay cơ động linh hoạt, con tàu này dựa vào sức bền tuyệt đối. Ai muốn chặn nó cần sức chịu đựng lớn, hoặc hỏa lực áp đảo.'
   '221': 'Lưỡi Bão là chiến đấu cơ hàng đầu: nhanh đến khó tin và trang bị vũ khí tàn nhẫn. Đối thủ chưa kịp thấy nó thì đã bị đánh trúng. Phòng thủ chỉ là thứ yếu – nó không cần chịu đòn khi có thể chạy thoát. Mục tiêu duy nhất là các hạm đội vận tải và tàu tái chế, chúng bị nghiền nát mà không kịp phản kháng. Với tốc độ chóng mặt, nó tấn công tùy ý rồi biến mất trước khi quân tiếp viện kịp đến. Ai bị Lưỡi Bão nhắm tới thì khó mà thoát.'
   '222': Tuần dương nặng là phiên bản gia cố của tàu tuần dương thường. Với khiên cải tiến và vũ khí mạnh, nó có thể đối đầu với những kẻ địch cồng kềnh. Nó tỏa sáng khi triển khai cùng Cự Thép, Tàu hủy diệt và Máy bay ném bom, nơi hỏa lực của nó phát huy hết sức. Tuy nhiên, dù mạnh, nó vẫn chậm và kém cơ động.
@@ -111,12 +111,12 @@ longDescription:
   '911': Cần có năng lượng để sản xuất mọi tài nguyên.
 secureResources: Mỗi cấp của công trình kho bảo vệ 1% sản lượng một ngày của tài nguyên đó khỏi bị cướp khi bị tấn công, tối đa 10%.
 shortDescription:
-  '1': Mỏ kim loại khai thác quặng làm nền móng cho mọi đế chế, dù mới nổi hay đã vững mạnh.
-  '2': Tinh thể là nguyên liệu then chốt cho mạch điện tử và một số hợp kim.
-  '3': Deuterium là nhiên liệu cho tàu vũ trụ, được thu hoạch từ biển sâu. Đây là chất hiếm nên khá đắt.
+  '1': 'Mỏ kim loại khai thác quặng làm nền móng cho mọi đế chế, dù mới nổi hay đã vững mạnh. Mỗi cấp Sản xuất kim loại tăng 2% sản lượng.'
+  '2': 'Tinh thể là nguyên liệu then chốt cho mạch điện tử và một số hợp kim. Mỗi cấp Sản xuất tinh thể tăng 2% sản lượng.'
+  '3': 'Deuterium là nhiên liệu cho tàu vũ trụ, được thu hoạch từ biển sâu. Đây là chất hiếm nên khá đắt. Mỗi cấp Sản xuất deuterium tăng 2% sản lượng.'
   '4': Nhà máy điện mặt trời biến ánh sáng mặt trời thành năng lượng. Mỏ nào cũng cần năng lượng để vận hành.
   '6': Theo mặc định, mỗi cấp rút ngắn thời gian nghiên cứu 8%.
-  '12': Nhà máy điện nhiệt hạch nung chảy nhiên liệu deuterium để tạo năng lượng.
+  '12': 'Nhà máy điện nhiệt hạch nung chảy nhiên liệu deuterium để tạo năng lượng. Công nghệ năng lượng làm tăng sản lượng của nó.'
   '14': Nhà máy robot cung cấp robot xây dựng giúp bạn nâng cấp công trình. Mỗi cấp đẩy nhanh việc nâng cấp công trình.
   '15': Đỉnh cao của ngành robot. Mỗi cấp giảm một nửa thời gian xây công trình, tàu và phòng thủ.
   '21': Mọi tàu và công trình phòng thủ đều được đóng tại xưởng đóng tàu của hành tinh.
@@ -136,7 +136,7 @@ shortDescription:
   '109': Công nghệ vũ khí giúp hệ thống vũ khí hiệu quả hơn. Mỗi cấp tăng sức mạnh vũ khí của mọi đơn vị thêm 10% giá trị gốc.
   '110': Công nghệ khiên giúp khiên của tàu và công trình phòng thủ hiệu quả hơn. Mỗi cấp tăng sức mạnh khiên thêm 10% giá trị gốc.
   '111': Hợp kim đặc biệt cải thiện lớp giáp của tàu và công trình phòng thủ. Mỗi cấp tăng hiệu quả giáp thêm 10%.
-  '113': Làm chủ các dạng năng lượng là chìa khóa của nhiều công nghệ mới.
+  '113': 'Làm chủ các dạng năng lượng là chìa khóa của nhiều công nghệ mới. Tăng sản lượng năng lượng của Nhà máy điện nhiệt hạch.'
   '114': Tích hợp chiều không gian thứ 4 và thứ 5, bạn có thể nghiên cứu loại động cơ mới tiết kiệm và hiệu quả hơn.
   '115': Phát triển động cơ này làm một số tàu nhanh hơn, nhưng mỗi cấp chỉ cộng thêm 10% tốc độ gốc.
   '117': Động cơ xung hoạt động theo nguyên lý phản lực. Phát triển thêm làm một số tàu nhanh hơn, nhưng mỗi cấp chỉ cộng thêm 20% tốc độ gốc.
@@ -152,7 +152,7 @@ shortDescription:
   '134': Giảm chi phí bay 2% mỗi cấp.
   '199': Bắn một xung hạt graviton cô đặc tạo ra trường trọng lực nhân tạo có thể phá hủy tàu và cả mặt trăng.
   '202': Tàu vận tải nhẹ là con tàu nhanh nhẹn, chở tài nguyên đến các hành tinh khác thật nhanh.
-  '203': Tàu vận tải này chở được nhiều hơn hẳn tàu vận tải nhẹ và nhìn chung nhanh hơn nhờ động cơ cải tiến.
+  '203': 'Tàu vận tải này chở được nhiều hơn hẳn tàu vận tải nhẹ và bay bằng động cơ đốt cháy.'
   '204': Chiến hạm đầu tiên mà mọi hoàng đế đều đóng. Chiến đấu cơ nhẹ nhanh nhẹn nhưng yếu khi đơn độc; số lượng lớn thì trở thành mối đe dọa thực sự cho mọi đế chế. Chúng là những tàu đầu tiên hộ tống tàu vận tải nhẹ và nặng đến các hành tinh thù địch phòng thủ yếu.
   '205': Chiến đấu cơ này có giáp tốt hơn và đánh mạnh hơn chiến đấu cơ nhẹ.
   '206': Tàu tuần dương có giáp gấp gần ba lần chiến đấu cơ nặng và hỏa lực gấp hơn hai lần. Chúng cũng rất nhanh.

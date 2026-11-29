@@ -15,6 +15,7 @@
 
 namespace App\Controller\Game;
 
+use App\Controller\Shared\AffordTime;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\HangarOrderPlanner;
@@ -23,6 +24,8 @@ use App\Game\Core\StoredData;
 /** Shipyard and defence (/game/shipyard, /game/defense): build queue, ship/defence lists, orders and hangar filters. */
 class ShipyardController extends AbstractGameController
 {
+    use AffordTime;
+
     private const QUEUE_ELEMENT_ID = 0;
     private const QUEUE_AMMOUNT = 1;
 
@@ -559,6 +562,7 @@ class ShipyardController extends AbstractGameController
 
         $costResources = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $Element);
         $costOverflow = $this->buildFunctions()->restPriceFor($userModel, $planetModel, $Element, $costResources);
+        $timetobuild = $this->timeToAfford($costOverflow, $this->hourlyProduction($this->configs->get()), $costResources);
         $elementTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $Element, $costResources);
         $buyable = $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $Element, $costResources);
         $maxBuildable = $this->buildFunctions()->maxConstructibleFor($userModel, $planetModel, $Element, $costResources);
@@ -588,6 +592,7 @@ class ShipyardController extends AbstractGameController
             'costResources' => $costResources,
             'costOverflow' => $costOverflow,
             'elementTime' => $elementTime,
+            'timetobuild' => $timetobuild,
             'buyable' => $buyable,
             'maxBuildable' => floatToString($maxBuildable),
             'queued' => $queuedCounts[$Element] ?? 0,

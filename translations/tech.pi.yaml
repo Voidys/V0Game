@@ -25,17 +25,23 @@ longDescription:
     die Minen ausgebaut sind, desto tiefer sind sie. Bei den meisten Planeten
     befindet sich das Metall in großer Tiefe, durch diese tieferen Minen können
     mehr Metalle abgebaut werden, die Produktion steigt. Gleichzeitig muss für
-    die größere Metallmine mehr Energie zur Verfügung gestellt werden.
+    die größere Metallmine mehr Energie zur Verfügung gestellt werden. Die
+    Produktion steigt mit jeder Stufe der Technologie Sägewerkzeug um 2% und
+    sinkt, wenn dein Hafen nicht genug Energie erzeugt.
   '2': >-
     Baut Mineralien ab, die für die Feinelektronik benötigt werden. Sie benötigt
     jedoch mehr Energie, da sie die Mineralien gleich in nötige Legierungen
-    verarbeitet.
+    verarbeitet. Die Produktion steigt mit jeder Stufe der Technologie
+    Spitzhackenschmiede um 2% und sinkt, wenn dein Hafen nicht genug Energie
+    erzeugt.
   '3': >-
     Deuterium ist schwerer Wasserstoff. Daher sind ähnlich wie bei den Minen die
     größten Vorräte auf dem Grund des Meeres. Der Ausbau des Synthetisierers
     sorgt ebenfalls für die Erschließung dieser Deuterium-Tiefenlagerstätten.
     Deuterium wird als Treibstoff für die Schiffe, für fast alle Forschungen,
     für einen Blick in die Galaxie sowie für den Sensorphalanx-Scan benötigt.
+    Die Produktion steigt mit jeder Stufe der Technologie Destillationskunde um
+    2% und sinkt, wenn dein Hafen nicht genug Energie erzeugt.
   '4': >-
     Um die Energie zur Versorgung der Minen und Synthetisierern zu
     gewährleisten, sind riesige Solarkraftwerkanlagen vonnöten. Je größer die
@@ -48,7 +54,9 @@ longDescription:
     TechnoDome entwickelt. Er verkürzt die Forschungszeiten um 8%
   '12': >-
     Im Fusionskraftwerk werden Atome miteinander fusioniert, um so mehr Energie
-    zu erzeugen als in dem Solarkraftwerk, allerdings ist es teurer im Bau.
+    zu erzeugen als in dem Solarkraftwerk, allerdings ist es teurer im
+    Bau.<br><br>Jede Stufe Nahrungsverwertung erhöht den Wachstumsfaktor des
+    Kraftwerks um 0,01 (1,05 + 0,01 pro Stufe).
   '14': >-
     Roboterfabriken stellen einfache Arbeitskräfte zur Verfügung, die beim Bau
     der planetaren Infrastruktur eingesetzt werden können. Jede Stufe erhöht
@@ -64,7 +72,8 @@ longDescription:
     Verteidigungsanlagen gebaut. Je größer sie ist, desto schneller können
     aufwendigere und größere Schiffe und Verteidigungsanlagen gebaut werden.
     Durch Anbau einer Nanitenfabrik werden winzige Roboter erstellt, die den
-    Arbeitern helfen, schneller zu arbeiten.
+    Arbeitern helfen, schneller zu arbeiten. Jede Stufe verkürzt die Bauzeit von
+    Schiffen und Verteidigungsanlagen (Zeit geteilt durch 1 + Stufe).
   '22': >-
     Riesige Lagerstätte für abgebautes Metallerz. Je größer der Speicher, desto
     mehr Metall kann in ihm gelagert werden. Ist das Lager voll, wird kein
@@ -195,7 +204,9 @@ longDescription:
   '113': >-
     Die Energietechnik beschäftigt sich mit der Weiterentwicklung der
     Energieleitsysteme und Energiespeicher, welche für viele neue Technologien
-    benötigt wird.
+    benötigt wird. Jede Stufe Nahrungsverwertung erhöht den Wachstumsfaktor des
+    Fusionskraftwerks um 0,01 (1,05 + 0,01 x Stufe) und damit seine
+    Energieerzeugung.
   '114': >-
     Durch die Einbindung der 4. und 5. Dimension ist es nun möglich einen
     neuartigen Antrieb zu erforschen, welcher sparsamer und leistungsfähiger
@@ -280,11 +291,13 @@ longDescription:
     Ressourcenlieferant zwischen den Planeten und natürlich begleitet er die
     Flotten auf ihren Überfällen feindlicher Planeten, um möglichst viele
     Ressourcen zu erobern, der große Transporter verfügt über eine Ladekapazität
-    von 25.000 Ressourceneinheiten.
+    von 25.000 Ressourceneinheiten. Es fährt mit dem Ruderwerk: Jede Stufe
+    Ruderwerk erhöht seine Grundgeschwindigkeit um 10%.
   '204': >-
     Der leichte Jäger ist ein wendiges Schiff, das auf fast jedem Planeten
     vorgefunden wird. Die Kosten sind nicht besonders hoch, Schildstärke und
-    Ladekapazität sind allerdings sehr gering.
+    Ladekapazität sind allerdings sehr gering. Es fährt mit dem Ruderwerk: Jede
+    Stufe Ruderwerk erhöht seine Grundgeschwindigkeit um 10%.
   '205': >-
     Bei der Weiterentwicklung des leichten Jägers kamen die Forscher zu einem
     Punkt, bei welchem der konventionelle Antrieb nicht mehr ausreichend
@@ -297,7 +310,8 @@ longDescription:
     einer höheren Feuerkraft, was ihn im Kampf zu einer immens größeren
     Bedrohung macht als sein leichtes Pendant. Durch diese Änderungen stellt der
     schwere Jäger eine neue Ära der Schiffstechnologie dar, welche die Grundlage
-    für die Kreuzertechnologie ist.
+    für die Kreuzertechnologie ist. Es fährt mit dem Segelkunde: Jede Stufe
+    Segelkunde erhöht seine Grundgeschwindigkeit um 20%.
   '206': >-
     Mit der Entwicklung der schweren Laser und der Ionenkanonen kamen die Jäger
     immer mehr in Bedrängnis. Trotz vieler Modifikationen konnte die
@@ -310,11 +324,13 @@ longDescription:
     Verteidigung gibt es keine bessere Waffe. Kreuzer beherrschten fast ein
     Jahrhundert lang unumschränkt das All. Mit dem Aufkommen der Gaußgeschütze
     und Plasmawerfer endete ihre Vorherrschaft. Jedoch werden sie auch heute
-    noch gerne gegen Jägerverbände eingesetzt.
+    noch gerne gegen Jägerverbände eingesetzt. Es fährt mit dem Segelkunde: Jede
+    Stufe Segelkunde erhöht seine Grundgeschwindigkeit um 20%.
   '207': >-
     Schlachtschiffe bilden meist das Rückrat einer Flotte. Ihre schweren
     Geschütze, die hohe Geschwindigkeit und der große Frachtraum, machen sie zu
-    ernst zu nehmenden Gegnern.
+    ernst zu nehmenden Gegnern. Es fährt mit dem Stromlinienforschung: Jede
+    Stufe Stromlinienforschung erhöht seine Grundgeschwindigkeit um 30%.
   '208': >-
     Dieses gut gepanzerte Schiff dient der Eroberung neuer Planeten, was für ein
     aufstrebendes Imperium unerlässlich ist. Das Schiff wird auf der neuen
@@ -322,7 +338,8 @@ longDescription:
     wird und alles wiederverwertbare Material für die Erschliessung der neuen
     Welt genutzt wird. Die Anzahl der kolonisierbaren Planeten je Imperium ist
     direkt abhängig von der Astrophysik-Forschung. Die Erste, sowie jede weitere
-    zweite Stufe ermöglichen eine weitere Besiedelung.
+    zweite Stufe ermöglichen eine weitere Besiedelung. Es fährt mit dem
+    Segelkunde: Jede Stufe Segelkunde erhöht seine Grundgeschwindigkeit um 20%.
   '209': >-
     Die Weltraumgefechte nahmen immer größere Ausmaße an. Tausende Schiffe
     wurden zerstört, aber die dadurch entstandenen Trümmerfelder schienen für
@@ -345,7 +362,8 @@ longDescription:
     zu sammeln. Während dieser Zeit sind sie vom Feind relativ leicht entdeck-
     und angreifbar. Um Platz zu sparen wurde auf Panzerung, Schilde und Waffen
     verzichtet, was die Sonden, wenn sie einmal entdeckt wurden, zu leichten
-    Zielen macht.
+    Zielen macht. Es fährt mit dem Ruderwerk: Jede Stufe Ruderwerk erhöht seine
+    Grundgeschwindigkeit um 10%.
   '211': >-
     Der Bomber wurde speziell entwickelt um die Verteidigung eines Planeten zu
     zerstören. Mit Hilfe einer lasergesteuerten Zielvorrichtung wirft er
@@ -366,32 +384,42 @@ longDescription:
     der Zerstörer sehr groß ist, ist seine Manövrierfähigkeit stark
     eingeschränkt, wodurch er im Kampf eher einer Kampfstation gleicht, als
     einem Kampfschiff. So hoch wie seine Kampfkraft ist auch sein Verbrauch an
-    Deuterium.
+    Deuterium. Es fährt mit dem Stromlinienforschung: Jede Stufe
+    Stromlinienforschung erhöht seine Grundgeschwindigkeit um 30%.
   '214': >-
     Der Todesstern ist mit einer riesigen Gravitonkanone bewaffnet, die Schiffe
     so groß wie Zerstörer oder sogar Monde zerstören kann. Da dafür eine hohe
     Menge an Energie benötigt wird, besteht er fast nur aus Generatoren.
     Lediglich riesige Sternenreiche können überhaupt die Ressourcen und Arbeiter
-    aufbringen, um dieses mondgroße Schiff zu Bauen.
+    aufbringen, um dieses mondgroße Schiff zu Bauen. Es fährt mit dem
+    Stromlinienforschung: Jede Stufe Stromlinienforschung erhöht seine
+    Grundgeschwindigkeit um 30%.
   '215': >-
     Dieses filigrane Schiff eignet sich hervorragend zum Zerstören feindlicher
     Flottenverbände. Mit seinen hochentwickelten Lasergeschützen ist es in der
     Lage, eine große Zahl angreifender Schiffe gleichzeitig zu bekämpfen. Durch
     seine schlanke Bauform und die starken Bewaffnung ist die Ladekapazität
     begrenzt. Dies wird jedoch durch den verbrauchsarmen Hyperraumantrieb wieder
-    ausgeglichen.
-  '216': "Dieses monströse Schiff ist eine Weiterentwicklung des Todessternes, die an Geschwindigkeit zugenommen hat, doch an Stärke verloren.\t"
+    ausgeglichen. Es fährt mit dem Stromlinienforschung: Jede Stufe
+    Stromlinienforschung erhöht seine Grundgeschwindigkeit um 30%.
+  '216': >-
+    Dieses monströse Schiff ist eine Weiterentwicklung des Todessternes, die an
+    Geschwindigkeit zugenommen hat, doch an Stärke verloren. Es fährt mit dem
+    Stromlinienforschung: Jede Stufe Stromlinienforschung erhöht seine
+    Grundgeschwindigkeit um 30%.
   '217': >-
     Dieser Transporter ist zwar langsamer aber dafür kann er jetzt mehr
     aufladen. Doch wenn man die richtige Forschung hat ist er fast so schnell
     wie der große Transporter.
   '218': >-
     Dieses Schiff ist eine Verbesserung mehrerer Schiffe gleichzeitig und der
-    Kaiser der Kampfsterne.
+    Kaiser der Kampfsterne. Es fährt mit dem Stromlinienforschung: Jede Stufe
+    Stromlinienforschung erhöht seine Grundgeschwindigkeit um 30%.
   '219': >-
     Dieses Schiff ist eine wahrhaft gigantische Recycelanlage im Weltraum mit
     Atemberaubender Geschwindigkeit und riesigem Lagerraum! Geschaffen für große
-    Imperien.
+    Imperien. Es fährt mit dem Stromlinienforschung: Jede Stufe
+    Stromlinienforschung erhöht seine Grundgeschwindigkeit um 30%.
   '401': >-
     Der Raketenwerfer ist eine einfache aber kostengünstige
     Verteidigungsmöglichkeit. Da er nur eine Weiterentwicklung gewöhnlicher
@@ -575,16 +603,20 @@ secureResources: >-
 shortDescription:
   '1': >-
     Hauptrohstofflieferanten für den Bau tragender Strukturen von Bauwerken und
-    Schiffen.
-  '2': Hauptrohstofflieferanten für elektronische Bauteile und Legierungen.
-  '3': Entziehen dem Wasser eines Planeten den geringen Deuteriumanteil.
+    Schiffen. Jede Stufe der Technologie Sägewerkzeug erhöht den Ertrag um 2%.
+  '2': >-
+    Hauptrohstofflieferanten für elektronische Bauteile und Legierungen. Jede
+    Stufe der Technologie Spitzhackenschmiede erhöht den Ertrag um 2%.
+  '3': >-
+    Entziehen dem Wasser eines Planeten den geringen Deuteriumanteil. Jede Stufe
+    der Technologie Destillationskunde erhöht den Ertrag um 2%.
   '4': >-
     Solarkraftwerke gewinnen Energie aus Sonneneinstrahlung. Einige Gebäude
     benötigen Energie für ihren Betrieb.
   '6': Sie verkürzt pro Stufe die Forschungszeit um 8%.
   '12': >-
     Das Fusionskraftwerk gewinnt Energie aus Brennstäben die aus Deuterium
-    gefertigt werden.
+    gefertigt werden. Die Nahrungsverwertung erhöht den Ertrag.
   '14': >-
     Roboterfabriken stellen einfache Arbeitskräfte zur Verfügung, die beim Bau
     der planetaren Infrastruktur eingesetzt werden. Jede Stufe erhöht damit die
@@ -635,7 +667,7 @@ shortDescription:
     Wirksamkeit der Panzerung kann so pro Stufe um 10% gesteigert werden.
   '113': >-
     Die Beherrschung der unterschiedlichen Arten von Energie ist für viele neue
-    Technologien notwendig.
+    Technologien notwendig. Erhöht die Energieerzeugung des Fusionskraftwerks.
   '114': >-
     Durch die Einbindung der 4. und 5. Dimension ist es nun möglich einen
     neuartigen Antrieb zu erforschen, welcher sparsamer und leistungsfähiger
@@ -682,8 +714,7 @@ shortDescription:
     anderen Planeten transportieren kann.
   '203': >-
     Die Weiterentwicklung des kleinen Transporters hat ein größeres Ladevermögen
-    und kann sich dank weiterentwickeltem Antrieb noch schneller fortbewegen als
-    der kleine Transporter.
+    und fährt mit dem Ruderwerk.
   '204': >-
     Der leichte Jäger ist ein wendiges Schiff, das auf fast jedem Planeten
     vorgefunden wird. Die Kosten sind nicht besonders hoch, Schildstärke und

@@ -20,13 +20,19 @@ bonus:
 longDescription:
   '1': >-
     Le miniere di metallo estraggono il minerale su cui si fonda ogni impero,
-    nascente o consolidato.
+    nascente o consolidato. La produzione aumenta del 2% per ogni livello della
+    tecnologia Produzione di metallo e cala se il tuo pianeta non produce
+    abbastanza energia.
   '2': >-
     Il cristallo è l'ingrediente chiave per i circuiti elettronici e certe
-    leghe.
+    leghe. La produzione aumenta del 2% per ogni livello della tecnologia
+    Produzione di cristallo e cala se il tuo pianeta non produce abbastanza
+    energia.
   '3': >-
-    Il deuterio alimenta le tue astronavi e si ricava dalle profondità marine.
-    È una sostanza rara, quindi relativamente costosa.
+    Il deuterio alimenta le tue astronavi e si ricava dalle profondità marine. È
+    una sostanza rara, quindi relativamente costosa. La produzione aumenta del
+    2% per ogni livello della tecnologia Produzione di deuterio e cala se il tuo
+    pianeta non produce abbastanza energia.
   '4': >-
     Le centrali solari trasformano la luce del sole in energia. Ogni miniera ha
     bisogno di energia per funzionare.
@@ -36,9 +42,11 @@ longDescription:
     La Centrale a fusione produce energia fondendo il deuterio. Rende più
     energia di una Centrale solare, ma costa di più da costruire. La resa
     aumenta con la Tecnologia energetica e con il livello della centrale stessa.
-    La formula per la produzione di energia è:<br>
-    Energia prodotta = 30 x livello Centrale a fusione x (1,05 + (0,01 *
-    livello Tecnologia energetica))^livello Centrale a fusione
+    La formula per la produzione di energia è:<br> Energia prodotta = 30 x
+    livello Centrale a fusione x (1,05 + (0,01 * livello Tecnologia
+    energetica))^livello Centrale a fusione<br><br>Ogni livello di Tecnologia
+    energetica aumenta di 0,01 il fattore di crescita della centrale (1,05 +
+    0,01 per livello).
   '14': >-
     Le fabbriche di robot forniscono robot da costruzione che aiutano a
     costruire i tuoi edifici. Ogni livello velocizza i potenziamenti degli
@@ -46,7 +54,10 @@ longDescription:
   '15': >-
     Il massimo della robotica. Ogni livello dimezza il tempo di costruzione di
     edifici, navi e difese.
-  '21': 'Tutte le navi e le difese vengono costruite nel cantiere spaziale planetario.'
+  '21': >-
+    Tutte le navi e le difese vengono costruite nel cantiere spaziale
+    planetario. Ogni livello riduce il tempo di costruzione di navi e difese
+    (tempo diviso per 1 + livello).
   '22': Offre spazio di stoccaggio per il Metallo in eccesso.
   '23': Offre spazio di stoccaggio per il Cristallo in eccesso.
   '24': 'Offre spazio di stoccaggio per il Deuterio in eccesso.'
@@ -127,8 +138,9 @@ longDescription:
     livello aumenta l'efficacia della corazza del 10%.
   '113': >-
     Padroneggiare i diversi tipi di energia è la chiave di molte nuove
-    tecnologie. Ogni livello di Tecnologia energetica aumenta anche la resa
-    energetica della Centrale a fusione.
+    tecnologie. Ogni livello di Tecnologia energetica aumenta di 0,01 il fattore
+    di crescita della Centrale a fusione (1,05 + 0,01 x livello) e quindi la sua
+    resa energetica.
   '114': >-
     Integrando la quarta e la quinta dimensione, puoi ricercare un nuovo tipo di
     propulsore più economico ed efficiente.
@@ -202,27 +214,38 @@ longDescription:
     impulso non raggiunge il livello 5. Da lì passa al propulsore a impulso, che
     raddoppia la sua velocità base.
   '203': >-
-    Questa nave da carico trasporta molto più del cargo leggero ed è in
-    generale più veloce grazie a un propulsore migliorato.
+    Questa nave da carico trasporta molto più del cargo leggero e vola con il
+    propulsore a combustione: ogni livello di Propulsore a combustione aumenta
+    del 10% la sua velocità di base.
   '204': >-
     La prima nave da combattimento che ogni imperatore costruisce. Il caccia
     leggero è agile ma vulnerabile da solo; in grandi numeri diventa una vera
     minaccia per qualsiasi impero. I caccia leggeri sono i primi a scortare
-    cargo leggeri e pesanti verso pianeti ostili con difese deboli.
-  '205': 'Questo caccia ha una corazza migliore e colpisce più forte del caccia leggero.'
+    cargo leggeri e pesanti verso pianeti ostili con difese deboli. Vola con il
+    propulsore a combustione: ogni livello di Propulsore a combustione aumenta
+    del 10% la sua velocità di base.
+  '205': >-
+    Questo caccia ha una corazza migliore e colpisce più forte del caccia
+    leggero. Vola con il propulsore a impulso: ogni livello di Propulsore a
+    impulso aumenta del 20% la sua velocità di base.
   '206': >-
     Gli incrociatori hanno una corazza quasi tre volte quella dei caccia pesanti
-    e una potenza di fuoco più che doppia. Sono anche molto veloci.
+    e una potenza di fuoco più che doppia. Sono anche molto veloci. Vola con il
+    propulsore a impulso: ogni livello di Propulsore a impulso aumenta del 20%
+    la sua velocità di base.
   '207': >-
     Le navi da battaglia sono la spina dorsale di una flotta. Cannoni pesanti,
-    alta velocità e grandi stive ne fanno avversari da prendere sul serio.
+    alta velocità e grandi stive ne fanno avversari da prendere sul serio. Vola
+    con il propulsore iperspaziale: ogni livello di Propulsore iperspaziale
+    aumenta del 30% la sua velocità di base.
   '208': >-
     Questa nave ben corazzata conquista nuovi pianeti, di cui un impero in
     crescita ha bisogno per espandersi. Sulla nuova colonia la nave viene
-    smontata e tutto il materiale riciclabile va nello sviluppo del nuovo
-    mondo. Quanti pianeti puoi colonizzare dipende direttamente dalla ricerca
+    smontata e tutto il materiale riciclabile va nello sviluppo del nuovo mondo.
+    Quanti pianeti puoi colonizzare dipende direttamente dalla ricerca
     Astrofisica: il primo livello e ogni secondo livello successivo permettono
-    un'altra colonia (di default).
+    un'altra colonia (di default). Vola con il propulsore a impulso: ogni
+    livello di Propulsore a impulso aumenta del 20% la sua velocità di base.
   '209': >-
     La riciclatrice raccoglie materie prime dai campi di detriti. La sua
     capacità di carico è di 20.000. Parte con il propulsore a combustione, passa
@@ -231,7 +254,8 @@ longDescription:
     iperspaziale raggiunge il livello 15.
   '210': >-
     Le sonde spia sono piccoli droni agili che consegnano dati su flotte e
-    pianeti su lunghe distanze.
+    pianeti su lunghe distanze. Vola con il propulsore a combustione: ogni
+    livello di Propulsore a combustione aumenta del 10% la sua velocità di base.
   '211': >-
     Il bombardiere è stato costruito apposta per distruggere le difese di un
     pianeta.<br>Vola con il propulsore a impulso e passa al propulsore
@@ -242,23 +266,36 @@ longDescription:
     stazione a terra tramite laser.
   '213': >-
     La corazzata è la regina delle navi da guerra. Contro i Laser leggeri ha il
-    fuoco rapido: dopo ogni colpo spara di nuovo nove volte su dieci.
+    fuoco rapido: dopo ogni colpo spara di nuovo nove volte su dieci. Vola con
+    il propulsore iperspaziale: ogni livello di Propulsore iperspaziale aumenta
+    del 30% la sua velocità di base.
   '214': >-
     Il potere distruttivo della Morte Nera non ha rivali, e può distruggere le
-    lune.
-  '215': 'L''Incrociatore da battaglia è specializzato nell''intercettare le flotte ostili.'
+    lune. Vola con il propulsore iperspaziale: ogni livello di Propulsore
+    iperspaziale aumenta del 30% la sua velocità di base.
+  '215': >-
+    L'Incrociatore da battaglia è specializzato nell'intercettare le flotte
+    ostili. Vola con il propulsore iperspaziale: ogni livello di Propulsore
+    iperspaziale aumenta del 30% la sua velocità di base.
   '216': >-
     La succeditrice della popolare Morte Nera: molto più veloce e robusta, con
-    una stiva enorme, ma colpisce un po' meno forte.
+    una stiva enorme, ma colpisce un po' meno forte. Vola con il propulsore
+    iperspaziale: ogni livello di Propulsore iperspaziale aumenta del 30% la sua
+    velocità di base.
   '217': >-
     Uno sviluppo del cargo pesante con una capacità di carico molto superiore.
     Funziona con il propulsore iperspaziale, quindi parte più lento del cargo
     pesante ma lo supera man mano che sale il livello del tuo Propulsore
     iperspaziale.
-  '218': 'Lo scenario peggiore in assoluto, anche se molto lento.'
+  '218': >-
+    Lo scenario peggiore in assoluto, anche se molto lento. Vola con il
+    propulsore iperspaziale: ogni livello di Propulsore iperspaziale aumenta del
+    30% la sua velocità di base.
   '219': >-
     Un enorme spazio di carico e nuovi motori lo fanno volare più veloce e
-    raccogliere di più dai campi di detriti.
+    raccogliere di più dai campi di detriti. Vola con il propulsore
+    iperspaziale: ogni livello di Propulsore iperspaziale aumenta del 30% la sua
+    velocità di base.
   '220': >-
     Il Colosso d'acciaio è una vera fortezza nello spazio, protetta da barriere
     inflessibili e da una corazza massiccia. Anche gli attacchi più feroci
@@ -447,19 +484,24 @@ secureResources: >-
 shortDescription:
   '1': >-
     Le miniere di metallo estraggono il minerale su cui si fonda ogni impero,
-    nascente o consolidato.
+    nascente o consolidato. Ogni livello della tecnologia Produzione di metallo
+    aumenta la resa del 2%.
   '2': >-
     Il cristallo è l'ingrediente chiave per i circuiti elettronici e certe
-    leghe.
+    leghe. Ogni livello della tecnologia Produzione di cristallo aumenta la resa
+    del 2%.
   '3': >-
-    Il deuterio alimenta le tue astronavi e si ricava dalle profondità marine.
-    È una sostanza rara, quindi relativamente costosa.
+    Il deuterio alimenta le tue astronavi e si ricava dalle profondità marine. È
+    una sostanza rara, quindi relativamente costosa. Ogni livello della
+    tecnologia Produzione di deuterio aumenta la resa del 2%.
   '4': >-
     Le centrali solari trasformano la luce del sole in energia. Ogni miniera ha
     bisogno di energia per funzionare.
   '6': >-
     Di default, ogni livello riduce il tempo di ricerca dell'8%.
-  '12': La Centrale a fusione fonde il deuterio per produrre energia.
+  '12': >-
+    La Centrale a fusione fonde il deuterio per produrre energia. La Tecnologia
+    energetica ne aumenta la resa.
   '14': >-
     Le fabbriche di robot forniscono robot da costruzione che aiutano a
     costruire i tuoi edifici. Ogni livello velocizza i potenziamenti degli
@@ -506,7 +548,7 @@ shortDescription:
     livello aumenta l'efficacia della corazza del 10%.
   '113': >-
     Padroneggiare i diversi tipi di energia è la chiave di molte nuove
-    tecnologie.
+    tecnologie. Aumenta la resa energetica della Centrale a fusione.
   '114': >-
     Integrando la quarta e la quinta dimensione, puoi ricercare un nuovo tipo di
     propulsore più economico ed efficiente.
@@ -548,8 +590,8 @@ shortDescription:
     Il cargo leggero è una nave agile che porta in fretta risorse ad altri
     pianeti.
   '203': >-
-    Questa nave da carico trasporta molto più del cargo leggero ed è in
-    generale più veloce grazie a un propulsore migliorato.
+    Questa nave da carico trasporta molto più del cargo leggero e vola con il
+    propulsore a combustione.
   '204': >-
     La prima nave da combattimento che ogni imperatore costruisce. Il caccia
     leggero è agile ma vulnerabile da solo; in grandi numeri diventa una vera

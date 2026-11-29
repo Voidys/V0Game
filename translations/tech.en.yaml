@@ -20,12 +20,17 @@ bonus:
 longDescription:
   '1': >-
     Metal mines extract the ore that every emerging and established empire is
-    built on.
+    built on. Production rises by 2% per level of Metal Production technology
+    and drops if your planet does not produce enough energy.
   '2': >-
     Crystal is the key ingredient for electronic circuits and certain alloys.
+    Production rises by 2% per level of Crystal Production technology and drops
+    if your planet does not produce enough energy.
   '3': >-
-    Deuterium fuels your spaceships and is harvested from the deep sea. It is
-    a rare substance, so it is relatively expensive.
+    Deuterium fuels your spaceships and is harvested from the deep sea. It is a
+    rare substance, so it is relatively expensive. Production rises by 2% per
+    level of Deuterium Production technology and drops if your planet does not
+    produce enough energy.
   '4': >-
     Solar power plants turn sunlight into energy. Every mine needs energy to
     run.
@@ -35,16 +40,19 @@ longDescription:
     The Fusion Power Plant produces energy by fusing deuterium. It yields more
     energy than a Solar Power Plant, but costs more to build. Output rises with
     Energy Technology and with the plant's own level. The formula for energy
-    production is:<br>
-    Energy produced = 30 x Fusion Power Plant level x (1.05 + (0.01 * Energy
-    Technology level))^Fusion Power Plant level
+    production is:<br> Energy produced = 30 x Fusion Power Plant level x (1.05 +
+    (0.01 * Energy Technology level))^Fusion Power Plant level<br><br>Each level of
+    Energy Technology raises the growth factor of the plant by 0.01 (1.05 + 0.01
+    per level).
   '14': >-
     Robotic factories supply construction robots that help build your
     buildings. Each level speeds up building upgrades.
   '15': >-
     The ultimate in robotics. Each level halves the construction time of
     buildings, ships and defenses.
-  '21': 'All ships and defenses are built in the planetary shipyard.'
+  '21': >-
+    All ships and defenses are built in the planetary shipyard. Each level
+    shortens the build time of ships and defenses (time divided by 1 + level).
   '22': Provides storage for excess Metal.
   '23': Provides storage for excess Crystal.
   '24': 'Provides storage for excess Deuterium.'
@@ -117,8 +125,8 @@ longDescription:
     level increases armor effectiveness by 10%.
   '113': >-
     Mastering different kinds of energy is the key to many new technologies.
-    Each level of Energy Technology also increases the Fusion Power Plant's
-    energy output.
+    Each level of Energy Technology raises the growth factor of the Fusion Power
+    Plant by 0.01 (1.05 + 0.01 x level), which increases its energy output.
   '114': >-
     By integrating the 4th and 5th dimensions, you can research a new kind of
     drive that is more economical and efficient.
@@ -186,26 +194,33 @@ longDescription:
     reaches level 5. From then on it switches to the impulse drive, which
     doubles its base speed.
   '203': >-
-    This cargo ship carries much more than the light cargo and is generally
-    faster thanks to an improved drive.
+    This cargo ship carries much more than the light cargo and flies on the
+    combustion drive: each Combustion Engine level adds 10% of its base speed.
   '204': >-
-    The first fighting ship every emperor builds. The light fighter is agile
-    but vulnerable on its own; in large numbers, it becomes a real threat to
-    any empire. Light fighters are the first to escort light and heavy cargoes
-    to hostile planets with weak defenses.
-  '205': 'This fighter has better armor and hits harder than the light fighter.'
+    The first fighting ship every emperor builds. The light fighter is agile but
+    vulnerable on its own; in large numbers, it becomes a real threat to any
+    empire. Light fighters are the first to escort light and heavy cargoes to
+    hostile planets with weak defenses. It flies on the combustion drive: each
+    Combustion Engine level adds 10% of its base speed.
+  '205': >-
+    This fighter has better armor and hits harder than the light fighter. It
+    flies on the impulse drive: each Impulse Engine level adds 20% of its base
+    speed.
   '206': >-
-    Cruisers have almost three times the armor of heavy fighters and more
-    than twice the firepower. They are also very fast.
+    Cruisers have almost three times the armor of heavy fighters and more than
+    twice the firepower. They are also very fast. It flies on the impulse drive:
+    each Impulse Engine level adds 20% of its base speed.
   '207': >-
-    Battleships are the backbone of a fleet. Heavy cannons, high speed and
-    large cargo holds make them opponents to be taken seriously.
+    Battleships are the backbone of a fleet. Heavy cannons, high speed and large
+    cargo holds make them opponents to be taken seriously. It flies on the
+    hyperspace drive: each Hyperspace Engine level adds 30% of its base speed.
   '208': >-
     This well-armored ship conquers new planets, which an emerging empire needs
     to grow. At the new colony, the ship is disassembled and all recyclable
     material goes into developing the new world. How many planets you can
     colonize depends directly on Astrophysics Research: the first level and
-    every second level after it allow another colony (by default).
+    every second level after it allow another colony (by default). It flies on
+    the impulse drive: each Impulse Engine level adds 20% of its base speed.
   '209': >-
     The recycler harvests raw materials from debris fields. Its cargo capacity
     is 20,000. It starts out on the combustion drive, switches to the impulse
@@ -213,7 +228,8 @@ longDescription:
     once your Hyperspace Engine reaches level 15.
   '210': >-
     Spy probes are small, agile drones that deliver data on fleets and planets
-    across long distances.
+    across long distances. It flies on the combustion drive: each Combustion
+    Engine level adds 10% of its base speed.
   '211': >-
     The bomber was built specifically to destroy a planet's defenses.<br>It
     flies on the impulse drive and switches to the hyperspace drive once your
@@ -224,22 +240,32 @@ longDescription:
     laser.
   '213': >-
     The destroyer is the king of warships. Against Light Laser Turrets it has
-    rapid fire: after each hit it gets another shot in 9 out of 10 cases.
+    rapid fire: after each hit it gets another shot in 9 out of 10 cases. It
+    flies on the hyperspace drive: each Hyperspace Engine level adds 30% of its
+    base speed.
   '214': >-
     The Death Star's destructive power is second to none, and it can destroy
-    moons.
-  '215': 'The Battle Cruiser specializes in intercepting hostile fleets.'
+    moons. It flies on the hyperspace drive: each Hyperspace Engine level adds
+    30% of its base speed.
+  '215': >-
+    The Battle Cruiser specializes in intercepting hostile fleets. It flies on
+    the hyperspace drive: each Hyperspace Engine level adds 30% of its base
+    speed.
   '216': >-
     The successor to the popular Death Star: much faster and sturdier, with a
-    huge cargo hold, but it hits somewhat less hard.
+    huge cargo hold, but it hits somewhat less hard. It flies on the hyperspace
+    drive: each Hyperspace Engine level adds 30% of its base speed.
   '217': >-
     A development of the heavy cargo with far more carrying capacity. It runs on
     the hyperspace drive, so it starts out slower than the heavy cargo but pulls
     ahead as your Hyperspace Engine levels up.
-  '218': 'The absolute worst-case scenario, albeit a very slow one.'
+  '218': >-
+    The absolute worst-case scenario, albeit a very slow one. It flies on the
+    hyperspace drive: each Hyperspace Engine level adds 30% of its base speed.
   '219': >-
     Huge cargo space and new engines let it fly faster and gather more from
-    debris fields.
+    debris fields. It flies on the hyperspace drive: each Hyperspace Engine
+    level adds 30% of its base speed.
   '220': >-
     The Steel Colossus is a true fortress in space, shielded by unyielding
     barriers and massive armor. Even the fiercest attacks bounce off as it
@@ -415,18 +441,22 @@ secureResources: >-
 shortDescription:
   '1': >-
     Metal mines extract the ore that every emerging and established empire is
-    built on.
+    built on. Each level of Metal Production technology adds 2% output.
   '2': >-
     Crystal is the key ingredient for electronic circuits and certain alloys.
+    Each level of Crystal Production technology adds 2% output.
   '3': >-
-    Deuterium fuels your spaceships and is harvested from the deep sea. It is
-    a rare substance, so it is relatively expensive.
+    Deuterium fuels your spaceships and is harvested from the deep sea. It is a
+    rare substance, so it is relatively expensive. Each level of Deuterium
+    Production technology adds 2% output.
   '4': >-
     Solar power plants turn sunlight into energy. Every mine needs energy to
     run.
   '6': >-
     By default, each level shortens research time by 8%.
-  '12': The Fusion Power Plant fuses deuterium fuel to produce energy.
+  '12': >-
+    The Fusion Power Plant fuses deuterium fuel to produce energy. Energy
+    Technology raises its output.
   '14': >-
     Robotic factories supply construction robots that help build your
     buildings. Each level speeds up building upgrades.
@@ -470,6 +500,7 @@ shortDescription:
     level increases armor effectiveness by 10%.
   '113': >-
     Mastering different kinds of energy is the key to many new technologies.
+    Raises the energy output of the Fusion Power Plant.
   '114': >-
     By integrating the 4th and 5th dimensions, you can research a new kind of
     drive that is more economical and efficient.
@@ -507,8 +538,8 @@ shortDescription:
     The light cargo is an agile ship that quickly carries resources to other
     planets.
   '203': >-
-    This cargo ship carries much more than the light cargo and is generally
-    faster thanks to an improved drive.
+    This cargo ship carries much more than the light cargo and flies on the
+    combustion drive.
   '204': >-
     The first fighting ship every emperor builds. The light fighter is agile
     but vulnerable on its own; in large numbers, it becomes a real threat to

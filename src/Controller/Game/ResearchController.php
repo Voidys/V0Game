@@ -18,6 +18,7 @@
 namespace App\Controller\Game;
 
 use App\Routing\GameRoute;
+use App\Controller\Shared\AffordTime;
 use App\Controller\Shared\CargoShortfall;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\StoredData;
@@ -27,6 +28,7 @@ use App\Game\Core\StoredData;
 class ResearchController extends AbstractGameController
 {
     use CargoShortfall;
+    use AffordTime;
 
     /** @var string|null language key of the reason why the last insert command was refused */
     private ?string $rejection = null;
@@ -586,30 +588,6 @@ class ResearchController extends AbstractGameController
     }
 
     /**
-     * Seconds until the planet's production (incl. basic income) covers the missing resources of $costOverflow; the slowest
-     * resource counts; 0 when a missing resource is not produced or the price exceeds the storage capacity.
-     *
-     * @param array<int, int|float> $costOverflow resources still missing
-     * @param array<int, int|float> $costResources the price per resource
-     * @param array<int, int|float> $production hourly production per resource
-     */
-    private function timeToAfford(array $costOverflow, array $production, array $costResources): int|float
-    {
-        $timetobuild = 0;
-        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $resourceId) {
-            if (array_key_exists($resourceId, $costOverflow) && $costOverflow[$resourceId] != 0) {
-                // never reachable: nothing is produced, or the price is above the storage capacity
-                if ($production[$resourceId] <= 0 || ($costResources[$resourceId] ?? 0) > $this->state->PLANET[$this->elements()->column($resourceId) . '_max']) {
-                    return 0;
-                }
-                $timetobuild = max($timetobuild, $costOverflow[$resourceId] / $production[$resourceId]);
-            }
-        }
-
-        return floor($timetobuild * 3600);
-    }
-
-    /**
      * The requirements of a research the player does not meet (own level next to the needed level).
      *
      * @param int $elementId research id
@@ -699,11 +677,7 @@ class ResearchController extends AbstractGameController
     {
 
         $ResearchList   = [];
-        $production = [
-            RESOURCE_METAL => $this->state->PLANET['metal_perhour'] + $config->metal_basic_income * ($config->resource_multiplier / 2500),
-            RESOURCE_CRYSTAL => $this->state->PLANET['crystal_perhour'] + $config->crystal_basic_income * ($config->resource_multiplier / 2500),
-            RESOURCE_DEUT => $this->state->PLANET['deuterium_perhour']  + $config->deuterium_basic_income * ($config->resource_multiplier / 2500),
-        ];
+        $production = $this->hourlyProduction($config);
 
         // the page only reads from here on: one typed snapshot (with the research network labs) serves the whole listing
         $userModel = $this->models()->user($this->state->USER);

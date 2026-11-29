@@ -25,7 +25,7 @@ class PlayerMessenger
 
     /**
      * Forwards an existing message to more users (users_to_messages copies marked forwarded, unread).
-     * INSERT IGNORE, so users who already hold a copy are skipped. The forwarder is the current user.
+     * Users who already hold a live copy are skipped, a soft-deleted copy is revived. The forwarder is the current user.
      *
      * @param int|int[] $userId receiver(s)
      * @param int $senderId original sender, 0 = system
@@ -33,31 +33,77 @@ class PlayerMessenger
      */
     public function forwardMessage(int|array $userId, int $senderId, int $messageId): void
     {
-        $USER = $this->state->USER;
-        $db = $this->db;
-
         if (!is_array($userId)) {
             $userId = [$userId];
         }
 
-        $sqlUserMessage = 'INSERT IGNORE INTO %%USERS_TO_MESSAGES%% SET
-            `message_id`        = :messageId,
-            `user_id`           = :userId,
-            `sender_id`         = :senderId,
-            `forwarder_id`      = :forwarder_id,
-            `message_unread`    = :messageUnread,
-            `message_forwarded` = :messageForwarded;';
-
-        foreach ($userId as $receiverId) {
-            $db->insert($sqlUserMessage, [
-                ':messageId'        => $messageId,
-                ':userId'           => $receiverId,
-                ':forwarder_id'     => $USER['id'],
-                ':senderId'         => $senderId === 0 ? null : $senderId,
-                ':messageUnread'    => 1,
-                ':messageForwarded' => 1,
-            ]);
+        $userId = array_values(array_unique(array_map('intval', $userId)));
+        if ($userId === []) {
+            return;
         }
+
+        $existing = $this->existingCopies($userId, $messageId);
+        $now = $this->state->runtime->timestamp;
+        foreach ($userId as $receiverId) {
+            $row = $existing[$receiverId] ?? null;
+            if ($row === null) {
+                $this->insertForwardCopy($receiverId, $senderId, $messageId, $now);
+            } elseif ($row['deleted_at'] !== null) {
+                $this->reviveForwardCopy((int) $row['id'], $now);
+            }
+        }
+    }
+
+    /**
+     * The player's rows of one message by user id; a live row wins over a soft-deleted one.
+     *
+     * @param list<int> $userIds
+     * @return array<int, array<string, mixed>>
+     */
+    private function existingCopies(array $userIds, int $messageId): array
+    {
+        $existing = [];
+        $rows = $this->db->select(
+            'SELECT `id`, `user_id`, `deleted_at` FROM %%USERS_TO_MESSAGES%% WHERE `message_id` = :messageId AND `user_id` IN (' . implode(',', $userIds) . ') ORDER BY `deleted_at` IS NULL DESC, `id`;',
+            [':messageId' => $messageId],
+        );
+        foreach ($rows as $row) {
+            $existing[(int) $row['user_id']] ??= $row;
+        }
+
+        return $existing;
+    }
+
+    /** Brings a soft-deleted copy back as an unread forwarded one. */
+    private function reviveForwardCopy(int $rowId, int $now): void
+    {
+        $this->db->update(
+            'UPDATE %%USERS_TO_MESSAGES%% SET `deleted_at` = NULL, `message_unread` = 1, `message_forwarded` = 1,
+                `forwarder_id` = :forwarder_id, `created_at` = :createdAt WHERE `id` = :id;',
+            [':forwarder_id' => $this->state->USER['id'], ':createdAt' => $now, ':id' => $rowId],
+        );
+    }
+
+    /** Stores a new unread forwarded copy for one receiver. */
+    private function insertForwardCopy(int $receiverId, int $senderId, int $messageId, int $now): void
+    {
+        $this->db->insert(
+            'INSERT IGNORE INTO %%USERS_TO_MESSAGES%% SET
+                `message_id`        = :messageId,
+                `user_id`           = :userId,
+                `sender_id`         = :senderId,
+                `forwarder_id`      = :forwarder_id,
+                `message_unread`    = 1,
+                `message_forwarded` = 1,
+                `created_at`        = :createdAt;',
+            [
+                ':messageId'    => $messageId,
+                ':userId'       => $receiverId,
+                ':forwarder_id' => $this->state->USER['id'],
+                ':senderId'     => $senderId === 0 ? null : $senderId,
+                ':createdAt'    => $now,
+            ],
+        );
     }
 
     /**

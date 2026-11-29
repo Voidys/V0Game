@@ -18,15 +18,38 @@ bonus:
   ShipTime: Czas budowy okrętów
   SpyPower: "Siła szpiegowania"
 longDescription:
-  '1': "Kopalnie metalu wydobywają rudę, na której opiera się każde rodzące się i ugruntowane imperium."
-  '2': "Kryształ to kluczowy składnik układów elektronicznych i niektórych stopów. Jego wydobycie jest bardziej skomplikowane, więc kopalnia zużywa tyle samo energii co kopalnia metalu."
-  '3': "Deuterium napędza twoje statki i jest wydobywane z głębin oceanu. To rzadka substancja, więc jest stosunkowo droga. Potrzebujesz go też do wielu badań oraz do skanowania Falangą."
+  '1': >-
+    Kopalnie metalu wydobywają rudę, na której opiera się każde rodzące się i
+    ugruntowane imperium. Produkcja rośnie o 2% za każdy poziom technologii
+    Technologia Produkcji Metalu i spada, jeśli twoja planeta nie wytwarza dość
+    energii.
+  '2': >-
+    Kryształ to kluczowy składnik układów elektronicznych i niektórych stopów.
+    Jego wydobycie jest bardziej skomplikowane, więc kopalnia zużywa tyle samo
+    energii co kopalnia metalu. Produkcja rośnie o 2% za każdy poziom
+    technologii Technologia Produkcji Kryształu i spada, jeśli twoja planeta nie
+    wytwarza dość energii.
+  '3': >-
+    Deuterium napędza twoje statki i jest wydobywane z głębin oceanu. To rzadka
+    substancja, więc jest stosunkowo droga. Potrzebujesz go też do wielu badań
+    oraz do skanowania Falangą. Produkcja rośnie o 2% za każdy poziom
+    technologii Technologia Produkcji Deuterium i spada, jeśli twoja planeta nie
+    wytwarza dość energii.
   '4': "Elektrownie słoneczne zamieniają światło słoneczne w energię. Każda kopalnia potrzebuje energii do pracy."
   '6': "Domyślnie każdy poziom skraca czas badań o 8%."
-  '12': "Elektrownia Jądrowa wytwarza energię, łącząc jądra deuterium. Daje jej więcej niż Elektrownia Słoneczna, ale drożej kosztuje. Produkcja rośnie wraz z Technologią Energetyczną i własnym poziomem elektrowni. Wzór na produkcję energii:<br> Wyprodukowana energia = 30 x poziom Elektrowni Jądrowej x (1,05 + (0,01 * poziom Technologii Energetycznej))^poziom Elektrowni Jądrowej"
+  '12': >-
+    Elektrownia Jądrowa wytwarza energię, łącząc jądra deuterium. Daje jej
+    więcej niż Elektrownia Słoneczna, ale drożej kosztuje. Produkcja rośnie wraz
+    z Technologią Energetyczną i własnym poziomem elektrowni. Wzór na produkcję
+    energii:<br> Wyprodukowana energia = 30 x poziom Elektrowni Jądrowej x (1,05
+    + (0,01 * poziom Technologii Energetycznej))^poziom Elektrowni
+    Jądrowej<br><br>Każdy poziom Technologii Energetycznej zwiększa współczynnik
+    wzrostu elektrowni o 0,01 (1,05 + 0,01 za poziom).
   '14': "Fabryki Robotów dostarczają roboty budowlane, które pomagają przy budowie twoich budynków. Każdy poziom przyspiesza rozbudowę budynków."
   '15': "Szczyt robotyki. Każdy poziom skraca o połowę czas budowy budynków, statków i obrony."
-  '21': "Wszystkie statki i obrona powstają w planetarnej Stoczni."
+  '21': >-
+    Wszystkie statki i obrona powstają w planetarnej Stoczni. Każdy poziom
+    skraca czas budowy statków i obrony (czas podzielony przez 1 + poziom).
   '22': "Magazynuje nadwyżki Metalu."
   '23': "Magazynuje nadwyżki Kryształu."
   '24': "Magazynuje nadwyżki Deuterium."
@@ -43,7 +66,11 @@ longDescription:
   '109': "Technologia Broni zwiększa skuteczność systemów uzbrojenia. Każdy poziom podnosi siłę ognia wszystkich jednostek o 10% wartości bazowej."
   '110': "Technologia Osłony wzmacnia osłony statków i budowli obronnych. Każdy poziom zwiększa wytrzymałość osłon o 10% wartości bazowej."
   '111': "Specjalne stopy poprawiają pancerz statków i budowli obronnych. Każdy poziom zwiększa skuteczność pancerza o 10%."
-  '113': "Opanowanie różnych rodzajów energii to klucz do wielu nowych technologii. Każdy poziom Technologii Energetycznej zwiększa też produkcję energii w Elektrowni Jądrowej."
+  '113': >-
+    Opanowanie różnych rodzajów energii to klucz do wielu nowych technologii.
+    Każdy poziom Technologii Energetycznej zwiększa współczynnik wzrostu
+    Elektrowni Jądrowej o 0,01 (1,05 + 0,01 x poziom), a tym samym jej produkcję
+    energii.
   '114': "Dzięki połączeniu czwartego i piątego wymiaru możesz zbadać nowy rodzaj napędu, bardziej ekonomiczny i wydajny."
   '115': "Rozwój tego napędu przyspiesza część statków, ale każdy poziom dodaje tylko 10% prędkości bazowej. Dotyczy to: Małego Transportera, Dużego Transportera, Lekkiego Myśliwca, Recyklera i Sondy Szpiegowskiej (Mały Transporter i Recykler później przechodzą na lepsze napędy)."
   '117': "Napęd impulsowy działa na zasadzie odrzutu. Jego rozwój przyspiesza część statków, ale każdy poziom dodaje tylko 20% prędkości bazowej: Bombowiec, Krążownik, Ciężki Myśliwiec i Statek Kolonizacyjny, a także Mały Transporter i Recykler po przejściu na ten napęd. Rakiety międzyplanetarne też lecą z każdym poziomem dalej."
@@ -59,23 +86,73 @@ longDescription:
   '134': "Zmniejsza koszty lotu o 2% na poziom."
   '199': "Wystrzał skoncentrowanego ładunku cząstek grawitonów tworzy sztuczne pole grawitacyjne, które potrafi niszczyć statki, a nawet księżyce. Wymaga Laboratorium Badawczego (poziom 12)."
   '202': "Mały Transporter to zwinny statek, który szybko przewozi surowce na inne planety.<br>Lata na napędzie spalinowym, dopóki twój Napęd Impulsowy nie osiągnie poziomu 5. Od tego momentu przechodzi na napęd impulsowy, który podwaja jego prędkość bazową."
-  '203': "Ten transportowiec przewozi znacznie więcej niż Mały Transporter i dzięki ulepszonemu napędowi jest zwykle szybszy."
-  '204': "Pierwszy okręt bojowy, jaki buduje każdy imperator. Lekki Myśliwiec jest zwinny, ale w pojedynkę bezbronny; w dużych ilościach staje się realnym zagrożeniem dla każdego imperium. To właśnie Lekkie Myśliwce jako pierwsze eskortują Małe i Duże Transportery na wrogie planety o słabej obronie."
-  '205': "Ten myśliwiec ma lepszy pancerz i mocniej uderza niż Lekki Myśliwiec."
-  '206': "Krążowniki mają prawie trzy razy mocniejszy pancerz niż Ciężkie Myśliwce i ponad dwa razy większą siłę ognia. Są też bardzo szybkie."
-  '207': "Okręty Wojenne to trzon floty. Ciężkie działa, duża prędkość i pojemne ładownie czynią z nich przeciwników, z którymi trzeba się liczyć."
-  '208': "Ten dobrze opancerzony statek zdobywa nowe planety, których potrzebuje rodzące się imperium. Na nowej kolonii statek jest rozbierany, a cały nadający się do odzysku materiał trafia na rozwój nowego świata. To, ile planet możesz skolonizować, zależy bezpośrednio od Astrofizyki: pierwszy poziom i każdy kolejny drugi pozwalają na jedną kolonię więcej (domyślnie)."
+  '203': >-
+    Ten transportowiec przewozi znacznie więcej niż Mały Transporter i porusza
+    się na napędzie spalinowym: każdy poziom Napędu Spalinowego zwiększa jego
+    prędkość bazową o 10%.
+  '204': >-
+    Pierwszy okręt bojowy, jaki buduje każdy imperator. Lekki Myśliwiec jest
+    zwinny, ale w pojedynkę bezbronny; w dużych ilościach staje się realnym
+    zagrożeniem dla każdego imperium. To właśnie Lekkie Myśliwce jako pierwsze
+    eskortują Małe i Duże Transportery na wrogie planety o słabej obronie.
+    Porusza się na napędzie spalinowym: każdy poziom Napędu Spalinowego zwiększa
+    jego prędkość bazową o 10%.
+  '205': >-
+    Ten myśliwiec ma lepszy pancerz i mocniej uderza niż Lekki Myśliwiec.
+    Porusza się na napędzie impulsowym: każdy poziom Napędu Impulsowego zwiększa
+    jego prędkość bazową o 20%.
+  '206': >-
+    Krążowniki mają prawie trzy razy mocniejszy pancerz niż Ciężkie Myśliwce i
+    ponad dwa razy większą siłę ognia. Są też bardzo szybkie. Porusza się na
+    napędzie impulsowym: każdy poziom Napędu Impulsowego zwiększa jego prędkość
+    bazową o 20%.
+  '207': >-
+    Okręty Wojenne to trzon floty. Ciężkie działa, duża prędkość i pojemne
+    ładownie czynią z nich przeciwników, z którymi trzeba się liczyć. Porusza
+    się na napędzie nadprzestrzennym: każdy poziom Napędu Nadprzestrzennego
+    zwiększa jego prędkość bazową o 30%.
+  '208': >-
+    Ten dobrze opancerzony statek zdobywa nowe planety, których potrzebuje
+    rodzące się imperium. Na nowej kolonii statek jest rozbierany, a cały
+    nadający się do odzysku materiał trafia na rozwój nowego świata. To, ile
+    planet możesz skolonizować, zależy bezpośrednio od Astrofizyki: pierwszy
+    poziom i każdy kolejny drugi pozwalają na jedną kolonię więcej (domyślnie).
+    Porusza się na napędzie impulsowym: każdy poziom Napędu Impulsowego zwiększa
+    jego prędkość bazową o 20%.
   '209': "Recykler zbiera surowce z pól zniszczeń. Jego ładowność to 20 000. Zaczyna na napędzie spalinowym, po osiągnięciu przez Napęd Impulsowy poziomu 17 przechodzi na napęd impulsowy, a gdy Napęd Nadprzestrzenny osiągnie poziom 15 – na napęd nadprzestrzenny."
-  '210': "Sondy Szpiegowskie to małe, zwinne drony, które dostarczają dane o flotach i planetach na duże odległości."
+  '210': >-
+    Sondy Szpiegowskie to małe, zwinne drony, które dostarczają dane o flotach i
+    planetach na duże odległości. Porusza się na napędzie spalinowym: każdy
+    poziom Napędu Spalinowego zwiększa jego prędkość bazową o 10%.
   '211': "Bombowiec powstał specjalnie do niszczenia obrony planet.<br>Lata na napędzie impulsowym, a gdy Napęd Nadprzestrzenny osiągnie poziom 8, przechodzi na napęd nadprzestrzenny."
   '212': "Satelity Słoneczne to proste platformy z ogniwami słonecznymi na wysokiej, stacjonarnej orbicie. Zbierają światło słoneczne i przesyłają je laserem do stacji naziemnej."
-  '213': "Niszczyciel to król okrętów wojennych. Przeciw Lekkim Laserom ma szybki ostrzał: po każdym trafieniu w 9 przypadkach na 10 oddaje kolejny strzał."
-  '214': "Niszczycielska siła Gwiazdy Śmierci nie ma sobie równych, a do tego potrafi niszczyć księżyce."
-  '215': "Pancernik specjalizuje się w przechwytywaniu wrogich flot."
-  '216': "Następca popularnej Gwiazdy Śmierci: znacznie szybszy i wytrzymalszy, z ogromną ładownią, ale uderza nieco słabiej."
+  '213': >-
+    Niszczyciel to król okrętów wojennych. Przeciw Lekkim Laserom ma szybki
+    ostrzał: po każdym trafieniu w 9 przypadkach na 10 oddaje kolejny strzał.
+    Porusza się na napędzie nadprzestrzennym: każdy poziom Napędu
+    Nadprzestrzennego zwiększa jego prędkość bazową o 30%.
+  '214': >-
+    Niszczycielska siła Gwiazdy Śmierci nie ma sobie równych, a do tego potrafi
+    niszczyć księżyce. Porusza się na napędzie nadprzestrzennym: każdy poziom
+    Napędu Nadprzestrzennego zwiększa jego prędkość bazową o 30%.
+  '215': >-
+    Pancernik specjalizuje się w przechwytywaniu wrogich flot. Porusza się na
+    napędzie nadprzestrzennym: każdy poziom Napędu Nadprzestrzennego zwiększa
+    jego prędkość bazową o 30%.
+  '216': >-
+    Następca popularnej Gwiazdy Śmierci: znacznie szybszy i wytrzymalszy, z
+    ogromną ładownią, ale uderza nieco słabiej. Porusza się na napędzie
+    nadprzestrzennym: każdy poziom Napędu Nadprzestrzennego zwiększa jego
+    prędkość bazową o 30%.
   '217': "Rozwinięcie Dużego Transportera ze znacznie większą ładownością. Lata na napędzie nadprzestrzennym, więc na starcie jest wolniejszy od Dużego Transportera, ale wyprzedza go wraz z kolejnymi poziomami Napędu Nadprzestrzennego."
-  '218': "Absolutny najgorszy scenariusz, choć bardzo powolny."
-  '219': "Ogromna ładownia i nowe silniki pozwalają mu latać szybciej i zbierać więcej z pól zniszczeń."
+  '218': >-
+    Absolutny najgorszy scenariusz, choć bardzo powolny. Porusza się na napędzie
+    nadprzestrzennym: każdy poziom Napędu Nadprzestrzennego zwiększa jego
+    prędkość bazową o 30%.
+  '219': >-
+    Ogromna ładownia i nowe silniki pozwalają mu latać szybciej i zbierać więcej
+    z pól zniszczeń. Porusza się na napędzie nadprzestrzennym: każdy poziom
+    Napędu Nadprzestrzennego zwiększa jego prędkość bazową o 30%.
   '220': >-
     Stalowy Kolos to prawdziwa forteca w kosmosie, chroniona przez
     nieprzeniknione tarcze i potężny pancerz. Nawet najpotężniejsze ataki
@@ -188,12 +265,25 @@ longDescription:
   "232": "Tytan Pustki to szczyt nowoczesnej technologii gravitonowej. Każdy element jego konstrukcji służy jednemu celowi: szybkiej anihilacji wrogich księżyców. Konwencjonalne wieżyczki bojowe celowo pominięto, aby zmniejszyć masę i zrobić miejsce na kolosalne generatory kryształowe. Zasilają one najbardziej zaawansowane cewki przyspieszające, jakie kiedykolwiek zbudowano w znanych galaktykach, nadając statkowi niezrównaną mobilność. Ogromne zapotrzebowanie na kryształ sprawia, że każdy Tytan Pustki to monumentalne osiągnięcie przemysłowe – i symbol nieograniczonej siły niszczącej."
 secureResources: "Każdy poziom budynku magazynowego chroni 1% dziennej produkcji danego surowca przed grabieżą podczas ataków, maksymalnie do 10%."
 shortDescription:
-  '1': "Kopalnie metalu wydobywają rudę, na której opiera się każde rodzące się i ugruntowane imperium."
-  '2': "Kryształ to kluczowy składnik układów elektronicznych i niektórych stopów. Jego wydobycie jest bardziej skomplikowane, więc kopalnia zużywa tyle samo energii co kopalnia metalu."
-  '3': "Deuterium napędza twoje statki i jest wydobywane z głębin oceanu. To rzadka substancja, więc jest stosunkowo droga. Potrzebujesz go też do wielu badań oraz do skanowania Falangą."
+  '1': >-
+    Kopalnie metalu wydobywają rudę, na której opiera się każde rodzące się i
+    ugruntowane imperium. Każdy poziom technologii Technologia Produkcji Metalu
+    zwiększa wydajność o 2%.
+  '2': >-
+    Kryształ to kluczowy składnik układów elektronicznych i niektórych stopów.
+    Jego wydobycie jest bardziej skomplikowane, więc kopalnia zużywa tyle samo
+    energii co kopalnia metalu. Każdy poziom technologii Technologia Produkcji
+    Kryształu zwiększa wydajność o 2%.
+  '3': >-
+    Deuterium napędza twoje statki i jest wydobywane z głębin oceanu. To rzadka
+    substancja, więc jest stosunkowo droga. Potrzebujesz go też do wielu badań
+    oraz do skanowania Falangą. Każdy poziom technologii Technologia Produkcji
+    Deuterium zwiększa wydajność o 2%.
   '4': "Elektrownie słoneczne zamieniają światło słoneczne w energię. Każda kopalnia potrzebuje energii do pracy."
   '6': "Domyślnie każdy poziom skraca czas badań o 8%."
-  '12': "Elektrownia Jądrowa łączy paliwo deuterowe, żeby wytwarzać energię."
+  '12': >-
+    Elektrownia Jądrowa łączy paliwo deuterowe, żeby wytwarzać energię.
+    Technologia Energetyczna zwiększa jej produkcję.
   '14': "Fabryki Robotów dostarczają roboty budowlane, które pomagają przy budowie twoich budynków. Każdy poziom przyspiesza rozbudowę budynków."
   '15': "Szczyt robotyki. Każdy poziom skraca o połowę czas budowy budynków, statków i obrony."
   '21': "Wszystkie statki i obrona powstają w planetarnej Stoczni."
@@ -213,7 +303,9 @@ shortDescription:
   '109': "Technologia Broni zwiększa skuteczność systemów uzbrojenia. Każdy poziom podnosi siłę ognia wszystkich jednostek o 10% wartości bazowej."
   '110': "Technologia Osłony wzmacnia osłony statków i budowli obronnych. Każdy poziom zwiększa wytrzymałość osłon o 10% wartości bazowej."
   '111': "Specjalne stopy poprawiają pancerz statków i budowli obronnych. Każdy poziom zwiększa skuteczność pancerza o 10%."
-  '113': "Opanowanie różnych rodzajów energii to klucz do wielu nowych technologii."
+  '113': >-
+    Opanowanie różnych rodzajów energii to klucz do wielu nowych technologii.
+    Zwiększa produkcję energii w Elektrowni Jądrowej.
   '114': "Dzięki połączeniu czwartego i piątego wymiaru możesz zbadać nowy rodzaj napędu, bardziej ekonomiczny i wydajny."
   '115': "Rozwój tego napędu przyspiesza część statków, ale każdy poziom dodaje tylko 10% prędkości bazowej."
   '117': "Napęd impulsowy działa na zasadzie odrzutu. Jego rozwój przyspiesza część statków, ale każdy poziom dodaje tylko 20% prędkości bazowej."
@@ -229,7 +321,9 @@ shortDescription:
   '134': "Zmniejsza koszty lotu o 2% na poziom."
   '199': "Wystrzał skoncentrowanego ładunku cząstek grawitonów tworzy sztuczne pole grawitacyjne, które potrafi niszczyć statki, a nawet księżyce."
   '202': "Mały Transporter to zwinny statek, który szybko przewozi surowce na inne planety."
-  '203': "Ten transportowiec przewozi znacznie więcej niż Mały Transporter i dzięki ulepszonemu napędowi jest zwykle szybszy."
+  '203': >-
+    Ten transportowiec przewozi znacznie więcej niż Mały Transporter i porusza
+    się na napędzie spalinowym.
   '204': "Pierwszy okręt bojowy, jaki buduje każdy imperator. Lekki Myśliwiec jest zwinny, ale w pojedynkę bezbronny; w dużych ilościach staje się realnym zagrożeniem dla każdego imperium. To właśnie Lekkie Myśliwce jako pierwsze eskortują Małe i Duże Transportery na wrogie planety o słabej obronie."
   '205': "Ten myśliwiec ma lepszy pancerz i mocniej uderza niż Lekki Myśliwiec."
   '206': "Krążowniki mają prawie trzy razy mocniejszy pancerz niż Ciężkie Myśliwce i ponad dwa razy większą siłę ognia. Są też bardzo szybkie."

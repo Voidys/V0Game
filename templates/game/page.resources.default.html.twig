@@ -123,6 +123,47 @@
 					<td class="num res-energy">{{ _self.val(weeklyProduction[911]) }}</td>
 					<td class="act"></td>
 				</tr>
+				{% if energyShortage %}
+					<tr class="prod-total prod-sep">
+						<td colspan="6"><span class="colorNegative">{{ icon('triangle-alert') }} {{ LNG.rs_energy_shortage }}</span></td>
+					</tr>
+					{% for period, factor in {hourly: 1, daily: 24, weekly: 168} %}
+						<tr class="prod-total">
+							<td>{{ LNG['rs_target_' ~ period] }}</td>
+							{% for resId, cls in {901: 'res-metal', 902: 'res-crystal', 903: 'res-deuterium'} %}
+								<td class="num {{ cls }}">{{ _self.val(energyShortage.target[resId] * factor) }}</td>
+							{% endfor %}
+							<td class="num res-energy">-</td>
+							<td class="act"></td>
+						</tr>
+					{% endfor %}
+					{% for period, factor in {hourly: 1, daily: 24, weekly: 168} %}
+						<tr class="prod-total">
+							<td>{{ LNG['rs_loss_' ~ period] }}</td>
+							{% for resId, cls in {901: 'res-metal', 902: 'res-crystal', 903: 'res-deuterium'} %}
+								<td class="num {{ cls }}">{{ _self.val(energyShortage.loss[resId] * factor) }}</td>
+							{% endfor %}
+							<td class="num res-energy">-</td>
+							<td class="act"></td>
+						</tr>
+					{% endfor %}
+					<tr class="prod-total">
+						<td>{{ LNG.rs_efficiency }}</td>
+						{% for resId, cls in {901: 'res-metal', 902: 'res-crystal', 903: 'res-deuterium'} %}
+							<td class="num {{ cls }}"><span class="{{ energyShortage.efficiency[resId] < 100 ? 'colorNegative' : 'colorPositive' }}">{{ pretty_number(energyShortage.efficiency[resId], 2) }} %</span></td>
+						{% endfor %}
+						<td class="num res-energy">-</td>
+						<td class="act"></td>
+					</tr>
+					{% if energyShortage.satellites > 0 %}
+						<tr class="prod-total">
+							<td>{{ LNG.rs_satellites_needed }}</td>
+							<td class="num" colspan="3"></td>
+							<td class="num res-energy"><span class="colorNegative">{{ pretty_number(energyShortage.satellites) }}</span></td>
+							<td class="act"></td>
+						</tr>
+					{% endif %}
+				{% endif %}
 			</tfoot>
 		</table>
 		</div>

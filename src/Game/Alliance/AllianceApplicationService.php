@@ -268,7 +268,7 @@ class AllianceApplicationService
             $subject = $LNG['al_you_was_declined'] . $alliance['ally_name'];
         }
 
-        $senderName = $LNG['al_the_alliance'] . $alliance['ally_name'] . ' ['
+        $senderName = $alliance['ally_name'] . ' ['
             . $alliance['ally_tag'] . ']';
         $this->playerMessenger()->sendMessage($userId, $USER['id'], $senderName, MessageType::Alliance->value, $subject, $text, $this->state->runtime->timestamp);
 

@@ -18,15 +18,15 @@ bonus:
   ShipTime: Gemi inşa süresi
   SpyPower: Casusluk gücü
 longDescription:
-  '1': Metal madenleri, yeni kurulan ve köklü her imparatorluğun üzerine inşa edildiği cevheri çıkarır.
-  '2': Kristal, elektronik devrelerin ve bazı alaşımların anahtar malzemesidir.
-  '3': Deuterium uzay gemilerine yakıt olur ve derin denizden çıkarılır. Nadir bir madde olduğu için görece pahalıdır.
+  '1': 'Metal madenleri, yeni kurulan ve köklü her imparatorluğun üzerine inşa edildiği cevheri çıkarır. Üretim, her Metal Tekniği Araştırması seviyesi için %2 artar ve gezegeniniz yeterli enerji üretmezse düşer.'
+  '2': 'Kristal, elektronik devrelerin ve bazı alaşımların anahtar malzemesidir. Üretim, her Kristal Tekniği Araştırması seviyesi için %2 artar ve gezegeniniz yeterli enerji üretmezse düşer.'
+  '3': 'Deuterium uzay gemilerine yakıt olur ve derin denizden çıkarılır. Nadir bir madde olduğu için görece pahalıdır. Üretim, her Yakıt Araştırması seviyesi için %2 artar ve gezegeniniz yeterli enerji üretmezse düşer.'
   '4': Solar enerji santralleri güneş ışığını enerjiye çevirir. Her madenin çalışması için enerji gerekir.
   '6': Varsayılan olarak her seviye araştırma süresini %8 kısaltır.
-  '12': Füzyon Enerji Santrali, deuterium kaynaştırarak enerji üretir. Solar Enerji Santrali'nden daha fazla enerji verir ama inşası daha pahalıdır. Üretim, Enerji Tekniği ve santralin kendi seviyesiyle artar. Enerji üretim formülü:<br> Üretilen enerji = 30 x Füzyon Enerji Santrali seviyesi x (1,05 + (0,01 * Enerji Tekniği seviyesi))^Füzyon Enerji Santrali seviyesi
+  '12': 'Füzyon Enerji Santrali, deuterium kaynaştırarak enerji üretir. Solar Enerji Santrali''nden daha fazla enerji verir ama inşası daha pahalıdır. Üretim, Enerji Tekniği ve santralin kendi seviyesiyle artar. Enerji üretim formülü:<br> Üretilen enerji = 30 x Füzyon Enerji Santrali seviyesi x (1,05 + (0,01 * Enerji Tekniği seviyesi))^Füzyon Enerji Santrali seviyesi<br><br>Enerji Tekniğinin her seviyesi, santralin büyüme çarpanını 0,01 artırır (seviye başına 1,05 + 0,01).'
   '14': Robot fabrikaları, binalarını inşa etmene yardım eden inşaat robotları sağlar. Her seviye bina yükseltmelerini hızlandırır.
   '15': Robotiğin zirvesi. Her seviye bina, gemi ve savunma inşa süresini yarıya indirir.
-  '21': Tüm gemiler ve savunmalar gezegen tersanesinde inşa edilir.
+  '21': 'Tüm gemiler ve savunmalar gezegen tersanesinde inşa edilir. Her seviye, gemilerin ve savunmaların inşa süresini kısaltır (süre, 1 + seviye değerine bölünür).'
   '22': Fazla Metal için depo sağlar.
   '23': Fazla Kristal için depo sağlar.
   '24': Fazla Deuterium için depo sağlar.
@@ -43,7 +43,7 @@ longDescription:
   '109': Silah Tekniği silah sistemlerini daha etkili yapar. Her seviye tüm birimlerin silah gücünü temel değerin %10'u kadar artırır.
   '110': Kalkan Tekniği gemilerin ve savunma yapılarının kalkanlarını daha etkili yapar. Her seviye kalkan gücünü temel değerin %10'u kadar artırır.
   '111': Özel alaşımlar gemilerin ve savunma yapılarının zırhını geliştirir. Her seviye zırh etkisini %10 artırır.
-  '113': Farklı enerji türlerinde ustalaşmak birçok yeni teknolojinin anahtarıdır. Enerji Tekniğinin her seviyesi ayrıca Füzyon Enerji Santrali'nin enerji üretimini artırır.
+  '113': 'Farklı enerji türlerinde ustalaşmak birçok yeni teknolojinin anahtarıdır. Enerji Tekniğinin her seviyesi, Füzyon Enerji Santrali''nin büyüme çarpanını 0,01 artırır (1,05 + 0,01 x seviye); bu da enerji üretimini artırır.'
   '114': 4. ve 5. boyutları birleştirerek daha ekonomik ve verimli yeni bir itici türü araştırabilirsin.
   '115': 'Bu iticiyi geliştirmek bazı gemileri hızlandırır, ama her seviye temel hızın yalnızca %10''unu ekler. Etkilenen gemiler: Küçük Nakliye, Büyük Nakliye, Hafif Avcı, Geri Dönüşümcü ve Casus Sondası (Küçük Nakliye ve Geri Dönüşümcü daha sonra daha iyi iticilere geçer).'
   '117': 'İmpuls iticisi tepki ilkesiyle çalışır. Geliştirmek bazı gemileri hızlandırır, ama her seviye temel hızın yalnızca %20''sini ekler: Bombardıman Gemisi, Kruvazör, Ağır Avcı ve Koloni Gemisi, ayrıca bu iticiye geçtiklerinde Küçük Nakliye ve Geri Dönüşümcü. Gezegenler Arası Roketler de her seviyeyle daha uzağa uçar.'
@@ -59,23 +59,23 @@ longDescription:
   '134': Uçuş maliyetlerini seviye başına %2 azaltır.
   '199': Yoğunlaştırılmış graviton parçacıkları ateşlemek, gemileri ve hatta ayları yok edebilen yapay bir yerçekimi alanı yaratır. Araştırma Laboratuvarı (seviye 12) gerektirir.
   '202': Küçük Nakliye, kaynakları diğer gezegenlere hızla taşıyan çevik bir gemidir.<br>İmpuls Motorun 5. seviyeye ulaşana kadar yanmalı iticiyle uçar. Ondan sonra temel hızını ikiye katlayan impuls iticisine geçer.
-  '203': Bu kargo gemisi Küçük Nakliye'den çok daha fazla taşır ve geliştirilmiş iticisi sayesinde genelde daha hızlıdır.
-  '204': Her imparatorun inşa ettiği ilk savaş gemisi. Hafif Avcı çevik ama tek başına savunmasızdır; kalabalık olduğunda her imparatorluk için gerçek bir tehdit olur. Hafif Avcılar, Küçük ve Büyük Nakliyelere zayıf savunmalı düşman gezegenlere kadar ilk eşlik eden gemilerdir.
-  '205': Bu avcı, Hafif Avcı'dan daha iyi zırhlı ve daha sert vurur.
-  '206': Kruvazörlerin zırhı Ağır Avcılarınkinin neredeyse üç katı, ateş gücü ise iki katından fazladır. Üstelik çok hızlıdırlar.
-  '207': Komuta Gemileri bir filonun belkemiğidir. Ağır toplar, yüksek hız ve geniş kargo bölmeleri onları ciddiye alınması gereken rakipler yapar.
-  '208': 'Bu iyi zırhlı gemi, yeni kurulan bir imparatorluğun büyümesi için gereken yeni gezegenleri fetheder. Yeni kolonide gemi parçalarına ayrılır ve geri dönüştürülebilir tüm malzeme yeni dünyanın gelişimine gider. Kaç gezegeni kolonileştirebileceğin doğrudan Astrofizik araştırmana bağlıdır: ilk seviye ve sonrasındaki her ikinci seviye bir koloni daha açar (varsayılan olarak).'
+  '203': 'Bu kargo gemisi Küçük Nakliye''den çok daha fazla taşır ve yanmalı iticiyle uçar: her Yanmalı Motor Takımı seviyesi temel hızının %10''unu ekler.'
+  '204': 'Her imparatorun inşa ettiği ilk savaş gemisi. Hafif Avcı çevik ama tek başına savunmasızdır; kalabalık olduğunda her imparatorluk için gerçek bir tehdit olur. Hafif Avcılar, Küçük ve Büyük Nakliyelere zayıf savunmalı düşman gezegenlere kadar ilk eşlik eden gemilerdir. yanmalı itici ile uçar: her Yanmalı Motor Takımı seviyesi temel hızının %10''ini ekler.'
+  '205': 'Bu avcı, Hafif Avcı''dan daha iyi zırhlı ve daha sert vurur. impuls itici ile uçar: her İmpuls Motor Takımı seviyesi temel hızının %20''ini ekler.'
+  '206': 'Kruvazörlerin zırhı Ağır Avcılarınkinin neredeyse üç katı, ateş gücü ise iki katından fazladır. Üstelik çok hızlıdırlar. impuls itici ile uçar: her İmpuls Motor Takımı seviyesi temel hızının %20''ini ekler.'
+  '207': 'Komuta Gemileri bir filonun belkemiğidir. Ağır toplar, yüksek hız ve geniş kargo bölmeleri onları ciddiye alınması gereken rakipler yapar. hiperuzay itici ile uçar: her Hiper İtici seviyesi temel hızının %30''ini ekler.'
+  '208': 'Bu iyi zırhlı gemi, yeni kurulan bir imparatorluğun büyümesi için gereken yeni gezegenleri fetheder. Yeni kolonide gemi parçalarına ayrılır ve geri dönüştürülebilir tüm malzeme yeni dünyanın gelişimine gider. Kaç gezegeni kolonileştirebileceğin doğrudan Astrofizik araştırmana bağlıdır: ilk seviye ve sonrasındaki her ikinci seviye bir koloni daha açar (varsayılan olarak). impuls itici ile uçar: her İmpuls Motor Takımı seviyesi temel hızının %20''ini ekler.'
   '209': Geri Dönüşümcü enkaz alanlarından hammadde toplar. Kargo kapasitesi 20.000'dir. Yanmalı iticiyle başlar, İmpuls Motorun 17. seviyeye ulaşınca impuls iticisine, Hiper İtici 15. seviyeye ulaşınca hiperuzay iticisine geçer.
-  '210': Casus Sondaları, filolar ve gezegenler hakkında uzun mesafelerden veri getiren küçük, çevik dronlardır.
+  '210': 'Casus Sondaları, filolar ve gezegenler hakkında uzun mesafelerden veri getiren küçük, çevik dronlardır. yanmalı itici ile uçar: her Yanmalı Motor Takımı seviyesi temel hızının %10''ini ekler.'
   '211': Bombardıman Gemisi, bir gezegenin savunmasını yok etmek için özel olarak yapıldı.<br>İmpuls iticisiyle uçar ve Hiper İtici 8. seviyeye ulaşınca hiperuzay iticisine geçer.
   '212': Solar uydular, yüksek ve sabit bir yörüngedeki basit güneş hücresi platformlarıdır. Güneş ışığını toplar ve lazerle yer istasyonuna iletirler.
-  '213': 'Muhrip, savaş gemilerinin kralıdır. Hafif Lazerlere karşı seri atışı vardır: her isabetten sonra 10 durumda 9''unda bir atış daha yapar.'
-  '214': Ölüm Yıldızı'nın yıkıcı gücünün eşi benzeri yoktur ve ayları yok edebilir.
-  '215': Fırkateyn, düşman filolarını önlemekte uzmanlaşmıştır.
-  '216': 'Sevilen Ölüm Yıldızı''nın halefi: çok daha hızlı ve sağlam, kargo bölmesi devasa; ama biraz daha az sert vurur.'
+  '213': 'Muhrip, savaş gemilerinin kralıdır. Hafif Lazerlere karşı seri atışı vardır: her isabetten sonra 10 durumda 9''unda bir atış daha yapar. hiperuzay itici ile uçar: her Hiper İtici seviyesi temel hızının %30''ini ekler.'
+  '214': 'Ölüm Yıldızı''nın yıkıcı gücünün eşi benzeri yoktur ve ayları yok edebilir. hiperuzay itici ile uçar: her Hiper İtici seviyesi temel hızının %30''ini ekler.'
+  '215': 'Fırkateyn, düşman filolarını önlemekte uzmanlaşmıştır. hiperuzay itici ile uçar: her Hiper İtici seviyesi temel hızının %30''ini ekler.'
+  '216': 'Sevilen Ölüm Yıldızı''nın halefi: çok daha hızlı ve sağlam, kargo bölmesi devasa; ama biraz daha az sert vurur. hiperuzay itici ile uçar: her Hiper İtici seviyesi temel hızının %30''ini ekler.'
   '217': Büyük Nakliye'nin çok daha fazla taşıma kapasitesine sahip gelişmiş hali. Hiperuzay iticisiyle çalışır; bu yüzden başta Büyük Nakliye'den yavaştır ama Hiper İtici seviyen yükseldikçe onu geride bırakır.
-  '218': Olabilecek en kötü senaryo; yine de çok yavaş.
-  '219': Devasa kargo alanı ve yeni motorlar sayesinde daha hızlı uçar ve enkaz alanlarından daha çok toplar.
+  '218': 'Olabilecek en kötü senaryo; yine de çok yavaş. hiperuzay itici ile uçar: her Hiper İtici seviyesi temel hızının %30''ini ekler.'
+  '219': 'Devasa kargo alanı ve yeni motorlar sayesinde daha hızlı uçar ve enkaz alanlarından daha çok toplar. hiperuzay itici ile uçar: her Hiper İtici seviyesi temel hızının %30''ini ekler.'
   '220': 'Çelik Kolos uzayın gerçek bir kalesidir; yılmaz bariyerlerle ve devasa zırhla korunur. En şiddetli saldırılar bile amansızca ilerlerken ondan sekip gider. Ama bu savunma üstünlüğünün bir bedeli var: silahları anmaya değmez ve ağır motorları onu yavaş bir dev yapar. Şimşek hücumlarına ya da çevik manevralara değil, saf dayanıklılığa güvenir. Onu durdurmak isteyen büyük bir dayanıklılığa – ya da ezici bir ateş gücüne – sahip olmalı.'
   '221': 'Fırtınakılıcı üst düzey bir avcıdır: inanılmaz hızlı ve acımasızca silahlı. Rakipler vurmadan önce onu pek görmez bile. Savunma ikinci planda – kaçabildiği şeye dayanması gerekmez. Tek odağı, direnç göstermeden yok edilen nakliye ve geri dönüşümcü filolarıdır. Kavurucu hızıyla istediği zaman vurabilir ve takviyeler gelmeden kaybolabilir. Fırtınakılıcı''nın hedef aldığı birinin kaçma şansı çok azdır.'
   '222': Ağır Kruvazör, standart kruvazörün güçlendirilmiş halidir. Gelişmiş kalkanları ve güçlü silahlarıyla hantal düşmanlara karşı yerini korur. Çelik Kolos, Muhrip ve Bombardıman Gemileriyle birlikte kullanıldığında ateş gücü asıl parlar. Ancak gücüne rağmen yavaş ve daha az manevra yeteneklidir.
@@ -111,12 +111,12 @@ longDescription:
   "232": 'Boşluk Titanı modern graviton teknolojisinin zirvesidir. Tasarımının her yönü tek bir amaca hizmet eder: düşman aylarının hızla yok edilmesi. Kütleyi azaltmak ve devasa kristal jeneratörlerine yer açmak için geleneksel silah kuleleri bilerek çıkarıldı. Bu jeneratörler, bilinen galaksilerde yapılmış en gelişmiş hızlandırma bobinlerini besler ve gemiye eşsiz bir hareketlilik kazandırır. Muazzam kristal ihtiyacı her Boşluk Titanı''nı anıtsal bir endüstriyel başarı – ve sınırsız yıkım gücünün simgesi – yapar.'
 secureResources: Depo binasının her seviyesi, o kaynağın günlük üretiminin %1'ini saldırılarda yağmalanmaktan korur; en fazla %10'a kadar.
 shortDescription:
-  '1': Metal madenleri, yeni kurulan ve köklü her imparatorluğun üzerine inşa edildiği cevheri çıkarır.
-  '2': Kristal, elektronik devrelerin ve bazı alaşımların anahtar malzemesidir.
-  '3': Deuterium uzay gemilerine yakıt olur ve derin denizden çıkarılır. Nadir bir madde olduğu için görece pahalıdır.
+  '1': 'Metal madenleri, yeni kurulan ve köklü her imparatorluğun üzerine inşa edildiği cevheri çıkarır. Her Metal Tekniği Araştırması seviyesi çıktıyı %2 artırır.'
+  '2': 'Kristal, elektronik devrelerin ve bazı alaşımların anahtar malzemesidir. Her Kristal Tekniği Araştırması seviyesi çıktıyı %2 artırır.'
+  '3': 'Deuterium uzay gemilerine yakıt olur ve derin denizden çıkarılır. Nadir bir madde olduğu için görece pahalıdır. Her Yakıt Araştırması seviyesi çıktıyı %2 artırır.'
   '4': Solar enerji santralleri güneş ışığını enerjiye çevirir. Her madenin çalışması için enerji gerekir.
   '6': Varsayılan olarak her seviye araştırma süresini %8 kısaltır.
-  '12': Füzyon Enerji Santrali, deuterium yakıtını kaynaştırarak enerji üretir.
+  '12': 'Füzyon Enerji Santrali, deuterium yakıtını kaynaştırarak enerji üretir. Enerji Tekniği üretimini artırır.'
   '14': Robot fabrikaları, binalarını inşa etmene yardım eden inşaat robotları sağlar. Her seviye bina yükseltmelerini hızlandırır.
   '15': Robotiğin zirvesi. Her seviye bina, gemi ve savunma inşa süresini yarıya indirir.
   '21': Tüm gemiler ve savunmalar gezegen tersanesinde inşa edilir.
@@ -136,7 +136,7 @@ shortDescription:
   '109': Silah Tekniği silah sistemlerini daha etkili yapar. Her seviye tüm birimlerin silah gücünü temel değerin %10'u kadar artırır.
   '110': Kalkan Tekniği gemilerin ve savunma yapılarının kalkanlarını daha etkili yapar. Her seviye kalkan gücünü temel değerin %10'u kadar artırır.
   '111': Özel alaşımlar gemilerin ve savunma yapılarının zırhını geliştirir. Her seviye zırh etkisini %10 artırır.
-  '113': Farklı enerji türlerinde ustalaşmak birçok yeni teknolojinin anahtarıdır.
+  '113': 'Farklı enerji türlerinde ustalaşmak birçok yeni teknolojinin anahtarıdır. Füzyon Enerji Santrali''nin enerji üretimini artırır.'
   '114': 4. ve 5. boyutları birleştirerek daha ekonomik ve verimli yeni bir itici türü araştırabilirsin.
   '115': Bu iticiyi geliştirmek bazı gemileri hızlandırır, ama her seviye temel hızın yalnızca %10'unu ekler.
   '117': İmpuls iticisi tepki ilkesiyle çalışır. Geliştirmek bazı gemileri hızlandırır, ama her seviye temel hızın yalnızca %20'sini ekler.
@@ -152,7 +152,7 @@ shortDescription:
   '134': Uçuş maliyetlerini seviye başına %2 azaltır.
   '199': Yoğunlaştırılmış graviton parçacıkları ateşlemek, gemileri ve hatta ayları yok edebilen yapay bir yerçekimi alanı yaratır.
   '202': Küçük Nakliye, kaynakları diğer gezegenlere hızla taşıyan çevik bir gemidir.
-  '203': Bu kargo gemisi Küçük Nakliye'den çok daha fazla taşır ve geliştirilmiş iticisi sayesinde genelde daha hızlıdır.
+  '203': 'Bu kargo gemisi Küçük Nakliye''den çok daha fazla taşır ve yanmalı iticiyle uçar.'
   '204': Her imparatorun inşa ettiği ilk savaş gemisi. Hafif Avcı çevik ama tek başına savunmasızdır; kalabalık olduğunda her imparatorluk için gerçek bir tehdit olur. Hafif Avcılar, Küçük ve Büyük Nakliyelere zayıf savunmalı düşman gezegenlere kadar ilk eşlik eden gemilerdir.
   '205': Bu avcı, Hafif Avcı'dan daha iyi zırhlı ve daha sert vurur.
   '206': Kruvazörlerin zırhı Ağır Avcılarınkinin neredeyse üç katı, ateş gücü ise iki katından fazladır. Üstelik çok hızlıdırlar.

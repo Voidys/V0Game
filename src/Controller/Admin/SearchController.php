@@ -660,7 +660,7 @@ class SearchController extends AbstractAdminController
 
     /**
      * Base URL of the result pages (the page number is appended); keeps the current search (the filter field is
-     * "fucki", see the search form).
+     * "fuki", see the search form).
      */
     private function searchPageUrl(mixed $SearchFile, mixed $Limit): string
     {
@@ -668,7 +668,7 @@ class SearchController extends AbstractAdminController
         return $this->router->generate('admin_search_show', [
             'search' => $SearchFile,
             'search_in' => $input['search_in'] ?? '',
-            'fucki' => $input['fucki'] ?? '',
+            'fuki' => $input['fuki'] ?? '',
             'key_user' => $input['key_user'] ?? '',
             'key_order' => $input['key_order'] ?? '',
             'key_acc' => $input['key_acc'] ?? '',

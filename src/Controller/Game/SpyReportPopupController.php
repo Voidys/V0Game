@@ -34,7 +34,7 @@ class SpyReportPopupController extends AbstractGameController
         $spyReports = $this->latestSpyReports($galaxy, $system, $planet, $planetType);
 
         $pMarket = new MarketManager($this->db, $this->configs, $this->state);
-        $refrates = $pMarket->getReferenceRatios();
+        $refrates = $pMarket->getDeutRelativeRatios();
 
         $this->addScript('message.js');
         $context = [

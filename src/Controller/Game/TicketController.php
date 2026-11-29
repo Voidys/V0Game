@@ -153,6 +153,13 @@ class TicketController extends AbstractGameController
             return $this->messageResponse($LNG['ti_error_rate_limited']);
         }
 
+        // Same list as the create form: the debug category is not selectable for players.
+        $categoryList = $this->ticketObj->getCategoryList();
+        unset($categoryList[9]);
+        if (!isset($categoryList[$categoryID])) {
+            return $this->redirectToRoute('game_ticket_create');
+        }
+
         $ticketID = $this->ticketObj->createTicket($USER['id'], $categoryID, $subject);
 
         if (isset($config->discord_tickets_hook) && !empty($config->discord_tickets_hook)) {

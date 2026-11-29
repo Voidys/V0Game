@@ -18,32 +18,22 @@ bonus:
   ShipTime: 'Doba stavby lodí'
   SpyPower: Špionážní síla
 longDescription:
-  '1': >-
-    Doly na kovy těží rudu, na které stojí každé vznikající i zavedené
-    impérium.
-  '2': >-
-    Krystal je klíčová surovina pro elektronické obvody a některé slitiny.
-  '3': >-
-    Deuterium pohání tvé kosmické lodě a získává se z hlubin moří. Je to
-    vzácná látka, a proto je poměrně drahé.
+  '1': "Doly na kovy těží rudu, na které stojí každé vznikající i zavedené impérium. Produkce roste o 2 % za každou úroveň technologie Produkce kovu a klesá, pokud tvá planeta nevyrábí dost energie."
+  '2': "Krystal je klíčová surovina pro elektronické obvody a některé slitiny. Produkce roste o 2 % za každou úroveň technologie Produkce krystalu a klesá, pokud tvá planeta nevyrábí dost energie."
+  '3': "Deuterium pohání tvé kosmické lodě a získává se z hlubin moří. Je to vzácná látka, a proto je poměrně drahé. Produkce roste o 2 % za každou úroveň technologie Produkce deuteria a klesá, pokud tvá planeta nevyrábí dost energie."
   '4': >-
     Solární elektrárny mění sluneční světlo na energii. Každý důl potřebuje
     ke svému chodu energii.
   '6': >-
     Ve výchozím nastavení každá úroveň zkracuje dobu výzkumu o 8 %.
-  '12': >-
-    Fúzní elektrárna vyrábí energii slučováním deuteria. Dává víc energie než
-    solární elektrárna, ale víc stojí její stavba. Výkon roste s energetickou
-    technologií a s vlastní úrovní elektrárny. Vzorec pro výrobu energie:<br>
-    Vyrobená energie = 30 x úroveň fúzní elektrárny x (1,05 + (0,01 * úroveň
-    energetické technologie))^úroveň fúzní elektrárny
+  '12': "Fúzní elektrárna vyrábí energii slučováním deuteria. Dává víc energie než solární elektrárna, ale víc stojí její stavba. Výkon roste s energetickou technologií a s vlastní úrovní elektrárny. Vzorec pro výrobu energie:<br> Vyrobená energie = 30 x úroveň fúzní elektrárny x (1,05 + (0,01 * úroveň energetické technologie))^úroveň fúzní elektrárny<br><br>Každá úroveň energetické technologie zvyšuje růstový činitel elektrárny o 0,01 (1,05 + 0,01 za úroveň)."
   '14': >-
     Továrny na roboty dodávají stavební roboty, které pomáhají stavět tvé
     budovy. Každá úroveň urychluje vylepšování budov.
   '15': >-
     Robotika v dokonalosti. Každá úroveň zkracuje dobu stavby budov, lodí
     a obrany na polovinu.
-  '21': 'Všechny lodě a obrana se staví v planetární loděnici.'
+  '21': "Všechny lodě a obrana se staví v planetární loděnici. Každá úroveň zkracuje dobu stavby lodí a obrany (čas se dělí číslem 1 + úroveň)."
   '22': Poskytuje sklad pro přebytečný kov.
   '23': Poskytuje sklad pro přebytečný krystal.
   '24': 'Poskytuje sklad pro přebytečné deuterium.'
@@ -115,10 +105,7 @@ longDescription:
   '111': >-
     Speciální slitiny zlepšují pancíř lodí a obranných staveb. Každá úroveň
     zvyšuje účinnost pancíře o 10 %.
-  '113': >-
-    Ovládnutí různých druhů energie je klíčem k mnoha novým technologiím.
-    Každá úroveň energetické technologie také zvyšuje energetický výkon fúzní
-    elektrárny.
+  '113': "Ovládnutí různých druhů energie je klíčem k mnoha novým technologiím. Každá úroveň energetické technologie zvyšuje růstový činitel fúzní elektrárny o 0,01 (1,05 + 0,01 x úroveň), a tím i její energetický výkon."
   '114': >-
     Integrací 4. a 5. dimenze můžeš vyzkoumat nový druh pohonu, který je
     úspornější a účinnější.
@@ -185,35 +172,18 @@ longDescription:
     planety.<br>Létá na spalovací motor, dokud tvůj impulzní motor nedosáhne
     úrovně 5. Od té chvíle přejde na impulzní pohon, který zdvojnásobí jeho
     základní rychlost.
-  '203': >-
-    Tato nákladní loď unese mnohem víc než malý transportér a díky lepšímu
-    pohonu je obecně rychlejší.
-  '204': >-
-    První bojová loď, kterou staví každý císař. Lehký stíhač je hbitý, ale
-    sám zranitelný; ve velkém počtu se stává skutečnou hrozbou pro každé
-    impérium. Lehké stíhače jako první doprovázejí malé a velké transportéry
-    k nepřátelským planetám se slabou obranou.
-  '205': 'Tento stíhač má lepší pancíř a tvrdší zásah než lehký stíhač.'
-  '206': >-
-    Křižníky mají téměř třikrát silnější pancíř než těžké stíhače a víc než
-    dvojnásobnou palebnou sílu. Jsou také velmi rychlé.
-  '207': >-
-    Bitevní lodě jsou páteří flotily. Těžká děla, vysoká rychlost a velké
-    nákladní prostory z nich dělají soupeře, které je třeba brát vážně.
-  '208': >-
-    Tato dobře pancéřovaná loď dobývá nové planety, které vznikající impérium
-    potřebuje k růstu. Na nové kolonii se loď rozebere a všechen
-    recyklovatelný materiál jde do rozvoje nového světa. Kolik planet můžeš
-    kolonizovat, závisí přímo na astrofyzice: první úroveň a každá druhá
-    další umožňuje (ve výchozím nastavení) další kolonii.
+  '203': "Tato nákladní loď unese mnohem víc než malý transportér a létá na spalovací motor: každá úroveň spalovacího motoru přidává 10 % základní rychlosti."
+  '204': "První bojová loď, kterou staví každý císař. Lehký stíhač je hbitý, ale sám zranitelný; ve velkém počtu se stává skutečnou hrozbou pro každé impérium. Lehké stíhače jako první doprovázejí malé a velké transportéry k nepřátelským planetám se slabou obranou. Létá na spalovací motor: každá úroveň spalovacího motoru přidává 10 % základní rychlosti."
+  '205': "Tento stíhač má lepší pancíř a tvrdší zásah než lehký stíhač. Létá na impulzní motor: každá úroveň impulzního motoru přidává 20 % základní rychlosti."
+  '206': "Křižníky mají téměř třikrát silnější pancíř než těžké stíhače a víc než dvojnásobnou palebnou sílu. Jsou také velmi rychlé. Létá na impulzní motor: každá úroveň impulzního motoru přidává 20 % základní rychlosti."
+  '207': "Bitevní lodě jsou páteří flotily. Těžká děla, vysoká rychlost a velké nákladní prostory z nich dělají soupeře, které je třeba brát vážně. Létá na hyperprostorový motor: každá úroveň hyperprostorového motoru přidává 30 % základní rychlosti."
+  '208': "Tato dobře pancéřovaná loď dobývá nové planety, které vznikající impérium potřebuje k růstu. Na nové kolonii se loď rozebere a všechen recyklovatelný materiál jde do rozvoje nového světa. Kolik planet můžeš kolonizovat, závisí přímo na astrofyzice: první úroveň a každá druhá další umožňuje (ve výchozím nastavení) další kolonii. Létá na impulzní motor: každá úroveň impulzního motoru přidává 20 % základní rychlosti."
   '209': >-
     Recyklátor sbírá suroviny z polí trosek. Jeho nákladní kapacita je 20 000.
     Začíná na spalovací motor, na impulzní pohon přejde, jakmile tvůj impulzní
     motor dosáhne úrovně 17, a na hyperprostorový pohon, jakmile tvůj
     hyperprostorový motor dosáhne úrovně 15.
-  '210': >-
-    Špionážní sondy jsou malí, hbití drony, které na velké vzdálenosti
-    dodávají data o flotilách a planetách.
+  '210': "Špionážní sondy jsou malí, hbití drony, které na velké vzdálenosti dodávají data o flotilách a planetách. Létá na spalovací motor: každá úroveň spalovacího motoru přidává 10 % základní rychlosti."
   '211': >-
     Bombardér byl postaven speciálně k ničení obrany planet.<br>Létá na
     impulzní pohon a na hyperprostorový přejde, jakmile tvůj hyperprostorový
@@ -222,23 +192,16 @@ longDescription:
     Solární satelity jsou jednoduché plošiny ze solárních článků na vysoké,
     stacionární oběžné dráze. Sbírají sluneční světlo a laserem ho vysílají
     dolů na pozemní stanici.
-  '213': >-
-    Ničitel je králem válečných lodí. Proti lehkým laserovým věžím má rychlou
-    palbu: po každém zásahu dostane další výstřel v 9 případech z 10.
-  '214': >-
-    Ničivá síla Hvězdy smrti nemá obdoby a umí ničit měsíce.
-  '215': 'Bitevní křižník se specializuje na zachytávání nepřátelských flotil.'
-  '216': >-
-    Nástupce oblíbené Hvězdy smrti: mnohem rychlejší a odolnější, s obrovským
-    nákladním prostorem, ale zasahuje o něco slaběji.
+  '213': "Ničitel je králem válečných lodí. Proti lehkým laserovým věžím má rychlou palbu: po každém zásahu dostane další výstřel v 9 případech z 10. Létá na hyperprostorový motor: každá úroveň hyperprostorového motoru přidává 30 % základní rychlosti."
+  '214': "Ničivá síla Hvězdy smrti nemá obdoby a umí ničit měsíce. Létá na hyperprostorový motor: každá úroveň hyperprostorového motoru přidává 30 % základní rychlosti."
+  '215': "Bitevní křižník se specializuje na zachytávání nepřátelských flotil. Létá na hyperprostorový motor: každá úroveň hyperprostorového motoru přidává 30 % základní rychlosti."
+  '216': "Nástupce oblíbené Hvězdy smrti: mnohem rychlejší a odolnější, s obrovským nákladním prostorem, ale zasahuje o něco slaběji. Létá na hyperprostorový motor: každá úroveň hyperprostorového motoru přidává 30 % základní rychlosti."
   '217': >-
     Vývoj velkého transportéru s mnohem větší nosností. Jezdí na
     hyperprostorový pohon, takže začíná pomaleji než velký transportér, ale
     jak se tvůj hyperprostorový motor vylepšuje, předběhne ho.
-  '218': 'Absolutní nejhorší scénář, i když velmi pomalý.'
-  '219': >-
-    Obrovský nákladní prostor a nové motory ho nechají létat rychleji
-    a sbírat víc z polí trosek.
+  '218': "Absolutní nejhorší scénář, i když velmi pomalý. Létá na hyperprostorový motor: každá úroveň hyperprostorového motoru přidává 30 % základní rychlosti."
+  '219': "Obrovský nákladní prostor a nové motory ho nechají létat rychleji a sbírat víc z polí trosek. Létá na hyperprostorový motor: každá úroveň hyperprostorového motoru přidává 30 % základní rychlosti."
   '220': >-
     Ocelový kolos je pravá pevnost ve vesmíru, chráněná nepoddajnými bariérami
     a masivním pancířem. Odrazí se od něj i ty nejzuřivější útoky, zatímco
@@ -402,20 +365,15 @@ secureResources: >-
   Každá úroveň skladové budovy chrání před vyloupením při útocích 1 % denní
   produkce dané suroviny, nejvýše 10 %.
 shortDescription:
-  '1': >-
-    Doly na kovy těží rudu, na které stojí každé vznikající i zavedené
-    impérium.
-  '2': >-
-    Krystal je klíčová surovina pro elektronické obvody a některé slitiny.
-  '3': >-
-    Deuterium pohání tvé kosmické lodě a získává se z hlubin moří. Je to
-    vzácná látka, a proto je poměrně drahé.
+  '1': "Doly na kovy těží rudu, na které stojí každé vznikající i zavedené impérium. Každá úroveň technologie Produkce kovu přidává 2 % výkonu."
+  '2': "Krystal je klíčová surovina pro elektronické obvody a některé slitiny. Každá úroveň technologie Produkce krystalu přidává 2 % výkonu."
+  '3': "Deuterium pohání tvé kosmické lodě a získává se z hlubin moří. Je to vzácná látka, a proto je poměrně drahé. Každá úroveň technologie Produkce deuteria přidává 2 % výkonu."
   '4': >-
     Solární elektrárny mění sluneční světlo na energii. Každý důl potřebuje
     ke svému chodu energii.
   '6': >-
     Ve výchozím nastavení každá úroveň zkracuje dobu výzkumu o 8 %.
-  '12': Fúzní elektrárna slučuje deuteriové palivo a vyrábí energii.
+  '12': "Fúzní elektrárna slučuje deuteriové palivo a vyrábí energii. Energetická technologie zvyšuje její výkon."
   '14': >-
     Továrny na roboty dodávají stavební roboty, které pomáhají stavět tvé
     budovy. Každá úroveň urychluje vylepšování budov.
@@ -458,8 +416,7 @@ shortDescription:
   '111': >-
     Speciální slitiny zlepšují pancíř lodí a obranných staveb. Každá úroveň
     zvyšuje účinnost pancíře o 10 %.
-  '113': >-
-    Ovládnutí různých druhů energie je klíčem k mnoha novým technologiím.
+  '113': "Ovládnutí různých druhů energie je klíčem k mnoha novým technologiím. Zvyšuje energetický výkon fúzní elektrárny."
   '114': >-
     Integrací 4. a 5. dimenze můžeš vyzkoumat nový druh pohonu, který je
     úspornější a účinnější.
@@ -496,9 +453,7 @@ shortDescription:
   '202': >-
     Malý transportér je hbitá loď, která rychle doveze suroviny na jiné
     planety.
-  '203': >-
-    Tato nákladní loď unese mnohem víc než malý transportér a díky lepšímu
-    pohonu je obecně rychlejší.
+  '203': "Tato nákladní loď unese mnohem víc než malý transportér a létá na spalovací motor."
   '204': >-
     První bojová loď, kterou staví každý císař. Lehký stíhač je hbitý, ale
     sám zranitelný; ve velkém počtu se stává skutečnou hrozbou pro každé

@@ -30,6 +30,7 @@ use App\Game\Missions\Expedition\ExpeditionContext;
 use App\Game\Missions\Expedition\ExpeditionResourceEvent;
 use App\Game\Missions\Expedition\ExpeditionShipEvent;
 use App\Game\Missions\Expedition\ExpeditionSize;
+use App\Game\Missions\Expedition\ExpeditionTexts;
 
 /**
  * Fleet mission "expedition": the fleet flies out, stays at the target position where one event card is drawn
@@ -143,19 +144,19 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $chanceDepleted = 0;
         if ($expeditionsCount <= 10) {
             $this->ctx->eventspy = "<10";
-            $this->ctx->logbook = $LNG['sys_expe_depleted_not_' . random_int(1, 2)];
+            $this->ctx->logbook = ExpeditionTexts::random($LNG, 'sys_expe_depleted_not_');
         } elseif ($expeditionsCount <= 25) {
             $chanceDepleted = 25;
             $this->ctx->eventspy = "<25";
-            $this->ctx->logbook = $LNG['sys_expe_depleted_min_' . random_int(1, 3)];
+            $this->ctx->logbook = ExpeditionTexts::random($LNG, 'sys_expe_depleted_min_');
         } elseif ($expeditionsCount <= 50) {
             $chanceDepleted = 50;
             $this->ctx->eventspy = "<50";
-            $this->ctx->logbook = $LNG['sys_expe_depleted_med_' . random_int(1, 3)];
+            $this->ctx->logbook = ExpeditionTexts::random($LNG, 'sys_expe_depleted_med_');
         } else {
             $chanceDepleted = 75;
             $this->ctx->eventspy = ">50";
-            $this->ctx->logbook = $LNG['sys_expe_depleted_max_' . random_int(1, 3)];
+            $this->ctx->logbook = ExpeditionTexts::random($LNG, 'sys_expe_depleted_max_');
         }
 
         return $chanceDepleted;
@@ -197,7 +198,7 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $this->statsHandler->increment($this->_fleet['owner'], AdvancedStatsEnum::EXPO_NOTHING, 1);
         $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_NOTHING, $this->_fleet['stay_time']);
         return [
-            'message' => $LNG['sys_expe_nothing_' . random_int(1, 8)],
+            'message' => ExpeditionTexts::random($LNG, 'sys_expe_nothing_'),
             'color' => 'white',
             'label' => $LNG['Advanced_Stats']['expo_nothing'],
             'factor' => 0,
@@ -229,7 +230,7 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $LNG = $this->LNG;
         $this->statsHandler->updateExpoLostAdvancedStats($this->_fleet['owner'], $fleetArray);
         $this->KillFleet();
-        $message = $LNG['sys_expe_lost_fleet_' . random_int(1, 4)];
+        $message = ExpeditionTexts::random($LNG, 'sys_expe_lost_fleet_');
         $label = $LNG['Advanced_Stats']['expo_black_hole'];
         $this->statsHandler->increment($this->_fleet['owner'], AdvancedStatsEnum::EXPO_BLACK_HOLE, 1);
         $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_BLACK_HOLE, $this->_fleet['stay_time']);
@@ -261,12 +262,12 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $this->UpdateFleet('return_time', $endTime);
         $this->UpdateFleetLog('return_time', $endTime);
         if ($fast) {
-            $message = $LNG['sys_expe_time_fast_' . random_int(1, 3)];
+            $message = ExpeditionTexts::random($LNG, 'sys_expe_time_fast_');
             $label = $LNG['Advanced_Stats']['expo_fast'];
             $this->statsHandler->increment($this->_fleet['owner'], AdvancedStatsEnum::EXPO_FAST, 1);
             $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_FAST, $this->_fleet['stay_time']);
         } else {
-            $message = $LNG['sys_expe_time_slow_' . random_int(1, 6)];
+            $message = ExpeditionTexts::random($LNG, 'sys_expe_time_slow_');
             $label = $LNG['Advanced_Stats']['expo_slow'];
             $this->statsHandler->increment($this->_fleet['owner'], AdvancedStatsEnum::EXPO_SLOW, 1);
             $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_SLOW, $this->_fleet['stay_time']);
@@ -520,6 +521,7 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
 
         // correct empty fleets resulting from a fixed bug in findShips event
         if (empty($fleetArray) && !empty($fleetArrayStart)) {
+            $fleetArray = $fleetArrayStart;
             $this->_fleet['ships'] = $this->_fleet['start_ships'];
             $this->UpdateFleet('ships', $this->_fleet['start_ships']);
             //impossible when fleet is killed

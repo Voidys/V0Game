@@ -230,18 +230,21 @@ class MessageListing
         // from one window pass over the player's grouped messages. The page is cut (order, limit) before the subject, the
         // sender name and the text are read, so only the shown rows load their text.
         return "SELECT t.`message_id`, t.`grp_id`, t.`message_group`, t.`message_time`, m.`message_from`, m.`message_subject`, t.`message_sender`,
-                    t.`message_type`, t.`message_unread`, t.`message_favorite`, t.`message_forwarded`, m.`message_text`, t.`LatestTimestamp`
+                    t.`message_type`, t.`message_unread`, t.`message_favorite`, t.`message_forwarded`, m.`message_text`, t.`LatestTimestamp`,
+                    t.`forwarder_id`, t.`received_at`, fu.`username` AS forwarder_name,
+                    fu.`galaxy` AS forwarder_galaxy, fu.`system` AS forwarder_system, fu.`planet` AS forwarder_planet
             FROM (
                 SELECT DISTINCT m.`message_id`, CONCAT(m.`message_group`, '_', part.`group_partition`) AS grp_id, m.`message_group`, m.`message_time`, um.`sender_id` as message_sender,
-                    m.`message_type`, um.`message_unread`, um.`message_favorite`, um.`message_forwarded`, part.`LatestTimestamp`
+                    m.`message_type`, um.`message_unread`, um.`message_favorite`, um.`message_forwarded`, part.`LatestTimestamp`,
+                    um.`forwarder_id`, um.`created_at` AS received_at
                 FROM %%USERS_TO_MESSAGES%% um
                 JOIN %%MESSAGES%% m ON m.`message_id` = um.`message_id`
                 JOIN (
                     SELECT ranked.`message_id`, ranked.`group_partition`,
-                        MAX(ranked.`message_time`) OVER (PARTITION BY ranked.`message_group`, ranked.`group_partition`) AS LatestTimestamp
+                        MAX(ranked.`received_time`) OVER (PARTITION BY ranked.`message_group`, ranked.`group_partition`) AS LatestTimestamp
                     FROM (
-                        SELECT m2.`message_id`, m2.`message_group`, m2.`message_time`,
-                            CEIL(ROW_NUMBER() OVER (PARTITION BY m2.`message_group` ORDER BY m2.`message_time` DESC) / 4) AS group_partition
+                        SELECT m2.`message_id`, m2.`message_group`, MAX(COALESCE(um2.`created_at`, m2.`message_time`)) AS received_time,
+                            CEIL(ROW_NUMBER() OVER (PARTITION BY m2.`message_group` ORDER BY MAX(COALESCE(um2.`created_at`, m2.`message_time`)) DESC) / 4) AS group_partition
                         FROM %%MESSAGES%% m2
                         JOIN %%USERS_TO_MESSAGES%% um2 ON um2.`message_id` = m2.`message_id`
                         WHERE um2.`user_id` = :userId
@@ -256,16 +259,18 @@ class MessageListing
                     AND m.`message_group` IS NOT NULL
                 UNION ALL
                 SELECT DISTINCT m.`message_id`, '' AS grp_id, m.`message_group`, m.`message_time`, um.`sender_id` as message_sender,
-                    m.`message_type`, um.`message_unread`, um.`message_favorite`, um.`message_forwarded`, m.`message_time` as LatestTimestamp
+                    m.`message_type`, um.`message_unread`, um.`message_favorite`, um.`message_forwarded`, COALESCE(um.`created_at`, m.`message_time`) as LatestTimestamp,
+                    um.`forwarder_id`, um.`created_at` AS received_at
                 FROM %%USERS_TO_MESSAGES%% as um
                 INNER JOIN %%MESSAGES%% as m ON m.`message_id` = um.`message_id`
                 WHERE $conditions
                     AND ( m.`message_type` NOT IN $grouped OR m.`message_group` IS NULL )
-                ORDER BY LatestTimestamp DESC, message_time DESC, message_id
+                ORDER BY LatestTimestamp DESC, COALESCE(received_at, message_time) DESC, message_id
                 LIMIT :offset, :limit
             ) AS t
             JOIN %%MESSAGES%% m ON m.`message_id` = t.`message_id`
-            ORDER BY t.`LatestTimestamp` DESC, t.`message_time` DESC, t.`message_id`;";
+            LEFT JOIN %%USERS%% fu ON fu.`id` = t.`forwarder_id`
+            ORDER BY t.`LatestTimestamp` DESC, COALESCE(t.`received_at`, t.`message_time`) DESC, t.`message_id`;";
     }
 
     /**
@@ -289,7 +294,7 @@ class MessageListing
         $sql = "SELECT um.`message_id`, u.`id`, CONCAT(u.`username`, ' [', u.`galaxy`, ':', u.`system`, ':', u.`planet`, ']') AS receiver
                 FROM %%USERS%% as u
                 INNER JOIN %%USERS_TO_MESSAGES%% um ON um.`user_id` = u.`id`
-                WHERE um.`user_id` <> um.`sender_id` AND um.`message_id` IN (" . implode(',', $ids) . ")
+                WHERE um.`user_id` <> um.`sender_id` AND um.`message_forwarded` = 0 AND um.`message_id` IN (" . implode(',', $ids) . ")
                 ORDER BY um.`message_id`, um.`user_id`, um.`sender_id`, um.`forwarder_id`;";
         $receivers = [];
         foreach ($this->db->select($sql) as $row) {
@@ -315,6 +320,59 @@ class MessageListing
     }
 
     /**
+     * User ids an answer to the message goes to: the sender and all other recipients, never the viewer.
+     *
+     * @param array<string, mixed> $MessageRow
+     * @param list<array{id: mixed, receiver: mixed}> $receiverList
+     * @return list<mixed>
+     */
+    private function answerRecipients(array $MessageRow, array $receiverList): array
+    {
+        $viewerId = $this->state->USER['id'];
+        $answerTo = [];
+        if ($MessageRow['message_sender'] != $viewerId) {
+            $answerTo[] = $MessageRow['message_sender'];
+        }
+        foreach ($receiverList as $receiverRow) {
+            if ($receiverRow['id'] != $viewerId) {
+                $answerTo[] = $receiverRow['id'];
+            }
+        }
+
+        return $answerTo;
+    }
+
+    /**
+     * Display time and "forwarded by / originally sent" texts of a message row (plain time and empty texts when it is not a forward).
+     *
+     * @param array<string, mixed> $MessageRow
+     * @return array{displayTime: mixed, forwarderText: string, originalTimeText: string}
+     */
+    private function forwardInfo(array $MessageRow): array
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+        $info = ['displayTime' => $MessageRow['message_time'], 'forwarderText' => '', 'originalTimeText' => ''];
+        if (empty($MessageRow['message_forwarded'])) {
+            return $info;
+        }
+        $forwarderName = (string) ($MessageRow['forwarder_name'] ?? '');
+        if ($forwarderName === '') {
+            $forwarderName = $LNG['mg_forwarded_unknown'];
+        } else {
+            $forwarderName .= ' [' . $MessageRow['forwarder_galaxy'] . ':' . $MessageRow['forwarder_system'] . ':' . $MessageRow['forwarder_planet'] . ']';
+        }
+        $info['forwarderText'] = sprintf($LNG['mg_forwarded_by'], $forwarderName);
+        $info['originalTimeText'] = sprintf(
+            $LNG['mg_originally_sent'],
+            $this->viewHelpers()->formatDate($LNG['php_tdformat'], $MessageRow['message_time'], $USER['timezone']),
+        );
+        $info['displayTime'] = $MessageRow['received_at'] ?: $MessageRow['message_time'];
+
+        return $info;
+    }
+
+    /**
      * Template data of one message row: formatted time, spy report text, recipients of private messages and the
      * user ids an answer goes to.
      *
@@ -327,15 +385,7 @@ class MessageListing
     {
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
-        $answerTo = [];
-        if ($MessageRow['message_sender'] != $USER['id']) {
-            $answerTo[] = $MessageRow['message_sender'];
-        }
-        foreach ($receiverList as $receiverRow) {
-            if ($receiverRow['id'] != $USER['id']) {
-                $answerTo[] = $receiverRow['id'];
-            }
-        }
+        $answerTo = $this->answerRecipients($MessageRow, $receiverList);
         $spyTitle = '';
         $spyPlanetId = 0;
         if ($MessageRow['message_type'] == MessageType::SpyReport->value) {
@@ -347,9 +397,20 @@ class MessageListing
             $MessageRow['message_group'] = $MessageRow['message_id'];
         }
 
+        // a sole recipient who did not send the message needs no To line
+        if ($MessageRow['message_sender'] != $USER['id'] && count($receiverList) === 1 && $receiverList[0]['id'] == $USER['id']) {
+            $receiverList = [];
+        }
+        if (!empty($MessageRow['message_forwarded'])) {
+            $receiverList = [];
+        }
+        ['displayTime' => $displayTime, 'forwarderText' => $forwarderText, 'originalTimeText' => $originalTimeText] = $this->forwardInfo($MessageRow);
+
         return [
             'id'		=> $MessageRow['message_id'],
-            'time'		=> $this->viewHelpers()->formatDate($LNG['php_tdformat'], $MessageRow['message_time'], $USER['timezone']),
+            'time'		=> $this->viewHelpers()->formatDate($LNG['php_tdformat'], $displayTime, $USER['timezone']),
+            'originalTimeText' => $originalTimeText,
+            'forwarderText' => $forwarderText,
             'from'		=> $MessageRow['message_from'],
             'subject'	=> $MessageRow['message_subject'],
             'sender'	=> $MessageRow['message_sender'],
@@ -503,7 +564,7 @@ class MessageListing
     }
 
     /**
-     * Fleet state (mess flag) by fleet id for the fleets that still exist.
+     * Fleet state (status flag) by fleet id for the fleets that still exist.
      *
      * @param array<int, int> $fleetIds
      * @return array<int, int>
@@ -512,14 +573,14 @@ class MessageListing
     {
         $fleets = $this->db->fetchAll(
             $this->db->qb()
-                ->select('id', 'mess')
+                ->select('id', 'status')
                 ->from($this->db->table('FLEETS'))
                 ->where('id IN (:fleetIds)')
                 ->setParameter('fleetIds', array_values($fleetIds), ArrayParameterType::INTEGER),
         );
         $stateById = [];
         foreach ($fleets as $fleet) {
-            $stateById[(int) $fleet['id']] = (int) $fleet['mess'];
+            $stateById[(int) $fleet['id']] = (int) $fleet['status'];
         }
 
         return $stateById;

@@ -1,4 +1,6 @@
 {% extends layout_template %}
+{% import _self as rfm %}
+{% macro rf(v, mode) %}{% if mode == 0 %}{{ v.rf }}{% elseif mode == 2 %}{{ v.rf }} ({{ v.pct }}%){% elseif mode == 3 %}{{ v.pct }}% ({{ v.rf }}){% else %}{{ v.pct }}%{% endif %}{% endmacro %}
 {% block title %}{{ LNG.tech[elementID] }}{{ parent() }}{% endblock %}
 {% block content %}
 <div class="stack info-page">
@@ -32,17 +34,17 @@
 		{% if elementID >= 22 and elementID <= 24 and isModuleAvailable(constant('MODULE_RESOURCE_STASH')) %}<p>{{ LNG.secureResources }}</p>{% endif %}
 		{% if FleetInfo %}
 			{% if FleetInfo.rapidfire.to or FleetInfo.rapidfire.from %}
-				<p class="hint">{{ LNG.in_rf_explanation }}</p>
+				<p class="hint">{% if rapidfireDisplay == 0 %}{{ LNG.in_rf_explanation_number }}{% elseif rapidfireDisplay == 1 %}{{ LNG.in_rf_explanation }}{% else %}{{ LNG.in_rf_explanation_both }}{% endif %}</p>
 			{% endif %}
 		{% endif %}
 	</div>
 	{% if FleetInfo and (FleetInfo.rapidfire.to or FleetInfo.rapidfire.from) %}
 		<table class="data rapidfire-table">
 			{% for rapidfireID, shoots in FleetInfo.rapidfire.to %}
-				<tr><td>{{ LNG.in_rf_again }} {{ LNG.tech[rapidfireID] }}</td><td class="num colorPositive">{{ shoots }}%</td></tr>
+				<tr><td>{{ LNG.in_rf_again }} {{ LNG.tech[rapidfireID] }}</td><td class="num colorPositive">{{ rfm.rf(shoots, rapidfireDisplay) }}</td></tr>
 			{% endfor %}
 			{% for rapidfireID, shoots in FleetInfo.rapidfire.from %}
-				<tr><td>{{ LNG.in_rf_from }} {{ LNG.tech[rapidfireID] }}</td><td class="num colorNegative">{{ shoots }}%</td></tr>
+				<tr><td>{{ LNG.in_rf_from }} {{ LNG.tech[rapidfireID] }}</td><td class="num colorNegative">{{ rfm.rf(shoots, rapidfireDisplay) }}</td></tr>
 			{% endfor %}
 		</table>
 	{% endif %}

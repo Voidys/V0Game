@@ -18,26 +18,18 @@ bonus:
   ShipTime: Temps de construction des vaisseaux
   SpyPower: Puissance d'espionnage
 longDescription:
-  '1': Les mines de métal extraient le minerai sur lequel repose tout empire, naissant
-    ou établi.
-  '2': Le cristal est l'ingrédient clé des circuits électroniques et de certains alliages.
-  '3': Le deutérium alimente tes vaisseaux spatiaux. Il est extrait des profondeurs
-    marines et, comme c'est une substance rare, il coûte relativement cher.
+  '1': "Les mines de métal extraient le minerai sur lequel repose tout empire, naissant ou établi. La production augmente de 2 % par niveau d'Optimisation de la production en Métal et baisse si ta planète ne produit pas assez d'énergie."
+  '2': "Le cristal est l'ingrédient clé des circuits électroniques et de certains alliages. La production augmente de 2 % par niveau d'Optimisation de la production en Cristal et baisse si ta planète ne produit pas assez d'énergie."
+  '3': "Le deutérium alimente tes vaisseaux spatiaux. Il est extrait des profondeurs marines et, comme c'est une substance rare, il coûte relativement cher. La production augmente de 2 % par niveau d'Optimisation de la production en Deutérium et baisse si ta planète ne produit pas assez d'énergie."
   '4': Les centrales solaires transforment la lumière du soleil en énergie. Chaque
     mine a besoin d'énergie pour fonctionner.
   '6': Par défaut, chaque niveau réduit le temps de recherche de 8 %.
-  '12': La centrale de fusion produit de l'énergie en fusionnant du deutérium. Elle
-    fournit plus d'énergie qu'une centrale solaire, mais coûte plus cher à construire.
-    Sa production augmente avec la technologie Énergie et avec son propre niveau.
-    La formule de production d'énergie est :<br> Énergie produite = 30 x niveau de
-    la centrale de fusion x (1,05 + (0,01 * niveau de la technologie Énergie))^niveau
-    de la centrale de fusion
+  '12': "La centrale de fusion produit de l'énergie en fusionnant du deutérium. Elle fournit plus d'énergie qu'une centrale solaire, mais coûte plus cher à construire. Sa production augmente avec la technologie Énergie et avec son propre niveau. La formule de production d'énergie est :<br> Énergie produite = 30 x niveau de la centrale de fusion x (1,05 + (0,01 * niveau de la technologie Énergie))^niveau de la centrale de fusion<br><br>Chaque niveau de la technologie Énergie augmente de 0,01 le facteur de croissance de la centrale (1,05 + 0,01 par niveau)."
   '14': Les usines de robots fournissent des robots de construction qui aident à bâtir
     tes bâtiments. Chaque niveau accélère l'amélioration des bâtiments.
   '15': Le summum de la robotique. Chaque niveau divise par deux le temps de construction
     des bâtiments, des vaisseaux et des défenses.
-  '21': Tous les vaisseaux et toutes les défenses sont construits dans le chantier
-    spatial de la planète.
+  '21': "Tous les vaisseaux et toutes les défenses sont construits dans le chantier spatial de la planète. Chaque niveau réduit le temps de construction des vaisseaux et des défenses (temps divisé par 1 + niveau)."
   '22': Permet de stocker l'excédent de métal.
   '23': Permet de stocker l'excédent de cristal.
   '24': Permet de stocker l'excédent de deutérium.
@@ -105,9 +97,7 @@ longDescription:
     valeur de base.
   '111': Des alliages spéciaux améliorent le blindage des vaisseaux et des défenses.
     Chaque niveau augmente l'efficacité du blindage de 10 %.
-  '113': Maîtriser les différents types d'énergie est la clé de nombreuses nouvelles
-    technologies. Chaque niveau de la technologie Énergie augmente aussi la production
-    d'énergie de la centrale de fusion.
+  '113': "Maîtriser les différents types d'énergie est la clé de nombreuses nouvelles technologies. Chaque niveau de la technologie Énergie augmente de 0,01 le facteur de croissance de la centrale de fusion (1,05 + 0,01 x niveau), ce qui accroît sa production d'énergie."
   '114': En intégrant les 4e et 5e dimensions, tu peux rechercher un nouveau type
     de propulsion, plus économique et plus efficace.
   '115': 'Développer ce réacteur rend certains vaisseaux plus rapides, mais chaque
@@ -160,51 +150,34 @@ longDescription:
     vers d'autres planètes.<br>Il vole avec le réacteur à combustion jusqu'à ce que
     ton réacteur à impulsion atteigne le niveau 5. À partir de là, il passe au réacteur
     à impulsion, ce qui double sa vitesse de base.
-  '203': Ce cargo transporte bien plus que le petit transporteur et est généralement
-    plus rapide grâce à un réacteur amélioré.
-  '204': Le premier vaisseau de combat que tout empereur construit. Le chasseur léger
-    est agile, mais vulnérable seul ; en grand nombre, il devient une vraie menace
-    pour n'importe quel empire. Les chasseurs légers sont les premiers à escorter
-    les petits et grands transporteurs vers des planètes hostiles faiblement défendues.
-  '205': Ce chasseur a un meilleur blindage et frappe plus fort que le chasseur léger.
-  '206': Les croiseurs ont presque trois fois le blindage des chasseurs lourds et
-    plus de deux fois leur puissance de feu. Ils sont aussi très rapides.
-  '207': 'Les vaisseaux de bataille sont l''épine dorsale d''une flotte. Canons lourds,
-    grande vitesse et vastes soutes : des adversaires à prendre très au sérieux.'
-  '208': 'Ce vaisseau bien blindé conquiert de nouvelles planètes, dont un empire
-    en plein essor a besoin pour grandir. Sur la nouvelle colonie, le vaisseau est
-    démonté et tout le matériau recyclable sert à développer ce nouveau monde. Le
-    nombre de planètes que tu peux coloniser dépend directement de l''astrophysique :
-    le premier niveau, puis un niveau sur deux, permettent une colonie de plus (par
-    défaut).'
+  '203': "Ce cargo transporte bien plus que le petit transporteur et utilise la propulsion par réacteur à combustion : chaque niveau de Réacteur à Combustion ajoute 10 % de la vitesse de base."
+  '204': "Le premier vaisseau de combat que tout empereur construit. Le chasseur léger est agile, mais vulnérable seul ; en grand nombre, il devient une vraie menace pour n'importe quel empire. Les chasseurs légers sont les premiers à escorter les petits et grands transporteurs vers des planètes hostiles faiblement défendues. Propulsion par réacteur à combustion : chaque niveau de Réacteur à Combustion ajoute 10 % de la vitesse de base."
+  '205': "Ce chasseur a un meilleur blindage et frappe plus fort que le chasseur léger. Propulsion par réacteur à impulsion : chaque niveau de Réacteur à Impulsion ajoute 20 % de la vitesse de base."
+  '206': "Les croiseurs ont presque trois fois le blindage des chasseurs lourds et plus de deux fois leur puissance de feu. Ils sont aussi très rapides. Propulsion par réacteur à impulsion : chaque niveau de Réacteur à Impulsion ajoute 20 % de la vitesse de base."
+  '207': "Les vaisseaux de bataille sont l'épine dorsale d'une flotte. Canons lourds, grande vitesse et vastes soutes : des adversaires à prendre très au sérieux. Propulsion hyperespace : chaque niveau de Propulsion Hyperespace ajoute 30 % de la vitesse de base."
+  '208': "Ce vaisseau bien blindé conquiert de nouvelles planètes, dont un empire en plein essor a besoin pour grandir. Sur la nouvelle colonie, le vaisseau est démonté et tout le matériau recyclable sert à développer ce nouveau monde. Le nombre de planètes que tu peux coloniser dépend directement de l'astrophysique : le premier niveau, puis un niveau sur deux, permettent une colonie de plus (par défaut). Propulsion par réacteur à impulsion : chaque niveau de Réacteur à Impulsion ajoute 20 % de la vitesse de base."
   '209': Le recycleur récolte des matières premières dans les champs de débris. Sa
     capacité de chargement est de 20 000. Il part avec le réacteur à combustion, passe
     au réacteur à impulsion quand ton réacteur à impulsion atteint le niveau 17, puis
     à la propulsion hyperespace quand ta propulsion hyperespace atteint le niveau
     15.
-  '210': Les sondes d'espionnage sont de petits drones agiles qui transmettent des
-    données sur les flottes et les planètes, même à grande distance.
+  '210': "Les sondes d'espionnage sont de petits drones agiles qui transmettent des données sur les flottes et les planètes, même à grande distance. Propulsion par réacteur à combustion : chaque niveau de Réacteur à Combustion ajoute 10 % de la vitesse de base."
   '211': Le bombardier a été conçu spécialement pour détruire les défenses d'une planète.<br>Il
     vole avec le réacteur à impulsion et passe à la propulsion hyperespace quand ta
     propulsion hyperespace atteint le niveau 8.
   '212': Les satellites solaires sont de simples plateformes de cellules solaires
     placées sur une haute orbite stationnaire. Ils captent la lumière du soleil et
     la renvoient par laser vers la station au sol.
-  '213': 'Le destructeur est le roi des vaisseaux de guerre. Contre les canons laser
-    légers, il dispose du tir rapide : après chaque tir réussi, il tire à nouveau
-    dans 9 cas sur 10.'
-  '214': La puissance destructrice de l'étoile de la mort n'a pas d'égale, et elle
-    peut détruire des lunes.
-  '215': Le traqueur est spécialisé dans l'interception des flottes ennemies.
-  '216': 'Le successeur de la célèbre étoile de la mort : bien plus rapide et plus
-    robuste, avec une immense soute, mais elle frappe un peu moins fort.'
+  '213': "Le destructeur est le roi des vaisseaux de guerre. Contre les canons laser légers, il dispose du tir rapide : après chaque tir réussi, il tire à nouveau dans 9 cas sur 10. Propulsion hyperespace : chaque niveau de Propulsion Hyperespace ajoute 30 % de la vitesse de base."
+  '214': "La puissance destructrice de l'étoile de la mort n'a pas d'égale, et elle peut détruire des lunes. Propulsion hyperespace : chaque niveau de Propulsion Hyperespace ajoute 30 % de la vitesse de base."
+  '215': "Le traqueur est spécialisé dans l'interception des flottes ennemies. Propulsion hyperespace : chaque niveau de Propulsion Hyperespace ajoute 30 % de la vitesse de base."
+  '216': "Le successeur de la célèbre étoile de la mort : bien plus rapide et plus robuste, avec une immense soute, mais elle frappe un peu moins fort. Propulsion hyperespace : chaque niveau de Propulsion Hyperespace ajoute 30 % de la vitesse de base."
   '217': 'Une évolution du grand transporteur, avec une capacité de transport bien
     supérieure. Il fonctionne avec la propulsion hyperespace : il démarre donc plus
     lentement que le grand transporteur, mais prend de l''avance à mesure que ta propulsion
     hyperespace progresse.'
-  '218': Le pire scénario imaginable, même s'il est très lent.
-  '219': Un immense espace de chargement et de nouveaux moteurs lui permettent de
-    voler plus vite et de récolter davantage dans les champs de débris.
+  '218': "Le pire scénario imaginable, même s'il est très lent. Propulsion hyperespace : chaque niveau de Propulsion Hyperespace ajoute 30 % de la vitesse de base."
+  '219': "Un immense espace de chargement et de nouveaux moteurs lui permettent de voler plus vite et de récolter davantage dans les champs de débris. Propulsion hyperespace : chaque niveau de Propulsion Hyperespace ajoute 30 % de la vitesse de base."
   '220': 'Le Colosse d''Acier est une véritable forteresse spatiale, protégée par
     des boucliers impénétrables et un blindage massif. Même les assauts les plus violents
     rebondissent alors qu’il avance inexorablement. Mais cette supériorité défensive
@@ -350,15 +323,13 @@ secureResources: Chaque niveau d'un entrepôt protège 1 % de la production quot
   de cette ressource contre le pillage lors des attaques, jusqu'à un maximum de
   10 %.
 shortDescription:
-  '1': Les mines de métal extraient le minerai sur lequel repose tout empire, naissant
-    ou établi.
-  '2': Le cristal est l'ingrédient clé des circuits électroniques et de certains alliages.
-  '3': Le deutérium alimente tes vaisseaux spatiaux. Il est extrait des profondeurs
-    marines et, comme c'est une substance rare, il coûte relativement cher.
+  '1': "Les mines de métal extraient le minerai sur lequel repose tout empire, naissant ou établi. Chaque niveau d'Optimisation de la production en Métal ajoute 2 % de production."
+  '2': "Le cristal est l'ingrédient clé des circuits électroniques et de certains alliages. Chaque niveau d'Optimisation de la production en Cristal ajoute 2 % de production."
+  '3': "Le deutérium alimente tes vaisseaux spatiaux. Il est extrait des profondeurs marines et, comme c'est une substance rare, il coûte relativement cher. Chaque niveau d'Optimisation de la production en Deutérium ajoute 2 % de production."
   '4': Les centrales solaires transforment la lumière du soleil en énergie. Chaque
     mine a besoin d'énergie pour fonctionner.
   '6': Par défaut, chaque niveau réduit le temps de recherche de 8 %.
-  '12': La centrale de fusion fusionne du deutérium pour produire de l'énergie.
+  '12': "La centrale de fusion fusionne du deutérium pour produire de l'énergie. La technologie Énergie augmente sa production."
   '14': Les usines de robots fournissent des robots de construction qui aident à bâtir
     tes bâtiments. Chaque niveau accélère l'amélioration des bâtiments.
   '15': Le summum de la robotique. Chaque niveau divise par deux le temps de construction
@@ -394,8 +365,7 @@ shortDescription:
     valeur de base.
   '111': Des alliages spéciaux améliorent le blindage des vaisseaux et des défenses.
     Chaque niveau augmente l'efficacité du blindage de 10 %.
-  '113': Maîtriser les différents types d'énergie est la clé de nombreuses nouvelles
-    technologies.
+  '113': "Maîtriser les différents types d'énergie est la clé de nombreuses nouvelles technologies. Augmente la production d'énergie de la centrale de fusion."
   '114': En intégrant les 4e et 5e dimensions, tu peux rechercher un nouveau type
     de propulsion, plus économique et plus efficace.
   '115': Développer ce réacteur rend certains vaisseaux plus rapides, mais chaque
@@ -424,8 +394,7 @@ shortDescription:
     lunes peuvent être anéantis.
   '202': Le petit transporteur est un vaisseau agile qui achemine rapidement des ressources
     vers d'autres planètes.
-  '203': Ce cargo transporte bien plus que le petit transporteur et est généralement
-    plus rapide grâce à un réacteur amélioré.
+  '203': "Ce cargo transporte bien plus que le petit transporteur et utilise la propulsion par réacteur à combustion."
   '204': Le premier vaisseau de combat que tout empereur construit. Le chasseur léger
     est agile, mais vulnérable seul ; en grand nombre, il devient une vraie menace
     pour n'importe quel empire. Les chasseurs légers sont les premiers à escorter

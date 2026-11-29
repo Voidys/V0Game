@@ -81,8 +81,14 @@ class BattleHallFilter
         }
     }
 
+    /** Seconds a battle stays hidden from the hall (universe setting battlehall_delay, default 6 hours). */
+    private function hallDelay(): int
+    {
+        return max(0, (int) $this->configs->get($this->universe()->current())->battlehall_delay);
+    }
+
     /**
-     * Adds the time condition: reports newer than the timeframe plus the 6 hour battle hall delay; nothing for all time.
+     * Adds the time condition: reports newer than the timeframe plus the battle hall delay; nothing for all time.
      */
     private function assembleTimeFilter(QueryBuilder $qb, int $timeframe): void
     {
@@ -100,7 +106,7 @@ class BattleHallFilter
                 return;
         }
 
-        $time += TIME_6_HOURS; // 6h battlehall delay
+        $time += $this->hallDelay(); // battlehall delay of the universe
         $qb->andWhere('topkb.time > UNIX_TIMESTAMP() - ' . (int) $time);
     }
 
@@ -164,7 +170,7 @@ class BattleHallFilter
             ->select('topkb.*', $attacker, $defender)
             ->from($db->table('TOPKB'), 'topkb')
             ->where('universe = :universe')
-            ->andWhere('time < UNIX_TIMESTAMP() - 21600')
+            ->andWhere('time < UNIX_TIMESTAMP() - ' . $this->hallDelay())
             ->setParameter('universe', $this->universe()->current());
         $this->filterMemorialKb($qb, $this->_memorial);
         $this->assembleTimeFilter($qb, $this->_timeframe);

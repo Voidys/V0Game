@@ -25,7 +25,7 @@ use App\Game\Core\Universe;
 class BattleHallController extends AbstractLoginController
 {
     /**
-     * Public hall of fame of the biggest battles (top 100 by units lost, battles older than 6 hours). Request: universe
+     * Public hall of fame of the biggest battles (top 100 by units lost, battles older than the universe's battlehall_delay, default 6 hours). Request: universe
      * (id, default current), memorial (0 = normal battles, 1 = memorial battles only). Reads TOPKB with the participants.
      */
     #[GameRoute('index', 'battle-hall', 'battleHall')]
@@ -79,11 +79,12 @@ class BattleHallController extends AbstractLoginController
             FROM %%TOPKB_USERS%% LEFT JOIN %%USERS%% ON uid = id
             WHERE %%TOPKB_USERS%%.`rid` = %%TOPKB%%.`rid` AND `role` = 2
         ) as `defender`
-        FROM %%TOPKB%% WHERE `universe` = :universe AND `memorial` = :memorial AND time < UNIX_TIMESTAMP() - 21600 ORDER BY units DESC LIMIT 100;";
+        FROM %%TOPKB%% WHERE `universe` = :universe AND `memorial` = :memorial AND time < UNIX_TIMESTAMP() - :delay ORDER BY units DESC LIMIT 100;";
 
         $hallRaw = $db->select($sql, [
             ':universe' => $universe,
             ':memorial' => $memorial,
+            ':delay' => (int) $this->configs->get($universe)->battlehall_delay,
         ]);
 
         $hallList    = [];

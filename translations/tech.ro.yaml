@@ -18,27 +18,15 @@ bonus:
   ShipTime: 'Timp de construcție a navelor'
   SpyPower: Putere de spionaj
 longDescription:
-  '1': >-
-    Minele de metal extrag minereul pe care se sprijină orice imperiu, la
-    început de drum sau deja consacrat.
-  '2': >-
-    Cristalul este ingredientul-cheie pentru circuitele electronice și anumite
-    aliaje.
-  '3': >-
-    Deuteriul alimentează navele tale spațiale și este extras din adâncul
-    mărilor. Este o substanță rară, deci relativ scumpă.
+  '1': 'Minele de metal extrag minereul pe care se sprijină orice imperiu, la început de drum sau deja consacrat. Producția crește cu 2% pe nivel de Producție de metal și scade dacă planeta ta nu produce destulă energie.'
+  '2': 'Cristalul este ingredientul-cheie pentru circuitele electronice și anumite aliaje. Producția crește cu 2% pe nivel de Producție de cristal și scade dacă planeta ta nu produce destulă energie.'
+  '3': 'Deuteriul alimentează navele tale spațiale și este extras din adâncul mărilor. Este o substanță rară, deci relativ scumpă. Producția crește cu 2% pe nivel de Producție de deuteriu și scade dacă planeta ta nu produce destulă energie.'
   '4': >-
     Centralele solare transformă lumina soarelui în energie. Fiecare mină are
     nevoie de energie ca să funcționeze.
   '6': >-
     Implicit, fiecare nivel scurtează timpul de cercetare cu 8%.
-  '12': >-
-    Centrala cu fuziune produce energie prin fuziunea deuteriului. Oferă mai
-    multă energie decât o Centrală solară, dar costă mai mult de construit.
-    Producția crește cu Tehnologia energiei și cu nivelul centralei însăși.
-    Formula producției de energie este:<br>
-    Energie produsă = 30 x nivelul Centralei cu fuziune x (1,05 + (0,01 *
-    nivelul Tehnologiei energiei))^nivelul Centralei cu fuziune
+  '12': 'Centrala cu fuziune produce energie prin fuziunea deuteriului. Oferă mai multă energie decât o Centrală solară, dar costă mai mult de construit. Producția crește cu Tehnologia energiei și cu nivelul centralei însăși. Formula producției de energie este:<br> Energie produsă = 30 x nivelul Centralei cu fuziune x (1,05 + (0,01 * nivelul Tehnologiei energiei))^nivelul Centralei cu fuziune<br><br>Fiecare nivel al Tehnologiei energiei mărește factorul de creștere al centralei cu 0,01 (1,05 + 0,01 pe nivel).'
   '14': >-
     Fabricile de roboți furnizează roboți de construcție care ajută la
     ridicarea clădirilor tale. Fiecare nivel accelerează îmbunătățirea
@@ -46,7 +34,7 @@ longDescription:
   '15': >-
     Culmea roboticii. Fiecare nivel înjumătățește timpul de construcție al
     clădirilor, navelor și apărărilor.
-  '21': 'Toate navele și apărările sunt construite în șantierul naval al planetei.'
+  '21': 'Toate navele și apărările sunt construite în șantierul naval al planetei. Fiecare nivel scurtează timpul de construcție al navelor și apărărilor (timpul se împarte la 1 + nivel).'
   '22': Oferă depozitare pentru excesul de metal.
   '23': Oferă depozitare pentru excesul de cristal.
   '24': 'Oferă depozitare pentru excesul de deuteriu.'
@@ -123,10 +111,7 @@ longDescription:
   '111': >-
     Aliajele speciale îmbunătățesc blindajul navelor și al structurilor
     defensive. Fiecare nivel crește eficiența blindajului cu 10%.
-  '113': >-
-    Stăpânirea diferitelor tipuri de energie este cheia multor tehnologii noi.
-    Fiecare nivel al Tehnologiei energiei crește și producția de energie a
-    Centralei cu fuziune.
+  '113': 'Stăpânirea diferitelor tipuri de energie este cheia multor tehnologii noi. Fiecare nivel mărește factorul de creștere al Centralei cu fuziune cu 0,01 (1,05 + 0,01 x nivel), ceea ce îi mărește producția de energie.'
   '114': >-
     Prin integrarea dimensiunilor a 4-a și a 5-a poți cerceta un nou tip de
     propulsie, mai economică și mai eficientă.
@@ -196,37 +181,19 @@ longDescription:
     planete.<br>Zboară cu propulsia cu combustie până când Propulsia ta cu
     impuls ajunge la nivelul 5. De atunci trece la propulsia cu impuls, care
     îi dublează viteza de bază.
-  '203': >-
-    Acest cargou duce mult mai mult decât Transportorul mic și este în general
-    mai rapid datorită unei propulsii îmbunătățite.
-  '204': >-
-    Prima navă de luptă pe care o construiește orice împărat. Vânătorul ușor
-    este agil, dar vulnerabil singur; în număr mare, devine o adevărată
-    amenințare pentru orice imperiu. Vânătoarele ușoare sunt primele care
-    escortează transportoarele mici și mari spre planete ostile cu apărare
-    slabă.
-  '205': 'Acest vânător are blindaj mai bun și lovește mai tare decât Vânătorul ușor.'
-  '206': >-
-    Crucișătoarele au blindaj de aproape trei ori mai mare decât al vânătoarelor
-    grele și putere de foc de peste două ori mai mare. Sunt și foarte rapide.
-  '207': >-
-    Navele de luptă sunt coloana vertebrală a unei flote. Tunurile grele,
-    viteza mare și calele mari de marfă le fac adversari de luat în serios.
-  '208': >-
-    Această navă bine blindată cucerește planete noi, de care un imperiu în
-    ascensiune are nevoie ca să crească. La noua colonie, nava este demontată,
-    iar tot materialul reciclabil merge în dezvoltarea noii lumi. Câte planete
-    poți coloniza depinde direct de Astrofizică: primul nivel și fiecare al
-    doilea nivel după el permit încă o colonie (implicit).
+  '203': 'Acest cargou duce mult mai mult decât Transportorul mic și zboară cu propulsia cu combustie: fiecare nivel de Propulsie cu combustie adaugă 10% din viteza de bază.'
+  '204': 'Prima navă de luptă pe care o construiește orice împărat. Vânătorul ușor este agil, dar vulnerabil singur; în număr mare, devine o adevărată amenințare pentru orice imperiu. Vânătoarele ușoare sunt primele care escortează transportoarele mici și mari spre planete ostile cu apărare slabă. Zboară cu propulsia cu combustie: fiecare nivel de Propulsie cu combustie adaugă 10% din viteza de bază.'
+  '205': 'Acest vânător are blindaj mai bun și lovește mai tare decât Vânătorul ușor. Zboară cu propulsia cu impuls: fiecare nivel de Propulsie cu impuls adaugă 20% din viteza de bază.'
+  '206': 'Crucișătoarele au blindaj de aproape trei ori mai mare decât al vânătoarelor grele și putere de foc de peste două ori mai mare. Sunt și foarte rapide. Zboară cu propulsia cu impuls: fiecare nivel de Propulsie cu impuls adaugă 20% din viteza de bază.'
+  '207': 'Navele de luptă sunt coloana vertebrală a unei flote. Tunurile grele, viteza mare și calele mari de marfă le fac adversari de luat în serios. Zboară cu propulsia hiperspațială: fiecare nivel de Propulsie hiperspațială adaugă 30% din viteza de bază.'
+  '208': 'Această navă bine blindată cucerește planete noi, de care un imperiu în ascensiune are nevoie ca să crească. La noua colonie, nava este demontată, iar tot materialul reciclabil merge în dezvoltarea noii lumi. Câte planete poți coloniza depinde direct de Astrofizică: primul nivel și fiecare al doilea nivel după el permit încă o colonie (implicit). Zboară cu propulsia cu impuls: fiecare nivel de Propulsie cu impuls adaugă 20% din viteza de bază.'
   '209': >-
     Reciclatorul culege materii prime din câmpurile de resturi. Capacitatea lui
     de transport este de 20.000. Începe cu propulsia cu combustie, trece la
     propulsia cu impuls când Propulsia ta cu impuls ajunge la nivelul 17 și la
     propulsia hiperspațială când Propulsia ta hiperspațială ajunge la nivelul
     15.
-  '210': >-
-    Sondele de spionaj sunt drone mici și agile care livrează date despre flote
-    și planete la mari distanțe.
+  '210': 'Sondele de spionaj sunt drone mici și agile care livrează date despre flote și planete la mari distanțe. Zboară cu propulsia cu combustie: fiecare nivel de Propulsie cu combustie adaugă 10% din viteza de bază.'
   '211': >-
     Bombardierul a fost construit special ca să distrugă apărările unei
     planete.<br>Zboară cu propulsia cu impuls și trece la propulsia
@@ -235,25 +202,17 @@ longDescription:
     Sateliții solari sunt platforme simple de celule solare pe o orbită înaltă,
     staționară. Strâng lumina soarelui și o transmit prin laser către stația de
     la sol.
-  '213': >-
-    Distrugătorul este regele navelor de război. Împotriva Turelelor laser
-    ușoare are foc rapid: după fiecare lovitură mai trage o dată în 9 din 10
-    cazuri.
-  '214': >-
-    Puterea distructivă a Stelei morții nu are egal și poate distruge luni.
-  '215': 'Crucișătorul de luptă este specializat în interceptarea flotelor ostile.'
-  '216': >-
-    Succesorul popularei Stele ale morții: mult mai rapid și mai robust, cu o
-    cală uriașă de marfă, dar lovește ceva mai puțin tare.
+  '213': 'Distrugătorul este regele navelor de război. Împotriva Turelelor laser ușoare are foc rapid: după fiecare lovitură mai trage o dată în 9 din 10 cazuri. Zboară cu propulsia hiperspațială: fiecare nivel de Propulsie hiperspațială adaugă 30% din viteza de bază.'
+  '214': 'Puterea distructivă a Stelei morții nu are egal și poate distruge luni. Zboară cu propulsia hiperspațială: fiecare nivel de Propulsie hiperspațială adaugă 30% din viteza de bază.'
+  '215': 'Crucișătorul de luptă este specializat în interceptarea flotelor ostile. Zboară cu propulsia hiperspațială: fiecare nivel de Propulsie hiperspațială adaugă 30% din viteza de bază.'
+  '216': 'Succesorul popularei Stele ale morții: mult mai rapid și mai robust, cu o cală uriașă de marfă, dar lovește ceva mai puțin tare. Zboară cu propulsia hiperspațială: fiecare nivel de Propulsie hiperspațială adaugă 30% din viteza de bază.'
   '217': >-
     O dezvoltare a Transportorului mare, cu mult mai multă capacitate de
     transport. Merge pe propulsia hiperspațială, deci începe mai lent decât
     Transportorul mare, dar îl depășește pe măsură ce Propulsia ta
     hiperspațială crește în nivel.
-  '218': 'Cel mai rău scenariu posibil, deși unul foarte lent.'
-  '219': >-
-    O cală uriașă de marfă și motoare noi îi permit să zboare mai repede și să
-    adune mai mult din câmpurile de resturi.
+  '218': 'Cel mai rău scenariu posibil, deși unul foarte lent. Zboară cu propulsia hiperspațială: fiecare nivel de Propulsie hiperspațială adaugă 30% din viteza de bază.'
+  '219': 'O cală uriașă de marfă și motoare noi îi permit să zboare mai repede și să adune mai mult din câmpurile de resturi. Zboară cu propulsia hiperspațială: fiecare nivel de Propulsie hiperspațială adaugă 30% din viteza de bază.'
   '220': >-
     Colosul de oțel este o adevărată fortăreață în spațiu, apărată de bariere
     de neînvins și de blindaj masiv. Chiar și cele mai aprige atacuri ricoșează
@@ -432,21 +391,15 @@ secureResources: >-
   zilnică a acelei resurse de jefuire în timpul atacurilor, până la un maxim de
   10%.
 shortDescription:
-  '1': >-
-    Minele de metal extrag minereul pe care se sprijină orice imperiu, la
-    început de drum sau deja consacrat.
-  '2': >-
-    Cristalul este ingredientul-cheie pentru circuitele electronice și anumite
-    aliaje.
-  '3': >-
-    Deuteriul alimentează navele tale spațiale și este extras din adâncul
-    mărilor. Este o substanță rară, deci relativ scumpă.
+  '1': 'Minele de metal extrag minereul pe care se sprijină orice imperiu, la început de drum sau deja consacrat. Fiecare nivel de Producție de metal adaugă 2% la producție.'
+  '2': 'Cristalul este ingredientul-cheie pentru circuitele electronice și anumite aliaje. Fiecare nivel de Producție de cristal adaugă 2% la producție.'
+  '3': 'Deuteriul alimentează navele tale spațiale și este extras din adâncul mărilor. Este o substanță rară, deci relativ scumpă. Fiecare nivel de Producție de deuteriu adaugă 2% la producție.'
   '4': >-
     Centralele solare transformă lumina soarelui în energie. Fiecare mină are
     nevoie de energie ca să funcționeze.
   '6': >-
     Implicit, fiecare nivel scurtează timpul de cercetare cu 8%.
-  '12': Centrala cu fuziune produce energie prin fuziunea combustibilului deuteriu.
+  '12': 'Centrala cu fuziune produce energie prin fuziunea combustibilului deuteriu. Tehnologia energiei îi mărește producția.'
   '14': >-
     Fabricile de roboți furnizează roboți de construcție care ajută la
     ridicarea clădirilor tale. Fiecare nivel accelerează îmbunătățirea
@@ -491,8 +444,7 @@ shortDescription:
   '111': >-
     Aliajele speciale îmbunătățesc blindajul navelor și al structurilor
     defensive. Fiecare nivel crește eficiența blindajului cu 10%.
-  '113': >-
-    Stăpânirea diferitelor tipuri de energie este cheia multor tehnologii noi.
+  '113': 'Stăpânirea diferitelor tipuri de energie este cheia multor tehnologii noi. Mărește producția de energie a Centralei cu fuziune.'
   '114': >-
     Prin integrarea dimensiunilor a 4-a și a 5-a poți cerceta un nou tip de
     propulsie, mai economică și mai eficientă.
@@ -533,9 +485,7 @@ shortDescription:
   '202': >-
     Transportorul mic este o navă agilă care duce rapid resurse spre alte
     planete.
-  '203': >-
-    Acest cargou duce mult mai mult decât Transportorul mic și este în general
-    mai rapid datorită unei propulsii îmbunătățite.
+  '203': 'Acest cargou duce mult mai mult decât Transportorul mic și zboară cu propulsia cu combustie.'
   '204': >-
     Prima navă de luptă pe care o construiește orice împărat. Vânătorul ușor
     este agil, dar vulnerabil singur; în număr mare, devine o adevărată

@@ -165,6 +165,9 @@
             {% if Message.type == constant('App\\Game\\Enum\\MessageType::User').value and Message.receiver is not empty %}
               <span class="mail__meta">{{ LNG.mg_to }}: {% for rec in Message.receiver %}{{ rec.receiver }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
             {% endif %}
+            {% if Message.forwarded and (Message.forwarderText or Message.originalTimeText) %}
+              <span class="mail__meta mail__forwarded">{{ Message.forwarderText }}{% if Message.forwarderText and Message.originalTimeText %} · {% endif %}{{ Message.originalTimeText }}</span>
+            {% endif %}
           </div>
           <time class="mail__time">{{ Message.time }}</time>
           <span class="mail__tools">

@@ -256,6 +256,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             'userPoints' => (float) ($this->state->USER['total_points'] ?? 0),
             'new_allyrequests' => $allyrequests,
             'new_buddyrequests' => $buddyRequests,
+            'open_trades' => $this->openTradeOffers(),
             'commit' => $commit,
             'commitShort' => $commitShort,
             'vacation' => $vacation === false ? false : new \Twig\Markup((string) $vacation, 'UTF-8'),
@@ -669,6 +670,35 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         ]);
 
         return [$row['applies'] + $row['diplos'], $row['buddies']];
+    }
+
+    /**
+     * Open marketplace offers of other players in the player's universe (same conditions as the market list: still
+     * holding at the market, no buyer yet, not expired); 0 when the trade module is not available.
+     */
+    private function openTradeOffers(): int
+    {
+        if (!$this->viewHelpers()->isModuleAvailable(MODULE_MISSION_TRADE)) {
+            return 0;
+        }
+        $sql = 'SELECT COUNT(*) AS offers
+            FROM %%TRADES%% t
+            JOIN %%FLEETS%% f ON f.`id` = t.`seller_fleet_id`
+            WHERE t.`buyer_fleet_id` IS NULL
+            AND f.`mission` = :trade
+            AND f.`universe` = :universe
+            AND f.`status` = :fleetState
+            AND f.`stay_time` > :now
+            AND f.`owner` != :userID;';
+        $row = $this->db->selectSingle($sql, [
+            ':trade' => \App\Game\Enum\Mission::Trade->value,
+            ':universe' => $this->state->USER['universe'],
+            ':fleetState' => FLEET_HOLD,
+            ':now' => $this->state->runtime->timestamp,
+            ':userID' => $this->state->USER['id'],
+        ]);
+
+        return (int) ($row['offers'] ?? 0);
     }
 
     /**

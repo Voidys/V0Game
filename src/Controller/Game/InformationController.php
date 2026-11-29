@@ -392,6 +392,7 @@ class InformationController extends AbstractGameController
             'gateData'              => $gateData,
             'spytechStatsEnabled'   => $this->viewHelpers()->isModuleAvailable(MODULE_SPYTECH_DEPENDENT_STATS),
             'head'                  => $this->headFor($elementID),
+            'rapidfireDisplay'      => (int) ($this->state->USER['rapidfireDisplay'] ?? 1),
         ]);
     }
 
@@ -618,10 +619,10 @@ class InformationController extends AbstractGameController
     }
 
     /**
-     * Rapid fire of $elementID in percent of the shots that are saved: 'to' = against which ships/defenses it has rapid fire, 'from' = which
-     * ships/defenses have rapid fire against it (rapid fire value v gives (v-1)/v of the shots).
+     * Rapid fire of $elementID: 'to' = against which ships/defenses it has rapid fire, 'from' = which ships/defenses have rapid fire against
+     * it. Each entry has the rapid fire value 'rf' and the chance of an extra shot 'pct' in percent (value v gives (v-1)/v).
      *
-     * @return array{from: array<int, float>, to: array<int, float>}
+     * @return array{from: array<int, array{rf: int|float, pct: float}>, to: array<int, array{rf: int|float, pct: float}>}
      */
     private function rapidFire(mixed $elementID): array
     {
@@ -636,12 +637,12 @@ class InformationController extends AbstractGameController
         foreach ($fleetIDs as $fleetID) {
             $shoots = $e->combat((int) $elementID)->rapidFireAgainst($fleetID);
             if ($shoots > 1) {
-                $rapidfire['to'][$fleetID] = round(($shoots - 1) / $shoots * 100, 2);
+                $rapidfire['to'][$fleetID] = ['rf' => $shoots, 'pct' => round(($shoots - 1) / $shoots * 100, 2)];
             }
 
             $shoots = $e->combat($fleetID)->rapidFireAgainst((int) $elementID);
             if ($shoots > 1) {
-                $rapidfire['from'][$fleetID] = round(($shoots - 1) / $shoots * 100, 2);
+                $rapidfire['from'][$fleetID] = ['rf' => $shoots, 'pct' => round(($shoots - 1) / $shoots * 100, 2)];
             }
         }
 

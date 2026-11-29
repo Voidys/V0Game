@@ -237,7 +237,14 @@ class FleetDispatch
             // Whitelist the trade parameters (the AJAX pre-check in step 2 can be skipped with a crafted request)
             $this->WantedResourceType = (int) $this->WantedResourceType;
             $this->markettype = (int) $this->markettype;
-            if (!in_array($this->WantedResourceType, [1, 2, 3], true) || !in_array($this->markettype, [0, 1], true)) {
+            $this->visibility = (int) $this->visibility;
+            $this->maxFlightTime = (int) $this->maxFlightTime;
+            if (
+                !in_array($this->WantedResourceType, [1, 2, 3], true)
+                || !in_array($this->markettype, [0, 1], true)
+                || !in_array($this->visibility, [0, 1, 2], true)
+                || $this->maxFlightTime < 0
+            ) {
                 $this->refuse($LNG['fl_invalid_mission'], 'game_fleet_step2_show');
             }
         }

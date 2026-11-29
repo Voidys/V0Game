@@ -225,6 +225,11 @@ trait GameUtilities
         return $this->gameUtility(ResourceUpdate::class);
     }
 
+    protected function resourceProduction(): ResourceProduction
+    {
+        return $this->gameUtility(ResourceProduction::class);
+    }
+
     protected function spyReport(): SpyReport
     {
         return $this->gameUtility(SpyReport::class);

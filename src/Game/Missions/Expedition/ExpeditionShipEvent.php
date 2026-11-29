@@ -94,19 +94,19 @@ class ExpeditionShipEvent extends ExpeditionEvent
         switch ($sizeCategory) {
             case 0:
                 $Size = random_int(10, 50);
-                $Message = $LNG['sys_expe_found_ships_1_' . random_int(1, 4)];
+                $Message = ExpeditionTexts::random($LNG, 'sys_expe_found_ships_1_');
                 $this->ctx->stats->increment($this->fleet['owner'], AdvancedStatsEnum::EXPO_SHIPS_SMALL, 1);
                 $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_SHIPS_SMALL, $this->fleet['stay_time']);
                 break;
             case 1:
                 $Size = random_int(52, 100);
-                $Message = $LNG['sys_expe_found_ships_2_' . random_int(1, 2)];
+                $Message = ExpeditionTexts::random($LNG, 'sys_expe_found_ships_2_');
                 $this->ctx->stats->increment($this->fleet['owner'], AdvancedStatsEnum::EXPO_SHIPS_MEDIUM, 1);
                 $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_SHIPS_MEDIUM, $this->fleet['stay_time']);
                 break;
             case 2:
                 $Size = random_int(102, 200);
-                $Message = $LNG['sys_expe_found_ships_3_' . random_int(1, 2)];
+                $Message = ExpeditionTexts::random($LNG, 'sys_expe_found_ships_3_');
                 $this->ctx->stats->increment($this->fleet['owner'], AdvancedStatsEnum::EXPO_SHIPS_LARGE, 1);
                 $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_SHIPS_LARGE, $this->fleet['stay_time']);
                 break;
@@ -171,7 +171,7 @@ class ExpeditionShipEvent extends ExpeditionEvent
         $MaxPoints = $this->fleetFunctions()->calculateMaxFactor($this->fleet['universe']);
 
         if ($fleetPoints < $MaxPoints) {
-            $this->ctx->logbook = $LNG['sys_expe_found_ships_logbook_' . random_int(1, 3)] . '<br>' . $this->ctx->logbook;
+            $this->ctx->logbook = ExpeditionTexts::random($LNG, 'sys_expe_found_ships_logbook_') . '<br>' . $this->ctx->logbook;
         }
 
         $foundPoints = max(round($Size * min($fleetPoints, $MaxPoints)), 10000);

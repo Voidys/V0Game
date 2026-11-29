@@ -237,30 +237,35 @@ count as verified.
 
 ## Performance vs. pr0game
 
-V0Game 1.26.10 against pr0game ([2b65627](https://codeberg.org/pr0game/pr0game/commit/2b65627953f692104554c3a21e8a0f61f645c170)),
-same machine, PHP 8.4 / MySQL 8.4, production mode, the same generated late-game universe (1000 players, 5000 planets,
+V0Game 1.26.16 against pr0game ([a67b6dc](https://codeberg.org/pr0game/pr0game/commit/a67b6dc9)), same machine,
+PHP 8.4 / MySQL 8.4, production mode, the same generated late-game universe (1000 players, 5000 planets, 1500 moons,
 800 fleets in flight, 100k messages). Median of 15 alternating requests, application time.
 
 | Page | pr0game | V0Game | Change | Queries |
 | --- | ---: | ---: | ---: | ---: |
-| Galaxy | 153.0 ms | 35.1 ms | **-77 %** | 69 → 27 |
-| Statistics | 191.9 ms | 36.3 ms | **-81 %** | 90 → 27 |
-| Spy reports | 128.5 ms | 70.7 ms | **-45 %** | 48 → 40 |
-| Messages | 54.8 ms | 42.8 ms | -22 % | 47 → 29 |
-| Empire | 50.8 ms | 43.3 ms | -15 % | 119 → 66 |
-| Overview | 45.3 ms | 40.8 ms | -10 % | 46 → 28 |
-| Start page | 12.5 ms | 17.6 ms | +40 % | 5 → 4 |
-| **All game pages** (geo. mean) | | | **-28 %** | 693 → 392 |
+| Statistics | 230.9 ms | 52.2 ms | **-77 %** | 114 → 34 |
+| Spy reports | 145.7 ms | 85.6 ms | **-41 %** | 57 → 47 |
+| Galaxy | 94.4 ms | 71.6 ms | **-24 %** | 72 → 34 |
+| Messages | 61.4 ms | 55.2 ms | -10 % | 53 → 36 |
+| Empire | 46.1 ms | 52.1 ms | +13 % | 80 → 48 |
+| Overview | 37.5 ms | 46.0 ms | +23 % | 54 → 37 |
+| **All game pages** (geo. mean) | | | **-4 %** | 762 → 457 |
 
 | Background job | pr0game | V0Game | Change |
 | --- | ---: | ---: | ---: |
-| Statistics rebuild | 3372 ms | 762 ms | -77 % |
-| Daily cronjob | 1364 ms | 907 ms | -34 % |
-| Fleet events (≈270, with battles) | 6489 ms | 4800 ms | -26 % |
-| Resource update, 5000 planets | 18638 ms | 14308 ms | -23 % |
+| Statistics rebuild | 5787 ms | 565 ms | -90 % |
+| Fleet events (270 due, with battles) | 9322 ms | 5706 ms | -39 % |
+| Daily cronjob | 839 ms | 562 ms | -33 % |
+| Resource update, 5000 planets | 4664 ms | 4554 ms | -2 % |
+| Cleaner cronjob | 1179 ms | 1469 ms | +25 % |
 
-First visits download 41–71 % less (both gzip-compressed; no jQuery, WebP images). The start page is about 5 ms slower
-(Symfony boot). Same seeded data in both, the second round of two; differences around 10 % on small pages are noise.
+The heavy pages and jobs are much faster. On small pages both games spend about the same time in the database (V0Game
+with about 40 % fewer queries); V0Game's extra few milliseconds there are the fixed boot of Symfony and its larger pages
+(the player card is measured as a full page; in the game it is a popup).
+
+That boot buys a current, maintained base: PHP 8.4, Symfony 8.1 and Twig with autoescaping, CSRF checks on every
+state-changing request, a strict Content Security Policy, rate limits, prepared statements, static analysis (PHPStan)
+and about 1500 tests that run in CI.
 
 ## Development
 

@@ -122,6 +122,10 @@
 					<td><input id="set_spyReportsCollapsed" name="spyReportsCollapsed" type="checkbox" value="1" {% if spyReportsCollapsed == 1 %}checked="checked" {% endif %}></td>
 				</tr>
 				<tr>
+					<td><label for="set_rapidfireDisplay">{{ LNG.op_rapidfire_display }}</label></td>
+					<td>{{ forms.html_options({'id': 'set_rapidfireDisplay', 'name': 'rapidfireDisplay', 'options': Selectors.rapidfireDisplay, 'selected': rapidfireDisplay}) }}</td>
+				</tr>
+				<tr>
 					<td><label for="set_blockPM">{{ LNG.op_block_pm }}</label></td>
 					<td><input id="set_blockPM" name="blockPM" type="checkbox" value="1" {% if blockPM == 1 %}checked="checked" {% endif %}></td>
 				</tr>

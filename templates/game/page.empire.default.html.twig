@@ -150,6 +150,9 @@
                 {% if minFull is null %}&infin;{% else %}{{ pretty_number(minFull) }} h{% endif %}
               </span>
             {% endif %}
+            {% if array_sum(empireList.energyLoss[elementID]) >= 1 %}
+              <br><span class="colorNegative tooltip" data-tooltip-content="{{ LNG.lv_energy_loss }}">-{{ pretty_number(array_sum(empireList.energyLoss[elementID])) }} /h</span>
+            {% endif %}
             {% if array_sum(empireList.currentTransported[elementID]) > 0 %}
               <br><span class="colorNeutral">✈ {{ pretty_number(array_sum(empireList.currentTransported[elementID])) }}</span>
             {% endif %}
@@ -178,6 +181,9 @@
                   </span>
                 {% endif %}
               {% endif %}
+              {% if empireList.energyLoss[elementID][planetID] >= 1 %}
+                <br><span class="colorNegative tooltip" data-tooltip-content="{{ LNG.lv_energy_loss }}">-{{ pretty_number(empireList.energyLoss[elementID][planetID]) }} /h</span>
+              {% endif %}
               {% if empireList.currentTransported[elementID][planetID] > 0 %}
                 <br><span class="colorNeutral">✈ {{ pretty_number(empireList.currentTransported[elementID][planetID]) }}</span>
               {% endif %}
@@ -186,6 +192,22 @@
         {% endfor %}
       </tr>
     {% endfor %}
+    {% if hasEnergyShortage %}
+      <tr class="ressources">
+        <td>{{ LNG.lv_energy_efficiency }}</td>
+        <td class="num">-</td>
+        {% for planetID, percent in empireList.efficiency %}
+          <td class="num">{% if percent is null %}-{% else %}<span class="colorNegative">{{ pretty_number(percent, 2) }} %</span>{% endif %}</td>
+        {% endfor %}
+      </tr>
+      <tr class="ressources">
+        <td>{{ LNG.lv_satellites_needed }}</td>
+        <td class="num"><span class="colorNegative">{{ pretty_number(array_sum(empireList.satellites)) }}</span></td>
+        {% for planetID, amount in empireList.satellites %}
+          <td class="num">{% if amount > 0 %}<span class="colorNegative">{{ pretty_number(amount) }}</span>{% else %}-{% endif %}</td>
+        {% endfor %}
+      </tr>
+    {% endif %}
     <tr class="group">
       <th colspan="{{ colspan }}">
         <span data-toggle-rows="buildings"><span id="buildings-toggle">▲</span> {{ LNG.lv_buildings }}</span>

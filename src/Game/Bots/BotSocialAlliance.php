@@ -355,7 +355,7 @@ class BotSocialAlliance
         $this->playerMessenger()->sendMessage(
             $userId,
             $ctx['bot'],
-            $l['al_the_alliance'] . $alliance['ally_name'] . ' [' . $alliance['ally_tag'] . ']',
+            $alliance['ally_name'] . ' [' . $alliance['ally_tag'] . ']',
             MessageType::Alliance->value,
             $subject,
             $text,

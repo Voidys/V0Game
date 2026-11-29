@@ -474,7 +474,7 @@ class FleetLauncher
     private function marketRateAndValue(array $fleetResource): array
     {
         $pMarket = new MarketManager($this->db, $this->configs, $this->state);
-        $refrates = $pMarket->getReferenceRatios();
+        $refrates = $pMarket->getDeutRelativeRatios();
         $current_market_rate = MarketManager::formatReferenceRatio($refrates['metal'])
             . ';' . MarketManager::formatReferenceRatio($refrates['crystal'])
             . ';' . MarketManager::formatReferenceRatio($refrates['deuterium']);

@@ -18,15 +18,35 @@ bonus:
   ShipTime: Scheepsbouwtijd
   SpyPower: Spionagekracht
 longDescription:
-  '1': Metaalmijnen delven het erts waarop elk opkomend en gevestigd rijk is gebouwd.
-  '2': Kristal is het sleutelingrediënt voor elektronische schakelingen en bepaalde legeringen.
-  '3': Deuterium is de brandstof van je ruimteschepen en wordt uit de diepzee gewonnen. Het is een zeldzame stof en dus relatief duur.
+  '1': >-
+    Metaalmijnen delven het erts waarop elk opkomend en gevestigd rijk is
+    gebouwd. De productie stijgt met 2% per niveau van de technologie
+    Metaalproductie en daalt als je planeet niet genoeg energie opwekt.
+  '2': >-
+    Kristal is het sleutelingrediënt voor elektronische schakelingen en bepaalde
+    legeringen. De productie stijgt met 2% per niveau van de technologie
+    Kristalproductie en daalt als je planeet niet genoeg energie opwekt.
+  '3': >-
+    Deuterium is de brandstof van je ruimteschepen en wordt uit de diepzee
+    gewonnen. Het is een zeldzame stof en dus relatief duur. De productie stijgt
+    met 2% per niveau van de technologie Deuteriumproductie en daalt als je
+    planeet niet genoeg energie opwekt.
   '4': Zonne-energiecentrales zetten zonlicht om in energie. Elke mijn heeft energie nodig om te draaien.
   '6': Standaard verkort elk niveau de onderzoekstijd met 8%.
-  '12': De fusiecentrale produceert energie door deuterium te laten fuseren. Ze levert meer energie dan een zonne-energiecentrale, maar is duurder om te bouwen. De opbrengst stijgt met Energietechniek en met het niveau van de centrale zelf. De formule voor de energieproductie is:<br> Geproduceerde energie = 30 x niveau fusiecentrale x (1,05 + (0,01 * niveau Energietechniek))^niveau fusiecentrale
+  '12': >-
+    De fusiecentrale produceert energie door deuterium te laten fuseren. Ze
+    levert meer energie dan een zonne-energiecentrale, maar is duurder om te
+    bouwen. De opbrengst stijgt met Energietechniek en met het niveau van de
+    centrale zelf. De formule voor de energieproductie is:<br> Geproduceerde
+    energie = 30 x niveau fusiecentrale x (1,05 + (0,01 * niveau
+    Energietechniek))^niveau fusiecentrale<br><br>Elk niveau Energietechniek
+    verhoogt de groeifactor van de centrale met 0,01 (1,05 + 0,01 per niveau).
   '14': Robotfabrieken leveren bouwrobots die helpen bij het bouwen van je gebouwen. Elk niveau versnelt gebouwupgrades.
   '15': De top van de robotica. Elk niveau halveert de bouwtijd van gebouwen, schepen en verdedigingen.
-  '21': Alle schepen en verdedigingen worden gebouwd op de planetaire werf.
+  '21': >-
+    Alle schepen en verdedigingen worden gebouwd op de planetaire werf. Elk
+    niveau verkort de bouwtijd van schepen en verdedigingen (tijd gedeeld door 1
+    + niveau).
   '22': Biedt opslag voor overtollig metaal.
   '23': Biedt opslag voor overtollig kristal.
   '24': Biedt opslag voor overtollig deuterium.
@@ -43,7 +63,11 @@ longDescription:
   '109': Wapentechniek maakt wapensystemen effectiever. Elk niveau verhoogt de wapenkracht van alle eenheden met 10% van de basiswaarde.
   '110': Schildtechniek maakt de schilden van schepen en verdedigingsstructuren effectiever. Elk niveau verhoogt de schildsterkte met 10% van de basiswaarde.
   '111': Speciale legeringen verbeteren het pantser van schepen en verdedigingsstructuren. Elk niveau verhoogt de effectiviteit van het pantser met 10%.
-  '113': Het beheersen van verschillende soorten energie is de sleutel tot veel nieuwe technologieën. Elk niveau van Energietechniek verhoogt ook de energieopbrengst van de fusiecentrale.
+  '113': >-
+    Het beheersen van verschillende soorten energie is de sleutel tot veel
+    nieuwe technologieën. Elk niveau van Energietechniek verhoogt de groeifactor
+    van de fusiecentrale met 0,01 (1,05 + 0,01 x niveau) en daarmee de
+    energieopbrengst.
   '114': Door de 4e en 5e dimensie te integreren kun je een nieuw soort aandrijving onderzoeken die zuiniger en efficiënter is.
   '115': 'Het ontwikkelen van deze aandrijving maakt sommige schepen sneller, maar elk niveau voegt slechts 10% van de basissnelheid toe. Betrokken schepen: klein vrachtschip, groot vrachtschip, licht gevechtsschip, recycler en spionagesonde (klein vrachtschip en recycler stappen later over op betere aandrijvingen).'
   '117': 'De impulsaandrijving werkt volgens het reactieprincipe. Verdere ontwikkeling maakt sommige schepen sneller, maar elk niveau voegt slechts 20% van de basissnelheid toe: bommenwerper, kruiser, zwaar gevechtsschip en kolonisatieschip, plus klein vrachtschip en recycler zodra die op deze aandrijving overstappen. Interplanetaire raketten vliegen met elk niveau ook verder.'
@@ -59,23 +83,74 @@ longDescription:
   '134': Verlaagt de vluchtkosten met 2% per niveau.
   '199': Het afvuren van een geconcentreerde lading gravitondeeltjes creëert een kunstmatig zwaartekrachtveld dat schepen en zelfs manen kan vernietigen. Vereist een onderzoekslab (niveau 12).
   '202': Het kleine vrachtschip is een wendbaar schip dat snel grondstoffen naar andere planeten brengt.<br>Het vliegt op de verbrandingsmotor totdat je Impulsaandrijving niveau 5 bereikt. Vanaf dan stapt het over op de impulsaandrijving, wat de basissnelheid verdubbelt.
-  '203': Dit vrachtschip vervoert veel meer dan het kleine vrachtschip en is dankzij een betere aandrijving over het algemeen sneller.
-  '204': Het eerste gevechtsschip dat elke keizer bouwt. Het lichte gevechtsschip is wendbaar maar alleen kwetsbaar; in grote aantallen vormt het een echte bedreiging voor elk rijk. Lichte gevechtsschepen zijn de eersten die kleine en grote vrachtschepen escorteren naar vijandelijke planeten met zwakke verdediging.
-  '205': Dit gevechtsschip heeft beter pantser en slaat harder toe dan het lichte gevechtsschip.
-  '206': Kruisers hebben bijna drie keer zoveel pantser als zware gevechtsschepen en meer dan twee keer zoveel vuurkracht. Ze zijn ook erg snel.
-  '207': Slagschepen vormen de ruggengraat van een vloot. Zware kanonnen, hoge snelheid en grote laadruimtes maken ze tot tegenstanders die je serieus moet nemen.
-  '208': 'Dit goed gepantserde schip verovert nieuwe planeten, die een opkomend rijk nodig heeft om te groeien. Bij de nieuwe kolonie wordt het schip gedemonteerd en gaat al het recyclebare materiaal naar de ontwikkeling van de nieuwe wereld. Hoeveel planeten je kunt koloniseren hangt direct af van Astrofysica: het eerste niveau en elk tweede niveau daarna geven (standaard) een extra kolonie.'
+  '203': >-
+    Dit vrachtschip vervoert veel meer dan het kleine vrachtschip en vliegt op
+    de verbrandingsmotor: elk niveau Verbrandingsmotor voegt 10% van zijn
+    basissnelheid toe.
+  '204': >-
+    Het eerste gevechtsschip dat elke keizer bouwt. Het lichte gevechtsschip is
+    wendbaar maar alleen kwetsbaar; in grote aantallen vormt het een echte
+    bedreiging voor elk rijk. Lichte gevechtsschepen zijn de eersten die kleine
+    en grote vrachtschepen escorteren naar vijandelijke planeten met zwakke
+    verdediging. Het vliegt op de verbrandingsmotor: elk niveau
+    Verbrandingsmotor voegt 10% van zijn basissnelheid toe.
+  '205': >-
+    Dit gevechtsschip heeft beter pantser en slaat harder toe dan het lichte
+    gevechtsschip. Het vliegt op de impulsaandrijving: elk niveau
+    Impulsaandrijving voegt 20% van zijn basissnelheid toe.
+  '206': >-
+    Kruisers hebben bijna drie keer zoveel pantser als zware gevechtsschepen en
+    meer dan twee keer zoveel vuurkracht. Ze zijn ook erg snel. Het vliegt op de
+    impulsaandrijving: elk niveau Impulsaandrijving voegt 20% van zijn
+    basissnelheid toe.
+  '207': >-
+    Slagschepen vormen de ruggengraat van een vloot. Zware kanonnen, hoge
+    snelheid en grote laadruimtes maken ze tot tegenstanders die je serieus moet
+    nemen. Het vliegt op de hyperruimteaandrijving: elk niveau
+    Hyperruimteaandrijving voegt 30% van zijn basissnelheid toe.
+  '208': >-
+    Dit goed gepantserde schip verovert nieuwe planeten, die een opkomend rijk
+    nodig heeft om te groeien. Bij de nieuwe kolonie wordt het schip
+    gedemonteerd en gaat al het recyclebare materiaal naar de ontwikkeling van
+    de nieuwe wereld. Hoeveel planeten je kunt koloniseren hangt direct af van
+    Astrofysica: het eerste niveau en elk tweede niveau daarna geven (standaard)
+    een extra kolonie. Het vliegt op de impulsaandrijving: elk niveau
+    Impulsaandrijving voegt 20% van zijn basissnelheid toe.
   '209': De recycler oogst grondstoffen uit puinvelden. Zijn laadcapaciteit is 20.000. Hij begint met de verbrandingsmotor, stapt over op de impulsaandrijving zodra je Impulsaandrijving niveau 17 bereikt, en op de hyperruimteaandrijving zodra je Hyperruimteaandrijving niveau 15 bereikt.
-  '210': Spionagesondes zijn kleine, wendbare drones die over grote afstanden gegevens over vloten en planeten leveren.
+  '210': >-
+    Spionagesondes zijn kleine, wendbare drones die over grote afstanden
+    gegevens over vloten en planeten leveren. Het vliegt op de
+    verbrandingsmotor: elk niveau Verbrandingsmotor voegt 10% van zijn
+    basissnelheid toe.
   '211': De bommenwerper is speciaal gebouwd om de verdediging van een planeet te vernietigen.<br>Hij vliegt op de impulsaandrijving en stapt over op de hyperruimteaandrijving zodra je Hyperruimteaandrijving niveau 8 bereikt.
   '212': Zonne-energiesatellieten zijn eenvoudige platforms van zonnecellen in een hoge, stationaire baan. Ze vangen zonlicht op en stralen het met een laser naar het grondstation.
-  '213': 'De vernietiger is de koning van de oorlogsschepen. Tegen kleine lasers heeft hij snelvuur: na elke treffer krijgt hij in 9 van de 10 gevallen nog een schot.'
-  '214': De vernietigingskracht van de Ster des Doods is ongeëvenaard, en hij kan manen vernietigen.
-  '215': De slagkruiser is gespecialiseerd in het onderscheppen van vijandelijke vloten.
-  '216': 'De opvolger van de populaire Ster des Doods: veel sneller en steviger, met een enorme laadruimte, maar hij slaat iets minder hard toe.'
+  '213': >-
+    De vernietiger is de koning van de oorlogsschepen. Tegen kleine lasers heeft
+    hij snelvuur: na elke treffer krijgt hij in 9 van de 10 gevallen nog een
+    schot. Het vliegt op de hyperruimteaandrijving: elk niveau
+    Hyperruimteaandrijving voegt 30% van zijn basissnelheid toe.
+  '214': >-
+    De vernietigingskracht van de Ster des Doods is ongeëvenaard, en hij kan
+    manen vernietigen. Het vliegt op de hyperruimteaandrijving: elk niveau
+    Hyperruimteaandrijving voegt 30% van zijn basissnelheid toe.
+  '215': >-
+    De slagkruiser is gespecialiseerd in het onderscheppen van vijandelijke
+    vloten. Het vliegt op de hyperruimteaandrijving: elk niveau
+    Hyperruimteaandrijving voegt 30% van zijn basissnelheid toe.
+  '216': >-
+    De opvolger van de populaire Ster des Doods: veel sneller en steviger, met
+    een enorme laadruimte, maar hij slaat iets minder hard toe. Het vliegt op de
+    hyperruimteaandrijving: elk niveau Hyperruimteaandrijving voegt 30% van zijn
+    basissnelheid toe.
   '217': Een doorontwikkeling van het grote vrachtschip met veel meer laadvermogen. Hij vliegt op de hyperruimteaandrijving, dus hij is aanvankelijk langzamer dan het grote vrachtschip, maar loopt uit naarmate je Hyperruimteaandrijving stijgt.
-  '218': Het absolute worstcasescenario, zij het een heel traag.
-  '219': Enorme laadruimte en nieuwe motoren laten hem sneller vliegen en meer uit puinvelden halen.
+  '218': >-
+    Het absolute worstcasescenario, zij het een heel traag. Het vliegt op de
+    hyperruimteaandrijving: elk niveau Hyperruimteaandrijving voegt 30% van zijn
+    basissnelheid toe.
+  '219': >-
+    Enorme laadruimte en nieuwe motoren laten hem sneller vliegen en meer uit
+    puinvelden halen. Het vliegt op de hyperruimteaandrijving: elk niveau
+    Hyperruimteaandrijving voegt 30% van zijn basissnelheid toe.
   '220': 'De Staalkolos is een echte vesting in de ruimte, beschermd door onwrikbare barrières en massief pantser. Zelfs de felste aanvallen ketsen af terwijl hij onverstoorbaar vooruitrukt. Maar die verdedigende overmacht heeft een prijs: zijn bewapening is nauwelijks de moeite waard en zijn trage motoren maken hem een langzame reus. In plaats van bliksemaanvallen of wendbare manoeuvres vertrouwt dit schip op pure veerkracht. Wie hem wil stoppen, heeft veel uithoudingsvermogen nodig – of overweldigende vuurkracht.'
   '221': 'Het Stormblad is een gevechtsschip van topklasse: ongelooflijk snel en meedogenloos bewapend. Tegenstanders zien het amper voordat het toeslaat. Verdediging is bijzaak – het hoeft niet te doorstaan wat het simpelweg kan ontlopen. Het richt zich uitsluitend op transporters en recyclervloten, die zonder verzet worden weggevaagd. Met zijn verzengende snelheid kan het toeslaan wanneer het wil en verdwijnen voordat er versterking arriveert. Wie het doelwit is van het Stormblad, heeft weinig kans om te ontkomen.'
   '222': De zware kruiser is een versterkte evolutie van de standaardkruiser. Met verbeterde schilden en krachtige bewapening houdt hij stand tegen logge vijanden. Hij komt het best tot zijn recht naast Staalkolossen, vernietigers en bommenwerpers, waar zijn vuurkracht echt schittert. Ondanks zijn kracht blijft hij echter traag en minder wendbaar.
@@ -111,12 +186,23 @@ longDescription:
   '911': Energie is nodig om elke grondstof te produceren.
 secureResources: Elk niveau van een opslaggebouw beschermt 1% van de dagproductie van die grondstof tegen plundering bij aanvallen, tot een maximum van 10%.
 shortDescription:
-  '1': Metaalmijnen delven het erts waarop elk opkomend en gevestigd rijk is gebouwd.
-  '2': Kristal is het sleutelingrediënt voor elektronische schakelingen en bepaalde legeringen.
-  '3': Deuterium is de brandstof van je ruimteschepen en wordt uit de diepzee gewonnen. Het is een zeldzame stof en dus relatief duur.
+  '1': >-
+    Metaalmijnen delven het erts waarop elk opkomend en gevestigd rijk is
+    gebouwd. Elk niveau van de technologie Metaalproductie verhoogt de opbrengst
+    met 2%.
+  '2': >-
+    Kristal is het sleutelingrediënt voor elektronische schakelingen en bepaalde
+    legeringen. Elk niveau van de technologie Kristalproductie verhoogt de
+    opbrengst met 2%.
+  '3': >-
+    Deuterium is de brandstof van je ruimteschepen en wordt uit de diepzee
+    gewonnen. Het is een zeldzame stof en dus relatief duur. Elk niveau van de
+    technologie Deuteriumproductie verhoogt de opbrengst met 2%.
   '4': Zonne-energiecentrales zetten zonlicht om in energie. Elke mijn heeft energie nodig om te draaien.
   '6': Standaard verkort elk niveau de onderzoekstijd met 8%.
-  '12': De fusiecentrale laat deuterium fuseren om energie te produceren.
+  '12': >-
+    De fusiecentrale laat deuterium fuseren om energie te produceren.
+    Energietechniek verhoogt de opbrengst.
   '14': Robotfabrieken leveren bouwrobots die helpen bij het bouwen van je gebouwen. Elk niveau versnelt gebouwupgrades.
   '15': De top van de robotica. Elk niveau halveert de bouwtijd van gebouwen, schepen en verdedigingen.
   '21': Alle schepen en verdedigingen worden gebouwd op de planetaire werf.
@@ -136,7 +222,9 @@ shortDescription:
   '109': Wapentechniek maakt wapensystemen effectiever. Elk niveau verhoogt de wapenkracht van alle eenheden met 10% van de basiswaarde.
   '110': Schildtechniek maakt de schilden van schepen en verdedigingsstructuren effectiever. Elk niveau verhoogt de schildsterkte met 10% van de basiswaarde.
   '111': Speciale legeringen verbeteren het pantser van schepen en verdedigingsstructuren. Elk niveau verhoogt de effectiviteit van het pantser met 10%.
-  '113': Het beheersen van verschillende soorten energie is de sleutel tot veel nieuwe technologieën.
+  '113': >-
+    Het beheersen van verschillende soorten energie is de sleutel tot veel
+    nieuwe technologieën. Verhoogt de energieopbrengst van de fusiecentrale.
   '114': Door de 4e en 5e dimensie te integreren kun je een nieuw soort aandrijving onderzoeken die zuiniger en efficiënter is.
   '115': Het ontwikkelen van deze aandrijving maakt sommige schepen sneller, maar elk niveau voegt slechts 10% van de basissnelheid toe.
   '117': De impulsaandrijving werkt volgens het reactieprincipe. Verdere ontwikkeling maakt sommige schepen sneller, maar elk niveau voegt slechts 20% van de basissnelheid toe.
@@ -152,7 +240,9 @@ shortDescription:
   '134': Verlaagt de vluchtkosten met 2% per niveau.
   '199': Het afvuren van een geconcentreerde lading gravitondeeltjes creëert een kunstmatig zwaartekrachtveld dat schepen en zelfs manen kan vernietigen.
   '202': Het kleine vrachtschip is een wendbaar schip dat snel grondstoffen naar andere planeten brengt.
-  '203': Dit vrachtschip vervoert veel meer dan het kleine vrachtschip en is dankzij een betere aandrijving over het algemeen sneller.
+  '203': >-
+    Dit vrachtschip vervoert veel meer dan het kleine vrachtschip en vliegt op
+    de verbrandingsmotor.
   '204': Het eerste gevechtsschip dat elke keizer bouwt. Het lichte gevechtsschip is wendbaar maar alleen kwetsbaar; in grote aantallen vormt het een echte bedreiging voor elk rijk. Lichte gevechtsschepen zijn de eersten die kleine en grote vrachtschepen escorteren naar vijandelijke planeten met zwakke verdediging.
   '205': Dit gevechtsschip heeft beter pantser en slaat harder toe dan het lichte gevechtsschip.
   '206': Kruisers hebben bijna drie keer zoveel pantser als zware gevechtsschepen en meer dan twee keer zoveel vuurkracht. Ze zijn ook erg snel.

@@ -69,7 +69,7 @@ class ConfigFieldSchema
      *       'options'   => [...],              // For select: selection options
      *       'maxlength' => 255,                // For text/number: maximum length
      *       'size'      => 60,                 // For text: size of the input field
-     *       'transform' => 'string',           // Transformation function: int, float, string, bool, int_multiply_2500 (example for special transformations)
+     *       'transform' => 'string',           // Transformation function: int, float, string, bool, int_multiply_2500, hours_to_seconds (example for special transformations)
      *       'validate'  => 'http_url',         // For text: empty or an absolute http(s) URL, anything else is stored as empty
      *       'sanitize'  => true,               // For text: whether the value should be sanitized before saving
      *       'min'       => 0,                  // For slider/number: minimum value
@@ -123,7 +123,7 @@ class ConfigFieldSchema
      *       'options'   => [...],              // For select: selection options
      *       'maxlength' => 255,                // For text/number: maximum length
      *       'size'      => 60,                 // For text: size of the input field
-     *       'transform' => 'string',           // Transformation function: int, float, string, bool, int_multiply_2500 (example for special transformations)
+     *       'transform' => 'string',           // Transformation function: int, float, string, bool, int_multiply_2500, hours_to_seconds (example for special transformations)
      *       'sanitize'  => true,               // For text: whether the value should be sanitized before saving
      *       'min'       => 0,                  // For slider/number: minimum value
      *       'max'       => 100,                // For slider/number: maximum value

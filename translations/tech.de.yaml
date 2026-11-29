@@ -24,17 +24,23 @@ longDescription:
     günstigste Rohstoff und der, den du am meisten brauchst. Zusammen mit
     Kristall braucht es zur Herstellung außerdem am wenigsten Energie. Je weiter
     eine Mine ausgebaut ist, desto tiefer gräbt sie sich in den Boden und desto
-    höher ist die Produktion. Dafür braucht sie aber auch mehr Energie.
+    höher ist die Produktion. Dafür braucht sie aber auch mehr Energie. Die
+    Produktion steigt mit jeder Stufe der Technologie Metallproduktion um 2% und
+    sinkt, wenn dein Planet nicht genug Energie erzeugt.
   '2': >-
     Kristall ist der Schlüsselrohstoff für Elektronik und bestimmte Legierungen.
     Kristallminen bauen Mineralien ab und verarbeiten sie gleich zu den nötigen
-    Legierungen. Das kostet genauso viel Energie wie beim Metall.
+    Legierungen. Das kostet genauso viel Energie wie beim Metall. Die Produktion
+    steigt mit jeder Stufe der Technologie Kristallproduktion um 2% und sinkt,
+    wenn dein Planet nicht genug Energie erzeugt.
   '3': >-
     Deuterium ist schwerer Wasserstoff und der Treibstoff deiner Raumschiffe.
     Die größten Vorräte liegen tief auf dem Meeresgrund, und je weiter du den
     Synthetisierer ausbaust, desto mehr davon erschließt er. Du brauchst
     Deuterium außerdem für viele Forschungen, für einen Blick in die Galaxie und
-    für Phalanx-Scans. Es ist selten und deshalb vergleichsweise teuer.
+    für Phalanx-Scans. Es ist selten und deshalb vergleichsweise teuer. Die
+    Produktion steigt mit jeder Stufe der Technologie Deuteriumproduktion um 2%
+    und sinkt, wenn dein Planet nicht genug Energie erzeugt.
   '4': >-
     Solarkraftwerke wandeln Sonnenlicht in Energie um und bilden das Fundament
     deiner Energieversorgung. Jede Mine braucht Energie, um zu laufen. Je weiter
@@ -49,7 +55,8 @@ longDescription:
     Ertrag steigt mit der Energietechnik und mit der Stufe des Kraftwerks
     selbst. Die Formel für die Energieerzeugung lautet:<br> Erzeugte Energie =
     30 x Stufe des Fusionskraftwerks x (1,05 + (0,01 * Stufe der
-    Energietechnik))^Stufe des Fusionskraftwerks
+    Energietechnik))^Stufe des Fusionskraftwerks<br><br>Jede Stufe Energietechnik
+    erhöht den Wachstumsfaktor des Kraftwerks um 0,01 (1,05 + 0,01 pro Stufe).
   '14': >-
     Roboterfabriken stellen Bauroboter bereit, die dir beim Errichten deiner
     Gebäude helfen. Jede Stufe beschleunigt den Ausbau von Gebäuden.
@@ -64,7 +71,8 @@ longDescription:
     Verteidigungsanlagen gebaut. Je höher die Stufe, desto schneller entstehen
     auch aufwendigere und größere Schiffe und Verteidigungsanlagen. Mit einer
     Nanitenfabrik helfen winzige Roboter den Arbeitern, noch schneller zu
-    arbeiten.
+    arbeiten. Jede Stufe verkürzt die Bauzeit von Schiffen und
+    Verteidigungsanlagen (Zeit geteilt durch 1 + Stufe).
   '22': >-
     Riesige Lagerhallen für überschüssiges Metall. Je größer der Speicher, desto
     mehr Metall passt hinein. Ist das Lager voll, wird kein Metall mehr
@@ -159,8 +167,9 @@ longDescription:
     des Grundwerts.
   '113': >-
     Wer verschiedene Energieformen beherrscht, schaltet viele neue Technologien
-    frei. Jede Stufe Energietechnik erhöht außerdem die Energieerzeugung des
-    Fusionskraftwerks.
+    frei. Jede Stufe Energietechnik erhöht den Wachstumsfaktor des
+    Fusionskraftwerks um 0,01 (1,05 + 0,01 x Stufe) und damit seine
+    Energieerzeugung.
   '114': >-
     Mit der Einbindung der 4. und 5. Dimension kannst du einen neuartigen
     Antrieb erforschen, der sparsamer und leistungsfähiger ist.
@@ -249,19 +258,21 @@ longDescription:
     wechselt er zum Impulsantrieb und verdoppelt damit seine
     Grundgeschwindigkeit.
   '203': >-
-    Dieses Frachtschiff transportiert deutlich mehr als der Kleine Transporter
-    und ist dank verbessertem Antrieb meist schneller. Es hat kaum Waffen an
-    Bord und sollte deshalb nie allein losgeschickt werden. Der Große
-    Transporter bringt Rohstoffe zwischen deinen Planeten, begleitet deine
-    Flotten auf Raubzügen und schleppt möglichst viel Beute heim (Ladekapazität:
-    25.000 Rohstoffeinheiten).
+    Dieses Frachtschiff transportiert deutlich mehr als der Kleine Transporter.
+    Es hat kaum Waffen an Bord und
+    sollte deshalb nie allein losgeschickt werden. Der Große Transporter bringt
+    Rohstoffe zwischen deinen Planeten, begleitet deine Flotten auf Raubzügen
+    und schleppt möglichst viel Beute heim (Ladekapazität: 25.000
+    Rohstoffeinheiten). Es fliegt mit dem Verbrennungsantrieb: Jede Stufe
+    Verbrennungstriebwerk erhöht seine Grundgeschwindigkeit um 10%.
   '204': >-
     Das erste Kampfschiff, das jeder Herrscher baut. Der Leichte Jäger ist
     wendig, allein aber verwundbar; in großer Zahl wird er zur echten Bedrohung
     für jedes Imperium. Er ist günstig und auf fast jedem Planeten zu finden,
     hat aber nur schwache Schilde und wenig Laderaum. Leichte Jäger eskortieren
     als Erste Kleine und Große Transporter zu schwach verteidigten feindlichen
-    Planeten.
+    Planeten. Es fliegt mit dem Verbrennungsantrieb: Jede Stufe
+    Verbrennungstriebwerk erhöht seine Grundgeschwindigkeit um 10%.
   '205': >-
     Bei der Weiterentwicklung des Leichten Jägers stießen die Forscher an die
     Grenzen des konventionellen Antriebs. Für das neue Schiff kam deshalb
@@ -270,7 +281,8 @@ longDescription:
     hochwertiger. Das Ergebnis: bessere Panzerung und mehr Feuerkraft, im Kampf
     also eine deutlich größere Bedrohung als der Leichte Jäger. Der Schwere
     Jäger leitet eine neue Ära im Schiffbau ein und ist die Grundlage der
-    Kreuzertechnologie.
+    Kreuzertechnologie. Es fliegt mit dem Impulsantrieb: Jede Stufe
+    Impulstriebwerk erhöht seine Grundgeschwindigkeit um 20%.
   '206': >-
     Mit den schweren Lasern und Ionenkanonen gerieten die Jäger immer mehr in
     Bedrängnis. Also entwickelte man eine neue Schiffsklasse mit mehr Panzerung
@@ -279,18 +291,21 @@ longDescription:
     Außerdem sind sie sehr schnell. Gegen mittlere Verteidigung gibt es kaum
     eine bessere Waffe. Fast ein Jahrhundert lang beherrschten sie das All, bis
     Gaußkanonen und Plasmawerfer ihre Vorherrschaft beendeten. Gegen
-    Jägerverbände sind sie bis heute beliebt.
+    Jägerverbände sind sie bis heute beliebt. Es fliegt mit dem Impulsantrieb:
+    Jede Stufe Impulstriebwerk erhöht seine Grundgeschwindigkeit um 20%.
   '207': >-
     Schlachtschiffe sind das Rückgrat jeder Flotte. Schwere Geschütze, hohe
     Geschwindigkeit und große Laderäume machen sie zu Gegnern, die man ernst
-    nehmen muss.
+    nehmen muss. Es fliegt mit dem Hyperraumantrieb: Jede Stufe Hyperraumantrieb
+    erhöht seine Grundgeschwindigkeit um 30%.
   '208': >-
     Dieses gut gepanzerte Schiff erobert neue Planeten, die ein aufstrebendes
     Imperium zum Wachsen braucht. Auf der neuen Kolonie wird das Schiff zerlegt,
     und alles verwertbare Material fließt in den Aufbau der neuen Welt. Wie
     viele Planeten du kolonisieren kannst, hängt direkt von der Astrophysik ab:
     Die erste Stufe und jede weitere zweite Stufe erlauben standardmäßig eine
-    weitere Kolonie.
+    weitere Kolonie. Es fliegt mit dem Impulsantrieb: Jede Stufe Impulstriebwerk
+    erhöht seine Grundgeschwindigkeit um 20%.
   '209': >-
     Der Recycler birgt Rohstoffe aus Trümmerfeldern. Nach riesigen
     Weltraumschlachten schienen die Trümmerfelder für immer verloren: Normale
@@ -309,7 +324,8 @@ longDescription:
     sammeln, und sind in dieser Zeit für den Feind relativ leicht zu entdecken
     und anzugreifen. Um Platz zu sparen, haben sie kaum Panzerung und weder
     Schilde noch Waffen und sind deshalb leichte Ziele, sobald sie entdeckt
-    werden.
+    werden. Es fliegt mit dem Verbrennungsantrieb: Jede Stufe
+    Verbrennungstriebwerk erhöht seine Grundgeschwindigkeit um 10%.
   '211': >-
     Der Bomber wurde eigens entwickelt, um die Verteidigung eines Planeten zu
     zerstören. Mit seiner lasergesteuerten Zielvorrichtung wirft er Plasmabomben
@@ -331,23 +347,28 @@ longDescription:
     er in 9 von 10 Fällen noch einmal. Wegen seiner Größe ist er kaum
     manövrierfähig und gleicht im Kampf eher einer Kampfstation als einem
     Kampfschiff. So hoch wie seine Kampfkraft ist auch sein Deuteriumverbrauch.
+    Es fliegt mit dem Hyperraumantrieb: Jede Stufe Hyperraumantrieb erhöht seine
+    Grundgeschwindigkeit um 30%.
   '214': >-
     Die Zerstörungskraft des Todessterns ist unübertroffen, und er kann Monde
     zerstören. Er ist mit einer riesigen Gravitonkanone bewaffnet, die Schiffe
     von der Größe eines Zerstörers oder sogar Monde vernichtet. Weil das enorm
     viel Energie braucht, besteht er fast nur aus Generatoren. Nur riesige
     Sternenreiche können die Rohstoffe und Arbeiter aufbringen, um dieses
-    mondgroße Schiff zu bauen.
+    mondgroße Schiff zu bauen. Es fliegt mit dem Hyperraumantrieb: Jede Stufe
+    Hyperraumantrieb erhöht seine Grundgeschwindigkeit um 30%.
   '215': >-
     Der Schlachtkreuzer ist darauf spezialisiert, feindliche Flotten abzufangen.
     Mit seinen hochentwickelten Lasergeschützen bekämpft das filigrane Schiff
     viele angreifende Schiffe gleichzeitig. Durch die schlanke Bauform und die
     starke Bewaffnung ist die Ladekapazität begrenzt, das gleicht der sparsame
-    Hyperraumantrieb aber wieder aus.
+    Hyperraumantrieb aber wieder aus. Es fliegt mit dem Hyperraumantrieb: Jede
+    Stufe Hyperraumantrieb erhöht seine Grundgeschwindigkeit um 30%.
   '216': >-
     Dieses monströse Schiff ist der Nachfolger des beliebten Todessterns:
     deutlich schneller und robuster, mit riesigem Laderaum, schlägt aber etwas
-    weniger hart zu.
+    weniger hart zu. Es fliegt mit dem Hyperraumantrieb: Jede Stufe
+    Hyperraumantrieb erhöht seine Grundgeschwindigkeit um 30%.
   '217': >-
     Eine Weiterentwicklung des Großen Transporters mit deutlich mehr
     Ladekapazität. Er fliegt mit dem Hyperraumantrieb, startet also langsamer
@@ -356,11 +377,14 @@ longDescription:
   '218': >-
     Der Super-GAU schlechthin, wenn auch ein sehr langsamer. Dieses Schiff
     vereint die Stärken mehrerer Schiffe und ist der Kaiser unter den
-    Kampfsternen.
+    Kampfsternen. Es fliegt mit dem Hyperraumantrieb: Jede Stufe
+    Hyperraumantrieb erhöht seine Grundgeschwindigkeit um 30%.
   '219': >-
     Ein wahrhaft gigantisches Recyclingschiff im Weltraum: riesiger Laderaum und
     neue Antriebe machen es schneller und ermöglichen mehr Ausbeute aus
-    Trümmerfeldern. Gebaut für große Imperien.
+    Trümmerfeldern. Gebaut für große Imperien. Es fliegt mit dem
+    Hyperraumantrieb: Jede Stufe Hyperraumantrieb erhöht seine
+    Grundgeschwindigkeit um 30%.
   '220': >-
     Der Stahlkoloss ist eine wahre Festung im All, geschützt durch
     unerschütterliche Schilde und eine massive Panzerung. Selbst heftigste
@@ -617,11 +641,17 @@ secureResources: >-
   Jede Stufe eines Lagergebäudes schützt 1% der Tagesproduktion des jeweiligen
   Rohstoffs bei Angriffen vor Plünderung, maximal 10%.
 shortDescription:
-  '1': Metallminen fördern das Erz, auf dem jedes junge wie etablierte Imperium aufbaut.
-  '2': Kristall ist der Schlüsselrohstoff für Elektronik und bestimmte Legierungen.
+  '1': >-
+    Metallminen fördern das Erz, auf dem jedes junge wie etablierte Imperium
+    aufbaut. Jede Stufe der Technologie Metallproduktion erhöht den Ertrag um
+    2%.
+  '2': >-
+    Kristall ist der Schlüsselrohstoff für Elektronik und bestimmte Legierungen.
+    Jede Stufe der Technologie Kristallproduktion erhöht den Ertrag um 2%.
   '3': >-
     Deuterium treibt deine Raumschiffe an und wird aus der Tiefsee gewonnen. Es
-    ist selten und deshalb vergleichsweise teuer.
+    ist selten und deshalb vergleichsweise teuer. Jede Stufe der Technologie
+    Deuteriumproduktion erhöht den Ertrag um 2%.
   '4': >-
     Solarkraftwerke wandeln Sonnenlicht in Energie um. Jede Mine braucht
     Energie, um zu laufen.
@@ -629,7 +659,7 @@ shortDescription:
     Standardmäßig verkürzt jede Stufe die Forschungszeit um 8%.
   '12': >-
     Das Fusionskraftwerk gewinnt Energie, indem es Deuterium als Brennstoff
-    verschmilzt.
+    verschmilzt. Die Energietechnik erhöht den Ertrag.
   '14': >-
     Roboterfabriken stellen Bauroboter bereit, die dir beim Errichten deiner
     Gebäude helfen. Jede Stufe beschleunigt den Ausbau von Gebäuden.
@@ -673,7 +703,9 @@ shortDescription:
     Spezielle Legierungen verbessern die Panzerung von Schiffen und
     Verteidigungsanlagen. Jede Stufe erhöht die Wirksamkeit der Panzerung um
     10%.
-  '113': Wer verschiedene Energieformen beherrscht, schaltet viele neue Technologien frei.
+  '113': >-
+    Wer verschiedene Energieformen beherrscht, schaltet viele neue Technologien
+    frei. Erhöht die Energieerzeugung des Fusionskraftwerks.
   '114': >-
     Mit der Einbindung der 4. und 5. Dimension kannst du einen neuartigen
     Antrieb erforschen, der sparsamer und leistungsfähiger ist.
@@ -718,7 +750,7 @@ shortDescription:
     anderen Planeten bringt.
   '203': >-
     Dieses Frachtschiff transportiert deutlich mehr als der Kleine Transporter
-    und ist dank verbessertem Antrieb meist schneller.
+    und fliegt mit dem Verbrennungsantrieb.
   '204': >-
     Das erste Kampfschiff, das jeder Herrscher baut. Wendig, aber allein
     verwundbar; in großer Zahl eine echte Bedrohung für jedes Imperium. Leichte

@@ -18,33 +18,22 @@ bonus:
   ShipTime: 'Hajók építési ideje'
   SpyPower: Kémkedési erő
 longDescription:
-  '1': >-
-    A fémbányák kitermelik azt az ércet, amelyre minden induló és kiforrott
-    birodalom épül.
-  '2': >-
-    A kristály az elektronikus áramkörök és bizonyos ötvözetek kulcsfontosságú
-    alapanyaga.
-  '3': >-
-    A deutérium hajtja az űrhajóidat, és a mélytengerből nyerik ki. Ritka
-    anyag, ezért viszonylag drága.
+  '1': "A fémbányák kitermelik azt az ércet, amelyre minden induló és kiforrott birodalom épül. A termelés a Fémtermelés technika szintenként 2%-kal nő, és csökken, ha a bolygód nem termel elég energiát."
+  '2': "A kristály az elektronikus áramkörök és bizonyos ötvözetek kulcsfontosságú alapanyaga. A termelés a Kristálytermelés technika szintenként 2%-kal nő, és csökken, ha a bolygód nem termel elég energiát."
+  '3': "A deutérium hajtja az űrhajóidat, és a mélytengerből nyerik ki. Ritka anyag, ezért viszonylag drága. A termelés a Deutériumtermelés technika szintenként 2%-kal nő, és csökken, ha a bolygód nem termel elég energiát."
   '4': >-
     A naperőművek a napfényt energiává alakítják. Minden bányának energia kell
     a működéshez.
   '6': >-
     Alapértelmezés szerint minden szint 8%-kal rövidíti a kutatási időt.
-  '12': >-
-    A fúziós erőmű deutérium egyesítésével termel energiát. Több energiát ad,
-    mint a Naperőmű, de drágább megépíteni. A teljesítmény az Energiatechnikával
-    és az erőmű saját szintjével nő. Az energiatermelés képlete:<br>
-    Termelt energia = 30 x Fúziós erőmű szintje x (1,05 + (0,01 * Energiatechnika
-    szintje))^Fúziós erőmű szintje
+  '12': "A fúziós erőmű deutérium egyesítésével termel energiát. Több energiát ad, mint a Naperőmű, de drágább megépíteni. A teljesítmény az Energiatechnikával és az erőmű saját szintjével nő. Az energiatermelés képlete:<br> Termelt energia = 30 x Fúziós erőmű szintje x (1,05 + (0,01 * Energiatechnika szintje))^Fúziós erőmű szintje<br><br>Az Energiatechnika minden szintje 0,01-del növeli az erőmű növekedési tényezőjét (1,05 + 0,01 szintenként)."
   '14': >-
     A robotgyárak építőrobotokat adnak, amelyek segítenek az épületek
     felhúzásában. Minden szint gyorsítja az épületek fejlesztését.
   '15': >-
     A robotika csúcsa. Minden szint felezi az épületek, hajók és védelmi
     rendszerek építési idejét.
-  '21': 'Minden hajó és védelmi rendszer a bolygói hajógyárban készül.'
+  '21': "Minden hajó és védelmi rendszer a bolygói hajógyárban készül. Minden szint rövidíti a hajók és védelmi rendszerek építési idejét (az idő osztva 1 + szint értékkel)."
   '22': A felesleges Fémet tárolja.
   '23': A felesleges Kristályt tárolja.
   '24': 'A felesleges Deutériumot tárolja.'
@@ -119,9 +108,7 @@ longDescription:
   '111': >-
     A különleges ötvözetek javítják a hajók és védelmi építmények páncélzatát.
     Minden szint 10%-kal növeli a páncél hatékonyságát.
-  '113': >-
-    A különféle energiafajták uralása számos új technológia kulcsa. Az
-    Energiatechnika minden szintje a Fúziós erőmű energiatermelését is növeli.
+  '113': "A különféle energiafajták uralása számos új technológia kulcsa. Az Energiatechnika minden szintje 0,01-del növeli a Fúziós erőmű növekedési tényezőjét (1,05 + 0,01 x szint), így nő az energiatermelése."
   '114': >-
     A 4. és 5. dimenzió integrálásával olyan új hajtóművet kutathatsz ki, amely
     takarékosabb és hatékonyabb.
@@ -187,36 +174,18 @@ longDescription:
     bolygókra.<br>Égésmotorral repül, amíg az Impulzushajtóműved el nem éri az
     5. szintet. Onnantól impulzushajtóműre vált, ami duplázza az
     alapsebességét.
-  '203': >-
-    Ez a teherhajó sokkal többet szállít, mint a Kis szállító, és a jobb
-    hajtóműnek köszönhetően általában gyorsabb is.
-  '204': >-
-    Az első harci hajó, amit minden császár megépít. A Könnyű harcos fürge, de
-    egyedül sebezhető; nagy számban viszont valódi fenyegetést jelent bármely
-    birodalomnak. A Könnyű harcosok kísérik elsőként a Kis és Nagy szállítókat
-    a gyengén védett ellenséges bolygókra.
-  '205': 'Ez a vadászgép jobb páncélzatú, és erősebben üt, mint a Könnyű harcos.'
-  '206': >-
-    A Cirkálók páncélzata majdnem háromszorosa a Nehéz harcosokénak, tűzereje
-    pedig több mint kétszeres. Nagyon gyorsak is.
-  '207': >-
-    A Csatahajók a flotta gerincét adják. A nehéz ágyúk, a nagy sebesség és a
-    nagy raktér komoly ellenféllé teszi őket.
-  '208': >-
-    Ez a jól páncélozott hajó új bolygókat hódít meg, amelyekre egy fejlődő
-    birodalomnak szüksége van a növekedéshez. Az új kolónián a hajót szétszerelik,
-    és minden újrahasznosítható anyag az új világ fejlesztésébe megy. Hány
-    bolygót gyarmatosíthatsz, az közvetlenül az Asztrofizika kutatástól függ: az
-    első szint és utána minden második szint újabb kolóniát enged
-    (alapértelmezés szerint).
+  '203': "Ez a teherhajó sokkal többet szállít, mint a Kis szállító, és égésmotorral repül: az Égésmotor minden szintje az alapsebesség 10%-át adja hozzá."
+  '204': "Az első harci hajó, amit minden császár megépít. A Könnyű harcos fürge, de egyedül sebezhető; nagy számban viszont valódi fenyegetést jelent bármely birodalomnak. A Könnyű harcosok kísérik elsőként a Kis és Nagy szállítókat a gyengén védett ellenséges bolygókra. Égésmotorral repül: az Égésmotor minden szintje az alapsebesség 10%-át adja hozzá."
+  '205': "Ez a vadászgép jobb páncélzatú, és erősebben üt, mint a Könnyű harcos. Impulzushajtóművel repül: az Impulzushajtómű minden szintje az alapsebesség 20%-át adja hozzá."
+  '206': "A Cirkálók páncélzata majdnem háromszorosa a Nehéz harcosokénak, tűzereje pedig több mint kétszeres. Nagyon gyorsak is. Impulzushajtóművel repül: az Impulzushajtómű minden szintje az alapsebesség 20%-át adja hozzá."
+  '207': "A Csatahajók a flotta gerincét adják. A nehéz ágyúk, a nagy sebesség és a nagy raktér komoly ellenféllé teszi őket. Hipertérhajtóművel repül: a Hipertérhajtómű minden szintje az alapsebesség 30%-át adja hozzá."
+  '208': "Ez a jól páncélozott hajó új bolygókat hódít meg, amelyekre egy fejlődő birodalomnak szüksége van a növekedéshez. Az új kolónián a hajót szétszerelik, és minden újrahasznosítható anyag az új világ fejlesztésébe megy. Hány bolygót gyarmatosíthatsz, az közvetlenül az Asztrofizika kutatástól függ: az első szint és utána minden második szint újabb kolóniát enged (alapértelmezés szerint). Impulzushajtóművel repül: az Impulzushajtómű minden szintje az alapsebesség 20%-át adja hozzá."
   '209': >-
     A Szemetes nyersanyagot gyűjt a törmelékmezőkről. A rakománykapacitása
     20 000. Égésmotorral indul, impulzushajtóműre vált, ha az Impulzushajtóműved
     eléri a 17. szintet, és hipertérhajtóműre, ha a Hipertérhajtóműved eléri a
     15. szintet.
-  '210': >-
-    A kémszondák kicsi, fürge drónok, amelyek nagy távolságból szállítanak
-    adatot flottákról és bolygókról.
+  '210': "A kémszondák kicsi, fürge drónok, amelyek nagy távolságból szállítanak adatot flottákról és bolygókról. Égésmotorral repül: az Égésmotor minden szintje az alapsebesség 10%-át adja hozzá."
   '211': >-
     A Bombázót kifejezetten a bolygók védelmének lerombolására építették.<br>
     Impulzushajtóművel repül, és hipertérhajtóműre vált, ha a Hipertérhajtóműved
@@ -224,23 +193,16 @@ longDescription:
   '212': >-
     A napműholdak magas, állónyugvó pályán lévő napelemes egyszerű platformok.
     Összegyűjtik a napfényt, és lézerrel sugározzák le a földi állomásra.
-  '213': >-
-    A Romboló a harcihajók királya. A Kis lézerágyúk ellen gyorstüze van: minden
-    találat után 10-ből 9 esetben újabb lövést kap.
-  '214': >-
-    A Halálcsillag pusztítóereje páratlan, és holdakat is képes elpusztítani.
-  '215': 'A Csatacirkáló az ellenséges flották elfogására specializálódott.'
-  '216': >-
-    A népszerű Halálcsillag utódja: sokkal gyorsabb és szívósabb, hatalmas
-    raktérrel, de valamivel gyengébben üt.
+  '213': "A Romboló a harcihajók királya. A Kis lézerágyúk ellen gyorstüze van: minden találat után 10-ből 9 esetben újabb lövést kap. Hipertérhajtóművel repül: a Hipertérhajtómű minden szintje az alapsebesség 30%-át adja hozzá."
+  '214': "A Halálcsillag pusztítóereje páratlan, és holdakat is képes elpusztítani. Hipertérhajtóművel repül: a Hipertérhajtómű minden szintje az alapsebesség 30%-át adja hozzá."
+  '215': "A Csatacirkáló az ellenséges flották elfogására specializálódott. Hipertérhajtóművel repül: a Hipertérhajtómű minden szintje az alapsebesség 30%-át adja hozzá."
+  '216': "A népszerű Halálcsillag utódja: sokkal gyorsabb és szívósabb, hatalmas raktérrel, de valamivel gyengébben üt. Hipertérhajtóművel repül: a Hipertérhajtómű minden szintje az alapsebesség 30%-át adja hozzá."
   '217': >-
     A Nagy szállító továbbfejlesztése, jóval nagyobb szállítókapacitással.
     Hipertérhajtóművel megy, így lassabban indul, mint a Nagy szállító, de
     ahogy a Hipertérhajtóműved szintet lép, elhúz mellette.
-  '218': 'A lehető legrosszabb forgatókönyv, igaz, nagyon lassú.'
-  '219': >-
-    A hatalmas raktér és az új hajtóművek gyorsabb repülést és több nyersanyag
-    begyűjtését teszik lehetővé a törmelékmezőkből.
+  '218': "A lehető legrosszabb forgatókönyv, igaz, nagyon lassú. Hipertérhajtóművel repül: a Hipertérhajtómű minden szintje az alapsebesség 30%-át adja hozzá."
+  '219': "A hatalmas raktér és az új hajtóművek gyorsabb repülést és több nyersanyag begyűjtését teszik lehetővé a törmelékmezőkből. Hipertérhajtóművel repül: a Hipertérhajtómű minden szintje az alapsebesség 30%-át adja hozzá."
   '220': >-
     Az Acélkolosszus igazi erőd az űrben, törhetetlen pajzsokkal és masszív
     páncéllal védve. A legvadabb támadások is lepattannak róla, ahogy
@@ -409,21 +371,15 @@ secureResources: >-
   A raktárépületek minden szintje megvédi az adott nyersanyag napi termelésének
   1%-át a fosztogatástól támadások során, legfeljebb 10%-ig.
 shortDescription:
-  '1': >-
-    A fémbányák kitermelik azt az ércet, amelyre minden induló és kiforrott
-    birodalom épül.
-  '2': >-
-    A kristály az elektronikus áramkörök és bizonyos ötvözetek kulcsfontosságú
-    alapanyaga.
-  '3': >-
-    A deutérium hajtja az űrhajóidat, és a mélytengerből nyerik ki. Ritka
-    anyag, ezért viszonylag drága.
+  '1': "A fémbányák kitermelik azt az ércet, amelyre minden induló és kiforrott birodalom épül. A Fémtermelés minden szintje 2%-kal növeli a termelést."
+  '2': "A kristály az elektronikus áramkörök és bizonyos ötvözetek kulcsfontosságú alapanyaga. A Kristálytermelés minden szintje 2%-kal növeli a termelést."
+  '3': "A deutérium hajtja az űrhajóidat, és a mélytengerből nyerik ki. Ritka anyag, ezért viszonylag drága. A Deutériumtermelés minden szintje 2%-kal növeli a termelést."
   '4': >-
     A naperőművek a napfényt energiává alakítják. Minden bányának energia kell
     a működéshez.
   '6': >-
     Alapértelmezés szerint minden szint 8%-kal rövidíti a kutatási időt.
-  '12': A Fúziós erőmű deutérium-üzemanyag egyesítésével termel energiát.
+  '12': "A Fúziós erőmű deutérium-üzemanyag egyesítésével termel energiát. Az Energiatechnika növeli a teljesítményét."
   '14': >-
     A robotgyárak építőrobotokat adnak, amelyek segítenek az épületek
     felhúzásában. Minden szint gyorsítja az épületek fejlesztését.
@@ -465,8 +421,7 @@ shortDescription:
   '111': >-
     A különleges ötvözetek javítják a hajók és védelmi építmények páncélzatát.
     Minden szint 10%-kal növeli a páncél hatékonyságát.
-  '113': >-
-    A különféle energiafajták uralása számos új technológia kulcsa.
+  '113': "A különféle energiafajták uralása számos új technológia kulcsa. Növeli a Fúziós erőmű energiatermelését."
   '114': >-
     A 4. és 5. dimenzió integrálásával olyan új hajtóművet kutathatsz ki, amely
     takarékosabb és hatékonyabb.
@@ -505,9 +460,7 @@ shortDescription:
   '202': >-
     A Kis szállító fürge hajó, amely gyorsan viszi a nyersanyagot más
     bolygókra.
-  '203': >-
-    Ez a teherhajó sokkal többet szállít, mint a Kis szállító, és a jobb
-    hajtóműnek köszönhetően általában gyorsabb is.
+  '203': "Ez a teherhajó sokkal többet szállít, mint a Kis szállító, és égésmotorral repül."
   '204': >-
     Az első harci hajó, amit minden császár megépít. A Könnyű harcos fürge, de
     egyedül sebezhető; nagy számban viszont valódi fenyegetést jelent bármely

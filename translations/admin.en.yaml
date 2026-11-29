@@ -2399,3 +2399,5 @@ adm_dash_reviews: "Open reviews"
 adm_dash_new_24h: "new in 24 h"
 adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
+se_battlehall_delay: Battle hall delay
+se_battlehall_delay_info: Hours a battle stays hidden after it ended before it appears in the Battle Hall (default 6)

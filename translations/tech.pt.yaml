@@ -18,15 +18,15 @@ bonus:
   ShipTime: Tempo de construção de naves
   SpyPower: Poder de espionagem
 longDescription:
-  '1': As minas de metal extraem o minério em que assenta todo o império, novo ou estabelecido.
-  '2': O cristal é o ingrediente-chave dos circuitos eletrónicos e de certas ligas.
-  '3': O deutério abastece as tuas naves espaciais e é colhido nas profundezas do mar. É uma substância rara, por isso é relativamente caro.
+  '1': 'As minas de metal extraem o minério em que assenta todo o império, novo ou estabelecido. A produção sobe 2% por nível de Produção de Metal e diminui se o teu planeta não produzir energia suficiente.'
+  '2': 'O cristal é o ingrediente-chave dos circuitos eletrónicos e de certas ligas. A produção sobe 2% por nível de Produção de Cristal e diminui se o teu planeta não produzir energia suficiente.'
+  '3': 'O deutério abastece as tuas naves espaciais e é colhido nas profundezas do mar. É uma substância rara, por isso é relativamente caro. A produção sobe 2% por nível de Produção de Deutério e diminui se o teu planeta não produzir energia suficiente.'
   '4': As plantas de energia solar transformam a luz do sol em energia. Todas as minas precisam de energia para funcionar.
   '6': Por predefinição, cada nível reduz o tempo de pesquisa em 8%.
-  '12': A Planta de Fusão produz energia ao fundir deutério. Rende mais energia do que a Planta de Energia Solar, mas custa mais a construir. A produção sobe com a Tecnologia de Energia e com o nível da própria planta. A fórmula da produção de energia é:<br> Energia produzida = 30 x nível da Planta de Fusão x (1,05 + (0,01 * nível da Tecnologia de Energia))^nível da Planta de Fusão
+  '12': 'A Planta de Fusão produz energia ao fundir deutério. Rende mais energia do que a Planta de Energia Solar, mas custa mais a construir. A produção sobe com a Tecnologia de Energia e com o nível da própria planta. A fórmula da produção de energia é:<br> Energia produzida = 30 x nível da Planta de Fusão x (1,05 + (0,01 * nível da Tecnologia de Energia))^nível da Planta de Fusão<br><br>Cada nível de Tecnologia de Energia aumenta o fator de crescimento da planta em 0,01 (1,05 + 0,01 por nível).'
   '14': As fábricas de robots fornecem robots de construção que ajudam a erguer os teus edifícios. Cada nível acelera a melhoria dos edifícios.
   '15': O expoente máximo da robótica. Cada nível reduz para metade o tempo de construção de edifícios, naves e defesas.
-  '21': Todas as naves e defesas são construídas no hangar do planeta.
+  '21': 'Todas as naves e defesas são construídas no hangar do planeta. Cada nível reduz o tempo de construção de naves e defesas (tempo dividido por 1 + nível).'
   '22': Armazena o excesso de metal.
   '23': Armazena o excesso de cristal.
   '24': Armazena o excesso de deutério.
@@ -43,7 +43,7 @@ longDescription:
   '109': A Tecnologia de Armas torna os sistemas de armas mais eficazes. Cada nível aumenta o poder de ataque de todas as unidades em 10%, calculado sobre o valor base.
   '110': A Tecnologia de Escudo torna mais eficazes os escudos das naves e das estruturas defensivas. Cada nível aumenta a força dos escudos em 10%, calculado sobre o valor base.
   '111': Ligas especiais melhoram a blindagem das naves e das estruturas defensivas. Cada nível aumenta a eficácia da blindagem em 10%.
-  '113': Dominar os diferentes tipos de energia é a chave de muitas tecnologias novas. Cada nível de Tecnologia de Energia aumenta também a produção de energia da Planta de Fusão.
+  '113': 'Dominar os diferentes tipos de energia é a chave de muitas tecnologias novas. Cada nível aumenta o fator de crescimento da Planta de Fusão em 0,01 (1,05 + 0,01 x nível), o que aumenta a sua produção de energia.'
   '114': Ao integrar a 4.ª e a 5.ª dimensões, podes pesquisar um novo tipo de motor, mais económico e eficiente.
   '115': 'Desenvolver este motor torna algumas naves mais rápidas, mas cada nível só acrescenta 10% da velocidade base. Naves afetadas: Cargueiro Pequeno, Cargueiro Grande, Caça Ligeiro, Reciclador e Sonda de Espionagem (o Cargueiro Pequeno e o Reciclador passam mais tarde para motores melhores).'
   '117': 'O motor de impulsão funciona pelo princípio da reação. Desenvolvê-lo torna algumas naves mais rápidas, mas cada nível só acrescenta 20% da velocidade base: Bombardeiro, Cruzador, Caça Pesado e Nave de Colonização, mais o Cargueiro Pequeno e o Reciclador quando passam para este motor. Os mísseis interplanetários também voam mais longe a cada nível.'
@@ -59,23 +59,23 @@ longDescription:
   '134': Reduz os custos de voo em 2% por nível.
   '199': Disparar uma carga concentrada de partículas de gravitões cria um campo de gravidade artificial que pode destruir naves e até luas. Requer Laboratório de Pesquisas (nível 12).
   '202': O Cargueiro Pequeno é uma nave ágil que transporta recursos rapidamente para outros planetas.<br>Voa com o motor de combustão até o teu Motor de Impulsão chegar ao nível 5. A partir daí passa para o motor de impulsão, que duplica a sua velocidade base.
-  '203': Este cargueiro transporta muito mais do que o Cargueiro Pequeno e, graças a um motor melhorado, costuma ser mais rápido.
-  '204': A primeira nave de combate que todo o imperador constrói. O Caça Ligeiro é ágil, mas vulnerável sozinho; em grande número, torna-se uma ameaça real para qualquer império. Os Caças Ligeiros são os primeiros a escoltar Cargueiros Pequenos e Grandes até planetas hostis com defesas fracas.
-  '205': Este caça tem melhor blindagem e bate mais forte do que o Caça Ligeiro.
-  '206': Os Cruzadores têm quase três vezes a blindagem dos Caças Pesados e mais do dobro do poder de fogo. Também são muito rápidos.
-  '207': As Naves de Batalha são a espinha dorsal de uma frota. Canhões pesados, alta velocidade e grandes porões fazem delas adversários a levar a sério.
-  '208': 'Esta nave bem blindada conquista novos planetas, de que um império emergente precisa para crescer. Na nova colónia, a nave é desmontada e todo o material reciclável vai para o desenvolvimento do novo mundo. O número de planetas que podes colonizar depende diretamente da Tecnologia de Astrofísica: o primeiro nível e cada segundo nível a seguir permitem mais uma colónia (por predefinição).'
+  '203': 'Este cargueiro transporta muito mais do que o Cargueiro Pequeno e voa com o motor de combustão: cada nível de Motor de Combustão acrescenta 10% da velocidade base.'
+  '204': 'A primeira nave de combate que todo o imperador constrói. O Caça Ligeiro é ágil, mas vulnerável sozinho; em grande número, torna-se uma ameaça real para qualquer império. Os Caças Ligeiros são os primeiros a escoltar Cargueiros Pequenos e Grandes até planetas hostis com defesas fracas. Voa com o motor de combustão: cada nível de Motor de Combustão acrescenta 10% da velocidade base.'
+  '205': 'Este caça tem melhor blindagem e bate mais forte do que o Caça Ligeiro. Voa com o motor de impulsão: cada nível de Motor de Impulsão acrescenta 20% da velocidade base.'
+  '206': 'Os Cruzadores têm quase três vezes a blindagem dos Caças Pesados e mais do dobro do poder de fogo. Também são muito rápidos. Voa com o motor de impulsão: cada nível de Motor de Impulsão acrescenta 20% da velocidade base.'
+  '207': 'As Naves de Batalha são a espinha dorsal de uma frota. Canhões pesados, alta velocidade e grandes porões fazem delas adversários a levar a sério. Voa com o motor de hiperespaço: cada nível de Motor Propulsor de Hiperespaço acrescenta 30% da velocidade base.'
+  '208': 'Esta nave bem blindada conquista novos planetas, de que um império emergente precisa para crescer. Na nova colónia, a nave é desmontada e todo o material reciclável vai para o desenvolvimento do novo mundo. O número de planetas que podes colonizar depende diretamente da Tecnologia de Astrofísica: o primeiro nível e cada segundo nível a seguir permitem mais uma colónia (por predefinição). Voa com o motor de impulsão: cada nível de Motor de Impulsão acrescenta 20% da velocidade base.'
   '209': O Reciclador recolhe matérias-primas de campos de destroços. A sua capacidade de carga é de 20 000. Começa com o motor de combustão, passa para o motor de impulsão quando o teu Motor de Impulsão chega ao nível 17, e para o motor de hiperespaço quando o teu Motor Propulsor de Hiperespaço chega ao nível 15.
-  '210': As Sondas de Espionagem são drones pequenos e ágeis que entregam dados sobre frotas e planetas a grandes distâncias.
+  '210': 'As Sondas de Espionagem são drones pequenos e ágeis que entregam dados sobre frotas e planetas a grandes distâncias. Voa com o motor de combustão: cada nível de Motor de Combustão acrescenta 10% da velocidade base.'
   '211': O Bombardeiro foi construído especificamente para destruir as defesas de um planeta.<br>Voa com o motor de impulsão e passa para o motor de hiperespaço quando o teu Motor Propulsor de Hiperespaço chega ao nível 8.
   '212': Os Satélites Solares são plataformas simples de células solares numa órbita alta e estacionária. Recolhem a luz solar e enviam-na por laser para a estação em terra.
-  '213': 'O Destruidor é o rei das naves de guerra. Contra Lasers Ligeiros tem fogo rápido: depois de cada tiro certeiro, em 9 de cada 10 casos ganha mais um tiro.'
-  '214': O poder destrutivo da Estrela da Morte não tem rival, e consegue destruir luas.
-  '215': O Intercetor é especialista em intercetar frotas hostis.
-  '216': 'O sucessor da popular Estrela da Morte: muito mais rápida e resistente, com um porão enorme, mas bate um pouco menos forte.'
+  '213': 'O Destruidor é o rei das naves de guerra. Contra Lasers Ligeiros tem fogo rápido: depois de cada tiro certeiro, em 9 de cada 10 casos ganha mais um tiro. Voa com o motor de hiperespaço: cada nível de Motor Propulsor de Hiperespaço acrescenta 30% da velocidade base.'
+  '214': 'O poder destrutivo da Estrela da Morte não tem rival, e consegue destruir luas. Voa com o motor de hiperespaço: cada nível de Motor Propulsor de Hiperespaço acrescenta 30% da velocidade base.'
+  '215': 'O Intercetor é especialista em intercetar frotas hostis. Voa com o motor de hiperespaço: cada nível de Motor Propulsor de Hiperespaço acrescenta 30% da velocidade base.'
+  '216': 'O sucessor da popular Estrela da Morte: muito mais rápida e resistente, com um porão enorme, mas bate um pouco menos forte. Voa com o motor de hiperespaço: cada nível de Motor Propulsor de Hiperespaço acrescenta 30% da velocidade base.'
   '217': Uma evolução do Cargueiro Grande com muito mais capacidade de carga. Usa o motor de hiperespaço, por isso começa mais lento do que o Cargueiro Grande, mas passa-o à frente à medida que o teu Motor Propulsor de Hiperespaço sobe de nível.
-  '218': O pior cenário possível de todos, embora muito lento.
-  '219': Um porão enorme e motores novos permitem-lhe voar mais depressa e recolher mais dos campos de destroços.
+  '218': 'O pior cenário possível de todos, embora muito lento. Voa com o motor de hiperespaço: cada nível de Motor Propulsor de Hiperespaço acrescenta 30% da velocidade base.'
+  '219': 'Um porão enorme e motores novos permitem-lhe voar mais depressa e recolher mais dos campos de destroços. Voa com o motor de hiperespaço: cada nível de Motor Propulsor de Hiperespaço acrescenta 30% da velocidade base.'
   '220': 'O Colosso de Aço é uma verdadeira fortaleza no espaço, protegido por barreiras inabaláveis e blindagem maciça. Mesmo os ataques mais ferozes ressaltam enquanto avança implacavelmente. Mas esta superioridade defensiva tem um custo: o seu armamento mal merece menção e os seus motores lentos fazem dele um gigante vagaroso. Em vez de ataques-relâmpago ou manobras ágeis, esta nave conta com pura resistência. Quem quiser detê-la precisa de grande resistência – ou de um poder de fogo esmagador.'
   '221': 'A Lâmina da Tempestade é um caça de topo: incrivelmente rápido e armado sem piedade. Os adversários mal a veem antes de atacar. A defesa é uma preocupação secundária – não precisa de resistir ao que simplesmente consegue ultrapassar. O seu único foco são as frotas de transportadores e recicladores, que são obliteradas sem resistência. Com a sua velocidade estonteante, pode atacar à vontade e desaparecer antes de chegarem reforços. Quem for alvo da Lâmina da Tempestade tem poucas hipóteses de escapar.'
   '222': O Cruzador Pesado é uma evolução reforçada do cruzador padrão. Com escudos melhorados e armamento poderoso, consegue aguentar-se contra inimigos pesados. Destaca-se quando usado junto com Colossos de Aço, Destruidores e Bombardeiros, onde o seu poder de fogo realmente brilha. No entanto, apesar da sua força, continua lento e menos manobrável.
@@ -111,12 +111,12 @@ longDescription:
   '911': A energia é necessária para produzir todos os recursos.
 secureResources: Cada nível de um edifício de armazenamento protege 1% da produção diária desse recurso contra o saque durante os ataques, até um máximo de 10%.
 shortDescription:
-  '1': As minas de metal extraem o minério em que assenta todo o império, novo ou estabelecido.
-  '2': O cristal é o ingrediente-chave dos circuitos eletrónicos e de certas ligas.
-  '3': O deutério abastece as tuas naves espaciais e é colhido nas profundezas do mar. É uma substância rara, por isso é relativamente caro.
+  '1': 'As minas de metal extraem o minério em que assenta todo o império, novo ou estabelecido. Cada nível de Produção de Metal acrescenta 2% de produção.'
+  '2': 'O cristal é o ingrediente-chave dos circuitos eletrónicos e de certas ligas. Cada nível de Produção de Cristal acrescenta 2% de produção.'
+  '3': 'O deutério abastece as tuas naves espaciais e é colhido nas profundezas do mar. É uma substância rara, por isso é relativamente caro. Cada nível de Produção de Deutério acrescenta 2% de produção.'
   '4': As plantas de energia solar transformam a luz do sol em energia. Todas as minas precisam de energia para funcionar.
   '6': Por predefinição, cada nível reduz o tempo de pesquisa em 8%.
-  '12': A Planta de Fusão funde deutério para produzir energia.
+  '12': 'A Planta de Fusão funde deutério para produzir energia. A Tecnologia de Energia aumenta a sua produção.'
   '14': As fábricas de robots fornecem robots de construção que ajudam a erguer os teus edifícios. Cada nível acelera a melhoria dos edifícios.
   '15': O expoente máximo da robótica. Cada nível reduz para metade o tempo de construção de edifícios, naves e defesas.
   '21': Todas as naves e defesas são construídas no hangar do planeta.
@@ -136,7 +136,7 @@ shortDescription:
   '109': A Tecnologia de Armas torna os sistemas de armas mais eficazes. Cada nível aumenta o poder de ataque de todas as unidades em 10%, calculado sobre o valor base.
   '110': A Tecnologia de Escudo torna mais eficazes os escudos das naves e das estruturas defensivas. Cada nível aumenta a força dos escudos em 10%, calculado sobre o valor base.
   '111': Ligas especiais melhoram a blindagem das naves e das estruturas defensivas. Cada nível aumenta a eficácia da blindagem em 10%.
-  '113': Dominar os diferentes tipos de energia é a chave de muitas tecnologias novas.
+  '113': 'Dominar os diferentes tipos de energia é a chave de muitas tecnologias novas. Aumenta a produção de energia da Planta de Fusão.'
   '114': Ao integrar a 4.ª e a 5.ª dimensões, podes pesquisar um novo tipo de motor, mais económico e eficiente.
   '115': Desenvolver este motor torna algumas naves mais rápidas, mas cada nível só acrescenta 10% da velocidade base.
   '117': O motor de impulsão funciona pelo princípio da reação. Desenvolvê-lo torna algumas naves mais rápidas, mas cada nível só acrescenta 20% da velocidade base.
@@ -152,7 +152,7 @@ shortDescription:
   '134': Reduz os custos de voo em 2% por nível.
   '199': Disparar uma carga concentrada de partículas de gravitões cria um campo de gravidade artificial que pode destruir naves e até luas.
   '202': O Cargueiro Pequeno é uma nave ágil que transporta recursos rapidamente para outros planetas.
-  '203': Este cargueiro transporta muito mais do que o Cargueiro Pequeno e, graças a um motor melhorado, costuma ser mais rápido.
+  '203': 'Este cargueiro transporta muito mais do que o Cargueiro Pequeno e voa com o motor de combustão.'
   '204': A primeira nave de combate que todo o imperador constrói. O Caça Ligeiro é ágil, mas vulnerável sozinho; em grande número, torna-se uma ameaça real para qualquer império. Os Caças Ligeiros são os primeiros a escoltar Cargueiros Pequenos e Grandes até planetas hostis com defesas fracas.
   '205': Este caça tem melhor blindagem e bate mais forte do que o Caça Ligeiro.
   '206': Os Cruzadores têm quase três vezes a blindagem dos Caças Pesados e mais do dobro do poder de fogo. Também são muito rápidos.

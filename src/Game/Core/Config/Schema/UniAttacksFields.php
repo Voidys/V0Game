@@ -136,6 +136,13 @@ final class UniAttacksFields
                 'min' => 0,
                 'max' => 100,
             ],
+            'battlehall_delay' => [
+                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'transform' => 'hours_to_seconds',
+                'default' => 21600,
+                'unit' => 'h',
+                'min' => 0,
+            ],
             'wreckfield_cooldown' => [
                 'type' => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',

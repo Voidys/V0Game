@@ -42,6 +42,7 @@ class SettingsUpdater
         'hof' => ['queueMessages', 0],
         'spyMessagesMode' => ['spyMessagesMode', 0],
         'spyReportsCollapsed' => ['spyReportsCollapsed', 0],
+        'rapidfireDisplay' => ['rapidfireDisplay', 1],
         'show_all_buildable_elements' => ['show_all_buildable_elements', 0],
         'missing_requirements_opacity' => ['missing_requirements_opacity', 0],
         'missing_resources_opacity' => ['missing_resources_opacity', 0],
@@ -288,6 +289,9 @@ class SettingsUpdater
             if (str_starts_with($column, 'color')) {
                 $values[$column] = ColorSetting::sanitize($values[$column], (string) $default);
             }
+        }
+        if (!in_array((int) $values['rapidfireDisplay'], [0, 1, 2, 3], true)) {
+            $values['rapidfireDisplay'] = 1;
         }
         $imageThemeInput    = $this->input()->string('imageTheme');
         if ($imageThemeInput === '') {

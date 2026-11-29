@@ -98,6 +98,12 @@ class SettingsController extends AbstractGameController
                     0 => $LNG['op_sort_up'],
                     1 => $LNG['op_sort_down'],
                 ],
+                'rapidfireDisplay' => [
+                    0 => $LNG['op_rf_display_number'],
+                    1 => $LNG['op_rf_display_percent'],
+                    2 => $LNG['op_rf_display_number_percent'],
+                    3 => $LNG['op_rf_display_percent_number'],
+                ],
                 'ImageSkins' => Theme::getAvailableImageThemes(),
                 'CssSkins' => Theme::getAvailableCssThemes(),
                 'lang' => $LNG->getLanguageOptions(),
@@ -143,6 +149,7 @@ class SettingsController extends AbstractGameController
             'queueMessages'                 => $USER['hof'],
             'spyMessagesMode'               => $USER['spyMessagesMode'],
             'spyReportsCollapsed'           => $USER['spyReportsCollapsed'],
+            'rapidfireDisplay'              => $USER['rapidfireDisplay'],
         ];
     }
 

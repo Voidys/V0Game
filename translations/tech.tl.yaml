@@ -18,28 +18,15 @@ bonus:
   ShipTime: 'Oras ng pagtatayo ng barko'
   SpyPower: Lakas ng espiya
 longDescription:
-  '1': >-
-    Kumukuha ng ore ang mga Metal Mine, ang pundasyon ng bawat bago at
-    matatag na imperyo.
-  '2': >-
-    Ang Crystal ang pangunahing sangkap sa mga electronic circuit at ilang
-    alloy.
-  '3': >-
-    Ang Deuterium ang nagpapatakbo sa mga spaceship mo at kinukuha ito mula sa
-    kailaliman ng dagat. Bihira ito, kaya medyo mahal.
+  '1': 'Kumukuha ng ore ang mga Metal Mine, ang pundasyon ng bawat bago at matatag na imperyo. Tumataas ng 2% ang produksyon sa bawat level ng Produksyon ng Metal at bumababa ito kung kulang ang energy na nagagawa ng planeta mo.'
+  '2': 'Ang Crystal ang pangunahing sangkap sa mga electronic circuit at ilang alloy. Tumataas ng 2% ang produksyon sa bawat level ng Produksyon ng Crystal at bumababa ito kung kulang ang energy na nagagawa ng planeta mo.'
+  '3': 'Ang Deuterium ang nagpapatakbo sa mga spaceship mo at kinukuha ito mula sa kailaliman ng dagat. Bihira ito, kaya medyo mahal. Tumataas ng 2% ang produksyon sa bawat level ng Produksyon ng Deuterium at bumababa ito kung kulang ang energy na nagagawa ng planeta mo.'
   '4': >-
     Ginagawang energy ng mga Solar Power Plant ang sikat ng araw. Kailangan ng
     energy ng bawat mine para tumakbo.
   '6': >-
     Bilang default, binabawasan ng bawat level ang oras ng research nang 8%.
-  '12': >-
-    Gumagawa ng energy ang Fusion Power Plant sa pamamagitan ng pagsasanib ng
-    deuterium. Mas malaki ang energy na naibibigay nito kaysa sa Solar Power
-    Plant, pero mas mahal itong itayo. Tumataas ang output sa Energy Technology
-    at sa sariling level ng plant. Ito ang formula ng produksyon ng
-    energy:<br>
-    Energy na nagawa = 30 x level ng Fusion Power Plant x (1.05 + (0.01 * level
-    ng Energy Technology))^level ng Fusion Power Plant
+  '12': 'Gumagawa ng energy ang Fusion Power Plant sa pamamagitan ng pagsasanib ng deuterium. Mas malaki ang energy na naibibigay nito kaysa sa Solar Power Plant, pero mas mahal itong itayo. Tumataas ang output sa Energy Technology at sa sariling level ng plant. Ito ang formula ng produksyon ng energy:<br> Energy na nagawa = 30 x level ng Fusion Power Plant x (1.05 + (0.01 * level ng Energy Technology))^level ng Fusion Power Plant<br><br>Bawat level ng Energy Technology ay nagpapataas ng growth factor ng planta nang 0.01 (1.05 + 0.01 kada level).'
   '14': >-
     Nagbibigay ang Robot Factory ng mga construction robot na tumutulong sa
     pagtatayo ng mga gusali mo. Pinapabilis ng bawat level ang pag-upgrade ng
@@ -47,7 +34,7 @@ longDescription:
   '15': >-
     Ang pinakamataas na antas ng robotics. Hinahati ng bawat level ang oras ng
     pagtatayo ng mga gusali, barko at depensa.
-  '21': 'Lahat ng barko at depensa ay itinatayo sa shipyard ng planeta.'
+  '21': 'Lahat ng barko at depensa ay itinatayo sa shipyard ng planeta. Pinaiikli ng bawat level ang build time ng mga barko at depensa (ang oras ay hinahati sa 1 + level).'
   '22': Nag-iimbak ng sobrang Metal.
   '23': Nag-iimbak ng sobrang Crystal.
   '24': 'Nag-iimbak ng sobrang Deuterium.'
@@ -130,10 +117,7 @@ longDescription:
   '111': >-
     Pinagbubuti ng mga espesyal na alloy ang armor ng mga barko at depensa.
     Bawat level ay nagdaragdag ng 10% sa bisa ng armor.
-  '113': >-
-    Ang pag-master sa iba't ibang uri ng energy ang susi sa maraming bagong
-    teknolohiya. Dinadagdagan din ng bawat level ng Energy Technology ang
-    energy output ng Fusion Power Plant.
+  '113': 'Ang pag-master sa iba''t ibang uri ng energy ang susi sa maraming bagong teknolohiya. Bawat level ay nagpapataas ng growth factor ng Fusion Power Plant nang 0.01 (1.05 + 0.01 x level), kaya tumataas ang energy output nito.'
   '114': >-
     Sa pagsasama ng ika-4 at ika-5 dimensyon, makakapag-research ka ng bagong
     uri ng drive na mas matipid at mas episyente.
@@ -201,39 +185,18 @@ longDescription:
     ibang planeta.<br>Gumagamit ito ng combustion drive hanggang umabot sa
     level 5 ang Impulse Engine mo. Mula roon, lilipat ito sa impulse drive, na
     dumodoble sa base speed nito.
-  '203': >-
-    Mas marami ang kayang dalhin ng cargo ship na ito kaysa sa Light Cargo at
-    karaniwang mas mabilis dahil sa mas magandang drive.
-  '204': >-
-    Ang unang barkong panlaban na itinatayo ng bawat emperador. Maliksi pero
-    marupok ang Light Fighter kapag nag-iisa; kapag marami, nagiging tunay
-    itong banta sa anumang imperyo. Ang mga Light Fighter ang unang
-    sumasabay sa mga Light at Heavy Cargo papunta sa mga planetang kaaway na
-    mahina ang depensa.
-  '205': 'Mas matibay ang armor ng fighter na ito at mas malakas pumalo kaysa sa Light Fighter.'
-  '206': >-
-    Halos tatlong beses ang armor ng mga Cruiser kaysa sa Heavy Fighter at
-    mahigit dalawang beses ang firepower. Napakabilis din nila.
-  '207': >-
-    Ang mga Battleship ang gulugod ng isang fleet. Dahil sa mabibigat na
-    kanyon, mataas na bilis at malalaking cargo hold, mga kalabang dapat
-    seryosohin ang mga ito.
-  '208': >-
-    Sinasakop ng barkong ito, na may magandang armor, ang mga bagong planeta
-    na kailangan ng umuusbong na imperyo para lumago. Sa bagong kolonya,
-    binubuwag ang barko at ang lahat ng recyclable na materyal ay gagamitin sa
-    pagpapaunlad ng bagong mundo. Direktang nakadepende sa Astrophysics
-    Research kung ilang planeta ang puwede mong kolonisahin: ang unang level
-    at bawat ikalawang level pagkatapos nito ay nagbibigay ng isa pang
-    kolonya (bilang default).
+  '203': 'Mas marami ang kayang dalhin ng cargo ship na ito kaysa sa Light Cargo at lumilipad ito gamit ang Combustion Engine: bawat level ng Combustion Engine ay nagdaragdag ng 10% ng base speed nito.'
+  '204': 'Ang unang barkong panlaban na itinatayo ng bawat emperador. Maliksi pero marupok ang Light Fighter kapag nag-iisa; kapag marami, nagiging tunay itong banta sa anumang imperyo. Ang mga Light Fighter ang unang sumasabay sa mga Light at Heavy Cargo papunta sa mga planetang kaaway na mahina ang depensa. Lumilipad ito gamit ang Combustion Engine: bawat level ng Combustion Engine ay nagdaragdag ng 10% ng base speed nito.'
+  '205': 'Mas matibay ang armor ng fighter na ito at mas malakas pumalo kaysa sa Light Fighter. Lumilipad ito gamit ang Impulse Engine: bawat level ng Impulse Engine ay nagdaragdag ng 20% ng base speed nito.'
+  '206': 'Halos tatlong beses ang armor ng mga Cruiser kaysa sa Heavy Fighter at mahigit dalawang beses ang firepower. Napakabilis din nila. Lumilipad ito gamit ang Impulse Engine: bawat level ng Impulse Engine ay nagdaragdag ng 20% ng base speed nito.'
+  '207': 'Ang mga Battleship ang gulugod ng isang fleet. Dahil sa mabibigat na kanyon, mataas na bilis at malalaking cargo hold, mga kalabang dapat seryosohin ang mga ito. Lumilipad ito gamit ang Hyperspace Engine: bawat level ng Hyperspace Engine ay nagdaragdag ng 30% ng base speed nito.'
+  '208': 'Sinasakop ng barkong ito, na may magandang armor, ang mga bagong planeta na kailangan ng umuusbong na imperyo para lumago. Sa bagong kolonya, binubuwag ang barko at ang lahat ng recyclable na materyal ay gagamitin sa pagpapaunlad ng bagong mundo. Direktang nakadepende sa Astrophysics Research kung ilang planeta ang puwede mong kolonisahin: ang unang level at bawat ikalawang level pagkatapos nito ay nagbibigay ng isa pang kolonya (bilang default). Lumilipad ito gamit ang Impulse Engine: bawat level ng Impulse Engine ay nagdaragdag ng 20% ng base speed nito.'
   '209': >-
     Kumukuha ang Recycler ng raw material mula sa mga debris field. 20,000 ang
     kapasidad nito sa pagdadala. Nagsisimula ito sa combustion drive, lilipat sa
     impulse drive kapag umabot sa level 17 ang Impulse Engine mo, at sa
     hyperspace drive kapag umabot sa level 15 ang Hyperspace Engine mo.
-  '210': >-
-    Ang mga Spy Probe ay maliliit at maliksing drone na nagdadala ng datos
-    tungkol sa mga fleet at planeta mula sa malalayong distansya.
+  '210': 'Ang mga Spy Probe ay maliliit at maliksing drone na nagdadala ng datos tungkol sa mga fleet at planeta mula sa malalayong distansya. Lumilipad ito gamit ang Combustion Engine: bawat level ng Combustion Engine ay nagdaragdag ng 10% ng base speed nito.'
   '211': >-
     Ginawa ang Bomber partikular para wasakin ang depensa ng isang
     planeta.<br>Gumagamit ito ng impulse drive at lilipat sa hyperspace drive
@@ -242,26 +205,17 @@ longDescription:
     Ang mga Solar Satellite ay simpleng platform ng mga solar cell sa mataas at
     nakapirming orbit. Nangongolekta sila ng sikat ng araw at ipinapadala ito
     pababa sa ground station sa pamamagitan ng laser.
-  '213': >-
-    Ang Destroyer ang hari ng mga barkong pandigma. Laban sa Light Laser
-    Turret, may rapid fire ito: pagkatapos ng bawat tama, may isa pa itong
-    putok sa 9 sa bawat 10 pagkakataon.
-  '214': >-
-    Walang tatalo sa lakas ng pagwasak ng Death Star, at kaya nitong sirain
-    ang mga buwan.
-  '215': 'Dalubhasa ang Battle Cruiser sa pagharang sa mga fleet ng kaaway.'
-  '216': >-
-    Ang kahalili ng sikat na Death Star: mas mabilis at mas matibay, may
-    malaking cargo hold, pero medyo mas mahina ang tama.
+  '213': 'Ang Destroyer ang hari ng mga barkong pandigma. Laban sa Light Laser Turret, may rapid fire ito: pagkatapos ng bawat tama, may isa pa itong putok sa 9 sa bawat 10 pagkakataon. Lumilipad ito gamit ang Hyperspace Engine: bawat level ng Hyperspace Engine ay nagdaragdag ng 30% ng base speed nito.'
+  '214': 'Walang tatalo sa lakas ng pagwasak ng Death Star, at kaya nitong sirain ang mga buwan. Lumilipad ito gamit ang Hyperspace Engine: bawat level ng Hyperspace Engine ay nagdaragdag ng 30% ng base speed nito.'
+  '215': 'Dalubhasa ang Battle Cruiser sa pagharang sa mga fleet ng kaaway. Lumilipad ito gamit ang Hyperspace Engine: bawat level ng Hyperspace Engine ay nagdaragdag ng 30% ng base speed nito.'
+  '216': 'Ang kahalili ng sikat na Death Star: mas mabilis at mas matibay, may malaking cargo hold, pero medyo mas mahina ang tama. Lumilipad ito gamit ang Hyperspace Engine: bawat level ng Hyperspace Engine ay nagdaragdag ng 30% ng base speed nito.'
   '217': >-
     Pag-unlad ng Heavy Cargo na may mas malaking kapasidad sa pagdadala.
     Tumatakbo ito sa hyperspace drive, kaya mas mabagal ito sa simula kaysa sa
     Heavy Cargo pero nauuna na habang tumataas ang level ng Hyperspace Engine
     mo.
-  '218': 'Ang pinakamasamang posibleng sitwasyon, bagaman napakabagal.'
-  '219': >-
-    Dahil sa malaking cargo space at bagong mga makina, mas mabilis itong
-    lumilipad at mas marami itong nakokolekta mula sa mga debris field.
+  '218': 'Ang pinakamasamang posibleng sitwasyon, bagaman napakabagal. Lumilipad ito gamit ang Hyperspace Engine: bawat level ng Hyperspace Engine ay nagdaragdag ng 30% ng base speed nito.'
+  '219': 'Dahil sa malaking cargo space at bagong mga makina, mas mabilis itong lumilipad at mas marami itong nakokolekta mula sa mga debris field. Lumilipad ito gamit ang Hyperspace Engine: bawat level ng Hyperspace Engine ay nagdaragdag ng 30% ng base speed nito.'
   '220': >-
     Ang Steel Colossus ay isang tunay na kuta sa kalawakan, protektado ng
     mga hindi matitinag na kalasag at makapal na armor. Kahit ang
@@ -453,21 +407,15 @@ secureResources: >-
   produksyon ng resource na iyon laban sa pandarambong sa mga atake, hanggang
   maximum na 10%.
 shortDescription:
-  '1': >-
-    Kumukuha ng ore ang mga Metal Mine, ang pundasyon ng bawat bago at
-    matatag na imperyo.
-  '2': >-
-    Ang Crystal ang pangunahing sangkap sa mga electronic circuit at ilang
-    alloy.
-  '3': >-
-    Ang Deuterium ang nagpapatakbo sa mga spaceship mo at kinukuha ito mula sa
-    kailaliman ng dagat. Bihira ito, kaya medyo mahal.
+  '1': 'Kumukuha ng ore ang mga Metal Mine, ang pundasyon ng bawat bago at matatag na imperyo. Bawat level ng Produksyon ng Metal ay nagdaragdag ng 2% sa output.'
+  '2': 'Ang Crystal ang pangunahing sangkap sa mga electronic circuit at ilang alloy. Bawat level ng Produksyon ng Crystal ay nagdaragdag ng 2% sa output.'
+  '3': 'Ang Deuterium ang nagpapatakbo sa mga spaceship mo at kinukuha ito mula sa kailaliman ng dagat. Bihira ito, kaya medyo mahal. Bawat level ng Produksyon ng Deuterium ay nagdaragdag ng 2% sa output.'
   '4': >-
     Ginagawang energy ng mga Solar Power Plant ang sikat ng araw. Kailangan ng
     energy ng bawat mine para tumakbo.
   '6': >-
     Bilang default, binabawasan ng bawat level ang oras ng research nang 8%.
-  '12': Gumagawa ng energy ang Fusion Power Plant sa pamamagitan ng pagsasanib ng deuterium fuel.
+  '12': 'Gumagawa ng energy ang Fusion Power Plant sa pamamagitan ng pagsasanib ng deuterium fuel. Pinapataas ng Energy Technology ang output nito.'
   '14': >-
     Nagbibigay ang Robot Factory ng mga construction robot na tumutulong sa
     pagtatayo ng mga gusali mo. Pinapabilis ng bawat level ang pag-upgrade ng
@@ -513,9 +461,7 @@ shortDescription:
   '111': >-
     Pinagbubuti ng mga espesyal na alloy ang armor ng mga barko at depensa.
     Bawat level ay nagdaragdag ng 10% sa bisa ng armor.
-  '113': >-
-    Ang pag-master sa iba't ibang uri ng energy ang susi sa maraming bagong
-    teknolohiya.
+  '113': 'Ang pag-master sa iba''t ibang uri ng energy ang susi sa maraming bagong teknolohiya. Pinapataas ang energy output ng Fusion Power Plant.'
   '114': >-
     Sa pagsasama ng ika-4 at ika-5 dimensyon, makakapag-research ka ng bagong
     uri ng drive na mas matipid at mas episyente.
@@ -557,9 +503,7 @@ shortDescription:
   '202': >-
     Ang Light Cargo ay maliksing barkong mabilis na naghahatid ng resource sa
     ibang planeta.
-  '203': >-
-    Mas marami ang kayang dalhin ng cargo ship na ito kaysa sa Light Cargo at
-    karaniwang mas mabilis dahil sa mas magandang drive.
+  '203': 'Mas marami ang kayang dalhin ng cargo ship na ito kaysa sa Light Cargo at lumilipad ito gamit ang Combustion Engine.'
   '204': >-
     Ang unang barkong panlaban na itinatayo ng bawat emperador. Maliksi pero
     marupok ang Light Fighter kapag nag-iisa; kapag marami, nagiging tunay

@@ -68,11 +68,8 @@ class EmpireController extends AbstractGameController
         }
 
         $avgBuildings = $this->averageBuildings($sumBuildings);
+        $this->addEnergyShortage($planetList, $PLANETS, $userModel, $config);
 
-        $currentPlanetCount = $this->planetPositions()->currentPlanetCount($this->state->USER);
-        $maxPlanetCount = $this->planetPositions()->maxPlanetCount($this->state->USER);
-        $enablePlanetStyles = $this->state->USER['enable_planet_styles'];
-        $chartPoints = $this->playerCharts()->getChartPoints($this->state->USER['id'], $this->state->USER, TIME_1_WEEK * 2);
 
         $this->addScript('empire.js');
 
@@ -82,14 +79,37 @@ class EmpireController extends AbstractGameController
             'collectTargets'                => $this->collectTargets($PLANETS),
             'collectDefaultTarget'          => (int) $this->state->USER['id_planet'],
             'umode'                         => (int) $this->state->USER['urlaubs_modus'],
-            'chartPoints'                   => $chartPoints,
+            'chartPoints'                   => $this->playerCharts()->getChartPoints($this->state->USER['id'], $this->state->USER, TIME_1_WEEK * 2),
             'empireList'                    => $planetList,
+            'hasEnergyShortage'             => $planetList['hasEnergyShortage'] ?? false,
             'avgBuildings'                  => $avgBuildings,
-            'currentPlanetCount'            => $currentPlanetCount,
-            'maxPlanetCount'                => $maxPlanetCount,
-            'enablePlanetStyles'            => $enablePlanetStyles,
+            'currentPlanetCount'            => $this->planetPositions()->currentPlanetCount($this->state->USER),
+            'maxPlanetCount'                => $this->planetPositions()->maxPlanetCount($this->state->USER),
+            'enablePlanetStyles'            => $this->state->USER['enable_planet_styles'],
             ...$this->displayFlags(),
         ]);
+    }
+
+    /**
+     * Adds the production lost to missing energy per planet (loss per resource, efficiency in %, solar satellites needed).
+     *
+     * @param array<string, mixed> $planetList template matrix, extended in place (hasEnergyShortage = some planet lacks energy)
+     * @param array<int, array<string, mixed>> $PLANETS recalculated planet rows
+     */
+    private function addEnergyShortage(array &$planetList, array $PLANETS, User $userModel, object $config): void
+    {
+        $production = $this->resourceProduction();
+        $planetList['hasEnergyShortage'] = false;
+        foreach ($PLANETS as $Planet) {
+            $id = $Planet['id'];
+            $shortage = $production->energyShortage($userModel, $this->models()->planet($Planet), $config);
+            foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $resourceID) {
+                $planetList['energyLoss'][$resourceID][$id] = $shortage === null ? 0 : $shortage['loss'][$resourceID];
+            }
+            $planetList['efficiency'][$id] = $shortage === null ? null : $shortage['efficiency'] * 100;
+            $planetList['satellites'][$id] = $shortage === null ? 0 : $shortage['satellites'];
+            $planetList['hasEnergyShortage'] = $planetList['hasEnergyShortage'] || $shortage !== null;
+        }
     }
 
     /**

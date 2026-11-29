@@ -169,6 +169,64 @@ class ResourceProduction
     }
 
     /**
+     * What a planet loses because its mines do not get enough energy (same formula as rebuildFor(): mine production x
+     * position/relic bonus x proc tech x catch-up x (1 - efficiency); consumption is not throttled, so it is not part of the loss).
+     *
+     * @return array{efficiency: float, loss: array<int, float>, deficit: float, satellites: int}|null null without a shortage
+     *         (also in vacation mode and without consumers); loss = lost production per hour by resource id; satellites =
+     *         solar satellites (at 100 %) that cover the deficit, 0 if the universe has none
+     * @throws FormulaException when a stored formula is invalid
+     */
+    public function energyShortage(User $user, Planet $planet, Config $config): ?array
+    {
+        $energy = $planet->energy;
+        $energyUsed = abs($planet->energyUsed);
+        if ($user->vacation || $energyUsed == 0 || $energy >= $energyUsed) {
+            return null;
+        }
+
+        $efficiency = max(0, $energy / $energyUsed);
+        $temp = $this->sumBuildings($user, $planet);
+        $relicBonus = $this->relicBonus()->forPlanet($user->id, $user->universe, $planet->id);
+        [$metalBonus, $crystalBonus, $deuteriumBonus, $catchUp] = $this->productionBonuses($user, $planet, $config, $relicBonus);
+        $bonus = [RESOURCE_METAL => $metalBonus, RESOURCE_CRYSTAL => $crystalBonus, RESOURCE_DEUT => $deuteriumBonus];
+        $procTech = [RESOURCE_METAL => METAL_PROC_TECH, RESOURCE_CRYSTAL => CRYSTAL_PROC_TECH, RESOURCE_DEUT => DEUTERIUM_PROC_TECH];
+
+        $loss = [];
+        foreach ($bonus as $id => $factor) {
+            $loss[$id] = $temp[$id]['plus'] * $factor * (1 + 0.02 * $user->level($procTech[$id])) * $catchUp
+                * (1 - $efficiency) * ($config->resource_multiplier / 2500);
+        }
+
+        return [
+            'efficiency' => $efficiency,
+            'loss' => $loss,
+            'deficit' => $energyUsed - $energy,
+            'satellites' => $this->satellitesFor($user, $planet, $energyUsed - $energy, $config, $relicBonus),
+        ];
+    }
+
+    /**
+     * Solar satellites (at 100 % production, with energy multiplier, solar event and energy relics) needed to cover $deficit energy.
+     *
+     * @param array<string, mixed> $relicBonus result of RelicBonus::forPlanet()
+     */
+    private function satellitesFor(User $user, Planet $planet, float $deficit, Config $config, array $relicBonus): int
+    {
+        $formula = $this->elements()->get(SHIP_SOLSAT)->productionFormula(RESOURCE_ENERGY);
+        if ($formula === null) {
+            return 0;
+        }
+
+        $perSatellite = $this->runFormula($formula, 1, $planet->tempMax, $user->level(ENERGY_TECH), 10);
+        $perSatellite *= $config->energy_multiplier
+            * ($this->solarOverride ?? $this->eventModifiers()->factor($user->universe, EventModifiers::SOLAR))
+            * (1 + ($relicBonus['values'][RelicCatalog::ENERGY] ?? 0) / 100);
+
+        return $perSatellite > 0 ? (int) ceil($deficit / $perSatellite) : 0;
+    }
+
+    /**
      * Mine bonus factors per resource (planet bonus, relics) and the late-joiner boost.
      *
      * @param array<string, mixed> $relicBonus result of RelicBonus::forPlanet()

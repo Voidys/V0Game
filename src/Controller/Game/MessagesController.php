@@ -295,7 +295,7 @@ class MessagesController extends AbstractGameController
         $list = (new MessageListing($this->db, $this->configs, $this->state, $this->spyReportCache))->listPage($MessCategory, $page, $fav, $searchtext, $grp);
 
         $pMarket = new MarketManager($this->db, $this->configs, $this->state);
-        $refrates = $pMarket->getReferenceRatios();
+        $refrates = $pMarket->getDeutRelativeRatios();
         $this->addScript('message.js');
 
         return $this->render('game/page.messages.default.html.twig', [

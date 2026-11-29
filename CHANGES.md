@@ -1623,3 +1623,20 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 - Settings (server, universe): section list + one section at a time + settings search (`admin/settings.js`, `#section-…` in the address, unsaved sections marked, invalid fields open their section); universe settings 27,300 → 3,000 px, server 5,900 → 1,070 px; section titles shortened.
 - Pages: comments and analytics paged (50/page, server-side filter), logs paged with category tabs and empty states, pages as a language matrix, dashboard with what needs attention (tickets, reviews, cron) and an even quick-link grid, information/hall of fame/maintenance/social login/giveaway in card grids, modules as tiles, dump as a checkbox grid, relics and bot log foldable, bot override form in one line, account editor tabs one shared include (scrolling strip), stacked tables on phones (`.table--stack`); texts cleaned up (de/en: hyphenation, no trailing colons, no English leftovers, plain words), 14 new keys in all 22 locales.
 - Form audit script (scratchpad) over all 56 admin pages at 1440/1024/390: no overlapping, touching or overflowing controls, no horizontal page scroll.
+
+## 202. Upstream ports (pr0game, November 2026)
+- Fixes: messages page crashed on trade hold messages (`fleets.mess` → `status`); admin search match mode never applied (`fucki`/`fuki`, pager keeps it); expedition return report after the empty-fleet correction; ticket category whitelist (no debug category 9); trade offers validate visibility (0–2) and max flight time (≥ 0); spy report, fleet log and messages values use deuterium-relative ratios.
+- Messages: forwarded copies leave the To line and reply-all, no To line when you are the only recipient, forwarding skips players who already have the message and revives a deleted copy; "forwarded by / originally sent" line, inbox sorted by received time; alliance application replies without the "the alliance" prefix.
+- Expedition texts picked from all numbered keys of the language (`ExpeditionTexts::random`; `sys_expe_nothing_9` was never drawn).
+- Shipyard/defence "buildable in" countdown (shared `AffordTime` trait with buildings/research); open marketplace offers as nav badge (`trades.buyer_fleet_id` index, migration 1795601000); account lobby lists enterable universes first, then by name.
+- Battle hall delay per universe (`battlehall_delay`, hours in the admin via the `hours_to_seconds` transform, default 6 h; game and public hall).
+- Resources and empire pages show production lost to missing energy (loss per hour/day/week, efficiency, solar satellites needed; `ResourceProduction::energyShortage`).
+- Rapidfire display setting (number, chance or both; `users_settings.rapidfireDisplay`, migration 1795601100).
+- Tech texts (all 22 locales): mines name their production tech bonus and energy dependency, fusion plant/energy technology state the 0.01 growth factor, shipyard build time divisor, every ship names its drive and speed bonus; heavy cargo no longer claims a better drive.
+
+## 203. Performance check against pr0game (1.26.16)
+- README table re-measured against pr0game a67b6dc9 on the same seeded late-game universe (rebuilt deterministic SQL generator, interleaved built-in-server requests, jobs on a restored DB): game pages -4 % geo. mean with 762 → 457 queries, statistics -77 %, spy reports -41 %, galaxy -24 %; statistics rebuild -90 %, fleet events -39 %, daily -33 %; small pages pay ~9 ms Symfony boot, cleaner +25 %.
+
+## 204. Release 1.26.16
+
+- `install/VERSION` 1.26.16 (tag `v1.26.16`): performance rounds (199, 200), admin layout and UX pass (201), upstream ports with translations for all 22 locales (202, migrations 1795601000–1795601100), README benchmark against pr0game (203).
