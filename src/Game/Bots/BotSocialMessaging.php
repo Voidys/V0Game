@@ -355,7 +355,7 @@ class BotSocialMessaging
         $rows = $db->select(
             'SELECT l.owner, l.mission FROM %%LOG_FLEETS%% l
              WHERE l.target_owner = :bot AND l.universe = :uni AND l.owner <> :bot2 AND l.mission IN (1, 2, 6, 9)
-               AND l.arrival_time > :from AND l.arrival_time <= :now
+               AND l.arrival_time > :from AND l.arrival_time <= :now AND l.hasCanceled = 0
                AND NOT EXISTS (SELECT 1 FROM %%BOT_PLAYERS%% b WHERE b.user_id = l.owner)
              ORDER BY l.arrival_time ASC;',
             [':bot' => $bot, ':bot2' => $bot, ':uni' => $uni, ':from' => $from, ':now' => $now],

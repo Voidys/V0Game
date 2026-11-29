@@ -3,6 +3,8 @@
  * compare card for the selected relic and a picker dialog per slot. Without JS the server-rendered forms in every
  * tile keep working. All nodes come from clones of the server markup or textContent (no innerHTML).
  */
+import { onPage } from '../app/page.js';
+
 const STAT = '.rl-main, .rl-subs li';
 
 /** @param {string} tag @param {string} [className] @param {string} [text] */
@@ -152,4 +154,4 @@ function init() {
 	dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 }
 
-window.onPageInit(init);
+onPage(import.meta.url, init);

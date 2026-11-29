@@ -710,6 +710,7 @@ fl_daily_cap_reached: Dageslimid von %1$d Flodde erreischt. Es wird in %2$d Schd
 fl_daily_attack_cap_reached: Dageslimid von %1$d Angriffe erreischt. Es wird in %2$d Schdund %3$d Minudde zurückgesetzt.
 fl_beginning: Schdart
 fl_blocked: ' agdsebdierd geine Einladung.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Angreiffne
 fl_bonus_defensive: Werteidigung

@@ -6,10 +6,30 @@
  * Markup: templates/game/chat.widget.html.twig (data island "chat-config" with URLs and texts).
  */
 import { qs, qsa, on, pageData, post } from '../app/core.js';
+import { onRender } from '../app/page.js';
 
-const config = pageData('chat-config');
-const panel = qs('#chat-panel');
-if (panel && config.poll) {
+/**
+ * Turbo: the module runs once per tab; the button, panel, menu and report dialog are data-turbo-permanent, so the
+ * widget (open state, messages, polling) lives on across page visits. start() builds it once, on the first page that
+ * has the panel; `resync` then only re-applies the state to the elements of each new page (menu toggle, badges, inert).
+ */
+let started = false;
+let resync = () => {};
+
+onRender(() => {
+  if (!started) {
+    const config = pageData('chat-config');
+    const panel = qs('#chat-panel');
+    if (panel && config.poll) {
+      started = true;
+      start(panel, config);
+    }
+  }
+  resync();
+});
+
+/** Builds the chat widget for the permanent panel: state, rendering, polling, document listeners (installed once). */
+function start(panel, config) {
   const OPEN_MS = 4000;
   const CLOSED_MS = 30000;
   const RETRY_MS = [15000, 60000];
@@ -494,6 +514,13 @@ if (panel && config.poll) {
   });
 
   // ------------------------------------------------------------------------------------ start
+
+  // a new page brings fresh menu entries and shell elements: apply open state, badges and inert again
+  resync = () => {
+    qsa('[data-chat-toggle]').forEach((button) => button.setAttribute('aria-expanded', String(state.open)));
+    syncInert();
+    renderBadges();
+  };
 
   if (saved.open === true && !phone.matches) {
     setOpen(true, false);

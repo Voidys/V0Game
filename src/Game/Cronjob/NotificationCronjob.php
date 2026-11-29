@@ -2,6 +2,9 @@
 
 namespace App\Game\Cronjob;
 
+use App\Game\Core\ConfigRegistry;
+use App\Game\Core\Database;
+use App\Game\Core\Singleton;
 use App\Game\Core\Language;
 use App\Game\Notifications\NotificationDetector;
 use App\Game\Notifications\NotificationDispatcher;
@@ -14,6 +17,15 @@ class NotificationCronjob extends AbstractCronjobTask
 {
     /** @var array<string, Language> language packs by code */
     private array $languages = [];
+
+    public function __construct(
+        Database $db,
+        ConfigRegistry $configs,
+        Singleton $state,
+        private readonly NotificationDispatcher $dispatcher,
+    ) {
+        parent::__construct($db, $configs, $state);
+    }
 
     /**
      * Detects the events since the last run, sends them (event first marked as seen, so a failing channel never causes
@@ -67,7 +79,7 @@ class NotificationCronjob extends AbstractCronjobTask
             $prefix = (int) $user['universe'] > 1 ? 'uni' . (int) $user['universe'] . '/' : '';
             $notifications[] = ['user_id' => (int) $event['user_id'], 'type' => $event['type'], 'title' => $title, 'body' => $body, 'url' => $prefix . $path];
         }
-        $this->gameUtility(NotificationDispatcher::class)->notifyBatch($notifications);
+        $this->dispatcher->notifyBatch($notifications);
     }
 
     private function language(string $code): Language

@@ -88,8 +88,11 @@ export function toggleShortcuts() {
   if (sheet.open) sheet.close(); else sheet.showModal();
 }
 
-/** Registers the global key handling and the [data-action="shortcuts"] buttons. */
+/** Registers the global key handling and the [data-action="shortcuts"] buttons for the page on screen; the returned cleanup removes them (the sheet lives in the body and goes with it). */
 export function initShortcuts() {
+  sheet = null;
+  const controller = new AbortController();
+  const { signal } = controller;
   let goUntil = 0;
   document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.isComposing) return;
@@ -123,11 +126,12 @@ export function initShortcuts() {
     } else {
       goUntil = 0;
     }
-  });
+  }, { signal });
   document.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('[data-action="shortcuts"]')) {
       event.preventDefault();
       toggleShortcuts();
     }
-  });
+  }, { signal });
+  return () => controller.abort();
 }

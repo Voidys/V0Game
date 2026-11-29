@@ -1,6 +1,7 @@
 import { qsa, post, pretty_number, pageData, NotifyBox } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
+import { onPage, visit } from '../app/page.js';
 import { closeTooltip, tooltipHtml } from '../app/tooltip.js';
 
 /**
@@ -10,9 +11,10 @@ import { closeTooltip, tooltipHtml } from '../app/tooltip.js';
  * GalaxyController::rows()) that replaces the shown one, so every shown system is requested (and charged) exactly once.
  * Server data (labels, urls) comes from the data island #galaxy-data (page.galaxy.default.html.twig), the shown
  * system from #galaxy-system inside the view (galaxy.system.html.twig); the controls are data-action markup
- * (see app/actions.js).
+ * (see app/actions.js). With Turbo the module runs once per tab: everything that reads the page happens in init() (onPage),
+ * the controls are delegated actions, and the document / window listeners of the page are removed again on leaving.
  */
-const galaxyData = pageData('galaxy-data');
+let galaxyData;
 // "galaxy:system" of the shown system and its position -> planet data (null: empty or destroyed), as stored in the local galaxy data
 let galakey;
 let systemdata;
@@ -25,11 +27,10 @@ const readSystem = () => {
   for (const { position, data } of system.systemRows ?? []) systemdata[position] = data;
   systemdata.timepoint = Date.now();
 };
-readSystem();
-const maxFleetSetting = galaxyData.maxFleetSetting;
-const planetlng = galaxyData.planetLng;
-const moonshortlng = galaxyData.moonShortLng;
-const confirmlng = galaxyData.confirmLng;
+let maxFleetSetting;
+let planetlng;
+let moonshortlng;
+let confirmlng;
 
 /** POSTs a mission request of the galaxy view to `fleetAjax` (JSON answer); `confirmed` repeats it after the player agreed. */
 const sendMission = (missionID, planetID, confirmed = false) => {
@@ -155,7 +156,8 @@ const showSystem = (next, push) => {
   bindView();
   announceSystem(galaxy, system);
   document.dispatchEvent(new Event('galaxy:shown'));
-  if (push) history.pushState({ galaxy, system }, '', `${galaxyData.urls.galaxy}/${galaxy}/${system}`);
+  // the entry looks like a Turbo one (restoration identifier), so going back to it from another page works through Turbo
+  if (push) history.pushState({ turbo: { restorationIdentifier: crypto.randomUUID() }, galaxy, system }, '', `${galaxyData.urls.galaxy}/${galaxy}/${system}`);
 };
 
 /**
@@ -179,7 +181,7 @@ const navigate = async (makeQuery, push = true) => {
     if (!next) throw new Error('galaxy: no view');
     showSystem(next, push);
   } catch (error) {
-    window.location.assign(`${galaxyData.urls.galaxy}?${query}`);
+    visit(`${galaxyData.urls.galaxy}?${query}`);
     return;
   } finally {
     loading = false;
@@ -221,9 +223,9 @@ const galaxyStore = {
 };
 
 /** Local galaxy data store: `universe` ("g:s" -> planets by position, with a timepoint), `playerids` and `allyids` (id -> name + timepoint). Entries with the newer timepoint win when data is merged. */
-const universe = galaxyStore.get('universe', {});
-const playerids = galaxyStore.get('playerids', {});
-const allyids = galaxyStore.get('allyids', {});
+let universe = {};
+let playerids = {};
+let allyids = {};
 
 const saveStore = () => {
   galaxyStore.set('universe', universe);
@@ -362,9 +364,9 @@ const annotateHover = (id, element) => {
 /** Number of mark colours (CSS: [data-mark="1".."5"] in galaxy-fleet.css). */
 const MARK_COLORS = 5;
 const defaultFilters = { inactive: false, range: false, moon: false, hideVacation: false, debris: 0, hlMine: false, hlBuddies: false };
-let filters = { ...defaultFilters, ...galaxyStore.get('filters', {}) };
+let filters = { ...defaultFilters };
 /** Marked players / alliances: { p: { id: colour 1..5 }, a: { id: colour } }, per universe. */
-const marks = { p: {}, a: {}, ...galaxyStore.get('marks', {}) };
+let marks = { p: {}, a: {} };
 
 /** Whether a row (data-flags token list, data-debris sum) passes every active filter. */
 const rowMatches = (row) => {
@@ -449,8 +451,24 @@ const bindView = () => {
   applyView();
 };
 
-/** One-time page setup: the sync button (it sits in the navigation form, outside the swapped view), the form submit, history. */
+/** Page setup: reads the page data and the stored galaxy data, hooks the sync button (it sits in the navigation form, outside the swapped view), the form submit, history and keys. Returns the cleanup. */
 const init = () => {
+  galaxyData = pageData('galaxy-data');
+  maxFleetSetting = galaxyData.maxFleetSetting;
+  planetlng = galaxyData.planetLng;
+  moonshortlng = galaxyData.moonShortLng;
+  confirmlng = galaxyData.confirmLng;
+  readSystem();
+  universe = galaxyStore.get('universe', {});
+  playerids = galaxyStore.get('playerids', {});
+  allyids = galaxyStore.get('allyids', {});
+  filters = { ...defaultFilters, ...galaxyStore.get('filters', {}) };
+  marks = { p: {}, a: {}, ...galaxyStore.get('marks', {}) };
+  loading = false;
+  queued = null;
+
+  const ac = new AbortController();
+  const { signal } = ac;
   const syncButton = document.getElementById('gala_sync');
   const syncLabel = syncButton.value;
   syncButton.addEventListener('click', () => {
@@ -461,19 +479,21 @@ const init = () => {
     event.preventDefault();
     navigate(() => formQuery());
   });
-  document.addEventListener('galaxy:shown', () => { syncButton.value = syncLabel; });
-  // the first entry knows its system, so going back to it needs no page load
+  document.addEventListener('galaxy:shown', () => { syncButton.value = syncLabel; }, { signal });
+  // the first entry knows its system, so going back to it needs no page load (the Turbo state of the entry is kept)
   const { galaxy, system } = document.getElementById('galaxy-view').dataset;
-  history.replaceState({ galaxy, system }, '');
+  history.replaceState({ ...history.state, galaxy, system }, '');
+  // capture phase: entries of the galaxy view are answered here, not by Turbo (which would fetch the whole page)
   window.addEventListener('popstate', (event) => {
-    if (event.state?.galaxy) navigate(() => ({ galaxy: event.state.galaxy, system: event.state.system }), false);
-    else window.location.reload();
-  });
+    if (!event.state?.galaxy) return;
+    event.stopImmediatePropagation();
+    navigate(() => ({ galaxy: event.state.galaxy, system: event.state.system }), false);
+  }, { capture: true, signal });
+  document.addEventListener('keydown', onKeydown, { signal });
   bindView();
   initFilters();
+  return () => ac.abort();
 };
-
-window.onPageInit(init);
 
 /** Keyboard navigation of the galaxy view: A / D or left / right arrows change the system, W / S or up / down the galaxy (not while focus is in a text, number or select field). */
 const KEY_DIRECTIONS = {
@@ -492,10 +512,10 @@ const isTyping = (target) => target instanceof Element
   && (target.closest('textarea, select, [contenteditable]') !== null
     || (target instanceof HTMLInputElement && !['button', 'submit', 'checkbox', 'radio'].includes(target.type)));
 
-document.addEventListener('keydown', (event) => {
+const onKeydown = (event) => {
   const direction = event.repeat || event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target) ? undefined : KEY_DIRECTIONS[event.key];
   if (direction) galaxySubmit(direction);
-});
+};
 
 registerActions({
   'galaxy-submit': (button) => galaxySubmit(button.dataset.direction),
@@ -529,3 +549,6 @@ registerActions({
     document.getElementsByName('SendMI')[0].value = document.getElementById('missiles').textContent.replace(/\D/g, '');
   },
 });
+
+// last: init() uses the keyboard handler above and may run at once
+onPage(import.meta.url, init);

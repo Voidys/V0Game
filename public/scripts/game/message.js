@@ -1,6 +1,7 @@
 import { qs, qsa, show, hide, post, cookie, NotifyBox, pageData, pretty_number } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
+import { onPage, visit } from '../app/page.js';
 
 /**
  * Messages: category preferences and message actions (favourite, delete, reply, forward, spy report toggle,
@@ -44,13 +45,13 @@ const initCategoryPreferences = () => {
 
     if (rememberLast && categoryItem) {
       url.searchParams.set('category', lastCategory);
-      window.location.replace(url.toString());
+      visit(url.toString(), { action: 'replace' });
       return;
     }
 
     if (openAll) {
       url.searchParams.set('category', '100');
-      window.location.replace(url.toString());
+      visit(url.toString(), { action: 'replace' });
       return;
     }
 
@@ -59,7 +60,7 @@ const initCategoryPreferences = () => {
       .find((chip) => !['100', '998', '999'].includes(chip.dataset.messageCategory));
     if (unread && !url.searchParams.has('searchtext')) {
       url.searchParams.set('category', unread.dataset.messageCategory);
-      window.location.replace(url.toString());
+      visit(url.toString(), { action: 'replace' });
       return;
     }
   } else {
@@ -150,7 +151,8 @@ const initWriteDialog = () => {
 };
 document.addEventListener('modal:load', initWriteDialog);
 
-window.onPageInit(() => {
+/** Messages page setup: write dialog data, category preferences, bulk form and select-all boxes. */
+const initMessages = () => {
   initWriteDialog();
   selectBox = qs('.select-box');
   if (qs('#message-open-all')) {
@@ -175,7 +177,7 @@ window.onPageInit(() => {
       }
     });
   }
-});
+};
 
 /** POSTs a message form to the server (JSON answer), shows the answer text in an alert and closes the modal afterwards. */
 const sendAndClose = async (url, data) => {
@@ -239,7 +241,7 @@ const toggleSpyReport = (messageId, collapseUrl, expandUrl) => {
 const toggleGrouping = (category, fav, url) => {
   const grouped = parseInt(cookie.get('msgGrouping') || 0);
   cookie.set('msgGrouping', grouped === 1 ? 0 : 1);
-  window.location.href = `${url}?category=${category}&fav=${fav}`;
+  visit(`${url}?category=${category}&fav=${fav}`);
 };
 
 /** A line in the receiver search box. */
@@ -718,7 +720,8 @@ function scavengers() {
 // spy report popup content arrives as modal fragment after the page init (scripts/app/dialog.js)
 document.addEventListener('modal:load', () => scavengers());
 
-window.onPageInit(() => {
+/** Spy report conclusions and the layout touches of the message list (phones). */
+const initMailList = () => {
   scavengers();
   // phones: search, filters and bulk actions start collapsed (kept open while a search is active)
   const tools = document.querySelector('.mail-tools');
@@ -745,4 +748,10 @@ window.onPageInit(() => {
       }
     });
   }
+};
+
+// one init per module (the page element listeners are on the swapped body, so no cleanup is needed)
+onPage(import.meta.url, () => {
+  initMessages();
+  initMailList();
 });

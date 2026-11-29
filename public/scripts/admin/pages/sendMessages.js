@@ -5,27 +5,31 @@
  */
 import { Dialog } from '../../app/dialog.js';
 import { postToDialog } from '../ajaxForm.js';
+import { onPage } from '../../app/page.js';
 
-const form = document.getElementById('message');
-const selects = ['ma-mode', 'ma-universe', 'ma-lang'].map((id) => document.getElementById(id)).filter(Boolean);
+onPage(import.meta.url, () => {
+  const form = document.getElementById('message');
+  if (!form) return;
+  const selects = ['ma-mode', 'ma-universe', 'ma-lang'].map((id) => document.getElementById(id)).filter(Boolean);
 
-/** "mode · universe · language" as currently selected */
-const recipientSummary = () => selects
-  .map((select) => (select.selectedOptions.length ? select.selectedOptions[0].textContent.trim() : ''))
-  .filter(Boolean)
-  .join(' · ');
+  /** "mode · universe · language" as currently selected */
+  const recipientSummary = () => selects
+    .map((select) => (select.selectedOptions.length ? select.selectedOptions[0].textContent.trim() : ''))
+    .filter(Boolean)
+    .join(' · ');
 
-const summary = document.getElementById('ma-summary');
-const update = () => { summary.textContent = recipientSummary(); };
-selects.forEach((select) => select.addEventListener('change', update));
-update();
+  const summary = document.getElementById('ma-summary');
+  const update = () => { summary.textContent = recipientSummary(); };
+  selects.forEach((select) => select.addEventListener('change', update));
+  update();
 
-form.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (form.elements.text.value.length === 0) {
-    Dialog.alert(form.dataset.emptyText);
-    return;
-  }
-  if (!(await Dialog.confirm(`${form.dataset.confirmText}\n${recipientSummary()}`))) return;
-  postToDialog(form, form.action);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (form.elements.text.value.length === 0) {
+      Dialog.alert(form.dataset.emptyText);
+      return;
+    }
+    if (!(await Dialog.confirm(`${form.dataset.confirmText}\n${recipientSummary()}`))) return;
+    postToDialog(form, form.action);
+  });
 });

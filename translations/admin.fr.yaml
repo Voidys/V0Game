@@ -118,6 +118,8 @@ ad_levels: Ajouter niveaux
 ad_number: ID
 ad_personal_name: Nom
 ad_personal_succes: Paramètres changés avec succès !
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Editer Données personelles
 ad_personal_vacat: Mode Vacances ?
 ad_pla_change_p: Changer la position de cette planète

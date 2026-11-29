@@ -2,12 +2,13 @@
 {% extends layout_template %}
 
 {% block title %}
-{{ LNG.Achievements }}{{ parent() }}{% endblock %}
+{{ LNG["Your_universes"] }}{{ parent() }}{% endblock %}
 
 {% block content %}
 
 
 <div class="account-login">
+  {% if playerUniverses %}
   <section class="acc-section" aria-labelledby="your-universes">
     <h1 class="acc-title" id="your-universes">{{ LNG["Your_universes"] }}</h1>
     <div class="universe-grid">
@@ -36,10 +37,11 @@
     {% endfor %}
     </div>
   </section>
+  {% endif %}
 
   {% if newUniverses %}
   <section class="acc-section" aria-labelledby="other-universes">
-    <h1 class="acc-title" id="other-universes">{{ LNG["Other_universes"] }}</h1>
+    <h2 class="acc-title" id="other-universes">{{ LNG["Other_universes"] }}</h2>
     <div class="universe-grid">
     {% for universe in newUniverses %}
       <article class="panel universe-card">

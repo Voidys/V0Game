@@ -251,6 +251,9 @@ class ShipyardController extends AbstractGameController
 
         [$civil, $military, $recycler] = $this->filterSelectors($elementList);
 
+        $filterContext = $this->hangarFilterContext();
+        $this->addHangarScripts($mode === 'fleet' && $filterContext['hangarFiltersEnabled']);
+
         return $this->render('game/page.shipyard.default.html.twig', [
             'umode'       => $USER['urlaubs_modus'],
             'elementList' => $elementList,
@@ -264,7 +267,7 @@ class ShipyardController extends AbstractGameController
             'civil' => $civil,
             'military' => $military,
             'recycler' => $recycler,
-            ...$this->hangarFilterContext(),
+            ...$filterContext,
         ]);
     }
 
@@ -622,5 +625,15 @@ class ShipyardController extends AbstractGameController
             'ok' => true,
             'filters' => $filters,
         ]);
+    }
+
+    /** Page modules of the hangar (listed in the body's data-page-scripts, so Turbo runs their init on every visit). */
+    private function addHangarScripts(bool $withFilter): void
+    {
+        $this->addScript('hangarOrder.js');
+        $this->addScript('lockedFold.js');
+        if ($withFilter) {
+            $this->addScript('hangarFilter.js');
+        }
     }
 }

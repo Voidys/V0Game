@@ -8,8 +8,7 @@ import { qsa, on, post, serialize, NotifyBox, pretty_number } from '../app/core.
 import { registerActions } from '../app/actions.js';
 import { Dialog } from '../app/dialog.js';
 import { env } from '../app/env.js';
-
-const months = env.months;
+import { onPage, reload } from '../app/page.js';
 
 /** rank select of a member (admin): saved at once; the surrounding form's action is the rank route */
 on(document, 'change', '.rankSelect', async (event, select) => {
@@ -30,7 +29,7 @@ registerActions({
     const data = await post(button.dataset.url, serialize(form), 'json');
     Dialog.alert(data.message, () => {
       if (data.error) return;
-      if (button.dataset.after === 'reload') window.location.reload();
+      if (button.dataset.after === 'reload') reload();
       else Dialog.close();
     });
   },
@@ -40,7 +39,8 @@ registerActions({
   },
 });
 
-window.onPageInit(() => {
+onPage(import.meta.url, () => {
+  const months = env.months;
   qsa('.points').forEach((cell) => { cell.innerHTML = pretty_number(cell.innerHTML, 0); });
   qsa('.registerTime').forEach((cell) => {
     const date = new Date(cell.innerHTML * 1000);

@@ -43,17 +43,23 @@ function preparePopover(pop) {
   pop.addEventListener('toggle', (event) => { if (event.newState === 'open') placePopover(pop); });
 }
 
-/** Prepares every popover on the page (also those added later) and keeps fallback placement on resize. */
+/** Prepares every popover on the page (also those added later) and keeps fallback placement on resize; the returned cleanup stops the observer and the resize listener. */
 export function initPopovers() {
   const scan = () => document.querySelectorAll('[popover]').forEach(preparePopover);
   scan();
   let queued = false;
-  new MutationObserver((records) => {
+  const observer = new MutationObserver((records) => {
     if (queued || !records.some((r) => [...r.addedNodes].some((n) => n instanceof Element))) return;
     queued = true;
     requestAnimationFrame(() => { queued = false; scan(); });
-  }).observe(document.body, { childList: true, subtree: true });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  const controller = new AbortController();
   window.addEventListener('resize', () => {
     try { document.querySelectorAll('[popover]:popover-open').forEach((pop) => placePopover(pop)); } catch { /* no :popover-open */ }
-  });
+  }, { signal: controller.signal });
+  return () => {
+    observer.disconnect();
+    controller.abort();
+  };
 }

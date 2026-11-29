@@ -37,6 +37,9 @@ class FleetTableController extends AbstractGameController
 {
     use CargoShortfall;
 
+    /** Most players that can be invited to one combat group (the creator not counted). */
+    public const MAX_ACS_INVITEES = 15;
+
     /**
      * Creates an alliance combat group (AKS) led by the player's outgoing attack fleet $fleetID: inserts the group with a random name (`AG<number>`), a
      * public id, the fleet's arrival time and target, adds the player as first participant and sets `group` on the fleet and its LOG_FLEETS row.
@@ -232,6 +235,47 @@ class FleetTableController extends AbstractGameController
     }
 
     /**
+     * Why the player cannot be invited (unknown, already invited, blocking messages, group full, sender rate limited), or null.
+     *
+     * @param array<int, string> $invitedUsers user id => name of the participants
+     */
+    private function inviteRefusal(int $newUserID, string $newUser, array $invitedUsers): ?string
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
+        $blocked = $this->playerLookup()->get_block_status($USER['id'], $newUserID);
+        $blockedInverted = $this->playerLookup()->get_block_status($newUserID, $USER['id']);
+
+        if (empty($newUserID)) {
+            return $LNG['fl_player'] . " " . $newUser . " " . $LNG['fl_dont_exist'];
+        }
+        if (isset($invitedUsers[$newUserID])) {
+            return $LNG['fl_player'] . " " . $newUser . " " . $LNG['fl_already_invited'];
+        }
+        if ($blocked['block_dm'] == 1 || $blockedInverted['block_dm'] == 1 || $this->blocksPrivateMessages((int) $newUserID)) {
+            return $LNG['fl_player'] . " " . $newUser . " " . $LNG['fl_blocked'];
+        }
+        if (count($invitedUsers) > self::MAX_ACS_INVITEES) {
+            return $LNG['fl_acs_full'];
+        }
+        if (!$this->rateLimits->allowPrivateMessage((int) $USER['id'])) {
+            return $LNG['mg_rate_limited'];
+        }
+
+        return null;
+    }
+
+    /** Whether the player switched off private messages (settings_blockPM); invitations are messages too. */
+    private function blocksPrivateMessages(int $userId): bool
+    {
+        return (int) $this->db->selectSingle(
+            'SELECT `settings_blockPM` FROM %%USERS_SETTINGS%% WHERE `user_id` = :id;',
+            [':id' => $userId],
+            'settings_blockPM',
+        ) === 1;
+    }
+
+    /**
      * The players invited to a combat group (user id => name).
      *
      * @return array<int|string, string>
@@ -297,17 +341,9 @@ class FleetTableController extends AbstractGameController
             ':universe' => $this->universe()->current(),
             ':username' => $newUser,
         ], 'id');
-        $blocked    = $this->playerLookup()->get_block_status($USER['id'], $newUserID);
-        $blockedInverted = $this->playerLookup()->get_block_status($newUserID, $USER['id']);
-
-        if (empty($newUserID)) {
-            return $LNG['fl_player'] . " " . $newUser . " " . $LNG['fl_dont_exist'];
-        }
-        if (isset($invitedUsers[$newUserID])) {
-            return $LNG['fl_player'] . " " . $newUser . " " . $LNG['fl_already_invited'];
-        }
-        if ($blocked['block_dm'] == 1 || $blockedInverted['block_dm'] == 1) {
-            return $LNG['fl_player'] . " " . $newUser . " " . $LNG['fl_blocked'];
+        $refusal = $this->inviteRefusal((int) $newUserID, $newUser, $invitedUsers);
+        if ($refusal !== null) {
+            return $refusal;
         }
 
         $statusMessage = $LNG['fl_player'] . " " . $newUser . " " . $LNG['fl_add_to_attack'];

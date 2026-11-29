@@ -22,7 +22,7 @@
     </div>
     {% if hofExists %}
     <footer class="card__foot">
-      <form method="POST" action="{{ path('admin_hall_of_fame_export') }}" class="inline-form">
+      <form method="POST" action="{{ path('admin_hall_of_fame_export') }}" class="inline-form" data-turbo="false">
         <button type="submit" class="button btn--small">{{ icon('download') }}{{ LNG.hof_export }}</button>
       </form>
       <form method="POST" action="{{ path('admin_hall_of_fame_clear') }}" class="inline-form">

@@ -1,4 +1,5 @@
-import { qs, qsa, now, getRestTimeFormat, setVisibleInterval } from '../app/core.js';
+import { qs, qsa, now, getRestTimeFormat, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
+import { onPage } from '../app/page.js';
 import { env } from '../app/env.js';
 
 /**
@@ -34,18 +35,18 @@ function initAccordions() {
   });
 }
 
-/** Starts the two 1 s intervals and the accordions. A finished repair countdown restarts with the 3-day (259200 s) cycle and switches the label to its alternative text. */
+/** Starts the two 1 s intervals (stopped on leaving the page) and the accordions. A finished repair countdown restarts with the 3-day (259200 s) cycle and switches the label to its alternative text. */
 function init() {
   const umode = qs('.timer')?.dataset.umode == 1;
 
-  setVisibleInterval(() => {
+  const fleetsTimer = setVisibleInterval(() => {
     qsa('.fleets').forEach((el) => {
       const s = Number(el.dataset.fleetTime) - elapsed();
       el.textContent = s <= 0 ? '-' : getRestTimeFormat(s);
     });
   }, 1000);
 
-  setVisibleInterval(() => {
+  const timersTimer = setVisibleInterval(() => {
     qsa('.timer').forEach((el) => {
       el.textContent = getRestTimeFormat(Math.max(0, remaining(el, umode)));
     });
@@ -72,6 +73,11 @@ function init() {
   }, 1000);
 
   initAccordions();
+
+  return () => {
+    clearVisibleInterval(fleetsTimer);
+    clearVisibleInterval(timersTimer);
+  };
 }
 
-window.onPageInit(init);
+onPage(import.meta.url, init);

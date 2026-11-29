@@ -56,7 +56,7 @@ class FlyingFleetController extends AbstractAdminController
             if (!$this->mayActOnFleetOwner($id)) {
                 $this->deny();
             }
-            $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = :lock WHERE `fleetID` = :id AND `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe);", [
+            $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = :lock, `lock_time` = NULL WHERE `fleetID` = :id AND `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe);", [
                 ':lock' => $SQL,
                 ':id' => $id,
                 ':universe' => $this->universe()->getEmulated(),
@@ -70,7 +70,7 @@ class FlyingFleetController extends AbstractAdminController
     #[GameRoute('admin', 'admin/flying-fleets/unlock-all', 'flyingFleet', 'unlockAll', ['POST'])]
     public function unlockAll(): Response
     {
-        $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe);", [
+        $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL WHERE `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe);", [
             ':universe' => $this->universe()->getEmulated(),
         ]);
 

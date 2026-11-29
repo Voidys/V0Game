@@ -117,11 +117,6 @@
 		<div id="battle-statistics" class="battle-stats-container"></div>
 	</section>
 </article>
-{% endblock %}
-
-{# ===== Statistics data (JSON island) & script ===== #}
-{% block script %}{{ parent() }}
-<script type="module" src="./scripts/game/raportshare.js?v={{ asset_version }}"></script>
 {% if Info is not defined or Info is null %}
 {{ data_island('raport-data', {
   raportData: Raport,
@@ -145,6 +140,11 @@
     round: LNG.sys_attack_round
   }
 }) }}
-<script type="module" src="./scripts/game/raport.js?v={{ asset_version }}"></script>
 {% endif %}
+<script type="module" src="./scripts/game/raport.js?v={{ asset_version }}"></script>
+{% endblock %}
+
+{# ===== script (the data island sits in the body: Turbo replaces the body, the head only merges) ===== #}
+{% block script %}{{ parent() }}
+<script type="module" src="./scripts/game/raportshare.js?v={{ asset_version }}"></script>
 {% endblock %}

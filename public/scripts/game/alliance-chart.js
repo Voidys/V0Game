@@ -3,6 +3,8 @@
 // near the cursor ("nearby" mode) instead of every member at that time. Chart.js (charts.js) is imported on demand,
 // when the chart scrolls into view, so the page itself stays light.
 
+import { onPage } from '../app/page.js';
+
 let getRelativePosition;
 
 /** points within nearbyDistance px of the cursor, all at the time index of the closest one */
@@ -37,12 +39,13 @@ const finiteOrNull = (values) => values.map((v) => (typeof v === 'number' && isF
 
 /** loads Chart.js and draws the chart */
 async function drawChart(canvas, data) {
+  if (!canvas.isConnected) return null;
   const charts = await import('../app/charts.js');
   const { Chart, Interaction, applyPageTheme, formatPoints, timeAgoTicks, tooltip } = charts;
   getRelativePosition = charts.getRelativePosition;
   Interaction.modes.nearby = nearbyMode;
   applyPageTheme();
-  new Chart(canvas, {
+  return new Chart(canvas, {
     type: 'line',
     data: {
       labels: data.timesAgo,
@@ -75,19 +78,24 @@ async function drawChart(canvas, data) {
   });
 }
 
-window.onPageInit(() => {
+onPage(import.meta.url, () => {
   const el = document.getElementById('alliance-chart-data');
   const canvas = document.getElementById('allianceChart');
   if (!el || !canvas) {
     return;
   }
   const data = JSON.parse(el.textContent);
+  let chart = null;
   // Chart.js is fetched and the chart built only when it comes near the viewport
   const observer = new IntersectionObserver((entries) => {
     if (entries.some((entry) => entry.isIntersecting)) {
       observer.disconnect();
-      drawChart(canvas, data);
+      drawChart(canvas, data).then((drawn) => { chart = drawn; });
     }
   }, { rootMargin: '200px' });
   observer.observe(canvas.parentNode);
+  return () => {
+    observer.disconnect();
+    chart?.destroy();
+  };
 });

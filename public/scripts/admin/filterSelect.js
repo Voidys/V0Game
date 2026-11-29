@@ -76,6 +76,6 @@ export function initFilterSelect() {
 
   document.addEventListener('dblclick', (event) => {
     const select = event.target instanceof Element ? event.target.closest('select[data-submit-on-dblclick]') : null;
-    if (select?.value) select.form.submit();
+    if (select?.value) select.form.requestSubmit();
   });
 }

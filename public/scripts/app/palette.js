@@ -6,6 +6,7 @@
  * palette_planets, palette_go, palette_galaxy); English fallbacks otherwise.
  */
 import { pageData } from './core.js';
+import { visit } from './page.js';
 
 const FALLBACK = {
   palette_placeholder: 'Go to a page, planet or coordinates (1:42)',
@@ -76,7 +77,7 @@ function collect() {
     const label = clean(a.querySelector('.nav__label')?.textContent || a.getAttribute('aria-label') || a.title || a.dataset.tip || a.textContent);
     if (!label || seen.has(a.href)) return;
     seen.add(a.href);
-    items.push({ group: uiText('palette_pages'), label, icon: iconFor(a), run: () => { location.href = a.href; } });
+    items.push({ group: uiText('palette_pages'), label, icon: iconFor(a), run: () => visit(a.href) });
   });
   const planets = new Set();
   document.querySelectorAll('[data-planet-goto]').forEach((el) => {
@@ -102,7 +103,7 @@ function filter(query) {
     const url = galaxyUrl(coords[1], coords[2]);
     if (url) {
       const text = `${coords[1]}:${coords[2]}${coords[3] ? `:${coords[3]}` : ''}`;
-      items.push({ group: uiText('palette_go'), label: `${uiText('palette_galaxy')} ${text}`, hint: text, icon: null, run: () => { location.href = url; } });
+      items.push({ group: uiText('palette_go'), label: `${uiText('palette_galaxy')} ${text}`, hint: text, icon: null, run: () => visit(url) });
     }
   }
   const words = q.split(/\s+/).filter(Boolean);
@@ -264,12 +265,22 @@ export function togglePalette() {
   input.focus();
 }
 
-/** [data-action="palette"] buttons open it (delegated, so late markup works too). */
+/** [data-action="palette"] buttons open it (delegated, so late markup works too); the returned cleanup removes the listener and drops the dialog (it lives in the body that is replaced). */
 export function initPalette() {
+  dialog = null;
+  input = null;
+  list = null;
+  shown = [];
+  selected = 0;
+  const controller = new AbortController();
   document.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('[data-action="palette"]')) {
       event.preventDefault();
       togglePalette();
     }
-  });
+  }, { signal: controller.signal });
+  return () => {
+    controller.abort();
+    if (dialog?.open) dialog.close();
+  };
 }

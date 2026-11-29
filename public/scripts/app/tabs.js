@@ -4,7 +4,7 @@
  * remembered per root in localStorage under `tabs:<data-tabs value>`, and a URL hash `#tab-<key>` wins over it.
  * Panels without JS stay readable: the template renders all panels, the first one visible.
  */
-import { ready } from './core.js';
+import { onRender } from './page.js';
 
 /** Activates one tab and shows its panel, moving focus if asked and remembering the choice. */
 function select(root, key, focus) {
@@ -54,4 +54,4 @@ function init(root) {
   });
 }
 
-ready(() => document.querySelectorAll('[data-tabs]').forEach(init));
+onRender(() => document.querySelectorAll('[data-tabs]').forEach(init));

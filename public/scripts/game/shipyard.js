@@ -1,12 +1,16 @@
 import { qs, qsa, setVisibleInterval, clearVisibleInterval, now, getRestTimeFormat, getFormatedDate, pretty_number, pageData } from '../app/core.js';
 import { env } from '../app/env.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Shipyard / defense queue display: replays the build queue from the page-load state plus the elapsed
  * server time (so hidden tabs cannot freeze it) and keeps the cancel list and the timers current.
- * The queue comes from the data island #shipyard-data ({data, bdOperating, bdAvailable}).
+ * The queue comes from the data island #shipyard-data ({data, bdOperating, bdAvailable}), read by the init of every
+ * page visit (Turbo); the intervals are stopped when the page is left.
  */
-const { data, bdOperating, bdAvailable } = pageData('shipyard-data');
+let data = {};
+let bdOperating = '';
+let bdAvailable = '';
 
 let umode = false;
 let queueSnapshot = [];
@@ -218,9 +222,20 @@ function ShipyardList() {
     }
 }
 
-window.onPageInit(function () {
+onPage(import.meta.url, function () {
+    ({ data, bdOperating, bdAvailable } = pageData('shipyard-data'));
+    umode = false;
+    queueSnapshot = [];
+    initialHanger = 0;
+    initialAvailable = {};
+    lastQueueLength = null;
+    lastFirstCount = null;
+    lastCompletedById = {};
+    ShipyardInterval = null;
+    Shipyard = [];
+    Amount = null;
     ShipyardInit();
-    setVisibleInterval(function () {
+    const timerInterval = setVisibleInterval(function () {
         qsa('.timer').forEach(function (el) {
             let s = Number(el.dataset.time);
             if (!umode) {
@@ -229,4 +244,11 @@ window.onPageInit(function () {
             el.textContent = s <= 0 ? env.ready : getRestTimeFormat(s);
         });
     }, 1000);
+    return function () {
+        clearVisibleInterval(timerInterval);
+        if (ShipyardInterval) {
+            clearVisibleInterval(ShipyardInterval);
+            ShipyardInterval = null;
+        }
+    };
 });

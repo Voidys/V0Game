@@ -710,6 +710,7 @@ fl_daily_cap_reached: Naabot na ang araw-araw na limit na %1$d na fleet. Magre-r
 fl_daily_attack_cap_reached: Naabot na ang araw-araw na limit na %1$d na atake. Magre-reset ito sa loob ng %2$dh %3$dmin.
 fl_beginning: Pinagmulan
 fl_blocked: ' ay hindi tumatanggap ng imbitasyon.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Armas
 fl_bonus_defensive: Armor

@@ -295,7 +295,6 @@ final class Installer
         $context = $this->viewData + [
             'step' => $this->state->requestQuery['step'] ?? null,
             'scripts' => [],
-            'execscript' => '',
         ];
 
         throw \App\Game\Core\EndOfRequest::withResponse(
@@ -313,9 +312,9 @@ final class Installer
     private function install(Language $LNG, string $enableInstallToolFile): void
     {
         $step = (int) $this->input()->int('step');
-        // the build and setup steps never run against a game that already has an administrator; the options step
-        // only for the browser session that just created it
-        if (($step === 3 || $step === 4) && $this->installer->hasAdmin()) {
+        // the requirements, database, build and setup steps never run against a game that already has an
+        // administrator; the options step only for the browser session that just created it
+        if ($step >= 1 && $step <= 4 && $this->installer->hasAdmin()) {
             $this->http()->redirectTo('./');
         }
         if ($step === 5 && !($this->installer->hasAdmin() && $this->sessions()->load()->adminAccess == 1)) {

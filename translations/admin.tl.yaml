@@ -118,6 +118,8 @@ ad_levels: Antas
 ad_number: ID
 ad_personal_name: Username
 ad_personal_succes: Na-save ang mga setting
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: I-edit ang personal na datos
 ad_personal_vacat: Bakasyon mode
 ad_pla_change_p: Coordinate ng planeta

@@ -321,6 +321,7 @@ CREATE TABLE `%PREFIX%cronjobs` (
   `class` varchar(32) NOT NULL,
   `nextTime` int(11) DEFAULT NULL,
   `lock` varchar(32) DEFAULT NULL,
+  `lock_time` int(11) DEFAULT NULL,
   UNIQUE KEY `cronjobID` (`cronjobID`),
   KEY `isActive` (`isActive`,`nextTime`,`lock`,`cronjobID`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -473,6 +474,7 @@ CREATE TABLE `%PREFIX%fleet_event` (
   `time` int(11) NOT NULL,
   `universe` tinyint(3) unsigned NOT NULL DEFAULT 1,
   `lock` varchar(32) DEFAULT NULL,
+  `lock_time` int(11) DEFAULT NULL,
   PRIMARY KEY (`fleetID`),
   KEY `lock` (`lock`,`time`),
   KEY `universe` (`universe`,`lock`,`time`)

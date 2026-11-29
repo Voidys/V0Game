@@ -126,6 +126,8 @@ ad_levels: Úroveň
 ad_number: ID
 ad_personal_name: Uživatelské jméno
 ad_personal_succes: Nastavení uloženo
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Upravit osobní údaje
 ad_personal_vacat: Režim dovolené
 ad_pla_change_p: Souřadnice planety

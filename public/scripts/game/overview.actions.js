@@ -7,6 +7,7 @@ import { qs, post, pageData } from '../app/core.js';
 import { tabs } from '../app/ui.js';
 import { registerActions } from '../app/actions.js';
 import { Dialog } from '../app/dialog.js';
+import { visit, reload } from '../app/page.js';
 
 /** the modal's content is new each time it opens, the module itself runs once: set up on every load */
 const init = () => tabs(document.getElementById('planet-actions-tabs'));
@@ -19,7 +20,7 @@ async function checkrename() {
   }
   const response = await post(qs('[data-action="rename-planet"]').dataset.url, { name: qs('#name').value }, 'json');
   Dialog.alert(response.message, () => {
-    if (!response.error) location.reload();
+    if (!response.error) reload();
   });
 }
 
@@ -31,7 +32,7 @@ async function checkdelete() {
   const response = await post(qs('[data-action="delete-planet"]').dataset.url, { password }, 'json');
   Dialog.alert(response.message, () => {
     const { mainPlanet, overviewUrl } = pageData('overview-actions-data');
-    if (response.ok) location.href = `${overviewUrl}?cp=${mainPlanet}`;
+    if (response.ok) visit(`${overviewUrl}?cp=${mainPlanet}`);
   });
 }
 

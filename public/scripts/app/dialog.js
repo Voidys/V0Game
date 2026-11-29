@@ -4,7 +4,7 @@
  *
  * Dialog.open(url[, width]) loads a game page as a fragment (request header X-Game-Fragment: the
  *   server answers with the content only and skips the full page work, see RuntimeContext::$ajax),
- *   runs its scripts, keeps its forms and same-page links inside the modal.
+ *   runs its scripts (page modules via initModules), keeps its forms and same-page links inside the modal.
  * Dialog.show(element | <template>[, {width}]) shows inline content (hidden markup of the page).
  * Dialog.alert(message[, callback]) themed message box. Dialog.close() closes the topmost modal.
  * Dialog.confirm(message[, {okLabel, cancelLabel, danger}]) -> Promise<boolean>: themed replacement of window.confirm
@@ -16,12 +16,22 @@
  * that had it before the modal opened. Native confirm(), alert() and prompt() are not used anywhere.
  */
 import { on, pageData } from './core.js';
+import { initModules, visit } from './page.js';
 
 const CLOSE_BUTTON = '<button type="button" class="modal__close" data-dialog-close aria-label="Close">'
   + '<svg class="icon" aria-hidden="true"><use href="./styles/resource/icons/lucide.svg#i-x"></use></svg></button>';
 
 let contentDialog = null;
 let loadToken = 0;
+/** cleanup of the page modules the content modal's fragment started (see runScripts) */
+let fragmentCleanup = null;
+
+/** Runs and forgets the cleanup of the fragment shown in the content modal. */
+function endFragment() {
+  const cleanup = fragmentCleanup;
+  fragmentCleanup = null;
+  cleanup?.();
+}
 
 /** Sets the modal width (px) via the --modal-width custom property; empty resets to the CSS default. */
 function sizeFor(dialog, width) {
@@ -63,6 +73,7 @@ function buildContentDialog() {
   dialog.addEventListener('close', () => {
     if (dialog.open) return; // the close event is async: reopened meanwhile
     loadToken++;
+    endFragment();
     dialog.querySelector('.modal__body').replaceChildren();
     delete dialog.dataset.url;
   });
@@ -103,40 +114,39 @@ function buildContentDialog() {
   return dialog;
 }
 
-/** re-creates the (inert, parsed) scripts so they run; onPageInit callbacks wait for all of them */
+/**
+ * re-creates the (inert, parsed) scripts so they run; the page modules they load (onPage in ./page.js) are then
+ * initialised for the fragment, also when the module was loaded before (a second opening of the same modal).
+ * Returns the cleanup of those inits.
+ */
 async function runScripts(container) {
-  const pending = [];
-  const pageInit = window.onPageInit;
-  window.onPageInit = (fn) => { pending.push(fn); };
-  try {
-    for (const old of [...container.querySelectorAll('script')]) {
-      const script = document.createElement('script');
-      for (const { name, value } of old.attributes) script.setAttribute(name, value);
-      if (old.src) {
-        const loaded = new Promise((resolve) => {
-          script.addEventListener('load', resolve, { once: true });
-          script.addEventListener('error', resolve, { once: true });
-          setTimeout(resolve, 4000);
-        });
-        script.async = false;
-        old.replaceWith(script);
-        await loaded;
-      } else {
-        script.textContent = old.textContent;
-        old.replaceWith(script);
-      }
+  const modules = [];
+  for (const old of [...container.querySelectorAll('script')]) {
+    const script = document.createElement('script');
+    for (const { name, value } of old.attributes) script.setAttribute(name, value);
+    if (old.src) {
+      const loaded = new Promise((resolve) => {
+        script.addEventListener('load', resolve, { once: true });
+        script.addEventListener('error', resolve, { once: true });
+        setTimeout(resolve, 4000);
+      });
+      script.async = false;
+      old.replaceWith(script);
+      await loaded;
+      if (script.type === 'module') modules.push(new URL(script.src, document.baseURI).pathname.split('/').pop());
+    } else {
+      script.textContent = old.textContent;
+      old.replaceWith(script);
     }
-    // inline module scripts run asynchronously right after insertion
-    await new Promise((resolve) => { setTimeout(resolve, 0); });
-  } finally {
-    window.onPageInit = pageInit;
   }
-  for (const fn of pending) fn();
+  // inline module scripts run asynchronously right after insertion
+  await new Promise((resolve) => { setTimeout(resolve, 0); });
+  return initModules(modules, container);
 }
 
 /**
  * Fetches a game page as a fragment (header X-Game-Fragment: 1) and shows it in the modal: network errors render an
- * error text, a POST that redirected to a different page navigates the whole window instead. The body is taken from
+ * error text, a POST that redirected to a different page navigates the whole page (Turbo visit) instead. The body is taken from
  * `[data-modal-root]`, `#content`, `main` or the document body, its scripts are re-run (runScripts) and `modal:load` is
  * dispatched on the document. A newer load or a close makes an older response stale and is dropped.
  * @param {HTMLDialogElement} dialog
@@ -162,7 +172,7 @@ async function load(dialog, url, init = {}) {
 
   // a form that led to another page (e.g. after deleting a planet): follow it with the whole page
   if (response?.redirected && init.method === 'POST' && pageOf(response.url) !== pageOf(url)) {
-    location.href = response.url;
+    visit(response.url);
     return;
   }
 
@@ -173,7 +183,10 @@ async function load(dialog, url, init = {}) {
   dialog.classList.remove('is-loading');
   body.removeAttribute('aria-busy');
   body.scrollTop = 0;
-  await runScripts(body);
+  endFragment();
+  const cleanup = await runScripts(body);
+  if (token !== loadToken) { cleanup(); return; }
+  fragmentCleanup = cleanup;
   document.dispatchEvent(new CustomEvent('modal:load', { detail: { root: body } }));
 }
 
@@ -329,6 +342,14 @@ export const Dialog = {
   /** achievement texts are inline <template>s on the achievements page */
   ach: (id) => Dialog.show(document.getElementById(`achievement-info-${id}`), { width: 480 }),
 };
+
+// Turbo replaces the body: open modals go with it, the shared content modal is rebuilt on the next use
+document.addEventListener('turbo:before-render', () => {
+  document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
+  loadToken++;
+  endFragment();
+  contentDialog = null;
+});
 
 on(document, 'click', '[data-dialog-close]', (event) => {
   event.preventDefault();

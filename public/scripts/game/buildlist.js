@@ -1,5 +1,6 @@
 import { qs, setVisibleInterval, clearVisibleInterval, now, getRestTimeFormat } from '../app/core.js';
 import { env } from '../app/env.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Buildings page: countdown and progress bar of the building under construction. `data-time` of the #progressbar is the
@@ -42,7 +43,7 @@ function Buildlist() {
   setProgress(rest);
 }
 
-window.onPageInit(() => {
+onPage(import.meta.url, () => {
   const timer = qs('.timer');
   const bar = qs('#progressbar');
   time = Number(qs('#time')?.dataset.time);
@@ -57,4 +58,5 @@ window.onPageInit(() => {
   }
   interval = setVisibleInterval(Buildlist, 1000);
   Buildlist();
+  return () => clearVisibleInterval(interval);
 });

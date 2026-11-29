@@ -6,6 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Game\Bots\BotRelations;
 use App\Game\Bots\BotSocial;
+use App\Game\Bots\BotSocialMessaging;
 use App\Tests\Support\GameTestCase;
 
 /**
@@ -53,5 +54,26 @@ final class BotSocialTest extends GameTestCase
         $this->assertGreaterThanOrEqual(0.0, (float) $rel->get($b, $h)['grudge']);
         $this->assertSame(BotRelations::EVENT_MSG_HOSTILE, $rel->moodEvent('hostile'));
         $this->assertNull($rel->moodEvent('neutral'));
+    }
+
+    public function testRecalledAttacksAreNotThreats(): void
+    {
+        [$bot] = $this->createPlayer();
+        [$human] = $this->createPlayer();
+        $now = time();
+        foreach ([987101 => 0, 987102 => 1] as $id => $canceled) {
+            $this->db->insert(
+                'INSERT INTO %%LOG_FLEETS%% SET id = :id, `group` = 0, universe = 1, mission = 1, owner = :o, target_owner = :t, start_id = 0, end_id = 0, arrival_time = :a, hasCanceled = :c;',
+                [':id' => $id, ':o' => $human['id'], ':t' => $bot['id'], ':a' => $now - 60, ':c' => $canceled],
+            );
+        }
+
+        try {
+            self::container()->get(BotSocialMessaging::class)->stepThreats(['bot' => (int) $bot['id'], 'uni' => 1, 'persona' => [], 'me' => $bot]);
+            $relation = self::container()->get(BotRelations::class)->get((int) $bot['id'], (int) $human['id']);
+            $this->assertSame(1, (int) $relation['interactions'], 'only the attack that really arrived counts');
+        } finally {
+            $this->db->delete('DELETE FROM %%LOG_FLEETS%% WHERE id IN (987101, 987102);');
+        }
     }
 }

@@ -32,6 +32,22 @@ A map of the code base for people who fork V0Game or start working on it.
 Never read superglobals or call `header()`/`setcookie()` in game code: request data comes from the game state and
 `$this->input()`, responses are Symfony Response objects.
 
+## Front end: Turbo Drive
+
+Links and forms do not reload the page: [Turbo Drive](https://turbo.hotwired.dev/) (`public/scripts/lib/turbo.js`)
+fetches the next page and swaps the `<body>`. Moving to another area (game, account, admin, public pages) still
+reloads, because each area marks its own CSS and entry script with `data-turbo-track="reload"`.
+
+- An ES module runs only **once** per tab, but pages come and go. Put code that touches the page into an init:
+  `onPage(import.meta.url, (body) => { ... })` in page modules, `onRender(...)` for app-wide widgets (both from
+  `public/scripts/app/page.js`). An init may return a cleanup (stop timers, observers, window listeners).
+- Delegated listeners on `document` (`registerActions()`, `on(document, ...)`) stay at module level.
+- Navigate from scripts with `visit(url)` / `reload()`, not `location.href`.
+- Links or forms that must load normally (downloads, exports) get `data-turbo="false"`.
+- A form POST answered with a normal page gets status 422 for Turbo (`TurboFormResponseListener`), so Turbo shows it;
+  redirects after POST work as before.
+- Per-request JSON data (`data_island()`) belongs in the body: Turbo replaces the body and only merges the head.
+
 ## How a fleet works
 
 1. The fleet pages (`FleetStep1/2/3Controller`) collect ships, target and mission.

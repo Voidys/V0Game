@@ -2,22 +2,18 @@
  * Tech tree: tabs per category, SVG connectors between the cards, hover/focus highlighting of the whole
  * requirement chain (ancestors) and the unlocks (descendants), click to pin, detail panel below the graph.
  * Data: the `techtree-data` island (nodes with requirements, labels); the cards are rendered by the template.
+ * The page state below is rebuilt by the init for every Turbo visit; its listeners and observer are removed on leaving.
  */
-import { pageData, ready } from '../app/core.js';
+import { pageData } from '../app/core.js';
+import { onPage } from '../app/page.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STORAGE_KEY = 'techtree-tab';
-const data = pageData('techtree-data');
-const nodes = data.nodes || {};
-const labels = data.labels || {};
+let nodes = {};
+let labels = {};
 
 /** id -> ids of the nodes that need it (global, for the "unlocks" list) */
-const dependents = {};
-for (const node of Object.values(nodes)) {
-  for (const requirement of node.requirements) {
-    (dependents[requirement.id] ||= []).push(node.id);
-  }
-}
+let dependents = {};
 
 const state = { panel: null, pinned: null, hovered: null };
 const graphs = new Map(); // panel element -> { canvas, svg, edges: [{from, to, level, met, path, label}], cells: Map(id -> cell) }
@@ -299,9 +295,23 @@ function showPanel(group, focusTab) {
   try { localStorage.setItem(STORAGE_KEY, group); } catch (error) { /* storage unavailable */ }
 }
 
-ready(() => {
+onPage(import.meta.url, () => {
   const root = document.getElementById('tt-root');
-  if (!root || !Object.keys(nodes).length) return;
+  if (!root) return;
+  const data = pageData('techtree-data');
+  nodes = data.nodes || {};
+  labels = data.labels || {};
+  if (!Object.keys(nodes).length) return;
+  dependents = {};
+  for (const node of Object.values(nodes)) {
+    for (const requirement of node.requirements) {
+      (dependents[requirement.id] ||= []).push(node.id);
+    }
+  }
+  ancestorCache.clear();
+  graphs.clear();
+  Object.assign(state, { panel: null, pinned: null, hovered: null });
+  const ac = new AbortController();
   const tabs = [...root.querySelectorAll('.tt-tab')];
   let start = tabs[0].dataset.group;
   try {
@@ -339,7 +349,7 @@ ready(() => {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && state.pinned !== null) select(null, true);
-  });
+  }, { signal: ac.signal });
   // hover and keyboard focus highlight (pointerover/out bubble, unlike mouseenter)
   root.addEventListener('pointerover', (event) => {
     const card = event.target.closest('.tt-node');
@@ -359,6 +369,13 @@ ready(() => {
   showPanel(start, false);
   const observer = new ResizeObserver(redraw);
   for (const canvas of root.querySelectorAll('.tt-canvas')) observer.observe(canvas);
-  window.addEventListener('resize', redraw);
+  window.addEventListener('resize', redraw, { signal: ac.signal });
   document.fonts?.ready.then(redraw);
+  return () => {
+    ac.abort();
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    frame = 0;
+    graphs.clear();
+  };
 });

@@ -41,6 +41,13 @@ class PersonalTab extends AccountEditorTab
         $afterPersonal = $beforePersonal;
         $QryUpdate = [];
 
+        if (!empty($username) && $id != ROOT_USER && $username !== $beforePersonal['username']) {
+            $problem = $this->playerRegistration()->usernameProblem($username, $this->universe()->getEmulated(), $id);
+            if ($problem !== null) {
+                $this->responder->message($LNG->format($problem, $username), 'admin/accounts/edit/personal');
+            }
+        }
+
         if (!empty($username) && $id != ROOT_USER) {
             $QryUpdate['username'] = $username;
             $afterPersonal['username'] = $username;

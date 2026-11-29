@@ -86,6 +86,7 @@ final class AcsManagementTest extends GameTestCase
         $this->state->USER = $user;
         $this->state->requestInput = $input;
         $controller = (new FleetTableController())->withGameServices($this->db, $this->configs, $this->state);
+        $controller->setSecurityServices(self::container()->get(\App\Security\AuthRateLimits::class), self::container()->get(\App\Runtime\CanonicalUrl::class));
 
         return $controller->getACSPageData($fleetId);
     }
@@ -111,5 +112,19 @@ final class AcsManagementTest extends GameTestCase
 
         $this->assertSame([], $invited, 'a member gets no management page');
         $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_TO_ACS%% WHERE acsID = :a AND userID = :u;', [':a' => $acsId, ':u' => $stranger['id']], 'c'));
+    }
+
+    public function testPlayersBlockingPrivateMessagesAreNotInvited(): void
+    {
+        [, $target] = $this->createPlayer();
+        [$creator, $leadFleet] = $this->attackFleet($target);
+        [$quiet] = $this->createPlayer();
+        $this->db->update('UPDATE %%USERS_SETTINGS%% SET settings_blockPM = 1 WHERE user_id = :id;', [':id' => $quiet['id']]);
+
+        $page = $this->acsPage($creator, $leadFleet, ['username' => $quiet['username']]);
+        $this->acsIds[] = (int) $this->db->selectSingle('SELECT `group` FROM %%FLEETS%% WHERE id = :id;', [':id' => $leadFleet], 'group');
+
+        $this->assertArrayNotHasKey((int) $quiet['id'], $page['invitedUsers']);
+        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_TO_ACS%% WHERE userID = :u;', [':u' => $quiet['id']], 'c'));
     }
 }

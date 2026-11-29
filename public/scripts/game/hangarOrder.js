@@ -1,3 +1,4 @@
+import { onPage } from '../app/page.js';
 import { qsa, pageData, now, getRestTimeFormat, getFormatedDate, pretty_number } from '../app/core.js';
 import { env } from '../app/env.js';
 
@@ -6,7 +7,8 @@ import { env } from '../app/env.js';
  * finish time counting the running queue). The server recomputes everything on submit (field orderMode=upto).
  * Data island #hangar-order-data: {queueTime, umode, names, preview, current}.
  */
-const { queueTime, umode, names, preview, current } = pageData('hangar-order-data');
+/** the island's values, read on every page init (set before any form event can fire) */
+let queueTime, umode, names, preview, current;
 
 /** Seconds of the running queue still left now (it was rendered at page load). */
 function queueLeft() {
@@ -51,7 +53,8 @@ function update(form) {
     line.hidden = false;
 }
 
-window.onPageInit(function () {
+onPage(import.meta.url, () => {
+    ({ queueTime, umode, names, preview, current } = pageData('hangar-order-data'));
     qsa('form[data-hangar-order]').forEach((form) => {
         const input = form.querySelector('input[type="number"]');
         const upto = form.querySelector('[data-hangar-upto]');

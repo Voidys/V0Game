@@ -1,6 +1,7 @@
 import { qs, qsa, show, hide, setVisibleInterval, clearVisibleInterval, now, getRestTimeFormat } from '../app/core.js';
 import { registerActions } from '../app/actions.js';
 import { env } from '../app/env.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Repair dock page: countdown and progress bar of the running repair, "repair all" button. `data-time` of #time is the
@@ -51,7 +52,7 @@ function Repairlist() {
 
 registerActions({ 'repair-all': repairAll });
 
-window.onPageInit(() => {
+onPage(import.meta.url, () => {
   if (!qs('#time')) return;
   const timer = qs('.timer');
   const bar = qs('#progressbar');
@@ -66,4 +67,5 @@ window.onPageInit(() => {
   }
   interval = setVisibleInterval(Repairlist, 1000);
   Repairlist();
+  return () => clearVisibleInterval(interval);
 });

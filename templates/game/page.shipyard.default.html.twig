@@ -131,8 +131,7 @@
 	{% endfor %}
 	</div>
   {{ tooltip_templates() }}
-{% endblock %}
-{% block script %}{{ parent() }}
+	{# data islands in the body: Turbo replaces the body, the head only merges #}
 	{{ data_island('hangar-order-data', {
 		queueTime: queueTimeLeft,
 		umode: umode,
@@ -140,13 +139,8 @@
 		preview: LNG.hq_preview,
 		current: LNG.hq_current
 	}) }}
-	<script type="module" src="./scripts/game/hangarOrder.js?v={{ asset_version }}"></script>
 	{% if BuildList %}
 	{{ data_island('shipyard-data', {data: BuildList, bdOperating: LNG.bd_operating, bdAvailable: LNG.bd_available}) }}
 	<script type="module" src="./scripts/game/shipyard.js?v={{ asset_version }}"></script>
-	{% endif %}
-	<script type="module" src="./scripts/game/lockedFold.js?v={{ asset_version }}"></script>
-	{% if mode == "fleet" and hangarFiltersEnabled %}
-	<script type="module" src="./scripts/game/hangarFilter.js?v={{ asset_version }}"></script>
 	{% endif %}
 {% endblock %}

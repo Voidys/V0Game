@@ -118,6 +118,8 @@ ad_levels: Рівень
 ad_number: ID
 ad_personal_name: Ім'я користувача
 ad_personal_succes: Налаштування збережено
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Редагування особистих даних
 ad_personal_vacat: Режим відпустки
 ad_pla_change_p: Координати планети

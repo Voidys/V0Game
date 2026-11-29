@@ -1,8 +1,9 @@
-import { qsa, on, getJSON, post, serialize, pretty_number, dezInt, pad, getFormatedDate, setVisibleInterval, NotifyBox, now, show, hide, pageData } from '../app/core.js';
+import { qsa, on, getJSON, post, serialize, pretty_number, dezInt, pad, getFormatedDate, setVisibleInterval, clearVisibleInterval, NotifyBox, now, show, hide, pageData } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
 import { env } from '../app/env.js';
 import { getRessource } from '../app/ticker.js';
+import { onPage, visit, reload } from '../app/page.js';
 
 /**
  * Fleet dispatch, steps 1 and 2 (target and speed, then mission and cargo) and the ship selection of the
@@ -11,8 +12,9 @@ import { getRessource } from '../app/ticker.js';
  * The controls are data-action / data-on-* markup (see app/actions.js). Changing ship amounts is announced
  * with the document event "fleet:amounts" (the fleet table shows the sums).
  */
-const fleetPage = pageData('fleet-data');
-const { data, honorboost, config, token, questionList = {}, tradeMarket, urls = {}, texts = {} } = fleetPage;
+// set by the page init below (module state is per tab, the pages come and go with Turbo)
+let fleetPage = {};
+let data, honorboost, config, token, questionList = {}, tradeMarket, urls = {}, texts = {};
 
 /** First form control with this name (the page has several fields of a name only in trade mode, where the first one counts). */
 const field = (name) => document.getElementsByName(name)[0];
@@ -687,7 +689,7 @@ const applyTemplate = (link) => {
     ships: link.dataset.ships, galaxy: field('galaxy').value, system: field('system').value, planet: field('planet').value,
     type: field('type').value, target_mission: document.querySelector('#form input[name="target_mission"]')?.value ?? -1,
   });
-  document.location.href = `${new URL(urls.step1, document.location.href).pathname}?${query}`;
+  visit(`${new URL(urls.step1, document.location.href).pathname}?${query}`);
 };
 
 const showTemplateError = (message) => {
@@ -804,17 +806,24 @@ const applyArriveSpeed = () => {
   const url = new URL(urls.step2, document.location.href);
   const query = new URLSearchParams({ token, galaxy: fleetPage.target[0], system: fleetPage.target[1], planet: fleetPage.target[2], type: fleetPage.target[3],
     target_mission: document.querySelector('input[name="mission"]:checked')?.value ?? fleetPage.targetMission, speed: arriveStep, group: fleetPage.group ?? 0 });
-  document.location.href = `${url.pathname}?${query}`;
+  visit(`${url.pathname}?${query}`);
 };
 
 // ---------------------------------------------------------------------------------------- steps
 
-/** Fleet steps reserve the fleet on the server; leaving the page without sending releases it again through a beacon (`fleetStepAjax`). These three functions manage that listener. */
+/** Fleet steps reserve the fleet on the server; leaving the page without sending releases it again through a beacon (`fleetStepAjax`): on unload, or in the page cleanup when a Turbo visit leaves the page. These functions manage that listener. */
 const handleBeforeUnload = () => {
   navigator.sendBeacon(`${urls.release}?ajax=1&token=${token}`);
 };
-const addBeforeUnload = () => window.addEventListener('beforeunload', handleBeforeUnload);
-const removeBeforeUnload = () => window.removeEventListener('beforeunload', handleBeforeUnload);
+let releaseArmed = false;
+const addBeforeUnload = () => {
+  releaseArmed = true;
+  window.addEventListener('beforeunload', handleBeforeUnload);
+};
+const removeBeforeUnload = () => {
+  releaseArmed = false;
+  window.removeEventListener('beforeunload', handleBeforeUnload);
+};
 
 /** native submit of #form; step 1 re-enables disabled fields first so they are posted */
 const submitForm = (enableDisabled = false) => {
@@ -885,7 +894,7 @@ const checkResources = () => {
     } else if (typeof answer.error !== 'undefined' && answer.error) {
       addBeforeUnload();
       Dialog.alert(answer.message, () => {
-        document.location.href = urls.fleetTable;
+        visit(urls.fleetTable);
       });
     } else {
       addBeforeUnload();
@@ -932,7 +941,7 @@ const saveShortcuts = () => {
     qsa('.shortcut-link').forEach((el) => show(el));
     qsa('.shortcut-edit').forEach(hide);
 
-    window.location.reload();
+    reload();
   });
 };
 
@@ -1055,28 +1064,43 @@ registerActions({
   },
 });
 
-window.onPageInit(() => {
+onPage(import.meta.url, () => {
+  // the server's numbers of this page (read again for every visit)
+  fleetPage = pageData('fleet-data');
+  ({ data, honorboost, config, token, questionList = {}, tradeMarket, urls = {}, texts = {} } = fleetPage);
+  dataFlyDistance = 0;
+  dataFlyTime = 0;
+  dataFlyConsumption = 0;
+  dataFlyCargoSpace = 0;
+  arriveStep = null;
+  const intervals = [];
+
   updateSendGate();
   for (const name of ['metal', 'crystal', 'deuterium']) {
     field(name)?.addEventListener('input', updateSendGate);
   }
   if (document.getElementById('arr_time')) {
     updateArrival();
-    setVisibleInterval(updateArrival, 1000);
+    intervals.push(setVisibleInterval(updateArrival, 1000));
   }
-});
 
-window.onPageInit(() => {
   if (fleetPage.step === 1) {
     renderTemplates(fleetPage.templates ?? []);
     addBeforeUnload();
     updateVars();
     fleetTime();
-    setVisibleInterval(fleetTime, 1000);
+    intervals.push(setVisibleInterval(fleetTime, 1000));
   } else if (fleetPage.step === 2) {
     addBeforeUnload();
     calculateTransportCapacity();
     checkHold(Number(fleetPage.targetMission));
     initTradeMarket();
   }
+
+  return () => {
+    intervals.forEach(clearVisibleInterval);
+    // left through a Turbo visit while the fleet is still reserved: release it as the old page unload did
+    if (releaseArmed) handleBeforeUnload();
+    removeBeforeUnload();
+  };
 });

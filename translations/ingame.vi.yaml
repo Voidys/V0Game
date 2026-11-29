@@ -710,6 +710,7 @@ fl_daily_cap_reached: Đã đạt giới hạn %1$d hạm đội mỗi ngày. Gi
 fl_daily_attack_cap_reached: Đã đạt giới hạn %1$d lượt tấn công mỗi ngày. Giới hạn sẽ được làm mới sau %2$dh %3$dmin.
 fl_beginning: Xuất phát từ
 fl_blocked: ' không nhận lời mời.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Vũ khí
 fl_bonus_defensive: Giáp

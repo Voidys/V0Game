@@ -118,6 +118,8 @@ ad_levels: Kademe
 ad_number: ID
 ad_personal_name: Isim
 ad_personal_succes: Ayarlar Kaydedildi
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Uye Duzenle
 ad_personal_vacat: Tatil Modu
 ad_pla_change_p: Koordinatlar

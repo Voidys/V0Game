@@ -130,6 +130,8 @@ ad_max: (max. %d)
 ad_number: ID
 ad_personal_name: Name
 ad_personal_succes: Einstellungen gespeichert
+ad_name_invalid: 'Der Name %s enthält ungültige Zeichen (erlaubt: Buchstaben, Ziffern, Leerzeichen, _ . -).'
+ad_name_exists: 'Der Name %s ist bereits vergeben.'
 ad_personal_title: Persönliche Daten bearbeiten
 ad_personal_vacat: Urlaubsmodus
 ad_pla_change_p: Position des Planeten wechseln

@@ -89,8 +89,9 @@ class QuickEditorController extends AbstractAdminController
                 ->select(...$planetColumns)
                 ->addSelect('`name`', '`id_owner`', '`planet_type`', '`galaxy`', '`system`', '`planet`', '`destruyed`', '`diameter`', '`field_current`', '`field_max`', '`temp_min`', '`temp_max`', '`metal`', '`crystal`', '`deuterium`')
                 ->from($db->table('PLANETS'))
-                ->where('`id` = :planetID')
-                ->setParameter('planetID', $id),
+                ->where('`id` = :planetID AND `universe` = :universe')
+                ->setParameter('planetID', $id)
+                ->setParameter('universe', $this->universe()->getEmulated()),
         );
 
         return [$PlanetData, $DataIDs];
@@ -118,6 +119,9 @@ class QuickEditorController extends AbstractAdminController
         $db = $this->db;
 
         [$PlanetData] = $this->loadPlanet($id);
+        if (!is_array($PlanetData)) {
+            return $this->denyResponse();
+        }
 
         $sql = "SELECT `username` FROM %%USERS%%
         WHERE `id` = :userID AND universe = :universe;";
@@ -177,9 +181,14 @@ class QuickEditorController extends AbstractAdminController
                 ->select(...$userColumns)
                 ->addSelect('`username`', '`authlevel`', '`galaxy`', '`system`', '`planet`', '`id_planet`', '`authattack`')
                 ->from($db->table('USERS'))
-                ->where('`id` = :userID')
-                ->setParameter('userID', $id),
+                ->where('`id` = :userID AND `universe` = :universe')
+                ->setParameter('userID', $id)
+                ->setParameter('universe', $this->universe()->getEmulated()),
         );
+        if (!is_array($UserData)) {
+            // not a player of the emulated universe: nothing to show or write
+            return [false, $DataIDs, false];
+        }
         $accountTop = (int) $db->selectSingle(
             'SELECT MAX(u.`authlevel`) AS top FROM %%ACCOUNTS_TO_USERS%% au INNER JOIN %%ACCOUNTS_TO_USERS%% other ON other.account_id = au.account_id INNER JOIN %%USERS%% u ON u.id = other.user_id WHERE au.user_id = :userID;',
             [':userID' => $id],
@@ -195,7 +204,7 @@ class QuickEditorController extends AbstractAdminController
     {
         [$UserData, $DataIDs, $ChangePW] = $this->loadPlayer($id);
 
-        if (!$this->mayActOn($id, true)) {
+        if (!is_array($UserData) || !$this->mayActOn($id, true)) {
             return $this->denyResponse();
         }
 
@@ -213,6 +222,9 @@ class QuickEditorController extends AbstractAdminController
         $db = $this->db;
 
         [$UserData, , $ChangePW] = $this->loadPlayer($id);
+        if (!is_array($UserData)) {
+            return $this->denyResponse();
+        }
 
         $sql = "SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetID AND `universe` = :universe;";
         $PlanetInfo = $db->selectSingle($sql, [
@@ -401,8 +413,8 @@ class QuickEditorController extends AbstractAdminController
     private function storeAccountPassword(int $id, string $newPasswordHash): void
     {
         $this->db->update(
-            'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% au ON au.account_id = a.id SET a.`password` = :password WHERE au.user_id = :userID;',
-            [':password' => $newPasswordHash, ':userID' => $id],
+            'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% au ON au.account_id = a.id INNER JOIN %%USERS%% u ON u.id = au.user_id SET a.`password` = :password WHERE au.user_id = :userID AND u.`universe` = :universe;',
+            [':password' => $newPasswordHash, ':userID' => $id, ':universe' => $this->universe()->getEmulated()],
         );
     }
 
@@ -443,7 +455,12 @@ class QuickEditorController extends AbstractAdminController
 
         $old['username'] = $new['username'] = $UserData['username'];
         if ($this->has('name')) {
-            $values['username'] = $new['username'] = $this->input()->string('name', '', UTF8_SUPPORT);
+            $name = $this->input()->string('name', '', UTF8_SUPPORT);
+            $problem = $name === $UserData['username'] ? null : $this->playerRegistration()->usernameProblem($name, $this->universe()->getEmulated(), $id);
+            if ($problem !== null) {
+                return new Response($LNG->format($problem, $name));
+            }
+            $values['username'] = $new['username'] = $name;
         }
 
         $old['authattack'] = $new['authattack'] = $UserData['authattack'];

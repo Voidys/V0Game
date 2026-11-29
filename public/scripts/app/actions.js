@@ -27,7 +27,8 @@
  * Built-in actions (below) cover what many pages need: the dialogs, popups, auto-submitting selects,
  * collapsible table sections, character counters.
  */
-import { qsa, ready, OpenPopup } from './core.js';
+import { qsa, OpenPopup } from './core.js';
+import { onRender, reload } from './page.js';
 import { Dialog } from './dialog.js';
 import { DestroyMissiles } from './ui.js';
 
@@ -100,8 +101,8 @@ for (const [type, attribute] of [['change', 'data-on-change'], ['input', 'data-o
   document.addEventListener(type, (event) => { run(event, attribute); });
 }
 document.addEventListener('error', (event) => { run(event, 'data-on-error'); }, true);
-// images that failed before this module ran have fired their error event already
-ready(() => {
+// images that failed before the page's scripts ran have fired their error event already
+onRender(() => {
   qsa('img[data-on-error]').forEach((image) => {
     if (image.complete && image.naturalWidth === 0) registry.get(image.getAttribute('data-on-error'))?.(image, new Event('error'));
   });
@@ -171,7 +172,7 @@ registerActions({
   /** data-url: opened in a new window; the click itself carries on (a submit button still submits) */
   'open-url': (element) => { window.open(element.dataset.url, '_blank', 'noopener,noreferrer'); return true; },
   /** reloads the page */
-  reload: () => { window.location.reload(); return false; },
+  reload: () => { reload(); return false; },
   /** "back" button of message pages */
   'history-back': () => { window.history.back(); return false; },
   /** broken image: drop it */
@@ -203,7 +204,7 @@ function restoreRowFilters() {
   });
 }
 
-ready(() => { initMarkup(document); restoreRowFilters(); });
+onRender(() => { initMarkup(document); restoreRowFilters(); });
 document.addEventListener('modal:load', (event) => initMarkup(event.detail.root));
 
 /** collapse/expand the rows with class `target` ("hidden" class), the arrow ▲/▼ is #<target>-toggle */

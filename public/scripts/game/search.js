@@ -1,4 +1,5 @@
 import { qs, on, getText, hide, show } from '../app/core.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Player/alliance search page: live results while typing, and the Search button / Enter run the same search. Requests the result route
@@ -9,10 +10,11 @@ let pending = 0;
 
 /** Runs the search for the current type and text. */
 async function instant(event) {
+  const form = qs('#search-form');
+  if (!form) return; // the listeners live on the document: other pages with a #type select are none of our business
   if (event.type === 'submit') {
     event.preventDefault();
   }
-  const form = qs('#search-form');
   const results = qs('#search-results');
   const text = qs('#searchtext').value.trim();
   if (text.length < MIN_LENGTH) {
@@ -29,8 +31,11 @@ async function instant(event) {
   }
 }
 
-window.onPageInit(() => {
-  on(document, 'input', '#searchtext', instant);
-  on(document, 'change', '#type', instant);
-  on(document, 'submit', '#search-form', instant);
+// delegated on the document: installed once, the elements are looked up at event time
+on(document, 'input', '#searchtext', instant);
+on(document, 'change', '#type', instant);
+on(document, 'submit', '#search-form', instant);
+
+onPage(import.meta.url, () => {
+  pending = 0;
 });

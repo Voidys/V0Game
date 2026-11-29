@@ -78,6 +78,25 @@ final class FleetEventIsolationTest extends GameTestCase
         // the return event of the second fleet ran (fleet landed and was deleted), its lock does not matter any more
         $this->assertEmpty($this->db->selectSingle('SELECT id FROM %%FLEETS%% WHERE id = :id;', [':id' => $good]), 'the other event was processed');
     }
+
+    public function testStaleLocksOfKilledWorkersAreReclaimed(): void
+    {
+        [$user, $planet] = $this->createPlayer();
+        $now = $this->state->runtime->timestamp;
+        $stale = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'dead-worker', $now - 5000);
+        $fresh = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'live-worker', $now - 5000);
+        $admin = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'ADM_LOCK', $now - 5000);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [':t' => $now - FlyingFleetHandler::STALE_LOCK_SECONDS - 5, ':id' => $stale]);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [':t' => $now - 30, ':id' => $fresh]);
+
+        $handler = new FlyingFleetHandler($this->db, $this->configs, $this->state, self::container()->get(ErrorReporter::class));
+        $this->assertSame(1, $handler->reclaimStaleLocks(1));
+
+        $lock = fn(int $id) => $this->db->selectSingle('SELECT `lock` FROM %%FLEETS_EVENT%% WHERE fleetID = :id;', [':id' => $id], 'lock');
+        $this->assertNull($lock($stale), 'the abandoned claim is released');
+        $this->assertSame('live-worker', $lock($fresh), 'a recent claim stays');
+        $this->assertSame('ADM_LOCK', $lock($admin), 'admin locks have no claim time and stay');
+    }
 }
 
 /** Mission that always fails (test double for FleetEventIsolationTest). */

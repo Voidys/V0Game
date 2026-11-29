@@ -7,10 +7,11 @@
  *
  * Pasted HTML is reduced to the same tags; the server cleans everything again (App\Content\HtmlContent).
  * Usage: import { initRte } from '../app/rte.js'; initRte(root?) — or just load the module, it enhances
- * every [data-rte] on DOMContentLoaded. Styles: css/app/rte.css. The link button asks for the URL in the themed
+ * every [data-rte] of each page (onRender in ./page.js). Styles: css/app/rte.css. The link button asks for the URL in the themed
  * Dialog.prompt (the selection is restored afterwards).
  */
 import { Dialog } from './dialog.js';
+import { onRender } from './page.js';
 
 const TOOLS = {
   p: { label: '¶', title: 'Paragraph', block: 'p', rich: true },
@@ -210,13 +211,10 @@ function enhance(textarea) {
   sync();
 }
 
-/** Enhances every textarea[data-rte] below `root` (also called automatically once the DOM is ready). */
+/** Enhances every textarea[data-rte] below `root` (called automatically for every page, see onRender). */
 export function initRte(root = document) {
   for (const textarea of root.querySelectorAll('textarea[data-rte]')) enhance(textarea);
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => initRte(), { once: true });
-} else {
-  initRte();
-}
+// every page (first load and Turbo visits): the editors live in the body and are rebuilt with it
+onRender(() => initRte());

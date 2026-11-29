@@ -1577,3 +1577,23 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 - Attack reactions and raid taunts written by the LLM with context (attack count, repeat attacker, loot), canned fallback.
 - Persona prompt with a random archetype seed (less generic nicknames); planet name token floor 30 → 64 (reasoning models); wider leak filter in `looksBroken()`.
 - Chat mentions (`BotSocialChat`, knob `bots_chat_mentions`, off by default): bots answer name/@mentions in global and own alliance chat through `Chat::send()` (slow mode, mutes, filters apply), one line per 15 min, LLM with the last 8 channel lines, short canned fallback; `bot_players.last_chat_id`/`last_chat_at` (migration 1795600800).
+
+## 197. Turbo Drive: no more page reloads, even top bar
+
+- Hotwire Turbo 8.0.23 vendored as `public/scripts/lib/turbo.js` (ES module, MIT); links and forms of an area swap the body, areas/theme/deploys reload via `data-turbo-track="reload"` on each area's CSS and entry script; `turbo-cache-control: no-cache`.
+- `app/page.js`: lifecycle `onPage(import.meta.url, init)` (page modules: listed in `data-page-scripts` or loaded by a body `<script type="module">`, several inits per module), `onRender(init)` (app widgets), cleanups before the next swap, `initModules()` for modal fragments, `visit()`/`reload()`, meta refresh after Turbo renders, image decode before the swap (max 250 ms).
+- All game, admin, account and login modules converted (no `window.onPageInit`, no top-level DOM work, timers/observers/window listeners cleaned up); `env.js` refreshed per render; chat widget `data-turbo-permanent`.
+- Per-request data islands moved from the head into the body; game layout renders `{% block script %}` at the end of the body; dead `addInlineScript()`/`execscript` removed.
+- `TurboFormResponseListener`: a 200 HTML answer to a Turbo form submission gets status 422 (Turbo renders it); import map allowed by CSP hash (`CspNonce::allowInlineScript()`) so its markup is identical across requests.
+- Top bar: fixed equal resource box widths (`--res-w` per breakpoint) and a fixed planet switch width, so the bar no longer shifts between planets.
+- `CONTRIBUTING.md`: front-end lifecycle section.
+
+## 198. Fresh-install run and audit round 6 (security + bugs)
+
+- Fresh install (isolated DDEV copy, web installer, admin + new player, all 64 game / 57 admin / account / public pages via Turbo) clean; fixes from the run: Turbo-fetched pages re-sign only the inline scripts their own CSP header allows (dev toolbar works, injected scripts stay blocked), `data-method="post"` links submit through Turbo (`requestSubmit`), `csrf.js` reads form method/action attributes (fields named "method"/"action" no longer drop the token).
+- `page.js`: inits also on `turbo:render` (422 message pages after a POST got none), meta refresh on every Turbo render, `<html data-*>` copied from the incoming page (dialog labels after a language change), a Turbo history entry after a 422 render (back returns to the form page instead of skipping it).
+- `NotificationCronjob` gets `NotificationDispatcher` injected (called a private trait method: notifications never went out); `EngagementHooks::each()` passes `$isolate` into the closure.
+- Fleet events: `fleet_event.lock_time` (migration 1795600900), locks of killed workers are reclaimed after 10 minutes; admin locks untouched.
+- Bots ignore recalled attacks/probes in `stepThreats`; ACS invitations respect "block private messages", the PM rate limit and max 15 invitees (`fl_acs_full`); alliance settings clamp stats/diplo flags and minimum points.
+- Installer steps 1-4 redirect once an admin exists; `source_url` validated as http(s) and only rendered as such; admin renames (account editor, quick editor, alliances) use the player name rules and uniqueness check (`ad_name_invalid`, `ad_name_exists`); quick editor scoped to the emulated universe.
+- Account lobby: correct page titles, no empty "your universes" section, one h1.

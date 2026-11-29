@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   {% include 'shared/page_transition.html.twig' %}
+  {# CSP nonce of this document for scripts/app/page.js (inline scripts of pages fetched by Turbo) #}
+  <meta name="turbo-script-nonce" nonce="{{ csp_nonce() }}">
+  {# Turbo Drive (scripts/app/page.js): account data is live, so no snapshot previews on back/forward #}
+  <meta name="turbo-cache-control" content="no-cache">
   {# pages live below the site root (/account/board, /news/7): relative asset URLs resolve against the universe directory #}
   <base href="{{ app.request.basePath }}/{{ app.request.attributes.get('uni') }}">
   {{ csrf_meta() }}
@@ -11,19 +15,20 @@
   {# versions all ES modules by mtime (imported modules carry no ?v=): App\\Twig\\GameExtension::importMap #}
   {{ import_map() }}
   <meta name="theme-color" content="#05080d">
-  <link rel="stylesheet" type="text/css" href="./styles/resource/css/app/base.css?v={{ asset_version }}">
+  <link rel="stylesheet" type="text/css" href="./styles/resource/css/app/base.css?v={{ asset_version }}" data-turbo-track="reload">
   {# the player's skin, as in the game: contract (token mapping) + theme tokens #}
   <link rel="stylesheet" type="text/css" href="./styles/resource/css/app/theme-contract.css?v={{ asset_version }}">
-  <link rel="stylesheet" type="text/css" href="{{ themeCssPath }}?v={{ asset_version }}">
-  <link rel="stylesheet" type="text/css" href="./styles/resource/css/account/account.css?v={{ asset_version }}">
+  <link rel="stylesheet" type="text/css" href="{{ themeCssPath }}?v={{ asset_version }}" data-turbo-track="reload">
+  <link rel="stylesheet" type="text/css" href="./styles/resource/css/account/account.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" type="text/css" href="./styles/resource/css/app/rte.css?v={{ asset_version }}">
   {% include 'shared/icons.html.twig' with {p: './'} only %}
-  {% include 'shared/page_config.html.twig' %}
-  <script type="module" blocking="render" src="./scripts/page/config.js?v={{ asset_version }}"></script>
-  <script type="module" blocking="render" src="./scripts/app/main.js?v={{ asset_version }}"></script>
-  <script type="module" blocking="render" src="./scripts/app/rte.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="./scripts/page/config.js?v={{ asset_version }}" data-turbo-track="reload"></script>
+  <script type="module" blocking="render" src="./scripts/app/main.js?v={{ asset_version }}" data-turbo-track="reload"></script>
+  <script type="module" blocking="render" src="./scripts/app/rte.js?v={{ asset_version }}" data-turbo-track="reload"></script>
 </head>
 <body class="account-page">
+{# per-request data for page/config.js: in the body because Turbo only merges the head #}
+{% include 'shared/page_config.html.twig' %}
   <header class="acc-topbar">
     <a class="acc-topbar__brand" href="./"><span class="wordmark">V<b>0</b>Game</span></a>
     {% include 'account/main.topnav.html.twig' %}

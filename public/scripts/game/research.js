@@ -1,11 +1,12 @@
 import { qs, setVisibleInterval, clearVisibleInterval, now, getRestTimeFormat } from '../app/core.js';
 import { env } from '../app/env.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Research page: countdown and progress bar of the running research. `data-time` of the #progressbar is the
  * remaining seconds at render time, of #time the total duration; in vacation mode (.timer[data-umode=1]) the
  * remaining time is frozen. When it reaches zero the "ready" text is shown, the cancel command removed and the
- * page title reset; until then the title shows the remaining time.
+ * page title reset; until then the title shows the remaining time. The interval is stopped when the page is left.
  */
 let resttime = 0;
 let time = 0;
@@ -42,7 +43,7 @@ function Buildlist() {
   setProgress(rest);
 }
 
-window.onPageInit(() => {
+onPage(import.meta.url, () => {
   const timer = qs('.timer');
   const bar = qs('#progressbar');
   time = Number(qs('#time')?.dataset.time);
@@ -57,4 +58,5 @@ window.onPageInit(() => {
   }
   interval = setVisibleInterval(Buildlist, 1000);
   Buildlist();
+  return () => clearVisibleInterval(interval);
 });

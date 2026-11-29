@@ -1,4 +1,4 @@
-{% set sourceUrl = game_config('source_url') %}
+{% set sourceUrl = game_config('source_url') %}{% if not (sourceUrl starts with 'https://' or sourceUrl starts with 'http://') %}{% set sourceUrl = '' %}{% endif %}
 <div class="footer-inner">
   <div class="footer-brand">
     <a class="brand" href="{{ path('game_overview_show') }}"><span class="brand-name wordmark">V<b>0</b>Game</span></a>

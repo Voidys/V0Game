@@ -1,4 +1,5 @@
-import { qs, qsa, now, pad, getRestTimeFormat, getJSON, setVisibleInterval } from '../app/core.js';
+import { qs, qsa, now, pad, getRestTimeFormat, getJSON, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
+import { onPage } from '../app/page.js';
 import { env } from '../app/env.js';
 
 /**
@@ -13,8 +14,9 @@ const POLL_MS = 20000;
 const BACKOFF_MS = 60000;
 const ARRIVE_POLL_MS = 3000;
 
-const section = qs('#events-accordion[data-events-url]');
-const baseTitle = document.title.replace(/^\(\d+\)\s+/, '');
+// page state, reset by the init (the module runs once per tab, the overview is swapped in and out by Turbo)
+let section = null;
+let baseTitle = '';
 let lastHash = null;
 let timer = null;
 let failed = false;
@@ -122,7 +124,9 @@ async function poll() {
   if (document.hidden || inFlight) return;
   inFlight = true;
   try {
-    const data = await getJSON(section.dataset.eventsUrl);
+    const current = section;
+    const data = await getJSON(current.dataset.eventsUrl);
+    if (current !== section) return; // the page was left meanwhile
     failed = false;
     if (data.hash !== lastHash) {
       const list = qs('[data-live-list]', section);
@@ -136,7 +140,7 @@ async function poll() {
     failed = true;
   } finally {
     inFlight = false;
-    schedule(failed ? BACKOFF_MS : POLL_MS);
+    if (section) schedule(failed ? BACKOFF_MS : POLL_MS);
   }
 }
 
@@ -146,15 +150,29 @@ function schedule(ms) {
   if (!document.hidden) timer = window.setTimeout(poll, ms);
 }
 
-if (section) {
-  document.addEventListener('visibilitychange', () => {
+onPage(import.meta.url, () => {
+  section = qs('#events-accordion[data-events-url]');
+  if (!section) return;
+  baseTitle = document.title.replace(/^\(\d+\)\s+/, '');
+  lastHash = null;
+  failed = false;
+  inFlight = false;
+  const onVisibility = () => {
     if (document.hidden) window.clearTimeout(timer);
     else poll();
-  });
-  setVisibleInterval(() => {
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  const interval = setVisibleInterval(() => {
     if (dropArrived()) schedule(ARRIVE_POLL_MS);
   }, 1000);
   const initialHostile = qsa('.event-list__hostile', section).length;
   if (initialHostile > 0) document.title = `(${initialHostile}) ${baseTitle}`;
   schedule(POLL_MS);
-}
+
+  return () => {
+    section = null;
+    window.clearTimeout(timer);
+    document.removeEventListener('visibilitychange', onVisibility);
+    clearVisibleInterval(interval);
+  };
+});

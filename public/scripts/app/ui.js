@@ -3,6 +3,7 @@
  * tabs, sortable tables, autocomplete, planet selector, warning banners, list filters,
  * missile destruction, mobile sidebar and the automated-click report.
  */
+import { visit } from './page.js';
 import { qs, qsa, on, show, hide, toggle, fadeOut, getText, getJSON, post, serialize, pretty_number, pageData } from './core.js';
 
 // ---------------------------------------------------------------------------------------- tabs
@@ -164,30 +165,30 @@ export function autocomplete(input, { source, onSelect, minLength = 2, delay = 2
 /** "drop admin access" / "drop rebuild protection" links in the warning banners */
 function warningBanners() {
   const drop = (url) => post(url, {}).then(() => qsa('.globalWarning').forEach((el) => fadeOut(el)));
-  on(document, 'click', '#drop-admin', (event) => { event.preventDefault(); drop('admin/logout'); });
-  on(document, 'click', '#drop-rebuild-protection', (event, link) => { event.preventDefault(); drop(link.dataset.url); });
+  on(document, 'click', '#drop-admin', (event) => { event.preventDefault(); drop('admin/logout'); }, { signal });
+  on(document, 'click', '#drop-rebuild-protection', (event, link) => { event.preventDefault(); drop(link.dataset.url); }, { signal });
 
   // "x new messages" notice after login: close button (it is shown once per login anyway)
   on(document, 'click', '[data-login-notice-close]', (event, button) => {
     const notice = button.closest('[data-login-notice]');
     notice?.classList.add('is-leaving');
     window.setTimeout(() => notice?.remove(), 200);
-  });
+  }, { signal });
 }
 
-/** Reloads the current page (path and query string kept) with `cp=<planet id>`. */
+/** Visits the current page (Turbo; path and query string kept) with `cp=<planet id>`. */
 function gotoPlanet(id) {
   const url = new URL(window.location.href);
   url.searchParams.set('cp', id);
-  document.location = url.href;
+  visit(url.href);
 }
 
 /**
- * Planet/moon dropdown: switching reloads the current page. The arrow buttons (`[data-planet-step="-1|1"]`) and the
+ * Planet/moon dropdown: switching visits the current page with the new planet. The arrow buttons (`[data-planet-step="-1|1"]`) and the
  * keys `[` / `]` step to the previous/next entry of the dropdown (wrapping around, ignored while typing).
  */
 function planetSelector() {
-  on(document, 'change', '#planetSelector, [data-planet-selector]', (event, select) => gotoPlanet(select.value));
+  on(document, 'change', '#planetSelector, [data-planet-selector]', (event, select) => gotoPlanet(select.value), { signal });
 
   // phones: the closed select shows the planet name only (the coordinates push it into an ellipsis); the drawer list has them
   const phone = window.matchMedia('(max-width: 40rem)');
@@ -195,7 +196,7 @@ function planetSelector() {
     option.label = phone.matches ? option.text.replace(/\s*\[\d+:\d+:\d+\]$/, '') : option.text;
   });
   shortLabels();
-  phone.addEventListener('change', shortLabels);
+  phone.addEventListener('change', shortLabels, { signal });
 
   const step = (delta) => {
     const options = qsa('#planetSelector option');
@@ -203,14 +204,14 @@ function planetSelector() {
     if (options.length < 2 || index < 0) return;
     gotoPlanet(options[(index + delta + options.length) % options.length].value);
   };
-  on(document, 'click', '[data-planet-goto]', (event, button) => gotoPlanet(button.dataset.planetGoto));
-  on(document, 'click', '[data-planet-step]', (event, button) => step(Number(button.dataset.planetStep)));
+  on(document, 'click', '[data-planet-goto]', (event, button) => gotoPlanet(button.dataset.planetGoto), { signal });
+  on(document, 'click', '[data-planet-step]', (event, button) => step(Number(button.dataset.planetStep)), { signal });
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || (event.key !== '[' && event.key !== ']')) return;
     const target = event.target;
     if (target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
     step(event.key === ']' ? 1 : -1);
-  });
+  }, { signal });
 }
 
 /**
@@ -223,9 +224,9 @@ function listFilters() {
   const select = (button) => {
     qsa('#gl1, #gl2, #gl3').forEach((el) => el.classList.toggle('selected', el === button));
   };
-  on(document, 'click', '#gl1', (event, button) => { planets().forEach(hide); moons().forEach((el) => show(el)); select(button); });
-  on(document, 'click', '#gl2', (event, button) => { moons().forEach((el) => toggle(el)); planets().forEach((el) => show(el)); select(button); });
-  on(document, 'click', '#gl3', (event, button) => { planets().forEach((el) => show(el)); moons().forEach((el) => show(el)); select(button); });
+  on(document, 'click', '#gl1', (event, button) => { planets().forEach(hide); moons().forEach((el) => show(el)); select(button); }, { signal });
+  on(document, 'click', '#gl2', (event, button) => { moons().forEach((el) => toggle(el)); planets().forEach((el) => show(el)); select(button); }, { signal });
+  on(document, 'click', '#gl3', (event, button) => { planets().forEach((el) => show(el)); moons().forEach((el) => show(el)); select(button); }, { signal });
 
   on(document, 'click', '[id$="h"], [id$="s"]', (event, button) => {
     const match = /^(\d+)([hs])$/.exec(button.id);
@@ -238,7 +239,7 @@ function listFilters() {
     }
     hide(button);
     show(document.getElementById(`${base}${hiding ? 's' : 'h'}`));
-  });
+  }, { signal });
 }
 
 /** information page of the missile silo: destroy interplanetary/anti-ballistic missiles (`url`: the route of the button's data-url) */
@@ -257,12 +258,12 @@ function selectNumberInputs() {
   on(document, 'focusin', 'input[type="number"]', (event, input) => {
     input.select();
     fresh = input;
-  });
+  }, { signal });
   // the mouse-up of the focusing click would collapse the selection again
   on(document, 'mouseup', 'input[type="number"]', (event, input) => {
     if (fresh === input) event.preventDefault();
     fresh = null;
-  });
+  }, { signal });
 }
 
 /**
@@ -275,12 +276,12 @@ function keepScroll() {
     if (event.target instanceof HTMLFormElement && event.target.matches('.build_form, [data-keep-scroll]')) {
       sessionStorage.setItem(KEY, JSON.stringify({ path: location.pathname, y: window.scrollY, at: Date.now() }));
     }
-  });
+  }, { signal });
   document.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('a[data-keep-scroll]')) {
       sessionStorage.setItem(KEY, JSON.stringify({ path: location.pathname, y: window.scrollY, at: Date.now() }));
     }
-  });
+  }, { signal });
   let saved = null;
   try {
     saved = JSON.parse(sessionStorage.getItem(KEY));
@@ -290,7 +291,7 @@ function keepScroll() {
   sessionStorage.removeItem(KEY);
   if (saved && saved.path === location.pathname && Date.now() - saved.at < 15000) {
     window.scrollTo(0, saved.y);
-    window.addEventListener('load', () => window.scrollTo(0, saved.y), { once: true });
+    window.addEventListener('load', () => window.scrollTo(0, saved.y), { once: true, signal });
   }
 }
 
@@ -322,9 +323,9 @@ function sidebarToggle() {
     const open = !document.body.classList.contains('sidebar-open');
     if (open) opener = button;
     setOpen(open);
-  });
-  on(document, 'click', '.sidebar-backdrop', () => setOpen(false));
-  on(document, 'click', '.sidenav [data-action="popup"], .sidenav [data-dialog], .sidenav [data-chat-toggle]', () => setOpen(false, false));
+  }, { signal });
+  on(document, 'click', '.sidebar-backdrop', () => setOpen(false), { signal });
+  on(document, 'click', '.sidenav [data-action="popup"], .sidenav [data-dialog], .sidenav [data-chat-toggle]', () => setOpen(false, false), { signal });
   document.addEventListener('keydown', (event) => {
     if (!document.body.classList.contains('sidebar-open')) return;
     if (event.key === 'Escape' && !document.querySelector('dialog[open], :popover-open')) {
@@ -341,9 +342,9 @@ function sidebarToggle() {
         stops[0].focus();
       }
     }
-  });
+  }, { signal });
   // back on a wide screen the sidebar is permanent: drop the open state
-  window.matchMedia('(min-width: 60.0625rem)').addEventListener('change', (event) => { if (event.matches) setOpen(false, false); });
+  window.matchMedia('(min-width: 60.0625rem)').addEventListener('change', (event) => { if (event.matches) setOpen(false, false); }, { signal });
 
   // phones: swipe down from the top of the sheet (or any bottom-sheet popover) to dismiss
   const attachSheetSwipe = (el, onDismiss) => {
@@ -380,8 +381,8 @@ function installApp() {
     event.preventDefault();
     deferred = event;
     setHidden(false);
-  });
-  window.addEventListener('appinstalled', () => { deferred = null; setHidden(true); });
+  }, { signal });
+  window.addEventListener('appinstalled', () => { deferred = null; setHidden(true); }, { signal });
   buttons.forEach((button) => button.addEventListener('click', async () => {
     if (!deferred) return;
     const prompt = deferred;
@@ -408,10 +409,10 @@ function userMenu() {
   });
   document.addEventListener('click', (event) => {
     if (!panel.hidden && !root.contains(event.target)) setOpen(false);
-  });
+  }, { signal });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) setOpen(false, true);
-  });
+  }, { signal });
   root.addEventListener('focusout', (event) => {
     if (!panel.hidden && event.relatedTarget instanceof Node && !root.contains(event.relatedTarget)) setOpen(false);
   });
@@ -426,15 +427,15 @@ function tabbarKeyboard() {
       maxH = Math.max(maxH, window.visualViewport?.height ?? window.innerHeight);
       document.body.classList.add('kb-open');
     }
-  });
+  }, { signal });
   document.addEventListener('click', (event) => {
     if (typing(event.target)) document.body.classList.add('kb-open');
-  });
+  }, { signal });
   document.addEventListener('focusout', () => {
     requestAnimationFrame(() => {
       if (!typing(document.activeElement)) document.body.classList.remove('kb-open');
     });
-  });
+  }, { signal });
   // Android Back / iOS Done can dismiss the soft keyboard without blurring the input
   let wasShrunk = false;
   window.visualViewport?.addEventListener('resize', () => {
@@ -446,7 +447,7 @@ function tabbarKeyboard() {
       wasShrunk = false;
       document.body.classList.remove('kb-open');
     }
-  });
+  }, { signal });
 }
 
 /** phones: the floating page action (.page-fab) rises above the page footer while the footer is in view, so it never covers it */
@@ -474,11 +475,15 @@ function fabAboveFooter() {
       requestAnimationFrame(update);
     }
   };
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  mobile.addEventListener('change', schedule);
+  window.addEventListener('scroll', schedule, { passive: true, signal });
+  window.addEventListener('resize', schedule, { signal });
+  mobile.addEventListener('change', schedule, { signal });
   // content loaded or folded later moves the footer without a scroll
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    signal.addEventListener('abort', () => observer.disconnect());
+  }
   update();
 }
 
@@ -513,8 +518,8 @@ function scrollTopButton() {
       queued = true;
       requestAnimationFrame(update);
     }
-  }, { passive: true });
-  window.addEventListener('resize', update);
+  }, { passive: true, signal });
+  window.addEventListener('resize', update, { signal });
   button.addEventListener('click', () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
@@ -537,9 +542,11 @@ function scrollActiveSectionTab() {
 function topbarHeight() {
   const bar = qs('.topbar');
   if (!bar || !('ResizeObserver' in window)) return;
-  new ResizeObserver(([entry]) => {
+  const observer = new ResizeObserver(([entry]) => {
     document.documentElement.style.setProperty('--topbar-h', `${entry.borderBoxSize[0].blockSize}px`);
-  }).observe(bar);
+  });
+  observer.observe(bar);
+  signal.addEventListener('abort', () => observer.disconnect());
 }
 
 /**
@@ -559,11 +566,16 @@ function automationReport() {
         ts: event.timeStamp,
       }).catch(() => {});
     }
-  }, true);
+  }, { capture: true, signal });
 }
 
-/** Starts all page-wide behaviours (delegated listeners, no per-page setup) and initialises tabs and sortable tables found in the DOM. */
+/** listeners of the current page's init (document/window/media queries): aborted when the page is left */
+let signal;
+
+/** Starts all page-wide behaviours for the page on screen, initialises tabs and sortable tables found in the DOM; returns the cleanup that removes the document/window listeners and observers. */
 export function initUi() {
+  const controller = new AbortController();
+  signal = controller.signal;
   warningBanners();
   planetSelector();
   listFilters();
@@ -580,6 +592,7 @@ export function initUi() {
   automationReport();
   qsa('[data-tabs]').forEach((el) => tabs(el));
   qsa('table.sortable, table[data-sortable]').forEach(sortableTable);
+  return () => controller.abort();
 }
 
 export { qs };

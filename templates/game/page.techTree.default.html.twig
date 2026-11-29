@@ -36,9 +36,7 @@
   {% endfor %}
   <div class="tt-detail" id="tt-detail" aria-live="polite"><p class="tt-hint">{{ LNG.tt_hint }}</p></div>
 </section>
-{% endblock %}
-{% block script %}{{ parent() }}
-  {# graph data for scripts/game/techtree.js #}
+  {# graph data for scripts/game/techtree.js (in the body: Turbo replaces the body, the head only merges) #}
   {{ data_island('techtree-data', {
     nodes: TechTree.nodes,
     labels: {

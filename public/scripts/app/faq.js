@@ -8,6 +8,7 @@
  * u = URL; categories: id, name, icon) and #faq-i18n (texts). No framework; text goes in through textContent only.
  */
 import { qs, qsa, pageData } from './core.js';
+import { onRender, visit } from './page.js';
 
 const FOLD_MARKS = /[̀-ͯ]/g;
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -254,12 +255,13 @@ function initIndex(root) {
       input.focus();
       input.select();
     }
-  });
+  }, { signal });
 
   const params = new URLSearchParams(location.search);
   input.value = params.get('q') ?? '';
   render(input.value);
   if (location.hash === '#search') input.focus();
+  return () => clearTimeout(urlTimer);
 }
 
 /* ------------------------------------------------------------------ article */
@@ -362,6 +364,7 @@ function initArticle(root) {
       if (current) byId.get(current).setAttribute('aria-current', 'true');
     }, { rootMargin: '-15% 0px -70% 0px' });
     byId.forEach((_, id) => { const heading = document.getElementById(id); if (heading) observer.observe(heading); });
+    signal.addEventListener('abort', () => observer.disconnect());
   }
 
   /* "/" opens the search on the index */
@@ -369,12 +372,23 @@ function initArticle(root) {
   document.addEventListener('keydown', (event) => {
     if (indexUrl && event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !isEditable(event.target)) {
       event.preventDefault();
-      location.assign(`${indexUrl}#search`);
+      visit(`${indexUrl}#search`);
     }
-  });
+  }, { signal });
 }
 
-const index = qs('[data-faq-index]');
-const article = qs('[data-faq-article]');
-if (index) initIndex(index);
-if (article) initArticle(article);
+/** document listeners and observers of the FAQ page on screen (aborted when it is left) */
+let signal;
+
+onRender(() => {
+  const controller = new AbortController();
+  signal = controller.signal;
+  const index = qs('[data-faq-index]');
+  const article = qs('[data-faq-article]');
+  const stopIndex = index ? initIndex(index) : null;
+  if (article) initArticle(article);
+  return () => {
+    controller.abort();
+    stopIndex?.();
+  };
+});

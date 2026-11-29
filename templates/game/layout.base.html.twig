@@ -4,6 +4,10 @@
 <head>
   <meta charset="utf-8">
   {% include 'shared/page_transition.html.twig' %}
+  {# CSP nonce of this document for scripts/app/page.js (inline scripts of pages fetched by Turbo) #}
+  <meta name="turbo-script-nonce" nonce="{{ csp_nonce() }}">
+  {# Turbo Drive (scripts/app/page.js): live game data, so no snapshot previews on back/forward #}
+  <meta name="turbo-cache-control" content="no-cache">
   {# pages live at /game/<page>: relative URLs (assets, ./, game/...) keep resolving against the universe directory #}
   <base href="{{ basepath }}{{ app.request.attributes.get('uni') }}">
   {{ csrf_meta() }}
@@ -27,9 +31,9 @@
 
   {# cascade layers (declared in base.css): reset, base, contract, theme, legacy.content, components, pages,
      theme-extras, utilities; game.css (shell) stays unlayered. A theme only sets --theme-* tokens. #}
-  <link rel="stylesheet" href="./styles/resource/css/app/base.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="./styles/resource/css/app/base.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="./styles/resource/css/app/theme-contract.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="{{ themeCssPath }}?v={{ asset_version }}">
+  <link rel="stylesheet" href="{{ themeCssPath }}?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="./styles/resource/css/app/rte.css?v={{ asset_version }}">
   <link rel="stylesheet" href="./styles/resource/css/app/content.css?v={{ asset_version }}">
   {# strict layout ruleset, then tables/forms and app components (all layer "components") #}
@@ -61,63 +65,7 @@
     .colorNeutral { color: var(--signal-neutral-local, var(--signal-neutral, var(--theme-warn))); }
   </style>
 
-  {# server clock, language strings and flags for scripts/app/env.js (JSON, not executed: no inline script) #}
-  {{ data_island('game-env', {
-    offset: Offset|default(0),
-    date: date,
-    dateMs: dateMs|default(0),
-    ready: LNG.ready,
-    skin: dpath,
-    lang: lang,
-    headInfo: LNG.fcm_info,
-    auth: authlevel|default(0),
-    days: LNG.week_day|default([]),
-    months: LNG.months|default([]),
-    timezone: TIMEZONESTRING,
-    serverTimezone: game_config('timezone'),
-    tdformat: LNG.js_tdformat,
-    urls: {
-      information: path('game_information_show', {id: 0}),
-      planetActions: path('game_overview_actions'),
-    },
-    isPlayerCardActive: isPlayerCardActive,
-    decimalSeparator: decimalSeparator,
-    numberSuffixes: numberSuffixes,
-    viewShortlyNumber: shortlyNumber,
-    vacation: vmode,
-    debug: debug == 1,
-    ui: {
-      palette_placeholder: LNG.ui_palette_placeholder,
-      palette_empty: LNG.ui_palette_empty,
-      palette_pages: LNG.ui_palette_pages,
-      palette_planets: LNG.ui_palette_planets,
-      palette_go: LNG.ui_palette_go,
-      palette_galaxy: LNG.ui_palette_galaxy,
-      shortcuts_title: LNG.ui_shortcuts_title,
-      shortcuts_palette: LNG.ui_shortcuts_palette,
-      shortcuts_go_overview: LNG.ui_shortcuts_go_overview,
-      shortcuts_go_empire: LNG.ui_shortcuts_go_empire,
-      shortcuts_go_buildings: LNG.ui_shortcuts_go_buildings,
-      shortcuts_go_research: LNG.ui_shortcuts_go_research,
-      shortcuts_go_shipyard: LNG.ui_shortcuts_go_shipyard,
-      shortcuts_go_galaxy: LNG.ui_shortcuts_go_galaxy,
-      shortcuts_go_fleet: LNG.ui_shortcuts_go_fleet,
-      shortcuts_go_messages: LNG.ui_shortcuts_go_messages,
-      shortcuts_planets: LNG.ui_shortcuts_planets,
-      shortcuts_help: LNG.ui_shortcuts_help
-    }
-  }) }}
-
-  {# URLs the shared scripts (app/dialog.js, app/ui.js) open or post to: routes rendered here instead of built in JS #}
-  {{ data_island('game-routes', {
-    messageWrite: path('game_messages_write'),
-    messageForward: path('game_messages_forward'),
-    playerCard: path('game_player_card_show'),
-    buddyRequest: path('game_buddy_list_request'),
-    clientReport: path('game_report_show')
-  }) }}
-
-  <script type="module" src="./scripts/app/main.js?v={{ asset_version }}"></script>
+  <script type="module" src="./scripts/app/main.js?v={{ asset_version }}" data-turbo-track="reload"></script>
   {% if chatEnabled|default(false) %}<script type="module" src="./scripts/game/chat.js?v={{ asset_version }}"></script>{% endif %}
   {# page scripts are ES modules; vendor libraries (../base/...) stay classic, deferred keeps the order #}
   {% for scriptname in scripts %}
@@ -128,10 +76,67 @@
     {% endif %}
   {% endfor %}
 
-  {% block script %}{% endblock %}
 </head>
 
-<body id="{{ app.request.attributes.get('_page')|default(app.request.query.get('page'))|default('overview') }}" class="{% block bodyclass %}{% endblock %}">
+<body data-page-scripts="{% for scriptname in scripts %}{% if not (scriptname starts with '../') %}{{ scriptname }} {% endif %}{% endfor %}" id="{{ app.request.attributes.get('_page')|default(app.request.query.get('page'))|default('overview') }}" class="{% block bodyclass %}{% endblock %}">
+{# per-request data for the shared scripts: in the body because Turbo replaces the body on every visit and only merges the head #}
+{# server clock, language strings and flags for scripts/app/env.js (JSON, not executed: no inline script) #}
+{{ data_island('game-env', {
+  offset: Offset|default(0),
+  date: date,
+  dateMs: dateMs|default(0),
+  ready: LNG.ready,
+  skin: dpath,
+  lang: lang,
+  headInfo: LNG.fcm_info,
+  auth: authlevel|default(0),
+  days: LNG.week_day|default([]),
+  months: LNG.months|default([]),
+  timezone: TIMEZONESTRING,
+  serverTimezone: game_config('timezone'),
+  tdformat: LNG.js_tdformat,
+  urls: {
+    information: path('game_information_show', {id: 0}),
+    planetActions: path('game_overview_actions'),
+  },
+  isPlayerCardActive: isPlayerCardActive,
+  decimalSeparator: decimalSeparator,
+  numberSuffixes: numberSuffixes,
+  viewShortlyNumber: shortlyNumber,
+  vacation: vmode,
+  debug: debug == 1,
+  ui: {
+    palette_placeholder: LNG.ui_palette_placeholder,
+    palette_empty: LNG.ui_palette_empty,
+    palette_pages: LNG.ui_palette_pages,
+    palette_planets: LNG.ui_palette_planets,
+    palette_go: LNG.ui_palette_go,
+    palette_galaxy: LNG.ui_palette_galaxy,
+    shortcuts_title: LNG.ui_shortcuts_title,
+    shortcuts_palette: LNG.ui_shortcuts_palette,
+    shortcuts_go_overview: LNG.ui_shortcuts_go_overview,
+    shortcuts_go_empire: LNG.ui_shortcuts_go_empire,
+    shortcuts_go_buildings: LNG.ui_shortcuts_go_buildings,
+    shortcuts_go_research: LNG.ui_shortcuts_go_research,
+    shortcuts_go_shipyard: LNG.ui_shortcuts_go_shipyard,
+    shortcuts_go_galaxy: LNG.ui_shortcuts_go_galaxy,
+    shortcuts_go_fleet: LNG.ui_shortcuts_go_fleet,
+    shortcuts_go_messages: LNG.ui_shortcuts_go_messages,
+    shortcuts_planets: LNG.ui_shortcuts_planets,
+    shortcuts_help: LNG.ui_shortcuts_help
+  }
+}) }}
+
+{# URLs the shared scripts (app/dialog.js, app/ui.js) open or post to: routes rendered here instead of built in JS #}
+{{ data_island('game-routes', {
+  messageWrite: path('game_messages_write'),
+  messageForward: path('game_messages_forward'),
+  playerCard: path('game_player_card_show'),
+  buddyRequest: path('game_buddy_list_request'),
+  clientReport: path('game_report_show')
+}) }}
 {% block body %}{% endblock %}
+{# page scripts of a template: in the body (Turbo replaces the body; page.js counts body modules as page scripts) #}
+{% block script %}{% endblock %}
 </body>
 </html>

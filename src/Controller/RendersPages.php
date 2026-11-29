@@ -37,9 +37,6 @@ trait RendersPages
     /** @var list<string> page scripts below public/scripts/<area>/, e.g. "galaxy.js" */
     private array $pageScripts = [];
 
-    /** @var list<string> inline JavaScript run once the page is ready (onPageInit) */
-    private array $inlineScripts = [];
-
     /** window of the page: full, popup or ajax (the layout to use), set by the area base class */
     protected string $window = 'full';
 
@@ -53,12 +50,6 @@ trait RendersPages
     protected function addScript(string $file): void
     {
         $this->pageScripts[] = $file;
-    }
-
-    /** JavaScript code run once the page is ready (code written by the controller, never user input) */
-    protected function addInlineScript(string $code): void
-    {
-        $this->inlineScripts[] = $code;
     }
 
     protected function setWindow(string $window): void
@@ -81,7 +72,6 @@ trait RendersPages
         $context = array_replace($this->viewData, $context, $this->layoutData($template), [
             'layout_template' => $this->layoutTemplate(),
             'scripts' => $this->pageScripts,
-            'execscript' => implode("\n", $this->inlineScripts),
         ]);
 
         return $this->gameView()->response($template, $context);

@@ -4,6 +4,10 @@
 <head>
   <meta charset="utf-8">
   {% include 'shared/page_transition.html.twig' %}
+  {# CSP nonce of this document for scripts/app/page.js (inline scripts of pages fetched by Turbo) #}
+  <meta name="turbo-script-nonce" nonce="{{ csp_nonce() }}">
+  {# Turbo Drive (scripts/app/page.js): admin data is live, so no snapshot previews on back/forward #}
+  <meta name="turbo-cache-control" content="no-cache">
   {# asset and page links below are relative to the universe directory, whatever the depth of the path route #}
   <base href="{{ app.request.basePath }}/{{ app.request.attributes.get('uni') }}">
   {{ csrf_meta() }}
@@ -14,9 +18,9 @@
   {% if goto and gotoinsec > 0 %}
     <meta http-equiv="refresh" content="{{ gotoinsec }};URL={{ goto }}">
   {% endif %}
-  <link rel="stylesheet" href="./styles/resource/css/app/base.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="./styles/resource/css/app/base.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="./styles/resource/css/app/theme-contract.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="./styles/resource/css/admin/admin.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="./styles/resource/css/admin/admin.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="./styles/resource/css/app/rte.css?v={{ asset_version }}">
   {% include 'shared/icons.html.twig' with {p: './'} only %}
   {# the admin's signal colours (settings) #}
@@ -25,17 +29,18 @@
     .colorNegative { color: {{ signalColors.colorNegative|default('var(--c-negative)') }} !important; }
     .colorNeutral { color: {{ signalColors.colorNeutral|default('var(--c-warning)') }}; }
   </style>
-  {% include 'shared/page_config.html.twig' %}
-  <script type="module" blocking="render" src="./scripts/page/config.js?v={{ asset_version }}"></script>
-  <script type="module" blocking="render" src="./scripts/app/main.js?v={{ asset_version }}"></script>
-  <script type="module" blocking="render" src="./scripts/admin/main.js?v={{ asset_version }}"></script>
-  <script type="module" blocking="render" src="./scripts/app/rte.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="./scripts/page/config.js?v={{ asset_version }}" data-turbo-track="reload"></script>
+  <script type="module" blocking="render" src="./scripts/app/main.js?v={{ asset_version }}" data-turbo-track="reload"></script>
+  <script type="module" blocking="render" src="./scripts/admin/main.js?v={{ asset_version }}" data-turbo-track="reload"></script>
+  <script type="module" blocking="render" src="./scripts/app/rte.js?v={{ asset_version }}" data-turbo-track="reload"></script>
   {# classic page scripts (game/, base/) #}
   {% for scriptname in scripts %}
     <script src="./scripts/game/{{ scriptname }}?v={{ asset_version }}"></script>
   {% endfor %}
 </head>
 <body id="{{ bodyId }}" class="admin {{ adminShell ? 'admin--shell' : 'admin--bare' }}">
+{# per-request data for page/config.js: in the body because Turbo only merges the head #}
+{% include 'shared/page_config.html.twig' %}
 {% if adminShell %}
   <a class="skip-link" href="{{ app.request.requestUri }}#admin-main">{{ LNG.adm_skip }}</a>
 

@@ -4,38 +4,43 @@
  * counter data-team-count and the empty hint data-team-empty. Changes are announced as an "input"
  * event so form[data-track-dirty] notices them.
  */
-const form = document.getElementById('team-form');
-const body = form.querySelector('[data-team-rows]');
-const empty = form.querySelector('[data-team-empty]');
-const count = form.querySelector('[data-team-count]');
-const template = document.getElementById('team-row-template');
+import { onPage } from '../../app/page.js';
 
-const rows = () => body.querySelectorAll('[data-team-row]');
+onPage(import.meta.url, () => {
+  const form = document.getElementById('team-form');
+  if (!form) return;
+  const body = form.querySelector('[data-team-rows]');
+  const empty = form.querySelector('[data-team-empty]');
+  const count = form.querySelector('[data-team-count]');
+  const template = document.getElementById('team-row-template');
 
-function refresh() {
-  count.textContent = rows().length;
-  empty.hidden = rows().length > 0;
-  form.dispatchEvent(new Event('input', { bubbles: true }));
-}
+  const rows = () => body.querySelectorAll('[data-team-row]');
 
-form.querySelector('[data-team-add]').addEventListener('click', () => {
-  body.appendChild(template.content.cloneNode(true));
-  [...rows()].at(-1).querySelector('input[type=text]').focus();
-  refresh();
-});
-
-body.addEventListener('click', (event) => {
-  const button = event.target.closest('button');
-  const row = button?.closest('[data-team-row]');
-  if (!row) return;
-  if (button.hasAttribute('data-team-delete')) {
-    row.remove();
-  } else if (button.hasAttribute('data-team-up') && row.previousElementSibling) {
-    body.insertBefore(row, row.previousElementSibling);
-  } else if (button.hasAttribute('data-team-down') && row.nextElementSibling) {
-    body.insertBefore(row.nextElementSibling, row);
-  } else {
-    return;
+  function refresh() {
+    count.textContent = rows().length;
+    empty.hidden = rows().length > 0;
+    form.dispatchEvent(new Event('input', { bubbles: true }));
   }
-  refresh();
+
+  form.querySelector('[data-team-add]').addEventListener('click', () => {
+    body.appendChild(template.content.cloneNode(true));
+    [...rows()].at(-1).querySelector('input[type=text]').focus();
+    refresh();
+  });
+
+  body.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    const row = button?.closest('[data-team-row]');
+    if (!row) return;
+    if (button.hasAttribute('data-team-delete')) {
+      row.remove();
+    } else if (button.hasAttribute('data-team-up') && row.previousElementSibling) {
+      body.insertBefore(row, row.previousElementSibling);
+    } else if (button.hasAttribute('data-team-down') && row.nextElementSibling) {
+      body.insertBefore(row.nextElementSibling, row);
+    } else {
+      return;
+    }
+    refresh();
+  });
 });

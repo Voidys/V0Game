@@ -675,6 +675,7 @@ fl_daily_cap_reached: ถึงขีดจำกัดกองเรือต�
 fl_daily_attack_cap_reached: ถึงขีดจำกัดการโจมตีต่อวันที่ %1$d แล้ว รีเซ็ตใน %2$dh %3$dmin
 fl_beginning: ต้นทาง
 fl_blocked: ' ไม่รับคำเชิญ'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: โบนัส
 fl_bonus_attack: อาวุธ
 fl_bonus_defensive: เกราะ

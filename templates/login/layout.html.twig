@@ -7,6 +7,10 @@
 <head>
   <meta charset="utf-8">
   {% include 'shared/page_transition.html.twig' %}
+  {# CSP nonce of this document for scripts/app/page.js (inline scripts of pages fetched by Turbo) #}
+  <meta name="turbo-script-nonce" nonce="{{ csp_nonce() }}">
+  {# Turbo Drive (scripts/app/page.js): no snapshot previews on back/forward #}
+  <meta name="turbo-cache-control" content="no-cache">
   {{ csrf_meta() }}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0d11">
@@ -18,15 +22,15 @@
   <meta property="og:image" content="{{ base }}/memes/solo-scouting.webp">
   <meta name="twitter:card" content="summary_large_image">
   {% include 'shared/icons.html.twig' with {p: base ~ '/'} only %}
-  <link rel="stylesheet" href="{{ base }}/styles/resource/css/app/base.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="{{ base }}/styles/resource/css/app/base.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="{{ base }}/styles/resource/css/app/theme-contract.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="{{ base }}/styles/theme/v0game/theme.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="{{ base }}/styles/resource/css/login/login.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="{{ base }}/styles/theme/v0game/theme.css?v={{ asset_version }}" data-turbo-track="reload">
+  <link rel="stylesheet" href="{{ base }}/styles/resource/css/login/login.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="{{ base }}/styles/resource/css/app/rte.css?v={{ asset_version }}">
-  <script type="module" blocking="render" src="{{ base }}/scripts/login/main.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="{{ base }}/scripts/login/main.js?v={{ asset_version }}" data-turbo-track="reload"></script>
   {% block script %}{% endblock %}
 </head>
-<body id="{% block page_id %}overview{% endblock %}" class="site site--normal">
+<body data-page-scripts="{% block page_scripts %}{% endblock %}" id="{% block page_id %}overview{% endblock %}" class="site site--normal">
   <header class="site-header">
     <div class="site-wrap site-header__inner">
       <a class="site-brand" href="{{ base }}/">{% if gameName is empty or gameName == 'V0Game' %}<span class="wordmark">V<b>0</b>Game</span>{% else %}<span class="wordmark">{{ gameName }}</span>{% endif %}</a>
@@ -60,7 +64,7 @@
       <div class="modal__body">
         <ul class="lang-grid">
           {% for code, name in language_names %}
-            <li><a href="{{ app.request.baseUrl ~ app.request.pathInfo }}?lang={{ code }}" lang="{{ html_lang(code) }}" hreflang="{{ html_lang(code) }}"{% if code == app.request.locale %} aria-current="true"{% endif %}><span>{{ name }}</span><code>{{ code }}</code></a></li>
+            <li><a href="{{ app.request.baseUrl ~ app.request.pathInfo }}?lang={{ code }}" data-turbo="false" lang="{{ html_lang(code) }}" hreflang="{{ html_lang(code) }}"{% if code == app.request.locale %} aria-current="true"{% endif %}><span>{{ name }}</span><code>{{ code }}</code></a></li>
           {% endfor %}
         </ul>
       </div>
@@ -76,7 +80,7 @@
         <a href="{{ path('login_ban_list_show') }}">{{ 'menu_banlist'|trans({}, 'public') }}</a>
         <a href="{{ path('login_disclamer_show') }}">{{ 'menu_disclamer'|trans({}, 'public') }}</a>
         <a href="{{ path('login_data_privacy_show') }}">{{ 'siteTitleDataPrivacy'|trans({}, 'public') }}</a>
-        {% set sourceUrl = game_config('source_url') %}
+        {% set sourceUrl = game_config('source_url') %}{% if not (sourceUrl starts with 'https://' or sourceUrl starts with 'http://') %}{% set sourceUrl = '' %}{% endif %}
         {% if sourceUrl %}<a href="{{ sourceUrl }}" target="_blank" rel="noopener" title="AGPL-3.0">{{ 'source_code'|trans({}, 'public') }}</a>{% endif %}
       </nav>
     </div>

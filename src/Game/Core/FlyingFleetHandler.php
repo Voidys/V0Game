@@ -56,6 +56,9 @@ class FlyingFleetHandler
     /** Seconds a failed event is parked before it is claimed again. */
     public const QUARANTINE_SECONDS = 300;
 
+    /** Age after which a claimed event lock counts as left behind by a killed worker (far above any normal batch). */
+    public const STALE_LOCK_SECONDS = 600;
+
     protected string $token;
 
     /**
@@ -101,6 +104,24 @@ class FlyingFleetHandler
     }
 
     /**
+     * Releases event locks that a killed worker left behind: claims older than STALE_LOCK_SECONDS (`lock_time`). Rows
+     * without `lock_time` (admin locks) are never touched. Safe against a slow live batch: runEvent() only runs an
+     * event whose lock still carries its own token, so a reclaimed event is skipped there.
+     *
+     * @return int number of released events
+     */
+    public function reclaimStaleLocks(int $universe): int
+    {
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL
+            WHERE `lock` IS NOT NULL AND `lock_time` IS NOT NULL AND `lock_time` < :limit AND `universe` = :universe;', [
+            ':limit' => $this->state->runtime->timestamp - self::STALE_LOCK_SECONDS,
+            ':universe' => $universe,
+        ]);
+
+        return $this->db->rowCount();
+    }
+
+    /**
      * Claims the due events of a universe (sets a fresh random lock token on all unlocked `fleets_event` rows with
      * time <= now) in a short transaction of their own, runs them (run()) and releases the events that were not
      * reached. Atomic claims make parallel callers (page requests, the cron task, `app:fleets:run`) safe: no event is
@@ -112,6 +133,8 @@ class FlyingFleetHandler
     {
         $token = getRandomString();
         $db = $this->db;
+
+        $this->reclaimStaleLocks($universe);
 
         // Nothing due is the usual case on a page request: one plain read instead of transaction + UPDATE + commit.
         // An event that becomes due right after this read is claimed by the next caller, as before.
@@ -125,9 +148,10 @@ class FlyingFleetHandler
 
         $claimed = $db->transactional(function () use ($db, $token, $universe): int {
             $db->update('UPDATE %%FLEETS_EVENT%%
-                SET `lock` = :token
+                SET `lock` = :token, `lock_time` = :now
                 WHERE `lock` IS NULL AND `time` <= :time AND `universe` = :universe;', [
                 ':token' => $token,
+                ':now' => $this->state->runtime->timestamp,
                 ':time' => $this->state->runtime->timestamp,
                 ':universe' => $universe,
             ]);
@@ -141,7 +165,7 @@ class FlyingFleetHandler
                 $this->run();
             } finally {
                 // events the run did not reach (or could not release) go back to the next caller
-                $db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `lock` = :token;', [':token' => $token]);
+                $db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL WHERE `lock` = :token;', [':token' => $token]);
             }
         }
 
@@ -213,7 +237,7 @@ class FlyingFleetHandler
             }
         }
 
-        $db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `fleetID` = :fleetId AND `lock` = :token;', [
+        $db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL WHERE `fleetID` = :fleetId AND `lock` = :token;', [
             ':fleetId' => $fleetRow['id'],
             ':token' => $this->token,
         ]);
@@ -239,7 +263,7 @@ class FlyingFleetHandler
 
         try {
             $this->db->update(
-                'UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `time` = :time WHERE `fleetID` = :fleetId AND `lock` = :token;',
+                'UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL, `time` = :time WHERE `fleetID` = :fleetId AND `lock` = :token;',
                 [
                     ':time' => $this->state->runtime->timestamp + self::QUARANTINE_SECONDS,
                     ':fleetId' => $fleetRow['id'],

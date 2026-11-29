@@ -1,12 +1,15 @@
 import { pretty_number, pageData } from '../app/core.js';
 import { registerActions } from '../app/actions.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Fleet dealer: shows the price of the chosen ship type (with the dealer's discount) and the sum for the
  * typed amount. costInfo (per ship: [max amount, name, {resource: price}]), charge (discount in percent)
  * and shipImg (resolved image URLs) come from the data island #fleet-dealer-data.
  */
-const { costInfo: CostInfo, charge: Charge, shipImg: ShipImg } = pageData('fleet-dealer-data');
+let CostInfo = {};
+let Charge = 0;
+let ShipImg = {};
 const el = (id) => document.getElementById(id);
 
 /** Shows image, name and discounted per-ship price of the selected ship type (price * (1 - charge/100)) and resets the amount. */
@@ -62,4 +65,7 @@ registerActions({
 	'trader-max': () => { MaxShips(); return false; },
 });
 
-onPageInit(updateVars);
+onPage(import.meta.url, () => {
+	({ costInfo: CostInfo, charge: Charge, shipImg: ShipImg } = pageData('fleet-dealer-data'));
+	updateVars();
+});

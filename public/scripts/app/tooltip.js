@@ -5,7 +5,7 @@
  * hover/focus, stays open while the pointer travels from trigger to popup (close delay), a click/tap/Enter pins
  * it, Esc, a click outside or a second click closes it.
  */
-import { ready, getRestTimeFormat } from './core.js';
+import { getRestTimeFormat } from './core.js';
 
 const SELECTOR = '.tooltip, .tooltip_sticky';
 let tip;
@@ -14,6 +14,8 @@ let current = null;
 let pinned = false;
 let timer = 0;
 let lastTouch = 0;
+/** listeners of the page on screen (aborted when it is left) */
+let signal;
 
 const TAGS = new Set(['TABLE', 'THEAD', 'TBODY', 'TR', 'TD', 'TH', 'BR', 'B', 'I', 'STRONG', 'EM', 'U', 'SMALL', 'SPAN', 'DIV', 'P', 'UL', 'LI', 'A', 'IMG']);
 const FORM_TAGS = new Set(['FORM', 'INPUT', 'BUTTON']);
@@ -264,24 +266,32 @@ function initBubble() {
     if (event.pointerType === 'touch') return;
     const el = bubbleSource(event.target);
     if (el) armBubble(el); else if (bubbleTarget) hideBubble();
-  });
+  }, { signal });
   document.addEventListener('pointerout', (event) => {
     if (bubbleTarget && !(event.relatedTarget instanceof Node && bubbleTarget.contains(event.relatedTarget))) hideBubble();
-  });
+  }, { signal });
   document.addEventListener('focusin', (event) => {
     const el = bubbleSource(event.target);
     if (el && event.target instanceof Element && event.target.matches(':focus-visible')) armBubble(el);
-  });
-  document.addEventListener('focusout', hideBubble);
-  document.addEventListener('pointerdown', hideBubble);
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideBubble(); });
-  window.addEventListener('scroll', hideBubble, { passive: true, capture: true });
+  }, { signal });
+  document.addEventListener('focusout', hideBubble, { signal });
+  document.addEventListener('pointerdown', hideBubble, { signal });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hideBubble(); }, { signal });
+  window.addEventListener('scroll', hideBubble, { passive: true, capture: true, signal });
 }
 
 export { hideBubble };
 
-/** Registers the delegated listeners (hover, click/tap pin, keyboard, outside click). */
+/** Registers the delegated listeners (hover, click/tap pin, keyboard, outside click) for the page on screen; the returned cleanup removes them (the tooltip/bubble elements live in the body and go with it). */
 export function initTooltips() {
+  const controller = new AbortController();
+  signal = controller.signal;
+  tip = null;
+  current = null;
+  pinned = false;
+  bubble = null;
+  bubbleTarget = null;
+  element();
   initBubble();
   const sourceOf = (target) => (target instanceof Element ? target.closest(SELECTOR) : null);
   const inTip = (target) => target instanceof Element && target.closest('#tooltip') !== null;
@@ -305,22 +315,23 @@ export function initTooltips() {
     });
     pendingNodes.clear();
   };
-  new MutationObserver((records) => {
+  const observer = new MutationObserver((records) => {
     records.forEach((r) => r.addedNodes.forEach((n) => { if (n instanceof Element) pendingNodes.add(n); }));
     if (pendingNodes.size && !queued) {
       queued = true;
       requestAnimationFrame(flush);
     }
-  }).observe(document.body, { childList: true, subtree: true });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
 
   window.addEventListener('scroll', () => {
     if (current && !isSticky(current)) close();
-  }, { passive: true });
+  }, { passive: true, signal });
 
   const isTouch = () => performance.now() - lastTouch < 700;
   document.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'touch') lastTouch = performance.now();
-  }, { passive: true, capture: true });
+  }, { passive: true, capture: true, signal });
 
   document.addEventListener('mouseover', (event) => {
     if (isTouch()) return;
@@ -333,12 +344,12 @@ export function initTooltips() {
     clearTimeout(timer);
     if (source === current || pinned) return;
     open(source, event.clientX, event.clientY);
-  });
+  }, { signal });
 
   document.addEventListener('mousemove', (event) => {
     if (isTouch()) return;
     if (current && !isSticky(current) && !pinned) place(event.clientX, event.clientY);
-  });
+  }, { signal });
 
   document.addEventListener('mouseout', (event) => {
     if (isTouch() || !current || pinned) return;
@@ -347,7 +358,7 @@ export function initTooltips() {
     if (current.contains(event.target) || inTip(event.target)) {
       if (isSticky(current)) closeSoon(); else close();
     }
-  });
+  }, { signal });
 
   document.addEventListener('click', (event) => {
     const source = sourceOf(event.target);
@@ -368,7 +379,7 @@ export function initTooltips() {
       return;
     }
     if (!inTip(event.target)) close();
-  });
+  }, { signal });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && current) {
@@ -380,14 +391,19 @@ export function initTooltips() {
       event.preventDefault();
       source.click();
     }
-  });
+  }, { signal });
 
   document.addEventListener('focusin', (event) => {
     const source = sourceOf(event.target);
     if (source && isSticky(source) && source !== current && !pinned) open(source, 0, 0);
-  });
+  }, { signal });
 
-  window.addEventListener('resize', () => { if (current && isSticky(current)) anchor(current); });
+  window.addEventListener('resize', () => { if (current && isSticky(current)) anchor(current); }, { signal });
+
+  return () => {
+    controller.abort();
+    observer.disconnect();
+    clearTimeout(timer);
+    clearTimeout(bubbleTimer);
+  };
 }
-
-ready(() => element());

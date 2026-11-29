@@ -42,25 +42,30 @@ function staticTimes() {
   if (missile) missile.textContent = getFormatedTime(parseInt(missile.textContent, 10) || 0);
 }
 
-/** Clock and countdowns, run just after each full server second (a free-running 1 s interval drifted against it, so seconds were skipped or shown twice); skipped while the tab is hidden. */
-function tick() {
-  if (!document.hidden) {
-    updateClock();
-    updateCountdowns();
-  }
-  window.setTimeout(tick, 1000 - (now().getTime() % 1000) + 5);
-}
-
-/** Renders all time displays once and keeps clock and countdowns ticking every second (paused while the tab is hidden). */
+/** Renders all time displays once and keeps clock and countdowns ticking every second (paused while the tab is hidden); the returned cleanup stops the loop of the page that is left. */
 export function initTimers() {
   updateClock();
   updateCountdowns();
   staticTimes();
-  window.setTimeout(tick, 1000 - (now().getTime() % 1000) + 5);
+  let timer = 0;
+  /** Clock and countdowns, run just after each full server second (a free-running 1 s interval drifted against it, so seconds were skipped or shown twice); skipped while the tab is hidden. */
+  const tick = () => {
+    if (!document.hidden) {
+      updateClock();
+      updateCountdowns();
+    }
+    timer = window.setTimeout(tick, 1000 - (now().getTime() % 1000) + 5);
+  };
+  timer = window.setTimeout(tick, 1000 - (now().getTime() % 1000) + 5);
+  const controller = new AbortController();
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       updateClock();
       updateCountdowns();
     }
-  });
+  }, { signal: controller.signal });
+  return () => {
+    window.clearTimeout(timer);
+    controller.abort();
+  };
 }

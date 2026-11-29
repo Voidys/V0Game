@@ -4,12 +4,13 @@
  */
 import { qs, on } from '../app/core.js';
 import { autocomplete } from '../app/ui.js';
+import { onPage } from '../app/page.js';
 
-/** pager links (data-goto-page) set the page field and submit the list form */
+/** pager links (data-goto-page, delegated) set the page field and submit the list form */
 on(document, 'click', '[data-goto-page]', (event, link) => {
   event.preventDefault();
   qs('#side').value = link.dataset.gotoPage;
-  qs('form').submit();
+  qs('form').requestSubmit();
 });
 
 const source = async (term) => {
@@ -17,10 +18,13 @@ const source = async (term) => {
   return response.json();
 };
 
-for (const id of ['sender', 'receiver']) {
-  const input = document.getElementById(id);
-  if (input) autocomplete(input, { source });
-}
+// the user name fields of the page: per page init (the elements are replaced by Turbo)
+onPage(import.meta.url, () => {
+  for (const id of ['sender', 'receiver']) {
+    const input = document.getElementById(id);
+    if (input) autocomplete(input, { source });
+  }
+});
 
 on(document, 'click', '.toggle', (event, link) => {
   event.preventDefault();

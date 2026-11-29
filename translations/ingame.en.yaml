@@ -739,6 +739,7 @@ fl_daily_cap_reached: "Daily fleet limit of %1$d reached. It resets in %2$dh %3$
 fl_daily_attack_cap_reached: "Daily attack limit of %1$d reached. It resets in %2$dh %3$dmin."
 fl_beginning: Origin
 fl_blocked: ' does not accept invites.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Weapons
 fl_bonus_defensive: Armor

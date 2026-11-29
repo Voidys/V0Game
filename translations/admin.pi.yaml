@@ -118,6 +118,8 @@ ad_levels: Anzahl der Stufe
 ad_number: ID
 ad_personal_name: Name
 ad_personal_succes: Einstellungen gespeichert
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Persönliche Daten bearbeiten
 ad_personal_vacat: Urlaubsmodus
 ad_pla_change_p: Position des Planeten wechseln

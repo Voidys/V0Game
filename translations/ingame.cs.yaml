@@ -736,6 +736,7 @@ fl_daily_cap_reached: "Denní limit flotil %1$d byl dosažen. Obnoví se za %2$d
 fl_daily_attack_cap_reached: "Denní limit útoků %1$d byl dosažen. Obnoví se za %2$d h %3$d min."
 fl_beginning: Odkud
 fl_blocked: ' nepřijímá pozvánky.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Zbraně
 fl_bonus_defensive: Pancíř

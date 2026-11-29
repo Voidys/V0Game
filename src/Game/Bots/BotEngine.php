@@ -166,6 +166,7 @@ class BotEngine
     private function processFleetEvents(int $universe): void
     {
         $db = $this->db;
+        $this->fleetHandler->reclaimStaleLocks($universe);
         $due = (int) $db->selectSingle(
             'SELECT COUNT(*) as count FROM %%FLEETS_EVENT%% fe
             INNER JOIN %%FLEETS%% f ON f.id = fe.fleetID
@@ -182,9 +183,9 @@ class BotEngine
         // deadlocks / lock wait timeouts repeat the transaction (Database::transactional), other errors are thrown
         $claimed = $db->transactional(function () use ($db, $token, $universe): int {
             $db->update(
-                'UPDATE %%FLEETS_EVENT%% SET `lock` = :token
+                'UPDATE %%FLEETS_EVENT%% SET `lock` = :token, `lock_time` = :now
                 WHERE `lock` IS NULL AND `time` <= :time AND `universe` = :universe;',
-                [':token' => $token, ':time' => time(), ':universe' => $universe],
+                [':token' => $token, ':now' => time(), ':time' => time(), ':universe' => $universe],
             );
 
             return $db->rowCount();
@@ -196,7 +197,7 @@ class BotEngine
                 $this->fleetHandler->setToken($token);
                 $this->fleetHandler->run();
             } finally {
-                $db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL WHERE `lock` = :token;', [':token' => $token]);
+                $db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL WHERE `lock` = :token;', [':token' => $token]);
             }
         }
     }

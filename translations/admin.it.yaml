@@ -126,6 +126,8 @@ ad_levels: Livello
 ad_number: ID
 ad_personal_name: Nome utente
 ad_personal_succes: Impostazioni salvate
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Modifica i dati personali
 ad_personal_vacat: Modalità vacanza
 ad_pla_change_p: Coordinate del pianeta

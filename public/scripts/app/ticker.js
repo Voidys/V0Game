@@ -3,7 +3,7 @@
  * island #resource-tickers ({tickers: [{available, limit, production, valueElem}]}), initResourceTickers()
  * starts one ticker per entry; elements are matched by data-ticker="current_<name>" (or the legacy #id).
  */
-import { qsa, now, pretty_number, shortly_number, setVisibleInterval, pageData, getRestTimeFormat } from './core.js';
+import { qsa, now, pretty_number, shortly_number, setVisibleInterval, clearVisibleInterval, pageData, getRestTimeFormat } from './core.js';
 
 /** Full number below 1e9, from 1e9 on billions with three decimals and the language's billion suffix (numberSuffixes[3]); same rule as the Twig millions_number(). */
 function millionsNumber(amount) {
@@ -44,11 +44,10 @@ function updateTooltip(element, amount, full, limit, production) {
  * @param {{valueElem: string, available: number|string, production: number|string, limit: Array}} config
  *        `production` is per hour, `limit[1]` the storage capacity
  * @param {boolean} [init] true on the first call: also starts the 1 s refresh interval
+ * @returns {number|undefined} the interval id when `init` started one (stop it with clearVisibleInterval)
  */
 export function resourceTicker(config, init) {
-  if (init === true) {
-    setVisibleInterval(() => resourceTicker(config), 1000);
-  }
+  const interval = init === true ? setVisibleInterval(() => resourceTicker(config), 1000) : undefined;
 
   let elements = qsa(`[data-ticker="${config.valueElem}"]`);
   if (!elements.length) {
@@ -86,13 +85,13 @@ export function resourceTicker(config, init) {
   for (const tip of qsa(`[data-ticker-tip="${config.valueElem}"]`)) {
     updateTooltip(tip, full ? null : amount, full, limit, parseFloat(config.production));
   }
+  return interval;
 }
 
-/** starts the tickers listed in the #resource-tickers island (none in vacation mode) */
+/** starts the tickers listed in the #resource-tickers island (none in vacation mode); the returned cleanup stops them */
 export function initResourceTickers() {
-  for (const config of pageData('resource-tickers').tickers ?? []) {
-    resourceTicker(config, true);
-  }
+  const intervals = (pageData('resource-tickers').tickers ?? []).map((config) => resourceTicker(config, true));
+  return () => intervals.forEach((id) => clearVisibleInterval(id));
 }
 
 /** current amount of a resource as rendered (data-real of #current_<name>) */

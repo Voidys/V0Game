@@ -118,6 +118,8 @@ ad_levels: Уровень
 ad_number: №
 ad_personal_name: Логин
 ad_personal_succes: Персональные данные изменены.
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Редактор персональных данных
 ad_personal_vacat: Режим отпуска
 ad_pla_change_p: Координаты планеты изменены.

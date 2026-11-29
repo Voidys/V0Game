@@ -217,10 +217,13 @@ final class GameExtension extends AbstractExtension implements GlobalsInterface
         return $json === false ? 'null' : $json;
     }
 
-    /** the importmap is an inline script, so it carries the Content-Security-Policy nonce of the request */
+    /** the importmap is an inline script, allowed by the CSP through its content hash (CspNonce::allowInlineScript()) */
     private function importMapTag(string $json): Markup
     {
-        return new Markup('<script type="importmap" nonce="' . $this->nonce->value() . '">' . $json . '</script>', 'UTF-8');
+        // allowed by hash, not nonce: the tag must be byte-identical across requests for Turbo's head merge
+        $this->nonce->allowInlineScript($json);
+
+        return new Markup('<script type="importmap">' . $json . '</script>', 'UTF-8');
     }
 
     /** @return array{asset_version: string} short git hash (plus newest CSS/JS mtime in debug), appended to static asset URLs for cache busting */

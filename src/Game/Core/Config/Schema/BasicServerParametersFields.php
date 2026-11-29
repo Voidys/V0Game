@@ -50,6 +50,7 @@ final class BasicServerParametersFields
                 'size' => 60,
                 'transform' => 'string',
                 'sanitize' => true,
+                'validate' => 'http_url',
                 'default' => 'https://github.com/Voidys/V0Game',
             ],
             'version' => [

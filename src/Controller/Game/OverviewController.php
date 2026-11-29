@@ -59,15 +59,13 @@ class OverviewController extends AbstractGameController
 
         $AllPlanets = $this->otherPlanets($USER, $PLANET);
         $Moon = $this->moonOf($PLANET, $USER);
-
         $buildInfo = $this->buildInfo($PLANET, $USER);
-
         $AdminsOnline = $this->adminsOnline();
-
         $config = $this->configs->get();
         $rankInfo = $this->rankInfo($USER, $config);
-
         $outlawTime = $this->outlawUntil($USER);
+
+        $this->addOverviewScripts();
 
         return $this->render('game/page.overview.default.html.twig', [
             'umode'                     => $USER['urlaubs_modus'],
@@ -540,5 +538,12 @@ class OverviewController extends AbstractGameController
         }
 
         return $news;
+    }
+
+    /** Page modules of the overview (listed in the body's data-page-scripts, so Turbo runs their init on every visit). */
+    private function addOverviewScripts(): void
+    {
+        $this->addScript('overview.js');
+        $this->addScript('live-events.js');
     }
 }

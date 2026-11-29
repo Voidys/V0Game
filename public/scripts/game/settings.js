@@ -1,8 +1,10 @@
 /**
  * Settings page: the "reset" button next to each colour picker puts the factory colour
  * (the input's basecolor attribute) back. Collapsible sections are the built-in "toggle-rows" action.
+ * The page code runs in onPage.
  */
 import { registerActions } from '../app/actions.js';
+import { onPage } from '../app/page.js';
 
 registerActions({
   'reset-color': (button) => {
@@ -12,7 +14,7 @@ registerActions({
 });
 
 /** Theme (CSS) select: a small preview of the chosen theme next to it (preview.png of the theme folder; hidden when there is none). */
-window.onPageInit(() => {
+function initThemePreview() {
   const select = document.getElementById('cssTheme');
   const preview = document.getElementById('theme-preview');
   if (!select || !preview) return;
@@ -24,14 +26,15 @@ window.onPageInit(() => {
     preview.src = `${preview.dataset.base}${encodeURIComponent(select.value)}/preview.png`;
   });
   if (preview.complete && preview.naturalWidth > 0) show();
-});
+}
 
 /**
  * Unsaved changes: the sticky save bar shows the number of changed fields once a field differs from its
  * loaded value; leaving the page while the form is dirty asks for confirmation (not when the form is submitted).
+ * A Turbo visit does not fire beforeunload, so it is cancelled and repeated as a full load, which asks.
  * Markup: #settings-form with a .settings-save > [data-dirty-bar] child (data-one / data-many = texts, many with %d) holding [data-dirty-count].
  */
-window.onPageInit(() => {
+function initDirtyBar() {
   const form = document.getElementById('settings-form');
   const bar = form?.querySelector('[data-dirty-bar]');
   if (!form || !bar) return;
@@ -65,19 +68,35 @@ window.onPageInit(() => {
   form.addEventListener('change', update);
   form.addEventListener('click', () => setTimeout(update));
   form.addEventListener('submit', () => { submitting = true; });
+  const ac = new AbortController();
   window.addEventListener('beforeunload', (event) => {
     if (dirty > 0 && !submitting) {
       event.preventDefault();
       event.returnValue = '';
     }
-  });
-});
+  }, { signal: ac.signal });
+  document.addEventListener('turbo:before-visit', (event) => {
+    if (dirty > 0 && !submitting) {
+      event.preventDefault();
+      window.location.assign(event.detail.url);
+    }
+  }, { signal: ac.signal });
+  return () => ac.abort();
+}
 
 /** A hidden tab panel with an invalid field (min/max) would block the submit silently: switch to its tab. */
-window.onPageInit(() => {
+function initInvalidTab() {
   const form = document.getElementById('settings-form');
   form?.addEventListener('invalid', (event) => {
     const key = event.target.closest?.('.tabs__panel')?.dataset.tab;
     if (key) document.getElementById(`settings-tab-${key}`)?.click();
   }, true);
+}
+
+/** Page init: all three behaviours of the settings page (one onPage per module: a second registration would replace the first). */
+onPage(import.meta.url, () => {
+  initThemePreview();
+  const stopDirtyBar = initDirtyBar();
+  initInvalidTab();
+  return stopDirtyBar;
 });

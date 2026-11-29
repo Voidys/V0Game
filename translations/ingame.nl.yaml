@@ -710,6 +710,7 @@ fl_daily_cap_reached: Dagelijkse vlootlimiet van %1$d bereikt. Die reset over %2
 fl_daily_attack_cap_reached: Dagelijkse aanvalslimiet van %1$d bereikt. Die reset over %2$dh %3$dmin.
 fl_beginning: Herkomst
 fl_blocked: ' accepteert geen uitnodigingen.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Wapens
 fl_bonus_defensive: Pantser

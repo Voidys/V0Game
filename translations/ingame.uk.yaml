@@ -673,6 +673,7 @@ fl_daily_cap_reached: Досягнуто денний ліміт флотів (%
 fl_daily_attack_cap_reached: Досягнуто денний ліміт атак (%1$d). Скидання через %2$dг %3$dхв.
 fl_beginning: Звідки
 fl_blocked: ' не приймає запрошень.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Бонус
 fl_bonus_attack: Зброя
 fl_bonus_defensive: Броня

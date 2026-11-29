@@ -20,8 +20,13 @@
  *   [data-reveal]           link: reveals (and focuses) the element given by the selector, hides itself
  *   select[data-filter-select] and friends: see filterSelect.js
  *   form[data-ajax-dialog]  background POST with the answer in the dialog: see ajaxForm.js
+ *
+ * Turbo Drive swaps the <body> between admin pages and this module runs once per tab (../app/page.js): behaviours of
+ * the page elements are inits registered with onRender() (listeners on the replaced elements go away with them,
+ * window/document listeners are removed by the returned cleanup); delegated listeners on document are installed once.
  */
 import { Dialog } from '../app/dialog.js';
+import { onRender, visit } from '../app/page.js';
 import { initFilterSelect } from './filterSelect.js';
 import { initAjaxForms } from './ajaxForm.js';
 
@@ -34,7 +39,7 @@ const confirmText = () => window.confirmText || '';
  */
 function menuFilter() {
   const input = document.querySelector('[data-menu-filter]');
-  if (!input) return;
+  if (!input) return undefined;
   const links = [...document.querySelectorAll('.admin-nav__link')];
   const groups = [...document.querySelectorAll('.admin-nav__group')];
   const empty = document.querySelector('.admin-nav__empty');
@@ -75,6 +80,7 @@ function menuFilter() {
       input.blur();
     }
   });
+  const ac = new AbortController();
   document.addEventListener('keydown', (event) => {
     const target = event.target;
     const typing = target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
@@ -83,7 +89,8 @@ function menuFilter() {
       document.body.classList.add('sidebar-open');
       input.focus();
     }
-  });
+  }, { signal: ac.signal });
+  return () => ac.abort();
 }
 
 /** The universe selector reloads the current admin page with `?uni=<value>` (the emulated universe). */
@@ -93,7 +100,7 @@ function universeSwitch() {
   select.addEventListener('change', () => {
     const url = new URL(window.location.href);
     url.searchParams.set('uni', select.value);
-    window.location.href = url.toString();
+    visit(url);
   });
 }
 
@@ -112,19 +119,32 @@ function confirmations() {
 /** Marks `form[data-track-dirty]` as `form-dirty` on the first edit and asks the browser to confirm leaving the page, unless a form is being submitted. */
 function dirtyForms() {
   const forms = [...document.querySelectorAll('form[data-track-dirty]')];
-  if (!forms.length) return;
+  if (!forms.length) return undefined;
   let submitting = false;
+  const dirty = () => !submitting && forms.some((form) => form.classList.contains('form-dirty'));
   forms.forEach((form) => {
     const mark = () => form.classList.add('form-dirty');
     form.addEventListener('input', mark);
     form.addEventListener('change', mark);
     form.addEventListener('submit', () => { submitting = true; });
   });
+  const ac = new AbortController();
+  // closing the tab or reloading: the browser's own question
   window.addEventListener('beforeunload', (event) => {
-    if (!submitting && forms.some((form) => form.classList.contains('form-dirty'))) {
-      event.preventDefault();
-    }
-  });
+    if (dirty()) event.preventDefault();
+  }, { signal: ac.signal });
+  // Turbo visits do not unload the page: ask in the themed dialog, then continue the visit
+  document.addEventListener('turbo:before-visit', (event) => {
+    if (!dirty()) return;
+    event.preventDefault();
+    const url = event.detail.url;
+    Dialog.confirm(confirmText()).then((ok) => {
+      if (!ok) return;
+      submitting = true;
+      visit(url);
+    });
+  }, { signal: ac.signal });
+  return () => ac.abort();
 }
 
 /** `[data-table-filter=<selector>]`: live filter of the table's body rows by their text (case-insensitive substring). */
@@ -140,7 +160,7 @@ function tableFilters() {
   });
 }
 
-/** quick editor of a player or planet in the shared modal dialog */
+/** quick editor of a player or planet in the shared modal dialog (delegated, installed once) */
 function openEdit() {
   document.addEventListener('click', (event) => {
     const button = event.target instanceof Element ? event.target.closest('[data-open-edit]') : null;
@@ -150,12 +170,12 @@ function openEdit() {
   });
 }
 
-/** small declarative behaviours of forms (see the list in the file header) */
+/** small declarative behaviours of forms (see the list in the file header); delegated, installed once */
 function formHelpers() {
   document.addEventListener('change', (event) => {
     const control = event.target;
     if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) return;
-    if (control.hasAttribute('data-autosubmit')) control.form.submit();
+    if (control.hasAttribute('data-autosubmit')) control.form.requestSubmit();
     if (control instanceof HTMLInputElement && control.hasAttribute('data-check-all')) {
       control.form.querySelectorAll('input[type=checkbox]').forEach((box) => { box.checked = control.checked; });
     }
@@ -185,7 +205,10 @@ function formHelpers() {
       reveal.hidden = true;
     }
   });
+}
 
+/** `textarea[data-count-chars]`: character counter written into the element given by the selector */
+function charCounters() {
   document.querySelectorAll('textarea[data-count-chars]').forEach((area) => {
     const out = document.querySelector(area.dataset.countChars);
     const max = Number(area.dataset.countMax ?? 0);
@@ -202,22 +225,19 @@ function tabsIntoView() {
   });
 }
 
-/** Starts every behaviour of this file and of filterSelect.js / ajaxForm.js. */
-const init = () => {
-  menuFilter();
-  universeSwitch();
-  confirmations();
-  dirtyForms();
-  tableFilters();
-  openEdit();
-  formHelpers();
-  tabsIntoView();
-  initFilterSelect();
-  initAjaxForms();
-};
+// delegated listeners on document: installed once per tab
+confirmations();
+openEdit();
+formHelpers();
+initFilterSelect();
+initAjaxForms();
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+// behaviours of the page's own elements: on every page (first load and after every Turbo visit)
+onRender(() => {
+  universeSwitch();
+  tableFilters();
+  charCounters();
+  tabsIntoView();
+  const cleanups = [menuFilter(), dirtyForms()];
+  return () => cleanups.forEach((cleanup) => cleanup?.());
+});

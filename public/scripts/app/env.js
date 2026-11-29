@@ -1,5 +1,5 @@
 /**
- * Page environment: server clock, language strings and flags the shared modules need. Game layout:
+ * Page environment: server clock, language strings and flags the shared modules need. Game layout (in the body, re-read on every Turbo render):
  * <script type="application/json" id="game-env"> (templates/game/layout.base.html.twig); admin and account
  * layouts: id="page-config" (page/config.js calls publishEnv() with it). No inline JavaScript, so the page
  * runs under a strict Content-Security-Policy.
@@ -13,6 +13,14 @@
  * `gamename` is the document title.
  */
 import { pageData, handleErr } from './core.js';
+import { onRender } from './page.js';
+
+/**
+ * The published values of the page on screen. One stable object: every publishEnv() (on each Turbo render for the game
+ * layout, whose game-env island sits in the body and changes per request) refreshes its properties in place, so modules
+ * that imported `env` always read the current values. Empty on pages without an island.
+ */
+export const env = {};
 
 /** Exposes the server-provided settings on window (time, language, formats) and returns them as an object. */
 export function publishEnv(data = {}) {
@@ -45,7 +53,7 @@ export function publishEnv(data = {}) {
   Object.assign(window, values);
   if (data.debug) window.onerror = handleErr;
 
-  return {
+  return Object.assign(env, {
     startTime: values.startTime,
     gamename: values.Gamename,
     ready: values.Ready,
@@ -56,8 +64,10 @@ export function publishEnv(data = {}) {
     decimalSeparator: values.decimalSeparator,
     serverTimezone: values.serverTimezoneString,
     localTimezone: values.localtimezonestring,
-  };
+  });
 }
 
-/** The published values of this page (game layout); empty on pages without a game-env island. */
-export const env = document.getElementById('game-env') ? publishEnv(pageData('game-env')) : {};
+// game layout: publish the island of every page (before the widgets and page modules, which register after this module)
+onRender(() => {
+  if (document.getElementById('game-env')) publishEnv(pageData('game-env'));
+});

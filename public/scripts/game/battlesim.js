@@ -2,6 +2,7 @@ import { qs, qsa, on, post, serialize, pageData } from '../app/core.js';
 import { registerActions } from '../app/actions.js';
 import { Dialog } from '../app/dialog.js';
 import { tabs } from '../app/ui.js';
+import { onPage } from '../app/page.js';
 import LZString from '../base/battlesim/lz-string.js';
 
 /**
@@ -9,7 +10,7 @@ import LZString from '../base/battlesim/lz-string.js';
  * (compressed JSON of the inputs). The texts come from the data island #sim-data; the buttons are
  * data-action="sim-*" markup (app/actions.js).
  */
-const BS_LNG = pageData('sim-data');
+let BS_LNG = {};
 
 const byId = (id) => document.getElementById(id);
 
@@ -200,6 +201,11 @@ const loadShareString = () => {
     }
   }
 };
+
+/** the texts and URLs are page data: read again for every visit of the page */
+onPage(import.meta.url, () => {
+  BS_LNG = pageData('sim-data');
+});
 
 registerActions({
   'sim-add-slot': () => add(),

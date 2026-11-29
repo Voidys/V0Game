@@ -2,6 +2,7 @@
 
 {% block page_id %}rules{% endblock %}
 {% block title %}{{ page_title|e }}{% endblock %}
+{% block page_scripts %}toc.js{% endblock %}
 {% block script %}<script type="module" src="scripts/game/toc.js?v={{ asset_version }}"></script>{% endblock %}
 {% block content %}
 <p><a href="{{ path('login_universe_rules_show') }}">{{ LNG.ur_title }}</a></p>

@@ -675,6 +675,7 @@ fl_daily_cap_reached: Günlük filo limitine (%1$d) ulaşıldı. %2$dh %3$dmin s
 fl_daily_attack_cap_reached: Günlük saldırı limitine (%1$d) ulaşıldı. %2$dh %3$dmin sonra sıfırlanır.
 fl_beginning: Çıkış
 fl_blocked: ' davetleri kabul etmiyor.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Silahlar
 fl_bonus_defensive: Zırh

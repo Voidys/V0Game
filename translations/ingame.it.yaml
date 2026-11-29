@@ -736,6 +736,7 @@ fl_daily_cap_reached: "Limite giornaliero di flotte di %1$d raggiunto. Si azzera
 fl_daily_attack_cap_reached: "Limite giornaliero di attacchi di %1$d raggiunto. Si azzera tra %2$dh %3$dmin."
 fl_beginning: Origine
 fl_blocked: ' non accetta inviti.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Armi
 fl_bonus_defensive: Corazza

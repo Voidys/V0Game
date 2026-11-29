@@ -118,6 +118,8 @@ ad_levels: Ilość poziomów
 ad_number: ID
 ad_personal_name: Nazwa
 ad_personal_succes: Ustawienia zapisane
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Dane personalne
 ad_personal_vacat: Urlop
 ad_pla_change_p: Zmiana pozycji planety

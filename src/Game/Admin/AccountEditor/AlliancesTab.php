@@ -50,6 +50,7 @@ class AlliancesTab extends AccountEditorTab
         $this->changeLeader($plan);
         $this->removeMember($plan, $id);
         $this->collectFieldChanges($plan);
+        $this->assertNameAndTagFree($plan, $id);
         $this->writeAlliance($plan, $id);
 
         $this->responder->message($LNG['ad_ally_succes'], 'admin/accounts/edit/alliances');
@@ -294,6 +295,25 @@ class AlliancesTab extends AccountEditorTab
         if (!empty($solicitud)) {
             $plan['values']['ally_request'] = $solicitud;
             $plan['afterAlliance']['ally_request'] = $solicitud;
+        }
+    }
+
+    /**
+     * Refuses a changed alliance name or tag that another alliance of the universe already uses (message, nothing is
+     * written).
+     *
+     * @param array<string, mixed> $plan change plan
+     */
+    private function assertNameAndTagFree(array $plan, mixed $id): void
+    {
+        foreach (['ally_name', 'ally_tag'] as $column) {
+            $value = $plan['values'][$column] ?? null;
+            if ($value === null || $value === $plan['beforeAlliance'][$column]) {
+                continue;
+            }
+            if ($this->playerRegistration()->allianceValueTaken($column, $value, $this->universe()->getEmulated(), (int) $id)) {
+                $this->responder->message($this->state->LNG->format('ad_name_exists', $value), 'admin/accounts/edit/alliances');
+            }
         }
     }
 

@@ -1,10 +1,5 @@
 {% extends layout_template %}
 {% block title %}{{ LNG.lm_overview }}{{ parent() }}{% endblock %}
-{% block script %}{{ parent() }}
-    <script type="module" src="scripts/game/overview.js?v={{ asset_version }}"></script>
-    <script type="module" src="scripts/game/live-events.js?v={{ asset_version }}"></script>
-
-{% endblock %}
 {% import '_macros/ui.html.twig' as ui %}
 {# srcset/sizes attributes of a planet picture shown at `size` px (width variants next to the file, see app:images:variants) #}
 {% macro srcset(src, size) -%}

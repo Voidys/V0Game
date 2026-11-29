@@ -126,6 +126,8 @@ ad_levels: Nivel
 ad_number: ID
 ad_personal_name: Nume de utilizator
 ad_personal_succes: Setări salvate
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Editează datele personale
 ad_personal_vacat: Mod vacanță
 ad_pla_change_p: Coordonatele planetei

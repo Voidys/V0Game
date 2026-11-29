@@ -737,6 +737,7 @@ fl_daily_cap_reached: "Elérted a napi flottalimitet (%1$d). %2$d óra %3$d perc
 fl_daily_attack_cap_reached: "Elérted a napi támadási limitet (%1$d). %2$d óra %3$d perc múlva áll vissza."
 fl_beginning: Kiindulás
 fl_blocked: ' nem fogad meghívást.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bónusz
 fl_bonus_attack: Fegyverek
 fl_bonus_defensive: Páncél

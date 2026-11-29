@@ -118,6 +118,8 @@ ad_levels: Nível
 ad_number: ID
 ad_personal_name: Nome de utilizador
 ad_personal_succes: Definições guardadas
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Editar dados pessoais
 ad_personal_vacat: Modo de férias
 ad_pla_change_p: Coordenadas dos planetas

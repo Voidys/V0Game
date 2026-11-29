@@ -8,7 +8,7 @@
  *   - fetch(): header "X-CSRF-Token" on every same-origin request that is not GET/HEAD;
  *   - navigator.sendBeacon(): "_csrf" query parameter (beacons cannot set headers);
  *   - links with data-method="post": clicking submits an invisible POST form to the link's URL (query
- *     string kept); data-confirm="..." is honoured by the
+ *     string kept, through Turbo Drive unless the link has data-turbo="false"); data-confirm="..." is honoured by the
  *     handlers that run before this one, a declined confirmation cancels the click.
  *
  * Server side: App\EventListener\CsrfListener / App\Security\CsrfPolicy.
@@ -31,10 +31,20 @@ const sameOrigin = (url) => {
   }
 };
 
+/**
+ * Whether a form posts to our own origin. Reads the attributes: `form.method` / `form.action` return a field instead
+ * when the form has an input named "method" or "action".
+ */
+function postsHere(form) {
+  const method = (form.getAttribute('method') ?? 'get').toLowerCase();
+  const action = form.getAttribute('action') || window.location.href;
+  return method === 'post' && sameOrigin(action);
+}
+
 /** add the hidden token field to a POST form that goes to our own origin */
 function addField(form) {
   const token = csrfToken();
-  if (!token || (form.method || '').toLowerCase() !== 'post' || !sameOrigin(form.action)) return;
+  if (!token || !postsHere(form)) return;
   let input = form.querySelector(`input[name="${FIELD}"]`);
   if (!input) {
     input = document.createElement('input');
@@ -53,7 +63,7 @@ document.addEventListener('submit', (event) => {
 document.addEventListener('formdata', (event) => {
   const form = event.target;
   const token = csrfToken();
-  if (form instanceof HTMLFormElement && token && (form.method || '').toLowerCase() === 'post' && sameOrigin(form.action)) {
+  if (form instanceof HTMLFormElement && token && postsHere(form)) {
     event.formData.set(FIELD, token);
   }
 });
@@ -95,9 +105,12 @@ window.addEventListener('click', (event) => {
   if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   const form = document.createElement('form');
-  form.method = 'post';
-  form.action = link.href;
+  form.setAttribute('method', 'post');
+  form.setAttribute('action', link.href);
   form.style.display = 'none';
+  // requestSubmit() fires the submit event: the token field is added above and Turbo Drive handles the POST like any
+  // form; data-turbo="false" on the link keeps a native full-page submit
+  if (link.dataset.turbo === 'false') form.dataset.turbo = 'false';
   document.body.appendChild(form);
-  form.submit();
+  form.requestSubmit();
 });

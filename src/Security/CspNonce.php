@@ -65,6 +65,16 @@ final class CspNonce implements ResetInterface
         $this->sources[$directive][$origin] = true;
     }
 
+    /**
+     * Allows one inline script of this response by its content hash (`'sha256-…'` in script-src) instead of the nonce.
+     * Used for the import map: its markup then stays the same from request to request, which Turbo Drive needs (it
+     * compares head scripts by their markup when it merges the head of the next page).
+     */
+    public function allowInlineScript(string $content): void
+    {
+        $this->sources['script-src']["'sha256-" . base64_encode(hash('sha256', $content, true)) . "'"] = true;
+    }
+
     /** @return array<string, list<string>> directive => extra sources opened for this response */
     public function sources(): array
     {

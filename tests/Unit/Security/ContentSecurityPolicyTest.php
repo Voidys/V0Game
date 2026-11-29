@@ -65,4 +65,22 @@ final class ContentSecurityPolicyTest extends TestCase
         self::assertSame([], $nonce->sources());
         self::assertStringContainsString("form-action 'self';", (new ContentSecurityPolicy())->build('n', [], $nonce->sources()));
     }
+
+    /** the import map is allowed by its content hash (stable markup for Turbo), next to the nonce */
+    public function testInlineScriptIsAllowedByHash(): void
+    {
+        $content = '{"imports":{"a":"/a.js"}}';
+        $hash = "'sha256-" . base64_encode(hash('sha256', $content, true)) . "'";
+        $nonce = new \App\Security\CspNonce();
+        $nonce->allowInlineScript($content);
+        $nonce->allowInlineScript($content);
+
+        self::assertSame(['script-src' => [$hash]], $nonce->sources());
+
+        $policy = (new ContentSecurityPolicy())->build('n', [], $nonce->sources());
+        self::assertStringContainsString("script-src 'self' 'nonce-n' " . $hash . ';', $policy);
+
+        $nonce->reset();
+        self::assertSame([], $nonce->sources());
+    }
 }

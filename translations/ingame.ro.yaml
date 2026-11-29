@@ -736,6 +736,7 @@ fl_daily_cap_reached: "Limita zilnică de flote de %1$d a fost atinsă. Se reset
 fl_daily_attack_cap_reached: "Limita zilnică de atacuri de %1$d a fost atinsă. Se resetează în %2$dh %3$dmin."
 fl_beginning: Origine
 fl_blocked: ' nu acceptă invitații.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Arme
 fl_bonus_defensive: Blindaj

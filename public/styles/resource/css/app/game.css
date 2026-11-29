@@ -5,6 +5,8 @@
  */
 
 :root {
+  --res-w: 13.5rem; /* one resource box in the top bar (fixed, see .resource) */
+  --planet-switch-w: 12rem;
   --topbar-h: 3.75rem; /* ui.js keeps it equal to the measured bar height */
   --nav-w: 13.5rem;
   --rail-w: 17rem;
@@ -150,9 +152,15 @@ kbd {
 .planet-switch:hover { border-color: var(--theme-line-strong); background: var(--theme-raised); }
 .planet-switch img { inline-size: 2rem; block-size: 2rem; border-radius: 50%; object-fit: cover; }
 .planet-switch-text { display: grid; line-height: 1.2; }
+/* fixed width (long names get an ellipsis): the bar must not shift when switching between planets */
+.planet-switch { flex: none; inline-size: var(--planet-switch-w); }
+.planet-switch-text { flex: 1 1 auto; min-inline-size: 0; }
+.planet-switch-text strong { overflow: hidden; text-overflow: ellipsis; }
 .planet-switch-text .mono { font-size: var(--fs-xs); }
 
-/* resources: icon, label, value, rate; the storage meter is the 2px line at the bottom */
+/* resources: icon, label, value, rate; the storage meter is the 2px line at the bottom. Every box has the same fixed
+   width (--res-w per breakpoint, sized for the largest values), so the bar keeps one even layout on every planet;
+   a value that is still too long is cut with an ellipsis (the full numbers are in the tooltip) */
 .resources {
   display: flex;
   margin: 0 auto;
@@ -165,8 +173,9 @@ kbd {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  min-inline-size: 10.5rem;
-  padding: 0.35rem var(--space-4);
+  inline-size: var(--res-w);
+  min-inline-size: 0;
+  padding: 0.35rem var(--space-3);
   cursor: default;
   outline-offset: -2px;
   transition: background var(--t-fast) var(--ease);
@@ -177,7 +186,8 @@ kbd {
 .resource__icon img { inline-size: 1.75rem; block-size: 1.75rem; object-fit: contain; }
 .resource__body {
   display: grid;
-  grid-template-columns: max-content max-content;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
   align-items: baseline;
   column-gap: var(--space-2);
   line-height: 1.25;
@@ -189,9 +199,9 @@ kbd {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.resource__value { font: 600 var(--fs-md) / 1.25 var(--theme-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.resource__value { font: 600 var(--fs-md) / 1.25 var(--theme-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .resource__value--short, .resource__max--short { display: none; }
-.resource__rate { color: var(--theme-muted); font-size: var(--fs-xs); }
+.resource__rate { color: var(--theme-muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .resource__rate.neg { color: var(--theme-neg); }
 .resource__body > .resource__max { display: none; } /* capacity: tooltip; the node stays for ticker.js */
 .resource__value .resource__max { color: var(--theme-muted); font-size: var(--fs-xs); font-weight: 400; }
@@ -504,14 +514,17 @@ kbd {
 
 @media (max-width: 110rem) {
   .search-btn span { display: none; }
-  .resource { min-inline-size: 0; }
+}
+@media (max-width: 100rem) {
+  :root { --res-w: 12rem; }
 }
 @media (max-width: 90rem) {
-  .resource { min-inline-size: 0; padding-inline: var(--space-3); }
+  :root { --res-w: 9.5rem; }
   .resource__name, .clock { display: none; }
-  .resource__body { grid-template-columns: max-content; }
+  .resource__body { grid-template-columns: minmax(0, max-content); }
 }
 @media (max-width: 75rem) {
+  :root { --planet-switch-w: 10rem; }
   .shell { grid-template-columns: var(--nav-w) minmax(0, 1fr); }
   .rail { grid-column: 2; position: static; max-block-size: none; padding: 0 var(--space-5) var(--space-5); }
   .shell > .rail { grid-row: 2; }
@@ -526,7 +539,7 @@ kbd {
   :root { --topbar-h: 5.275rem; --topbar-px-l: max(var(--space-3), env(safe-area-inset-left, 0px)); --topbar-px-r: max(var(--space-3), env(safe-area-inset-right, 0px)); }
   .topbar { flex-wrap: wrap; gap: var(--space-2); block-size: auto; padding-block-start: calc(var(--space-2) + env(safe-area-inset-top, 0px)); row-gap: 0; }
   .menu-btn { display: inline-grid; }
-  .planet-switch { flex: 1 1 auto; min-inline-size: 0; }
+  .planet-switch { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
   .planet-switch-text { flex: 1 1 auto; min-inline-size: 0; }
   .planet-switch-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .topbar-tools { gap: var(--space-1); }
@@ -541,7 +554,7 @@ kbd {
     border: 0;
     border-block-start: 1px solid var(--theme-line);
   }
-  .resource { min-inline-size: 0; justify-content: center; padding: 0.45rem 0.5rem; gap: 0.35rem; }
+  .resource { inline-size: auto; min-inline-size: 0; justify-content: center; padding: 0.45rem 0.5rem; gap: 0.35rem; }
   .resource__bar { inset-inline: 0.45rem; }
   .resource__icon img { inline-size: 1.25rem; block-size: 1.25rem; }
   .resource__rate { display: none; }

@@ -6,6 +6,7 @@
  * the data comes from the JSON island #raport-data of the report template ({raportData, shipNames, raportLNG}).
  */
 import { qs, qsa, on, show, hide, toggle, pageData, pretty_number } from '../app/core.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Renders the "battle statistics" section of a combat report from the JSON island: per round and side the stat categories
@@ -533,8 +534,8 @@ function renderRaport() {
   init();
 }
 
-// on DOM ready (after the inline data bridge) and for reports loaded into the modal
-window.onPageInit(renderRaport);
+// on the report page and for reports loaded into the modal; a container renders only once (data-rendered), so repeated calls are harmless
+onPage(import.meta.url, renderRaport);
 document.addEventListener('modal:load', (event) => {
   if (event.detail.root.querySelector('#battle-statistics')) renderRaport();
 });

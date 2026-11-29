@@ -7,7 +7,8 @@
  * a refused one (back button, bfcache) gets a new one. Texts: data-pow-text (verifying), data-pow-error (no crypto).
  * Without JavaScript the server refuses the form (honeypot field "website" must stay empty as well).
  */
-import { qsa, ready } from './core.js';
+import { qsa } from './core.js';
+import { onRender } from './page.js';
 import { solve } from './pow-solver.js';
 
 const SLOW_MS = 600;
@@ -97,7 +98,7 @@ async function submit(form, submitter) {
 }
 
 /** Prepares a form's proof-of-work: starts solving on first focus or when visible; submit waits for it. */
-function init(form) {
+function init(form, observers) {
   const field = form.querySelector('input[name="pow"]');
   if (!field) return;
   field.value = '';
@@ -111,6 +112,7 @@ function init(form) {
       }
     });
     observer.observe(form);
+    observers.push(observer);
   } else {
     start();
   }
@@ -126,8 +128,10 @@ function init(form) {
   });
 }
 
-ready(() => {
-  qsa('form[data-pow]').forEach(init);
+onRender(() => {
+  const observers = [];
+  const controller = new AbortController();
+  qsa('form[data-pow]').forEach((form) => init(form, observers));
   // restored from the back/forward cache: the old solution is used up
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
@@ -137,5 +141,9 @@ ready(() => {
       setStatus(form, '');
       begin(form, true);
     });
-  });
+  }, { signal: controller.signal });
+  return () => {
+    observers.forEach((observer) => observer.disconnect());
+    controller.abort();
+  };
 });

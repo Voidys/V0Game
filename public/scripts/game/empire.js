@@ -1,6 +1,7 @@
 // Empire page: collapsible row groups and the two score charts (points history on a log scale; score change
 // per interval as bars + line on two aligned axes). Data: <script id="empire-chart-data"> (EmpireController).
 import { on, cookie } from '../app/core.js';
+import { onPage } from '../app/page.js';
 
 // Chart.js (app/charts.js) is imported only when a chart is about to be shown, see loadCharts()
 let Chart, applyPageTheme, hexWithAlpha, formatPoints, timeAgoTicks, tooltip;
@@ -31,7 +32,7 @@ function setFolded(folded) {
 
 /** Restores the collapsed state of all groups from localStorage (the long lists start folded until the player opens them), toggles on click and stores the checkbox settings in cookies (`data-cookie`). The charts are built when their group is open and visible. */
 function initGroups() {
-  fitWatch();
+  const stopFit = fitWatch();
   const folded = GROUPS.filter((target) => {
     const stored = localStorage.getItem(target);
     // phones: the charts start folded so the planet table is on the first screen (the toggle row opens them)
@@ -39,32 +40,40 @@ function initGroups() {
     return stored === null ? foldedByDefault : stored === 'true';
   });
   setFolded(folded);
-  on(document, 'click', '[data-toggle-rows]', (event, el) => {
-    const target = el.dataset.toggleRows;
-    const current = foldedGroups();
-    const hidden = !current.includes(target);
-    setFolded(hidden ? [...current, target] : current.filter((name) => name !== target));
-    localStorage.setItem(target, String(hidden));
-    if (target === 'chart' && !hidden) {
-      // the charts are built on first open; canvases measured 0×0 while hidden
-      showCharts();
-    }
-  });
-  on(document, 'input', 'input[data-cookie]', (event, input) => cookie.set(input.dataset.cookie, input.checked));
+  return stopFit;
 }
 
-/** Marks the table wrapper `.is-fit` while the table fits its width (then the page scrolls, header row sticks to the top bar); re-checked on resize and when row groups fold. */
+/* delegated listeners: installed once, they look the table up at event time */
+on(document, 'click', '[data-toggle-rows]', (event, el) => {
+  const target = el.dataset.toggleRows;
+  const current = foldedGroups();
+  const hidden = !current.includes(target);
+  setFolded(hidden ? [...current, target] : current.filter((name) => name !== target));
+  localStorage.setItem(target, String(hidden));
+  if (target === 'chart' && !hidden) {
+    // the charts are built on first open; canvases measured 0×0 while hidden
+    showCharts();
+  }
+});
+on(document, 'input', 'input[data-cookie]', (event, input) => cookie.set(input.dataset.cookie, input.checked));
+
+/** Marks the table wrapper `.is-fit` while the table fits its width (then the page scrolls, header row sticks to the top bar); re-checked on resize and when row groups fold. Returns the cleanup. */
 function fitWatch() {
   const wrap = document.querySelector('.table-scroll:has(> .empire-table)');
-  if (!wrap) return;
+  if (!wrap) return () => {};
   const check = () => {
     wrap.classList.remove('is-fit');
     const fits = wrap.scrollWidth <= wrap.clientWidth + 1;
     wrap.classList.toggle('is-fit', fits);
   };
   check();
-  new ResizeObserver(check).observe(wrap);
+  const observer = new ResizeObserver(check);
+  observer.observe(wrap);
   window.addEventListener('resize', check);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('resize', check);
+  };
 }
 
 // ------------------------------------------------------------------ dataset visibility (remembered per chart)
@@ -480,16 +489,23 @@ async function showCharts() {
 
 // ------------------------------------------------------------------ start
 
-window.onPageInit(() => {
-  initGroups();
+onPage(import.meta.url, () => {
+  const stopFit = initGroups();
   const row = document.querySelector('tr.chart');
-  if (!row || !document.getElementById('empire-chart-data')) return;
-  // open group: build the charts once the row comes near the viewport (nothing is loaded while it is folded or far below)
-  const observer = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting) && !foldedGroups().includes('chart')) {
-      observer.disconnect();
-      showCharts();
-    }
-  }, { rootMargin: '200px' });
-  observer.observe(row);
+  let observer = null;
+  if (row && document.getElementById('empire-chart-data')) {
+    // open group: build the charts once the row comes near the viewport (nothing is loaded while it is folded or far below)
+    observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting) && !foldedGroups().includes('chart')) {
+        observer.disconnect();
+        showCharts();
+      }
+    }, { rootMargin: '200px' });
+    observer.observe(row);
+  }
+  return () => {
+    stopFit();
+    observer?.disconnect();
+    if (Chart) ['playerChart', 'playerChartBars'].forEach((id) => Chart.getChart(id)?.destroy());
+  };
 });

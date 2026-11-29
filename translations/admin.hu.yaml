@@ -126,6 +126,8 @@ ad_levels: Szint
 ad_number: Azonosító
 ad_personal_name: Felhasználónév
 ad_personal_succes: Beállítások elmentve
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: Személyes adatok szerkesztése
 ad_personal_vacat: Nyaralás mód
 ad_pla_change_p: Bolygó koordinátái

@@ -119,6 +119,8 @@ ad_levels: 等級
 ad_number: ID
 ad_personal_name: 使用者名稱
 ad_personal_succes: 設定已儲存
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: 編輯個人資料
 ad_personal_vacat: 假期模式
 ad_pla_change_p: 行星座標

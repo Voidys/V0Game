@@ -710,6 +710,7 @@ fl_daily_cap_reached: Osiągnięto dzienny limit flot (%1$d). Zostanie zresetowa
 fl_daily_attack_cap_reached: Osiągnięto dzienny limit ataków (%1$d). Zostanie zresetowany za %2$dh %3$dmin.
 fl_beginning: Start
 fl_blocked: ' nie przyjmuje zaproszeń.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Uzbrojenie
 fl_bonus_defensive: Pancerz

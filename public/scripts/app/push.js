@@ -5,6 +5,8 @@
  * The server stores the subscription as form fields (endpoint, p256dh, auth); the CSRF token is added by csrf.js.
  */
 
+import { onRender } from './page.js';
+
 /** base64url public key -> Uint8Array for pushManager.subscribe() */
 function keyBytes(base64url) {
   const padded = (base64url + '='.repeat((4 - (base64url.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/');
@@ -105,7 +107,7 @@ function initTestBox(box) {
   });
 }
 
-window.onPageInit(() => {
+onRender(() => {
   document.querySelectorAll('[data-push-box]').forEach(initPushBox);
   document.querySelectorAll('[data-push-test-box]').forEach(initTestBox);
 });

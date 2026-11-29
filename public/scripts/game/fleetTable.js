@@ -1,7 +1,8 @@
-import { qs, qsa, now, pad, pretty_number, shortly_number, getRestTimeFormat, setVisibleInterval, NotifyBox, pageData } from '../app/core.js';
+import { qs, qsa, now, pad, pretty_number, shortly_number, getRestTimeFormat, setVisibleInterval, clearVisibleInterval, NotifyBox, pageData } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
 import { env } from '../app/env.js';
+import { onPage } from '../app/page.js';
 import { noShips } from './flotten.js';
 
 /**
@@ -9,12 +10,9 @@ import { noShips } from './flotten.js';
  * selection and the custom fleets saved in localStorage. Ship data (experience points, capacity per
  * type) comes from the data island #fleet-table-data; controls are data-action markup (app/actions.js).
  */
-const expValues = {};
-const shipStorage = {};
-for (const ship of pageData('fleet-table-data').ships ?? []) {
-  expValues[ship.id] = ship.expo;
-  shipStorage[ship.id] = ship.capacity;
-}
+// refilled by the page init for every visit
+let expValues = {};
+let shipStorage = {};
 
 const byId = (id) => document.getElementById(id);
 const field = (name) => document.getElementsByName(name)[0];
@@ -71,6 +69,8 @@ const showValues = () => {
     }
   }
   const expoCount = byId('expocount');
+  // the event also comes from the dispatch steps, and the timeout of an input may outlive the page
+  if (!expoCount) return;
   expoCount.innerHTML = `Exp: ${fpoints} / ${expoCount.getAttribute('expocap')} <svg class="icon" aria-hidden="true"><use href="./styles/resource/icons/lucide.svg#i-info"></use></svg>`;
   const cargo = byId('cargospace');
   cargo.innerText = `${cargo.getAttribute('data')}:${pretty_number(tpoints)}`;
@@ -373,11 +373,15 @@ const fillShips = () => {
   showValues();
 };
 
-window.onPageInit(() => {
-  setVisibleInterval(refreshTimers, 500);
-});
+onPage(import.meta.url, () => {
+  expValues = {};
+  shipStorage = {};
+  for (const ship of pageData('fleet-table-data').ships ?? []) {
+    expValues[ship.id] = ship.expo;
+    shipStorage[ship.id] = ship.capacity;
+  }
+  const timer = setVisibleInterval(refreshTimers, 500);
 
-window.onPageInit(() => {
   showValues();
   for (const id in expValues) {
     shipInput(id)?.addEventListener('input', () => setTimeout(showValues, 100));
@@ -387,6 +391,7 @@ window.onPageInit(() => {
   initCustomFleets();
   showFleetLinks();
   fillShips();
+  return () => clearVisibleInterval(timer);
 });
 
 registerActions({

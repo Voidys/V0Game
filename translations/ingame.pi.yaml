@@ -710,6 +710,7 @@ fl_daily_cap_reached: Tageslimit von %1$d Flotten erreicht, Arr! Es wird in %2$d
 fl_daily_attack_cap_reached: Tageslimit von %1$d Angriffen erreicht, Arr! Es wird in %2$d Std. %3$d Min. zurückgesetzt.
 fl_beginning: Start
 fl_blocked: ' akzeptiert keine Einladung.'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: Bonus
 fl_bonus_attack: Angriff
 fl_bonus_defensive: Verteidigung

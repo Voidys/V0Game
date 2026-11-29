@@ -1,9 +1,9 @@
-{# In-game chat (module MODULE_CHAT): desktop button, panel (full-screen on phones, opened from the menu entry), driven by scripts/game/chat.js. Messages are rendered by the script with textContent only. #}
-<button type="button" class="chat-fab" data-chat-toggle aria-controls="chat-panel" aria-expanded="false">
+{# In-game chat (module MODULE_CHAT): desktop button, panel (full-screen on phones, opened from the menu entry), driven by scripts/game/chat.js. Messages are rendered by the script with textContent only. The button, panel, menu and report dialog carry an id and data-turbo-permanent: Turbo keeps these elements (open state, messages, input, polling) across page visits. #}
+<button type="button" class="chat-fab" id="chat-fab" data-turbo-permanent data-chat-toggle aria-controls="chat-panel" aria-expanded="false">
   {{ icon('messages-square') }}<span>{{ LNG.chat_title }}</span><b class="chat-badge" data-chat-badge hidden></b>
 </button>
 
-<section class="chat" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+<section class="chat" id="chat-panel" data-turbo-permanent role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
   <header class="chat__head">
     <h2 class="chat__title" id="chat-title">{{ LNG.chat_title }}</h2>
     <div class="chat__tabs" role="tablist" aria-label="{{ LNG.chat_title }}">
@@ -25,14 +25,14 @@
   </form>
 </section>
 
-<div class="pop pop-menu chat-menu" popover id="chat-menu" role="menu" data-chat-menu>
+<div class="pop pop-menu chat-menu" popover id="chat-menu" data-turbo-permanent role="menu" data-chat-menu>
   <button type="button" role="menuitem" data-chat-menu-action="block">{{ icon('ban') }}<span>{{ LNG.chat_block }}</span></button>
   <button type="button" role="menuitem" data-chat-menu-action="report">{{ icon('flag') }}<span>{{ LNG.chat_report }}</span></button>
   <button type="button" role="menuitem" data-chat-menu-action="delete" data-chat-mod>{{ icon('trash-2') }}<span>{{ LNG.chat_delete }}</span></button>
   <button type="button" role="menuitem" data-chat-menu-action="mute" data-chat-mod>{{ icon('ban') }}<span>{{ LNG.chat_mute }}</span></button>
 </div>
 
-<dialog class="chat-report" data-chat-report aria-labelledby="chat-report-title">
+<dialog class="chat-report" id="chat-report" data-turbo-permanent data-chat-report aria-labelledby="chat-report-title">
   <form method="dialog" data-chat-report-form>
     <h2 id="chat-report-title" class="chat__title">{{ LNG.chat_report_title }}</h2>
     <label for="chat-report-reason">{{ LNG.chat_report_reason }}</label>

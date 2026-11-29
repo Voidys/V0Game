@@ -118,6 +118,8 @@ ad_levels: 等级
 ad_number: ID
 ad_personal_name: 用户名
 ad_personal_succes: 设置已保存
+ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
+ad_name_exists: 'The name %s is already taken.'
 ad_personal_title: 编辑个人资料
 ad_personal_vacat: 假期模式
 ad_pla_change_p: 星球坐标

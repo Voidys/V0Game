@@ -439,6 +439,45 @@ class PlayerRegistration
         }
     }
 
+    /**
+     * Checks a new account name (admin renames): allowed characters and not used by another player of the universe.
+     *
+     * @return string|null translation key (admin domain, `%s` = the name) of the problem, null when the name is fine
+     */
+    public function usernameProblem(string $name, int $universe, int $exceptUserId): ?string
+    {
+        if (!$this->isNameValid($name)) {
+            return 'ad_name_invalid';
+        }
+        $taken = $this->db->selectSingle(
+            'SELECT COUNT(*) AS n FROM %%USERS%% WHERE `universe` = :universe AND `username` = :name AND `id` <> :id;',
+            [':universe' => $universe, ':name' => $name, ':id' => $exceptUserId],
+            'n',
+        );
+
+        return (int) $taken > 0 ? 'ad_name_exists' : null;
+    }
+
+    /**
+     * Checks a new alliance name or tag (admin renames): not used by another alliance of the universe.
+     *
+     * @param string $column `ally_name` or `ally_tag`
+     * @return bool true when another alliance of the universe already has the value
+     */
+    public function allianceValueTaken(string $column, string $value, int $universe, int $exceptAllianceId): bool
+    {
+        if (!in_array($column, ['ally_name', 'ally_tag'], true)) {
+            throw new \InvalidArgumentException('Unknown alliance column');
+        }
+        $taken = $this->db->selectSingle(
+            'SELECT COUNT(*) AS n FROM %%ALLIANCE%% WHERE `ally_universe` = :universe AND `' . $column . '` = :value AND `id` <> :id;',
+            [':universe' => $universe, ':value' => $value, ':id' => $exceptAllianceId],
+            'n',
+        );
+
+        return (int) $taken > 0;
+    }
+
     private function planetManager(): PlanetManager
     {
         return $this->gameUtility(PlanetManager::class);

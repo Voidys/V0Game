@@ -91,9 +91,9 @@ class AllianceSettingsService
         $alliance['ally_image'] = AllianceText::httpUrlOrEmpty($input['image']);
         $alliance['ally_request_notallow'] = $input['request_notallow'];
         $alliance['ally_max_members'] = max($input['ally_max_members'], $alliance['ally_members']);
-        $alliance['ally_request_min_points'] = $input['request_min_points'];
-        $alliance['ally_stats'] = $input['stats'];
-        $alliance['ally_diplo'] = $input['diplo'];
+        $alliance['ally_request_min_points'] = max(0, (int) $input['request_min_points']);
+        $alliance['ally_stats'] = (int) ((int) $input['stats'] === 1);
+        $alliance['ally_diplo'] = (int) ((int) $input['diplo'] === 1);
         // the chat slow mode is the leader's alone: the controller passes it only for him, and only listed values count
         $slow = $input['chat_slowmode'] ?? null;
         if ($slow !== null && in_array((int) $slow, Chat::ALLIANCE_SLOWMODES, true)) {

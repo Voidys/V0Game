@@ -895,4 +895,30 @@ final class AllianceServicesTest extends GameTestCase
         self::assertSame('', AllianceText::httpUrlOrEmpty("http://a.b/x'y"));
         self::assertSame('http://a.b/?x=1&amp;y=2', AllianceText::httpUrlOrEmpty('http://a.b/?x=1&amp;y=2'));
     }
+
+    public function testSettingsClampFlagsAndMinimumPoints(): void
+    {
+        [$owner, $alliance] = $this->foundAlliance('CLP', 'Clamp Alliance');
+        $input = [
+            'owner_range' => 'Leader',
+            'web' => '',
+            'image' => '',
+            'request_notallow' => 0,
+            'ally_max_members' => 1,
+            'request_min_points' => -500,
+            'stats' => 99,
+            'diplo' => -3,
+            'ally_tag' => 'CLP',
+            'ally_name' => 'Clamp Alliance',
+            'text' => 'x',
+            'textMode' => 'external',
+        ];
+
+        $this->services($owner)->settings()->save($alliance, $input);
+        $row = $this->reloadAlliance($alliance['id']);
+
+        self::assertEquals(0, $row['ally_stats'], 'only 1 turns a flag on');
+        self::assertEquals(0, $row['ally_diplo']);
+        self::assertEquals(0, $row['ally_request_min_points'], 'never negative');
+    }
 }

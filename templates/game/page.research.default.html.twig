@@ -95,8 +95,6 @@
 		{% endfor %}
 	</div>
   {{ tooltip_templates() }}
-{% endblock %}
-{% block script %}{{ parent() }}
 	{% if Queue %}
 		<script type="module" src="./scripts/game/research.js"></script>
 	{% endif %}

@@ -1,10 +1,14 @@
+import { onPage } from '../app/page.js';
+
 /**
  * Table of contents for long text pages (rules): collects the h2 headings of the first `.rich-text` block, gives them ids
  * and inserts a link list in front of the text. Pages with fewer than four headings are left alone.
+ * Runs on the game and login rules pages.
  */
-const text = document.querySelector('.rich-text');
-const headings = text ? [...text.querySelectorAll('h2')] : [];
-if (text && headings.length >= 4) {
+onPage(import.meta.url, () => {
+  const text = document.querySelector('.rich-text');
+  const headings = text ? [...text.querySelectorAll('h2')] : [];
+  if (!text || headings.length < 4) return;
   const nav = document.createElement('nav');
   nav.className = 'toc';
   nav.setAttribute('aria-label', text.dataset.tocLabel || 'Contents');
@@ -20,4 +24,4 @@ if (text && headings.length >= 4) {
   });
   nav.append(list);
   text.before(nav);
-}
+});

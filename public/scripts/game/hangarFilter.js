@@ -1,11 +1,12 @@
 import { qs, qsa, on, post } from '../app/core.js';
+import { onPage } from '../app/page.js';
 
 /**
  * Shipyard hangar filter bar (#hangar-filters): group filters, filters pinned per ship and a "+" menu to pin more. The
  * selected filters decide which ship cards (.infos) are visible ("All" or no selection shows everything). Adding or removing a
  * pinned ship saves the list on the server (POST to the route in #hangar-filters data-save-url, errors ignored).
  */
-window.onPageInit(() => {
+onPage(import.meta.url, () => {
   const bar = qs('#hangar-filters');
   if (!bar) {
     return;
@@ -208,7 +209,10 @@ window.onPageInit(() => {
     saveShips(currentShipIds());
   });
 
-  document.addEventListener('click', () => {
+  // closes the plus-menu on any outside click; document outlives the page, so it is removed on leaving
+  const closeMenu = () => {
     menu.hidden = true;
-  });
+  };
+  document.addEventListener('click', closeMenu);
+  return () => document.removeEventListener('click', closeMenu);
 });

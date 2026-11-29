@@ -1,4 +1,5 @@
-import { qs, qsa, on, now, pretty_number, getRestTimeFormat, setVisibleInterval, pageData } from '../app/core.js';
+import { qs, qsa, on, now, pretty_number, getRestTimeFormat, setVisibleInterval, clearVisibleInterval, pageData } from '../app/core.js';
+import { onPage } from '../app/page.js';
 import { Dialog } from '../app/dialog.js';
 import { env } from '../app/env.js';
 
@@ -7,6 +8,7 @@ import { env } from '../app/env.js';
  * fleet market switch, the flight column selector and the confirmed "buy" buttons. The confirmation
  * text comes from the data island #market-data ({confirmText}).
  */
+
 
 /** Counts the remaining time of every offer row (`data-time` = seconds at render time). */
 const refreshTimes = () => {
@@ -304,8 +306,9 @@ const initMarketBoxes = () => {
   if (document.getElementById('shipT')) toggleFlightColumns();
 };
 
-window.onPageInit(() => {
-  setVisibleInterval(refreshTimes, 1000);
+onPage(import.meta.url, () => {
+  workingReferenceRatios = null;
+  const timer = setVisibleInterval(refreshTimes, 1000);
   refreshTimes();
 
   for (const input of qsa('input[name=ratio-metal], input[name=ratio-cristal], input[name=ratio-deuterium]')) {
@@ -335,6 +338,8 @@ window.onPageInit(() => {
   markUnaffordable();
   prepareSorting();
   initMarketBoxes();
+
+  return () => clearVisibleInterval(timer);
 });
 
 on(document, 'click', '#resourceMBtn, #fleetMBtn', (event, button) => {

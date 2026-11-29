@@ -121,7 +121,7 @@ final class EngagementHooks
     {
         foreach (self::FEATURES as $class) {
             $feature = $this->features[$class] ??= new $class($this->db, $this->configs, $this->state);
-            $this->achievementGuard()->run(function () use ($feature, $universe, $call): void {
+            $this->achievementGuard()->run(function () use ($feature, $universe, $call, $isolate): void {
                 if ($feature->enabled($universe)) {
                     $isolate ? $this->isolated(fn() => $call($feature)) : $call($feature);
                 }

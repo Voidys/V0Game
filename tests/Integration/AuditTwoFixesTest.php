@@ -87,7 +87,9 @@ final class AuditTwoFixesTest extends GameTestCase
 
         $this->state->USER = $creator;
         $this->state->requestInput = ['username' => $member['username']];
-        (new FleetTableController())->withGameServices($this->db, $this->configs, $this->state)->getACSPageData($leadFleet);
+        $controller = (new FleetTableController())->withGameServices($this->db, $this->configs, $this->state);
+        $controller->setSecurityServices(self::container()->get(\App\Security\AuthRateLimits::class), self::container()->get(\App\Runtime\CanonicalUrl::class));
+        $controller->getACSPageData($leadFleet);
         $acsId = (int) $this->db->selectSingle('SELECT `group` FROM %%FLEETS%% WHERE id = :id;', [':id' => $leadFleet], 'group');
         $this->acsIds[] = $acsId;
 

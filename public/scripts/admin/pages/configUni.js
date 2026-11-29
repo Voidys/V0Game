@@ -4,8 +4,7 @@
  * ({preview: {speedFactor, shipSpeed, gameSpeed, fleetSpeedFactor, minDuration}, text: {...messages}}).
  */
 import { pageData } from '../../app/core.js';
-
-const data = pageData('config-uni-data');
+import { onPage } from '../../app/page.js';
 
 /** keep the sliders balanced: moving one distributes the difference over the following ones */
 function balancedSliders(ids) {
@@ -40,7 +39,7 @@ function balancedSliders(ids) {
 }
 
 /** flight time of a ship from 1:1:1 to the typed coordinates under the (unsaved) form values */
-function flightTimePreview() {
+function flightTimePreview(data) {
   const settings = data.preview;
   const t = data.text ?? {};
   const targetInput = document.getElementById('flight-time-preview-target');
@@ -155,5 +154,8 @@ function flightTimePreview() {
   update();
 }
 
-balancedSliders(['expo_ress_met_chance', 'expo_ress_crys_chance', 'expo_ress_deut_chance']);
-flightTimePreview();
+// per page init: the form elements are replaced by Turbo, so their listeners go with them
+onPage(import.meta.url, () => {
+  balancedSliders(['expo_ress_met_chance', 'expo_ress_crys_chance', 'expo_ress_deut_chance']);
+  flightTimePreview(pageData('config-uni-data'));
+});

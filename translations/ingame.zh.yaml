@@ -671,6 +671,7 @@ fl_daily_cap_reached: 已达到每日舰队上限 %1$d，将在 %2$d 小时 %3$d
 fl_daily_attack_cap_reached: 已达到每日攻击上限 %1$d，将在 %2$d 小时 %3$d 分钟后重置。
 fl_beginning: 出发地
 fl_blocked: ' 不接受邀请。'
+fl_acs_full: 'The combat group is full, no more players can be invited.'
 fl_bonus: 加成
 fl_bonus_attack: 武器
 fl_bonus_defensive: 装甲
