@@ -83,6 +83,30 @@ class PagesController extends AbstractAdminController
             $slug = $lang = '';
         }
 
+        $pages = $this->pageList($languages);
+
+        $vars = [
+            'pages' => $pages,
+            'message' => $message,
+        ];
+
+        if ($slug !== '') {
+            $vars += $this->editFormVars($slug, $lang, $languages);
+        }
+
+        return $this->render('admin/PagesPage.html.twig', $vars);
+    }
+
+    /**
+     * Overview rows of all CMS pages with their edit state per language.
+     *
+     * @param array<string, string> $languages language code => name
+     * @return list<array<string, mixed>>
+     */
+    private function pageList(array $languages): array
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
         $pages = [];
         foreach (array_keys(ContentPages::SLUGS) as $pageSlug) {
             $edited = $this->contentPages->edited($pageSlug);
@@ -105,27 +129,31 @@ class PagesController extends AbstractAdminController
             ];
         }
 
-        $vars = [
-            'pages' => $pages,
-            'message' => $message,
+        return $pages;
+    }
+
+    /**
+     * Template variables of the edit form for one page and language.
+     *
+     * @param array<string, string> $languages language code => name
+     * @return array<string, mixed>
+     */
+    private function editFormVars(string $slug, string $lang, array $languages): array
+    {
+        $LNG = $this->state->LNG;
+
+        $page = $this->contentPages->findExact($slug, $lang);
+        return [
+            'edit' => [
+                'slug' => $slug,
+                'lang' => $lang,
+                'langName' => $languages[$lang],
+                'label' => $LNG['cms_page_' . $slug],
+                'url' => $this->router->generate(self::ROUTES[$slug]),
+                'title' => $page['title'],
+                'content' => $page['content'],
+                'edited' => $page['edited'],
+            ],
         ];
-
-        if ($slug !== '') {
-            $page = $this->contentPages->findExact($slug, $lang);
-            $vars += [
-                'edit' => [
-                    'slug' => $slug,
-                    'lang' => $lang,
-                    'langName' => $languages[$lang],
-                    'label' => $LNG['cms_page_' . $slug],
-                    'url' => $this->router->generate(self::ROUTES[$slug]),
-                    'title' => $page['title'],
-                    'content' => $page['content'],
-                    'edited' => $page['edited'],
-                ],
-            ];
-        }
-
-        return $this->render('admin/PagesPage.html.twig', $vars);
     }
 }

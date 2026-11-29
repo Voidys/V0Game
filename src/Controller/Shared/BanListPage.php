@@ -6,6 +6,8 @@ namespace App\Controller\Shared;
 trait BanListPage
 {
     /**
+     * Returns one page of the ban list with formatted dates, plus the ban count and page numbers.
+     *
      * @param string $timezone timezone of the shown start and end of the bans
      * @return array<string, mixed> template variables: banList, banCount, page, maxPage
      */

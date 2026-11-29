@@ -37,6 +37,8 @@ abstract class AbstractBattleEngine implements BattleEngineInterface
     abstract public function isAvailable(bool $sim = false): bool;
 
     /**
+     * Old array-based wrapper around fight(): converts to BattleFleet objects, fights, writes the units back.
+     *
      * @deprecated use fight() with BattleFleet objects
      * @see BattleEngineInterface::calculateAttack()
      */

@@ -412,10 +412,7 @@ class BuildingsController extends AbstractGameController
         $CanBuildElement = isVacationMode($this->state->USER)
             || $config->max_elements_build == 0
             || $QueueCount < $config->max_elements_build;
-        $CurrentQueue = !empty($this->state->PLANET['b_building_id']) ? StoredData::decode($this->state->PLANET['b_building_id']) : [];
-        if (!is_array($CurrentQueue)) {
-            $CurrentQueue = [];
-        }
+        $CurrentQueue = $this->currentBuildQueue();
         // the page only reads from here on: one typed snapshot of the player and the planet serves the whole listing
         $userModel = $this->models()->user($this->state->USER);
         $planetModel = $this->models()->planet($this->state->PLANET);
@@ -438,11 +435,7 @@ class BuildingsController extends AbstractGameController
             'Queue'             => $Queue,
             // fixed slot count of the queue list (free slots shown), at least the current length
             'queueSlots'        => max((int) $config->max_elements_build, count($Queue)),
-            'isBusy'            => [
-                'shipyard' => !empty($this->state->PLANET['b_hangar_id']),
-                'research' => $this->state->USER['b_tech_planet'] != 0,
-                'repairdock' => !empty($wreckfield['repair_order']),
-            ],
+            'isBusy'            => $this->busyFlags($wreckfield),
             'userLang'          => $this->state->USER['lang'],
             'isCatchUp'         => $config->catch_up,
             'catchUp'           => $LNG->format('sys_catchup', round((1 - $catchupFactor) * 100, 2)),
@@ -606,6 +599,74 @@ class BuildingsController extends AbstractGameController
     }
 
     /**
+     * The build queue stored on the planet (empty when none or not an array).
+     *
+     * @return array<int, mixed>
+     */
+    private function currentBuildQueue(): array
+    {
+        $CurrentQueue = !empty($this->state->PLANET['b_building_id']) ? StoredData::decode($this->state->PLANET['b_building_id']) : [];
+        if (!is_array($CurrentQueue)) {
+            $CurrentQueue = [];
+        }
+
+        return $CurrentQueue;
+    }
+
+    /**
+     * Which other builders (shipyard, research, repair dock) are busy.
+     *
+     * @return array<string, bool>
+     */
+    private function busyFlags(mixed $wreckfield): array
+    {
+        return [
+            'shipyard' => !empty($this->state->PLANET['b_hangar_id']),
+            'research' => $this->state->USER['b_tech_planet'] != 0,
+            'repairdock' => !empty($wreckfield['repair_order']),
+        ];
+    }
+
+    /**
+     * Element level shown as the base for the next build and destroy costs (queued level when queued).
+     *
+     * @param array<string, mixed> $queueData
+     */
+    private function baseLevel(int $Element, array $queueData): mixed
+    {
+        if (isset($queueData['quickinfo'][$Element])) {
+            return $queueData['quickinfo'][$Element];
+        }
+
+        return $this->state->PLANET[$this->elements()->column($Element)];
+    }
+
+    /** Filter group of the building in the list: prod, storage or other. */
+    private function buildingFilterClass(int $Element): string
+    {
+        if (in_array($Element, $this->elements()->ids('prod'))) {
+            return 'prod';
+        }
+        if (in_array($Element, $this->elements()->ids('storage'))) {
+            return 'storage';
+        }
+
+        return 'other';
+    }
+
+    /**
+     * Whether the row is shown faded: missing requirements or resources (per user setting) or max level reached.
+     *
+     * @param array<mixed> $requirementsList
+     */
+    private function fadesRow(int $Element, array $requirementsList, bool $buyable, mixed $levelToBuild): bool
+    {
+        return ($this->state->USER['missing_requirements_opacity'] && !empty($requirementsList))
+            || ($this->state->USER['missing_resources_opacity'] && !$buyable)
+            || $this->elements()->get($Element)->maxLevel == $levelToBuild;
+    }
+
+    /**
      * One building row of the list (see buildingList()). When the building is in the queue, the level after the queued
      * work is the base for the next costs.
      *
@@ -617,16 +678,10 @@ class BuildingsController extends AbstractGameController
      */
     private function buildingRow(int $Element, array $requirementsList, User $userModel, Planet $planetModel, array $queueData, int $QueueCount, float $catchupFactor, array $production, object $config): array
     {
-
         $infoEnergy = null;
 
-        if (isset($queueData['quickinfo'][$Element])) {
-            $levelToBuild   = $queueData['quickinfo'][$Element];
-            $levelToDestroy = $levelToBuild;
-        } else {
-            $levelToBuild   = $this->state->PLANET[$this->elements()->column($Element)];
-            $levelToDestroy = $levelToBuild;
-        }
+        $levelToBuild   = $this->baseLevel($Element, $queueData);
+        $levelToDestroy = $levelToBuild;
 
         if (in_array($Element, $this->elements()->ids('prod'))) {
             // the template formats bd_need_engine / bd_more_engine with this amount
@@ -644,16 +699,9 @@ class BuildingsController extends AbstractGameController
         $buyable = $QueueCount != 0 || $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $Element, $costResources);
         $destroyable = ($Element != SILO || ($this->state->PLANET[$this->elements()->column(INTERCEPTOR_MISSILE)] + $this->state->PLANET[$this->elements()->column(INTERPLANETARY_MISSILE)]) == 0) && $Element != TERRAFORMER && $Element != MOONBASE;
 
-        $filterClass = 'other';
-        if (in_array($Element, $this->elements()->ids('prod'))) {
-            $filterClass = 'prod';
-        } elseif (in_array($Element, $this->elements()->ids('storage'))) {
-            $filterClass = 'storage';
-        }
+        $filterClass = $this->buildingFilterClass($Element);
 
-        $fade = ($this->state->USER['missing_requirements_opacity'] && !empty($requirementsList))
-            || ($this->state->USER['missing_resources_opacity'] && !$buyable)
-            || $this->elements()->get($Element)->maxLevel == $levelToBuild;
+        $fade = $this->fadesRow($Element, $requirementsList, $buyable, $levelToBuild);
 
         $factor = $this->protectionRules()->getCatchUpFactorForElement($catchupFactor, $Element, $levelToBuild + 1);
 

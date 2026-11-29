@@ -48,11 +48,7 @@ class OverviewController extends AbstractAdminController
         $universe = $this->universe()->getEmulated();
         $now = $this->state->runtime->timestamp;
         $db = $this->db;
-        $stats = [
-            'online' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND onlinetime >= :since;', [':uni' => $universe, ':since' => $now - 15 * 60], 'c'),
-            'players' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
-            'fleets' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
-        ];
+        $stats = $this->dashboardStats($universe, $now);
         $cronjobs = $db->select('SELECT name, nextTime, `lock` FROM %%CRONJOBS%% WHERE isActive = 1 ORDER BY nextTime;');
         $stuckCronjobs = array_values(array_filter($cronjobs, static fn(array $job): bool => !empty($job['lock'])));
         if ($USER['authlevel'] >= AuthLevel::Admin->value && $stuckCronjobs !== []) {
@@ -72,17 +68,7 @@ class OverviewController extends AbstractAdminController
 
         $unprotected = $USER['authlevel'] >= AuthLevel::Admin->value ? $this->unprotectedWarnings($config) : [];
 
-        // update notice (admins only, off with the global setting update_check: then no request at all)
-        $update = null;
-        if ($USER['authlevel'] >= AuthLevel::Admin->value && ($config->update_check ?? true)) {
-            $update = $this->updateCheck->status();
-            if ($update['ok']) {
-                $update['publishedText'] = !empty($update['published']) ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $update['published'], $USER['timezone']) : '';
-                $update['checkedText'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $update['checkedAt'], $USER['timezone']);
-            } else {
-                $update = null;
-            }
-        }
+        $update = $this->updateNotice($config);
 
         $this->assign([
             'update'            => $update,
@@ -99,6 +85,47 @@ class OverviewController extends AbstractAdminController
         ]);
 
         return $this->render('admin/OverviewBody.html.twig');
+    }
+
+    /**
+     * Counts online players (last 15 minutes), players and fleets of the universe.
+     *
+     * @return array<string, int>
+     */
+    private function dashboardStats(mixed $universe, int $now): array
+    {
+        $db = $this->db;
+
+        return [
+            'online' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND onlinetime >= :since;', [':uni' => $universe, ':since' => $now - 15 * 60], 'c'),
+            'players' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
+            'fleets' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
+        ];
+    }
+
+    /**
+     * Update notice (admins only, off with the global setting update_check: then no request at all), or null.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function updateNotice(object $config): ?array
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+
+        // update notice (admins only, off with the global setting update_check: then no request at all)
+        $update = null;
+        if ($USER['authlevel'] >= AuthLevel::Admin->value && ($config->update_check ?? true)) {
+            $update = $this->updateCheck->status();
+            if ($update['ok']) {
+                $update['publishedText'] = !empty($update['published']) ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $update['published'], $USER['timezone']) : '';
+                $update['checkedText'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $update['checkedAt'], $USER['timezone']);
+            } else {
+                $update = null;
+            }
+        }
+
+        return $update;
     }
 
     /** POST: forgets the cached update check and looks again. */

@@ -70,31 +70,12 @@ class VarsBuildCache implements BuildCacheInterface
     {
         $db = $this->db;
         $resource = [];
-        $requeriments = [];
         $pricelist = [];
         $CombatCaps = [];
-        $reslist = [];
+        $reslist = $this->emptyReslist();
         $ProdGrid = [];
 
-        $reslist['prod'] = [];
-        $reslist['storage'] = [];
-        $reslist['one'] = [];
-        $reslist['build'] = [];
-        $reslist['allow'][1] = [];
-        $reslist['allow'][3] = [];
-        $reslist['tech'] = [];
-        $reslist['fleet'] = [];
-        $reslist['defense'] = [];
-        $reslist['missile'] = [];
-        $reslist['ship_type']['unknown'] = [];
-        $reslist['ship_type']['civil'] = [];
-        $reslist['ship_type']['military'] = [];
-        $reslist['ship_type']['recycler'] = [];
-
-        $reqResult = $db->select('SELECT * FROM %%VARS_REQUIRE%% WHERE universe = :universe;', [':universe' => $universe]);
-        foreach ($reqResult as $reqRow) {
-            $requeriments[$reqRow['elementID']][$reqRow['requireID']] = $reqRow['requireLevel'];
-        }
+        $requeriments = $this->loadRequirements($universe);
 
         $varsResult = $db->select('SELECT * FROM %%VARS%% WHERE universe = :universe;', [':universe' => $universe]);
         foreach ($varsResult as $varsRow) {
@@ -131,6 +112,50 @@ class VarsBuildCache implements BuildCacheInterface
             'pricelist'     => $pricelist,
             'requeriments'  => $requeriments,
         ];
+    }
+
+    /**
+     * The empty element lists by class, to be filled while the element rows are sorted in.
+     *
+     * @return array<string, mixed>
+     */
+    private function emptyReslist(): array
+    {
+        $reslist = [];
+
+        $reslist['prod'] = [];
+        $reslist['storage'] = [];
+        $reslist['one'] = [];
+        $reslist['build'] = [];
+        $reslist['allow'][1] = [];
+        $reslist['allow'][3] = [];
+        $reslist['tech'] = [];
+        $reslist['fleet'] = [];
+        $reslist['defense'] = [];
+        $reslist['missile'] = [];
+        $reslist['ship_type']['unknown'] = [];
+        $reslist['ship_type']['civil'] = [];
+        $reslist['ship_type']['military'] = [];
+        $reslist['ship_type']['recycler'] = [];
+
+        return $reslist;
+    }
+
+    /**
+     * Requirements of one universe as [elementID][requireID] => level.
+     *
+     * @return array<int, array<int, mixed>>
+     */
+    private function loadRequirements(int $universe): array
+    {
+        $requeriments = [];
+
+        $reqResult = $this->db->select('SELECT * FROM %%VARS_REQUIRE%% WHERE universe = :universe;', [':universe' => $universe]);
+        foreach ($reqResult as $reqRow) {
+            $requeriments[$reqRow['elementID']][$reqRow['requireID']] = $reqRow['requireLevel'];
+        }
+
+        return $requeriments;
     }
 
     /**

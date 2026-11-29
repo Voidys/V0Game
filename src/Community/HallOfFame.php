@@ -43,7 +43,11 @@ final class HallOfFame
         return $data;
     }
 
-    /** @return list<int> ids of the universes that have data, ascending */
+    /**
+     * Returns the ids of the universes that have hall of fame data, lowest first.
+     *
+     * @return list<int> ids of the universes that have data, ascending
+     */
     public function universesWithData(): array
     {
         $ids = [];

@@ -165,6 +165,7 @@ if (panel && config.poll) {
 
   const lastId = (channel) => messages[channel].at(-1)?.id ?? 0;
 
+  /** Refreshes the unread badges (toggle, tabs, tab bar) with the total unread count, hiding empty ones. */
   const renderBadges = () => {
     const total = Object.entries(state.unread).filter(([name]) => name !== state.channel || !state.open).reduce((sum, [, n]) => sum + n, 0);
     const label = total > 99 ? '99+' : String(total);
@@ -278,6 +279,7 @@ if (panel && config.poll) {
     return (data.messages ?? []).length >= 50;
   };
 
+  /** Polls the server for new chat messages and re-schedules itself; stops while the tab is hidden. */
   async function poll() {
     if (busy || document.hidden) return;
     busy = true;
@@ -322,6 +324,7 @@ if (panel && config.poll) {
     schedule(0);
   };
 
+  /** Opens or closes the chat panel, moving focus into it or back to the opener, and saves the state. */
   const setOpen = (open, refocus = true) => {
     if (open === state.open) return;
     state.open = open;

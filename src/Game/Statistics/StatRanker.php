@@ -28,62 +28,74 @@ class StatRanker
      */
     public function setNewRanks(): void
     {
-        $db = $this->db;
         foreach ($this->universes as $uni) {
             foreach (['tech', 'build', 'defs', 'fleet', 'total', 'units'] as $type) {
-                // User ranking, invisible admins at bottom of same points
-                if ($this->configs->get((int) $uni)->stat == 2) {
-                    $sql = 'CREATE TEMPORARY TABLE temp_ranking AS
-                        SELECT s.id_owner, s.' . $type . '_points, 0 AS ' . $type . '_rank
-                        FROM %%STATPOINTS%% s
-                        JOIN %%USERS%% u ON u.id = s.id_owner
-                        WHERE s.universe = ' . $uni . ' AND s.stat_type = 1
-                        ORDER BY s.' . $type . '_points DESC, u.authlevel ASC, s.id_owner ASC;';
-                    $db->nativeQuery($sql);
-
-                    $db->nativeQuery('SELECT @i := 0;');
-
-                    $sql = 'UPDATE temp_ranking
-                        SET ' . $type . '_rank = (SELECT @i := @i + 1);';
-                    $db->update($sql);
-
-                    $sql = 'UPDATE %%STATPOINTS%% s
-                        JOIN temp_ranking tr ON s.id_owner = tr.id_owner
-                        SET s.' . $type . '_rank = tr.' . $type . '_rank
-                        WHERE s.universe = :uni AND s.stat_type = :type;';
-                    $db->update($sql, [
-                        ':uni' => $uni,
-                        ':type' => 1,
-                    ]);
-
-                    $sql = 'DROP TEMPORARY TABLE temp_ranking;';
-                    $db->nativeQuery($sql);
-                } else { // User ranking, visible admins in normal order
-                    $db->nativeQuery('SELECT @i := 0;');
-
-                    $sql = 'UPDATE %%STATPOINTS%%
-                        SET ' . $type . '_rank = (SELECT @i := @i + 1)
-                        WHERE universe = :uni AND stat_type = :type
-                        ORDER BY ' . $type . '_points DESC, id_owner ASC;';
-                    $db->update($sql, [
-                        ':uni' => $uni,
-                        ':type' => 1,
-                    ]);
-                }
-
-                // Alliance ranking
-                $db->nativeQuery('SELECT @i := 0;');
-
-                $sql = 'UPDATE %%STATPOINTS%%
-                    SET ' . $type . '_rank = (SELECT @i := @i + 1)
-                    WHERE universe = :uni AND stat_type = :type
-                    ORDER BY ' . $type . '_points DESC, id_owner ASC;';
-                $db->update($sql, [
-                    ':uni' => $uni,
-                    ':type' => 2,
-                ]);
+                $this->rankUsersByType($uni, $type);
+                $this->rankAlliancesByType($uni, $type);
             }
         }
+    }
+
+    /** Ranks the users of a universe by one points type (invisible admins at the bottom of equal points). */
+    private function rankUsersByType(mixed $uni, string $type): void
+    {
+        $db = $this->db;
+        // User ranking, invisible admins at bottom of same points
+        if ($this->configs->get((int) $uni)->stat == 2) {
+            $sql = 'CREATE TEMPORARY TABLE temp_ranking AS
+                SELECT s.id_owner, s.' . $type . '_points, 0 AS ' . $type . '_rank
+                FROM %%STATPOINTS%% s
+                JOIN %%USERS%% u ON u.id = s.id_owner
+                WHERE s.universe = ' . $uni . ' AND s.stat_type = 1
+                ORDER BY s.' . $type . '_points DESC, u.authlevel ASC, s.id_owner ASC;';
+            $db->nativeQuery($sql);
+
+            $db->nativeQuery('SELECT @i := 0;');
+
+            $sql = 'UPDATE temp_ranking
+                SET ' . $type . '_rank = (SELECT @i := @i + 1);';
+            $db->update($sql);
+
+            $sql = 'UPDATE %%STATPOINTS%% s
+                JOIN temp_ranking tr ON s.id_owner = tr.id_owner
+                SET s.' . $type . '_rank = tr.' . $type . '_rank
+                WHERE s.universe = :uni AND s.stat_type = :type;';
+            $db->update($sql, [
+                ':uni' => $uni,
+                ':type' => 1,
+            ]);
+
+            $sql = 'DROP TEMPORARY TABLE temp_ranking;';
+            $db->nativeQuery($sql);
+        } else { // User ranking, visible admins in normal order
+            $db->nativeQuery('SELECT @i := 0;');
+
+            $sql = 'UPDATE %%STATPOINTS%%
+                SET ' . $type . '_rank = (SELECT @i := @i + 1)
+                WHERE universe = :uni AND stat_type = :type
+                ORDER BY ' . $type . '_points DESC, id_owner ASC;';
+            $db->update($sql, [
+                ':uni' => $uni,
+                ':type' => 1,
+            ]);
+        }
+    }
+
+    /** Ranks the alliances of a universe by one points type. */
+    private function rankAlliancesByType(mixed $uni, string $type): void
+    {
+        $db = $this->db;
+        // Alliance ranking
+        $db->nativeQuery('SELECT @i := 0;');
+
+        $sql = 'UPDATE %%STATPOINTS%%
+            SET ' . $type . '_rank = (SELECT @i := @i + 1)
+            WHERE universe = :uni AND stat_type = :type
+            ORDER BY ' . $type . '_points DESC, id_owner ASC;';
+        $db->update($sql, [
+            ':uni' => $uni,
+            ':type' => 2,
+        ]);
     }
 
     /**
@@ -92,47 +104,42 @@ class StatRanker
      */
     public function setHonorRanks(): void
     {
+        foreach ($this->universes as $uni) {
+            $this->rankHonorUsers($uni);
+            $this->rankHonorAlliances($uni);
+        }
+    }
+
+    /** Ranks the users of a universe by honor points (invisible admins below equal players). */
+    private function rankHonorUsers(mixed $uni): void
+    {
         $db = $this->db;
 
-        foreach ($this->universes as $uni) {
-            // User ranking, invisible admins at bottom of same points
-            if ($this->configs->get((int) $uni)->stat == 2) {
-                $sql = 'CREATE TEMPORARY TABLE temp_honor_ranking AS
-                    SELECT s.id_owner, 0 AS honor_rank
-                    FROM %%STATPOINTS%% s
-                    JOIN %%USERS%% u ON u.id = s.id_owner
-                    WHERE s.universe = ' . $uni . ' AND s.stat_type = 1
-                    ORDER BY s.honor_points DESC, s.honorable_fights DESC,
-                             s.dishonorable_fights ASC, u.authlevel ASC, s.id_owner ASC;';
-                $db->nativeQuery($sql);
+        // User ranking, invisible admins at bottom of same points
+        if ($this->configs->get((int) $uni)->stat == 2) {
+            $sql = 'CREATE TEMPORARY TABLE temp_honor_ranking AS
+                SELECT s.id_owner, 0 AS honor_rank
+                FROM %%STATPOINTS%% s
+                JOIN %%USERS%% u ON u.id = s.id_owner
+                WHERE s.universe = ' . $uni . ' AND s.stat_type = 1
+                ORDER BY s.honor_points DESC, s.honorable_fights DESC,
+                         s.dishonorable_fights ASC, u.authlevel ASC, s.id_owner ASC;';
+            $db->nativeQuery($sql);
 
-                $db->nativeQuery('SELECT @i := 0;');
+            $db->nativeQuery('SELECT @i := 0;');
 
-                $db->update('UPDATE temp_honor_ranking SET honor_rank = (SELECT @i := @i + 1);');
+            $db->update('UPDATE temp_honor_ranking SET honor_rank = (SELECT @i := @i + 1);');
 
-                $db->update('UPDATE %%STATPOINTS%% s
-                    JOIN temp_honor_ranking tr ON s.id_owner = tr.id_owner
-                    SET s.honor_rank = tr.honor_rank
-                    WHERE s.universe = :uni AND s.stat_type = :type;', [
-                    ':uni' => $uni,
-                    ':type' => self::STAT_TYPE_USER,
-                ]);
+            $db->update('UPDATE %%STATPOINTS%% s
+                JOIN temp_honor_ranking tr ON s.id_owner = tr.id_owner
+                SET s.honor_rank = tr.honor_rank
+                WHERE s.universe = :uni AND s.stat_type = :type;', [
+                ':uni' => $uni,
+                ':type' => self::STAT_TYPE_USER,
+            ]);
 
-                $db->nativeQuery('DROP TEMPORARY TABLE temp_honor_ranking;');
-            } else {
-                $db->nativeQuery('SELECT @i := 0;');
-
-                $db->update('UPDATE %%STATPOINTS%%
-                    SET honor_rank = (SELECT @i := @i + 1)
-                    WHERE universe = :uni AND stat_type = :type
-                    ORDER BY honor_points DESC, honorable_fights DESC,
-                             dishonorable_fights ASC, id_owner ASC;', [
-                    ':uni' => $uni,
-                    ':type' => self::STAT_TYPE_USER,
-                ]);
-            }
-
-            // Alliance ranking
+            $db->nativeQuery('DROP TEMPORARY TABLE temp_honor_ranking;');
+        } else {
             $db->nativeQuery('SELECT @i := 0;');
 
             $db->update('UPDATE %%STATPOINTS%%
@@ -141,9 +148,27 @@ class StatRanker
                 ORDER BY honor_points DESC, honorable_fights DESC,
                          dishonorable_fights ASC, id_owner ASC;', [
                 ':uni' => $uni,
-                ':type' => self::STAT_TYPE_ALLIANCE,
+                ':type' => self::STAT_TYPE_USER,
             ]);
         }
+    }
+
+    /** Ranks the alliances of a universe by honor points. */
+    private function rankHonorAlliances(mixed $uni): void
+    {
+        $db = $this->db;
+
+        // Alliance ranking
+        $db->nativeQuery('SELECT @i := 0;');
+
+        $db->update('UPDATE %%STATPOINTS%%
+            SET honor_rank = (SELECT @i := @i + 1)
+            WHERE universe = :uni AND stat_type = :type
+            ORDER BY honor_points DESC, honorable_fights DESC,
+                     dishonorable_fights ASC, id_owner ASC;', [
+            ':uni' => $uni,
+            ':type' => self::STAT_TYPE_ALLIANCE,
+        ]);
     }
 
     /**
@@ -183,37 +208,57 @@ class StatRanker
                 [':universe' => $uni, ':type' => self::STAT_TYPE_USER],
             );
 
-            $tiers = [
-                ['top1',  'honor_rank = :bound',  1,                            'honor_points >= :floor',  50000],
-                ['top10', 'honor_rank < :bound',  $limTop10,                    'honor_points >= :floor',  15000],
-                ['top20', 'honor_rank < :bound',  $limTop20,                    'honor_points >= :floor',   2500],
-                ['top30', 'honor_rank < :bound',  $limTop30,                    'honor_points >= :floor',    500],
-                ['low1',  'honor_rank = :bound',  $totalRanked,                 'honor_points <= :floor', -50000],
-                ['low10', 'honor_rank > :bound',  $totalRanked - $limTop10 + 1, 'honor_points <= :floor', -15000],
-                ['low20', 'honor_rank > :bound',  $totalRanked - $limTop20 + 1, 'honor_points <= :floor',  -2500],
-                ['low30', 'honor_rank > :bound',  $totalRanked - $limTop30 + 1, 'honor_points <= :floor',   -500],
-            ];
+            $this->applyHonorTiers($uni, $this->honorTiers($limTop10, $limTop20, $limTop30, $totalRanked));
+        }
+    }
 
-            foreach ($tiers as [$title, $rankPredicate, $bound, $pointsPredicate, $floor]) {
-                if ($bound <= 0) {
-                    continue;
-                }
+    /**
+     * Title tiers: title, rank predicate, rank bound, points predicate, points floor.
+     *
+     * @return list<array{0: string, 1: string, 2: int, 3: string, 4: int}>
+     */
+    private function honorTiers(int $limTop10, int $limTop20, int $limTop30, int $totalRanked): array
+    {
+        return [
+            ['top1',  'honor_rank = :bound',  1,                            'honor_points >= :floor',  50000],
+            ['top10', 'honor_rank < :bound',  $limTop10,                    'honor_points >= :floor',  15000],
+            ['top20', 'honor_rank < :bound',  $limTop20,                    'honor_points >= :floor',   2500],
+            ['top30', 'honor_rank < :bound',  $limTop30,                    'honor_points >= :floor',    500],
+            ['low1',  'honor_rank = :bound',  $totalRanked,                 'honor_points <= :floor', -50000],
+            ['low10', 'honor_rank > :bound',  $totalRanked - $limTop10 + 1, 'honor_points <= :floor', -15000],
+            ['low20', 'honor_rank > :bound',  $totalRanked - $limTop20 + 1, 'honor_points <= :floor',  -2500],
+            ['low30', 'honor_rank > :bound',  $totalRanked - $limTop30 + 1, 'honor_points <= :floor',   -500],
+        ];
+    }
 
-                $db->update(
-                    "UPDATE %%STATPOINTS%%
-                     SET honor_title = :title
-                     WHERE universe = :universe AND stat_type = :type
-                       AND honor_title = 'neutral'
-                       AND {$rankPredicate} AND {$pointsPredicate};",
-                    [
-                        ':title'    => $title,
-                        ':universe' => $uni,
-                        ':type'     => self::STAT_TYPE_USER,
-                        ':bound'    => $bound,
-                        ':floor'    => $floor,
-                    ],
-                );
+    /**
+     * Writes the title of every tier to the still neutral users of a universe.
+     *
+     * @param list<array{0: string, 1: string, 2: int, 3: string, 4: int}> $tiers
+     */
+    private function applyHonorTiers(mixed $uni, array $tiers): void
+    {
+        $db = $this->db;
+
+        foreach ($tiers as [$title, $rankPredicate, $bound, $pointsPredicate, $floor]) {
+            if ($bound <= 0) {
+                continue;
             }
+
+            $db->update(
+                "UPDATE %%STATPOINTS%%
+             SET honor_title = :title
+             WHERE universe = :universe AND stat_type = :type
+               AND honor_title = 'neutral'
+               AND {$rankPredicate} AND {$pointsPredicate};",
+                [
+                    ':title'    => $title,
+                    ':universe' => $uni,
+                    ':type'     => self::STAT_TYPE_USER,
+                    ':bound'    => $bound,
+                    ':floor'    => $floor,
+                ],
+            );
         }
     }
 }

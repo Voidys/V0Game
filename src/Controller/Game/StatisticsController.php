@@ -84,18 +84,30 @@ class StatisticsController extends AbstractGameController
             'CUser_ally'  => $this->state->USER['ally_id'],
             'CUser_id'    => $this->state->USER['id'],
             'stat_date'   => $this->statisticTime(),
-            'ShortStatus' => [
-                'vacation'      => $LNG['gl_short_vacation'],
-                'banned'        => $LNG['gl_short_ban'],
-                'inactive'      => $LNG['gl_short_inactive'],
-                'longinactive'  => $LNG['gl_short_long_inactive'],
-                'noob'          => $LNG['gl_short_newbie'],
-                'strong'        => $LNG['gl_short_strong'],
-                'enemy'         => $LNG['gl_short_enemy'],
-                'friend'        => $LNG['gl_short_friend'],
-                'member'        => $LNG['gl_short_member'],
-            ],
+            'ShortStatus' => $this->shortStatusLabels(),
         ]);
+    }
+
+    /**
+     * The short status labels shown next to a player name.
+     *
+     * @return array<string, string>
+     */
+    private function shortStatusLabels(): array
+    {
+        $LNG = $this->state->LNG;
+
+        return [
+            'vacation'      => $LNG['gl_short_vacation'],
+            'banned'        => $LNG['gl_short_ban'],
+            'inactive'      => $LNG['gl_short_inactive'],
+            'longinactive'  => $LNG['gl_short_long_inactive'],
+            'noob'          => $LNG['gl_short_newbie'],
+            'strong'        => $LNG['gl_short_strong'],
+            'enemy'         => $LNG['gl_short_enemy'],
+            'friend'        => $LNG['gl_short_friend'],
+            'member'        => $LNG['gl_short_member'],
+        ];
     }
 
     /**
@@ -403,6 +415,25 @@ class StatisticsController extends AbstractGameController
     }
 
     /**
+     * Every category except honor.
+     *
+     * @return array<int, string> category constant => label
+     */
+    private function allTypes(): array
+    {
+        $LNG = $this->state->LNG;
+
+        return [
+            STATS_TYPE_POINTS => $LNG['st_points'],
+            STATS_TYPE_FLEET => $LNG['st_fleets'],
+            STATS_TYPE_RESEARCH => $LNG['st_researh'],
+            STATS_TYPE_BUILDINGS => $LNG['st_buildings'],
+            STATS_TYPE_DEFENSES => $LNG['st_defenses'],
+            STATS_TYPE_UNITS => $LNG['st_units'],
+        ];
+    }
+
+    /**
      * The category selector: every category for staff or without the spy-tech module, otherwise only the categories the viewer's
      * spy tech unlocks (honor only with the honor module).
      *
@@ -412,14 +443,7 @@ class StatisticsController extends AbstractGameController
     {
         $LNG = $this->state->LNG;
         if (!$this->limitedBySpyTech()) {
-            $types = [
-                STATS_TYPE_POINTS => $LNG['st_points'],
-                STATS_TYPE_FLEET => $LNG['st_fleets'],
-                STATS_TYPE_RESEARCH => $LNG['st_researh'],
-                STATS_TYPE_BUILDINGS => $LNG['st_buildings'],
-                STATS_TYPE_DEFENSES => $LNG['st_defenses'],
-                STATS_TYPE_UNITS => $LNG['st_units'],
-            ];
+            $types = $this->allTypes();
             if ($this->viewHelpers()->isModuleAvailable(MODULE_HONORPOINTS)) {
                 $types[STATS_TYPE_HONOR] = $LNG['st_honor'];
             }
@@ -448,14 +472,7 @@ class StatisticsController extends AbstractGameController
                     STATS_TYPE_BUILDINGS => $LNG['st_buildings'],
                 ];
             default:
-                $types = [
-                    STATS_TYPE_POINTS => $LNG['st_points'],
-                    STATS_TYPE_FLEET => $LNG['st_fleets'],
-                    STATS_TYPE_RESEARCH => $LNG['st_researh'],
-                    STATS_TYPE_BUILDINGS => $LNG['st_buildings'],
-                    STATS_TYPE_DEFENSES => $LNG['st_defenses'],
-                    STATS_TYPE_UNITS => $LNG['st_units'],
-                ];
+                $types = $this->allTypes();
                 if ($this->viewHelpers()->isModuleAvailable(MODULE_HONORPOINTS)) {
                     $types[STATS_TYPE_HONOR] = $LNG['st_honor'];
                 }

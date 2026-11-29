@@ -105,17 +105,12 @@ HTML;
     }
 
     /**
-     * The short message: link to the report in the colours of the result (win, lose, draw), the lost values, loot and
-     * debris (always zero for an expedition).
+     * CSS classes of the attacker and defender side by the fight result.
      *
-     * @param array<int, int|float> $debris debris by resource id
-     * @param array<int, int|float> $stealResource loot by resource id
+     * @return array{0: string, 1: string}
      */
-    private function buildMessage(BattleResult $combatResult, string $reportID, array $debris, array $stealResource): string
+    private function resultClasses(BattleResult $combatResult): array
     {
-        $LNG = $this->LNG;
-        $messageHTML = str_replace(["\n", "\t", "\r"], "", self::MESSAGE_HTML);
-
         switch ($combatResult->won) {
             case ATTACKER:
                 $attackClass = 'raportWin';
@@ -130,6 +125,23 @@ HTML;
                 $defendClass = 'raportDraw';
                 break;
         }
+
+        return [$attackClass, $defendClass];
+    }
+
+    /**
+     * The short message: link to the report in the colours of the result (win, lose, draw), the lost values, loot and
+     * debris (always zero for an expedition).
+     *
+     * @param array<int, int|float> $debris debris by resource id
+     * @param array<int, int|float> $stealResource loot by resource id
+     */
+    private function buildMessage(BattleResult $combatResult, string $reportID, array $debris, array $stealResource): string
+    {
+        $LNG = $this->LNG;
+        $messageHTML = str_replace(["\n", "\t", "\r"], "", self::MESSAGE_HTML);
+
+        [$attackClass, $defendClass] = $this->resultClasses($combatResult);
 
         return sprintf(
             $messageHTML,

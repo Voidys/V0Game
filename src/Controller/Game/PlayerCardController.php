@@ -48,67 +48,90 @@ class PlayerCardController extends AbstractGameController
 
         $PlayerID 	= $this->input()->int('id');
 
-        $exists = $this->db->selectSingle('SELECT id FROM %%USERS%% WHERE id = :playerID AND universe = :universe;', [
-            ':playerID' => $PlayerID,
-            ':universe' => $this->universe()->current(),
-        ], 'id');
-        if (!$exists) {
+        if (!$this->playerExists($PlayerID)) {
             // missing or unknown id: the game's usual message page instead of an exception
             return $this->messageResponse($LNG['bu_player_not_exist']);
         }
 
         $stats = $this->get_stats($PlayerID);
-        $showPlayer = true;
-        $showTotal = true;
-        $viewer = $this->models()->user($USER);
-        $showBuild = $this->protectionRules()->spyTechAllowedFor(2, $PlayerID, $viewer);
-        $showTech = $this->protectionRules()->spyTechAllowedFor(4, $PlayerID, $viewer);
-        $showDef = $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer);
-        $showFleet = $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer);
-        $showBattle = $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer);
-        $showHonor = $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer);
+        $flags = $this->visibilityFlags($PlayerID);
 
-        $player_data = $this->get_player_data($stats, $showPlayer);
-        $total_data = $this->get_total_data($stats, $showTotal);
-        $build_data = $this->get_build_data($stats, $showBuild);
-        $tech_data = $this->get_tech_data($stats, $showTech);
-        $def_data = $this->get_def_data($stats, $showDef);
-        $fleet_data = $this->get_fleet_data($stats, $showFleet);
-        $battle_stats = $this->get_battle_stats($stats, $showBattle);
-        $units = $this->get_units($stats, $showBattle);
-        $real_units = $this->get_real_units($stats, $showBattle);
+        $player_data = $this->get_player_data($stats, true);
+        $total_data = $this->get_total_data($stats, true);
+        $build_data = $this->get_build_data($stats, $flags['showBuild']);
+        $tech_data = $this->get_tech_data($stats, $flags['showTech']);
+        $def_data = $this->get_def_data($stats, $flags['showDef']);
+        $fleet_data = $this->get_fleet_data($stats, $flags['showFleet']);
+        $battle_stats = $this->get_battle_stats($stats, $flags['showBattle']);
+        $units = $this->get_units($stats, $flags['showBattle']);
+        $real_units = $this->get_real_units($stats, $flags['showBattle']);
         $blocked = $this->playerLookup()->get_block_status($PlayerID, $USER['id']);
         $authlevel = $this->playerLookup()->get_authlevel($PlayerID);
-        $honor_data = $this->get_honor_data($PlayerID, $stats, $showHonor);
+        $honor_data = $this->get_honor_data($PlayerID, $stats, $flags['showHonor']);
 
         $context = array_merge(
             $this->identityVariables($PlayerID, $player_data),
             $this->rankingVariables($total_data, $tech_data, $build_data, $def_data, $fleet_data),
             $this->battleVariables($player_data, $battle_stats, $units, $real_units),
+            $flags,
             [
                 'achievements'	        => $this->get_achievements($PlayerID),
-                'showBuild'             => $showBuild,
-                'showTech'              => $showTech,
-                'showDef'               => $showDef,
-                'showFleet'             => $showFleet,
-                'showBattle'            => $showBattle,
-                'showHonor'             => $showHonor,
                 'blockTrade'            => $blocked['block_trade'],
                 'blockDm'               => $blocked['block_dm'],
                 'targetRights'          => $authlevel,
             ],
             $this->honorVariables($battle_stats, $honor_data),
         );
+        $context = $this->maskHiddenRanks($PlayerID, $context);
+
+        $context['cosmCard'] = $this->cosmeticsCard($PlayerID);
+
+        return $this->render('game/page.playerCard.default.html.twig', $context);
+    }
+
+    /** Whether a player with this id exists in the current universe. */
+    private function playerExists(int $PlayerID): bool
+    {
+        return (bool) $this->db->selectSingle('SELECT id FROM %%USERS%% WHERE id = :playerID AND universe = :universe;', [
+            ':playerID' => $PlayerID,
+            ':universe' => $this->universe()->current(),
+        ], 'id');
+    }
+
+    /**
+     * Replaces the ranks by "-" for players the statistics hide (like the statistics page: they are ranked last internally).
+     *
+     * @param array<string, mixed> $context
+     * @return array<string, mixed>
+     */
+    private function maskHiddenRanks(int $PlayerID, array $context): array
+    {
         if ($this->hiddenInStatistics($PlayerID)) {
-            // like the statistics page: no ranks for players the statistics hide (they are ranked last internally)
             foreach (['total_rank', 'tech_rank', 'build_rank', 'defs_rank', 'fleet_rank'] as $key) {
                 $context[$key] = '-';
             }
         }
 
-        $context['cosmCard'] = $this->cosmeticsCard($PlayerID);
+        return $context;
+    }
 
-        return $this->render('game/page.playerCard.default.html.twig', $context);
+    /**
+     * Which stats blocks the viewer may see (the viewer's spy tech level against the block's requirement).
+     *
+     * @return array<string, bool>
+     */
+    private function visibilityFlags(int $PlayerID): array
+    {
+        $viewer = $this->models()->user($this->state->USER);
+
+        return [
+            'showBuild' => $this->protectionRules()->spyTechAllowedFor(2, $PlayerID, $viewer),
+            'showTech' => $this->protectionRules()->spyTechAllowedFor(4, $PlayerID, $viewer),
+            'showDef' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
+            'showFleet' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
+            'showBattle' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
+            'showHonor' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
+        ];
     }
 
     /**
@@ -507,15 +530,7 @@ class PlayerCardController extends AbstractGameController
             Low 1   der Ehrenpunktetabelle (mindestens -50.000 EP): Banditen-Imperator
         */
         if (!$show) {
-            return [
-                "honor_rank"            => 0,
-                "honorpoints"           => 0,
-                "honorable_fights"      => 0,
-                "dishonorable_fights"   => 0,
-                'honorable_percent'     => 0,
-                'dishonorable_percent'  => 0,
-                'neutral_percent'       => 0,
-            ];
+            return $this->emptyHonorData();
         }
 
         $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
@@ -547,6 +562,24 @@ class PlayerCardController extends AbstractGameController
             'honorable_percent'     => $honorable_percent,
             'dishonorable_percent'  => $dishonorable_percent,
             'neutral_percent'       => $neutral_percent,
+        ];
+    }
+
+    /**
+     * The honor block with all values zero (hidden for this viewer).
+     *
+     * @return array<string, int>
+     */
+    private function emptyHonorData(): array
+    {
+        return [
+            "honor_rank"            => 0,
+            "honorpoints"           => 0,
+            "honorable_fights"      => 0,
+            "dishonorable_fights"   => 0,
+            'honorable_percent'     => 0,
+            'dishonorable_percent'  => 0,
+            'neutral_percent'       => 0,
         ];
     }
 

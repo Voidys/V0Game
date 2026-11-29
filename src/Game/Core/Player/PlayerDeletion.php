@@ -87,6 +87,39 @@ class PlayerDeletion
     private function handOverAllianceLeadership(array $userData): void
     {
         $db = $this->db;
+        $newLeader = $this->findNewLeader($userData);
+
+        if (!empty($newLeader)) { // New leader found?
+            // Update rank of new leader
+            $sql = 'UPDATE %%USERS%% SET `ally_rank_id` = 0 WHERE `id` = :UserID;';
+            $db->update($sql, [
+                ':UserID' => $newLeader,
+            ]);
+
+            // Update ally_owner to new leader and reduce member amount
+            $sql = 'UPDATE %%ALLIANCE%% SET `ally_owner` = :UserID, `ally_members` = `ally_members` - 1 WHERE `id` = :allianceId;';
+            $db->update($sql, [
+                ':allianceId'   => $userData['ally_id'],
+                ':UserID' => $newLeader,
+            ]);
+        } else {
+            // No new leader found, just reduce member amount
+            $sql = 'UPDATE %%ALLIANCE%% SET `ally_members` = `ally_members` - 1 WHERE `id` = :allianceId;';
+            $db->update($sql, [
+                ':allianceId'   => $userData['ally_id'],
+            ]);
+        }
+    }
+
+    /**
+     * Picks the successor of a removed alliance leader: best ranked recently active member, else last online member.
+     *
+     * @param array<mixed> $userData removed player (id, ally_id)
+     * @return mixed user id, empty when there is no candidate
+     */
+    private function findNewLeader(array $userData): mixed
+    {
+        $db = $this->db;
         // Find new leader by respecting rank settings
         $sql = 'SELECT u.`id` FROM %%ALLIANCE_RANK%% r
             JOIN %%USERS%% u ON u.`ally_rank_id` = r.`rankID` AND u.`ally_id` = r.`allianceID`
@@ -117,26 +150,7 @@ class PlayerDeletion
             ], 'id');
         }
 
-        if (!empty($newLeader)) { // New leader found?
-            // Update rank of new leader
-            $sql = 'UPDATE %%USERS%% SET `ally_rank_id` = 0 WHERE `id` = :UserID;';
-            $db->update($sql, [
-                ':UserID' => $newLeader,
-            ]);
-
-            // Update ally_owner to new leader and reduce member amount
-            $sql = 'UPDATE %%ALLIANCE%% SET `ally_owner` = :UserID, `ally_members` = `ally_members` - 1 WHERE `id` = :allianceId;';
-            $db->update($sql, [
-                ':allianceId'   => $userData['ally_id'],
-                ':UserID' => $newLeader,
-            ]);
-        } else {
-            // No new leader found, just reduce member amount
-            $sql = 'UPDATE %%ALLIANCE%% SET `ally_members` = `ally_members` - 1 WHERE `id` = :allianceId;';
-            $db->update($sql, [
-                ':allianceId'   => $userData['ally_id'],
-            ]);
-        }
+        return $newLeader;
     }
 
     /**
@@ -230,11 +244,7 @@ class PlayerDeletion
             return false;
         }
 
-        $this->removeFromAlliance($userData);
-
-        $this->removeFromBuddy($userId);
-
-        $this->settleBounties($userId);
+        $this->detachFromCommunity($userData, $userId);
 
         $this->deleteMarketOffersAndFleets($userId);
 
@@ -265,6 +275,20 @@ class PlayerDeletion
         */
 
         return true;
+    }
+
+    /**
+     * Removes the player from his alliance and buddy lists and settles his bounties.
+     *
+     * @param array<string, mixed> $userData removed player (id, ally_id)
+     */
+    private function detachFromCommunity(array $userData, int $userId): void
+    {
+        $this->removeFromAlliance($userData);
+
+        $this->removeFromBuddy($userId);
+
+        $this->settleBounties($userId);
     }
 
     /**
@@ -428,6 +452,13 @@ class PlayerDeletion
             $db->execute($delete);
         }
 
+        $this->deleteSupportData($userId);
+    }
+
+    /** Deletes the player's support tickets with answers and his notes. */
+    private function deleteSupportData(int $userId): void
+    {
+        $db = $this->db;
         $sql = 'DELETE a FROM %%TICKETS_ANSWER%% a INNER JOIN %%TICKETS%% t ON t.`ticketID` = a.`ticketID`
             WHERE t.`ownerID` = :userId;';
         $db->delete($sql, [

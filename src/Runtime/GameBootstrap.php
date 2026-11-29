@@ -64,9 +64,7 @@ final class GameBootstrap
         $this->registerModules();
 
         // runtime data lives in var/ (game caches in var/game/, sessions shared with Symfony in var/sessions/)
-        foreach ([$this->state->runtime->cachePath, $this->state->runtime->rootPath . 'var/sessions/'] as $runtimeDir) {
-            SafeFile::mkdir($runtimeDir, 0777);
-        }
+        $this->ensureRuntimeDirs();
 
         $THEME      = new Theme();
         $this->state->THEME = $THEME;
@@ -95,6 +93,27 @@ final class GameBootstrap
         $this->configs->get(ROOT_UNI);
         $THEME->setUserTheme(\App\Game\Core\Theme::resolveDefaultTheme($this->configs->get(ROOT_UNI)->default_theme ?? null));
 
+        $LNG = $this->bootByMode($THEME);
+
+        // Guests have no users_settings row. The stub above uses DEFAULT_LANG, which
+        // is not the language login/account pages actually render (cookie / account
+        // lang). Logged-in users keep their stored decimal_separator.
+        if ($LNG !== null && $this->state->USER !== [] && empty($this->state->USER['id'])) {
+            $this->state->USER['decimal_separator'] = (new NumberAbbreviation())->defaultDecimalSeparatorForLang($LNG->getLanguage());
+        }
+    }
+
+    /** Creates the runtime directories (game caches, shared sessions) when missing. */
+    private function ensureRuntimeDirs(): void
+    {
+        foreach ([$this->state->runtime->cachePath, $this->state->runtime->rootPath . 'var/sessions/'] as $runtimeDir) {
+            SafeFile::mkdir($runtimeDir, 0777);
+        }
+    }
+
+    /** Boots the area of the request mode (player, login, account or guest board) and returns its language, if any. */
+    private function bootByMode(Theme $THEME): ?Language
+    {
         $LNG = null;
         if ($this->state->runtime->mode === 'INGAME' || $this->state->runtime->mode === 'ADMIN' || $this->state->runtime->mode === 'CRON') {
             $LNG = $this->bootPlayerMode($THEME);
@@ -108,12 +127,7 @@ final class GameBootstrap
             $LNG = $this->bootAccount($THEME);
         }
 
-        // Guests have no users_settings row. The stub above uses DEFAULT_LANG, which
-        // is not the language login/account pages actually render (cookie / account
-        // lang). Logged-in users keep their stored decimal_separator.
-        if ($LNG !== null && $this->state->USER !== [] && empty($this->state->USER['id'])) {
-            $this->state->USER['decimal_separator'] = (new NumberAbbreviation())->defaultDecimalSeparatorForLang($LNG->getLanguage());
-        }
+        return $LNG;
     }
 
     /**
@@ -166,18 +180,7 @@ final class GameBootstrap
         // lean polls load the element catalog only when due fleet events have to be processed
         $lean = $this->state->lean;
         $leanData = in_array(LeanBoot::DATA, $lean, true);
-        if (!$leanData) {
-            (new \App\Game\Core\GameData($this->db, $this->configs, $this->state))->load();
-        }
-
-        if ($this->state->runtime->mode === 'INGAME' && $this->viewHelpers()->isModuleAvailable(MODULE_FLEET_EVENTS)) {
-            if (!$leanData || $this->fleetHandler->hasDue((int) $this->universe()->current())) {
-                if ($leanData) {
-                    (new \App\Game\Core\GameData($this->db, $this->configs, $this->state))->load();
-                }
-                $this->processFleetEvents();
-            }
-        }
+        $this->loadGameDataAndFleetEvents($leanData);
 
         if (!$raportWithoutSession) {
             $this->loadSessionUser($session);
@@ -210,6 +213,23 @@ final class GameBootstrap
         $this->logAnalytics();
 
         return $LNG;
+    }
+
+    /** Loads the game data (lean polls only when due fleet events need it) and processes the due fleet events. */
+    private function loadGameDataAndFleetEvents(bool $leanData): void
+    {
+        if (!$leanData) {
+            (new \App\Game\Core\GameData($this->db, $this->configs, $this->state))->load();
+        }
+
+        if ($this->state->runtime->mode === 'INGAME' && $this->viewHelpers()->isModuleAvailable(MODULE_FLEET_EVENTS)) {
+            if (!$leanData || $this->fleetHandler->hasDue((int) $this->universe()->current())) {
+                if ($leanData) {
+                    (new \App\Game\Core\GameData($this->db, $this->configs, $this->state))->load();
+                }
+                $this->processFleetEvents();
+            }
+        }
     }
 
     /**

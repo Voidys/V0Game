@@ -53,9 +53,31 @@ class AllianceSettingsService
      */
     public function save(array $alliance, array $input): array
     {
-        $LNG = $this->state->LNG;
-        $db = $this->db;
         $back = 'game_alliance_admin';
+
+        $alliance = $this->applyInputValues($alliance, $input, $back);
+
+        $alliance = $this->applyTagAndName($alliance, $input, $back);
+
+        if ($alliance['ally_request_notallow'] != 0 && $alliance['ally_request_notallow'] != 1) {
+            $alliance['ally_request_notallow'] = 0;
+        }
+
+        $this->writeAlliance($alliance, $input);
+
+        return $alliance;
+    }
+
+    /**
+     * Copies the submitted values onto the alliance row (links, rank title, limits, slow mode).
+     *
+     * @param array<string, mixed> $alliance
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>
+     */
+    private function applyInputValues(array $alliance, array $input, string $back): array
+    {
+        $LNG = $this->state->LNG;
 
         // the request values are HTML-encoded and the columns hold the encoded text: a too long link is refused with a
         // message, the leader title is cut on the typed text (never inside an entity) until its encoded form fits
@@ -78,11 +100,18 @@ class AllianceSettingsService
             $alliance['chat_slowmode'] = (int) $slow;
         }
 
-        $alliance = $this->applyTagAndName($alliance, $input, $back);
+        return $alliance;
+    }
 
-        if ($alliance['ally_request_notallow'] != 0 && $alliance['ally_request_notallow'] != 1) {
-            $alliance['ally_request_notallow'] = 0;
-        }
+    /**
+     * Writes the alliance settings row (and the text of the selected tab).
+     *
+     * @param array<string, mixed> $alliance
+     * @param array<string, mixed> $input
+     */
+    private function writeAlliance(array $alliance, array $input): void
+    {
+        $db = $this->db;
 
         $textSQL = match ($input['textMode']) {
             'external' => "ally_description = :text, ",
@@ -121,8 +150,6 @@ class AllianceSettingsService
             ':AllianceID' => $alliance['id'],
             ':text' => $input['text'],
         ]);
-
-        return $alliance;
     }
 
     /**

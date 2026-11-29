@@ -101,11 +101,7 @@ class Statbuilder
                 $userData['universe'],
             );
 
-            if (!isset($universeData[$userData['universe']])) {
-                $universeData[$userData['universe']] = 0;
-            }
-
-            $universeData[$userData['universe']]++;
+            $this->countUniverseUser($universeData, $userData['universe']);
 
             if ($this->isHidden($userData)) {
                 // no points, but keep the previous ranks (the rank change of a player shown again stays right)
@@ -114,26 +110,13 @@ class Statbuilder
                 continue;
             }
 
-            $elements = $this->catalogs[$userData['universe']];
-            if (isset($userStats['Fleets'][$userData['id']])) {
-                foreach ($userStats['Fleets'][$userData['id']] as $ID => $Amount) {
-                    $column = $elements->find((int) $ID)?->column;
-                    if ($column !== null) {
-                        $userData[$column] += $Amount;
-                    }
-                }
-            }
+            $userData = $this->addFleetUnits($userData, $userStats);
 
             $techPoints = $this->scores->researchByUser($userData);
             $fleetPoints = $this->scores->fleetByUser($userData);
             $defensePoints = $this->scores->defenseByUser($userData);
             $buildScore = $userScores[$userData['id']]['build'];
-            $honorData = $userStats['Honor'][$userData['id']] ?? [
-                'honor_points'        => 0,
-                'honorable_fights'    => 0,
-                'dishonorable_fights' => 0,
-                'units_points'        => 0,
-            ];
+            $honorData = $this->honorDataOf($userStats, $userData['id']);
 
             $this->fillUserPoints($statPoints, $userData, $buildScore, $fleetPoints, $defensePoints, $techPoints, $honorData);
             $statPoints->setTotalStats();
@@ -144,20 +127,88 @@ class Statbuilder
             }
         }
 
+        $this->queueAllianceScores($allianceScores);
+
+        $this->writer->flush();
+        $this->updateRanks();
+        $this->checkUniverseAccounts($universeData);
+
+        return $this->getStatsArray();
+    }
+
+    /**
+     * Counts one more player in the universe's total.
+     *
+     * @param array<int|string, int> $universeData player count per universe, extended in place
+     */
+    private function countUniverseUser(array &$universeData, mixed $universe): void
+    {
+        if (!isset($universeData[$universe])) {
+            $universeData[$universe] = 0;
+        }
+
+        $universeData[$universe]++;
+    }
+
+    /** Recomputes the ranks, honor ranks and honor titles from the written points. */
+    private function updateRanks(): void
+    {
+        $ranker = new StatRanker($this->db, $this->configs, $this->universes);
+        $ranker->setNewRanks();
+        $ranker->setHonorRanks();
+        $ranker->setHonorTitles();
+    }
+
+    /**
+     * Adds the units flying in fleets to the player's unit columns.
+     *
+     * @param array<string, mixed> $userData
+     * @param array<string, mixed> $userStats loaded stat data (Fleets by user id)
+     * @return array<string, mixed> the player row with fleet units included
+     */
+    private function addFleetUnits(array $userData, array $userStats): array
+    {
+        $elements = $this->catalogs[$userData['universe']];
+        if (isset($userStats['Fleets'][$userData['id']])) {
+            foreach ($userStats['Fleets'][$userData['id']] as $ID => $Amount) {
+                $column = $elements->find((int) $ID)?->column;
+                if ($column !== null) {
+                    $userData[$column] += $Amount;
+                }
+            }
+        }
+
+        return $userData;
+    }
+
+    /**
+     * Honor figures of a player, zeroed when there are none.
+     *
+     * @param array<string, mixed> $userStats loaded stat data (Honor by user id)
+     * @return array<string, mixed>
+     */
+    private function honorDataOf(array $userStats, mixed $userId): array
+    {
+        return $userStats['Honor'][$userId] ?? [
+            'honor_points'        => 0,
+            'honorable_fights'    => 0,
+            'dishonorable_fights' => 0,
+            'units_points'        => 0,
+        ];
+    }
+
+    /**
+     * Queues the collected alliance scores for writing.
+     *
+     * @param array<int|string, mixed> $allianceScores
+     */
+    private function queueAllianceScores(array $allianceScores): void
+    {
         if (count($allianceScores) != 0) {
             foreach ($allianceScores as $allianceData) {
                 $this->writer->queue($allianceData);
             }
         }
-
-        $this->writer->flush();
-        $ranker = new StatRanker($this->db, $this->configs, $this->universes);
-        $ranker->setNewRanks();
-        $ranker->setHonorRanks();
-        $ranker->setHonorTitles();
-        $this->checkUniverseAccounts($universeData);
-
-        return $this->getStatsArray();
     }
 
     /**

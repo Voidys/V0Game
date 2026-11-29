@@ -148,21 +148,7 @@ class ResourceProduction
         $energyUsed = abs($out['energy_used']);
         $prodLevel = $energyUsed > 0 ? min(1, $out['energy'] / $energyUsed) : 1;
 
-        $metalBonus = 1;
-        $crystalBonus = 1;
-        $deuteriumBonus = 1;
-        // late-joiner boost: mines only (metal/crystal/deuterium), never energy
-        $catchUp = 1 + round($this->catchUpBoost()->percentFor($user->id, $user->universe, $user->registerTime)) / 100;
-        if ($config->planet_ressource_bonus) {
-            $metalBonus = 1 + $planet->metalBonusPercent / 100;
-            $crystalBonus = 1 + $planet->crystalBonusPercent / 100;
-            $deuteriumBonus = 1 + $planet->deuteriumBonusPercent / 100;
-        }
-
-        // relics: mine bonus per resource (+ all resources) on the plus part, fusion deuterium use on the consumption
-        $metalBonus *= 1 + ($relicBonus['production'][RelicCatalog::METAL] ?? 0) / 100;
-        $crystalBonus *= 1 + ($relicBonus['production'][RelicCatalog::CRYSTAL] ?? 0) / 100;
-        $deuteriumBonus *= 1 + ($relicBonus['production'][RelicCatalog::DEUTERIUM] ?? 0) / 100;
+        [$metalBonus, $crystalBonus, $deuteriumBonus, $catchUp] = $this->productionBonuses($user, $planet, $config, $relicBonus);
         $deuteriumUse = $temp[903]['minus'] * (1 - ($relics[RelicCatalog::FUSION] ?? 0) / 100);
 
         // $temp[x]['plus'] regular growth, (1 + 0.02 * tech) maximiser, $prodLevel energy factor on deficit,
@@ -180,6 +166,33 @@ class ResourceProduction
         ) * ($config->resource_multiplier / 2500);
 
         return $out;
+    }
+
+    /**
+     * Mine bonus factors per resource (planet bonus, relics) and the late-joiner boost.
+     *
+     * @param array<string, mixed> $relicBonus result of RelicBonus::forPlanet()
+     * @return array{0: float|int, 1: float|int, 2: float|int, 3: float|int} metal, crystal, deuterium, catch-up factor
+     */
+    private function productionBonuses(User $user, Planet $planet, Config $config, array $relicBonus): array
+    {
+        $metalBonus = 1;
+        $crystalBonus = 1;
+        $deuteriumBonus = 1;
+        // late-joiner boost: mines only (metal/crystal/deuterium), never energy
+        $catchUp = 1 + round($this->catchUpBoost()->percentFor($user->id, $user->universe, $user->registerTime)) / 100;
+        if ($config->planet_ressource_bonus) {
+            $metalBonus = 1 + $planet->metalBonusPercent / 100;
+            $crystalBonus = 1 + $planet->crystalBonusPercent / 100;
+            $deuteriumBonus = 1 + $planet->deuteriumBonusPercent / 100;
+        }
+
+        // relics: mine bonus per resource (+ all resources) on the plus part, fusion deuterium use on the consumption
+        $metalBonus *= 1 + ($relicBonus['production'][RelicCatalog::METAL] ?? 0) / 100;
+        $crystalBonus *= 1 + ($relicBonus['production'][RelicCatalog::CRYSTAL] ?? 0) / 100;
+        $deuteriumBonus *= 1 + ($relicBonus['production'][RelicCatalog::DEUTERIUM] ?? 0) / 100;
+
+        return [$metalBonus, $crystalBonus, $deuteriumBonus, $catchUp];
     }
 
     /**
@@ -333,6 +346,21 @@ class ResourceProduction
         $BuildTemp = $planet->tempMax;
         $BuildEnergy = $user->level(ENERGY_TECH);
 
+        $this->sumStorage($temp, $planet, $BuildTemp, $BuildEnergy);
+        $this->sumProduction($temp, $user, $planet, $BuildTemp, $BuildEnergy);
+
+        return $temp;
+    }
+
+    /**
+     * Adds the storage capacity of the storage buildings to $temp.
+     *
+     * @param array<int, array<string, float|int>> $temp running totals, extended in place
+     */
+    private function sumStorage(array &$temp, Planet $planet, mixed $BuildTemp, mixed $BuildEnergy): void
+    {
+        $elements = $this->elements();
+
         foreach ($elements->ids('storage') as $ProdID) {
             foreach ($elements->resourceIds(1) as $ID) {
                 $storageFormula = $elements->get($ProdID)->storageFormula($ID);
@@ -350,7 +378,16 @@ class ResourceProduction
                 ));
             }
         }
+    }
 
+    /**
+     * Adds plus (production) and minus (consumption) of the production buildings to $temp.
+     *
+     * @param array<int, array<string, float|int>> $temp running totals, extended in place
+     */
+    private function sumProduction(array &$temp, User $user, Planet $planet, mixed $BuildTemp, mixed $BuildEnergy): void
+    {
+        $elements = $this->elements();
         $ressIDs = array_merge([], $elements->resourceIds(1), $elements->resourceIds(2));
         $solar = $this->solarOverride ?? $this->eventModifiers()->factor($user->universe, EventModifiers::SOLAR);
 
@@ -385,8 +422,6 @@ class ResourceProduction
                 }
             }
         }
-
-        return $temp;
     }
 
     /**

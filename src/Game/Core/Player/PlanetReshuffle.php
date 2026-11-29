@@ -40,23 +40,10 @@ class PlanetReshuffle
     public function reshuffleAllPlanets(int $universe): string|bool
     {
         $USER = $this->state->USER;
-        $db = $this->db;
         $config = $this->configs->get($universe);
         // only the planets that are reshuffled count: regular players' planets (no moons, no destroyed ones, no staff/bots)
-        $sql = 'SELECT MAX(count) AS max FROM(SELECT count(*) AS count, p.`id_owner` FROM %%PLANETS%% p
-            INNER JOIN %%USERS%% u ON u.`id` = p.`id_owner`
-            WHERE p.`universe` = :uni AND p.`planet_type` = 1 AND p.`destruyed` = 0 AND u.`authlevel` = :auth GROUP BY p.`id_owner`) AS plani;';
-        $maxPlanetAmount = $db->selectSingle($sql, [
-            ':uni' => $universe,
-            ':auth' => AuthLevel::User->value,
-        ], 'max');
-        // fleets of (or heading to) the regular players would point to planets that are about to vanish
-        $sql = 'SELECT COUNT(*) AS count FROM %%FLEETS%% WHERE `universe` = :uni AND (
-            `owner` IN (SELECT `id` FROM %%USERS%% WHERE `authlevel` = :auth) OR `target_owner` IN (SELECT `id` FROM %%USERS%% WHERE `authlevel` = :auth));';
-        $fleetsInFlight = (int) $db->selectSingle($sql, [
-            ':uni' => $universe,
-            ':auth' => AuthLevel::User->value,
-        ], 'count');
+        $maxPlanetAmount = $this->maxPlanetsPerPlayer($universe);
+        $fleetsInFlight = $this->countPlayerFleets($universe);
         $uniStatus = $config->uni_status;
 
         if ($maxPlanetAmount > 1 || $fleetsInFlight > 0 || $uniStatus != STATUS_CLOSED || $USER['authlevel'] != AuthLevel::Admin->value) {
@@ -73,6 +60,47 @@ class PlanetReshuffle
             }
             return $result;
         }
+        $userIds = $this->wipeRegularPlayerPlanets($universe);
+        $config->last_galaxy_pos = 1;
+        $config->last_system_pos = 1;
+        foreach ($userIds as $userId) {
+            $this->placeNewHomePlanet($universe, (int) $userId['id']);
+        }
+        $config->save(); // the position counters (last_*_pos) were advanced by the placement
+        return true;
+    }
+
+    /** Highest planet count of a single regular player (moons, destroyed planets and staff/bots excluded). */
+    private function maxPlanetsPerPlayer(int $universe): mixed
+    {
+        $sql = 'SELECT MAX(count) AS max FROM(SELECT count(*) AS count, p.`id_owner` FROM %%PLANETS%% p
+            INNER JOIN %%USERS%% u ON u.`id` = p.`id_owner`
+            WHERE p.`universe` = :uni AND p.`planet_type` = 1 AND p.`destruyed` = 0 AND u.`authlevel` = :auth GROUP BY p.`id_owner`) AS plani;';
+        return $this->db->selectSingle($sql, [
+            ':uni' => $universe,
+            ':auth' => AuthLevel::User->value,
+        ], 'max');
+    }
+
+    /** Counts fleets of (or heading to) regular players, which would point to planets that are about to vanish. */
+    private function countPlayerFleets(int $universe): int
+    {
+        $sql = 'SELECT COUNT(*) AS count FROM %%FLEETS%% WHERE `universe` = :uni AND (
+            `owner` IN (SELECT `id` FROM %%USERS%% WHERE `authlevel` = :auth) OR `target_owner` IN (SELECT `id` FROM %%USERS%% WHERE `authlevel` = :auth));';
+        return (int) $this->db->selectSingle($sql, [
+            ':uni' => $universe,
+            ':auth' => AuthLevel::User->value,
+        ], 'count');
+    }
+
+    /**
+     * Resets the online time of the universe and deletes every regular player's planets, wreck fields and relics.
+     *
+     * @return array<int, array<string, mixed>> the regular players (rows with `id`)
+     */
+    private function wipeRegularPlayerPlanets(int $universe): array
+    {
+        $db = $this->db;
         $sql = 'UPDATE %%USERS%% SET `onlinetime` = :onlinetime WHERE `universe` = :universe;';
         $db->update($sql, [
             ':onlinetime' => $this->state->runtime->timestamp,
@@ -95,13 +123,8 @@ class PlanetReshuffle
                 ':userId'   => $userId['id'],
             ]);
         }
-        $config->last_galaxy_pos = 1;
-        $config->last_system_pos = 1;
-        foreach ($userIds as $userId) {
-            $this->placeNewHomePlanet($universe, (int) $userId['id']);
-        }
-        $config->save(); // the position counters (last_*_pos) were advanced by the placement
-        return true;
+
+        return $userIds;
     }
 
     /**

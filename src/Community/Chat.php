@@ -81,7 +81,11 @@ final class Chat
         return $name === self::ALLIANCE && $allyId > 0 ? 'ally:' . $allyId : null;
     }
 
-    /** True for moderators, operators and admins (may delete messages and mute players). */
+    /**
+     * True for moderators, operators and admins (may delete messages and mute players).
+     *
+     * @param array<string, mixed> $user
+     */
     public function isModerator(array $user): bool
     {
         return (int) ($user['authlevel'] ?? 0) >= AuthLevel::Moderator->value;
@@ -170,6 +174,17 @@ final class Chat
             return ['error' => self::ERR_RATE];
         }
 
+        return $this->insertMessage($user, $channel, $text, $original, $now);
+    }
+
+    /**
+     * Stores a checked chat message and returns its id.
+     *
+     * @param array<string, mixed> $user
+     * @return array<string, mixed> see send()
+     */
+    private function insertMessage(array $user, string $channel, string $text, ?string $original, int $now): array
+    {
         $tag = (int) ($user['ally_id'] ?? 0) > 0
             ? $this->db->selectSingle('SELECT `ally_tag` FROM %%ALLIANCE%% WHERE `id` = :id;', [':id' => (int) $user['ally_id']], 'ally_tag')
             : null;
@@ -243,7 +258,11 @@ final class Chat
         return $this->db->selectSingle('SELECT `ally_owner`, `chat_slowmode` FROM %%ALLIANCE%% WHERE `id` = :id;', [':id' => $allyId]);
     }
 
-    /** Account age and points minimum of the global channel: the error code, null when the player may post. */
+    /**
+     * Account age and points minimum of the global channel: the error code, null when the player may post.
+     *
+     * @param array<string, mixed> $user
+     */
     private function globalChecks(array $user, ChatSettings $settings, int $now): ?string
     {
         if ($settings->minAccountAgeHours > 0 && (int) ($user['register_time'] ?? 0) > $now - $settings->minAccountAgeHours * 3600) {

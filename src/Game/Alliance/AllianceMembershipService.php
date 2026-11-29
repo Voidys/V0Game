@@ -75,21 +75,7 @@ class AllianceMembershipService
         $allianceTag = preg_replace('/[^a-zA-Z0-9 (-)_äöüßÄÖÜ]/', '', $allianceTag);
         $allianceName = preg_replace('/[^a-zA-Z0-9 (-)_äöüßÄÖÜ]/', '', $allianceName);
 
-        if (empty($allianceTag)) {
-            throw AllianceException::message($LNG['al_tag_required'], $LNG['sys_back'], $back);
-        }
-
-        if (empty($allianceName)) {
-            throw AllianceException::message($LNG['al_name_required'], $LNG['sys_back'], $back);
-        }
-
-        if (mb_strlen($allianceTag) > 8 || mb_strlen($allianceName) > 30) {
-            throw AllianceException::message($LNG['al_name_tag_too_long'], $LNG['sys_back'], $back);
-        }
-
-        if (!$this->playerRegistration()->isNameValid($allianceName) || !$this->playerRegistration()->isNameValid($allianceTag)) {
-            throw AllianceException::message($LNG['al_newname_specialchar'], $LNG['sys_back'], $back);
-        }
+        $this->assertTagAndNameValid($allianceTag, $allianceName, $LNG, $back);
 
         $db = $this->db;
 
@@ -105,6 +91,40 @@ class AllianceMembershipService
         if ($allianceCount != 0) {
             throw AllianceException::message(AllianceText::html($LNG, 'al_already_exists', $allianceName), $LNG['sys_back'], $back);
         }
+
+        $this->createAllianceForLeader($allianceTag, $allianceName, $USER, $LNG);
+
+        return $allianceName . ' [' . $allianceTag . ']';
+    }
+
+    /** Checks tag and name for presence, length and allowed characters. */
+    private function assertTagAndNameValid(string $allianceTag, string $allianceName, \App\Game\Core\Language $LNG, string $back): void
+    {
+        if (empty($allianceTag)) {
+            throw AllianceException::message($LNG['al_tag_required'], $LNG['sys_back'], $back);
+        }
+
+        if (empty($allianceName)) {
+            throw AllianceException::message($LNG['al_name_required'], $LNG['sys_back'], $back);
+        }
+
+        if (mb_strlen($allianceTag) > 8 || mb_strlen($allianceName) > 30) {
+            throw AllianceException::message($LNG['al_name_tag_too_long'], $LNG['sys_back'], $back);
+        }
+
+        if (!$this->playerRegistration()->isNameValid($allianceName) || !$this->playerRegistration()->isNameValid($allianceTag)) {
+            throw AllianceException::message($LNG['al_newname_specialchar'], $LNG['sys_back'], $back);
+        }
+    }
+
+    /**
+     * Inserts the alliance and moves the founder and his statistics row into it.
+     *
+     * @param array<string, mixed> $USER
+     */
+    private function createAllianceForLeader(string $allianceTag, string $allianceName, array $USER, \App\Game\Core\Language $LNG): void
+    {
+        $db = $this->db;
 
         $sql = "INSERT INTO %%ALLIANCE%% SET ally_name = :allianceName, ally_tag = :allianceTag, ally_owner = :userId,"
             . " ally_owner_range = :allianceOwnerRange, ally_members = 1, ally_register_time = :time,"
@@ -133,8 +153,6 @@ class AllianceMembershipService
             ':allianceId' => $allianceId,
             ':userId' => $USER['id'],
         ]);
-
-        return $allianceName . ' [' . $allianceTag . ']';
     }
 
     /**

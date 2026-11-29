@@ -30,7 +30,11 @@ final class Bounties extends EngagementFeature
         return (bool) $this->setting($universe, 'bounties_enabled', false);
     }
 
-    /** @return int|float|string a bounty setting with its default */
+    /**
+     * Returns a bounty setting of the universe, using the built-in default when it is not configured.
+     *
+     * @return int|float|string a bounty setting with its default
+     */
     public function option(int $universe, string $key): int|float|string
     {
         return $this->setting($universe, $key, match ($key) {

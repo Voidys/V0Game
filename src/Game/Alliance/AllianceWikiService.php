@@ -32,7 +32,11 @@ class AllianceWikiService
         protected Singleton $state,
     ) {}
 
-    /** @return list<array<string, mixed>> id, title, updated_at, editor */
+    /**
+     * Returns the wiki pages of an alliance, sorted by title.
+     *
+     * @return list<array<string, mixed>> id, title, updated_at, editor
+     */
     public function pages(int $allianceId): array
     {
         return $this->db->select(
@@ -43,7 +47,11 @@ class AllianceWikiService
         );
     }
 
-    /** @return array<string, mixed>|null the page (id, title, body, updated_at, editor) of this alliance */
+    /**
+     * Returns one wiki page of an alliance, or null when the page is not found.
+     *
+     * @return array<string, mixed>|null the page (id, title, body, updated_at, editor) of this alliance
+     */
     public function page(int $allianceId, int $pageId): ?array
     {
         $row = $this->db->selectSingle(

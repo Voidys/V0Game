@@ -55,10 +55,8 @@ class RaportController extends AbstractGameController
     public function show(): Response
     {
         $LNG = $this->state->LNG;
-        $USER = $this->state->USER;
         $LNG->includeData(['FLEET']);
         $this->setWindow('popup');
-        $e = $this->elements();
 
         $db = $this->db;
 
@@ -91,34 +89,76 @@ class RaportController extends AbstractGameController
             return $this->messageResponse($LNG['sys_raport_not_found']);
         }
 
-        if ($reportData['battleengine'] === 'rust') {
-            $combatReport = json_decode(decompressFromBase64($reportData['raport']), true);
-        } else {
-            $combatReport = StoredData::decode($reportData['raport']);
-        }
+        $combatReport = $this->decodeReport($reportData);
 
         // contact is only lost in a fight with a defending player; simulations and expeditions have none (defender column without ids)
         if (!$isDefender && $hasDefendingPlayer && $combatReport['result'] == DEFENDER && count($combatReport['rounds']) <= 2) {
             return $this->messageResponse($LNG['sys_raport_lost_contact']);
         }
 
+        $combatReport = $this->prepareReport($combatReport, $isDefender, $reportData['battleengine'] === 'rust');
+        $context = $this->reportContext($combatReport, $Info, $RID, $showDetails, $isParticipant, $reportData['battleengine'] === 'rust');
+
+        return $this->render($reportData['battleengine'] === 'rust' ? 'game/shared.mission.raport.rust.html.twig' : 'game/shared.mission.raport.html.twig', $context);
+    }
+
+    /**
+     * Decodes the stored report according to the battle engine that wrote it.
+     *
+     * @param array<string, mixed> $reportData RW row
+     * @return array<string, mixed>
+     */
+    private function decodeReport(array $reportData): array
+    {
+        if ($reportData['battleengine'] === 'rust') {
+            return json_decode(decompressFromBase64($reportData['raport']), true);
+        }
+
+        return StoredData::decode($reportData['raport']);
+    }
+
+    /**
+     * Formats the report time, applies the viewer's perspective and sorts the rounds of a Rust report.
+     *
+     * @param array<string, mixed> $combatReport
+     * @return array<string, mixed>
+     */
+    private function prepareReport(array $combatReport, bool $isDefender, bool $rust): array
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+
         $combatReport['time']	= $this->viewHelpers()->formatDate($LNG['php_tdformat'], $combatReport['time'], $USER['timezone']);
         $combatReport			= $this->applyViewerPerspective($combatReport, $isDefender);
 
-        if ($reportData['battleengine'] === 'rust') {
+        if ($rust) {
             $combatReport = $this->sortRustRounds($combatReport);
         }
-        $context = [
+
+        return $combatReport;
+    }
+
+    /**
+     * The template context of the report page.
+     *
+     * @param array<string, mixed> $combatReport
+     * @param array<int, mixed>|null $Info attacker and defender of a reduced report
+     * @return array<string, mixed>
+     */
+    private function reportContext(array $combatReport, ?array $Info, string $RID, bool $showDetails, bool $isParticipant, bool $rust): array
+    {
+        $LNG = $this->state->LNG;
+        $e = $this->elements();
+
+        return [
             'Raport'        => $combatReport,
             'Info'          => $Info,
             'pageTitle'     => $LNG['sys_mess_attack_report'],
             'recCapacity'   => $e->capacity(SHIP_RECYCLER),
-            'valueSummary'  => $showDetails ? $this->valueSummary($combatReport, $reportData['battleengine'] === 'rust') : null,
+            'valueSummary'  => $showDetails ? $this->valueSummary($combatReport, $rust) : null,
             'shareUrl'      => $this->routeUrl('game_raport_show', ['raport' => $RID]),
-            'actions'       => $isParticipant ? $this->participantActions($combatReport, $reportData['battleengine'] === 'rust') : null,
+            'actions'       => $isParticipant ? $this->participantActions($combatReport, $rust) : null,
         ];
-
-        return $this->render($reportData['battleengine'] === 'rust' ? 'game/shared.mission.raport.rust.html.twig' : 'game/shared.mission.raport.html.twig', $context);
     }
 
     /**
@@ -149,7 +189,11 @@ class RaportController extends AbstractGameController
         ];
     }
 
-    /** Whether the defender column of a report row lists at least one player id (not for simulations and expeditions). */
+    /**
+     * Whether the defender column of a report row lists at least one player id (not for simulations and expeditions).
+     *
+     * @param array<string, mixed> $reportData RW row
+     */
     private function hasDefendingPlayer(array $reportData): bool
     {
         foreach (explode(',', (string) $reportData['defender']) as $id) {
@@ -161,7 +205,11 @@ class RaportController extends AbstractGameController
         return false;
     }
 
-    /** Whether the viewer is an attacker or defender of the report itself (admins and alliance mates are not). */
+    /**
+     * Whether the viewer is an attacker or defender of the report itself (admins and alliance mates are not).
+     *
+     * @param array<string, mixed> $reportData RW row
+     */
     private function isParticipant(array $reportData): bool
     {
         $id = (string) $this->state->USER['id'];

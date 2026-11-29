@@ -36,6 +36,8 @@ class MigrationsController extends AbstractAdminController
     }
 
     /**
+     * Returns the current database version and the migrations that are still pending.
+     *
      * @return array{dbVersion: mixed, pending: list<array{revision: string, file: string}>}
      */
     public function status(): array

@@ -84,7 +84,11 @@ final class CosmeticCatalog
         return ['badges' => $badges, 'title' => $title, 'colorClass' => $colorClass];
     }
 
-    /** @return array{0: string, 1: string, 2: string} label, icon, tint */
+    /**
+     * Decodes a cosmetic code into its label, icon and tint (gold, silver, bronze, plain), with a fallback for unknown codes.
+     *
+     * @return array{0: string, 1: string, 2: string} label, icon, tint
+     */
     private function parse(string $kind, string $code): array
     {
         $category = self::CATEGORIES;

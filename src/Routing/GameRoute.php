@@ -34,6 +34,8 @@ final class GameRoute extends Route
     private const NAME_PREFIX = ['index' => 'login', 'game' => 'game', 'account' => 'account', 'admin' => 'admin'];
 
     /**
+     * Declares a controller route: area, path, page and mode, plus allowed HTTP methods and placeholder rules.
+     *
      * @param string                $area         index (public pages), game, account or admin
      * @param string                $path         e.g. "register", "account/board/{id}", "" (start page)
      * @param string                $page         page name (the former `?page=`), camelCase allowed

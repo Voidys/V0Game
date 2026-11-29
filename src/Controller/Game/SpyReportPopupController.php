@@ -24,7 +24,6 @@ class SpyReportPopupController extends AbstractGameController
     public function show(): Response
     {
         $USER = $this->state->USER;
-        $LNG = $this->state->LNG;
         $this->setWindow('popup');
 
         $galaxy = $this->input()->int('galaxy');
@@ -34,24 +33,8 @@ class SpyReportPopupController extends AbstractGameController
 
         $spyReports = $this->latestSpyReports($galaxy, $system, $planet, $planetType);
 
-        $config = $this->configs->get();
-        $fleetIntoDebris = $config->fleet_debris_percentage;
-        $defIntoDebris = $config->def_debris_percentage;
-        $uniType = $config->uni_type;
-        $maxGalaxy = $config->max_galaxy;
-
-        $stbSettings2 = $this->playerLookup()->player_stb_settings($USER);
-
-        $combustion_tech = $USER["combustion_tech"];
-        $impulse_motor_tech = $USER["impulse_motor_tech"];
-
         $pMarket = new MarketManager($this->db, $this->configs, $this->state);
         $refrates = $pMarket->getReferenceRatios();
-
-        $PlanetSelect = [];
-        foreach ($this->planetQueries()->getPlanets($USER) as $PlanetQuery) {
-            $PlanetSelect[$PlanetQuery['id']] = $PlanetQuery['name'] . (($PlanetQuery['planet_type'] == PlanetType::Moon->value) ? " (" . $LNG['fcm_moon'] . ")" : "") . " [" . $PlanetQuery['galaxy'] . ":" . $PlanetQuery['system'] . ":" . $PlanetQuery['planet'] . "]";
-        }
 
         $this->addScript('message.js');
         $context = [
@@ -60,22 +43,11 @@ class SpyReportPopupController extends AbstractGameController
             'system'                => $system,
             'planet'                => $planet,
             'servertime'            => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
-            'stb_big_time'          => $stbSettings2['stb_big_time'],
-            'stb_med_time'          => $stbSettings2['stb_med_time'],
-            'stb_small_time'        => $stbSettings2['stb_small_time'],
-            'stb_big_ress'          => $stbSettings2['stb_big_ress'],
-            'stb_med_ress'          => $stbSettings2['stb_med_ress'],
-            'stb_small_ress'        => $stbSettings2['stb_small_ress'],
+            ...$this->displaySettings(),
             'refratesMetal'         => $refrates['metal'],
             'refratesCrystal'       => $refrates['crystal'],
             'refratesDeuterium'     => $refrates['deuterium'],
-            'impulse_motor_tech'    => $impulse_motor_tech,
-            'combustion_tech'       => $combustion_tech,
-            'fleetIntoDebris'       => $fleetIntoDebris,
-            'defIntoDebris'         => $defIntoDebris,
-            'uniType'               => $uniType,
-            'maxGalaxy'             => $maxGalaxy,
-            'PlanetSelect'          => $PlanetSelect,
+            'PlanetSelect'          => $this->planetSelect(),
         ];
 
         return $this->render('game/page.spyReportPopup.default.html.twig', $context);
@@ -125,5 +97,48 @@ class SpyReportPopupController extends AbstractGameController
         }
 
         return $spyReports;
+    }
+
+    /**
+     * The player's simulator display settings and the universe values the spy report template needs.
+     *
+     * @return array<string, mixed>
+     */
+    private function displaySettings(): array
+    {
+        $USER = $this->state->USER;
+        $config = $this->configs->get();
+        $stbSettings2 = $this->playerLookup()->player_stb_settings($USER);
+
+        return [
+            'stb_big_time'          => $stbSettings2['stb_big_time'],
+            'stb_med_time'          => $stbSettings2['stb_med_time'],
+            'stb_small_time'        => $stbSettings2['stb_small_time'],
+            'stb_big_ress'          => $stbSettings2['stb_big_ress'],
+            'stb_med_ress'          => $stbSettings2['stb_med_ress'],
+            'stb_small_ress'        => $stbSettings2['stb_small_ress'],
+            'impulse_motor_tech'    => $USER["impulse_motor_tech"],
+            'combustion_tech'       => $USER["combustion_tech"],
+            'fleetIntoDebris'       => $config->fleet_debris_percentage,
+            'defIntoDebris'         => $config->def_debris_percentage,
+            'uniType'               => $config->uni_type,
+            'maxGalaxy'             => $config->max_galaxy,
+        ];
+    }
+
+    /**
+     * The player's planets and moons as select options (planet id => "name (Moon) [g:s:p]").
+     *
+     * @return array<int, string>
+     */
+    private function planetSelect(): array
+    {
+        $LNG = $this->state->LNG;
+        $PlanetSelect = [];
+        foreach ($this->planetQueries()->getPlanets($this->state->USER) as $PlanetQuery) {
+            $PlanetSelect[$PlanetQuery['id']] = $PlanetQuery['name'] . (($PlanetQuery['planet_type'] == PlanetType::Moon->value) ? " (" . $LNG['fcm_moon'] . ")" : "") . " [" . $PlanetQuery['galaxy'] . ":" . $PlanetQuery['system'] . ":" . $PlanetQuery['planet'] . "]";
+        }
+
+        return $PlanetSelect;
     }
 }

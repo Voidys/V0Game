@@ -35,6 +35,8 @@ final class ConfigCache
     }
 
     /**
+     * Returns the cached config data when stamp and fingerprint match, otherwise null.
+     *
      * @return array<string, mixed>|null the cached data when stamp and fingerprint match, else null
      */
     public function load(string $stamp, string $fingerprint): ?array
@@ -74,6 +76,8 @@ final class ConfigCache
     }
 
     /**
+     * Writes the config data with its stamp and fingerprint to the cache file and refreshes opcache.
+     *
      * @param array<string, mixed> $data
      */
     public function store(string $stamp, string $fingerprint, array $data, string $base = ''): void

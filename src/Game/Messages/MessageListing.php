@@ -212,10 +212,24 @@ class MessageListing
         $params[':offset'] = (($page - 1) * $USER["messages_per_page"]);
         $params[':limit'] = $USER["messages_per_page"];
 
+        $sql = $this->pageSql($conditions, $grouped);
+
+        $MessageResult = [];
+        if ($MessCategory != MessageType::Search->value || !empty($searchtext)) {
+            $MessageResult = $this->db->select($sql, $params);
+        }
+        $MessageResult = $this->hideReturnedFleetButtons($MessageResult);
+
+        return ['rows' => $MessageResult, 'count' => $MessageCount, 'page' => $page, 'maxPage' => $maxPage];
+    }
+
+    /** The page query: conversation blocks of 4 messages plus the single messages, cut to one page. */
+    private function pageSql(string $conditions, string $grouped): string
+    {
         // The conversation partition (blocks of 4 messages per group, newest first) and the newest time of each block come
         // from one window pass over the player's grouped messages. The page is cut (order, limit) before the subject, the
         // sender name and the text are read, so only the shown rows load their text.
-        $sql = "SELECT t.`message_id`, t.`grp_id`, t.`message_group`, t.`message_time`, m.`message_from`, m.`message_subject`, t.`message_sender`,
+        return "SELECT t.`message_id`, t.`grp_id`, t.`message_group`, t.`message_time`, m.`message_from`, m.`message_subject`, t.`message_sender`,
                     t.`message_type`, t.`message_unread`, t.`message_favorite`, t.`message_forwarded`, m.`message_text`, t.`LatestTimestamp`
             FROM (
                 SELECT DISTINCT m.`message_id`, CONCAT(m.`message_group`, '_', part.`group_partition`) AS grp_id, m.`message_group`, m.`message_time`, um.`sender_id` as message_sender,
@@ -252,14 +266,6 @@ class MessageListing
             ) AS t
             JOIN %%MESSAGES%% m ON m.`message_id` = t.`message_id`
             ORDER BY t.`LatestTimestamp` DESC, t.`message_time` DESC, t.`message_id`;";
-
-        $MessageResult = [];
-        if ($MessCategory != MessageType::Search->value || !empty($searchtext)) {
-            $MessageResult = $this->db->select($sql, $params);
-        }
-        $MessageResult = $this->hideReturnedFleetButtons($MessageResult);
-
-        return ['rows' => $MessageResult, 'count' => $MessageCount, 'page' => $page, 'maxPage' => $maxPage];
     }
 
     /**
@@ -439,34 +445,13 @@ class MessageListing
      */
     public function hideReturnedFleetButtons(array $messages): array
     {
-        $fleetIds = [];
-        foreach ($messages as $message) {
-            $text = $message['message_text'] ?? '';
-            if (!is_string($text) || !preg_match('#fleet/recall|sendfleetback#', $text)) {
-                continue;
-            }
-            if (preg_match_all('/name="fleetID"\s+value="(\d+)"/', $text, $matches)) {
-                foreach ($matches[1] as $fleetId) {
-                    $fleetIds[(int) $fleetId] = (int) $fleetId;
-                }
-            }
-        }
+        $fleetIds = $this->collectRecallFleetIds($messages);
 
         if ($fleetIds === []) {
             return $messages;
         }
 
-        $fleets = $this->db->fetchAll(
-            $this->db->qb()
-                ->select('id', 'mess')
-                ->from($this->db->table('FLEETS'))
-                ->where('id IN (:fleetIds)')
-                ->setParameter('fleetIds', array_values($fleetIds), ArrayParameterType::INTEGER),
-        );
-        $stateById = [];
-        foreach ($fleets as $fleet) {
-            $stateById[(int) $fleet['id']] = (int) $fleet['mess'];
-        }
+        $stateById = $this->loadFleetStates($fleetIds);
 
         foreach ($messages as &$message) {
             $text = $message['message_text'] ?? '';
@@ -491,5 +476,52 @@ class MessageListing
         unset($message);
 
         return $messages;
+    }
+
+    /**
+     * Ids of the fleets whose recall button appears in the message texts.
+     *
+     * @param array<mixed> $messages
+     * @return array<int, int>
+     */
+    private function collectRecallFleetIds(array $messages): array
+    {
+        $fleetIds = [];
+        foreach ($messages as $message) {
+            $text = $message['message_text'] ?? '';
+            if (!is_string($text) || !preg_match('#fleet/recall|sendfleetback#', $text)) {
+                continue;
+            }
+            if (preg_match_all('/name="fleetID"\s+value="(\d+)"/', $text, $matches)) {
+                foreach ($matches[1] as $fleetId) {
+                    $fleetIds[(int) $fleetId] = (int) $fleetId;
+                }
+            }
+        }
+
+        return $fleetIds;
+    }
+
+    /**
+     * Fleet state (mess flag) by fleet id for the fleets that still exist.
+     *
+     * @param array<int, int> $fleetIds
+     * @return array<int, int>
+     */
+    private function loadFleetStates(array $fleetIds): array
+    {
+        $fleets = $this->db->fetchAll(
+            $this->db->qb()
+                ->select('id', 'mess')
+                ->from($this->db->table('FLEETS'))
+                ->where('id IN (:fleetIds)')
+                ->setParameter('fleetIds', array_values($fleetIds), ArrayParameterType::INTEGER),
+        );
+        $stateById = [];
+        foreach ($fleets as $fleet) {
+            $stateById[(int) $fleet['id']] = (int) $fleet['mess'];
+        }
+
+        return $stateById;
     }
 }

@@ -50,7 +50,31 @@ class VertifyController extends AbstractLoginController
         }
         [$userData, $accountID] = $result;
 
-        $config	= $this->configs->get();
+        $this->sendWelcomeMail($userData);
+
+        if (!empty($userData['referralID'])) {
+            // no player exists yet: the account carries the referral to its first player (Account\RegisterController)
+            $db->update('UPDATE %%ACCOUNTS%% SET `referralID` = :referralId WHERE `id` = :accountID;', [
+                ':referralId' => (int) $userData['referralID'],
+                ':accountID'  => $accountID,
+            ]);
+        }
+
+        return [
+            'accountID'	=> $accountID,
+            'accountname'	=> $userData['accountname'],
+        ];
+    }
+
+    /**
+     * Mails the welcome message when mail is enabled; failures are ignored.
+     *
+     * @param array<string, mixed> $userData
+     */
+    private function sendWelcomeMail(array $userData): void
+    {
+        $LNG = $this->state->LNG;
+        $config = $this->configs->get();
 
         if ($config->mail_active == 1) {
             $MailSubject	= $LNG->format('registerMailCompleteTitle', $config->game_name);
@@ -71,19 +95,6 @@ class VertifyController extends AbstractLoginController
                 // This mail is wayne.
             }
         }
-
-        if (!empty($userData['referralID'])) {
-            // no player exists yet: the account carries the referral to its first player (Account\RegisterController)
-            $db->update('UPDATE %%ACCOUNTS%% SET `referralID` = :referralId WHERE `id` = :accountID;', [
-                ':referralId' => (int) $userData['referralID'],
-                ':accountID'  => $accountID,
-            ]);
-        }
-
-        return [
-            'accountID'	=> $accountID,
-            'accountname'	=> $userData['accountname'],
-        ];
     }
 
     /**

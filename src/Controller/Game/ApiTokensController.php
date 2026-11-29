@@ -67,7 +67,11 @@ class ApiTokensController extends AbstractGameController
         return $this->redirectToRoute('game_api_show');
     }
 
-    /** @param string|null $newToken plaintext of the token just created */
+    /**
+     * Renders the API token page with the player's tokens, formatted dates and a newly created token if any.
+     *
+     * @param string|null $newToken plaintext of the token just created
+     */
     private function page(?string $newToken, ?string $notice): Response
     {
         $LNG = $this->state->LNG;

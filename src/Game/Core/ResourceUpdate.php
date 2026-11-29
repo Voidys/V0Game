@@ -52,6 +52,8 @@ class ResourceUpdate
     private QueueState $st;
 
     /**
+     * Sets up the resource updater and chooses whether the building and research queues are processed.
+     *
      * @param bool $Build false: do not process the building queue in CalcResource().
      * @param bool $Tech false: do not process the research queue in CalcResource().
      */
@@ -156,21 +158,7 @@ class ResourceUpdate
             $this->st->planet = $this->wreckfields()->applyFinishedRepair($this->st->planet, $this->st->time, $this->st->builded, $this->st->repaired);
             $this->wreckfields()->expire($this->st->planet['id'], $this->st->time); // Option: Delete not in Umode
 
-            while ($checkpoints !== []
-                    || ($this->Tech && $this->st->user['b_tech'] != 0 && $this->st->user['b_tech'] < $this->st->time)
-                    || ($this->st->planet['b_building'] != 0 && $this->st->planet['b_building'] < $this->st->time)) {
-                if ($checkpoints !== [] && $checkpoints[0] <= $this->nextQueueEventTime()) {
-                    $this->advanceHangarTo(array_shift($checkpoints), $hangarSince);
-                } elseif ($this->st->planet['b_building'] != 0 && (!$this->Tech || $this->st->user['b_tech'] == 0 || $this->st->planet['b_building'] <= $this->st->user['b_tech'])) {
-                    if ($this->gameUtility(BuildingQueueProcessor::class)->finishFirst($this->st)) {
-                        $this->SetNextQueueElementOnTop();
-                    }
-                } elseif ($this->Tech && $this->st->user['b_tech'] != null) {
-                    if ($this->gameUtility(ResearchQueueProcessor::class)->finishCurrent($this->st)) {
-                        $this->SetNextQueueTechOnTop();
-                    }
-                }
-            }
+            $this->runQueueEvents($checkpoints, $hangarSince);
 
             $this->UpdateResource($this->st->time, $HASH);
             if ($stepped) {
@@ -187,6 +175,31 @@ class ResourceUpdate
         }
 
         return $this->ReturnVars();
+    }
+
+    /**
+     * Processes hangar steps and finished building/research queue entries in end-time order.
+     *
+     * @param array<int, int|float> $checkpoints pending hangar production checkpoints, consumed in place
+     * @param int $hangarSince start of the open hangar interval, advanced in place
+     */
+    private function runQueueEvents(array &$checkpoints, int &$hangarSince): void
+    {
+        while ($checkpoints !== []
+                    || ($this->Tech && $this->st->user['b_tech'] != 0 && $this->st->user['b_tech'] < $this->st->time)
+                    || ($this->st->planet['b_building'] != 0 && $this->st->planet['b_building'] < $this->st->time)) {
+            if ($checkpoints !== [] && $checkpoints[0] <= $this->nextQueueEventTime()) {
+                $this->advanceHangarTo(array_shift($checkpoints), $hangarSince);
+            } elseif ($this->st->planet['b_building'] != 0 && (!$this->Tech || $this->st->user['b_tech'] == 0 || $this->st->planet['b_building'] <= $this->st->user['b_tech'])) {
+                if ($this->gameUtility(BuildingQueueProcessor::class)->finishFirst($this->st)) {
+                    $this->SetNextQueueElementOnTop();
+                }
+            } elseif ($this->Tech && $this->st->user['b_tech'] != null) {
+                if ($this->gameUtility(ResearchQueueProcessor::class)->finishCurrent($this->st)) {
+                    $this->SetNextQueueTechOnTop();
+                }
+            }
+        }
     }
 
     /**

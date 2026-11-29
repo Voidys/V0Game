@@ -253,23 +253,7 @@ class AdvancedStatsHandler
      */
     public function getHonorList(int $universe, int $limit = 100, string $kind = 'top'): array
     {
-        if ($kind == 'top') {
-            $sql = "SELECT hp.userId, hp.statvalue AS honorpoints, hf.statvalue AS honorable_fights, df.statvalue AS dishonorable_fights
-                    FROM %%ADVANCED_STATS%% hp
-                    LEFT JOIN %%ADVANCED_STATS%% hf ON hf.userId = hp.userId AND hf.universe = hp.universe AND hf.statkey = :hf_key
-                    LEFT JOIN %%ADVANCED_STATS%% df ON df.userId = hp.userId AND df.universe = hp.universe AND df.statkey = :df_key
-                    WHERE hp.universe = :universe AND hp.statkey = :hp_key
-                    ORDER BY hp.statvalue DESC
-                    LIMIT :limit";
-        } else {
-            $sql = "SELECT hp.userId, hp.statvalue AS honorpoints, hf.statvalue AS honorable_fights, df.statvalue AS dishonorable_fights
-                    FROM %%ADVANCED_STATS%% hp
-                    LEFT JOIN %%ADVANCED_STATS%% hf ON hf.userId = hp.userId AND hf.universe = hp.universe AND hf.statkey = :hf_key
-                    LEFT JOIN %%ADVANCED_STATS%% df ON df.userId = hp.userId AND df.universe = hp.universe AND df.statkey = :df_key
-                    WHERE hp.universe = :universe AND hp.statkey = :hp_key
-                    ORDER BY hp.statvalue ASC
-                    LIMIT :limit";
-        }
+        $sql = $this->honorListSql($kind);
 
         $result = $this->db->select($sql, [
             ':universe' => $universe,
@@ -285,6 +269,40 @@ class AdvancedStatsHandler
         }
         unset($row);
 
+        $this->sortHonorRows($result, $kind);
+
+        return $result;
+    }
+
+    /** The honor ranking query, best first for $kind 'top' and worst first otherwise. */
+    private function honorListSql(string $kind): string
+    {
+        if ($kind == 'top') {
+            return "SELECT hp.userId, hp.statvalue AS honorpoints, hf.statvalue AS honorable_fights, df.statvalue AS dishonorable_fights
+                    FROM %%ADVANCED_STATS%% hp
+                    LEFT JOIN %%ADVANCED_STATS%% hf ON hf.userId = hp.userId AND hf.universe = hp.universe AND hf.statkey = :hf_key
+                    LEFT JOIN %%ADVANCED_STATS%% df ON df.userId = hp.userId AND df.universe = hp.universe AND df.statkey = :df_key
+                    WHERE hp.universe = :universe AND hp.statkey = :hp_key
+                    ORDER BY hp.statvalue DESC
+                    LIMIT :limit";
+        } else {
+            return "SELECT hp.userId, hp.statvalue AS honorpoints, hf.statvalue AS honorable_fights, df.statvalue AS dishonorable_fights
+                    FROM %%ADVANCED_STATS%% hp
+                    LEFT JOIN %%ADVANCED_STATS%% hf ON hf.userId = hp.userId AND hf.universe = hp.universe AND hf.statkey = :hf_key
+                    LEFT JOIN %%ADVANCED_STATS%% df ON df.userId = hp.userId AND df.universe = hp.universe AND df.statkey = :df_key
+                    WHERE hp.universe = :universe AND hp.statkey = :hp_key
+                    ORDER BY hp.statvalue ASC
+                    LIMIT :limit";
+        }
+    }
+
+    /**
+     * Orders the honor rows: honor points, then honorable fights, then dishonorable fights (direction depends on $kind).
+     *
+     * @param array<int, array<string, mixed>> $result
+     */
+    private function sortHonorRows(array &$result, string $kind): void
+    {
         if ($kind == 'top') {
             usort($result, function ($a, $b) {
                 if (($a['honorpoints'] <=> $b['honorpoints']) !== 0) {
@@ -306,8 +324,6 @@ class AdvancedStatsHandler
                 return $b['dishonorable_fights'] <=> $a['dishonorable_fights']; // desc
             });
         }
-
-        return $result;
     }
 
     /**

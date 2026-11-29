@@ -105,6 +105,8 @@ class RelicsController extends AbstractAdminController
     }
 
     /**
+     * Renders the relic catalog editor with its tables, the raw JSON and the change log.
+     *
      * @param array<string, mixed> $config effective or entered (sanitised) catalog
      * @param list<string> $errors LNG keys
      */

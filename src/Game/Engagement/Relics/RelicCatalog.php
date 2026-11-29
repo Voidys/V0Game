@@ -156,6 +156,8 @@ final class RelicCatalog
     }
 
     /**
+     * Cleans the per-slot main stat maximums from the admin form, falling back to the defaults for a missing slot.
+     *
      * @param array<int, array<string, float>> $defaults
      * @return array<int, array<string, float>> slot => stat => maximum of the main stat
      */
@@ -182,6 +184,8 @@ final class RelicCatalog
     }
 
     /**
+     * Cleans the substat maximums and allowed slots of every stat, falling back to the defaults when missing.
+     *
      * @param array<string, array<string, mixed>> $defaults
      * @return array<string, array{max: float, slots: list<int>}> stat => substat maximum (0 = never a substat) and the slots that may roll it
      */
@@ -207,6 +211,8 @@ final class RelicCatalog
     }
 
     /**
+     * Cleans the rarity settings (weights, substats, value band, dust) and records an error for a bad band or weights.
+     *
      * @param array<int, array<string, mixed>> $defaults
      * @param list<string> $errors extended
      * @return array<int, array<string, mixed>>
@@ -242,6 +248,8 @@ final class RelicCatalog
     }
 
     /**
+     * Cleans the relic set definitions (code, name, 2- and 4-piece bonuses) and records an error for bad codes or no enabled set.
+     *
      * @param array<string, array<string, mixed>> $defaults
      * @param list<string> $errors extended
      * @return array<string, array<string, mixed>> set code => enabled, name key, b2 and b4 bonus lists
@@ -278,6 +286,8 @@ final class RelicCatalog
     }
 
     /**
+     * Keeps only valid stat bonus lines with a positive value, up to the maximum number of lines.
+     *
      * @return list<array{stat: string, value: float}>
      */
     private static function sanitizeBonus(mixed $raw): array

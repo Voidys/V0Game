@@ -49,13 +49,9 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
      */
     public function TargetEvent()
     {
-        $db = $this->db;
         $LNG = $this->getLanguage(null, $this->_fleet['owner']);
 
-        $sql = "SELECT * FROM %%PIRATE_BASES%% WHERE `id` = :baseId FOR UPDATE;";
-        $targetBase = $db->selectSingle($sql, [
-            ':baseId' => $this->_fleet['end_id'],
-        ]);
+        $targetBase = $this->lockTargetBase();
 
         // return fleet if the base is gone (removed or refreshed since launch)
         if ($targetBase == false) {
@@ -89,11 +85,7 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
         }
 
         $this->updateFleetsAfterBattle($fleetAttack, $reportID);
-        $sql = "UPDATE %%PIRATE_BASES%% SET `ships` = :fleetArray WHERE `id` = :baseId;";
-        $db->update($sql, [
-            ':fleetArray'   => $this->fleetFunctions()->serialize($fleetDefend[0]->units),
-            ':baseId'       => $this->_fleet['end_id'],
-        ]);
+        $this->saveBaseShips($fleetDefend);
 
         $this->resolveFight($battleHandler, $combatResult, $targetBase, $fleetAttack, $fleetDefend, $userAttack, $userDefend, $reportID);
 
@@ -103,6 +95,35 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
 
         $this->setState(FLEET_RETURN);
         $this->SaveFleet();
+    }
+
+    /**
+     * Reads and locks the pirate base the fleet flies to.
+     *
+     * @return array<string, mixed>|false false when the base is gone
+     */
+    private function lockTargetBase()
+    {
+        $db = $this->db;
+        $sql = "SELECT * FROM %%PIRATE_BASES%% WHERE `id` = :baseId FOR UPDATE;";
+        return $db->selectSingle($sql, [
+            ':baseId' => $this->_fleet['end_id'],
+        ]);
+    }
+
+    /**
+     * Saves the surviving ships of the pirate base (fleet 0).
+     *
+     * @param array<int|string, BattleFleet> $fleetDefend defenders after the fight, the base is fleet 0
+     */
+    private function saveBaseShips(array $fleetDefend): void
+    {
+        $db = $this->db;
+        $sql = "UPDATE %%PIRATE_BASES%% SET `ships` = :fleetArray WHERE `id` = :baseId;";
+        $db->update($sql, [
+            ':fleetArray'   => $this->fleetFunctions()->serialize($fleetDefend[0]->units),
+            ':baseId'       => $this->_fleet['end_id'],
+        ]);
     }
 
     /**
@@ -286,20 +307,7 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
      */
     private function sendReports(array $userAttack, \App\Game\BattleEngine\BattleResult $combatResult, string $reportID, array $stealResource, array $debris): void
     {
-        switch ($combatResult->won) {
-            case ATTACKER:
-                // Win
-                $class = ['raportWin', 'raportLose'];
-                break;
-            case DEFENDER:
-                // Lose
-                $class = ['raportLose', 'raportWin'];
-                break;
-            default:
-                // Draw
-                $class = ['raportDraw', 'raportDraw'];
-                break;
-        }
+        $class = $this->resultClasses($combatResult);
 
         $i = 0;
 
@@ -308,38 +316,7 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
             foreach ($data as $userID => $userName) {
                 $LNG = $this->getLanguage(null, $userID);
 
-                $message = sprintf(
-                    $messageHTML,
-                    $reportID,
-                    $class[$i],
-                    $LNG['sys_mess_attack_report'],
-                    $LNG->format(
-                        'sys_adress_planet',
-                        $this->_fleet['end_galaxy'],
-                        $this->_fleet['end_system'],
-                        $this->_fleet['end_planet'],
-                    ),
-                    $LNG['type_planet_short_' . $this->_fleet['end_type']],
-                    $LNG['sys_lost'],
-                    $class[0],
-                    $LNG['sys_attack_attacker_pos'],
-                    $this->viewHelpers()->prettyNumber($combatResult->losses->attackerValue),
-                    $class[1],
-                    $LNG['sys_attack_defender_pos'],
-                    $this->viewHelpers()->prettyNumber($combatResult->losses->defenderValue),
-                    $LNG['sys_gain'],
-                    $LNG['tech'][901],
-                    $this->viewHelpers()->prettyNumber($stealResource[901]),
-                    $LNG['tech'][902],
-                    $this->viewHelpers()->prettyNumber($stealResource[902]),
-                    $LNG['tech'][903],
-                    $this->viewHelpers()->prettyNumber($stealResource[903]),
-                    $LNG['sys_debris'],
-                    $LNG['tech'][901],
-                    $this->viewHelpers()->prettyNumber($debris[901]),
-                    $LNG['tech'][902],
-                    $this->viewHelpers()->prettyNumber($debris[902]),
-                );
+                $message = $this->formatBattleReport($LNG, $messageHTML, $reportID, $class[$i], $class, $combatResult, $stealResource, $debris);
 
                 $this->playerMessenger()->sendMessage(
                     $userID,
@@ -356,6 +333,75 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
             }
             $i++;
         }
+    }
+
+    /**
+     * CSS classes of the attacker and defender side by the fight result.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function resultClasses(\App\Game\BattleEngine\BattleResult $combatResult): array
+    {
+        switch ($combatResult->won) {
+            case ATTACKER:
+                // Win
+                $class = ['raportWin', 'raportLose'];
+                break;
+            case DEFENDER:
+                // Lose
+                $class = ['raportLose', 'raportWin'];
+                break;
+            default:
+                // Draw
+                $class = ['raportDraw', 'raportDraw'];
+                break;
+        }
+
+        return $class;
+    }
+
+    /**
+     * Fills the battle report template for one recipient language.
+     *
+     * @param string $sideClass CSS class of the recipient's side
+     * @param array{0: string, 1: string} $class CSS classes of the two sides
+     * @param array<int, int|float> $stealResource loot by resource id
+     * @param array<int, int|float> $debris debris by resource id
+     */
+    private function formatBattleReport(\App\Game\Core\Language $LNG, string $messageHTML, string $reportID, string $sideClass, array $class, \App\Game\BattleEngine\BattleResult $combatResult, array $stealResource, array $debris): string
+    {
+        return sprintf(
+            $messageHTML,
+            $reportID,
+            $sideClass,
+            $LNG['sys_mess_attack_report'],
+            $LNG->format(
+                'sys_adress_planet',
+                $this->_fleet['end_galaxy'],
+                $this->_fleet['end_system'],
+                $this->_fleet['end_planet'],
+            ),
+            $LNG['type_planet_short_' . $this->_fleet['end_type']],
+            $LNG['sys_lost'],
+            $class[0],
+            $LNG['sys_attack_attacker_pos'],
+            $this->viewHelpers()->prettyNumber($combatResult->losses->attackerValue),
+            $class[1],
+            $LNG['sys_attack_defender_pos'],
+            $this->viewHelpers()->prettyNumber($combatResult->losses->defenderValue),
+            $LNG['sys_gain'],
+            $LNG['tech'][901],
+            $this->viewHelpers()->prettyNumber($stealResource[901]),
+            $LNG['tech'][902],
+            $this->viewHelpers()->prettyNumber($stealResource[902]),
+            $LNG['tech'][903],
+            $this->viewHelpers()->prettyNumber($stealResource[903]),
+            $LNG['sys_debris'],
+            $LNG['tech'][901],
+            $this->viewHelpers()->prettyNumber($debris[901]),
+            $LNG['tech'][902],
+            $this->viewHelpers()->prettyNumber($debris[902]),
+        );
     }
 
     /**
@@ -481,25 +527,7 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
             }
 
             if ($totalCount == 0) {
-                if ($this->_fleet['id'] == $fleetID) {
-                    $this->KillFleet();
-                } else {
-                    $sql = 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
-                        FROM %%FLEETS%%
-                        INNER JOIN %%FLEETS_EVENT%% ON `fleetID` = `id`
-                        WHERE `id` = :fleetId;';
-
-                    $db->delete($sql, [
-                        ':fleetId'  => $fleetID,
-                    ]);
-                }
-
-                $sql = 'UPDATE %%LOG_FLEETS%% SET `report_id` = :reportId, `status` = :fleetState WHERE `id` = :fleetId;';
-                $db->update($sql, [
-                    ':reportId'     => $reportID,
-                    ':fleetId'      => $fleetID,
-                    ':fleetState'   => FLEET_DESTROYED,
-                ]);
+                $this->destroyFleet($fleetID, $reportID);
 
                 unset($fleets[$fleetID]);
             } elseif ($totalCount > 0) {
@@ -521,6 +549,31 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
                 throw new OutOfRangeException("Negative Fleet amount ....");
             }
         }
+    }
+
+    /** Kills or deletes a fleet without survivors and marks its log entry destroyed with the report id. */
+    private function destroyFleet(int|string $fleetID, string $reportID): void
+    {
+        $db = $this->db;
+        if ($this->_fleet['id'] == $fleetID) {
+            $this->KillFleet();
+        } else {
+            $sql = 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
+                        FROM %%FLEETS%%
+                        INNER JOIN %%FLEETS_EVENT%% ON `fleetID` = `id`
+                        WHERE `id` = :fleetId;';
+
+            $db->delete($sql, [
+                ':fleetId'  => $fleetID,
+            ]);
+        }
+
+        $sql = 'UPDATE %%LOG_FLEETS%% SET `report_id` = :reportId, `status` = :fleetState WHERE `id` = :fleetId;';
+        $db->update($sql, [
+            ':reportId'     => $reportID,
+            ':fleetId'      => $fleetID,
+            ':fleetState'   => FLEET_DESTROYED,
+        ]);
     }
 
     /**

@@ -21,6 +21,7 @@ use App\Game\Enum\MessageType;
 use App\Game\BattleEngine\BattleHandler;
 use App\Game\BattleEngine\BattleResult;
 use App\Game\Core\BattleReportStore;
+use App\Game\Core\Language;
 
 /**
  * Report side of a fight for AbstractBattleMission: stores the combat report, sends the report messages, top-KB rows and the
@@ -52,7 +53,6 @@ trait BattleReporting
      */
     protected function sendReportMessages(BattleSetup $setup, BattleResult $combatResult, string $reportID, string $messageHTML, array $class, array $stealResource, array $debris, int|float $units): bool
     {
-        $db = $this->db;
         $userAttack = $setup->userAttack;
         $userDefend = $setup->userDefend;
 
@@ -64,38 +64,7 @@ trait BattleReporting
             foreach ($data as $userID => $userName) {
                 $LNG = $this->getLanguage(null, $userID);
 
-                $message = sprintf(
-                    $messageHTML,
-                    $reportID,
-                    $class[$i],
-                    $LNG['sys_mess_attack_report'],
-                    $LNG->format(
-                        'sys_adress_planet',
-                        $this->_fleet['end_galaxy'],
-                        $this->_fleet['end_system'],
-                        $this->_fleet['end_planet'],
-                    ),
-                    $LNG['type_planet_short_' . $this->_fleet['end_type']],
-                    $LNG['sys_lost'],
-                    $class[0],
-                    $LNG['sys_attack_attacker_pos'],
-                    $this->viewHelpers()->prettyNumber($combatResult->losses->attackerValue),
-                    $class[1],
-                    $LNG['sys_attack_defender_pos'],
-                    $this->viewHelpers()->prettyNumber($combatResult->losses->defenderValue),
-                    $LNG['sys_gain'],
-                    $LNG['tech'][901],
-                    $this->viewHelpers()->prettyNumber($stealResource[901]),
-                    $LNG['tech'][902],
-                    $this->viewHelpers()->prettyNumber($stealResource[902]),
-                    $LNG['tech'][903],
-                    $this->viewHelpers()->prettyNumber($stealResource[903]),
-                    $LNG['sys_debris'],
-                    $LNG['tech'][901],
-                    $this->viewHelpers()->prettyNumber($debris[901]),
-                    $LNG['tech'][902],
-                    $this->viewHelpers()->prettyNumber($debris[902]),
-                );
+                $message = $this->formatBattleReport($LNG, $messageHTML, $reportID, $class[$i], $class, $combatResult, $stealResource, $debris);
 
                 $this->playerMessenger()->sendMessage(
                     $userID,
@@ -111,18 +80,7 @@ trait BattleReporting
                 );
 
                 if ($topkb) {
-                    $sql = "INSERT INTO %%TOPKB_USERS%% SET
-                        `rid` = :reportId,
-                        `role` = :userRole,
-                        `username` = :username,
-                        `uid` = :userId;";
-
-                    $db->insert($sql, [
-                        ':reportId' => $reportID,
-                        ':userRole' => $i + 1,
-                        ':username' => $userName,
-                        ':userId'   => $userID,
-                    ]);
+                    $this->insertTopKbUser($reportID, $i + 1, $userName, $userID);
                 }
             }
 
@@ -130,6 +88,68 @@ trait BattleReporting
         }
 
         return $topkb;
+    }
+
+    /**
+     * Fills the battle report template for one recipient language.
+     *
+     * @param string $sideClass CSS class of the recipient's side
+     * @param array<int, int|float> $stealResource loot by resource
+     * @param array<int, int|float> $debris        new debris by resource
+     * @param array{0: string, 1: string} $class   CSS classes of the two sides
+     */
+    private function formatBattleReport(Language $LNG, string $messageHTML, string $reportID, string $sideClass, array $class, BattleResult $combatResult, array $stealResource, array $debris): string
+    {
+        return sprintf(
+            $messageHTML,
+            $reportID,
+            $sideClass,
+            $LNG['sys_mess_attack_report'],
+            $LNG->format(
+                'sys_adress_planet',
+                $this->_fleet['end_galaxy'],
+                $this->_fleet['end_system'],
+                $this->_fleet['end_planet'],
+            ),
+            $LNG['type_planet_short_' . $this->_fleet['end_type']],
+            $LNG['sys_lost'],
+            $class[0],
+            $LNG['sys_attack_attacker_pos'],
+            $this->viewHelpers()->prettyNumber($combatResult->losses->attackerValue),
+            $class[1],
+            $LNG['sys_attack_defender_pos'],
+            $this->viewHelpers()->prettyNumber($combatResult->losses->defenderValue),
+            $LNG['sys_gain'],
+            $LNG['tech'][901],
+            $this->viewHelpers()->prettyNumber($stealResource[901]),
+            $LNG['tech'][902],
+            $this->viewHelpers()->prettyNumber($stealResource[902]),
+            $LNG['tech'][903],
+            $this->viewHelpers()->prettyNumber($stealResource[903]),
+            $LNG['sys_debris'],
+            $LNG['tech'][901],
+            $this->viewHelpers()->prettyNumber($debris[901]),
+            $LNG['tech'][902],
+            $this->viewHelpers()->prettyNumber($debris[902]),
+        );
+    }
+
+    /** Inserts one participant of a top-KB fight into the top-KB users table. */
+    private function insertTopKbUser(string $reportID, int $role, mixed $username, int|string $userID): void
+    {
+        $db = $this->db;
+        $sql = "INSERT INTO %%TOPKB_USERS%% SET
+            `rid` = :reportId,
+            `role` = :userRole,
+            `username` = :username,
+            `uid` = :userId;";
+
+        $db->insert($sql, [
+            ':reportId' => $reportID,
+            ':userRole' => $role,
+            ':username' => $username,
+            ':userId'   => $userID,
+        ]);
     }
 
     /** Inserts the fight into the top-KB list (table topkb). */

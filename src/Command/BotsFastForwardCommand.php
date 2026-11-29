@@ -96,27 +96,45 @@ final class BotsFastForwardCommand extends Command
                 $last = (int) $this->db->selectSingle('SELECT COALESCE(MAX(id), 0) AS m FROM %%BOT_LOG%%;', [], 'm');
                 continue;
             }
-            foreach ($this->db->select('SELECT l.id, l.time, l.action, l.detail, u.username FROM %%BOT_LOG%% l LEFT JOIN %%USERS%% u ON u.id = l.user_id WHERE l.id > :id ORDER BY l.id;', [':id' => $last]) as $line) {
-                $last = (int) $line['id'];
-                $output->writeln(sprintf('+%3d min  %-14s %-14s %s', intdiv($i * $step, 60), $line['username'], $line['action'], $line['detail']));
-            }
+            $last = $this->printBotLog($output, $last, $i * $step);
         }
 
         if ($stats) {
-            $output->writeln(sprintf(
-                '%d ticks (cron runs), %d bots processed, %d queries (%.1f per bot), %.0f ms total, %.0f ms per tick, worst tick %.0f ms, %.1f ms per bot',
-                $totals['steps'],
-                $totals['bots'],
-                $totals['queries'],
-                $totals['queries'] / max(1, $totals['bots']),
-                $totals['ms'],
-                $totals['ms'] / max(1, $totals['steps']),
-                $totals['max_ms'],
-                $totals['ms'] / max(1, $totals['bots']),
-            ));
+            $this->printStats($output, $totals);
         }
 
         return Command::SUCCESS;
+    }
+
+    /** Prints the bot log lines written after id `$last` and returns the new last id. */
+    private function printBotLog(OutputInterface $output, int $last, int $elapsed): int
+    {
+        foreach ($this->db->select('SELECT l.id, l.time, l.action, l.detail, u.username FROM %%BOT_LOG%% l LEFT JOIN %%USERS%% u ON u.id = l.user_id WHERE l.id > :id ORDER BY l.id;', [':id' => $last]) as $line) {
+            $last = (int) $line['id'];
+            $output->writeln(sprintf('+%3d min  %-14s %-14s %s', intdiv($elapsed, 60), $line['username'], $line['action'], $line['detail']));
+        }
+
+        return $last;
+    }
+
+    /**
+     * Prints the --stats summary line.
+     *
+     * @param array{steps: int, bots: int, queries: int, ms: float, max_ms: float} $totals
+     */
+    private function printStats(OutputInterface $output, array $totals): void
+    {
+        $output->writeln(sprintf(
+            '%d ticks (cron runs), %d bots processed, %d queries (%.1f per bot), %.0f ms total, %.0f ms per tick, worst tick %.0f ms, %.1f ms per bot',
+            $totals['steps'],
+            $totals['bots'],
+            $totals['queries'],
+            $totals['queries'] / max(1, $totals['bots']),
+            $totals['ms'],
+            $totals['ms'] / max(1, $totals['steps']),
+            $totals['max_ms'],
+            $totals['ms'] / max(1, $totals['bots']),
+        ));
     }
 
     /**

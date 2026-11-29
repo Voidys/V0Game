@@ -273,7 +273,9 @@ class Language implements ArrayAccess
         return $replace($data);
     }
 
-    /** ArrayAccess Functions **/
+    /**
+     * Sets a language entry, or appends it when no key is given, after loading pending translations.
+     */
     #[\ReturnTypeWillChange]
     public function offsetSet($offset, $value)
     {
@@ -385,6 +387,8 @@ class Language implements ArrayAccess
     }
 
     /**
+     * Fills the arguments into a translation text with sprintf and pads or cuts them to the placeholder count.
+     *
      * @param array<array-key, mixed> $args
      */
     private function fill(string $key, string $text, array $args): string

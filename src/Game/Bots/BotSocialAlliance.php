@@ -6,6 +6,7 @@ use App\Game\Enum\MessageType;
 use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
 use App\Game\Core\GameUtilities;
+use App\Game\Core\Language;
 use App\Game\Core\Singleton;
 
 /**
@@ -70,14 +71,7 @@ class BotSocialAlliance
         }
 
         if ($allyId > 0) {
-            $owner = $db->selectSingle('SELECT * FROM %%ALLIANCE%% WHERE id = :id AND ally_owner = :bot;', [':id' => $allyId, ':bot' => $bot]);
-            if (!empty($owner)) {
-                $this->processApplications($ctx, $owner);
-            } elseif (!$alliancesOn) {
-                $this->leaveAlliance($ctx, $allyId, 'lone wolf');
-            } elseif (!$joinHumans && !$this->isBotAlliance($allyId)) {
-                $this->leaveAlliance($ctx, $allyId, 'human alliance');
-            }
+            $this->stepMemberAlliance($ctx, $allyId, $alliancesOn, $joinHumans);
 
             return false;
         }
@@ -98,33 +92,12 @@ class BotSocialAlliance
             return false;
         }
 
-        $points = (float) $db->selectSingle(
-            'SELECT total_points FROM %%STATPOINTS%% WHERE id_owner = :bot AND stat_type = 1;',
-            [':bot' => $bot],
-            'total_points',
-        );
+        $points = $this->totalPoints($bot);
 
-        $candidates = $db->select(
-            'SELECT a.id, a.ally_tag, a.ally_owner, a.ally_request_min_points,
-                    (SELECT AVG(s.total_points) FROM %%USERS%% u INNER JOIN %%STATPOINTS%% s ON s.id_owner = u.id AND s.stat_type = 1 WHERE u.ally_id = a.id) AS avg_points,
-                    (SELECT COUNT(*) FROM %%USERS%% u WHERE u.ally_id = a.id AND u.galaxy = :gal) AS same_gal
-             FROM %%ALLIANCE%% a
-             WHERE a.ally_universe = :uni AND a.ally_request_notallow = 0 AND a.ally_members < a.ally_max_members
-               AND a.ally_request_min_points <= :points
-               AND (:humans = 1 OR a.ally_owner IN (SELECT b.user_id FROM %%BOT_PLAYERS%% b WHERE b.universe = :uni2));',
-            [':uni' => $uni, ':uni2' => $uni, ':gal' => (int) $ctx['me']['galaxy'], ':points' => $points, ':humans' => $joinHumans ? 1 : 0],
-        );
+        $candidates = $this->openAlliances($uni, (int) $ctx['me']['galaxy'], $points, $joinHumans);
 
         if ($wantsToJoin && !empty($candidates)) {
-            $scored = [];
-            foreach ($candidates as $c) {
-                $avg = (float) ($c['avg_points'] ?? 0);
-                $closeness = $avg > 0 && $points > 0 ? min($avg, $points) / max($avg, $points) : 0.3;
-                $score = 1 + $closeness * 3 + ((int) $c['same_gal'] > 0 ? 2 : 0) + mt_rand(0, 100) / 100;
-                $scored[] = [$score, $c];
-            }
-            usort($scored, static fn($a, $b) => $b[0] <=> $a[0]);
-            $pick = $scored[mt_rand(0, min(2, count($scored) - 1))][1];
+            $pick = $this->pickAlliance($candidates, $points);
             $this->applyTo($ctx, $pick);
 
             return false;
@@ -133,6 +106,63 @@ class BotSocialAlliance
         $this->maybeFound($ctx, $points);
 
         return false;
+    }
+
+    /**
+     * Alliance step of a bot that is in an alliance: owners handle applications, others may leave (lone wolf / human alliance).
+     *
+     * @param array<string, mixed> $ctx
+     */
+    private function stepMemberAlliance(array $ctx, int $allyId, bool $alliancesOn, bool $joinHumans): void
+    {
+        $owner = $this->db->selectSingle('SELECT * FROM %%ALLIANCE%% WHERE id = :id AND ally_owner = :bot;', [':id' => $allyId, ':bot' => $ctx['bot']]);
+        if (!empty($owner)) {
+            $this->processApplications($ctx, $owner);
+        } elseif (!$alliancesOn) {
+            $this->leaveAlliance($ctx, $allyId, 'lone wolf');
+        } elseif (!$joinHumans && !$this->isBotAlliance($allyId)) {
+            $this->leaveAlliance($ctx, $allyId, 'human alliance');
+        }
+    }
+
+    /**
+     * Alliances a bot could apply to: accepting applications, not full, min points reached; with average member points
+     * and the number of members in the bot's galaxy.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function openAlliances(int $uni, int $galaxy, float $points, bool $joinHumans): array
+    {
+        return $this->db->select(
+            'SELECT a.id, a.ally_tag, a.ally_owner, a.ally_request_min_points,
+                    (SELECT AVG(s.total_points) FROM %%USERS%% u INNER JOIN %%STATPOINTS%% s ON s.id_owner = u.id AND s.stat_type = 1 WHERE u.ally_id = a.id) AS avg_points,
+                    (SELECT COUNT(*) FROM %%USERS%% u WHERE u.ally_id = a.id AND u.galaxy = :gal) AS same_gal
+             FROM %%ALLIANCE%% a
+             WHERE a.ally_universe = :uni AND a.ally_request_notallow = 0 AND a.ally_members < a.ally_max_members
+               AND a.ally_request_min_points <= :points
+               AND (:humans = 1 OR a.ally_owner IN (SELECT b.user_id FROM %%BOT_PLAYERS%% b WHERE b.universe = :uni2));',
+            [':uni' => $uni, ':uni2' => $uni, ':gal' => $galaxy, ':points' => $points, ':humans' => $joinHumans ? 1 : 0],
+        );
+    }
+
+    /**
+     * Picks one of the three best scored alliances (similar average points, same galaxy as members, plus randomness).
+     *
+     * @param array<int, array<string, mixed>> $candidates
+     * @return array<string, mixed>
+     */
+    private function pickAlliance(array $candidates, float $points): array
+    {
+        $scored = [];
+        foreach ($candidates as $c) {
+            $avg = (float) ($c['avg_points'] ?? 0);
+            $closeness = $avg > 0 && $points > 0 ? min($avg, $points) / max($avg, $points) : 0.3;
+            $score = 1 + $closeness * 3 + ((int) $c['same_gal'] > 0 ? 2 : 0) + mt_rand(0, 100) / 100;
+            $scored[] = [$score, $c];
+        }
+        usort($scored, static fn($a, $b) => $b[0] <=> $a[0]);
+
+        return $scored[mt_rand(0, min(2, count($scored) - 1))][1];
     }
 
     /** Whether the alliance was founded by (is owned by) a bot of this universe. */
@@ -195,6 +225,27 @@ class BotSocialAlliance
         $db = $this->db;
         $bot = $ctx['bot'];
         $uni = $ctx['uni'];
+        $text = $this->applicationText($ctx, $alliance);
+
+        $db->insert(
+            'INSERT INTO %%ALLIANCE_REQUEST%% SET allianceId = :a, text = :t, time = :time, userId = :u;',
+            [':a' => $alliance['id'], ':t' => $text, ':time' => time(), ':u' => $bot],
+        );
+
+        $this->notifyManagers($ctx, $alliance);
+        $this->botLog->log($bot, $uni, 'alliance_apply', 'applied to [' . $alliance['ally_tag'] . '] #' . $alliance['id']);
+    }
+
+    /**
+     * Application text: from the LLM when available and not broken, otherwise canned (with the persona's typos).
+     *
+     * @param array<string, mixed> $ctx
+     * @param array<string, mixed> $alliance
+     */
+    private function applicationText(array $ctx, array $alliance): string
+    {
+        $bot = $ctx['bot'];
+        $uni = $ctx['uni'];
         $lang = $ctx['persona']['language'] ?? 'de';
         $text = null;
 
@@ -215,15 +266,22 @@ class BotSocialAlliance
         if ($text === null) {
             $text = BotPersona::typos(BotSocialMessaging::pick(self::APPLY_TEXTS[$lang] ?? self::APPLY_TEXTS['en']), (float) ($ctx['persona']['typo_rate'] ?? 0));
         }
-        $text = BotPersona::escapeForStorage(str_replace("\n", ' ', $text), false);
 
-        $db->insert(
-            'INSERT INTO %%ALLIANCE_REQUEST%% SET allianceId = :a, text = :t, time = :time, userId = :u;',
-            [':a' => $alliance['id'], ':t' => $text, ':time' => time(), ':u' => $bot],
-        );
+        return BotPersona::escapeForStorage(str_replace("\n", ' ', $text), false);
+    }
 
+    /**
+     * Sends the application message to the owner and every member with the manage-applications right.
+     *
+     * @param array<string, mixed> $ctx
+     * @param array<string, mixed> $alliance
+     */
+    private function notifyManagers(array $ctx, array $alliance): void
+    {
+        $bot = $ctx['bot'];
+        $uni = $ctx['uni'];
         // notify the managers like AllianceController::apply() does
-        $receivers = $db->select(
+        $receivers = $this->db->select(
             'SELECT u.id, us.lang FROM %%USERS%% u
              INNER JOIN %%USERS_SETTINGS%% us ON u.id = us.user_id
              JOIN %%ALLIANCE%% a ON u.ally_id = a.id
@@ -245,7 +303,77 @@ class BotSocialAlliance
                 $uni,
             );
         }
-        $this->botLog->log($bot, $uni, 'alliance_apply', 'applied to [' . $alliance['ally_tag'] . '] #' . $alliance['id']);
+    }
+
+    /**
+     * Re-checks an accept under row locks in one transaction (applicant still without alliance, alliance not full) and joins the applicant.
+     *
+     * @param array<string, mixed> $alliance
+     * @return bool|null true joined, false the alliance filled up (decline), null the applicant already has an alliance (request removed)
+     */
+    private function acceptApplicant(array $alliance, int $userId, int $applyId): ?bool
+    {
+        $db = $this->db;
+        $accept = true;
+        $db->startTransaction();
+        $applicantAlly = $db->selectSingle('SELECT ally_id FROM %%USERS%% WHERE id = :u FOR UPDATE;', [':u' => $userId], 'ally_id');
+        if ($applicantAlly != 0) {
+            $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id;', [':id' => $applyId]);
+            $db->commit();
+
+            return null;
+        }
+        $members = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE ally_id = :a FOR UPDATE;', [':a' => $alliance['id']], 'c');
+        if ($members >= (int) $alliance['ally_max_members']) {
+            $db->rollback();
+            $accept = false;
+        } else {
+            $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id AND allianceId = :a;', [':id' => $applyId, ':a' => $alliance['id']]);
+            $db->update('UPDATE %%USERS%% SET ally_id = :a, ally_register_time = :time, ally_rank_id = 0 WHERE id = :u;', [':a' => $alliance['id'], ':time' => time(), ':u' => $userId]);
+            $db->update('UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :u AND stat_type = 1;', [':a' => $alliance['id'], ':u' => $userId]);
+            $db->update('UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :a;', [':a' => $alliance['id']]);
+            $db->commit();
+        }
+
+        return $accept;
+    }
+
+    /**
+     * Messages the applicant that the application was accepted (with a welcome line) or declined, in their language.
+     *
+     * @param array<string, mixed> $ctx
+     * @param array<string, mixed> $alliance
+     */
+    private function sendApplicationDecision(array $ctx, array $alliance, Language $l, int $userId, bool $accept, string $welcome): void
+    {
+        if ($accept) {
+            $text = $l['al_hi_the_alliance'] . $alliance['ally_name'] . $l['al_has_accepted'] . $welcome;
+            $subject = $l['al_you_was_acceted'] . $alliance['ally_name'];
+        } else {
+            $text = $l['al_hi_the_alliance'] . $alliance['ally_name'] . $l['al_has_declined'];
+            $subject = $l['al_you_was_declined'] . $alliance['ally_name'];
+        }
+        $this->playerMessenger()->sendMessage(
+            $userId,
+            $ctx['bot'],
+            $l['al_the_alliance'] . $alliance['ally_name'] . ' [' . $alliance['ally_tag'] . ']',
+            MessageType::Alliance->value,
+            $subject,
+            $text,
+            time(),
+            1,
+            $ctx['uni'],
+        );
+    }
+
+    /** Total points (stat type 1) of the bot. */
+    private function totalPoints(int|string $bot): float
+    {
+        return (float) $this->db->selectSingle(
+            'SELECT total_points FROM %%STATPOINTS%% WHERE id_owner = :bot AND stat_type = 1;',
+            [':bot' => $bot],
+            'total_points',
+        );
     }
 
     /**
@@ -338,48 +466,16 @@ class BotSocialAlliance
         $welcome = $accept ? BotPersona::escapeForStorage(BotSocialMessaging::pick(self::WELCOME[$l->getLanguage() ?? 'en'] ?? self::WELCOME['en']), false) : '';
 
         if ($accept) {
-            $db->startTransaction();
-            $applicantAlly = $db->selectSingle('SELECT ally_id FROM %%USERS%% WHERE id = :u FOR UPDATE;', [':u' => $userId], 'ally_id');
-            if ($applicantAlly != 0) {
-                $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id;', [':id' => $applyId]);
-                $db->commit();
-
+            $accept = $this->acceptApplicant($alliance, $userId, $applyId);
+            if ($accept === null) {
                 return;
-            }
-            $members = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE ally_id = :a FOR UPDATE;', [':a' => $alliance['id']], 'c');
-            if ($members >= (int) $alliance['ally_max_members']) {
-                $db->rollback();
-                $accept = false;
-            } else {
-                $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id AND allianceId = :a;', [':id' => $applyId, ':a' => $alliance['id']]);
-                $db->update('UPDATE %%USERS%% SET ally_id = :a, ally_register_time = :time, ally_rank_id = 0 WHERE id = :u;', [':a' => $alliance['id'], ':time' => time(), ':u' => $userId]);
-                $db->update('UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :u AND stat_type = 1;', [':a' => $alliance['id'], ':u' => $userId]);
-                $db->update('UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :a;', [':a' => $alliance['id']]);
-                $db->commit();
             }
         }
         if (!$accept) {
             $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id AND allianceId = :a;', [':id' => $applyId, ':a' => $alliance['id']]);
         }
 
-        if ($accept) {
-            $text = $l['al_hi_the_alliance'] . $alliance['ally_name'] . $l['al_has_accepted'] . $welcome;
-            $subject = $l['al_you_was_acceted'] . $alliance['ally_name'];
-        } else {
-            $text = $l['al_hi_the_alliance'] . $alliance['ally_name'] . $l['al_has_declined'];
-            $subject = $l['al_you_was_declined'] . $alliance['ally_name'];
-        }
-        $this->playerMessenger()->sendMessage(
-            $userId,
-            $bot,
-            $l['al_the_alliance'] . $alliance['ally_name'] . ' [' . $alliance['ally_tag'] . ']',
-            MessageType::Alliance->value,
-            $subject,
-            $text,
-            time(),
-            1,
-            $uni,
-        );
+        $this->sendApplicationDecision($ctx, $alliance, $l, $userId, $accept, $welcome);
         $this->botLog->log($bot, $uni, 'alliance_apply', ($accept ? 'accepted #' : 'declined #') . $userId);
     }
 }

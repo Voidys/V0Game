@@ -455,12 +455,7 @@ class BattleHandler
             $protected = $this->protectedStock($defenderPlanet, $universe);
         }
 
-        $factorHonorPoints = 1;
-        if ($defenderPlanet['planet_type'] == PlanetType::PirateBase->value) {
-            $factorHonorPoints = 2; // Pirate Base raids take 100% resources
-        } elseif (!$simulate && isset($defenderPlanet['id_owner'])) {
-            $factorHonorPoints = $this->honorPoints()->calculate_honorpoints_decrease($defenderPlanet['id_owner']);
-        }
+        $factorHonorPoints = $this->raidHonorFactor($defenderPlanet, $simulate);
 
         $stealResource = $this->fillCapacity($capacity, $planetResource, $protected, $factorHonorPoints);
 
@@ -471,6 +466,25 @@ class BattleHandler
         $this->distributeLoot($attackFleets, $SortFleets, $AllCapacity, $stealResource, $defenderPlanet);
 
         return $stealResource;
+    }
+
+    /**
+     * Loot factor of a raid: 2 for pirate bases (100% of the resources), the honor decrease of the owner otherwise, 1 for simulations.
+     *
+     * @param array<mixed> $defenderPlanet
+     * @param bool $simulate
+     * @return int|float
+     */
+    private function raidHonorFactor(array $defenderPlanet, $simulate)
+    {
+        $factorHonorPoints = 1;
+        if ($defenderPlanet['planet_type'] == PlanetType::PirateBase->value) {
+            $factorHonorPoints = 2; // Pirate Base raids take 100% resources
+        } elseif (!$simulate && isset($defenderPlanet['id_owner'])) {
+            $factorHonorPoints = $this->honorPoints()->calculate_honorpoints_decrease($defenderPlanet['id_owner']);
+        }
+
+        return $factorHonorPoints;
     }
 
     /**
@@ -580,6 +594,26 @@ class BattleHandler
         );
         $capacity -= $stealResource[$thirdResource];
 
+        $this->refillCapacity($stealResource, $capacity, $planetResource, $protected, $factorHonorPoints);
+
+        return $stealResource;
+    }
+
+    /**
+     * Steps 4 and 5 of the loot: refills metal (half of the rest) and crystal (the rest) with the remaining capacity,
+     * then floors all amounts.
+     *
+     * @param array<int, int|float> $stealResource loot by resource id, changed in place
+     * @param int|float $capacity capacity left after steps 1 to 3
+     * @param array<int, int|float|string> $planetResource stock by resource id
+     * @param array<int, int|float> $protected protected amount by resource id
+     */
+    private function refillCapacity(array &$stealResource, int|float $capacity, array $planetResource, array $protected, int|float $factorHonorPoints): void
+    {
+        $firstResource = RESOURCE_METAL;
+        $secondResource = RESOURCE_CRYSTAL;
+        $thirdResource = RESOURCE_DEUT;
+
         // Step 4
         $oldMetalBooty = $stealResource[$firstResource];
         $stealResource[$firstResource] += min(
@@ -599,8 +633,6 @@ class BattleHandler
         $stealResource[$firstResource] = floor(max(0, $stealResource[$firstResource]));
         $stealResource[$secondResource] = floor(max(0, $stealResource[$secondResource]));
         $stealResource[$thirdResource] = floor(max(0, $stealResource[$thirdResource]));
-
-        return $stealResource;
     }
 
     /**
@@ -621,6 +653,47 @@ class BattleHandler
         $thirdResource = RESOURCE_DEUT;
         $db = $this->db;
         $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
+
+        $shares = $this->splitLoot($SortFleets, $AllCapacity, $stealResource);
+
+        foreach ($SortFleets as $FleetID => $Capacity) {
+            $share = $shares[$FleetID];
+            $statsHandler->increment($attackFleets[$FleetID]->userId(), AdvancedStatsEnum::RAIDED_METAL, $share[$firstResource]);
+            $statsHandler->increment($attackFleets[$FleetID]->userId(), AdvancedStatsEnum::RAIDED_CRYSTAL, $share[$secondResource]);
+            $statsHandler->increment($attackFleets[$FleetID]->userId(), AdvancedStatsEnum::RAIDED_DEUTERIUM, $share[$thirdResource]);
+
+            if ($defenderPlanet['planet_type'] != PlanetType::PirateBase->value) {
+                $statsHandler->increment($defenderPlanet['id_owner'], AdvancedStatsEnum::STOLEN_METAL, $share[$firstResource]);
+                $statsHandler->increment($defenderPlanet['id_owner'], AdvancedStatsEnum::STOLEN_CRYSTAL, $share[$secondResource]);
+                $statsHandler->increment($defenderPlanet['id_owner'], AdvancedStatsEnum::STOLEN_DEUTERIUM, $share[$thirdResource]);
+            }
+
+            $db->updateRows('FLEETS', [], ['id' => $FleetID], [], [
+                'resource_metal' => $share[$firstResource],
+                'resource_crystal' => $share[$secondResource],
+                'resource_deuterium' => $share[$thirdResource],
+            ]);
+            $db->updateRows('LOG_FLEETS', [], ['id' => $FleetID], [], [
+                'gained_metal' => $share[$firstResource],
+                'gained_crystal' => $share[$secondResource],
+                'gained_deuterium' => $share[$thirdResource],
+            ]);
+        }
+    }
+
+    /**
+     * Shares of the loot per fleet in proportion to the free capacity; the rounding remainder goes to the first
+     * fleets that still have room.
+     *
+     * @param array<int|string, int|float> $SortFleets free capacity by fleet id
+     * @param array<int, int|float> $stealResource loot by resource id
+     * @return array<int|string, array<int, int|float>> share by fleet id and resource id
+     */
+    private function splitLoot(array $SortFleets, int|float $AllCapacity, array $stealResource): array
+    {
+        $firstResource = RESOURCE_METAL;
+        $secondResource = RESOURCE_CRYSTAL;
+        $thirdResource = RESOURCE_DEUT;
 
         $shares = [];
         $remainder = [
@@ -647,29 +720,7 @@ class BattleHandler
             }
         }
 
-        foreach ($SortFleets as $FleetID => $Capacity) {
-            $share = $shares[$FleetID];
-            $statsHandler->increment($attackFleets[$FleetID]->userId(), AdvancedStatsEnum::RAIDED_METAL, $share[$firstResource]);
-            $statsHandler->increment($attackFleets[$FleetID]->userId(), AdvancedStatsEnum::RAIDED_CRYSTAL, $share[$secondResource]);
-            $statsHandler->increment($attackFleets[$FleetID]->userId(), AdvancedStatsEnum::RAIDED_DEUTERIUM, $share[$thirdResource]);
-
-            if ($defenderPlanet['planet_type'] != PlanetType::PirateBase->value) {
-                $statsHandler->increment($defenderPlanet['id_owner'], AdvancedStatsEnum::STOLEN_METAL, $share[$firstResource]);
-                $statsHandler->increment($defenderPlanet['id_owner'], AdvancedStatsEnum::STOLEN_CRYSTAL, $share[$secondResource]);
-                $statsHandler->increment($defenderPlanet['id_owner'], AdvancedStatsEnum::STOLEN_DEUTERIUM, $share[$thirdResource]);
-            }
-
-            $db->updateRows('FLEETS', [], ['id' => $FleetID], [], [
-                'resource_metal' => $share[$firstResource],
-                'resource_crystal' => $share[$secondResource],
-                'resource_deuterium' => $share[$thirdResource],
-            ]);
-            $db->updateRows('LOG_FLEETS', [], ['id' => $FleetID], [], [
-                'gained_metal' => $share[$firstResource],
-                'gained_crystal' => $share[$secondResource],
-                'gained_deuterium' => $share[$thirdResource],
-            ]);
-        }
+        return $shares;
     }
 
     /**

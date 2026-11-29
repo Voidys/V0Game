@@ -71,7 +71,6 @@ class LostPasswordController extends AbstractLoginController
     #[GameRoute('index', 'lost-password/reset', 'lostPassword', 'newPassword', ['GET', 'POST'])]
     public function newPassword(): Response
     {
-        $LNG = $this->state->LNG;
         $accountID		= $this->input()->int('u');
         $validationKey	= $this->input()->string('k');
 
@@ -79,17 +78,7 @@ class LostPasswordController extends AbstractLoginController
 
         $oldest = $this->state->runtime->timestamp - self::KEY_LIFETIME;
         if (!$this->state->request->isMethod('POST')) {
-            $sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE accountID = :accountID AND `key` = :validationKey AND `time` > :time AND hasChanged = 0;";
-            $isValid = $db->selectSingle($sql, [
-                ':accountID'		=> $accountID,
-                ':validationKey'	=> $validationKey,
-                ':time'				=> $oldest,
-            ], 'state');
-            if (empty($isValid)) {
-                return $this->invalidKey();
-            }
-
-            return $this->render('login/page.lostPassword.confirm.html.twig', ['accountID' => $accountID, 'validationKey' => $validationKey]);
+            return $this->showResetConfirmation($accountID, $validationKey, $oldest);
         }
 
         // single use: only the request that flips hasChanged gets to set the password
@@ -103,6 +92,39 @@ class LostPasswordController extends AbstractLoginController
             return $this->invalidKey();
         }
 
+        $newPassword = $this->storeNewPassword($accountID);
+
+        $sql = "SELECT accountname, email_2 as mail FROM %%ACCOUNTS%% WHERE id = :accountID;";
+        $accountData = $db->selectSingle($sql, [
+            ':accountID'	=> $accountID,
+        ]);
+
+        return $this->mailNewPassword($accountData, $newPassword);
+    }
+
+    /** GET of the mail link: shows the confirmation form when the key is valid, otherwise the invalid-key page. */
+    private function showResetConfirmation(mixed $accountID, string $validationKey, int $oldest): Response
+    {
+        $db = $this->db;
+
+        $sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE accountID = :accountID AND `key` = :validationKey AND `time` > :time AND hasChanged = 0;";
+        $isValid = $db->selectSingle($sql, [
+            ':accountID'		=> $accountID,
+            ':validationKey'	=> $validationKey,
+            ':time'				=> $oldest,
+        ], 'state');
+        if (empty($isValid)) {
+            return $this->invalidKey();
+        }
+
+        return $this->render('login/page.lostPassword.confirm.html.twig', ['accountID' => $accountID, 'validationKey' => $validationKey]);
+    }
+
+    /** Generates a new password, revokes the other sessions of the account and stores the hash; returns the plain password. */
+    private function storeNewPassword(mixed $accountID): string
+    {
+        $db = $this->db;
+
         $newPassword	= bin2hex(random_bytes(6));
         // the new password ends every other session of the account
         $this->sessions()->revokeAccountSessions((int) $accountID);
@@ -113,11 +135,17 @@ class LostPasswordController extends AbstractLoginController
             ':newPassword'	=> $this->accountUtil()->cryptPassword($newPassword),
         ]);
 
-        $sql = "SELECT accountname, email_2 as mail FROM %%ACCOUNTS%% WHERE id = :accountID;";
-        $accountData = $db->selectSingle($sql, [
-            ':accountID'	=> $accountID,
-        ]);
+        return $newPassword;
+    }
 
+    /**
+     * Mails the new password (or shows it on the page on systems without working mail).
+     *
+     * @param array<string, mixed> $accountData accountname and mail of the account
+     */
+    private function mailNewPassword(mixed $accountData, string $newPassword): Response
+    {
+        $LNG = $this->state->LNG;
         $config			= $this->configs->get();
 
         $MailRAW		= $LNG->getTemplate('email_lost_password_changed');
@@ -162,6 +190,45 @@ class LostPasswordController extends AbstractLoginController
         $accountname	= $this->input()->string('username', '', UTF8_SUPPORT);
         $mail		= $this->input()->string('mail', '', true);
 
+        if ($refusal = $this->resetRequestRefusal($accountname, $mail)) {
+            return $refusal;
+        }
+
+        $db = $this->db;
+
+        $sql = "SELECT id FROM %%ACCOUNTS%% WHERE accountname = :accountname AND email_2 = :mail;";
+        $accountID = $db->selectSingle($sql, [
+            ':accountname'	=> $accountname,
+            ':mail'		=> $mail,
+        ], 'id');
+
+        // an unused link younger than REQUEST_COOLDOWN blocks a new one (spam), an older one does not (lost mail)
+        $sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE accountID = :accountID AND time > :time AND hasChanged = 0;";
+        $recent = $db->selectSingle($sql, [
+            ':accountID'	=> (int) $accountID,
+            ':time'		=> ($this->state->runtime->timestamp - self::REQUEST_COOLDOWN),
+        ], 'state');
+
+        // unknown accounts, repeated requests and real ones get the same answer in the same time: key and mail are
+        // handled after the response was sent
+        if (!empty($accountID) && empty($recent)) {
+            $this->deferred?->add(function () use ($accountname, $mail, $accountID): void {
+                $validationKey = $this->storeResetRequest($accountID);
+                $this->sendResetMail($accountname, $mail, $accountID, $validationKey);
+            });
+        }
+
+        return $this->messageResponse($LNG['passwordValidMailSend'], [[
+            'label'	=> $LNG['passwordNext'],
+            'url'	=> './',
+        ]]);
+    }
+
+    /** The message page for a reset request that is refused before any lookup (no mail, bot check, rate limit, empty fields). */
+    private function resetRequestRefusal(string $accountname, string $mail): ?Response
+    {
+        $LNG = $this->state->LNG;
+
         $errorMessages	= [];
 
         if (empty($accountname)) {
@@ -200,34 +267,7 @@ class LostPasswordController extends AbstractLoginController
             ]]);
         }
 
-        $db = $this->db;
-
-        $sql = "SELECT id FROM %%ACCOUNTS%% WHERE accountname = :accountname AND email_2 = :mail;";
-        $accountID = $db->selectSingle($sql, [
-            ':accountname'	=> $accountname,
-            ':mail'		=> $mail,
-        ], 'id');
-
-        // an unused link younger than REQUEST_COOLDOWN blocks a new one (spam), an older one does not (lost mail)
-        $sql = "SELECT COUNT(*) as state FROM %%LOSTPASSWORD%% WHERE accountID = :accountID AND time > :time AND hasChanged = 0;";
-        $recent = $db->selectSingle($sql, [
-            ':accountID'	=> (int) $accountID,
-            ':time'		=> ($this->state->runtime->timestamp - self::REQUEST_COOLDOWN),
-        ], 'state');
-
-        // unknown accounts, repeated requests and real ones get the same answer in the same time: key and mail are
-        // handled after the response was sent
-        if (!empty($accountID) && empty($recent)) {
-            $this->deferred?->add(function () use ($accountname, $mail, $accountID): void {
-                $validationKey = $this->storeResetRequest($accountID);
-                $this->sendResetMail($accountname, $mail, $accountID, $validationKey);
-            });
-        }
-
-        return $this->messageResponse($LNG['passwordValidMailSend'], [[
-            'label'	=> $LNG['passwordNext'],
-            'url'	=> './',
-        ]]);
+        return null;
     }
 
     /**

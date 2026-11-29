@@ -56,7 +56,11 @@ final class DiscordWidget
         return isset($data['online']) ? $data : null;
     }
 
-    /** @return array{online: int, invite: ?string}|null */
+    /**
+     * Fetches the Discord widget of a guild; returns online count and invite link, or null on any failure.
+     *
+     * @return array{online: int, invite: ?string}|null
+     */
     private function request(string $guildId): ?array
     {
         try {

@@ -181,7 +181,11 @@ final class EventModifiers
         return $out;
     }
 
-    /** @return array<string, float> */
+    /**
+     * Multiplies the modifiers of all running events of a universe, limited to the allowed range, and caches the result.
+     *
+     * @return array<string, float>
+     */
     private function combined(int $universe): array
     {
         if (!isset($this->combined[$universe])) {

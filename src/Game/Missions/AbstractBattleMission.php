@@ -69,18 +69,7 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
 
         // return fleet if target planet deleted
         if ($targetPlanet == false) {
-            if ($this->deleteAcsWhenTargetIsGone && $this->_fleet['group'] != 0) {
-                $sql = 'DELETE %%AKS%%, %%USERS_TO_ACS%%
-                    FROM %%AKS%%
-                    LEFT JOIN %%USERS_TO_ACS%% ON `acsID` = %%AKS%%.id
-                    WHERE %%AKS%%.`id` = :acsId;';
-
-                $db->delete($sql, [
-                    ':acsId' => $this->_fleet['group'],
-                ]);
-            }
-            $this->setState(FLEET_RETURN);
-            $this->SaveFleet();
+            $this->returnFleetTargetGone();
             return null;
         }
 
@@ -89,22 +78,7 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
             return null;
         }
 
-        // select wreckfield to lock it, can be empty.
-        // The repair dock can only be built on planets (uni1_vars.onPlanetType = 1), never on moons, so the wrecks of
-        // a moon fight belong to the parent planet's dock. Battle, spy report and dock all use the parent planet id.
-        if ($targetPlanet['planet_type'] == PlanetType::Moon->value) {
-            $sql = "SELECT * FROM %%PLANETS%% WHERE `id_luna` = :planetId;";
-            $targetPlanetID = $db->selectSingle($sql, [
-                ':planetId' => $this->_fleet['end_id'],
-            ], 'id');
-        } else {
-            $targetPlanetID = $targetPlanet['id'];
-        }
-        $sql = "SELECT * FROM %%PLANET_WRECKFIELD%% 
-            WHERE `planetId` = :planetId FOR UPDATE;";
-        $db->selectSingle($sql, [
-            ':planetId' => $targetPlanetID,
-        ]);
+        $targetPlanetID = $this->lockWreckfield($targetPlanet);
 
         $sql = $this->targetUserWithSettings
             ? "SELECT * FROM %%USERS%% u 
@@ -125,6 +99,51 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
         );
 
         return [$targetUser, $targetPlanet, $targetPlanetID];
+    }
+
+    /**
+     * Locks the wreck field row of the target and returns the planet id it belongs to (the parent planet for a moon).
+     *
+     * @param array<string, mixed> $targetPlanet
+     */
+    private function lockWreckfield(array $targetPlanet): int|string
+    {
+        $db = $this->db;
+        // select wreckfield to lock it, can be empty.
+        // The repair dock can only be built on planets (uni1_vars.onPlanetType = 1), never on moons, so the wrecks of
+        // a moon fight belong to the parent planet's dock. Battle, spy report and dock all use the parent planet id.
+        if ($targetPlanet['planet_type'] == PlanetType::Moon->value) {
+            $sql = "SELECT * FROM %%PLANETS%% WHERE `id_luna` = :planetId;";
+            $targetPlanetID = $db->selectSingle($sql, [
+                ':planetId' => $this->_fleet['end_id'],
+            ], 'id');
+        } else {
+            $targetPlanetID = $targetPlanet['id'];
+        }
+        $sql = "SELECT * FROM %%PLANET_WRECKFIELD%% 
+            WHERE `planetId` = :planetId FOR UPDATE;";
+        $db->selectSingle($sql, [
+            ':planetId' => $targetPlanetID,
+        ]);
+        return $targetPlanetID;
+    }
+
+    /** Deletes the ACS group when configured and turns the fleet around because its target planet no longer exists. */
+    private function returnFleetTargetGone(): void
+    {
+        $db = $this->db;
+        if ($this->deleteAcsWhenTargetIsGone && $this->_fleet['group'] != 0) {
+            $sql = 'DELETE %%AKS%%, %%USERS_TO_ACS%%
+                    FROM %%AKS%%
+                    LEFT JOIN %%USERS_TO_ACS%% ON `acsID` = %%AKS%%.id
+                    WHERE %%AKS%%.`id` = :acsId;';
+
+            $db->delete($sql, [
+                ':acsId' => $this->_fleet['group'],
+            ]);
+        }
+        $this->setState(FLEET_RETURN);
+        $this->SaveFleet();
     }
 
     /**
@@ -167,35 +186,15 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
      */
     protected function recordResultStats(BattleSetup $setup, BattleResult $combatResult, int|float $units): array
     {
-        $db = $this->db;
         $userAttack = $setup->userAttack;
         $userDefend = $setup->userDefend;
-        $mainAttacker = $setup->mainAttacker;
 
         switch ($combatResult->won) {
             case ATTACKER:
                 // Win
                 $class = ['raportWin', 'raportLose'];
 
-                $sql = "SELECT dpath, css_dpath FROM %%USERS_SETTINGS%% WHERE user_id = :id;";
-                $theme = $db->select($sql, [
-                    ':id' => $mainAttacker,
-                ])[0];
-
-                if ($theme['dpath'] == "SetSail" && $theme['css_dpath'] == "SetSail") {
-                    $this->statsHandler->increment($mainAttacker, AdvancedStatsEnum::SET_SAIL_WINS, 1);
-                }
-
-                foreach ($userAttack as $attackerId => $fleet) {
-                    $this->statsHandler->increment($attackerId, AdvancedStatsEnum::WONS, 1);
-                    $this->statsHandler->setTimestamp($attackerId, AdvancedStatsEnum::FIRST_ATTACK_WIN, $this->_fleet['arrival_time']);
-                    if ($units > 1000000) {
-                        $this->statsHandler->setTimestamp($attackerId, AdvancedStatsEnum::FIRST_BIG_ATTACK_WIN, $this->_fleet['arrival_time']);
-                    }
-                }
-                foreach ($userDefend as $defenderId => $fleet) {
-                    $this->statsHandler->increment($defenderId, AdvancedStatsEnum::LOOS, 1);
-                }
+                $this->recordAttackerWin($setup, $units);
                 break;
             case DEFENDER:
                 // Lose
@@ -226,6 +225,37 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
         }
 
         return $class;
+    }
+
+    /** Counts the win of all attackers and the loss of all defenders (first-win and big-win timestamps, set-sail win). */
+    private function recordAttackerWin(BattleSetup $setup, int|float $units): void
+    {
+        $this->countSetSailWin($setup->mainAttacker);
+
+        foreach ($setup->userAttack as $attackerId => $fleet) {
+            $this->statsHandler->increment($attackerId, AdvancedStatsEnum::WONS, 1);
+            $this->statsHandler->setTimestamp($attackerId, AdvancedStatsEnum::FIRST_ATTACK_WIN, $this->_fleet['arrival_time']);
+            if ($units > 1000000) {
+                $this->statsHandler->setTimestamp($attackerId, AdvancedStatsEnum::FIRST_BIG_ATTACK_WIN, $this->_fleet['arrival_time']);
+            }
+        }
+        foreach ($setup->userDefend as $defenderId => $fleet) {
+            $this->statsHandler->increment($defenderId, AdvancedStatsEnum::LOOS, 1);
+        }
+    }
+
+    /** Counts a set-sail win when the main attacker uses the SetSail theme. */
+    private function countSetSailWin(mixed $mainAttacker): void
+    {
+        $db = $this->db;
+        $sql = "SELECT dpath, css_dpath FROM %%USERS_SETTINGS%% WHERE user_id = :id;";
+        $theme = $db->select($sql, [
+            ':id' => $mainAttacker,
+        ])[0];
+
+        if ($theme['dpath'] == "SetSail" && $theme['css_dpath'] == "SetSail") {
+            $this->statsHandler->increment($mainAttacker, AdvancedStatsEnum::SET_SAIL_WINS, 1);
+        }
     }
 
     /**

@@ -20,21 +20,15 @@ class ServerInfoSystem
     ) {}
 
     /**
+     * Returns OS, PHP settings, CPU, load, uptime, memory and disk facts of the server for the admin page.
+     *
      * @return array<string, mixed>
      */
     public function server(): array
     {
         $root = $this->state->runtime->rootPath;
 
-        $cpuCores = null;
-        $cpuModel = null;
-        $cpuinfo = SafeFile::read('/proc/cpuinfo');
-        if (is_string($cpuinfo) && $cpuinfo !== '') {
-            $cpuCores = preg_match_all('/^processor\s*:/m', $cpuinfo) ?: null;
-            if (preg_match('/^model name\s*:\s*(.+)$/m', $cpuinfo, $m)) {
-                $cpuModel = trim($m[1]);
-            }
-        }
+        [$cpuCores, $cpuModel] = $this->cpu();
 
         $load = function_exists('sys_getloadavg') ? sys_getloadavg() : false;
         $uptime = null;
@@ -43,20 +37,8 @@ class ServerInfoSystem
             $uptime = ServerInfoFormat::duration((int) $m[1]);
         }
 
-        $memory = null;
-        $meminfo = SafeFile::read('/proc/meminfo');
-        if (is_string($meminfo) && preg_match('/^MemTotal:\s+(\d+) kB/m', $meminfo, $t) && preg_match('/^MemAvailable:\s+(\d+) kB/m', $meminfo, $a)) {
-            $total = (int) $t[1] * 1024;
-            $avail = (int) $a[1] * 1024;
-            $memory = ['total' => ServerInfoFormat::bytes($total), 'free' => ServerInfoFormat::bytes($avail), 'usedPct' => $total > 0 ? (int) round(($total - $avail) / $total * 100) : 0];
-        }
-
-        $diskTotal = is_dir($root) ? disk_total_space($root) : false;
-        $diskFree = is_dir($root) ? disk_free_space($root) : false;
-        $disk = null;
-        if ($diskTotal !== false && $diskFree !== false && $diskTotal > 0) {
-            $disk = ['total' => ServerInfoFormat::bytes($diskTotal), 'free' => ServerInfoFormat::bytes($diskFree), 'usedPct' => (int) round(($diskTotal - $diskFree) / $diskTotal * 100)];
-        }
+        $memory = $this->memory();
+        $disk = $this->disk($root);
 
         $iniRealpath = (string) ini_get('realpath_cache_size');
 
@@ -85,6 +67,63 @@ class ServerInfoSystem
     }
 
     /**
+     * CPU core count and model from /proc/cpuinfo.
+     *
+     * @return array{0: int|null, 1: string|null} cores, model
+     */
+    private function cpu(): array
+    {
+        $cpuCores = null;
+        $cpuModel = null;
+        $cpuinfo = SafeFile::read('/proc/cpuinfo');
+        if (is_string($cpuinfo) && $cpuinfo !== '') {
+            $cpuCores = preg_match_all('/^processor\s*:/m', $cpuinfo) ?: null;
+            if (preg_match('/^model name\s*:\s*(.+)$/m', $cpuinfo, $m)) {
+                $cpuModel = trim($m[1]);
+            }
+        }
+
+        return [$cpuCores, $cpuModel];
+    }
+
+    /**
+     * Memory figures from /proc/meminfo.
+     *
+     * @return array<string, mixed>|null total, free, usedPct
+     */
+    private function memory(): ?array
+    {
+        $memory = null;
+        $meminfo = SafeFile::read('/proc/meminfo');
+        if (is_string($meminfo) && preg_match('/^MemTotal:\s+(\d+) kB/m', $meminfo, $t) && preg_match('/^MemAvailable:\s+(\d+) kB/m', $meminfo, $a)) {
+            $total = (int) $t[1] * 1024;
+            $avail = (int) $a[1] * 1024;
+            $memory = ['total' => ServerInfoFormat::bytes($total), 'free' => ServerInfoFormat::bytes($avail), 'usedPct' => $total > 0 ? (int) round(($total - $avail) / $total * 100) : 0];
+        }
+
+        return $memory;
+    }
+
+    /**
+     * Disk figures of the project root.
+     *
+     * @return array<string, mixed>|null total, free, usedPct
+     */
+    private function disk(string $root): ?array
+    {
+        $diskTotal = is_dir($root) ? disk_total_space($root) : false;
+        $diskFree = is_dir($root) ? disk_free_space($root) : false;
+        $disk = null;
+        if ($diskTotal !== false && $diskFree !== false && $diskTotal > 0) {
+            $disk = ['total' => ServerInfoFormat::bytes($diskTotal), 'free' => ServerInfoFormat::bytes($diskFree), 'usedPct' => (int) round(($diskTotal - $diskFree) / $diskTotal * 100)];
+        }
+
+        return $disk;
+    }
+
+    /**
+     * Lists the required and optional PHP extensions and whether each one is loaded.
+     *
      * @return list<array{name: string, loaded: bool, required: bool}>
      */
     public function extensions(): array
@@ -101,6 +140,8 @@ class ServerInfoSystem
     }
 
     /**
+     * Returns OPcache memory and hit-rate figures, or null when OPcache is off or not queryable.
+     *
      * @return array{used: string, total: string, free: string, usedPct: int, hitRate: string, scripts: string, wasted: string}|null null when OPcache is off or not queryable
      */
     public function opcache(): ?array

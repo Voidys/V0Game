@@ -23,6 +23,8 @@ final class DatabaseConfig
     ) {}
 
     /**
+     * Returns the database settings from config/game.php, overridden by the database URL and table prefix if set.
+     *
      * @return array<string, string>
      */
     public function get(): array

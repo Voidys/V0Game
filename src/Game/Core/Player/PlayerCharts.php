@@ -156,26 +156,8 @@ class PlayerCharts
      */
     public function getAllianceChartPoints(int $allyId, array $USER, int $timespan = TIME_1_MONTH * 12): array
     {
-        $db = $this->db;
+        $rows = $this->loadAllianceHistory($allyId, $timespan);
 
-        $sql = "SELECT 
-                s.`id_owner`,
-                u.`username`,
-                s.`timestamp`, 
-                s.`total_points`
-            FROM %%STATPOINTS_HISTORY%% s
-            JOIN %%USERS%% u ON s.`id_owner` = u.`id`
-            WHERE s.`id_ally` = :allyId
-            AND s.`timestamp` BETWEEN :startTime AND :now
-            ORDER BY s.`timestamp`
-        ";
-        $rows = $db->select($sql, [
-            ':allyId' => $allyId,
-            ':startTime' => $this->state->runtime->timestamp - $timespan,
-            ':now' => $this->state->runtime->timestamp - TIME_24_HOURS,
-        ]);
-
-        $usersData   = [];
         $allTimestamps = [];
 
         foreach ($rows as $r) {
@@ -195,6 +177,52 @@ class PlayerCharts
             $timesAgo[] = $this->formatChartAgo((int) $ts, $LNG, $useDays);
         }
 
+        $usersData = $this->buildMemberDatasets($rows, $timestamps);
+
+        return [
+            'timesFormated' => $timesFormated,
+            'timesAgo'      => $timesAgo,
+            'dataSets'      => array_values($usersData),
+        ];
+    }
+
+    /**
+     * Loads the total-points history rows of all alliance members.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function loadAllianceHistory(int $allyId, int $timespan): array
+    {
+        $db = $this->db;
+
+        $sql = "SELECT 
+                s.`id_owner`,
+                u.`username`,
+                s.`timestamp`, 
+                s.`total_points`
+            FROM %%STATPOINTS_HISTORY%% s
+            JOIN %%USERS%% u ON s.`id_owner` = u.`id`
+            WHERE s.`id_ally` = :allyId
+            AND s.`timestamp` BETWEEN :startTime AND :now
+            ORDER BY s.`timestamp`
+        ";
+        return $db->select($sql, [
+            ':allyId' => $allyId,
+            ':startTime' => $this->state->runtime->timestamp - $timespan,
+            ':now' => $this->state->runtime->timestamp - TIME_24_HOURS,
+        ]);
+    }
+
+    /**
+     * Builds one chart dataset per member, with a colour each.
+     *
+     * @param array<int, array<string, mixed>> $rows
+     * @param array<int, mixed> $timestamps sorted distinct timestamps
+     * @return array<mixed>
+     */
+    private function buildMemberDatasets(array $rows, array $timestamps): array
+    {
+        $usersData = [];
         foreach ($rows as $r) {
             $uid = $r['id_owner'];
             if (!isset($usersData[$uid])) {
@@ -219,11 +247,7 @@ class PlayerCharts
         }
         unset($u);
 
-        return [
-            'timesFormated' => $timesFormated,
-            'timesAgo'      => $timesAgo,
-            'dataSets'      => array_values($usersData),
-        ];
+        return $usersData;
     }
 
     private function formatChartHoursAgo(int $timestamp, $LNG): string

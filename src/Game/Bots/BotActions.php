@@ -125,6 +125,7 @@ class BotActions
      * The moon at the coordinates of a planet of the bot, null when there is none (or the knob `moons` is off).
      *
      * @param array<string, mixed> $planet
+     * @return array<string, mixed>|null
      */
     public function moonOf(array $planet): ?array
     {
@@ -489,37 +490,12 @@ class BotActions
     {
         $e = $this->elements();
 
-        $targetPlanetData = ['id' => 0, 'id_owner' => 0];
-        $misInfo = [
-            'galaxy' => $galaxy,
-            'system' => $system,
-            'planet' => $pos,
-            'planettype' => 1,
-            'IsAKS' => 0,
-            'Ship' => $fleetArray,
-        ];
-        $available = $this->fleetFunctions()->getFleetMissions($this->user, $misInfo, $targetPlanetData);
-        if (!in_array($mission, $available['MissionSelector'])) {
-            return null;
-        }
-        if ($stayHours > 0 && !isset($available['StayBlock'][$stayHours])) {
+        $available = $this->availableMissions($planet, $fleetArray, $mission, $galaxy, $system, $pos, $stayHours);
+        if ($available === null) {
             return null;
         }
 
-        foreach ($fleetArray as $ship => $count) {
-            if ($count < 1 || $count > $planet[$e->column($ship)]) {
-                return null;
-            }
-        }
-
-        $distance = $this->fleetFunctions()->getTargetDistance(
-            [$planet['galaxy'], $planet['system'], $planet['planet']],
-            [$galaxy, $system, $pos],
-        );
-        $maxSpeed = $this->fleetFunctions()->getFleetMaxSpeed($fleetArray, $this->user);
-        $speedFactor = $this->fleetFunctions()->getGameSpeedFactor();
-        $duration = $this->fleetFunctions()->getMissionDuration(max(1, min(10, $speedSetting)), $maxSpeed, $distance, $speedFactor, $this->user);
-        $consumption = $this->fleetFunctions()->getFleetConsumption($fleetArray, $duration, $distance, $this->user, $speedFactor);
+        [$duration, $consumption] = $this->planTrip($fleetArray, $planet, $galaxy, $system, $pos, $speedSetting);
         if ($planet[$e->column(903)] < $consumption) {
             return null;
         }
@@ -561,6 +537,64 @@ class BotActions
         $planet[$e->column(903)] -= $consumption;
 
         return $id;
+    }
+
+    /**
+     * Checks the mission, the stay time and the ship counts against the planet.
+     *
+     * @param array<string, mixed> $planet
+     * @param array<int, int> $fleetArray ship id => count
+     * @return array<string, mixed>|null the available missions/stay blocks, null when the fleet can't be sent
+     */
+    private function availableMissions(array $planet, array $fleetArray, int $mission, int $galaxy, int $system, int $pos, int $stayHours): ?array
+    {
+        $e = $this->elements();
+
+        $targetPlanetData = ['id' => 0, 'id_owner' => 0];
+        $misInfo = [
+            'galaxy' => $galaxy,
+            'system' => $system,
+            'planet' => $pos,
+            'planettype' => 1,
+            'IsAKS' => 0,
+            'Ship' => $fleetArray,
+        ];
+        $available = $this->fleetFunctions()->getFleetMissions($this->user, $misInfo, $targetPlanetData);
+        if (!in_array($mission, $available['MissionSelector'])) {
+            return null;
+        }
+        if ($stayHours > 0 && !isset($available['StayBlock'][$stayHours])) {
+            return null;
+        }
+
+        foreach ($fleetArray as $ship => $count) {
+            if ($count < 1 || $count > $planet[$e->column($ship)]) {
+                return null;
+            }
+        }
+
+        return $available;
+    }
+
+    /**
+     * Flight duration and deuterium consumption of the trip to the target.
+     *
+     * @param array<int, int> $fleetArray ship id => count
+     * @param array<string, mixed> $planet
+     * @return array{0: mixed, 1: mixed} duration, consumption
+     */
+    private function planTrip(array $fleetArray, array $planet, int $galaxy, int $system, int $pos, int $speedSetting): array
+    {
+        $distance = $this->fleetFunctions()->getTargetDistance(
+            [$planet['galaxy'], $planet['system'], $planet['planet']],
+            [$galaxy, $system, $pos],
+        );
+        $maxSpeed = $this->fleetFunctions()->getFleetMaxSpeed($fleetArray, $this->user);
+        $speedFactor = $this->fleetFunctions()->getGameSpeedFactor();
+        $duration = $this->fleetFunctions()->getMissionDuration(max(1, min(10, $speedSetting)), $maxSpeed, $distance, $speedFactor, $this->user);
+        $consumption = $this->fleetFunctions()->getFleetConsumption($fleetArray, $duration, $distance, $this->user, $speedFactor);
+
+        return [$duration, $consumption];
     }
 
     /** Expedition module on in the universe, a free fleet slot and the expedition limit not reached. */
@@ -697,7 +731,11 @@ class BotActions
         return $renamed;
     }
 
-    /** @return string[] the default colony names (translation key `fcp_colony`) of all languages, read once from translations/*.yaml */
+    /**
+     * Returns the default colony names of all languages, read once from the translation files.
+     *
+     * @return string[] the default colony names (translation key `fcp_colony`) of all languages, read once from translations/*.yaml
+     */
     private function defaultColonyNames(): array
     {
         static $names = null;

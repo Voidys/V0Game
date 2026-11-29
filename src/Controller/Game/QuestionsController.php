@@ -146,6 +146,8 @@ class QuestionsController extends AbstractGameController
     }
 
     /**
+     * Builds one help entry with its table of contents (h2 headings) and a plain-text copy for the search.
+     *
      * @return array{id: int, title: string, body: string, text: string, toc: list<array{id: string, title: string}>}
      */
     private function entryData(int $id, string $title, string $body): array

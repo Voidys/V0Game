@@ -19,6 +19,8 @@ class ServerInfoDatabase
     ) {}
 
     /**
+     * Returns MySQL version, size, ten largest tables, migration state and live status values for the admin page.
+     *
      * @return array<string, mixed>
      */
     public function database(): array

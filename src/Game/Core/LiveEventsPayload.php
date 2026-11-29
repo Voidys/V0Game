@@ -12,6 +12,8 @@ namespace App\Game\Core;
 final class LiveEventsPayload
 {
     /**
+     * Turns the fleet event table into a plain-data payload with a hostile count and a change hash.
+     *
      * @param array<string, array<string, mixed>> $table event table keyed by event time + fleet id
      * @return array{events: list<array<string, mixed>>, hostile: int, hash: string}
      */

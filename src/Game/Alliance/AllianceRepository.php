@@ -29,7 +29,11 @@ class AllianceRepository
         protected Singleton $state,
     ) {}
 
-    /** @return array<string, mixed>|null the alliance row, null when it does not exist */
+    /**
+     * Returns the alliance row of the current universe, or null when it does not exist.
+     *
+     * @return array<string, mixed>|null the alliance row, null when it does not exist
+     */
     public function find(int|string $allianceId): ?array
     {
         $sql = 'SELECT * FROM %%ALLIANCE%% WHERE id = :allianceId AND ally_universe = :universe;';
@@ -102,7 +106,11 @@ class AllianceRepository
         ], 'total_points');
     }
 
-    /** @return list<int|string> ids of all members */
+    /**
+     * Returns the user ids of all members of an alliance.
+     *
+     * @return list<int|string> ids of all members
+     */
     public function memberIds(int|string $allianceId): array
     {
         $sql = "SELECT id FROM %%USERS%% WHERE ally_id = :allyID;";
@@ -112,7 +120,11 @@ class AllianceRepository
         ]), 'id');
     }
 
-    /** @return list<array<string, mixed>> members whose rank carries the DIPLOMATIC right (id, username, rankName) */
+    /**
+     * Returns the members whose rank has the diplomatic right.
+     *
+     * @return list<array<string, mixed>> members whose rank carries the DIPLOMATIC right (id, username, rankName)
+     */
     public function diplomats(int|string $allianceId): array
     {
         $sql = "SELECT u.id, u.username, r.rankName FROM %%USERS%% u
@@ -153,7 +165,11 @@ class AllianceRepository
         ], 'rankName');
     }
 
-    /** @return array<int|string, string> rankID => rankName of an alliance */
+    /**
+     * Returns the rank names of an alliance, keyed by rank id.
+     *
+     * @return array<int|string, string> rankID => rankName of an alliance
+     */
     public function rankNames(int|string $allianceId): array
     {
         $sql = "SELECT rankID, rankName FROM %%ALLIANCE_RANK%% WHERE allianceId = :AllianceID";

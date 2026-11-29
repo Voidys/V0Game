@@ -1556,3 +1556,14 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 ## 194. Release 1.26.15
 
 - `install/VERSION` 1.26.15 (tag `v1.26.15`): engagement audit round 2 and its verification fixes (step 193, migrations 1795600700–1795600720).
+
+## 195. Code breakdown: no method body over 50 lines
+
+- 237 methods in `src/` split into named private helpers (one-line docblock each); public/protected signatures, SQL, side-effect order and random-draw order unchanged.
+- `tools/ci/long-methods-check.php`: limit 80 → 50 (optional 2nd arg), measures the body (`{` to `}`), skips pure `return [...]` data methods, accepts a single file; CI step renamed.
+- Schema field lists `UniRelicsFields`/`UniSeasonsFields` became single `return [...]` with option helpers.
+- `MissionCaseTrade`: duplicated seller/buyer hold branches merged into `holdForTrade()`.
+- New helpers typed for PHPStan level 6; baseline entries moved/recounted with the code (no new ignores).
+- Docblocks: every complex function in `src/` (2698) now starts with a plain one-line summary (116 tag-only/too-short ones filled in); the 31 long uncommented functions in `public/scripts/` got a one-line `/** */` summary.
+- `CONTRIBUTING.md`: code tour for forks and new developers (layout, request flow, fleet flow, conventions, checks); linked from README.
+- Verified: phpunit 1445 green, PHPStan clean on touched files, 135 logged-in game/admin/account pages HTML-identical to the previous release (normalized crawl).

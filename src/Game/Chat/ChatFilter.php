@@ -28,6 +28,8 @@ final class ChatFilter
     private array $allowedDomains = [];
 
     /**
+     * Compiles the blocked words into whole-word patterns and cleans up the list of allowed link domains.
+     *
      * @param string $words one blocked word or pattern per line (`*` stands for any letters, matching is case-insensitive, whole words only)
      * @param list<string> $allowedDomains domains that are not treated as links (e.g. the game's own host; subdomains are allowed too)
      */

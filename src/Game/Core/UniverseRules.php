@@ -125,7 +125,11 @@ class UniverseRules
         ]);
     }
 
-    /** @return list<array{label: string, value: int|float|string|bool, unit: string}> */
+    /**
+     * Builds the rule rows about galaxy size, map shape and the number of planets a player may own.
+     *
+     * @return list<array{label: string, value: int|float|string|bool, unit: string}>
+     */
     private function galaxy(Config $config): array
     {
         $rows = $this->rows($config, [
@@ -161,7 +165,11 @@ class UniverseRules
         ]);
     }
 
-    /** @return list<array{label: string, value: int|float|string|bool, unit: string}> */
+    /**
+     * Builds the rule rows about debris, moon chance, bashing limits and (with the repair dock) wreck fields.
+     *
+     * @return list<array{label: string, value: int|float|string|bool, unit: string}>
+     */
     private function combat(Config $config): array
     {
         $rows = $this->rows($config, [
@@ -186,7 +194,11 @@ class UniverseRules
         return $rows;
     }
 
-    /** @return list<array{label: string, value: int|float|string|bool, unit: string}> */
+    /**
+     * Builds the newbie and rebuild protection rule rows; only the switch row when protection is off.
+     *
+     * @return list<array{label: string, value: int|float|string|bool, unit: string}>
+     */
     private function protection(Config $config): array
     {
         if (!isset($config->noob_protection)) {
@@ -208,7 +220,11 @@ class UniverseRules
         ]));
     }
 
-    /** @return list<array{label: string, value: int|float|string|bool, unit: string}> */
+    /**
+     * Builds the vacation mode rows and the account auto-delete rows that are switched on.
+     *
+     * @return list<array{label: string, value: int|float|string|bool, unit: string}>
+     */
     private function vacation(Config $config): array
     {
         $rows = $this->rows($config, [

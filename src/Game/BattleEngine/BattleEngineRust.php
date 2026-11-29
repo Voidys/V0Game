@@ -214,56 +214,26 @@ class BattleEngineRust extends AbstractBattleEngine
 
         $won = $this->outcomeOf($decoded['outcome']);
 
-        $rounds = $decoded['rounds'];
-
-        // Snapshot for the report before mission cases unset() fully destroyed
-        // fleets from $attackers/$defenders (keys must match Roundstats fleet IDs)
-        $rounds[0]['attackers'] = BattleFleet::listToArrays($attackers);
-        $rounds[0]['defenders'] = BattleFleet::listToArrays($defenders);
+        $rounds = $this->snapshotRounds($decoded['rounds'], $attackers, $defenders);
 
         $stats = $this->collectKillStats($rounds);
 
-        $debris = [
-            'attacker' => [
-                901 => 0,
-                902 => 0,
-            ],
-            'defender' => [
-                901 => 0,
-                902 => 0,
-            ],
-        ];
+        $debris = ['attacker' => [901 => 0, 902 => 0], 'defender' => [901 => 0, 902 => 0]];
 
         $totalLost = ['attacker' => 0, 'defender' => 0];
-        $unitsLost = ['attacker' => [], 'defender' => []];
-        $capacityLost = ['attacker' => [], 'defender' => []];
-        // every participating user is listed, also without losses (as the PHP engine does)
-        foreach (['attacker' => $attackers, 'defender' => $defenders] as $side => $fleets) {
-            foreach ($fleets as $fleet) {
-                $unitsLost[$side][$fleet->userId()] ??= 0;
-                $capacityLost[$side][$fleet->userId()] ??= 0;
-            }
-        }
+        [$unitsLost, $capacityLost] = $this->initLossLedgers($attackers, $defenders);
 
         $this->applyAttackerLosses($stats, $attackers, $defenders, $sim, $statsHandler, $config, $debris, $totalLost, $unitsLost, $capacityLost);
 
         // wreckfield requirements
-        $defendingPlayer = [
-            'lost' => 0,
-        ];
+        $defendingPlayer = ['lost' => 0];
         [$repairedDef, $wreckfield] = $this->applyDefenderLosses($stats, $rounds, $defenders, $sim, $statsHandler, $config, $debris, $totalLost, $unitsLost, $capacityLost, $defendingPlayer);
 
         if (!$sim && $defenders[0]->userId() != 0) {
             $this->recordFightStats($statsHandler, $attackers, $defenders, $debris, $totalLost, $unitsLost);
         }
 
-        if (!$this->viewHelpers()->isModuleAvailable(MODULE_REPAIR_DOCK)
-            || $defenders[0]->userId() === 0
-            || !isset($defenders[0]->currentTotalFleetState['totalUnits'])
-            || $defenders[0]->currentTotalFleetState['totalUnits'] <= 0
-            || (!empty($defenders[0]->player['wreckfield_cooldown_until']) && $defenders[0]->player['wreckfield_cooldown_until'] > $this->state->runtime->timestamp)
-            || $defendingPlayer['lost'] < $config->wreckfield_min_units
-            || $defendingPlayer['lost'] / $defenders[0]->currentTotalFleetState['totalUnits'] < ($config->wreckfield_min_percent / 100)) {
+        if ($this->wreckfieldBlocked($defenders, $defendingPlayer, $config)) {
             $wreckfield = [];
         }
 
@@ -276,6 +246,63 @@ class BattleEngineRust extends AbstractBattleEngine
             $wreckfield,
             microtime(true) - $executionTime,
         );
+    }
+
+    /**
+     * Adds the fleets' start state to round 0 for the report, before mission cases unset() destroyed fleets.
+     *
+     * @param array<int, array<string, mixed>> $rounds
+     * @param array<int|string, BattleFleet> $attackers
+     * @param array<int|string, BattleFleet> $defenders
+     * @return array<int, array<string, mixed>>
+     */
+    private function snapshotRounds(array $rounds, array $attackers, array $defenders): array
+    {
+        // Snapshot for the report before mission cases unset() fully destroyed
+        // fleets from $attackers/$defenders (keys must match Roundstats fleet IDs)
+        $rounds[0]['attackers'] = BattleFleet::listToArrays($attackers);
+        $rounds[0]['defenders'] = BattleFleet::listToArrays($defenders);
+
+        return $rounds;
+    }
+
+    /**
+     * Builds the per-user lost units / lost capacity ledgers; every participating user is listed, also without losses.
+     *
+     * @param array<int|string, BattleFleet> $attackers
+     * @param array<int|string, BattleFleet> $defenders
+     * @return array{0: array<string, array<int|string, int|float>>, 1: array<string, array<int|string, int|float>>} units lost, capacity lost
+     */
+    private function initLossLedgers(array $attackers, array $defenders): array
+    {
+        $unitsLost = ['attacker' => [], 'defender' => []];
+        $capacityLost = ['attacker' => [], 'defender' => []];
+        // every participating user is listed, also without losses (as the PHP engine does)
+        foreach (['attacker' => $attackers, 'defender' => $defenders] as $side => $fleets) {
+            foreach ($fleets as $fleet) {
+                $unitsLost[$side][$fleet->userId()] ??= 0;
+                $capacityLost[$side][$fleet->userId()] ??= 0;
+            }
+        }
+
+        return [$unitsLost, $capacityLost];
+    }
+
+    /**
+     * True when the wreck field requirements are not met (module off, no real defender, cooldown, too few losses).
+     *
+     * @param array<int|string, BattleFleet> $defenders
+     * @param array{lost: int|float} $defendingPlayer
+     */
+    private function wreckfieldBlocked(array $defenders, array $defendingPlayer, object $config): bool
+    {
+        return !$this->viewHelpers()->isModuleAvailable(MODULE_REPAIR_DOCK)
+            || $defenders[0]->userId() === 0
+            || !isset($defenders[0]->currentTotalFleetState['totalUnits'])
+            || $defenders[0]->currentTotalFleetState['totalUnits'] <= 0
+            || (!empty($defenders[0]->player['wreckfield_cooldown_until']) && $defenders[0]->player['wreckfield_cooldown_until'] > $this->state->runtime->timestamp)
+            || $defendingPlayer['lost'] < $config->wreckfield_min_units
+            || $defendingPlayer['lost'] / $defenders[0]->currentTotalFleetState['totalUnits'] < ($config->wreckfield_min_percent / 100);
     }
 
     /**
@@ -467,18 +494,7 @@ class BattleEngineRust extends AbstractBattleEngine
         // wreckfield ships
         $wreckfield = [];
 
-        // the defense rebuild rolls in the order of the PHP engine: units in the order of the fleet, not of the first loss
-        foreach ($stats['defender'] as $fleetID => $defender) {
-            if (isset($defender['lost'], $rounds[0]['defenders'][$fleetID]['unit'])) {
-                $ordered = [];
-                foreach (array_keys($rounds[0]['defenders'][$fleetID]['unit']) as $element) {
-                    if (isset($defender['lost'][$element])) {
-                        $ordered[$element] = $defender['lost'][$element];
-                    }
-                }
-                $stats['defender'][$fleetID]['lost'] = $ordered + $defender['lost'];
-            }
-        }
+        $stats['defender'] = $this->orderDefenderLosses($stats['defender'], $rounds);
 
         foreach ($stats['defender'] as $fleetID => $defender) {
             foreach ($defender['lost'] ?? [] as $element => $amount) {
@@ -491,28 +507,7 @@ class BattleEngineRust extends AbstractBattleEngine
 
                 $giveback = 0;
                 if ($fleetID === 0) {
-                    if ($element < 300 && $this->viewHelpers()->isModuleAvailable(MODULE_REPAIR_DOCK)) { // fleet
-                        $wreckfield[$element] = floor($amount * (1 - ($config->fleet_debris_percentage / 100)));
-                        $defendingPlayer['lost'] += $amount * ($e->cost($element)->metal + $e->cost($element)->crystal);
-                    }
-
-                    if ($element >= 400) { // defence
-                        if ($amount > 10) {
-                            $giveback = ceil($amount * (rand(60, 80) / 100));
-                        } else {
-                            for ($i = 0; $i < $amount; $i++) {
-                                if (rand(1, 100) <= 70) {
-                                    $giveback += 1;
-                                }
-                            }
-                        }
-                        $defenders[$fleetID]->units[$element] += $giveback;
-                        $repairedDef[$element]['units'] = $giveback;
-                        $repairedDef[$element]['percent'] = $giveback / $amount * 100;
-                        if (!$sim) {
-                            $statsHandler->increment($defenders[0]->userId(), AdvancedStatsEnum::getRepaired($element), $giveback);
-                        }
-                    }
+                    $giveback = $this->applyPlanetLoss($element, $amount, $defenders, $sim, $statsHandler, $config, $repairedDef, $wreckfield, $defendingPlayer);
                 }
 
                 $debris['defender'][RESOURCE_METAL] += $e->cost($element)->metal * ($amount - $giveback) * (($element < 400 ? $config->fleet_debris_percentage : $config->def_debris_percentage) / 100);
@@ -537,6 +532,70 @@ class BattleEngineRust extends AbstractBattleEngine
         }
 
         return [$repairedDef, $wreckfield];
+    }
+
+    /**
+     * Reorders each defender's lost units to the fleet order, so the defense rebuild rolls in the PHP engine's order.
+     *
+     * @param array<int|string, array<string, mixed>> $defenderStats
+     * @param array<int, array<string, mixed>> $rounds
+     * @return array<int|string, array<string, mixed>>
+     */
+    private function orderDefenderLosses(array $defenderStats, array $rounds): array
+    {
+        // the defense rebuild rolls in the order of the PHP engine: units in the order of the fleet, not of the first loss
+        foreach ($defenderStats as $fleetID => $defender) {
+            if (isset($defender['lost'], $rounds[0]['defenders'][$fleetID]['unit'])) {
+                $ordered = [];
+                foreach (array_keys($rounds[0]['defenders'][$fleetID]['unit']) as $element) {
+                    if (isset($defender['lost'][$element])) {
+                        $ordered[$element] = $defender['lost'][$element];
+                    }
+                }
+                $defenderStats[$fleetID]['lost'] = $ordered + $defender['lost'];
+            }
+        }
+
+        return $defenderStats;
+    }
+
+    /**
+     * Planet-only part of a defender loss: wreck field candidates for ships, the defense rebuild (rolls rand()).
+     *
+     * @param array<int|string, BattleFleet> $defenders
+     * @param array<int|string, array{units: int|float, percent?: int|float}> $repairedDef out
+     * @param array<int|string, int|float> $wreckfield out
+     * @param array{lost: int|float} $defendingPlayer out
+     * @return int|float the rebuilt amount of the element
+     */
+    private function applyPlanetLoss(int|string $element, int|float $amount, array $defenders, bool $sim, AdvancedStatsHandler $statsHandler, object $config, array &$repairedDef, array &$wreckfield, array &$defendingPlayer): int|float
+    {
+        $e = $this->elements();
+        $giveback = 0;
+        if ($element < 300 && $this->viewHelpers()->isModuleAvailable(MODULE_REPAIR_DOCK)) { // fleet
+            $wreckfield[$element] = floor($amount * (1 - ($config->fleet_debris_percentage / 100)));
+            $defendingPlayer['lost'] += $amount * ($e->cost($element)->metal + $e->cost($element)->crystal);
+        }
+
+        if ($element >= 400) { // defence
+            if ($amount > 10) {
+                $giveback = ceil($amount * (rand(60, 80) / 100));
+            } else {
+                for ($i = 0; $i < $amount; $i++) {
+                    if (rand(1, 100) <= 70) {
+                        $giveback += 1;
+                    }
+                }
+            }
+            $defenders[0]->units[$element] += $giveback;
+            $repairedDef[$element]['units'] = $giveback;
+            $repairedDef[$element]['percent'] = $giveback / $amount * 100;
+            if (!$sim) {
+                $statsHandler->increment($defenders[0]->userId(), AdvancedStatsEnum::getRepaired($element), $giveback);
+            }
+        }
+
+        return $giveback;
     }
 
     /**

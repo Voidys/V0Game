@@ -276,7 +276,7 @@ ddev exec bin/console lint:twig templates
 
 CI ([`ci.yml`](.github/workflows/ci.yml)) also checks docblocks, method length, the Rust engine build and battle
 parity, and shellcheck. Releases: bump `install/VERSION` (`1.<yy>.<n>`) and push a `v*` tag.
-Issues and pull requests are welcome.
+New to the code? Start with the [code tour](CONTRIBUTING.md). Issues and pull requests are welcome.
 
 ## Thanks
 

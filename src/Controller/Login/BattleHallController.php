@@ -33,10 +33,38 @@ class BattleHallController extends AbstractLoginController
     public function show(): Response
     {
         $LNG = $this->state->LNG;
-        $db = $this->db;
 
         $universe = $this->input()->int('universe', (int) $this->universe()->current());
         $memorial = $this->input()->int('memorial');
+
+        $hallList = $this->loadHallList($universe, $memorial);
+
+        $universeSelect    = $this->getUniverseSelector();
+
+        $memorialSelect = [
+            0 => $LNG['tkb_memorial'] . ' ' . $LNG['tkb_exclude'],
+            1 => $LNG['tkb_memorial'] . ' ' . $LNG['tkb_only'],
+        ];
+
+
+        return $this->render('login/page.battleHall.default.html.twig', [
+            'universeSelect'    => $universeSelect,
+            'memorialSelect'    => $memorialSelect,
+            'hallList'          => $hallList,
+            'universe'          => $universe,
+            'memorial'          => $memorial,
+        ]);
+    }
+
+    /**
+     * The top 100 battles of the universe as view rows.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function loadHallList(int $universe, int $memorial): array
+    {
+        $LNG = $this->state->LNG;
+        $db = $this->db;
 
         $sql = "SELECT *, (
             SELECT DISTINCT
@@ -70,20 +98,6 @@ class BattleHallController extends AbstractLoginController
             ];
         }
 
-        $universeSelect    = $this->getUniverseSelector();
-
-        $memorialSelect = [
-            0 => $LNG['tkb_memorial'] . ' ' . $LNG['tkb_exclude'],
-            1 => $LNG['tkb_memorial'] . ' ' . $LNG['tkb_only'],
-        ];
-
-
-        return $this->render('login/page.battleHall.default.html.twig', [
-            'universeSelect'    => $universeSelect,
-            'memorialSelect'    => $memorialSelect,
-            'hallList'          => $hallList,
-            'universe'          => $universe,
-            'memorial'          => $memorial,
-        ]);
+        return $hallList;
     }
 }

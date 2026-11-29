@@ -178,11 +178,40 @@ class MessageListController extends AbstractAdminController
     {
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
-        $db = $this->db;
         $messageList = [];
 
+        $messageRaw = $this->fetchMessagePage($filter, $page, $perSide);
+
+        foreach ($messageRaw as $messageRow) {
+            if ($messageRow['message_type'] == MessageType::SpyReport->value) {
+                $messageRow['message_text'] = $this->spyReport()->getSpyReport($messageRow['message_text']);
+            }
+
+            $messageList[$messageRow['message_id']] = [
+                'sender'   => empty($messageRow['senderName']) ? $messageRow['message_from'] : $messageRow['senderName'] . ' (ID:&nbsp;' . $messageRow['message_sender'] . ')',
+                'receiver' => $messageRow['username'] . ' (ID:&nbsp;' . $messageRow['message_owner'] . ')',
+                'subject'  => $messageRow['message_subject'],
+                'text'     => $messageRow['message_text'],
+                'type'     => $messageRow['message_type'],
+                'deleted'  => $messageRow['message_deleted'] != null,
+                'time'     => str_replace(' ', '&nbsp;', $this->viewHelpers()->formatDate($LNG['php_tdformat'], $messageRow['message_time'], $USER['timezone'])),
+            ];
+        }
+
+        return $messageList;
+    }
+
+    /**
+     * Loads the raw message rows of one page (the page holds `$perSide - 1` rows).
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function fetchMessagePage(\Closure $filter, int|float $page, int $perSide): array
+    {
+        $db = $this->db;
+
         // the page holds $perSide - 1 rows (long-standing behaviour of this list)
-        $messageRaw = $db->fetchAll(
+        return $db->fetchAll(
             $filter(
                 $db->qb()
                     ->select(
@@ -208,23 +237,5 @@ class MessageListController extends AbstractAdminController
                 ->setFirstResult(($page - 1) * $perSide)
                 ->setMaxResults($perSide - 1),
         );
-
-        foreach ($messageRaw as $messageRow) {
-            if ($messageRow['message_type'] == MessageType::SpyReport->value) {
-                $messageRow['message_text'] = $this->spyReport()->getSpyReport($messageRow['message_text']);
-            }
-
-            $messageList[$messageRow['message_id']] = [
-                'sender'   => empty($messageRow['senderName']) ? $messageRow['message_from'] : $messageRow['senderName'] . ' (ID:&nbsp;' . $messageRow['message_sender'] . ')',
-                'receiver' => $messageRow['username'] . ' (ID:&nbsp;' . $messageRow['message_owner'] . ')',
-                'subject'  => $messageRow['message_subject'],
-                'text'     => $messageRow['message_text'],
-                'type'     => $messageRow['message_type'],
-                'deleted'  => $messageRow['message_deleted'] != null,
-                'time'     => str_replace(' ', '&nbsp;', $this->viewHelpers()->formatDate($LNG['php_tdformat'], $messageRow['message_time'], $USER['timezone'])),
-            ];
-        }
-
-        return $messageList;
     }
 }

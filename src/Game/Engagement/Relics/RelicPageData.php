@@ -23,6 +23,8 @@ final class RelicPageData
     ) {}
 
     /**
+     * Builds the data of the relic page (slots, set bonuses, storage, filters), or null when relics are off or on a moon.
+     *
      * @param array<string, mixed> $user the player's row
      * @param array<string, mixed> $planet the current planet's row
      * @param \ArrayAccess<string, mixed> $LNG language with the ingame texts
@@ -206,6 +208,8 @@ final class RelicPageData
     }
 
     /**
+     * Builds the slot, set and rarity options of the storage filter with their translated labels.
+     *
      * @param array<string, mixed> $config
      * @return array{slots: list<array{code: string, label: string}>, sets: list<array{code: string, label: string}>, rarities: list<array{key: string, label: string}>}
      */

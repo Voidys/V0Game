@@ -59,7 +59,7 @@ class AccountUtil
     }
 
     /**
-     * Create Account
+     * Inserts a new account row with the given login data and returns its id.
      *
      * @param string $accountname
      * @param string $userPassword
@@ -117,7 +117,7 @@ class AccountUtil
     }
 
     /**
-     * Delete Account
+     * Deletes an account with its players and bans; returns false when the account does not exist.
      *
      * @param int $accountId
      * @return bool
@@ -316,6 +316,28 @@ class AccountUtil
      */
     public function banAccount(int $accountId, string $banReason, int $banTime = 2147483647, bool $vMode = true, string $admin = 'System', string $mail = ''): void
     {
+        $this->banAccountRecord($accountId, $banReason, $banTime, $admin, $mail);
+
+        $db = $this->db;
+
+        $sql = "SELECT au.user_id AS id, u.username, u.universe 
+            FROM %%ACCOUNTS_TO_USERS%% au
+            JOIN %%USERS%% u ON u.`id` = au.`user_id`
+            WHERE au.`account_id` = :account_id;";
+        $users = $db->select($sql, [':account_id' => $accountId]);
+
+        foreach ($users as $user) {
+            $this->banPlayerRecord($user, $banReason, $banTime, $admin, $mail);
+            if ($vMode) {
+                $planet = [];
+                $this->vacationMode()->enable_vmode($user, $planet, true);
+            }
+        }
+    }
+
+    /** Writes the `accounts_banned` row and flags the account as banned. */
+    private function banAccountRecord(int $accountId, string $banReason, int $banTime, string $admin, string $mail): void
+    {
         $db = $this->db;
 
         $sql = 'SELECT `accountname` FROM %%ACCOUNTS%% WHERE `id` = :accountId;';
@@ -348,38 +370,35 @@ class AccountUtil
             ':bannedUntil'  => $banTime,
             ':account_id'   => $accountId,
         ]);
+    }
 
-        $sql = "SELECT au.user_id AS id, u.username, u.universe 
-            FROM %%ACCOUNTS_TO_USERS%% au
-            JOIN %%USERS%% u ON u.`id` = au.`user_id`
-            WHERE au.`account_id` = :account_id;";
-        $users = $db->select($sql, [':account_id' => $accountId]);
+    /**
+     * Writes the `users_banned` row and flags one player of the account as banned.
+     * @param array<string, mixed> $user
+     */
+    private function banPlayerRecord(array $user, string $banReason, int $banTime, string $admin, string $mail): void
+    {
+        $db = $this->db;
 
-        foreach ($users as $user) {
-            $sql = "INSERT INTO %%USERS_BANNED%% SET `user_id` = :user_id, `who` = :name, `theme` = :reas, `time` = :time, 
-                `longer` = :longer, `author` = :author, `universe` = :universe, `email` = :mail;";
-            $db->insert($sql, [
-                ':user_id'  => $user['id'],
-                ':name'  	=> $user['username'],
-                ':reas'     => $banReason,
-                ':time'     => $this->state->runtime->timestamp,
-                ':longer'   => $banTime,
-                ':author'   => $admin,
-                ':universe' => $user['universe'],
-                ':mail'     => $mail,
-            ]);
+        $sql = "INSERT INTO %%USERS_BANNED%% SET `user_id` = :user_id, `who` = :name, `theme` = :reas, `time` = :time, 
+            `longer` = :longer, `author` = :author, `universe` = :universe, `email` = :mail;";
+        $db->insert($sql, [
+            ':user_id'  => $user['id'],
+            ':name'  	=> $user['username'],
+            ':reas'     => $banReason,
+            ':time'     => $this->state->runtime->timestamp,
+            ':longer'   => $banTime,
+            ':author'   => $admin,
+            ':universe' => $user['universe'],
+            ':mail'     => $mail,
+        ]);
 
-            $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
-                WHERE `id` = :user_id AND `universe` = :universe;";
-            $db->update($sql, [
-                ':bannedUntil'  => $banTime,
-                ':user_id'      => $user['id'],
-                ':universe'    	=> $user['universe'],
-            ]);
-            if ($vMode) {
-                $planet = [];
-                $this->vacationMode()->enable_vmode($user, $planet, true);
-            }
-        }
+        $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
+            WHERE `id` = :user_id AND `universe` = :universe;";
+        $db->update($sql, [
+            ':bannedUntil'  => $banTime,
+            ':user_id'      => $user['id'],
+            ':universe'    	=> $user['universe'],
+        ]);
     }
 }

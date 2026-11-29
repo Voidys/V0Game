@@ -154,6 +154,22 @@ class AccountSettingsController extends AbstractAccountController
             return $failure;
         }
 
+        $this->saveDisplaySettings($language, $theme, $timezone);
+        $this->assign($this->settingsPageVariables());
+        $db->commit();
+
+        return $this->messageResponse($LNG['op_options_changed'], [
+            [
+                'label' => $LNG['sys_forward'],
+                'url'   => $this->router->generate('account_account_settings_show'),
+            ],
+        ]);
+    }
+
+    /** Writes language, theme and timezone to the account and mirrors the theme in the session state. */
+    private function saveDisplaySettings(string $language, string $theme, string $timezone): void
+    {
+        $db = $this->db;
         $sql =  "UPDATE %%ACCOUNTS%% SET
 		lang				        = :lang,
 		dpath				        = :theme,
@@ -169,15 +185,6 @@ class AccountSettingsController extends AbstractAccountController
         ]);
         $this->state->ACCOUNT['dpath'] = $theme;
         $this->state->ACCOUNT['css_dpath'] = $theme;
-        $this->assign($this->settingsPageVariables());
-        $db->commit();
-
-        return $this->messageResponse($LNG['op_options_changed'], [
-            [
-                'label' => $LNG['sys_forward'],
-                'url'   => $this->router->generate('account_account_settings_show'),
-            ],
-        ]);
     }
 
     /**
@@ -284,33 +291,42 @@ class AccountSettingsController extends AbstractAccountController
                         ],
                     ]);
                 } else {
-                    $sql = "UPDATE %%ACCOUNTS%% SET email = :email, setmail = :time WHERE id = :userID;";
-                    $db->update($sql, [
-                        ':email'    => $email,
-                        ':time'     => ($this->state->runtime->timestamp + 604800),
-                        ':userID'   => $this->state->ACCOUNT['id'],
-                    ]);
-
-                    $config = $this->configs->get();
-
-                    $MailRAW = $LNG->getTemplate('email_mail_changed');
-                    $MailContent = str_replace([
-                        '{USERNAME}',
-                        '{GAMENAME}',
-                        '{DISCORD}',
-                    ], [
-                        $this->state->ACCOUNT['accountname'],
-                        $config->game_name,
-                        $this->configs->get()->discord_url,
-                    ], $MailRAW);
-
-                    $subject = $LNG->formatIn(['mail', 'subject', 'mail_changed'], $config->game_name);
-                    $this->mailer()->send($this->state->ACCOUNT['email_2'], $this->state->ACCOUNT['accountname'], $subject, $MailContent);
+                    $this->storeNewEmail($email);
                 }
             }
         }
 
         return null;
+    }
+
+    /** Stores the new e-mail address (change period 7 days) and notifies the old address. */
+    private function storeNewEmail(mixed $email): void
+    {
+        $LNG = $this->state->LNG;
+        $db = $this->db;
+
+        $sql = "UPDATE %%ACCOUNTS%% SET email = :email, setmail = :time WHERE id = :userID;";
+        $db->update($sql, [
+            ':email'    => $email,
+            ':time'     => ($this->state->runtime->timestamp + 604800),
+            ':userID'   => $this->state->ACCOUNT['id'],
+        ]);
+
+        $config = $this->configs->get();
+
+        $MailRAW = $LNG->getTemplate('email_mail_changed');
+        $MailContent = str_replace([
+            '{USERNAME}',
+            '{GAMENAME}',
+            '{DISCORD}',
+        ], [
+            $this->state->ACCOUNT['accountname'],
+            $config->game_name,
+            $this->configs->get()->discord_url,
+        ], $MailRAW);
+
+        $subject = $LNG->formatIn(['mail', 'subject', 'mail_changed'], $config->game_name);
+        $this->mailer()->send($this->state->ACCOUNT['email_2'], $this->state->ACCOUNT['accountname'], $subject, $MailContent);
     }
 
     /**

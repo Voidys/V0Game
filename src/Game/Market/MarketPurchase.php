@@ -173,6 +173,20 @@ class MarketPurchase
             return $LNG['market_p_msg_wrong_resource_type'];
         }
 
+        return $this->diploRefusal($fleetResult);
+    }
+
+    /**
+     * Pact/partner filter and push prevention of an offer for the acting buyer.
+     *
+     * @param array<string, mixed> $fleetResult offer row
+     * @return string|null the refusal message, null when the offer is buyable
+     */
+    private function diploRefusal(array $fleetResult): ?string
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
+
         // trade blocks (both directions) apply to every offer, the pact/partner filter to the offers that set one
         // pacts between the alliances
         $sql = "SELECT * FROM %%DIPLO%% WHERE ((owner_1 = :ow AND owner_2 = :ow2) OR"
@@ -559,7 +573,6 @@ class MarketPurchase
     private function notify(array $fleetResult, bool $isFleetTrade, int $marketplace, array $fleetResource, mixed $consumption, array $USER_2): void
     {
         $USER = $this->state->USER;
-        $PLANET = $this->state->PLANET;
         $LNG = $this->state->LNG;
         $sql = "SELECT `marketplace_galaxy`, `marketplace_system` FROM %%TRADES%% 
             WHERE `seller_fleet_id` = :fleetId;";
@@ -595,6 +608,19 @@ class MarketPurchase
             1,
             $fleetResult['universe'],
         );
+
+        $this->notifySeller($fleetResult, $isFleetTrade, $marketplace, $USER_2);
+    }
+
+    /**
+     * System message to the seller of a bought offer.
+     *
+     * @param array<string, mixed> $fleetResult offer row
+     * @param array<string, mixed> $USER_2      seller (users + settings row)
+     */
+    private function notifySeller(array $fleetResult, bool $isFleetTrade, int $marketplace, array $USER_2): void
+    {
+        $PLANET = $this->state->PLANET;
 
         // To salesmen
         $LNG_SALESMEN = $this->playerLookup()->getLanguage($USER_2['lang']);

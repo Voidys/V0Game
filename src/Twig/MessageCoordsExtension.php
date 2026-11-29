@@ -27,7 +27,11 @@ final class MessageCoordsExtension extends AbstractExtension
         return [new TwigFilter('link_coords', $this->linkCoords(...), ['is_safe' => ['all']])];
     }
 
-    /** @param int $mission mission id preselected on the fleet page (0 = none); $label title of the fleet icon */
+    /**
+     * Turns [g:s:p] coordinates in message HTML into galaxy links, each followed by a fleet-send icon.
+     *
+     * @param int $mission mission id preselected on the fleet page (0 = none); $label title of the fleet icon
+     */
     public function linkCoords(mixed $html, int $mission = 0, mixed $label = ''): Markup
     {
         $label = strip_tags((string) $label);

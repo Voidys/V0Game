@@ -54,18 +54,7 @@ class BashRules
             return false;
         }
 
-        $sql = 'SELECT accept, request_time from %%DIPLO%%
-        where ((owner_1 = :allyA and owner_2 = :allyD)
-        or (owner_1 = :allyD and owner_2 = :allyA))
-        and level = 5';
-
-        $War = $this->db->selectSingle($sql, [
-            ':allyA' => $USER['ally_id'],
-            ':allyD' => $targetAllianceId,
-        ]);
-
-        if ($config->bash_war_exempt && !empty($War) && ($War['accept'] == 1 && $War['request_time'] < $this->state->runtime->timestamp - ONE_DAY)
-            && !(new AccountLinks($this->db))->linked((int) $USER['id'], (int) $PlanetOwner, false)) {
+        if ($this->isExemptByWar($config, $USER, $targetAllianceId, $PlanetOwner)) {
             return false;
         }
 
@@ -120,13 +109,7 @@ class BashRules
             ':mis' => $this->missionCountedAsMissile(),
         ]);
 
-        $CountSoloAttacksOnUser = 0;
-        foreach ($log_fleets as $log_fleet) {
-            $fleetArray = (new FleetString())->unserialize($log_fleet['ships']);
-            if (count($fleetArray) != 1 || !array_key_exists(210, $fleetArray)) {
-                $CountSoloAttacksOnUser++;
-            }
-        }
+        $CountSoloAttacksOnUser = $this->countNonProbeFleets($log_fleets);
 
         $sql = 'SELECT COUNT(DISTINCT `group`) as amount
 		FROM %%LOG_FLEETS%%
@@ -181,13 +164,7 @@ class BashRules
             ':mis' => $this->missionCountedAsMissile(),
         ]);
 
-        $CountSoloAttacksOnPlanet = 0;
-        foreach ($log_fleets as $log_fleet) {
-            $fleetArray = (new FleetString())->unserialize($log_fleet['ships']);
-            if (count($fleetArray) != 1 || !array_key_exists(210, $fleetArray)) {
-                $CountSoloAttacksOnPlanet++;
-            }
-        }
+        $CountSoloAttacksOnPlanet = $this->countNonProbeFleets($log_fleets);
 
         $sql = 'SELECT COUNT(DISTINCT `group`) as amount
 		FROM %%LOG_FLEETS%%
@@ -213,5 +190,44 @@ class BashRules
             'CountSoloAttacksOnPlanet' => $CountSoloAttacksOnPlanet,
             'CountAcsAttacksOnPlanet'  => $CountAcsAttacksOnPlanet,
         ];
+    }
+
+    /**
+     * Whether the bash_war_exempt setting lifts the limits because of an accepted, day-old war between the alliances.
+     *
+     * @param array<string, mixed> $USER
+     */
+    private function isExemptByWar(object $config, array $USER, mixed $targetAllianceId, mixed $planetOwner): bool
+    {
+        $sql = 'SELECT accept, request_time from %%DIPLO%%
+        where ((owner_1 = :allyA and owner_2 = :allyD)
+        or (owner_1 = :allyD and owner_2 = :allyA))
+        and level = 5';
+
+        $War = $this->db->selectSingle($sql, [
+            ':allyA' => $USER['ally_id'],
+            ':allyD' => $targetAllianceId,
+        ]);
+
+        return $config->bash_war_exempt && !empty($War) && ($War['accept'] == 1 && $War['request_time'] < $this->state->runtime->timestamp - ONE_DAY)
+            && !(new AccountLinks($this->db))->linked((int) $USER['id'], (int) $planetOwner, false);
+    }
+
+    /**
+     * Counts the logged fleets that are not a single probe ship (id 210).
+     *
+     * @param array<int, array<string, mixed>> $logFleets
+     */
+    private function countNonProbeFleets(array $logFleets): int
+    {
+        $count = 0;
+        foreach ($logFleets as $log_fleet) {
+            $fleetArray = (new FleetString())->unserialize($log_fleet['ships']);
+            if (count($fleetArray) != 1 || !array_key_exists(210, $fleetArray)) {
+                $count++;
+            }
+        }
+
+        return $count;
     }
 }

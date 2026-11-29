@@ -98,6 +98,8 @@ class BotPersona
     // ------------------------------------------------------------------------------------------------
 
     /**
+     * Creates a nickname and persona for a new bot, via the LLM if possible, else from local presets.
+     *
      * @param array<mixed> $profile
      * @return array{nickname:string, persona:array}
      */
@@ -390,36 +392,50 @@ class BotPersona
             if (!$this->nickAvailable($universe, $nick)) {
                 continue;
             }
-            $persona = self::localPersona($style, $language);
-            $bio = self::cleanText((string) ($data['bio'] ?? ''), 140);
-            if ($bio !== '' && !self::looksBroken($bio)) {
-                $persona['bio'] = $bio;
-            }
-            $tone = preg_replace('/[^a-z\- ]/', '', strtolower(trim((string) ($data['tone'] ?? ''))));
-            if ($tone !== '' && strlen($tone) <= 24) {
-                $persona['tone'] = $tone;
-            }
-            if (!empty($data['quirks']) && is_array($data['quirks'])) {
-                $quirks = [];
-                foreach (array_slice($data['quirks'], 0, 3) as $q) {
-                    $q = self::cleanText((string) $q, 60);
-                    if ($q !== '') {
-                        $quirks[] = $q;
-                    }
-                }
-                if ($quirks) {
-                    $persona['quirks'] = $quirks;
-                }
-            }
-            $age = self::cleanText((string) ($data['age_hint'] ?? ''), 24);
-            if ($age !== '') {
-                $persona['age_hint'] = $age;
-            }
+            $persona = $this->personaFromLlm($data, $style, $language);
 
             return ['nickname' => $nick, 'persona' => $persona];
         }
 
         return null;
+    }
+
+    /**
+     * Merges the sanitized fields of the LLM answer (bio, tone, quirks, age hint) into the local persona; fields that
+     * fail validation keep the local value.
+     *
+     * @param array<string, mixed> $data decoded LLM answer
+     * @return array<string, mixed>
+     */
+    private function personaFromLlm(array $data, string $style, string $language): array
+    {
+        $persona = self::localPersona($style, $language);
+        $bio = self::cleanText((string) ($data['bio'] ?? ''), 140);
+        if ($bio !== '' && !self::looksBroken($bio)) {
+            $persona['bio'] = $bio;
+        }
+        $tone = preg_replace('/[^a-z\- ]/', '', strtolower(trim((string) ($data['tone'] ?? ''))));
+        if ($tone !== '' && strlen($tone) <= 24) {
+            $persona['tone'] = $tone;
+        }
+        if (!empty($data['quirks']) && is_array($data['quirks'])) {
+            $quirks = [];
+            foreach (array_slice($data['quirks'], 0, 3) as $q) {
+                $q = self::cleanText((string) $q, 60);
+                if ($q !== '') {
+                    $quirks[] = $q;
+                }
+            }
+            if ($quirks) {
+                $persona['quirks'] = $quirks;
+            }
+        }
+        $age = self::cleanText((string) ($data['age_hint'] ?? ''), 24);
+        if ($age !== '') {
+            $persona['age_hint'] = $age;
+        }
+
+        return $persona;
     }
 
     /**

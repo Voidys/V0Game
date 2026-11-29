@@ -95,7 +95,8 @@ class SupportTickets
     }
 
     /**
-     * Ticket categories.
+     * Returns all ticket categories as category id => name.
+     *
      * @return array<int, string> category id => name.
      */
     public function getCategoryList()

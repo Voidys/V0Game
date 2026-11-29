@@ -96,6 +96,8 @@ class FarmListController extends AbstractGameController
     }
 
     /**
+     * Builds one farm list row from a spy report: analysis values, target, player state and sort keys.
+     *
      * @param array<string, mixed> $data decoded report
      * @param array<string, mixed> $report message/planet/user row
      * @return array<string, mixed>
@@ -133,6 +135,8 @@ class FarmListController extends AbstractGameController
     }
 
     /**
+     * Checks whether a row meets the filters (inactive only, max defense, max report age in hours).
+     *
      * @param array<string, mixed> $row
      * @param array{inactive: bool, max_defense: int, max_age: int} $filter
      */

@@ -27,7 +27,11 @@ final class PlayerEngagementExtension extends AbstractExtension
         private readonly Singleton $state,
     ) {}
 
-    /** @return list<TwigFunction> the engagement include data functions */
+    /**
+     * Registers the Twig functions that load the data of the engagement includes.
+     *
+     * @return list<TwigFunction> the engagement include data functions
+     */
     public function getFunctions(): array
     {
         return [

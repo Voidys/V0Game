@@ -106,6 +106,16 @@ class AcsService
             ':acsId'    => $acsId,
         ]);
 
+        $this->shiftLogFleetTimes($timeDifference, $acsId);
+
+        return true;
+    }
+
+    /** Shifts the arrival/stay/return times of the logged fleets of an ACS group. */
+    private function shiftLogFleetTimes(int $timeDifference, int $acsId): void
+    {
+        $db = $this->db;
+
         $sql = 'SELECT `id`, `arrival_time`, `stay_time`, `return_time`
             FROM %%LOG_FLEETS%%
             WHERE `group` = :acsId;';
@@ -132,7 +142,5 @@ class AcsService
                 ':id'                   => $logFleet['id'],
             ]);
         }
-
-        return true;
     }
 }

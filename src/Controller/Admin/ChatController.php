@@ -52,24 +52,44 @@ class ChatController extends AbstractAdminController
         ];
 
         if ($view === 'reports') {
-            $queue = $moderation->reported($universe, max(0, $this->input()->int('after')));
-            $reported = $queue['items'];
-            foreach ($reported as &$entry) {
-                foreach (['message'] as $key) {
-                    $entry[$key]['date'] = $date((int) $entry[$key]['created_at']);
-                }
-                foreach (['before', 'after'] as $key) {
-                    foreach ($entry[$key] as &$row) {
-                        $row['date'] = $date((int) $row['created_at']);
-                    }
-                    unset($row);
-                }
-            }
-            unset($entry);
-
-            return $this->render('admin/ChatPage.html.twig', $context + ['reported' => $reported, 'next' => $queue['next']]);
+            return $this->renderReports($context, $moderation, $universe, $date);
         }
 
+        return $this->renderHistory($context, $moderation, $universe, $date);
+    }
+
+    /**
+     * Renders the report queue view with the dates of the reported messages and their context formatted.
+     *
+     * @param array<string, mixed> $context
+     */
+    private function renderReports(array $context, ChatModeration $moderation, int $universe, callable $date): Response
+    {
+        $queue = $moderation->reported($universe, max(0, $this->input()->int('after')));
+        $reported = $queue['items'];
+        foreach ($reported as &$entry) {
+            foreach (['message'] as $key) {
+                $entry[$key]['date'] = $date((int) $entry[$key]['created_at']);
+            }
+            foreach (['before', 'after'] as $key) {
+                foreach ($entry[$key] as &$row) {
+                    $row['date'] = $date((int) $row['created_at']);
+                }
+                unset($row);
+            }
+        }
+        unset($entry);
+
+        return $this->render('admin/ChatPage.html.twig', $context + ['reported' => $reported, 'next' => $queue['next']]);
+    }
+
+    /**
+     * Renders the filtered chat history view.
+     *
+     * @param array<string, mixed> $context
+     */
+    private function renderHistory(array $context, ChatModeration $moderation, int $universe, callable $date): Response
+    {
         $ally = max(0, $this->input()->int('ally'));
         $filters = [
             'name' => $this->input()->string('name', '', true),

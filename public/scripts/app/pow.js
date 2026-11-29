@@ -73,6 +73,7 @@ function setStatus(form, text) {
   note.hidden = text === '';
 }
 
+/** Solves the proof-of-work, waits until the allowed time, then submits the form with the solution. */
 async function submit(form, submitter) {
   const timer = setTimeout(() => setStatus(form, form.dataset.powText ?? ''), SLOW_MS);
   try {
@@ -95,6 +96,7 @@ async function submit(form, submitter) {
   }
 }
 
+/** Prepares a form's proof-of-work: starts solving on first focus or when visible; submit waits for it. */
 function init(form) {
   const field = form.querySelector('input[name="pow"]');
   if (!field) return;

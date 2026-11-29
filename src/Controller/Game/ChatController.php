@@ -141,19 +141,36 @@ class ChatController extends AbstractGameController
             }
         }
 
+        [$response['unread'], $response['latest']] = $this->unreadAndLatest($readable, $latest, $universe, $userId);
+
+        return $this->json($response);
+    }
+
+    /**
+     * Unread counts per readable channel, and the latest id of channels never read (to start from).
+     *
+     * @param array<string, string> $readable channel name => channel key
+     * @param array<string, int> $latest newest message id per channel key
+     * @return array{0: array<string, int>, 1: array<string, int>} unread, latest
+     */
+    private function unreadAndLatest(array $readable, array $latest, int $universe, int $userId): array
+    {
+        $input = $this->input();
+        $unread = [];
+        $latestStart = [];
         foreach ($readable as $name => $channel) {
             $param = $name === Chat::GLOBAL ? 'rg' : 'ra';
             if ($input->has($param) && $input->int($param) >= 0) {
-                $response['unread'][$name] = $latest[$channel] > $input->int($param)
+                $unread[$name] = $latest[$channel] > $input->int($param)
                     ? $this->chat->unread($universe, $channel, $userId, $input->int($param))
                     : 0;
             } else {
-                $response['latest'][$name] = $latest[$channel];
-                $response['unread'][$name] = 0;
+                $latestStart[$name] = $latest[$channel];
+                $unread[$name] = 0;
             }
         }
 
-        return $this->json($response);
+        return [$unread, $latestStart];
     }
 
     /** Sends a message (`channel`, `message`); answers `{ok: true}` or `{error: code}` (see Chat::ERR_*). */

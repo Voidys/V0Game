@@ -92,12 +92,30 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
      */
     private function drawExpeditionEvent(): array
     {
-        $LNG = $this->LNG;
-
         // Initialize deck handler
         $deckHandler = new ExpeditionDeckHandler($this->db, $this->configs, $this->state, $this->_fleet['owner'], $this->_fleet['universe']);
 
-        // Get Expeditions count in this system for depletion feedback
+        $expeditionsCount = $this->countRecentExpeditions();
+
+        $chanceDepleted = $this->drawDepletionLevel($expeditionsCount);
+
+        $depleted = random_int(1, 100);
+        if ($depleted <= $chanceDepleted) {
+            $card = [
+                'type' => 'Nothing',
+                'size' => 'none',
+            ];
+        } else {
+            // Draw a card from the deck
+            $card = $deckHandler->drawCard();
+        }
+
+        return $card;
+    }
+
+    /** Counts the expeditions that stayed at the same coordinates in the last day (depletion feedback). */
+    private function countRecentExpeditions(): int|string
+    {
         $sql = "SELECT COUNT(*) AS total FROM %%LOG_FLEETS%% 
                 WHERE `end_galaxy` = :end_galaxy
                   AND `end_system` = :end_system
@@ -108,7 +126,7 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
                   AND `universe` = :universe
                   AND `hasCanceled` = 0";
 
-        $expeditionsCount = $this->db->selectSingle($sql, [
+        return $this->db->selectSingle($sql, [
             'end_galaxy'  => $this->_fleet['end_galaxy'],
             'end_system'  => $this->_fleet['end_system'],
             'end_planet'  => $this->_fleet['end_planet'],
@@ -116,8 +134,12 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
             'stay_time'   => $this->_fleet['stay_time'],
             'fleet_id'    => $this->_fleet['id'],
         ], 'total');
+    }
 
-        // Depletion check
+    /** Sets the frequency class and logbook text from the expedition count and returns the chance (percent) that nothing is found. */
+    private function drawDepletionLevel(int|string $expeditionsCount): int
+    {
+        $LNG = $this->LNG;
         $chanceDepleted = 0;
         if ($expeditionsCount <= 10) {
             $this->ctx->eventspy = "<10";
@@ -136,18 +158,7 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
             $this->ctx->logbook = $LNG['sys_expe_depleted_max_' . random_int(1, 3)];
         }
 
-        $depleted = random_int(1, 100);
-        if ($depleted <= $chanceDepleted) {
-            $card = [
-                'type' => 'Nothing',
-                'size' => 'none',
-            ];
-        } else {
-            // Draw a card from the deck
-            $card = $deckHandler->drawCard();
-        }
-
-        return $card;
+        return $chanceDepleted;
     }
 
     /**
@@ -273,16 +284,7 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $LNG = $this->LNG;
         $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
 
-        $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
-        $planetName = $this->db->selectSingle($sql, [
-            ':planetId' => $this->_fleet['start_id'],
-        ], 'name');
-        $Message = $LNG->format(
-            'sys_expe_report_msg',
-            $planetName,
-            GetStartAddressLink($this->_fleet),
-            GetTargetAddressLink($this->_fleet),
-        ) . '<br><br>';
+        $Message = $this->reportHeader();
 
         // an active expedition story (map content) that ends here replaces the card draw
         $stories = new ExpeditionStories($this->db, $this->configs, $this->state);
@@ -312,17 +314,22 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
             $Message .= '<br><br>' . $this->ctx->logbook;
         }
 
-        if ($factor != 0) {
-            $Message .= '<span class="expo-event expo-event--' . $ExpoColor . '"><br><br>' . $ExpoEventAndSize . " - " . $this->LNG->format('sys_expe_factor', $factor) . '</span>';
-        } else {
-            $Message .= '<span class="expo-event expo-event--' . $ExpoColor . '"><br><br>' . $ExpoEventAndSize . '</span>';
-        }
+        $Message .= $this->eventLine($ExpoColor, $ExpoEventAndSize, $factor);
 
         if (isset($fleetArray[SHIP_PROBE]) && $story === null) {
             $Message .= $this->frequencyHint();
         }
         $Message .= $this->optionalReportLines($stories, $story === null && $eventType !== 'BlackHole');
 
+        $this->sendReport($Message);
+        $this->setState(FLEET_RETURN);
+        $this->SaveFleet();
+    }
+
+    /** Sends the expedition report to the owner and counts the expedition in the advanced stats and the engagement hook. */
+    private function sendReport(string $Message): void
+    {
+        $LNG = $this->LNG;
         $this->playerMessenger()->sendMessage(
             $this->_fleet['owner'],
             0,
@@ -339,8 +346,34 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         if ($this->kill == 0) {
             $this->achievementGuard()->run(fn() => $this->fireExpeditionHook());
         }
-        $this->setState(FLEET_RETURN);
-        $this->SaveFleet();
+    }
+
+    /** Opening text of the expedition report: start planet and coordinates. */
+    private function reportHeader(): string
+    {
+        $LNG = $this->LNG;
+        $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
+        $planetName = $this->db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['start_id'],
+        ], 'name');
+        $Message = $LNG->format(
+            'sys_expe_report_msg',
+            $planetName,
+            GetStartAddressLink($this->_fleet),
+            GetTargetAddressLink($this->_fleet),
+        ) . '<br><br>';
+
+        return $Message;
+    }
+
+    /** The coloured event line of the report, with the speed factor for Fast/Slow events. */
+    private function eventLine(string $ExpoColor, string $ExpoEventAndSize, int|float $factor): string
+    {
+        if ($factor != 0) {
+            return '<span class="expo-event expo-event--' . $ExpoColor . '"><br><br>' . $ExpoEventAndSize . " - " . $this->LNG->format('sys_expe_factor', $factor) . '</span>';
+        }
+
+        return '<span class="expo-event expo-event--' . $ExpoColor . '"><br><br>' . $ExpoEventAndSize . '</span>';
     }
 
     /**
@@ -399,14 +432,9 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         return '<span class="expo-freq expo-freq--red"><br>' . $LNG['sys_expe_feqeuence_many'] . '</span>';
     }
 
-    /**
-     * Return of the fleet: reports the carried resources and the ships gained or lost compared to the start (a fleet
-     * saved empty by an old bug is restored from its start ships), sends the report and gives fleet and cargo back to
-     * the start planet.
-     */
-    public function ReturnEvent(): void
+    /** Opening text of the return report: start planet, coordinates and the carried resources. */
+    private function returnHeader(): string
     {
-        $e = $this->elements();
         $LNG = $this->LNG;
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
         $planetName = $this->db->selectSingle($sql, [
@@ -435,17 +463,20 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
             );
         }
 
-        $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
-        $fleetArrayStart = $this->fleetFunctions()->unserialize($this->_fleet['start_ships']);
+        return $Message;
+    }
 
-        // correct empty fleets resulting from a fixed bug in findShips event
-        if (empty($fleetArray) && !empty($fleetArrayStart)) {
-            $this->_fleet['ships'] = $this->_fleet['start_ships'];
-            $this->UpdateFleet('ships', $this->_fleet['start_ships']);
-            //impossible when fleet is killed
-            $this->SaveFleet();
-        }
-
+    /**
+     * Report lines for the ships gained or lost compared to the start.
+     *
+     * @param array<int, int|float> $fleetArray ship id => amount of the returning fleet
+     * @param array<int, int|float> $fleetArrayStart ship id => amount at the start
+     */
+    private function shipChangeLines(array $fleetArray, array $fleetArrayStart): string
+    {
+        $e = $this->elements();
+        $LNG = $this->LNG;
+        $Message = '';
         if (isset($fleetArrayStart)) {
             $fleetAmmount = array_sum($fleetArray);
             $fleetAmmountStart = array_sum($fleetArrayStart);
@@ -470,6 +501,32 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
                 }
             }
         }
+
+        return $Message;
+    }
+
+    /**
+     * Return of the fleet: reports the carried resources and the ships gained or lost compared to the start (a fleet
+     * saved empty by an old bug is restored from its start ships), sends the report and gives fleet and cargo back to
+     * the start planet.
+     */
+    public function ReturnEvent(): void
+    {
+        $LNG = $this->LNG;
+        $Message = $this->returnHeader();
+
+        $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
+        $fleetArrayStart = $this->fleetFunctions()->unserialize($this->_fleet['start_ships']);
+
+        // correct empty fleets resulting from a fixed bug in findShips event
+        if (empty($fleetArray) && !empty($fleetArrayStart)) {
+            $this->_fleet['ships'] = $this->_fleet['start_ships'];
+            $this->UpdateFleet('ships', $this->_fleet['start_ships']);
+            //impossible when fleet is killed
+            $this->SaveFleet();
+        }
+
+        $Message .= $this->shipChangeLines($fleetArray, $fleetArrayStart);
 
         $this->playerMessenger()->sendMessage(
             $this->_fleet['owner'],

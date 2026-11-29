@@ -116,15 +116,7 @@ class BanController extends AbstractAdminController
         } elseif (!empty($bannedUser) && isset($this->state->requestPost['bannow']) && $bannedUser['id'] != 1) {
             return $this->banPlayer($bannedUser);
         } elseif (isset($this->state->requestPost['unban_id'])) {
-            $id = $this->input()->int('unban_id');
-
-            $sql = "UPDATE %%USERS%% SET `bana` = 0, `banaday` = 0 
-                    WHERE `id` = :user_id AND `universe` = :universe;";
-            $db->update($sql, [
-                ':user_id'  => $id,
-                ':universe' => $this->universe()->getEmulated(),
-            ]);
-            return $this->messageResponse($LNG['bo_the_player2'] . $bannedUser['username'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
+            return $this->unbanPlayer($bannedUser);
         }
         return $this->render('admin/BanPageUser.html.twig', [
             'UserSelect'      => array_map(static fn(string $options) => new Markup($options, 'UTF-8'), $userSelect),
@@ -132,6 +124,26 @@ class BanController extends AbstractAdminController
             'bancount'        => $banned,
             'bo_select_title' => $LNG['bo_select_title'],
         ]);
+    }
+
+    /**
+     * Lifts the ban of the player posted as `unban_id` and answers with a confirmation message.
+     *
+     * @param mixed $bannedUser the player row looked up for the posted id
+     */
+    private function unbanPlayer(mixed $bannedUser): Response
+    {
+        $db = $this->db;
+        $LNG = $this->state->LNG;
+        $id = $this->input()->int('unban_id');
+
+        $sql = "UPDATE %%USERS%% SET `bana` = 0, `banaday` = 0 
+                    WHERE `id` = :user_id AND `universe` = :universe;";
+        $db->update($sql, [
+            ':user_id'  => $id,
+            ':universe' => $this->universe()->getEmulated(),
+        ]);
+        return $this->messageResponse($LNG['bo_the_player2'] . $bannedUser['username'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
     }
 
     /**
@@ -422,6 +434,32 @@ class BanController extends AbstractAdminController
         $BannedUntil = $form['until'];
         $mail = ""; //$ACCOUNT['email'];
 
+        $this->storeUserBanRecord($bannedUser, $id, $Name, $reas, $admin, $BannedUntil, $mail);
+
+        $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
+                    WHERE `id` = :user_id AND `universe` = :universe;";
+        $db->update($sql, [
+            ':bannedUntil' => $BannedUntil,
+            ':user_id'     => $id,
+            ':universe'    => $this->universe()->getEmulated(),
+        ]);
+        if (isset($this->state->requestPost['vacat'])) {
+            $planetDummy = [];
+            $this->vacationMode()->enable_vmode($bannedUser, $planetDummy, true);
+        }
+
+        return $this->messageResponse($LNG['bo_the_player'] . $Name . $LNG['bo_banned'], $this->router->generate('admin_ban_show'));
+    }
+
+    /**
+     * Updates the running USERS_BANNED record of a player or inserts a new one.
+     *
+     * @param array<mixed> $bannedUser the player row joined with its ban (banaday)
+     */
+    private function storeUserBanRecord(array $bannedUser, mixed $id, mixed $Name, mixed $reas, mixed $admin, mixed $BannedUntil, string $mail): void
+    {
+        $db = $this->db;
+
         if ($bannedUser['banaday'] > $this->state->runtime->timestamp) {
             $sql = "UPDATE %%USERS_BANNED%% SET `theme` = :reas, `time` = :time, 
                         `longer` = :longer, `author` = :author, `email` = :mail
@@ -449,20 +487,6 @@ class BanController extends AbstractAdminController
                 ':mail'     => $mail,
             ]);
         }
-
-        $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
-                    WHERE `id` = :user_id AND `universe` = :universe;";
-        $db->update($sql, [
-            ':bannedUntil' => $BannedUntil,
-            ':user_id'     => $id,
-            ':universe'    => $this->universe()->getEmulated(),
-        ]);
-        if (isset($this->state->requestPost['vacat'])) {
-            $planetDummy = [];
-            $this->vacationMode()->enable_vmode($bannedUser, $planetDummy, true);
-        }
-
-        return $this->messageResponse($LNG['bo_the_player'] . $Name . $LNG['bo_banned'], $this->router->generate('admin_ban_show'));
     }
 
     /**
@@ -521,20 +545,7 @@ class BanController extends AbstractAdminController
                 ':account_id' => $id,
             ]);
 
-            foreach ($users as $user) {
-                $sql = "UPDATE %%USERS_BANNED%% SET `theme` = :reas, `time` = :time, 
-                            `longer` = :longer, `author` = :author, `email` = :mail
-                            WHERE `user_id` = :user_id AND `universe` = :universe;";
-                $db->update($sql, [
-                    ':reas'     => $reas,
-                    ':time'     => $this->state->runtime->timestamp,
-                    ':longer'   => $BannedUntil,
-                    ':author'   => $admin,
-                    ':mail'     => $mail,
-                    ':user_id'  => $user['id'],
-                    ':universe' => $user['universe'],
-                ]);
-            }
+            $this->updateLinkedUserBans($users, $reas, $admin, $BannedUntil, $mail);
         } else {
             $sql = "INSERT INTO %%ACCOUNTS_BANNED%% SET `account_id` = :account_id, `who` = :name, `theme` = :reas, `time` = :time, 
                         `longer` = :longer, `author` = :author, `email` = :mail;";
@@ -548,20 +559,57 @@ class BanController extends AbstractAdminController
                 ':mail'       => $mail,
             ]);
 
-            foreach ($users as $user) {
-                $sql = "INSERT INTO %%USERS_BANNED%% SET `user_id` = :user_id, `who` = :name, `theme` = :reas, `time` = :time, 
-                            `longer` = :longer, `author` = :author, `universe` = :universe, `email` = :mail;";
-                $db->insert($sql, [
-                    ':user_id'  => $user['id'],
-                    ':name'     => $user['username'],
-                    ':reas'     => $reas,
-                    ':time'     => $this->state->runtime->timestamp,
-                    ':longer'   => $BannedUntil,
-                    ':author'   => $admin,
-                    ':universe' => $user['universe'],
-                    ':mail'     => $mail,
-                ]);
-            }
+            $this->insertLinkedUserBans($users, $reas, $admin, $BannedUntil, $mail);
+        }
+    }
+
+    /**
+     * Updates the running USERS_BANNED record of every linked player.
+     *
+     * @param array<mixed> $users linked players (id, universe)
+     */
+    private function updateLinkedUserBans(array $users, mixed $reas, mixed $admin, mixed $BannedUntil, string $mail): void
+    {
+        $db = $this->db;
+
+        foreach ($users as $user) {
+            $sql = "UPDATE %%USERS_BANNED%% SET `theme` = :reas, `time` = :time, 
+                        `longer` = :longer, `author` = :author, `email` = :mail
+                        WHERE `user_id` = :user_id AND `universe` = :universe;";
+            $db->update($sql, [
+                ':reas'     => $reas,
+                ':time'     => $this->state->runtime->timestamp,
+                ':longer'   => $BannedUntil,
+                ':author'   => $admin,
+                ':mail'     => $mail,
+                ':user_id'  => $user['id'],
+                ':universe' => $user['universe'],
+            ]);
+        }
+    }
+
+    /**
+     * Inserts a new USERS_BANNED record for every linked player.
+     *
+     * @param array<mixed> $users linked players (id, username, universe)
+     */
+    private function insertLinkedUserBans(array $users, mixed $reas, mixed $admin, mixed $BannedUntil, string $mail): void
+    {
+        $db = $this->db;
+
+        foreach ($users as $user) {
+            $sql = "INSERT INTO %%USERS_BANNED%% SET `user_id` = :user_id, `who` = :name, `theme` = :reas, `time` = :time, 
+                        `longer` = :longer, `author` = :author, `universe` = :universe, `email` = :mail;";
+            $db->insert($sql, [
+                ':user_id'  => $user['id'],
+                ':name'     => $user['username'],
+                ':reas'     => $reas,
+                ':time'     => $this->state->runtime->timestamp,
+                ':longer'   => $BannedUntil,
+                ':author'   => $admin,
+                ':universe' => $user['universe'],
+                ':mail'     => $mail,
+            ]);
         }
     }
 

@@ -42,6 +42,7 @@ ALLOWED.rich = new Set([...ALLOWED.basic, 'H2', 'H3', 'H4', 'HR', 'TABLE', 'THEA
 function cleanHtml(html, mode) {
   const doc = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
   const allowed = ALLOWED[mode];
+  /** Cleans a node tree in place: drops comments and unsafe elements, keeps allowed tags and safe links. */
   const walk = (node) => {
     for (const child of [...node.childNodes]) {
       if (child.nodeType === Node.COMMENT_NODE) { child.remove(); continue; }
@@ -140,6 +141,7 @@ function enhance(textarea) {
       b.disabled = sourceMode && b.dataset.tool !== 'source';
     }
   };
+  /** Prompts for a URL and creates, or removes, a link on the current selection. */
   const link = async () => {
     const selection = document.getSelection();
     const current = selection?.anchorNode?.parentElement?.closest('a')?.getAttribute('href') ?? 'https://';

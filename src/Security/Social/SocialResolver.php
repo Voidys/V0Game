@@ -21,6 +21,8 @@ class SocialResolver
     public function __construct(private readonly SocialAccounts $accounts) {}
 
     /**
+     * Decides what a social login means: log in, link, register, or a conflict, and which account it concerns.
+     *
      * @param string $intent `login` or `link`
      * @param int $currentAccountId the logged-in account, 0 for a visitor
      * @return array{0: SocialOutcome, 1: int} outcome and the account it concerns (0 when none)

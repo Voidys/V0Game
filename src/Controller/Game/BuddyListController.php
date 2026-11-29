@@ -150,15 +150,37 @@ class BuddyListController extends AbstractGameController
             return $this->messageResponse($LNG['bu_request_limit']);
         }
 
-        $sql = "SELECT COUNT(*) as count FROM %%BUDDY%% WHERE (sender = :userID AND owner = :friendID) OR (owner = :userID AND sender = :friendID);";
-        $exists = $db->selectSingle($sql, [
-            ':userID'	=> $USER['id'],
-            ':friendID'  => $id,
-        ], 'count');
+        $exists = $this->buddyLinkCount($id);
 
         if ($exists != 0) {
             return $this->messageResponse($LNG['bu_request_exists']);
         }
+
+        $this->insertRequest($id, $text);
+
+        $this->notifyRequestTarget($id);
+
+        return $this->messageResponse($LNG['bu_request_send']);
+    }
+
+    /** Number of BUDDY rows between the player and the target, in either direction. */
+    private function buddyLinkCount(int $id): mixed
+    {
+        $USER = $this->state->USER;
+        $db = $this->db;
+
+        $sql = "SELECT COUNT(*) as count FROM %%BUDDY%% WHERE (sender = :userID AND owner = :friendID) OR (owner = :userID AND sender = :friendID);";
+        return $db->selectSingle($sql, [
+            ':userID'	=> $USER['id'],
+            ':friendID'  => $id,
+        ], 'count');
+    }
+
+    /** Inserts the BUDDY row and its BUDDY_REQUEST text. */
+    private function insertRequest(int $id, string $text): void
+    {
+        $USER = $this->state->USER;
+        $db = $this->db;
 
         $sql = "INSERT INTO %%BUDDY%% SET sender = :userID,	owner = :friendID, universe = :universe;";
         $db->insert($sql, [
@@ -174,6 +196,14 @@ class BuddyListController extends AbstractGameController
             ':buddyID'  => $buddyID,
             ':text' => $text,
         ]);
+    }
+
+    /** Sends the request target a system message in his own language. */
+    private function notifyRequestTarget(int $id): void
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
+        $db = $this->db;
 
         $sql = "SELECT u.username, us.lang  FROM %%USERS%% u INNER JOIN %%USERS_SETTINGS%% us ON u.id = us.user_id WHERE u.id = :friendID;";
         $row = $db->selectSingle($sql, [
@@ -188,8 +218,6 @@ class BuddyListController extends AbstractGameController
         }
 
         $this->playerMessenger()->sendMessage($id, $USER['id'], $USER['username'], MessageType::System->value, $Friend_LNG['bu_new_request_title'], $Friend_LNG->formatHtml('bu_new_request_body', $row['username'], $USER['username']), $this->state->runtime->timestamp);
-
-        return $this->messageResponse($LNG['bu_request_send']);
     }
 
     /**

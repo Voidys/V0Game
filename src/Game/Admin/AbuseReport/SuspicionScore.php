@@ -33,6 +33,8 @@ final class SuspicionScore
     public const MIN_TRADES = AbuseReportQuery::MIN_REPEATED_TRADES;
 
     /**
+     * Adds the weighted suspicion signals into one score, capped at MAX, with the points of each signal.
+     *
      * @param array{ip?: bool, device?: bool, multi?: bool, multiKnown?: bool, subnet?: bool, transferNet?: float|int, skewedTrades?: int, cluster?: bool} $signals
      * @return array{score: int, parts: array<string, int>} total (0-100) and the points per signal that contributed
      */

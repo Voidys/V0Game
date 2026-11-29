@@ -62,6 +62,7 @@ function diffList(selected, current, same) {
 	return list;
 }
 
+/** Wires the relic grid's filters and sorting, and the tile selection that opens the comparison. */
 function init() {
 	const root = document.querySelector('[data-relics]');
 	if (!root) return;
@@ -90,6 +91,7 @@ function init() {
 		if (nomatch) nomatch.hidden = shown > 0;
 	};
 
+	/** Toggles the selected relic tile and shows it next to the relic already in the same slot here. */
 	const select = (tile) => {
 		selected?.classList.remove('is-selected');
 		selected = selected === tile ? null : tile;

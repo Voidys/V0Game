@@ -17,6 +17,8 @@ class ServerInfoLogs
     ) {}
 
     /**
+     * Collects the game, Symfony and PHP log summaries and the sizes of the var/ folders for the admin page.
+     *
      * @return array<string, mixed>
      */
     public function logs(string $environment): array
@@ -68,9 +70,27 @@ class ServerInfoLogs
         $size = (int) filesize($file);
         $out['size'] = ServerInfoFormat::bytes($size);
 
+        $chunk = $this->readTail($file, $size);
+        if ($chunk === null) {
+            return $out;
+        }
+        $out['scanned'] = ServerInfoFormat::bytes(strlen($chunk));
+        $out['lines'] = substr_count($chunk, "\n");
+
+        [$errors, $warnings, $last] = $this->countRecentEntries($chunk, $now - 86400);
+        $out['errors24'] = $errors;
+        $out['warnings24'] = $warnings;
+        $out['last'] = array_reverse($last);
+
+        return $out;
+    }
+
+    /** Reads the last LOG_TAIL_BYTES of a log without its partial first line; null when it cannot be opened. */
+    private function readTail(string $file, int $size): ?string
+    {
         $handle = fopen($file, 'rb');
         if ($handle === false) {
-            return $out;
+            return null;
         }
         $offset = max(0, $size - self::LOG_TAIL_BYTES);
         if ($offset > 0) {
@@ -82,10 +102,17 @@ class ServerInfoLogs
             $cut = strpos($chunk, "\n");
             $chunk = $cut === false ? '' : substr($chunk, $cut + 1); // drop the partial first line
         }
-        $out['scanned'] = ServerInfoFormat::bytes(strlen($chunk));
-        $out['lines'] = substr_count($chunk, "\n");
 
-        $since = $now - 86400;
+        return $chunk;
+    }
+
+    /**
+     * Counts error and warning lines since a timestamp and keeps the last five error lines (oldest first).
+     *
+     * @return array{0: int, 1: int, 2: list<string>} errors, warnings, last error lines
+     */
+    private function countRecentEntries(string $chunk, int $since): array
+    {
         $errors = 0;
         $warnings = 0;
         $last = [];
@@ -121,11 +148,8 @@ class ServerInfoLogs
                 ++$warnings;
             }
         }
-        $out['errors24'] = $errors;
-        $out['warnings24'] = $warnings;
-        $out['last'] = array_reverse($last);
 
-        return $out;
+        return [$errors, $warnings, $last];
     }
 
     // ------------------------------------------------------------------------------ helpers

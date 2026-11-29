@@ -34,6 +34,8 @@ final class GameKernel
     }
 
     /**
+     * Prepares the game for a request: loads the Symfony request into the game state, starts the runtime and runs the bootstrap.
+     *
      * @param string $mode       LOGIN, INGAME, ADMIN, ACCOUNT, CRON, ...
      * @param string $scriptName the original entry script, e.g. "game"
      * @param list<string> $lean parts of the boot to skip (App\Routing\LeanBoot constants)

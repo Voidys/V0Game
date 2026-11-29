@@ -126,7 +126,6 @@ class SettingsUpdater
     public function save(): void
     {
         $LNG = $this->state->LNG;
-        $THEME = $this->state->THEME;
         $form = $this->readForm();
         $values = $form['values'] + ['notify_discord_webhook' => $this->notifyWebhook()];
         $discord_id = $form['discord_id'];
@@ -135,44 +134,19 @@ class SettingsUpdater
         $language = $form['language'];
         $recordsOptIn = $values['records_optIn'];
 
-        $messagesPerPage = $form['messagesPerPage'];
-        if ($messagesPerPage > 50) {
-            $messagesPerPage = 50;
-        } elseif ($messagesPerPage < 3) {
-            $messagesPerPage = 3;
-        }
+        $messagesPerPage = $this->clampMessagesPerPage($form['messagesPerPage']);
 
-        $adminprotection = $form['adminprotection'];
-        if ($this->state->USER['authlevel'] != AuthLevel::User->value) {
-            $adminprotection = ($adminprotection == 1) ? $this->state->USER['authlevel'] : 0;
-        } else {
-            $adminprotection = 0;
-            $discord_id = '';
-            $discord_hook = '';
-        }
-        $discord_hook = trim((string) $discord_hook);
-        if ($discord_hook !== '' && !Discord::isAllowedWebhook($discord_hook)) {
-            throw new SettingsRefused($LNG['op_discord_hook_invalid']);
-        }
+        [$adminprotection, $discord_id, $discord_hook] = $this->resolveAdminAndDiscord($form['adminprotection'], $discord_id, $discord_hook);
 
         $spycount           = min(max(round($form['spycount']), 1), 4294967295);
         $fleetactions       = min(max($form['fleetactions'], 1), 99);
 
-        $spyReportFreshHours  = $values['spy_report_fresh_hours'];
-        $spyReportRecentHours = $values['spy_report_recent_hours'];
-        if ($spyReportFreshHours < 1 || $spyReportRecentHours < 1
-            || $spyReportRecentHours <= $spyReportFreshHours
-            || $spyReportRecentHours > 65535) {
-            throw new SettingsRefused($LNG['op_spy_report_time_invalid']);
-        }
+        $this->assertSpyReportHours($values['spy_report_fresh_hours'], $values['spy_report_recent_hours']);
 
         $language = array_key_exists($language, $LNG->getAllowedLangs(false)) ? $language : $LNG->getLanguage();
         $decimalSeparator = $this->decimalSeparatorFor($language, (int) $form['decimalSeparator']);
 
-        $availableImageThemes = Theme::getAvailableImageThemes();
-        $availableCssThemes = Theme::getAvailableCssThemes();
-        $imageTheme = array_key_exists($form['imageThemeInput'], $availableImageThemes) ? $form['imageThemeInput'] : $THEME->getImageThemeName();
-        $cssTheme = array_key_exists($form['cssThemeInput'], $availableCssThemes) ? $form['cssThemeInput'] : $THEME->getCssThemeName();
+        [$imageTheme, $cssTheme] = $this->resolveThemes($form);
 
         $db = $this->db;
         $db->startTransaction();
@@ -190,19 +164,96 @@ class SettingsUpdater
             'messages_per_page' => $messagesPerPage,
         ], $adminprotection, $discord_id, $discord_hook);
         // the account area (lobby, account settings, board) wears the same skin and language as the game
-        $db->update(
-            'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% atu ON atu.account_id = a.id AND atu.end_time = 0'
-            . ' SET a.dpath = :dpath, a.css_dpath = :cssDpath, a.lang = :lang WHERE atu.user_id = :userId;',
-            [':dpath' => $imageTheme, ':cssDpath' => $cssTheme, ':lang' => $language, ':userId' => $this->state->USER['id']],
-        );
+        $this->syncAccountSkin($imageTheme, $cssTheme, $language);
 
-        $this->state->USER['dpath'] = $imageTheme;
-        $this->state->USER['css_dpath'] = $cssTheme;
-        $THEME->setUserTheme($imageTheme, $cssTheme);
+        $this->applyUserTheme($imageTheme, $cssTheme);
 
         $db->commit();
 
         $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkSettingsAchievements($this->state->USER['id'], $recordsOptIn));
+    }
+
+    /**
+     * The submitted image and CSS theme when they exist, else the current ones.
+     *
+     * @param array<string, mixed> $form
+     * @return array{0: string, 1: string} image theme, CSS theme
+     */
+    private function resolveThemes(array $form): array
+    {
+        $THEME = $this->state->THEME;
+
+        $availableImageThemes = Theme::getAvailableImageThemes();
+        $availableCssThemes = Theme::getAvailableCssThemes();
+        $imageTheme = array_key_exists($form['imageThemeInput'], $availableImageThemes) ? $form['imageThemeInput'] : $THEME->getImageThemeName();
+        $cssTheme = array_key_exists($form['cssThemeInput'], $availableCssThemes) ? $form['cssThemeInput'] : $THEME->getCssThemeName();
+
+        return [$imageTheme, $cssTheme];
+    }
+
+    /** Stores the chosen themes in the session user and the theme object. */
+    private function applyUserTheme(string $imageTheme, string $cssTheme): void
+    {
+        $this->state->USER['dpath'] = $imageTheme;
+        $this->state->USER['css_dpath'] = $cssTheme;
+        $this->state->THEME->setUserTheme($imageTheme, $cssTheme);
+    }
+
+    /** Limits the page size of the message list to 3..50. */
+    private function clampMessagesPerPage(int $messagesPerPage): int
+    {
+        if ($messagesPerPage > 50) {
+            $messagesPerPage = 50;
+        } elseif ($messagesPerPage < 3) {
+            $messagesPerPage = 3;
+        }
+
+        return $messagesPerPage;
+    }
+
+    /**
+     * Admin protection level and Discord data: players without staff rights keep neither protection nor Discord ids.
+     *
+     * @return array{0: mixed, 1: mixed, 2: string} adminprotection, discord_id, discord_hook
+     * @throws SettingsRefused when the webhook is not an allowed Discord URL
+     */
+    private function resolveAdminAndDiscord(mixed $adminprotection, mixed $discord_id, mixed $discord_hook): array
+    {
+        $LNG = $this->state->LNG;
+        if ($this->state->USER['authlevel'] != AuthLevel::User->value) {
+            $adminprotection = ($adminprotection == 1) ? $this->state->USER['authlevel'] : 0;
+        } else {
+            $adminprotection = 0;
+            $discord_id = '';
+            $discord_hook = '';
+        }
+        $discord_hook = trim((string) $discord_hook);
+        if ($discord_hook !== '' && !Discord::isAllowedWebhook($discord_hook)) {
+            throw new SettingsRefused($LNG['op_discord_hook_invalid']);
+        }
+
+        return [$adminprotection, $discord_id, $discord_hook];
+    }
+
+    /** Refuses spy report freshness hours that are below 1, not ascending or above 65535. */
+    private function assertSpyReportHours(mixed $spyReportFreshHours, mixed $spyReportRecentHours): void
+    {
+        $LNG = $this->state->LNG;
+        if ($spyReportFreshHours < 1 || $spyReportRecentHours < 1
+            || $spyReportRecentHours <= $spyReportFreshHours
+            || $spyReportRecentHours > 65535) {
+            throw new SettingsRefused($LNG['op_spy_report_time_invalid']);
+        }
+    }
+
+    /** The account area wears the same skin and language as the game. */
+    private function syncAccountSkin(string $imageTheme, string $cssTheme, string $language): void
+    {
+        $this->db->update(
+            'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% atu ON atu.account_id = a.id AND atu.end_time = 0'
+            . ' SET a.dpath = :dpath, a.css_dpath = :cssDpath, a.lang = :lang WHERE atu.user_id = :userId;',
+            [':dpath' => $imageTheme, ':cssDpath' => $cssTheme, ':lang' => $language, ':userId' => $this->state->USER['id']],
+        );
     }
 
     /**

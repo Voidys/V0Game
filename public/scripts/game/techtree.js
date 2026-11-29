@@ -205,6 +205,7 @@ function chain(graph, id) {
   return { id, up: walk('to', 'from'), down: walk('from', 'to') };
 }
 
+/** Marks the cells and edges of the prerequisite chain of the pinned or hovered tech node. */
 function highlight() {
   const graph = state.panel && graphs.get(state.panel);
   if (!graph) return;
@@ -243,6 +244,7 @@ function chips(parent, items) {
   }
 }
 
+/** Fills the detail panel with the selected tech's status, its requirements and what it unlocks. */
 function renderDetail() {
   const detail = document.getElementById('tt-detail');
   const id = state.pinned ?? state.hovered;
@@ -275,6 +277,7 @@ function select(id, pin) {
   renderDetail();
 }
 
+/** Shows one tech tree group, builds its graph on first use and clears the current selection. */
 function showPanel(group, focusTab) {
   const root = document.getElementById('tt-root');
   for (const tab of root.querySelectorAll('.tt-tab')) {

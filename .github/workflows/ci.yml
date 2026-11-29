@@ -55,7 +55,7 @@ jobs:
       - name: Every complex function and class has a docblock
         run: php tools/ci/docblock-check.php src
 
-      - name: No method longer than 80 lines
+      - name: No method longer than 50 lines
         run: php tools/ci/long-methods-check.php src
 
   tests:

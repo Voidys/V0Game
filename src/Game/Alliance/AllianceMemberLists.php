@@ -153,7 +153,11 @@ class AllianceMemberLists
         return empty($rankName) ? $LNG['al_new_member_rank_text'] : $rankName;
     }
 
-    /** @return array<string, string> status short names for the legend of the member lists */
+    /**
+     * Returns the short status labels used as legend in the member lists.
+     *
+     * @return array<string, string> status short names for the legend of the member lists
+     */
     public function shortStatus(): array
     {
         $LNG = $this->state->LNG;

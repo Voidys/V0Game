@@ -18,6 +18,7 @@
 namespace App\Game\Cronjob;
 
 use App\Game\Enum\MessageType;
+use App\Game\Core\Config;
 use App\Game\Core\Language;
 
 /**
@@ -37,20 +38,7 @@ class ReferralCronjob extends AbstractCronjobTask
         /** @var Language[] $langObjects */
         $langObjects = [];
 
-        $db = $this->db;
-
-        $sql = 'SELECT user.`username`, user.`ref_id`, user.`id`, ref_users.`lang`, user.`universe`
-		FROM %%USERS%% user
-		INNER JOIN %%USERS_SETTINGS%% as ref_users
-		ON ref_users.`user_id` = user.`ref_id`
-		INNER JOIN %%STATPOINTS%% as stats
-		ON stats.`id_owner` = user.`id` AND stats.`stat_type` = :type AND stats.`total_points` >= :points
-		WHERE user.`ref_bonus` = 1;';
-
-        $userArray = $db->select($sql, [
-            ':type'     => 1,
-            ':points'   => $this->configs->get(ROOT_UNI)->ref_minpoints,
-        ]);
+        $userArray = $this->loadQualifiedUsers();
 
         foreach ($userArray as $user) {
             if (!isset($langObjects[$user['lang']])) {
@@ -62,26 +50,59 @@ class ReferralCronjob extends AbstractCronjobTask
 
             $LNG = $langObjects[$user['lang']];
 
-            $sql = 'UPDATE %%USERS%% SET `ref_bonus` = 0 WHERE `id` = :userId;';
-
-            $db->update($sql, [':userId' => $user['id']]);
-
-            $Message = $LNG->format(
-                'sys_refferal_text',
-                $user['username'],
-                $this->viewHelpers()->prettyNumber($userConfig->ref_minpoints),
-            );
-            $this->playerMessenger()->sendMessage(
-                $user['ref_id'],
-                0,
-                $LNG['sys_refferal_from'],
-                MessageType::System->value,
-                $LNG->format('sys_refferal_title', $user['username']),
-                $Message,
-                $this->state->runtime->timestamp,
-            );
+            $this->rewardRecruiter($user, $LNG, $userConfig);
         }
 
         return;
+    }
+
+    /**
+     * Players with ref_bonus = 1 whose total points reached ref_minpoints, with the language of their recruiter.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function loadQualifiedUsers(): array
+    {
+        $sql = 'SELECT user.`username`, user.`ref_id`, user.`id`, ref_users.`lang`, user.`universe`
+		FROM %%USERS%% user
+		INNER JOIN %%USERS_SETTINGS%% as ref_users
+		ON ref_users.`user_id` = user.`ref_id`
+		INNER JOIN %%STATPOINTS%% as stats
+		ON stats.`id_owner` = user.`id` AND stats.`stat_type` = :type AND stats.`total_points` >= :points
+		WHERE user.`ref_bonus` = 1;';
+
+        $userArray = $this->db->select($sql, [
+            ':type'     => 1,
+            ':points'   => $this->configs->get(ROOT_UNI)->ref_minpoints,
+        ]);
+
+        return $userArray;
+    }
+
+    /**
+     * Clears the player's referral flag and sends the recruiter the system message.
+     *
+     * @param array<string, mixed> $user
+     */
+    private function rewardRecruiter(array $user, Language $LNG, Config $userConfig): void
+    {
+        $sql = 'UPDATE %%USERS%% SET `ref_bonus` = 0 WHERE `id` = :userId;';
+
+        $this->db->update($sql, [':userId' => $user['id']]);
+
+        $Message = $LNG->format(
+            'sys_refferal_text',
+            $user['username'],
+            $this->viewHelpers()->prettyNumber($userConfig->ref_minpoints),
+        );
+        $this->playerMessenger()->sendMessage(
+            $user['ref_id'],
+            0,
+            $LNG['sys_refferal_from'],
+            MessageType::System->value,
+            $LNG->format('sys_refferal_title', $user['username']),
+            $Message,
+            $this->state->runtime->timestamp,
+        );
     }
 }

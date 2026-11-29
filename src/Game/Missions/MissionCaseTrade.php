@@ -126,53 +126,44 @@ class MissionCaseTrade extends MissionFunctions implements MissionInterface
             ':id' => $this->_fleet['id'],
         ]);
         if (!empty($tradeSeller)) {
-            if (!empty($tradeSeller['buy_time'])) {
-                switch ($tradeSeller['ex_resource_type']) {
-                    case 1:
-                        $ressource = 'resource_metal';
-                        break;
-                    case 2:
-                        $ressource = 'resource_crystal';
-                        break;
-                    case 3:
-                        $ressource = 'resource_deuterium';
-                        break;
-                }
-                $this->UpdateFleet($ressource, $tradeSeller['ex_resource_amount']);
-                $this->UpdateFleetLog('wanted_resource', $tradeSeller['ex_resource_type']);
-                $this->UpdateFleetLog('wanted_resource_amount', $tradeSeller['ex_resource_amount']);
-                $this->setState(FLEET_HOLD);
-                $this->UpdateFleet('cannotCancel', 0);
-
-                $this->sendHoldMessage();
-            } else {
-                $this->setState(FLEET_HOLD);
-                $this->UpdateFleet('cannotCancel', 1);
-            }
+            $this->holdForTrade($tradeSeller, 'ex_resource_type', 'ex_resource_amount');
         } elseif (!empty($tradeBuyer)) {
-            if (!empty($tradeBuyer['buy_time'])) {
-                switch ($tradeBuyer['resource_type']) {
-                    case 1:
-                        $ressource = 'resource_metal';
-                        break;
-                    case 2:
-                        $ressource = 'resource_crystal';
-                        break;
-                    case 3:
-                        $ressource = 'resource_deuterium';
-                        break;
-                }
-                $this->UpdateFleet($ressource, $tradeBuyer['resource_amount']);
-                $this->UpdateFleetLog('wanted_resource', $tradeBuyer['resource_type']);
-                $this->UpdateFleetLog('wanted_resource_amount', $tradeBuyer['resource_amount']);
-                $this->setState(FLEET_HOLD);
-                $this->UpdateFleet('cannotCancel', 0);
+            $this->holdForTrade($tradeBuyer, 'resource_type', 'resource_amount');
+        }
+    }
 
-                $this->sendHoldMessage();
-            } else {
-                $this->setState(FLEET_HOLD);
-                $this->UpdateFleet('cannotCancel', 1);
+    /**
+     * Holds the fleet for its trade: a completed trade (buy_time set) puts the wanted goods into the cargo, logs them,
+     * allows recalling the fleet and sends the hold message; an open offer keeps the fleet (cannotCancel = 1).
+     *
+     * @param array<string, mixed> $trade trade row of the seller or buyer side
+     * @param string $typeKey column with the wanted resource type (1 metal, 2 crystal, 3 deuterium)
+     * @param string $amountKey column with the wanted amount
+     */
+    private function holdForTrade(array $trade, string $typeKey, string $amountKey): void
+    {
+        if (!empty($trade['buy_time'])) {
+            switch ($trade[$typeKey]) {
+                case 1:
+                    $ressource = 'resource_metal';
+                    break;
+                case 2:
+                    $ressource = 'resource_crystal';
+                    break;
+                case 3:
+                    $ressource = 'resource_deuterium';
+                    break;
             }
+            $this->UpdateFleet($ressource, $trade[$amountKey]);
+            $this->UpdateFleetLog('wanted_resource', $trade[$typeKey]);
+            $this->UpdateFleetLog('wanted_resource_amount', $trade[$amountKey]);
+            $this->setState(FLEET_HOLD);
+            $this->UpdateFleet('cannotCancel', 0);
+
+            $this->sendHoldMessage();
+        } else {
+            $this->setState(FLEET_HOLD);
+            $this->UpdateFleet('cannotCancel', 1);
         }
     }
 

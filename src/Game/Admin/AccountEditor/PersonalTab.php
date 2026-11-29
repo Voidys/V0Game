@@ -14,46 +14,7 @@ class PersonalTab extends AccountEditorTab
         $LNG = $this->state->LNG;
         $db = $this->db;
         if ($this->state->requestPost) {
-            $id = $this->input()->int('id');
-            $username = $this->input()->string('username', '', UTF8_SUPPORT);
-            $vacation = $this->input()->string('vacation');
-
-            $sql = "SELECT `username`,`urlaubs_modus`,`urlaubs_until`,`universe`
-            FROM %%USERS%% WHERE `id` = :userID;";
-            $beforePersonal = $db->selectSingle($sql, [
-                ':userID' => $id,
-            ]);
-            $afterPersonal = $beforePersonal;
-            $QryUpdate = [];
-
-            if (!empty($username) && $id != ROOT_USER) {
-                $QryUpdate['username'] = $username;
-                $afterPersonal['username'] = $username;
-            }
-
-            if ($vacation == 'yes') {
-                $QryUpdate['urlaubs_modus'] = 1;
-                $afterPersonal['urlaubs_modus'] = 1;
-                $d = $this->input()->int('d');
-                $h = $this->input()->int('h');
-                $m = $this->input()->int('m');
-                $s = $this->input()->int('s');
-                $TimeAns = $this->state->runtime->timestamp + $d * 86400 + $h * 3600 + $m * 60 + $s;
-                $QryUpdate['urlaubs_until'] = $TimeAns;
-                $afterPersonal['urlaubs_until'] = $TimeAns;
-            }
-
-            if (!empty($QryUpdate)) {
-                $db->updateRows('USERS', $QryUpdate, ['id' => $id, 'universe' => $this->universe()->getEmulated()]);
-
-                $LOG = new Log($this->db, $this->configs, $this->state, 1);
-                $LOG->target = $id;
-                $LOG->universe = $this->universe()->getEmulated();
-                $LOG->old = $beforePersonal;
-                $LOG->new = $afterPersonal;
-                $LOG->save();
-            }
-            $this->responder->message($LNG['ad_personal_succes'], 'admin/accounts/edit/personal');
+            $this->applyPostedChanges();
         }
 
         $this->responder->assign([
@@ -61,5 +22,52 @@ class PersonalTab extends AccountEditorTab
         ]);
 
         return $this->responder->render('admin/AccountEditorPagePersonal.html.twig');
+    }
+
+    /** Applies the posted add/delete (logged) and ends the request with a message. */
+    private function applyPostedChanges(): void
+    {
+        $LNG = $this->state->LNG;
+        $db = $this->db;
+        $id = $this->input()->int('id');
+        $username = $this->input()->string('username', '', UTF8_SUPPORT);
+        $vacation = $this->input()->string('vacation');
+
+        $sql = "SELECT `username`,`urlaubs_modus`,`urlaubs_until`,`universe`
+        FROM %%USERS%% WHERE `id` = :userID;";
+        $beforePersonal = $db->selectSingle($sql, [
+            ':userID' => $id,
+        ]);
+        $afterPersonal = $beforePersonal;
+        $QryUpdate = [];
+
+        if (!empty($username) && $id != ROOT_USER) {
+            $QryUpdate['username'] = $username;
+            $afterPersonal['username'] = $username;
+        }
+
+        if ($vacation == 'yes') {
+            $QryUpdate['urlaubs_modus'] = 1;
+            $afterPersonal['urlaubs_modus'] = 1;
+            $d = $this->input()->int('d');
+            $h = $this->input()->int('h');
+            $m = $this->input()->int('m');
+            $s = $this->input()->int('s');
+            $TimeAns = $this->state->runtime->timestamp + $d * 86400 + $h * 3600 + $m * 60 + $s;
+            $QryUpdate['urlaubs_until'] = $TimeAns;
+            $afterPersonal['urlaubs_until'] = $TimeAns;
+        }
+
+        if (!empty($QryUpdate)) {
+            $db->updateRows('USERS', $QryUpdate, ['id' => $id, 'universe' => $this->universe()->getEmulated()]);
+
+            $LOG = new Log($this->db, $this->configs, $this->state, 1);
+            $LOG->target = $id;
+            $LOG->universe = $this->universe()->getEmulated();
+            $LOG->old = $beforePersonal;
+            $LOG->new = $afterPersonal;
+            $LOG->save();
+        }
+        $this->responder->message($LNG['ad_personal_succes'], 'admin/accounts/edit/personal');
     }
 }

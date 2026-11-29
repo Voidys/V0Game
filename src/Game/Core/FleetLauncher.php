@@ -284,41 +284,60 @@ class FleetLauncher
         int $cannotCancel = 0,
         float $consumption = 0.0,
     ): int {
-        $fleetShipCount = array_sum($fleetArray);
         $fleetTargetPlanetType = ($fleetTargetPlanetID === 0 ? 1 : $fleetTargetPlanetType);
         $fleetData = $this->takeFromStartPlanet($fleetArray, $fleetResource, $fleetStartPlanetID, $consumption);
 
-        $flight = [
-            ':fleetGroup' => $fleetGroup,
-            ':universe' => $this->universe()->current(),
-            ':fleetMission' => $fleetMission,
-            ':fleetStartOwner' => $fleetStartOwner,
-            ':fleetTargetOwner' => $fleetTargetOwner,
-            ':fleetShipCount' => $fleetShipCount,
-            ':fleetData' => implode(';', $fleetData),
-            ':fleetDataStart' => implode(';', $fleetData),
-            ':startTime' => $this->state->runtime->timestamp,
-            ':arrivalTime' => $arrivalTime,
-            ':stayTime' => $stayTime,
-            ':endTime' => $endTime,
-            ':fleetStartPlanetID' => $fleetStartPlanetID,
-            ':fleetStartPlanetGalaxy' => $fleetStartPlanetGalaxy,
-            ':fleetStartPlanetSystem' => $fleetStartPlanetSystem,
-            ':fleetStartPlanetPlanet' => $fleetStartPlanetPlanet,
-            ':fleetStartPlanetType' => $fleetStartPlanetType,
-            ':fleetTargetPlanetID' => $fleetTargetPlanetID,
-            ':fleetTargetPlanetGalaxy' => $fleetTargetPlanetGalaxy,
-            ':fleetTargetPlanetSystem' => $fleetTargetPlanetSystem,
-            ':fleetTargetPlanetPlanet' => $fleetTargetPlanetPlanet,
-            ':fleetTargetPlanetType' => $fleetTargetPlanetType,
-            ':missileTarget' => $missileTarget,
-            ':fuelCost' => $consumption,
-            ':fleetResource901' => $fleetResource[901],
-            ':fleetResource902' => $fleetResource[902],
-            ':fleetResource903' => $fleetResource[903],
-            ':cannotCancel' => $cannotCancel,
-        ];
+        $flight = $this->locationParams('fleetStartPlanet', $fleetStartPlanetID, $fleetStartPlanetGalaxy, $fleetStartPlanetSystem, $fleetStartPlanetPlanet, $fleetStartPlanetType)
+            + $this->locationParams('fleetTargetPlanet', $fleetTargetPlanetID, $fleetTargetPlanetGalaxy, $fleetTargetPlanetSystem, $fleetTargetPlanetPlanet, $fleetTargetPlanetType) + [
+                ':fleetGroup' => $fleetGroup,
+                ':universe' => $this->universe()->current(),
+                ':fleetMission' => $fleetMission,
+                ':fleetStartOwner' => $fleetStartOwner,
+                ':fleetTargetOwner' => $fleetTargetOwner,
+                ':fleetShipCount' => array_sum($fleetArray),
+                ':fleetData' => implode(';', $fleetData),
+                ':fleetDataStart' => implode(';', $fleetData),
+                ':startTime' => $this->state->runtime->timestamp,
+                ':arrivalTime' => $arrivalTime,
+                ':stayTime' => $stayTime,
+                ':endTime' => $endTime,
+                ':missileTarget' => $missileTarget,
+                ':fuelCost' => $consumption,
+                ':fleetResource901' => $fleetResource[901],
+                ':fleetResource902' => $fleetResource[902],
+                ':fleetResource903' => $fleetResource[903],
+                ':cannotCancel' => $cannotCancel,
+            ];
 
+        return $this->registerFlight($flight, $fleetResource, $fleetMission, $fleetStartOwner, $fleetStartPlanetID, $arrivalTime, $consumption);
+    }
+
+    /**
+     * The flight row parameters of one end point (start or target planet).
+     *
+     * @param string $prefix key prefix, fleetStartPlanet or fleetTargetPlanet
+     * @return array<string, int>
+     */
+    private function locationParams(string $prefix, int $planetId, int $galaxy, int $system, int $planet, int $type): array
+    {
+        return [
+            ':' . $prefix . 'ID' => $planetId,
+            ':' . $prefix . 'Galaxy' => $galaxy,
+            ':' . $prefix . 'System' => $system,
+            ':' . $prefix . 'Planet' => $planet,
+            ':' . $prefix . 'Type' => $type,
+        ];
+    }
+
+    /**
+     * Stores the flight, its event and fleet log row, snapshots relics for expeditions and books fuel and achievements.
+     *
+     * @param array<string, mixed> $flight flight parameters
+     * @param array<int, int|float> $fleetResource cargo by resource id
+     * @return int id of the new flight
+     */
+    private function registerFlight(array $flight, array $fleetResource, int $fleetMission, int $fleetStartOwner, int $fleetStartPlanetID, int $arrivalTime, float $consumption): int
+    {
         $fleetId = $this->insertFlight($flight);
         if ($fleetMission === Mission::Expedition->value) {
             // relics: the expedition finds bonus of the start planet is fixed at launch
@@ -426,6 +445,34 @@ class FleetLauncher
     {
         $db = $this->db;
 
+        [$current_market_rate, $current_market_value] = $this->marketRateAndValue($fleetResource);
+
+        $sql = $this->fleetLogInsertSql();
+
+        $fleetStartOwnerName = $db->selectSingle("SELECT username from %%USERS%% WHERE id = :id", [':id' => $flight[':fleetStartOwner']], 'username');
+        $fleetTargetOwnerName = $db->selectSingle("SELECT username from %%USERS%% WHERE id = :id", [':id' => $flight[':fleetTargetOwner']], 'username');
+
+        $db->insert($sql, $flight + [
+            ':fleetId' => $fleetId,
+            ':fleetStartOwnerName' => $fleetStartOwnerName,
+            ':fleetTargetOwnerName' => $fleetTargetOwnerName,
+            ':startTimeFormated' => $this->db->formatDate($flight[':startTime']),
+            ':arrivalTimeFormated' => $this->db->formatDate($flight[':arrivalTime']),
+            ':stayTimeFormated' => $this->db->formatDate($flight[':stayTime']),
+            ':endTimeFormated' => $this->db->formatDate($flight[':endTime']),
+            ':current_market_rate' => $current_market_rate,
+            ':current_market_value' => $current_market_value,
+        ]);
+    }
+
+    /**
+     * The market reference rates at launch time (as `metal;crystal;deuterium` string) and the cargo value measured in them.
+     *
+     * @param array<int, int|float> $fleetResource cargo by resource id
+     * @return array{0: string, 1: float}
+     */
+    private function marketRateAndValue(array $fleetResource): array
+    {
         $pMarket = new MarketManager($this->db, $this->configs, $this->state);
         $refrates = $pMarket->getReferenceRatios();
         $current_market_rate = MarketManager::formatReferenceRatio($refrates['metal'])
@@ -437,7 +484,13 @@ class FleetLauncher
 
         $current_market_value = $current_market_value_metal + $current_market_value_crystal + $current_market_value_deuterium;
 
-        $sql = 'INSERT INTO %%LOG_FLEETS%% SET
+        return [$current_market_rate, $current_market_value];
+    }
+
+    /** SQL that inserts one fleet log row. */
+    private function fleetLogInsertSql(): string
+    {
+        return 'INSERT INTO %%LOG_FLEETS%% SET
             `id`                    = :fleetId,
             `group`                 = :fleetGroup,
             `universe`              = :universe,
@@ -475,20 +528,5 @@ class FleetLauncher
             `current_market_rate`   = :current_market_rate,
             `current_market_value_based_on_DSE` = :current_market_value,
             `cannotCancel`          = :cannotCancel;';
-
-        $fleetStartOwnerName = $db->selectSingle("SELECT username from %%USERS%% WHERE id = :id", [':id' => $flight[':fleetStartOwner']], 'username');
-        $fleetTargetOwnerName = $db->selectSingle("SELECT username from %%USERS%% WHERE id = :id", [':id' => $flight[':fleetTargetOwner']], 'username');
-
-        $db->insert($sql, $flight + [
-            ':fleetId' => $fleetId,
-            ':fleetStartOwnerName' => $fleetStartOwnerName,
-            ':fleetTargetOwnerName' => $fleetTargetOwnerName,
-            ':startTimeFormated' => $this->db->formatDate($flight[':startTime']),
-            ':arrivalTimeFormated' => $this->db->formatDate($flight[':arrivalTime']),
-            ':stayTimeFormated' => $this->db->formatDate($flight[':stayTime']),
-            ':endTimeFormated' => $this->db->formatDate($flight[':endTime']),
-            ':current_market_rate' => $current_market_rate,
-            ':current_market_value' => $current_market_value,
-        ]);
     }
 }

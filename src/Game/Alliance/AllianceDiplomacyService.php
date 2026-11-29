@@ -246,6 +246,34 @@ class AllianceDiplomacyService
             throw AllianceException::redirect('game_alliance_admin_diplomacy');
         }
 
+        $this->applyAcceptance($alliance, $targetAlliance, $id);
+
+        $isWar = $targetAlliance['diplo'] == DiploType::War->value;
+        if (!$isWar) {
+            $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkDiplomacyAchievements((int) $alliance['id']));
+            $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkDiplomacyAchievements((int) $targetAlliance['id']));
+        }
+        $this->messenger->sendDiplomatic(
+            $this->bothSides($targetAlliance, $alliance),
+            $alliance['ally_tag'],
+            fn(array|\ArrayAccess $lang): array => [
+                $isWar ? $lang['al_diplo_war_end'] : $lang['al_diplo_accept_yes'],
+                $this->treatyText($isWar ? 'al_diplo_war_end_mes' : 'al_diplo_accept_yes_mes', $lang, (int) $targetAlliance['diplo'], $alliance, $targetAlliance),
+            ],
+        );
+    }
+
+    /**
+     * Stores the acceptance: a peace offer deletes the war and peace rows between the alliances, any other treaty becomes
+     * accepted and starts running from now.
+     *
+     * @param array<string, mixed> $alliance acting alliance
+     * @param array<string, mixed> $targetAlliance
+     */
+    private function applyAcceptance(array $alliance, array $targetAlliance, int $id): void
+    {
+        $db = $this->db;
+
         if ($targetAlliance['diplo'] == DiploType::Peace->value) {
             $sql = "DELETE FROM %%DIPLO%% WHERE `level` IN (:war,:piece)
                 AND `owner_1` IN (:allianceId1,:allianceId2) AND `owner_2` IN (:allianceId1,:allianceId2)";
@@ -266,20 +294,73 @@ class AllianceDiplomacyService
                 ':request_time' => $this->state->runtime->timestamp,
             ]);
         }
+    }
 
-        $isWar = $targetAlliance['diplo'] == DiploType::War->value;
-        if (!$isWar) {
-            $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkDiplomacyAchievements((int) $alliance['id']));
-            $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkDiplomacyAchievements((int) $targetAlliance['id']));
+    /**
+     * Informs the receivers of a treaty request (a war declaration goes to both alliances).
+     *
+     * @param array<string, mixed> $alliance acting alliance
+     * @param array<string, mixed> $targetAlliance
+     */
+    private function sendRequestMessages(array $alliance, array $targetAlliance, int $level, string $text): void
+    {
+        $USER = $this->state->USER;
+
+        if ($level == DiploType::War->value) {
+            $this->messenger->sendDiplomatic(
+                $this->bothSides($targetAlliance, $alliance),
+                $alliance['ally_tag'],
+                fn(array|\ArrayAccess $lang): array => [
+                    $lang['al_diplo_war'],
+                    $lang->formatHtml(
+                        'al_diplo_war_mes',
+                        "[" . $alliance['ally_tag'] . "] " . $alliance['ally_name'],
+                        "[" . $targetAlliance['ally_tag'] . "] " . $targetAlliance['ally_name'],
+                        $lang['al_diplo_level'][$level],
+                        $text,
+                    ),
+                ],
+            );
+        } else {
+            $this->messenger->sendDiplomatic(
+                $this->repository->messageReceivers($targetAlliance['id'], $USER['ally_id'], true),
+                $alliance['ally_tag'],
+                fn(array|\ArrayAccess $lang): array => [
+                    $lang['al_diplo_ask'],
+                    $lang->formatHtml(
+                        'al_diplo_ask_mes',
+                        $lang['al_diplo_level'][$level],
+                        "[" . $alliance['ally_tag'] . "] " . $alliance['ally_name'],
+                        "[" . $targetAlliance['ally_tag'] . "] " . $targetAlliance['ally_name'],
+                        $text,
+                    ),
+                ],
+            );
         }
-        $this->messenger->sendDiplomatic(
-            $this->bothSides($targetAlliance, $alliance),
-            $alliance['ally_tag'],
-            fn(array|\ArrayAccess $lang): array => [
-                $isWar ? $lang['al_diplo_war_end'] : $lang['al_diplo_accept_yes'],
-                $this->treatyText($isWar ? 'al_diplo_war_end_mes' : 'al_diplo_accept_yes_mes', $lang, (int) $targetAlliance['diplo'], $alliance, $targetAlliance),
-            ],
-        );
+    }
+
+    /**
+     * Stores the treaty row (a war is accepted at once; war and peace never expire).
+     *
+     * @param array<string, mixed> $targetAlliance
+     */
+    private function insertTreaty(array $targetAlliance, int $level, string $text, int $expiresDays): void
+    {
+        $USER = $this->state->USER;
+
+        $expiresDays = in_array($level, [DiploType::War->value, DiploType::Peace->value], true) ? 0 : max(0, min(365, $expiresDays));
+        $sql = "INSERT INTO %%DIPLO%% SET owner_1 = :allianceId, owner_2 = :allianceTargetID, level	= :level,"
+            . " accept = :accept, accept_text = :text, universe = :universe, request_time = :request_time, expires_at = :expires";
+        $this->db->insert($sql, [
+            ':allianceId' => $USER['ally_id'],
+            ':allianceTargetID' => $targetAlliance['id'],
+            ':level' => $level,
+            ':accept' => $level == DiploType::War->value ? 1 : 0,
+            ':text' => $text,
+            ':universe' => $this->universe()->current(),
+            ':request_time' => $this->state->runtime->timestamp,
+            ':expires' => $expiresDays > 0 ? $this->state->runtime->timestamp + $expiresDays * 86400 : null,
+        ]);
     }
 
     /**
@@ -405,51 +486,9 @@ class AllianceDiplomacyService
 
         $this->assertNoOpenPeaceOffer($level, $alliance, $targetAlliance);
 
-        if ($level == DiploType::War->value) {
-            $this->messenger->sendDiplomatic(
-                $this->bothSides($targetAlliance, $alliance),
-                $alliance['ally_tag'],
-                fn(array|\ArrayAccess $lang): array => [
-                    $lang['al_diplo_war'],
-                    $lang->formatHtml(
-                        'al_diplo_war_mes',
-                        "[" . $alliance['ally_tag'] . "] " . $alliance['ally_name'],
-                        "[" . $targetAlliance['ally_tag'] . "] " . $targetAlliance['ally_name'],
-                        $lang['al_diplo_level'][$level],
-                        $text,
-                    ),
-                ],
-            );
-        } else {
-            $this->messenger->sendDiplomatic(
-                $this->repository->messageReceivers($targetAlliance['id'], $USER['ally_id'], true),
-                $alliance['ally_tag'],
-                fn(array|\ArrayAccess $lang): array => [
-                    $lang['al_diplo_ask'],
-                    $lang->formatHtml(
-                        'al_diplo_ask_mes',
-                        $lang['al_diplo_level'][$level],
-                        "[" . $alliance['ally_tag'] . "] " . $alliance['ally_name'],
-                        "[" . $targetAlliance['ally_tag'] . "] " . $targetAlliance['ally_name'],
-                        $text,
-                    ),
-                ],
-            );
-        }
+        $this->sendRequestMessages($alliance, $targetAlliance, $level, $text);
 
-        $expiresDays = in_array($level, [DiploType::War->value, DiploType::Peace->value], true) ? 0 : max(0, min(365, $expiresDays));
-        $sql = "INSERT INTO %%DIPLO%% SET owner_1 = :allianceId, owner_2 = :allianceTargetID, level	= :level,"
-            . " accept = :accept, accept_text = :text, universe = :universe, request_time = :request_time, expires_at = :expires";
-        $this->db->insert($sql, [
-            ':allianceId' => $USER['ally_id'],
-            ':allianceTargetID' => $targetAlliance['id'],
-            ':level' => $level,
-            ':accept' => $level == DiploType::War->value ? 1 : 0,
-            ':text' => $text,
-            ':universe' => $this->universe()->current(),
-            ':request_time' => $this->state->runtime->timestamp,
-            ':expires' => $expiresDays > 0 ? $this->state->runtime->timestamp + $expiresDays * 86400 : null,
-        ]);
+        $this->insertTreaty($targetAlliance, $level, $text, $expiresDays);
     }
 
     /**

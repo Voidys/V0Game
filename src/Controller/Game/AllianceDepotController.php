@@ -42,7 +42,6 @@ class AllianceDepotController extends AbstractGameController
     private function depotPage(bool $supply): Response
     {
         $LNG = $this->state->LNG;
-        $USER = $this->state->USER;
         $PLANET = $this->state->PLANET;
         $level = (int) ($PLANET[$this->elements()->column(34)] ?? 0);
         $back = [['label' => $LNG['bd_continue'], 'url' => $this->router->generate('game_alliance_depot_show')]];
@@ -52,27 +51,62 @@ class AllianceDepotController extends AbstractGameController
         }
 
         if ($supply) {
-            if ($USER['urlaubs_modus'] == 1) {
-                return $this->messageResponse($LNG['fa_vacation_mode_current'], $back);
-            }
-            try {
-                $extension = $this->allianceDepot()->extend(
-                    (int) $PLANET['id'],
-                    (int) $USER['id'],
-                    $this->input()->int('fleet'),
-                    $this->input()->int('hours'),
-                );
-            } catch (AllianceDepotRefused $refused) {
-                return $this->messageResponse($LNG->format($refused->getMessage(), ...$refused->arguments), $back);
-            }
-            $this->allianceDepot()->notifyFleetOwner($extension, (string) $USER['username']);
-
-            return $this->messageResponse(
-                $LNG->format('depot_done', $extension['hours'], $this->viewHelpers()->prettyNumber($extension['cost'])),
-                $back,
-            );
+            return $this->supplyResponse($back);
         }
 
+        $fleets = $this->holdingFleetRows($level);
+
+        $this->addScript('allianceDepot.js');
+
+        return $this->render('game/page.allianceDepot.default.html.twig', [
+            'depotLevel' => $level,
+            'fleets' => $fleets,
+            'deuterium' => $PLANET[$this->elements()->column(RESOURCE_DEUT)],
+            'maxStay' => $this->allianceDepot()->maxRemainingStayHours(),
+        ]);
+    }
+
+    /**
+     * Extends the stay of a holding fleet and answers with the result message.
+     *
+     * @param list<array{label: string, url: string}> $back
+     */
+    private function supplyResponse(array $back): Response
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+        $PLANET = $this->state->PLANET;
+        if ($USER['urlaubs_modus'] == 1) {
+            return $this->messageResponse($LNG['fa_vacation_mode_current'], $back);
+        }
+        try {
+            $extension = $this->allianceDepot()->extend(
+                (int) $PLANET['id'],
+                (int) $USER['id'],
+                $this->input()->int('fleet'),
+                $this->input()->int('hours'),
+            );
+        } catch (AllianceDepotRefused $refused) {
+            return $this->messageResponse($LNG->format($refused->getMessage(), ...$refused->arguments), $back);
+        }
+        $this->allianceDepot()->notifyFleetOwner($extension, (string) $USER['username']);
+
+        return $this->messageResponse(
+            $LNG->format('depot_done', $extension['hours'], $this->viewHelpers()->prettyNumber($extension['cost'])),
+            $back,
+        );
+    }
+
+    /**
+     * Rows of the fleets holding at this planet for the depot page.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function holdingFleetRows(int $level): array
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+        $PLANET = $this->state->PLANET;
         $fleets = [];
         foreach ($this->allianceDepot()->holdingFleets((int) $PLANET['id'], (int) $USER['id'], $level) as $fleet) {
             $ships = [];
@@ -89,13 +123,6 @@ class AllianceDepotController extends AbstractGameController
             ];
         }
 
-        $this->addScript('allianceDepot.js');
-
-        return $this->render('game/page.allianceDepot.default.html.twig', [
-            'depotLevel' => $level,
-            'fleets' => $fleets,
-            'deuterium' => $PLANET[$this->elements()->column(RESOURCE_DEUT)],
-            'maxStay' => $this->allianceDepot()->maxRemainingStayHours(),
-        ]);
+        return $fleets;
     }
 }

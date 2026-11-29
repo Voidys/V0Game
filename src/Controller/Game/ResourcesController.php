@@ -93,60 +93,31 @@ class ResourcesController extends AbstractGameController
     public function show(): Response
     {
         $LNG = $this->state->LNG;
-        $e = $this->elements();
         $config = $this->configs->get();
         $basicIncome = $this->basicIncome($config);
         [$productionList, $temp, $prodSelector] = $this->buildingProduction($config);
 
-        $storage = [
-            RESOURCE_METAL => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_METAL) . '_max']),
-            RESOURCE_CRYSTAL => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_CRYSTAL) . '_max']),
-            RESOURCE_DEUT => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_DEUT) . '_max']),
-        ];
-
-        $basicProduction = [
-            RESOURCE_METAL => $basicIncome[RESOURCE_METAL] * ($config->resource_multiplier / 2500),
-            RESOURCE_CRYSTAL => $basicIncome[RESOURCE_CRYSTAL] * ($config->resource_multiplier / 2500),
-            RESOURCE_DEUT => $basicIncome[RESOURCE_DEUT] * ($config->resource_multiplier / 2500),
-            RESOURCE_ENERGY => $basicIncome[RESOURCE_ENERGY] * $config->energy_multiplier,
-        ];
+        $basicProduction = $this->basicProduction($basicIncome, $config);
 
         $universe_config = $this->configs->get($this->universe()->current());
         $positionBasedRessourceBonus = $universe_config->planet_ressource_bonus;
 
         [$metal_bonus_percent, $crystal_bonus_percent, $deuterium_bonus_percent, $bonusProductionPositionBased]
             = $this->positionBonus($positionBasedRessourceBonus, $temp, $basicIncome);
-        $fusion_planet_deut = 0;
-        if (isset($productionList[fusion_plant]['production'][RESOURCE_DEUT])) {
-            $fusion_planet_deut = $productionList[fusion_plant]['production'][RESOURCE_DEUT];
-        }
         [$bonusProduction, $totalProduction, $relicProduction] = $this->productionTotals(
             $temp,
             $basicProduction,
             $bonusProductionPositionBased,
             $positionBasedRessourceBonus,
-            $fusion_planet_deut,
+            $this->fusionDeuterium($productionList),
         );
 
-        $dailyProduction = [
-            RESOURCE_METAL => $totalProduction[RESOURCE_METAL] * 24,
-            RESOURCE_CRYSTAL => $totalProduction[RESOURCE_CRYSTAL] * 24,
-            RESOURCE_DEUT => $totalProduction[RESOURCE_DEUT] * 24,
-            RESOURCE_ENERGY => $totalProduction[RESOURCE_ENERGY],
-        ];
-
-        $weeklyProduction = [
-            RESOURCE_METAL => $totalProduction[RESOURCE_METAL] * 168,
-            RESOURCE_CRYSTAL => $totalProduction[RESOURCE_CRYSTAL] * 168,
-            RESOURCE_DEUT => $totalProduction[RESOURCE_DEUT] * 168,
-            RESOURCE_ENERGY => $totalProduction[RESOURCE_ENERGY],
-        ];
+        $dailyProduction = $this->periodProduction($totalProduction, 24);
+        $weeklyProduction = $this->periodProduction($totalProduction, 168);
 
         $fullIn = $this->secondsUntilFull($totalProduction);
 
-        if (isset($productionList[fusion_plant]['production'][RESOURCE_ENERGY])) {
-            $productionList[fusion_plant]['production'][RESOURCE_ENERGY] = $productionList[fusion_plant]['production'][RESOURCE_ENERGY] - $bonusProduction[RESOURCE_ENERGY];
-        }
+        $productionList = $this->withoutBonusFusionEnergy($productionList, $bonusProduction);
 
         return $this->render('game/page.resources.default.html.twig', [
             'header'                            => $LNG->format('rs_production_on_planet', $this->state->PLANET['name']),
@@ -159,11 +130,9 @@ class ResourcesController extends AbstractGameController
             'bonusProductionPositionBased'      => $bonusProductionPositionBased,
             'dailyProduction'                   => $dailyProduction,
             'weeklyProduction'                  => $weeklyProduction,
-            'storage'                           => $storage,
+            'storage'                           => $this->storageList(),
             'fullIn'                            => $fullIn,
-            'metalProcTech'                     => $this->state->USER[$e->column(METAL_PROC_TECH)],
-            'crystalProcTech'                   => $this->state->USER[$e->column(CRYSTAL_PROC_TECH)],
-            'deuteriumProcTech'                 => $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)],
+            ...$this->processingTechs(),
             'metalBonusPercent'                 => $metal_bonus_percent * 100,
             'crystalBonusPercent'               => $crystal_bonus_percent * 100,
             'deuteriumBonusPercent'             => $deuterium_bonus_percent * 100,
@@ -171,6 +140,101 @@ class ResourcesController extends AbstractGameController
             'relicProduction'                   => $relicProduction,
             'relics'                            => $this->relicsContext(),
         ]);
+    }
+
+    /**
+     * The shortly formatted storage capacity of metal, crystal and deuterium of the current planet.
+     *
+     * @return array<int, string>
+     */
+    private function storageList(): array
+    {
+        $e = $this->elements();
+
+        return [
+            RESOURCE_METAL => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_METAL) . '_max']),
+            RESOURCE_CRYSTAL => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_CRYSTAL) . '_max']),
+            RESOURCE_DEUT => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_DEUT) . '_max']),
+        ];
+    }
+
+    /**
+     * The basic income by resource id scaled by the universe's resource and energy multipliers.
+     *
+     * @param array<int, int|float> $basicIncome from basicIncome()
+     * @return array<int, int|float>
+     */
+    private function basicProduction(array $basicIncome, object $config): array
+    {
+        return [
+            RESOURCE_METAL => $basicIncome[RESOURCE_METAL] * ($config->resource_multiplier / 2500),
+            RESOURCE_CRYSTAL => $basicIncome[RESOURCE_CRYSTAL] * ($config->resource_multiplier / 2500),
+            RESOURCE_DEUT => $basicIncome[RESOURCE_DEUT] * ($config->resource_multiplier / 2500),
+            RESOURCE_ENERGY => $basicIncome[RESOURCE_ENERGY] * $config->energy_multiplier,
+        ];
+    }
+
+    /**
+     * The deuterium production of the fusion plant (0 without one).
+     *
+     * @param array<int, array<string, mixed>> $productionList
+     */
+    private function fusionDeuterium(array $productionList): int|float
+    {
+        $fusion_planet_deut = 0;
+        if (isset($productionList[fusion_plant]['production'][RESOURCE_DEUT])) {
+            $fusion_planet_deut = $productionList[fusion_plant]['production'][RESOURCE_DEUT];
+        }
+
+        return $fusion_planet_deut;
+    }
+
+    /**
+     * The hourly total scaled to a period of $hours (energy is not time based).
+     *
+     * @param array<int, int|float> $totalProduction hourly production by resource id
+     * @return array<int, int|float>
+     */
+    private function periodProduction(array $totalProduction, int $hours): array
+    {
+        return [
+            RESOURCE_METAL => $totalProduction[RESOURCE_METAL] * $hours,
+            RESOURCE_CRYSTAL => $totalProduction[RESOURCE_CRYSTAL] * $hours,
+            RESOURCE_DEUT => $totalProduction[RESOURCE_DEUT] * $hours,
+            RESOURCE_ENERGY => $totalProduction[RESOURCE_ENERGY],
+        ];
+    }
+
+    /**
+     * The production list with the bonus energy taken off the fusion plant's energy.
+     *
+     * @param array<int, array<string, mixed>> $productionList
+     * @param array<int, int|float> $bonusProduction
+     * @return array<int, array<string, mixed>>
+     */
+    private function withoutBonusFusionEnergy(array $productionList, array $bonusProduction): array
+    {
+        if (isset($productionList[fusion_plant]['production'][RESOURCE_ENERGY])) {
+            $productionList[fusion_plant]['production'][RESOURCE_ENERGY] = $productionList[fusion_plant]['production'][RESOURCE_ENERGY] - $bonusProduction[RESOURCE_ENERGY];
+        }
+
+        return $productionList;
+    }
+
+    /**
+     * The player's resource processing technology levels for the template.
+     *
+     * @return array<string, mixed>
+     */
+    private function processingTechs(): array
+    {
+        $e = $this->elements();
+
+        return [
+            'metalProcTech'                     => $this->state->USER[$e->column(METAL_PROC_TECH)],
+            'crystalProcTech'                   => $this->state->USER[$e->column(CRYSTAL_PROC_TECH)],
+            'deuteriumProcTech'                 => $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)],
+        ];
     }
 
     /**
@@ -262,25 +326,7 @@ class ResourcesController extends AbstractGameController
     {
         $e = $this->elements();
 
-        $temp = [
-            RESOURCE_METAL => [
-                'plus'  => 0,
-                'minus' => 0,
-            ],
-            RESOURCE_CRYSTAL => [
-                'plus'  => 0,
-                'minus' => 0,
-            ],
-            RESOURCE_DEUT => [
-                'plus'  => 0,
-                'minus' => 0,
-            ],
-            RESOURCE_ENERGY => [
-                'plus'  => 0,
-                'minus' => 0,
-                'bonus' => 0,
-            ],
-        ];
+        $temp = $this->emptyProductionSums();
         $ressIDs = array_merge([], $e->resourceIds(1), $e->resourceIds(2));
 
         $productionList = [];
@@ -319,6 +365,34 @@ class ResourcesController extends AbstractGameController
         }
 
         return [$productionList, $temp, $prodSelector];
+    }
+
+    /**
+     * The plus/minus sums per resource (and the energy bonus) at zero, as the base for the building production.
+     *
+     * @return array<int, array<string, int>>
+     */
+    private function emptyProductionSums(): array
+    {
+        return [
+            RESOURCE_METAL => [
+                'plus'  => 0,
+                'minus' => 0,
+            ],
+            RESOURCE_CRYSTAL => [
+                'plus'  => 0,
+                'minus' => 0,
+            ],
+            RESOURCE_DEUT => [
+                'plus'  => 0,
+                'minus' => 0,
+            ],
+            RESOURCE_ENERGY => [
+                'plus'  => 0,
+                'minus' => 0,
+                'bonus' => 0,
+            ],
+        ];
     }
 
     /**
@@ -510,7 +584,11 @@ class ResourcesController extends AbstractGameController
         return ['rows' => $rows, 'pct' => $pct];
     }
 
-    /** The `relics` template context (see RelicPageData); the result notice of the last relic action is shown once. Null when the feature is off. */
+    /**
+     * The `relics` template context (see RelicPageData); the result notice of the last relic action is shown once. Null when the feature is off.
+     *
+     * @return array<string, mixed>|null
+     */
     private function relicsContext(): ?array
     {
         if (!$this->relicBonus()->enabled((int) $this->state->USER['universe'])) {

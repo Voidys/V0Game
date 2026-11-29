@@ -107,35 +107,14 @@ class BattleEngineSteemNova extends AbstractBattleEngine
             $this->recordKills($statsHandler, $advancedStats);
         }
 
-        if ($att['attackAmount']['total'] <= 0 && $def['attackAmount']['total'] > 0) {
-            $won = DEFENDER;
-        } elseif ($att['attackAmount']['total'] > 0 && $def['attackAmount']['total'] <= 0) {
-            $won = ATTACKER;
-        } else {
-            $won = DRAW;
-        }
+        $won = $this->determineWinner($att, $def);
 
         $this->subtractSurvivors($tally, $attackers);
         [$repairedDef, $wreckfield, $defendingPlayer, $DRESDefs] = $this->settleDefenders($tally, $defenders, $config, $sim, $statsHandler);
 
         $unitsLost = $tally['unitsLost'];
         $capacityLost = $tally['capacityLost'];
-        $ARES = $tally['ARES'];
-        $DRES = $tally['DRES'];
-        $TRES = $tally['TRES'];
-
-        $ARES['metal'] = max($ARES['metal'], 0);
-        $ARES['crystal'] = max($ARES['crystal'], 0);
-        $DRES['metal'] = max($DRES['metal'], 0);
-        $DRES['crystal'] = max($DRES['crystal'], 0);
-        $TRES['attacker'] = max($TRES['attacker'], 0);
-        $TRES['defender'] = max($TRES['defender'], 0);
-
-        $totalLost = ['attacker' => $TRES['attacker'], 'defender' => $TRES['defender']];
-        $debAttMet = ($ARES['metal'] * ($config->fleet_debris_percentage / 100));
-        $debAttCry = ($ARES['crystal'] * ($config->fleet_debris_percentage / 100));
-        $debDefMet = ($DRES['metal'] * ($config->fleet_debris_percentage / 100)) + ($DRESDefs['metal'] * ($config->def_debris_percentage / 100));
-        $debDefCry = ($DRES['crystal'] * ($config->fleet_debris_percentage / 100)) + ($DRESDefs['crystal'] * ($config->def_debris_percentage / 100));
+        [$totalLost, $debAttMet, $debAttCry, $debDefMet, $debDefCry] = $this->computeLossesAndDebris($tally, $DRESDefs, $config);
 
         if (!$sim && $defenders[0]['player']['id'] != 0) {
             $this->recordFightStats($statsHandler, $attackers, $defenders, $debAttMet + $debDefMet, $debAttCry + $debDefCry, $totalLost, $unitsLost);
@@ -154,6 +133,54 @@ class BattleEngineSteemNova extends AbstractBattleEngine
             $wreckfield,
             microtime(true) - $executionTime,
         );
+    }
+
+    /**
+     * Decides the winner from the remaining attack amounts of both sides.
+     *
+     * @param array<string, mixed> $att
+     * @param array<string, mixed> $def
+     */
+    private function determineWinner(array $att, array $def): string
+    {
+        if ($att['attackAmount']['total'] <= 0 && $def['attackAmount']['total'] > 0) {
+            $won = DEFENDER;
+        } elseif ($att['attackAmount']['total'] > 0 && $def['attackAmount']['total'] <= 0) {
+            $won = ATTACKER;
+        } else {
+            $won = DRAW;
+        }
+
+        return $won;
+    }
+
+    /**
+     * Clamps the tallied fleet values at zero and derives the total lost value and the debris of both sides.
+     *
+     * @param array<string, mixed> $tally from tallyStartValues(), after subtractSurvivors()
+     * @param array<string, int|float> $DRESDefs value of the lost defense
+     * @return array{0: array<string, int|float>, 1: int|float, 2: int|float, 3: int|float, 4: int|float} total lost, attacker metal/crystal debris, defender metal/crystal debris
+     */
+    private function computeLossesAndDebris(array $tally, array $DRESDefs, object $config): array
+    {
+        $ARES = $tally['ARES'];
+        $DRES = $tally['DRES'];
+        $TRES = $tally['TRES'];
+
+        $ARES['metal'] = max($ARES['metal'], 0);
+        $ARES['crystal'] = max($ARES['crystal'], 0);
+        $DRES['metal'] = max($DRES['metal'], 0);
+        $DRES['crystal'] = max($DRES['crystal'], 0);
+        $TRES['attacker'] = max($TRES['attacker'], 0);
+        $TRES['defender'] = max($TRES['defender'], 0);
+
+        $totalLost = ['attacker' => $TRES['attacker'], 'defender' => $TRES['defender']];
+        $debAttMet = ($ARES['metal'] * ($config->fleet_debris_percentage / 100));
+        $debAttCry = ($ARES['crystal'] * ($config->fleet_debris_percentage / 100));
+        $debDefMet = ($DRES['metal'] * ($config->fleet_debris_percentage / 100)) + ($DRESDefs['metal'] * ($config->def_debris_percentage / 100));
+        $debDefCry = ($DRES['crystal'] * ($config->fleet_debris_percentage / 100)) + ($DRESDefs['crystal'] * ($config->def_debris_percentage / 100));
+
+        return [$totalLost, $debAttMet, $debAttCry, $debDefMet, $debDefCry];
     }
 
     /**
@@ -178,6 +205,25 @@ class BattleEngineSteemNova extends AbstractBattleEngine
         // $STARTDEF - snapshot of defense amount. Needed for 70% restore
         $STARTDEF = [];
 
+        $this->tallyAttackers($attackers, $unitsLost, $capacityLost, $ARES);
+        $TRES['attacker'] = $ARES['metal'] + $ARES['crystal'];
+
+        $this->tallyDefenders($defenders, $unitsLost, $capacityLost, $TRES, $DRES, $STARTDEF);
+
+        return ['unitsLost' => $unitsLost, 'capacityLost' => $capacityLost, 'TRES' => $TRES, 'ARES' => $ARES, 'DRES' => $DRES, 'STARTDEF' => $STARTDEF];
+    }
+
+    /**
+     * Adds the attackers' fleet value and cargo capacity to the per-player ledgers and the ARES sum.
+     *
+     * @param array<int|string, array<string, mixed>> $attackers
+     * @param array<string, array<int|string, int|float>> $unitsLost out
+     * @param array<string, array<int|string, int|float>> $capacityLost out
+     * @param array{metal: int|float, crystal: int|float} $ARES out
+     */
+    private function tallyAttackers(array $attackers, array &$unitsLost, array &$capacityLost, array &$ARES): void
+    {
+        $e = $this->elements();
         // calculate attackers fleet metal+crystal value
         foreach ($attackers as $fleetID => $attacker) {
             if (!isset($unitsLost['attacker'][$attacker['player']['id']])) {
@@ -193,8 +239,21 @@ class BattleEngineSteemNova extends AbstractBattleEngine
                 $capacityLost['attacker'][$attacker['player']['id']] += $e->capacity($element) * $amount;
             }
         }
-        $TRES['attacker'] = $ARES['metal'] + $ARES['crystal'];
+    }
 
+    /**
+     * Adds the defenders' fleet value, cargo capacity and total value to the ledgers, and snapshots the planet's defense.
+     *
+     * @param array<int|string, array<string, mixed>> $defenders
+     * @param array<string, array<int|string, int|float>> $unitsLost out
+     * @param array<string, array<int|string, int|float>> $capacityLost out
+     * @param array<string, int|float> $TRES out
+     * @param array{metal: int|float, crystal: int|float} $DRES out
+     * @param array<int|float> $STARTDEF out
+     */
+    private function tallyDefenders(array $defenders, array &$unitsLost, array &$capacityLost, array &$TRES, array &$DRES, array &$STARTDEF): void
+    {
+        $e = $this->elements();
         //calculate defenders fleet metal+crystal value
         foreach ($defenders as $fleetID => $defender) {
             if (!isset($unitsLost['defender'][$defender['player']['id']])) {
@@ -223,8 +282,6 @@ class BattleEngineSteemNova extends AbstractBattleEngine
                 $TRES['defender'] += $e->cost($element)->crystal * $amount;
             }
         }
-
-        return ['unitsLost' => $unitsLost, 'capacityLost' => $capacityLost, 'TRES' => $TRES, 'ARES' => $ARES, 'DRES' => $DRES, 'STARTDEF' => $STARTDEF];
     }
 
     /**
@@ -403,53 +460,85 @@ class BattleEngineSteemNova extends AbstractBattleEngine
         foreach ($defenders as $fleetID => $defender) {
             foreach ($defender['unit'] as $element => $amount) {
                 if ($element < 300) {                           // flotte defenseur en CDR
-                    $tally['DRES']['metal'] -= $e->cost($element)->metal * $amount;
-                    $tally['DRES']['crystal'] -= $e->cost($element)->crystal * $amount;
-
-                    $tally['TRES']['defender'] -= $e->cost($element)->metal * $amount;
-                    $tally['TRES']['defender'] -= $e->cost($element)->crystal * $amount;
-
-                    $tally['unitsLost']['defender'][$defender['player']['id']] -= $e->cost($element)->metal * $amount;
-                    $tally['unitsLost']['defender'][$defender['player']['id']] -= $e->cost($element)->crystal * $amount;
-                    $tally['capacityLost']['defender'][$defender['player']['id']] -= $e->capacity($element) * $amount;
-
-                    if ($fleetID == 0 && $this->viewHelpers()->isModuleAvailable(MODULE_REPAIR_DOCK) && $STARTDEF[$element] > $amount) {
-                        $lost = $STARTDEF[$element] - $amount;
-
-                        $wreckfield[$element] = floor($lost * (1 - ($config->fleet_debris_percentage / 100)));
-                        $defendingPlayer['lost'] += $e->cost($element)->metal * $lost;
-                        $defendingPlayer['lost'] += $e->cost($element)->crystal * $lost;
-                    }
+                    $this->settleSurvivingShip($tally, $defender, $fleetID, $element, $amount, $STARTDEF, $config, $wreckfield, $defendingPlayer);
                 } else {                                    // defs defenseur en CDR + reconstruction
-                    $tally['TRES']['defender'] -= $e->cost($element)->metal * $amount;
-                    $tally['TRES']['defender'] -= $e->cost($element)->crystal * $amount;
-
-                    $lost = $STARTDEF[$element] - $amount;
-                    $giveback = 0;
-                    if ($lost > 10) {
-                        $giveback = ceil($lost * (rand(60, 80) / 100));
-                    } else {
-                        for ($i = 0; $i < $lost; $i++) {
-                            if (rand(1, 100) <= 70) {
-                                $giveback += 1;
-                            }
-                        }
-                    }
-                    $defenders[$fleetID]['unit'][$element] += $giveback;
-                    if ($lost > 0) {
-                        $repairedDef[$element]['units'] = $giveback;
-                        $repairedDef[$element]['percent'] = $giveback / $lost * 100;
-                        if (!$sim) {
-                            $statsHandler->increment($defender['player']['id'], AdvancedStatsEnum::getRepaired($element), $giveback);
-                        }
-                    }
-                    $DRESDefs['metal'] += $e->cost($element)->metal * ($lost - $giveback);
-                    $DRESDefs['crystal'] += $e->cost($element)->crystal * ($lost - $giveback);
+                    $defenders[$fleetID]['unit'][$element] += $this->restoreDefenseUnit($tally, $defender, $element, $amount, $STARTDEF, $sim, $statsHandler, $repairedDef, $DRESDefs);
                 }
             }
         }
 
         return [$repairedDef, $wreckfield, $defendingPlayer, $DRESDefs];
+    }
+
+    /**
+     * Takes a surviving defender ship out of the start values and records the planet's lost ships for the wreck field.
+     *
+     * @param array<string, mixed> $tally changed in place
+     * @param array<string, mixed> $defender
+     * @param array<int, int|float> $STARTDEF
+     * @param array<int|string, int|float> $wreckfield out
+     * @param array{lost: int|float} $defendingPlayer out
+     */
+    private function settleSurvivingShip(array &$tally, array $defender, int|string $fleetID, int|string $element, int|float $amount, array $STARTDEF, object $config, array &$wreckfield, array &$defendingPlayer): void
+    {
+        $e = $this->elements();
+        $tally['DRES']['metal'] -= $e->cost($element)->metal * $amount;
+        $tally['DRES']['crystal'] -= $e->cost($element)->crystal * $amount;
+
+        $tally['TRES']['defender'] -= $e->cost($element)->metal * $amount;
+        $tally['TRES']['defender'] -= $e->cost($element)->crystal * $amount;
+
+        $tally['unitsLost']['defender'][$defender['player']['id']] -= $e->cost($element)->metal * $amount;
+        $tally['unitsLost']['defender'][$defender['player']['id']] -= $e->cost($element)->crystal * $amount;
+        $tally['capacityLost']['defender'][$defender['player']['id']] -= $e->capacity($element) * $amount;
+
+        if ($fleetID == 0 && $this->viewHelpers()->isModuleAvailable(MODULE_REPAIR_DOCK) && $STARTDEF[$element] > $amount) {
+            $lost = $STARTDEF[$element] - $amount;
+
+            $wreckfield[$element] = floor($lost * (1 - ($config->fleet_debris_percentage / 100)));
+            $defendingPlayer['lost'] += $e->cost($element)->metal * $lost;
+            $defendingPlayer['lost'] += $e->cost($element)->crystal * $lost;
+        }
+    }
+
+    /**
+     * Rolls the 70 percent +/- 20 defense restore for one defense type (uses rand()) and books the destroyed rest.
+     *
+     * @param array<string, mixed> $tally changed in place
+     * @param array<string, mixed> $defender
+     * @param array<int, int|float> $STARTDEF
+     * @param array<int|string, array{units: int|float, percent?: int|float}> $repairedDef out
+     * @param array{metal: int|float, crystal: int|float} $DRESDefs out
+     * @return int|float the restored amount, to be added to the defender's units by the caller
+     */
+    private function restoreDefenseUnit(array &$tally, array $defender, int|string $element, int|float $amount, array $STARTDEF, bool $sim, AdvancedStatsHandler $statsHandler, array &$repairedDef, array &$DRESDefs): int|float
+    {
+        $e = $this->elements();
+        $tally['TRES']['defender'] -= $e->cost($element)->metal * $amount;
+        $tally['TRES']['defender'] -= $e->cost($element)->crystal * $amount;
+
+        $lost = $STARTDEF[$element] - $amount;
+        $giveback = 0;
+        if ($lost > 10) {
+            $giveback = ceil($lost * (rand(60, 80) / 100));
+        } else {
+            for ($i = 0; $i < $lost; $i++) {
+                if (rand(1, 100) <= 70) {
+                    $giveback += 1;
+                }
+            }
+        }
+        if ($lost > 0) {
+            $repairedDef[$element]['units'] = $giveback;
+            $repairedDef[$element]['percent'] = $giveback / $lost * 100;
+            if (!$sim) {
+                $statsHandler->increment($defender['player']['id'], AdvancedStatsEnum::getRepaired($element), $giveback);
+            }
+        }
+        $DRESDefs['metal'] += $e->cost($element)->metal * ($lost - $giveback);
+        $DRESDefs['crystal'] += $e->cost($element)->crystal * ($lost - $giveback);
+
+        return $giveback;
     }
 
     /**
@@ -600,6 +689,17 @@ class BattleEngineSteemNova extends AbstractBattleEngine
             }
         }
 
+        $this->scaleRoundTotals($ROUND, $scale);
+        $this->scaleKillStats($advancedStats, $scale);
+    }
+
+    /**
+     * Multiplies the per-round attack/defense/shield totals of the report by the scale factor.
+     *
+     * @param array<int, array<string, mixed>> $ROUND changed in place
+     */
+    private function scaleRoundTotals(array &$ROUND, int $scale): void
+    {
         foreach ($ROUND as $r => $round) {
             foreach (['attack', 'defense', 'attackShield', 'defShield'] as $key) {
                 if (isset($round[$key])) {
@@ -607,6 +707,15 @@ class BattleEngineSteemNova extends AbstractBattleEngine
                 }
             }
         }
+    }
+
+    /**
+     * Multiplies the kill statistics by the scale factor.
+     *
+     * @param array<mixed> $advancedStats changed in place
+     */
+    private function scaleKillStats(array &$advancedStats, int $scale): void
+    {
         foreach ($advancedStats as $attacker => $victims) {
             foreach ($victims as $victim => $ships) {
                 foreach ($ships as $element => $amount) {
@@ -696,40 +805,19 @@ class BattleEngineSteemNova extends AbstractBattleEngine
     }
 
     /**
-     * One shot of one ship at a uniformly random enemy ship (picked over all ships of all fleets of the other side).
-     * Rules: a shot whose attack is below 1% of the target's shield bounces off; otherwise the shield absorbs
-     * first, the remainder hits the armor. A ship (id 2xx) below 70% of its initial armor explodes with probability
-     * (1 - armor/initialArmor) on every hit. Rapid fire: if the target type is in the shooter's 'sd' table with
-     * value N the shooter fires again with probability (N-1)/N (recursive).
-     * Side effects: updates damage totals in $ad and kill statistics in $advancedStats.
-     * @param int $attacker user id of the shooter (0 = pirates / expedition NPC).
-     * @param array<mixed> $unit shooter ship entry (unit id, att, ...).
+     * Applies one shot to the victim ship: shield first, remainder on the armor, explosion roll for ships below 70
+     * percent armor (rolls rand()), kill statistics. A hit with attack below 1% of the shield bounces off.
+     *
+     * @param int|string $attacker user id of the shooter
+     * @param array<mixed> $unit shooter ship entry
+     * @param int|string $victim user id of the target
+     * @param int|float $initialArmor armor of the target at full health
+     * @param array<mixed> $victimShip target ship entry, changed in place
+     * @param array<mixed> $ad damage totals, changed in place
+     * @param array<mixed> $advancedStats kill statistics, changed in place
      */
-    private function shoot($attacker, $unit, &$defenders, &$ad, $sim, &$advancedStats)
+    private function applyHit($attacker, array $unit, $victim, &$victimShip, $initialArmor, &$ad, &$advancedStats): void
     {
-        // SHOOT
-        $e = $this->elements();
-        $count = 0;
-        foreach ($defenders as $fID => &$defender) {
-            $count += count($defender['units']);
-        }
-        $ran = rand(0, $count - 1);
-        $count = 0;
-        $victim = 0;
-        $victimShip = [];
-        $initialArmor = 0;
-        foreach ($defenders as $fID => &$defender) {
-            $count += count($defender['units']);
-            if ($ran < $count) {
-                $victim = $defender['player']['id'];
-                $victimShipId = rand(0, count($defender['units']) - 1);
-                $victimShip = &$defender['units'][$victimShipId];
-                $armorTech = (1 + (0.1 * $defender['player']['defence_tech']));
-                $initialArmor = ($e->cost($victimShip['unit'])->metal
-                        + $e->cost($victimShip['unit'])->crystal) / 10 * $armorTech;
-                break;
-            }
-        }
         $ad['attack'] += $unit['att'];
         if ($unit['att'] * 100 > $victimShip['shield']) {
             $penetration = $unit['att'] - $victimShip['shield'];
@@ -765,6 +853,44 @@ class BattleEngineSteemNova extends AbstractBattleEngine
                 $advancedStats[$attacker][$victim][$victimShip['unit']] += 1;
             }
         }
+    }
+
+    /**
+     * One shot of one ship at a uniformly random enemy ship (picked over all ships of all fleets of the other side).
+     * Rules: a shot whose attack is below 1% of the target's shield bounces off; otherwise the shield absorbs
+     * first, the remainder hits the armor. A ship (id 2xx) below 70% of its initial armor explodes with probability
+     * (1 - armor/initialArmor) on every hit. Rapid fire: if the target type is in the shooter's 'sd' table with
+     * value N the shooter fires again with probability (N-1)/N (recursive).
+     * Side effects: updates damage totals in $ad and kill statistics in $advancedStats.
+     * @param int $attacker user id of the shooter (0 = pirates / expedition NPC).
+     * @param array<mixed> $unit shooter ship entry (unit id, att, ...).
+     */
+    private function shoot($attacker, $unit, &$defenders, &$ad, $sim, &$advancedStats)
+    {
+        // SHOOT
+        $e = $this->elements();
+        $count = 0;
+        foreach ($defenders as $fID => &$defender) {
+            $count += count($defender['units']);
+        }
+        $ran = rand(0, $count - 1);
+        $count = 0;
+        $victim = 0;
+        $victimShip = [];
+        $initialArmor = 0;
+        foreach ($defenders as $fID => &$defender) {
+            $count += count($defender['units']);
+            if ($ran < $count) {
+                $victim = $defender['player']['id'];
+                $victimShipId = rand(0, count($defender['units']) - 1);
+                $victimShip = &$defender['units'][$victimShipId];
+                $armorTech = (1 + (0.1 * $defender['player']['defence_tech']));
+                $initialArmor = ($e->cost($victimShip['unit'])->metal
+                        + $e->cost($victimShip['unit'])->crystal) / 10 * $armorTech;
+                break;
+            }
+        }
+        $this->applyHit($attacker, $unit, $victim, $victimShip, $initialArmor, $ad, $advancedStats);
         // else bounced hit (Weaponry of the shooting unit is less than 1% of the Shielding of the target unit)
 
         // Rapid fire
@@ -800,11 +926,7 @@ class BattleEngineSteemNova extends AbstractBattleEngine
             $armorTech = (1 + (0.1 * $attacker['player']['defence_tech']));
 
             if ($firstInit) {
-                $fleets[$fleetID]['techs'] = [$attTech, $shieldTech, $armorTech];
-                $fleets[$fleetID]['units'] = []; // array();
-                if ($this->dsAvailable) {
-                    $fleets[$fleetID]['units'] = new \Ds\Vector();
-                }
+                $this->initFleetUnitStore($fleets[$fleetID], [$attTech, $shieldTech, $armorTech]);
             }
 
             $iter = 0;
@@ -822,13 +944,7 @@ class BattleEngineSteemNova extends AbstractBattleEngine
                 for ($ship = 0; $ship < $amount; $ship++, $iter++) {
                     if ($firstInit) {
                         // create new array for EACH ship
-                        $fleets[$fleetID]['units'][] = [
-                            'unit' => $element,
-                            'shield' => $thisShield,
-                            'armor' => $thisArmor,
-                            'att' => $thisAtt,
-                            'explode' => false,
-                        ];
+                        $fleets[$fleetID]['units'][] = $this->newShip($element, $thisShield, $thisArmor, $thisAtt);
                     }
                     $attArray[$fleetID][$element]['def'] += $fleets[$fleetID]['units'][$iter]['armor'];
                     $attArray[$fleetID][$element]['shield'] += $thisShield;
@@ -841,6 +957,41 @@ class BattleEngineSteemNova extends AbstractBattleEngine
         }
 
         return ['attackAmount' => $attackAmount, 'attArray' => $attArray];
+    }
+
+    /**
+     * Stores the tech factors in the fleet and gives it an empty ship list (a Ds\Vector when available).
+     *
+     * @param array<string, mixed> $fleet changed in place
+     * @param array<int, float> $techs attack, shield, armor factor
+     */
+    private function initFleetUnitStore(array &$fleet, array $techs): void
+    {
+        $fleet['techs'] = $techs;
+        $fleet['units'] = []; // array();
+        if ($this->dsAvailable) {
+            $fleet['units'] = new \Ds\Vector();
+        }
+    }
+
+    /**
+     * Builds the combat entry of a single ship.
+     *
+     * @param int|string $element unit id
+     * @param int|float $shield
+     * @param int|float $armor
+     * @param int|float $att
+     * @return array{unit: mixed, shield: mixed, armor: mixed, att: mixed, explode: bool}
+     */
+    private function newShip($element, $shield, $armor, $att): array
+    {
+        return [
+            'unit' => $element,
+            'shield' => $shield,
+            'armor' => $armor,
+            'att' => $att,
+            'explode' => false,
+        ];
     }
 
     /**

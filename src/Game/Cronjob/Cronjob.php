@@ -83,6 +83,13 @@ class Cronjob
         }
 
         $cronjobClassName = 'App\\Game\\Cronjob\\' . $cronjobClassName;
+        $this->runTask($cronjobClassName, $cronjobID, $lockToken);
+    }
+
+    /** Runs the task, logs and reports the outcome, and releases the lock in every case. */
+    private function runTask(string $cronjobClassName, int $cronjobID, string $lockToken): void
+    {
+        $db = $this->db;
         $done = false;
         try {
             /** @var CronjobTaskInterface $cronjobObj */

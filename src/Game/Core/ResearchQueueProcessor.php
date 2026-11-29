@@ -116,32 +116,13 @@ class ResearchQueueProcessor
             $CurrentQueue[0] = [$Element, $Level, $BuildTime, $BuildEndTime, $PLANET['id'], $costResources];
 
             if ($HaveResources == true) {
-                $this->payResearch($st, $PLANET, $costResources, $isAnotherPlanet);
-
-                if ($isAnotherPlanet) {
-                    $this->gameUtility(ResourcePersistence::class)->removeResources($ListIDArray[4], $costResources);
-                }
-
-                $st->user['b_tech_id'] = $Element;
-                $st->user['b_tech'] = $BuildEndTime;
-                $st->user['b_tech_planet'] = $PLANET['id'];
-                $st->user['b_tech_queue'] = StoredData::encode($CurrentQueue);
+                $this->beginPaidResearch($st, $PLANET, $costResources, $isAnotherPlanet, $ListIDArray[4], $BuildEndTime, $CurrentQueue);
 
                 $Loop = false;
             } else {
-                if ($st->user['hof'] == 1) {
-                    $Message = $notifier->notEnoughResources($LNG, $PLANET, $Element, $costResources);
-                    $notifier->send($LNG, $st->user['id'], 'sys_techlist', $Message, $st->time);
-                }
-
-                array_shift($CurrentQueue);
-
-                if (count($CurrentQueue) == 0) {
-                    $this->resetTechQueue($st);
-
+                $CurrentQueue = $this->dropUnaffordable($st, $notifier, $LNG, $PLANET, $Element, $costResources, $CurrentQueue, $BuildEndTime - $BuildTime);
+                if ($CurrentQueue === null) {
                     $Loop = false;
-                } else {
-                    $CurrentQueue = $this->retimeQueue($st, $PLANET, $CurrentQueue, $BuildEndTime - $BuildTime);
                 }
             }
 
@@ -151,6 +132,54 @@ class ResearchQueueProcessor
         }
 
         return true;
+    }
+
+    /**
+     * Pays the first queued research and writes it into the user's research fields.
+     *
+     * @param array<string, mixed> $PLANET planet the research is paid from, updated in place
+     * @param array<int|string, float|int> $costResources
+     * @param array<int, mixed> $CurrentQueue queue whose first entry is started
+     */
+    private function beginPaidResearch(QueueState $st, array &$PLANET, array $costResources, bool $isAnotherPlanet, mixed $queuedPlanetId, mixed $BuildEndTime, array $CurrentQueue): void
+    {
+        $Element = $CurrentQueue[0][0];
+        $this->payResearch($st, $PLANET, $costResources, $isAnotherPlanet);
+
+        if ($isAnotherPlanet) {
+            $this->gameUtility(ResourcePersistence::class)->removeResources($queuedPlanetId, $costResources);
+        }
+
+        $st->user['b_tech_id'] = $Element;
+        $st->user['b_tech'] = $BuildEndTime;
+        $st->user['b_tech_planet'] = $PLANET['id'];
+        $st->user['b_tech_queue'] = StoredData::encode($CurrentQueue);
+    }
+
+    /**
+     * Drops the unaffordable first research (message when users.hof is 1) and re-times the rest of the queue.
+     *
+     * @param array<string, mixed> $PLANET
+     * @param array<int|string, float|int> $costResources
+     * @param array<int, mixed> $CurrentQueue
+     * @return array<int, mixed>|null the remaining queue, null when it is empty (queue fields are reset)
+     */
+    private function dropUnaffordable(QueueState $st, QueueFailureNotifier $notifier, Language $LNG, array $PLANET, mixed $Element, array $costResources, array $CurrentQueue, mixed $retimeStart): ?array
+    {
+        if ($st->user['hof'] == 1) {
+            $Message = $notifier->notEnoughResources($LNG, $PLANET, $Element, $costResources);
+            $notifier->send($LNG, $st->user['id'], 'sys_techlist', $Message, $st->time);
+        }
+
+        array_shift($CurrentQueue);
+
+        if (count($CurrentQueue) == 0) {
+            $this->resetTechQueue($st);
+
+            return null;
+        }
+
+        return $this->retimeQueue($st, $PLANET, $CurrentQueue, $retimeStart);
     }
 
     /**

@@ -12,6 +12,8 @@ namespace App\Game\Core;
 final class GalaxyRowFlags
 {
     /**
+     * Derives the display flags (inactive, in range, debris, moon, vacation, wreck, recyclers) of a galaxy row.
+     *
      * @param array<string, mixed> $row one GalaxyRows entry (destroyed, user.class, moon, debris, ownPlanet, wreck)
      * @param int|float $recyclerCapacity cargo capacity of one recycler (0: unknown, then no recyclers are counted)
      * @return array{inactive: bool, inRange: bool, debris: int, moon: bool, vacation: bool, wreck: bool, recyclers: int}

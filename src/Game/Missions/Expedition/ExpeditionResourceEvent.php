@@ -15,24 +15,14 @@ use App\Game\Engagement\Events\EventModifiers;
 class ExpeditionResourceEvent extends ExpeditionEvent
 {
     /**
-     * Runs the event: updates the fleet cargo and its log, counts the advanced stats.
+     * Draws the flavour text and the factor of the size category and counts the stats.
      *
-     * @return string report text of the event
+     * @return array{0: string, 1: int} message, factor
      */
-    public function run(): string
+    private function drawFindBySize(int $sizeCategory): array
     {
-        $e = $this->elements();
-
         $LNG = $this->LNG;
-        $config = $this->configs->get($this->fleet['universe']);
         $factor = 0;
-
-        $fleetData = $this->fleetValue()->pointsAndCapacity($this->fleet);
-        $fleetPoints = $fleetData[0];
-        $fleetCapacity = $fleetData[1];
-
-        // Use size category from deck, not generate a new one
-        $sizeCategory = ExpeditionSize::category($this->ctx->eventsize);
 
         switch ($sizeCategory) {
             case 0:
@@ -55,6 +45,16 @@ class ExpeditionResourceEvent extends ExpeditionEvent
                 break;
         }
 
+        return [$Message, $factor];
+    }
+
+    /**
+     * Draws which resource is found (crystal counts half, deuterium a third).
+     *
+     * @return array{0: int, 1: int|float} resource id, adjusted factor
+     */
+    private function drawResource(\App\Game\Core\Config $config, int|float $factor): array
+    {
         $chanceToFound = random_int(1, 100);
         if ($chanceToFound <= $config->expo_ress_met_chance) {
             $resourceId = RESOURCE_METAL;
@@ -65,6 +65,32 @@ class ExpeditionResourceEvent extends ExpeditionEvent
             $resourceId = RESOURCE_DEUT;
             $factor = $factor / 3;
         }
+
+        return [$resourceId, $factor];
+    }
+
+    /**
+     * Runs the event: updates the fleet cargo and its log, counts the advanced stats.
+     *
+     * @return string report text of the event
+     */
+    public function run(): string
+    {
+        $e = $this->elements();
+
+        $LNG = $this->LNG;
+        $config = $this->configs->get($this->fleet['universe']);
+
+        $fleetData = $this->fleetValue()->pointsAndCapacity($this->fleet);
+        $fleetPoints = $fleetData[0];
+        $fleetCapacity = $fleetData[1];
+
+        // Use size category from deck, not generate a new one
+        $sizeCategory = ExpeditionSize::category($this->ctx->eventsize);
+
+        [$Message, $factor] = $this->drawFindBySize($sizeCategory);
+
+        [$resourceId, $factor] = $this->drawResource($config, $factor);
 
         // universe event (expedition finds +x %): scales the drawn factor, the cargo room limit below still holds
         $factor *= $this->eventModifiers()->factor((int) $this->fleet['universe'], EventModifiers::EXPEDITION_FIND) * $this->relicFindFactor(); // + relics of the start planet

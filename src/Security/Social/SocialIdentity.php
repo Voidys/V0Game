@@ -46,7 +46,11 @@ final readonly class SocialIdentity
         return ['provider' => $this->provider, 'uid' => $this->uid, 'email' => $this->email, 'verified' => $this->emailVerified, 'name' => $this->displayName];
     }
 
-    /** @param array<mixed> $data as written by toArray() */
+    /**
+     * Rebuilds an identity from stored data, or returns null when provider or uid is missing.
+     *
+     * @param array<mixed> $data as written by toArray()
+     */
     public static function fromArray(array $data): ?self
     {
         if (!is_string($data['provider'] ?? null) || !is_string($data['uid'] ?? null) || $data['uid'] === '') {

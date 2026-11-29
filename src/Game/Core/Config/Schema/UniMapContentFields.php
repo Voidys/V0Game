@@ -21,7 +21,7 @@ final class UniMapContentFields
     }
 
     /**
-     * Category `derelicts`.
+     * Defines the config fields of the `derelicts` category (switch, count, interval, amounts, lifetime).
      *
      * @return array<string, array<string, array<string, mixed>>>
      */
@@ -80,7 +80,7 @@ final class UniMapContentFields
     }
 
     /**
-     * Category `mothership`.
+     * Defines the config fields of the `mothership` category (switch, interval, strength, loot hours).
      *
      * @return array<string, array<string, array<string, mixed>>>
      */
@@ -143,7 +143,7 @@ final class UniMapContentFields
     }
 
     /**
-     * Category `expedition_stories`.
+     * Defines the config fields of the `expedition_stories` category (switch, chance, range, reward factor).
      *
      * @return array<string, array<string, array<string, mixed>>>
      */

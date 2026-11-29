@@ -326,17 +326,7 @@ class Database
         $qry    = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
         /** @var PDOStatement $stmt */
         $stmt   = $this->dbHandle->prepare($qry);
-        if (isset($params[':limit']) || isset($params[':offset'])) {
-            foreach ($params as $param => $value) {
-                if ($param == ':limit' || $param == ':offset') {
-                    $stmt->bindValue($param, (int) $value, PDO::PARAM_INT);
-                } elseif (is_null($value)) {
-                    $stmt->bindValue($param, null, PDO::PARAM_NULL);
-                } else {
-                    $stmt->bindValue($param, $value, PDO::PARAM_STR);
-                }
-            }
-        }
+        $this->bindTypedParams($stmt, $params);
 
         try {
             $success = (
@@ -344,16 +334,7 @@ class Database
             ) ? $stmt->execute($params) : $stmt->execute();
             $this->state->time['db'] = ($this->state->time['db'] ?? 0.0) + microtime(true) - $start; // console runs start without the request timer
         } catch (PDOException $e) {
-            $errorCode = isset($e->errorInfo[1]) ? (int) $e->errorInfo[1] : 0;
-            throw new Exception(
-                $e->getMessage() . "<br><br>Query-Code: " . str_replace(
-                    array_keys($params),
-                    array_values($params),
-                    $qry,
-                ),
-                $errorCode,
-                $e,
-            );
+            throw $this->queryException($e, $params, $qry);
         }
 
         $this->queryCounter++;
@@ -367,6 +348,44 @@ class Database
         }
         $this->rowCount = $stmt->rowCount();
         return ($type === "select") ? $stmt : true;
+    }
+
+    /**
+     * Binds the parameters one by one (:limit/:offset as integers, null as null, the rest as strings) when paging is used.
+     * @param array<string, mixed> $params
+     */
+    private function bindTypedParams(PDOStatement $stmt, array $params): void
+    {
+        if (isset($params[':limit']) || isset($params[':offset'])) {
+            foreach ($params as $param => $value) {
+                if ($param == ':limit' || $param == ':offset') {
+                    $stmt->bindValue($param, (int) $value, PDO::PARAM_INT);
+                } elseif (is_null($value)) {
+                    $stmt->bindValue($param, null, PDO::PARAM_NULL);
+                } else {
+                    $stmt->bindValue($param, $value, PDO::PARAM_STR);
+                }
+            }
+        }
+    }
+
+    /**
+     * Wraps a PDO error with the query (parameters filled in) and the driver error code.
+     * @param array<string, mixed> $params
+     */
+    private function queryException(PDOException $e, array $params, string $qry): Exception
+    {
+        $errorCode = isset($e->errorInfo[1]) ? (int) $e->errorInfo[1] : 0;
+
+        return new Exception(
+            $e->getMessage() . "<br><br>Query-Code: " . str_replace(
+                array_keys($params),
+                array_values($params),
+                $qry,
+            ),
+            $errorCode,
+            $e,
+        );
     }
 
     private function getQueryType(string $qry): string

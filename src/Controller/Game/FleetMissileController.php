@@ -60,48 +60,9 @@ class FleetMissileController extends AbstractGameController
         // Serialise parallel launches of the same player (user row, then planet row, like FleetDispatch), so the bash
         // limit and the missile stock are checked against the state the previous launch left behind.
         $error = $this->db->transactional(function () use ($requested, $targetGalaxy, $targetSystem, $targetPlanet, $targetType, $primaryTarget, $planet, &$sent): string {
-            $this->state->PLANET = $planet;
-            $LNG = $this->state->LNG;
-            $this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
-            $locked = $this->db->selectSingle('SELECT * FROM %%PLANETS%% WHERE `id` = :planetId FOR UPDATE;', [':planetId' => $this->state->PLANET['id']]);
-            if (!empty($locked)) {
-                $this->state->PLANET = array_merge($this->state->PLANET, $locked);
-            }
-
             $this->outlawPending = false;
-            $missileCount = $this->state->PLANET['interplanetary_misil'];
-            $anz          = min($requested, $missileCount);
 
-            $target = $this->findTarget($targetGalaxy, $targetSystem, $targetPlanet, $targetType);
-
-            $error = $this->launchError($target, $targetGalaxy, $primaryTarget, $missileCount, $anz);
-
-            // without a target there is nothing to check protections against: report the first failing precondition
-            if (empty($target) && $error != "") {
-                return $error;
-            }
-
-            $error = $this->targetRestrictionError($target, $error);
-
-            if ($error == "") {
-                // last check: a refused launch must not use up the daily quota (audit F-14)
-                $capped = $this->fleetCaps->consume((int) $this->state->USER['id'], Mission::Missile->value);
-                if ($capped !== null) {
-                    return $LNG->format($capped['key'], $capped['limit'], $capped['hours'], $capped['minutes']);
-                }
-                if ($this->outlawPending) {
-                    $this->db->update('UPDATE %%USERS%% SET outlaw_time = :outlawTime WHERE id = :userId;', [
-                        ':outlawTime' => $this->state->runtime->timestamp,
-                        ':userId'     => $this->state->USER['id'],
-                    ]);
-                    $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
-                    $statsHandler->increment($this->state->USER['id'], AdvancedStatsEnum::OUTLAW_ACTIVATIONS);
-                }
-                $this->launch($target, $targetGalaxy, $targetSystem, $targetPlanet, $targetType, $primaryTarget, $anz);
-                $sent = (int) $anz;
-            }
-
-            return $error;
+            return $this->launchLocked($requested, $targetGalaxy, $targetSystem, $targetPlanet, $targetType, $primaryTarget, $planet, $sent);
         });
 
         if ($error != "") {
@@ -109,6 +70,63 @@ class FleetMissileController extends AbstractGameController
         }
 
         return $this->launchMessage($targetGalaxy, $targetSystem, $primaryTarget, (int) $sent);
+    }
+
+    /**
+     * Inside the transaction: locks the user and planet rows, validates and launches. Returns the error text ("" when launched).
+     *
+     * @param array<string, mixed> $planet
+     * @param-out int|null $sent number of missiles sent
+     */
+    private function launchLocked(int $requested, int $targetGalaxy, int $targetSystem, int $targetPlanet, int $targetType, int $primaryTarget, array $planet, ?int &$sent): string
+    {
+        $this->state->PLANET = $planet;
+        $LNG = $this->state->LNG;
+        $this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
+        $locked = $this->db->selectSingle('SELECT * FROM %%PLANETS%% WHERE `id` = :planetId FOR UPDATE;', [':planetId' => $this->state->PLANET['id']]);
+        if (!empty($locked)) {
+            $this->state->PLANET = array_merge($this->state->PLANET, $locked);
+        }
+
+        $missileCount = $this->state->PLANET['interplanetary_misil'];
+        $anz          = min($requested, $missileCount);
+
+        $target = $this->findTarget($targetGalaxy, $targetSystem, $targetPlanet, $targetType);
+
+        $error = $this->launchError($target, $targetGalaxy, $primaryTarget, $missileCount, $anz);
+
+        // without a target there is nothing to check protections against: report the first failing precondition
+        if (empty($target) && $error != "") {
+            return $error;
+        }
+
+        $error = $this->targetRestrictionError($target, $error);
+
+        if ($error == "") {
+            // last check: a refused launch must not use up the daily quota (audit F-14)
+            $capped = $this->fleetCaps->consume((int) $this->state->USER['id'], Mission::Missile->value);
+            if ($capped !== null) {
+                return $LNG->format($capped['key'], $capped['limit'], $capped['hours'], $capped['minutes']);
+            }
+            if ($this->outlawPending) {
+                $this->markSenderOutlaw();
+            }
+            $this->launch($target, $targetGalaxy, $targetSystem, $targetPlanet, $targetType, $primaryTarget, $anz);
+            $sent = (int) $anz;
+        }
+
+        return $error;
+    }
+
+    /** Writes the outlaw time of the sender and counts the activation. */
+    private function markSenderOutlaw(): void
+    {
+        $this->db->update('UPDATE %%USERS%% SET outlaw_time = :outlawTime WHERE id = :userId;', [
+            ':outlawTime' => $this->state->runtime->timestamp,
+            ':userId'     => $this->state->USER['id'],
+        ]);
+        $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
+        $statsHandler->increment($this->state->USER['id'], AdvancedStatsEnum::OUTLAW_ACTIVATIONS);
     }
 
     /**

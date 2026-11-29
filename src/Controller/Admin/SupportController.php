@@ -116,35 +116,49 @@ class SupportController extends AbstractAdminController
         if (!empty($message)) {
             $this->ticketObj->createAnswer($ticketID, $USER['id'], $USER['username'], $subject, $message, $status);
 
-            if (isset($config->discord_tickets_hook) && !empty($config->discord_tickets_hook)) {
-                $this->discord()->sendMessage($config->discord_tickets_hook, 'Admin answer', [
-                    'Universe' => $this->universe()->current(),
-                    'Ticket-ID' => '[' . $ticketID . '](' . $this->routeUrl('admin_support_view', ['id' => $ticketID]) . ')',
-                    'User' => $USER['username'] . ' (' . $USER['id'] . ')',
-                    'Subject' => $subject,
-                    'Message' => $message,
-                ]);
-            }
+            $this->notifyDiscord($config, 'Admin answer', $ticketID, $subject, ['Message' => $message]);
         }
 
         if ($change && $status == 2) {
             $this->ticketObj->createAnswer($ticketID, $USER['id'], $USER['username'], $subject, $LNG['ti_admin_close'], $status);
 
-            if (isset($config->discord_tickets_hook) && !empty($config->discord_tickets_hook)) {
-                $this->discord()->sendMessage($config->discord_tickets_hook, 'Ticket Closed', [
-                    'Universe' => $this->universe()->current(),
-                    'Ticket-ID' => '[' . $ticketID . '](' . $this->routeUrl('admin_support_view', ['id' => $ticketID]) . ')',
-                    'User' => $USER['username'] . ' (' . $USER['id'] . ')',
-                    'Subject' => $subject,
-                ]);
-            }
+            $this->notifyDiscord($config, 'Ticket Closed', $ticketID, $subject);
         }
 
+        $this->notifyTicketOwner($ticketDetail['ownerID'], $ticketID);
+
+        return $this->redirectToRoute('admin_support_show');
+    }
+
+    /**
+     * Posts the ticket event to the Discord ticket hook, when one is configured.
+     *
+     * @param array<string, mixed> $extra additional message fields
+     */
+    private function notifyDiscord(object $config, string $title, int $ticketID, string $subject, array $extra = []): void
+    {
+        $USER = $this->state->USER;
+
+        if (isset($config->discord_tickets_hook) && !empty($config->discord_tickets_hook)) {
+            $this->discord()->sendMessage($config->discord_tickets_hook, $title, [
+                'Universe' => $this->universe()->current(),
+                'Ticket-ID' => '[' . $ticketID . '](' . $this->routeUrl('admin_support_view', ['id' => $ticketID]) . ')',
+                'User' => $USER['username'] . ' (' . $USER['id'] . ')',
+                'Subject' => $subject,
+            ] + $extra);
+        }
+    }
+
+    /** Tells the ticket owner in-game that the ticket has an answer. */
+    private function notifyTicketOwner(mixed $ownerID, int $ticketID): void
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
         $subject = $LNG->format('sp_answer_message_title', $ticketID);
         $text = $LNG->format('sp_answer_message', $ticketID);
 
         $this->playerMessenger()->sendMessage(
-            $ticketDetail['ownerID'],
+            $ownerID,
             $USER['id'],
             $USER['username'],
             MessageType::System->value,
@@ -154,8 +168,6 @@ class SupportController extends AbstractAdminController
             1,
             $this->universe()->getEmulated(),
         );
-
-        return $this->redirectToRoute('admin_support_show');
     }
 
     /**

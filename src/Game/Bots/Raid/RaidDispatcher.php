@@ -53,29 +53,20 @@ class RaidDispatcher
             return ['ok' => false, 'reason' => $refusal, 'id' => 0, 'arrival' => 0, 'duration' => 0, 'consumption' => 0.0];
         }
         [$targetPlanet] = $refusal;
-        $e = $this->elements();
 
         $flight = $this->planner->flight($ctx, $planet, $fleet, (int) $targetPlanet['galaxy'], (int) $targetPlanet['system'], (int) $targetPlanet['planet'], max(1, min(10, $speedSetting)));
         $no = static fn(string $reason): array => ['ok' => false, 'reason' => $reason, 'id' => 0, 'arrival' => 0, 'duration' => 0, 'consumption' => 0.0];
-        if ((float) $planet[$e->column(RESOURCE_DEUT)] < $flight['consumption'] + $cargo[RESOURCE_DEUT]) {
-            return $no('not enough deuterium');
-        }
-        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL] as $resourceId) {
-            if ((float) $planet[$e->column($resourceId)] < $cargo[$resourceId]) {
-                return $no('not enough ' . $e->column($resourceId));
-            }
-        }
-        if (array_sum($cargo) > $this->fleetFunctions()->getFleetRoom($fleet) - $flight['consumption']) {
-            return $no('cargo does not fit');
+        $cargoRefusal = $this->cargoRefusal($planet, $fleet, $cargo, $flight);
+        if ($cargoRefusal !== null) {
+            return $no($cargoRefusal);
         }
 
         $arrival = (int) (floor($flight['duration']) + $this->state->runtime->timestamp);
         if ($group > 0) {
-            $groupTime = (int) $this->db->selectSingle('SELECT ankunft FROM %%AKS%% WHERE id = :id;', [':id' => $group], 'ankunft');
-            if ($groupTime <= $this->state->runtime->timestamp || $arrival > $groupTime) {
+            $arrival = $this->groupArrival($group, $arrival);
+            if ($arrival === 0) {
                 return $no('would not arrive with the group');
             }
-            $arrival = $groupTime; // a joiner who is early waits and arrives with the group
         }
         $id = $this->fleetFunctions()->sendFleet(
             $fleet,
@@ -102,15 +93,68 @@ class RaidDispatcher
             $flight['consumption'],
         );
 
+        $this->deductFromPlanet($planet, $fleet, $cargo, $flight['consumption']);
+
+        return ['ok' => true, 'reason' => '', 'id' => $id, 'arrival' => $arrival, 'duration' => $flight['duration'], 'consumption' => $flight['consumption']];
+    }
+
+    /**
+     * Checks that the planet can pay the fuel and the cargo and that the cargo fits into the fleet.
+     *
+     * @param array<string, mixed> $planet
+     * @param array<int, int> $fleet ship id => count
+     * @param array<int, int|float> $cargo
+     * @param array<string, mixed> $flight planner result (consumption, duration)
+     * @return string|null the refusal reason, null when the flight is possible
+     */
+    private function cargoRefusal(array $planet, array $fleet, array $cargo, array $flight): ?string
+    {
+        $e = $this->elements();
+        if ((float) $planet[$e->column(RESOURCE_DEUT)] < $flight['consumption'] + $cargo[RESOURCE_DEUT]) {
+            return 'not enough deuterium';
+        }
+        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL] as $resourceId) {
+            if ((float) $planet[$e->column($resourceId)] < $cargo[$resourceId]) {
+                return 'not enough ' . $e->column($resourceId);
+            }
+        }
+        if (array_sum($cargo) > $this->fleetFunctions()->getFleetRoom($fleet) - $flight['consumption']) {
+            return 'cargo does not fit';
+        }
+
+        return null;
+    }
+
+    /**
+     * Arrival time of a flight that joins an ACS group: the group's time (an early joiner waits), 0 when it would be late.
+     */
+    private function groupArrival(int $group, int $arrival): int
+    {
+        $groupTime = (int) $this->db->selectSingle('SELECT ankunft FROM %%AKS%% WHERE id = :id;', [':id' => $group], 'ankunft');
+        if ($groupTime <= $this->state->runtime->timestamp || $arrival > $groupTime) {
+            return 0;
+        }
+
+        return $groupTime; // a joiner who is early waits and arrives with the group
+    }
+
+    /**
+     * Keeps the in-memory planet in sync with what sendFleet deducted (ships, fuel, cargo).
+     *
+     * @param array<string, mixed> $planet changed in place
+     * @param array<int, int> $fleet ship id => count
+     * @param array<int, int|float> $cargo
+     */
+    private function deductFromPlanet(array &$planet, array $fleet, array $cargo, float $consumption): void
+    {
+        $e = $this->elements();
         foreach ($fleet as $ship => $count) {
             $planet[$e->column($ship)] -= $count;
         }
-        $planet[$e->column(RESOURCE_DEUT)] -= $flight['consumption'];
+        $planet[$e->column(RESOURCE_DEUT)] -= $consumption;
         foreach ($cargo as $resourceId => $amount) {
             $planet[$e->column($resourceId)] -= $amount;
         }
-
-        return ['ok' => true, 'reason' => '', 'id' => $id, 'arrival' => $arrival, 'duration' => $flight['duration'], 'consumption' => $flight['consumption']];
     }
 
     /**

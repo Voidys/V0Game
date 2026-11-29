@@ -58,6 +58,22 @@ class TutorialUtil
             return;
         }
 
+        $this->insertMissingTutorials($USER);
+        $this->insertMissingGoals($USER);
+
+        $this->idle = $symfonySession !== null && $this->getCurrentStep((int) $USER['id'], (int) $USER['universe']) === [];
+        $symfonySession?->set('tutorialSync', ['key' => $syncKey, 'time' => $this->state->runtime->timestamp, 'idle' => $this->idle]);
+    }
+
+    /**
+     * Adds the users_tutorial rows of the enabled tutorials the player does not have yet.
+     *
+     * @param array<string, mixed> $USER
+     */
+    private function insertMissingTutorials(array $USER): void
+    {
+        $db = $this->db;
+
         // Fehlende USER_TUTORIAL selektieren
         $sql = "SELECT t.`id` FROM %%TUTORIALS%% t
             LEFT JOIN %%TUTORIAL_UNIVERSE%% tu ON tu.`tutorialID` = t.`id` AND tu.`universe` = :universe AND tu.`enabled` = 0
@@ -76,6 +92,16 @@ class TutorialUtil
                 ':claimed' => ($this->viewHelpers()->isModuleAvailable(MODULE_TUTORIAL_REWARDS) ? 0 : 1),
             ]);
         }
+    }
+
+    /**
+     * Adds the users_tutorial_goal rows of the enabled goals the player does not have yet.
+     *
+     * @param array<string, mixed> $USER
+     */
+    private function insertMissingGoals(array $USER): void
+    {
+        $db = $this->db;
 
         // Fehlende USERS_TUTORIAL_GOAL selektieren
         $sql = "SELECT tg.`id` FROM %%TUTORIAL_GOALS%% tg
@@ -95,9 +121,6 @@ class TutorialUtil
                 ':tutorialGoalID' => $tutorialGoalRow['id'],
             ]);
         }
-
-        $this->idle = $symfonySession !== null && $this->getCurrentStep((int) $USER['id'], (int) $USER['universe']) === [];
-        $symfonySession?->set('tutorialSync', ['key' => $syncKey, 'time' => $this->state->runtime->timestamp, 'idle' => $this->idle]);
     }
 
     /**

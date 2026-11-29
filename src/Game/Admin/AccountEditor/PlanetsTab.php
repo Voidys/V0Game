@@ -70,7 +70,6 @@ class PlanetsTab extends AccountEditorTab
      */
     private function collectFieldChanges(array &$plan): void
     {
-        $e = $this->elements();
         $name = $this->input()->string('name', '', UTF8_SUPPORT);
         $diameter = $this->input()->int('diameter');
         $fields = $this->input()->int('fields');
@@ -80,33 +79,57 @@ class PlanetsTab extends AccountEditorTab
         $c_hangar = $this->input()->string('0_c_hangar');
         $c_buildings = $this->input()->string('0_c_buildings');
 
-
         if (!empty($name)) {
             $plan['values']['name'] = $name;
             $plan['afterPlanet']['name'] = $name;
         }
 
         if ($buildings == 'on') {
-            foreach ($e->ids('build') as $ID) {
-                $plan['expr'][$e->column($ID)] = "'0'";
-                $plan['afterPlanet'][$ID] = 0;
-            }
+            $this->wipeElementColumns($plan, 'build');
         }
 
         if ($ships == 'on') {
-            foreach ($e->ids('fleet') as $ID) {
-                $plan['expr'][$e->column($ID)] = "'0'";
-                $plan['afterPlanet'][$ID] = 0;
-            }
+            $this->wipeElementColumns($plan, 'fleet');
         }
 
         if ($defenses == 'on') {
-            foreach ($e->ids('defense') as $ID) {
-                $plan['expr'][$e->column($ID)] = "'0'";
-                $plan['afterPlanet'][$ID] = 0;
-            }
+            $this->wipeElementColumns($plan, 'defense');
         }
 
+        $this->wipeQueues($plan, $c_hangar, $c_buildings);
+
+        if (!empty($diameter)) {
+            $plan['values']['diameter'] = $diameter;
+            $plan['afterPlanet']['diameter'] = $diameter;
+        }
+
+        if (!empty($fields)) {
+            $plan['values']['field_max'] = $fields;
+            $plan['afterPlanet']['field_max'] = $fields;
+        }
+    }
+
+    /**
+     * Plans the reset of all element columns of one kind (build, fleet, defense) to 0.
+     *
+     * @param array<string, mixed> $plan update plan (modified)
+     */
+    private function wipeElementColumns(array &$plan, string $kind): void
+    {
+        $e = $this->elements();
+        foreach ($e->ids($kind) as $ID) {
+            $plan['expr'][$e->column($ID)] = "'0'";
+            $plan['afterPlanet'][$ID] = 0;
+        }
+    }
+
+    /**
+     * Plans the reset of the hangar and building queues when their checkboxes are on.
+     *
+     * @param array<string, mixed> $plan update plan (modified)
+     */
+    private function wipeQueues(array &$plan, string $c_hangar, string $c_buildings): void
+    {
         if ($c_hangar == 'on') {
             $plan['expr']['b_hangar'] = "0";
             $plan['expr']['b_hangar_plus'] = "0";
@@ -121,16 +144,6 @@ class PlanetsTab extends AccountEditorTab
             $plan['expr']['b_building_id'] = "''";
             $plan['afterPlanet']['b_building'] = 0;
             $plan['afterPlanet']['b_building_id'] = '';
-        }
-
-        if (!empty($diameter)) {
-            $plan['values']['diameter'] = $diameter;
-            $plan['afterPlanet']['diameter'] = $diameter;
-        }
-
-        if (!empty($fields)) {
-            $plan['values']['field_max'] = $fields;
-            $plan['afterPlanet']['field_max'] = $fields;
         }
     }
 

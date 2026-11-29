@@ -116,6 +116,8 @@ final class ApiController
     }
 
     /**
+     * Checks the bearer token and rate limit; returns the token row or the error response (401 or 429).
+     *
      * @return array{id: int, user_id: int, universe: int, scopes: list<string>}|JsonResponse the token, or the error answer
      */
     private function authenticate(Request $request): array|JsonResponse

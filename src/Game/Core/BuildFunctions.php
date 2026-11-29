@@ -143,15 +143,10 @@ class BuildFunctions
         $catchUpFactor = $this->protectionRules()->catchUpFactorFor($user);
         $isHangarUnit = $elements->isHangarUnit($element);
         if ($isHangarUnit) {
-            $elementLevel = $forLevel ?? 0;
             $catchUpFactor = 1.0; // no reduction for fleet/defence/missiles
-        } elseif (isset($forLevel)) {
-            $elementLevel = $forLevel;
-        } elseif ($planet->has($element)) {
-            $elementLevel = $planet->level($element);
-        } elseif ($user->has($element)) {
-            $elementLevel = $user->level($element);
-        } else {
+        }
+        $elementLevel = $this->priceLevel($user, $planet, $element, $isHangarUnit, $forLevel);
+        if ($elementLevel === null) {
             return [];
         }
         $catchUpFactor = $this->protectionRules()->getCatchUpFactorForElement($catchUpFactor, $element, $elementLevel);
@@ -168,23 +163,16 @@ class BuildFunctions
                 continue;
             }
 
-            if ($resType != RESOURCE_ENERGY) {
-                $price[$resType] = $ressourceAmount * $catchUpFactor;
-            } else {
-                $price[$resType] = $ressourceAmount;
-            }
-
-            if ($data->factor != 0 && $data->factor != 1) {
-                $price[$resType] *= pow($data->factor, $elementLevel - 1);
-            }
-
-            if ($forLevel && $isHangarUnit) {
-                $price[$resType] *= $elementLevel;
-            }
-
-            if ($forDestroy === true) {
-                $price[$resType]    /= 2;
-            }
+            $price[$resType] = $this->scaledResourcePrice(
+                $data,
+                $resType,
+                $ressourceAmount,
+                $catchUpFactor,
+                $elementLevel,
+                $isHangarUnit,
+                $forLevel,
+                $forDestroy,
+            );
         }
 
         return $price;
@@ -294,8 +282,6 @@ class BuildFunctions
         $elements = $this->elements();
         $config = $this->configs->get($user->universe);
 
-        $time = 0;
-
         if (!isset($elementPrice)) {
             $elementPrice = $this->elementPriceFor($user, $planet, $element, $forDestroy, $forLevel);
         }
@@ -310,14 +296,7 @@ class BuildFunctions
             $elementCost += $elementPrice[RESOURCE_CRYSTAL];
         }
 
-        if ($elements->isBuilding($element)) {
-            $time = $this->constructionSeconds($planet, $elementCost, $maxQueueIndex, $config);
-        } elseif ($elements->isHangarUnit($element)) {
-            $time = $elementCost / ($config->shipyard_speed * (1 + $planet->level(SHIPYARD)))
-                * pow(0.5, $planet->level(NANITE_FACTORY));
-        } elseif ($elements->isResearch($element)) {
-            $time = $this->researchSeconds($planet, $element, $elementCost, $config);
-        }
+        $time = $this->baseBuildSeconds($planet, $element, $elementCost, $maxQueueIndex, $config);
 
         $time /= $this->eventModifiers()->factor(
             $user->universe,
@@ -620,5 +599,69 @@ class BuildFunctions
     public function canQueueOnFieldsFor(Planet $planet, array $queue): bool
     {
         return $this->queueFieldProjectionFor($planet, $queue)->hasFreeField();
+    }
+
+    /**
+     * Level (or unit count) an element is priced at: hangar units use $forLevel (default 0), everything else $forLevel,
+     * else the planet's or the player's own level. Null when the element is unknown to both.
+     */
+    private function priceLevel(User $user, Planet $planet, int $element, bool $isHangarUnit, ?int $forLevel): ?int
+    {
+        if ($isHangarUnit) {
+            return $forLevel ?? 0;
+        }
+        if (isset($forLevel)) {
+            return $forLevel;
+        }
+        if ($planet->has($element)) {
+            return $planet->level($element);
+        }
+        if ($user->has($element)) {
+            return $user->level($element);
+        }
+
+        return null;
+    }
+
+    /** Price of one resource of an element: catch-up factor, level growth, hangar unit count and demolition halving. */
+    private function scaledResourcePrice(object $data, int $resType, int|float $ressourceAmount, float $catchUpFactor, int $elementLevel, bool $isHangarUnit, ?int $forLevel, bool $forDestroy): int|float
+    {
+        if ($resType != RESOURCE_ENERGY) {
+            $price = $ressourceAmount * $catchUpFactor;
+        } else {
+            $price = $ressourceAmount;
+        }
+
+        if ($data->factor != 0 && $data->factor != 1) {
+            $price *= pow($data->factor, $elementLevel - 1);
+        }
+
+        if ($forLevel && $isHangarUnit) {
+            $price *= $elementLevel;
+        }
+
+        if ($forDestroy === true) {
+            $price /= 2;
+        }
+
+        return $price;
+    }
+
+    /** Build seconds (before event, relic and 3600 factors) by element kind: building, hangar unit or research; 0 otherwise. */
+    private function baseBuildSeconds(Planet $planet, int $element, int|float $elementCost, int $maxQueueIndex, object $config): int|float
+    {
+        $elements = $this->elements();
+        $time = 0;
+
+        if ($elements->isBuilding($element)) {
+            $time = $this->constructionSeconds($planet, $elementCost, $maxQueueIndex, $config);
+        } elseif ($elements->isHangarUnit($element)) {
+            $time = $elementCost / ($config->shipyard_speed * (1 + $planet->level(SHIPYARD)))
+                * pow(0.5, $planet->level(NANITE_FACTORY));
+        } elseif ($elements->isResearch($element)) {
+            $time = $this->researchSeconds($planet, $element, $elementCost, $config);
+        }
+
+        return $time;
     }
 }

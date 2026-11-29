@@ -55,6 +55,8 @@ class ServerInfo
     // ------------------------------------------------------------------------------ health
 
     /**
+     * Runs the health checks (PHP, environment, migrations, battle engine, cron, https, mail, session) in display order.
+     *
      * @return list<array{id: string, status: string, value: string}> in display order
      */
     public function checks(string $environment, bool $debug, string $sessionDsn, callable $formatDate): array

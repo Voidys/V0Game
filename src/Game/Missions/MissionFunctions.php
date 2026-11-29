@@ -590,8 +590,6 @@ class MissionFunctions
      */
     public function sendAttackReturnMessage()
     {
-        $e = $this->elements();
-
         $LNG = $this->getLanguage(null, $this->_fleet['owner']);
 
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
@@ -621,6 +619,32 @@ class MissionFunctions
         $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
         $fleetArrayStart = $this->fleetFunctions()->unserialize($this->_fleet['start_ships']);
 
+        $Message .= $this->lostShipLines($LNG, $fleetArray, $fleetArrayStart);
+
+        $this->playerMessenger()->sendMessage(
+            $this->_fleet['owner'],
+            0,
+            $LNG['sys_mess_tower'],
+            MessageType::System->value,
+            $LNG['sys_mess_fleetback'],
+            $Message,
+            $this->_fleet['return_time'],
+            1,
+            $this->_fleet['universe'],
+            $this->_fleet['end_id'],
+        );
+    }
+
+    /**
+     * Report lines for the ships lost or missing compared to the start (nothing when the counts are equal).
+     *
+     * @param array<int, int|float> $fleetArray ship id => amount of the returning fleet
+     * @param array<int, int|float> $fleetArrayStart ship id => amount at the start
+     */
+    private function lostShipLines(Language $LNG, array $fleetArray, array $fleetArrayStart): string
+    {
+        $e = $this->elements();
+        $Message = '';
         if (isset($fleetArrayStart)) {
             $fleetAmmount = array_sum($fleetArray);
             $fleetAmmountStart = array_sum($fleetArrayStart);
@@ -642,18 +666,7 @@ class MissionFunctions
             }
         }
 
-        $this->playerMessenger()->sendMessage(
-            $this->_fleet['owner'],
-            0,
-            $LNG['sys_mess_tower'],
-            MessageType::System->value,
-            $LNG['sys_mess_fleetback'],
-            $Message,
-            $this->_fleet['return_time'],
-            1,
-            $this->_fleet['universe'],
-            $this->_fleet['end_id'],
-        );
+        return $Message;
     }
 
     /**

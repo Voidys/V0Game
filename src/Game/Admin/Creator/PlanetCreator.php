@@ -13,55 +13,7 @@ class PlanetCreator extends CreatorTab
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
         if ($this->state->requestPost) {
-            $db = $this->db;
-
-            $id = $this->input()->int('id');
-            $Galaxy = $this->input()->int('galaxy');
-            $System = $this->input()->int('system');
-            $Planet = $this->input()->int('planet');
-            $name = $this->input()->string('name', '', UTF8_SUPPORT);
-            $field_max = $this->input()->int('field_max');
-
-            $config = $this->configs->get($this->universe()->getEmulated());
-
-            if ($Galaxy > $config->max_galaxy || $System > $config->max_system || $Planet > $config->max_planets) {
-                $this->responder->message($LNG['po_complete_all2'], 'admin/creator/planet', 3, true);
-            }
-
-
-            $ISUser = $db->selectSingle(
-                "SELECT id, authlevel FROM %%USERS%% WHERE id = :id AND universe = :universe;",
-                [
-                    ':id'       => $id,
-                    ':universe' => $this->universe()->getEmulated(),
-                ],
-            );
-            if (!$this->planetPositions()->checkPosition($this->universe()->getEmulated(), $Galaxy, $System, $Planet) || !isset($ISUser)) {
-                $this->responder->message($LNG['po_complete_all'], 'admin/creator/planet', 3, true);
-            }
-
-            $planetId = $this->planetManager()->createPlanet(
-                $Galaxy,
-                $System,
-                $Planet,
-                $this->universe()->getEmulated(),
-                $id,
-                null,
-                false,
-                $ISUser['authlevel'],
-            );
-
-            // optional field limit and name (the former string building produced "SET , name" without a field limit)
-            $set = [];
-            if ($field_max > 0) {
-                $set['field_max'] = (int) $field_max;
-            }
-            if (!empty($name)) {
-                $set['name'] = $name;
-            }
-            $db->updateRows('PLANETS', $set, ['id' => $planetId]);
-
-            $this->responder->message($LNG['po_complete_succes'], 'admin/creator/planet', 3, true);
+            $this->createFromPost();
         }
 
         $this->responder->assign([
@@ -81,5 +33,67 @@ class PlanetCreator extends CreatorTab
         ]);
 
         return $this->responder->render('admin/CreatePagePlanet.html.twig');
+    }
+
+    /** Creates the object from the posted form and ends the request with a message. */
+    private function createFromPost(): void
+    {
+        $LNG = $this->state->LNG;
+        $db = $this->db;
+
+        $id = $this->input()->int('id');
+        $Galaxy = $this->input()->int('galaxy');
+        $System = $this->input()->int('system');
+        $Planet = $this->input()->int('planet');
+        $name = $this->input()->string('name', '', UTF8_SUPPORT);
+        $field_max = $this->input()->int('field_max');
+
+        $config = $this->configs->get($this->universe()->getEmulated());
+
+        if ($Galaxy > $config->max_galaxy || $System > $config->max_system || $Planet > $config->max_planets) {
+            $this->responder->message($LNG['po_complete_all2'], 'admin/creator/planet', 3, true);
+        }
+
+        $ISUser = $db->selectSingle(
+            "SELECT id, authlevel FROM %%USERS%% WHERE id = :id AND universe = :universe;",
+            [
+                ':id'       => $id,
+                ':universe' => $this->universe()->getEmulated(),
+            ],
+        );
+        if (!$this->planetPositions()->checkPosition($this->universe()->getEmulated(), $Galaxy, $System, $Planet) || !isset($ISUser)) {
+            $this->responder->message($LNG['po_complete_all'], 'admin/creator/planet', 3, true);
+        }
+
+        $planetId = $this->planetManager()->createPlanet(
+            $Galaxy,
+            $System,
+            $Planet,
+            $this->universe()->getEmulated(),
+            $id,
+            null,
+            false,
+            $ISUser['authlevel'],
+        );
+
+        $this->applyPlanetOptions($planetId, $field_max, $name);
+
+        $this->responder->message($LNG['po_complete_succes'], 'admin/creator/planet', 3, true);
+    }
+
+    /** Sets the optional field limit and name on the new planet. */
+    private function applyPlanetOptions(int $planetId, int $field_max, string $name): void
+    {
+        $db = $this->db;
+
+        // optional field limit and name (the former string building produced "SET , name" without a field limit)
+        $set = [];
+        if ($field_max > 0) {
+            $set['field_max'] = (int) $field_max;
+        }
+        if (!empty($name)) {
+            $set['name'] = $name;
+        }
+        $db->updateRows('PLANETS', $set, ['id' => $planetId]);
     }
 }

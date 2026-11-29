@@ -291,6 +291,34 @@ class QuickEditorController extends AbstractAdminController
     private function savePlanet(int $id, array $PlanetData, array $DataIDs): Response
     {
         $LNG = $this->state->LNG;
+
+        [$values, $old, $new, $fields] = $this->planetElementChanges($PlanetData, $DataIDs);
+        [$values, $old, $new] = $this->planetResourceChanges($PlanetData, $values, $old, $new);
+
+        $values['field_current'] = (int) $fields;
+        // eco_hash is cleared so the economy is recalculated
+        $this->db->updateRows('PLANETS', $values, ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"]);
+
+        $this->writeEditLog(2, $id, $old, $new);
+
+        return new Response($LNG->format(
+            'qe_edit_planet_sucess',
+            $PlanetData['name'],
+            $PlanetData['galaxy'],
+            $PlanetData['system'],
+            $PlanetData['planet'],
+        ));
+    }
+
+    /**
+     * Reads the posted levels of the fleet, building and defense elements and tracks the resulting `field_current`.
+     *
+     * @param array<string, mixed> $PlanetData
+     * @param int[] $DataIDs
+     * @return array{0: array<string, mixed>, 1: array<mixed>, 2: array<mixed>, 3: mixed} columns to write (column => value), old values, new values, field_current
+     */
+    private function planetElementChanges(array $PlanetData, array $DataIDs): array
+    {
         $e = $this->elements();
 
         // columns to write (column => value, bound by Database::updateRows)
@@ -317,6 +345,22 @@ class QuickEditorController extends AbstractAdminController
             $new[$ID] = $values[$column];
         }
 
+        return [$values, $old, $new, $fields];
+    }
+
+    /**
+     * Reads the posted resources, `field_max` and name on top of the element changes.
+     *
+     * @param array<string, mixed> $PlanetData
+     * @param array<string, mixed> $values
+     * @param array<mixed> $old
+     * @param array<mixed> $new
+     * @return array{0: array<string, mixed>, 1: array<mixed>, 2: array<mixed>} values, old values, new values
+     */
+    private function planetResourceChanges(array $PlanetData, array $values, array $old, array $new): array
+    {
+        $e = $this->elements();
+
         foreach (['metal', 'crystal', 'deuterium'] as $column) {
             $ID = $e->idOfColumn($column);
             $old[$ID] = $PlanetData[$column];
@@ -335,23 +379,31 @@ class QuickEditorController extends AbstractAdminController
             $values['name'] = $this->input()->string('name', '', UTF8_SUPPORT);
         }
 
-        $values['field_current'] = (int) $fields;
-        // eco_hash is cleared so the economy is recalculated
-        $this->db->updateRows('PLANETS', $values, ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"]);
+        return [$values, $old, $new];
+    }
 
-        $LOG = new Log($this->db, $this->configs, $this->state, 2);
+    /**
+     * Writes an admin log entry with the old and new values of the edited row.
+     *
+     * @param array<mixed> $old
+     * @param array<mixed> $new
+     */
+    private function writeEditLog(int $type, int $id, array $old, array $new): void
+    {
+        $LOG = new Log($this->db, $this->configs, $this->state, $type);
         $LOG->target = $id;
         $LOG->old = $old;
         $LOG->new = $new;
         $LOG->save();
+    }
 
-        return new Response($LNG->format(
-            'qe_edit_planet_sucess',
-            $PlanetData['name'],
-            $PlanetData['galaxy'],
-            $PlanetData['system'],
-            $PlanetData['planet'],
-        ));
+    /** Stores the password hash on the account of the player; it is shared by all of its universes, not on the user row. */
+    private function storeAccountPassword(int $id, string $newPasswordHash): void
+    {
+        $this->db->update(
+            'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% au ON au.account_id = a.id SET a.`password` = :password WHERE au.user_id = :userID;',
+            [':password' => $newPasswordHash, ':userID' => $id],
+        );
     }
 
     /**
@@ -400,11 +452,7 @@ class QuickEditorController extends AbstractAdminController
         }
 
         if ($newPasswordHash !== null) {
-            // the password belongs to the account (shared by all of its universes), not to the user row
-            $this->db->update(
-                'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% au ON au.account_id = a.id SET a.`password` = :password WHERE au.user_id = :userID;',
-                [':password' => $newPasswordHash, ':userID' => $id],
-            );
+            $this->storeAccountPassword($id, $newPasswordHash);
         }
 
         if ($values !== []) {
@@ -412,11 +460,7 @@ class QuickEditorController extends AbstractAdminController
         }
 
         if ($values !== [] || $newPasswordHash !== null) {
-            $LOG = new Log($this->db, $this->configs, $this->state, 1);
-            $LOG->target = $id;
-            $LOG->old = $old;
-            $LOG->new = $new;
-            $LOG->save();
+            $this->writeEditLog(1, $id, $old, $new);
         }
 
         return new Response($LNG->format('qe_edit_player_sucess', $UserData['username'], $id));

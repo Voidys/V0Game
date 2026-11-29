@@ -74,13 +74,7 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
      */
     public function TargetEvent()
     {
-        $e = $this->elements();
-        $db = $this->db;
-
-        $sql = 'SELECT * FROM %%PLANETS%% WHERE `id` = :planetId FOR UPDATE;';
-        $targetPlanet = $db->selectSingle($sql, [
-            ':planetId' => $this->_fleet['end_id'],
-        ]);
+        $targetPlanet = $this->lockTargetPlanet();
 
         // return fleet if target planet deleted
         if ($targetPlanet == false) {
@@ -98,15 +92,7 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
 
         $LNG = $this->getLanguage($senderUser['lang']);
 
-        $planetUpdater = new ResourceUpdate($this->db, $this->configs, $this->state);
-        [$targetUser, $targetPlanet] = $planetUpdater->CalcResource(
-            $targetUser,
-            $targetPlanet,
-            true,
-            $this->_fleet['arrival_time'],
-        );
-
-        $targetPlanet = $this->addHoldFleets($targetPlanet);
+        [$targetUser, $targetPlanet] = $this->refreshTarget($targetUser, $targetPlanet);
 
         $fleetAmount = $this->_fleet['ship_amount'];
 
@@ -119,13 +105,7 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
         // if target planet does not have fleet or def, it is safe to set $targetChance to -1
         // so probes are no longer destroyed by thin air or something
 
-        $totalShipDefCount = 0;
-        foreach (array_values($this->getPlanetFleet($targetPlanet)) as $ships) {
-            $totalShipDefCount += $ships;
-        }
-        foreach ($e->ids('defense') as $defenseId) {
-            $totalShipDefCount += (int) ($targetPlanet[$e->column($defenseId)] ?? 0);
-        }
+        $totalShipDefCount = $this->countShipsAndDefense($targetPlanet);
 
         $targetChance = $this->getDetectionChance($senderSpyTech, $targetSpyTech, $fleetAmount, $totalShipDefCount);
         $spyChance = random_int(1, 100);
@@ -139,12 +119,73 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
 
         $this->notifyTargetOwner($senderUser, $targetUser, $senderPlanet, $targetPlanet);
 
-        if ($totalShipDefCount > 0 && $targetChance >= $spyChance) {
+        $this->finishProbes($totalShipDefCount > 0 && $targetChance >= $spyChance, $fleetAmount);
+    }
+
+    /**
+     * Brings the target planet up to date (arrival time) and adds the ships of the hold fleets stationed there.
+     *
+     * @param array<string, mixed> $targetUser target owner
+     * @param array<string, mixed> $targetPlanet target planet row
+     * @return array{0: array<string, mixed>, 1: array<string, mixed>} target user, target planet
+     */
+    private function refreshTarget(array $targetUser, array $targetPlanet): array
+    {
+        $planetUpdater = new ResourceUpdate($this->db, $this->configs, $this->state);
+        [$targetUser, $targetPlanet] = $planetUpdater->CalcResource(
+            $targetUser,
+            $targetPlanet,
+            true,
+            $this->_fleet['arrival_time'],
+        );
+
+        $targetPlanet = $this->addHoldFleets($targetPlanet);
+
+        return [$targetUser, $targetPlanet];
+    }
+
+    /**
+     * Number of ships (incl. hold fleets) and defense units on the planet; the counter-espionage chance depends on it.
+     *
+     * @param array<string, mixed> $targetPlanet planet row
+     */
+    private function countShipsAndDefense(array $targetPlanet): int|float
+    {
+        $e = $this->elements();
+        $totalShipDefCount = 0;
+        foreach (array_values($this->getPlanetFleet($targetPlanet)) as $ships) {
+            $totalShipDefCount += $ships;
+        }
+        foreach ($e->ids('defense') as $defenseId) {
+            $totalShipDefCount += (int) ($targetPlanet[$e->column($defenseId)] ?? 0);
+        }
+
+        return $totalShipDefCount;
+    }
+
+    /** The probes are destroyed when detected, otherwise they return home. */
+    private function finishProbes(bool $detected, int|string $fleetAmount): void
+    {
+        if ($detected) {
             $this->destroyProbes($fleetAmount);
         } else {
             $this->setState(FLEET_RETURN);
             $this->SaveFleet();
         }
+    }
+
+    /**
+     * Reads and locks the planet the probes fly to.
+     *
+     * @return array<string, mixed>|false false when the planet is gone
+     */
+    private function lockTargetPlanet()
+    {
+        $db = $this->db;
+        $sql = 'SELECT * FROM %%PLANETS%% WHERE `id` = :planetId FOR UPDATE;';
+        return $db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['end_id'],
+        ]);
     }
 
     /**

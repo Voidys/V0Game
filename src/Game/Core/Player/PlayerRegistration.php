@@ -275,6 +275,21 @@ class PlayerRegistration
         $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
         $statsHandler->setValue($userId, AdvancedStatsEnum::HONORPOINTS, 100);
 
+        $this->insertUserSettings($userId, $config, $userLanguage, $timezone, $imageTheme, $cssTheme);
+
+        return $userId;
+    }
+
+    /** Inserts the users_settings row of a new player (language, themes, timezone, decimal separator). */
+    private function insertUserSettings(
+        int $userId,
+        Config $config,
+        ?string $userLanguage,
+        ?string $timezone,
+        ?string $imageTheme,
+        ?string $cssTheme,
+    ): void {
+        $db = $this->db;
         $timezone = $timezone ?? $config->timezone;
         $params = [
             ':userId'            => $userId,
@@ -294,8 +309,6 @@ class PlayerRegistration
             `decimal_separator` = :decimalSeparator;';
 
         $db->insert($sql, $params);
-
-        return $userId;
     }
 
     /**

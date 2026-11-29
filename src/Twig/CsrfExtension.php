@@ -22,7 +22,11 @@ final class CsrfExtension extends AbstractExtension
         private readonly RequestStack $requests,
     ) {}
 
-    /** @return list<TwigFunction> csrf_token(), csrf_meta(), csrf_field() */
+    /**
+     * Registers the csrf_token, csrf_meta and csrf_field Twig functions.
+     *
+     * @return list<TwigFunction> csrf_token(), csrf_meta(), csrf_field()
+     */
     public function getFunctions(): array
     {
         return [

@@ -75,10 +75,7 @@ class ResearchController extends AbstractGameController
 
         $CurrentQueue  = !empty($this->state->USER['b_tech_queue']) ? StoredData::decode($this->state->USER['b_tech_queue']) : [];
         if (empty($CurrentQueue) || empty($this->state->USER['b_tech'])) {
-            $this->state->USER['b_tech_queue']   = '';
-            $this->state->USER['b_tech_planet']  = 0;
-            $this->state->USER['b_tech_id']      = 0;
-            $this->state->USER['b_tech']         = 0;
+            $this->clearResearchState();
 
             return false;
         }
@@ -113,15 +110,21 @@ class ResearchController extends AbstractGameController
         array_shift($CurrentQueue);
 
         if (count($CurrentQueue) == 0) {
-            $this->state->USER['b_tech_queue']   = '';
-            $this->state->USER['b_tech_planet']  = 0;
-            $this->state->USER['b_tech_id']      = 0;
-            $this->state->USER['b_tech']         = 0;
+            $this->clearResearchState();
         } else {
             $this->restartQueueAfterCancel($CurrentQueue, $elementId);
         }
 
         return true;
+    }
+
+    /** Resets the research queue and the running research of the user. */
+    private function clearResearchState(): void
+    {
+        $this->state->USER['b_tech_queue']   = '';
+        $this->state->USER['b_tech_planet']  = 0;
+        $this->state->USER['b_tech_id']      = 0;
+        $this->state->USER['b_tech']         = 0;
     }
 
     /**
@@ -186,7 +189,6 @@ class ResearchController extends AbstractGameController
      */
     private function removeResearchFromQueue(int $QueueID): bool
     {
-        $PLANET = $this->state->PLANET;
         $CurrentQueue  = !empty($this->state->USER['b_tech_queue']) ? StoredData::decode($this->state->USER['b_tech_queue']) : [];
         if ($QueueID <= 1 || empty($CurrentQueue)) {
             return false;
@@ -215,21 +217,7 @@ class ResearchController extends AbstractGameController
                     continue;
                 }
 
-                if ($ListIDArray[self::QUEUE_PLANET_ID] != $PLANET['id']) {
-                    $db = $this->db;
-
-                    $CPLANET = $db->fetchRow(
-                        $db->qb()
-                            ->select($this->elements()->column(university), $this->elements()->column(RESEARCH_LABORATORY), 'id')
-                            ->from($db->table('PLANETS'))
-                            ->where('id = :id')
-                            ->setParameter('id', $ListIDArray[self::QUEUE_PLANET_ID]),
-                    );
-                } else {
-                    $CPLANET = $PLANET;
-                }
-
-                $CPLANET[$this->elements()->column(RESEARCH_LABORATORY) . '_inter'] = $this->ecoObj->getNetworkLevel($this->state->USER, $CPLANET);
+                $CPLANET = $this->labPlanet($ListIDArray[self::QUEUE_PLANET_ID]);
 
                 $BuildEndTime += $this->buildFunctions()->getBuildingTime($this->state->USER, $CPLANET, $ListIDArray[self::QUEUE_ELEMENT_ID], null, false, $ListIDArray[1]);
                 $ListIDArray[self::QUEUE_BUILD_END_TIME] = $BuildEndTime;
@@ -244,6 +232,35 @@ class ResearchController extends AbstractGameController
         }
 
         return true;
+    }
+
+    /**
+     * The planet a queued research runs on, with the research network level of its lab (the current planet is taken from the game state).
+     *
+     * @param int|string $planetId planet id
+     * @return array<string, mixed>
+     */
+    private function labPlanet($planetId): array
+    {
+        $PLANET = $this->state->PLANET;
+
+        if ($planetId != $PLANET['id']) {
+            $db = $this->db;
+
+            $CPLANET = $db->fetchRow(
+                $db->qb()
+                    ->select($this->elements()->column(university), $this->elements()->column(RESEARCH_LABORATORY), 'id')
+                    ->from($db->table('PLANETS'))
+                    ->where('id = :id')
+                    ->setParameter('id', $planetId),
+            );
+        } else {
+            $CPLANET = $PLANET;
+        }
+
+        $CPLANET[$this->elements()->column(RESEARCH_LABORATORY) . '_inter'] = $this->ecoObj->getNetworkLevel($this->state->USER, $CPLANET);
+
+        return $CPLANET;
     }
 
     /**
@@ -593,6 +610,83 @@ class ResearchController extends AbstractGameController
     }
 
     /**
+     * The requirements of a research the player does not meet (own level next to the needed level).
+     *
+     * @param int $elementId research id
+     * @return array<int, array{count: int, own: mixed}>
+     */
+    private function missingRequirements($elementId): array
+    {
+        $requirementsList = [];
+
+        // every enabled tech is listed; missing requirements lock it (template: needs + greyed-out button)
+        if ($this->elements()->get($elementId)->requirements !== []) {
+            foreach ($this->elements()->get($elementId)->requirements as $requireID => $RedCount) {
+                $requirementsList[$requireID] = [
+                    'count' => $RedCount,
+                    'own'   => isset($this->state->PLANET[$this->elements()->column($requireID)]) ? $this->state->PLANET[$this->elements()->column($requireID)] : $this->state->USER[$this->elements()->column($requireID)],
+                ];
+            }
+        }
+
+        return $requirementsList;
+    }
+
+    /**
+     * The template row of one enabled research.
+     *
+     * @param array<mixed> $queueData from getQueueData()
+     * @param int $elementId research id
+     * @param array<int, float|int> $production resource per hour incl. basic income by resource id
+     * @return array<string, mixed>
+     */
+    private function researchRow($elementId, array $queueData, int $QueueCount, float $catchupFactor, array $production, \App\Game\Model\User $userModel, \App\Game\Model\Planet $planetModel): array
+    {
+        $accessible = $this->buildFunctions()->isAccessibleFor($userModel, $planetModel, $elementId);
+        // research is account-wide: a tech that only lacks buildings of this planet (lab level) gets the lock + "on this planet" reason
+        $blockedHere = !$accessible && $this->researchRequirementsMet($elementId);
+        $requirementsList = $accessible ? [] : $this->missingRequirements($elementId);
+
+        if (isset($queueData['quickinfo'][$elementId])) {
+            $levelToBuild   = $queueData['quickinfo'][$elementId];
+        } else {
+            $levelToBuild   = $this->state->USER[$this->elements()->column($elementId)];
+        }
+
+        $costResources = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $elementId, false, $levelToBuild + 1);
+        $costOverflow = $this->buildFunctions()->restPriceFor($userModel, $planetModel, $elementId, $costResources);
+        $timetobuild = $this->timeToAfford($costOverflow, $production, $costResources);
+        $elementTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $elementId, $costResources);
+        $buyable = $QueueCount != 0 || $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $elementId, $costResources);
+
+        $fade = ($this->state->USER['missing_requirements_opacity'] && !empty($requirementsList))
+            || ($this->state->USER['missing_resources_opacity'] && !$buyable)
+            || $this->elements()->get($elementId)->maxLevel == $levelToBuild;
+
+        $max_useful_level = $this->elements()->get($elementId)->maxUsefulLevel;
+
+        $factor = $this->protectionRules()->getCatchUpFactorForElement($catchupFactor, $elementId, $levelToBuild + 1);
+
+        return [
+            'id'                => $elementId,
+            'level'             => $this->state->USER[$this->elements()->column($elementId)],
+            'maxLevel'          => $this->elements()->get($elementId)->maxLevel,
+            'costResources'     => $costResources,
+            'costOverflow'      => $costOverflow,
+            'shortfall'         => $elementId == $this->state->PLANET['watch_id'] ? $this->watchedShortfall($costOverflow) : null,
+            'elementTime'       => $elementTime,
+            'buyable'           => $buyable,
+            'levelToBuild'      => $levelToBuild,
+            'timetobuild'       => $timetobuild,
+            'requirements'      => $requirementsList,
+            'fade'              => $fade,
+            'max_useful_level'  => $max_useful_level,
+            'factor'            => $catchupFactor != $factor ? round((1 - $factor) * 100, 2) : null,
+            'blockedHere'       => $blockedHere,
+        ];
+    }
+
+    /**
      * Template rows of all researches: level, cost, duration, wait time until the cost is affordable, requirements still
      * missing (only when the player shows all buildable elements), and the display flags (fade, buyable, catch-up factor,
      * useful maximum level). The level after the queued work is the base for the next costs.
@@ -619,59 +713,7 @@ class ResearchController extends AbstractGameController
             if (!$this->buildFunctions()->isEnabled($elementId)) {
                 continue;
             }
-            $requirementsList = [];
-            $accessible = $this->buildFunctions()->isAccessibleFor($userModel, $planetModel, $elementId);
-            // research is account-wide: a tech that only lacks buildings of this planet (lab level) gets the lock + "on this planet" reason
-            $blockedHere = !$accessible && $this->researchRequirementsMet($elementId);
-            // every enabled tech is listed; missing requirements lock it (template: needs + greyed-out button)
-            if (!$accessible) {
-                if ($this->elements()->get($elementId)->requirements !== []) {
-                    foreach ($this->elements()->get($elementId)->requirements as $requireID => $RedCount) {
-                        $requirementsList[$requireID] = [
-                            'count' => $RedCount,
-                            'own'   => isset($this->state->PLANET[$this->elements()->column($requireID)]) ? $this->state->PLANET[$this->elements()->column($requireID)] : $this->state->USER[$this->elements()->column($requireID)],
-                        ];
-                    }
-                }
-            }
-
-            if (isset($queueData['quickinfo'][$elementId])) {
-                $levelToBuild   = $queueData['quickinfo'][$elementId];
-            } else {
-                $levelToBuild   = $this->state->USER[$this->elements()->column($elementId)];
-            }
-
-            $costResources = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $elementId, false, $levelToBuild + 1);
-            $costOverflow = $this->buildFunctions()->restPriceFor($userModel, $planetModel, $elementId, $costResources);
-            $timetobuild = $this->timeToAfford($costOverflow, $production, $costResources);
-            $elementTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $elementId, $costResources);
-            $buyable = $QueueCount != 0 || $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $elementId, $costResources);
-
-            $fade = ($this->state->USER['missing_requirements_opacity'] && !empty($requirementsList))
-                || ($this->state->USER['missing_resources_opacity'] && !$buyable)
-                || $this->elements()->get($elementId)->maxLevel == $levelToBuild;
-
-            $max_useful_level = $this->elements()->get($elementId)->maxUsefulLevel;
-
-            $factor = $this->protectionRules()->getCatchUpFactorForElement($catchupFactor, $elementId, $levelToBuild + 1);
-
-            $ResearchList[$elementId]   = [
-                'id'                => $elementId,
-                'level'             => $this->state->USER[$this->elements()->column($elementId)],
-                'maxLevel'          => $this->elements()->get($elementId)->maxLevel,
-                'costResources'     => $costResources,
-                'costOverflow'      => $costOverflow,
-                'shortfall'         => $elementId == $this->state->PLANET['watch_id'] ? $this->watchedShortfall($costOverflow) : null,
-                'elementTime'       => $elementTime,
-                'buyable'           => $buyable,
-                'levelToBuild'      => $levelToBuild,
-                'timetobuild'       => $timetobuild,
-                'requirements'      => $requirementsList,
-                'fade'              => $fade,
-                'max_useful_level'  => $max_useful_level,
-                'factor'            => $catchupFactor != $factor ? round((1 - $factor) * 100, 2) : null,
-                'blockedHere'       => $blockedHere,
-            ];
+            $ResearchList[$elementId] = $this->researchRow($elementId, $queueData, $QueueCount, $catchupFactor, $production, $userModel, $planetModel);
         }
 
         return $ResearchList;

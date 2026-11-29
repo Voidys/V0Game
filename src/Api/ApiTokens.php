@@ -58,7 +58,11 @@ final class ApiTokens
         return (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%API_TOKENS%% WHERE `user_id` = :user AND `revoked` = 0;', [':user' => $userId], 'c');
     }
 
-    /** @return list<array<string, mixed>> the active tokens of a player, newest first (never the hash) */
+    /**
+     * Returns the active API tokens of a player, newest first, with the scopes split into a list.
+     *
+     * @return list<array<string, mixed>> the active tokens of a player, newest first (never the hash)
+     */
     public function listFor(int $userId): array
     {
         $rows = $this->db->select(

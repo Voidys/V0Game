@@ -26,6 +26,7 @@ async function post(url, body) {
   return response.json();
 }
 
+/** Sets up the push notification toggle and its status text, based on the current subscription. */
 function initPushBox(box) {
   const toggle = box.querySelector('[data-push-toggle]');
   const status = box.querySelector('[data-push-status]');

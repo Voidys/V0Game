@@ -177,6 +177,8 @@ final class NpcTargets
     }
 
     /**
+     * Turns an NPC base row into a planet-like target array for fleet missions, or null when that kind is disabled.
+     *
      * @param array<string, mixed>|null $row
      * @return array<string, mixed>|null
      */

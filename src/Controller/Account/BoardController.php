@@ -233,6 +233,33 @@ class BoardController extends AbstractAccountController
         $isMod = $this->isMod();
         $csort = $this->input()->string('csort', 'best') === 'new' ? 'new' : 'best';
         $deleted = (bool) $post['deleted'];
+
+        $postView = $this->buildPostView($post, $id, $me, $isMod);
+
+        return $this->render('account/page.board.post.html.twig', [
+            'toplink' => $this->boardUrl(),
+            'topname' => $this->state->LNG['Back'],
+            'post' => $postView,
+            'comments' => $this->loadComments($id, $csort, $me, $isMod),
+            'csort' => $csort,
+            'csortBest' => $this->postUrl($id, ['csort' => 'best']),
+            'csortNew' => $this->postUrl($id, ['csort' => 'new']),
+            'canComment' => !$deleted && !$post['locked'] && !$this->isGuest(),
+            'csrf' => $this->csrf(),
+            'isMod' => $isMod,
+            'isGuest' => $this->isGuest(),
+        ]);
+    }
+
+    /**
+     * The view data of one post (title and body blanked when deleted, the viewer's vote, edit/delete rights).
+     *
+     * @param array<string, mixed> $post
+     * @return array<string, mixed>
+     */
+    private function buildPostView(array $post, int $id, int $me, bool $isMod): array
+    {
+        $deleted = (bool) $post['deleted'];
         $own = (int) $post['account_id'] === $me;
 
         $vote = (int) ($this->db->selectSingle(
@@ -241,7 +268,7 @@ class BoardController extends AbstractAccountController
             'value',
         ) ?: 0);
 
-        $postView = [
+        return [
             'id' => $id,
             'title' => $deleted ? '' : $post['title'],
             'flair' => $post['flair'],
@@ -259,20 +286,6 @@ class BoardController extends AbstractAccountController
             'canEdit' => $own && !$deleted,
             'canDelete' => ($own || $isMod) && !$deleted,
         ];
-
-        return $this->render('account/page.board.post.html.twig', [
-            'toplink' => $this->boardUrl(),
-            'topname' => $this->state->LNG['Back'],
-            'post' => $postView,
-            'comments' => $this->loadComments($id, $csort, $me, $isMod),
-            'csort' => $csort,
-            'csortBest' => $this->postUrl($id, ['csort' => 'best']),
-            'csortNew' => $this->postUrl($id, ['csort' => 'new']),
-            'canComment' => !$deleted && !$post['locked'] && !$this->isGuest(),
-            'csrf' => $this->csrf(),
-            'isMod' => $isMod,
-            'isGuest' => $this->isGuest(),
-        ]);
     }
 
     /**
@@ -433,6 +446,13 @@ class BoardController extends AbstractAccountController
             return $this->fail($this->state->LNG['rl_board_err_write_cap'], $back);
         }
 
+        $commentId = $this->insertComment($postId, $parentId, $me, $body, $now);
+        return $this->redirectToRoute('account_board_post', ['id' => $postId, '_fragment' => 'c' . $commentId]);
+    }
+
+    /** Inserts a comment, bumps the post's counter and last activity, and returns the new comment id. */
+    private function insertComment(int $postId, int $parentId, int $me, string $body, int $now): int
+    {
         $this->db->insert(
             'INSERT INTO %%BOARD_COMMENTS%% SET post_id = :post, parent_id = :parent, account_id = :me, body = :body, created_at = :now;',
             [':post' => $postId, ':parent' => $parentId, ':me' => $me, ':body' => $body, ':now' => $now],
@@ -442,7 +462,8 @@ class BoardController extends AbstractAccountController
             'UPDATE %%BOARD_POSTS%% SET comment_count = comment_count + 1, last_activity = :now WHERE id = :id;',
             [':now' => $now, ':id' => $postId],
         );
-        return $this->redirectToRoute('account_board_post', ['id' => $postId, '_fragment' => 'c' . $commentId]);
+
+        return $commentId;
     }
 
     /**
@@ -576,29 +597,7 @@ class BoardController extends AbstractAccountController
                 return $this->jsonResponse(['ok' => false, 'error' => $this->state->LNG['rl_board_err_vote_cap']]);
             }
 
-            $old = (int) ($this->db->selectSingle(
-                'SELECT value FROM %%BOARD_VOTES%% WHERE account_id = :me AND target_type = :t AND target_id = :id;',
-                [':me' => $me, ':t' => $type, ':id' => $id],
-                'value',
-            ) ?: 0);
-
-            if ($value === 0) {
-                $this->db->delete(
-                    'DELETE FROM %%BOARD_VOTES%% WHERE account_id = :me AND target_type = :t AND target_id = :id;',
-                    [':me' => $me, ':t' => $type, ':id' => $id],
-                );
-            } else {
-                $this->db->insert(
-                    'INSERT INTO %%BOARD_VOTES%% SET account_id = :me, target_type = :t, target_id = :id, value = :v
-                     ON DUPLICATE KEY UPDATE value = VALUES(value);',
-                    [':me' => $me, ':t' => $type, ':id' => $id, ':v' => $value],
-                );
-            }
-            $delta = $value - $old;
-            if ($delta !== 0) {
-                $this->db->update("UPDATE $table SET score = score + :d WHERE id = :id;", [':d' => $delta, ':id' => $id]);
-            }
-            $score = (int) $this->db->selectSingle("SELECT score FROM $table WHERE id = :id;", [':id' => $id], 'score');
+            $score = $this->applyVote($table, $type, $id, $value, $me);
             $this->db->commit();
         } catch (\Throwable $e) {
             $this->db->rollback();
@@ -606,6 +605,34 @@ class BoardController extends AbstractAccountController
         }
 
         return $this->jsonResponse(['ok' => true, 'score' => $score, 'value' => $value]);
+    }
+
+    /** Replaces the account's vote on a post or comment, adjusts the score by the difference and returns the new score. */
+    private function applyVote(string $table, int $type, int $id, int $value, int $me): int
+    {
+        $old = (int) ($this->db->selectSingle(
+            'SELECT value FROM %%BOARD_VOTES%% WHERE account_id = :me AND target_type = :t AND target_id = :id;',
+            [':me' => $me, ':t' => $type, ':id' => $id],
+            'value',
+        ) ?: 0);
+
+        if ($value === 0) {
+            $this->db->delete(
+                'DELETE FROM %%BOARD_VOTES%% WHERE account_id = :me AND target_type = :t AND target_id = :id;',
+                [':me' => $me, ':t' => $type, ':id' => $id],
+            );
+        } else {
+            $this->db->insert(
+                'INSERT INTO %%BOARD_VOTES%% SET account_id = :me, target_type = :t, target_id = :id, value = :v
+                 ON DUPLICATE KEY UPDATE value = VALUES(value);',
+                [':me' => $me, ':t' => $type, ':id' => $id, ':v' => $value],
+            );
+        }
+        $delta = $value - $old;
+        if ($delta !== 0) {
+            $this->db->update("UPDATE $table SET score = score + :d WHERE id = :id;", [':d' => $delta, ':id' => $id]);
+        }
+        return (int) $this->db->selectSingle("SELECT score FROM $table WHERE id = :id;", [':id' => $id], 'score');
     }
 
     // ------------------------------------------------------------------ helpers
@@ -705,7 +732,11 @@ class BoardController extends AbstractAccountController
         return $clean;
     }
 
-    /** @return array{title:string,flair:string,body:string,error:?string} */
+    /**
+     * Reads and validates the board post form; returns the cleaned fields and an error text or null.
+     *
+     * @return array{title:string,flair:string,body:string,error:?string}
+     */
     private function readPostForm(): array
     {
         $post = $this->input()->post();
@@ -778,29 +809,39 @@ class BoardController extends AbstractAccountController
             $ids = $children[$parent] ?? [];
             usort($ids, $sorter);
             foreach ($ids as $id) {
-                $row = $byId[$id];
-                $deleted = (bool) $row['deleted'];
-                $own = (int) $row['account_id'] === $me;
-                $out[] = [
-                    'id' => $id,
-                    'depth' => $depth,
-                    'body' => $deleted ? '' : new \Twig\Markup($this->content()->basic($row['body']), 'UTF-8'),
-                    'score' => (int) $row['score'],
-                    'deleted' => $deleted,
-                    'author' => $deleted ? '' : $this->authorName($row['accountname']),
-                    'ago' => $this->ago((int) $row['created_at']),
-                    'date' => $this->fullDate((int) $row['created_at']),
-                    'edited' => (int) $row['edited_at'] > 0,
-                    'myvote' => (int) ($row['myvote'] ?? 0),
-                    'canEdit' => $own && !$deleted,
-                    'canDelete' => ($own || $isMod) && !$deleted,
-                ];
+                $out[] = $this->buildCommentRow($byId[$id], $id, $depth, $me, $isMod);
                 $walk($id, $depth + 1);
             }
         };
         $walk(0, 0);
 
         return $out;
+    }
+
+    /**
+     * The view row of one comment.
+     *
+     * @param array<string, mixed> $row
+     * @return array<string, mixed>
+     */
+    private function buildCommentRow(array $row, int $id, int $depth, int $me, bool $isMod): array
+    {
+        $deleted = (bool) $row['deleted'];
+        $own = (int) $row['account_id'] === $me;
+        return [
+            'id' => $id,
+            'depth' => $depth,
+            'body' => $deleted ? '' : new \Twig\Markup($this->content()->basic($row['body']), 'UTF-8'),
+            'score' => (int) $row['score'],
+            'deleted' => $deleted,
+            'author' => $deleted ? '' : $this->authorName($row['accountname']),
+            'ago' => $this->ago((int) $row['created_at']),
+            'date' => $this->fullDate((int) $row['created_at']),
+            'edited' => (int) $row['edited_at'] > 0,
+            'myvote' => (int) ($row['myvote'] ?? 0),
+            'canEdit' => $own && !$deleted,
+            'canDelete' => ($own || $isMod) && !$deleted,
+        ];
     }
 
     private function authorName(?string $name): string

@@ -40,6 +40,7 @@ function safeUrl(value, { sameOrigin = false } = {}) {
 function sanitizeTooltip(html, allowForms = false) {
   const source = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html').body;
   const target = document.createDocumentFragment();
+  /** Recursively copies a node's children into a new tree, keeping only allowed tags and attributes. */
   const copy = (from, into) => {
     for (const node of from.childNodes) {
       if (node.nodeType === Node.TEXT_NODE) {
@@ -218,6 +219,7 @@ function hideBubble() {
 }
 
 function showBubble(el) {
+/** Shows the hover bubble with the element's text and key hints, placed above or below it. */
   const text = bubbleText(el);
   if (!text || !el.isConnected) return;
   const box = bubbleElement();

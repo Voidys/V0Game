@@ -85,7 +85,11 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
         ];
     }
 
-    /** @return list<TwigFunction> PHP passthroughs, game view helpers (pretty_number, ...), theme_asset, icon, php_date and html_lang */
+    /**
+     * Registers the PHP passthroughs, game view helpers and asset/icon/date helpers as Twig functions.
+     *
+     * @return list<TwigFunction> PHP passthroughs, game view helpers (pretty_number, ...), theme_asset, icon, php_date and html_lang
+     */
     public function getFunctions(): array
     {
         $functions = [];
@@ -104,7 +108,11 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
         return $functions;
     }
 
-    /** @return list<TwigFilter> the same passthroughs and view helpers as filters, plus escape-aware format/nl2br and legacy_markup */
+    /**
+     * Registers the passthroughs and view helpers as Twig filters, plus the escape-aware format, nl2br and legacy_markup.
+     *
+     * @return list<TwigFilter> the same passthroughs and view helpers as filters, plus escape-aware format/nl2br and legacy_markup
+     */
     public function getFilters(): array
     {
         $filters = [];

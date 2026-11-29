@@ -175,23 +175,7 @@ class MarketOfferListing
     {
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
-        $resourceNames = [
-            1 => $LNG['tech'][RESOURCE_METAL],
-            2 => $LNG['tech'][RESOURCE_CRYSTAL],
-            3 => $LNG['tech'][RESOURCE_DEUT],
-        ];
-        $resourceN = $resourceNames[$fleetsRow['ex_resource_type']] ?? ' ';
-        $offer = $this->rules->resolveOfferedResource(
-            (int) $fleetsRow['resource_type'],
-            $fleetsRow['resource_amount'],
-            $fleetsRow['resource_metal'],
-            $fleetsRow['resource_crystal'],
-            $fleetsRow['resource_deuterium'],
-            $resourceNames,
-        );
-        $offerType = $offer['id'];
-        $offerAmount = $offer['amount'];
-        $offerName = $offer['name'];
+        [$offerType, $offerAmount, $offerName, $resourceN] = $this->offeredAndWanted($fleetsRow);
 
         //Level of diplo
         if ($fleetsRow['accept'] == 0) {
@@ -200,27 +184,11 @@ class MarketOfferListing
         $FROM_fleet =  $this->fleetFunctions()->unserialize($fleetsRow['ships']);
         $durations = $this->tripDurations($fleetsRow, $FROM_fleet);
 
-        $fleet_str = '';
-        foreach ($FROM_fleet as $name => $amount) {
-            $fleet_str .= $LNG['shortNames'][$name] . ' x' . $amount . "\n";
-        }
+        $fleet_str = $this->fleetSummary($FROM_fleet);
 
         $buy = $this->buyability($fleetsRow, $pMarket, $durations['from']);
 
-        $fleetValue = $pMarket->getFleetValue($FROM_fleet);
-        $askType = (int) $fleetsRow['ex_resource_type'];
-        $ask = ($askType >= 1 && $askType <= 3)
-            ? $pMarket->convertExpResTypeToDeut($askType, $fleetsRow['ex_resource_amount'])
-            : 0;
-        if ($fleetsRow['transaction_type'] == 1) {
-            $tradeDeut = $fleetValue;
-        } elseif ($offerType >= 1 && $offerType <= 3) {
-            $tradeDeut = $pMarket->convertExpResTypeToDeut($offerType, (float) $offerAmount);
-        } else {
-            $tradeDeut = 0;
-        }
-        $tradeRatio = $ask > 0 ? $tradeDeut / $ask : 0;
-        $fleetRatio = $this->viewHelpers()->prettyNumber($tradeRatio, MarketManager::REFERENCE_DECIMALS);
+        [$ask, $tradeDeut, $fleetRatio] = $this->tradeRatio($fleetsRow, $pMarket, $FROM_fleet, $offerType, $offerAmount);
 
         return [
             'id'                        => $fleetsRow['id'],
@@ -247,5 +215,75 @@ class MarketOfferListing
             'ask_deut'                  => $ask,
             'fleet_ratio'               => $fleetRatio,
         ];
+    }
+
+    /**
+     * One "name xAmount" line per ship type of the offered fleet.
+     *
+     * @param array<int|string, mixed> $fleet
+     */
+    private function fleetSummary(array $fleet): string
+    {
+        $LNG = $this->state->LNG;
+        $fleet_str = '';
+        foreach ($fleet as $name => $amount) {
+            $fleet_str .= $LNG['shortNames'][$name] . ' x' . $amount . "\n";
+        }
+
+        return $fleet_str;
+    }
+
+    /**
+     * Asked and offered value in deuterium and their formatted ratio.
+     *
+     * @param array<string, mixed> $fleetsRow offer row
+     * @param array<int|string, mixed> $FROM_fleet
+     * @return array{0: mixed, 1: mixed, 2: string} ask in deuterium, offered value in deuterium, formatted ratio
+     */
+    private function tradeRatio(array $fleetsRow, MarketManager $pMarket, array $FROM_fleet, mixed $offerType, mixed $offerAmount): array
+    {
+        $fleetValue = $pMarket->getFleetValue($FROM_fleet);
+        $askType = (int) $fleetsRow['ex_resource_type'];
+        $ask = ($askType >= 1 && $askType <= 3)
+            ? $pMarket->convertExpResTypeToDeut($askType, $fleetsRow['ex_resource_amount'])
+            : 0;
+        if ($fleetsRow['transaction_type'] == 1) {
+            $tradeDeut = $fleetValue;
+        } elseif ($offerType >= 1 && $offerType <= 3) {
+            $tradeDeut = $pMarket->convertExpResTypeToDeut($offerType, (float) $offerAmount);
+        } else {
+            $tradeDeut = 0;
+        }
+        $tradeRatio = $ask > 0 ? $tradeDeut / $ask : 0;
+        $fleetRatio = $this->viewHelpers()->prettyNumber($tradeRatio, MarketManager::REFERENCE_DECIMALS);
+
+        return [$ask, $tradeDeut, $fleetRatio];
+    }
+
+    /**
+     * Offered resource (id, amount, name) and the name of the wanted resource of an offer row.
+     *
+     * @param array<string, mixed> $fleetsRow offer row
+     * @return array{0: mixed, 1: mixed, 2: mixed, 3: string} offered id, amount, name, wanted resource name
+     */
+    private function offeredAndWanted(array $fleetsRow): array
+    {
+        $LNG = $this->state->LNG;
+        $resourceNames = [
+            1 => $LNG['tech'][RESOURCE_METAL],
+            2 => $LNG['tech'][RESOURCE_CRYSTAL],
+            3 => $LNG['tech'][RESOURCE_DEUT],
+        ];
+        $resourceN = $resourceNames[$fleetsRow['ex_resource_type']] ?? ' ';
+        $offer = $this->rules->resolveOfferedResource(
+            (int) $fleetsRow['resource_type'],
+            $fleetsRow['resource_amount'],
+            $fleetsRow['resource_metal'],
+            $fleetsRow['resource_crystal'],
+            $fleetsRow['resource_deuterium'],
+            $resourceNames,
+        );
+
+        return [$offer['id'], $offer['amount'], $offer['name'], $resourceN];
     }
 }

@@ -43,6 +43,7 @@ window.onPageInit(() => {
   }
   let dirty = 0;
   let submitting = false;
+  /** Recounts unsaved settings fields, marks their tabs and shows or hides the save bar with the count. */
   const update = () => {
     const names = new Set();
     for (const [field, value] of initial) {

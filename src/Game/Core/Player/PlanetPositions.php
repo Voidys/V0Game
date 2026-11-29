@@ -163,6 +163,32 @@ class PlanetPositions
             ':inactive' => INACTIVE,
         ]);
 
+        $avgPlanetsPerGala = $this->fillEmptyGalaxies($result, $config);
+
+        // get gala with min avg systems
+        $minAvg = $config->max_planets;
+        $galaArray = [];
+        foreach ($avgPlanetsPerGala as $data) {
+            if ($data['AvgPlanetsPerSys'] < $minAvg) {
+                $minAvg = $data['AvgPlanetsPerSys'];
+            }
+        }
+        foreach ($avgPlanetsPerGala as $data) {
+            if ($data['AvgPlanetsPerSys'] == $minAvg) {
+                array_push($galaArray, $data['galaxy']);
+            }
+        }
+        return $galaArray[rand(0, count($galaArray) - 1)];
+    }
+
+    /**
+     * Pads the per-galaxy averages with 0 for galaxies without active planets.
+     *
+     * @param array<int, array<string, mixed>> $result rows of galaxy / AvgPlanetsPerSys ordered by galaxy
+     * @return array<int, array<string, mixed>>
+     */
+    private function fillEmptyGalaxies(array $result, Config $config): array
+    {
         $avgPlanetsPerGala = [];
         if (empty($result)) {
             for ($i = 1; $i <= $config->max_galaxy; $i++) {
@@ -183,20 +209,7 @@ class PlanetPositions
             }
         }
 
-        // get gala with min avg systems
-        $minAvg = $config->max_planets;
-        $galaArray = [];
-        foreach ($avgPlanetsPerGala as $data) {
-            if ($data['AvgPlanetsPerSys'] < $minAvg) {
-                $minAvg = $data['AvgPlanetsPerSys'];
-            }
-        }
-        foreach ($avgPlanetsPerGala as $data) {
-            if ($data['AvgPlanetsPerSys'] == $minAvg) {
-                array_push($galaArray, $data['galaxy']);
-            }
-        }
-        return $galaArray[rand(0, count($galaArray) - 1)];
+        return $avgPlanetsPerGala;
     }
 
     /**
@@ -268,6 +281,35 @@ class PlanetPositions
         $maxPos = round($config->max_planets * 0.8);
         $maxPlanets = $maxPos - $minPos;
 
+        $systems = $this->findSparseSystems($universe, $config, $minPos, $maxPos, $maxPlanets);
+
+        // if systems found, place planet
+        if (!empty($systems)) {
+            do {
+                $galasys = $systems[array_rand($systems)];
+                $galaxy = $galasys['galaxy'];
+                $system = $galasys['system'];
+                do {
+                    $planet = random_int($minPos, $maxPos);
+                } while (!$this->allowPlanetPosition($planet, null, $universe));
+            } while ($this->isPositionFree($universe, $galaxy, $system, $planet) === false);
+            $pos = [
+                'galaxy'   => $galaxy,
+                'system'   => $system,
+                'planet'  => $planet,
+            ];
+            return $pos;
+        }
+
+        // else place random planet
+        $pos = $this->randomHP($universe);
+        return $pos;
+    }
+
+    /** Finds systems with fewer than 1 (then 2) active planets inside the slot band; empty when none. */
+    private function findSparseSystems(int $universe, Config $config, int|float $minPos, int|float $maxPos, int|float $maxPlanets): mixed
+    {
+        $db = $this->db;
         //Search for systems with one planet, if none, search for 2 planets
         for ($planetamount = 1; $planetamount < 3; $planetamount++) {
             $sql = 'SELECT p.`galaxy`, p.`system` FROM
@@ -303,27 +345,7 @@ class PlanetPositions
             }
         }
 
-        // if systems found, place planet
-        if (!empty($systems)) {
-            do {
-                $galasys = $systems[array_rand($systems)];
-                $galaxy = $galasys['galaxy'];
-                $system = $galasys['system'];
-                do {
-                    $planet = random_int($minPos, $maxPos);
-                } while (!$this->allowPlanetPosition($planet, null, $universe));
-            } while ($this->isPositionFree($universe, $galaxy, $system, $planet) === false);
-            $pos = [
-                'galaxy'   => $galaxy,
-                'system'   => $system,
-                'planet'  => $planet,
-            ];
-            return $pos;
-        }
-
-        // else place random planet
-        $pos = $this->randomHP($universe);
-        return $pos;
+        return $systems;
     }
 
     /**

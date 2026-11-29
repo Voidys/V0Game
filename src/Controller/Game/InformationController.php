@@ -351,7 +351,6 @@ class InformationController extends AbstractGameController
     #[GameRoute('game', 'game/info/{id}', 'information', requirements: ['id' => '\d+'])]
     public function show(): Response
     {
-        $LNG = $this->state->LNG;
         $e = $this->elements();
         $elementID  = $this->input()->int('id');
 
@@ -367,14 +366,7 @@ class InformationController extends AbstractGameController
 
         $ressIDs            = array_merge([], $e->resourceIds(1), $e->resourceIds(2));
 
-        if (in_array($elementID, $e->ids('prod'))) {
-            $CurrentLevel       = $this->state->PLANET[$e->column($elementID)];
-            $this->addProductionLevels($productionTable, $elementID, $ressIDs, $CurrentLevel);
-        }
-        if (in_array($elementID, $e->ids('storage'))) {
-            $CurrentLevel       = $this->state->PLANET[$e->column($elementID)];
-            $this->addStorageLevels($productionTable, $elementID, $ressIDs, $CurrentLevel);
-        }
+        [$productionTable, $CurrentLevel] = $this->levelTables($elementID, $ressIDs);
         if (in_array($elementID, $e->ids('fleet'))) {
             $FleetInfo = $this->shipInfo($elementID);
         }
@@ -383,15 +375,7 @@ class InformationController extends AbstractGameController
         }
 
         if ($elementID == 43 && $this->state->PLANET[$e->column(43)] > 0) {
-            $this->addScript('gate.js');
-            $nextTime   = $this->getNextJumpWaitTime($this->state->PLANET['last_jump_time'], $this->state->PLANET['sprungtor']);
-            $gateData   = [
-                'nextTime'  => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $nextTime, $this->state->USER['timezone']),
-                'restTime'  => max(0, $nextTime - $this->state->runtime->timestamp),
-                'startLink' => $this->state->PLANET['name'] . ' ' . strip_tags(BuildPlanetAddressLink($this->state->PLANET)),
-                'gateList'  => $this->getTargetGates(),
-                'fleetList' => $this->getAvailableFleets(),
-            ];
+            $gateData = $this->jumpGateData();
         } elseif ($elementID == 44 && $this->state->PLANET[$e->column(44)] > 0) {
             $MissileList    = [
                 502 => $this->state->PLANET[$e->column(502)],
@@ -409,6 +393,52 @@ class InformationController extends AbstractGameController
             'spytechStatsEnabled'   => $this->viewHelpers()->isModuleAvailable(MODULE_SPYTECH_DEPENDENT_STATS),
             'head'                  => $this->headFor($elementID),
         ]);
+    }
+
+    /**
+     * The production / storage level tables of a producer or storage building, and the current level of the element.
+     *
+     * @param int $elementID element id
+     * @param array<int, int> $ressIDs resource ids
+     * @return array{0: array<string, mixed>, 1: mixed} production table, current level (0 for other elements)
+     */
+    private function levelTables(int $elementID, array $ressIDs): array
+    {
+        $e = $this->elements();
+        $productionTable = [];
+        $CurrentLevel = 0;
+
+        if (in_array($elementID, $e->ids('prod'))) {
+            $CurrentLevel       = $this->state->PLANET[$e->column($elementID)];
+            $this->addProductionLevels($productionTable, $elementID, $ressIDs, $CurrentLevel);
+        }
+        if (in_array($elementID, $e->ids('storage'))) {
+            $CurrentLevel       = $this->state->PLANET[$e->column($elementID)];
+            $this->addStorageLevels($productionTable, $elementID, $ressIDs, $CurrentLevel);
+        }
+
+        return [$productionTable, $CurrentLevel];
+    }
+
+    /**
+     * The jump gate data of the info page (next jump time, start link, target gates and available fleets).
+     *
+     * @return array<string, mixed>
+     */
+    private function jumpGateData(): array
+    {
+        $LNG = $this->state->LNG;
+
+        $this->addScript('gate.js');
+        $nextTime   = $this->getNextJumpWaitTime($this->state->PLANET['last_jump_time'], $this->state->PLANET['sprungtor']);
+
+        return [
+            'nextTime'  => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $nextTime, $this->state->USER['timezone']),
+            'restTime'  => max(0, $nextTime - $this->state->runtime->timestamp),
+            'startLink' => $this->state->PLANET['name'] . ' ' . strip_tags(BuildPlanetAddressLink($this->state->PLANET)),
+            'gateList'  => $this->getTargetGates(),
+            'fleetList' => $this->getAvailableFleets(),
+        ];
     }
 
     /**

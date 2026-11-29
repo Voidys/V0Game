@@ -89,8 +89,6 @@ class HangarQueueProcessor
      */
     public function process(QueueState $st, ?int $since = null)
     {
-        $elements = $this->elements();
-
         $BuildQueue = !empty($st->planet['b_hangar_id']) ? StoredData::decode($st->planet['b_hangar_id']) : [];
         if (!$BuildQueue) {
             $st->planet['b_hangar'] = 0;
@@ -106,6 +104,29 @@ class HangarQueueProcessor
             $AcumTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $Item[0]);
             $BuildArray[] = [$Item[0], $Item[1], $AcumTime];
         }
+
+        $NewQueue = $this->completeQueuedUnits($st, $BuildArray);
+
+        if (empty($NewQueue)) {
+            $st->planet['b_hangar_id'] = '';
+            $st->planet['b_hangar'] = 0;
+        } else {
+            $st->planet['b_hangar_id'] = StoredData::encode($NewQueue);
+        }
+
+        return true;
+    }
+
+    /**
+     * Completes the queued units that fit into the elapsed build time and returns the queue that stays (first
+     * unfinished entry on, with its remaining count). Zero build time units complete at once.
+     *
+     * @param array<int, array{0: mixed, 1: int|float, 2: int|float}> $BuildArray [element, count, build time] per queue entry
+     * @return array<int, array{0: int, 1: int|float}>
+     */
+    private function completeQueuedUnits(QueueState $st, array $BuildArray): array
+    {
+        $elements = $this->elements();
 
         $NewQueue = [];
         $Done = false;
@@ -152,14 +173,7 @@ class HangarQueueProcessor
             $NewQueue[] = [$Element, $Count];
         }
 
-        if (empty($NewQueue)) {
-            $st->planet['b_hangar_id'] = '';
-            $st->planet['b_hangar'] = 0;
-        } else {
-            $st->planet['b_hangar_id'] = StoredData::encode($NewQueue);
-        }
-
-        return true;
+        return $NewQueue;
     }
 
     /**

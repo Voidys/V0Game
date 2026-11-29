@@ -13,40 +13,7 @@ class MoonCreator extends CreatorTab
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
         if ($this->state->requestPost) {
-            $db = $this->db;
-
-            $PlanetID = $this->input()->int('add_moon');
-            $MoonName = $this->input()->string('name', '', UTF8_SUPPORT);
-            $Diameter = $this->input()->int('diameter');
-
-            $MoonPlanet = $db->selectSingle(
-                "SELECT temp_max, temp_min, id_luna, galaxy, `system`, planet, planet_type, destruyed, id_owner FROM %%PLANETS%% WHERE id = :planetId AND universe = :universe AND planet_type = 1 AND destruyed = 0;",
-                [
-                    ':planetId' => $PlanetID,
-                    ':universe' => $this->universe()->getEmulated(),
-                ],
-            );
-
-            if (!isset($MoonPlanet)) {
-                $this->responder->message($LNG['mo_planet_doesnt_exist'], 'admin/creator/moon', 3, true);
-            }
-
-            $moonId = $this->planetManager()->createMoon(
-                $this->universe()->getEmulated(),
-                $MoonPlanet['galaxy'],
-                $MoonPlanet['system'],
-                $MoonPlanet['planet'],
-                $MoonPlanet['id_owner'],
-                20,
-                $MoonName,
-                (($this->state->requestPost['diameter_check'] ?? '') === 'on' ? null : $Diameter),
-            );
-
-            if ($moonId > 0) { // createMoon() returns 0 when the planet already has a moon
-                $this->responder->message($LNG['mo_moon_added'], 'admin/creator/moon', 3, true);
-            } else {
-                $this->responder->message($LNG['mo_moon_unavaible'], 'admin/creator/moon', 3, true);
-            }
+            $this->createFromPost();
         }
 
         $this->responder->assign([
@@ -65,5 +32,45 @@ class MoonCreator extends CreatorTab
         ]);
 
         return $this->responder->render('admin/CreatePageMoon.html.twig');
+    }
+
+    /** Creates the object from the posted form and ends the request with a message. */
+    private function createFromPost(): void
+    {
+        $LNG = $this->state->LNG;
+        $db = $this->db;
+
+        $PlanetID = $this->input()->int('add_moon');
+        $MoonName = $this->input()->string('name', '', UTF8_SUPPORT);
+        $Diameter = $this->input()->int('diameter');
+
+        $MoonPlanet = $db->selectSingle(
+            "SELECT temp_max, temp_min, id_luna, galaxy, `system`, planet, planet_type, destruyed, id_owner FROM %%PLANETS%% WHERE id = :planetId AND universe = :universe AND planet_type = 1 AND destruyed = 0;",
+            [
+                ':planetId' => $PlanetID,
+                ':universe' => $this->universe()->getEmulated(),
+            ],
+        );
+
+        if (!isset($MoonPlanet)) {
+            $this->responder->message($LNG['mo_planet_doesnt_exist'], 'admin/creator/moon', 3, true);
+        }
+
+        $moonId = $this->planetManager()->createMoon(
+            $this->universe()->getEmulated(),
+            $MoonPlanet['galaxy'],
+            $MoonPlanet['system'],
+            $MoonPlanet['planet'],
+            $MoonPlanet['id_owner'],
+            20,
+            $MoonName,
+            (($this->state->requestPost['diameter_check'] ?? '') === 'on' ? null : $Diameter),
+        );
+
+        if ($moonId > 0) { // createMoon() returns 0 when the planet already has a moon
+            $this->responder->message($LNG['mo_moon_added'], 'admin/creator/moon', 3, true);
+        } else {
+            $this->responder->message($LNG['mo_moon_unavaible'], 'admin/creator/moon', 3, true);
+        }
     }
 }

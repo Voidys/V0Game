@@ -126,6 +126,8 @@ class EventsController extends AbstractAdminController
     }
 
     /**
+     * Renders the event editor with formatted times, the presets and the modifier factors.
+     *
      * @param array<string, mixed> $event
      * @param list<string> $errors LNG keys
      */

@@ -53,43 +53,16 @@ class EmpireController extends AbstractGameController
             'researchq_planet'  => $planetid,
         ];
 
-        $sumBuildings = [];
-        foreach ($this->elements()->ids('build') as $elementID) {
-            if (!$this->buildFunctions()->isEnabled($elementID)) {
-                continue;
-            }
-            $sumBuildings[1][$elementID]['sum'] = 0;
-            $sumBuildings[1][$elementID]['cnt'] = 0;
-            $sumBuildings[3][$elementID]['sum'] = 0;
-            $sumBuildings[3][$elementID]['cnt'] = 0;
-        }
+        $sumBuildings = $this->emptyBuildingSums();
 
         $statbuidler = new Statbuilder($this->db, $this->configs, $this->state);
 
-        $ownFleets = $this->db->select(
-            "SELECT `ships`, `resource_metal`, `resource_crystal`, `resource_deuterium`, `start_id`, `end_id`, `mission`, `hasCanceled` FROM %%FLEETS%%
-                WHERE `owner` = :userID;",
-            [':userID' => $this->state->USER['id']],
-        );
+        $ownFleets = $this->ownFleets();
 
         // read-only overview: the player snapshot is shared, every planet gets its own typed snapshot
         $userModel = $this->models()->user($this->state->USER);
         foreach ($PLANETS as $Planet) {
-            $planetModel = $this->models()->planet($Planet);
-            $this->addPlanetBasics($planetList, $Planet, $planetModel, $statbuidler, $config);
-            $this->addBuildingColumns($planetList, $sumBuildings, $Planet, $userModel, $planetModel);
-            $this->addShipColumns($planetList, $Planet, $userModel, $planetModel);
-            $this->addFlyingFleets($planetList, $Planet, $ownFleets);
-
-            if (!empty($Planet['b_hangar_id'])) {
-                foreach (StoredData::decode($Planet['b_hangar_id']) as $que) {
-                    $planetList['currentShipyard'][$que[0]][$Planet['id']] += $que[1];
-                }
-            }
-
-            $this->addTechColumns($planetList, $Planet, $userModel, $planetModel);
-            $planetList['queueBuilding'][$Planet['id']] = $this->queueOverview()->building($Planet);
-            $planetList['queueShipyard'][$Planet['id']] = $this->queueOverview()->shipyard($Planet);
+            $this->addPlanetColumns($planetList, $sumBuildings, $Planet, $userModel, $statbuidler, $config, $ownFleets);
         }
 
         $avgBuildings = $this->averageBuildings($sumBuildings);
@@ -113,11 +86,84 @@ class EmpireController extends AbstractGameController
             'currentPlanetCount'            => $currentPlanetCount,
             'maxPlanetCount'                => $maxPlanetCount,
             'enablePlanetStyles'            => $enablePlanetStyles,
+            ...$this->displayFlags(),
+        ]);
+    }
+
+    /**
+     * The player's own fleets (ships, cargo, route, mission) for the flying-fleet columns.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function ownFleets(): array
+    {
+        return $this->db->select(
+            "SELECT `ships`, `resource_metal`, `resource_crystal`, `resource_deuterium`, `start_id`, `end_id`, `mission`, `hasCanceled` FROM %%FLEETS%%
+                WHERE `owner` = :userID;",
+            [':userID' => $this->state->USER['id']],
+        );
+    }
+
+    /**
+     * Table display toggles remembered in cookies.
+     *
+     * @return array<string, mixed>
+     */
+    private function displayFlags(): array
+    {
+        return [
             'enableShowProdPerHour'         => $this->state->requestCookies['empire_showProdPerHour'] ?? true,
             'enableShowStorageFilled'       => $this->state->requestCookies['empire_showStorageFilled'] ?? true,
             'enableHiglightBuildable'       => $this->state->requestCookies['empire_highlightBuildable'] ?? false,
             'enableHiglightNonBuildable'    => $this->state->requestCookies['empire_highlightNonBuildable'] ?? false,
-        ]);
+        ];
+    }
+
+    /**
+     * Zeroed level sum and count per enabled building for planets (type 1) and moons (type 3).
+     *
+     * @return array<int, array<int, array{sum: int, cnt: int}>>
+     */
+    private function emptyBuildingSums(): array
+    {
+        $sumBuildings = [];
+        foreach ($this->elements()->ids('build') as $elementID) {
+            if (!$this->buildFunctions()->isEnabled($elementID)) {
+                continue;
+            }
+            $sumBuildings[1][$elementID]['sum'] = 0;
+            $sumBuildings[1][$elementID]['cnt'] = 0;
+            $sumBuildings[3][$elementID]['sum'] = 0;
+            $sumBuildings[3][$elementID]['cnt'] = 0;
+        }
+
+        return $sumBuildings;
+    }
+
+    /**
+     * Adds all columns of one planet to the template matrix.
+     *
+     * @param array<string, mixed> $planetList template matrix, extended in place
+     * @param array<int, array<int, array{sum: int|float, cnt: int}>> $sumBuildings extended in place
+     * @param array<string, mixed> $Planet recalculated planet row
+     */
+    private function addPlanetColumns(array &$planetList, array &$sumBuildings, array $Planet, User $userModel, Statbuilder $statbuidler, object $config, mixed $ownFleets): void
+    {
+        $planetModel = $this->models()->planet($Planet);
+        $this->addPlanetBasics($planetList, $Planet, $planetModel, $statbuidler, $config);
+        $this->addBuildingColumns($planetList, $sumBuildings, $Planet, $userModel, $planetModel);
+        $this->addShipColumns($planetList, $Planet, $userModel, $planetModel);
+        $this->addFlyingFleets($planetList, $Planet, $ownFleets);
+
+        if (!empty($Planet['b_hangar_id'])) {
+            foreach (StoredData::decode($Planet['b_hangar_id']) as $que) {
+                $planetList['currentShipyard'][$que[0]][$Planet['id']] += $que[1];
+            }
+        }
+
+        $this->addTechColumns($planetList, $Planet, $userModel, $planetModel);
+        $planetList['queueBuilding'][$Planet['id']] = $this->queueOverview()->building($Planet);
+        $planetList['queueShipyard'][$Planet['id']] = $this->queueOverview()->shipyard($Planet);
     }
 
     /**
@@ -163,6 +209,41 @@ class EmpireController extends AbstractGameController
     }
 
     /**
+     * Hourly basic income per resource (all zero on moons).
+     *
+     * @return array<int, float|int>
+     */
+    private function basicIncome(object $config, bool $isPlanet): array
+    {
+        if (!$isPlanet) {
+            $basic[RESOURCE_METAL] = 0;
+            $basic[RESOURCE_CRYSTAL] = 0;
+            $basic[RESOURCE_DEUT] = 0;
+
+            return $basic;
+        }
+        $basic[RESOURCE_METAL] = $config->metal_basic_income * ($config->resource_multiplier / 2500);
+        $basic[RESOURCE_CRYSTAL] = $config->crystal_basic_income * ($config->resource_multiplier / 2500);
+        $basic[RESOURCE_DEUT] = $config->deuterium_basic_income * ($config->resource_multiplier / 2500);
+
+        return $basic;
+    }
+
+    /**
+     * Adds the hours until each storage of the planet is full.
+     *
+     * @param array<string, mixed> $planetList template matrix, extended in place
+     * @param array<string, mixed> $Planet recalculated planet row
+     * @param array<int, float|int> $basic hourly basic income per resource
+     */
+    private function addStorageFullTimes(array &$planetList, array $Planet, array $basic): void
+    {
+        $planetList['resourceFull'][RESOURCE_METAL][$Planet['id']] = $this->hoursUntilFull($Planet['metal_max'], $Planet['metal'], $Planet['metal_perhour'] + $basic[RESOURCE_METAL]);
+        $planetList['resourceFull'][RESOURCE_CRYSTAL][$Planet['id']] = $this->hoursUntilFull($Planet['crystal_max'], $Planet['crystal'], $Planet['crystal_perhour'] + $basic[RESOURCE_CRYSTAL]);
+        $planetList['resourceFull'][RESOURCE_DEUT][$Planet['id']] = $this->hoursUntilFull($Planet['deuterium_max'], $Planet['deuterium'], $basic[RESOURCE_DEUT] + $Planet['deuterium_perhour']);
+    }
+
+    /**
      * Adds the planet's identity, fields, temperature, resources, storage-full times, production and the running
      * building to the template columns.
      *
@@ -195,17 +276,9 @@ class EmpireController extends AbstractGameController
         $planetList['resource'][RESOURCE_ENERGY][$Planet['id']] = $Planet['energy'] + $Planet['energy_used'];
 
         // basic income only exists on planets, moons have none
+        $basic = $this->basicIncome($config, $Planet['planet_type'] == PlanetType::Planet->value);
         if ($Planet['planet_type'] == PlanetType::Planet->value) {
-            $basic[RESOURCE_METAL] = $config->metal_basic_income * ($config->resource_multiplier / 2500);
-            $basic[RESOURCE_CRYSTAL] = $config->crystal_basic_income * ($config->resource_multiplier / 2500);
-            $basic[RESOURCE_DEUT] = $config->deuterium_basic_income * ($config->resource_multiplier / 2500);
-            $planetList['resourceFull'][RESOURCE_METAL][$Planet['id']] = $this->hoursUntilFull($Planet['metal_max'], $Planet['metal'], $Planet['metal_perhour'] + $basic[RESOURCE_METAL]);
-            $planetList['resourceFull'][RESOURCE_CRYSTAL][$Planet['id']] = $this->hoursUntilFull($Planet['crystal_max'], $Planet['crystal'], $Planet['crystal_perhour'] + $basic[RESOURCE_CRYSTAL]);
-            $planetList['resourceFull'][RESOURCE_DEUT][$Planet['id']] = $this->hoursUntilFull($Planet['deuterium_max'], $Planet['deuterium'], $basic[RESOURCE_DEUT] + $Planet['deuterium_perhour']);
-        } else {
-            $basic[RESOURCE_METAL] = 0;
-            $basic[RESOURCE_CRYSTAL] = 0;
-            $basic[RESOURCE_DEUT] = 0;
+            $this->addStorageFullTimes($planetList, $Planet, $basic);
         }
         if (!empty($Planet['b_building_id'])) {
             $Queue = StoredData::decode($Planet['b_building_id']);

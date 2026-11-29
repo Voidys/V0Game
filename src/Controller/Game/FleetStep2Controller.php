@@ -44,9 +44,6 @@ class FleetStep2Controller extends AbstractGameController
     #[GameRoute('game', 'game/fleet/step2', 'fleetStep2', 'show', ['GET', 'POST'])]
     public function show(): Response
     {
-        $USER = $this->state->USER;
-        $PLANET = $this->state->PLANET;
-        $LNG = $this->state->LNG;
         $this->addScript('flotten.js');
 
         [$targetGalaxy, $targetSystem, $targetPlanet, $targetType, $targetMission, $fleetSpeed, $fleetGroupPublicId, $token] = $this->stepInput();
@@ -74,36 +71,18 @@ class FleetStep2Controller extends AbstractGameController
             return $MissionOutput;
         }
 
-        // validate the speed first: the flight duration divides by it
-        if (!$this->fleetFunctions()->checkUserSpeed((int) $fleetSpeed)) {
-            return $this->redirectResponse($this->fleetFunctions()->fleetPageUrl(0));
+        $plan = $this->planFlight($fleetArray, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $fleetSpeed);
+        if ($plan instanceof Response) {
+            return $plan;
         }
+        [$MaxFleetSpeed, $distance, $duration, $consumption] = $plan;
 
-        [$MaxFleetSpeed, $distance, $duration, $consumption] = $this->flightPlan($fleetArray, $targetGalaxy, $targetSystem, $targetPlanet, $fleetSpeed);
-
-        if ($consumption > $PLANET['deuterium']) {
-            return $this->backToFleetTable($LNG['fl_not_enough_deuterium'], $fleetArray, ['galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'planettype' => $targetType]);
-        }
-
-        $fleet = $this->storeFlight($session, $fleet, $token, [
-            'speed' => $MaxFleetSpeed,
-            'distance' => $distance,
-            'targetGalaxy' => $targetGalaxy,
-            'targetSystem' => $targetSystem,
-            'targetPlanet' => $targetPlanet,
-            'targetType' => $targetType,
-            'fleetGroup' => $fleetGroup,
-            'fleetSpeed' => $fleetSpeed,
-            'ownPlanet' => $PLANET['id'],
-        ]);
+        $fleet = $this->saveFlight($session, $fleet, $token, $MaxFleetSpeed, $distance, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $fleetGroup, $fleetSpeed);
 
         $targetMission = $this->resolveMission($targetMission, $MissionOutput['MissionSelector'], $targetPlanetData, $fleetArray, $fleetGroup);
 
         $questionList = empty($targetPlanetData['npc_kind']) ? $this->confirmationQuestions($targetPlanetData, $targetGalaxy, $targetSystem) : [];
-        $fleetData  = [
-            'fleetroom'     => floatToString($fleet[$token]['fleetRoom']),
-            'consumption'   => floatToString($consumption),
-        ];
+        $fleetData = ['fleetroom' => floatToString($fleet[$token]['fleetRoom']), 'consumption' => floatToString($consumption)];
 
         $tradeMarket = empty($MissionOutput['Exchange']) ? null : $this->tradeMarketData($fleetArray);
 
@@ -113,15 +92,7 @@ class FleetStep2Controller extends AbstractGameController
 
         $variables = $this->formVariables($questionList, $fleetData, $consumption, $targetMission, $MissionOutput, $tradeMarket, $token, $duration, $fleet[$token]['predefinedResources']);
 
-        return $this->render('game/page.fleetStep2.default.html.twig', [
-            'galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'type' => $targetType,
-            'targetName' => (string) ($targetPlanetData['name'] ?? ''),
-            'targetOwner' => (string) ($targetPlanetData['owner_name'] ?? ''),
-            'protection' => $this->protectionNotice((int) ($targetPlanetData['id_owner'] ?? 0)),
-            'FleetList' => $fleetArray,
-            'speedStep' => (int) $fleetSpeed, 'groupId' => $fleetGroupPublicId,
-            'speedPlan' => $this->speedPlan($fleetArray, (int) $MaxFleetSpeed, (int) $distance),
-        ] + $variables);
+        return $this->renderForm($variables, $targetPlanetData, $fleetArray, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $fleetSpeed, $fleetGroupPublicId, $MaxFleetSpeed, $distance);
     }
 
     /**
@@ -183,6 +154,80 @@ class FleetStep2Controller extends AbstractGameController
         }
 
         return (int) $targetMission;
+    }
+
+    /**
+     * Stores speed, distance and target in the session fleet entry of the token and returns the updated fleet list.
+     *
+     * @param array<string, array<string, mixed>> $fleet session fleets by token
+     * @param array{0: mixed, 1: mixed, 2: mixed, 3: mixed} $target galaxy, system, planet, type
+     * @return array<string, array<string, mixed>>
+     */
+    private function saveFlight(\App\Game\Core\Session $session, array $fleet, string $token, mixed $MaxFleetSpeed, mixed $distance, array $target, mixed $fleetGroup, mixed $fleetSpeed): array
+    {
+        $PLANET = $this->state->PLANET;
+        [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $target;
+
+        return $this->storeFlight($session, $fleet, $token, [
+            'speed' => $MaxFleetSpeed,
+            'distance' => $distance,
+            'targetGalaxy' => $targetGalaxy,
+            'targetSystem' => $targetSystem,
+            'targetPlanet' => $targetPlanet,
+            'targetType' => $targetType,
+            'fleetGroup' => $fleetGroup,
+            'fleetSpeed' => $fleetSpeed,
+            'ownPlanet' => $PLANET['id'],
+        ]);
+    }
+
+    /**
+     * Renders the mission form with the target, fleet, speed plan and the prepared form variables.
+     *
+     * @param array<string, mixed> $variables from formVariables()
+     * @param array<string, mixed> $targetPlanetData
+     * @param array<int, int|string> $fleetArray ship id => count
+     * @param array{0: mixed, 1: mixed, 2: mixed, 3: mixed} $target galaxy, system, planet, type
+     */
+    private function renderForm(array $variables, mixed $targetPlanetData, array $fleetArray, array $target, mixed $fleetSpeed, mixed $fleetGroupPublicId, mixed $MaxFleetSpeed, mixed $distance): Response
+    {
+        [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $target;
+
+        return $this->render('game/page.fleetStep2.default.html.twig', [
+            'galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'type' => $targetType,
+            'targetName' => (string) ($targetPlanetData['name'] ?? ''),
+            'targetOwner' => (string) ($targetPlanetData['owner_name'] ?? ''),
+            'protection' => $this->protectionNotice((int) ($targetPlanetData['id_owner'] ?? 0)),
+            'FleetList' => $fleetArray,
+            'speedStep' => (int) $fleetSpeed, 'groupId' => $fleetGroupPublicId,
+            'speedPlan' => $this->speedPlan($fleetArray, (int) $MaxFleetSpeed, (int) $distance),
+        ] + $variables);
+    }
+
+    /**
+     * Validates the speed, plans the flight and checks the deuterium; a refusal is answered as a Response.
+     *
+     * @param array<int, int|string> $fleetArray ship id => count
+     * @param array{0: mixed, 1: mixed, 2: mixed, 3: mixed} $target galaxy, system, planet, type
+     * @return Response|array{0: mixed, 1: mixed, 2: mixed, 3: mixed} max speed, distance, duration, consumption
+     */
+    private function planFlight(array $fleetArray, array $target, mixed $fleetSpeed): Response|array
+    {
+        $LNG = $this->state->LNG;
+        [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $target;
+
+        // validate the speed first: the flight duration divides by it
+        if (!$this->fleetFunctions()->checkUserSpeed((int) $fleetSpeed)) {
+            return $this->redirectResponse($this->fleetFunctions()->fleetPageUrl(0));
+        }
+
+        [$MaxFleetSpeed, $distance, $duration, $consumption] = $this->flightPlan($fleetArray, $targetGalaxy, $targetSystem, $targetPlanet, $fleetSpeed);
+
+        if ($consumption > $this->state->PLANET['deuterium']) {
+            return $this->backToFleetTable($LNG['fl_not_enough_deuterium'], $fleetArray, ['galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'planettype' => $targetType]);
+        }
+
+        return [$MaxFleetSpeed, $distance, $duration, $consumption];
     }
 
     /**
@@ -306,6 +351,27 @@ class FleetStep2Controller extends AbstractGameController
         ]]);
     }
 
+    /** Internal id of the alliance combat group (by public id) the player is invited to, 0 for none. */
+    private function combatGroupId(mixed $fleetGroupPublicId): int
+    {
+        $db = $this->db;
+        $USER = $this->state->USER;
+        $fleetGroup = 0;
+
+        if (!empty($fleetGroupPublicId)) {
+            $sql = "SELECT acs.`id`
+                FROM %%USERS_TO_ACS%% usersToAcs
+                INNER JOIN %%AKS%% acs ON usersToAcs.acsID = acs.`id`
+                WHERE usersToAcs.`userID` = :userID AND acs.`public_id` = :publicId;";
+            $fleetGroup = (int) $db->selectSingle($sql, [
+                ':userID' => $USER['id'],
+                ':publicId' => $fleetGroupPublicId,
+            ], 'id');
+        }
+
+        return $fleetGroup;
+    }
+
     /**
      * Loads the target of the dispatch: the player's own pirate base (when $targetPlanet is the pirate slot) or the
      * planet/moon at the coordinates (debris fields hang off the planet row). For normal targets it also resolves the
@@ -331,16 +397,7 @@ class FleetStep2Controller extends AbstractGameController
                 ':userId' => $USER['id'],
             ]);
         } else {
-            if (!empty($fleetGroupPublicId)) {
-                $sql = "SELECT acs.`id`
-                    FROM %%USERS_TO_ACS%% usersToAcs
-                    INNER JOIN %%AKS%% acs ON usersToAcs.acsID = acs.`id`
-                    WHERE usersToAcs.`userID` = :userID AND acs.`public_id` = :publicId;";
-                $fleetGroup = (int) $db->selectSingle($sql, [
-                    ':userID' => $USER['id'],
-                    ':publicId' => $fleetGroupPublicId,
-                ], 'id');
-            }
+            $fleetGroup = $this->combatGroupId($fleetGroupPublicId);
 
             $sql = "SELECT `id`, `id_owner`, `der_metal`, `der_crystal`, `tf_active`, `name`,
                     (SELECT `username` FROM %%USERS%% WHERE %%USERS%%.`id` = %%PLANETS%%.`id_owner`) as `owner_name`
@@ -486,30 +543,7 @@ class FleetStep2Controller extends AbstractGameController
             $buddy = $this->buddyCount($targetPlanetData['id_owner']);
             $config = $this->configs->get();
 
-            if ($config->noob_protection_outlaw) {
-
-                $targetPlayerData = $this->playerLookup()->getPlayerById($targetPlanetData['id_owner']);
-                $IsNoobProtec = $this->protectionRules()->checkNoobProtectionFor($this->models()->user($USER), $this->models()->user($targetPlayerData));
-
-                if ($IsNoobProtec['StrongPlayer']) {
-                    $question = $LNG->format(
-                        'fl_attack_confirm_outlaw',
-                        $targetPlayerData['username'],
-                    );
-
-                    $questionHold = $LNG->format(
-                        'fl_hold_confirm_outlaw',
-                        $targetPlayerData['username'],
-                    );
-
-                    $questionSpy = $LNG->format(
-                        'fl_spy_confirm_outlaw',
-                        $targetPlayerData['username'],
-                    );
-                    $questionList[Mission::Hold->value] = $questionHold;
-                    $questionList[Mission::Spy->value] = $questionSpy;
-                }
-            }
+            $question = $this->outlawQuestions($targetPlanetData, $questionList);
 
             // diplomacy / buddy questions are independent of the outlaw rule (the outlaw question wins when it applies)
             if ($question === '' && $targetAllianceData) {
@@ -528,8 +562,19 @@ class FleetStep2Controller extends AbstractGameController
 
         }
 
-        if (empty($targetPlanetData) && $USER['colonyWarn'] == 1) {
-            $sql = "SELECT count(*) as anz 
+        if (empty($targetPlanetData) && $USER['colonyWarn'] == 1 && $this->hasCrowdedSystem($targetGalaxy, $targetSystem)) {
+            $questionList[Mission::Colonisation->value] = $LNG['fl_colonize_confirm'];
+        }
+
+        return $questionList;
+    }
+
+    /** Whether the player already owns two or more planets in the target system (colony warning). */
+    private function hasCrowdedSystem(mixed $targetGalaxy, mixed $targetSystem): bool
+    {
+        $USER = $this->state->USER;
+
+        $sql = "SELECT count(*) as anz 
                 FROM %%PLANETS%% 
                 WHERE `id_owner` = :id 
                   AND `planet_type` = '1' 
@@ -537,17 +582,53 @@ class FleetStep2Controller extends AbstractGameController
                   AND `system` = :system
                   AND `destruyed` = 0;";
 
-            $coloniesInSys = $this->db->selectSingle($sql, [
-                ':id' => $USER['id'],
-                ':galaxy' => $targetGalaxy,
-                ':system' => $targetSystem,
-            ]);
-            if ($coloniesInSys['anz'] >= 2) {
-                $questionList[Mission::Colonisation->value] = $LNG['fl_colonize_confirm'];
+        $coloniesInSys = $this->db->selectSingle($sql, [
+            ':id' => $USER['id'],
+            ':galaxy' => $targetGalaxy,
+            ':system' => $targetSystem,
+        ]);
+
+        return $coloniesInSys['anz'] >= 2;
+    }
+
+    /**
+     * The outlaw confirmation for a strong target: returns the attack question ('' when none applies) and adds the
+     * hold and spy questions to $questionList.
+     *
+     * @param array<string, mixed> $targetPlanetData
+     * @param array<int, string|\Twig\Markup> $questionList mission => question text, extended in place
+     */
+    private function outlawQuestions(array $targetPlanetData, array &$questionList): string
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
+        $question = '';
+
+        if ($this->configs->get()->noob_protection_outlaw) {
+            $targetPlayerData = $this->playerLookup()->getPlayerById($targetPlanetData['id_owner']);
+            $IsNoobProtec = $this->protectionRules()->checkNoobProtectionFor($this->models()->user($USER), $this->models()->user($targetPlayerData));
+
+            if ($IsNoobProtec['StrongPlayer']) {
+                $question = $LNG->format(
+                    'fl_attack_confirm_outlaw',
+                    $targetPlayerData['username'],
+                );
+
+                $questionHold = $LNG->format(
+                    'fl_hold_confirm_outlaw',
+                    $targetPlayerData['username'],
+                );
+
+                $questionSpy = $LNG->format(
+                    'fl_spy_confirm_outlaw',
+                    $targetPlayerData['username'],
+                );
+                $questionList[Mission::Hold->value] = $questionHold;
+                $questionList[Mission::Spy->value] = $questionSpy;
             }
         }
 
-        return $questionList;
+        return $question;
     }
 
     /**
@@ -600,6 +681,50 @@ class FleetStep2Controller extends AbstractGameController
     }
 
     /**
+     * Error text of an invalid trade cargo (nothing or several resources loaded, wanting the loaded resource), null when valid.
+     */
+    private function tradeSetupError(float|int $TransportMetal, float|int $TransportCrystal, float|int $TransportDeuterium, int $WantedResourceType, int $markettype): ?string
+    {
+        $LNG = $this->state->LNG;
+
+        $anz = 0;
+        $anz += $TransportMetal > 0 ? 1 : 0;
+        $anz += $TransportCrystal > 0 ? 1 : 0;
+        $anz += $TransportDeuterium > 0 ? 1 : 0;
+
+        if ($anz == 0 && $markettype == 0) {
+            return $LNG['fl_trade_no_resource_loaded'];
+        } elseif ($anz > 1) {
+            return $LNG['fl_trade_to_many_resources_loaded'];
+        }
+
+        if ($TransportMetal > 0 && $WantedResourceType == 1) {
+            return $LNG->format('fl_trade_same_resource', $LNG['tech'][RESOURCE_METAL], $LNG['tech'][RESOURCE_METAL]);
+        } elseif ($TransportCrystal > 0 && $WantedResourceType == 2) {
+            return $LNG->format('fl_trade_same_resource', $LNG['tech'][RESOURCE_CRYSTAL], $LNG['tech'][RESOURCE_CRYSTAL]);
+        } elseif ($TransportDeuterium > 0 && $WantedResourceType == 3) {
+            return $LNG->format('fl_trade_same_resource', $LNG['tech'][RESOURCE_DEUT], $LNG['tech'][RESOURCE_DEUT]);
+        }
+
+        return null;
+    }
+
+    /**
+     * Deuterium consumption of the stored flight at the chosen speed.
+     *
+     * @param array<int, int|string> $fleetArray ship id => count
+     */
+    private function storedFlightConsumption(array $fleetArray, mixed $distance, mixed $fleetSpeed): mixed
+    {
+        $GameSpeedFactor = $this->fleetFunctions()->getGameSpeedFactor();
+        $userModel = $this->models()->user($this->state->USER);
+        $MaxFleetSpeed = $this->fleetFunctions()->fleetMaxSpeedFor($fleetArray, $userModel);
+        $duration = $this->fleetFunctions()->missionDurationFor($fleetSpeed, $MaxFleetSpeed, $distance, $GameSpeedFactor, $userModel);
+
+        return $this->fleetFunctions()->fleetConsumptionFor($fleetArray, $duration, $distance, $userModel, $GameSpeedFactor, startPlanetId: (int) $this->state->PLANET['id']);
+    }
+
+    /**
      * XHR validation of the cargo of step 2 (request: token, mission, metal, crystal, deuterium, and for trade missions resEx = wanted resource type 1..3,
      * exchange = wanted amount, markettype 0 = resources / 1 = ships). Answers JSON: `OK` or the error text for missing resources on the planet, deuterium
      * for the flight on top of the cargo, too little cargo space, or invalid trade setups (nothing or several resources loaded, wanting the loaded
@@ -640,11 +765,7 @@ class FleetStep2Controller extends AbstractGameController
         $fleetSpeed = $formData['fleetSpeed'];
         $fleetStorage = $formData['fleetRoom'];
 
-        $GameSpeedFactor = $this->fleetFunctions()->getGameSpeedFactor();
-        $userModel = $this->models()->user($USER);
-        $MaxFleetSpeed = $this->fleetFunctions()->fleetMaxSpeedFor($fleetArray, $userModel);
-        $duration = $this->fleetFunctions()->missionDurationFor($fleetSpeed, $MaxFleetSpeed, $distance, $GameSpeedFactor, $userModel);
-        $consumption = $this->fleetFunctions()->fleetConsumptionFor($fleetArray, $duration, $distance, $userModel, $GameSpeedFactor, startPlanetId: (int) $this->state->PLANET['id']);
+        $consumption = $this->storedFlightConsumption($fleetArray, $distance, $fleetSpeed);
 
         if ($PLANET['deuterium'] < $TransportDeuterium + $consumption) {
             return $this->jsonResponse($LNG->format('fl_not_enough', $LNG['tech'][RESOURCE_DEUT]));
@@ -654,25 +775,8 @@ class FleetStep2Controller extends AbstractGameController
             return $this->jsonResponse($LNG['fl_not_enough_space']);
         }
 
-        if ($targetMission == Mission::Trade->value) {
-            $anz = 0;
-            $anz += $TransportMetal > 0 ? 1 : 0;
-            $anz += $TransportCrystal > 0 ? 1 : 0;
-            $anz += $TransportDeuterium > 0 ? 1 : 0;
-
-            if ($anz == 0 && $markettype == 0) {
-                return $this->jsonResponse($LNG['fl_trade_no_resource_loaded']);
-            } elseif ($anz > 1) {
-                return $this->jsonResponse($LNG['fl_trade_to_many_resources_loaded']);
-            }
-
-            if ($TransportMetal > 0 && $WantedResourceType == 1) {
-                return $this->jsonResponse($LNG->format('fl_trade_same_resource', $LNG['tech'][RESOURCE_METAL], $LNG['tech'][RESOURCE_METAL]));
-            } elseif ($TransportCrystal > 0 && $WantedResourceType == 2) {
-                return $this->jsonResponse($LNG->format('fl_trade_same_resource', $LNG['tech'][RESOURCE_CRYSTAL], $LNG['tech'][RESOURCE_CRYSTAL]));
-            } elseif ($TransportDeuterium > 0 && $WantedResourceType == 3) {
-                return $this->jsonResponse($LNG->format('fl_trade_same_resource', $LNG['tech'][RESOURCE_DEUT], $LNG['tech'][RESOURCE_DEUT]));
-            }
+        if ($targetMission == Mission::Trade->value && ($tradeError = $this->tradeSetupError($TransportMetal, $TransportCrystal, $TransportDeuterium, $WantedResourceType, $markettype)) !== null) {
+            return $this->jsonResponse($tradeError);
         }
 
         return $this->jsonResponse('OK');

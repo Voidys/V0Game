@@ -103,6 +103,33 @@ class PlayerMessenger
             $userId = [$userId];
         }
 
+        $lastMessageId = $this->insertMessageRow($userId[0], $groupKey, $senderId, $time, $messageType, $senderName, $subject, $text, $unread, $universe);
+        $this->assignOwnGroupKey($messageType, $groupKey, $lastMessageId);
+
+        $this->linkMessageToUsers($userId, $lastMessageId, $senderId, $time);
+
+        if ($messageType === MessageType::User->value) {
+            $this->notifyAdminsOnDiscord($userId, $universe, $senderId, $senderName, $subject);
+        }
+
+        foreach ($userId as $receiverId) {
+            $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievements36($receiverId, $text));
+        }
+    }
+
+    /** Inserts the messages row (owner = first receiver) and returns its id. */
+    private function insertMessageRow(
+        int $ownerId,
+        ?string $groupKey,
+        int $senderId,
+        int $time,
+        int $messageType,
+        string $senderName,
+        string $subject,
+        string $text,
+        int $unread,
+        int $universe,
+    ): int {
         $db = $this->db;
 
         $sql = 'INSERT INTO %%MESSAGES%% SET
@@ -118,7 +145,7 @@ class PlayerMessenger
             `message_universe`  = :universe;';
 
         $db->insert($sql, [
-            ':userId'   => $userId[0],
+            ':userId'   => $ownerId,
             ':groupKey' => empty($groupKey) ? null : $groupKey,
             ':sender'   => $senderId,
             ':time'     => $time,
@@ -130,7 +157,13 @@ class PlayerMessenger
             ':universe' => $universe,
         ]);
 
-        $lastMessageId = $db->lastInsertId();
+        return $db->lastInsertId();
+    }
+
+    /** Gives user/system messages without a group key their own group ("u_<id>" / "m_<id>"). */
+    private function assignOwnGroupKey(int $messageType, ?string $groupKey, int $lastMessageId): void
+    {
+        $db = $this->db;
         if (($messageType === MessageType::User->value || $messageType === MessageType::System->value) && empty($groupKey)) {
             if ($messageType == MessageType::User->value) {
                 $groupKey = 'u_' . $lastMessageId;
@@ -142,16 +175,6 @@ class PlayerMessenger
                 ':groupKey' => $groupKey,
                 ':messageId' => $lastMessageId,
             ]);
-        }
-
-        $this->linkMessageToUsers($userId, $lastMessageId, $senderId, $time);
-
-        if ($messageType === MessageType::User->value) {
-            $this->notifyAdminsOnDiscord($userId, $universe, $senderId, $senderName, $subject);
-        }
-
-        foreach ($userId as $receiverId) {
-            $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievements36($receiverId, $text));
         }
     }
 

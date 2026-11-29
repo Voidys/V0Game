@@ -64,23 +64,9 @@ class FleetDealerController extends AbstractGameController
             return $this->backToDealer($LNG['tr_exchange_error']);
         }
 
-        $tradeCharge = 1 - (min(max($this->tradeFee(), 0), 90) / 100);
-        $resources = [
-            RESOURCE_METAL => $Count * $e->cost($shipID)->metal * $tradeCharge,
-            RESOURCE_CRYSTAL => $Count * $e->cost($shipID)->crystal * $tradeCharge,
-            RESOURCE_DEUT => $Count * $e->cost($shipID)->deuterium * $tradeCharge,
-        ];
+        $resources = $this->saleProceeds($shipID, $Count);
 
-        // Debit ships first with a stock guard so a parallel sell cannot
-        // credit resources twice for the same units.
-        $sql = 'UPDATE %%PLANETS%% SET ' . $shipColumn . ' = ' . $shipColumn . ' - :count'
-            . ' WHERE id = :planetID AND ' . $shipColumn . ' >= :count;';
-        $db->update($sql, [
-            ':count'    => $Count,
-            ':planetID' => $this->state->PLANET['id'],
-        ]);
-
-        if ($db->rowCount() !== 1) {
+        if (!$this->debitShips($shipColumn, $Count)) {
             $db->rollback();
 
             return $this->backToDealer($LNG['tr_exchange_error']);
@@ -91,6 +77,41 @@ class FleetDealerController extends AbstractGameController
         $db->commit();
 
         return $this->backToDealer($LNG['tr_exchange_done'], 'sys_forward');
+    }
+
+    /**
+     * Resources paid for $Count ships of type $shipID: their cost minus the trade charge.
+     *
+     * @return array<int, float|int>
+     */
+    private function saleProceeds(int $shipID, float|int $Count): array
+    {
+        $e = $this->elements();
+        $tradeCharge = 1 - (min(max($this->tradeFee(), 0), 90) / 100);
+        $resources = [
+            RESOURCE_METAL => $Count * $e->cost($shipID)->metal * $tradeCharge,
+            RESOURCE_CRYSTAL => $Count * $e->cost($shipID)->crystal * $tradeCharge,
+            RESOURCE_DEUT => $Count * $e->cost($shipID)->deuterium * $tradeCharge,
+        ];
+
+        return $resources;
+    }
+
+    /** Removes the ships from the planet with a stock guard; false when the guarded update did not hit exactly one row. */
+    private function debitShips(string $shipColumn, float|int $Count): bool
+    {
+        $db = $this->db;
+
+        // Debit ships first with a stock guard so a parallel sell cannot
+        // credit resources twice for the same units.
+        $sql = 'UPDATE %%PLANETS%% SET ' . $shipColumn . ' = ' . $shipColumn . ' - :count'
+            . ' WHERE id = :planetID AND ' . $shipColumn . ' >= :count;';
+        $db->update($sql, [
+            ':count'    => $Count,
+            ':planetID' => $this->state->PLANET['id'],
+        ]);
+
+        return $db->rowCount() === 1;
     }
 
     /**

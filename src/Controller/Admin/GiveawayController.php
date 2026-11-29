@@ -45,7 +45,6 @@ class GiveawayController extends AbstractAdminController
     public function send(): Response
     {
         $LNG = $this->state->LNG;
-        $e = $this->elements();
         $db = $this->db;
         $planet = $this->input()->int('planet');
         $moon = $this->input()->int('moon');
@@ -56,6 +55,39 @@ class GiveawayController extends AbstractAdminController
             return $this->messageResponse($LNG['ga_selectplanettype']);
         }
 
+        $planetIN = $this->planetTypes($planet, $moon);
+
+        [$data, $params, $logOld, $logNew] = $this->collectAmounts();
+
+        $SQL = "UPDATE %%PLANETS%% p INNER JOIN %%USERS%% u ON p.id_owner = u.id";
+
+        if ($mainplanet == true) {
+            $SQL .= " AND p.id = u.id_planet";
+        }
+
+        if ($no_inactive == true) {
+            $SQL .= " AND u.onlinetime > :activeSince";
+            $params[':activeSince'] = $this->state->runtime->timestamp - INACTIVE;
+        }
+
+        $SQL .= " SET " . implode(', ', $data) . " WHERE p.universe = :universe"
+            . " AND p.planet_type IN (" . implode(',', $planetIN) . ")";
+        $db->update($SQL, $params);
+        $LOG = new Log($this->db, $this->configs, $this->state, 4);
+        $LOG->target = 0;
+        $LOG->old = $logOld;
+        $LOG->new = $logNew;
+        $LOG->save();
+        return $this->messageResponse($LNG['ga_success']);
+    }
+
+    /**
+     * Planet type SQL literals selected by the planet and moon flags.
+     *
+     * @return list<string>
+     */
+    private function planetTypes(int $planet, int $moon): array
+    {
         $planetIN = [];
 
         if ($planet) {
@@ -65,6 +97,18 @@ class GiveawayController extends AbstractAdminController
         if ($moon) {
             $planetIN[] = "'3'";
         }
+
+        return $planetIN;
+    }
+
+    /**
+     * Reads the entered element amounts: SQL assignments, bound parameters and the old/new values for the log.
+     *
+     * @return array{0: list<string>, 1: array<string, mixed>, 2: array<int, int>, 3: array<int, mixed>}
+     */
+    private function collectAmounts(): array
+    {
+        $e = $this->elements();
 
         $data = [];
         $params = [':universe' => $this->universe()->getEmulated()];
@@ -90,25 +134,6 @@ class GiveawayController extends AbstractAdminController
             $logNew[$ID] = $amount;
         }
 
-        $SQL = "UPDATE %%PLANETS%% p INNER JOIN %%USERS%% u ON p.id_owner = u.id";
-
-        if ($mainplanet == true) {
-            $SQL .= " AND p.id = u.id_planet";
-        }
-
-        if ($no_inactive == true) {
-            $SQL .= " AND u.onlinetime > :activeSince";
-            $params[':activeSince'] = $this->state->runtime->timestamp - INACTIVE;
-        }
-
-        $SQL .= " SET " . implode(', ', $data) . " WHERE p.universe = :universe"
-            . " AND p.planet_type IN (" . implode(',', $planetIN) . ")";
-        $db->update($SQL, $params);
-        $LOG = new Log($this->db, $this->configs, $this->state, 4);
-        $LOG->target = 0;
-        $LOG->old = $logOld;
-        $LOG->new = $logNew;
-        $LOG->save();
-        return $this->messageResponse($LNG['ga_success']);
+        return [$data, $params, $logOld, $logNew];
     }
 }

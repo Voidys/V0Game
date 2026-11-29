@@ -310,21 +310,7 @@ class BotRaids
 
             return 0;
         }
-        if ($ctx->freeFleetSlots() < ((int) $s['recall_check_chance'] > 0 ? 2 : 1)) {
-            $this->botLog->log($botId, $uni, 'raid_skip', $label . ': no free fleet slot for the attack');
-
-            return 0;
-        }
-        if ($this->fleetCapReached($ctx)) {
-            $this->botLog->log($botId, $uni, 'raid_skip', $label . ': too many bot fleets in the air (limit ' . $ctx->bot->maxFleets . ')');
-
-            return 0;
-        }
-        $envelope = !empty($target['is_bot']) ? null : $this->envelope->refusal($ctx, (int) $target['user_id'], Mission::Attack->value);
-        if ($envelope !== null) {
-            $this->botLog->log($botId, $uni, 'raid_skip', $label . ': ' . $envelope);
-            $mem['targets'][$pid]['skip_until'] = $now + $ctx->bot->targetCooldownSeconds();
-
+        if ($this->attackBlocked($ctx, $s, $mem, $target, $botId, $uni, $label, $now)) {
             return 0;
         }
         $plan['min_ratio'] = (float) $s['min_profit_ratio'];
@@ -354,6 +340,38 @@ class BotRaids
         $this->botLog->log($botId, $uni, 'raid_attack', $this->attackText($label, $plan, $sent['arrival']) . $kind . '; ' . $schedule);
 
         return 1;
+    }
+
+    /**
+     * Skip checks before an attack: a free fleet slot, the bot fleet cap and the envelope rules (not for bot targets).
+     * A skipped target is logged (and put on cooldown for the envelope rules).
+     *
+     * @param array<string, mixed> $s
+     * @param array<mixed> $mem changed in place
+     * @param array<string, mixed> $target
+     * @return bool true when the attack is skipped
+     */
+    private function attackBlocked(BotActions $ctx, array $s, array &$mem, array $target, int $botId, int $uni, string $label, int $now): bool
+    {
+        if ($ctx->freeFleetSlots() < ((int) $s['recall_check_chance'] > 0 ? 2 : 1)) {
+            $this->botLog->log($botId, $uni, 'raid_skip', $label . ': no free fleet slot for the attack');
+
+            return true;
+        }
+        if ($this->fleetCapReached($ctx)) {
+            $this->botLog->log($botId, $uni, 'raid_skip', $label . ': too many bot fleets in the air (limit ' . $ctx->bot->maxFleets . ')');
+
+            return true;
+        }
+        $envelope = !empty($target['is_bot']) ? null : $this->envelope->refusal($ctx, (int) $target['user_id'], Mission::Attack->value);
+        if ($envelope !== null) {
+            $this->botLog->log($botId, $uni, 'raid_skip', $label . ': ' . $envelope);
+            $mem['targets'][(int) $target['planet_id']]['skip_until'] = $now + $ctx->bot->targetCooldownSeconds();
+
+            return true;
+        }
+
+        return false;
     }
 
     /**

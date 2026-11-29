@@ -92,6 +92,37 @@ class FlyingFleetsTable
      */
     private function getFleets(int $acsID = 0): array
     {
+        [$where, $param] = $this->fleetFilter($acsID);
+
+        $qb = $this->db->qb()
+            ->select('fleet.*', 'ownuser.`username` AS own_username', 'targetuser.`username` AS target_username', 'ownplanet.`name` AS own_planetname', 'targetplanet.`name` AS target_planetname')
+            ->distinct()
+            ->from($this->db->table('FLEETS'), 'fleet')
+            ->leftJoin('fleet', $this->db->table('USERS'), 'ownuser', 'ownuser.`id` = fleet.`owner`')
+            ->leftJoin('fleet', $this->db->table('USERS'), 'targetuser', 'targetuser.`id` = fleet.`target_owner`')
+            ->leftJoin('fleet', $this->db->table('PLANETS'), 'ownplanet', 'ownplanet.`id` = fleet.`start_id`')
+            ->leftJoin('fleet', $this->db->table('PLANETS'), 'targetplanet', 'targetplanet.`id` = fleet.`end_id` AND fleet.`mission` NOT IN (' . Mission::PiratebaseAttack->value . ',' . Mission::PiratebaseSpy->value . ',' . Mission::PiratebaseRecycling->value . ')')
+            ->where($where)
+            ->orderBy('fleet.`id`');
+        foreach ($param as $name => $value) {
+            if (is_array($value)) {
+                $qb->setParameter(ltrim($name, ':'), $value, ArrayParameterType::INTEGER);
+            } else {
+                $qb->setParameter(ltrim($name, ':'), $value);
+            }
+        }
+
+        return $this->db->fetchAll($qb);
+    }
+
+    /**
+     * WHERE clause and parameters of the fleet query for the phalanx scan, an ACS group, a mission filter or the
+     * player's own and targeting flights.
+     *
+     * @return array{0: string, 1: array<string, mixed>}
+     */
+    private function fleetFilter(int $acsID): array
+    {
         if ($this->IsPhalanx && $acsID <= 0) {
             $where = '(fleet.`start_id` = :planetId AND fleet.`start_type` = :type AND fleet.`mission` != :stay) OR'
                 . ' (fleet.`end_id` = :planetId AND fleet.`end_type` = :type AND fleet.`mission` != :rec AND fleet.`mission` != :trade AND fleet.`status` IN (:outward, :return)'
@@ -127,25 +158,7 @@ class FlyingFleetsTable
             ];
         }
 
-        $qb = $this->db->qb()
-            ->select('fleet.*', 'ownuser.`username` AS own_username', 'targetuser.`username` AS target_username', 'ownplanet.`name` AS own_planetname', 'targetplanet.`name` AS target_planetname')
-            ->distinct()
-            ->from($this->db->table('FLEETS'), 'fleet')
-            ->leftJoin('fleet', $this->db->table('USERS'), 'ownuser', 'ownuser.`id` = fleet.`owner`')
-            ->leftJoin('fleet', $this->db->table('USERS'), 'targetuser', 'targetuser.`id` = fleet.`target_owner`')
-            ->leftJoin('fleet', $this->db->table('PLANETS'), 'ownplanet', 'ownplanet.`id` = fleet.`start_id`')
-            ->leftJoin('fleet', $this->db->table('PLANETS'), 'targetplanet', 'targetplanet.`id` = fleet.`end_id` AND fleet.`mission` NOT IN (' . Mission::PiratebaseAttack->value . ',' . Mission::PiratebaseSpy->value . ',' . Mission::PiratebaseRecycling->value . ')')
-            ->where($where)
-            ->orderBy('fleet.`id`');
-        foreach ($param as $name => $value) {
-            if (is_array($value)) {
-                $qb->setParameter(ltrim($name, ':'), $value, ArrayParameterType::INTEGER);
-            } else {
-                $qb->setParameter(ltrim($name, ':'), $value);
-            }
-        }
-
-        return $this->db->fetchAll($qb);
+        return [$where, $param];
     }
 
     /**
@@ -157,7 +170,6 @@ class FlyingFleetsTable
      */
     public function renderTable(bool $isPhalanx = false): array
     {
-        $db = $this->db;
         $fleetResult            = $this->getFleets();
         $ACSDone                = [];
         $FleetData              = [];
@@ -165,70 +177,11 @@ class FlyingFleetsTable
         $phalanxLogID = $isPhalanx ? $this->logPhalanxScan() : 0;
 
         foreach ($fleetResult as $fleetRow) {
-
             if ($isPhalanx && $phalanxLogID > 0) {
-                $db->insert(
-                    'INSERT INTO %%PHALANX_FLEETS%% (`phalanx_log_id`, `fleet_id`)
-                    VALUES (:phalanx_log_id, :fleet_id);',
-                    [
-                        ':phalanx_log_id' => $phalanxLogID,
-                        ':fleet_id'       => $fleetRow['id'],
-                    ],
-                );
+                $this->logPhalanxFleet($phalanxLogID, $fleetRow['id']);
             }
 
-            if ($fleetRow['mission'] == Mission::Trade->value) {
-                $fleetRow['target_planetname'] = "";
-            }
-            if (
-                $fleetRow['status'] == FLEET_OUTWARD && $fleetRow['arrival_time'] > $this->state->runtime->timestamp
-                && ($fleetRow['group'] == 0 || !isset($ACSDone[$fleetRow['group']]))
-            ) {
-                $ACSDone[$fleetRow['group']]      = true;
-                $FleetData[$fleetRow['arrival_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable(
-                    $fleetRow,
-                    0,
-                );
-            }
-
-            if (
-                $fleetRow['mission'] == Mission::Missile->value
-                || (($fleetRow['mission'] == Mission::Transfer->value
-                || $fleetRow['mission'] == Mission::Station->value) && $fleetRow['status'] == FLEET_OUTWARD)
-            ) {
-                continue;
-            }
-
-            if (
-                $fleetRow['stay_time'] != $fleetRow['arrival_time']
-                && $fleetRow['stay_time'] > $this->state->runtime->timestamp
-                && ($this->IsPhalanx && $fleetRow['end_id'] == $this->planetId)
-            ) {
-                $FleetData[$fleetRow['stay_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable(
-                    $fleetRow,
-                    2,
-                );
-            }
-
-            $MissionsOK = 5;
-            if ($fleetRow['stay_time'] > $this->state->runtime->timestamp && $fleetRow['mission'] == $MissionsOK) {
-                $FleetData[$fleetRow['stay_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable(
-                    $fleetRow,
-                    2,
-                );
-            }
-
-            if ($fleetRow['owner'] != $this->userId) {
-                continue;
-            }
-
-            if ($fleetRow['return_time'] > $this->state->runtime->timestamp) {
-                $FleetData[$fleetRow['return_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable(
-                    $fleetRow,
-                    1,
-                );
-            }
-
+            $this->addFleetEvents($fleetRow, $ACSDone, $FleetData);
         }
 
         ksort($FleetData);
@@ -268,41 +221,14 @@ class FlyingFleetsTable
      */
     private function buildFleetEventTable(array $fleetRow, int $FleetState): array
     {
-        $Time   = 0;
-        $Rest   = 0;
-
         if (
             $FleetState == 0 && $this->IsPhalanx && $fleetRow['group'] != 0
             && str_contains((string) ($this->state->requestServer['REQUEST_URI'] ?? ''), 'game/phalanx')
         ) {
             // Rebuilt the code above to eliminate possible errors with ACS without Phalanx.
-            $acsResult      = $this->getFleets($fleetRow['group']);
-            $EventString    = '';
-
-            foreach ($acsResult as $acsRow) {
-                if ($acsRow['group'] != 0) {
-                    $Return         = $this->getEventData($acsRow, $FleetState);
-
-                    $Rest           = $Return[0];
-                    $EventString    .= $Return[1] . '<br><br>';
-                    $Time           = $Return[2];
-                }
-            }
-
-            $EventString    = substr($EventString, 0, -8);
+            [$Rest, $EventString, $Time] = $this->acsGroupEvents($fleetRow['group'], $FleetState, true);
         } elseif ($FleetState == 0 && $fleetRow['group'] != 0) {
-            $acsResult      = $this->getFleets($fleetRow['group']);
-            $EventString    = '';
-
-            foreach ($acsResult as $acsRow) {
-                $Return         = $this->getEventData($acsRow, $FleetState);
-
-                $Rest           = $Return[0];
-                $EventString    .= $Return[1] . '<br><br>';
-                $Time           = $Return[2];
-            }
-
-            $EventString    = substr($EventString, 0, -8);
+            [$Rest, $EventString, $Time] = $this->acsGroupEvents($fleetRow['group'], $FleetState, false);
         } else {
             list($Rest, $EventString, $Time) = $this->getEventData($fleetRow, $FleetState);
         }
@@ -320,20 +246,8 @@ class FlyingFleetsTable
             'returning'     => $FleetState == 1,
             'own'           => $fleetRow['owner'] == $this->userId,
             'cssClass'      => preg_match('/^<span class="([A-Za-z0-9_ -]*)">/', $EventString, $m) ? $m[1] : '',
-            'origin'        => [
-                'galaxy' => (int) $fleetRow['start_galaxy'],
-                'system' => (int) $fleetRow['start_system'],
-                'planet' => (int) $fleetRow['start_planet'],
-                'type'   => (int) $fleetRow['start_type'],
-                'name'   => (string) ($fleetRow['own_planetname'] ?? ''),
-            ],
-            'target'        => [
-                'galaxy' => (int) $fleetRow['end_galaxy'],
-                'system' => (int) $fleetRow['end_system'],
-                'planet' => (int) $fleetRow['end_planet'],
-                'type'   => (int) $fleetRow['end_type'],
-                'name'   => (string) ($fleetRow['target_planetname'] ?? ''),
-            ],
+            'origin'        => $this->eventEndpoint($fleetRow, 'start', 'own_planetname'),
+            'target'        => $this->eventEndpoint($fleetRow, 'end', 'target_planetname'),
         ];
     }
 
@@ -360,15 +274,7 @@ class FlyingFleetsTable
             $FleetPrefix = 'hostile';
         }
         $FleetType = $FleetPrefix . self::MISSION_STYLES[$MissionType];
-        if (
-            !$Owner
-            && ($MissionType == Mission::Attack->value || $MissionType == Mission::Acs->value)
-            && $Status == FLEET_OUTWARD && $fleetRow['target_owner'] != $this->userId
-        ) {
-            $FleetName = $LNG['cff_acs_fleet'];
-        } else {
-            $FleetName = $LNG['ov_fleet'];
-        }
+        $FleetName = $this->eventFleetName($fleetRow, $MissionType, $Status, $Owner);
 
         // In the phalanx the table is built for the scanned player: their fleets must not read "Your ..."
         $ownText = $Owner && !$this->IsPhalanx;
@@ -394,15 +300,7 @@ class FlyingFleetsTable
 
         $EventString = '<span class="' . $FleetClass . '">' . $EventString . '</span>';
 
-        if ($Status == FLEET_OUTWARD) {
-            $Time = $fleetRow['arrival_time'];
-        } elseif ($Status == FLEET_RETURN) {
-            $Time = $fleetRow['return_time'];
-        } elseif ($Status == FLEET_HOLD) {
-            $Time = $fleetRow['stay_time'];
-        } else {
-            $Time = $this->state->runtime->timestamp;
-        }
+        $Time = $this->eventTimestamp($fleetRow, $Status);
 
         $Rest   = $Time - $this->state->runtime->timestamp;
         return [$Rest, $EventString, $Time];
@@ -663,24 +561,10 @@ class FlyingFleetsTable
      */
     private function eventClass(array $fleetRow, int $MissionType, int $Status, bool $Owner): string
     {
-        $db = $this->db;
         $FleetClass = '';
         if ($Status == FLEET_OUTWARD) {
             if ($MissionType == Mission::Acs->value) {
-                $sql = "SELECT count(uta.`acsID`) as count FROM %%USERS_TO_ACS%% AS uta 
-                    INNER JOIN %%FLEETS%% AS f ON uta.`acsID` = f.`group`
-                    WHERE uta.`userID` = :userId AND f.`id` = :fleetId;";
-                $friend = $db->selectSingle($sql, [
-                    ':userId'   => $this->state->USER['id'],
-                    ':fleetId'  => $fleetRow['id'],
-                ], 'count');
-                if ($Owner == true) {
-                    $FleetClass = 'colorMission2Own';
-                } elseif ($friend > 0) {
-                    $FleetClass = 'colorMission2friend';
-                } else {
-                    $FleetClass = 'colorMission2Foreign';
-                }
+                $FleetClass = $this->acsEventClass($fleetRow, $Owner);
             } elseif ($MissionType == Mission::Attack->value || $MissionType == Mission::PiratebaseAttack->value) {
                 $FleetClass = $Owner ? 'colorMission1Own' : 'colorMission1Foreign';
             } elseif ($MissionType == Mission::Transport->value) {
@@ -823,5 +707,176 @@ class FlyingFleetsTable
             . $textForBlind . ')</span>';
 
         return $FleetPopup;
+    }
+
+    /**
+     * The css class of an outward ACS event: own, friend (the viewer takes part in the group) or foreign.
+     *
+     * @param array<string, mixed> $fleetRow fleet row
+     */
+    private function acsEventClass(array $fleetRow, bool $Owner): string
+    {
+        $sql = "SELECT count(uta.`acsID`) as count FROM %%USERS_TO_ACS%% AS uta 
+            INNER JOIN %%FLEETS%% AS f ON uta.`acsID` = f.`group`
+            WHERE uta.`userID` = :userId AND f.`id` = :fleetId;";
+        $friend = $this->db->selectSingle($sql, [
+            ':userId'   => $this->state->USER['id'],
+            ':fleetId'  => $fleetRow['id'],
+        ], 'count');
+        if ($Owner == true) {
+            return 'colorMission2Own';
+        } elseif ($friend > 0) {
+            return 'colorMission2friend';
+        }
+
+        return 'colorMission2Foreign';
+    }
+
+    /**
+     * The fleet label of an event: "ACS fleet" for foreign attack/ACS events heading for someone else, else "Fleet".
+     *
+     * @param array<mixed> $fleetRow
+     */
+    private function eventFleetName(array $fleetRow, int|string $MissionType, int $Status, bool $Owner): mixed
+    {
+        $LNG = $this->state->LNG;
+        if (
+            !$Owner
+            && ($MissionType == Mission::Attack->value || $MissionType == Mission::Acs->value)
+            && $Status == FLEET_OUTWARD && $fleetRow['target_owner'] != $this->userId
+        ) {
+            return $LNG['cff_acs_fleet'];
+        }
+
+        return $LNG['ov_fleet'];
+    }
+
+    /**
+     * The timestamp of an event: arrival, return or hold end by status, the current time for anything else.
+     *
+     * @param array<mixed> $fleetRow
+     */
+    private function eventTimestamp(array $fleetRow, int $Status): mixed
+    {
+        if ($Status == FLEET_OUTWARD) {
+            return $fleetRow['arrival_time'];
+        } elseif ($Status == FLEET_RETURN) {
+            return $fleetRow['return_time'];
+        } elseif ($Status == FLEET_HOLD) {
+            return $fleetRow['stay_time'];
+        }
+
+        return $this->state->runtime->timestamp;
+    }
+
+    /**
+     * Seconds left, joined event lines and last event time of all fleets of an ACS group, one below the other.
+     *
+     * @param bool $groupedOnly skip rows without a group (phalanx view)
+     * @return array{0: int, 1: string, 2: int} rest, event string, time
+     */
+    private function acsGroupEvents(int|string $group, int $FleetState, bool $groupedOnly): array
+    {
+        $Time   = 0;
+        $Rest   = 0;
+        $acsResult      = $this->getFleets($group);
+        $EventString    = '';
+
+        foreach ($acsResult as $acsRow) {
+            if ($groupedOnly && $acsRow['group'] == 0) {
+                continue;
+            }
+            $Return         = $this->getEventData($acsRow, $FleetState);
+
+            $Rest           = $Return[0];
+            $EventString    .= $Return[1] . '<br><br>';
+            $Time           = $Return[2];
+        }
+
+        return [$Rest, substr($EventString, 0, -8), $Time];
+    }
+
+    /**
+     * Coordinates and planet name of one end of a flight for the live event feed.
+     *
+     * @param array<mixed> $fleetRow
+     * @param string $prefix start or end (column prefix)
+     * @return array{galaxy: int, system: int, planet: int, type: int, name: string}
+     */
+    private function eventEndpoint(array $fleetRow, string $prefix, string $nameKey): array
+    {
+        return [
+            'galaxy' => (int) $fleetRow[$prefix . '_galaxy'],
+            'system' => (int) $fleetRow[$prefix . '_system'],
+            'planet' => (int) $fleetRow[$prefix . '_planet'],
+            'type'   => (int) $fleetRow[$prefix . '_type'],
+            'name'   => (string) ($fleetRow[$nameKey] ?? ''),
+        ];
+    }
+
+    /** Records a fleet seen by a phalanx scan in phalanx_fleets. */
+    private function logPhalanxFleet(int|string $phalanxLogID, int|string $fleetId): void
+    {
+        $this->db->insert(
+            'INSERT INTO %%PHALANX_FLEETS%% (`phalanx_log_id`, `fleet_id`)
+            VALUES (:phalanx_log_id, :fleet_id);',
+            [
+                ':phalanx_log_id' => $phalanxLogID,
+                ':fleet_id'       => $fleetId,
+            ],
+        );
+    }
+
+    /**
+     * Adds the future events of one fleet (outward arrival, hold end, return) to the event table.
+     *
+     * @param array<mixed> $fleetRow
+     * @param array<int|string, bool> $ACSDone ACS groups whose outward event is already listed
+     * @param array<string, array<mixed>> $FleetData events keyed by time + fleet id
+     */
+    private function addFleetEvents(array $fleetRow, array &$ACSDone, array &$FleetData): void
+    {
+        if ($fleetRow['mission'] == Mission::Trade->value) {
+            $fleetRow['target_planetname'] = "";
+        }
+        if (
+            $fleetRow['status'] == FLEET_OUTWARD && $fleetRow['arrival_time'] > $this->state->runtime->timestamp
+            && ($fleetRow['group'] == 0 || !isset($ACSDone[$fleetRow['group']]))
+        ) {
+            $ACSDone[$fleetRow['group']]      = true;
+            $FleetData[$fleetRow['arrival_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable(
+                $fleetRow,
+                0,
+            );
+        }
+
+        if (
+            $fleetRow['mission'] == Mission::Missile->value
+            || (($fleetRow['mission'] == Mission::Transfer->value
+            || $fleetRow['mission'] == Mission::Station->value) && $fleetRow['status'] == FLEET_OUTWARD)
+        ) {
+            return;
+        }
+
+        if (
+            $fleetRow['stay_time'] != $fleetRow['arrival_time']
+            && $fleetRow['stay_time'] > $this->state->runtime->timestamp
+            && ($this->IsPhalanx && $fleetRow['end_id'] == $this->planetId)
+        ) {
+            $FleetData[$fleetRow['stay_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable($fleetRow, 2);
+        }
+
+        $MissionsOK = 5;
+        if ($fleetRow['stay_time'] > $this->state->runtime->timestamp && $fleetRow['mission'] == $MissionsOK) {
+            $FleetData[$fleetRow['stay_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable($fleetRow, 2);
+        }
+
+        if ($fleetRow['owner'] != $this->userId) {
+            return;
+        }
+
+        if ($fleetRow['return_time'] > $this->state->runtime->timestamp) {
+            $FleetData[$fleetRow['return_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable($fleetRow, 1);
+        }
     }
 }

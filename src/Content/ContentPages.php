@@ -87,7 +87,11 @@ final class ContentPages
         return $row === null ? $this->default($slug, $lang) : $this->find($slug, $lang);
     }
 
-    /** @return array<string, array{updated_at: int, updated_by: string}> lang => info, edited languages only */
+    /**
+     * Returns update time and editor for each language of a page that was edited (defaults are left out).
+     *
+     * @return array<string, array{updated_at: int, updated_by: string}> lang => info, edited languages only
+     */
     public function edited(string $slug): array
     {
         $this->assertSlug($slug);
@@ -132,7 +136,11 @@ final class ContentPages
         );
     }
 
-    /** @return array<string, array<string, mixed>> lang => row */
+    /**
+     * Loads the stored rows of a page slug keyed by language; returns [] when the table does not exist yet.
+     *
+     * @return array<string, array<string, mixed>> lang => row
+     */
     private function rows(string $slug): array
     {
         try {

@@ -6,6 +6,7 @@
  */
 import { ready } from './core.js';
 
+/** Activates one tab and shows its panel, moving focus if asked and remembering the choice. */
 function select(root, key, focus) {
   for (const tab of root.querySelectorAll('.tabs__tab')) {
     const active = tab.dataset.tab === key;
@@ -24,6 +25,7 @@ function select(root, key, focus) {
   try { localStorage.setItem(`tabs:${root.dataset.tabs}`, key); } catch { /* storage unavailable */ }
 }
 
+/** Sets up a tab group and restores the last saved tab, falling back to the first one. */
 function init(root) {
   const tabs = [...root.querySelectorAll('.tabs__tab')];
   if (!tabs.length) return;

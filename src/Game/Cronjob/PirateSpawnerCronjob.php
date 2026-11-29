@@ -33,13 +33,7 @@ class PirateSpawnerCronjob extends AbstractCronjobTask
     {
         try {
             // only the personal bases (kind 0); derelicts and the mothership of the map content features live in the same table
-            $this->db->insert("INSERT INTO %%PIRATE_BASES_HISTORY%%
-                (`id`, `id_owner`, `universe`, `galaxy`, `system`, `planet_type`, `metal`, `crystal`, `deuterium`, `ships`, `der_metal`, `der_crystal`, `timestamp`)
-                SELECT `id`, `id_owner`, `universe`, `galaxy`, `system`, `planet_type`, `metal`, `crystal`, `deuterium`, `ships`, `der_metal`, `der_crystal`, :timestamp
-                FROM %%PIRATE_BASES%% WHERE `kind` = 0;", [
-                ':timestamp' => $this->state->runtime->timestamp,
-            ]);
-            $this->db->nativeQuery("DELETE FROM %%PIRATE_BASES%% WHERE `kind` = 0;");
+            $this->archiveBases();
 
             $excludedShips = [
                 SHIP_PROBE, // Spy Probe
@@ -52,45 +46,78 @@ class PirateSpawnerCronjob extends AbstractCronjobTask
                 if (!$this->viewHelpers()->isModuleAvailable(MODULE_PIRATE_BASES, $universe)) {
                     continue;
                 }
-                $config = $this->configs->get($universe);
-
-                $users = $this->getUsers($universe, $config->piratebase_min_points);
-                // universe events (pirate surge): stronger bases (share of the player's ships, at most 100 %) with more loot
-                $strength = $this->eventModifiers()->factor($universe, EventModifiers::PIRATE_STRENGTH);
-                $loot = $this->eventModifiers()->factor($universe, EventModifiers::PIRATE_LOOT);
-                $percentMin = min(100, (int) round($config->piratebase_fleet_percentage_min * $strength));
-                $percentMax = min(100, max($percentMin, (int) round($config->piratebase_fleet_percentage_max * $strength)));
-
-                foreach ($users as $user) {
-                    // one failing player must not abort the run (the bases written so far stay valid)
-                    try {
-                        $planets = $this->getUserPlanets($user['id']);
-                        if ($planets === []) {
-                            continue;
-                        }
-                        $userShips = $this->getUserShips($user['id'], $planets);
-
-                        $pirateFleet = $this->getPirateFleet($userShips, $excludedShips, $percentMin, $percentMax);
-                        if ($pirateFleet === []) {
-                            continue; // no ships: an empty base would only hand out free resources
-                        }
-                        $targetPlanet = $planets[random_int(0, count($planets) - 1)];
-                        $ress = $this->getPirateRess($planets, $user['id_planet'], $config->piratebase_mainplanet_only, $config->piratebase_ress_hours);
-                        foreach ($ress as $resourceId => $amount) {
-                            $ress[$resourceId] = $amount * $loot;
-                        }
-
-                        $this->createPirateBase($targetPlanet, $pirateFleet, $ress, $user);
-                    } catch (\Throwable $e) {
-                        error_log("Error in PirateSpawnerCronjob for user " . $user['id'] . ": " . $e->getMessage());
-                        $this->discord()->sendLog('PirateSpawnerCronjob', null, $e);
-                    }
-                }
+                $this->spawnForUniverse($universe, $excludedShips);
             }
         } catch (\Throwable $e) {
             error_log("Error in PirateSpawnerCronjob: " . $e->getMessage());
             $this->discord()->sendLog('PirateSpawnerCronjob', null, $e);
         }
+    }
+
+    /** Copies the current personal bases (kind 0) to the history table and deletes them. */
+    private function archiveBases(): void
+    {
+        $this->db->insert("INSERT INTO %%PIRATE_BASES_HISTORY%%
+            (`id`, `id_owner`, `universe`, `galaxy`, `system`, `planet_type`, `metal`, `crystal`, `deuterium`, `ships`, `der_metal`, `der_crystal`, `timestamp`)
+            SELECT `id`, `id_owner`, `universe`, `galaxy`, `system`, `planet_type`, `metal`, `crystal`, `deuterium`, `ships`, `der_metal`, `der_crystal`, :timestamp
+            FROM %%PIRATE_BASES%% WHERE `kind` = 0;", [
+            ':timestamp' => $this->state->runtime->timestamp,
+        ]);
+        $this->db->nativeQuery("DELETE FROM %%PIRATE_BASES%% WHERE `kind` = 0;");
+    }
+
+    /**
+     * Spawns the bases of one universe for every eligible player.
+     *
+     * @param list<int> $excludedShips
+     */
+    private function spawnForUniverse(int $universe, array $excludedShips): void
+    {
+        $config = $this->configs->get($universe);
+
+        $users = $this->getUsers($universe, $config->piratebase_min_points);
+        // universe events (pirate surge): stronger bases (share of the player's ships, at most 100 %) with more loot
+        $strength = $this->eventModifiers()->factor($universe, EventModifiers::PIRATE_STRENGTH);
+        $loot = $this->eventModifiers()->factor($universe, EventModifiers::PIRATE_LOOT);
+        $percentMin = min(100, (int) round($config->piratebase_fleet_percentage_min * $strength));
+        $percentMax = min(100, max($percentMin, (int) round($config->piratebase_fleet_percentage_max * $strength)));
+
+        foreach ($users as $user) {
+            // one failing player must not abort the run (the bases written so far stay valid)
+            try {
+                $this->spawnForUser($user, $config, $excludedShips, $loot, $percentMin, $percentMax);
+            } catch (\Throwable $e) {
+                error_log("Error in PirateSpawnerCronjob for user " . $user['id'] . ": " . $e->getMessage());
+                $this->discord()->sendLog('PirateSpawnerCronjob', null, $e);
+            }
+        }
+    }
+
+    /**
+     * Builds and stores the pirate base for one player (nothing if he has no planets or no ships to copy).
+     *
+     * @param array<string, mixed> $user
+     * @param list<int> $excludedShips
+     */
+    private function spawnForUser(array $user, \App\Game\Core\Config $config, array $excludedShips, float $loot, int $percentMin, int $percentMax): void
+    {
+        $planets = $this->getUserPlanets($user['id']);
+        if ($planets === []) {
+            return;
+        }
+        $userShips = $this->getUserShips($user['id'], $planets);
+
+        $pirateFleet = $this->getPirateFleet($userShips, $excludedShips, $percentMin, $percentMax);
+        if ($pirateFleet === []) {
+            return; // no ships: an empty base would only hand out free resources
+        }
+        $targetPlanet = $planets[random_int(0, count($planets) - 1)];
+        $ress = $this->getPirateRess($planets, $user['id_planet'], $config->piratebase_mainplanet_only, $config->piratebase_ress_hours);
+        foreach ($ress as $resourceId => $amount) {
+            $ress[$resourceId] = $amount * $loot;
+        }
+
+        $this->createPirateBase($targetPlanet, $pirateFleet, $ress, $user);
     }
 
     /**

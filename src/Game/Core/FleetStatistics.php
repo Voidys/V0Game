@@ -69,6 +69,43 @@ class FleetStatistics
         $db = $this->db;
         $elements = $this->elements();
 
+        $FlyingFleets = $this->flyingShipCounts($userID);
+
+        $select_fleets = '';
+        foreach ($elements->ids('fleet') as $shipID) {
+            $select_fleets .= " SUM(p.`" . $elements->column($shipID) . "`) as " . $elements->column($shipID) . ",";
+        }
+        $select_fleets = rtrim($select_fleets, ",");
+        $sql = 'SELECT ' . $select_fleets . ' FROM %%PLANETS%% as p WHERE p.`id_owner` = :userID AND p.`destruyed` = 0;';
+
+        $userData = $db->selectSingle($sql, [
+            ':userID' => $userID,
+        ]);
+
+        if (!empty($FlyingFleets)) {
+            foreach ($FlyingFleets as $ID => $Amount) {
+                $column = $elements->find((int) $ID)?->column;
+                if ($column === null || !isset($userData[$column])) {
+                    continue; //Missiles and any unknown
+                }
+                $userData[$column] += $Amount;
+            }
+        }
+
+        [$totalUnits, $totalCapacity] = $this->sumUnitsAndCapacity($userData);
+
+        return ['totalUnits' => $totalUnits, 'totalCapacity' => $totalCapacity];
+    }
+
+    /**
+     * Ship counts of a user's fleets in flight.
+     *
+     * @return array<int|string, int|string|float> [shipId => count]
+     */
+    private function flyingShipCounts(int $userID): array
+    {
+        $db = $this->db;
+
         $FlyingFleets = [];
         $sql = 'SELECT `ships` FROM %%FLEETS%% WHERE `owner` = :userID;';
         $SQLFleets = $db->select($sql, [
@@ -95,26 +132,18 @@ class FleetStatistics
             }
         }
 
-        $select_fleets = '';
-        foreach ($elements->ids('fleet') as $shipID) {
-            $select_fleets .= " SUM(p.`" . $elements->column($shipID) . "`) as " . $elements->column($shipID) . ",";
-        }
-        $select_fleets = rtrim($select_fleets, ",");
-        $sql = 'SELECT ' . $select_fleets . ' FROM %%PLANETS%% as p WHERE p.`id_owner` = :userID AND p.`destruyed` = 0;';
+        return $FlyingFleets;
+    }
 
-        $userData = $db->selectSingle($sql, [
-            ':userID' => $userID,
-        ]);
-
-        if (!empty($FlyingFleets)) {
-            foreach ($FlyingFleets as $ID => $Amount) {
-                $column = $elements->find((int) $ID)?->column;
-                if ($column === null || !isset($userData[$column])) {
-                    continue; //Missiles and any unknown
-                }
-                $userData[$column] += $Amount;
-            }
-        }
+    /**
+     * Metal+crystal cost ("units") and cargo capacity of the ship counts in $userData (columns by element).
+     *
+     * @param array<string, mixed>|mixed $userData
+     * @return array{0: int|float, 1: int|float} total units, total capacity
+     */
+    private function sumUnitsAndCapacity(mixed $userData): array
+    {
+        $elements = $this->elements();
 
         $totalUnits = 0;
         $totalCapacity = 0;
@@ -130,6 +159,6 @@ class FleetStatistics
             $totalCapacity += $elements->capacity($shipID) * $amount;
         }
 
-        return ['totalUnits' => $totalUnits, 'totalCapacity' => $totalCapacity];
+        return [$totalUnits, $totalCapacity];
     }
 }

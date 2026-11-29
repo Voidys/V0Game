@@ -95,7 +95,11 @@ final class ThemeAssets
         return './styles/theme/' . $theme . '/';
     }
 
-    /** @return array<string, string> */
+    /**
+     * Returns the file-to-URL map of a theme (with its parent chain), cached in a file until the theme folders change.
+     *
+     * @return array<string, string>
+     */
     private static function load(string $theme): array
     {
         $file = ProjectPaths::CACHE . 'theme-assets-' . preg_replace('/[^A-Za-z0-9_-]+/', '_', $theme) . '.php';

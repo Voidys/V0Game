@@ -233,13 +233,30 @@ class FlyingFleetController extends AbstractAdminController
      */
     private function returnAttackingFleets(): void
     {
+        $fleets = $this->fetchAttackingFleets();
+
+        foreach ($fleets as $fleet) {
+            if (!$this->mayActOn((int) $fleet['owner'], true)) {
+                continue;
+            }
+            $this->recallFleet($fleet);
+        }
+    }
+
+    /**
+     * Loads the attack, ACS and destroy fleets that target active players and are not yet returning.
+     *
+     * @return array<mixed>
+     */
+    private function fetchAttackingFleets(): array
+    {
         $db = $this->db;
 
         $sql = "SELECT f.`id`, f.`owner`, f.`group`, f.`return_time` FROM %%FLEETS%% f
             JOIN %%USERS%% u ON u.`id` = f.`target_owner`
             WHERE f.`mission` IN (:attack, :acs, :destruction) AND f.`universe` = :universe
               AND u.`onlinetime` > :inactive AND f.`status` <> :fleetState;";
-        $fleets = $db->select($sql, [
+        return $db->select($sql, [
             ':attack'      => Mission::Attack->value,
             ':acs'         => Mission::Acs->value,
             ':destruction' => Mission::Destruction->value,
@@ -247,51 +264,56 @@ class FlyingFleetController extends AbstractAdminController
             ':inactive'  => $this->state->runtime->timestamp - INACTIVE,
             ':fleetState' => FLEET_RETURN,
         ]);
+    }
 
-        foreach ($fleets as $fleet) {
-            if (!$this->mayActOn((int) $fleet['owner'], true)) {
-                continue;
-            }
-            if ($fleet['group'] > 0) {
-                $sql = "DELETE %%AKS%%, %%USERS_TO_ACS%%
-                    FROM %%AKS%%
-                    LEFT JOIN %%USERS_TO_ACS%% ON `acsID` = %%AKS%%.id
-                    WHERE %%AKS%%.`id` = :acsId;";
+    /**
+     * Dissolves the fleet's ACS group and sets the fleet to return at its original return time.
+     *
+     * @param array<string, mixed> $fleet
+     */
+    private function recallFleet(array $fleet): void
+    {
+        $db = $this->db;
 
-                $db->delete($sql, [
-                    ':acsId' => $fleet['group'],
-                ]);
-            }
+        if ($fleet['group'] > 0) {
+            $sql = "DELETE %%AKS%%, %%USERS_TO_ACS%%
+                FROM %%AKS%%
+                LEFT JOIN %%USERS_TO_ACS%% ON `acsID` = %%AKS%%.id
+                WHERE %%AKS%%.`id` = :acsId;";
 
-            $sql = "UPDATE %%FLEETS%% SET
-                `hasCanceled` = :hasCanceled,
-                `status` = :fleetState, `group`	= :fleetGroup
-                WHERE `id` = :id;";
-            $db->update($sql, [
-                ':id'          => $fleet['id'],
-                ':hasCanceled' => 1,
-                ':fleetState'  => FLEET_RETURN,
-                ':fleetGroup'  => 0,
-            ]);
-
-            $sql = "UPDATE %%LOG_FLEETS%% SET
-                `hasCanceled` = :hasCanceled,
-                `status` = :fleetState
-                WHERE `id` = :id;";
-
-            $db->update($sql, [
-                ':id'          => $fleet['id'],
-                ':hasCanceled' => 1,
-                ':fleetState'   => FLEET_RETURN,
-            ]);
-
-            $sql = "UPDATE %%FLEETS_EVENT%% SET
-                `time` = :endTime
-                WHERE `fleetID` = :id;";
-            $db->update($sql, [
-                ':id'      => $fleet['id'],
-                ':endTime' => $fleet['return_time'],
+            $db->delete($sql, [
+                ':acsId' => $fleet['group'],
             ]);
         }
+
+        $sql = "UPDATE %%FLEETS%% SET
+            `hasCanceled` = :hasCanceled,
+            `status` = :fleetState, `group`	= :fleetGroup
+            WHERE `id` = :id;";
+        $db->update($sql, [
+            ':id'          => $fleet['id'],
+            ':hasCanceled' => 1,
+            ':fleetState'  => FLEET_RETURN,
+            ':fleetGroup'  => 0,
+        ]);
+
+        $sql = "UPDATE %%LOG_FLEETS%% SET
+            `hasCanceled` = :hasCanceled,
+            `status` = :fleetState
+            WHERE `id` = :id;";
+
+        $db->update($sql, [
+            ':id'          => $fleet['id'],
+            ':hasCanceled' => 1,
+            ':fleetState'   => FLEET_RETURN,
+        ]);
+
+        $sql = "UPDATE %%FLEETS_EVENT%% SET
+            `time` = :endTime
+            WHERE `fleetID` = :id;";
+        $db->update($sql, [
+            ':id'      => $fleet['id'],
+            ':endTime' => $fleet['return_time'],
+        ]);
     }
 }

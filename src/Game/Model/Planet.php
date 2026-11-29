@@ -79,22 +79,8 @@ final readonly class Planet
      */
     public static function fromState(array $row, array $resource): self
     {
-        $elements = [];
-        $rates = [];
-        foreach ($resource as $elementId => $column) {
-            if (isset($row[$column]) && is_numeric($row[$column])) {
-                $elements[(int) $elementId] = (float) $row[$column];
-            }
-            if (isset($row[$column . '_porcent']) && is_numeric($row[$column . '_porcent'])) {
-                $rates[(int) $elementId] = (int) $row[$column . '_porcent'];
-            }
-        }
-
-        $labNetwork = null;
-        $inter = $row[($resource[31] ?? 'laboratory') . '_inter'] ?? null;
-        if (is_array($inter)) {
-            $labNetwork = array_map(static fn($level): int => (int) $level, array_values($inter));
-        }
+        [$elements, $rates] = self::elementLevelsAndRates($row, $resource);
+        $labNetwork = self::labNetworkOf($row, $resource);
 
         return new self(
             id: (int) ($row['id'] ?? 0),
@@ -135,6 +121,47 @@ final readonly class Planet
             productionRate: $rates,
             labNetwork: $labNetwork,
         );
+    }
+
+    /**
+     * Element levels and production rates read from the planet row.
+     *
+     * @param array<string, mixed> $row
+     * @param array<int, string>   $resource
+     * @return array{0: array<int, float>, 1: array<int, int>} levels and rates by element id
+     */
+    private static function elementLevelsAndRates(array $row, array $resource): array
+    {
+        $elements = [];
+        $rates = [];
+        foreach ($resource as $elementId => $column) {
+            if (isset($row[$column]) && is_numeric($row[$column])) {
+                $elements[(int) $elementId] = (float) $row[$column];
+            }
+            if (isset($row[$column . '_porcent']) && is_numeric($row[$column . '_porcent'])) {
+                $rates[(int) $elementId] = (int) $row[$column . '_porcent'];
+            }
+        }
+
+        return [$elements, $rates];
+    }
+
+    /**
+     * Levels of the connected research labs (`<lab>_inter`), null when the row carries none.
+     *
+     * @param array<string, mixed> $row
+     * @param array<int, string>   $resource
+     * @return list<int>|null
+     */
+    private static function labNetworkOf(array $row, array $resource): ?array
+    {
+        $labNetwork = null;
+        $inter = $row[($resource[31] ?? 'laboratory') . '_inter'] ?? null;
+        if (is_array($inter)) {
+            $labNetwork = array_map(static fn($level): int => (int) $level, array_values($inter));
+        }
+
+        return $labNetwork;
     }
 
     /** Whether the row carried a value for this element (the `isset($PLANET[$resource[$id]])` test of the array code). */

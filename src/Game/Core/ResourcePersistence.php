@@ -120,10 +120,7 @@ class ResourcePersistence
     {
         $elements = $this->elements();
 
-        $buildQueries = [];
-        $statsUpdateBuild = [];
-        $statsUpdateRepaired = [];
-        $statsUpdateFirst = [];
+        $out = ['columns' => [], 'statsBuild' => [], 'statsRepaired' => [], 'statsFirst' => []];
 
         if (!empty($builded)) {
             foreach ($builded as $Element => $Count) {
@@ -135,66 +132,76 @@ class ResourcePersistence
                 }
 
                 if ($elements->isOnePerPlanet($Element)) {
-                    $buildQueries[] = ', p.' . $column . ' = :' . $column;
+                    $out['columns'][] = ', p.' . $column . ' = :' . $column;
                     $params[':' . $column] = '1';
                     // Update First stats timestams
-                    $statsUpdateFirst[] = [AdvancedStatsEnum::getFirst($Element), $time];
-                    $statsUpdateBuild[] = [AdvancedStatsEnum::getBuild($Element), '1'];
+                    $out['statsFirst'][] = [AdvancedStatsEnum::getFirst($Element), $time];
+                    $out['statsBuild'][] = [AdvancedStatsEnum::getBuild($Element), '1'];
                 } elseif (isset($PLANET[$column])) {
-                    if ($Element < 100) { // Set building level directly
-                        $buildQueries[] = ', p.' . $column . ' = :' . $column;
-                        $params[':' . $column] = floatToString($Count);
-
-                        if ($PLANET['planet_type'] == PlanetType::Moon->value && ($Element == 22 || $Element == 23 || $Element == 24) && $Count == 3) {
-                            $temp_planet = $PLANET;
-                            $temp_planet[$column] = $Count;
-                            //  Check for achievement 28: Build all Moon storages to level 3
-                            $this->achievementGuard()->run(fn() => $this->planetRessAchievements()->checkPlanetRessAchievements28($temp_planet, $elements->columnMap(), $USER['id']));
-                        }
-                    } else {
-                        $buildQueries[] = ', p.' . $column . ' = p.' . $column . ' + :' . $column;
-                        if ($Element >= 900 && $Element < 1000) {
-                            $params[':' . $column] = floatToString($Count, 6);
-                        } else {
-                            $params[':' . $column] = floatToString($Count);
-                        }
-                    }
-                    if ($Element < 100) {
-                        $this->checkPlanetBuildingAchievements($USER, $PLANET, $Element, $Count);
-                    }
-                    // Check for ship achievements
-                    if ($Element >= 200 && $Element < 300) {
-                        $this->achievementGuard()->run(fn() => $this->planetRessAchievements()->checkPlanetRessAchievementsShips($Element, $USER['id']));
-                    }
-                    // Update Builded stats for ships, def and rockets
-                    if ($Element >= 200 && $Element < 900) {
-                        $toAdd = $Count;
-                        if (array_key_exists($Element, $repaired)) {
-                            $toAdd -= $repaired[$Element];
-                            $statsUpdateRepaired[] = [AdvancedStatsEnum::getRepaired($Element), floatToString($repaired[$Element])];
-                        }
-                        $statsUpdateBuild[] = [AdvancedStatsEnum::getBuild($Element), floatToString($toAdd)];
-                    }
-                    // Update First stats timestams
-                    $statsUpdateFirst[] = [AdvancedStatsEnum::getFirst($Element), $time];
+                    $this->collectPlanetElement($USER, $PLANET, $Element, $Count, $column, $repaired, $time, $params, $out);
                 } elseif (isset($USER[$column])) { // Set research level directly
-                    $buildQueries[] = ', u.' . $column . ' = :' . $column;
+                    $out['columns'][] = ', u.' . $column . ' = :' . $column;
                     $params[':' . $column] = floatToString($Count);
 
                     // Check for research achievements
                     $this->achievementGuard()->run(fn() => $this->planetRessAchievements()->checkPlanetRessAchievementsResearch($Element, $USER['id'], $Count, $USER));
                     // Update First stats timestams
-                    $statsUpdateFirst[] = [AdvancedStatsEnum::getFirst($Element), $time];
+                    $out['statsFirst'][] = [AdvancedStatsEnum::getFirst($Element), $time];
                 }
             }
         }
 
-        return [
-            'columns' => $buildQueries,
-            'statsBuild' => $statsUpdateBuild,
-            'statsRepaired' => $statsUpdateRepaired,
-            'statsFirst' => $statsUpdateFirst,
-        ];
+        return $out;
+    }
+
+    /**
+     * Collects the changes of a built building/ship/defence element stored on the planet row.
+     *
+     * @param array<string, mixed> $USER
+     * @param array<string, mixed> $PLANET
+     * @param array<int|string, float|int> $repaired
+     * @param array<string, mixed> $params bound parameters, extended in place
+     * @param array{columns: list<string>, statsBuild: list<array>, statsRepaired: list<array>, statsFirst: list<array>} $out extended in place
+     */
+    private function collectPlanetElement(array $USER, array $PLANET, int $Element, mixed $Count, string $column, array $repaired, int|float|null $time, array &$params, array &$out): void
+    {
+        $elements = $this->elements();
+        if ($Element < 100) { // Set building level directly
+            $out['columns'][] = ', p.' . $column . ' = :' . $column;
+            $params[':' . $column] = floatToString($Count);
+
+            if ($PLANET['planet_type'] == PlanetType::Moon->value && ($Element == 22 || $Element == 23 || $Element == 24) && $Count == 3) {
+                $temp_planet = $PLANET;
+                $temp_planet[$column] = $Count;
+                //  Check for achievement 28: Build all Moon storages to level 3
+                $this->achievementGuard()->run(fn() => $this->planetRessAchievements()->checkPlanetRessAchievements28($temp_planet, $elements->columnMap(), $USER['id']));
+            }
+        } else {
+            $out['columns'][] = ', p.' . $column . ' = p.' . $column . ' + :' . $column;
+            if ($Element >= 900 && $Element < 1000) {
+                $params[':' . $column] = floatToString($Count, 6);
+            } else {
+                $params[':' . $column] = floatToString($Count);
+            }
+        }
+        if ($Element < 100) {
+            $this->checkPlanetBuildingAchievements($USER, $PLANET, $Element, $Count);
+        }
+        // Check for ship achievements
+        if ($Element >= 200 && $Element < 300) {
+            $this->achievementGuard()->run(fn() => $this->planetRessAchievements()->checkPlanetRessAchievementsShips($Element, $USER['id']));
+        }
+        // Update Builded stats for ships, def and rockets
+        if ($Element >= 200 && $Element < 900) {
+            $toAdd = $Count;
+            if (array_key_exists($Element, $repaired)) {
+                $toAdd -= $repaired[$Element];
+                $out['statsRepaired'][] = [AdvancedStatsEnum::getRepaired($Element), floatToString($repaired[$Element])];
+            }
+            $out['statsBuild'][] = [AdvancedStatsEnum::getBuild($Element), floatToString($toAdd)];
+        }
+        // Update First stats timestams
+        $out['statsFirst'][] = [AdvancedStatsEnum::getFirst($Element), $time];
     }
 
     /**

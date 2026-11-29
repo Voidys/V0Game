@@ -120,7 +120,6 @@ class AccountDataController extends AbstractAdminController
             $UserQuery['user_ua'] = '';
         }
 
-
         return $UserQuery;
     }
 
@@ -325,16 +324,14 @@ class AccountDataController extends AbstractAdminController
     }
 
     /**
-     * Planet block: per planet/moon the overview, resource and destroyed rows plus the building, fleet and defense
-     * matrices over all living planets (columns: `planetCols`).
+     * Loads all planet rows (with fleet, building and defense columns) of a player.
      *
-     * @return array<mixed>
+     * @return array<int, array<string, mixed>>
      */
-    private function planetVars(mixed $id_u): array
+    private function fetchOwnerPlanets(mixed $id_u): array
     {
         $e = $this->elements();
         $db = $this->db;
-        $planetCols = [];
 
         // Planet data
         $planetColumns = [
@@ -345,13 +342,28 @@ class AccountDataController extends AbstractAdminController
         foreach (array_merge($e->ids('fleet'), $e->ids('build'), $e->ids('defense')) as $ID) {
             $planetColumns[] = '`' . $e->column($ID) . '`';
         }
-        $PlanetsQuery = $db->fetchAll(
+
+        return $db->fetchAll(
             $db->qb()
                 ->select(...$planetColumns)
                 ->from($db->table('PLANETS'))
                 ->where('`id_owner` = :userID')
                 ->setParameter('userID', $id_u),
         );
+    }
+
+    /**
+     * Planet block: per planet/moon the overview, resource and destroyed rows plus the building, fleet and defense
+     * matrices over all living planets (columns: `planetCols`).
+     *
+     * @return array<mixed>
+     */
+    private function planetVars(mixed $id_u): array
+    {
+        $e = $this->elements();
+        $planetCols = [];
+
+        $PlanetsQuery = $this->fetchOwnerPlanets($id_u);
 
         $planetRows = [];
         $resourceRows = [];

@@ -58,15 +58,7 @@ class LlmClient
      */
     public function complete(string $system, string $prompt, int $maxTokens = 400): string
     {
-        if ($this->apiKey === '') {
-            throw new LlmException('No API key set.');
-        }
-        if ($this->model === '') {
-            throw new LlmException('No model set.');
-        }
-        if (!preg_match('~^https?://~i', $this->baseUrl)) {
-            throw new LlmException('Invalid base URL.');
-        }
+        $this->assertConfigured();
 
         // public hosts only; the client is pinned to the checked addresses (no second lookup)
         $target = ($this->guard ?? new LlmUrlGuard())->check($this->baseUrl);
@@ -98,6 +90,35 @@ class LlmClient
             throw new LlmException('Invalid JSON response.');
         }
 
+        $text = trim($this->responseText($json));
+        if ($text === '') {
+            throw new LlmException('Empty response.');
+        }
+
+        return $text;
+    }
+
+    /** @throws LlmException when the API key, the model or the base URL is missing or invalid */
+    private function assertConfigured(): void
+    {
+        if ($this->apiKey === '') {
+            throw new LlmException('No API key set.');
+        }
+        if ($this->model === '') {
+            throw new LlmException('No model set.');
+        }
+        if (!preg_match('~^https?://~i', $this->baseUrl)) {
+            throw new LlmException('Invalid base URL.');
+        }
+    }
+
+    /**
+     * The model's text out of the decoded response (claude: content blocks, others: first choice).
+     *
+     * @param array<string, mixed> $json
+     */
+    private function responseText(array $json): string
+    {
         $text = '';
         if ($this->provider === 'claude') {
             foreach ((array) ($json['content'] ?? []) as $block) {
@@ -107,11 +128,6 @@ class LlmClient
             }
         } else {
             $text = (string) ($json['choices'][0]['message']['content'] ?? '');
-        }
-
-        $text = trim($text);
-        if ($text === '') {
-            throw new LlmException('Empty response.');
         }
 
         return $text;

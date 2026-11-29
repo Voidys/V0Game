@@ -67,6 +67,8 @@ final class AbuseReportQuery
     public function __construct(private readonly Database $db, private readonly ?ElementCatalog $elements = null) {}
 
     /**
+     * Builds the abuse report of a universe for the last $days days (transfers, trades, protections, graph).
+     *
      * @return array{
      *     days: int,
      *     since: int,
@@ -110,7 +112,11 @@ final class AbuseReportQuery
         return $this->compare($links, $a, $b) + ['names' => $links['names']];
     }
 
-    /** @return array{metal: float, crystal: float, deuterium: float} value of one unit in metal units */
+    /**
+     * Returns the value of one unit of each resource in metal units, from the market ratios or defaults.
+     *
+     * @return array{metal: float, crystal: float, deuterium: float} value of one unit in metal units
+     */
     public function weights(int $universe): array
     {
         $row = $this->db->selectSingle('SELECT `metDeutRatio`, `crysDeutRatio` FROM %%MARKETPLACE%% WHERE `universeId` = :universe;', [':universe' => $universe]);
@@ -367,6 +373,8 @@ final class AbuseReportQuery
     }
 
     /**
+     * Lists the opponents of a battle report with their loot value and links (IP, subnet, multi, device) to the user.
+     *
      * @param list<int> $opponentIds
      * @param array{metal: float, crystal: float, deuterium: float} $weights
      * @return list<array{id: int, name: string, loot: float, ip: bool, subnet: bool, multi: bool, multiKnown: bool}>
@@ -430,6 +438,8 @@ final class AbuseReportQuery
     }
 
     /**
+     * Loads names, last IPs, multi groups and device hashes of the given users for compare().
+     *
      * @param list<int> $ids
      * @return array{names: array<int, string>, ips: array<int, string>, groups: array<int, array<int, bool>>, devices: array<int, array<string, true>>} multi groups per user (id => allowed), device hashes per user
      */
@@ -464,6 +474,8 @@ final class AbuseReportQuery
     }
 
     /**
+     * Checks which links (same IP, subnet, multi group, device) two users share, using the linkData() result.
+     *
      * @param array{names: array<int, string>, ips: array<int, string>, groups: array<int, array<int, bool>>, devices: array<int, array<string, true>>} $links
      * @return array{ip: bool, subnet: bool, multi: bool, multiKnown: bool, device: bool}
      */
@@ -554,6 +566,29 @@ final class AbuseReportQuery
             }
         }
 
+        foreach ($this->marketTradeRows($universe, $since, $weights, $limit) as $row) {
+            // the seller gave the offered resources, the buyer the wanted ones
+            $add((int) $row['seller'], (int) $row['buyer'], (int) $row['n'], (float) $row['offered']);
+            $add((int) $row['buyer'], (int) $row['seller'], 0, (float) $row['wanted']);
+        }
+
+        // loot: the attacker takes resources from the target
+        foreach ($this->lootRows($universe, $since, $weights, $limit) as $row) {
+            $add((int) $row['target_owner'], (int) $row['owner'], (int) $row['n'], (float) $row['v']);
+        }
+
+        return $edges;
+    }
+
+    /**
+     * Completed market trades between players: the seller gave the offered resources, the buyer the wanted ones.
+     *
+     * @param array{metal: float, crystal: float, deuterium: float} $weights
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function marketTradeRows(int $universe, int $since, array $weights, int $limit): array
+    {
         $unit = static fn(string $type, string $amount): string => sprintf(
             '(%s * CASE %s WHEN 1 THEN 1 WHEN 2 THEN %F WHEN 3 THEN %F ELSE 0 END)',
             $amount,
@@ -563,7 +598,7 @@ final class AbuseReportQuery
         );
         $offered = $unit('t.`resource_type`', 't.`resource_amount`');
         $wanted = $unit('t.`ex_resource_type`', 't.`ex_resource_amount`');
-        foreach ($this->db->select(
+        return $this->db->select(
             "SELECT s.`owner` AS seller, b.`owner` AS buyer, COUNT(*) AS n, SUM($offered) AS offered, SUM($wanted) AS wanted
             FROM %%TRADES%% t
             JOIN %%LOG_FLEETS%% s ON s.`id` = t.`seller_fleet_id`
@@ -571,26 +606,27 @@ final class AbuseReportQuery
             WHERE t.`transaction_type` = 0 AND t.`buy_time` >= :since AND s.`universe` = :universe AND s.`owner` <> b.`owner`
             GROUP BY s.`owner`, b.`owner` LIMIT $limit;",
             [':since' => $this->db->formatDate($since), ':universe' => $universe],
-        ) as $row) {
-            // the seller gave the offered resources, the buyer the wanted ones
-            $add((int) $row['seller'], (int) $row['buyer'], (int) $row['n'], (float) $row['offered']);
-            $add((int) $row['buyer'], (int) $row['seller'], 0, (float) $row['wanted']);
-        }
+        );
+    }
 
-        // loot: the attacker takes resources from the target
+    /**
+     * Attack loot per attacker and target: the attacker takes resources from the target.
+     *
+     * @param array{metal: float, crystal: float, deuterium: float} $weights
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function lootRows(int $universe, int $since, array $weights, int $limit): array
+    {
         $loot = sprintf('SUM(`gained_metal` + `gained_crystal` * %F + `gained_deuterium` * %F)', $weights['crystal'], $weights['deuterium']);
-        foreach ($this->db->select(
+        return $this->db->select(
             "SELECT `owner`, `target_owner`, COUNT(*) AS n, $loot AS v
             FROM %%LOG_FLEETS%%
             WHERE `universe` = :universe AND `mission` IN (:attack, :acs, :destroy) AND `owner` <> `target_owner` AND `target_owner` > 0
                 AND `start_time` >= :since AND `gained_metal` + `gained_crystal` + `gained_deuterium` > 0
             GROUP BY `owner`, `target_owner` LIMIT $limit;",
             [':universe' => $universe, ':attack' => Mission::Attack->value, ':acs' => Mission::Acs->value, ':destroy' => Mission::Destruction->value, ':since' => $since],
-        ) as $row) {
-            $add((int) $row['target_owner'], (int) $row['owner'], (int) $row['n'], (float) $row['v']);
-        }
-
-        return $edges;
+        );
     }
 
     /**

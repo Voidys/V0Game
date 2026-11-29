@@ -17,6 +17,25 @@ final class UniSeasonsFields
      */
     public function fields(Language $LNG): array
     {
+        return [
+            'seasons' => $this->seasons(),
+            'cosmetics' => [
+                'cosmetics_enabled' => [
+                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'transform' => 'bool',
+                    'default' => false,
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Field definitions of the category seasons.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function seasons(): array
+    {
         $seasons = [
             'seasons_enabled' => [
                 'type' => ConfigFieldSchema::TYPE_CHECKBOX,
@@ -38,6 +57,17 @@ final class UniSeasonsFields
                 'default' => true,
             ];
         }
+        return $seasons + $this->seasonLimits();
+    }
+
+    /**
+     * Badge, fight cap and fight value limits of the category seasons.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private function seasonLimits(): array
+    {
+        $seasons = [];
         $seasons['season_badges_top'] = [
             'type' => ConfigFieldSchema::TYPE_NUMBER,
             'transform' => 'int',
@@ -73,15 +103,6 @@ final class UniSeasonsFields
             'default' => 50000,
         ];
 
-        return [
-            'seasons' => $seasons,
-            'cosmetics' => [
-                'cosmetics_enabled' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
-                    'transform' => 'bool',
-                    'default' => false,
-                ],
-            ],
-        ];
+        return $seasons;
     }
 }

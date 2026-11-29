@@ -50,6 +50,8 @@ class BattleHallFilter
     private int $_location = 0;
 
     /**
+     * Stores the selected filters (memorial, diplomacy, timeframe, galaxy); null or 0 means no filter.
+     *
      * @param array{memorial?:int, diplomacy?:int, timeframe?:int, galaxy?:int}|null $filterArray selected filters, null = no filter.
      */
     public function __construct(

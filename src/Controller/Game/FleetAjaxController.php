@@ -97,12 +97,39 @@ class FleetAjaxController extends AbstractGameController
     private function handleRequest()
     {
         $LNG = $this->state->LNG;
-        $UserDeuterium = $this->state->PLANET['deuterium'];
-
         $planetID = $this->input()->int('planetID');
         $targetMission = $this->input()->int('mission');
         $confirmed = $this->input()->int('confirm') == 1;
 
+        $this->checkSlotsAndPlanet($planetID);
+
+        $fleetArray = $this->fleetForMission($targetMission, $planetID);
+
+        $targetData = $this->getTargetData($targetMission, $planetID, $this->state->USER['id']);
+
+        if (empty($targetData) || ($targetData['destruyed'] != 0 && ($targetMission == Mission::Spy->value || $targetMission == Mission::Missile->value))) {
+            $this->sendData(601, $LNG['fa_planet_not_exist']);
+        }
+
+        if ($targetMission == Mission::Spy->value || $targetMission == Mission::Missile->value) {
+            $this->checkAttackRestrictions($targetMission, $targetData, $confirmed);
+        }
+
+        [$Duration, $consumption] = $this->checkFuel($fleetArray, $targetData);
+
+        if (connection_aborted()) {
+            throw new FleetAjaxAnswer(null);
+        }
+
+        $this->returnData['slots']++;
+
+        $this->dispatchFleet($fleetArray, $targetMission, $planetID, $targetData, $Duration, $consumption);
+    }
+
+    /** Slot count, vacation mode and target planet id checks; answers an error code and ends the request when one fails. */
+    private function checkSlotsAndPlanet(mixed $planetID): void
+    {
+        $LNG = $this->state->LNG;
         $activeSlots = $this->fleetFunctions()->getCurrentFleets($this->state->USER['id']);
         $maxSlots = $this->fleetFunctions()->getMaxFleetSlots($this->state->USER);
 
@@ -119,19 +146,19 @@ class FleetAjaxController extends AbstractGameController
         if ($maxSlots <= $activeSlots) {
             $this->sendData(612, $LNG['fa_no_more_slots']);
         }
+    }
 
-        $fleetArray = $this->fleetForMission($targetMission, $planetID);
-
-        $targetData = $this->getTargetData($targetMission, $planetID, $this->state->USER['id']);
-
-        if (empty($targetData) || ($targetData['destruyed'] != 0 && ($targetMission == Mission::Spy->value || $targetMission == Mission::Missile->value))) {
-            $this->sendData(601, $LNG['fa_planet_not_exist']);
-        }
-
-        if ($targetMission == Mission::Spy->value || $targetMission == Mission::Missile->value) {
-            $this->checkAttackRestrictions($targetMission, $targetData, $confirmed);
-        }
-
+    /**
+     * Flight duration and fuel consumption of the shortcut fleet; answers an error code and ends the request when
+     * the planet lacks the deuterium or the fleet the room.
+     *
+     * @param array<int, int|float> $fleetArray ship id => count
+     * @param array<string, mixed> $targetData row from getTargetData()
+     * @return array{0: mixed, 1: mixed} duration, consumption
+     */
+    private function checkFuel(array $fleetArray, array $targetData): array
+    {
+        $LNG = $this->state->LNG;
         $SpeedFactor = $this->fleetFunctions()->getGameSpeedFactor();
         $Distance = $this->fleetFunctions()->getTargetDistance(
             [$this->state->PLANET['galaxy'], $this->state->PLANET['system'], $this->state->PLANET['planet']],
@@ -141,7 +168,7 @@ class FleetAjaxController extends AbstractGameController
         $Duration = $this->fleetFunctions()->getMissionDuration(Mission::Missile->value, $SpeedAllMin, $Distance, $SpeedFactor, $this->state->USER);
         $consumption = $this->fleetFunctions()->getFleetConsumption($fleetArray, $Duration, $Distance, $this->state->USER, $SpeedFactor, (int) $this->state->PLANET['id']);
 
-        $UserDeuterium -= $consumption;
+        $UserDeuterium = $this->state->PLANET['deuterium'] - $consumption;
 
         if ($UserDeuterium < 0) {
             $this->sendData(613, $LNG['fa_not_enough_fuel']);
@@ -151,13 +178,7 @@ class FleetAjaxController extends AbstractGameController
             $this->sendData(613, $LNG['fa_no_fleetroom']);
         }
 
-        if (connection_aborted()) {
-            throw new FleetAjaxAnswer(null);
-        }
-
-        $this->returnData['slots']++;
-
-        $this->dispatchFleet($fleetArray, $targetMission, $planetID, $targetData, $Duration, $consumption);
+        return [$Duration, $consumption];
     }
 
     /**
@@ -180,14 +201,7 @@ class FleetAjaxController extends AbstractGameController
                     $this->sendData(699, $LNG['sys_module_inactive']);
                 }
 
-                $ships = min($this->state->USER['spio_anz'], $this->state->PLANET[$e->column(SHIP_PROBE)]);
-
-                if (empty($ships)) {
-                    $this->sendData(611, $LNG['fa_no_spios']);
-                }
-
-                $fleetArray = [SHIP_PROBE => $ships];
-                $this->returnData['ships'][SHIP_PROBE] = $this->state->PLANET[$e->column(SHIP_PROBE)] - $ships;
+                $fleetArray = $this->probeFleet();
                 break;
             case Mission::Recycling->value:
             case Mission::PiratebaseRecycling->value:
@@ -206,11 +220,7 @@ class FleetAjaxController extends AbstractGameController
                     $this->sendData(699, $LNG['sys_module_inactive']);
                 }
 
-                $ships = $this->state->PLANET[$e->column(INTERPLANETARY_MISSILE)];
-                if (empty($ships)) {
-                    $this->sendData(611, $LNG['ma_no_missiles']);
-                }
-                $fleetArray = [INTERPLANETARY_MISSILE => $ships];
+                $fleetArray = $this->missileFleet();
                 break;
             default:
                 $this->sendData(610, $LNG['fa_not_enough_probes']);
@@ -223,6 +233,40 @@ class FleetAjaxController extends AbstractGameController
         }
 
         return $fleetArray;
+    }
+
+    /**
+     * All allowed spy probes; fills returnData['ships'] with the probes left and ends the request without any.
+     *
+     * @return array<int, int|float>
+     */
+    private function probeFleet(): array
+    {
+        $e = $this->elements();
+        $ships = min($this->state->USER['spio_anz'], $this->state->PLANET[$e->column(SHIP_PROBE)]);
+
+        if (empty($ships)) {
+            $this->sendData(611, $this->state->LNG['fa_no_spios']);
+        }
+
+        $this->returnData['ships'][SHIP_PROBE] = $this->state->PLANET[$e->column(SHIP_PROBE)] - $ships;
+
+        return [SHIP_PROBE => $ships];
+    }
+
+    /**
+     * All interplanetary missiles of the planet; ends the request without any.
+     *
+     * @return array<int, int|float>
+     */
+    private function missileFleet(): array
+    {
+        $ships = $this->state->PLANET[$this->elements()->column(INTERPLANETARY_MISSILE)];
+        if (empty($ships)) {
+            $this->sendData(611, $this->state->LNG['ma_no_missiles']);
+        }
+
+        return [INTERPLANETARY_MISSILE => $ships];
     }
 
     /**
@@ -272,6 +316,59 @@ class FleetAjaxController extends AbstractGameController
         return $fleetArray;
     }
 
+    /** Adds the sender's total points to the user row (left untouched when the lookup fails). */
+    private function loadAttackerPoints(): void
+    {
+        $db = $this->db;
+        $sql = 'SELECT total_points
+            FROM %%STATPOINTS%%
+            WHERE id_owner = :userId AND stat_type = :statType';
+
+        try {
+            $this->state->USER += $db->selectSingle($sql, [
+                ':userId' => $this->state->USER['id'],
+                ':statType' => 1,
+            ]) ?: ['total_points' => 0];
+        } catch (Exception $exception) {
+        }
+    }
+
+    /**
+     * Strong-target handling: refused without the outlaw rule, otherwise the outlaw confirmation is required
+     * (missiles end here with code 600) and the launch is marked outlaw-pending.
+     *
+     * @param array<string, mixed> $targetData row from getTargetData()
+     */
+    private function checkStrongTarget(mixed $targetMission, array $targetData, bool $confirmed): void
+    {
+        $LNG = $this->state->LNG;
+        $config = $this->configs->get();
+        if (!$config->noob_protection_outlaw) {
+            $this->sendData(604, $LNG['fa_strong_player']);
+        }
+        if (!$confirmed) {
+            $message = $targetMission == Mission::Missile->value
+                ? 'fl_attack_confirm_outlaw'
+                : 'fl_spy_confirm_outlaw';
+            $targetPlayerData = $this->playerLookup()->getPlayerById($targetData['id_owner']);
+            $this->sendData(
+                602,
+                $LNG->format(
+                    $message,
+                    $targetPlayerData['username'],
+                ),
+            );
+        }
+
+        if ($targetMission == Mission::Missile->value) {
+            // Function is used for checks only, the actual fleet will be send in ShowFleetMissilePage
+            $this->sendData(600, '');
+        }
+
+        // written by dispatchFleet() once every other check passed (a refused launch must not mark the sender)
+        $this->outlawPending = true;
+    }
+
     /**
      * Target checks for spy and missile shortcuts: attack permission, vacation, newbie/strong-player protection (a
      * strong player needs the outlaw confirmation, which also marks the sender as outlaw and counts the activation),
@@ -298,17 +395,7 @@ class FleetAjaxController extends AbstractGameController
         ) {
             $this->sendData(605, $LNG['fl_player_is_returning']);
         }
-        $sql = 'SELECT total_points
-            FROM %%STATPOINTS%%
-            WHERE id_owner = :userId AND stat_type = :statType';
-
-        try {
-            $this->state->USER += $db->selectSingle($sql, [
-                ':userId' => $this->state->USER['id'],
-                ':statType' => 1,
-            ]) ?: ['total_points' => 0];
-        } catch (Exception $exception) {
-        }
+        $this->loadAttackerPoints();
 
         $IsNoobProtec = $this->protectionRules()->checkNoobProtectionFor($this->models()->user($this->state->USER), $this->models()->user($targetData));
 
@@ -317,31 +404,7 @@ class FleetAjaxController extends AbstractGameController
         }
 
         if ($IsNoobProtec['StrongPlayer']) {
-            $config = $this->configs->get();
-            if (!$config->noob_protection_outlaw) {
-                $this->sendData(604, $LNG['fa_strong_player']);
-            }
-            if (!$confirmed) {
-                $message = $targetMission == Mission::Missile->value
-                    ? 'fl_attack_confirm_outlaw'
-                    : 'fl_spy_confirm_outlaw';
-                $targetPlayerData = $this->playerLookup()->getPlayerById($targetData['id_owner']);
-                $this->sendData(
-                    602,
-                    $LNG->format(
-                        $message,
-                        $targetPlayerData['username'],
-                    ),
-                );
-            }
-
-            if ($targetMission == Mission::Missile->value) {
-                // Function is used for checks only, the actual fleet will be send in ShowFleetMissilePage
-                $this->sendData(600, '');
-            }
-
-            // written by dispatchFleet() once every other check passed (a refused launch must not mark the sender)
-            $this->outlawPending = true;
+            $this->checkStrongTarget($targetMission, $targetData, $confirmed);
         }
 
         if ($targetMission == Mission::Missile->value) {
@@ -352,6 +415,53 @@ class FleetAjaxController extends AbstractGameController
         if ($this->state->USER['id'] == $targetData['id_owner']) {
             $this->sendData(618, $LNG['fa_not_spy_yourself']);
         }
+    }
+
+    /** Writes the outlaw time of the sender and counts the activation. */
+    private function markSenderOutlaw(): void
+    {
+        $this->db->update('UPDATE %%USERS%% SET outlaw_time = :outlawTime WHERE id = :userId;', [
+            ':outlawTime'   => $this->state->runtime->timestamp,
+            ':userId'       => $this->state->USER['id'],
+        ]);
+        (new AdvancedStatsHandler($this->db, $this->configs, $this->state))->increment($this->state->USER['id'], AdvancedStatsEnum::OUTLAW_ACTIVATIONS);
+    }
+
+    /**
+     * Hands the shortcut fleet to the fleet sender (zero cargo, no hold or return offset).
+     *
+     * @param array<int, int|float> $fleetArray ship id => count
+     * @param array<string, mixed> $targetData row from getTargetData()
+     * @param array<int, int> $fleetResource cargo per resource id
+     * @param array{0: int, 1: int, 2: int} $times start, stay and end time
+     */
+    private function sendShortcutFleet(array $fleetArray, mixed $targetMission, mixed $planetID, array $targetData, array $fleetResource, array $times, mixed $consumption): void
+    {
+        [$fleetStartTime, $fleetStayTime, $fleetEndTime] = $times;
+        $this->fleetFunctions()->sendFleet(
+            $fleetArray,
+            $targetMission,
+            $this->state->USER['id'],
+            $this->state->PLANET['id'],
+            $this->state->PLANET['galaxy'],
+            $this->state->PLANET['system'],
+            $this->state->PLANET['planet'],
+            $this->state->PLANET['planet_type'],
+            $targetData['id_owner'],
+            $planetID,
+            $targetData['galaxy'],
+            $targetData['system'],
+            $targetData['planet'],
+            $targetData['planet_type'],
+            $fleetResource,
+            $fleetStartTime,
+            $fleetStayTime,
+            $fleetEndTime,
+            0,
+            0,
+            0,
+            $consumption,
+        );
     }
 
     /**
@@ -381,55 +491,39 @@ class FleetAjaxController extends AbstractGameController
         }
 
         if ($this->outlawPending) {
-            $this->db->update('UPDATE %%USERS%% SET outlaw_time = :outlawTime WHERE id = :userId;', [
-                ':outlawTime'   => $this->state->runtime->timestamp,
-                ':userId'       => $this->state->USER['id'],
-            ]);
-            (new AdvancedStatsHandler($this->db, $this->configs, $this->state))->increment($this->state->USER['id'], AdvancedStatsEnum::OUTLAW_ACTIVATIONS);
+            $this->markSenderOutlaw();
         }
 
         $shipID = array_keys($fleetArray);
         $this->state->PLANET['deuterium'] -= $consumption;
 
-        $this->fleetFunctions()->sendFleet(
-            $fleetArray,
-            $targetMission,
-            $this->state->USER['id'],
-            $this->state->PLANET['id'],
-            $this->state->PLANET['galaxy'],
-            $this->state->PLANET['system'],
-            $this->state->PLANET['planet'],
-            $this->state->PLANET['planet_type'],
-            $targetData['id_owner'],
-            $planetID,
-            $targetData['galaxy'],
-            $targetData['system'],
-            $targetData['planet'],
-            $targetData['planet_type'],
-            $fleetResource,
-            $fleetStartTime,
-            $fleetStayTime,
-            $fleetEndTime,
-            0,
-            0,
-            0,
-            $consumption,
-        );
+        $this->sendShortcutFleet($fleetArray, $targetMission, $planetID, $targetData, $fleetResource, [$fleetStartTime, $fleetStayTime, $fleetEndTime], $consumption);
         // spying (or any aggressive shortcut) ends the returning-player protection of the sender
         $this->returningPlayers()->endProtection((int) $this->state->USER['universe'], (int) $this->state->USER['id']);
 
-        $this->sendData(
-            600,
-            sprintf(
-                '%s %d %s %s %d:%d:%d ...',
-                $LNG['fa_sending'],
-                (int) floor(array_sum($fleetArray)),
-                $LNG['tech'][$shipID[0]],
-                $LNG['gl_to'],
-                (int) $targetData['galaxy'],
-                (int) $targetData['system'],
-                (int) $targetData['planet'],
-            ),
+        $this->sendData(600, $this->sendingMessage($fleetArray, $targetData, $shipID));
+    }
+
+    /**
+     * The "sending ..." message of the shortcut fleet.
+     *
+     * @param array<int, int|float> $fleetArray ship id => count
+     * @param array<string, mixed> $targetData row from getTargetData()
+     * @param array<int, int|string> $shipID ship ids of the fleet
+     */
+    private function sendingMessage(array $fleetArray, array $targetData, array $shipID): string
+    {
+        $LNG = $this->state->LNG;
+
+        return sprintf(
+            '%s %d %s %s %d:%d:%d ...',
+            $LNG['fa_sending'],
+            (int) floor(array_sum($fleetArray)),
+            $LNG['tech'][$shipID[0]],
+            $LNG['gl_to'],
+            (int) $targetData['galaxy'],
+            (int) $targetData['system'],
+            (int) $targetData['planet'],
         );
     }
 

@@ -112,40 +112,11 @@ abstract class AbstractAccountController implements GameControllerInterface, Mod
     {
         $ACCOUNT = $this->state->ACCOUNT;
         $THEME = $this->state->THEME;
-        $LNG = $this->state->LNG;
         $config = $this->configs->get();
 
         $data = [];
         if ($this->getWindow() !== 'ajax') {
-            $LNG->includeData(['INGAME', 'ACCOUNT']);
-            $serverTime = new DateTime('now');
-            $userTime = $serverTime;
-            if (isset($ACCOUNT['timezone'])) {
-                try {
-                    $userTime = new DateTime('now', new DateTimeZone($ACCOUNT['timezone']));
-                } catch (Exception $e) {
-                    $userTime = $serverTime;
-                }
-            }
-
-            $deletion = false;
-            if ($ACCOUNT['db_deaktjava']) {
-                $deletion = $LNG->format('tn_delete_mode', $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->accountUtil()->getDeletionDate($ACCOUNT['db_deaktjava'], $config), $ACCOUNT['timezone']));
-            }
-            $data = [
-                'delete' => $deletion,
-                'authlevel' => $ACCOUNT['authlevel'],
-                'userID' => $ACCOUNT['id'],
-                'bodyclass' => $this->getWindow(),
-                'game_name' => $config->game_name,
-                'uni_name' => $config->uni_name,
-                'debug' => $config->debug,
-                'version' => $config->version,
-                'date' => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', $this->state->runtime->timestamp)),
-                'REV' => substr($config->version, -4),
-                'Offset' => $userTime->getOffset() - $serverTime->getOffset(),
-                'themeSettings' => $THEME->getStyleSettings(),
-            ];
+            $data = $this->shellHeaderData();
         }
 
         if (!empty($ACCOUNT['guest'])) {
@@ -168,6 +139,49 @@ abstract class AbstractAccountController implements GameControllerInterface, Mod
             'TIMEZONESTRING'    => $ACCOUNT['timezone'],
             'signalColors'      => $ACCOUNT['signalColors'],
         ]);
+    }
+
+    /**
+     * Variables of the account shell header (account name, deletion notice, server time offset, theme settings).
+     *
+     * @return array<string, mixed>
+     */
+    private function shellHeaderData(): array
+    {
+        $ACCOUNT = $this->state->ACCOUNT;
+        $THEME = $this->state->THEME;
+        $LNG = $this->state->LNG;
+        $config = $this->configs->get();
+
+        $LNG->includeData(['INGAME', 'ACCOUNT']);
+        $serverTime = new DateTime('now');
+        $userTime = $serverTime;
+        if (isset($ACCOUNT['timezone'])) {
+            try {
+                $userTime = new DateTime('now', new DateTimeZone($ACCOUNT['timezone']));
+            } catch (Exception $e) {
+                $userTime = $serverTime;
+            }
+        }
+
+        $deletion = false;
+        if ($ACCOUNT['db_deaktjava']) {
+            $deletion = $LNG->format('tn_delete_mode', $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->accountUtil()->getDeletionDate($ACCOUNT['db_deaktjava'], $config), $ACCOUNT['timezone']));
+        }
+        return [
+            'delete' => $deletion,
+            'authlevel' => $ACCOUNT['authlevel'],
+            'userID' => $ACCOUNT['id'],
+            'bodyclass' => $this->getWindow(),
+            'game_name' => $config->game_name,
+            'uni_name' => $config->uni_name,
+            'debug' => $config->debug,
+            'version' => $config->version,
+            'date' => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', $this->state->runtime->timestamp)),
+            'REV' => substr($config->version, -4),
+            'Offset' => $userTime->getOffset() - $serverTime->getOffset(),
+            'themeSettings' => $THEME->getStyleSettings(),
+        ];
     }
 
     /**

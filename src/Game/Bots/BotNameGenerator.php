@@ -69,53 +69,62 @@ class BotNameGenerator
         return $list[random_int(0, count($list) - 1)];
     }
 
-    /** One random handle in one of ten styles (word combinations, first names, numbers/years, suffixes, sometimes leetspeak), max 24 characters; availability is not checked. */
-    private static function candidate(): string
+    /** Optional number suffix of a handle: a small number, a birth year, three digits or nothing. */
+    private static function numberSuffix(): string
     {
-        $number = static function (): string {
-            return match (random_int(0, 5)) {
-                0 => (string) random_int(1, 99),
-                1 => (string) random_int(70, 99),
-                2 => (string) random_int(1985, 2012),
-                3 => (string) random_int(1, 9),
-                4 => (string) random_int(100, 999),
-                default => '',
-            };
+        return match (random_int(0, 5)) {
+            0 => (string) random_int(1, 99),
+            1 => (string) random_int(70, 99),
+            2 => (string) random_int(1985, 2012),
+            3 => (string) random_int(1, 9),
+            4 => (string) random_int(100, 999),
+            default => '',
         };
+    }
 
-        $style = random_int(0, 9);
+    /** Builds a handle in one of ten styles (word, first name, suffix and number combinations). */
+    private static function styledName(int $style): string
+    {
         switch ($style) {
             case 0:
-                $name = self::pick(self::WORDS) . self::pick(self::WORDS) . $number();
+                $name = self::pick(self::WORDS) . self::pick(self::WORDS) . self::numberSuffix();
                 break;
             case 1:
                 $name = self::pick(self::WORDS) . '_' . self::pick(self::WORDS);
                 break;
             case 2:
-                $name = self::pick(self::FIRST_NAMES) . $number();
+                $name = self::pick(self::FIRST_NAMES) . self::numberSuffix();
                 break;
             case 3:
-                $name = self::pick(self::FIRST_NAMES) . '_' . self::pick(self::WORDS) . $number();
+                $name = self::pick(self::FIRST_NAMES) . '_' . self::pick(self::WORDS) . self::numberSuffix();
                 break;
             case 4:
-                $name = self::pick(self::WORDS) . $number();
+                $name = self::pick(self::WORDS) . self::numberSuffix();
                 break;
             case 5:
                 $name = ucfirst(self::pick(self::WORDS)) . ucfirst(self::pick(self::WORDS));
                 break;
             case 6:
-                $name = ucfirst(self::pick(self::FIRST_NAMES)) . ucfirst(self::pick(self::WORDS)) . $number();
+                $name = ucfirst(self::pick(self::FIRST_NAMES)) . ucfirst(self::pick(self::WORDS)) . self::numberSuffix();
                 break;
             case 7:
                 $name = self::pick(self::WORDS) . '.' . self::pick(self::FIRST_NAMES);
                 break;
             case 8:
-                $name = strtoupper(self::pick(self::WORDS)) . $number();
+                $name = strtoupper(self::pick(self::WORDS)) . self::numberSuffix();
                 break;
             default:
                 $name = self::pick(self::FIRST_NAMES) . self::pick(self::SUFFIXES);
                 break;
         }
+
+        return $name;
+    }
+
+    /** One random handle in one of ten styles (word combinations, first names, numbers/years, suffixes, sometimes leetspeak), max 24 characters; availability is not checked. */
+    private static function candidate(): string
+    {
+        $name = self::styledName(random_int(0, 9));
 
         // some handles get leetspeak, like real gamers do
         if (random_int(1, 100) <= 8) {

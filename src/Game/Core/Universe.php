@@ -129,66 +129,83 @@ class Universe
 
     private function defineCurrentUniverse()
     {
-        $universe = null;
         if ($this->state->runtime->mode === 'INSTALL' || $this->state->runtime->mode === 'UPGRADE') {
             // Installer are always in the first universe.
             return ROOT_UNI;
         }
 
         if (count($this->availableUniverses()) != 1) {
-            if ($this->state->runtime->mode == 'LOGIN') {
-                if (isset($this->state->requestInput['uni'])) {
-                    $universe = (int) $this->state->requestInput['uni'];
-                }
-            } elseif ($this->state->runtime->mode == 'ADMIN' && $this->sessions?->attribute('admin_uni') !== null) {
-                $universe = (int) $this->sessions->attribute('admin_uni');
-            }
-
-            if (is_null($universe)) {
-                if (UNIS_WILDCAST) {
-                    $temp = explode('.', $this->state->requestServer['HTTP_HOST']);
-                    $temp = substr($temp[0], 3);
-                    if (is_numeric($temp)) {
-                        $universe = $temp;
-                    } else {
-                        $universe = ROOT_UNI;
-                    }
-                } else {
-                    if (isset($this->state->requestServer['REDIRECT_UNI'])) {
-                        // Apache - faster then preg_match
-                        $universe = $this->state->requestServer["REDIRECT_UNI"];
-                    } elseif (isset($this->state->requestServer['REDIRECT_REDIRECT_UNI'])) {
-                        // Patch for www.top-hoster.de - Hoster
-                        $universe = $this->state->requestServer["REDIRECT_REDIRECT_UNI"];
-                    } elseif (preg_match('!/uni([0-9]+)/!', $this->state->runtime->httpPath, $match)) {
-                        if (isset($match[1])) {
-                            $universe = $match[1];
-                        }
-                    } else {
-                        $universe = ROOT_UNI;
-                    }
-                }
-
-                if (!isset($universe) || !$this->exists($universe)) {
-                    (new HTTP($this->state))->redirectToUniverse(ROOT_UNI);
-                }
-            }
+            $universe = $this->universeOfMultiUniverseRequest();
         } else {
-            if ($this->state->runtime->httpRoot != $this->state->runtime->httpBase) {
-                (new HTTP($this->state))->redirectTo($this->state->runtime->protocol . $this->state->runtime->httpHost . $this->state->runtime->httpBase . $this->state->runtime->httpFile, true);
-            }
-            if ($this->state->runtime->mode == 'LOGIN') {
-                if (isset($this->state->requestInput['uni'])) {
-                    $universe = (int) $this->state->requestInput['uni'];
-                }
-            }
-            if (is_null($universe)) {
-                $universe = ROOT_UNI;
-            }
+            $universe = $this->universeOfSingleUniverseRequest();
         }
 
         // unknown universe ids (e.g. ?uni=99) fall back to the default universe
         if (!$this->exists($universe)) {
+            $universe = ROOT_UNI;
+        }
+
+        return $universe;
+    }
+
+    /** Resolves the requested universe when several exist (login/admin selection, wildcard host, rewrite or path). */
+    private function universeOfMultiUniverseRequest(): mixed
+    {
+        $universe = null;
+        if ($this->state->runtime->mode == 'LOGIN') {
+            if (isset($this->state->requestInput['uni'])) {
+                $universe = (int) $this->state->requestInput['uni'];
+            }
+        } elseif ($this->state->runtime->mode == 'ADMIN' && $this->sessions?->attribute('admin_uni') !== null) {
+            $universe = (int) $this->sessions->attribute('admin_uni');
+        }
+
+        if (is_null($universe)) {
+            if (UNIS_WILDCAST) {
+                $temp = explode('.', $this->state->requestServer['HTTP_HOST']);
+                $temp = substr($temp[0], 3);
+                if (is_numeric($temp)) {
+                    $universe = $temp;
+                } else {
+                    $universe = ROOT_UNI;
+                }
+            } else {
+                if (isset($this->state->requestServer['REDIRECT_UNI'])) {
+                    // Apache - faster then preg_match
+                    $universe = $this->state->requestServer["REDIRECT_UNI"];
+                } elseif (isset($this->state->requestServer['REDIRECT_REDIRECT_UNI'])) {
+                    // Patch for www.top-hoster.de - Hoster
+                    $universe = $this->state->requestServer["REDIRECT_REDIRECT_UNI"];
+                } elseif (preg_match('!/uni([0-9]+)/!', $this->state->runtime->httpPath, $match)) {
+                    if (isset($match[1])) {
+                        $universe = $match[1];
+                    }
+                } else {
+                    $universe = ROOT_UNI;
+                }
+            }
+
+            if (!isset($universe) || !$this->exists($universe)) {
+                (new HTTP($this->state))->redirectToUniverse(ROOT_UNI);
+            }
+        }
+
+        return $universe;
+    }
+
+    /** Resolves the requested universe when only one exists (redirects to the canonical base URL if needed). */
+    private function universeOfSingleUniverseRequest(): mixed
+    {
+        $universe = null;
+        if ($this->state->runtime->httpRoot != $this->state->runtime->httpBase) {
+            (new HTTP($this->state))->redirectTo($this->state->runtime->protocol . $this->state->runtime->httpHost . $this->state->runtime->httpBase . $this->state->runtime->httpFile, true);
+        }
+        if ($this->state->runtime->mode == 'LOGIN') {
+            if (isset($this->state->requestInput['uni'])) {
+                $universe = (int) $this->state->requestInput['uni'];
+            }
+        }
+        if (is_null($universe)) {
             $universe = ROOT_UNI;
         }
 

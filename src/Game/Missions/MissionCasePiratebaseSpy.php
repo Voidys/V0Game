@@ -40,12 +40,7 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
      */
     public function TargetEvent()
     {
-        $db = $this->db;
-
-        $sql = "SELECT * FROM %%PIRATE_BASES%% WHERE `id` = :baseId FOR UPDATE;";
-        $targetBase = $db->selectSingle($sql, [
-            ':baseId' => $this->_fleet['end_id'],
-        ]);
+        $targetBase = $this->lockTargetBase();
 
         // return fleet if the base is gone (removed or refreshed since launch)
         if ($targetBase == false) {
@@ -55,12 +50,7 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
             return;
         }
 
-        $sql = "SELECT * FROM %%USERS%% u 
-            INNER JOIN %%USERS_SETTINGS%% us ON u.`id` = us.`user_id` 
-            WHERE u.`id` = :userId;";
-        $senderUser = $db->selectSingle($sql, [
-            ':userId'   => $this->_fleet['owner'],
-        ]);
+        $senderUser = $this->loadSenderUser();
         $LNG = $this->getLanguage($senderUser['lang']);
 
         $fleetAmount = $this->_fleet['ship_amount'];
@@ -84,7 +74,58 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
         // determine if the spy report detects ships or deff
         $danger = $this->getDangerValue($spyData);
 
-        $reportData = [
+        $reportData = $this->buildReportData($LNG, $spyData, $danger, $smallCargoNeeded, $largeCargoNeeded, $stbSettings, $targetChance, $spyChance, $totalShipDefCount);
+
+        $this->sendReport($reportData, $LNG);
+
+        if ($totalShipDefCount > 0 && $targetChance >= $spyChance) {
+            $this->destroyProbes($fleetAmount);
+        } else {
+            $this->setState(FLEET_RETURN);
+            $this->SaveFleet();
+        }
+    }
+
+    /**
+     * Reads and locks the pirate base the probes fly to.
+     *
+     * @return array<string, mixed>|false false when the base is gone
+     */
+    private function lockTargetBase()
+    {
+        $db = $this->db;
+        $sql = "SELECT * FROM %%PIRATE_BASES%% WHERE `id` = :baseId FOR UPDATE;";
+        return $db->selectSingle($sql, [
+            ':baseId' => $this->_fleet['end_id'],
+        ]);
+    }
+
+    /**
+     * Reads the probe owner with the settings.
+     *
+     * @return array<string, mixed>
+     */
+    private function loadSenderUser()
+    {
+        $db = $this->db;
+        $sql = "SELECT * FROM %%USERS%% u 
+            INNER JOIN %%USERS_SETTINGS%% us ON u.`id` = us.`user_id` 
+            WHERE u.`id` = :userId;";
+        return $db->selectSingle($sql, [
+            ':userId'   => $this->_fleet['owner'],
+        ]);
+    }
+
+    /**
+     * Builds the spy report data of a pirate base.
+     *
+     * @param array<int, array<int, int|float|string>> $spyData class id => element id => amount
+     * @param array<string, mixed> $stbSettings Scavengers Tool Box settings of the sender
+     * @return array<string, mixed>
+     */
+    private function buildReportData(\App\Game\Core\Language $LNG, array $spyData, int|float $danger, mixed $smallCargoNeeded, mixed $largeCargoNeeded, array $stbSettings, int $targetChance, int $spyChance, int|float $totalShipDefCount): array
+    {
+        return [
             'targetUserName'    => $LNG['type_planet_4'],
             'time'              => $this->_fleet['stay_time'],
             'stbEnabled'        => $stbSettings['stb_enabled'],
@@ -108,15 +149,6 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
             'totalShipDefCount' => $totalShipDefCount,
             'isBattleSim'       => ENABLE_SIMULATOR_LINK == true && $this->viewHelpers()->isModuleAvailable(MODULE_SIMULATOR),
         ];
-
-        $this->sendReport($reportData, $LNG);
-
-        if ($totalShipDefCount > 0 && $targetChance >= $spyChance) {
-            $this->destroyProbes($fleetAmount);
-        } else {
-            $this->setState(FLEET_RETURN);
-            $this->SaveFleet();
-        }
     }
 
     /**

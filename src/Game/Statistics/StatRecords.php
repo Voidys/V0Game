@@ -5,6 +5,7 @@ namespace App\Game\Statistics;
 use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
 use App\Game\Model\ElementCatalog;
+use Doctrine\DBAL\Query\QueryBuilder;
 
 /**
  * The records table of the statistics: highest tech levels and building levels with their holders.
@@ -78,37 +79,10 @@ class StatRecords
             return [];
         }
 
-        $maxSelect = [];
-        foreach ($columns as $element => $column) {
-            $maxSelect[] = "MAX(" . ($isPlanet ? 'p.' : '') . "`$column`) AS `m$element`";
-        }
-        $maxQuery = $db->qb()->select(...$maxSelect);
-        if ($isPlanet) {
-            $maxQuery->from($db->table('PLANETS'), 'p')
-                ->join('p', $db->table('USERS'), 'u', 'p.id_owner = u.id')
-                ->where('p.universe = :universe')
-                ->andWhere('p.destruyed = 0')
-                ->andWhere('u.authlevel < :level')
-                ->andWhere('u.bana = 0');
-        } else {
-            $maxQuery->from($db->table('USERS'))
-                ->where('universe = :universe')
-                ->andWhere('authlevel < :level')
-                ->andWhere('bana = 0');
-        }
-        $max = $db->fetchRow($maxQuery->setParameter('universe', $uni)->setParameter('level', $level));
+        $max = $this->loadMaxima($columns, $isPlanet, $uni, $level);
 
         $wanted = [];
-        $holderQuery = $db->qb()->from($db->table($table))->where('universe = :universe')->setParameter('universe', $uni);
-        // the same players as for the maxima: no hidden staff, no banned players (they could tie the record)
-        if ($isPlanet) {
-            $holderQuery->andWhere('destruyed = 0')
-                ->andWhere('id_owner IN (SELECT id FROM ' . $db->table('USERS') . ' WHERE authlevel < :level AND bana = 0)');
-        } else {
-            $holderQuery->andWhere('authlevel < :level')->andWhere('bana = 0');
-        }
-        $holderQuery->setParameter('level', $level);
-        $holderQuery->addSelect('`' . $idColumn . '` AS `id`');
+        $holderQuery = $this->holderQuery($table, $idColumn, $isPlanet, $uni, $level);
         $conditions = [];
         foreach ($columns as $element => $column) {
             $value = $max['m' . $element] ?? null;
@@ -124,6 +98,64 @@ class StatRecords
 
         $rows = $db->fetchAll($holderQuery->andWhere($holderQuery->expr()->or(...$conditions)));
 
+        return $this->collectHolders($wanted, $rows, $isPlanet);
+    }
+
+    /**
+     * The maximum per column among the rows that count (users below the stat level, for planets their standing planets).
+     *
+     * @param array<mixed> $columns element id => column name
+     * @return array<string, mixed>|false the row of maxima (`m<element id>`)
+     */
+    private function loadMaxima(array $columns, bool $isPlanet, int $uni, mixed $level): array|false
+    {
+        $maxSelect = [];
+        foreach ($columns as $element => $column) {
+            $maxSelect[] = "MAX(" . ($isPlanet ? 'p.' : '') . "`$column`) AS `m$element`";
+        }
+        $maxQuery = $this->db->qb()->select(...$maxSelect);
+        if ($isPlanet) {
+            $maxQuery->from($this->db->table('PLANETS'), 'p')
+                ->join('p', $this->db->table('USERS'), 'u', 'p.id_owner = u.id')
+                ->where('p.universe = :universe')
+                ->andWhere('p.destruyed = 0')
+                ->andWhere('u.authlevel < :level')
+                ->andWhere('u.bana = 0');
+        } else {
+            $maxQuery->from($this->db->table('USERS'))
+                ->where('universe = :universe')
+                ->andWhere('authlevel < :level')
+                ->andWhere('bana = 0');
+        }
+        return $this->db->fetchRow($maxQuery->setParameter('universe', $uni)->setParameter('level', $level));
+    }
+
+    /** Query for the holders of the maxima: the same players as for the maxima, no hidden staff and no banned players. */
+    private function holderQuery(string $table, string $idColumn, bool $isPlanet, int $uni, mixed $level): QueryBuilder
+    {
+        $holderQuery = $this->db->qb()->from($this->db->table($table))->where('universe = :universe')->setParameter('universe', $uni);
+        // the same players as for the maxima: no hidden staff, no banned players (they could tie the record)
+        if ($isPlanet) {
+            $holderQuery->andWhere('destruyed = 0')
+                ->andWhere('id_owner IN (SELECT id FROM ' . $this->db->table('USERS') . ' WHERE authlevel < :level AND bana = 0)');
+        } else {
+            $holderQuery->andWhere('authlevel < :level')->andWhere('bana = 0');
+        }
+        $holderQuery->setParameter('level', $level);
+        $holderQuery->addSelect('`' . $idColumn . '` AS `id`');
+
+        return $holderQuery;
+    }
+
+    /**
+     * Groups the holder rows per element (planets: one row per owner).
+     *
+     * @param array<int|string, mixed> $wanted element id => maximum
+     * @param array<mixed> $rows
+     * @return array<mixed> list (per element) of rows [id, level, 0 => element id]
+     */
+    private function collectHolders(array $wanted, array $rows, bool $isPlanet): array
+    {
         $result = [];
         foreach ($wanted as $element => $value) {
             $dataFinal = [];

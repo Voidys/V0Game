@@ -103,6 +103,7 @@ export function autocomplete(input, { source, onSelect, minLength = 2, delay = 2
   let items = [];
   let active = -1;
 
+  /** Redraws the autocomplete list with category headings and the highlighted active item. */
   const render = () => {
     list.innerHTML = '';
     let category = null;

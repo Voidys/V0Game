@@ -35,8 +35,6 @@ class CronjobController extends AbstractAdminController
     #[GameRoute('admin', 'admin/cron/new', 'cronjob', 'create', ['POST'])]
     public function save(): Response
     {
-        $LNG = $this->state->LNG;
-        $db = $this->db;
         $post_id = $this->input()->int('id');
         $post_name = $this->input()->string('name');
         $post_min = $this->checkPostData('min', 59);
@@ -45,61 +43,10 @@ class CronjobController extends AbstractAdminController
         $post_dow = $this->checkPostData('dow', 6);
         $post_dom = $this->checkPostData('dom', 31);
         $post_class = $this->input()->string('class');
-        $error_msg = [];
-
-        if ($post_name == '') {
-            $error_msg[] = $LNG['cronjob_error_name'];
-        }
-        if ($post_min === false) {
-            $error_msg[] = $LNG['cronjob_error_min'];
-        }
-        if ($post_hours === false) {
-            $error_msg[] = $LNG['cronjob_error_hours'];
-        }
-        if ($post_month === false) {
-            $error_msg[] = $LNG['cronjob_error_month'];
-        }
-        if ($post_dow === false) {
-            $error_msg[] = $LNG['cronjob_error_dow'];
-        }
-        if ($post_dom === false) {
-            $error_msg[] = $LNG['cronjob_error_dom'];
-        }
-        if ($post_class == '') {
-            $error_msg[] = $LNG['cronjob_error_class'];
-        } elseif (!preg_match('/^[A-Za-z][A-Za-z0-9]*$/', $post_class) || !file_exists('src/Game/Cronjob/' . ucfirst($post_class) . '.php')) {
-            $error_msg[] = $LNG['cronjob_error_filenotfound'] . 'src/Game/Cronjob/' . ucfirst($post_class) . '.php';
-        }
+        $error_msg = $this->validateJobFields($post_name, $post_min, $post_hours, $post_month, $post_dow, $post_dom, $post_class);
 
         if (count($error_msg) == 0) {
-            if ($post_id != 0) {
-                $db->update(
-                    "UPDATE %%CRONJOBS%% SET name = :name, min = :min, hours = :hours, month = :month, dow = :dow, dom = :dom, class = :class WHERE cronjobID = :cronjobID;",
-                    [
-                        ':name' => $post_name,
-                        ':min' => $post_min,
-                        ':hours' => $post_hours,
-                        ':month' => $post_month,
-                        ':dow' => $post_dow,
-                        ':dom' => $post_dom,
-                        ':class' => $post_class,
-                        ':cronjobID' => $post_id,
-                    ],
-                );
-            } else {
-                $db->insert(
-                    "INSERT INTO %%CRONJOBS%% SET name = :name, min = :min, hours = :hours, month = :month, dow = :dow, dom = :dom, class = :class;",
-                    [
-                        ':name' => $post_name,
-                        ':min' => $post_min,
-                        ':hours' => $post_hours,
-                        ':month' => $post_month,
-                        ':dow' => $post_dow,
-                        ':dom' => $post_dom,
-                        ':class' => $post_class,
-                    ],
-                );
-            }
+            $this->storeJob($post_id, $post_name, $post_min, $post_hours, $post_month, $post_dow, $post_dom, $post_class);
 
             return $this->redirectToRoute('admin_cronjob_show');
         }
@@ -268,6 +215,77 @@ class CronjobController extends AbstractAdminController
     }
 
     /**
+     * Checks the posted job fields.
+     *
+     * @return list<string> error messages (empty when everything is valid)
+     */
+    private function validateJobFields(string $post_name, mixed $post_min, mixed $post_hours, mixed $post_month, mixed $post_dow, mixed $post_dom, string $post_class): array
+    {
+        $LNG = $this->state->LNG;
+        $error_msg = [];
+
+        if ($post_name == '') {
+            $error_msg[] = $LNG['cronjob_error_name'];
+        }
+        if ($post_min === false) {
+            $error_msg[] = $LNG['cronjob_error_min'];
+        }
+        if ($post_hours === false) {
+            $error_msg[] = $LNG['cronjob_error_hours'];
+        }
+        if ($post_month === false) {
+            $error_msg[] = $LNG['cronjob_error_month'];
+        }
+        if ($post_dow === false) {
+            $error_msg[] = $LNG['cronjob_error_dow'];
+        }
+        if ($post_dom === false) {
+            $error_msg[] = $LNG['cronjob_error_dom'];
+        }
+        if ($post_class == '') {
+            $error_msg[] = $LNG['cronjob_error_class'];
+        } elseif (!preg_match('/^[A-Za-z][A-Za-z0-9]*$/', $post_class) || !file_exists('src/Game/Cronjob/' . ucfirst($post_class) . '.php')) {
+            $error_msg[] = $LNG['cronjob_error_filenotfound'] . 'src/Game/Cronjob/' . ucfirst($post_class) . '.php';
+        }
+
+        return $error_msg;
+    }
+
+    /** Updates the job `$post_id`, or inserts a new job when the id is 0. */
+    private function storeJob(int $post_id, string $post_name, mixed $post_min, mixed $post_hours, mixed $post_month, mixed $post_dow, mixed $post_dom, string $post_class): void
+    {
+        $db = $this->db;
+        if ($post_id != 0) {
+            $db->update(
+                "UPDATE %%CRONJOBS%% SET name = :name, min = :min, hours = :hours, month = :month, dow = :dow, dom = :dom, class = :class WHERE cronjobID = :cronjobID;",
+                [
+                    ':name' => $post_name,
+                    ':min' => $post_min,
+                    ':hours' => $post_hours,
+                    ':month' => $post_month,
+                    ':dow' => $post_dow,
+                    ':dom' => $post_dom,
+                    ':class' => $post_class,
+                    ':cronjobID' => $post_id,
+                ],
+            );
+        } else {
+            $db->insert(
+                "INSERT INTO %%CRONJOBS%% SET name = :name, min = :min, hours = :hours, month = :month, dow = :dow, dom = :dom, class = :class;",
+                [
+                    ':name' => $post_name,
+                    ':min' => $post_min,
+                    ':hours' => $post_hours,
+                    ':month' => $post_month,
+                    ':dow' => $post_dow,
+                    ':dom' => $post_dom,
+                    ':class' => $post_class,
+                ],
+            );
+        }
+    }
+
+    /**
      * Edit form of one job (or an empty form): lists the job classes found in src/Game/Cronjob/ and fills the schedule fields. The
      * optional $error_msg is shown above the form after a failed save.
      *
@@ -275,9 +293,24 @@ class CronjobController extends AbstractAdminController
      */
     private function renderDetail(int $detail, ?array $error_msg = null): Response
     {
-        $USER = $this->state->USER;
-        $db = $this->db;
+        $context = ['avalibleCrons' => $this->availableCronClasses()];
 
+        if ($detail != 0) {
+            $context += $this->existingJobContext($detail, $error_msg);
+        } else {
+            $context += $this->newJobContext($error_msg);
+        }
+
+        return $this->render('admin/CronjobDetail.html.twig', $context);
+    }
+
+    /**
+     * Lists the job classes found in src/Game/Cronjob/.
+     *
+     * @return list<string>
+     */
+    private function availableCronClasses(): array
+    {
         $avalibleCrons = [];
 
         $dir = new DirectoryIterator('src/Game/Cronjob/');
@@ -287,51 +320,67 @@ class CronjobController extends AbstractAdminController
             }
         }
 
-        $context = ['avalibleCrons' => $avalibleCrons];
+        return $avalibleCrons;
+    }
 
-        if ($detail != 0) {
-            $CronjobRow = $db->selectSingle(
-                "SELECT * FROM %%CRONJOBS%% WHERE cronjobID = :cronjobID;",
-                [
-                    ':cronjobID' => $detail,
-                ],
-            );
-            $context += [
-                'id'           => $CronjobRow['cronjobID'],
-                'name'         => isset($this->state->requestPost['name']) ? $this->input()->string('name') : $CronjobRow['name'],
-                'min'          => isset($this->state->requestPost['min_all']) ? [0 => '*'] : (
-                    isset($this->state->requestPost['min']) ? $this->input()->stringList('min') : $this->getCronjobTimes($CronjobRow['min'], 59)
-                ),
-                'hours'        => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : (
-                    isset($this->state->requestPost['hours']) ? $this->input()->stringList('hours') : $this->getCronjobTimes($CronjobRow['hours'], 23)
-                ),
-                'dom'          => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : (
-                    isset($this->state->requestPost['dom']) ? $this->input()->stringList('dom') : $this->getCronjobTimes($CronjobRow['dom'], 31)
-                ),
-                'month'        => isset($this->state->requestPost['month_all']) ? [0 => '*'] : (
-                    isset($this->state->requestPost['month']) ? $this->input()->stringList('month') : $this->getCronjobTimes($CronjobRow['month'], 12)
-                ),
-                'dow'          => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : (
-                    isset($this->state->requestPost['dow']) ? $this->input()->stringList('dow') : $this->getCronjobTimes($CronjobRow['dow'], 6)
-                ),
-                'class'        => isset($this->state->requestPost['class']) ? $this->input()->string('class') : $CronjobRow['class'],
-                'error_msg'    => $error_msg,
-            ];
-        } else {
-            $context += [
-                'id'           => 'add',
-                'name'         => $this->input()->string('name'),
-                'min'          => isset($this->state->requestPost['min_all']) ? [0 => '*'] : $this->input()->stringList('min'),
-                'hours'        => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : $this->input()->stringList('hours'),
-                'dom'          => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : $this->input()->stringList('dom'),
-                'month'        => isset($this->state->requestPost['month_all']) ? [0 => '*'] : $this->input()->stringList('month'),
-                'dow'          => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : $this->input()->stringList('dow'),
-                'class'        => $this->input()->string('class'),
-                'error_msg'    => $error_msg,
-            ];
-        }
+    /**
+     * Form fields of an existing job: posted values win over the stored ones.
+     *
+     * @param list<string>|null $error_msg
+     * @return array<string, mixed>
+     */
+    private function existingJobContext(int $detail, ?array $error_msg): array
+    {
+        $db = $this->db;
 
-        return $this->render('admin/CronjobDetail.html.twig', $context);
+        $CronjobRow = $db->selectSingle(
+            "SELECT * FROM %%CRONJOBS%% WHERE cronjobID = :cronjobID;",
+            [
+                ':cronjobID' => $detail,
+            ],
+        );
+        return [
+            'id'           => $CronjobRow['cronjobID'],
+            'name'         => isset($this->state->requestPost['name']) ? $this->input()->string('name') : $CronjobRow['name'],
+            'min'          => isset($this->state->requestPost['min_all']) ? [0 => '*'] : (
+                isset($this->state->requestPost['min']) ? $this->input()->stringList('min') : $this->getCronjobTimes($CronjobRow['min'], 59)
+            ),
+            'hours'        => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : (
+                isset($this->state->requestPost['hours']) ? $this->input()->stringList('hours') : $this->getCronjobTimes($CronjobRow['hours'], 23)
+            ),
+            'dom'          => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : (
+                isset($this->state->requestPost['dom']) ? $this->input()->stringList('dom') : $this->getCronjobTimes($CronjobRow['dom'], 31)
+            ),
+            'month'        => isset($this->state->requestPost['month_all']) ? [0 => '*'] : (
+                isset($this->state->requestPost['month']) ? $this->input()->stringList('month') : $this->getCronjobTimes($CronjobRow['month'], 12)
+            ),
+            'dow'          => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : (
+                isset($this->state->requestPost['dow']) ? $this->input()->stringList('dow') : $this->getCronjobTimes($CronjobRow['dow'], 6)
+            ),
+            'class'        => isset($this->state->requestPost['class']) ? $this->input()->string('class') : $CronjobRow['class'],
+            'error_msg'    => $error_msg,
+        ];
+    }
+
+    /**
+     * Form fields of a new job, filled from the posted values.
+     *
+     * @param list<string>|null $error_msg
+     * @return array<string, mixed>
+     */
+    private function newJobContext(?array $error_msg): array
+    {
+        return [
+            'id'           => 'add',
+            'name'         => $this->input()->string('name'),
+            'min'          => isset($this->state->requestPost['min_all']) ? [0 => '*'] : $this->input()->stringList('min'),
+            'hours'        => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : $this->input()->stringList('hours'),
+            'dom'          => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : $this->input()->stringList('dom'),
+            'month'        => isset($this->state->requestPost['month_all']) ? [0 => '*'] : $this->input()->stringList('month'),
+            'dow'          => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : $this->input()->stringList('dow'),
+            'class'        => $this->input()->string('class'),
+            'error_msg'    => $error_msg,
+        ];
     }
 
     /**

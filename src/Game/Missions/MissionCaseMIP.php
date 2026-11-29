@@ -50,7 +50,6 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
     public function TargetEvent(): void
     {
         $e = $this->elements();
-        $db	= $this->db;
 
         $elementIDs	= array_merge($e->ids('defense'), $e->ids('missile'));
 
@@ -58,9 +57,7 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
 
         // kill fleet if target planet deleted
         if ($targetData == false) {
-            $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
-            $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], $fleetArray);
-            $this->KillFleet();
+            $this->killFleetTargetGone();
             return;
         }
 
@@ -72,22 +69,9 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
         // The interceptor column may be missing from the query (no element class) or NULL: always an integer
         $targetData[$e->column(INTERCEPTOR_MISSILE)] = (int) ($targetData[$e->column(INTERCEPTOR_MISSILE)] ?? 0);
 
-        $sql = 'SELECT us.`lang`, u.`military_tech` FROM %%USERS%% u 
-            INNER JOIN %%USERS_SETTINGS%% us ON us.`user_id` = u.`id` 
-            WHERE u.`id` = :userId;';
-        $senderData	= $db->selectSingle($sql, [
-            ':userId'	=> $this->_fleet['owner'],
-        ]);
+        $senderData = $this->loadSenderData();
 
-        if (
-            !in_array($this->_fleet['missile_target'], array_merge($e->ids('defense'), $e->ids('missile')))
-            || $this->_fleet['missile_target'] == INTERCEPTOR_MISSILE
-            || $this->_fleet['missile_target'] == 0
-        ) {
-            $primaryTarget	= MISSILE_LAUNCHER;
-        } else {
-            $primaryTarget	= $this->_fleet['missile_target'];
-        }
+        $primaryTarget = $this->choosePrimaryTarget();
 
         $targetDefensive    = [];
 
@@ -106,6 +90,62 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
         $destroyed = $this->resolveHit($senderData, $targetData, $targetDefensive, $primaryTarget);
         $this->achievementGuard()->run(fn() => $this->battleAchievements()->checkMissileAchievements($this->_fleet, $destroyed));
 
+        $this->prependReportIntro($senderData, $targetData);
+
+        $this->sendReports($senderData, $targetData);
+
+        $this->KillFleet();
+    }
+
+    /**
+     * Reads the language and attack tech of the missile owner.
+     *
+     * @return array<string, mixed>
+     */
+    private function loadSenderData()
+    {
+        $db = $this->db;
+        $sql = 'SELECT us.`lang`, u.`military_tech` FROM %%USERS%% u 
+            INNER JOIN %%USERS_SETTINGS%% us ON us.`user_id` = u.`id` 
+            WHERE u.`id` = :userId;';
+        return $db->selectSingle($sql, [
+            ':userId'	=> $this->_fleet['owner'],
+        ]);
+    }
+
+    /** Counts the missiles as lost and kills the fleet because the target planet no longer exists. */
+    private function killFleetTargetGone(): void
+    {
+        $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
+        $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], $fleetArray);
+        $this->KillFleet();
+    }
+
+    /** Element id hit first: the target chosen at launch when it is a valid defense, else the missile launcher. */
+    private function choosePrimaryTarget(): int
+    {
+        $e = $this->elements();
+        if (
+            !in_array($this->_fleet['missile_target'], array_merge($e->ids('defense'), $e->ids('missile')))
+            || $this->_fleet['missile_target'] == INTERCEPTOR_MISSILE
+            || $this->_fleet['missile_target'] == 0
+        ) {
+            $primaryTarget	= MISSILE_LAUNCHER;
+        } else {
+            $primaryTarget	= $this->_fleet['missile_target'];
+        }
+
+        return $primaryTarget;
+    }
+
+    /**
+     * Puts the "missiles launched from ... at ..." line in front of the report text of both players.
+     *
+     * @param array<string, mixed> $senderData sender data with LNG and MSG (modified)
+     * @param array<string, mixed> $targetData target data with LNG and MSG (modified)
+     */
+    private function prependReportIntro(array &$senderData, array &$targetData): void
+    {
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
         $planetName	= $this->db->selectSingle($sql, [
             ':planetId'	=> $this->_fleet['start_id'],
@@ -115,10 +155,6 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
         $targetLink 		= $targetData['name'] . " " . GetTargetAddressLink($this->_fleet);
         $senderData['MSG'] 	= $senderData['LNG']->format('sys_irak_mess', $this->_fleet['ship_amount'], $ownerLink, $targetLink) . $senderData['MSG'];
         $targetData['MSG']	= $targetData['LNG']->format('sys_irak_mess', $this->_fleet['ship_amount'], $ownerLink, $targetLink) . $targetData['MSG'];
-
-        $this->sendReports($senderData, $targetData);
-
-        $this->KillFleet();
     }
 
     /**
@@ -190,7 +226,6 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
     private function resolveHit(array &$senderData, array &$targetData, array $targetDefensive, int $primaryTarget): int
     {
         $e = $this->elements();
-        $db = $this->db;
         $destroyed = 0;
 
         if ($targetData[$e->column(INTERCEPTOR_MISSILE)] >= $this->_fleet['ship_amount']) {
@@ -200,47 +235,77 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
             $this->statsHandler->updateDestroyedAdvancedStats($this->_fleet['target_owner'], $this->_fleet['owner'], INTERPLANETARY_MISSILE, $this->_fleet['ship_amount'], false);
             $this->statsHandler->updateLostAdvancedStats($this->_fleet['target_owner'], [INTERCEPTOR_MISSILE => $this->_fleet['ship_amount']]);
         } else {
-            if ($targetData[$e->column(INTERCEPTOR_MISSILE)] > 0) {
-                $db->updateRows('PLANETS', [$e->column(INTERCEPTOR_MISSILE) => 0], ['id' => $targetData['id']]);
-
-                $this->statsHandler->updateDestroyedAdvancedStats($this->_fleet['target_owner'], $this->_fleet['owner'], INTERPLANETARY_MISSILE, $targetData[$e->column(INTERCEPTOR_MISSILE)], false);
-                $this->statsHandler->updateLostAdvancedStats($this->_fleet['target_owner'], [INTERCEPTOR_MISSILE => $targetData[$e->column(INTERCEPTOR_MISSILE)]]);
-            }
+            $this->useUpInterceptors($targetData);
 
             $targetDefensive = array_filter($targetDefensive);
 
-            if (!empty($targetDefensive)) {
-                $result   	= $this->calculateMIPAttack(
-                    $targetData["defence_tech"],
-                    $senderData["military_tech"],
-                    $this->_fleet['ship_amount'],
-                    $targetDefensive,
-                    $primaryTarget,
-                    $targetData[$e->column(INTERCEPTOR_MISSILE)],
-                );
+            $destroyed = $this->strikeDefense($senderData, $targetData, $targetDefensive, $primaryTarget);
+        }
 
-                $result		= array_filter($result);
+        return $destroyed;
+    }
+
+    /**
+     * The target's interceptors all hit the incoming missiles and are gone: sets them to 0 and counts the stats.
+     *
+     * @param array<string, mixed> $targetData target planet/owner data (counts)
+     */
+    private function useUpInterceptors(array $targetData): void
+    {
+        $e = $this->elements();
+        $db = $this->db;
+        if ($targetData[$e->column(INTERCEPTOR_MISSILE)] > 0) {
+            $db->updateRows('PLANETS', [$e->column(INTERCEPTOR_MISSILE) => 0], ['id' => $targetData['id']]);
+
+            $this->statsHandler->updateDestroyedAdvancedStats($this->_fleet['target_owner'], $this->_fleet['owner'], INTERPLANETARY_MISSILE, $targetData[$e->column(INTERCEPTOR_MISSILE)], false);
+            $this->statsHandler->updateLostAdvancedStats($this->_fleet['target_owner'], [INTERCEPTOR_MISSILE => $targetData[$e->column(INTERCEPTOR_MISSILE)]]);
+        }
+    }
+
+    /**
+     * The surviving missiles hit the defense (or find none): writes the destroyed units, counts the stats and sets the report text.
+     *
+     * @param array<string, mixed> $senderData sender row part (MSG is set)
+     * @param array<string, mixed> $targetData target planet/owner data (MSG is set)
+     * @param array<int, int|string> $targetDefensive defense counts without the interceptors, by element id
+     * @return int number of defense units destroyed by the strike
+     */
+    private function strikeDefense(array &$senderData, array &$targetData, array $targetDefensive, int $primaryTarget): int
+    {
+        $e = $this->elements();
+        $destroyed = 0;
+
+        if (!empty($targetDefensive)) {
+            $result   	= $this->calculateMIPAttack(
+                $targetData["defence_tech"],
+                $senderData["military_tech"],
+                $this->_fleet['ship_amount'],
+                $targetDefensive,
+                $primaryTarget,
+                $targetData[$e->column(INTERCEPTOR_MISSILE)],
+            );
+
+            $result		= array_filter($result);
 
 
-                $senderData['MSG'] 	= $senderData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
-                $targetData['MSG']	= $targetData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
+            $senderData['MSG'] 	= $senderData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
+            $targetData['MSG']	= $targetData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
 
-                ksort($result, SORT_NUMERIC);
+            ksort($result, SORT_NUMERIC);
 
-                foreach ($result as $Element => $destroy) {
-                    $senderData['MSG'] 	.= sprintf('%s (- %d)<br>', $senderData['LNG']['tech'][$Element], $destroy);
-                    $targetData['MSG']	.= sprintf('%s (- %d)<br>', $targetData['LNG']['tech'][$Element], $destroy);
+            foreach ($result as $Element => $destroy) {
+                $senderData['MSG'] 	.= sprintf('%s (- %d)<br>', $senderData['LNG']['tech'][$Element], $destroy);
+                $targetData['MSG']	.= sprintf('%s (- %d)<br>', $targetData['LNG']['tech'][$Element], $destroy);
 
-                    $destroyed += (int) $destroy;
-                    $this->deduct($targetData['id'], (int) $Element, $destroy);
-                    $this->statsHandler->updateDestroyedAdvancedStats($this->_fleet['owner'], $this->_fleet['target_owner'], $Element, $destroy);
-                }
-                $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], [INTERPLANETARY_MISSILE => $this->_fleet['ship_amount'] - $targetData[$e->column(INTERCEPTOR_MISSILE)]]);
-            } else {
-                $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], [INTERPLANETARY_MISSILE => $this->_fleet['ship_amount']]);
-                $senderData['MSG'] 	= $senderData['LNG']['sys_irak_no_def'];
-                $targetData['MSG']	= $targetData['LNG']['sys_irak_no_def'];
+                $destroyed += (int) $destroy;
+                $this->deduct($targetData['id'], (int) $Element, $destroy);
+                $this->statsHandler->updateDestroyedAdvancedStats($this->_fleet['owner'], $this->_fleet['target_owner'], $Element, $destroy);
             }
+            $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], [INTERPLANETARY_MISSILE => $this->_fleet['ship_amount'] - $targetData[$e->column(INTERCEPTOR_MISSILE)]]);
+        } else {
+            $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], [INTERPLANETARY_MISSILE => $this->_fleet['ship_amount']]);
+            $senderData['MSG'] 	= $senderData['LNG']['sys_irak_no_def'];
+            $targetData['MSG']	= $targetData['LNG']['sys_irak_no_def'];
         }
 
         return $destroyed;

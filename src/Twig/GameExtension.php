@@ -40,7 +40,11 @@ final class GameExtension extends AbstractExtension implements GlobalsInterface
         private readonly bool $debug = true,
     ) {}
 
-    /** @return list<TwigFunction> game_config(key), languages(), import_map(), data_island(id, data) */
+    /**
+     * Registers the game_config, languages, import_map, module_preload and data_island Twig functions.
+     *
+     * @return list<TwigFunction> game_config(key), languages(), import_map(), data_island(id, data)
+     */
     public function getFunctions(): array
     {
         return [

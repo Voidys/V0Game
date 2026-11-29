@@ -126,6 +126,8 @@ final class FightNeutrality
     }
 
     /**
+     * Checks whether two players share an IP address, from their last login IP or registration IP.
+     *
      * @param array<string, mixed> $x
      * @param array<string, mixed> $y
      */

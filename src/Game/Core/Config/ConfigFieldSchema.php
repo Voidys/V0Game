@@ -30,6 +30,8 @@ class ConfigFieldSchema
     private array $fields = [];
 
     /**
+     * Builds the field schema for the basic or the universe settings; any other type gives an empty schema.
+     *
      * @param Singleton $state game state: its language labels the fields (an English fallback is
      *                         loaded into it when none is set yet, as before)
      */

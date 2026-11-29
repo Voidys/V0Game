@@ -148,7 +148,11 @@ final class InstallService
         return self::SPEED_PRESETS;
     }
 
-    /** @return array{checks: list<array{label: string, ok: bool, detail: string, required: bool}>, passed: bool} */
+    /**
+     * Checks PHP version, extensions and folder/file permissions for the installer; passed is true when all required checks pass.
+     *
+     * @return array{checks: list<array{label: string, ok: bool, detail: string, required: bool}>, passed: bool}
+     */
     public function requirements(string $locale): array
     {
         $LNG = $this->lng($locale);
@@ -218,12 +222,7 @@ final class InstallService
      */
     public function prepareDatabase(array $form, string $password, string $locale, string $baseUrl = ''): array
     {
-        $root = $this->root;
-        $form['host'] = trim((string) $form['host']);
-        $form['port'] = (string) (int) ($form['port'] ?: 3306);
-        $form['dbname'] = trim((string) $form['dbname']);
-        $form['prefix'] = trim((string) ($form['prefix'] === '' ? 'uni1_' : $form['prefix']));
-        $form['createdb'] = !empty($form['createdb']);
+        $form = $this->normalizeDatabaseForm($form);
         $migrationpw = (string) ($form['migrationpw'] ?? '');
         $generated = $migrationpw === '';
         if ($generated) {
@@ -263,13 +262,37 @@ final class InstallService
             return $failed;
         }
 
+        $this->finishDatabaseStep($generated, $migrationpw);
+
+        return $result(true);
+    }
+
+    /**
+     * Trims the database form values and fills in the defaults (port 3306, prefix uni1_).
+     *
+     * @param array<string, mixed> $form
+     * @return array<string, mixed>
+     */
+    private function normalizeDatabaseForm(array $form): array
+    {
+        $form['host'] = trim((string) $form['host']);
+        $form['port'] = (string) (int) ($form['port'] ?: 3306);
+        $form['dbname'] = trim((string) $form['dbname']);
+        $form['prefix'] = trim((string) ($form['prefix'] === '' ? 'uni1_' : $form['prefix']));
+        $form['createdb'] = !empty($form['createdb']);
+
+        return $form;
+    }
+
+    /** Creates the game log and stores a generated migration password for the last install page (shown once). */
+    private function finishDatabaseStep(bool $generated, string $migrationpw): void
+    {
+        $root = $this->root;
         SafeFile::touch($root . 'var/log/game.log');
         if ($generated) {
             // shown once on the last page, then removed
             SafeFile::write($root . self::SECRET_FILE, $migrationpw . "\n", 0600);
         }
-
-        return $result(true);
     }
 
     /**
@@ -530,7 +553,11 @@ final class InstallService
         return SafeFile::write($file, implode("\n", $lines) . "\n", 0640);
     }
 
-    /** @return array<string, string> task => label, run in this order */
+    /**
+     * Returns the installer's setup tasks with their translated labels, in the order they run.
+     *
+     * @return array<string, string> task => label, run in this order
+     */
     public function buildTasks(string $locale): array
     {
         $LNG = $this->lng($locale);
@@ -564,33 +591,10 @@ final class InstallService
                 }
                 break;
             case 'config':
-                $installVersion = trim((string) file_get_contents($this->root . 'install/VERSION'));
-                $schemaGlobal = new ConfigFieldSchema(ConfigFieldSchema::CONFIG_TYPE_BASIC, $this->state, $this->configs);
-                foreach ($schemaGlobal->getAllFields() as $fieldName => $fieldConfig) {
-                    $db->insert('INSERT INTO %%CONFIG%% (`key`, `value`) VALUES (:key, :value);', [
-                        ':key' => $fieldName,
-                        ':value' => $fieldName === 'version' ? $installVersion : ($fieldConfig['default'] ?? ''),
-                    ]);
-                }
+                $this->seedConfig();
                 break;
             case 'universe':
-                $schemaUni = new ConfigFieldSchema(ConfigFieldSchema::CONFIG_TYPE_UNI, $this->state, $this->configs);
-                foreach ($schemaUni->getAllFields() as $fieldName => $fieldConfig) {
-                    $db->insert('INSERT INTO %%CONFIG_UNIVERSE%% (`uni`, `key`, `value`) VALUES (:uni, :key, :value);', [
-                        ':uni' => 1,
-                        ':key' => $fieldName,
-                        ':value' => $fieldName === 'uni_name' ? $LNG['fcm_universe'] . ' 1' : ($fieldConfig['default'] ?? ''),
-                    ]);
-                }
-                foreach ($this->state->modules as $moduleKey => $moduleName) {
-                    $db->insert('INSERT INTO %%CONFIG_UNIVERSE_MODULES%% (`uni`, `module`, `module_name`, `state`) VALUES (:uni, :module, :module_name, :state)', [
-                        ':uni' => 1,
-                        ':module' => $moduleKey,
-                        ':module_name' => $moduleName,
-                        // the chat is opt-in (see applyChatSettings())
-                        ':state' => $moduleKey === MODULE_CHAT ? 0 : 1,
-                    ]);
-                }
+                $this->seedUniverse($LNG);
                 break;
             case 'images':
                 // WebP copies of the static images (same as bin/console app:images:webp); never fails the install
@@ -599,6 +603,43 @@ final class InstallService
                 break;
             default:
                 throw new Exception('Unknown task: ' . $task);
+        }
+    }
+
+    /** Build task "config": inserts the global config values with their defaults. */
+    private function seedConfig(): void
+    {
+        $db = $this->db;
+        $installVersion = trim((string) file_get_contents($this->root . 'install/VERSION'));
+        $schemaGlobal = new ConfigFieldSchema(ConfigFieldSchema::CONFIG_TYPE_BASIC, $this->state, $this->configs);
+        foreach ($schemaGlobal->getAllFields() as $fieldName => $fieldConfig) {
+            $db->insert('INSERT INTO %%CONFIG%% (`key`, `value`) VALUES (:key, :value);', [
+                ':key' => $fieldName,
+                ':value' => $fieldName === 'version' ? $installVersion : ($fieldConfig['default'] ?? ''),
+            ]);
+        }
+    }
+
+    /** Build task "universe": inserts the config and module rows of universe 1. */
+    private function seedUniverse(Language $LNG): void
+    {
+        $db = $this->db;
+        $schemaUni = new ConfigFieldSchema(ConfigFieldSchema::CONFIG_TYPE_UNI, $this->state, $this->configs);
+        foreach ($schemaUni->getAllFields() as $fieldName => $fieldConfig) {
+            $db->insert('INSERT INTO %%CONFIG_UNIVERSE%% (`uni`, `key`, `value`) VALUES (:uni, :key, :value);', [
+                ':uni' => 1,
+                ':key' => $fieldName,
+                ':value' => $fieldName === 'uni_name' ? $LNG['fcm_universe'] . ' 1' : ($fieldConfig['default'] ?? ''),
+            ]);
+        }
+        foreach ($this->state->modules as $moduleKey => $moduleName) {
+            $db->insert('INSERT INTO %%CONFIG_UNIVERSE_MODULES%% (`uni`, `module`, `module_name`, `state`) VALUES (:uni, :module, :module_name, :state)', [
+                ':uni' => 1,
+                ':module' => $moduleKey,
+                ':module_name' => $moduleName,
+                // the chat is opt-in (see applyChatSettings())
+                ':state' => $moduleKey === MODULE_CHAT ? 0 : 1,
+            ]);
         }
     }
 
@@ -923,7 +964,11 @@ final class InstallService
         }
     }
 
-    /** @return array<string, string> empty when valid, else field => message */
+    /**
+     * Checks the admin name, mail and password of the installer form and returns the errors by field.
+     *
+     * @return array<string, string> empty when valid, else field => message
+     */
     public function validateAdmin(string $username, string $password, string $confirm, string $mail, string $locale): array
     {
         $LNG = $this->lng($locale);

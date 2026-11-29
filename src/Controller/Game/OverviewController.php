@@ -60,19 +60,12 @@ class OverviewController extends AbstractGameController
         $AllPlanets = $this->otherPlanets($USER, $PLANET);
         $Moon = $this->moonOf($PLANET, $USER);
 
-        $buildInfo['buildings'] = (!empty($PLANET['b_building']) && !empty($PLANET['b_building_id']))
-            ? $this->buildingEntry($PLANET, $USER)
-            : false;
-        $buildInfo['fleet'] = $this->hangarEntry($PLANET, $USER);
-        $buildInfo['tech'] = $this->researchEntry($USER);
-        $buildInfo['repair'] = $this->repairEntry($PLANET, $USER);
+        $buildInfo = $this->buildInfo($PLANET, $USER);
 
         $AdminsOnline = $this->adminsOnline();
 
         $config = $this->configs->get();
         $rankInfo = $this->rankInfo($USER, $config);
-
-        $enablePlanetStyles = $USER['enable_planet_styles'];
 
         $outlawTime = $this->outlawUntil($USER);
 
@@ -103,12 +96,31 @@ class OverviewController extends AbstractGameController
             'servertime'                => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
             'path'                      => $this->state->runtime->httpPath,
             'colors'                    => $USER['colors'],
-            'enablePlanetStyles'        => $enablePlanetStyles,
+            'enablePlanetStyles'        => $USER['enable_planet_styles'],
             'isCatchUp'                 => $config->catch_up,
             'catchUp'                   => $LNG->format('sys_catchup', round((1 - $this->protectionRules()->catchUpFactorFor($this->player())) * 100, 2)),
             'outlawTime'                => $outlawTime,
             'eventBanner'               => $this->universeEvents()->banner((int) $config->uni, $this->state->runtime->timestamp, $LNG),
         ]);
+    }
+
+    /**
+     * The construction, hangar, research and repair entries of the overview.
+     *
+     * @param array<string, mixed> $PLANET
+     * @param array<string, mixed> $USER
+     * @return array<string, mixed>
+     */
+    private function buildInfo(array $PLANET, array $USER): array
+    {
+        $buildInfo['buildings'] = (!empty($PLANET['b_building']) && !empty($PLANET['b_building_id']))
+            ? $this->buildingEntry($PLANET, $USER)
+            : false;
+        $buildInfo['fleet'] = $this->hangarEntry($PLANET, $USER);
+        $buildInfo['tech'] = $this->researchEntry($USER);
+        $buildInfo['repair'] = $this->repairEntry($PLANET, $USER);
+
+        return $buildInfo;
     }
 
     /**
@@ -411,74 +423,93 @@ class OverviewController extends AbstractGameController
     #[GameRoute('game', 'game/overview/delete', 'overview', 'delete', ['POST'])]
     public function delete(): Response
     {
-        $LNG = $this->state->LNG;
-        $PLANET = $this->state->PLANET;
         $password   = $this->input()->string('password', '', true);
 
         if (!empty($password)) {
-            $db = $this->db;
-            // the planet row is locked while the fleets are counted and the planet is removed: a fleet cannot be launched in between
-            $db->startTransaction();
-            // user row first (the research queue is rewritten below from the locked copy), then the planet
-            $locked = $db->selectSingle('SELECT b_tech, b_tech_id, b_tech_planet, b_tech_queue FROM %%USERS%% WHERE id = :userID FOR UPDATE;', [':userID' => $this->state->USER['id']]);
-            if (!empty($locked)) {
-                $this->state->USER = array_merge($this->state->USER, $locked);
-            }
-            $db->selectSingle('SELECT id FROM %%PLANETS%% WHERE id = :planetID FOR UPDATE;', [':planetID' => $PLANET['id']]);
-            $sql = "SELECT COUNT(*) as state FROM %%FLEETS%% WHERE
-                      (`owner` = :userID AND (`start_id` = :planetID OR `start_id` = :lunaID));";
-            $IfFleets = $db->selectSingle($sql, [
-                ':userID'   => $this->state->USER['id'],
-                ':planetID' => $PLANET['id'],
-                ':lunaID'   => $PLANET['id_luna'],
-            ], 'state');
-
-            if ($IfFleets > 0) {
-                $db->rollback();
-                return $this->jsonResponse(['message' => $LNG['ov_abandon_planet_not_possible']]);
-            } elseif ($this->state->USER['id_planet'] == $PLANET['id']) {
-                $db->rollback();
-                return $this->jsonResponse(['message' => $LNG['ov_principal_planet_cant_abanone']]);
-                // } elseif (!password_verify($password, $accPassword)) {
-                //     return $this->jsonResponse(['message' => $LNG['ov_wrong_pass']]);
-            } elseif ($password != $PLANET['name']) {
-                $db->rollback();
-                return $this->jsonResponse(['message' => $LNG['ov_wrong_name']]);
-            } else {
-                // Re-home research queued on the abandoned planet to the main planet and persist it
-                if (!empty($this->state->USER['b_tech_queue'])) {
-                    $TechQueue = StoredData::decode($this->state->USER['b_tech_queue']);
-                    if ($this->state->USER['b_tech_planet'] == $PLANET['id'] && isset($TechQueue[0])) {
-                        // the running research was paid from the abandoned planet: nothing to refund on the main planet (empty cost)
-                        $TechQueue[0][5] = [];
-                    }
-                    foreach ($TechQueue as $ID => $ListIDArray) {
-                        if ($ListIDArray[4] == $PLANET['id']) {
-                            $TechQueue[$ID][4] = $this->state->USER['id_planet'];
-                        }
-                    }
-
-                    if ($this->state->USER['b_tech_planet'] == $PLANET['id']) {
-                        $this->state->USER['b_tech_planet'] = $this->state->USER['id_planet'];
-                    }
-
-                    $this->state->USER['b_tech_queue'] = StoredData::encode($TechQueue);
-                    $this->resourceUpdate()->saveTechQueue($this->state->USER);
-                }
-
-                $this->planetManager()->deletePlanet($PLANET['id']);
-                $db->commit();
-                $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
-                $statsHandler->increment($this->state->USER['id'], (int) $PLANET['planet_type'] === PlanetType::Moon->value ? AdvancedStatsEnum::MOONS_DELETED : AdvancedStatsEnum::PLANETS_DELETED, 1);
-
-                $session = $this->sessions()->load();
-                $session->planetId = $this->state->USER['id_planet'];
-                $session->save();
-                return $this->jsonResponse(['ok' => true, 'message' => $LNG['ov_planet_abandoned']]);
-            }
+            return $this->abandonPlanet($password);
         }
 
         return new Response();
+    }
+
+    /**
+     * Abandons the current planet after the confirmation name was typed: locks the rows, refuses (JSON message) while fleets start from
+     * the planet or for the main planet or a wrong name, otherwise deletes the planet.
+     */
+    private function abandonPlanet(string $password): Response
+    {
+        $LNG = $this->state->LNG;
+        $PLANET = $this->state->PLANET;
+
+        $db = $this->db;
+        // the planet row is locked while the fleets are counted and the planet is removed: a fleet cannot be launched in between
+        $db->startTransaction();
+        // user row first (the research queue is rewritten below from the locked copy), then the planet
+        $locked = $db->selectSingle('SELECT b_tech, b_tech_id, b_tech_planet, b_tech_queue FROM %%USERS%% WHERE id = :userID FOR UPDATE;', [':userID' => $this->state->USER['id']]);
+        if (!empty($locked)) {
+            $this->state->USER = array_merge($this->state->USER, $locked);
+        }
+        $db->selectSingle('SELECT id FROM %%PLANETS%% WHERE id = :planetID FOR UPDATE;', [':planetID' => $PLANET['id']]);
+        $sql = "SELECT COUNT(*) as state FROM %%FLEETS%% WHERE
+                  (`owner` = :userID AND (`start_id` = :planetID OR `start_id` = :lunaID));";
+        $IfFleets = $db->selectSingle($sql, [
+            ':userID'   => $this->state->USER['id'],
+            ':planetID' => $PLANET['id'],
+            ':lunaID'   => $PLANET['id_luna'],
+        ], 'state');
+
+        if ($IfFleets > 0) {
+            $db->rollback();
+            return $this->jsonResponse(['message' => $LNG['ov_abandon_planet_not_possible']]);
+        } elseif ($this->state->USER['id_planet'] == $PLANET['id']) {
+            $db->rollback();
+            return $this->jsonResponse(['message' => $LNG['ov_principal_planet_cant_abanone']]);
+            // } elseif (!password_verify($password, $accPassword)) {
+            //     return $this->jsonResponse(['message' => $LNG['ov_wrong_pass']]);
+        } elseif ($password != $PLANET['name']) {
+            $db->rollback();
+            return $this->jsonResponse(['message' => $LNG['ov_wrong_name']]);
+        } else {
+            $this->rehomeResearchQueue($PLANET);
+
+            $this->planetManager()->deletePlanet($PLANET['id']);
+            $db->commit();
+            $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
+            $statsHandler->increment($this->state->USER['id'], (int) $PLANET['planet_type'] === PlanetType::Moon->value ? AdvancedStatsEnum::MOONS_DELETED : AdvancedStatsEnum::PLANETS_DELETED, 1);
+
+            $session = $this->sessions()->load();
+            $session->planetId = $this->state->USER['id_planet'];
+            $session->save();
+            return $this->jsonResponse(['ok' => true, 'message' => $LNG['ov_planet_abandoned']]);
+        }
+    }
+
+    /**
+     * Re-homes research queued on the abandoned planet to the main planet and persists the queue.
+     *
+     * @param array<string, mixed> $PLANET the abandoned planet
+     */
+    private function rehomeResearchQueue(array $PLANET): void
+    {
+        if (!empty($this->state->USER['b_tech_queue'])) {
+            $TechQueue = StoredData::decode($this->state->USER['b_tech_queue']);
+            if ($this->state->USER['b_tech_planet'] == $PLANET['id'] && isset($TechQueue[0])) {
+                // the running research was paid from the abandoned planet: nothing to refund on the main planet (empty cost)
+                $TechQueue[0][5] = [];
+            }
+            foreach ($TechQueue as $ID => $ListIDArray) {
+                if ($ListIDArray[4] == $PLANET['id']) {
+                    $TechQueue[$ID][4] = $this->state->USER['id_planet'];
+                }
+            }
+
+            if ($this->state->USER['b_tech_planet'] == $PLANET['id']) {
+                $this->state->USER['b_tech_planet'] = $this->state->USER['id_planet'];
+            }
+
+            $this->state->USER['b_tech_queue'] = StoredData::encode($TechQueue);
+            $this->resourceUpdate()->saveTechQueue($this->state->USER);
+        }
     }
 
     /**

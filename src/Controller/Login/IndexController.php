@@ -55,6 +55,28 @@ class IndexController extends AbstractLoginController
             return $this->redirectToRoute('login_register_show', ['referralID' => $referralID]);
         }
 
+        $universeStarts = $this->upcomingUniverseStarts();
+
+        $Code = $this->input()->int('code');
+        $loginCode = false;
+        if (isset($LNG['login_error_' . $Code])) {
+            $loginCode = $LNG['login_error_' . $Code];
+        }
+
+        return $this->render('login/page.index.default.html.twig', [
+            'code'              => $loginCode,
+            'rulesUrl'          => $this->router->generate('login_rules', ['lang' => $this->state->requestCookies['lang'] ?? 'de']),
+            'universeStarts'    => $universeStarts,
+        ] + $this->memes() + $this->latestNews() + $this->discordWidgetData());
+    }
+
+    /**
+     * Universes starting within the next 28 days (or began up to 14 days ago) with their start time in the universe timezone.
+     *
+     * @return list<array{name: mixed, date: string, timestamp: int}>
+     */
+    private function upcomingUniverseStarts(): array
+    {
         $universeStarts = [];
         $now = time();
         foreach ($this->universe()->availableUniverses() as $uni) {
@@ -87,17 +109,7 @@ class IndexController extends AbstractLoginController
             ];
         }
 
-        $Code = $this->input()->int('code');
-        $loginCode = false;
-        if (isset($LNG['login_error_' . $Code])) {
-            $loginCode = $LNG['login_error_' . $Code];
-        }
-
-        return $this->render('login/page.index.default.html.twig', [
-            'code'              => $loginCode,
-            'rulesUrl'          => $this->router->generate('login_rules', ['lang' => $this->state->requestCookies['lang'] ?? 'de']),
-            'universeStarts'    => $universeStarts,
-        ] + $this->memes() + $this->latestNews() + $this->discordWidgetData());
+        return $universeStarts;
     }
 
     /**

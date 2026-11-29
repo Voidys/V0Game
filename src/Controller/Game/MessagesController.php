@@ -290,15 +290,7 @@ class MessagesController extends AbstractGameController
 
         $grp = isset($this->state->requestCookies['msgGrouping']) ? (int) $this->state->requestCookies['msgGrouping'] : 0;
 
-        $fleetIntoDebris = $this->configs->get()->fleet_debris_percentage;
-        $defIntoDebris = $this->configs->get()->def_debris_percentage;
-        $uniType = $this->configs->get()->uni_type;
-        $maxGalaxy = $this->configs->get()->max_galaxy;
-
-        $stbSettings2 = $this->playerLookup()->player_stb_settings($USER);
-
-        $combustion_tech = $USER["combustion_tech"];
-        $impulse_motor_tech = $USER["impulse_motor_tech"];
+        $settings = $this->displaySettings();
 
         $list = (new MessageListing($this->db, $this->configs, $this->state, $this->spyReportCache))->listPage($MessCategory, $page, $fav, $searchtext, $grp);
 
@@ -315,22 +307,37 @@ class MessagesController extends AbstractGameController
             'fav'			                => $fav,
             'grp'			                => $grp,
             'searchtext'	                => $searchtext,
-            'stb_big_time'                  => $stbSettings2['stb_big_time'],
-            'stb_med_time'                  => $stbSettings2['stb_med_time'],
-            'stb_small_time'                => $stbSettings2['stb_small_time'],
-            'stb_big_ress'                  => $stbSettings2['stb_big_ress'],
-            'stb_med_ress'                  => $stbSettings2['stb_med_ress'],
-            'stb_small_ress'                => $stbSettings2['stb_small_ress'],
+            ...$settings,
             'refratesMetal'                 => $refrates['metal'],
             'refratesCrystal'               => $refrates['crystal'],
             'refratesDeuterium'             => $refrates['deuterium'],
-            'impulse_motor_tech'            => $impulse_motor_tech,
-            'combustion_tech'               => $combustion_tech,
-            'fleetIntoDebris'               => $fleetIntoDebris,
-            'defIntoDebris'                 => $defIntoDebris,
-            'uniType'                       => $uniType,
-            'maxGalaxy'                     => $maxGalaxy,
             'spyReportsCollapsed'           => $USER['spyReportsCollapsed'],
         ]);
+    }
+
+    /**
+     * The player's simulator display settings and the universe values the message template needs.
+     *
+     * @return array<string, mixed>
+     */
+    private function displaySettings(): array
+    {
+        $USER = $this->state->USER;
+        $stbSettings2 = $this->playerLookup()->player_stb_settings($USER);
+
+        return [
+            'stb_big_time' => $stbSettings2['stb_big_time'],
+            'stb_med_time' => $stbSettings2['stb_med_time'],
+            'stb_small_time' => $stbSettings2['stb_small_time'],
+            'stb_big_ress' => $stbSettings2['stb_big_ress'],
+            'stb_med_ress' => $stbSettings2['stb_med_ress'],
+            'stb_small_ress' => $stbSettings2['stb_small_ress'],
+            'impulse_motor_tech' => $USER["impulse_motor_tech"],
+            'combustion_tech' => $USER["combustion_tech"],
+            'fleetIntoDebris' => $this->configs->get()->fleet_debris_percentage,
+            'defIntoDebris' => $this->configs->get()->def_debris_percentage,
+            'uniType' => $this->configs->get()->uni_type,
+            'maxGalaxy' => $this->configs->get()->max_galaxy,
+        ];
     }
 }

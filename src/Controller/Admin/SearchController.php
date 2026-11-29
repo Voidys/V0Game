@@ -37,8 +37,6 @@ class SearchController extends AbstractAdminController
     #[GameRoute('admin', 'admin/search', 'search')]
     public function show(): Response
     {
-        $LNG = $this->state->LNG;
-
         $SearchFile = $this->input()->string('search');
         $SearchFor = $this->input()->string('search_in');
         $SearchMethod = $this->input()->string('fuki');
@@ -46,11 +44,7 @@ class SearchController extends AbstractAdminController
         $Page = $this->input()->int('side');
         $Order = $this->input()->string('key_order');
         $OrderBY = $this->input()->string('key_acc');
-        // page size: only the values offered in the form (an empty or foreign value meant LIMIT x,0 and a division by zero)
-        $limit = $this->input()->int('limit', 25);
-        if (!in_array($limit, [1, 5, 10, 15, 20, 25, 50, 100, 200, 500], true)) {
-            $limit = 25;
-        }
+        $limit = $this->pageSize();
 
         $Selector = $this->selectorOptions();
         [$SpecifyWhere, $SpecifySearchKey] = $this->matchCondition($SearchMethod, $SearchKey);
@@ -58,31 +52,13 @@ class SearchController extends AbstractAdminController
         // only the known search lists (e.g. "messages" has no search of its own)
         $knownSearchFiles = ["users", "vacation", "admin", "inactives", "online", "planet", "moon", "p_connect", "banned", "alliance"];
         if (!empty($SearchFile) && in_array($SearchFile, $knownSearchFiles, true)) {
-            $spec = $this->searchSpec($SearchFile, $SearchFor);
-            $OrderBYParse = $spec['orderParse'];
-
-            $RESULT = $this->MyCrazyLittleSearch(
-                $spec['items'],
-                $spec['where'],
-                $SpecifyWhere,
-                $SpecifySearchKey,
-                $spec['special'],
-                $Order,
-                $OrderBY,
-                $limit,
-                $spec['table'],
-                $Page,
-                $spec['nameLang'],
-                $spec['sec'],
-                $spec['name'],
-                $SearchFile,
-            );
+            [$RESULT, $OrderBYParse] = $this->runSearch($SearchFile, $SearchFor, $SpecifyWhere, $SpecifySearchKey, $Order, $OrderBY, $limit, $Page);
         }
         if (!isset($OrderBYParse)) {
             $OrderBYParse = '';
         }
         $RESULT ??= null;
-        return $this->render('admin/SearchPage.html.twig', [
+        return $this->render('admin/SearchPage.html.twig', $this->searchTexts() + [
             'Selector'             => $Selector,
             'limit'                => $limit,
             'search'               => $SearchKey,
@@ -92,16 +68,68 @@ class SearchController extends AbstractAdminController
             'Order'                => $Order,
             'OrderBY'              => $OrderBY,
             'OrderBYParse'         => $OrderBYParse,
-            'se_search'            => $LNG['se_search'],
-            'se_limit'             => $LNG['se_limit'],
-            'se_asc_desc'          => $LNG['se_asc_desc'],
-            'se_filter_title'      => $LNG['se_filter_title'],
-            'se_search_in'         => $LNG['se_search_in'],
-            'se_type_typee'        => $LNG['se_type_typee'],
-            'se_intro'             => $LNG['se_intro'],
-            'se_search_order'      => $LNG['se_search_order'],
             'result'               => $RESULT,
         ]);
+    }
+
+    /** Page size: only the values offered in the form (an empty or foreign value meant LIMIT x,0 and a division by zero). */
+    private function pageSize(): int
+    {
+        $limit = $this->input()->int('limit', 25);
+        if (!in_array($limit, [1, 5, 10, 15, 20, 25, 50, 100, 200, 500], true)) {
+            $limit = 25;
+        }
+
+        return $limit;
+    }
+
+    /**
+     * Runs the search of one list.
+     *
+     * @return array{0: mixed, 1: mixed} result table, sortable columns (column => label)
+     */
+    private function runSearch(string $SearchFile, mixed $SearchFor, string $SpecifyWhere, mixed $SpecifySearchKey, mixed $Order, mixed $OrderBY, int $limit, mixed $Page): array
+    {
+        $spec = $this->searchSpec($SearchFile, $SearchFor);
+        $OrderBYParse = $spec['orderParse'];
+
+        return [$this->MyCrazyLittleSearch(
+            $spec['items'],
+            $spec['where'],
+            $SpecifyWhere,
+            $SpecifySearchKey,
+            $spec['special'],
+            $Order,
+            $OrderBY,
+            $limit,
+            $spec['table'],
+            $Page,
+            $spec['nameLang'],
+            $spec['sec'],
+            $spec['name'],
+            $SearchFile,
+        ), $OrderBYParse];
+    }
+
+    /**
+     * Labels of the search form.
+     *
+     * @return array<string, string>
+     */
+    private function searchTexts(): array
+    {
+        $LNG = $this->state->LNG;
+
+        return [
+            'se_search' => $LNG['se_search'],
+            'se_limit' => $LNG['se_limit'],
+            'se_asc_desc' => $LNG['se_asc_desc'],
+            'se_filter_title' => $LNG['se_filter_title'],
+            'se_search_in' => $LNG['se_search_in'],
+            'se_type_typee' => $LNG['se_type_typee'],
+            'se_intro' => $LNG['se_intro'],
+            'se_search_order' => $LNG['se_search_order'],
+        ];
     }
 
     /**
@@ -268,7 +296,6 @@ class SearchController extends AbstractAdminController
     private function userSearchSpec(string $SearchFile, mixed $SearchFor): array
     {
         $LNG = $this->state->LNG;
-        $USER = $this->state->USER;
         $SpecialSpecify = [];
         $Table = "USERS";
         $NameLang = [
@@ -282,27 +309,7 @@ class SearchController extends AbstractAdminController
             7 => $LNG['se_search_users_8'],
         ];
         $SpecifyItems = ["id", "username", "onlinetime", "register_time", "user_lastip", "authlevel", "bana", "urlaubs_modus"];
-        $SName = $LNG['se_input_userss'];
-        if ($SearchFile == "vacation") {
-            $SpecialSpecify[] = ['urlaubs_modus', '=', 1];
-            $SName = $LNG['se_input_vacatii'];
-        }
-
-        if ($SearchFile == "online") {
-            $SpecialSpecify[] = ['onlinetime', '>=', $this->state->runtime->timestamp - 15 * 60];
-            $SName = $LNG['se_input_connect'];
-        }
-
-        if ($SearchFile == "inactives") {
-            $SpecialSpecify[] = ['onlinetime', '<', $this->state->runtime->timestamp - 60 * 60 * 24 * 7];
-            $SName = $LNG['se_input_inact'];
-        }
-
-        if ($SearchFile == "admin") {
-            $SpecialSpecify[] = ['authlevel', '<=', $USER['authlevel']];
-            $SpecialSpecify[] = ['authlevel', '>', 0];
-            $SName = $LNG['se_input_admm'];
-        }
+        [$SpecialSpecify, $SName] = $this->userListConditions($SearchFile);
 
         $SpecialSpecify[] = ['universe', '=', $this->universe()->getEmulated()];
 
@@ -332,6 +339,41 @@ class SearchController extends AbstractAdminController
             'sec' => $ArrayOSec,
             'orderParse' => $OrderBYParse,
         ];
+    }
+
+    /**
+     * Extra conditions and the label of the chosen player list.
+     *
+     * @return array{0: array<mixed>, 1: string} conditions as [column, operator, value], list label
+     */
+    private function userListConditions(string $SearchFile): array
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+        $SpecialSpecify = [];
+        $SName = $LNG['se_input_userss'];
+        if ($SearchFile == "vacation") {
+            $SpecialSpecify[] = ['urlaubs_modus', '=', 1];
+            $SName = $LNG['se_input_vacatii'];
+        }
+
+        if ($SearchFile == "online") {
+            $SpecialSpecify[] = ['onlinetime', '>=', $this->state->runtime->timestamp - 15 * 60];
+            $SName = $LNG['se_input_connect'];
+        }
+
+        if ($SearchFile == "inactives") {
+            $SpecialSpecify[] = ['onlinetime', '<', $this->state->runtime->timestamp - 60 * 60 * 24 * 7];
+            $SName = $LNG['se_input_inact'];
+        }
+
+        if ($SearchFile == "admin") {
+            $SpecialSpecify[] = ['authlevel', '<=', $USER['authlevel']];
+            $SpecialSpecify[] = ['authlevel', '>', 0];
+            $SName = $LNG['se_input_admm'];
+        }
+
+        return [$SpecialSpecify, $SName];
     }
 
     /**
@@ -502,10 +544,6 @@ class SearchController extends AbstractAdminController
         $SName,
         $SearchFile,
     ) {
-        $USER = $this->state->USER;
-        $LNG = $this->state->LNG;
-        $db = $this->db;
-
         if (!$Page) {
             $INI = 0;
             $Page = 1;
@@ -521,6 +559,28 @@ class SearchController extends AbstractAdminController
 
         $filtered = $this->searchFilter($Table, $WhereItem, $SpecifyWhere, $SpecifySearchKey, $SpecialSpecify);
 
+        [$sqlResult, $CountQuery] = $this->fetchSearchPage($filtered, $SpecifyItems, $Order, $OrderBY, $INI, $Limit);
+
+        if ($CountQuery['total'] <= 0) {
+            return ['empty' => true];
+        }
+
+        $NumberOfPages = (int) ceil($CountQuery['total'] / $Limit);
+        $UrlForPage = $this->searchPageUrl($SearchFile, $Limit);
+
+        return $this->searchResultView($Table, $sqlResult, $NameLang, $CountArray, $CountQuery, $SName, $Page, $NumberOfPages, $UrlForPage);
+    }
+
+    /**
+     * Runs the page query and the count query of a search.
+     *
+     * @param array<mixed> $SpecifyItems select expressions
+     * @return array{0: array<mixed>, 1: array<mixed>} result rows, count row (`total`)
+     */
+    private function fetchSearchPage(\Closure $filtered, array $SpecifyItems, mixed $Order, mixed $OrderBY, int $INI, mixed $Limit): array
+    {
+        $db = $this->db;
+
         // the sort column is whitelisted (quoted: system); the direction comes from the request, only ASC/DESC may reach the query
         $orderColumn = implode('.', array_map(static fn($part) => '`' . $part . '`', explode('.', (string) $Order)));
         $sqlResult = $db->fetchAll(
@@ -531,12 +591,19 @@ class SearchController extends AbstractAdminController
         );
         $CountQuery = $db->fetchRow($filtered($db->qb()->select('COUNT(' . $SpecifyItems[0] . ') AS total')));
 
-        if ($CountQuery['total'] <= 0) {
-            return ['empty' => true];
-        }
+        return [$sqlResult, $CountQuery];
+    }
 
-        $NumberOfPages = (int) ceil($CountQuery['total'] / $Limit);
-        $UrlForPage = $this->searchPageUrl($SearchFile, $Limit);
+    /**
+     * Builds the result table (columns, formatted rows with their actions, paging data) for the template.
+     *
+     * @param array<mixed> $sqlResult
+     * @param array<mixed> $CountQuery
+     * @return array<string, mixed>
+     */
+    private function searchResultView(string $Table, array $sqlResult, mixed $NameLang, int $CountArray, array $CountQuery, mixed $SName, mixed $Page, int $NumberOfPages, string $UrlForPage): array
+    {
+        $USER = $this->state->USER;
 
         $columns = array_slice($NameLang, 0, $CountArray);
         $canInfo = $Table === 'USERS' && $this->viewHelpers()->allowedTo('ShowQuickEditorPage');

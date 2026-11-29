@@ -81,28 +81,41 @@ class VacationMode
             $USER['urlaubs_until'] = 0;
             $USER['urlaubs_start'] = 0;
 
-            $sql = "SELECT * FROM %%PLANETS%% WHERE id_owner = :id;";
-            $PlanetsRAW = $db->select($sql, [
-                ':id' => $USER['id'],
-            ]);
+            $this->recalculatePlanetsAfterVacation($USER, $PLANET, $restored);
+        }
+    }
 
-            $PlanetRess = new ResourceUpdate($this->db, $this->configs, $this->state);
-            if (isset($PLANET)) {
-                // the rows were rewritten by resumeOtherPlanets(): the request's copy gets the restored levels too, and
-                // one second of production so that CalcResource() rebuilds production and energy for this request
-                foreach ($restored[$PLANET['id']] ?? [] as $column => $value) {
-                    $PLANET[$column] = $value;
-                }
-                $PLANET['last_update'] = $this->state->runtime->timestamp - 1;
-                $PLANET['eco_hash'] = '';
-                [$USER, $PLANET] = $PlanetRess->CalcResource($USER, $PLANET, true);
-                $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievements33($USER['id']));
-            }
+    /**
+     * Recalculates the resources of every planet of the user after vacation ended.
+     *
+     * @param array<string, mixed> $USER user row, updated in place
+     * @param array<string, mixed>|null $PLANET current planet row, updated in place
+     * @param array<int, array<string, string>> $restored planet id => restored percentage columns
+     */
+    private function recalculatePlanetsAfterVacation(array &$USER, ?array &$PLANET, array $restored): void
+    {
+        $db = $this->db;
+        $sql = "SELECT * FROM %%PLANETS%% WHERE id_owner = :id;";
+        $PlanetsRAW = $db->select($sql, [
+            ':id' => $USER['id'],
+        ]);
 
-            foreach ($PlanetsRAW as $CPLANET) {
-                $CPLANET['eco_hash'] = '';
-                [$USER, $CPLANET] = $PlanetRess->CalcResource($USER, $CPLANET, true);
+        $PlanetRess = new ResourceUpdate($this->db, $this->configs, $this->state);
+        if (isset($PLANET)) {
+            // the rows were rewritten by resumeOtherPlanets(): the request's copy gets the restored levels too, and
+            // one second of production so that CalcResource() rebuilds production and energy for this request
+            foreach ($restored[$PLANET['id']] ?? [] as $column => $value) {
+                $PLANET[$column] = $value;
             }
+            $PLANET['last_update'] = $this->state->runtime->timestamp - 1;
+            $PLANET['eco_hash'] = '';
+            [$USER, $PLANET] = $PlanetRess->CalcResource($USER, $PLANET, true);
+            $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievements33($USER['id']));
+        }
+
+        foreach ($PlanetsRAW as $CPLANET) {
+            $CPLANET['eco_hash'] = '';
+            [$USER, $CPLANET] = $PlanetRess->CalcResource($USER, $CPLANET, true);
         }
     }
 
@@ -206,15 +219,7 @@ class VacationMode
         $restored = [];
 
         foreach ($planets as $CPLANET) {
-            if (!empty($CPLANET['b_building']) && !empty($CPLANET['b_building_id'])) {
-                $CPLANET['b_building'] = $CPLANET['b_building'] + $umode_delta;
-                $CurrentQueue = StoredData::decode($CPLANET['b_building_id']);
-                foreach ($CurrentQueue as &$BuildArray) {
-                    $BuildArray[3] += $umode_delta;
-                }
-                $CPLANET['b_building_id'] = StoredData::encode($CurrentQueue);
-                unset($CurrentQueue);
-            }
+            $CPLANET = $this->postponeBuildQueue($CPLANET, $umode_delta);
 
             $sql = 'UPDATE %%PLANETS%% SET
                 `b_building` = :building,
@@ -244,20 +249,47 @@ class VacationMode
                 ':timestamp' => $this->state->runtime->timestamp,
             ]);
 
-            $sql = 'UPDATE %%PLANET_WRECKFIELD%% SET
-                `created` = `created` + :umode_delta,
-                `repair_order_start` =`repair_order_start` + :umode_delta,
-                `repair_order_end` = `repair_order_end` + :umode_delta
-                WHERE `planetID` = :planetID;';
-            $db->update($sql, [
-                ':umode_delta' => $umode_delta,
-                ':planetID' => $CPLANET['id'],
-            ]);
+            $this->postponeWreckField((int) $CPLANET['id'], $umode_delta);
 
             unset($CPLANET);
         }
 
         return $restored;
+    }
+
+    /**
+     * Postpones the running building of a planet row by the time spent in vacation.
+     *
+     * @param array<string, mixed> $CPLANET planet row (b_building, b_building_id)
+     * @return array<string, mixed> the row with shifted queue times
+     */
+    private function postponeBuildQueue(array $CPLANET, int $umode_delta): array
+    {
+        if (!empty($CPLANET['b_building']) && !empty($CPLANET['b_building_id'])) {
+            $CPLANET['b_building'] = $CPLANET['b_building'] + $umode_delta;
+            $CurrentQueue = StoredData::decode($CPLANET['b_building_id']);
+            foreach ($CurrentQueue as &$BuildArray) {
+                $BuildArray[3] += $umode_delta;
+            }
+            $CPLANET['b_building_id'] = StoredData::encode($CurrentQueue);
+            unset($CurrentQueue);
+        }
+
+        return $CPLANET;
+    }
+
+    /** Postpones the wreck field repair timers of a planet by the time spent in vacation. */
+    private function postponeWreckField(int $planetId, int $umode_delta): void
+    {
+        $sql = 'UPDATE %%PLANET_WRECKFIELD%% SET
+            `created` = `created` + :umode_delta,
+            `repair_order_start` =`repair_order_start` + :umode_delta,
+            `repair_order_end` = `repair_order_end` + :umode_delta
+            WHERE `planetID` = :planetID;';
+        $this->db->update($sql, [
+            ':umode_delta' => $umode_delta,
+            ':planetID' => $planetId,
+        ]);
     }
 
     /**
@@ -307,18 +339,28 @@ class VacationMode
             $this->fleetFunctions()->SendFleetBack($attacker, $Fleet['id']);
         }
         if (!empty($PLANET)) {
-            $PLANET['energy_used'] = '0';
-            $PLANET['energy'] = '0';
-            $PLANET['metal_mine_porcent'] = '0';
-            $PLANET['crystal_mine_porcent'] = '0';
-            $PLANET['deuterium_sintetizer_porcent'] = '0';
-            $PLANET['solar_plant_porcent'] = '0';
-            $PLANET['fusion_plant_porcent'] = '0';
-            $PLANET['solar_satelit_porcent'] = '0';
-            $PLANET['metal_perhour'] = '0';
-            $PLANET['crystal_perhour'] = '0';
-            $PLANET['deuterium_perhour'] = '0';
+            $this->zeroPlanetProduction($PLANET);
             $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievements31($USER['id']));
         }
+    }
+
+    /**
+     * Zeroes energy, mine percentages and production on the in-memory planet row.
+     *
+     * @param array<string, mixed> $PLANET planet row, updated in place
+     */
+    private function zeroPlanetProduction(array &$PLANET): void
+    {
+        $PLANET['energy_used'] = '0';
+        $PLANET['energy'] = '0';
+        $PLANET['metal_mine_porcent'] = '0';
+        $PLANET['crystal_mine_porcent'] = '0';
+        $PLANET['deuterium_sintetizer_porcent'] = '0';
+        $PLANET['solar_plant_porcent'] = '0';
+        $PLANET['fusion_plant_porcent'] = '0';
+        $PLANET['solar_satelit_porcent'] = '0';
+        $PLANET['metal_perhour'] = '0';
+        $PLANET['crystal_perhour'] = '0';
+        $PLANET['deuterium_perhour'] = '0';
     }
 }

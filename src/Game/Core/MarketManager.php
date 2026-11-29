@@ -456,6 +456,8 @@ class MarketManager
     }
 
     /**
+     * Converts a metal/crystal/deuterium amount into its value in deuterium, rounded up.
+     *
      * @param array ['metal' => x, 'crystal' => y, 'deuterium' => z]
      * @param array<mixed> $input
      * round AND int-cast because only int-cast just cuts off decimals
@@ -477,6 +479,8 @@ class MarketManager
     }
 
     /**
+     * Like convertToDeut(), but the amounts are keyed by resource id (901, 902, 903).
+     *
      * @param array [901, 902, 903] mkd *
      * @param array<mixed> $input
      */
@@ -491,7 +495,11 @@ class MarketManager
         return $this->convertToDeut($output);
     }
 
-    /** @param int [1, 2, 3] mkd - matching exp_res_type **/
+    /**
+     * Converts an expedition resource amount (type 1 metal, 2 crystal, 3 deuterium) into deuterium value.
+     *
+     * @param int [1, 2, 3] mkd - matching exp_res_type
+     */
     public function convertExpResTypeToDeut(int $expResType, float $expResAmount): int
     {
         $result = [];
@@ -513,6 +521,8 @@ class MarketManager
     }
 
     /**
+     * Returns the cost of a fleet in deuterium value, or in score points when $useScore is true.
+     *
      * @param array<mixed> $fleetArray format:
      * [
      * 		202 => 5, // kt?
@@ -570,6 +580,8 @@ class MarketManager
     }
 
     /**
+     * Checks whether a trade looks like push trading (one side gets far more value), using scores and tolerance.
+     *
      * @param $offer & $ask: suggest metal standard units
      * @param fleetarray optional: check if fleet size is push-relevant
      * @return bool

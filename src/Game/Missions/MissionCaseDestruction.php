@@ -21,6 +21,7 @@ use App\Game\Enum\PlanetType;
 use App\Game\Enum\Mission;
 use App\Game\AdvancedStats\AdvancedStatsEnum;
 use App\Game\BattleEngine\BattleHandler;
+use App\Game\BattleEngine\BattleResult;
 
 /**
  * Fleet mission "moon destruction": a normal fight (AbstractBattleMission); when the attacker wins, the moon is destroyed
@@ -58,9 +59,7 @@ class MissionCaseDestruction extends AbstractBattleMission
             return;
         }
 
-        if ($config->noob_protection && $config->rebuild_protection) {
-            $battleHandler->CheckRebuildProtection($setup->currentTotalFleetState, $combatResult, $this->_fleet['arrival_time'], $config->noob_protection_time);
-        }
+        $this->checkRebuildProtection($config, $battleHandler, $setup, $combatResult);
 
         $this->applyLosses($setup, $reportID);
 
@@ -72,6 +71,36 @@ class MissionCaseDestruction extends AbstractBattleMission
 
         $reportInfo = $this->initialReportInfo($debris, $stealResource);
 
+        [$class, $units] = $this->rollAndRecordResult($setup, $combatResult, $targetPlanet, $reportInfo);
+
+        $reportData = $battleHandler->GenerateReport($combatResult, $reportInfo, REAL_FIGHT, $setup->fleetAttack, $setup->fleetDefend, $battleHandler->engine->getName());
+
+        $battleHandler->GenerateWreckField($targetPlanetID, $combatResult, $targetUser['id'], $this->_fleet['universe']);
+
+        $this->storeReport($setup, $battleHandler, $reportData, $reportID);
+        $this->reportAndSettle($setup, $combatResult, $reportID, $messageHTML, $class, $stealResource, $debris, $planetDebris, $reportInfo['moonDestroySuccess'] == 1, $targetPlanet['id'], $targetUser['id'], $units);
+
+        $this->setState(FLEET_RETURN);
+        $this->SaveFleet();
+    }
+
+    /** Applies the rebuild protection of the universe to the fight result. */
+    private function checkRebuildProtection(\App\Game\Core\Config $config, BattleHandler $battleHandler, BattleSetup $setup, BattleResult $combatResult): void
+    {
+        if ($config->noob_protection && $config->rebuild_protection) {
+            $battleHandler->CheckRebuildProtection($setup->currentTotalFleetState, $combatResult, $this->_fleet['arrival_time'], $config->noob_protection_time);
+        }
+    }
+
+    /**
+     * Rolls the moon and fleet destruction on an attacker win, counts the result stats.
+     *
+     * @param array<string, mixed> $targetPlanet the moon
+     * @param array<string, mixed> $reportInfo   report data (modified)
+     * @return array{0: array{0: string, 1: string}, 1: int|float} CSS classes of the two sides, lost units value
+     */
+    private function rollAndRecordResult(BattleSetup $setup, BattleResult $combatResult, array $targetPlanet, array &$reportInfo): array
+    {
         $units = $combatResult->losses->totalValue();
 
         if ($combatResult->won == ATTACKER) {
@@ -82,17 +111,26 @@ class MissionCaseDestruction extends AbstractBattleMission
             $reportInfo['moonDestroySuccess'] = -1;
         }
 
-        $reportData = $battleHandler->GenerateReport($combatResult, $reportInfo, REAL_FIGHT, $setup->fleetAttack, $setup->fleetDefend, $battleHandler->engine->getName());
+        return [$class, $units];
+    }
 
-        $battleHandler->GenerateWreckField($targetPlanetID, $combatResult, $targetUser['id'], $this->_fleet['universe']);
-
-        $this->storeReport($setup, $battleHandler, $reportData, $reportID);
+    /**
+     * Sends the report messages and writes the debris, then deletes the moon (a destroyed moon is not looted) or takes the
+     * loot, lists a top-KB fight and fires the battle outcome event.
+     *
+     * @param array<int, int|float> $stealResource loot by resource
+     * @param array<int, int|float> $debris new debris by resource
+     * @param array<int, int|float> $planetDebris debris field after the fight
+     * @param array{0: string, 1: string} $class CSS classes of the two sides
+     */
+    private function reportAndSettle(BattleSetup $setup, BattleResult $combatResult, string $reportID, string $messageHTML, array $class, array $stealResource, array $debris, array $planetDebris, bool $moonDestroyed, int|string $moonId, int|string $targetUserId, int|float $units): void
+    {
         $topkb = $this->sendReportMessages($setup, $combatResult, $reportID, $messageHTML, $class, $stealResource, $debris, $units);
         $this->writeDebris($planetDebris);
 
-        if ($reportInfo['moonDestroySuccess'] == 1) {
-            $this->planetManager()->deletePlanet($targetPlanet['id']);
-            $this->statsHandler->increment($targetUser['id'], AdvancedStatsEnum::MOONS_LOST, 1);
+        if ($moonDestroyed) {
+            $this->planetManager()->deletePlanet($moonId);
+            $this->statsHandler->increment($targetUserId, AdvancedStatsEnum::MOONS_LOST, 1);
             $this->statsHandler->increment($this->_fleet['owner'], AdvancedStatsEnum::MOONS_DESTROYED, 1);
         } else {
             $this->takeLoot($stealResource);
@@ -102,9 +140,6 @@ class MissionCaseDestruction extends AbstractBattleMission
             $this->insertTopKb($combatResult, $reportID, $units);
         }
         $this->fireBattleOutcome($setup->userAttack, $setup->userDefend, $combatResult, $reportID, $stealResource, $debris, 'destruction');
-
-        $this->setState(FLEET_RETURN);
-        $this->SaveFleet();
     }
 
     /**

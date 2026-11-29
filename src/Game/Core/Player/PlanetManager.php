@@ -102,17 +102,7 @@ class PlanetManager
         bool $isHome = false,
         int $authlevel = 0,
     ): int {
-        if ($this->planetPositions()->checkPosition($universe, $galaxy, $system, $planet) === false) {
-            throw new Exception(
-                sprintf("Try to create a planet at position: %s:%s:%s!", $galaxy, $system, $planet),
-            );
-        }
-
-        if ($this->planetPositions()->isPositionFree($universe, $galaxy, $system, $planet) === false) {
-            throw new Exception(
-                sprintf("Position is not empty: %s:%s:%s!", $galaxy, $system, $planet),
-            );
-        }
+        $this->assertPositionUsable($universe, $galaxy, $system, $planet);
         $db = $this->db;
 
         $sql = 'SELECT count(`id`) as anz FROM %%PLANETS%% WHERE `id_owner` = :userId AND `planet_type` = 1';
@@ -131,23 +121,41 @@ class PlanetManager
         [$maxFields, $maxTemperature, $metalBonusPercent, $crystalBonusPercent, $deuteriumBonusPercent]
             = $this->planetSizeAndBonus($isHome, $planetArray, $planetDataBackend[$dataIndex - 1] ?? null, $config);
 
-        $sql = 'SELECT `galaxy` FROM %%USERS%% WHERE `id` = :userId;';
-        $hpGala = $db->selectSingle($sql, [
-            ':userId' => $userId,
-        ], 'galaxy');
-        $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievements40($isHome, $hpGala, $userId, $galaxy, $config));
+        $this->runHomeGalaxyAchievement($isHome, $userId, $galaxy, $config);
         $minTemperature = $maxTemperature - 40;
 
         $diameter = (int) floor(1000 * sqrt($maxFields));
 
         $imageName = $this->pickPlanetImage($planetData, $dataIndex, $userId, $config);
 
-        if (empty($name)) {
-            $LNG = $this->ownerLanguage($userId);
-            $name = $isHome ? $LNG['fcm_mainplanet'] : $LNG['fcp_colony'];
-        }
+        $name = $this->defaultPlanetName($name, $isHome, $userId);
 
-        return $this->afterColonyCreated($this->insertPlanetRow([
+        return $this->afterColonyCreated($this->insertPlanetRow($this->newPlanetParams(
+            $name,
+            $universe,
+            $userId,
+            [$galaxy, $system, $planet],
+            [$imageName, $diameter, $maxFields, $minTemperature, $maxTemperature],
+            $config,
+            [$metalBonusPercent, $crystalBonusPercent, $deuteriumBonusPercent],
+        )), $isHome, $maxFields, $userId);
+    }
+
+    /**
+     * Builds the insert parameters for a new main planet or colony.
+     * @param array<int, int> $pos [galaxy, system, planet]
+     * @param array<int, mixed> $body [imageName, diameter, maxFields, minTemperature, maxTemperature]
+     * @param Config $config universe configuration
+     * @param array<int, mixed> $bonus [metal, crystal, deuterium] bonus percent
+     * @return array<string, mixed> insert parameters
+     */
+    private function newPlanetParams(?string $name, int $universe, int $userId, array $pos, array $body, Config $config, array $bonus): array
+    {
+        [$galaxy, $system, $planet] = $pos;
+        [$imageName, $diameter, $maxFields, $minTemperature, $maxTemperature] = $body;
+        [$metalBonusPercent, $crystalBonusPercent, $deuteriumBonusPercent] = $bonus;
+
+        return [
             ':name'                     => $name,
             ':universe'                 => $universe,
             ':userId'                   => $userId,
@@ -168,7 +176,44 @@ class PlanetManager
             ':deuterium_start'          => $config->deuterium_start,
             ':deuteriumBonusPercent'    => $deuteriumBonusPercent,
             ':creation_time'            => $this->state->runtime->timestamp,
-        ]), $isHome, $maxFields, $userId);
+        ];
+    }
+
+    /** Throws unless the position lies inside the universe and is still empty. */
+    private function assertPositionUsable(int $universe, int $galaxy, int $system, int $planet): void
+    {
+        if ($this->planetPositions()->checkPosition($universe, $galaxy, $system, $planet) === false) {
+            throw new Exception(
+                sprintf("Try to create a planet at position: %s:%s:%s!", $galaxy, $system, $planet),
+            );
+        }
+
+        if ($this->planetPositions()->isPositionFree($universe, $galaxy, $system, $planet) === false) {
+            throw new Exception(
+                sprintf("Position is not empty: %s:%s:%s!", $galaxy, $system, $planet),
+            );
+        }
+    }
+
+    /** Runs the home-galaxy based achievement check for a new planet. */
+    private function runHomeGalaxyAchievement(bool $isHome, int $userId, int $galaxy, Config $config): void
+    {
+        $sql = 'SELECT `galaxy` FROM %%USERS%% WHERE `id` = :userId;';
+        $hpGala = $this->db->selectSingle($sql, [
+            ':userId' => $userId,
+        ], 'galaxy');
+        $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievements40($isHome, $hpGala, $userId, $galaxy, $config));
+    }
+
+    /** Returns the given planet name or the translated default (main planet / colony). */
+    private function defaultPlanetName(?string $name, bool $isHome, int $userId): ?string
+    {
+        if (empty($name)) {
+            $LNG = $this->ownerLanguage($userId);
+            $name = $isHome ? $LNG['fcm_mainplanet'] : $LNG['fcp_colony'];
+        }
+
+        return $name;
     }
 
     /**
@@ -363,22 +408,7 @@ class PlanetManager
     ): int {
         $db = $this->db;
 
-        $sql = 'SELECT `id_luna`, `planet_type`, `id`, `name`, `temp_max`, `temp_min`
-            FROM %%PLANETS%%
-            WHERE `universe` = :universe
-            AND `galaxy` = :galaxy
-            AND `system` = :system
-            AND `planet` = :planet
-            AND `planet_type` = :type
-            AND `destruyed` = 0;';
-
-        $parentPlanet = $db->selectSingle($sql, [
-            ':universe' => $universe,
-            ':galaxy'   => $galaxy,
-            ':system'   => $system,
-            ':planet'   => $planet,
-            ':type'     => 1,
-        ]);
+        $parentPlanet = $this->loadMoonParent($universe, $galaxy, $system, $planet);
 
         // no parent (abandoned, destroyed or gone) or it has a moon already
         if (empty($parentPlanet) || $parentPlanet['id_luna'] != 0) {
@@ -399,7 +429,36 @@ class PlanetManager
             $moonName = $this->ownerLanguage($userId)['type_planet_3'] ?? 'Mond';
         }
 
-        $moonId = $this->insertMoonRow([
+        $moonId = $this->insertMoonRow($this->newMoonParams(
+            $moonName,
+            $userId,
+            [$universe, $galaxy, $system, $planet],
+            $diameter,
+            [$minTemperature, $maxTemperature],
+        ));
+
+        $sql = 'UPDATE %%PLANETS%% SET `id_luna` = :moonId WHERE `id` = :planetId;';
+
+        $db->update($sql, [
+            ':moonId'   => $moonId,
+            ':planetId' => $parentPlanet['id'],
+        ]);
+
+        return $moonId;
+    }
+
+    /**
+     * Builds the insert parameters for a new moon.
+     * @param array<int, int> $pos [universe, galaxy, system, planet]
+     * @param array<int, mixed> $temperature [min, max]
+     * @return array<string, mixed> insert parameters
+     */
+    private function newMoonParams(string $moonName, int $userId, array $pos, mixed $diameter, array $temperature): array
+    {
+        [$universe, $galaxy, $system, $planet] = $pos;
+        [$minTemperature, $maxTemperature] = $temperature;
+
+        return [
             ':name'             => $moonName,
             ':owner'            => $userId,
             ':universe'         => $universe,
@@ -419,16 +478,71 @@ class PlanetManager
             ':cryPerHour'       => 0,
             ':deuterium'        => 0,
             ':deuPerHour'       => 0,
+        ];
+    }
+
+    /** Loads the live main planet a moon would orbit. */
+    private function loadMoonParent(int $universe, int $galaxy, int $system, int $planet): mixed
+    {
+        $sql = 'SELECT `id_luna`, `planet_type`, `id`, `name`, `temp_max`, `temp_min`
+            FROM %%PLANETS%%
+            WHERE `universe` = :universe
+            AND `galaxy` = :galaxy
+            AND `system` = :system
+            AND `planet` = :planet
+            AND `planet_type` = :type
+            AND `destruyed` = 0;';
+
+        return $this->db->selectSingle($sql, [
+            ':universe' => $universe,
+            ':galaxy'   => $galaxy,
+            ':system'   => $system,
+            ':planet'   => $planet,
+            ':type'     => 1,
+        ]);
+    }
+
+    /** Sends every fleet heading for the planet or its moon back (foreign ones too, in their owner's name). */
+    private function recallFleetsToPlanet(int $planetId, mixed $moonId): void
+    {
+        $sql = 'SELECT `id`, `owner` FROM %%FLEETS%% WHERE `end_id` = :planetId
+                    OR (`end_type` = :type AND `end_id` = :moondId);';
+        $fleetIds = $this->db->select($sql, [
+            ':planetId' => $planetId,
+            ':type'     => PlanetType::Moon->value,
+            ':moondId'  => $moonId,
         ]);
 
-        $sql = 'UPDATE %%PLANETS%% SET `id_luna` = :moonId WHERE `id` = :planetId;';
+        // every fleet heading for the planet or its moon turns around, foreign ones too (each is recalled in its owner's name)
+        foreach ($fleetIds as $fleetId) {
+            $this->fleetFunctions()->sendFleetBack(['id' => $fleetId['owner']], $fleetId['id']);
+        }
+    }
 
+    /**
+     * Soft-deletes a main planet: schedules it for removal and drops its moon and wreck field.
+     *
+     * @param array<string, mixed> $planetData id_owner, planet_type, id_luna
+     */
+    private function markPlanetDestroyed(array $planetData, int $planetId): void
+    {
+        $db = $this->db;
+        $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievementsDeletion($planetData, $planetId));
+        // relics on the planet go back to the owner's storage
+        $this->relicInventory()->releasePlanet($planetId);
+        $sql = 'UPDATE %%PLANETS%% SET `destruyed` = :time WHERE `id` = :planetID;';
         $db->update($sql, [
-            ':moonId'   => $moonId,
-            ':planetId' => $parentPlanet['id'],
+            ':time'   => $this->state->runtime->timestamp + 86400,
+            ':planetID' => $planetId,
         ]);
-
-        return $moonId;
+        $sql = 'DELETE FROM %%PLANETS%% WHERE `id` = :lunaID;';
+        $db->delete($sql, [
+            ':lunaID' => $planetData['id_luna'],
+        ]);
+        $sql = 'DELETE FROM %%PLANET_WRECKFIELD%% WHERE `planetID` = :planetID;';
+        $db->delete($sql, [
+            ':planetID' => $planetId,
+        ]);
     }
 
     /**
@@ -489,18 +603,7 @@ class PlanetManager
             throw new Exception("Can not found planet #" . $planetId . "!");
         }
 
-        $sql = 'SELECT `id`, `owner` FROM %%FLEETS%% WHERE `end_id` = :planetId
-                    OR (`end_type` = :type AND `end_id` = :moondId);';
-        $fleetIds = $db->select($sql, [
-            ':planetId' => $planetId,
-            ':type'     => PlanetType::Moon->value,
-            ':moondId'  => $planetData['id_luna'],
-        ]);
-
-        // every fleet heading for the planet or its moon turns around, foreign ones too (each is recalled in its owner's name)
-        foreach ($fleetIds as $fleetId) {
-            $this->fleetFunctions()->sendFleetBack(['id' => $fleetId['owner']], $fleetId['id']);
-        }
+        $this->recallFleetsToPlanet($planetId, $planetData['id_luna']);
 
         if ($planetData['planet_type'] == PlanetType::Moon->value) {
             $sql = 'DELETE FROM %%PLANETS%% WHERE id = :planetId;';
@@ -514,22 +617,7 @@ class PlanetManager
                 ':planetId' => $planetId,
             ]);
         } else {
-            $this->achievementGuard()->run(fn() => $this->playerUtilAchievements()->checkPlayerUtilAchievementsDeletion($planetData, $planetId));
-            // relics on the planet go back to the owner's storage
-            $this->relicInventory()->releasePlanet($planetId);
-            $sql = 'UPDATE %%PLANETS%% SET `destruyed` = :time WHERE `id` = :planetID;';
-            $db->update($sql, [
-                ':time'   => $this->state->runtime->timestamp + 86400,
-                ':planetID' => $planetId,
-            ]);
-            $sql = 'DELETE FROM %%PLANETS%% WHERE `id` = :lunaID;';
-            $db->delete($sql, [
-                ':lunaID' => $planetData['id_luna'],
-            ]);
-            $sql = 'DELETE FROM %%PLANET_WRECKFIELD%% WHERE `planetID` = :planetID;';
-            $db->delete($sql, [
-                ':planetID' => $planetId,
-            ]);
+            $this->markPlanetDestroyed($planetData, $planetId);
         }
         // no session reset here: this also runs in console fleet processing (moon destruction), where there is no
         // session, and for admins deleting someone else's planet; the owner abandoning a planet selects the main

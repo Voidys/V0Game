@@ -81,22 +81,15 @@ class ExpeditionShipEvent extends ExpeditionEvent
     }
 
     /**
-     * Runs the event: updates the fleet's ships and amount (and its log), counts the advanced stats.
+     * Draws the size and flavour text of the size category and counts the stats.
      *
-     * @return string report text of the event
+     * @return array{0: int, 1: string} size, message
      */
-    public function run(): string
+    private function drawFindBySize(int $sizeCategory): array
     {
-        $e = $this->elements();
-
         $LNG = $this->LNG;
         $Size = 0;
         $Message = "";
-        $fleetPoints = $this->fleetValue()->pointsAndCapacity($this->fleet)[0]; // only points, capacity is irrelevant
-        $fleetArray = $this->fleetFunctions()->unserialize($this->fleet['ships']);
-
-        // Use size category from deck, not generate a new one
-        $sizeCategory = ExpeditionSize::category($this->ctx->eventsize);
 
         switch ($sizeCategory) {
             case 0:
@@ -119,6 +112,59 @@ class ExpeditionShipEvent extends ExpeditionEvent
                 break;
         }
 
+        return [$Size, $Message];
+    }
+
+    /**
+     * Adds the found ships to the fleet: builds the found-ships list for the report and the new ship string and total.
+     *
+     * @param array<int, int|float> $Found found ships by id
+     * @param array<int, int|float> $fleetArray current ships by id
+     * @return array{0: string, 1: string, 2: int|float} found ships message, new fleet string, ship total
+     */
+    private function mergeFoundShips(array $Found, array $fleetArray): array
+    {
+        $e = $this->elements();
+        $LNG = $this->LNG;
+        $FoundShipMess = "";
+        $NewFleetArray = "";
+        $CountTotal = 0;
+        foreach ($e->ids('fleet') as $ID) {
+            $Count = 0;
+            if (!empty($Found[$ID])) {
+                $Count += $Found[$ID];
+                $FoundShipMess .= '<br>' . $LNG['tech'][$ID] . ': ' . $this->viewHelpers()->prettyNumber($Count);
+                $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::getExpoFirst($ID), $this->fleet['stay_time']);
+            }
+            if (!empty($fleetArray[$ID])) {
+                $Count += $fleetArray[$ID];
+            }
+
+            if ($Count > 0) {
+                $NewFleetArray .= $ID . "," . floatToString($Count) . ';';
+                $CountTotal += $Count;
+            }
+        }
+
+        return [$FoundShipMess, $NewFleetArray, $CountTotal];
+    }
+
+    /**
+     * Runs the event: updates the fleet's ships and amount (and its log), counts the advanced stats.
+     *
+     * @return string report text of the event
+     */
+    public function run(): string
+    {
+        $LNG = $this->LNG;
+        $fleetPoints = $this->fleetValue()->pointsAndCapacity($this->fleet)[0]; // only points, capacity is irrelevant
+        $fleetArray = $this->fleetFunctions()->unserialize($this->fleet['ships']);
+
+        // Use size category from deck, not generate a new one
+        $sizeCategory = ExpeditionSize::category($this->ctx->eventsize);
+
+        [$Size, $Message] = $this->drawFindBySize($sizeCategory);
+
         // universe event (expedition finds +x %): scales the drawn size, the MaxPoints cap below still holds
         $Size *= $this->eventModifiers()->factor((int) $this->fleet['universe'], EventModifiers::EXPEDITION_FIND) * $this->relicFindFactor(); // + relics of the start planet
 
@@ -128,9 +174,6 @@ class ExpeditionShipEvent extends ExpeditionEvent
             $this->ctx->logbook = $LNG['sys_expe_found_ships_logbook_' . random_int(1, 3)] . '<br>' . $this->ctx->logbook;
         }
 
-        $FoundShipMess = "";
-        $NewFleetArray = "";
-        $CountTotal = 0;
         $foundPoints = max(round($Size * min($fleetPoints, $MaxPoints)), 10000);
         $foundPoints = (int) min($foundPoints, 200 * $MaxPoints); // final cap after the event and relic factors
         $findableShips = $this->determineFindableShips($fleetArray);
@@ -139,22 +182,7 @@ class ExpeditionShipEvent extends ExpeditionEvent
         if (empty($Found)) {
             $Message .= '<br><br>' . $LNG['sys_expe_found_ships_nothing'];
         } else {
-            foreach ($e->ids('fleet') as $ID) {
-                $Count = 0;
-                if (!empty($Found[$ID])) {
-                    $Count += $Found[$ID];
-                    $FoundShipMess .= '<br>' . $LNG['tech'][$ID] . ': ' . $this->viewHelpers()->prettyNumber($Count);
-                    $this->ctx->stats->setTimestamp($this->fleet['owner'], AdvancedStatsEnum::getExpoFirst($ID), $this->fleet['stay_time']);
-                }
-                if (!empty($fleetArray[$ID])) {
-                    $Count += $fleetArray[$ID];
-                }
-
-                if ($Count > 0) {
-                    $NewFleetArray .= $ID . "," . floatToString($Count) . ';';
-                    $CountTotal += $Count;
-                }
-            }
+            [$FoundShipMess, $NewFleetArray, $CountTotal] = $this->mergeFoundShips($Found, $fleetArray);
             $this->ctx->stats->updateFoundShipsAdvancedStats($this->fleet['owner'], $Found);
             $Message .= '<br><br>' . $LNG['sys_expe_back_home_ships_flound'] . $FoundShipMess;
 

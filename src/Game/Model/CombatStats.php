@@ -28,6 +28,8 @@ final readonly class CombatStats
     }
 
     /**
+     * Builds combat stats from a `$CombatCaps` entry, with missing values as 0 and rapidfire keyed by target id.
+     *
      * @param array<string, mixed> $caps entry of `$CombatCaps`
      */
     public static function fromArray(array $caps): self

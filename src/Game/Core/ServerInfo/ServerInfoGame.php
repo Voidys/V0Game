@@ -17,6 +17,8 @@ class ServerInfoGame
     ) {}
 
     /**
+     * Lists active cronjobs that are stuck or overdue (more than 5 minutes late) and when the cron last ran.
+     *
      * @return array{jobs: int, stuck: list<string>, overdue: list<string>, lastAge: int|null, lastRun: string|null}
      */
     public function cron(callable $formatDate): array
@@ -74,10 +76,7 @@ class ServerInfoGame
             'c',
         );
 
-        $points = $db->selectSingle(
-            'SELECT COUNT(*) AS c, AVG(total_points) AS avg, MAX(total_points) AS top FROM %%STATPOINTS%% WHERE universe = :uni AND stat_type = 1;',
-            [':uni' => $universe],
-        ) ?: [];
+        $points = $this->rankedPointStats($universe);
 
         $messages = $this->messageStats($universe, $tables[$prefix . 'messages']['rows'] ?? null);
         $reports = $tables[$prefix . 'raports']['rows'] ?? null;
@@ -87,12 +86,7 @@ class ServerInfoGame
             $bots = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%BOT_PLAYERS%% WHERE universe = :uni;', [':uni' => $universe], 'c');
         }
 
-        $lastStats = $db->selectSingle(
-            "SELECT MAX(l.executionTime) AS t FROM %%CRONJOBS_LOG%% l INNER JOIN %%CRONJOBS%% c ON c.cronjobID = l.cronjobId WHERE c.class = 'StatisticCronjob';",
-            [],
-            't',
-        );
-        $lastStatsTs = $lastStats ? strtotime((string) $lastStats) : false;
+        $lastStatsTs = $this->lastStatisticRunTimestamp();
 
         return [
             'universe' => $universe,
@@ -112,6 +106,30 @@ class ServerInfoGame
             'registrations' => $this->registrationsPerDay($universe, $timezone),
             'universes' => $this->perUniverse(),
         ];
+    }
+
+    /**
+     * Ranked player count, average and top total points of a universe.
+     *
+     * @return array<string, mixed> c, avg, top (empty without data)
+     */
+    private function rankedPointStats(int $universe): array
+    {
+        return $this->db->selectSingle(
+            'SELECT COUNT(*) AS c, AVG(total_points) AS avg, MAX(total_points) AS top FROM %%STATPOINTS%% WHERE universe = :uni AND stat_type = 1;',
+            [':uni' => $universe],
+        ) ?: [];
+    }
+
+    /** Timestamp of the last statistics cronjob run, false when it never ran. */
+    private function lastStatisticRunTimestamp(): int|false
+    {
+        $lastStats = $this->db->selectSingle(
+            "SELECT MAX(l.executionTime) AS t FROM %%CRONJOBS_LOG%% l INNER JOIN %%CRONJOBS%% c ON c.cronjobID = l.cronjobId WHERE c.class = 'StatisticCronjob';",
+            [],
+            't',
+        );
+        return $lastStats ? strtotime((string) $lastStats) : false;
     }
 
     /**

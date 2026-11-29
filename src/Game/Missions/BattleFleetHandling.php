@@ -232,6 +232,31 @@ trait BattleFleetHandling
         }
     }
 
+    /** Kills or deletes a fleet without survivors and marks its log entry destroyed with the report id. */
+    private function destroyFleet(int|string $fleetID, string $reportID): void
+    {
+        $db = $this->db;
+        if ($this->_fleet['id'] == $fleetID) {
+            $this->KillFleet();
+        } else {
+            $sql = 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
+                FROM %%FLEETS%%
+                INNER JOIN %%FLEETS_EVENT%% ON `fleetID` = `id`
+                WHERE `id` = :fleetId;';
+
+            $db->delete($sql, [
+                ':fleetId'  => $fleetID,
+            ]);
+        }
+
+        $sql = 'UPDATE %%LOG_FLEETS%% SET `report_id` = :reportId, `status` = :fleetState WHERE `id` = :fleetId;';
+        $db->update($sql, [
+            ':reportId'     => $reportID,
+            ':fleetId'      => $fleetID,
+            ':fleetState'   => FLEET_DESTROYED,
+        ]);
+    }
+
     /**
      * Writes the survivors of one fleet: without ships the fleet is killed (the current fleet) or deleted with its event
      * and its log entry is marked destroyed with the report id; otherwise the remaining ships are saved to the fleet and
@@ -254,25 +279,7 @@ trait BattleFleetHandling
         }
 
         if ($totalCount == 0) {
-            if ($this->_fleet['id'] == $fleetID) {
-                $this->KillFleet();
-            } else {
-                $sql = 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
-                    FROM %%FLEETS%%
-                    INNER JOIN %%FLEETS_EVENT%% ON `fleetID` = `id`
-                    WHERE `id` = :fleetId;';
-
-                $db->delete($sql, [
-                    ':fleetId'  => $fleetID,
-                ]);
-            }
-
-            $sql = 'UPDATE %%LOG_FLEETS%% SET `report_id` = :reportId, `status` = :fleetState WHERE `id` = :fleetId;';
-            $db->update($sql, [
-                ':reportId'     => $reportID,
-                ':fleetId'      => $fleetID,
-                ':fleetState'   => FLEET_DESTROYED,
-            ]);
+            $this->destroyFleet($fleetID, $reportID);
 
             return true;
         }

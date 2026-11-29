@@ -48,39 +48,19 @@ class HonorPoints
      */
     public function calculate_honorpoints_single(int $attacker, int $defender, int $attackerUnitsLost, int $defenderUnitsLost): array
     {
-        $db = $this->db;
-
         $honorpointsResult = [
             'attackersH' => [],
             'defendersH' => [],
         ];
 
-        $sql = 'SELECT u.`id`, u.`username`,  s.`total_points`, (s.`fleet_points` + s.`defs_points`) as military, u.`ally_id`, u.`onlinetime`
-            FROM %%USERS%% u
-            INNER JOIN %%STATPOINTS%% s ON s.id_owner = u.id
-            WHERE id = :id AND s.stat_type = 1;';
-        $attackerUser = $db->selectSingle($sql, [
-            ':id' => $attacker,
-        ]);
-        $defenderUser = $db->selectSingle($sql, [
-            ':id' => $defender,
-        ]);
+        [$attackerUser, $defenderUser] = $this->loadHonorUsers($attacker, $defender);
 
         if ($this->state->runtime->timestamp - INACTIVE > $defenderUser['onlinetime']
             || ($attackerUser['ally_id'] == $defenderUser['ally_id'] && $attackerUser['ally_id'] != 0)) {
             return $honorpointsResult;
         }
 
-        $sql = "SELECT count(*) as anz 
-            FROM %%BUDDY%% 
-            WHERE (`sender` = :attacker AND `owner` = :defender) 
-               OR (`sender` = :defender AND `owner` = :attacker);";
-        $buddy = $db->selectSingle($sql, [
-            ':attacker' => $attacker,
-            ':defender' => $defender,
-        ], 'anz');
-
-        if ($buddy > 0) {
+        if ($this->areBuddies($attacker, $defender)) {
             return $honorpointsResult;
         }
 
@@ -95,29 +75,11 @@ class HonorPoints
 
         [$honorableForBoth, $dishonorableForAttacker] = $this->judgeFight($attackerUser, $defenderUser, $defenderIsBandit, $honorDataTop);
 
-        $attackerHonorpointsChange = 0;
-        $defenderHonorpointsChange = 0;
-
-        if ($honorableForBoth && $this->pairCapReached($attacker, $defender)) {
+        $changes = $this->awardSingleFight($statsHandler, $attacker, $defender, $honorableForBoth, $dishonorableForAttacker, $attackerUnitsLost, $defenderUnitsLost);
+        if ($changes === null) {
             return $honorpointsResult;
         }
-
-        if ($honorableForBoth) {
-            $attackerHonorpointsChange = floor(pow($defenderUnitsLost, 0.9) / 1000);
-            $defenderHonorpointsChange = floor(pow($attackerUnitsLost, 0.9) / 1000);
-
-            $statsHandler->increment($attacker, AdvancedStatsEnum::HONORABLE_FIGHTS, 1);
-            $statsHandler->increment($attacker, AdvancedStatsEnum::HONORPOINTS, $attackerHonorpointsChange);
-
-            $statsHandler->increment($defender, AdvancedStatsEnum::HONORABLE_FIGHTS, 1);
-            $statsHandler->increment($defender, AdvancedStatsEnum::HONORPOINTS, $defenderHonorpointsChange);
-        } elseif ($dishonorableForAttacker) {
-            $attackerHonorpointsChange = 0 - floor(pow($defenderUnitsLost, 0.9) / 1000);
-            $statsHandler->increment($attacker, AdvancedStatsEnum::DISHONORABLE_FIGHTS, 1);
-            $statsHandler->increment($attacker, AdvancedStatsEnum::HONORPOINTS, $attackerHonorpointsChange);
-        } else {
-            return $honorpointsResult;
-        }
+        [$attackerHonorpointsChange, $defenderHonorpointsChange] = $changes;
 
         $honorpointsResult['attackersH'][$attackerUser['username']] = $attackerHonorpointsChange;
         $honorpointsResult['defendersH'][$defenderUser['username']] = $defenderHonorpointsChange;
@@ -200,18 +162,10 @@ class HonorPoints
             = $this->collectSide($defenders, 'defender', $playerData, $sql, $honorDataTop, $statsHandler);
 
         // Calculate honorpoint changes for attackers
-        if ($sumMilitaryPointsAttackers <= ($sumMilitaryPointsDefenders * 2) || $defenderHasBandit) {
-            $attackerHonorpointsChange = floor(pow($defenderUnitsLost, 0.9) / 1000);
-        } else {
-            $attackerHonorpointsChange = 0 - floor(pow($defenderUnitsLost, 0.9) / 1000);
-        }
+        $attackerHonorpointsChange = $this->sideHonorChange($sumMilitaryPointsAttackers, $sumMilitaryPointsDefenders, $defenderHasBandit, $defenderUnitsLost);
 
         // Calculate honorpoint changes for defenders
-        if ($sumMilitaryPointsDefenders <= ($sumMilitaryPointsAttackers * 2) || $attackerHasBandit) {
-            $defenderHonorpointsChange = floor(pow($attackerUnitsLost, 0.9) / 1000);
-        } else {
-            $defenderHonorpointsChange = 0 - floor(pow($attackerUnitsLost, 0.9) / 1000);
-        }
+        $defenderHonorpointsChange = $this->sideHonorChange($sumMilitaryPointsDefenders, $sumMilitaryPointsAttackers, $attackerHasBandit, $attackerUnitsLost);
 
         $result = [
             'attackersH' => [],
@@ -220,39 +174,14 @@ class HonorPoints
         // Players that are neutral against every opponent (ally, buddy, inactive defender, honor_pair_cap) get nothing
         $neutral = $this->neutralPlayers($playerData, $attackerHonorpointsChange > 0 || $defenderHonorpointsChange > 0);
 
-        // Distribute honorpoints to players
-        foreach ($playerData as $playerID => $data) {
-            if (isset($neutral[$playerID])) {
-                $result[$data['side'] . 'sH'][$data['username']] = 0;
-                continue;
-            }
-            if ($data['side'] == 'attacker') {
-                $fullpoints = $attackerFullpoints;
-                $pointsChange = $attackerHonorpointsChange;
-            } else {
-                $fullpoints = $defenderFullpoints;
-                $pointsChange = $defenderHonorpointsChange;
-            }
-
-            // a share of 1% or less gets no points and the fight does not count for the player
-            if (!isset($data['fightpoints']) || $fullpoints == 0 || $data['fightpoints'] / $fullpoints <= 0.01) {
-                $result[$data['side'] . 'sH'][$data['username']] = 0;
-                continue;
-            }
-
-            if ($pointsChange > 0) {
-                $statsHandler->increment($playerID, AdvancedStatsEnum::HONORABLE_FIGHTS, 1);
-            } elseif ($pointsChange < 0) {
-                $statsHandler->increment($playerID, AdvancedStatsEnum::DISHONORABLE_FIGHTS, 1);
-            }
-
-            // rounded once: the report shows the value that is stored
-            $change = (int) round($pointsChange * ($data['fightpoints'] / $fullpoints));
-            $statsHandler->increment($playerID, AdvancedStatsEnum::HONORPOINTS, $change);
-            $result[$data['side'] . 'sH'][$data['username']] = $change;
-        }
-
-        return $result;
+        return $this->distributeHonorpoints(
+            $result,
+            $playerData,
+            $neutral,
+            [$attackerFullpoints, $attackerHonorpointsChange],
+            [$defenderFullpoints, $defenderHonorpointsChange],
+            $statsHandler,
+        );
     }
 
     /**
@@ -518,5 +447,141 @@ class HonorPoints
             "top20" => end($honorDataTop20),
             "top30" => end($honorDataTop30),
         ];
+    }
+
+    /**
+     * Honor change of one side of an ACS fight: positive when its military points are at most double the opponents' or
+     * the opponents have a bandit, else negative; scaled by the units the side destroyed.
+     */
+    private function sideHonorChange(int|float $ownPoints, int|float $opponentPoints, bool $opponentHasBandit, int $unitsDestroyed): float
+    {
+        if ($ownPoints <= ($opponentPoints * 2) || $opponentHasBandit) {
+            return floor(pow($unitsDestroyed, 0.9) / 1000);
+        }
+
+        return 0 - floor(pow($unitsDestroyed, 0.9) / 1000);
+    }
+
+    /**
+     * Pays out the honorpoints of a multi fight to every non-neutral player with more than 1% of the side's fight points.
+     *
+     * @param array{attackersH: array<string, int>, defendersH: array<string, int>} $result
+     * @param array<int|string, array<string, mixed>> $playerData
+     * @param array<int|string, mixed> $neutral players that get nothing
+     * @param array{0: int|float, 1: int|float} $attackerSide [full fight points, honor change]
+     * @param array{0: int|float, 1: int|float} $defenderSide [full fight points, honor change]
+     * @return array{attackersH: array<string, int>, defendersH: array<string, int>}
+     */
+    private function distributeHonorpoints(array $result, array $playerData, array $neutral, array $attackerSide, array $defenderSide, AdvancedStatsHandler $statsHandler): array
+    {
+        [$attackerFullpoints, $attackerHonorpointsChange] = $attackerSide;
+        [$defenderFullpoints, $defenderHonorpointsChange] = $defenderSide;
+
+        // Distribute honorpoints to players
+        foreach ($playerData as $playerID => $data) {
+            if (isset($neutral[$playerID])) {
+                $result[$data['side'] . 'sH'][$data['username']] = 0;
+                continue;
+            }
+            if ($data['side'] == 'attacker') {
+                $fullpoints = $attackerFullpoints;
+                $pointsChange = $attackerHonorpointsChange;
+            } else {
+                $fullpoints = $defenderFullpoints;
+                $pointsChange = $defenderHonorpointsChange;
+            }
+
+            // a share of 1% or less gets no points and the fight does not count for the player
+            if (!isset($data['fightpoints']) || $fullpoints == 0 || $data['fightpoints'] / $fullpoints <= 0.01) {
+                $result[$data['side'] . 'sH'][$data['username']] = 0;
+                continue;
+            }
+
+            if ($pointsChange > 0) {
+                $statsHandler->increment($playerID, AdvancedStatsEnum::HONORABLE_FIGHTS, 1);
+            } elseif ($pointsChange < 0) {
+                $statsHandler->increment($playerID, AdvancedStatsEnum::DISHONORABLE_FIGHTS, 1);
+            }
+
+            // rounded once: the report shows the value that is stored
+            $change = (int) round($pointsChange * ($data['fightpoints'] / $fullpoints));
+            $statsHandler->increment($playerID, AdvancedStatsEnum::HONORPOINTS, $change);
+            $result[$data['side'] . 'sH'][$data['username']] = $change;
+        }
+
+        return $result;
+    }
+
+    /**
+     * Loads both fighters with total points, military points, alliance, last online time and username.
+     *
+     * @return array{0: array<string, mixed>, 1: array<string, mixed>} [attacker row, defender row]
+     */
+    private function loadHonorUsers(int $attacker, int $defender): array
+    {
+        $db = $this->db;
+
+        $sql = 'SELECT u.`id`, u.`username`,  s.`total_points`, (s.`fleet_points` + s.`defs_points`) as military, u.`ally_id`, u.`onlinetime`
+            FROM %%USERS%% u
+            INNER JOIN %%STATPOINTS%% s ON s.id_owner = u.id
+            WHERE id = :id AND s.stat_type = 1;';
+        $attackerUser = $db->selectSingle($sql, [
+            ':id' => $attacker,
+        ]);
+        $defenderUser = $db->selectSingle($sql, [
+            ':id' => $defender,
+        ]);
+
+        return [$attackerUser, $defenderUser];
+    }
+
+    /** Whether the two players are buddies (either direction). */
+    private function areBuddies(int $attacker, int $defender): bool
+    {
+        $sql = "SELECT count(*) as anz 
+            FROM %%BUDDY%% 
+            WHERE (`sender` = :attacker AND `owner` = :defender) 
+               OR (`sender` = :defender AND `owner` = :attacker);";
+        $buddy = $this->db->selectSingle($sql, [
+            ':attacker' => $attacker,
+            ':defender' => $defender,
+        ], 'anz');
+
+        return $buddy > 0;
+    }
+
+    /**
+     * Applies the honor of a single fight to the stats of both players: honorable for both, dishonorable for the attacker
+     * or neutral.
+     *
+     * @return array{0: int|float, 1: int|float}|null [attacker change, defender change], null when the fight awards nothing
+     */
+    private function awardSingleFight(AdvancedStatsHandler $statsHandler, int $attacker, int $defender, bool $honorableForBoth, bool $dishonorableForAttacker, int $attackerUnitsLost, int $defenderUnitsLost): ?array
+    {
+        $attackerHonorpointsChange = 0;
+        $defenderHonorpointsChange = 0;
+
+        if ($honorableForBoth && $this->pairCapReached($attacker, $defender)) {
+            return null;
+        }
+
+        if ($honorableForBoth) {
+            $attackerHonorpointsChange = floor(pow($defenderUnitsLost, 0.9) / 1000);
+            $defenderHonorpointsChange = floor(pow($attackerUnitsLost, 0.9) / 1000);
+
+            $statsHandler->increment($attacker, AdvancedStatsEnum::HONORABLE_FIGHTS, 1);
+            $statsHandler->increment($attacker, AdvancedStatsEnum::HONORPOINTS, $attackerHonorpointsChange);
+
+            $statsHandler->increment($defender, AdvancedStatsEnum::HONORABLE_FIGHTS, 1);
+            $statsHandler->increment($defender, AdvancedStatsEnum::HONORPOINTS, $defenderHonorpointsChange);
+        } elseif ($dishonorableForAttacker) {
+            $attackerHonorpointsChange = 0 - floor(pow($defenderUnitsLost, 0.9) / 1000);
+            $statsHandler->increment($attacker, AdvancedStatsEnum::DISHONORABLE_FIGHTS, 1);
+            $statsHandler->increment($attacker, AdvancedStatsEnum::HONORPOINTS, $attackerHonorpointsChange);
+        } else {
+            return null;
+        }
+
+        return [$attackerHonorpointsChange, $defenderHonorpointsChange];
     }
 }

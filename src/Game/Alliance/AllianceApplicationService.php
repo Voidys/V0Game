@@ -260,53 +260,7 @@ class AllianceApplicationService
 
         $LNG = $this->playerLookup()->getLanguage(null, $userId);
         if ($answer == 'yes') {
-            $db->startTransaction();
-            // The applicant may have joined another alliance since applying
-            $sql = "SELECT ally_id FROM %%USERS%% WHERE id = :userId FOR UPDATE;";
-            $applicantAllianceId = $db->selectSingle($sql, [':userId' => $userId], 'ally_id');
-            if ($applicantAllianceId != 0) {
-                $sql = "DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :applyID";
-                $db->delete($sql, [
-                    ':applyID' => $applyID,
-                ]);
-                $db->commit();
-                throw AllianceException::redirect('game_alliance_admin_manage_apply');
-            }
-            $sql = "SELECT COUNT(*) as member_count FROM %%USERS%% WHERE ally_id = :allianceId FOR UPDATE";
-            $memberCount = $db->selectSingle($sql, [':allianceId' => $alliance['id']], 'member_count');
-            if ($memberCount >= $alliance['ally_max_members']) {
-                $db->rollback();
-                $answer = 'no';
-                $text = $LNG['al_alliance_full'];
-                $subject = $LNG['al_you_was_declined'] . $alliance['ally_name'];
-
-                $this->deleteRequest($alliance, $applyID);
-            } else {
-                $this->deleteRequest($alliance, $applyID);
-
-                $sql = "UPDATE %%USERS%% SET ally_id = :allianceId, ally_register_time = :time, ally_rank_id = 0
-                    WHERE id = :userId;";
-                $db->update($sql, [
-                    ':allianceId' => $alliance['id'],
-                    ':time' => $this->state->runtime->timestamp,
-                    ':userId' => $userId,
-                ]);
-
-                $sql = "UPDATE %%STATPOINTS%% SET id_ally = :allianceId WHERE id_owner = :userId AND stat_type = 1;";
-                $db->update($sql, [
-                    ':allianceId' => $alliance['id'],
-                    ':userId' => $userId,
-                ]);
-
-                $sql = "UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :allianceId;";
-                $db->update($sql, [
-                    ':allianceId' => $alliance['id'],
-                ]);
-
-                $db->commit();
-                $text = $LNG['al_hi_the_alliance'] . $alliance['ally_name'] . $LNG['al_has_accepted'] . $text;
-                $subject = $LNG['al_you_was_acceted'] . $alliance['ally_name'];
-            }
+            [$answer, $text, $subject] = $this->acceptApplicant($alliance, $applyID, $userId, $LNG, $text);
         } else {
             $this->deleteRequest($alliance, $applyID);
 
@@ -319,6 +273,83 @@ class AllianceApplicationService
         $this->playerMessenger()->sendMessage($userId, $USER['id'], $senderName, MessageType::Alliance->value, $subject, $text, $this->state->runtime->timestamp);
 
         return $answer == 'yes' ? 'yes' : 'no';
+    }
+
+    /**
+     * Accepts an application inside a transaction: drops the request when the applicant joined another alliance
+     * meanwhile (redirect), declines it when the alliance is full, otherwise makes the applicant a member.
+     *
+     * @param array<string, mixed> $alliance
+     * @param array<string, mixed>|\ArrayAccess<string, string> $LNG the applicant's language
+     * @return array{0: string, 1: string, 2: string} answer ('yes' or 'no'), message text, message subject
+     * @throws AllianceException when the applicant is already in an alliance
+     */
+    private function acceptApplicant(array $alliance, int|string $applyID, mixed $userId, mixed $LNG, string $text): array
+    {
+        $db = $this->db;
+        $answer = 'yes';
+
+        $db->startTransaction();
+        // The applicant may have joined another alliance since applying
+        $sql = "SELECT ally_id FROM %%USERS%% WHERE id = :userId FOR UPDATE;";
+        $applicantAllianceId = $db->selectSingle($sql, [':userId' => $userId], 'ally_id');
+        if ($applicantAllianceId != 0) {
+            $sql = "DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :applyID";
+            $db->delete($sql, [
+                ':applyID' => $applyID,
+            ]);
+            $db->commit();
+            throw AllianceException::redirect('game_alliance_admin_manage_apply');
+        }
+        $sql = "SELECT COUNT(*) as member_count FROM %%USERS%% WHERE ally_id = :allianceId FOR UPDATE";
+        $memberCount = $db->selectSingle($sql, [':allianceId' => $alliance['id']], 'member_count');
+        if ($memberCount >= $alliance['ally_max_members']) {
+            $db->rollback();
+            $answer = 'no';
+            $text = $LNG['al_alliance_full'];
+            $subject = $LNG['al_you_was_declined'] . $alliance['ally_name'];
+
+            $this->deleteRequest($alliance, $applyID);
+        } else {
+            $this->deleteRequest($alliance, $applyID);
+
+            $this->addMember($alliance, $userId);
+
+            $db->commit();
+            $text = $LNG['al_hi_the_alliance'] . $alliance['ally_name'] . $LNG['al_has_accepted'] . $text;
+            $subject = $LNG['al_you_was_acceted'] . $alliance['ally_name'];
+        }
+
+        return [$answer, $text, $subject];
+    }
+
+    /**
+     * Makes the applicant a rank-less member: users row, statpoints and the member counter.
+     *
+     * @param array<string, mixed> $alliance
+     */
+    private function addMember(array $alliance, mixed $userId): void
+    {
+        $db = $this->db;
+
+        $sql = "UPDATE %%USERS%% SET ally_id = :allianceId, ally_register_time = :time, ally_rank_id = 0
+            WHERE id = :userId;";
+        $db->update($sql, [
+            ':allianceId' => $alliance['id'],
+            ':time' => $this->state->runtime->timestamp,
+            ':userId' => $userId,
+        ]);
+
+        $sql = "UPDATE %%STATPOINTS%% SET id_ally = :allianceId WHERE id_owner = :userId AND stat_type = 1;";
+        $db->update($sql, [
+            ':allianceId' => $alliance['id'],
+            ':userId' => $userId,
+        ]);
+
+        $sql = "UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :allianceId;";
+        $db->update($sql, [
+            ':allianceId' => $alliance['id'],
+        ]);
     }
 
     /**
@@ -370,6 +401,29 @@ class AllianceApplicationService
             'onlinetime'    => $view->formatDate($LNG['php_tdformat'], $applyDetail['onlinetime'], $USER['timezone']),
             'playerdestory' => $LNG->format('pl_destroy', $player_data['username']),
             'realdestory'   => $LNG->format('pl_destroy_real', $player_data['username']),
+            ...$this->rankingRows($view, $total_data, $tech_data, $build_data, $def_data, $fleet_data),
+            ...$this->battleRows($view, $battle_stats, $units, $real_units),
+            'showBuild'     => $showBuild,
+            'showTech'      => $showTech,
+            'showDef'       => $showDef,
+            'showFleet'     => $showFleet,
+            'showBattle'    => $showBattle,
+        ];
+    }
+
+    /**
+     * Rank, points and percent of the five statistic groups.
+     *
+     * @param array<string, mixed> $total_data
+     * @param array<string, mixed> $tech_data
+     * @param array<string, mixed> $build_data
+     * @param array<string, mixed> $def_data
+     * @param array<string, mixed> $fleet_data
+     * @return array<string, mixed>
+     */
+    private function rankingRows(object $view, array $total_data, array $tech_data, array $build_data, array $def_data, array $fleet_data): array
+    {
+        return [
             'tech_rank'     => $view->prettyNumber($tech_data['tech_rank']),
             'tech_points'   => $view->prettyNumber($tech_data['tech_points']),
             'build_rank'    => $view->prettyNumber($build_data['build_rank']),
@@ -380,6 +434,24 @@ class AllianceApplicationService
             'fleet_points'  => $view->prettyNumber($fleet_data['fleet_points']),
             'total_rank'    => $view->prettyNumber($total_data['total_rank']),
             'total_points'  => $view->prettyNumber($total_data['total_points']),
+            'tech_percent'  => $tech_data['tech_percent'] == 0 ? '0,00' : round($tech_data['tech_percent'], 2),
+            'build_percent' => $build_data['build_percent'] == 0 ? '0,00' : round($build_data['build_percent'], 2),
+            'defs_percent'  => $def_data['defs_percent'] == 0 ? '0,00' : round($def_data['defs_percent'], 2),
+            'fleet_percent' => $fleet_data['fleet_percent'] == 0 ? '0,00' : round($fleet_data['fleet_percent'], 2),
+        ];
+    }
+
+    /**
+     * Battle statistics and destroyed/lost units of the applicant.
+     *
+     * @param array<string, mixed> $battle_stats
+     * @param array<string, mixed> $units
+     * @param array<string, mixed> $real_units
+     * @return array<string, mixed>
+     */
+    private function battleRows(object $view, array $battle_stats, array $units, array $real_units): array
+    {
+        return [
             'wons'          => $view->prettyNumber($battle_stats['wons']),
             'loos'          => $view->prettyNumber($battle_stats['loos']),
             'draws'         => $view->prettyNumber($battle_stats['draws']),
@@ -395,15 +467,6 @@ class AllianceApplicationService
             'siegprozent'   => round($battle_stats["siegprozent"], 2),
             'loosprozent'   => round($battle_stats["loosprozent"], 2),
             'drawsprozent'  => round($battle_stats["drawsprozent"], 2),
-            'tech_percent'  => $tech_data['tech_percent'] == 0 ? '0,00' : round($tech_data['tech_percent'], 2),
-            'build_percent' => $build_data['build_percent'] == 0 ? '0,00' : round($build_data['build_percent'], 2),
-            'defs_percent'  => $def_data['defs_percent'] == 0 ? '0,00' : round($def_data['defs_percent'], 2),
-            'fleet_percent' => $fleet_data['fleet_percent'] == 0 ? '0,00' : round($fleet_data['fleet_percent'], 2),
-            'showBuild'     => $showBuild,
-            'showTech'      => $showTech,
-            'showDef'       => $showDef,
-            'showFleet'     => $showFleet,
-            'showBattle'    => $showBattle,
         ];
     }
 

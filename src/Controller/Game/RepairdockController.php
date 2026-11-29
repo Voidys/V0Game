@@ -85,25 +85,14 @@ class RepairdockController extends AbstractGameController
         $ships = $this->fleetFunctions()->unserialize($wreckfield['ships']);
         $buildTodo = $command === 'start' ? $this->input()->bigNumberMap('fmenge') : [];
 
-        $ElementQueue = !empty($wreckfield['repair_order']) ? StoredData::decode($wreckfield['repair_order']) : [];
-        if (empty($ElementQueue) && !empty($wreckfield['repair_order'])) {
-            // an empty order ("[]", written by an older version) is no order: clear it so the dock is free again
-            $db->update("UPDATE %%PLANET_WRECKFIELD%% SET `repair_order` = '', `repair_order_start` = 0, `repair_order_end` = 0, `repair_order_rate` = 0 WHERE `planetID` = :planetID;", [':planetID' => $PLANET['id']]);
-            $wreckfield['repair_order'] = '';
-        }
+        $ElementQueue = $this->loadElementQueue($wreckfield);
         $buildList = [];
         if ($command === 'deploy' && $wreckfield['repair_order_end'] <= $this->state->runtime->timestamp) {
             return $this->deployRepairedShips();
         } elseif (empty($ElementQueue) && !empty($buildTodo) && array_sum($buildTodo) > 0 && $USER['urlaubs_modus'] == 0) {
             return $this->startRepairOrder($buildTodo);
         } elseif (!empty($ElementQueue)) {
-            $buildList = [
-                'ships' => $ElementQueue,
-                'time' => $this->state->runtime->timestamp - $wreckfield['repair_order_start'],
-                'resttime'  => $USER['urlaubs_modus'] ? ($wreckfield['repair_order_end'] - $USER['urlaubs_start']) : ($wreckfield['repair_order_end'] - $this->state->runtime->timestamp),
-                'endtime'   => $this->viewHelpers()->formatDate('U', $wreckfield['repair_order_end'], $USER['timezone']),
-                'pretty_end_time' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $wreckfield['repair_order_end'], $USER['timezone']),
-            ];
+            $buildList = $this->orderView($wreckfield, $ElementQueue);
 
             $ships = $this->remainingWrecks($ships, $ElementQueue, $this->orderRate($wreckfield, $PLANET));
         }
@@ -111,20 +100,60 @@ class RepairdockController extends AbstractGameController
         $elementList = $this->repairableShips($ships);
         $SolarEnergy = round((($PLANET['temp_max'] + 160) / 6) * $this->configs->get()->energy_multiplier * $this->eventModifiers()->factor($this->player()->universe, \App\Game\Engagement\Events\EventModifiers::SOLAR), 1);
 
-        $busy = !empty($ElementQueue);
-
         $this->addScript('repairdock.js');
 
         return $this->render('game/page.repairdock.default.html.twig', [
             'repdock_level' => $PLANET[$e->column(REPAIR_DOCK)],
             'umode'         => $USER['urlaubs_modus'],
             'wftime'        => $wreckfield['created'] + TIME_72_HOURS - $this->state->runtime->timestamp,
-            'busy'          => $busy,
+            'busy'          => !empty($ElementQueue),
             'elementList'   => $elementList,
             'List'          => $buildList,
             'SolarEnergy'   => $SolarEnergy,
             'repairRate'    => $this->getRepairRate($PLANET[$e->column(REPAIR_DOCK)]) * 100,
         ]);
+    }
+
+    /**
+     * The running repair order of the wreck field; an empty order ("[]", written by an older version) is cleared so the dock is free again.
+     *
+     * @param array<string, mixed> $wreckfield wreck field row, its repair_order is reset when cleared
+     * @return array<int|string, mixed>
+     */
+    private function loadElementQueue(array &$wreckfield): array
+    {
+        $PLANET = $this->state->PLANET;
+        $db = $this->db;
+
+        $ElementQueue = !empty($wreckfield['repair_order']) ? StoredData::decode($wreckfield['repair_order']) : [];
+        if (empty($ElementQueue) && !empty($wreckfield['repair_order'])) {
+            // an empty order ("[]", written by an older version) is no order: clear it so the dock is free again
+            $db->update("UPDATE %%PLANET_WRECKFIELD%% SET `repair_order` = '', `repair_order_start` = 0, `repair_order_end` = 0, `repair_order_rate` = 0 WHERE `planetID` = :planetID;", [':planetID' => $PLANET['id']]);
+            $wreckfield['repair_order'] = '';
+        }
+
+        return $ElementQueue;
+    }
+
+    /**
+     * The template data of the running repair order (ships, elapsed and remaining time, end time).
+     *
+     * @param array<string, mixed> $wreckfield
+     * @param array<int|string, mixed> $ElementQueue
+     * @return array<string, mixed>
+     */
+    private function orderView(array $wreckfield, array $ElementQueue): array
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
+
+        return [
+            'ships' => $ElementQueue,
+            'time' => $this->state->runtime->timestamp - $wreckfield['repair_order_start'],
+            'resttime'  => $USER['urlaubs_modus'] ? ($wreckfield['repair_order_end'] - $USER['urlaubs_start']) : ($wreckfield['repair_order_end'] - $this->state->runtime->timestamp),
+            'endtime'   => $this->viewHelpers()->formatDate('U', $wreckfield['repair_order_end'], $USER['timezone']),
+            'pretty_end_time' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $wreckfield['repair_order_end'], $USER['timezone']),
+        ];
     }
 
     /**
@@ -231,7 +260,6 @@ class RepairdockController extends AbstractGameController
         $PLANET = $this->state->PLANET;
         $e = $this->elements();
         $db = $this->db;
-        $ElementQueue = [];
 
         $db->startTransaction();
         $sql = "SELECT * FROM %%PLANET_WRECKFIELD%%
@@ -245,17 +273,7 @@ class RepairdockController extends AbstractGameController
         $ships = $this->fleetFunctions()->unserialize($locked['ships']);
         $wreckfield = $locked;
 
-        $QueueTime = 0;
-        foreach ($buildTodo as $element => $amount) {
-            if (!empty($ships[$element])) {
-                $amount = is_numeric($amount) ? round($amount) : 0;
-                if ($amount > 0) {
-                    $ElementQueue[$element] = max(0, min($amount, floor($ships[$element] * $this->getRepairRate($PLANET[$e->column(REPAIR_DOCK)]))));
-                    $ElementTime = $this->buildFunctions()->getBuildingTime($USER, $PLANET, $element);
-                    $QueueTime += $ElementTime * $ElementQueue[$element];
-                }
-            }
-        }
+        [$ElementQueue, $QueueTime] = $this->queueRepairShips($ships, $buildTodo);
         $ElementQueue = array_filter($ElementQueue);
         if (empty($ElementQueue)) {
             // nothing can be repaired from the requested amounts: no (empty) order that would block the dock
@@ -278,6 +296,35 @@ class RepairdockController extends AbstractGameController
 
         $db->commit();
         return $this->redirectToRoute('game_repairdock_show');
+    }
+
+    /**
+     * Limits the requested counts to the repairable share of the wrecks and adds up the build time of the queued ships.
+     *
+     * @param array<int|string, mixed> $ships wreck counts by ship id
+     * @param array<int|string, mixed> $buildTodo ship id => requested count
+     * @return array{0: array<int|string, mixed>, 1: int|float} ElementQueue, QueueTime
+     */
+    private function queueRepairShips(array $ships, array $buildTodo): array
+    {
+        $USER = $this->state->USER;
+        $PLANET = $this->state->PLANET;
+        $e = $this->elements();
+        $ElementQueue = [];
+
+        $QueueTime = 0;
+        foreach ($buildTodo as $element => $amount) {
+            if (!empty($ships[$element])) {
+                $amount = is_numeric($amount) ? round($amount) : 0;
+                if ($amount > 0) {
+                    $ElementQueue[$element] = max(0, min($amount, floor($ships[$element] * $this->getRepairRate($PLANET[$e->column(REPAIR_DOCK)]))));
+                    $ElementTime = $this->buildFunctions()->getBuildingTime($USER, $PLANET, $element);
+                    $QueueTime += $ElementTime * $ElementQueue[$element];
+                }
+            }
+        }
+
+        return [$ElementQueue, $QueueTime];
     }
 
     /**

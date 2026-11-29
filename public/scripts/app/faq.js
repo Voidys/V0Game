@@ -91,6 +91,7 @@ const format = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => String(v
 
 /* ------------------------------------------------------------------ index */
 
+/** Wires the FAQ index search: filters the entries as you type and swaps categories for results. */
 function initIndex(root) {
   const data = pageData('faq-index');
   const i18n = pageData('faq-i18n');
@@ -109,6 +110,7 @@ function initIndex(root) {
     body: fold(entry.x).folded,
   }));
 
+  /** Scores the FAQ entries against the query terms and returns the matches, best title hits first. */
   function search(query) {
     const wanted = terms(query);
     const found = [];
@@ -141,6 +143,7 @@ function initIndex(root) {
     return `${from > 0 ? '…' : ''}${entry.x.slice(from, to).trim()}${to < entry.x.length ? '…' : ''}`;
   }
 
+  /** Builds one search result item: a link with the highlighted title, category name and snippet. */
   function resultItem(entry, wanted, query) {
     const item = document.createElement('li');
     item.className = 'faq-result';
@@ -183,6 +186,7 @@ function initIndex(root) {
 
   let lastQuery = null;
 
+  /** Shows the search results for the query (or an empty state) and updates the status text. */
   function render(query) {
     if (query === lastQuery) return;
     lastQuery = query;
@@ -260,6 +264,7 @@ function initIndex(root) {
 
 /* ------------------------------------------------------------------ article */
 
+/** Sets up an FAQ article: copy-link buttons on the title and h2 headings, with a clipboard fallback. */
 function initArticle(root) {
   const i18n = pageData('faq-i18n');
   const live = qs('[data-faq-status]', root);
@@ -291,6 +296,7 @@ function initArticle(root) {
     }, 2200);
   }
 
+  /** Wraps a heading and appends a copy-link button that copies the URL of its anchor. */
   function addCopyButton(heading, hash) {
     const wrap = document.createElement('div');
     wrap.className = 'faq-heading';

@@ -15,6 +15,7 @@ import { qs, qsa, on, show, hide, toggle, pageData, pretty_number } from '../app
 /** Lucide sprite icon (same markup as the Twig icon() helper) */
 const ico = (name) => '<svg class="icon" aria-hidden="true"><use href="./styles/resource/icons/lucide.svg#i-' + name + '"></use></svg>';
 
+/** Builds the combat report page (stat summary and rounds) from the embedded report data. */
 function renderRaport() {
   const { raportData, shipNames = {}, raportLNG = {} } = pageData('raport-data');
   if (!raportData || !raportData.rounds) return;

@@ -60,20 +60,7 @@ class FleetStep1Controller extends AbstractGameController
             return $this->redirectResponse($this->fleetFunctions()->fleetPageUrl(1));
         }
 
-        $FleetData = [
-            'fleetroom'         => floatToString($FleetRoom),
-            'gamespeed'         => $this->fleetFunctions()->getGameSpeedFactor(),
-            'fleetspeedfactor'  => 1,
-            'planet'            => [
-                'galaxy' => $PLANET['galaxy'],
-                'system' => $PLANET['system'],
-                'planet' => $PLANET['planet'],
-                'planet_type' => $PLANET['planet_type'],
-            ],
-            'maxspeed'          => $this->fleetFunctions()->getFleetMaxSpeed($Fleet, $USER),
-            'ships'             => $this->fleetFunctions()->getFleetShipInfo($Fleet, $USER),
-            'fleetMinDuration'  => MIN_FLEET_TIME,
-        ];
+        $FleetData = $this->fleetData($Fleet, $FleetRoom);
 
         // post/redirect/get: the posted selection becomes a GET url, so reload and browser back work and nothing is resubmitted
         if (($this->state->requestServer['REQUEST_METHOD'] ?? '') === 'POST') {
@@ -95,6 +82,49 @@ class FleetStep1Controller extends AbstractGameController
                 'target_mission' => $mission, 'speed' => 10, 'group' => 0,
             ]);
         }
+
+        return $this->targetForm($token, $mission, $Fleet, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $FleetData);
+    }
+
+    /**
+     * Fleet figures for the flight time preview: room, game speed, start planet, max speed and ship info.
+     *
+     * @param array<int, int|string> $Fleet ship id => count
+     * @return array<string, mixed>
+     */
+    private function fleetData(array $Fleet, mixed $FleetRoom): array
+    {
+        $USER = $this->state->USER;
+        $PLANET = $this->state->PLANET;
+
+        return [
+            'fleetroom'         => floatToString($FleetRoom),
+            'gamespeed'         => $this->fleetFunctions()->getGameSpeedFactor(),
+            'fleetspeedfactor'  => 1,
+            'planet'            => [
+                'galaxy' => $PLANET['galaxy'],
+                'system' => $PLANET['system'],
+                'planet' => $PLANET['planet'],
+                'planet_type' => $PLANET['planet_type'],
+            ],
+            'maxspeed'          => $this->fleetFunctions()->getFleetMaxSpeed($Fleet, $USER),
+            'ships'             => $this->fleetFunctions()->getFleetShipInfo($Fleet, $USER),
+            'fleetMinDuration'  => MIN_FLEET_TIME,
+        ];
+    }
+
+    /**
+     * Renders the target form with shortcuts, own planets, alliance combat groups, pirate base and universe geometry.
+     *
+     * @param array<int, int|string> $Fleet ship id => count
+     * @param array{0: mixed, 1: mixed, 2: mixed, 3: mixed} $target galaxy, system, planet, type
+     * @param array<string, mixed> $FleetData
+     */
+    private function targetForm(string $token, int $mission, array $Fleet, array $target, array $FleetData): Response
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
+        [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $target;
 
         $shortcutList = $this->GetUserShotcut();
         $colonyList = $this->GetColonyList();
@@ -293,6 +323,28 @@ class FleetStep1Controller extends AbstractGameController
     }
 
     /**
+     * Deletes the player's shortcuts that are not part of the request.
+     *
+     * @param array<int|string, mixed> $ShortcutUser stored shortcuts by id
+     * @param array<int|string, mixed> $ShortcutData posted shortcuts by id
+     */
+    private function deleteMissingShortcuts(array $ShortcutUser, array $ShortcutData): void
+    {
+        $USER = $this->state->USER;
+        $db = $this->db;
+
+        foreach ($ShortcutUser as $ID => $shortcut) {
+            if (!isset($ShortcutData[$ID])) {
+                $sql = "DELETE FROM %%SHORTCUTS%% WHERE `shortcutID` = :shortcutID AND `ownerID` = :userID;";
+                $db->delete($sql, [
+                    ':userID' => $USER['id'],
+                    ':shortcutID' => $ID,
+                ]);
+            }
+        }
+    }
+
+    /**
      * Saves the coordinate shortcuts (request shortcut[<id or new...>] with name, galaxy, system, planet, type). Shortcuts of the player missing from the
      * request are deleted, `new...` entries inserted and changed ones updated (name cut to 32 characters); incomplete entries are skipped. Answers JSON with the saved message.
      */
@@ -309,15 +361,7 @@ class FleetStep1Controller extends AbstractGameController
         }
         $ShortcutUser = $this->GetUserShotcut();
 
-        foreach ($ShortcutUser as $ID => $shortcut) {
-            if (!isset($ShortcutData[$ID])) {
-                $sql = "DELETE FROM %%SHORTCUTS%% WHERE `shortcutID` = :shortcutID AND `ownerID` = :userID;";
-                $db->delete($sql, [
-                    ':userID' => $USER['id'],
-                    ':shortcutID' => $ID,
-                ]);
-            }
-        }
+        $this->deleteMissingShortcuts($ShortcutUser, $ShortcutData);
 
         if (!isset($this->state->requestInput['shortcut'])) {
             return $this->jsonResponse($LNG['fl_shortcut_saved']);
@@ -334,46 +378,72 @@ class FleetStep1Controller extends AbstractGameController
                     continue;
                 }
                 ++$kept;
-                $sql = "INSERT INTO %%SHORTCUTS%% SET 
-                    `ownerID`   = :userID,
-                    `name`      = :name,
-                    `galaxy`    = :galaxy,
-                    `system`    = :system,
-                    `planet`    = :planet,
-                    `type`      = :type;";
-                $db->insert($sql, [
-                    ':userID' => $USER['id'],
-                    ':name' => $planetData['name'],
-                    ':galaxy' => $planetData['galaxy'],
-                    ':system' => $planetData['system'],
-                    ':planet' => $planetData['planet'],
-                    ':type' => $planetData['type'],
-                ]);
+                $this->insertShortcut($planetData);
             } elseif (isset($ShortcutUser[$ID])) {
                 $planetData['ownerID'] = $USER['id'];
                 $planetData['shortcutID'] = $ID;
                 if ($planetData != $ShortcutUser[$ID]) {
-                    $sql = "UPDATE %%SHORTCUTS%% SET 
-                        `name`      = :name,
-                        `galaxy`    = :galaxy,
-                        `system`    = :system,
-                        `planet`    = :planet,
-                        `type`      = :type 
-                        WHERE `shortcutID` = :shortcutID AND `ownerID` = :userID;";
-                    $db->update($sql, [
-                        ':userID' => $USER['id'],
-                        ':name' => $planetData['name'],
-                        ':galaxy' => $planetData['galaxy'],
-                        ':system' => $planetData['system'],
-                        ':planet' => $planetData['planet'],
-                        ':type' => $planetData['type'],
-                        ':shortcutID' => $ID,
-                    ]);
+                    $this->updateShortcut($ID, $planetData);
                 }
             }
         }
 
         return $this->jsonResponse($LNG['fl_shortcut_saved']);
+    }
+
+    /**
+     * Inserts a new shortcut of the player.
+     *
+     * @param array<string, mixed> $planetData cleaned shortcut
+     */
+    private function insertShortcut(array $planetData): void
+    {
+        $USER = $this->state->USER;
+        $db = $this->db;
+
+        $sql = "INSERT INTO %%SHORTCUTS%% SET 
+            `ownerID`   = :userID,
+            `name`      = :name,
+            `galaxy`    = :galaxy,
+            `system`    = :system,
+            `planet`    = :planet,
+            `type`      = :type;";
+        $db->insert($sql, [
+            ':userID' => $USER['id'],
+            ':name' => $planetData['name'],
+            ':galaxy' => $planetData['galaxy'],
+            ':system' => $planetData['system'],
+            ':planet' => $planetData['planet'],
+            ':type' => $planetData['type'],
+        ]);
+    }
+
+    /**
+     * Updates a stored shortcut of the player.
+     *
+     * @param array<string, mixed> $planetData cleaned shortcut
+     */
+    private function updateShortcut(int|string $ID, array $planetData): void
+    {
+        $USER = $this->state->USER;
+        $db = $this->db;
+
+        $sql = "UPDATE %%SHORTCUTS%% SET 
+            `name`      = :name,
+            `galaxy`    = :galaxy,
+            `system`    = :system,
+            `planet`    = :planet,
+            `type`      = :type 
+            WHERE `shortcutID` = :shortcutID AND `ownerID` = :userID;";
+        $db->update($sql, [
+            ':userID' => $USER['id'],
+            ':name' => $planetData['name'],
+            ':galaxy' => $planetData['galaxy'],
+            ':system' => $planetData['system'],
+            ':planet' => $planetData['planet'],
+            ':type' => $planetData['type'],
+            ':shortcutID' => $ID,
+        ]);
     }
 
     /**
@@ -602,14 +672,10 @@ class FleetStep1Controller extends AbstractGameController
     }
 
     /**
-     * Target check for a normal position: the moon (or planet, which is fine for a colony ship) must exist, the owner must
-     * not be in vacation mode (not for debris), admin attack protection (`adm_attack`), no destroyed planet and debris
-     * targets need debris. Returns the error text, null when the target is fine.
+     * The target position's owner and planet row (vacation, attack level, destroyed, debris), empty when nothing is there.
      */
-    private function checkPlanetTarget(mixed $targetGalaxy, mixed $targetSystem, mixed $targetPlanet, mixed $targetPlanetType, mixed $koloShipInFleet): ?string
+    private function targetRow(mixed $targetGalaxy, mixed $targetSystem, mixed $targetPlanet, mixed $targetPlanetType): mixed
     {
-        $LNG = $this->state->LNG;
-        $USER = $this->state->USER;
         $db = $this->db;
         $sql = "SELECT u.`id`, u.`urlaubs_modus`, u.`user_lastip`, u.`authattack`,
         	p.`destruyed`, p.`der_metal`, p.`der_crystal`, p.`tf_active`, p.`destruyed`
@@ -621,13 +687,26 @@ class FleetStep1Controller extends AbstractGameController
               AND p.`planet_type` = :targetType
               AND u.`id` = p.`id_owner`;";
 
-        $planetData = $db->selectSingle($sql, [
+        return $db->selectSingle($sql, [
             ':universe' => $this->universe()->current(),
             ':targetGalaxy' => $targetGalaxy,
             ':targetSystem' => $targetSystem,
             ':targetPlanet' => $targetPlanet,
             ':targetType' => (($targetPlanetType == 2) ? 1 : $targetPlanetType),
         ]);
+    }
+
+    /**
+     * Target check for a normal position: the moon (or planet, which is fine for a colony ship) must exist, the owner must
+     * not be in vacation mode (not for debris), admin attack protection (`adm_attack`), no destroyed planet and debris
+     * targets need debris. Returns the error text, null when the target is fine.
+     */
+    private function checkPlanetTarget(mixed $targetGalaxy, mixed $targetSystem, mixed $targetPlanet, mixed $targetPlanetType, mixed $koloShipInFleet): ?string
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+        $db = $this->db;
+        $planetData = $this->targetRow($targetGalaxy, $targetSystem, $targetPlanet, $targetPlanetType);
 
         if (empty($planetData) && $targetPlanet >= 1 && $targetPlanet <= $this->configs->get()->max_planets) {
             $npc = (new NpcTargets($this->db, $this->configs, $this->state))->atSlot($this->universe()->current(), (int) $targetGalaxy, (int) $targetSystem, (int) $targetPlanet);

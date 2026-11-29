@@ -27,6 +27,8 @@ final class SocialLoginExtension extends AbstractExtension
     }
 
     /**
+     * Returns the login buttons (id, label, icon, start URL) of the enabled social login providers.
+     *
      * @return list<array{id: string, label: string, icon: string, url: string}>
      */
     public function providers(): array

@@ -102,6 +102,8 @@ final class NewsController extends AbstractLoginController
     }
 
     /**
+     * Returns src, srcset and size of a news image, or null when the file is missing or not an image.
+     *
      * @param array<string, mixed> $row
      * @return array{src: string, srcset: ?string, width: int, height: int}|null srcset lists the width variants made on upload (null for older uploads: `app:images:variants uploads/news --widths=480,800,1200` backfills them)
      */

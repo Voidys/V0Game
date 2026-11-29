@@ -22,6 +22,8 @@ class ExpeditionFleetValue
     ) {}
 
     /**
+     * Returns the expedition points of the fleet's ships and its free cargo space after the loaded resources.
+     *
      * @param array<string, mixed> $fleet fleet row (ships, resource_metal/crystal/deuterium)
      * @return array{0: int|float, 1: int|float} expedition points, free cargo capacity
      */

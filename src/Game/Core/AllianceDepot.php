@@ -145,65 +145,9 @@ class AllianceDepot
     {
         $now = $this->state->runtime->timestamp;
 
-        $result = $this->db->transactional(function () use ($planetId, $depotOwnerId, $fleetId, $hours, $now): array {
-            $planet = $this->db->selectSingle(
-                'SELECT `id`, `id_owner`, `ally_deposit`, `deuterium` FROM %%PLANETS%% WHERE `id` = :id FOR UPDATE;',
-                [':id' => $planetId],
-            );
-            if (empty($planet) || (int) $planet['id_owner'] !== $depotOwnerId) {
-                throw new AllianceDepotRefused('depot_err_not_owner');
-            }
-            $level = (int) $planet['ally_deposit'];
-            if ($level < 1) {
-                throw new AllianceDepotRefused('depot_err_no_depot');
-            }
-            if ($hours < 1 || $hours > $level) {
-                throw new AllianceDepotRefused('depot_err_hours', [$level]);
-            }
-
-            $fleet = $this->db->selectSingle(
-                'SELECT f.*, fe.`lock` AS event_lock
-                FROM %%FLEETS%% f INNER JOIN %%FLEETS_EVENT%% fe ON fe.`fleetID` = f.`id`
-                WHERE f.`id` = :id FOR UPDATE;',
-                [':id' => $fleetId],
-            );
-            if (
-                empty($fleet)
-                || (int) $fleet['mission'] !== Mission::Hold->value
-                || (int) $fleet['status'] !== FLEET_HOLD
-                || (int) $fleet['end_id'] !== $planetId
-                || (int) $fleet['owner'] === $depotOwnerId
-                || (int) $fleet['stay_time'] <= $now
-                || $fleet['event_lock'] !== null
-            ) {
-                throw new AllianceDepotRefused('depot_err_fleet');
-            }
-
-            $stayTime = (int) $fleet['stay_time'];
-            if ($hours > $this->allowedHours($level, $stayTime, $now)) {
-                throw new AllianceDepotRefused('depot_err_max_stay', [$this->maxRemainingStayHours()]);
-            }
-
-            $cost = $hours * $this->hourlyCost($this->fleetFunctions()->unserialize((string) $fleet['ships']), (int) $fleet['owner']);
-            if ((float) $planet['deuterium'] < $cost) {
-                throw new AllianceDepotRefused('depot_err_deuterium', [$cost]);
-            }
-
-            $this->gameUtility(ResourcePersistence::class)->removeResources($planetId, [RESOURCE_DEUT => $cost]);
-            $this->moveStay($fleetId, $stayTime, (int) $fleet['return_time'], $hours * 3600);
-
-            return [
-                'fleetId' => $fleetId,
-                'fleetOwner' => (int) $fleet['owner'],
-                'hours' => $hours,
-                'cost' => $cost,
-                'stayTime' => $stayTime + $hours * 3600,
-                'galaxy' => (int) $fleet['end_galaxy'],
-                'system' => (int) $fleet['end_system'],
-                'planet' => (int) $fleet['end_planet'],
-                'type' => (int) $fleet['end_type'],
-            ];
-        });
+        $result = $this->db->transactional(
+            fn(): array => $this->extendLocked($planetId, $depotOwnerId, $fleetId, $hours, $now),
+        );
 
         // the request's planet copy mirrors the debit (the transaction may have run more than once)
         if (($this->state->PLANET['id'] ?? 0) == $planetId) {
@@ -211,6 +155,99 @@ class AllianceDepot
         }
 
         return $result;
+    }
+
+    /**
+     * Runs the supply extension inside the transaction: validates depot and fleet, debits deuterium, moves the stay time.
+     *
+     * @return array{fleetId: int, fleetOwner: int, hours: int, cost: int, stayTime: int, galaxy: int, system: int, planet: int, type: int}
+     * @throws AllianceDepotRefused when the supply is not possible
+     */
+    private function extendLocked(int $planetId, int $depotOwnerId, int $fleetId, int $hours, int $now): array
+    {
+        $planet = $this->lockDepotPlanet($planetId, $depotOwnerId);
+        $level = (int) $planet['ally_deposit'];
+        if ($hours < 1 || $hours > $level) {
+            throw new AllianceDepotRefused('depot_err_hours', [$level]);
+        }
+
+        $fleet = $this->lockHoldingFleet($planetId, $depotOwnerId, $fleetId, $now);
+
+        $stayTime = (int) $fleet['stay_time'];
+        if ($hours > $this->allowedHours($level, $stayTime, $now)) {
+            throw new AllianceDepotRefused('depot_err_max_stay', [$this->maxRemainingStayHours()]);
+        }
+
+        $cost = $hours * $this->hourlyCost($this->fleetFunctions()->unserialize((string) $fleet['ships']), (int) $fleet['owner']);
+        if ((float) $planet['deuterium'] < $cost) {
+            throw new AllianceDepotRefused('depot_err_deuterium', [$cost]);
+        }
+
+        $this->gameUtility(ResourcePersistence::class)->removeResources($planetId, [RESOURCE_DEUT => $cost]);
+        $this->moveStay($fleetId, $stayTime, (int) $fleet['return_time'], $hours * 3600);
+
+        return [
+            'fleetId' => $fleetId,
+            'fleetOwner' => (int) $fleet['owner'],
+            'hours' => $hours,
+            'cost' => $cost,
+            'stayTime' => $stayTime + $hours * 3600,
+            'galaxy' => (int) $fleet['end_galaxy'],
+            'system' => (int) $fleet['end_system'],
+            'planet' => (int) $fleet['end_planet'],
+            'type' => (int) $fleet['end_type'],
+        ];
+    }
+
+    /**
+     * Locks the depot planet row and checks ownership and depot level.
+     *
+     * @return array<string, mixed>
+     * @throws AllianceDepotRefused when the planet is not the owner's or has no depot
+     */
+    private function lockDepotPlanet(int $planetId, int $depotOwnerId): array
+    {
+        $planet = $this->db->selectSingle(
+            'SELECT `id`, `id_owner`, `ally_deposit`, `deuterium` FROM %%PLANETS%% WHERE `id` = :id FOR UPDATE;',
+            [':id' => $planetId],
+        );
+        if (empty($planet) || (int) $planet['id_owner'] !== $depotOwnerId) {
+            throw new AllianceDepotRefused('depot_err_not_owner');
+        }
+        if ((int) $planet['ally_deposit'] < 1) {
+            throw new AllianceDepotRefused('depot_err_no_depot');
+        }
+
+        return $planet;
+    }
+
+    /**
+     * Locks the fleet row and checks it is a foreign, unlocked hold fleet still staying at the depot planet.
+     *
+     * @return array<string, mixed>
+     * @throws AllianceDepotRefused when the fleet cannot be supplied
+     */
+    private function lockHoldingFleet(int $planetId, int $depotOwnerId, int $fleetId, int $now): array
+    {
+        $fleet = $this->db->selectSingle(
+            'SELECT f.*, fe.`lock` AS event_lock
+            FROM %%FLEETS%% f INNER JOIN %%FLEETS_EVENT%% fe ON fe.`fleetID` = f.`id`
+            WHERE f.`id` = :id FOR UPDATE;',
+            [':id' => $fleetId],
+        );
+        if (
+            empty($fleet)
+            || (int) $fleet['mission'] !== Mission::Hold->value
+            || (int) $fleet['status'] !== FLEET_HOLD
+            || (int) $fleet['end_id'] !== $planetId
+            || (int) $fleet['owner'] === $depotOwnerId
+            || (int) $fleet['stay_time'] <= $now
+            || $fleet['event_lock'] !== null
+        ) {
+            throw new AllianceDepotRefused('depot_err_fleet');
+        }
+
+        return $fleet;
     }
 
     /** Moves stay and return time of the fleet (and its log copy) and the event time (= stay end while holding). */

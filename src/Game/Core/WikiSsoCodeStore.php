@@ -22,7 +22,8 @@ final class WikiSsoCodeStore
     ) {}
 
     /**
-     * Builds the store.
+     * Builds the code store: Redis when configured, otherwise JSON files in a folder.
+     *
      * @param string $store 'redis' or anything else for the filesystem.
      * @param string $redisUrl Redis DSN, used with 'redis'.
      * @param string|null $directory filesystem folder (default var/game/wiki_sso).
@@ -37,6 +38,8 @@ final class WikiSsoCodeStore
     }
 
     /**
+     * Saves a one-time wiki SSO code with its payload in Redis or a JSON file, expiring after the TTL.
+     *
      * @param array<string, mixed> $payload
      */
     public function store(string $code, array $payload): void

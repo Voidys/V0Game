@@ -49,6 +49,41 @@ class PhalanxController extends AbstractGameController
             return $this->messageResponse($LNG['px_no_deuterium']);
         }
 
+        $TargetInfo = $this->loadTarget($Galaxy, $System, $Planet);
+        if ($TargetInfo instanceof Response) {
+            return $TargetInfo;
+        }
+
+        $failed = $this->chargeScan();
+        if ($failed !== null) {
+            return $failed;
+        }
+
+        $fleetTableObj = new FlyingFleetsTable($this->db, $this->configs, $this->state);
+        $fleetTableObj->setPhalanxMode();
+        $fleetTableObj->setUser($TargetInfo['id_owner']);
+        $fleetTableObj->setPlanet($TargetInfo['id']);
+        $fleetTable	=  $fleetTableObj->renderTable(true);
+
+        return $this->render('game/page.phalanx.default.html.twig', [
+            'galaxy'  		=> $Galaxy,
+            'system'  		=> $System,
+            'planet'   		=> $Planet,
+            'name'    		=> $TargetInfo['name'],
+            'fleetTable'	=> $fleetTable,
+            'colors'		=> $USER['colors'],
+            'servertime'    => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
+        ]);
+    }
+
+    /**
+     * Loads the planet at the given coordinates and checks that its owner is within the phalanx range.
+     *
+     * @return array<string, mixed>|Response the target planet row, or the "out of range" message
+     */
+    private function loadTarget(int $Galaxy, int $System, int $Planet): array|Response
+    {
+        $LNG = $this->state->LNG;
         $db = $this->db;
 
         $sql = "SELECT id, name, id_owner FROM %%PLANETS%% WHERE universe = :universe
@@ -82,6 +117,16 @@ class PhalanxController extends AbstractGameController
             return $this->messageResponse($LNG['px_out_of_range']);
         }
 
+        return $TargetInfo;
+    }
+
+    /** Deducts the scan's deuterium from the current moon; returns the "no deuterium" message when it cannot be paid. */
+    private function chargeScan(): ?Response
+    {
+        $PLANET = $this->state->PLANET;
+        $LNG = $this->state->LNG;
+        $db = $this->db;
+
         // the scan is only paid when it is possible; the guard keeps parallel scans from spending the same deuterium twice
         $db->update('UPDATE %%PLANETS%% SET deuterium = deuterium - :cost WHERE id = :planetID AND deuterium >= :cost;', [
             ':cost' => PHALANX_DEUTERIUM,
@@ -91,20 +136,6 @@ class PhalanxController extends AbstractGameController
             return $this->messageResponse($LNG['px_no_deuterium']);
         }
 
-        $fleetTableObj = new FlyingFleetsTable($this->db, $this->configs, $this->state);
-        $fleetTableObj->setPhalanxMode();
-        $fleetTableObj->setUser($TargetInfo['id_owner']);
-        $fleetTableObj->setPlanet($TargetInfo['id']);
-        $fleetTable	=  $fleetTableObj->renderTable(true);
-
-        return $this->render('game/page.phalanx.default.html.twig', [
-            'galaxy'  		=> $Galaxy,
-            'system'  		=> $System,
-            'planet'   		=> $Planet,
-            'name'    		=> $TargetInfo['name'],
-            'fleetTable'	=> $fleetTable,
-            'colors'		=> $USER['colors'],
-            'servertime'    => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
-        ]);
+        return null;
     }
 }

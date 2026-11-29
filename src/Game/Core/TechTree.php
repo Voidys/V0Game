@@ -20,6 +20,8 @@ final class TechTree
     private const ORDER_PASSES = 4;
 
     /**
+     * Builds the tech tree: all nodes with their dependency depth and the rows of every category tab.
+     *
      * @param array<string, list<int>> $groups       category => element ids (only enabled elements)
      * @param array<int, array<int,int>> $requirements element id => [required id => required level]
      * @param array<int, int|float> $levels          element id => level the player owns
@@ -235,6 +237,8 @@ final class TechTree
     }
 
     /**
+     * Orders one row by the average position of the connected nodes in the other rows, which reduces crossing lines.
+     *
      * @param list<int> $row
      * @param list<list<int>> $rows
      * @param array<int, list<int>> $neighbours connected node ids of every node (towards the sweep's source rows)

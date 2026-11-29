@@ -29,12 +29,45 @@ class ExpeditionCombatEvent extends ExpeditionEvent
         $LNG = $this->LNG;
         $targetFleetData = [];
         $pirates = $this->ctx->isEventPirate;
-        $attackFactor = 0;
-        $Message = "";
-        $bonusShip = SHIP_LIGHT_FIGHTER;
 
         // Use size category from deck, not generate a new one
         $sizeCategory = ExpeditionSize::category($this->ctx->eventsize);
+
+        [$Message, $attackFactor] = $this->drawEncounterBySize($sizeCategory, $pirates, $targetFleetData);
+
+        foreach ($fleetArray as $shipId => $shipAmount) {
+            if (!isset($targetFleetData[$shipId])) {
+                $targetFleetData[$shipId] = 0;
+            }
+
+            $rawShips = $shipAmount * $attackFactor;
+            $targetFleetData[$shipId] += $pirates ? floor($rawShips) : ceil($rawShips);
+        }
+
+        $targetFleetData = array_filter($targetFleetData);
+
+        $returnArray = [
+            'message' => $Message,
+            'fleetData' => $targetFleetData,
+            'techbonus' => $pirates ? -3 : 3,
+            'username' => $pirates ? $LNG['sys_expe_attackname_1'] : $LNG['sys_expe_attackname_2'],
+        ];
+
+
+        return $returnArray;
+    }
+
+    /**
+     * Draws the encounter text and attack factor of the size category, adds the bonus ships to the enemy fleet and counts the stats.
+     *
+     * @param array<int, int|float> $targetFleetData enemy ships (modified)
+     * @return array{0: string, 1: float|int} encounter message, attack factor
+     */
+    private function drawEncounterBySize(int $sizeCategory, bool $pirates, array &$targetFleetData): array
+    {
+        $LNG = $this->LNG;
+        $attackFactor = 0;
+        $Message = "";
 
         switch ($sizeCategory) {
             case 0:
@@ -66,26 +99,7 @@ class ExpeditionCombatEvent extends ExpeditionEvent
                 break;
         }
 
-        foreach ($fleetArray as $shipId => $shipAmount) {
-            if (!isset($targetFleetData[$shipId])) {
-                $targetFleetData[$shipId] = 0;
-            }
-
-            $rawShips = $shipAmount * $attackFactor;
-            $targetFleetData[$shipId] += $pirates ? floor($rawShips) : ceil($rawShips);
-        }
-
-        $targetFleetData = array_filter($targetFleetData);
-
-        $returnArray = [
-            'message' => $Message,
-            'fleetData' => $targetFleetData,
-            'techbonus' => $pirates ? -3 : 3,
-            'username' => $pirates ? $LNG['sys_expe_attackname_1'] : $LNG['sys_expe_attackname_2'],
-        ];
-
-
-        return $returnArray;
+        return [$Message, $attackFactor];
     }
 
     /**
@@ -131,8 +145,31 @@ class ExpeditionCombatEvent extends ExpeditionEvent
         return [[0 => $enemy], $encounterSetupData['message']];
     }
 
+    /** Saves the surviving ships of the expedition fleet to the fleet and its log, or kills the fleet when none are left. */
+    private function saveSurvivors(BattleFleet $fleet, string|int $reportID): void
+    {
+        $fleetArray = '';
+        $totalCount = 0;
+
+        $fleet->units = array_filter($fleet->units);
+        foreach ($fleet->units as $element => $amount) {
+            $fleetArray .= $element . ',' . $amount . ';';
+            $totalCount += $amount;
+        }
+
+        if ($totalCount <= 0) {
+            $this->ctx->killFleet();
+        } else {
+            $this->ctx->updateFleet('ships', substr($fleetArray, 0, -1));
+            $this->ctx->updateFleet('ship_amount', $totalCount);
+            $this->ctx->updateFleetLog('ships', substr($fleetArray, 0, -1));
+            $this->ctx->updateFleetLog('ship_amount', $totalCount);
+            $this->ctx->updateFleetLog('report_id', $reportID);
+        }
+    }
+
     /**
-     * Runs the fight.
+     * Fights the expedition encounter and saves survivors and the battle report; on engine failure only returns the text.
      *
      * Side effects: report row, fleet ships/amount (or fleet deletion), battle report message to the owner.
      *
@@ -170,26 +207,7 @@ class ExpeditionCombatEvent extends ExpeditionEvent
         }
         $report = (new ExpeditionCombatReport($this->db, $this->configs, $this->state, $this->ctx))->generate($combatResult, $battleHandler, $fleetAttack, $fleetDefend);
 
-        $fleetArray = '';
-        $totalCount = 0;
-
-        $fleetID = $this->fleet['id'];
-        $fleetAttack[$fleetID]->units = array_filter($fleetAttack[$fleetID]->units);
-        foreach ($fleetAttack[$fleetID]->units as $element => $amount) {
-            $fleetArray .= $element . ',' . $amount . ';';
-            $totalCount += $amount;
-        }
-
-        if ($totalCount <= 0) {
-            $this->ctx->killFleet();
-        } else {
-            $this->ctx->updateFleet('ships', substr($fleetArray, 0, -1));
-            $this->ctx->updateFleet('ship_amount', $totalCount);
-            $this->ctx->updateFleetLog('ships', substr($fleetArray, 0, -1));
-            $this->ctx->updateFleetLog('ship_amount', $totalCount);
-            $this->ctx->updateFleetLog('report_id', $report['reportID']);
-            $fleetArray = $this->fleetFunctions()->unserialize($fleetArray);
-        }
+        $this->saveSurvivors($fleetAttack[$this->fleet['id']], $report['reportID']);
 
         $Message .= '<br><br>' . $report['msg'];
 

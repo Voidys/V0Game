@@ -90,6 +90,44 @@ final class InstallCommand extends Command
         $ask = static fn(string $question, ?string $default = null) => $interactive ? $io->ask($question, $default) : $default;
 
         // language first: it selects the texts of the checks
+        $language = $this->chooseLanguage($input, $io, $interactive);
+        if (is_int($language)) {
+            return $language;
+        }
+
+        if (!$this->checkRequirements($io, $language)) {
+            return Command::FAILURE;
+        }
+
+        $database = $this->collectDatabaseSettings($input, $io, $ask, $interactive);
+        if (is_int($database)) {
+            return $database;
+        }
+
+        $game = $this->collectGameSettings($input, $io, $ask, $interactive, $language);
+        if (is_int($game)) {
+            return $game;
+        }
+
+        $chat = $this->collectChatSettings($input, $io, $interactive);
+
+        $admin = $this->collectAdmin($input, $io, $ask, $interactive, $language);
+        if (is_int($admin)) {
+            return $admin;
+        }
+
+        // phase 1: database connection and configuration files
+        $result = $this->prepareDatabaseStep($input, $io, $database, $language);
+        if ($result === null) {
+            return Command::FAILURE;
+        }
+
+        return $this->runFinishPhase($io, $output, $input, $language, $game + ['chat' => $chat], $admin['name'], $admin['mail'], $admin['password'], $result['generated']);
+    }
+
+    /** Resolves the install language (option, prompt or "en"); returns Command::INVALID for an unknown one. */
+    private function chooseLanguage(InputInterface $input, SymfonyStyle $io, bool $interactive): string|int
+    {
         $languages = $this->installer->allowedLanguages();
         $language = (string) ($input->getOption('language')
             ?? ($interactive ? $io->choice('Default language', array_keys($languages), 'en') : 'en'));
@@ -99,36 +137,33 @@ final class InstallCommand extends Command
             return Command::INVALID;
         }
 
+        return $language;
+    }
+
+    /** Prints the server requirement checks; false when they are not met. */
+    private function checkRequirements(SymfonyStyle $io, string $language): bool
+    {
         $io->title('V0Game installer');
         $requirements = $this->installer->requirements($language);
         $this->printChecks($io, $requirements['checks']);
         if (!$requirements['passed']) {
             $io->error('The server does not meet the requirements above.');
 
-            return Command::FAILURE;
+            return false;
         }
 
-        $database = $this->collectDatabaseSettings($input, $io, $ask, $interactive);
-        if (is_int($database)) {
-            return $database;
-        }
+        return true;
+    }
+
+    /**
+     * Phase 1: database connection and configuration files; null when the step failed.
+     *
+     * @param array{host: mixed, port: mixed, user: mixed, password: mixed, dbName: mixed, prefix: mixed} $database
+     * @return array<string, mixed>|null the result of prepareDatabase()
+     */
+    private function prepareDatabaseStep(InputInterface $input, SymfonyStyle $io, array $database, string $language): ?array
+    {
         ['host' => $host, 'port' => $port, 'user' => $user, 'password' => $password, 'dbName' => $dbName, 'prefix' => $prefix] = $database;
-
-        $game = $this->collectGameSettings($input, $io, $ask, $interactive, $language);
-        if (is_int($game)) {
-            return $game;
-        }
-        $checked = $game;
-
-        $chat = $this->collectChatSettings($input, $io, $interactive);
-
-        $admin = $this->collectAdmin($input, $io, $ask, $interactive, $language);
-        if (is_int($admin)) {
-            return $admin;
-        }
-        ['name' => $adminName, 'mail' => $adminMail, 'password' => $adminPassword] = $admin;
-
-        // phase 1: database connection and configuration files
         $io->section('Database');
         $result = $this->installer->prepareDatabase(
             ['host' => $host, 'port' => $port, 'user' => $user, 'dbname' => $dbName, 'prefix' => $prefix, 'createdb' => true],
@@ -140,10 +175,10 @@ final class InstallCommand extends Command
         if (!$result['passed']) {
             $io->error('The database step failed. Nothing was installed.');
 
-            return Command::FAILURE;
+            return null;
         }
 
-        return $this->runFinishPhase($io, $output, $input, $language, $checked + ['chat' => $chat], $adminName, $adminMail, $adminPassword, $result['generated']);
+        return $result;
     }
 
     /**
@@ -301,7 +336,9 @@ final class InstallCommand extends Command
         return $exit === 0 ? Command::SUCCESS : Command::FAILURE;
     }
 
-    /** phase 2 */
+    /**
+     * Runs the second install phase: boots the game, builds the data, locks the installer and prints the result.
+     */
     private function finish(SymfonyStyle $io): int
     {
         $raw = getenv(self::PAYLOAD_ENV);
@@ -319,29 +356,7 @@ final class InstallCommand extends Command
             } catch (EndOfRequest $end) {
                 throw new \RuntimeException('The game could not be started.', 0, $end);
             }
-            $this->installer->useLanguage($language);
-
-            foreach ($this->installer->buildTasks($language) as $task => $label) {
-                $io->write(' * ' . $label . ' ... ');
-                $this->installer->runBuildTask($task, $language);
-                $io->writeln('ok');
-            }
-
-            $this->installer->applyGameSettings($payload['settings']);
-            $chat = $payload['chat'];
-            $this->installer->applyChatSettings($chat['enabled'], $chat['global'], $chat['block_links']);
-            $io->writeln(' * ' . $this->installer->lng($language)['ins_step_game'] . ' ... ok');
-            $this->installer->createAdmin($payload['admin']['name'], $payload['admin']['password'], $payload['admin']['mail'], $language);
-            $io->writeln(' * ' . $this->installer->lng($language)['ins_step_admin'] . ' ... ok');
-            $botsCreated = 0;
-            try {
-                $botsCreated = $this->installer->spawnBots((int) $payload['settings']['bots']);
-            } catch (\Throwable $e) {
-                $io->warning('The bots could not be created (add them later in the administration): ' . $e->getMessage());
-            }
-            if ($payload['settings']['bots'] > 0) {
-                $io->writeln(sprintf(' * bots: %d created', $botsCreated));
-            }
+            $this->runBuildPhase($io, $payload, $language);
         } catch (\Throwable $e) {
             $io->error($e->getMessage());
 
@@ -350,6 +365,50 @@ final class InstallCommand extends Command
 
         $this->installer->lock();
         $this->installer->takeGeneratedSecret(); // stays in config/game.php, never printed
+        $this->printSuccess($io, $payload);
+
+        return Command::SUCCESS;
+    }
+
+    /**
+     * Runs the build tasks, applies settings, creates the admin and the bots.
+     *
+     * @param array<string, mixed> $payload decoded phase-2 payload
+     */
+    private function runBuildPhase(SymfonyStyle $io, array $payload, string $language): void
+    {
+        $this->installer->useLanguage($language);
+
+        foreach ($this->installer->buildTasks($language) as $task => $label) {
+            $io->write(' * ' . $label . ' ... ');
+            $this->installer->runBuildTask($task, $language);
+            $io->writeln('ok');
+        }
+
+        $this->installer->applyGameSettings($payload['settings']);
+        $chat = $payload['chat'];
+        $this->installer->applyChatSettings($chat['enabled'], $chat['global'], $chat['block_links']);
+        $io->writeln(' * ' . $this->installer->lng($language)['ins_step_game'] . ' ... ok');
+        $this->installer->createAdmin($payload['admin']['name'], $payload['admin']['password'], $payload['admin']['mail'], $language);
+        $io->writeln(' * ' . $this->installer->lng($language)['ins_step_admin'] . ' ... ok');
+        $botsCreated = 0;
+        try {
+            $botsCreated = $this->installer->spawnBots((int) $payload['settings']['bots']);
+        } catch (\Throwable $e) {
+            $io->warning('The bots could not be created (add them later in the administration): ' . $e->getMessage());
+        }
+        if ($payload['settings']['bots'] > 0) {
+            $io->writeln(sprintf(' * bots: %d created', $botsCreated));
+        }
+    }
+
+    /**
+     * Prints the final success message with the next steps.
+     *
+     * @param array<string, mixed> $payload decoded phase-2 payload
+     */
+    private function printSuccess(SymfonyStyle $io, array $payload): void
+    {
         $baseUrl = $payload['baseUrl'] !== '' ? $payload['baseUrl'] : 'https://your-domain.example';
         $io->success('V0Game is installed.');
         $io->definitionList(
@@ -366,8 +425,6 @@ final class InstallCommand extends Command
             'Use HTTPS in production. Change settings later in Admin - Settings.',
             'Documentation: ' . InstallService::DOCS_URL,
         ]));
-
-        return Command::SUCCESS;
     }
 
     /** @param list<array{label: string, ok: bool, detail: string, required?: bool}> $checks */

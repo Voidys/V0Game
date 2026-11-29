@@ -38,6 +38,8 @@ class AllianceActivityService
     }
 
     /**
+     * Groups the alliance members into last-online buckets, most recent first.
+     *
      * @return array<string, list<array{id: int, username: string}>> bucket key => members (all keys present, most recent first)
      */
     public function grid(int $allianceId): array

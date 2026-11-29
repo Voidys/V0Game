@@ -75,46 +75,14 @@ final class ElementCatalog
         array $prodGrid,
         array $requeriments,
     ): self {
-        $groups = [];
-        foreach (self::GROUPS as $group) {
-            $groups[$group] = self::intList($reslist[$group] ?? []);
-        }
-        $allowed = [];
-        foreach (is_array($reslist['allow'] ?? null) ? $reslist['allow'] : [] as $type => $ids) {
-            $allowed[(int) $type] = self::intList($ids);
-        }
-        $shipTypes = [];
-        foreach (is_array($reslist['ship_type'] ?? null) ? $reslist['ship_type'] : [] as $type => $ids) {
-            $shipTypes[(string) $type] = self::intList($ids);
-        }
-        $resourceTypes = [];
-        foreach (is_array($reslist['resstype'] ?? null) ? $reslist['resstype'] : [] as $type => $ids) {
-            $resourceTypes[(int) $type] = self::intList($ids);
-        }
+        [$groups, $allowed, $shipTypes, $resourceTypes] = self::listsFromReslist($reslist);
 
         $requirementMap = self::castRequirements($requeriments);
 
         $elements = [];
         foreach ($resource as $id => $column) {
             $id = (int) $id;
-            $memberOf = [];
-            foreach (['prod', 'storage', 'one', 'build', 'tech', 'fleet', 'defense', 'missile'] as $group) {
-                if (in_array($id, $groups[$group], true)) {
-                    $memberOf[] = $group;
-                }
-            }
-            $shipType = null;
-            foreach ($shipTypes as $type => $ids) {
-                if (in_array($id, $ids, true)) {
-                    $shipType = (string) $type;
-                }
-            }
-            $planetTypes = [];
-            foreach ($allowed as $type => $ids) {
-                if (in_array($id, $ids, true)) {
-                    $planetTypes[] = $type;
-                }
-            }
+            [$memberOf, $shipType, $planetTypes] = self::membershipOf($id, $groups, $shipTypes, $allowed);
 
             $price = $pricelist[$id] ?? [];
             $grid = $prodGrid[$id] ?? [];
@@ -145,6 +113,66 @@ final class ElementCatalog
         }
 
         return new self($elements, $groups, $allowed, $shipTypes, $resourceTypes, $requirementMap);
+    }
+
+    /**
+     * The element id lists of the reslist: groups, planet types allowed, ship types and resource types.
+     *
+     * @param array<string, mixed> $reslist
+     * @return array{0: array<string, list<int>>, 1: array<int, list<int>>, 2: array<string, list<int>>, 3: array<int, list<int>>}
+     */
+    private static function listsFromReslist(array $reslist): array
+    {
+        $groups = [];
+        foreach (self::GROUPS as $group) {
+            $groups[$group] = self::intList($reslist[$group] ?? []);
+        }
+        $allowed = [];
+        foreach (is_array($reslist['allow'] ?? null) ? $reslist['allow'] : [] as $type => $ids) {
+            $allowed[(int) $type] = self::intList($ids);
+        }
+        $shipTypes = [];
+        foreach (is_array($reslist['ship_type'] ?? null) ? $reslist['ship_type'] : [] as $type => $ids) {
+            $shipTypes[(string) $type] = self::intList($ids);
+        }
+        $resourceTypes = [];
+        foreach (is_array($reslist['resstype'] ?? null) ? $reslist['resstype'] : [] as $type => $ids) {
+            $resourceTypes[(int) $type] = self::intList($ids);
+        }
+
+        return [$groups, $allowed, $shipTypes, $resourceTypes];
+    }
+
+    /**
+     * Groups, ship type and allowed planet types the element belongs to.
+     *
+     * @param array<string, list<int>> $groups
+     * @param array<string, list<int>> $shipTypes
+     * @param array<int, list<int>>    $allowed
+     * @return array{0: list<string>, 1: string|null, 2: list<int>} groups, ship type, planet types
+     */
+    private static function membershipOf(int $id, array $groups, array $shipTypes, array $allowed): array
+    {
+        $memberOf = [];
+        foreach (['prod', 'storage', 'one', 'build', 'tech', 'fleet', 'defense', 'missile'] as $group) {
+            if (in_array($id, $groups[$group], true)) {
+                $memberOf[] = $group;
+            }
+        }
+        $shipType = null;
+        foreach ($shipTypes as $type => $ids) {
+            if (in_array($id, $ids, true)) {
+                $shipType = (string) $type;
+            }
+        }
+        $planetTypes = [];
+        foreach ($allowed as $type => $ids) {
+            if (in_array($id, $ids, true)) {
+                $planetTypes[] = $type;
+            }
+        }
+
+        return [$memberOf, $shipType, $planetTypes];
     }
 
     /**

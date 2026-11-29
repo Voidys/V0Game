@@ -59,6 +59,8 @@ final class CatchUpBoost
     }
 
     /**
+     * Works out a new player's catch-up bonus, or null when expired or the player is too strong (then it is ended for good).
+     *
      * @return array{percent: float, endsAt: int}|null null when not eligible
      */
     private function compute(int $userId, int $universe, int $registerTime): ?array

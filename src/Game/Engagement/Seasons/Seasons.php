@@ -392,6 +392,8 @@ final class Seasons extends EngagementFeature
     }
 
     /**
+     * Adds a season score to each credited player in proportion to their share of the value and their weight.
+     *
      * @param array<int, float> $weights credited user id => weight
      * @param array<int, float> $shares credited user id => share of the value; the share is weighted
      */

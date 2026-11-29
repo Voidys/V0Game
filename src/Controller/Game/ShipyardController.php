@@ -90,12 +90,7 @@ class ShipyardController extends AbstractGameController
         foreach ($fmenge as $Element => $Count) {
             // the key is request input ("407.0" would pass the loose list check but find no column): use the integer id only
             $Element = is_numeric($Element) && (string) (int) $Element === (string) $Element ? (int) $Element : 0;
-            if (
-                empty($Count)
-                || !in_array($Element, array_merge($this->elements()->ids('fleet'), $this->elements()->ids('defense'), $this->elements()->ids('missile')), true)
-                || !$this->buildFunctions()->isEnabled($Element)
-                || !$this->buildFunctions()->isTechnologieAccessible($USER, $this->state->PLANET, $Element)
-            ) {
+            if (!$this->isOrderable($Element, $Count)) {
                 continue;
             }
 
@@ -104,36 +99,7 @@ class ShipyardController extends AbstractGameController
                 break;
             }
 
-            $MaxElements = $this->buildFunctions()->getMaxConstructibleElements($USER, $availablePlanet, $Element);
-            $Count = is_numeric($Count) ? round($Count) : 0;
-            if ($upTo) {
-                $Count = HangarOrderPlanner::upTo($Count, (float) $this->state->PLANET[$this->elements()->column($Element)], $this->queuedAmount($BuildArray, $Element));
-            }
-            $Count = max(min($Count, $this->configs->get()->max_fleet_per_build), 0);
-            $Count = min($Count, $MaxElements);
-
-            if (in_array($Element, $this->elements()->ids('missile'))) {
-                // Owned and already queued missiles are both counted by getMaxConstructibleRockets()
-                $MaxMissiles = $this->buildFunctions()->getMaxConstructibleRockets($this->state->PLANET);
-                $Count = min($Count, $MaxMissiles[$Element]);
-            } elseif (in_array($Element, $this->elements()->ids('one'))) {
-                $InBuild = false;
-                foreach ($BuildArray as $ElementArray) {
-                    if ($ElementArray[self::QUEUE_ELEMENT_ID] == $Element) {
-                        $InBuild = true;
-                        break;
-                    }
-                }
-
-                if ($InBuild || $this->state->PLANET[$this->elements()->column($Element)] != 0) {
-                    continue;
-                }
-
-                if ($Count != 0) {
-                    $Count = 1;
-                }
-            }
-
+            $Count = $this->limitOrderCount($Element, $Count, $BuildArray, $availablePlanet, $upTo);
             if (empty($Count)) {
                 continue;
             }
@@ -151,6 +117,63 @@ class ShipyardController extends AbstractGameController
         }
         $this->ecoObj->removeResources($this->state->PLANET['id'], $totalCostResources, $this->state->PLANET);
         $this->ecoObj->saveShipyardQueue($this->state->PLANET);
+    }
+
+    /** Whether the element id is a shipyard element the player may order right now (and the requested count is not empty). */
+    private function isOrderable(int $Element, mixed $Count): bool
+    {
+        $USER = $this->state->USER;
+
+        return !(
+            empty($Count)
+            || !in_array($Element, array_merge($this->elements()->ids('fleet'), $this->elements()->ids('defense'), $this->elements()->ids('missile')), true)
+            || !$this->buildFunctions()->isEnabled($Element)
+            || !$this->buildFunctions()->isTechnologieAccessible($USER, $this->state->PLANET, $Element)
+        );
+    }
+
+    /**
+     * Limits the requested count by the build limit per order, the affordable amount, the silo capacity for missiles and the one-only rule.
+     * Returns 0 when nothing can be ordered.
+     *
+     * @param array<int, array<int, mixed>> $BuildArray the hangar queue so far
+     * @param array<string, mixed> $availablePlanet planet copy with the resources not yet committed
+     */
+    private function limitOrderCount(int $Element, mixed $Count, array $BuildArray, array $availablePlanet, bool $upTo): int|float
+    {
+        $USER = $this->state->USER;
+
+        $MaxElements = $this->buildFunctions()->getMaxConstructibleElements($USER, $availablePlanet, $Element);
+        $Count = is_numeric($Count) ? round($Count) : 0;
+        if ($upTo) {
+            $Count = HangarOrderPlanner::upTo($Count, (float) $this->state->PLANET[$this->elements()->column($Element)], $this->queuedAmount($BuildArray, $Element));
+        }
+        $Count = max(min($Count, $this->configs->get()->max_fleet_per_build), 0);
+        $Count = min($Count, $MaxElements);
+
+        if (in_array($Element, $this->elements()->ids('missile'))) {
+            // Owned and already queued missiles are both counted by getMaxConstructibleRockets()
+            $MaxMissiles = $this->buildFunctions()->getMaxConstructibleRockets($this->state->PLANET);
+            $Count = min($Count, $MaxMissiles[$Element]);
+        } elseif (in_array($Element, $this->elements()->ids('one'))) {
+            $InBuild = false;
+            foreach ($BuildArray as $ElementArray) {
+                if ($ElementArray[self::QUEUE_ELEMENT_ID] == $Element) {
+                    $InBuild = true;
+                    break;
+                }
+            }
+
+            if ($InBuild || $this->state->PLANET[$this->elements()->column($Element)] != 0) {
+                return 0;
+            }
+
+            if ($Count != 0) {
+                $Count = 1;
+            }
+        }
+
+        return $Count;
     }
 
     /**
@@ -209,12 +232,7 @@ class ShipyardController extends AbstractGameController
 
         $NotBuilding = !$this->isShipyardUpgrading();
 
-        $ElementQueue = !empty($this->state->PLANET['b_hangar_id']) ? StoredData::decode($this->state->PLANET['b_hangar_id']) : [];
-        if (empty($ElementQueue)) {
-            $Count = 0;
-        } else {
-            $Count = count($ElementQueue);
-        }
+        $Count = $this->hangarQueueLength();
 
         if ($withOrder && $USER['urlaubs_modus'] == 0 && $NotBuilding == true) {
             $answer = $this->runHangarCommand($this->input()->bigNumberMap('fmenge'), $this->input()->string('action'), $mode, $Count);
@@ -226,20 +244,12 @@ class ShipyardController extends AbstractGameController
         $elementInQueue = [];
         $buildList = $this->hangarQueueData($elementInQueue);
 
-        if ($mode == 'defense') {
-            $elementIDs = array_merge($this->elements()->ids('defense'), $this->elements()->ids('missile'));
-        } else {
-            $elementIDs = $this->elements()->ids('fleet');
-        }
+        $elementIDs = $this->hangarElementIds($mode);
 
         $SolarEnergy = round((($this->state->PLANET['temp_max'] + 160) / 6) * $this->configs->get()->energy_multiplier, 1);
         $elementList = $this->elementList($elementIDs, $elementInQueue);
 
         [$civil, $military, $recycler] = $this->filterSelectors($elementList);
-
-        $hangarFilters = $this->hangarFilters()->parse($USER['hangar_filters'] ?? null);
-        $hangarShipIds = $this->hangarFilters()->shipIds($hangarFilters);
-        $hangarShipOptions = $this->unpinnedShipOptions($hangarShipIds);
 
         return $this->render('game/page.shipyard.default.html.twig', [
             'umode'       => $USER['urlaubs_modus'],
@@ -254,6 +264,52 @@ class ShipyardController extends AbstractGameController
             'civil' => $civil,
             'military' => $military,
             'recycler' => $recycler,
+            ...$this->hangarFilterContext(),
+        ]);
+    }
+
+    /** Number of entries in the planet's hangar queue. */
+    private function hangarQueueLength(): int
+    {
+        $ElementQueue = !empty($this->state->PLANET['b_hangar_id']) ? StoredData::decode($this->state->PLANET['b_hangar_id']) : [];
+        if (empty($ElementQueue)) {
+            $Count = 0;
+        } else {
+            $Count = count($ElementQueue);
+        }
+
+        return $Count;
+    }
+
+    /**
+     * The element ids listed for a page mode: defenses and missiles, or the ships.
+     *
+     * @return array<int, int>
+     */
+    private function hangarElementIds(string $mode): array
+    {
+        if ($mode == 'defense') {
+            $elementIDs = array_merge($this->elements()->ids('defense'), $this->elements()->ids('missile'));
+        } else {
+            $elementIDs = $this->elements()->ids('fleet');
+        }
+
+        return $elementIDs;
+    }
+
+    /**
+     * The hangar filter settings of the player for the template (enabled flag, group visibility, pinned ships and the ship order).
+     *
+     * @return array<string, mixed>
+     */
+    private function hangarFilterContext(): array
+    {
+        $USER = $this->state->USER;
+        $hangarFilters = $this->hangarFilters()->parse($USER['hangar_filters'] ?? null);
+        $hangarShipIds = $this->hangarFilters()->shipIds($hangarFilters);
+        $hangarShipOptions = $this->unpinnedShipOptions($hangarShipIds);
+
+        return [
             'hangarFiltersEnabled' => !empty($USER['hangar_filters_enabled']),
             'hangarGroupCivil' => $this->hangarFilters()->hasGroup($hangarFilters, 'civil'),
             'hangarGroupMilitary' => $this->hangarFilters()->hasGroup($hangarFilters, 'military'),
@@ -262,7 +318,7 @@ class ShipyardController extends AbstractGameController
             'hangarShipIds' => $hangarShipIds,
             'hangarShipOptions' => $hangarShipOptions,
             'hangarShipOrder' => array_map('intval', array_values($this->elements()->ids('fleet'))),
-        ]);
+        ];
     }
 
     /**
@@ -451,61 +507,92 @@ class ShipyardController extends AbstractGameController
             if (!$this->buildFunctions()->isEnabled($Element)) {
                 continue;
             }
-            $requirementsList = [];
-            // every enabled ship/defense is listed; missing requirements lock it (template: needs + greyed-out button)
-            if (!$this->buildFunctions()->isAccessibleFor($userModel, $planetModel, $Element)) {
-                if ($this->elements()->get($Element)->requirements !== []) {
-                    foreach ($this->elements()->get($Element)->requirements as $requireID => $RedCount) {
-                        $requirementsList[$requireID] = [
-                            'count' => $RedCount,
-                            'own'   => isset($this->state->PLANET[$this->elements()->column($requireID)]) ? $this->state->PLANET[$this->elements()->column($requireID)] : $USER[$this->elements()->column($requireID)],
-                        ];
-                    }
-                }
-            }
-
-            $costResources = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $Element);
-            $costOverflow = $this->buildFunctions()->restPriceFor($userModel, $planetModel, $Element, $costResources);
-            $elementTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $Element, $costResources);
-            $buyable = $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $Element, $costResources);
-            $maxBuildable = $this->buildFunctions()->maxConstructibleFor($userModel, $planetModel, $Element, $costResources);
-            if (str_starts_with(strval($Element), 2)) {
-                $type = $this->buildFunctions()->getType($Element);
-            } elseif (str_starts_with(strval($Element), 4)) {
-                $type = "defense";
-            } else {
-                $type = "missile";
-            }
-
-            if (isset($MaxMissiles[$Element])) {
-                $maxBuildable = min($maxBuildable, $MaxMissiles[$Element]);
-            }
-            $maxBuildable = min($maxBuildable, $this->configs->get()->max_fleet_per_build);
-
-            $AlreadyBuild = in_array($Element, $this->elements()->ids('one'))
-                && (isset($elementInQueue[$Element]) || $this->state->PLANET[$this->elements()->column($Element)] != 0);
-
-            $fade = ($USER['missing_requirements_opacity'] && !empty($requirementsList))
-                || ($USER['missing_resources_opacity'] && !$buyable)
-                || $AlreadyBuild;
-
-            $elementList[$Element] = [
-                'id' => $Element,
-                'available' => $this->state->PLANET[$this->elements()->column($Element)],
-                'costResources' => $costResources,
-                'costOverflow' => $costOverflow,
-                'elementTime' => $elementTime,
-                'buyable' => $buyable,
-                'maxBuildable' => floatToString($maxBuildable),
-                'queued' => $queuedCounts[$Element] ?? 0,
-                'AlreadyBuild' => $AlreadyBuild,
-                'requirements' => $requirementsList,
-                'fade' => $fade,
-                'type' => $type,
-            ];
+            $elementList[$Element] = $this->elementRow($Element, $elementInQueue, $queuedCounts, $MaxMissiles, $userModel, $planetModel);
         }
 
         return $elementList;
+    }
+
+    /**
+     * The requirements of an element the player does not meet (own level next to the needed level); empty when it is accessible.
+     *
+     * @param int $Element element id
+     * @return array<int, array{count: int, own: mixed}>
+     */
+    private function missingRequirements(\App\Game\Model\User $userModel, \App\Game\Model\Planet $planetModel, $Element): array
+    {
+        $USER = $this->state->USER;
+        $requirementsList = [];
+
+        // every enabled ship/defense is listed; missing requirements lock it (template: needs + greyed-out button)
+        if (!$this->buildFunctions()->isAccessibleFor($userModel, $planetModel, $Element)) {
+            if ($this->elements()->get($Element)->requirements !== []) {
+                foreach ($this->elements()->get($Element)->requirements as $requireID => $RedCount) {
+                    $requirementsList[$requireID] = [
+                        'count' => $RedCount,
+                        'own'   => isset($this->state->PLANET[$this->elements()->column($requireID)]) ? $this->state->PLANET[$this->elements()->column($requireID)] : $USER[$this->elements()->column($requireID)],
+                    ];
+                }
+            }
+        }
+
+        return $requirementsList;
+    }
+
+    /**
+     * The template row of one enabled ship, defense or missile.
+     *
+     * @param int $Element element id
+     * @param array<int, bool> $elementInQueue element ids that are in the hangar queue
+     * @param array<int, int|float> $queuedCounts queued amount by element id
+     * @param array<int, int|float> $MaxMissiles the silo limit by missile id
+     * @return array<string, mixed>
+     */
+    private function elementRow($Element, array $elementInQueue, array $queuedCounts, array $MaxMissiles, \App\Game\Model\User $userModel, \App\Game\Model\Planet $planetModel): array
+    {
+        $USER = $this->state->USER;
+
+        $requirementsList = $this->missingRequirements($userModel, $planetModel, $Element);
+
+        $costResources = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $Element);
+        $costOverflow = $this->buildFunctions()->restPriceFor($userModel, $planetModel, $Element, $costResources);
+        $elementTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $Element, $costResources);
+        $buyable = $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $Element, $costResources);
+        $maxBuildable = $this->buildFunctions()->maxConstructibleFor($userModel, $planetModel, $Element, $costResources);
+        if (str_starts_with(strval($Element), 2)) {
+            $type = $this->buildFunctions()->getType($Element);
+        } elseif (str_starts_with(strval($Element), 4)) {
+            $type = "defense";
+        } else {
+            $type = "missile";
+        }
+
+        if (isset($MaxMissiles[$Element])) {
+            $maxBuildable = min($maxBuildable, $MaxMissiles[$Element]);
+        }
+        $maxBuildable = min($maxBuildable, $this->configs->get()->max_fleet_per_build);
+
+        $AlreadyBuild = in_array($Element, $this->elements()->ids('one'))
+            && (isset($elementInQueue[$Element]) || $this->state->PLANET[$this->elements()->column($Element)] != 0);
+
+        $fade = ($USER['missing_requirements_opacity'] && !empty($requirementsList))
+            || ($USER['missing_resources_opacity'] && !$buyable)
+            || $AlreadyBuild;
+
+        return [
+            'id' => $Element,
+            'available' => $this->state->PLANET[$this->elements()->column($Element)],
+            'costResources' => $costResources,
+            'costOverflow' => $costOverflow,
+            'elementTime' => $elementTime,
+            'buyable' => $buyable,
+            'maxBuildable' => floatToString($maxBuildable),
+            'queued' => $queuedCounts[$Element] ?? 0,
+            'AlreadyBuild' => $AlreadyBuild,
+            'requirements' => $requirementsList,
+            'fade' => $fade,
+            'type' => $type,
+        ];
     }
 
     /**

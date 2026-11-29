@@ -100,7 +100,11 @@ class Session
         return isset($this->data[$name]);
     }
 
-    /** @param bool $force write to the database even if it was written a moment ago (e.g. the session row is gone) */
+    /**
+     * Writes the session to the database (at most once per write interval) and mirrors it into the Symfony session.
+     *
+     * @param bool $force write to the database even if it was written a moment ago (e.g. the session row is gone)
+     */
     public function save(bool $force = false)
     {
         // do not save an empty or destroyed session
@@ -112,22 +116,12 @@ class Session
             return;
         }
 
-        // sessions require an valid user.
-        if ($this->manager->gameState()->runtime->mode != 'INSTALL' && $this->manager->gameState()->runtime->mode != 'UPGRADE') {
-            if (empty($this->data['userId']) && empty($this->data['accountId'])) {
-                $this->delete();
-            }
-        }
+        $this->deleteIfWithoutOwner();
 
         $userIpAddress = $this->manager->getClientIp();
 
         if (!$this->isRaportView()) {
-            if (empty($this->data['userId'])) {
-                $this->data['userId'] = 0;
-            }
-            if (empty($this->data['accountId'])) {
-                $this->data['accountId'] = 0;
-            }
+            $this->defaultOwnerIds();
 
             $timestamp = $this->manager->gameState()->runtime->timestamp;
             $syncKey = implode('|', [$sessionId, $this->data['userId'], $this->data['accountId'], $userIpAddress, $this->data['universe'] ?? '']);
@@ -149,14 +143,41 @@ class Session
             $this->touchOwner($created, $userIpAddress);
             $this->checkMultiIP();
 
-            $this->data['syncKey']       = $syncKey;
-            $this->data['lastActivity']  = $this->manager->gameState()->runtime->timestamp;
-            $this->data['sessionId']     = $this->manager->id();
-            $this->data['userIpAddress'] = $userIpAddress;
-
+            $this->rememberWrite($syncKey, $userIpAddress);
 
             $this->manager->symfonySession()->set('obj', $this->toArray());
         }
+    }
+
+    /** Deletes the session when it belongs to neither a user nor an account (not while installing or upgrading). */
+    private function deleteIfWithoutOwner(): void
+    {
+        // sessions require an valid user.
+        if ($this->manager->gameState()->runtime->mode != 'INSTALL' && $this->manager->gameState()->runtime->mode != 'UPGRADE') {
+            if (empty($this->data['userId']) && empty($this->data['accountId'])) {
+                $this->delete();
+            }
+        }
+    }
+
+    /** Sets empty user and account ids to 0. */
+    private function defaultOwnerIds(): void
+    {
+        if (empty($this->data['userId'])) {
+            $this->data['userId'] = 0;
+        }
+        if (empty($this->data['accountId'])) {
+            $this->data['accountId'] = 0;
+        }
+    }
+
+    /** Stores the sync key and activity data of a session row write. */
+    private function rememberWrite(string $syncKey, mixed $userIpAddress): void
+    {
+        $this->data['syncKey']       = $syncKey;
+        $this->data['lastActivity']  = $this->manager->gameState()->runtime->timestamp;
+        $this->data['sessionId']     = $this->manager->id();
+        $this->data['userIpAddress'] = $userIpAddress;
     }
 
     /**

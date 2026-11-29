@@ -93,8 +93,26 @@ class BotBrain
             return ['kind' => 'wait', 'note' => 'distracted'];
         }
 
+        $pick = $this->weightedPick(array_slice($candidates, 0, 3), $skill);
+
+        if (!$pick['affordable']) {
+            return ['kind' => 'wait', 'note' => 'saving for ' . $pick['label'], 'goal' => $pick];
+        }
+
+        $pick['kind'] = 'act';
+
+        return $pick;
+    }
+
+    /**
+     * Weighted pick among the top candidates; skill makes the best option dominate (rolls mt_rand()).
+     *
+     * @param array<int, array<string, mixed>> $top the best candidates, best first
+     * @return array<string, mixed>
+     */
+    private function weightedPick(array $top, float $skill): array
+    {
         // weighted pick among the top 3, skill makes the best option dominate
-        $top = array_slice($candidates, 0, 3);
         $slack = 1 - max(0.0, min(1.0, $skill));
         $weights = [1.0, $slack * 0.8 + 0.01, $slack * 0.4 + 0.005];
         $sum = 0.0;
@@ -110,12 +128,6 @@ class BotBrain
                 break;
             }
         }
-
-        if (!$pick['affordable']) {
-            return ['kind' => 'wait', 'note' => 'saving for ' . $pick['label'], 'goal' => $pick];
-        }
-
-        $pick['kind'] = 'act';
 
         return $pick;
     }
@@ -335,6 +347,21 @@ class BotBrain
                 $score = 12 + 110 * max(0, $fill - 0.55) + ($fill >= 0.85 ? 120 : 0); // a nearly full store is spent or enlarged before it overflows
                 $cat = 'storage';
                 break;
+            default:
+                return $this->facilityScore($el, $level, $metal, $free);
+        }
+
+        return [$score, $cat];
+    }
+
+    /**
+     * Score of the facility buildings (robotics, shipyard, research lab, nanite, terraformer-like, silo); null for others.
+     *
+     * @return array{0: int|float, 1: string}|null score and category
+     */
+    private function facilityScore(int $el, int $level, int $metal, int $free): ?array
+    {
+        switch ($el) {
             case 14:
                 $target = min(10, intdiv($metal, 2));
                 $score = $level <= 2 ? ($metal >= 4 ? 105 : 40) : ($level - 1 < $target ? 55 + 6 * ($target - $level + 1) : 10);

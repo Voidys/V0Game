@@ -310,6 +310,8 @@ class FleetFunctions
     }
 
     /**
+     * Starts a fleet flight by passing all values on to FleetLauncher; returns the id of the new flight.
+     *
      * @param array<mixed> $fleetArray
      * @param array<mixed> $fleetResource
      * @see FleetLauncher::sendFleet()

@@ -73,16 +73,8 @@ class RegisterController extends AbstractLoginController
         $LNG = $this->state->LNG;
         $config = $this->configs->get();
 
-        $formUrl = $this->router->generate('login_register_show');
-        if ($failure = $this->botCheckFailure($formUrl, $LNG['registerBack'])) {
+        if ($failure = $this->sendPreconditionFailure()) {
             return $failure;
-        }
-
-        if (!$this->rateLimits->allowRegistration($this->sessions()->getClientIp())) {
-            return $this->messageResponse($LNG['login_error_4'], [[
-                'label' => $LNG['registerBack'],
-                'url' => $formUrl,
-            ]]);
         }
 
         $userName       = $this->input()->string('username', '', UTF8_SUPPORT);
@@ -125,6 +117,26 @@ class RegisterController extends AbstractLoginController
         $this->sendVerificationMail($userName, $mailAddress, $verifyURL);
 
         return $this->messageResponse($LNG['registerSendComplete']);
+    }
+
+    /** The message page for a refused registration request (failed bot check or rate limit), null when it may proceed. */
+    private function sendPreconditionFailure(): ?Response
+    {
+        $LNG = $this->state->LNG;
+
+        $formUrl = $this->router->generate('login_register_show');
+        if ($failure = $this->botCheckFailure($formUrl, $LNG['registerBack'])) {
+            return $failure;
+        }
+
+        if (!$this->rateLimits->allowRegistration($this->sessions()->getClientIp())) {
+            return $this->messageResponse($LNG['login_error_4'], [[
+                'label' => $LNG['registerBack'],
+                'url' => $formUrl,
+            ]]);
+        }
+
+        return null;
     }
 
     /**
@@ -175,6 +187,19 @@ class RegisterController extends AbstractLoginController
         if ($privacyChecked != 1) {
             $errors[] = $LNG['registerErrorDataPrivacy'];
         }
+
+        return array_merge($errors, $this->existingAccountErrors($userName, $mailAddress));
+    }
+
+    /**
+     * The errors for a name or mail address that is already in use.
+     *
+     * @return string[]
+     */
+    private function existingAccountErrors(string $userName, string $mailAddress): array
+    {
+        $LNG = $this->state->LNG;
+        $errors = [];
 
         [$countUsername, $countMail] = $this->countExisting($userName, $mailAddress);
 

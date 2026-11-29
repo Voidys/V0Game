@@ -253,6 +253,14 @@ class ResetController extends AbstractAdminController
      */
     private function resetGeneral(): void
     {
+        $this->resetSocialData();
+        $this->resetAlliancesAndFleets();
+        $this->resetBansMessagesAndStats();
+    }
+
+    /** Deletes notes, battle reports and buddies of the universe. */
+    private function resetSocialData(): void
+    {
         $db = $this->db;
 
         if (($this->state->requestPost['notes'] ?? '') === 'on') {
@@ -272,6 +280,12 @@ class ResetController extends AbstractAdminController
                 ':universe' => $this->universe()->getEmulated(),
             ]);
         }
+    }
+
+    /** Deletes alliances (and the players' alliance flags) and fleets of the universe. */
+    private function resetAlliancesAndFleets(): void
+    {
+        $db = $this->db;
 
         if (($this->state->requestPost['alliances'] ?? '') === 'on') {
             $db->delete("DELETE FROM %%ALLIANCE%% WHERE `ally_universe` = :universe;", [
@@ -288,6 +302,12 @@ class ResetController extends AbstractAdminController
                 ':universe' => $this->universe()->getEmulated(),
             ]);
         }
+    }
+
+    /** Deletes bans (and the players' ban flags), messages and statistic points of the universe. */
+    private function resetBansMessagesAndStats(): void
+    {
+        $db = $this->db;
 
         if (($this->state->requestPost['banneds'] ?? '') === 'on') {
             $db->delete("DELETE FROM %%USERS_BANNED%% WHERE `universe` = :universe;", [

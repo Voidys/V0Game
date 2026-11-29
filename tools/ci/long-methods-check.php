@@ -1,10 +1,12 @@
 <?php
 /**
- * Lists functions/methods longer than 80 lines (token based) and exits with code 1 if there are any.
- * Usage: php tools/ci/long-methods-check.php src
+ * Lists functions/methods whose body is longer than the limit (default 50 lines, token based) and exits with code 1 if there are any.
+ * Pure data methods (body is a single `return [ ... ];`) are skipped: splitting a definition list helps nobody.
+ * Usage: php tools/ci/long-methods-check.php <dir|file> [maxLines]
  */
+$max = (int) ($argv[2] ?? 50);
 $found = 0;
-$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($argv[1]));
+$it = is_file($argv[1]) ? [new SplFileInfo($argv[1])] : new RecursiveIteratorIterator(new RecursiveDirectoryIterator($argv[1]));
 foreach ($it as $f) {
     if ($f->getExtension() !== 'php') continue;
     $t = token_get_all(file_get_contents($f));
@@ -24,9 +26,16 @@ foreach ($it as $f) {
             if ($c === '}') { $depth--; if ($depth === 0) break; }
         }
         $endLine = 0; for ($m = $k; $m >= 0; $m--) if (is_array($t[$m])) { $endLine = $t[$m][2]; break; }
-        $startLine = is_array($t[$i]) ? $t[$i][2] : 0;
+        // measure the body (opening to closing brace): long signatures (promoted constructors) are not logic
+        $startLine = 0; for ($m = $j; $m >= 0; $m--) if (is_array($t[$m])) { $startLine = $t[$m][2]; break; }
         $len = $endLine - $startLine;
-        if ($len > 80) { echo "$len {$f}::$name:$startLine\n"; $found++; }
+        $body = [];
+        for ($b = $j + 1; $b < $k; $b++) {
+            if (!is_array($t[$b]) || !in_array($t[$b][0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)) $body[] = $t[$b];
+        }
+        $isData = $body !== [] && is_array($body[0]) && $body[0][0] === T_RETURN && end($body) === ';'
+            && in_array($body[1] ?? null, ['['], true) && count(array_filter($body, fn ($x) => $x === ';')) === 1;
+        if ($len > $max && !$isData) { echo "$len {$f}::$name:$startLine\n"; $found++; }
     }
 }
 exit($found > 0 ? 1 : 0);

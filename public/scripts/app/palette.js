@@ -113,6 +113,7 @@ function filter(query) {
   return items.concat(rest);
 }
 
+/** Builds the command palette dialog (search input, close button, list) once, on first use. */
 function build() {
   dialog = document.createElement('dialog');
   dialog.className = 'overlay-dialog palette';
@@ -200,6 +201,7 @@ function render() {
   shown = filter(input.value);
   list.replaceChildren();
   if (shown.length === 0) {
+/** Redraws the palette list grouped by heading and keeps the selection in range. */
     const none = document.createElement('li');
     none.className = 'palette-empty';
     none.setAttribute('role', 'presentation');

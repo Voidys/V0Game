@@ -217,45 +217,25 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
      */
     protected function navigationData(): array
     {
-        $PLANET = $this->state->PLANET;
         $THEME = $this->state->THEME;
         $config = $this->configs->get();
-        $db = $this->db;
 
         $PlanetSelect = $this->planetSelectOptions();
         $resourceTable = $this->resourceBar($config);
 
         $themeSettings = $THEME->getStyleSettings();
 
-        $commit = '';
-        $commitShort = '';
-        if (file_exists('.git/FETCH_HEAD')) {
-            $commit = explode('	', file_get_contents('.git/FETCH_HEAD'))[0];
-            $commitShort = substr($commit, 0, 7);
-        }
-
-        $avatar = 'styles/resource/images/user.webp';
-        if ($this->sessions()->load()->data !== null) {
-            try {
-                $avatar = json_decode($this->sessions()->load()->data->account->json_metadata)->profile->profile_image;
-            } catch (Exception $e) {
-            }
-        }
+        [$commit, $commitShort] = $this->gitCommitInfo();
+        $avatar = $this->avatarUrl();
 
         [$allyrequests, $buddyRequests] = $this->navigationCounters();
         $vacation = $this->vacationNotice();
 
-        $sql = "SELECT * FROM %%PLANET_WRECKFIELD%% WHERE `planetID` = :planetID;";
-        $wreckfieldData = $db->selectSingle($sql, [':planetID' => $PLANET['id']]);
-        $wreckfield = $wreckfieldData && empty($wreckfieldData['repair_order']) && !empty($wreckfieldData['ships']);
+        $wreckfield = $this->hasWreckfield();
 
         $deletion = $this->deletionNotice($config);
 
-        $tutorialDetails = [];
-        if ($this->viewHelpers()->isModuleAvailable(MODULE_TUTORIAL)) {
-            $tutorialUtil = new TutorialUtil($this->db, $this->configs, $this->state);
-            $tutorialDetails = $tutorialUtil->getTutorialStepDetails();
-        }
+        $tutorialDetails = $this->tutorialDetails();
 
         return [
             'PlanetSelect' => $PlanetSelect,
@@ -273,6 +253,84 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             'commitShort' => $commitShort,
             'vacation' => $vacation === false ? false : new \Twig\Markup((string) $vacation, 'UTF-8'),
             'delete' => $deletion === false ? false : new \Twig\Markup((string) $deletion, 'UTF-8'),
+            ...$this->planetNavigation($config, $themeSettings, $resourceTable, $avatar),
+            'communityNav' => $this->communityNav(!empty($tutorialDetails['id'] ?? null)),
+            'tutorial' => !$tutorialDetails || empty($tutorialDetails) ? false : $tutorialDetails,
+            'noobInterface' => $this->state->USER['noob_interface'],
+            ...$this->chatNavigation($config),
+            'voteNav' => $this->viewHelpers()->isModuleAvailable(MODULE_VOTING) && (new \App\Community\VoteSites($this->db))->hasActive((int) $this->state->USER['universe']),
+            ...$this->engagementNav($config),
+        ];
+    }
+
+    /**
+     * Commit hash and its short form from .git/FETCH_HEAD, empty strings without it.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function gitCommitInfo(): array
+    {
+        $commit = '';
+        $commitShort = '';
+        if (file_exists('.git/FETCH_HEAD')) {
+            $commit = explode('	', file_get_contents('.git/FETCH_HEAD'))[0];
+            $commitShort = substr($commit, 0, 7);
+        }
+
+        return [$commit, $commitShort];
+    }
+
+    /** Profile image of the logged-in account, or the default avatar. */
+    private function avatarUrl(): mixed
+    {
+        $avatar = 'styles/resource/images/user.webp';
+        if ($this->sessions()->load()->data !== null) {
+            try {
+                $avatar = json_decode($this->sessions()->load()->data->account->json_metadata)->profile->profile_image;
+            } catch (Exception $e) {
+            }
+        }
+
+        return $avatar;
+    }
+
+    /** Whether the current planet has a wreckfield that is not being repaired. */
+    private function hasWreckfield(): bool
+    {
+        $sql = "SELECT * FROM %%PLANET_WRECKFIELD%% WHERE `planetID` = :planetID;";
+        $wreckfieldData = $this->db->selectSingle($sql, [':planetID' => $this->state->PLANET['id']]);
+
+        return $wreckfieldData && empty($wreckfieldData['repair_order']) && !empty($wreckfieldData['ships']);
+    }
+
+    /**
+     * Details of the current tutorial step, empty when the tutorial module is off.
+     *
+     * @return array<string, mixed>
+     */
+    private function tutorialDetails(): array
+    {
+        $tutorialDetails = [];
+        if ($this->viewHelpers()->isModuleAvailable(MODULE_TUTORIAL)) {
+            $tutorialUtil = new TutorialUtil($this->db, $this->configs, $this->state);
+            $tutorialDetails = $tutorialUtil->getTutorialStepDetails();
+        }
+
+        return $tutorialDetails;
+    }
+
+    /**
+     * Current planet, resource bar, protection and gate entries of the navigation.
+     *
+     * @param array<string, mixed> $themeSettings
+     * @param array<int, array<string, mixed>> $resourceTable
+     * @return array<string, mixed>
+     */
+    private function planetNavigation(object $config, array $themeSettings, array $resourceTable, mixed $avatar): array
+    {
+        $PLANET = $this->state->PLANET;
+
+        return [
             'current_pid' => $PLANET['id'],
             'image' => $PLANET['image'],
             'planet_style' => $PLANET['planet_style'],
@@ -286,12 +344,6 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             'hasRebuildProtection' => $config->rebuild_protection == 1 && $this->state->USER['rebuild_protection'] > 0,
             'rebuildProtectionUntil' => $this->state->USER['rebuild_protection'] + TIME_24_HOURS * 2 - $this->state->runtime->timestamp,
             'hasGate' => $PLANET[$this->elements()->column(43)] > 0,
-            'communityNav' => $this->communityNav(!empty($tutorialDetails['id'] ?? null)),
-            'tutorial' => !$tutorialDetails || empty($tutorialDetails) ? false : $tutorialDetails,
-            'noobInterface' => $this->state->USER['noob_interface'],
-            ...$this->chatNavigation($config),
-            'voteNav' => $this->viewHelpers()->isModuleAvailable(MODULE_VOTING) && (new \App\Community\VoteSites($this->db))->hasActive((int) $this->state->USER['universe']),
-            ...$this->engagementNav($config),
         ];
     }
 
@@ -384,36 +436,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             $extra[$row['id']] = $row;
         }
 
-        $currentId = (int) $this->state->PLANET['id'];
-        $now = $this->state->runtime->timestamp;
-        $entries = [];
-        foreach ($rows as $row) {
-            $more = $extra[$row['id']] ?? [];
-            $build = null;
-            if (!empty($row['b_building']) && !empty($row['b_building_id']) && $row['b_building'] > $now) {
-                $queue = \App\Game\Core\StoredData::decode($row['b_building_id']);
-                if (!empty($queue[0])) {
-                    $build = ['id' => (int) $queue[0][0], 'level' => (int) $queue[0][1], 'mode' => (string) ($queue[0][4] ?? 'build')];
-                }
-            }
-            $entries[$row['id']] = [
-                'id' => (int) $row['id'],
-                'name' => $row['name'],
-                'galaxy' => (int) $row['galaxy'],
-                'system' => (int) $row['system'],
-                'planet' => (int) $row['planet'],
-                'image' => $row['image'],
-                'style' => (int) $row['planet_style'],
-                'isMoon' => $row['planet_type'] == PlanetType::Moon->value,
-                'current' => (int) $row['id'] === $currentId,
-                'fields' => (int) ($more['field_current'] ?? 0),
-                'fieldsMax' => (int) (($more['field_max'] ?? 0) + floor(($more['terraformer'] ?? 0) * FIELDS_BY_TERRAFORMER) + ($more['moonbase'] ?? 0) * FIELDS_BY_MOONBASIS_LEVEL),
-                'build' => $build,
-                'status' => $this->planetStatus($row, $more, $now),
-                'moon' => null,
-                'lunaId' => (int) ($more['id_luna'] ?? 0),
-            ];
-        }
+        $entries = $this->planetEntries($rows, $extra);
 
         $list = [];
         foreach ($entries as $id => $entry) {
@@ -433,6 +456,61 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         }
 
         return $list;
+    }
+
+    /**
+     * Builds the planet list entries keyed by planet id (moons included, not yet nested).
+     *
+     * @param array<int, array<string, mixed>> $rows  the user's planets
+     * @param array<int|string, array<string, mixed>> $extra field counters per planet id
+     * @return array<int|string, array<string, mixed>>
+     */
+    private function planetEntries(array $rows, array $extra): array
+    {
+        $currentId = (int) $this->state->PLANET['id'];
+        $now = $this->state->runtime->timestamp;
+        $entries = [];
+        foreach ($rows as $row) {
+            $more = $extra[$row['id']] ?? [];
+            $build = $this->planetBuildEntry($row, $now);
+            $entries[$row['id']] = [
+                'id' => (int) $row['id'],
+                'name' => $row['name'],
+                'galaxy' => (int) $row['galaxy'],
+                'system' => (int) $row['system'],
+                'planet' => (int) $row['planet'],
+                'image' => $row['image'],
+                'style' => (int) $row['planet_style'],
+                'isMoon' => $row['planet_type'] == PlanetType::Moon->value,
+                'current' => (int) $row['id'] === $currentId,
+                'fields' => (int) ($more['field_current'] ?? 0),
+                'fieldsMax' => (int) (($more['field_max'] ?? 0) + floor(($more['terraformer'] ?? 0) * FIELDS_BY_TERRAFORMER) + ($more['moonbase'] ?? 0) * FIELDS_BY_MOONBASIS_LEVEL),
+                'build' => $build,
+                'status' => $this->planetStatus($row, $more, $now),
+                'moon' => null,
+                'lunaId' => (int) ($more['id_luna'] ?? 0),
+            ];
+        }
+
+        return $entries;
+    }
+
+    /**
+     * Planet entry of the build queue head (id, level, mode) or null when nothing is building.
+     *
+     * @param array<string, mixed> $row planet row
+     * @return array{id: int, level: int, mode: string}|null
+     */
+    private function planetBuildEntry(array $row, int $now): ?array
+    {
+        if (!empty($row['b_building']) && !empty($row['b_building_id']) && $row['b_building'] > $now) {
+            $queue = \App\Game\Core\StoredData::decode($row['b_building_id']);
+            if (!empty($queue[0])) {
+                return ['id' => (int) $queue[0][0], 'level' => (int) $queue[0][1], 'mode' => (string) ($queue[0][4] ?? 'build')];
+            }
+        }
+
+        return null;
     }
 
     /**

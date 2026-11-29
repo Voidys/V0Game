@@ -84,36 +84,7 @@ class StatJsonExport
     {
         $database = $this->db;
 
-        $columns = [
-            'sh.id_owner AS playerId',
-            'u.username AS playerName',
-            'u.universe AS playerUniverse',
-            'u.galaxy AS playerGalaxy',
-            'sh.id_ally AS allianceId',
-            'a.ally_name AS allianceName',
-            'sh.total_rank AS rank',
-            'sh.total_points AS score',
-            'sh.tech_rank AS researchRank',
-            'sh.tech_points AS researchScore',
-            'sh.build_rank AS buildingRank',
-            'sh.build_points AS buildingScore',
-            'sh.defs_rank AS defensiveRank',
-            'sh.defs_points AS defensiveScore',
-            'sh.fleet_rank AS fleetRank',
-            'sh.fleet_points AS fleetScore',
-            'adw.statvalue AS battlesWon',
-            'adl.statvalue AS battlesLost',
-            'addr.statvalue AS battlesDraw',
-            'adm.statvalue AS debrisMetal',
-            'adk.statvalue AS debrisCrystal',
-            'addu.statvalue AS unitsDestroyed',
-            'adlu.statvalue AS unitsLost',
-            'admr.statvalue AS realDebrisMetal',
-            'adkr.statvalue AS realDebrisCrystal',
-            'addur.statvalue AS realUnitsDestroyed',
-            'adlur.statvalue AS realUnitsLost',
-            'sh.timestamp as timestamp',
-        ];
+        $columns = $this->scoreColumns();
 
         $sql = trim("SELECT SQL_BIG_RESULT
             " . implode(',', $columns) . "
@@ -156,5 +127,44 @@ class StatJsonExport
             ':universe' => $uni,
             ':delay' => $config->statsjson_delay,
         ]);
+    }
+
+    /**
+     * Select list of the score query (history, user, alliance and advanced stats columns with their JSON names).
+     *
+     * @return list<string>
+     */
+    private function scoreColumns(): array
+    {
+        return [
+            'sh.id_owner AS playerId',
+            'u.username AS playerName',
+            'u.universe AS playerUniverse',
+            'u.galaxy AS playerGalaxy',
+            'sh.id_ally AS allianceId',
+            'a.ally_name AS allianceName',
+            'sh.total_rank AS rank',
+            'sh.total_points AS score',
+            'sh.tech_rank AS researchRank',
+            'sh.tech_points AS researchScore',
+            'sh.build_rank AS buildingRank',
+            'sh.build_points AS buildingScore',
+            'sh.defs_rank AS defensiveRank',
+            'sh.defs_points AS defensiveScore',
+            'sh.fleet_rank AS fleetRank',
+            'sh.fleet_points AS fleetScore',
+            'adw.statvalue AS battlesWon',
+            'adl.statvalue AS battlesLost',
+            'addr.statvalue AS battlesDraw',
+            'adm.statvalue AS debrisMetal',
+            'adk.statvalue AS debrisCrystal',
+            'addu.statvalue AS unitsDestroyed',
+            'adlu.statvalue AS unitsLost',
+            'admr.statvalue AS realDebrisMetal',
+            'adkr.statvalue AS realDebrisCrystal',
+            'addur.statvalue AS realUnitsDestroyed',
+            'adlur.statvalue AS realUnitsLost',
+            'sh.timestamp as timestamp',
+        ];
     }
 }

@@ -89,18 +89,7 @@ class RightsController extends AbstractAdminController
         }
 
         if ($this->state->requestPost['action'] == 'send') {
-            $oldRights = StoredData::tryDecode((string) $db->selectSingle('SELECT `rights` FROM %%USERS%% WHERE `id` = :userID;', [':userID' => $id], 'rights'));
-            $newRights = array_map('intval', $this->state->requestPost['rights']);
-            $db->update("UPDATE %%USERS%% SET `rights` = :rights WHERE `id` = :userID;", [
-                ':rights'   => StoredData::encode(array_map('intval', $this->state->requestPost['rights'])),
-                ':userID'   => $id,
-            ]);
-            // admin log (type 1, player change): the page rights before and after, one flat key per page
-            $LOG = new Log($this->db, $this->configs, $this->state, '1');
-            $LOG->target = $id;
-            $LOG->old = $oldRights;
-            $LOG->new = $newRights;
-            $LOG->save();
+            $this->storeRights($id);
         }
 
         $Rights = $db->selectSingle("SELECT rights FROM %%USERS%% WHERE id = :userID;", [
@@ -109,7 +98,45 @@ class RightsController extends AbstractAdminController
 
         $Rights['rights'] = StoredData::tryDecode($Rights['rights']);
 
-        $Files = array_map(
+        $Files = $this->rightsPageFiles();
+        return $this->render('admin/ModerrationRightsPostPage.html.twig', [
+            'Files'              => $Files,
+            'Rights'             => $Rights['rights'],
+            'id'                 => $id,
+            'yesorno'            => [1 => $LNG['one_is_yes_1'], 0 => $LNG['one_is_yes_0']],
+            'ad_authlevel_title' => $LNG['ad_authlevel_title'],
+            'button_submit'      => $LNG['button_submit'],
+            'User'               => '',
+        ]);
+    }
+
+    /** Stores the posted page rights of the player and logs the change (admin log type 1, one flat key per page). */
+    private function storeRights(int $id): void
+    {
+        $db = $this->db;
+
+        $oldRights = StoredData::tryDecode((string) $db->selectSingle('SELECT `rights` FROM %%USERS%% WHERE `id` = :userID;', [':userID' => $id], 'rights'));
+        $newRights = array_map('intval', $this->state->requestPost['rights']);
+        $db->update("UPDATE %%USERS%% SET `rights` = :rights WHERE `id` = :userID;", [
+            ':rights'   => StoredData::encode(array_map('intval', $this->state->requestPost['rights'])),
+            ':userID'   => $id,
+        ]);
+        // admin log (type 1, player change): the page rights before and after, one flat key per page
+        $LOG = new Log($this->db, $this->configs, $this->state, '1');
+        $LOG->target = $id;
+        $LOG->old = $oldRights;
+        $LOG->new = $newRights;
+        $LOG->save();
+    }
+
+    /**
+     * Admin page file names (the former page class names) shown as rows of the rights matrix.
+     *
+     * @return array<mixed>
+     */
+    private function rightsPageFiles(): array
+    {
+        return array_map(
             [$this, 'prepare'],
             array_diff(
                 // rights are stored under the former page class names (see AbstractAdminController)
@@ -131,15 +158,6 @@ class RightsController extends AbstractAdminController
                 ],
             ),
         );
-        return $this->render('admin/ModerrationRightsPostPage.html.twig', [
-            'Files'              => $Files,
-            'Rights'             => $Rights['rights'],
-            'id'                 => $id,
-            'yesorno'            => [1 => $LNG['one_is_yes_1'], 0 => $LNG['one_is_yes_0']],
-            'ad_authlevel_title' => $LNG['ad_authlevel_title'],
-            'button_submit'      => $LNG['button_submit'],
-            'User'               => '',
-        ]);
     }
 
     /**

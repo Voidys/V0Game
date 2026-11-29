@@ -14,6 +14,7 @@
  */
 import { pageData, handleErr } from './core.js';
 
+/** Exposes the server-provided settings on window (time, language, formats) and returns them as an object. */
 export function publishEnv(data = {}) {
   const [year, month, day, hour, minute, second] = (data.date ?? [1970, 1, 1, 0, 0, 0]).map(Number);
   // dateMs: milliseconds of the render time, so a reload does not move the clock by up to a second

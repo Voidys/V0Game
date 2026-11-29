@@ -18,6 +18,8 @@ final readonly class ResourceCost
     ) {}
 
     /**
+     * Builds a cost from a price-list cost array, treating missing resources as 0.
+     *
      * @param array<int, mixed> $cost resource id (901, 902, 903, 911) => amount, as in `$pricelist[$id]['cost']`
      */
     public static function fromArray(array $cost): self

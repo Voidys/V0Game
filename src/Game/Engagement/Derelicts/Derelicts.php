@@ -149,7 +149,11 @@ final class Derelicts extends EngagementFeature
         }
     }
 
-    /** @param array{system: int, planet: int} $slot */
+    /**
+     * Creates a derelict wreck at a free slot as a pirate-base target and its derelict record, in one transaction.
+     *
+     * @param array{system: int, planet: int} $slot
+     */
     private function create(int $universe, int $galaxy, array $slot, int $metal, int $crystal, int $now, int $expires): void
     {
         $this->db->transactional(function () use ($universe, $galaxy, $slot, $metal, $crystal, $now, $expires): void {

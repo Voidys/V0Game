@@ -33,34 +33,13 @@ class RegisterController extends AbstractAccountController
             return (new ErrorController())->withGameServicesOf($this)->errorResponse($LNG['registerErrorUniClosed']);
         }
         $accountName = "";
-        $status = "";
         $config = $this->configs->get($uniId);
-        if ($config->uni_status == STATUS_CLOSED && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
-            $status = $LNG->format('uni_status_regclosed_gameclosed');
-
-            return (new ErrorController())->withGameServicesOf($this)->errorResponse($LNG['uni_status_regclosed_gameclosed']);
-        } elseif ($config->uni_status == STATUS_REG_ONLY && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
-            $status = $LNG->format('uni_status_regopen_gameclosed');
-        } elseif ($config->uni_status == STATUS_LOGIN_ONLY && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
-            $status = $LNG->format('uni_status_regclosed_gameopen');
-
-            return (new ErrorController())->withGameServicesOf($this)->errorResponse($LNG['uni_status_regclosed_gameopen']);
-        } elseif ($config->uni_status == STATUS_OPEN && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
-            $status = $LNG->format('uni_status_regopen_gameopen');
-        } else {
-            $status = $LNG->format('uni_status_regopen_gameopen');
+        $status = $this->registrationStatus($config);
+        if ($status instanceof Response) {
+            return $status;
         }
 
-        $db = $this->db;
-        $sql = "SELECT `universe` FROM %%USERS%% u
-            INNER JOIN %%ACCOUNTS_TO_USERS%% au ON u.id = au.user_id 
-            WHERE `account_id` = :accountId;";
-        $user_unis = $db->select($sql, [':accountId' => $ACCOUNT['id']]);
-        $defaultUnis["default"] = "default";
-        foreach ($user_unis as $user_uni) {
-            $config = $this->configs->get($user_uni['universe']);
-            $defaultUnis[$user_uni['universe']] = $config->uni_name;
-        }
+        $defaultUnis = $this->copyableUniverses();
 
         $config = $this->configs->get();
 
@@ -87,6 +66,53 @@ class RegisterController extends AbstractAccountController
         ]);
     }
 
+    /** The registration status text of a universe, or the error page when it does not accept registrations. */
+    private function registrationStatus(object $config): string|Response
+    {
+        $LNG = $this->state->LNG;
+        $ACCOUNT = $this->state->ACCOUNT;
+        $status = "";
+        if ($config->uni_status == STATUS_CLOSED && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
+            $status = $LNG->format('uni_status_regclosed_gameclosed');
+
+            return (new ErrorController())->withGameServicesOf($this)->errorResponse($LNG['uni_status_regclosed_gameclosed']);
+        } elseif ($config->uni_status == STATUS_REG_ONLY && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
+            $status = $LNG->format('uni_status_regopen_gameclosed');
+        } elseif ($config->uni_status == STATUS_LOGIN_ONLY && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
+            $status = $LNG->format('uni_status_regclosed_gameopen');
+
+            return (new ErrorController())->withGameServicesOf($this)->errorResponse($LNG['uni_status_regclosed_gameopen']);
+        } elseif ($config->uni_status == STATUS_OPEN && $ACCOUNT['authlevel'] < AuthLevel::Admin->value) {
+            $status = $LNG->format('uni_status_regopen_gameopen');
+        } else {
+            $status = $LNG->format('uni_status_regopen_gameopen');
+        }
+
+        return $status;
+    }
+
+    /**
+     * The universes of the account's existing players (plus "default") whose settings can be copied.
+     *
+     * @return array<int|string, mixed> universe id (or "default") => universe name
+     */
+    private function copyableUniverses(): array
+    {
+        $ACCOUNT = $this->state->ACCOUNT;
+        $db = $this->db;
+        $sql = "SELECT `universe` FROM %%USERS%% u
+            INNER JOIN %%ACCOUNTS_TO_USERS%% au ON u.id = au.user_id 
+            WHERE `account_id` = :accountId;";
+        $user_unis = $db->select($sql, [':accountId' => $ACCOUNT['id']]);
+        $defaultUnis["default"] = "default";
+        foreach ($user_unis as $user_uni) {
+            $config = $this->configs->get($user_uni['universe']);
+            $defaultUnis[$user_uni['universe']] = $config->uni_name;
+        }
+
+        return $defaultUnis;
+    }
+
     /**
      * Creates a player of the account in universe uni (mode=send). Request: uni, username, language, imageTheme, cssTheme,
      * timezone, colors, missionPrios, stbSettings ('default' or the universe id to copy from).
@@ -102,11 +128,7 @@ class RegisterController extends AbstractAccountController
         $universe = $this->input()->int('universe');
         $LNG->includeData(['PUBLIC', 'INGAME', 'ACCOUNT']);
         if ($universe != 0 && !$this->isUniverse($universe)) {
-            return $this->messageResponse($LNG['registerErrorUniClosed'], [[
-                'label' => $LNG['registerBack'],
-                'url' => '#',
-                'action' => 'history-back',
-            ]]);
+            return $this->universeClosedResponse();
         }
         $config = $this->configs->get($universe);
         $this->assign([
@@ -116,11 +138,7 @@ class RegisterController extends AbstractAccountController
             'topname'       => $LNG->format('Back'),
         ]);
         if ($config->uni_status == STATUS_CLOSED || $config->uni_status == STATUS_LOGIN_ONLY || $universe == 0) {
-            return $this->messageResponse($LNG['registerErrorUniClosed'], [[
-                'label' => $LNG['registerBack'],
-                'url' => '#',
-                'action' => 'history-back',
-            ]]);
+            return $this->universeClosedResponse();
         }
 
         $userName = $this->input()->string('username', '', UTF8_SUPPORT);
@@ -146,6 +164,30 @@ class RegisterController extends AbstractAccountController
 
         $validationKey = bin2hex(random_bytes(16));
 
+        $userID = $this->createPlayer($universe, $userName, $language, $stbSettingsUni, $colorSettingsUni, $missionSettingsUni, $timezone, $imageTheme, $cssTheme);
+        $this->applyReferral($referralID, $userID);
+        $this->sendWelcomeMessage($userID, $universe);
+
+        $this->loginAsPlayer($userID, $universe);
+
+        return $this->redirectResponse('game');
+    }
+
+    /** Message page "universe closed" with a browser-history back button. */
+    private function universeClosedResponse(): Response
+    {
+        $LNG = $this->state->LNG;
+        return $this->messageResponse($LNG['registerErrorUniClosed'], [[
+            'label' => $LNG['registerBack'],
+            'url' => '#',
+            'action' => 'history-back',
+        ]]);
+    }
+
+    /** Creates player and home planet for the account and returns the new user id. */
+    private function createPlayer(int $universe, string $userName, string $language, mixed $stbSettingsUni, mixed $colorSettingsUni, mixed $missionSettingsUni, string $timezone, string $imageTheme, string $cssTheme): int
+    {
+        $ACCOUNT = $this->state->ACCOUNT;
         [$userID, $planetID] = $this->playerRegistration()->createPlayer(
             $ACCOUNT['id'],
             $universe,
@@ -164,17 +206,19 @@ class RegisterController extends AbstractAccountController
             $imageTheme,
             $cssTheme,
         );
-        $this->applyReferral($referralID, $userID);
-        $this->sendWelcomeMessage($userID, $universe);
 
+        return $userID;
+    }
+
+    /** Starts a game session for the new player. */
+    private function loginAsPlayer(int $userID, int $universe): void
+    {
         $session	= $this->sessions()->create();
         $session->userId		= $userID;
         $session->universe      = $universe;
         $session->planetId      = 0;
         $session->adminAccess	= 0;
         $session->save();
-
-        return $this->redirectResponse('game');
     }
 
     /** Is $uniId one of the universes of this installation? */

@@ -15,58 +15,7 @@ class ShipsTab extends AccountEditorTab
         $e = $this->elements();
         $db = $this->db;
         if ($this->state->requestPost) {
-            $id = $this->input()->int('id');
-            foreach ($e->ids('fleet') as $ID) {
-                $fields[] = "`" . $e->column($ID) . "`";
-            }
-            // the columns come from the game's resource table
-            $beforeShips = $db->fetchRow(
-                $db->qb()
-                    ->select(...$fields)
-                    ->from($db->table('PLANETS'))
-                    ->where('`id` = :planetID')
-                    ->setParameter('planetID', $id),
-            );
-            $afterShips = [];
-            if (isset($this->state->requestPost['add'])) {
-                $QryUpdate = [];
-                foreach ($e->ids('fleet') as $ID) {
-                    $count = max(0, round($this->input()->float($e->column($ID))));
-                    if ($count > 0) {
-                        $QryUpdate[$e->column($ID)] = $count;
-                        $afterShips[$ID] = ($beforeShips[$e->column($ID)] ?? 0) + $count;
-                    }
-                }
-                if (!empty($QryUpdate)) {
-                    $db->updateRows('PLANETS', [], ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"], $QryUpdate);
-                }
-            } elseif (isset($this->state->requestPost['delete'])) {
-                $QryUpdate = [];
-                foreach ($e->ids('fleet') as $ID) {
-                    $count = max(0, round($this->input()->float($e->column($ID))));
-                    if ($count > 0) {
-                        $QryUpdate[$e->column($ID)] = -$count;
-                        $afterShips[$ID] = max(0, ($beforeShips[$e->column($ID)] ?? 0) - $count);
-                    }
-                }
-                if (!empty($QryUpdate)) {
-                    $db->updateRows('PLANETS', [], ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"], $QryUpdate);
-                }
-            }
-
-            if (!empty($QryUpdate)) {
-                $LOG = new Log($this->db, $this->configs, $this->state, 2);
-                $LOG->target = $id;
-                $LOG->universe = $this->universe()->getEmulated();
-                $LOG->old = $beforeShips;
-                $LOG->new = $afterShips;
-                $LOG->save();
-            }
-            if (isset($this->state->requestPost['add'])) {
-                $this->responder->message($LNG['ad_add_ships_sucess'], 'admin/accounts/edit/ships');
-            } elseif (isset($this->state->requestPost['delete'])) {
-                $this->responder->message($LNG['ad_delete_ships_sucess'], 'admin/accounts/edit/ships');
-            }
+            $this->applyPostedChanges();
         }
 
         $parse['ships'] = "";
@@ -81,5 +30,81 @@ class ShipsTab extends AccountEditorTab
         ]);
 
         return $this->responder->render('admin/AccountEditorPageShips.html.twig');
+    }
+
+    /** Applies the posted add/delete (logged) and ends the request with a message. */
+    private function applyPostedChanges(): void
+    {
+        $LNG = $this->state->LNG;
+        $db = $this->db;
+        $id = $this->input()->int('id');
+        $beforeShips = $this->loadLevels($id);
+        $after = [];
+        $QryUpdate = [];
+        if (isset($this->state->requestPost['add'])) {
+            [$QryUpdate, $after] = $this->collectChanges($beforeShips, true);
+        } elseif (isset($this->state->requestPost['delete'])) {
+            [$QryUpdate, $after] = $this->collectChanges($beforeShips, false);
+        }
+
+        if (!empty($QryUpdate)) {
+            $db->updateRows('PLANETS', [], ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"], $QryUpdate);
+
+            $LOG = new Log($this->db, $this->configs, $this->state, 2);
+            $LOG->target = $id;
+            $LOG->universe = $this->universe()->getEmulated();
+            $LOG->old = $beforeShips;
+            $LOG->new = $after;
+            $LOG->save();
+        }
+        if (isset($this->state->requestPost['add'])) {
+            $this->responder->message($LNG['ad_add_ships_sucess'], 'admin/accounts/edit/ships');
+        } elseif (isset($this->state->requestPost['delete'])) {
+            $this->responder->message($LNG['ad_delete_ships_sucess'], 'admin/accounts/edit/ships');
+        }
+    }
+
+    /**
+     * Loads the current values of the tab's element columns.
+     *
+     * @return array<string, mixed>
+     */
+    private function loadLevels(int $id): array
+    {
+        $e = $this->elements();
+        $db = $this->db;
+        foreach ($e->ids('fleet') as $ID) {
+            $fields[] = "`" . $e->column($ID) . "`";
+        }
+        // the columns come from the game's resource table
+        return $db->fetchRow(
+            $db->qb()
+                ->select(...$fields)
+                ->from($db->table('PLANETS'))
+                ->where('`id` = :planetID')
+                ->setParameter('planetID', $id),
+        );
+    }
+
+    /**
+     * Reads the posted amounts: the column changes to write and the resulting values for the log.
+     *
+     * @param array<string, mixed> $before
+     * @return array{0: array<string, mixed>, 1: array<int, mixed>} column => change, element id => new value
+     */
+    private function collectChanges(array $before, bool $add): array
+    {
+        $e = $this->elements();
+        $QryUpdate = [];
+        $after = [];
+        foreach ($e->ids('fleet') as $ID) {
+            $count = max(0, round($this->input()->float($e->column($ID))));
+            if ($count > 0) {
+                $QryUpdate[$e->column($ID)] = $add ? $count : -$count;
+                $after[$ID] = $add ? ($before[$e->column($ID)] ?? 0) + $count : max(0, ($before[$e->column($ID)] ?? 0) - $count);
+            }
+        }
+
+        return [$QryUpdate, $after];
     }
 }

@@ -24,6 +24,8 @@ final class ImageProcessor
     private const MIME = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
 
     /**
+     * Validates an uploaded image, saves it in $dir (as WebP unless animated) and returns the file name.
+     *
      * @param list<int> $variantWidths widths for the `-<w>w.webp` variants of a (not animated) stored image, [] = none
      * @return string the stored file name (inside $dir)
      * @throws \RuntimeException with a short reason (too large, not an image, …)
@@ -91,6 +93,8 @@ final class ImageProcessor
     }
 
     /**
+     * Creates the width variants of every WebP below $root; returns file, variant and byte counts.
+     *
      * @param list<int> $widths @return array{files: int, variants: int, bytes: int} variants() for every WebP below `$root`
      * @return array<mixed>
      */

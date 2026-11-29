@@ -47,6 +47,7 @@ function typing(target) {
   return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 }
 
+/** Builds the keyboard shortcut sheet from the key table and appends it once to the page body. */
 function buildSheet() {
   sheet = document.createElement('dialog');
   sheet.className = 'overlay-dialog sheet';

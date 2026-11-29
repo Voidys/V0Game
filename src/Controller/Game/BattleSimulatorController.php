@@ -41,7 +41,6 @@ class BattleSimulatorController extends AbstractGameController
     #[GameRoute('game', 'game/simulator', 'battleSimulator', 'send', ['POST'])]
     public function send(): Response
     {
-        $e = $this->elements();
         $LNG = $this->state->LNG;
         if (!isset($this->state->requestInput['battleinput'])) {
             return $this->jsonResponse(0);
@@ -64,10 +63,7 @@ class BattleSimulatorController extends AbstractGameController
         if (empty($fleetAttack) || !isset($fleetDefend[0])) {
             return $this->jsonResponse(0);
         }
-        $tempFleet = $fleetDefend[0];
-        unset($fleetDefend[0]);
-        $fleetDefend[0] = $tempFleet;
-        // the fleets are keyed by their list position (as before); the planet is fleet 0 and fires last
+        $fleetDefend = $this->planetFiresLast($fleetDefend);
 
         if ($battleElementAmount > self::MAX_SIMULATED_UNITS) {
             return $this->jsonResponse($this->state->LNG->format('bs_too_many_units', $this->viewHelpers()->prettyNumber(self::MAX_SIMULATED_UNITS)));
@@ -75,38 +71,52 @@ class BattleSimulatorController extends AbstractGameController
 
         $LNG->includeData(['FLEET']);
 
-
         $battleHandler = new BattleHandler(false, $this->db, $this->configs, $this->state);
         // one simulation at a time per player: the throttle above only counts stored reports, parallel requests would all pass it
         $lockName = $this->db->getDatabaseName() . ':' . $simMarker;
         if (!(int) $this->db->selectSingle('SELECT GET_LOCK(:name, 0) AS acquired;', [':name' => $lockName], 'acquired')) {
             return $this->jsonResponse($this->state->LNG['bs_busy']);
         }
-        try {
-            $combatResult = $battleHandler->engine->fight($fleetAttack, $fleetDefend, $this->state->USER['universe'], true);
-        } finally {
-            $this->db->selectSingle('SELECT RELEASE_LOCK(:name) AS released;', [':name' => $lockName], 'released');
-        }
+        $combatResult = $this->fightAndRelease($battleHandler, $fleetAttack, $fleetDefend, $lockName);
 
         if (!$combatResult) {
             return $this->jsonResponse(0); // return
         }
 
-        // resources of the defending planet (slot 0) the attackers can plunder
-        $defenderResources = [
-            'metal' => getNumber($BattleArray[0][1][RESOURCE_METAL]),
-            'crystal' => getNumber($BattleArray[0][1][RESOURCE_CRYSTAL]),
-            'deuterium' => getNumber($BattleArray[0][1][RESOURCE_DEUT]),
-        ];
+        [$stealResource, $capacityNeeded] = $this->plunder($battleHandler, $combatResult, $fleetAttack, $this->defenderResources($BattleArray));
 
-        [$stealResource, $capacityNeeded] = $this->plunder($battleHandler, $combatResult, $fleetAttack, $defenderResources);
+        $debris = $this->debrisTotals($combatResult);
 
-        $debris = [];
+        $reportData = $this->simulationReport($battleHandler, $combatResult, $debris, $stealResource, $capacityNeeded, $fleetAttack, $fleetDefend);
 
-        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL] as $elementID) {
-            $debris[$elementID] = $combatResult->debris->total($elementID);
+        return $this->jsonResponse($this->storeReport($reportData, $battleHandler->engine->getName(), $simMarker));
+    }
+
+    /**
+     * Runs the fight of the simulation and releases the per-player lock afterwards.
+     *
+     * @param list<BattleFleet> $fleetAttack
+     * @param array<int, BattleFleet> $fleetDefend
+     */
+    private function fightAndRelease(BattleHandler $battleHandler, array $fleetAttack, array $fleetDefend, string $lockName): mixed
+    {
+        try {
+            return $battleHandler->engine->fight($fleetAttack, $fleetDefend, $this->state->USER['universe'], true);
+        } finally {
+            $this->db->selectSingle('SELECT RELEASE_LOCK(:name) AS released;', [':name' => $lockName], 'released');
         }
+    }
 
+    /**
+     * Generates the report data of the finished simulation (without the repaired list).
+     *
+     * @param array<int, mixed> $debris debris per element id
+     * @param array<int, BattleFleet> $fleetAttack
+     * @param array<int, BattleFleet> $fleetDefend
+     * @return array<string, mixed>
+     */
+    private function simulationReport(BattleHandler $battleHandler, mixed $combatResult, array $debris, mixed $stealResource, float|int $capacityNeeded, array $fleetAttack, array $fleetDefend): array
+    {
         $stealResourceInformation = $this->stealInformation($capacityNeeded);
 
         $reportInfo = $this->simulationReportInfo($debris, $stealResource, $this->moonChance($debris), $stealResourceInformation);
@@ -114,7 +124,54 @@ class BattleSimulatorController extends AbstractGameController
         $reportData = $battleHandler->GenerateReport($combatResult, $reportInfo, SIM_FIGHT, $fleetAttack, $fleetDefend, $battleHandler->engine->getName());
         unset($reportData['repaired']);
 
-        return $this->jsonResponse($this->storeReport($reportData, $battleHandler->engine->getName(), $simMarker));
+        return $reportData;
+    }
+
+    /**
+     * Metal and crystal debris of the fight, keyed by element id.
+     *
+     * @return array<int, mixed>
+     */
+    private function debrisTotals(mixed $combatResult): array
+    {
+        $debris = [];
+
+        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL] as $elementID) {
+            $debris[$elementID] = $combatResult->debris->total($elementID);
+        }
+
+        return $debris;
+    }
+
+    /**
+     * Moves the defending planet (fleet 0) to the end of the defenders so it fires last.
+     * The fleets are keyed by their list position (as before).
+     *
+     * @param array<int, BattleFleet> $fleetDefend
+     * @return array<int, BattleFleet>
+     */
+    private function planetFiresLast(array $fleetDefend): array
+    {
+        $tempFleet = $fleetDefend[0];
+        unset($fleetDefend[0]);
+        $fleetDefend[0] = $tempFleet;
+
+        return $fleetDefend;
+    }
+
+    /**
+     * Resources of the defending planet (slot 0) the attackers can plunder.
+     *
+     * @param array<int, array<int, array<int, mixed>>> $BattleArray slot => side => element id => amount
+     * @return array{metal: mixed, crystal: mixed, deuterium: mixed}
+     */
+    private function defenderResources(array $BattleArray): array
+    {
+        return [
+            'metal' => getNumber($BattleArray[0][1][RESOURCE_METAL]),
+            'crystal' => getNumber($BattleArray[0][1][RESOURCE_CRYSTAL]),
+            'deuterium' => getNumber($BattleArray[0][1][RESOURCE_DEUT]),
+        ];
     }
 
     /** The text about how many small and large cargos the plunder of the defending planet would need. */
@@ -239,49 +296,59 @@ class BattleSimulatorController extends AbstractGameController
         $fleetAttack = [];
         foreach ($BattleArray as $BattleSlotID => $BattleSlot) {
             if (isset($BattleSlot[0]) && ($this->slotHasUnits($BattleSlot[0], $e->ids('fleet')) || $BattleSlotID == 0)) {
-                $attackerPlayer = [
-                    'id' => (1000 + $BattleSlotID + 1),
-                    'username'  => $LNG['bs_atter'] . ' Nr.' . ($BattleSlotID + 1),
-                    'military_tech' => getNumber($BattleSlot[0][MILITARY_TECH]),
-                    'shield_tech' => getNumber($BattleSlot[0][SHIELD_TECH]),
-                    'defence_tech' => getNumber($BattleSlot[0][DEFENCE_TECH]),
-                ];
-
-                foreach ($BattleSlot[0] as $ID => $Count) {
-                    $isFleet = in_array($ID, $e->ids('fleet'));
-                    if (!$isFleet || getNumber($BattleSlot[0][$ID]) <= 0 || $ID == SHIP_SOLSAT) {
-                        unset($BattleSlot[0][$ID]);
-                    } elseif ($isFleet) {
-                        $battleElementAmount += getNumber($BattleSlot[0][$ID]);
-                    }
-                }
+                $attackerPlayer = $this->simulatedPlayer(1000, $LNG['bs_atter'], $BattleSlotID, $BattleSlot[0]);
+                [$BattleSlot[0], $battleElementAmount] = $this->keepUnits($BattleSlot[0], $e->ids('fleet'), true, $battleElementAmount);
 
                 $fleetAttack[] = new BattleFleet(count($fleetAttack), $attackerPlayer, $BattleSlot[0], $this->simulatedFleetDetail());
             }
 
             if (isset($BattleSlot[1]) && ($this->slotHasUnits($BattleSlot[1], array_merge($e->ids('fleet'), $e->ids('defense'))) || $BattleSlotID == 0)) {
-                $defenderPlayer = [
-                    'id' => (2000 + $BattleSlotID + 1),
-                    'username'  => $LNG['bs_deffer'] . ' Nr.' . ($BattleSlotID + 1),
-                    'military_tech' => getNumber($BattleSlot[1][MILITARY_TECH]),
-                    'shield_tech' => getNumber($BattleSlot[1][SHIELD_TECH]),
-                    'defence_tech' => getNumber($BattleSlot[1][DEFENCE_TECH]),
-                ];
-
-                foreach ($BattleSlot[1] as $ID => $Count) {
-                    $isBattleElement = in_array($ID, $e->ids('fleet')) || in_array($ID, $e->ids('defense'));
-                    if (!$isBattleElement || getNumber($BattleSlot[1][$ID]) <= 0) {
-                        unset($BattleSlot[1][$ID]);
-                    } elseif ($isBattleElement) {
-                        $battleElementAmount += getNumber($BattleSlot[1][$ID]);
-                    }
-                }
+                $defenderPlayer = $this->simulatedPlayer(2000, $LNG['bs_deffer'], $BattleSlotID, $BattleSlot[1]);
+                [$BattleSlot[1], $battleElementAmount] = $this->keepUnits($BattleSlot[1], array_merge($e->ids('fleet'), $e->ids('defense')), false, $battleElementAmount);
 
                 $fleetDefend[] = new BattleFleet(count($fleetDefend), $defenderPlayer, $BattleSlot[1], $this->simulatedFleetDetail());
             }
         }
 
         return [$fleetAttack, $fleetDefend, $battleElementAmount];
+    }
+
+    /**
+     * Virtual player of one simulator slot side (id offset 1000 attackers / 2000 defenders) with its tech levels.
+     *
+     * @param array<int, int|float> $side element id => amount
+     * @return array<string, mixed>
+     */
+    private function simulatedPlayer(int $idOffset, string $nameLabel, int|string $slotId, array $side): array
+    {
+        return [
+            'id' => ($idOffset + $slotId + 1),
+            'username'  => $nameLabel . ' Nr.' . ($slotId + 1),
+            'military_tech' => getNumber($side[MILITARY_TECH]),
+            'shield_tech' => getNumber($side[SHIELD_TECH]),
+            'defence_tech' => getNumber($side[DEFENCE_TECH]),
+        ];
+    }
+
+    /**
+     * Drops non-unit entries and empty counts (and solar satellites for attackers) from one slot side
+     * and adds the remaining amounts to the running total.
+     *
+     * @param array<int, int|float> $side element id => amount
+     * @param array<int, int> $unitIds ids that count as units
+     * @return array{0: array<int, int|float>, 1: int|float} cleaned side, new running total
+     */
+    private function keepUnits(array $side, array $unitIds, bool $dropSolsat, int|float $total): array
+    {
+        foreach ($side as $ID => $Count) {
+            if (!in_array($ID, $unitIds) || getNumber($side[$ID]) <= 0 || ($dropSolsat && $ID == SHIP_SOLSAT)) {
+                unset($side[$ID]);
+            } else {
+                $total += getNumber($side[$ID]);
+            }
+        }
+
+        return [$side, $total];
     }
 
     /**
@@ -427,13 +494,16 @@ class BattleSimulatorController extends AbstractGameController
         return $this->simulatorPage('switch');
     }
 
-    /** The simulator form for the action of the route ('' = just show, 'moreslots', 'switch'). */
-    private function simulatorPage(string $action): Response
+    /**
+     * The slot input of the simulator form: the player's own techs and planet, or the posted battleinput.
+     *
+     * @return array<int, array<int, array<int, mixed>>> slot => side => element id => amount
+     */
+    private function initialBattleArray(): array
     {
         $USER = $this->state->USER;
         $PLANET = $this->state->PLANET;
         $e = $this->elements();
-        $Slots = $this->input()->int('slots', 1);
 
         $BattleArray[0][0][MILITARY_TECH] = $USER[$e->column(MILITARY_TECH)];
         $BattleArray[0][0][SHIELD_TECH] = $USER[$e->column(SHIELD_TECH)];
@@ -455,6 +525,17 @@ class BattleSimulatorController extends AbstractGameController
             $boost = max(0, min(1000, $this->input()->int('boost', 0)));
             $BattleArray = CombatReportValue::boostAttackers($BattleArray, $e->ids('fleet'), $boost);
         }
+
+        return $BattleArray;
+    }
+
+    /** The simulator form for the action of the route ('' = just show, 'moreslots', 'switch'). */
+    private function simulatorPage(string $action): Response
+    {
+        $e = $this->elements();
+        $Slots = $this->input()->int('slots', 1);
+
+        $BattleArray = $this->initialBattleArray();
 
         if ($action == 'moreslots') {
             $Slots += 1;

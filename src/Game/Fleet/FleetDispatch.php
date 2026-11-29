@@ -220,6 +220,19 @@ class FleetDispatch
             $this->refuse($LNG['fl_invalid_target'], 'game_fleet_step1_show');
         }
 
+        $this->validateTradeAndCargo();
+
+        $ActualFleets = $this->fleetFunctions()->getCurrentFleets($USER['id']);
+
+        if ($this->fleetFunctions()->getMaxFleetSlots($USER) <= $ActualFleets) {
+            $this->refuse($LNG['fl_no_slots'], 'game_fleet_table_show');
+        }
+    }
+
+    /** Validates the trade parameters and the carried resources for transport and trade missions. */
+    private function validateTradeAndCargo(): void
+    {
+        $LNG = $this->state->LNG;
         if ($this->targetMission == Mission::Trade->value) {
             // Whitelist the trade parameters (the AJAX pre-check in step 2 can be skipped with a crafted request)
             $this->WantedResourceType = (int) $this->WantedResourceType;
@@ -257,12 +270,6 @@ class FleetDispatch
 
         if ($this->targetMission == Mission::Trade->value && $this->WantedResourceAmount > pow(10, 50)) {
             $this->refuse($LNG['fl_invalid_mission'], 'game_fleet_step2_show');
-        }
-
-        $ActualFleets = $this->fleetFunctions()->getCurrentFleets($USER['id']);
-
-        if ($this->fleetFunctions()->getMaxFleetSlots($USER) <= $ActualFleets) {
-            $this->refuse($LNG['fl_no_slots'], 'game_fleet_table_show');
         }
     }
 
@@ -489,15 +496,7 @@ class FleetDispatch
             $this->refuse($LNG['fl_not_enough_deuterium'], 'game_fleet_table_show');
         }
 
-        $this->StayDuration = 0;
-
-        if ($this->targetMission == Mission::Hold->value || $this->targetMission == Mission::Expedition->value || $this->targetMission == Mission::Trade->value) {
-            if (!isset($this->availableMissions['StayBlock'][$this->stayTime])) {
-                $this->refuse($LNG['fl_hold_time_not_exists'], 'game_fleet_table_show');
-            }
-
-            $this->StayDuration = round($this->availableMissions['StayBlock'][$this->stayTime] * 3600, 0);
-        }
+        $this->resolveStayDuration();
 
         $this->fleetStorage -= $this->consumption;
 
@@ -516,6 +515,39 @@ class FleetDispatch
         }
 
 
+        $this->checkTransferTechs();
+
+        $this->state->PLANET[$elements->column(901)] -= $this->fleetResource[901];
+        $this->state->PLANET[$elements->column(902)] -= $this->fleetResource[902];
+        $this->state->PLANET[$elements->column(903)] -= $this->fleetResource[903] + $this->consumption;
+
+        $this->syncAcsStartTime();
+
+        $this->fleetStayTime = floor($this->fleetStartTime + $this->StayDuration);
+        $this->fleetEndTime = floor($this->fleetStayTime + $this->duration);
+    }
+
+    /** Reads the hold time of a hold, expedition or trade mission from the available stay blocks (0 for other missions). */
+    private function resolveStayDuration(): void
+    {
+        $LNG = $this->state->LNG;
+        $this->StayDuration = 0;
+
+        if ($this->targetMission == Mission::Hold->value || $this->targetMission == Mission::Expedition->value || $this->targetMission == Mission::Trade->value) {
+            if (!isset($this->availableMissions['StayBlock'][$this->stayTime])) {
+                $this->refuse($LNG['fl_hold_time_not_exists'], 'game_fleet_table_show');
+            }
+
+            $this->StayDuration = round($this->availableMissions['StayBlock'][$this->stayTime] * 3600, 0);
+        }
+    }
+
+    /** Refuses a transfer to a player whose combat techs are stronger than the sender's. */
+    private function checkTransferTechs(): void
+    {
+        $USER = $this->state->USER;
+        $elements = $this->elements();
+        $LNG = $this->state->LNG;
         if ($this->targetMission == Mission::Transfer->value) {
             $attack = $USER[$elements->column(109)] * 10;
             $shield = $USER[$elements->column(110)] * 10;
@@ -529,11 +561,12 @@ class FleetDispatch
                 $this->refuse($LNG['fl_stronger_techs'], 'game_fleet_table_show');
             }
         }
+    }
 
-        $this->state->PLANET[$elements->column(901)] -= $this->fleetResource[901];
-        $this->state->PLANET[$elements->column(902)] -= $this->fleetResource[902];
-        $this->state->PLANET[$elements->column(903)] -= $this->fleetResource[903] + $this->consumption;
-
+    /** Sets the fleet start time and aligns it with (or delays) the ACS group it joins. */
+    private function syncAcsStartTime(): void
+    {
+        $LNG = $this->state->LNG;
         $this->fleetStartTime = floor($this->duration) + $this->state->runtime->timestamp;
         $timeDifference = round(max(0, $this->fleetStartTime - $this->ACSTime));
 
@@ -548,9 +581,6 @@ class FleetDispatch
                 $this->fleetStartTime = $this->ACSTime;
             }
         }
-
-        $this->fleetStayTime = floor($this->fleetStartTime + $this->StayDuration);
-        $this->fleetEndTime = floor($this->fleetStayTime + $this->duration);
     }
 
     /** Sends the fleet and records a market offer for the trade mission (inside the dispatch transaction). */

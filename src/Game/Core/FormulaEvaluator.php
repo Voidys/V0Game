@@ -167,6 +167,8 @@ final class FormulaEvaluator
     }
 
     /**
+     * Parses a unary minus/plus or a power expression into a closure.
+     *
      * unary := ("-" | "+") unary | power
      *
      * @param list<array{t: string, v: string}> $tokens
@@ -229,29 +231,40 @@ final class FormulaEvaluator
                 return $inner;
 
             case 'f':
-                $function = strtolower($token['v']);
-                if (!isset(self::FUNCTIONS[$function])) {
-                    throw new FormulaException('Function ' . $token['v'] . '() is not allowed in a formula');
-                }
-                self::expect($tokens, $p, '(');
-                $arguments = [];
-                if (($tokens[$p]['t'] ?? null) !== ')') {
-                    do {
-                        $arguments[] = self::parseExpression($tokens, $p);
-                    } while (($tokens[$p]['t'] ?? null) === ',' && ++$p);
-                }
-                self::expect($tokens, $p, ')');
-
-                [$min, $max] = self::FUNCTIONS[$function];
-                if (count($arguments) < $min || count($arguments) > $max) {
-                    throw new FormulaException('Function ' . $function . '() called with ' . count($arguments) . ' arguments');
-                }
-
-                return static fn(array $v): mixed => $function(...array_map(static fn(\Closure $a): mixed => $a($v), $arguments));
+                return self::parseFunctionCall($token, $tokens, $p);
 
             default:
                 throw new FormulaException('Unexpected "' . $token['v'] . '" in formula');
         }
+    }
+
+    /**
+     * function call := name "(" [expression {"," expression}] ")" (only whitelisted functions, argument count checked)
+     *
+     * @param array{t: string, v: string} $token the function name token
+     * @param list<array{t: string, v: string}> $tokens
+     */
+    private static function parseFunctionCall(array $token, array $tokens, int &$p): \Closure
+    {
+        $function = strtolower($token['v']);
+        if (!isset(self::FUNCTIONS[$function])) {
+            throw new FormulaException('Function ' . $token['v'] . '() is not allowed in a formula');
+        }
+        self::expect($tokens, $p, '(');
+        $arguments = [];
+        if (($tokens[$p]['t'] ?? null) !== ')') {
+            do {
+                $arguments[] = self::parseExpression($tokens, $p);
+            } while (($tokens[$p]['t'] ?? null) === ',' && ++$p);
+        }
+        self::expect($tokens, $p, ')');
+
+        [$min, $max] = self::FUNCTIONS[$function];
+        if (count($arguments) < $min || count($arguments) > $max) {
+            throw new FormulaException('Function ' . $function . '() called with ' . count($arguments) . ' arguments');
+        }
+
+        return static fn(array $v): mixed => $function(...array_map(static fn(\Closure $a): mixed => $a($v), $arguments));
     }
 
     /**

@@ -115,38 +115,51 @@ class MissionCaseColonisation extends MissionFunctions implements MissionInterfa
                         $maxPlanetCount,
                     );
                 } else {
-                    try {
-                        $NewOwnerPlanet = $this->planetManager()->createPlanet(
-                            $this->_fleet['end_galaxy'],
-                            $this->_fleet['end_system'],
-                            $this->_fleet['end_planet'],
-                            $this->_fleet['universe'],
-                            $this->_fleet['owner'],
-                            $LNG['fcp_colony'],
-                            false,
-                            $senderUser['authlevel'],
-                        );
-                    } catch (\Throwable $exception) {
-                        // a parallel colonisation took the position between the check and the insert (unique position key)
-                        if (Database::errorNumber($exception) !== Database::ERROR_DUPLICATE_KEY) {
-                            throw $exception;
-                        }
-                        return $LNG->format('sys_colo_notfree', GetTargetAddressLink($this->_fleet, ''));
-                    }
-
-                    if ($NewOwnerPlanet === false) {
-                        $message = $LNG->format('sys_colo_badpos', GetTargetAddressLink($this->_fleet, ''));
-                        $this->setState(FLEET_RETURN);
-                    } else {
-                        $this->statsHandler->increment($this->_fleet['owner'], AdvancedStatsEnum::PLANETS_CREATED, 1);
-                        $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_COLONY, $this->_fleet['arrival_time']);
-                        $this->_fleet['end_id'] = $NewOwnerPlanet;
-                        $message = $LNG->format('sys_colo_allisok', GetTargetAddressLink($this->_fleet, ''));
-                        $this->StoreGoodsToPlanet();
-                        $this->consumeColonyShip();
-                    }
+                    $message = $this->createColony($senderUser, $LNG);
                 }
             }
+        }
+
+        return $message;
+    }
+
+    /**
+     * Creates the colony for the fleet owner and builds the report text: a lost race for the position or a failed creation
+     * report an error (the latter sends the fleet home), on success the stats are set, the cargo unloaded and a colony ship consumed.
+     *
+     * @param array<string, mixed> $senderUser fleet owner (users + settings)
+     */
+    private function createColony(array $senderUser, \App\Game\Core\Language $LNG): string
+    {
+        try {
+            $NewOwnerPlanet = $this->planetManager()->createPlanet(
+                $this->_fleet['end_galaxy'],
+                $this->_fleet['end_system'],
+                $this->_fleet['end_planet'],
+                $this->_fleet['universe'],
+                $this->_fleet['owner'],
+                $LNG['fcp_colony'],
+                false,
+                $senderUser['authlevel'],
+            );
+        } catch (\Throwable $exception) {
+            // a parallel colonisation took the position between the check and the insert (unique position key)
+            if (Database::errorNumber($exception) !== Database::ERROR_DUPLICATE_KEY) {
+                throw $exception;
+            }
+            return $LNG->format('sys_colo_notfree', GetTargetAddressLink($this->_fleet, ''));
+        }
+
+        if ($NewOwnerPlanet === false) {
+            $message = $LNG->format('sys_colo_badpos', GetTargetAddressLink($this->_fleet, ''));
+            $this->setState(FLEET_RETURN);
+        } else {
+            $this->statsHandler->increment($this->_fleet['owner'], AdvancedStatsEnum::PLANETS_CREATED, 1);
+            $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_COLONY, $this->_fleet['arrival_time']);
+            $this->_fleet['end_id'] = $NewOwnerPlanet;
+            $message = $LNG->format('sys_colo_allisok', GetTargetAddressLink($this->_fleet, ''));
+            $this->StoreGoodsToPlanet();
+            $this->consumeColonyShip();
         }
 
         return $message;

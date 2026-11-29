@@ -80,20 +80,27 @@ class MissionCaseTransport extends MissionFunctions implements MissionInterface
          * If is a player destroyed moon, redirect the fleet to the main planet.
          */
         if (!$startPlanetName) {
-            $sql = 'SELECT `id_planet`, `galaxy`, `system`, `planet` FROM %%USERS%% WHERE `id` = :id;';
-            $originUser = $db->selectSingle($sql, [
-                ':id'	=> $this->_fleet['owner'],
-            ]);
-
-            $this->UpdateFleet('start_id', $originUser['id_planet']);
-            $this->UpdateFleet('start_galaxy', $originUser['galaxy']);
-            $this->UpdateFleet('start_system', $originUser['system']);
-            $this->UpdateFleet('start_planet', $originUser['planet']);
-            $this->UpdateFleet('start_type', 1);
+            $this->redirectReturnToMainPlanet();
         }
 
         $this->setState(FLEET_RETURN);
         $this->SaveFleet();
+    }
+
+    /** The start planet is gone (destroyed moon): the fleet returns to the main planet of its owner. */
+    private function redirectReturnToMainPlanet(): void
+    {
+        $db = $this->db;
+        $sql = 'SELECT `id_planet`, `galaxy`, `system`, `planet` FROM %%USERS%% WHERE `id` = :id;';
+        $originUser = $db->selectSingle($sql, [
+            ':id'	=> $this->_fleet['owner'],
+        ]);
+
+        $this->UpdateFleet('start_id', $originUser['id_planet']);
+        $this->UpdateFleet('start_galaxy', $originUser['galaxy']);
+        $this->UpdateFleet('start_system', $originUser['system']);
+        $this->UpdateFleet('start_planet', $originUser['planet']);
+        $this->UpdateFleet('start_type', 1);
     }
 
     /**

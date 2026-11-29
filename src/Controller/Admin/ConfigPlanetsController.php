@@ -108,51 +108,77 @@ class ConfigPlanetsController extends AbstractAdminController
         ], 'count');
 
         if ($count == 0) {
-            $sql = "INSERT INTO %%PLANET_DATA%% SET      
-        universe                = :universe,
-        planet_position         = :planet_position,
-        temp_min                = :temp_min,
-        temp_max                = :temp_max,
-        fields_min              = :fields_min,
-        fields_max              = :fields_max,
-        metalBonusPercent       = :metalBonusPercent,
-        crystalBonusPercent     = :crystalBonusPercent,
-        deuteriumBonusPercent   = :deuteriumBonusPercent;";
-
-            $db->insert($sql, [
-                ':universe'              => $this->universe()->getEmulated(),
-                ':planet_position'       => $i + 1,
-                ':temp_min'              => $planetData[$i]['temp_min'],
-                ':temp_max'              => $planetData[$i]['temp_max'],
-                ':fields_min'            => $planetData[$i]['fields_min'],
-                ':fields_max'            => $planetData[$i]['fields_max'],
-                ':metalBonusPercent'     => $planetData[$i]['metalBonusPercent'],
-                ':crystalBonusPercent'   => $planetData[$i]['crystalBonusPercent'],
-                ':deuteriumBonusPercent' => $planetData[$i]['deuteriumBonusPercent'],
-            ]);
+            $this->insertPlanetPosition($i, $planetData);
         } else {
-            $sql = "UPDATE %%PLANET_DATA%% SET      
-        temp_min                = :temp_min,
-        temp_max                = :temp_max,
-        fields_min              = :fields_min,
-        fields_max              = :fields_max,
-        metalBonusPercent       = :metalBonusPercent,
-        crystalBonusPercent     = :crystalBonusPercent,
-        deuteriumBonusPercent   = :deuteriumBonusPercent
-        WHERE universe = :universe AND planet_position = :planet_position;";
-
-            $db->update($sql, [
-                ':universe'              => $this->universe()->getEmulated(),
-                ':planet_position'       => $i + 1,
-                ':temp_min'              => $planetData[$i]['temp_min'],
-                ':temp_max'              => $planetData[$i]['temp_max'],
-                ':fields_min'            => $planetData[$i]['fields_min'],
-                ':fields_max'            => $planetData[$i]['fields_max'],
-                ':metalBonusPercent'     => $planetData[$i]['metalBonusPercent'],
-                ':crystalBonusPercent'   => $planetData[$i]['crystalBonusPercent'],
-                ':deuteriumBonusPercent' => $planetData[$i]['deuteriumBonusPercent'],
-            ]);
+            $this->updatePlanetPosition($i, $planetData);
         }
+    }
+
+    /**
+     * Inserts the planet data row of a position for the emulated universe.
+     *
+     * @param int $i position - 1
+     * @param array<int, array<string, mixed>> $planetData rows keyed by `$i`
+     */
+    private function insertPlanetPosition(int $i, array $planetData): void
+    {
+        $db = $this->db;
+
+        $sql = "INSERT INTO %%PLANET_DATA%% SET      
+    universe                = :universe,
+    planet_position         = :planet_position,
+    temp_min                = :temp_min,
+    temp_max                = :temp_max,
+    fields_min              = :fields_min,
+    fields_max              = :fields_max,
+    metalBonusPercent       = :metalBonusPercent,
+    crystalBonusPercent     = :crystalBonusPercent,
+    deuteriumBonusPercent   = :deuteriumBonusPercent;";
+
+        $db->insert($sql, [
+            ':universe'              => $this->universe()->getEmulated(),
+            ':planet_position'       => $i + 1,
+            ':temp_min'              => $planetData[$i]['temp_min'],
+            ':temp_max'              => $planetData[$i]['temp_max'],
+            ':fields_min'            => $planetData[$i]['fields_min'],
+            ':fields_max'            => $planetData[$i]['fields_max'],
+            ':metalBonusPercent'     => $planetData[$i]['metalBonusPercent'],
+            ':crystalBonusPercent'   => $planetData[$i]['crystalBonusPercent'],
+            ':deuteriumBonusPercent' => $planetData[$i]['deuteriumBonusPercent'],
+        ]);
+    }
+
+    /**
+     * Updates the planet data row of a position for the emulated universe.
+     *
+     * @param int $i position - 1
+     * @param array<int, array<string, mixed>> $planetData rows keyed by `$i`
+     */
+    private function updatePlanetPosition(int $i, array $planetData): void
+    {
+        $db = $this->db;
+
+        $sql = "UPDATE %%PLANET_DATA%% SET      
+    temp_min                = :temp_min,
+    temp_max                = :temp_max,
+    fields_min              = :fields_min,
+    fields_max              = :fields_max,
+    metalBonusPercent       = :metalBonusPercent,
+    crystalBonusPercent     = :crystalBonusPercent,
+    deuteriumBonusPercent   = :deuteriumBonusPercent
+    WHERE universe = :universe AND planet_position = :planet_position;";
+
+        $db->update($sql, [
+            ':universe'              => $this->universe()->getEmulated(),
+            ':planet_position'       => $i + 1,
+            ':temp_min'              => $planetData[$i]['temp_min'],
+            ':temp_max'              => $planetData[$i]['temp_max'],
+            ':fields_min'            => $planetData[$i]['fields_min'],
+            ':fields_max'            => $planetData[$i]['fields_max'],
+            ':metalBonusPercent'     => $planetData[$i]['metalBonusPercent'],
+            ':crystalBonusPercent'   => $planetData[$i]['crystalBonusPercent'],
+            ':deuteriumBonusPercent' => $planetData[$i]['deuteriumBonusPercent'],
+        ]);
     }
 
     /**

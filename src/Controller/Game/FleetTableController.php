@@ -160,40 +160,7 @@ class FleetTableController extends AbstractGameController
      */
     public function getACSPageData($fleetID): array|Response
     {
-        $USER = $this->state->USER;
-        $LNG = $this->state->LNG;
-        $db = $this->db;
-
-        $sql = "SELECT `arrival_time`, `end_id`, `group`, `status`, `mission`
-            FROM %%FLEETS%%
-            WHERE `id` = :fleetID AND `owner` = :userID;";
-        $fleetData = $db->selectSingle($sql, [
-            ':fleetID' => $fleetID,
-            ':userID' => $USER['id'],
-        ]);
-
-        if ($db->rowCount() != 1) {
-            return [];
-        }
-
-        if ($fleetData['status'] == FLEET_RETURN || $fleetData['arrival_time'] <= $this->state->runtime->timestamp) {
-            return [];
-        }
-
-        // Only outgoing attack fleets can lead an ACS
-        if ($fleetData['group'] == 0 && (!$this->mayLeadAcs($fleetData) || $fleetData['status'] != FLEET_OUTWARD)) {
-            return [];
-        }
-
-        if ($fleetData['group'] == 0) {
-            $acsData = $this->createACS($fleetID, $fleetData);
-        } else {
-            // only the creator (owner of the leading fleet of the group) manages the group: invite, rename
-            if (!$this->isAcsCreator((int) $fleetData['group'], (int) $USER['id'])) {
-                return [];
-            }
-            $acsData = $this->loadACS($fleetData);
-        }
+        $acsData = $this->resolveAcsForFleet($fleetID);
 
         if (empty($acsData)) {
             return [];
@@ -203,16 +170,7 @@ class FleetTableController extends AbstractGameController
             return $renamed;
         }
 
-        $invitedUsers = [];
-
-        $sql = "SELECT `id`, `username` FROM %%USERS_TO_ACS%% 
-            INNER JOIN %%USERS%% ON `userID` = `id` 
-            WHERE `acsID` = :acsID;";
-        $userResult = $db->select($sql, [':acsID' => $acsData['id']]);
-
-        foreach ($userResult as $userRow) {
-            $invitedUsers[$userRow['id']] = $userRow['username'];
-        }
+        $invitedUsers = $this->loadInvitedUsers($acsData['id']);
 
         $newUser = $this->input()->string('username', '', UTF8_SUPPORT);
         $statusMessage = "";
@@ -226,6 +184,73 @@ class FleetTableController extends AbstractGameController
             'mainFleetID' => $fleetID,
             'statusMessage' => $statusMessage,
         ];
+    }
+
+    /**
+     * Finds the combat group the player's fleet leads or belongs to (creating one for a fresh attack fleet). Returns null when the fleet
+     * is not eligible (missing, returning, arrived, not the group creator).
+     *
+     * @param int|string $fleetID fleet id
+     * @return array<string, mixed>|null
+     */
+    private function resolveAcsForFleet($fleetID): ?array
+    {
+        $USER = $this->state->USER;
+        $db = $this->db;
+
+        $sql = "SELECT `arrival_time`, `end_id`, `group`, `status`, `mission`
+            FROM %%FLEETS%%
+            WHERE `id` = :fleetID AND `owner` = :userID;";
+        $fleetData = $db->selectSingle($sql, [
+            ':fleetID' => $fleetID,
+            ':userID' => $USER['id'],
+        ]);
+
+        if ($db->rowCount() != 1) {
+            return null;
+        }
+
+        if ($fleetData['status'] == FLEET_RETURN || $fleetData['arrival_time'] <= $this->state->runtime->timestamp) {
+            return null;
+        }
+
+        // Only outgoing attack fleets can lead an ACS
+        if ($fleetData['group'] == 0 && (!$this->mayLeadAcs($fleetData) || $fleetData['status'] != FLEET_OUTWARD)) {
+            return null;
+        }
+
+        if ($fleetData['group'] == 0) {
+            return $this->createACS($fleetID, $fleetData);
+        }
+
+        // only the creator (owner of the leading fleet of the group) manages the group: invite, rename
+        if (!$this->isAcsCreator((int) $fleetData['group'], (int) $USER['id'])) {
+            return null;
+        }
+
+        return $this->loadACS($fleetData);
+    }
+
+    /**
+     * The players invited to a combat group (user id => name).
+     *
+     * @return array<int|string, string>
+     */
+    private function loadInvitedUsers(int|string $acsID): array
+    {
+        $db = $this->db;
+        $invitedUsers = [];
+
+        $sql = "SELECT `id`, `username` FROM %%USERS_TO_ACS%% 
+            INNER JOIN %%USERS%% ON `userID` = `id` 
+            WHERE `acsID` = :acsID;";
+        $userResult = $db->select($sql, [':acsID' => $acsID]);
+
+        foreach ($userResult as $userRow) {
+            $invitedUsers[$userRow['id']] = $userRow['username'];
+        }
+
+        return $invitedUsers;
     }
 
     /**
@@ -374,32 +399,18 @@ class FleetTableController extends AbstractGameController
     private function fleetTablePage(array $acsData): Response
     {
         $USER = $this->state->USER;
-        $PLANET = $this->state->PLANET;
-        $e = $this->elements();
         $LNG = $this->state->LNG;
         $LNG->includeData(['FLEET']);
 
         $this->addScript('flotten.js');
 
-        $techExpedition = $USER[$e->column(124)];
-
-        if ($techExpedition >= 1) {
-            $activeExpedition = $this->fleetFunctions()->getCurrentFleets($USER['id'], 15, true);
-            $maxExpedition = floor(sqrt($techExpedition));
-        } else {
-            $activeExpedition = 0;
-            $maxExpedition = 0;
-        }
+        [$activeExpedition, $maxExpedition] = $this->expeditionSlots();
 
         $currentPlanetCount = $this->planetPositions()->currentPlanetCount($USER);
         $maxPlanetCount = $this->planetPositions()->maxPlanetCount($USER);
 
         $maxFleetSlots = $this->fleetFunctions()->getMaxFleetSlots($USER);
 
-        $targetGalaxy = $this->input()->int('galaxy', (int) $PLANET['galaxy']);
-        $targetSystem = $this->input()->int('system', (int) $PLANET['system']);
-        $targetPlanet = $this->input()->int('planet', (int) $PLANET['planet']);
-        $targetType = $this->input()->int('planettype', (int) $PLANET['planet_type']);
         $targetMission = $this->input()->int('target_mission', -1);
 
         [$FlyingFleetList, $activeFleetSlots] = $this->flyingFleets();
@@ -416,31 +427,90 @@ class FleetTableController extends AbstractGameController
             'maxPlanetCount'        => $maxPlanetCount,
             'activeFleetSlots'      => $activeFleetSlots,
             'maxFleetSlots'         => $maxFleetSlots,
-            'targetGalaxy'          => $targetGalaxy,
-            'targetSystem'          => $targetSystem,
-            'targetPlanet'          => $targetPlanet,
-            'targetType'            => $targetType,
+            ...$this->presetTarget(),
             'targetMission'         => $targetMission,
             // target and mission came with the link (galaxy, spy report, message): the dispatch skips the target step
             'directTarget'          => $targetMission > 0 && $this->input()->int('galaxy') > 0,
             'acsData'               => $acsData,
             // ?code=1: the dispatch step found no ship chosen; ?code=0: the prepared fleet is gone (expired, released or already sent)
-            'notice'                => match ($this->input()->int('code', -1)) {
-                1 => $LNG['fl_no_ship_selected'],
-                0 => $LNG['fl_prepared_gone'],
-                default => '',
-            },
+            'notice'                => $this->dispatchNotice(),
             'isVacation'            => IsVacationMode($USER),
+            ...$this->techBonuses(),
+            'maxExpo'               => $this->fleetFunctions()->calculateMaxFactorRes($this->universe()->current()),
+            'shiptypes'             => $shipinfos,
+            'watchList'             => $watchList,
+        ]);
+    }
+
+    /** The notice for the fleet page when the dispatch step sent the player back (?code=1: no ship chosen, ?code=0: prepared fleet gone). */
+    private function dispatchNotice(): string
+    {
+        $LNG = $this->state->LNG;
+
+        return match ($this->input()->int('code', -1)) {
+            1 => $LNG['fl_no_ship_selected'],
+            0 => $LNG['fl_prepared_gone'],
+            default => '',
+        };
+    }
+
+    /**
+     * The preset target coordinates of the dispatch form (from the request, else the current planet).
+     *
+     * @return array<string, int>
+     */
+    private function presetTarget(): array
+    {
+        $PLANET = $this->state->PLANET;
+
+        return [
+            'targetGalaxy' => $this->input()->int('galaxy', (int) $PLANET['galaxy']),
+            'targetSystem' => $this->input()->int('system', (int) $PLANET['system']),
+            'targetPlanet' => $this->input()->int('planet', (int) $PLANET['planet']),
+            'targetType' => $this->input()->int('planettype', (int) $PLANET['planet_type']),
+        ];
+    }
+
+    /**
+     * Active expedition fleets and the maximum number of expeditions allowed by the expedition technology.
+     *
+     * @return array{0: int|float, 1: int|float} active, max
+     */
+    private function expeditionSlots(): array
+    {
+        $USER = $this->state->USER;
+        $e = $this->elements();
+        $techExpedition = $USER[$e->column(124)];
+
+        if ($techExpedition >= 1) {
+            $activeExpedition = $this->fleetFunctions()->getCurrentFleets($USER['id'], 15, true);
+            $maxExpedition = floor(sqrt($techExpedition));
+        } else {
+            $activeExpedition = 0;
+            $maxExpedition = 0;
+        }
+
+        return [$activeExpedition, $maxExpedition];
+    }
+
+    /**
+     * The combat technology bonuses (in percent) shown on the fleet page.
+     *
+     * @return array<string, int|float>
+     */
+    private function techBonuses(): array
+    {
+        $USER = $this->state->USER;
+        $e = $this->elements();
+
+        return [
             'bonusAttack'           => $USER[$e->column(109)] * 10,
             'bonusShield'           => $USER[$e->column(110)] * 10,
             'bonusDefensive'        => $USER[$e->column(111)] * 10,
             'bonusCombustion'       => $USER[$e->column(115)] * 10,
             'bonusImpulse'          => $USER[$e->column(117)] * 20,
             'bonusHyperspace'       => $USER[$e->column(118)] * 30,
-            'maxExpo'               => $this->fleetFunctions()->calculateMaxFactorRes($this->universe()->current()),
-            'shiptypes'             => $shipinfos,
-            'watchList'             => $watchList,
-        ]);
+        ];
     }
 
     /**
@@ -451,7 +521,6 @@ class FleetTableController extends AbstractGameController
     private function flyingFleets(): array
     {
         $USER = $this->state->USER;
-        $LNG = $this->state->LNG;
         $db = $this->db;
 
         $sql = "SELECT * FROM %%FLEETS%%
@@ -467,63 +536,86 @@ class FleetTableController extends AbstractGameController
         $FlyingFleetList = [];
 
         foreach ($fleetResult as $fleetsRow) {
-            $FleetList[$fleetsRow['id']] = $this->fleetFunctions()->unserialize($fleetsRow['ships']);
-
-            if ($fleetsRow['mission'] == Mission::Station->value && $fleetsRow['status'] == FLEET_OUTWARD) {
-                $returnTime = $fleetsRow['arrival_time'];
-            } else {
-                $returnTime = $fleetsRow['return_time'];
-            }
-
-            if ($fleetsRow['arrival_time'] > $this->state->runtime->timestamp && $fleetsRow['status'] == FLEET_OUTWARD) {
-                $NextEventTime = $fleetsRow['arrival_time'];
-            } elseif ($fleetsRow['stay_time'] > $this->state->runtime->timestamp && $fleetsRow['mission'] == Mission::Hold->value) {
-                $NextEventTime = $fleetsRow['stay_time'];
-            } else {
-                $NextEventTime = $fleetsRow['return_time'];
-            }
-
-            // FleetLauncher::sendFleetBack(): a holding Hold/Trade fleet comes home after the outward duration only
-            $holding = ($fleetsRow['mission'] == Mission::Hold->value || $fleetsRow['mission'] == Mission::Trade->value)
-                && $fleetsRow['status'] == FLEET_HOLD;
-            $recallTimestamp = $holding
-                ? ($fleetsRow['arrival_time'] - $fleetsRow['start_time']) + $this->state->runtime->timestamp
-                : 2 * $this->state->runtime->timestamp - $fleetsRow['start_time'];
-
-            $FlyingFleetList[$NextEventTime . sprintf('%010d', $fleetsRow['id'])] = [
-                'id'                => $fleetsRow['id'],
-                'mission'           => $fleetsRow['mission'],
-                'state'             => $fleetsRow['status'],
-                'no_returnable'     => $fleetsRow['cannotCancel'],
-                'startGalaxy'       => $fleetsRow['start_galaxy'],
-                'startSystem'       => $fleetsRow['start_system'],
-                'startPlanet'       => $fleetsRow['start_planet'],
-                'startType'         => $fleetsRow['start_type'],
-                'startTime'         => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetsRow['arrival_time'], $USER['timezone']),
-                'endGalaxy'         => $fleetsRow['end_galaxy'],
-                'endSystem'         => $fleetsRow['end_system'],
-                'endPlanet'         => $fleetsRow['end_planet'],
-                'endType'           => $fleetsRow['end_type'],
-                'metal'             => $fleetsRow['resource_metal'],
-                'crystal'           => $fleetsRow['resource_crystal'],
-                'deuterium'         => $fleetsRow['resource_deuterium'],
-                'endTime'           => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetsRow['return_time'], $USER['timezone']),
-                'amount'            => $this->viewHelpers()->prettyNumber($fleetsRow['ship_amount']),
-                'returntime'        => $returnTime,
-                'targetRest'        => $fleetsRow['arrival_time'] - $this->state->runtime->timestamp,
-                'resttime'          => $returnTime - $this->state->runtime->timestamp,
-                'startTimestamp'    => $fleetsRow['start_time'],
-                // when a recall now would bring the fleet home (the same rule as FleetLauncher::sendFleetBack())
-                'recallTime'        => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $recallTimestamp, $USER['timezone']),
-                'FleetList'         => $FleetList[$fleetsRow['id']],
-                'cssClass'          => $this->missionColorClass((int) $fleetsRow['mission'], (int) $fleetsRow['status']),
-                'repeatQuery'       => $this->repeatQuery($fleetsRow, $FleetList[$fleetsRow['id']]),
-            ];
+            $FlyingFleetList[$this->nextEventTime($fleetsRow) . sprintf('%010d', $fleetsRow['id'])] = $this->flyingFleetRow($fleetsRow);
         }
 
         ksort($FlyingFleetList);
 
         return [$FlyingFleetList, $activeFleetSlots];
+    }
+
+    /**
+     * The timestamp of a fleet's next event (arrival, end of the hold, or return).
+     *
+     * @param array<string, mixed> $fleetsRow fleet row
+     */
+    private function nextEventTime(array $fleetsRow): int|string
+    {
+        if ($fleetsRow['arrival_time'] > $this->state->runtime->timestamp && $fleetsRow['status'] == FLEET_OUTWARD) {
+            return $fleetsRow['arrival_time'];
+        }
+        if ($fleetsRow['stay_time'] > $this->state->runtime->timestamp && $fleetsRow['mission'] == Mission::Hold->value) {
+            return $fleetsRow['stay_time'];
+        }
+
+        return $fleetsRow['return_time'];
+    }
+
+    /**
+     * Builds the template row of one fleet of the flying fleets list.
+     *
+     * @param array<string, mixed> $fleetsRow fleet row
+     * @return array<string, mixed>
+     */
+    private function flyingFleetRow(array $fleetsRow): array
+    {
+        $USER = $this->state->USER;
+        $LNG = $this->state->LNG;
+
+        $FleetList = $this->fleetFunctions()->unserialize($fleetsRow['ships']);
+
+        if ($fleetsRow['mission'] == Mission::Station->value && $fleetsRow['status'] == FLEET_OUTWARD) {
+            $returnTime = $fleetsRow['arrival_time'];
+        } else {
+            $returnTime = $fleetsRow['return_time'];
+        }
+
+        // FleetLauncher::sendFleetBack(): a holding Hold/Trade fleet comes home after the outward duration only
+        $holding = ($fleetsRow['mission'] == Mission::Hold->value || $fleetsRow['mission'] == Mission::Trade->value)
+            && $fleetsRow['status'] == FLEET_HOLD;
+        $recallTimestamp = $holding
+            ? ($fleetsRow['arrival_time'] - $fleetsRow['start_time']) + $this->state->runtime->timestamp
+            : 2 * $this->state->runtime->timestamp - $fleetsRow['start_time'];
+
+        return [
+            'id'                => $fleetsRow['id'],
+            'mission'           => $fleetsRow['mission'],
+            'state'             => $fleetsRow['status'],
+            'no_returnable'     => $fleetsRow['cannotCancel'],
+            'startGalaxy'       => $fleetsRow['start_galaxy'],
+            'startSystem'       => $fleetsRow['start_system'],
+            'startPlanet'       => $fleetsRow['start_planet'],
+            'startType'         => $fleetsRow['start_type'],
+            'startTime'         => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetsRow['arrival_time'], $USER['timezone']),
+            'endGalaxy'         => $fleetsRow['end_galaxy'],
+            'endSystem'         => $fleetsRow['end_system'],
+            'endPlanet'         => $fleetsRow['end_planet'],
+            'endType'           => $fleetsRow['end_type'],
+            'metal'             => $fleetsRow['resource_metal'],
+            'crystal'           => $fleetsRow['resource_crystal'],
+            'deuterium'         => $fleetsRow['resource_deuterium'],
+            'endTime'           => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetsRow['return_time'], $USER['timezone']),
+            'amount'            => $this->viewHelpers()->prettyNumber($fleetsRow['ship_amount']),
+            'returntime'        => $returnTime,
+            'targetRest'        => $fleetsRow['arrival_time'] - $this->state->runtime->timestamp,
+            'resttime'          => $returnTime - $this->state->runtime->timestamp,
+            'startTimestamp'    => $fleetsRow['start_time'],
+            // when a recall now would bring the fleet home (the same rule as FleetLauncher::sendFleetBack())
+            'recallTime'        => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $recallTimestamp, $USER['timezone']),
+            'FleetList'         => $FleetList,
+            'cssClass'          => $this->missionColorClass((int) $fleetsRow['mission'], (int) $fleetsRow['status']),
+            'repeatQuery'       => $this->repeatQuery($fleetsRow, $FleetList),
+        ];
     }
 
     /**
@@ -648,31 +740,12 @@ class FleetTableController extends AbstractGameController
      */
     private function cargoWatchList(array $shipinfos): array
     {
-        $USER = $this->state->USER;
         $PLANET = $this->state->PLANET;
-        $e = $this->elements();
-        $LNG = $this->state->LNG;
         $db = $this->db;
 
         [$keys, $ids] = $this->watchedColumns();
 
-
-        $watchList = [
-            [
-                'elementId' => 0,
-                'name'      => $LNG['fl_cargo_current_planet'],
-                'coords'    => $PLANET['galaxy'] . ':' . $PLANET['system'] . ':' . $PLANET['planet'] . ($PLANET['planet_type'] == PlanetType::Moon->value ? ' (M)' : ''),
-                'galaxy'    => $PLANET['galaxy'],
-                'system'    => $PLANET['system'],
-                'planet'    => $PLANET['planet'],
-                'planet_type' => $PLANET['planet_type'],
-                'level'     => 0,
-                'metal' => floor($PLANET['metal']),
-                'crystal' => floor($PLANET['crystal']),
-                'deuterium' => floor($PLANET['deuterium']),
-                'total' => $PLANET['metal'] + $PLANET['crystal'] + $PLANET['deuterium'] + 1000,
-            ],
-        ];
+        $watchList = [$this->currentPlanetWatchRow()];
 
         $watchList[0] = $this->cargoNeeds($PLANET['metal'], $PLANET['crystal'], $PLANET['deuterium']) + $watchList[0];
 
@@ -689,20 +762,7 @@ class FleetTableController extends AbstractGameController
             );
 
             foreach ($watchLevels as $levelRow) {
-                $cost = $this->buildFunctions()->getElementPrice($USER, $PLANET, $levelRow['watch_id'], false, $levelRow[$e->column($levelRow['watch_id'])] + 1);
-                $restCost = [
-                    'elementId' => $levelRow['watch_id'],
-                    'name'      => $LNG['tech'][$levelRow['watch_id']],
-                    'coords'    => $levelRow['galaxy'] . ':' . $levelRow['system'] . ':' . $levelRow['planet'] . ($levelRow['planet_type'] == PlanetType::Moon->value ? ' (M)' : ''),
-                    'galaxy'    => $levelRow['galaxy'],
-                    'system'    => $levelRow['system'],
-                    'planet'    => $levelRow['planet'],
-                    'planet_type' => $levelRow['planet_type'],
-                    'level'     => $levelRow[$e->column($levelRow['watch_id'])] + 1,
-                    'metal'     => ceil(max(0, $cost[901] - $levelRow['metal']) / 10) * 10,
-                    'crystal'   => ceil(max(0, $cost[902] - $levelRow['crystal']) / 10) * 10,
-                    'deuterium' => ceil(max(0, $cost[903] - $levelRow['deuterium']) / 10) * 10,
-                ];
+                $restCost = $this->watchedElementRow($levelRow);
 
                 $restCost = $this->cargoNeeds($restCost['metal'], $restCost['crystal'], $restCost['deuterium']) + $restCost;
 
@@ -711,5 +771,61 @@ class FleetTableController extends AbstractGameController
         }
 
         return $watchList;
+    }
+
+    /**
+     * The cargo calculator row of the current planet (its resources plus 1000 reserve).
+     *
+     * @return array<string, mixed>
+     */
+    private function currentPlanetWatchRow(): array
+    {
+        $PLANET = $this->state->PLANET;
+        $LNG = $this->state->LNG;
+
+        return [
+            'elementId' => 0,
+            'name'      => $LNG['fl_cargo_current_planet'],
+            'coords'    => $PLANET['galaxy'] . ':' . $PLANET['system'] . ':' . $PLANET['planet'] . ($PLANET['planet_type'] == PlanetType::Moon->value ? ' (M)' : ''),
+            'galaxy'    => $PLANET['galaxy'],
+            'system'    => $PLANET['system'],
+            'planet'    => $PLANET['planet'],
+            'planet_type' => $PLANET['planet_type'],
+            'level'     => 0,
+            'metal' => floor($PLANET['metal']),
+            'crystal' => floor($PLANET['crystal']),
+            'deuterium' => floor($PLANET['deuterium']),
+            'total' => $PLANET['metal'] + $PLANET['crystal'] + $PLANET['deuterium'] + 1000,
+        ];
+    }
+
+    /**
+     * The cargo calculator row of a watched planet: the resources still missing for the next level of the watched element.
+     *
+     * @param array<string, mixed> $levelRow planet row with the watched element's column
+     * @return array<string, mixed>
+     */
+    private function watchedElementRow(array $levelRow): array
+    {
+        $USER = $this->state->USER;
+        $PLANET = $this->state->PLANET;
+        $e = $this->elements();
+        $LNG = $this->state->LNG;
+
+        $cost = $this->buildFunctions()->getElementPrice($USER, $PLANET, $levelRow['watch_id'], false, $levelRow[$e->column($levelRow['watch_id'])] + 1);
+
+        return [
+            'elementId' => $levelRow['watch_id'],
+            'name'      => $LNG['tech'][$levelRow['watch_id']],
+            'coords'    => $levelRow['galaxy'] . ':' . $levelRow['system'] . ':' . $levelRow['planet'] . ($levelRow['planet_type'] == PlanetType::Moon->value ? ' (M)' : ''),
+            'galaxy'    => $levelRow['galaxy'],
+            'system'    => $levelRow['system'],
+            'planet'    => $levelRow['planet'],
+            'planet_type' => $levelRow['planet_type'],
+            'level'     => $levelRow[$e->column($levelRow['watch_id'])] + 1,
+            'metal'     => ceil(max(0, $cost[901] - $levelRow['metal']) / 10) * 10,
+            'crystal'   => ceil(max(0, $cost[902] - $levelRow['crystal']) / 10) * 10,
+            'deuterium' => ceil(max(0, $cost[903] - $levelRow['deuterium']) / 10) * 10,
+        ];
     }
 }

@@ -41,6 +41,7 @@ function menuFilter() {
   const labels = new Map(links.map((link) => [link, link.querySelector('.admin-nav__label')]));
   const original = new Map(links.map((link) => [link, labels.get(link).textContent]));
 
+  /** Filters the admin sidebar links by the search term, highlights the match and hides empty groups. */
   const apply = () => {
     const term = input.value.trim().toLowerCase();
     let visible = 0;

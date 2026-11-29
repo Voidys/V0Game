@@ -100,55 +100,25 @@ class BuildingQueueProcessor
             $Level = $ListIDArray[1];
             $BuildMode = $ListIDArray[4];
             $ForDestroy = ($BuildMode == 'destroy') ? true : false;
-            // snapshot per round: payFromWorkingPlanet() changes the state arrays between rounds
-            $userModel = $this->models()->user($st->user);
-            $planetModel = $this->models()->planet($st->planet);
-            $costResources = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $Element, $ForDestroy, $Level);
-            $BuildTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $Element, $costResources, $ForDestroy);
-            $HaveResources = $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $Element, $costResources);
-            // Only the job that is about to start occupies a field now. Later queue
-            // entries are still pending, and earlier ones are already on $st->planet.
-            $HaveFields = $ForDestroy || $this->buildFunctions()->queueFieldProjectionFor($planetModel, [$ListIDArray])->valid;
+            [$costResources, $BuildTime, $HaveResources, $HaveFields] = $this->priceQueueHead($st, $Element, $Level, $ForDestroy, $ListIDArray);
             $BuildEndTime = $st->planet['b_building'] + $BuildTime;
             $CurrentQueue[0] = [$Element, $Level, $BuildTime, $BuildEndTime, $BuildMode, $costResources];
-            $HaveNoMoreLevel = false;
-
-            if ($ForDestroy && $st->planet[$elements->column($Element)] == 0) {
+            $HaveNoMoreLevel = $ForDestroy && $st->planet[$elements->column($Element)] == 0;
+            if ($HaveNoMoreLevel) {
                 $HaveResources = false;
-                $HaveNoMoreLevel = true;
             }
 
             if ($HaveResources === true && $HaveFields === true) {
-                $this->payFromWorkingPlanet($st, $costResources);
-                // the waiting entries follow the started one: re-chain their durations and end times
-                if (count($CurrentQueue) > 1) {
-                    $st->planet['b_building_id'] = StoredData::encode($CurrentQueue);
-                    $tail = $this->retimeBuildingQueue($st, array_slice($CurrentQueue, 1), $BuildEndTime, 1);
-                    $CurrentQueue = array_merge([$CurrentQueue[0]], $tail);
-                }
+                $CurrentQueue = $this->payAndRetimeTail($st, $CurrentQueue, $costResources, $BuildEndTime);
                 $NewQueue = StoredData::encode($CurrentQueue);
                 $Loop = false;
             } else {
-                if ($st->user['hof'] == 1) {
-                    if ($HaveNoMoreLevel) {
-                        $Message = $LNG->format('sys_nomore_level', $LNG['tech'][$Element]);
-                    } elseif ($HaveResources !== true) {
-                        $Message = $notifier->notEnoughResources($LNG, $st->planet, $Element, $costResources);
-                    } else {
-                        $Message = $notifier->noMoreFields($LNG, $st->planet, $Element);
-                    }
-
-                    $notifier->send($LNG, $st->user['id'], 'sys_buildlist', $Message, $st->time);
-                }
-
-                array_shift($CurrentQueue);
+                $CurrentQueue = $this->dropQueueHead($st, $notifier, $LNG, $CurrentQueue, $Element, $costResources, $HaveNoMoreLevel, $HaveResources, $BuildEndTime - $BuildTime);
 
                 if (count($CurrentQueue) == 0) {
                     $BuildEndTime = 0;
                     $NewQueue = '';
                     $Loop = false;
-                } else {
-                    $CurrentQueue = $this->retimeBuildingQueue($st, $CurrentQueue, $BuildEndTime - $BuildTime);
                 }
             }
         }
@@ -157,6 +127,87 @@ class BuildingQueueProcessor
         $st->planet['b_building_id'] = $NewQueue;
 
         return true;
+    }
+
+    /**
+     * Prices the queue head against the current planet state: cost, build time, affordability and field availability.
+     *
+     * @param array<int, mixed> $queueEntry the queue entry about to start
+     * @return array{0: array<int, float|int>, 1: int|float, 2: bool, 3: bool} cost, build time, have resources, have fields
+     */
+    private function priceQueueHead(QueueState $st, int $Element, int $Level, bool $ForDestroy, array $queueEntry): array
+    {
+        // snapshot per round: payFromWorkingPlanet() changes the state arrays between rounds
+        $userModel = $this->models()->user($st->user);
+        $planetModel = $this->models()->planet($st->planet);
+        $costResources = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $Element, $ForDestroy, $Level);
+        $BuildTime = $this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $Element, $costResources, $ForDestroy);
+        $HaveResources = $this->buildFunctions()->isBuyableFor($userModel, $planetModel, $Element, $costResources);
+        // Only the job that is about to start occupies a field now. Later queue
+        // entries are still pending, and earlier ones are already on $st->planet.
+        $HaveFields = $ForDestroy || $this->buildFunctions()->queueFieldProjectionFor($planetModel, [$queueEntry])->valid;
+
+        return [$costResources, $BuildTime, $HaveResources, $HaveFields];
+    }
+
+    /**
+     * Pays the started head element and re-chains the waiting entries behind it; returns the new queue.
+     *
+     * @param array<int, mixed> $CurrentQueue
+     * @param array<int, float|int> $costResources
+     * @return array<int, mixed>
+     */
+    private function payAndRetimeTail(QueueState $st, array $CurrentQueue, array $costResources, int|float $BuildEndTime): array
+    {
+        $this->payFromWorkingPlanet($st, $costResources);
+        // the waiting entries follow the started one: re-chain their durations and end times
+        if (count($CurrentQueue) > 1) {
+            $st->planet['b_building_id'] = StoredData::encode($CurrentQueue);
+            $tail = $this->retimeBuildingQueue($st, array_slice($CurrentQueue, 1), $BuildEndTime, 1);
+            $CurrentQueue = array_merge([$CurrentQueue[0]], $tail);
+        }
+
+        return $CurrentQueue;
+    }
+
+    /**
+     * Drops the unstartable queue head (telling the player when users.hof is 1) and re-times the remaining queue.
+     *
+     * @param array<int, mixed> $CurrentQueue
+     * @param array<int, float|int> $costResources
+     * @return array<int, mixed> the remaining queue
+     */
+    private function dropQueueHead(QueueState $st, QueueFailureNotifier $notifier, mixed $LNG, array $CurrentQueue, int $Element, array $costResources, bool $HaveNoMoreLevel, bool $HaveResources, int|float $baseTime): array
+    {
+        if ($st->user['hof'] == 1) {
+            $this->notifyDroppedElement($notifier, $LNG, $st, $Element, $costResources, $HaveNoMoreLevel, $HaveResources);
+        }
+
+        array_shift($CurrentQueue);
+
+        if (count($CurrentQueue) != 0) {
+            $CurrentQueue = $this->retimeBuildingQueue($st, $CurrentQueue, $baseTime);
+        }
+
+        return $CurrentQueue;
+    }
+
+    /**
+     * Sends the player the reason why a queued element was dropped (no level left, no resources or no fields).
+     *
+     * @param array<int, float|int> $costResources
+     */
+    private function notifyDroppedElement(QueueFailureNotifier $notifier, mixed $LNG, QueueState $st, int $Element, array $costResources, bool $HaveNoMoreLevel, bool $HaveResources): void
+    {
+        if ($HaveNoMoreLevel) {
+            $Message = $LNG->format('sys_nomore_level', $LNG['tech'][$Element]);
+        } elseif ($HaveResources !== true) {
+            $Message = $notifier->notEnoughResources($LNG, $st->planet, $Element, $costResources);
+        } else {
+            $Message = $notifier->noMoreFields($LNG, $st->planet, $Element);
+        }
+
+        $notifier->send($LNG, $st->user['id'], 'sys_buildlist', $Message, $st->time);
     }
 
     /**

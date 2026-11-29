@@ -542,36 +542,9 @@ final class Installer
         $locale = $LNG->getLanguage();
         $post = $this->state->requestPost;
         $posted = isset($post['post']);
-        $flag = static fn(string $key, bool $default): bool => $posted ? !empty($post[$key]) : $default;
-        $options = [
-            'chat' => $flag('chat', InstallService::CHAT_DEFAULTS['chat']),
-            'chat_global' => $flag('chat_global', InstallService::CHAT_DEFAULTS['chat_global']),
-            'chat_block_links' => $flag('chat_block_links', InstallService::CHAT_DEFAULTS['chat_block_links']),
-            'bots' => (int) ($post['bots'] ?? 0),
-            'features' => array_map(static fn(string $key): bool => false, InstallService::ENGAGEMENT_FEATURES),
-        ];
-        foreach (array_keys($options['features']) as $code) {
-            $options['features'][$code] = $flag('feature_' . $code, false);
-        }
-        $mail = $this->installer->validateMailSettings([
-            'active' => $flag('active', false),
-            'method' => $post['method'] ?? 2,
-            'from' => $post['from'] ?? '',
-            'host' => $post['host'] ?? '',
-            'port' => $post['port'] ?? '587',
-            'encryption' => $post['encryption'] ?? 'tls',
-            'user' => $post['user'] ?? '',
-            'password' => $post['password'] ?? '',
-            'user_valid' => !empty($post['user_valid']),
-        ], $locale);
-        $legal = $this->installer->validateLegalSettings([
-            'privacy_region' => $post['privacy_region'] ?? 'eu',
-            'rules_default' => $post['rules_default'] ?? 'default',
-            'cookie_consent' => !empty($post['cookie_consent']),
-            // stored HTML-encoded like the admin form does; the administrator's address (set up in step 4) is the default
-            'disclamer_mail' => $this->input()->string('disclamer_mail', $posted ? '' : (string) $this->db->selectSingle('SELECT `value` FROM %%CONFIG%% WHERE `key` = \'disclamer_mail\'', [], 'value')),
-            'disclamer_address' => $this->input()->string('disclamer_address', '', true),
-        ], $locale);
+        $options = $this->readOptions($post, $posted);
+        $mail = $this->readMailSettings($post, $posted, $locale);
+        $legal = $this->readLegalSettings($post, $posted, $locale);
         $testTo = trim((string) ($post['test_to'] ?? ''));
         $errors = [];
         $testOk = null;
@@ -601,6 +574,69 @@ final class Installer
             'errors' => array_filter($errors),
         ]);
         $this->show('ins_options');
+    }
+
+    /**
+     * Chat, bot and engagement feature choices of the options form (defaults when it was not posted yet).
+     *
+     * @param array<string, mixed> $post
+     * @return array{chat: bool, chat_global: bool, chat_block_links: bool, bots: int, features: array<string, bool>}
+     */
+    private function readOptions(array $post, bool $posted): array
+    {
+        $flag = static fn(string $key, bool $default): bool => $posted ? !empty($post[$key]) : $default;
+        $options = [
+            'chat' => $flag('chat', InstallService::CHAT_DEFAULTS['chat']),
+            'chat_global' => $flag('chat_global', InstallService::CHAT_DEFAULTS['chat_global']),
+            'chat_block_links' => $flag('chat_block_links', InstallService::CHAT_DEFAULTS['chat_block_links']),
+            'bots' => (int) ($post['bots'] ?? 0),
+            'features' => array_map(static fn(string $key): bool => false, InstallService::ENGAGEMENT_FEATURES),
+        ];
+        foreach (array_keys($options['features']) as $code) {
+            $options['features'][$code] = $flag('feature_' . $code, false);
+        }
+
+        return $options;
+    }
+
+    /**
+     * Validates the mail settings of the options form.
+     *
+     * @param array<string, mixed> $post
+     * @return array{values: array<string, mixed>, error: mixed}
+     */
+    private function readMailSettings(array $post, bool $posted, string $locale): array
+    {
+        $flag = static fn(string $key, bool $default): bool => $posted ? !empty($post[$key]) : $default;
+        return $this->installer->validateMailSettings([
+            'active' => $flag('active', false),
+            'method' => $post['method'] ?? 2,
+            'from' => $post['from'] ?? '',
+            'host' => $post['host'] ?? '',
+            'port' => $post['port'] ?? '587',
+            'encryption' => $post['encryption'] ?? 'tls',
+            'user' => $post['user'] ?? '',
+            'password' => $post['password'] ?? '',
+            'user_valid' => !empty($post['user_valid']),
+        ], $locale);
+    }
+
+    /**
+     * Validates the legal/privacy settings of the options form.
+     *
+     * @param array<string, mixed> $post
+     * @return array{values: array<string, mixed>, error: mixed}
+     */
+    private function readLegalSettings(array $post, bool $posted, string $locale): array
+    {
+        return $this->installer->validateLegalSettings([
+            'privacy_region' => $post['privacy_region'] ?? 'eu',
+            'rules_default' => $post['rules_default'] ?? 'default',
+            'cookie_consent' => !empty($post['cookie_consent']),
+            // stored HTML-encoded like the admin form does; the administrator's address (set up in step 4) is the default
+            'disclamer_mail' => $this->input()->string('disclamer_mail', $posted ? '' : (string) $this->db->selectSingle('SELECT `value` FROM %%CONFIG%% WHERE `key` = \'disclamer_mail\'', [], 'value')),
+            'disclamer_address' => $this->input()->string('disclamer_address', '', true),
+        ], $locale);
     }
 
     /**

@@ -72,6 +72,25 @@ class GalaxyRows
     {
         $USER = $this->state->USER;
 
+        $galaxyResult = $this->selectSystemRows($USER);
+
+        $this->fetchSpyReportAges();
+
+        foreach ($galaxyResult as $galaxyRow) {
+            $this->expandGalaxyRow($galaxyRow);
+        }
+
+        return $this->galaxyData;
+    }
+
+    /**
+     * Selects the planets of the current system with owner, moon, statistics, alliance, diplomacy, buddy and wreck field data.
+     *
+     * @param array<string, mixed> $USER
+     * @return array<int, array<string, mixed>>
+     */
+    private function selectSystemRows(array $USER): array
+    {
         $sql = "SELECT SQL_BIG_RESULT DISTINCT
                 p.`galaxy`, p.`system`, p.`planet`, p.`id` as planet_id, p.`id_owner`, p.`name`, p.`image`, p.`planet_style`, p.`last_update`, p.`diameter`, p.`temp_min`,
                 p.`destruyed`, p.`der_metal`, p.`der_crystal`, p.`id_luna`, u.`id`, u.`ally_id`, u.`username`, u.`rebuild_protection`, u.`rebuild_protection_attackers`, u.`outlaw_time`,
@@ -96,7 +115,7 @@ class GalaxyRows
               AND p.`planet_type` = :planetTypePlanet
             GROUP BY p.`id`;";
 
-        $galaxyResult = $this->db->select($sql, [
+        return $this->db->select($sql, [
             ':statTypeUser'     => 1,
             ':statTypeAlliance' => 2,
             ':allianceId'       => $USER['ally_id'],
@@ -107,41 +126,43 @@ class GalaxyRows
             ':planetTypePlanet' => 1,
             ':accept'           => 1,
         ]);
+    }
 
-        $this->fetchSpyReportAges();
+    /**
+     * Fills the galaxy data of one planet position: destroyed planets only show the debris, others the full set.
+     *
+     * @param array<string, mixed> $galaxyRow
+     */
+    private function expandGalaxyRow(array $galaxyRow): void
+    {
+        $this->galaxyRow = $galaxyRow;
+        $this->rowPhalanx = null;
 
-        foreach ($galaxyResult as $galaxyRow) {
-            $this->galaxyRow = $galaxyRow;
-            $this->rowPhalanx = null;
+        $this->galaxyData[$this->galaxyRow['planet']] = [];
 
-            $this->galaxyData[$this->galaxyRow['planet']] = [];
+        $this->checkOwnPlanet();
+        $this->getAllowedMissions();
 
-            $this->checkOwnPlanet();
-            $this->getAllowedMissions();
-
-            if ($this->galaxyRow['destruyed'] != 0) {
-                $this->galaxyData[$this->galaxyRow['planet']]['destroyed'] = self::PLANET_DESTROYED;
-                $this->galaxyData[$this->galaxyRow['planet']]['planet'] = [
-                    'id'      => $this->galaxyRow['planet_id'],
-                ];
-                $this->getDebrisData();
-                continue;
-            }
-
-            $this->galaxyData[$this->galaxyRow['planet']]['destroyed'] = !self::PLANET_DESTROYED;
-            $this->setLastActivity();
-
-            $this->getPlayerData();
-            $this->getPlanetData();
-            $this->getAllianceData();
+        if ($this->galaxyRow['destruyed'] != 0) {
+            $this->galaxyData[$this->galaxyRow['planet']]['destroyed'] = self::PLANET_DESTROYED;
+            $this->galaxyData[$this->galaxyRow['planet']]['planet'] = [
+                'id'      => $this->galaxyRow['planet_id'],
+            ];
             $this->getDebrisData();
-            $this->getWreckData();
-            $this->getMoonData();
-            $this->getActionButtons();
-            $this->getSpyReportIndicator();
+            return;
         }
 
-        return $this->galaxyData;
+        $this->galaxyData[$this->galaxyRow['planet']]['destroyed'] = !self::PLANET_DESTROYED;
+        $this->setLastActivity();
+
+        $this->getPlayerData();
+        $this->getPlanetData();
+        $this->getAllianceData();
+        $this->getDebrisData();
+        $this->getWreckData();
+        $this->getMoonData();
+        $this->getActionButtons();
+        $this->getSpyReportIndicator();
     }
 
     /**

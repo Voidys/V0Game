@@ -263,7 +263,11 @@ class MessageMailbox
         $this->db->update($sql . ';', $params);
     }
 
-    /** @param list<int|string> $ids validated message ids */
+    /**
+     * Marks the given messages of the current user as deleted, skipping favorites.
+     *
+     * @param list<int|string> $ids validated message ids
+     */
     private function deleteSelection(array $ids): void
     {
         if (empty($ids)) {

@@ -123,19 +123,7 @@ class BotEngine
                 }
                 $this->processBot($bot, $profile, $now);
             } catch (Throwable $e) {
-                try {
-                    $db->rollback();
-                } catch (Throwable $ignored) {
-                }
-                try {
-                    $this->log((int) $bot['user_id'], $universe, 'error', get_class($e) . ': ' . $e->getMessage());
-                    $db->update(
-                        'UPDATE %%BOT_PLAYERS%% SET next_tick = :next WHERE user_id = :id;',
-                        [':next' => $now + 900, ':id' => $bot['user_id']],
-                    );
-                } catch (Throwable $ignored) {
-                }
-                error_log('BotEngine bot ' . $bot['user_id'] . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+                $this->handleBotFailure($e, $bot, $universe, $now);
             }
         }
 
@@ -146,6 +134,29 @@ class BotEngine
         }
 
         return $processed;
+    }
+
+    /**
+     * Rolls back, logs the failure of one bot and postpones it by 15 minutes; never throws.
+     *
+     * @param array<string, mixed> $bot the bot_players row
+     */
+    private function handleBotFailure(Throwable $e, array $bot, int $universe, int $now): void
+    {
+        $db = $this->db;
+        try {
+            $db->rollback();
+        } catch (Throwable $ignored) {
+        }
+        try {
+            $this->log((int) $bot['user_id'], $universe, 'error', get_class($e) . ': ' . $e->getMessage());
+            $db->update(
+                'UPDATE %%BOT_PLAYERS%% SET next_tick = :next WHERE user_id = :id;',
+                [':next' => $now + 900, ':id' => $bot['user_id']],
+            );
+        } catch (Throwable $ignored) {
+        }
+        error_log('BotEngine bot ' . $bot['user_id'] . ': ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
     }
 
     /**
@@ -209,10 +220,7 @@ class BotEngine
         $universe = (int) $bot['universe'];
         $userId = (int) $bot['user_id'];
         $s = $profile['settings'];
-        $personality = json_decode((string) $bot['personality'], true);
-        if (!is_array($personality)) {
-            $personality = [];
-        }
+        $personality = $this->decodePersonality($bot);
 
         // the universe's bot knobs (with this bot's own preset / aggression) laid over the profile
         $knobs = BotSettings::fromConfig($this->configs->get($universe))->forBot((array) ($personality['_cfg'] ?? []));
@@ -232,29 +240,20 @@ class BotEngine
             unset($personality['_reg']);
         }
         if ($raidsOn && !$inSession && $regular > $now) {
-            if (!$this->wakeTick($bot, $s, $personality, $now)) {
-                $this->save($bot, $skill, $personality, $this->scheduleNext($personality, $regular, $now), $sessionUntil);
-
+            $woken = $this->wakeForRaid($bot, $s, $personality, $skill, $sessionUntil, $regular, $now);
+            if ($woken === null) {
                 return;
             }
             $inSession = true;
-            $sessionUntil = (int) RaidMemory::of($personality)['streak']['until'];
-            $session = ['left' => 1, 'expo' => false, 'colo' => false, 'social' => true, 'raid' => true];
-            unset($personality['_reg']);
-            $this->log($userId, $universe, 'login', 'raid streak, online until ' . date('H:i', $sessionUntil));
+            [$session, $sessionUntil] = $woken;
         }
 
         if (!$inSession) {
-            if (!$this->rollActive($s, $now, (int) $bot['created_at'], $tz)) {
-                $this->save($bot, $skill, $personality, $this->scheduleNext($personality, $now + $this->roll($s['check_interval']) * 60, $now), $sessionUntil);
-
+            $started = $this->startSession($bot, $s, $personality, $skill, $sessionUntil, $tz, $raidsOn, $now);
+            if ($started === null) {
                 return;
             }
-
-            $sessionUntil = $now + $this->roll($s['session_minutes']) * 60;
-            $session = $this->newSession($s, $personality, $raidsOn);
-            $db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => $now, ':id' => $userId]);
-            $this->log($userId, $universe, 'login', 'session ' . round(($sessionUntil - $now) / 60) . ' min, ' . $session['left'] . ' actions planned' . (!empty($session['raid']) ? ', going raiding' : ''));
+            [$session, $sessionUntil] = $started;
         } else {
             $db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => $now, ':id' => $userId]);
         }
@@ -262,6 +261,85 @@ class BotEngine
         $user = $this->playSession($bot, $s, $personality, $skill, $session, $userId, $universe, $raidsOn);
         $sessionUntil = $this->applyRaidSession($session, $personality, $sessionUntil, $now);
 
+        $this->runSocial($bot, $user, $profile, $userId, $universe);
+
+        $this->finishTick($bot, $s, $personality, $skill, $session, $sessionUntil, $now, $tz, $raidsOn);
+    }
+
+    /**
+     * Decodes the bot's personality JSON; an invalid value gives an empty array.
+     *
+     * @param array<string, mixed> $bot
+     * @return array<string, mixed>
+     */
+    private function decodePersonality(array $bot): array
+    {
+        $personality = json_decode((string) $bot['personality'], true);
+        if (!is_array($personality)) {
+            $personality = [];
+        }
+
+        return $personality;
+    }
+
+    /**
+     * A raid task woke the bot before its regular check: decides whether it starts a raid streak. Without a streak
+     * the bot is saved and scheduled again here.
+     *
+     * @param array<string, mixed> $bot
+     * @param array<string, mixed> $s settings
+     * @param array<string, mixed> $personality changed in place
+     * @return array{0: array<string, mixed>, 1: int}|null session and session end, null when the tick is over
+     */
+    private function wakeForRaid(array $bot, array $s, array &$personality, float $skill, int $sessionUntil, int $regular, int $now): ?array
+    {
+        if (!$this->wakeTick($bot, $s, $personality, $now)) {
+            $this->save($bot, $skill, $personality, $this->scheduleNext($personality, $regular, $now), $sessionUntil);
+
+            return null;
+        }
+        $sessionUntil = (int) RaidMemory::of($personality)['streak']['until'];
+        $session = ['left' => 1, 'expo' => false, 'colo' => false, 'social' => true, 'raid' => true];
+        unset($personality['_reg']);
+        $this->log((int) $bot['user_id'], (int) $bot['universe'], 'login', 'raid streak, online until ' . date('H:i', $sessionUntil));
+
+        return [$session, $sessionUntil];
+    }
+
+    /**
+     * Rolls whether an offline bot comes online; on success starts a session (length, planned actions) and bumps onlinetime.
+     *
+     * @param array<string, mixed> $bot
+     * @param array<string, mixed> $s settings
+     * @param array<string, mixed> $personality changed in place (scheduling)
+     * @return array{0: array<string, mixed>, 1: int}|null session and session end, null when the bot stays offline (already saved)
+     */
+    private function startSession(array $bot, array $s, array &$personality, float $skill, int $sessionUntil, int $tz, bool $raidsOn, int $now): ?array
+    {
+        $userId = (int) $bot['user_id'];
+        if (!$this->rollActive($s, $now, (int) $bot['created_at'], $tz)) {
+            $this->save($bot, $skill, $personality, $this->scheduleNext($personality, $now + $this->roll($s['check_interval']) * 60, $now), $sessionUntil);
+
+            return null;
+        }
+
+        $sessionUntil = $now + $this->roll($s['session_minutes']) * 60;
+        $session = $this->newSession($s, $personality, $raidsOn);
+        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => $now, ':id' => $userId]);
+        $this->log($userId, (int) $bot['universe'], 'login', 'session ' . round(($sessionUntil - $now) / 60) . ' min, ' . $session['left'] . ' actions planned' . (!empty($session['raid']) ? ', going raiding' : ''));
+
+        return [$session, $sessionUntil];
+    }
+
+    /**
+     * Social behaviour of the bot, isolated from gameplay errors (they are only logged).
+     *
+     * @param array<string, mixed> $bot
+     * @param array<string, mixed>|null $user the bot's user row, null when the session did not run
+     * @param array<string, mixed> $profile
+     */
+    private function runSocial(array $bot, ?array $user, array $profile, int $userId, int $universe): void
+    {
         // --- social behaviour, isolated from gameplay errors ---
         if ($user !== null) {
             try {
@@ -270,7 +348,21 @@ class BotEngine
                 $this->log($userId, $universe, 'social_error', get_class($e) . ': ' . $e->getMessage());
             }
         }
+    }
 
+    /**
+     * Schedules the next tick: inside a session 60-240 s later, after the session the next check (and the fleet is
+     * saved for the expected offline time); persists skill, personality and session state.
+     *
+     * @param array<string, mixed> $bot
+     * @param array<string, mixed> $s settings
+     * @param array<string, mixed> $personality
+     * @param array<string, mixed> $session
+     */
+    private function finishTick(array $bot, array $s, array $personality, float $skill, array $session, int $sessionUntil, int $now, int $tz, bool $raidsOn): void
+    {
+        $userId = (int) $bot['user_id'];
+        $universe = (int) $bot['universe'];
         $next = $now + random_int(60, 240);
         $wake = $raidsOn ? RaidMemory::nextWake($personality) : null;
         $personality['_s'] = $session;

@@ -11,7 +11,11 @@ namespace App\Security;
  */
 final class TrustedHosts
 {
-    /** @return list<string> regular expressions without delimiters, as Request::setTrustedHosts() expects */
+    /**
+     * Turns a comma-separated host list into regular expressions, where `*.domain` also matches the bare domain.
+     *
+     * @return list<string> regular expressions without delimiters, as Request::setTrustedHosts() expects
+     */
     public static function patterns(string $value): array
     {
         $patterns = [];

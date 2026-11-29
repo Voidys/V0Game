@@ -41,7 +41,7 @@ final class UpdateCheck
     }
 
     /**
-     * Cached check result.
+     * Returns the latest-release check result (cached), including whether a newer version exists.
      *
      * @return array{ok: bool, checkedAt: int, current: string, latest?: string, name?: string, url?: string, published?: int, notes?: string, newer?: bool}
      */
@@ -74,7 +74,11 @@ final class UpdateCheck
         return $data;
     }
 
-    /** @return array{ok: bool, checkedAt: int, latest?: string, name?: string, url?: string, published?: int, notes?: string} */
+    /**
+     * Asks the GitHub releases API for the latest release; returns a failed result on any error.
+     *
+     * @return array{ok: bool, checkedAt: int, latest?: string, name?: string, url?: string, published?: int, notes?: string}
+     */
     private function fetch(): array
     {
         $failed = ['ok' => false, 'checkedAt' => time()];

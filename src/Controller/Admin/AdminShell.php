@@ -161,10 +161,13 @@ final class AdminShell
         ] + ($bare ? [] : $this->data());
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * Returns the admin shell template data: menu, titles, universe list, open tickets and the admin user.
+     *
+     * @return array<string, mixed>
+     */
     public function data(): array
     {
-        $LNG = $this->state->LNG;
         $USER = $this->state->USER;
         $isAdmin = (int) $USER['authlevel'] === AuthLevel::Admin->value;
         $currentPage = strtolower($this->currentPage() ?: 'overview');
@@ -178,6 +181,31 @@ final class AdminShell
             'anz',
         );
 
+        [$menu, $currentTitle, $currentTab, $tabs] = $this->buildMenu($isAdmin, $currentPage, $currentSearch, $currentMode, $openTickets);
+
+        $universes = $this->universeOptions($isAdmin);
+
+        return [
+            'adminMenu' => $menu,
+            'adminTitle' => $currentTitle,
+            'adminTab' => $currentTab,
+            'adminTabs' => $tabs,
+            'adminUniverses' => $universes,
+            'adminUniverse' => $this->universe()->getEmulated(),
+            'adminUser' => $USER['username'] ?? '',
+            'adminAuthLevel' => (int) $USER['authlevel'],
+            'adminOpenTickets' => $openTickets,
+        ];
+    }
+
+    /**
+     * Builds the grouped side menu and finds the active entry.
+     *
+     * @return array{0: array<mixed>, 1: string, 2: ?string, 3: array<mixed>} menu, title, active tab label, tabs
+     */
+    private function buildMenu(bool $isAdmin, string $currentPage, string $currentSearch, string $currentMode, int $openTickets): array
+    {
+        $LNG = $this->state->LNG;
         $menu = [];
         $groups = $this->menuGroups($isAdmin);
         $currentTitle = $LNG['adm_cp_index'];
@@ -216,19 +244,7 @@ final class AdminShell
             }
         }
 
-        $universes = $this->universeOptions($isAdmin);
-
-        return [
-            'adminMenu' => $menu,
-            'adminTitle' => $currentTitle,
-            'adminTab' => $currentTab,
-            'adminTabs' => $tabs,
-            'adminUniverses' => $universes,
-            'adminUniverse' => $this->universe()->getEmulated(),
-            'adminUser' => $USER['username'] ?? '',
-            'adminAuthLevel' => (int) $USER['authlevel'],
-            'adminOpenTickets' => $openTickets,
-        ];
+        return [$menu, $currentTitle, $currentTab, $tabs];
     }
 
     /**

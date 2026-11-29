@@ -18,13 +18,6 @@ final class UniRelicsFields
      */
     public function fields(Language $LNG): array
     {
-        $rarities = [
-            '0' => $LNG['rl_adm_rarity_0'],
-            '1' => $LNG['rl_adm_rarity_1'],
-            '2' => $LNG['rl_adm_rarity_2'],
-            '3' => $LNG['rl_adm_rarity_3'],
-        ];
-
         return [
             'relics' => [
                 'relics_enabled' => [
@@ -77,14 +70,29 @@ final class UniRelicsFields
                     'max' => 1000,
                     'default' => 40,
                 ],
-            ] + $this->sources($rarities),
+            ] + $this->sources($this->rarities($LNG)),
+        ];
+    }
+
+    /**
+     * Rarity select options of the relic sources.
+     *
+     * @return array<int, mixed>
+     */
+    private function rarities(Language $LNG): array
+    {
+        return [
+            '0' => $LNG['rl_adm_rarity_0'],
+            '1' => $LNG['rl_adm_rarity_1'],
+            '2' => $LNG['rl_adm_rarity_2'],
+            '3' => $LNG['rl_adm_rarity_3'],
         ];
     }
 
     /**
      * The extra relic sources (mothership kill, story, season winners) of the category relics.
      *
-     * @param array<string, string> $rarities rarity select options
+     * @param array<int, mixed> $rarities rarity select options
      * @return array<string, array<string, mixed>>
      */
     private function sources(array $rarities): array
