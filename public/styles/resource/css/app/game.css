@@ -25,6 +25,9 @@ body.layout--full { min-block-size: 100dvh; }
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
+  @media (max-width: 60rem), (pointer: coarse) {
+    body.layout--full { background-attachment: scroll; }
+  }
 }
 
 .skip-link {
@@ -520,8 +523,8 @@ kbd {
   .footer-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 60rem) {
-  :root { --topbar-h: 6.5rem; }
-  .topbar { flex-wrap: wrap; gap: var(--space-2); block-size: auto; padding-block-start: var(--space-2); row-gap: 0; }
+  :root { --topbar-h: 5.275rem; --topbar-px-l: max(var(--space-3), env(safe-area-inset-left, 0px)); --topbar-px-r: max(var(--space-3), env(safe-area-inset-right, 0px)); }
+  .topbar { flex-wrap: wrap; gap: var(--space-2); block-size: auto; padding-block-start: calc(var(--space-2) + env(safe-area-inset-top, 0px)); row-gap: 0; }
   .menu-btn { display: inline-grid; }
   .planet-switch { flex: 1 1 auto; min-inline-size: 0; }
   .planet-switch-text { flex: 1 1 auto; min-inline-size: 0; }
@@ -552,7 +555,7 @@ kbd {
     position: fixed;
     inset-block: 0;
     inset-inline-start: 0;
-    z-index: 30;
+    z-index: 38;
     block-size: 100dvh;
     inline-size: min(17rem, 85vw);
     background: var(--theme-bg-2);
@@ -565,7 +568,8 @@ kbd {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 25;
+    z-index: 36;
+    touch-action: none;
     background: color-mix(in oklab, var(--theme-bg) 60%, transparent);
   }
   .alert__body { flex-wrap: wrap; }
@@ -579,8 +583,8 @@ kbd {
 @media (max-width: 60rem) {
   :root { --tabbar-h: 3.75rem; --safe-b: env(safe-area-inset-bottom, 0px); }
   .menu-btn { display: none; }
-  .topbar { padding-inline: max(var(--space-3), env(safe-area-inset-left, 0px)) max(var(--space-3), env(safe-area-inset-right, 0px)); }
-  .resources { flex-basis: calc(100% + 2 * var(--space-3)); margin-inline: calc(var(--space-3) * -1); }
+  .topbar { padding-inline: var(--topbar-px-l) var(--topbar-px-r); }
+  .resources { flex-basis: calc(100% + var(--topbar-px-l) + var(--topbar-px-r)); margin-inline: calc(var(--topbar-px-l) * -1) calc(var(--topbar-px-r) * -1); }
 
   .tabbar {
     position: fixed;
@@ -667,7 +671,8 @@ kbd {
     inline-size: auto;
     block-size: auto;
     max-block-size: calc(100dvh - var(--tabbar-h) - var(--safe-b) - var(--topbar-h, 6.5rem) - var(--space-2));
-    padding: var(--space-5) max(var(--space-3), env(safe-area-inset-right, 0px)) var(--space-4) max(var(--space-3), env(safe-area-inset-left, 0px));
+    padding: var(--space-5) max(var(--space-3), env(safe-area-inset-right, 0px)) var(--space-5) max(var(--space-3), env(safe-area-inset-left, 0px));
+    scroll-padding-block-end: var(--space-5);
     gap: var(--space-3);
     border-block-start: 1px solid var(--theme-line-strong);
     border-inline-end: 0;
@@ -705,12 +710,13 @@ kbd {
     border-radius: var(--r) var(--r) 0 0;
     border-inline: 0;
     border-block-end: 0;
+    overscroll-behavior: contain;
     translate: 0 1.5rem;
     scale: 1;
   }
   .pop:popover-open { translate: 0 0; }
   @starting-style { .pop:popover-open { translate: 0 1.5rem; } }
-  .pop::backdrop { background: color-mix(in oklab, var(--theme-bg) 60%, transparent); }
+  .pop::backdrop { inset-block-end: calc(var(--tabbar-h) + var(--safe-b)); background: color-mix(in oklab, var(--theme-bg) 60%, transparent); }
   .pop { padding-block-start: var(--space-4); }
   .pop::before {
     content: "";
@@ -737,14 +743,22 @@ kbd {
     padding-inline: var(--space-4);
     box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 0.45);
   }
-  body.sidebar-open .page-fab { visibility: hidden; }
+  body.sidebar-open .page-fab,
+  body.sidebar-open .cookie-notice { visibility: hidden; }
   .shell:has(.page-fab) { padding-block-end: calc(var(--tabbar-h) + var(--safe-b) + 4.5rem); }
+  .content:has(.page-fab) { padding-block-end: calc(var(--space-4) + 4rem); }
 }
 
 /* coarse pointers (touch): bigger targets, 16 px inputs (no iOS focus zoom), no hover-only reveals */
 @media (pointer: coarse) {
   :root { --control-h: 2.75rem; --control-h-sm: 2.25rem; --row-h: 3rem; }
-  .row-action, .galaxy-action, .galaxy-step, .icon-btn { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  .row-action, .galaxy-action, .galaxy-step, .icon-btn, .search-btn, .login-notice .login-notice__close { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  .alert__body { padding-inline-end: 3.75rem; }
+  .galaxy-mark { padding: 0.65rem; margin: -0.65rem; }
+  .queue-strip .build-queue__action button { inline-size: 2.5rem; block-size: 2.5rem; }
+  .build-queue__requeue { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: var(--space-1); }
+  .pl-moon { position: relative; }
+  .pl-moon::after { content: ""; position: absolute; inset: -0.7rem; }
   :where(.content, .modal) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"], [type="reset"]), select, textarea) { font-size: max(1rem, 16px); }
   :where(.content, .modal) :where(input[type="checkbox"], input[type="radio"]) { inline-size: 1.5rem; block-size: 1.5rem; }
   /* labels around checkboxes are the real tap target: 44 px high */
@@ -792,7 +806,7 @@ kbd {
   position: fixed;
   inset-block-start: calc(var(--topbar-h) + var(--space-3));
   inset-inline-end: var(--shell-gutter);
-  z-index: 40;
+  z-index: 28;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -875,10 +889,8 @@ kbd {
 @media (width <= 40rem) {
   .sim-dock .panel__foot { flex-wrap: nowrap; justify-content: stretch; padding: var(--space-2) var(--space-3); }
   .sim-dock .sim-actions__primary { flex: 1 1 auto; min-inline-size: 0; min-width: 0; }
-}
-@media (width <= 30rem) {
-  .sim .sim-table input[type="number"] { width: 4.75rem; }
-  .sim .sim-table input.sim-level { width: 3.25rem; }
+  .sim .sim-table input[type="number"] { inline-size: 4rem; }
+  .sim .sim-table input.sim-level { inline-size: 3.25rem; }
   .sim-unit img { width: 1.25rem; height: 1.25rem; }
   .sim-toolbar__share { justify-content: flex-start; }
   .sim .sim-toolbar, .sim .sim-toolbar tbody, .sim .sim-toolbar tr, .sim .sim-toolbar td { display: block; inline-size: 100%; }
@@ -889,7 +901,6 @@ kbd {
   .sim .sim-table :is(th, td) { padding-inline: 0.25rem; }
   .sim .sim-table th.num { font-size: 0.6875rem; letter-spacing: 0; }
   .sim-col { flex-wrap: wrap; justify-content: flex-end; gap: 0.125rem; }
-  .sim .sim-table input[type="number"] { inline-size: 4rem; }
 }
 
 @media print {
@@ -982,6 +993,8 @@ input.fleet-amount::placeholder { opacity: 1; }
   inset-block-end: 0;
   inline-size: 100%;
   block-size: 2px;
+  background: var(--theme-accent);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--theme-accent) 60%, transparent);
   transform: scaleX(var(--scroll, 0));
   transform-origin: left center;
 }
@@ -989,11 +1002,13 @@ input.fleet-amount::placeholder { opacity: 1; }
 @supports (animation-timeline: scroll()) {
   .scroll-top::after { animation: scroll-top-progress linear both; animation-timeline: scroll(root block); }
   @keyframes scroll-top-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  background: var(--theme-accent);
-  box-shadow: 0 0 6px color-mix(in oklab, var(--theme-accent) 60%, transparent);
 }
-.scroll-top:hover, .scroll-top:focus-visible { color: var(--theme-accent); background: color-mix(in oklab, var(--theme-accent) 55%, var(--theme-line-strong)); translate: 0 -2px; }
-.scroll-top:hover::before, .scroll-top:focus-visible::before { background: var(--theme-hover); }
+.scroll-top:focus-visible { color: var(--theme-accent); background: color-mix(in oklab, var(--theme-accent) 55%, var(--theme-line-strong)); translate: 0 -2px; }
+.scroll-top:focus-visible::before { background: var(--theme-hover); }
+@media (hover: hover) {
+  .scroll-top:hover { color: var(--theme-accent); background: color-mix(in oklab, var(--theme-accent) 55%, var(--theme-line-strong)); translate: 0 -2px; }
+  .scroll-top:hover::before { background: var(--theme-hover); }
+}
 .chat-fab ~ .scroll-top { inset-block-end: calc(var(--space-4) + var(--control-h) + var(--space-2)); }
 #chat-panel:not([hidden]) ~ .scroll-top { visibility: hidden; }
 @media (max-width: 60rem) {

@@ -135,7 +135,7 @@
 				</tr>
 				<tr>
 					<td><label for="set_messagesPerPage">{{ LNG.messagesPerPage }}</label></td>
-					<td><input id="set_messagesPerPage" name="messagesPerPage" value="{{ messagesPerPage }}" type="number" min="3" max="50"></td>
+					<td><input id="set_messagesPerPage" name="messagesPerPage" value="{{ messagesPerPage }}" type="number" inputmode="numeric" min="3" max="50"></td>
 				</tr>
 
 		</tbody>
@@ -180,11 +180,11 @@
 		<tbody>
 				<tr>
 					<td><label for="set_spycount"><a title="{{ LNG.op_spy_probes_number_descrip }}">{{ LNG.op_spy_probes_number }}</a></label></td>
-					<td><input id="set_spycount" name="spycount" value="{{ spycount }}" type="number"></td>
+					<td><input id="set_spycount" name="spycount" value="{{ spycount }}" type="number" inputmode="numeric"></td>
 				</tr>
 				<tr>
 					<td><label for="set_fleetactions">{{ LNG.op_max_fleets_messages }}</label></td>
-					<td><input id="set_fleetactions" name="fleetactions" maxlength="2" value="{{ fleetActions }}" type="number"></td>
+					<td><input id="set_fleetactions" name="fleetactions" maxlength="2" value="{{ fleetActions }}" type="number" inputmode="numeric"></td>
 				</tr>
 
 				<tr>
@@ -201,11 +201,11 @@
 				</tr>
 				<tr>
 					<td><label for="set_spyReportFreshHours"><a title="{{ LNG.op_spy_report_fresh_time_tooltip }}">{{ LNG.op_spy_report_fresh_time }}</a></label></td>
-					<td><input id="set_spyReportFreshHours" name="spyReportFreshHours" value="{{ spyReportFreshHours }}" type="number"> {{ LNG.fl_hours }}</td>
+					<td><input id="set_spyReportFreshHours" name="spyReportFreshHours" value="{{ spyReportFreshHours }}" type="number" inputmode="numeric"> {{ LNG.fl_hours }}</td>
 				</tr>
 				<tr>
 					<td><label for="set_spyReportRecentHours"><a title="{{ LNG.op_spy_report_recent_time_tooltip }}">{{ LNG.op_spy_report_recent_time }}</a></label></td>
-					<td><input id="set_spyReportRecentHours" name="spyReportRecentHours" value="{{ spyReportRecentHours }}" type="number"> {{ LNG.fl_hours }}</td>
+					<td><input id="set_spyReportRecentHours" name="spyReportRecentHours" value="{{ spyReportRecentHours }}" type="number" inputmode="numeric"> {{ LNG.fl_hours }}</td>
 				</tr>
 				<tr>
 					<td><label for="set_galaxyMessage">{{ icon('mail') }} {{ LNG.op_write_message }}</label></td>
@@ -551,7 +551,7 @@
 				{% for ID, score in missionPrios|default([]) %}
 					<tr class="custom-mission-prio">
 						<td><label for="prio_{{ ID }}">{{ LNG[ID] }}</label></td>
-						<td><input id="prio_{{ ID }}" min="0" max="99" type="number" name="{{ ID }}" value="{{ score }}"></td>
+						<td><input id="prio_{{ ID }}" min="0" max="99" type="number" inputmode="numeric" name="{{ ID }}" value="{{ score }}"></td>
 					</tr>
 				{% endfor %}
 
@@ -567,37 +567,37 @@
 				<tr>
 					<td><label for="set_stb_small_ress"><a title="{{ LNG.stb_low_ress_tooltip }}">{{ LNG.stb_low_ress }}</a></label></td>
 					<td>
-						<input id="set_stb_small_ress" name="stb_small_ress" value="{{ stb_small_ress }}" type="number">
+						<input id="set_stb_small_ress" name="stb_small_ress" value="{{ stb_small_ress }}" type="number" inputmode="numeric">
 					</td>
 				</tr>
 				<tr>
 					<td><label for="set_stb_med_ress"><a title="{{ LNG.stb_mid_ress_tooltip }}">{{ LNG.stb_mid_ress }}</a></label></td>
 					<td>
-						<input id="set_stb_med_ress" name="stb_med_ress" value="{{ stb_med_ress }}" type="number">
+						<input id="set_stb_med_ress" name="stb_med_ress" value="{{ stb_med_ress }}" type="number" inputmode="numeric">
 					</td>
 				</tr>
 				<tr>
 					<td><label for="set_stb_big_ress"><a title="{{ LNG.stb_big_ress_tooltip }}">{{ LNG.stb_big_ress }}</a></label></td>
 					<td>
-						<input id="set_stb_big_ress" name="stb_big_ress" value="{{ stb_big_ress }}" type="number">
+						<input id="set_stb_big_ress" name="stb_big_ress" value="{{ stb_big_ress }}" type="number" inputmode="numeric">
 					</td>
 				</tr>
 				<tr>
 					<td><label for="set_stb_small_time"><a title="{{ LNG.stb_small_time_tooltip }}">{{ LNG.stb_small_time }}</a></label></td>
 					<td>
-						<input id="set_stb_small_time" name="stb_small_time" value="{{ stb_small_time }}" type="number">
+						<input id="set_stb_small_time" name="stb_small_time" value="{{ stb_small_time }}" type="number" inputmode="numeric">
 					</td>
 				</tr>
 				<tr>
 					<td><label for="set_stb_med_time"><a title="{{ LNG.stb_med_time_tooltip }}">{{ LNG.stb_med_time }}</a></label></td>
 					<td>
-						<input id="set_stb_med_time" name="stb_med_time" value="{{ stb_med_time }}" type="number">
+						<input id="set_stb_med_time" name="stb_med_time" value="{{ stb_med_time }}" type="number" inputmode="numeric">
 					</td>
 				</tr>
 				<tr>
 					<td><label for="set_stb_big_time"><a title="{{ LNG.stb_big_time_tooltip }}">{{ LNG.stb_big_time }}</a></label></td>
 					<td>
-						<input id="set_stb_big_time" name="stb_big_time" value="{{ stb_big_time }}" type="number">
+						<input id="set_stb_big_time" name="stb_big_time" value="{{ stb_big_time }}" type="number" inputmode="numeric">
 					</td>
 				</tr>
 		</tbody>

@@ -28,10 +28,15 @@ function sizeFor(dialog, width) {
   dialog.style.setProperty('--modal-width', width ? `${width}px` : '');
 }
 
-/** Clicking the backdrop (the <dialog> itself, outside its content) closes the modal. */
+/** Clicking the backdrop (the <dialog> itself, outside its content) closes the modal; ignores drags starting inside. */
 function closeOnBackdrop(dialog) {
+  let downOnBackdrop = false;
+  dialog.addEventListener('pointerdown', (event) => {
+    downOnBackdrop = event.target === dialog;
+  });
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+    if (downOnBackdrop && event.target === dialog) dialog.close();
+    downOnBackdrop = false;
   });
 }
 
@@ -284,13 +289,17 @@ export const Dialog = {
 
   /** themed message box (text, not HTML); callback runs after it was closed */
   alert(message, callback) {
+    const trigger = document.activeElement;
     const dialog = document.createElement('dialog');
     dialog.className = 'modal modal--alert';
     dialog.setAttribute('role', 'alertdialog');
-    dialog.innerHTML = '<p class="modal__message"></p><div class="modal__actions"><button type="button" class="button" data-dialog-close autofocus>OK</button></div>';
+    dialog.innerHTML = '<p class="modal__message"></p><div class="modal__actions"><button type="button" class="button" data-dialog-close autofocus></button></div>';
     dialog.querySelector('.modal__message').textContent = typeof message === 'string' ? message : String(message ?? '');
+    dialog.querySelector('[data-dialog-close]').textContent = labels().ok;
+    closeOnBackdrop(dialog);
     dialog.addEventListener('close', () => {
       dialog.remove();
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
       if (typeof callback === 'function') callback();
     });
     document.body.append(dialog);

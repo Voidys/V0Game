@@ -129,8 +129,9 @@ function anchor(source) {
   const left = Math.min(Math.max(8, rect.left + rect.width / 2 - width / 2), Math.max(8, window.innerWidth - width - 8));
   let top = rect.bottom + 4;
   if (top + height > window.innerHeight - clearance && rect.top - height - 4 >= 8) top = rect.top - height - 4;
+  const maxTop = Math.max(8, window.innerHeight - clearance - height);
   box.style.left = `${Math.round(left + window.scrollX)}px`;
-  box.style.top = `${Math.round(Math.max(8, top) + window.scrollY)}px`;
+  box.style.top = `${Math.round(Math.min(Math.max(8, top), maxTop) + window.scrollY)}px`;
 }
 
 /** Positions the tooltip next to (x, y), flipping to the other side when it would leave the viewport. */
@@ -218,8 +219,8 @@ function hideBubble() {
   bubble?.classList.remove('is-on');
 }
 
-function showBubble(el) {
 /** Shows the hover bubble with the element's text and key hints, placed above or below it. */
+function showBubble(el) {
   const text = bubbleText(el);
   if (!text || !el.isConnected) return;
   const box = bubbleElement();
@@ -293,12 +294,28 @@ export function initTooltips() {
     el.setAttribute('aria-haspopup', 'true');
   });
   prepare(document);
-  new MutationObserver((records) => records.forEach((r) => r.addedNodes.forEach((n) => {
-    if (n instanceof Element) {
+  let pendingNodes = new Set();
+  let queued = false;
+  const flush = () => {
+    queued = false;
+    pendingNodes.forEach((n) => {
+      if (!n.isConnected) return;
       if (n.matches('.tooltip_sticky:not([tabindex])')) prepare({ querySelectorAll: () => [n] });
       prepare(n);
+    });
+    pendingNodes.clear();
+  };
+  new MutationObserver((records) => {
+    records.forEach((r) => r.addedNodes.forEach((n) => { if (n instanceof Element) pendingNodes.add(n); }));
+    if (pendingNodes.size && !queued) {
+      queued = true;
+      requestAnimationFrame(flush);
     }
-  }))).observe(document.body, { childList: true, subtree: true });
+  }).observe(document.body, { childList: true, subtree: true });
+
+  window.addEventListener('scroll', () => {
+    if (current && !isSticky(current)) close();
+  }, { passive: true });
 
   const isTouch = () => performance.now() - lastTouch < 700;
   document.addEventListener('pointerdown', (event) => {
@@ -335,6 +352,11 @@ export function initTooltips() {
   document.addEventListener('click', (event) => {
     const source = sourceOf(event.target);
     if (source) {
+      // avoid firing both tooltip and info dialog when tapping a nested action inside a tooltip trigger
+      if (event.target instanceof Element && event.target.closest('[data-action]') && event.target.closest('[data-action]') !== source) {
+        close();
+        return;
+      }
       const fromTouch = isTouch();
       if (source.matches('a:not([href]), a[href="#"]') || isSticky(source)) event.preventDefault();
       if (current === source && tip?.style.display === 'block' && (pinned || (!fromTouch && !isSticky(source)))) {

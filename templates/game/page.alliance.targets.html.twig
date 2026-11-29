@@ -10,9 +10,9 @@
 	{{ ui.panel_head(LNG.alt_target_add) }}
 	<form class="panel__body" action="{{ path('game_alliance_target_add') }}" method="post">
 		<div class="row">
-			<label>{{ LNG.alt_galaxy }} <input type="number" name="galaxy" min="1" max="{{ maxGalaxy }}" value="1" required></label>
-			<label>{{ LNG.alt_system }} <input type="number" name="system" min="1" max="{{ maxSystem }}" value="1" required></label>
-			<label>{{ LNG.alt_planet }} <input type="number" name="planet" min="1" max="{{ maxPlanets }}" value="1" required></label>
+			<label>{{ LNG.alt_galaxy }} <input type="number" inputmode="numeric" name="galaxy" min="1" max="{{ maxGalaxy }}" value="1" required></label>
+			<label>{{ LNG.alt_system }} <input type="number" inputmode="numeric" name="system" min="1" max="{{ maxSystem }}" value="1" required></label>
+			<label>{{ LNG.alt_planet }} <input type="number" inputmode="numeric" name="planet" min="1" max="{{ maxPlanets }}" value="1" required></label>
 			<label>{{ LNG.alt_type }}
 				<select name="planet_type">
 					<option value="1">{{ LNG.alt_type_planet }}</option>

@@ -11,13 +11,13 @@
     <div class="galaxy-toolbar__group">
       <span class="galaxy-nav__label">{{ LNG.gl_galaxy }}</span>
       <button type="button" name="galaxyLeft" class="galaxy-step" aria-label="{{ LNG.gl_galaxy }} -1" data-tip="{{ LNG.gl_galaxy }} -1" data-action="galaxy-submit" data-direction="galaxyLeft">{{ icon('chevron-left') }}</button>
-      <input type="number" name="galaxy" value="{{ galaxy }}" maxlength="3" tabindex="1" class="coord" aria-label="{{ LNG.gl_galaxy }}">
+      <input type="number" inputmode="numeric" name="galaxy" value="{{ galaxy }}" maxlength="3" tabindex="1" class="coord" aria-label="{{ LNG.gl_galaxy }}">
       <button type="button" name="galaxyRight" class="galaxy-step" aria-label="{{ LNG.gl_galaxy }} +1" data-tip="{{ LNG.gl_galaxy }} +1" data-action="galaxy-submit" data-direction="galaxyRight">{{ icon('chevron-right') }}</button>
     </div>
     <div class="galaxy-toolbar__group">
       <span class="galaxy-nav__label">{{ LNG.gl_solar_system }}</span>
       <button type="button" name="systemLeft" class="galaxy-step" aria-label="{{ LNG.gl_solar_system }} -1" data-tip="{{ LNG.gl_solar_system }} -1" data-action="galaxy-submit" data-direction="systemLeft">{{ icon('chevron-left') }}</button>
-      <input type="number" name="system" value="{{ system }}" maxlength="3" tabindex="2" class="coord" aria-label="{{ LNG.gl_solar_system }}">
+      <input type="number" inputmode="numeric" name="system" value="{{ system }}" maxlength="3" tabindex="2" class="coord" aria-label="{{ LNG.gl_solar_system }}">
       <button type="button" name="systemRight" class="galaxy-step" aria-label="{{ LNG.gl_solar_system }} +1" data-tip="{{ LNG.gl_solar_system }} +1" data-action="galaxy-submit" data-direction="systemRight">{{ icon('chevron-right') }}</button>
     </div>
     <input type="submit" value="{{ LNG.gl_show }}">
@@ -32,7 +32,7 @@
     <label class="galaxy-check"><input type="checkbox" data-filter="range"> {{ LNG.gl_flt_range }}</label>
     <label class="galaxy-check"><input type="checkbox" data-filter="moon"> {{ LNG.gl_flt_moon }}</label>
     <label class="galaxy-check"><input type="checkbox" data-filter="hideVacation"> {{ LNG.gl_flt_hide_vacation }}</label>
-    <label class="galaxy-check">{{ LNG.gl_flt_debris }} <input type="number" min="0" step="1000" class="galaxy-debris-min" data-filter="debris" aria-label="{{ LNG.gl_flt_debris }}"></label>
+    <label class="galaxy-check">{{ LNG.gl_flt_debris }} <input type="number" inputmode="numeric" min="0" step="1000" class="galaxy-debris-min" data-filter="debris" aria-label="{{ LNG.gl_flt_debris }}"></label>
     <button type="button" data-action="galaxy-filter-reset">{{ LNG.gl_flt_reset }}</button>
     <span class="galaxy-filters__sep"></span>
     <label class="galaxy-check"><input type="checkbox" data-filter="hlMine"> {{ LNG.gl_hl_mine }}</label>

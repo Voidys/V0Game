@@ -145,7 +145,7 @@
               {% if FleetRow.speed != 0 %}
                 <span class="control-group">
                   <button type="button" class="link" data-action="no-ship" data-ship="ship{{ FleetRow.id }}">{{ LNG.fl_null }}</button>
-                  <input type="number" name="ship{{ FleetRow.id }}" id="ship{{ FleetRow.id }}_input" value="0" min="0" class="fleet-amount" aria-label="{{ LNG.tech[FleetRow.id] }}">
+                  <input type="number" inputmode="numeric" name="ship{{ FleetRow.id }}" id="ship{{ FleetRow.id }}_input" value="0" min="0" class="fleet-amount" aria-label="{{ LNG.tech[FleetRow.id] }}">
                   <button type="button" class="link" data-action="max-ship" data-ship="ship{{ FleetRow.id }}">{{ LNG.fl_max }}</button>
                 </span>
               {% endif %}
@@ -179,19 +179,21 @@
       </tr>
       <tr>
         <td><input name="met_storage"
-                   type="number" min="0" class="fleet-amount fleet-amount--fill"
+                   type="number" inputmode="numeric" min="0" class="fleet-amount fleet-amount--fill"
                    placeholder="0" aria-label="{{ LNG['tech'][901] }}"></td>
-        <td><input name="krist_storage" type="number" min="0" class="fleet-amount fleet-amount--fill"
+        <td><input name="krist_storage" type="number" inputmode="numeric" min="0" class="fleet-amount fleet-amount--fill"
                    placeholder="0" aria-label="{{ LNG['tech'][902] }}"></td>
-        <td><input name="deut_storage" type="number" min="0" class="fleet-amount fleet-amount--fill"
+        <td><input name="deut_storage" type="number" inputmode="numeric" min="0" class="fleet-amount fleet-amount--fill"
                    placeholder="0" aria-label="{{ LNG['tech'][903] }}"></td>
       </tr>
       <tr>
         <td colspan="3" class="ctr">
-          <button type="button" id="gt_select">{{ LNG['tech'][203] }}<span id="gt_amt"></span></button>
-          <button type="button" id="kt_select">{{ LNG['tech'][202] }}<span id="kt_amt"></span></button>
-          <button type="button" class="link" data-action="clear-resources">{{ LNG.fl_load_clear }}</button>
-          <span class="hint">{{ LNG.fl_load_hint }}</span>
+          <div class="toolbar" style="justify-content:center">
+            <button type="button" id="gt_select">{{ LNG['tech'][203] }}<span id="gt_amt"></span></button>
+            <button type="button" id="kt_select">{{ LNG['tech'][202] }}<span id="kt_amt"></span></button>
+            <button type="button" class="link" data-action="clear-resources">{{ LNG.fl_load_clear }}</button>
+            <span class="hint">{{ LNG.fl_load_hint }}</span>
+          </div>
         </td>
       </tr>
     </table>
@@ -227,8 +229,10 @@
               <span class="{% if FleetsOnPlanet[202].count >= entry.needed202 %}colorPositive{% else %}colorNegative{% endif %}">{{ pretty_number(entry.needed202) }}</span> / <span class="{% if FleetsOnPlanet[203].count >= entry.needed203 %}colorPositive{% else %}colorNegative{% endif %}">{{ pretty_number(entry.needed203) }}</span>
             </td>
             <td class="ctr">
-              <span class="{% if FleetsOnPlanet[202].count == 0 %}colorNegative{% else %}{% if FleetsOnPlanet[202].count >= entry.needed202 %}colorPositive{% else %}colorNeutral{% endif %}{% endif %} clickable" data-action="cargo-preset" data-type="202" data-galaxy="{{ entry.galaxy }}" data-system="{{ entry.system }}" data-planet="{{ entry.planet }}" data-planet-type="{{ entry.planet_type }}" data-metal="{{ entry.metal }}" data-crystal="{{ entry.crystal }}" data-deuterium="{{ entry.deuterium }}" data-total="{{ entry.total }}" data-ship202="{{ FleetsOnPlanet[202].count|default(0) }}" data-ship203="{{ FleetsOnPlanet[203].count|default(0) }}" data-needed202="{{ entry.needed202 }}" data-needed203="{{ entry.needed203 }}" data-capacity202="{{ shiptypes[202].capacity }}" data-capacity203="{{ shiptypes[203].capacity }}">{{ icon('car') }}</span> /
-              <span class="{% if FleetsOnPlanet[203].count == 0 %}colorNegative{% else %}{% if FleetsOnPlanet[203].count >= entry.needed203 %}colorPositive{% else %}colorNeutral{% endif %}{% endif %} clickable" data-action="cargo-preset" data-type="203" data-galaxy="{{ entry.galaxy }}" data-system="{{ entry.system }}" data-planet="{{ entry.planet }}" data-planet-type="{{ entry.planet_type }}" data-metal="{{ entry.metal }}" data-crystal="{{ entry.crystal }}" data-deuterium="{{ entry.deuterium }}" data-total="{{ entry.total }}" data-ship202="{{ FleetsOnPlanet[202].count|default(0) }}" data-ship203="{{ FleetsOnPlanet[203].count|default(0) }}" data-needed202="{{ entry.needed202 }}" data-needed203="{{ entry.needed203 }}" data-capacity202="{{ shiptypes[202].capacity }}" data-capacity203="{{ shiptypes[203].capacity }}">{{ icon('truck') }}</span>
+              <span class="row-actions">
+                <button type="button" class="row-action {% if FleetsOnPlanet[202].count == 0 %}colorNegative{% else %}{% if FleetsOnPlanet[202].count >= entry.needed202 %}colorPositive{% else %}colorNeutral{% endif %}{% endif %} clickable" data-action="cargo-preset" data-type="202" data-galaxy="{{ entry.galaxy }}" data-system="{{ entry.system }}" data-planet="{{ entry.planet }}" data-planet-type="{{ entry.planet_type }}" data-metal="{{ entry.metal }}" data-crystal="{{ entry.crystal }}" data-deuterium="{{ entry.deuterium }}" data-total="{{ entry.total }}" data-ship202="{{ FleetsOnPlanet[202].count|default(0) }}" data-ship203="{{ FleetsOnPlanet[203].count|default(0) }}" data-needed202="{{ entry.needed202 }}" data-needed203="{{ entry.needed203 }}" data-capacity202="{{ shiptypes[202].capacity }}" data-capacity203="{{ shiptypes[203].capacity }}" aria-label="{{ LNG.tech[202]|e('html_attr') }}">{{ icon('car') }}</button>
+                <button type="button" class="row-action {% if FleetsOnPlanet[203].count == 0 %}colorNegative{% else %}{% if FleetsOnPlanet[203].count >= entry.needed203 %}colorPositive{% else %}colorNeutral{% endif %}{% endif %} clickable" data-action="cargo-preset" data-type="203" data-galaxy="{{ entry.galaxy }}" data-system="{{ entry.system }}" data-planet="{{ entry.planet }}" data-planet-type="{{ entry.planet_type }}" data-metal="{{ entry.metal }}" data-crystal="{{ entry.crystal }}" data-deuterium="{{ entry.deuterium }}" data-total="{{ entry.total }}" data-ship202="{{ FleetsOnPlanet[202].count|default(0) }}" data-ship203="{{ FleetsOnPlanet[203].count|default(0) }}" data-needed202="{{ entry.needed202 }}" data-needed203="{{ entry.needed203 }}" data-capacity202="{{ shiptypes[202].capacity }}" data-capacity203="{{ shiptypes[203].capacity }}" aria-label="{{ LNG.tech[203]|e('html_attr') }}">{{ icon('truck') }}</button>
+              </span>
             </td>
           </tr>
       {% endfor %}
@@ -289,7 +293,7 @@
       {% for elementID, fleetArray in shiptypes %}
         <tr>
           <td colspan="2">{{ LNG.tech[fleetArray.id] }}</td>
-          <td colspan="1" class="num"><input id="ship_{{ fleetArray.id }}" type="number" value="0"></td>
+          <td colspan="1" class="num"><input id="ship_{{ fleetArray.id }}" type="number" inputmode="numeric" value="0"></td>
         </tr>
       {% endfor %}
 

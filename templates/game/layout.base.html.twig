@@ -3,6 +3,7 @@
 <html lang="{{ html_lang(lang) }}" data-dialog-ok="{{ LNG.dialog_ok }}" data-dialog-cancel="{{ LNG.dialog_cancel }}">
 <head>
   <meta charset="utf-8">
+  {% include 'shared/page_transition.html.twig' %}
   {# pages live at /game/<page>: relative URLs (assets, ./, game/...) keep resolving against the universe directory #}
   <base href="{{ basepath }}{{ app.request.attributes.get('uni') }}">
   {{ csrf_meta() }}
@@ -20,8 +21,9 @@
     <meta http-equiv="refresh" content="{{ gotoinsec }};URL={{ goto }}">
   {% endif %}
   {% include 'shared/icons.html.twig' with {p: './'} only %}
-  {# the wordmark font is used by every page (top bar): fetch it with the CSS instead of after the first layout #}
+  {# the wordmark font and icon sprite are used by every page (top bar + menu): fetch them with the CSS instead of after first layout #}
   <link rel="preload" href="./styles/resource/fonts/michroma/michroma-eu.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ icon_sprite_url() }}" as="image" type="image/svg+xml">
 
   {# cascade layers (declared in base.css): reset, base, contract, theme, legacy.content, components, pages,
      theme-extras, utilities; game.css (shell) stays unlayered. A theme only sets --theme-* tokens. #}

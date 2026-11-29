@@ -127,10 +127,10 @@
     overflow-x: auto; overflow-wrap: anywhere; color: var(--c-text);
   }
   @media (max-width: 40rem) {
-    .mail__row { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .mail__row { grid-template-columns: auto minmax(0, 1fr); }
     .mail__dot { display: none; }
     .mail__time { grid-column: 2; grid-row: 2; }
-    .mail__tools { grid-column: 3; grid-row: 1 / span 2; }
+    .mail__tools { grid-column: 1 / -1; grid-row: 3; justify-content: flex-end; flex-wrap: wrap; }
     .mail__body { padding-inline-start: var(--pad); }
   }
 

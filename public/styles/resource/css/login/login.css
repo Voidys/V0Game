@@ -412,12 +412,6 @@
   @media (width <= 64rem) {
     .home { --home-cols: minmax(0, 1fr) minmax(18rem, 20rem); --home-gap: var(--space-4); }
   }
-  /* tablets and phones: one column; news and explore side by side until phone width */
-  @media (width <= 48rem) {
-    .home__top, .home__more { grid-template-columns: minmax(0, 1fr); }
-    .home__side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-    .hero { max-width: none; padding-top: 0; }
-  }
   @media (width <= 60rem) {
     .home { padding-top: var(--space-5); }
     /* brand · language · toggle in one row, the menu opens below as a full-width list */
@@ -427,6 +421,12 @@
     .site-nav { display: none; order: 10; flex-direction: column; flex-wrap: nowrap; gap: 0; width: 100%; margin: 0 0 var(--space-2); border-top: 1px solid var(--theme-line); }
     .nav-open .site-nav { display: flex; }
     .site .site-nav a { min-height: 2.75rem; padding: 0 var(--space-2); border-radius: 0; border-bottom: 1px solid var(--theme-line); }
+  }
+  /* tablets and phones: one column; news and explore side by side until phone width */
+  @media (width <= 48rem) {
+    .home__top, .home__more { grid-template-columns: minmax(0, 1fr); }
+    .home__side { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .hero { max-width: none; padding-top: 0; }
   }
   @media (width <= 40rem) {
     .home__side { grid-template-columns: minmax(0, 1fr); }
@@ -444,8 +444,10 @@
     .page-card > .panel__body { padding: var(--space-4); }
     .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .facts dd { margin-bottom: var(--space-3); }
-    /* phones: 16px controls, so iOS does not zoom into focused fields */
-    .site :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { font-size: 1rem; }
+  }
+  @media (width <= 40rem), (pointer: coarse) {
+    /* phones & touch: 16px controls, so iOS does not zoom into focused fields */
+    .site :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"]), select, textarea) { font-size: max(1rem, 16px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .site .link-list__chevron { transition: none; }

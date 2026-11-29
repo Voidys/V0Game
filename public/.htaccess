@@ -19,12 +19,11 @@ AddCharset utf-8 .css .js .xml .json .rss .atom
 </IfModule>
 
 <IfModule mod_headers.c>
-    # CSS and JS URLs carry a version (?v=<git hash> or the file mtime, see layout.base.html.twig and the import map):
-    # they never change under the same URL, so the browser keeps them without asking again. Unversioned ones keep
-    # revalidating. Local DDEV hosts are excluded: there the git hash does not change between edits.
+    # CSS and JS URLs carry a version (?v=<git hash> in prod, + newest mtime in dev, or per-file mtime in the import map):
+    # they never change under the same URL, so the browser keeps them without asking again. Unversioned ones keep revalidating.
     <FilesMatch "\.(css|js|mjs)$">
-        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)v=/ && %{HTTP_HOST} !~ /\.ddev\.site(:[0-9]+)?$/"
-        Header set Cache-Control "no-cache" "expr=!(%{QUERY_STRING} =~ /(^|&)v=/) || %{HTTP_HOST} =~ /\.ddev\.site(:[0-9]+)?$/"
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)v=/"
+        Header set Cache-Control "no-cache" "expr=!(%{QUERY_STRING} =~ /(^|&)v=/)"
     </FilesMatch>
     # images may come as their WebP copy depending on the Accept header (see the rewrite below)
     <FilesMatch "\.(png|jpe?g|gif|webp)$">
@@ -42,7 +41,7 @@ AddCharset utf-8 .css .js .xml .json .rss .atom
     </FilesMatch>
     # versioned images and the icon sprite (?v=<mtime>, e.g. srcset variants, lucide.svg): immutable as well
     <FilesMatch "\.(png|jpe?g|gif|webp|svg|woff2?)$">
-        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)v=/ && %{HTTP_HOST} !~ /\.ddev\.site(:[0-9]+)?$/"
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)v=/"
     </FilesMatch>
 </IfModule>
 

@@ -24,7 +24,7 @@
       <label><input type="checkbox" name="metal" value="1" checked> {{ LNG.tech[901] }}</label>
       <label><input type="checkbox" name="crystal" value="1" checked> {{ LNG.tech[902] }}</label>
       <label><input type="checkbox" name="deuterium" value="1" checked> {{ LNG.tech[903] }}</label>
-      <label>{{ LNG.emp_collect_keep }} <input type="number" name="keep" value="0" min="0" step="1000" class="num"></label>
+      <label>{{ LNG.emp_collect_keep }} <input type="number" inputmode="numeric" name="keep" value="0" min="0" step="1000" class="num"></label>
       <button type="submit" class="btn--primary">{{ icon('truck') }}<span>{{ LNG.emp_collect_preview }}</span></button>
     </form>
   </section>

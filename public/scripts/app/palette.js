@@ -137,8 +137,11 @@ function build() {
   input.setAttribute('role', 'combobox');
   input.setAttribute('aria-expanded', 'true');
   input.setAttribute('aria-controls', 'palette-list');
-  input.placeholder = uiText('palette_placeholder');
-  input.setAttribute('aria-label', input.placeholder);
+  const fullPlaceholder = uiText('palette_placeholder');
+  input.placeholder = window.matchMedia('(max-width: 30rem)').matches
+    ? fullPlaceholder.replace(/\s*\([^)]*\)/, '')
+    : fullPlaceholder;
+  input.setAttribute('aria-label', fullPlaceholder);
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'palette-close';
@@ -180,6 +183,7 @@ function build() {
     if (row) run(Number(row.dataset.index));
   });
   list.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
     const row = event.target instanceof Element ? event.target.closest('li[data-index]') : null;
     if (row && Number(row.dataset.index) !== selected) select(Number(row.dataset.index), false);
   });
@@ -197,11 +201,11 @@ function select(index, scroll = true) {
   });
 }
 
+/** Redraws the palette list grouped by heading and keeps the selection in range. */
 function render() {
   shown = filter(input.value);
   list.replaceChildren();
   if (shown.length === 0) {
-/** Redraws the palette list grouped by heading and keeps the selection in range. */
     const none = document.createElement('li');
     none.className = 'palette-empty';
     none.setAttribute('role', 'presentation');

@@ -16,6 +16,10 @@
   .toolbar .control-group > label { color: var(--c-muted); font-size: var(--fs-sm); }
   .toolbar .control-group > select { inline-size: auto; max-inline-size: 100%; }
   @media (max-width: 40rem) {
+    .stats-table th:first-child,
+    .stats-table .rank-delta-col,
+    .stats-table th.act,
+    .stats-table td:nth-child(3) { inline-size: auto; }
     #stats.toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
     #stats.toolbar .control-group { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-1); min-inline-size: 0; }
     #stats.toolbar .control-group > label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; }

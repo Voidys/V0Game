@@ -6,6 +6,7 @@
 <html lang="{{ html_lang(app.request.locale) }}">
 <head>
   <meta charset="utf-8">
+  {% include 'shared/page_transition.html.twig' %}
   {{ csrf_meta() }}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0d11">
@@ -22,7 +23,7 @@
   <link rel="stylesheet" href="{{ base }}/styles/theme/v0game/theme.css?v={{ asset_version }}">
   <link rel="stylesheet" href="{{ base }}/styles/resource/css/login/login.css?v={{ asset_version }}">
   <link rel="stylesheet" href="{{ base }}/styles/resource/css/app/rte.css?v={{ asset_version }}">
-  <script type="module" src="{{ base }}/scripts/login/main.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="{{ base }}/scripts/login/main.js?v={{ asset_version }}"></script>
   {% block script %}{% endblock %}
 </head>
 <body id="{% block page_id %}overview{% endblock %}" class="site site--normal">

@@ -121,13 +121,13 @@
     /* occupied position: planet + moon, player + alliance tag + debris on one line, the actions right-aligned below */
     .galaxy-table tbody tr {
       display: grid;
-      grid-template-columns: 2rem minmax(0, max-content) minmax(0, 1fr) auto;
+      grid-template-columns: 2rem minmax(0, 1fr) minmax(0, auto) auto;
       grid-template-areas:
         "pos planet planet moon"
         "pos player alliance debris"
         "actions actions actions actions";
       align-items: center;
-      gap: var(--space-1) var(--space-3);
+      gap: var(--space-1) var(--space-2);
       padding: var(--space-3) var(--pad);
       border-block-end: 1px solid var(--c-border);
     }
@@ -151,15 +151,15 @@
 
     /* free / destroyed positions, pirate base, the extra rows: one slim line */
     .galaxy-table tr:is(.is-empty, .galaxy-pirate) {
-      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      grid-template-columns: 2rem minmax(0, 1fr) auto auto;
       grid-template-areas: none;
       padding-block: var(--space-2);
     }
     .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td { grid-area: auto; grid-row: 1; align-self: center; }
     .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td.galaxy-pos { grid-column: 1; padding-block-start: 0; }
-    .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td:not(.galaxy-pos):not(.galaxy-actions) { grid-column: 2; }
-    .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td.galaxy-debris { grid-column: 3; }
-    .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td.galaxy-actions { grid-column: 3; margin: 0; }
+    .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td:not(.galaxy-pos):not(.galaxy-debris):not(.galaxy-actions) { grid-column: 2; }
+    .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td.galaxy-debris { grid-column: 3; justify-self: end; }
+    .galaxy-table tr:is(.is-empty, .galaxy-pirate) > td.galaxy-actions { grid-column: 4; justify-self: end; margin: 0; }
 
     .galaxy-sync { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); justify-content: stretch; }
     .galaxy-sync__upload { grid-column: 1 / -1; }
@@ -173,6 +173,14 @@
     .fleet-dock .reason { flex: 1 0 100%; order: -1; margin: 0; font-size: var(--fs-sm); }
     /* focused fields scroll clear of the docked bar and the tab bar */
     html:has(.fleet-dock) { scroll-padding-block-end: calc(var(--tabbar-h, 0px) + 7rem); }
+    /* fleet resources preload: fill each column instead of shrinking to 80px */
+    .content input.fleet-amount--fill { inline-size: 100%; min-inline-size: 0; padding-inline: var(--space-2); }
+    /* fleet step 1 colony & system places: stack multi-column fixed tables cleanly */
+    .content table.table-fixed:not(.shortcut),
+    .content table.table-fixed:not(.shortcut) tbody { display: block; inline-size: 100%; }
+    .content table.table-fixed:not(.shortcut) tr { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .content table.table-fixed:not(.shortcut) td { display: block; inline-size: 100%; }
+    .content table.table-fixed:not(.shortcut) td:empty { display: none; }
   }
 
   /* ---------------------------------------------------------------- fleet: shared bits */
@@ -186,7 +194,7 @@
   .fleet-repeat .icon { inline-size: 0.95rem; block-size: 0.95rem; }
   /* wide layout: icon only (label for screen readers), the order column is already the widest; phones show the text */
   td.fl-act .fleet-repeat > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (max-width: 43.6875rem) { .flyingFleets tr.fleet-row > td.fl-act { block-size: auto; min-block-size: 0; } td.fl-act .fleet-repeat > span { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; } }
+  @media (max-width: 40rem) { .flyingFleets tr.fleet-row > td.fl-act { block-size: auto; min-block-size: 0; } td.fl-act .fleet-repeat > span { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; } }
   .fleet-eta { margin-inline-start: var(--space-2); color: var(--c-muted); font: var(--fs-xs) var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .fleet-split { align-items: stretch; }
   .fleet-split > .panel { min-inline-size: 0; }

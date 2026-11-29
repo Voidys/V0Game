@@ -72,9 +72,9 @@
             {% if id == constant('SHIP_SOLSAT') %}
               <td class="num">–<input type="hidden" value="{{ _self.value(battleinput, slot, 0, id) }}" name="battleinput[{{ slot }}][0][{{ id }}]"></td>
             {% else %}
-              <td class="num"><input type="number" min="0" value="{{ _self.value(battleinput, slot, 0, id) }}" name="battleinput[{{ slot }}][0][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_atter }})"></td>
+              <td class="num"><input type="number" inputmode="numeric" min="0" value="{{ _self.value(battleinput, slot, 0, id) }}" name="battleinput[{{ slot }}][0][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_atter }})"></td>
             {% endif %}
-            <td class="num"><input type="number" min="0" value="{{ _self.value(battleinput, slot, 1, id) }}" name="battleinput[{{ slot }}][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
+            <td class="num"><input type="number" inputmode="numeric" min="0" value="{{ _self.value(battleinput, slot, 1, id) }}" name="battleinput[{{ slot }}][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
           </tr>
         {% endfor %}
       </table></section>
@@ -85,8 +85,8 @@
           {% for id in [109, 110, 111] %}
             <tr>
               <td>{{ _self.unit(id) }}</td>
-              <td class="num"><input type="number" min="0" class="sim-level" value="{{ _self.value(battleinput, slot, 0, id) }}" name="battleinput[{{ slot }}][0][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_atter }})"></td>
-              <td class="num"><input type="number" min="0" class="sim-level" value="{{ _self.value(battleinput, slot, 1, id) }}" name="battleinput[{{ slot }}][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
+              <td class="num"><input type="number" inputmode="numeric" min="0" class="sim-level" value="{{ _self.value(battleinput, slot, 0, id) }}" name="battleinput[{{ slot }}][0][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_atter }})"></td>
+              <td class="num"><input type="number" inputmode="numeric" min="0" class="sim-level" value="{{ _self.value(battleinput, slot, 1, id) }}" name="battleinput[{{ slot }}][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
             </tr>
           {% endfor %}
         </table></section>
@@ -99,7 +99,7 @@
               <tr>
                 <td>{{ _self.unit(id) }}</td>
                 <td class="num">–<input type="hidden" value="{{ _self.value(battleinput, slot, 0, id) }}" name="battleinput[{{ slot }}][0][{{ id }}]"></td>
-                <td class="num"><input type="number" min="0" value="{{ _self.value(battleinput, slot, 1, id) }}" name="battleinput[{{ slot }}][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
+                <td class="num"><input type="number" inputmode="numeric" min="0" value="{{ _self.value(battleinput, slot, 1, id) }}" name="battleinput[{{ slot }}][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
               </tr>
             {% endfor %}
           </table></section>
@@ -110,7 +110,7 @@
               <tr>
                 <td>{{ _self.unit(id) }}</td>
                 <td class="num">–<input type="hidden" value="{{ battleinput[0][0][id]|default(0) }}" name="battleinput[0][0][{{ id }}]"></td>
-                <td class="num"><input type="number" min="0" value="{{ _self.value(battleinput, 0, 1, id) }}" name="battleinput[0][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
+                <td class="num"><input type="number" inputmode="numeric" min="0" value="{{ _self.value(battleinput, 0, 1, id) }}" name="battleinput[0][1][{{ id }}]" aria-label="{{ LNG.tech[id] }} ({{ LNG.bs_deffer }})"></td>
               </tr>
             {% endfor %}
           </table></section>

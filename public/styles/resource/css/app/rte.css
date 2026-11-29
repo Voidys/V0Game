@@ -70,6 +70,10 @@
     font: 0.8125rem/1.5 var(--font-mono, monospace);
     resize: vertical;
   }
+  @media (pointer: coarse) {
+    .rte__btn { min-width: 2.75rem; min-height: 2.75rem; }
+    .rte__area, .rte .rte__source { font-size: max(1rem, 16px); }
+  }
 
   /* rendered rich text (editor area shares it): calm reading type, modest headings, readable line length */
   .rich-text { max-width: 76ch; color: #c9d1db; line-height: 1.65; }

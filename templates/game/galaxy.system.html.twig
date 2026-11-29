@@ -14,7 +14,7 @@
         <th colspan="2">{{ LNG.gl_missil_launch }} [{{ galaxy }}:{{ system }}:{{ planet }}] {{ LNG.gl_missil_flytime }}: <span id="irakFlyTime">{{ duration }}</span></th>
       </tr>
       <tr>
-        <td>{{ LNG.format('gl_missil_to_launch', currentmip) }} <span class="control-group"><input type="number" name="SendMI" maxlength="7"> <a href="#" data-action="missiles-max">{{ LNG.fl_max }}</a></span></td>
+        <td>{{ LNG.format('gl_missil_to_launch', currentmip) }} <span class="control-group"><input type="number" inputmode="numeric" name="SendMI" maxlength="7"> <a href="#" data-action="missiles-max">{{ LNG.fl_max }}</a></span></td>
         <td>{{ LNG.gl_objective }}:
           {{ forms.html_options({'name': 'Target', 'options': missileSelector}) }}
         </td>
@@ -31,6 +31,7 @@
 
   <section class="panel panel--flush">
     {{ ui.panel_head(LNG.gl_solar_system ~ ' ' ~ galaxy ~ ' : ' ~ system, '(' ~ planetcount ~ ')') }}
+    <div class="table-scroll">
     <table class="data galaxy-table">
       <thead>
         <tr>
@@ -181,6 +182,7 @@
         {% endif %}
       </tbody>
     </table>
+    </div>
   </section>
 
   <section class="panel">

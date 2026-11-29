@@ -13,6 +13,7 @@
 	{% if who == 1 and RangeList|filter(r => r.id == CUser_id)|length %}<span class="toolbar__spacer"></span><a class="button btn-sm" href="#my-rank">{{ icon('user') }}{{ LNG.st_my_rank }}</a>{% endif %}
 </form>
 <section class="panel panel--flush">
+	<div class="table-scroll">
 	<table class="data stats-table">
 	{% if who == 1 %}
 		{% include 'game/shared.statistics.playerTable.html.twig' %}
@@ -20,6 +21,7 @@
 		{% include 'game/shared.statistics.allianceTable.html.twig' %}
 	{% endif %}
 	</table>
+	</div>
 	<div class="panel__foot stats-legend">
 		<span><span class="tag tag--warn">{{ LNG.gl_short_newbie }}</span> {{ LNG.st_legend_noob }}</span>
 		<span><span class="tag tag--info">{{ LNG.gl_short_vacation }}</span> {{ LNG.gl_vacation }}</span>

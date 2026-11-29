@@ -3,6 +3,7 @@
 <html lang="{{ html_lang(lang) }}" data-dialog-ok="{{ LNG.dialog_ok }}" data-dialog-cancel="{{ LNG.dialog_cancel }}">
 <head>
   <meta charset="utf-8">
+  {% include 'shared/page_transition.html.twig' %}
   {# asset and page links below are relative to the universe directory, whatever the depth of the path route #}
   <base href="{{ app.request.basePath }}/{{ app.request.attributes.get('uni') }}">
   {{ csrf_meta() }}
@@ -25,10 +26,10 @@
     .colorNeutral { color: {{ signalColors.colorNeutral|default('var(--c-warning)') }}; }
   </style>
   {% include 'shared/page_config.html.twig' %}
-  <script type="module" src="./scripts/page/config.js?v={{ asset_version }}"></script>
-  <script type="module" src="./scripts/app/main.js?v={{ asset_version }}"></script>
-  <script type="module" src="./scripts/admin/main.js?v={{ asset_version }}"></script>
-  <script type="module" src="./scripts/app/rte.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="./scripts/page/config.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="./scripts/app/main.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="./scripts/admin/main.js?v={{ asset_version }}"></script>
+  <script type="module" blocking="render" src="./scripts/app/rte.js?v={{ asset_version }}"></script>
   {# classic page scripts (game/, base/) #}
   {% for scriptname in scripts %}
     <script src="./scripts/game/{{ scriptname }}?v={{ asset_version }}"></script>

@@ -123,7 +123,7 @@
   }
 
   /* ---------------------------------------------------------------- shortcut sheet */
-  .sheet { inline-size: min(28rem, calc(100vw - 2rem)); margin-inline: auto; }
+  .sheet { inline-size: min(28rem, calc(100vw - 2rem)); max-block-size: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; margin-inline: auto; }
   .sheet-title { margin: 0; padding: var(--space-3) var(--space-4); border-block-end: 1px solid var(--c-border); font-size: var(--fs-md); }
   .shortcuts { display: grid; margin: 0; padding: var(--space-2) var(--space-4) var(--space-4); }
   .shortcuts > div { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding-block: var(--space-2); }
@@ -133,11 +133,14 @@
 
   /* ---------------------------------------------------------------- toasts (NotifyBox) */
   .notify {
-    display: flex; align-items: center; gap: var(--space-3); min-inline-size: 16rem;
+    display: flex; align-items: center; gap: var(--space-3); min-inline-size: min(16rem, calc(100vw - 2 * var(--space-4)));
+    max-inline-size: calc(100vw - 2 * var(--space-4));
     background: var(--c-panel-2); border: 1px solid var(--c-border-strong); border-radius: var(--r);
     box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.45);
     animation: toast-in var(--t-med) var(--ease-out);
   }
+  html:has(dialog[open]),
+  html:has(.pop:popover-open) { overflow: hidden; }
   .notify .icon { color: var(--c-accent); }
   .notify .toast-action {
     margin-inline-start: auto; padding: var(--space-1) var(--space-2); background: none; color: var(--c-text);

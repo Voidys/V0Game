@@ -14,7 +14,7 @@
         {% set ID = List.element %}
         {% set ctime = ctime + (loop.first ? List.resttime : List.time) %}
         <li class="build-queue__item{% if loop.first %} is-active{% endif %}">
-          <img class="build-queue__img" src="{{ theme_asset('gebaeude/' ~ ID ~ '.gif') }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+          <img class="build-queue__img" src="{{ theme_asset('gebaeude/' ~ ID ~ '.gif') }}" alt="" width="40" height="40">
           <div class="build-queue__main">
             <span class="build-queue__name{% if loop.first %} onlist{% endif %}">{{ LNG.tech[ID] }} <span class="lvl">{{ List.level }}</span>{% if List.destroy is defined and List.destroy %} {{ LNG.bd_dismantle }}{% endif %}{% if List.planet %} @ {{ List.planet }}{% endif %}</span>
             <span class="build-queue__meta">

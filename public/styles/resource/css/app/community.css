@@ -93,7 +93,7 @@ td.empty-state-cell { padding: 0; }
 .settings-tabs .tabs__tab.has-changes::after { content: ""; display: inline-block; inline-size: 0.4rem; block-size: 0.4rem; margin-inline-start: 0.4rem; border-radius: 50%; background: var(--c-accent); vertical-align: middle; }
 
 /* ---- ranks table on phones: the name column stays visible while the permission columns scroll */
-.rank-table td:nth-child(2), .rank-table tr:nth-child(2) td:nth-child(2) { position: sticky; inset-inline-start: 0; background: var(--c-bg-2, #0d1218); z-index: 1; }
+.rank-table :is(th, td):nth-child(2) { position: sticky; inset-inline-start: 0; background: var(--c-bg-2, #0d1218); z-index: 1; }
 
 /* ---- changelog: collapsible entries, no horizontal overflow */
 .changelog-text, .changelog-entry { overflow-wrap: anywhere; }

@@ -48,20 +48,20 @@
               <option value="3">{{ LNG.tech[903] }}</option>
             </select>
           </td>
-          <td class="num"><span class="control-group"><a href="#" data-action="max-trade-offer">{{ LNG.fl_max }}</a> <input id="tradeOfferAmount" type="number" class="fleet-amount num"></span></td>
+          <td class="num"><span class="control-group"><a href="#" data-action="max-trade-offer">{{ LNG.fl_max }}</a> <input id="tradeOfferAmount" type="number" inputmode="numeric" class="fleet-amount num"></span></td>
         </tr>
         {% else %}
         <tr>
           <td>{{ LNG.tech[901] }}</td>
-          <td class="num"><span class="control-group"><a href="#" data-action="max-resource" data-resource="metal">{{ LNG.fl_max }}</a> <input name="metal" data-on-change="calc-capacity" type="number" class="fleet-amount num"></span></td>
+          <td class="num"><span class="control-group"><a href="#" data-action="max-resource" data-resource="metal">{{ LNG.fl_max }}</a> <input name="metal" data-on-change="calc-capacity" type="number" inputmode="numeric" class="fleet-amount num"></span></td>
         </tr>
         <tr>
           <td>{{ LNG.tech[902] }}</td>
-          <td class="num"><span class="control-group"><a href="#" data-action="max-resource" data-resource="crystal">{{ LNG.fl_max }}</a> <input name="crystal" data-on-change="calc-capacity" type="number" class="fleet-amount num"></span></td>
+          <td class="num"><span class="control-group"><a href="#" data-action="max-resource" data-resource="crystal">{{ LNG.fl_max }}</a> <input name="crystal" data-on-change="calc-capacity" type="number" inputmode="numeric" class="fleet-amount num"></span></td>
         </tr>
         <tr>
           <td>{{ LNG.tech[903] }}</td>
-          <td class="num"><span class="control-group"><a href="#" data-action="max-resource" data-resource="deuterium">{{ LNG.fl_max }}</a> <input name="deuterium" data-on-change="calc-capacity" type="number" class="fleet-amount num"></span></td>
+          <td class="num"><span class="control-group"><a href="#" data-action="max-resource" data-resource="deuterium">{{ LNG.fl_max }}</a> <input name="deuterium" data-on-change="calc-capacity" type="number" inputmode="numeric" class="fleet-amount num"></span></td>
         </tr>
         {% endif %}
         <tr>
@@ -113,7 +113,7 @@
         </tr>
         <tr>
           <td>{{ LNG.market_p_cost_amount }}</td>
-          <td><input name="exchange" type="number" class="fleet-amount num"></td>
+          <td><input name="exchange" type="number" inputmode="numeric" class="fleet-amount num"></td>
         </tr>
         <tr>
           <td>{{ LNG.market_p_ratio }}</td>

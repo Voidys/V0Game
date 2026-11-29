@@ -19,7 +19,7 @@
   font-family: "Michroma";
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   /* same subset as the public site (login.css) */
   src: url("../../fonts/michroma/michroma-eu.woff2") format("woff2");
   unicode-range: U+0020-007E, U+00A0-00FF, U+0104-0107, U+0118-0119, U+011E-011F, U+0130-0131, U+0141-0144, U+0152-0153, U+015A-015B, U+015E-015F, U+0178-017C, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122;
@@ -171,6 +171,8 @@
   textarea { min-block-size: var(--control-h, 2.125rem); }
   /* selects: no UA arrow, one chevron in every theme (two gradients, so it follows the muted text token) */
   select:not([multiple], [size]) {
+    -webkit-appearance: none;
+    -moz-appearance: none;
     appearance: none;
     padding-inline-end: 2rem;
     background-image: linear-gradient(45deg, transparent 50%, var(--c-muted) 50%), linear-gradient(135deg, var(--c-muted) 50%, transparent 50%);
@@ -179,6 +181,7 @@
     background-repeat: no-repeat;
     text-overflow: ellipsis;
   }
+  select:not([multiple], [size])::picker-icon { display: none; }
   select:is([multiple], [size]) { padding-block: var(--space-1); }
   select option { padding-block: var(--space-1); }
   textarea { padding-block: var(--space-2); }
@@ -482,9 +485,10 @@
 
   .notify {
     position: fixed;
-    right: var(--space-4);
+    right: max(var(--space-4), env(safe-area-inset-right, 0px));
     bottom: var(--space-4);
     z-index: 1100;
+    max-inline-size: calc(100vw - 2 * var(--space-4));
     padding: var(--space-3) var(--space-4);
     border: 0.0625rem solid var(--c-border-strong);
     border-radius: var(--radius);
@@ -533,6 +537,7 @@
     position: absolute;
     z-index: 900;
     min-width: 14rem;
+    max-width: calc(100vw - 1rem);
     max-height: 18rem;
     margin: 0.125rem 0 0;
     padding: var(--space-1) 0;
@@ -546,6 +551,9 @@
   .autocomplete__category { padding: var(--space-1) var(--space-3); font-size: var(--fs-xs); color: var(--c-muted); text-transform: uppercase; letter-spacing: 0.04em; }
   .autocomplete__item { padding: var(--space-1) var(--space-3); cursor: pointer; }
   .autocomplete__item:hover, .autocomplete__item.is-active { background: var(--c-accent-soft); }
+  @media (pointer: coarse) {
+    .autocomplete__item { display: flex; align-items: center; min-block-size: 2.75rem; }
+  }
 
   /* ---------------------------------------------------------------- progress */
   progress {

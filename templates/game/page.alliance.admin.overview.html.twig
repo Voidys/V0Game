@@ -75,11 +75,11 @@
 	</tr>
 	<tr>
 		<td><label for="f_ally_max_members">{{ LNG.al_set_max_members }}</label></td>
-		<td>{{ ally_members }} / <input type="number" min="1" id="f_ally_max_members" name="ally_max_members" value="{{ ally_max_members }}"></td>
+		<td>{{ ally_members }} / <input type="number" inputmode="numeric" min="1" id="f_ally_max_members" name="ally_max_members" value="{{ ally_max_members }}"></td>
 	</tr>
 	<tr>
 		<td><label for="f_request_min_points">{{ LNG.al_manage_request_min_points }}</label></td>
-		<td><input type="number" min="0" id="f_request_min_points" name="request_min_points" value="{{ ally_request_min_points }}"></td>
+		<td><input type="number" inputmode="numeric" min="0" id="f_request_min_points" name="request_min_points" value="{{ ally_request_min_points }}"></td>
 	</tr>
 	{% if isLeader and chatEnabled %}
 	<tr>

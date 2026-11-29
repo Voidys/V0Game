@@ -4,6 +4,7 @@
 {% macro members(tableId, title, titleUrl, list, LNG, rights, selfId, ShortStatus) %}
 <section class="panel panel--flush">
 	<header class="panel__head"><h2>{% if titleUrl %}<a href="{{ titleUrl }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h2><span class="badge">{{ list|length }}</span></header>
+	<div class="table-scroll">
 	<table class="data" id="{{ tableId }}" data-sortable>
 		<thead>
 			<tr>
@@ -32,6 +33,7 @@
 		{% endfor %}
 		</tbody>
 	</table>
+	</div>
 </section>
 {% endmacro %}
 {% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}

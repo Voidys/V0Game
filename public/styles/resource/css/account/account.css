@@ -255,6 +255,12 @@
     .acc-main { padding: var(--space-4) var(--space-3); }
     .universe-grid { grid-template-columns: minmax(0, 1fr); }
   }
+  @media (pointer: coarse) {
+    input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"]),
+    select,
+    textarea { font-size: max(1rem, 16px); }
+    .board-vote__btn { display: inline-grid; place-items: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
   }

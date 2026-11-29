@@ -103,6 +103,7 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
         $functions[] = new TwigFunction('theme_srcset', $this->themeSrcset(...));
         $functions[] = new TwigFunction('php_date', 'date');
         $functions[] = new TwigFunction('icon', $this->icon(...), ['is_safe' => ['all']]);
+        $functions[] = new TwigFunction('icon_sprite_url', $this->iconSpriteUrl(...));
         $functions[] = new TwigFunction('html_lang', $this->htmlLang(...));
 
         return $functions;
@@ -190,7 +191,13 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
             : ' role="img" aria-label="' . self::escape($label) . '"';
 
         return '<svg class="icon' . ($class !== '' ? ' ' . self::escape($class) : '') . '"' . $a11y . '>'
-            . '<use href="' . $this->assetBase() . 'styles/resource/icons/lucide.svg?v=' . self::spriteVersion() . '#i-' . self::escape($name) . '"></use></svg>';
+            . '<use href="' . $this->iconSpriteUrl() . '#i-' . self::escape($name) . '"></use></svg>';
+    }
+
+    /** Versioned URL of the Lucide SVG sprite, for <link rel="preload"> and icon() <use> references */
+    public function iconSpriteUrl(): string
+    {
+        return $this->assetBase() . 'styles/resource/icons/lucide.svg?v=' . self::spriteVersion();
     }
 
     /** relative path to the site root: the installer (/install/) lives one level down, every other page is addressed from the root */

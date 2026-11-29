@@ -223,9 +223,49 @@ final class GameExtension extends AbstractExtension implements GlobalsInterface
         return new Markup('<script type="importmap" nonce="' . $this->nonce->value() . '">' . $json . '</script>', 'UTF-8');
     }
 
-    /** @return array{asset_version: string} short git hash, appended to static asset URLs for cache busting */
+    /** @return array{asset_version: string} short git hash (plus newest CSS/JS mtime in debug), appended to static asset URLs for cache busting */
     public function getGlobals(): array
     {
-        return ['asset_version' => $this->runtime->gitVersion];
+        $version = $this->runtime->gitVersion;
+        if ($this->debug) {
+            $version .= '-' . $this->devAssetMtime();
+        }
+
+        return ['asset_version' => $version];
+    }
+
+    /**
+     * Newest modification time across the CSS and JS trees, used only in debug mode so local edits bust
+     * immutable browser caches immediately without disabling caching between page loads.
+     */
+    private function devAssetMtime(): int
+    {
+        static $latest = null;
+        if ($latest !== null) {
+            return $latest;
+        }
+
+        $max = 0;
+        foreach (['public/styles/resource/css', 'public/scripts'] as $dir) {
+            $root = ProjectPaths::ROOT . $dir;
+            if (!is_dir($root)) {
+                continue;
+            }
+            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+            foreach ($files as $file) {
+                $mtime = $file->getMTime();
+                if ($mtime > $max) {
+                    $max = $mtime;
+                }
+            }
+        }
+        foreach (glob(ProjectPaths::ROOT . 'public/styles/theme/*/*.css') ?: [] as $file) {
+            $mtime = SafeFile::mtime($file);
+            if ($mtime > $max) {
+                $max = $mtime;
+            }
+        }
+
+        return $latest = $max;
     }
 }

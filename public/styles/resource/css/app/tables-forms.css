@@ -235,8 +235,29 @@
   @media (max-width: 40rem) {
     /* phones: narrower amount fields, so "amount + max" groups fit their cells */
     :is(.content, .modal) { --cell-pad-x: var(--space-2); --control-w: 100%; --control-num-w: 5rem; }
+    :is(.content, .modal) input.coord { width: 3.5rem; }
     :is(.content, .modal) table.form-table :is(td, th):first-child:not(:only-child) { width: auto; }
     /* stack two-column label|control form rows cleanly (keep single-checkbox rows side-by-side like mobile toggles) */
+    :is(.content, .modal) table.form-table:has(> tbody > tr > td:nth-child(2)):not(:has(> tbody > tr > td:nth-child(3))),
+    :is(.content, .modal) table.form-table:has(> tbody > tr > td:nth-child(2)):not(:has(> tbody > tr > td:nth-child(3))) > tbody {
+      display: block;
+      inline-size: 100%;
+    }
+    :is(.content, .modal) table.form-table:has(> tbody > tr > td:nth-child(2)):not(:has(> tbody > tr > td:nth-child(3))) > tbody > tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-1) var(--space-3);
+      padding: var(--space-2) var(--space-3);
+      border-block-end: 1px solid var(--c-border);
+    }
+    :is(.content, .modal) table.form-table:has(> tbody > tr > td:nth-child(2)):not(:has(> tbody > tr > td:nth-child(3))) > tbody > tr > :is(th, td) {
+      padding: 0;
+      min-inline-size: 0;
+    }
+    :is(.content, .modal) table.form-table:has(> tbody > tr > td:nth-child(2)):not(:has(> tbody > tr > td:nth-child(3))) > tbody > tr > :is(th, td):only-child {
+      grid-column: 1 / -1;
+    }
     :is(.content, .modal) table.form-table tr:has(> td:nth-child(2)):not(:has(> td:nth-child(3))):not(:has(> td:nth-child(2) > input[type="checkbox"]:only-child)) {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -569,35 +590,28 @@
   .content .fleet-select td[aria-sort="descending"] .sort-link::after { opacity: 1; }
   .content .fleet-select td[aria-sort="ascending"] .sort-link::after { opacity: 1; border-block-start: 0; border-block-end: 0.35em solid currentColor; }
   .content .fleet-select .control-group { gap: 0.375rem; }
-  @media (max-width: 64rem) {
-    .content .fleet-select .fl-col-speed, .content .fleet-select .fl-col-cap { display: none; }
-    .content .fleet-select .ship-meta { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
-  }
-  @media (max-width: 40rem) {
-    .content .fleet-select td:not(:first-child) { white-space: normal; }
-    .content .fleet-select td.num:has(.control-group) { white-space: nowrap; }
-    .content .fleet-select .fleet-amount { inline-size: 3.75rem; padding-inline: 0.25rem; }
-    .content .fleet-select .fleet-select__head > td { letter-spacing: 0; font-size: 0.75rem; padding-inline: 0.25rem; }
-    .content .fleet-select td.num:has(.control-group) { padding-inline: 0.125rem; }
-    .content .fleet-select .control-group { gap: 0.125rem; }
-    .content .fleet-bonus :is(th, td) { white-space: normal; overflow-wrap: anywhere; hyphens: auto; letter-spacing: 0; }
-  }
   .content .fleet-select .ship-meta .icon { inline-size: 0.875em; block-size: 0.875em; vertical-align: -0.1em; }
   /* the sortable headers may wrap on tablets so the table never outgrows its form */
-  @media (max-width: 64rem) {
+  @media (max-width: 60rem) {
+    .content .fleet-select .fl-col-speed, .content .fleet-select .fl-col-cap { display: none; }
+    .content .fleet-select .ship-meta { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
     .content .fleet-select .fleet-select__head > td:not(.fl-col-exp) { white-space: normal; overflow-wrap: break-word; vertical-align: bottom; }
     .content .fleet-select .fleet-select__head .sort-link { white-space: inherit; text-align: inherit; }
   }
   @media (max-width: 40rem) {
+    .content .fleet-select td:not(:first-child) { white-space: normal; }
+    .content .fleet-select td.num:has(.control-group) { white-space: nowrap; padding-inline: 0.25rem; }
     .content .fleet-select .fleet-amount { inline-size: 4.25rem; padding-inline: 0.375rem; }
+    .content .fleet-select .fleet-select__head > td { letter-spacing: 0; font-size: 0.75rem; padding-inline: 0.25rem; }
+    .content .fleet-select .control-group { gap: 0.125rem; }
     .content .fleet-select :is(td, th):not(.fleet-select__foot, .quick-fleets, .form-actions) { padding-inline: 0.3rem; }
-    .content .fleet-select td.num:has(.control-group) { padding-inline: 0.25rem; }
     .content .fleet-select .control-group > button.link { padding-inline: 0.35rem; font-size: 0.75rem; }
     .content .fleet-select .fleet-select__foot .control-group { gap: var(--space-3); }
     .content .fleet-select .fleet-select__head .sort-link { padding-inline: 0; }
     .content .fleet-select .fleet-select__head > td.fl-col-exp { white-space: normal; }
     .content .fleet-select .fleet-select__head > td.num:not(.fl-col-exp) { white-space: nowrap; }
     .content .fleet-select .fleet-select__head > td.num:not(.fl-col-exp) .sort-link { white-space: nowrap; }
+    .content .fleet-bonus :is(th, td) { white-space: normal; overflow-wrap: anywhere; hyphens: auto; letter-spacing: 0; }
   }
   input.fleet-amount::placeholder { color: var(--c-muted, #8796a7); opacity: 0.55; }
   .content input[aria-invalid="true"] { border-color: var(--c-negative, #f05252); outline-color: var(--c-negative, #f05252); }
@@ -683,52 +697,7 @@
     .content .flyingFleets .fl-time::before { text-align: end; }
   }
 
-  /* ------------------------------------------------------------------ galaxy: toolbar
-     one centred row: [Galaxy ‹ n ›] [System ‹ n ›] [Show] [Save]; every control has the same height */
-  .content .galaxy-nav { display: grid; justify-items: center; gap: 0.5rem; margin-block-end: 0.75rem; }
-  .content .galaxy-nav__time { color: var(--c-muted, inherit); font-size: var(--fs-sm, 0.8125rem); }
-  .content .galaxy-nav__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1.5rem; }
-  .content .galaxy-nav__group, .content .galaxy-nav__actions { display: flex; align-items: center; gap: 0.375rem; }
-  .content .galaxy-nav__label { color: var(--c-muted, inherit); font-weight: 600; margin-inline-end: 0.25rem; }
-  .content .galaxy-nav :is(button, input[type="button"], input[type="submit"]) { min-block-size: var(--control-h); block-size: var(--control-h); }
-  .content .galaxy-nav button { inline-size: var(--control-h); padding: 0; }
-  .content .galaxy-nav input.coord { inline-size: 4.5rem; block-size: var(--control-h); }
-  @media (max-width: 40rem) {
-    .content .galaxy-nav { justify-items: stretch; }
-    .content .galaxy-nav__time { justify-self: center; }
-    .content .galaxy-nav__bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-    .content .galaxy-nav__group { justify-content: center; flex-wrap: wrap; }
-    .content .galaxy-nav__label { flex: 1 0 100%; text-align: center; margin: 0; }
-    .content .galaxy-nav input.coord { flex: 1 1 0; min-inline-size: 0; inline-size: auto; text-align: center; }
-    .content .galaxy-nav__actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  /* ------------------------------------------------------------------ galaxy: grid
-     fixed columns, one row height, no zebra, hairline separators; the footer is a balanced section */
-  .content .galaxy-grid-container { grid-template-columns: 3.25rem minmax(0, 1.4fr) 4.5rem minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.9fr); }
-  .content .galaxy-grid-row { grid-column: 1 / -1; gap: 0; margin-block-end: 0; }
-  .content .galaxy-grid-item, .content .galaxy-grid-header { padding: 0.25rem 0.625rem; font-weight: 400; }
-  .content .galaxy-grid-header { font-weight: 600; min-block-size: 2.25rem; text-align: start; }
-  .content .galaxy-grid-row:not(.header, .legende, .legend-line, .stats, .sync, .info) > .galaxy-grid-item { min-block-size: 2.5rem; }
-  .content .galaxy-grid-item { border-block-end: 0.0625rem solid var(--c-border, rgb(255 255 255 / 0.08)); }
-  .content .galaxy-grid-item.centered, .content .galaxy-grid-header.centered,
-  .content .galaxy-grid-item.galaxy-moon, .content .galaxy-grid-header.galaxy-moon,
-  .content .galaxy-grid-item.galaxy-debris, .content .galaxy-grid-header.galaxy-debris,
-  .content .galaxy-grid-item.galaxy-actions, .content .galaxy-grid-header.galaxy-actions { justify-content: center; text-align: center; }
-  .content .galaxy-grid-item.galaxy-planet, .content .galaxy-grid-item.galaxy-player,
-  .content .galaxy-grid-header.galaxy-planet, .content .galaxy-grid-header.galaxy-player { justify-content: flex-start; text-align: start; }
-  .content .galaxy-grid-item.galaxy-player { flex-wrap: wrap; row-gap: 0; }
-  .content .galaxy-grid-item.position { font-variant-numeric: tabular-nums; }
-
-  /* footer: summary line (legend at the end), four even counters, one row of equal buttons */
-  .content .galaxy-grid-row.legende { grid-template-columns: 1fr auto; }
-  .content .galaxy-grid-row.legende > .galaxy-grid-header { min-block-size: 2.25rem; justify-content: flex-start; text-align: start; }
-  .content .galaxy-grid-row.legende > .galaxy-grid-header:last-child { justify-content: flex-end; }
-  .content .galaxy-grid-row.stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .content .galaxy-grid-row.stats > .galaxy-grid-item, .content .galaxy-grid-row.sync > .galaxy-grid-item { min-block-size: 2.5rem; justify-content: center; text-align: center; }
-  .content .galaxy-grid-row.sync { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2.4fr); }
-  .content .galaxy-grid-row.sync button { inline-size: 100%; max-inline-size: 11rem; }
-  .content .galaxy-grid-row.sync .upload { gap: 0.5rem; flex-wrap: nowrap; white-space: nowrap; }
+  /* ------------------------------------------------------------------ galaxy: shared controls & legend */
   .content #gala_upload { box-sizing: border-box; flex: 0 1 auto; min-inline-size: 0; min-block-size: var(--control-h); max-inline-size: 100%; padding: 0; font: inherit; }
   .content #gala_upload::file-selector-button {
     min-block-size: var(--control-h);
@@ -742,190 +711,29 @@
     font-weight: 600;
     cursor: pointer;
   }
-  @media (max-width: 66.875rem) {
-    .content .galaxy-grid-row:not(.header, .legende, .legend-line, .stats, .sync, .info) > .galaxy-grid-item { min-block-size: 2.25rem; }
-    .content .galaxy-grid-row.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .content .galaxy-grid-row.sync { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .content .galaxy-grid-row.sync .upload { grid-column: 1 / -1; }
-    .content .galaxy-grid-row.sync .upload { flex-wrap: wrap; white-space: normal; }
-    .content .galaxy-grid-row.sync button { max-inline-size: none; }
-  }
-
-
-  .content .galaxy-grid-row.legend-line { grid-template-columns: 1fr; }
   .content .galaxy-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; justify-content: flex-start; font-size: 0.75rem; color: var(--c-muted, inherit); }
   .content .galaxy-legend__item { display: inline-flex; gap: 0.375rem; align-items: baseline; }
   .content .galaxy-legend__item > :first-child { font-weight: 600; }
-  .content .galaxy-action:focus-visible, .content .galaxy-grid-row a:focus-visible, .content .galaxy-grid-row [tabindex="0"]:focus-visible { outline: 0.125rem solid var(--c-accent, currentColor); outline-offset: 0.0625rem; }
+  .content .galaxy-action:focus-visible { outline: 0.125rem solid var(--c-accent, currentColor); outline-offset: 0.0625rem; }
   .content #galaxy-view:focus { outline: none; }
   /* toasts: result of a galaxy mission, under the top bar */
   .notify--top { inset-block: calc(var(--topbar-h, 3.5rem) + 0.5rem) auto; inset-inline: 0.75rem; margin-inline: auto; inline-size: fit-content; max-inline-size: calc(100vw - 1.5rem); }
   .notify--success { border-color: var(--c-positive, #6fdc9b); }
   .notify--error { border-color: var(--c-negative, #ff6b6b); }
-  .content .galaxy-free-note, .content .galaxy-nav__keys { color: var(--c-muted, inherit); font-size: 0.8125rem; }
-  .content .galaxy-nav__keys { margin: 0; text-align: center; }
+  .content .galaxy-free-note { color: var(--c-muted, inherit); font-size: 0.8125rem; }
   .tt-galaxy-disabled { color: var(--c-muted, inherit); font-style: italic; }
   .content .galaxy-action { inline-size: 2rem; block-size: 2rem; }
-  .content .galaxy-grid-item.galaxy-actions { gap: 0.125rem; }
   .content .galaxy-action--attack { color: var(--c-negative, #ff6b6b); }
 
-  /* galaxy on tablets and phones: one card per occupied position, three lines
-     (planet, moon and debris / player / actions); the column headers are left out, the icons say it */
-  @media (max-width: 66.875rem) {
-    .content .galaxy-grid-row.header { display: none; }
-    .content .galaxy-grid-row:not(.header, .legende, .legend-line, .stats, .sync, .info) {
-      grid-template-columns: 2.5rem minmax(0, 1fr) 2.75rem 4.5rem;
-      grid-template-areas: "pos planet moon debris" "pos player player player" "pos actions actions actions";
-    }
-    .content .galaxy-grid-row:not(.header, .legende, .legend-line, .stats, .sync, .info) > .galaxy-grid-item { min-block-size: 2.25rem; }
-    .content .galaxy-grid-row > .position { grid-area: pos; align-self: stretch; }
-    .content .galaxy-grid-row > .galaxy-planet { grid-area: planet; }
-    .content .galaxy-grid-row > .galaxy-moon { grid-area: moon; }
-    .content .galaxy-grid-row > .galaxy-debris { grid-area: debris; flex-direction: column; row-gap: 0; padding-inline: 0.125rem; }
-    .content .galaxy-grid-row > .galaxy-player { grid-area: player; }
-    .content .galaxy-grid-row > .galaxy-actions { grid-area: actions; justify-content: flex-start; min-block-size: 2.75rem; }
-    .content .galaxy-grid-row > .galaxy-debris-text, .content .galaxy-debris-text { font-size: var(--fs-xs); line-height: 1.1; white-space: nowrap; }
-    .content .galaxy-grid-row.empty, .content .galaxy-grid-row.piratebase { grid-template-areas: none; grid-template-columns: 2.5rem minmax(0, 1fr); }
-    .content .galaxy-grid-row.empty > *, .content .galaxy-grid-row.piratebase > * { grid-area: auto; grid-column: auto; }
-    .content .galaxy-grid-row.empty > .galaxy-grid-item:not(.position) { grid-column: 2 / -1; justify-content: flex-start; }
-    .content .galaxy-grid-row > .galaxy-debris.span3 { grid-column: 3 / -1; }
-    .content .galaxy-action { inline-size: 2.5rem; block-size: 2.5rem; }
-    .content .galaxy-action .icon { inline-size: 1.25rem; block-size: 1.25rem; }
-    .content .galaxy-planet a img, .content .galaxy-debris a img { inline-size: 1.5rem; block-size: 1.5rem; }
-    .content .galaxy-grid-container { grid-template-columns: 1fr; }
-    .content .galaxy-grid-row { grid-column: 1 / -1; }
-    .content .galaxy-grid-row > .galaxy-actions:not(:has(.galaxy-action)) { display: none; }
-  }
-  @media (max-width: 40rem) {
-    .content .galaxy-grid-row.sync { grid-template-columns: 1fr; }
-    .content .galaxy-grid-row.sync button { max-inline-size: none; }
-    .content .galaxy-grid-row.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  /* ------------------------------------------------------------------ messages: categories as calm, even chips
-     neutral surface, one-line label, muted count on the right; the category colour is only the dot before the label,
-     the active category is tinted like the segmented control */
-  .content .msg-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.375rem; }
-  .content .msg-cat {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.5rem;
-    min-block-size: 2.125rem;
-    block-size: 2.125rem;
-    padding: 0 0.625rem;
-    border: 0.0625rem solid var(--c-border, #233142);
-    border-radius: var(--radius-sm, 0.375rem);
-    background-color: var(--c-panel-2, #141b24);
-    color: var(--c-text, inherit);
-    font-size: inherit;
-    font-weight: 400;
-    text-align: start;
-    overflow: hidden;
-    hyphens: none;
-
-    &::before {
-      content: "";
-      flex: none;
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      border-radius: 50%;
-      background: var(--cat, currentColor);
-    }
-    &:hover, &:focus-visible { background-color: var(--btn-hover-bg, rgb(255 255 255 / 0.08)); }
-    &.active {
-      border-color: var(--btn-selected, var(--cat));
-      background-color: color-mix(in oklab, var(--btn-selected, var(--cat)) 20%, transparent);
-      font-weight: 600;
-    }
-    &.is-empty { opacity: 1; color: var(--c-muted, inherit); }
-    .msg-cat__name { flex: 1 1 auto; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .msg-cat__count { flex: none; color: var(--c-muted, inherit); margin-inline-start: auto; }
-    &.has-unread .msg-cat__count b { color: var(--c-text, inherit); font-weight: 700; }
-  }
-  @media (max-width: 40rem) {
-    .content .msg-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* long (German) names wrap instead of ending in an ellipsis */
-    .content .msg-cat { block-size: auto; min-block-size: 2.125rem; padding-block: 0.25rem; }
-    .content .msg-cat .msg-cat__name { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: break-word; hyphens: auto; font-size: 0.8125rem; line-height: 1.2; }
-    .content .msg-cat { gap: 0.375rem; padding-inline: 0.5rem; }
-  }
-
-
-  /* ------------------------------------------------------------------ message rows: neutral surface
-     the category is the same colour dot as on the chips; unread = raised surface + bold subject + NEW badge */
-  .content .message-item {
-    border: 0.0625rem solid var(--c-border, #233142);
-    border-inline-start-width: 0.0625rem;
-    border-radius: var(--radius-sm, 0.375rem);
-    background-color: var(--c-panel, transparent);
-    overflow: hidden;
-
-    &.message-unread { background-color: var(--c-panel-2, rgb(255 255 255 / 0.05)); border-inline-start-color: var(--c-border, #233142); }
-    &.message-unread .message-subject { font-weight: 700; }
-    &:not(.message-unread) .message-subject { font-weight: 500; }
-  }
-  .content .message-head { background-color: transparent; }
-  .content .message-type {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.5rem;
-    color: var(--c-text, inherit);
-
-    &::before {
-      content: "";
-      flex: none;
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      border-radius: 50%;
-      background: var(--cat, currentColor);
-    }
-  }
-  .content .message-content { border-block-start: 0.0625rem solid var(--c-border, #233142); }
-
-  /* row actions: icons, muted, text colour on hover */
-  .content .message-tools { gap: 0.125rem; }
-  .content .message-tools .msg-act {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 1.75rem;
-    block-size: 1.75rem;
-    border-radius: var(--radius-xs, 0.25rem);
-    color: var(--c-muted, inherit);
-    text-decoration: none;
-    transition: color 0.15s var(--ease, ease-out), background-color 0.15s var(--ease, ease-out);
-
-    .icon { inline-size: 1.125rem; block-size: 1.125rem; }
-    &:hover, &:focus-visible { color: var(--c-text, inherit); background-color: var(--btn-hover-bg, rgb(255 255 255 / 0.08)); text-decoration: none; }
-    &.msg-act--delete:hover, &.msg-act--delete:focus-visible { color: var(--c-negative, #f05252); }
-  }
   .content .msg-fav { display: inline-grid; }
   .content .msg-fav.is-on { color: var(--c-warning, #f0b429); }
   .content .msg-fav.is-on .icon { fill: currentColor; }
-  .content .message-tools a:hover .msg-fav.is-on, .content .message-tools a:focus-visible .msg-fav.is-on { color: var(--c-warning, #f0b429); }
   .content .msg-toggle { display: inline-grid; }
   .content .msg-toggle .icon:last-child, .content .msg-toggle.is-collapsed .icon:first-child { display: none; }
   .content .msg-toggle.is-collapsed .icon:last-child { display: inline-block; }
 
-  /* ------------------------------------------------------------------ statistics selectors: one row on phones
-     the labels become screen-reader text, the selects share the width (the range select keeps room for prev/next) */
   @media (max-width: 40rem) {
-    .content .stats-filter { flex-wrap: nowrap; gap: 0.375rem; }
     .content table:has(.rank-delta-col) :is(th, td) { padding-inline: 0.25rem; }
-    .content .stats-filter .control-group { flex: 1 1 0; min-inline-size: 0; }
-    .content .stats-filter .control-group:last-child { flex-grow: 1.8; }
-    .content .stats-filter .control-group label {
-      position: absolute;
-      flex: none;
-      inline-size: 0.0625rem;
-      block-size: 0.0625rem;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    .content .stats-filter .control-group select { padding-inline: 0.375rem; text-overflow: ellipsis; }
-    .content .stats-filter .control-group .button { margin-inline-start: 0.125rem; padding-inline: 0.5rem; min-inline-size: 2.25rem; justify-content: center; }
   }
 
   /* ------------------------------------------------------------------ empire on phones: label column stays, header wraps */
@@ -940,8 +748,6 @@
     /* controls may shrink below their intrinsic width (long option lists) instead of widening the table */
     :is(.content, .modal) table.form-table td :is(select, input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="hidden"], [type="color"])):not(.control-group *) { min-inline-size: 0; max-inline-size: 100%; }
     :is(.content, .modal) table.form-table td { overflow-wrap: anywhere; }
-    /* the sticky save bar sits above the bottom tab bar */
-    .content .settings-save { inset-block-end: calc(var(--tabbar-h, 0px) + env(safe-area-inset-bottom, 0px) + 0.25rem); }
     .content .notes-table :is(th, td) { padding-inline: 0.375rem; }
     .content .notes-table td, .content .notes-table .hint { overflow-wrap: anywhere; }
     .content .notes-table .hint { display: block; margin-block-start: 0.25rem; }
@@ -957,41 +763,5 @@
     .content .panel--flush > table.data:not(:has(thead th:nth-child(6))) :is(th, td) { overflow-wrap: break-word; block-size: auto; padding-block: var(--space-2); }
     .content .panel--flush > table.data:not(:has(thead th:nth-child(6))) :is(th, td).num { white-space: normal; }
     .content .panel--flush > table.data:not(:has(thead th:nth-child(6))) thead th { white-space: normal; overflow-wrap: normal; letter-spacing: 0; font-size: 0.75rem; }
-  }
-
-  /* ------------------------------------------------------------------ messages on phones: chips, quick actions and filters are one scrollable row each,
-     so the first message sits on the first screen */
-  @media (max-width: 40rem) {
-    .content .msg-title { margin-block-end: 0.375rem; }
-    .content .msg-cats, .content .msg-quick, .content .msg-prefs, .content .msg-filters {
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      gap: 0.375rem;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x proximity;
-      scrollbar-width: none;
-      padding-block-end: 0.25rem;
-    }
-    .content .msg-cats::-webkit-scrollbar, .content .msg-quick::-webkit-scrollbar, .content .msg-prefs::-webkit-scrollbar, .content .msg-filters::-webkit-scrollbar { display: none; }
-    .content .msg-cats > *, .content .msg-quick > *, .content .msg-prefs > *, .content .msg-filters > * { flex: none; scroll-snap-align: start; white-space: nowrap; }
-    .content .msg-cat { block-size: auto; min-block-size: 2.5rem; padding-block: 0.25rem; }
-    .content .msg-cat .msg-cat__name { white-space: nowrap; overflow: visible; }
-    .content .msg-quick { margin-block-start: 0.25rem; }
-    .content .msg-quick button { min-block-size: 2.5rem; }
-    .content .msg-prefs { margin-block: 0.125rem 0.375rem; }
-    .content .msg-prefs label { min-block-size: 2rem; }
-    .content .msg-toolbar { gap: 0.375rem; }
-    .content .msg-search { flex: 1 1 100%; }
-    .content .msg-filters { margin-inline-start: 0; max-inline-size: 100%; }
-    /* select all + action + confirm on one row */
-    .content .msg-bulk { flex-wrap: nowrap; gap: 0.5rem; padding-block: 0.25rem; }
-    .content .msg-bulk .msg-bulk-form { flex: 1 1 auto; flex-wrap: nowrap; min-inline-size: 0; gap: 0.375rem; }
-    .content .msg-bulk .msg-bulk-form select { flex: 1 1 0; min-inline-size: 0; }
-    .content .msg-bulk .msg-select-all { flex: none; }
-    .content .msg-bulk .msg-pages { flex: none; overflow-x: auto; max-inline-size: 100%; }
-    .content .msg-toolbar { padding-block: 0.25rem; }
-    .content .msg-title { font-size: 1rem; margin-block-end: 0.25rem; }
   }
 }

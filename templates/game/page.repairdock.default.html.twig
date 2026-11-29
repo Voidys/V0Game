@@ -76,7 +76,7 @@
           {% set action %}
             {% if not busy and Element.maxBuildable > 0 %}
               <span class="control-group card__order">
-                <input type="number" class="numfield" data-max="{{ Element.maxBuildable }}" name="fmenge[{{ ID }}]" id="input_{{ ID }}" value="0" min="0" tabindex="{{ null }}" aria-label="{{ LNG.tech[ID] }}">
+                <input type="number" inputmode="numeric" class="numfield" data-max="{{ Element.maxBuildable }}" name="fmenge[{{ ID }}]" id="input_{{ ID }}" value="0" min="0" tabindex="{{ null }}" aria-label="{{ LNG.tech[ID] }}">
                 <input type="button" value="{{ LNG.bd_max_ships }}" data-action="fill-input" data-target="input_{{ ID }}" data-value="{{ Element.maxBuildable }}">
               </span>
             {% endif %}

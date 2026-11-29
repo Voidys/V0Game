@@ -9,6 +9,7 @@
 {% set countRank = availableRanks|length %}
 <form class="stack" action="{{ path('game_alliance_admin_permissions_send') }}" method="post">
 	<section class="panel panel--flush">
+	<div class="table-scroll">
 	<table class="data rank-table">
 	<thead><tr>
 		<th class="ctr">{{ LNG.al_dlte }}</th>
@@ -33,6 +34,7 @@
 	{% endfor %}
 	</tbody>
 	</table>
+	</div>
 	<footer class="panel__foot"><input type="submit" value="{{ LNG.al_save }}"></footer>
 	</section>
 	<section class="panel panel--flush">

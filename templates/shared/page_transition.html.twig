@@ -1,0 +1,7 @@
+{# Dark canvas before any stylesheet arrives (all themes are dark), so there is no white flash on navigation or reload.
+   Cross-document @view-transition is intentionally omitted: Chromium/Vivaldi skips it on reloads and flickers on
+   navigation when ::view-transition-* animations are disabled. #}
+<meta name="color-scheme" content="dark">
+<style>
+  html { background: #06080b; color-scheme: dark; }
+</style>

@@ -7,13 +7,14 @@
 	<input type="hidden" name="sort" value="{{ sort }}">
 	<input type="hidden" name="dir" value="{{ dir }}">
 	<label><input type="checkbox" name="inactive" value="1"{{ filter.inactive ? ' checked' : '' }}> {{ LNG.farm_only_inactive }}</label>
-	<label>{{ LNG.farm_max_defense }} <input type="number" name="max_defense" min="0" step="1000" value="{{ filter.max_defense }}"></label>
-	<label>{{ LNG.farm_max_age }} <input type="number" name="max_age" min="0" step="1" value="{{ filter.max_age }}"></label>
+	<label>{{ LNG.farm_max_defense }} <input type="number" inputmode="numeric" name="max_defense" min="0" step="1000" value="{{ filter.max_defense }}"></label>
+	<label>{{ LNG.farm_max_age }} <input type="number" inputmode="numeric" name="max_age" min="0" step="1" value="{{ filter.max_age }}"></label>
 	<input type="submit" class="btn--primary" value="{{ LNG.farm_filter }}">
 </form>
 <section class="panel panel--flush">
 	{% if rows %}
 	{% set columns = {coords: LNG.farm_col_coords, player: LNG.farm_col_player, state: LNG.farm_col_state, age: LNG.farm_col_age, loot: LNG.farm_col_loot, defense: LNG.farm_col_defense, fleet: LNG.farm_col_fleet, cargos: LNG.farm_col_cargos, distance: LNG.fl_distance} %}
+	<div class="table-scroll">
 	<table class="data">
 		<thead>
 			<tr>
@@ -49,6 +50,7 @@
 		{% endfor %}
 		</tbody>
 	</table>
+	</div>
 	{% if pages > 1 %}
 	{% set pageQuery = {sort: sort, dir: dir, inactive: filter.inactive ? 1 : null, max_defense: filter.max_defense ?: null, max_age: filter.max_age ?: null} %}
 	<nav class="panel__body toolbar" aria-label="{{ LNG.farm_page_nav }}">

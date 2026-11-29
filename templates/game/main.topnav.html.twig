@@ -34,7 +34,8 @@
         {% if resourceData.current is not defined or resourceData.current is null %}
           {# energy: free / total #}
           {% set free = resourceData.max + resourceData.used %}
-          <span class="resource__value{% if free < 0 %} colorNegative{% endif %}">{{ pretty_number(free) }}<span class="resource__max"> / {{ pretty_number(resourceData.max) }}</span></span>
+          <span class="resource__value resource__value--full{% if free < 0 %} colorNegative{% endif %}">{{ pretty_number(free) }}<span class="resource__max"> / {{ pretty_number(resourceData.max) }}</span></span>
+          <span class="resource__value resource__value--short{% if free < 0 %} colorNegative{% endif %}">{{ shortly_number(free, null, true) }}</span>
         {% else %}
           {% set full = (resourceData.max is defined and resourceData.max is not null) and resourceData.current >= resourceData.max %}
           <span class="resource__value resource__value--full res_current{% if full %} colorNegative{% endif %}" id="current_{{ resourceData.name }}" data-ticker="current_{{ resourceData.name }}" data-real="{{ resourceData.current }}">{{ shortlyNumber ? shortly_number(resourceData.current) : millions_number(resourceData.current) }}</span>

@@ -104,7 +104,7 @@
 			{% if canBuild %}
 				<form action="{{ kindUrl }}" method="post" data-keep-scroll class="card__order" data-hangar-order data-owned="{{ Element.available }}" data-queued="{{ Element.queued }}" data-max="{{ Element.maxBuildable }}" data-unit-time="{{ Element.elementTime }}" data-cost="{{ Element.costResources|json_encode }}">
 					<span class="control-group">
-						<input type="number" name="fmenge[{{ ID }}]" id="input_{{ ID }}" maxlength="{{ maxlength }}" value="0" min="0" tabindex="{{ null }}" aria-label="{{ LNG.tech[ID] }}">
+						<input type="number" inputmode="numeric" name="fmenge[{{ ID }}]" id="input_{{ ID }}" maxlength="{{ maxlength }}" value="0" min="0" tabindex="{{ null }}" aria-label="{{ LNG.tech[ID] }}">
 						<input type="button" value="{{ LNG.bd_max_ships }}" data-hangar-max title="{{ LNG.bd_max_ships_long }}: {{ pretty_number(Element.maxBuildable) }}">
 					</span>
 					<input class="b colorPositive" type="submit" value="{{ LNG.bd_build_ships }}">

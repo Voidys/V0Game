@@ -303,7 +303,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled], [type=
  */
 function sidebarToggle() {
   const sidenav = qs('.sidenav');
-  const behind = qsa('.topbar, .notices, .content, .footer, .rail');
+  const behind = qsa('.topbar, .notices, .content, .footer, .rail, .login-notice, .cookie-notice');
   let opener = null;
   const visible = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   const setOpen = (open, refocus = true) => {
@@ -324,7 +324,7 @@ function sidebarToggle() {
     setOpen(open);
   });
   on(document, 'click', '.sidebar-backdrop', () => setOpen(false));
-  on(document, 'click', '.sidenav [data-action="popup"], .sidenav [data-dialog]', () => setOpen(false, false));
+  on(document, 'click', '.sidenav [data-action="popup"], .sidenav [data-dialog], .sidenav [data-chat-toggle]', () => setOpen(false, false));
   document.addEventListener('keydown', (event) => {
     if (!document.body.classList.contains('sidebar-open')) return;
     if (event.key === 'Escape' && !document.querySelector('dialog[open], :popover-open')) {
@@ -344,6 +344,30 @@ function sidebarToggle() {
   });
   // back on a wide screen the sidebar is permanent: drop the open state
   window.matchMedia('(min-width: 60.0625rem)').addEventListener('change', (event) => { if (event.matches) setOpen(false, false); });
+
+  // phones: swipe down from the top of the sheet (or any bottom-sheet popover) to dismiss
+  const attachSheetSwipe = (el, onDismiss) => {
+    if (!el) return;
+    let startY = 0;
+    let tracking = false;
+    el.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 1 || el.scrollTop > 0 || window.innerWidth > 960) return;
+      startY = event.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    el.addEventListener('touchmove', (event) => {
+      if (!tracking) return;
+      if (event.touches[0].clientY - startY < -12) tracking = false;
+    }, { passive: true });
+    el.addEventListener('touchend', (event) => {
+      if (!tracking) return;
+      tracking = false;
+      const dy = (event.changedTouches[0]?.clientY ?? startY) - startY;
+      if (dy > 64 && el.scrollTop <= 0) onDismiss();
+    }, { passive: true });
+  };
+  attachSheetSwipe(sidenav, () => setOpen(false));
+  qsa('.pop[popover]').forEach((pop) => attachSheetSwipe(pop, () => { try { pop.hidePopover(); } catch { /* already closed */ } }));
 }
 
 /** "Install app" menu entries ([data-install-app], hidden) appear when the browser offers installation (beforeinstallprompt) */
@@ -396,8 +420,12 @@ function userMenu() {
 /** phones: the tab bar hides while a text field is focused (on-screen keyboard) */
 function tabbarKeyboard() {
   const typing = (el) => el instanceof HTMLElement && (el.isContentEditable || el.matches('textarea') || (el.matches('input') && !/^(checkbox|radio|button|submit|reset|range|color|file|hidden)$/.test(el.type)));
+  let maxH = window.visualViewport?.height ?? window.innerHeight;
   document.addEventListener('focusin', (event) => {
-    if (typing(event.target)) document.body.classList.add('kb-open');
+    if (typing(event.target)) {
+      maxH = Math.max(maxH, window.visualViewport?.height ?? window.innerHeight);
+      document.body.classList.add('kb-open');
+    }
   });
   document.addEventListener('click', (event) => {
     if (typing(event.target)) document.body.classList.add('kb-open');
@@ -407,6 +435,18 @@ function tabbarKeyboard() {
       if (!typing(document.activeElement)) document.body.classList.remove('kb-open');
     });
   });
+  // Android Back / iOS Done can dismiss the soft keyboard without blurring the input
+  let wasShrunk = false;
+  window.visualViewport?.addEventListener('resize', () => {
+    const h = window.visualViewport.height;
+    if (h > maxH) maxH = h;
+    if (maxH - h > 120) {
+      wasShrunk = true;
+    } else if (wasShrunk && maxH - h < 60) {
+      wasShrunk = false;
+      document.body.classList.remove('kb-open');
+    }
+  });
 }
 
 /** phones: the floating page action (.page-fab) rises above the page footer while the footer is in view, so it never covers it */
@@ -414,11 +454,12 @@ function fabAboveFooter() {
   const fab = qs('.page-fab');
   const footer = qs('footer.footer');
   if (!fab || !footer) return;
+  const mobile = window.matchMedia('(max-width: 60rem)');
   let queued = false;
   let last = -1;
   const update = () => {
     queued = false;
-    const lift = Math.round(Math.max(0, window.innerHeight - footer.getBoundingClientRect().top));
+    const lift = mobile.matches ? Math.round(Math.max(0, window.innerHeight - footer.getBoundingClientRect().top)) : 0;
     if (lift === last) return;
     last = lift;
     // set on the floating buttons only (not :root): a root custom property restyles the whole page every scroll frame
@@ -427,6 +468,7 @@ function fabAboveFooter() {
     }
   };
   const schedule = () => {
+    if (!mobile.matches && last === 0) return;
     if (!queued) {
       queued = true;
       requestAnimationFrame(update);
@@ -434,6 +476,7 @@ function fabAboveFooter() {
   };
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
+  mobile.addEventListener('change', schedule);
   // content loaded or folded later moves the footer without a scroll
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
   update();
