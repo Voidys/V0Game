@@ -26,11 +26,12 @@ class BotSocial
         private readonly BotRelations $relations,
         private readonly BotSocialMessaging $messaging,
         private readonly BotSocialAlliance $alliance,
+        private readonly BotSocialChat $chat,
     ) {}
 
     /**
      * One social turn of a bot, after its gameplay actions: builds the context (own user row, decoded persona,
-     * profile settings) and runs the steps threats (attacks/spies on the bot), reply, buddy, alliance in that order. Each step is isolated:
+     * profile settings) and runs the steps threats (attacks/spies on the bot), reply, chat (mentions), buddy, alliance in that order. Each step is isolated:
      * errors are written to the bot log ('social') and the next step still runs. Returns silently if the bot's user
      * row is gone.
      *
@@ -67,6 +68,7 @@ class BotSocial
         $steps = [
             'threats' => fn() => $this->messaging->stepThreats($ctx),
             'reply' => fn() => $this->messaging->stepReply($ctx),
+            'chat' => fn() => $this->chat->stepChat($ctx),
             'buddy' => fn() => $this->stepBuddy($ctx),
             'alliance' => fn() => $this->alliance->stepAlliance($ctx),
         ];

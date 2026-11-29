@@ -353,7 +353,7 @@ class RaidFollowUp
             $this->relations->record($botId, (int) $attack['user'], $uni, BotRelations::EVENT_BOT_RAIDED);
         }
         if (!$attack['is_bot'] && mt_rand(1, 100) <= 15) {
-            $this->taunt($bot, $s, $attack, $botId, $uni);
+            $this->taunt($bot, $s, $attack, $botId, $uni, $gained);
         }
     }
 
@@ -411,8 +411,9 @@ class RaidFollowUp
      * @param array<string, mixed> $bot bot row
      * @param array<string, mixed> $s profile settings
      * @param array<string, mixed> $attack memory entry
+     * @param array<int, float> $gained loot by resource id
      */
-    private function taunt(array $bot, array $s, array $attack, int $botId, int $uni): void
+    private function taunt(array $bot, array $s, array $attack, int $botId, int $uni, array $gained = []): void
     {
         $me = $this->db->selectSingle('SELECT id, username, galaxy, `system`, planet FROM %%USERS%% WHERE id = :id;', [':id' => $botId]);
         $lang = (string) $this->db->selectSingle('SELECT lang FROM %%USERS_SETTINGS%% WHERE user_id = :id;', [':id' => $attack['user']], 'lang');
@@ -420,7 +421,7 @@ class RaidFollowUp
             return;
         }
         $ctx = ['bot' => $botId, 'uni' => $uni, 'me' => $me, 'persona' => BotPersona::decode($bot['persona'] ?? null), 'profile' => $s];
-        $sent = $this->messaging->taunt($ctx, (int) $attack['user'], $lang);
+        $sent = $this->messaging->taunt($ctx, (int) $attack['user'], $lang, $gained);
         $this->botLog->log($botId, $uni, 'raid_taunt', ($sent ? 'taunted ' : 'no taunt for ') . $attack['name']);
     }
 }

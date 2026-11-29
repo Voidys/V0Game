@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Atraso de resposta (horas)
 se_bot_reply_delay_hours_info: Horas que a mensagem privada mais antiga sem resposta de um jogador espera antes de um bot responder a todas as mensagens pendentes desse jogador numa única resposta. É também o intervalo mínimo entre duas mensagens iniciadas pelos bots (reações a ataques, provocações de saque) para o mesmo jogador. 0 = sem atraso.
 se_bot_chatter: Os bots conversam
 se_bot_chatter_info: 'Ativado: os bots respondem às mensagens privadas. Desligado: as mensagens continuam a ser lidas e contadas, mas só são enviadas reações de combate (depois de serem atacados ou de saquearem um jogador que lhes escreveu). Os bots nunca escrevem primeiro aos jogadores.'
+se_bots_chat_mentions: "Os bots respondem a menções no chat"
+se_bots_chat_mentions_info: "Ativado: os bots respondem quando um jogador menciona o nome deles no chat global ou no chat da aliança (no máximo uma linha a cada 15 minutos, valem o modo lento, os filtros e os silenciamentos do chat). Desativado: os bots ficam em silêncio no chat."
 mu_hall_of_fame: Hall da Fama
 hof_head: Hall da Fama (universo)
 hof_view: Ver página pública

@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Opóźnienie odpowiedzi (godziny)
 se_bot_reply_delay_hours_info: Ile godzin najstarsza nieodpowiedziana wiadomość prywatna gracza czeka, zanim bot odpowie na wszystkie oczekujące wiadomości tego gracza jednym zbiorczym listem. To też minimalny odstęp między dwiema wiadomościami zainicjowanymi przez boty (reakcje na atak, zaczepki przy najeździe) do tego samego gracza. 0 = bez opóźnienia.
 se_bot_chatter: Boty rozmawiają
 se_bot_chatter_info: 'Włączone: boty odpowiadają na wiadomości prywatne. Wyłączone: wiadomości są nadal czytane i liczone, ale wysyłane są tylko reakcje bojowe (po ataku lub najeździe na gracza, który do nich napisał). Boty nigdy nie piszą pierwsze.'
+se_bots_chat_mentions: "Boty odpowiadają na wzmianki na czacie"
+se_bots_chat_mentions_info: "Włączone: boty odpowiadają, gdy gracz wspomni ich nazwę na czacie globalnym lub czacie sojuszu (najwyżej jedna linijka na 15 minut, obowiązują tryb powolny, filtry i wyciszenia czatu). Wyłączone: boty milczą na czacie."
 mu_hall_of_fame: Galeria sław
 hof_head: Galeria sław (wszechświat)
 hof_view: Zobacz stronę publiczną

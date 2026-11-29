@@ -1679,6 +1679,8 @@ CREATE TABLE `%PREFIX%bot_players` (
   `persona` TEXT NULL,
   `last_message_id` INT UNSIGNED NOT NULL DEFAULT 0,
   `last_threat_check` INT UNSIGNED NOT NULL DEFAULT 0,
+  `last_chat_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `last_chat_at` INT UNSIGNED NOT NULL DEFAULT 0,
   `llm_calls_day` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   `llm_calls_date` INT UNSIGNED NOT NULL DEFAULT 0,
   `created_at` INT UNSIGNED NOT NULL DEFAULT 0,

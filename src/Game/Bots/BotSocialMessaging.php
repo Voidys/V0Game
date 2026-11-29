@@ -220,8 +220,9 @@ class BotSocialMessaging
     }
 
     /**
-     * Writes ONE reply to all messages of a sender (LLM with the messages numbered plus the relation, else a canned
-     * reply), sends it, notes it in the relation and logs the outcome. Returns true when the reply was sent.
+     * Writes ONE reply to all messages of a sender (LLM with the older thread, the messages numbered and the relation in words,
+     * else a canned reply), sends it, notes it in the relation and logs the outcome. When the LLM answered, the mood it read
+     * from the player's messages becomes one relation event. Returns true when the reply was sent.
      *
      * @param array<string, mixed>       $ctx    bot context built by BotSocial::act()
      * @param list<array<string, mixed>> $msgs   the sender's unhandled messages, oldest first
@@ -231,35 +232,35 @@ class BotSocialMessaging
     {
         $bot = $ctx['bot'];
         $uni = $ctx['uni'];
-        $numbered = [];
+        $lines = [];
         $combined = '';
-        foreach ($msgs as $i => $m) {
+        foreach ($msgs as $m) {
             $body = self::plain((string) $m['message_text'], 400);
-            $subj = self::plain((string) $m['message_subject'], 100);
-            $numbered[] = ($i + 1) . '. Subject: ' . $subj . ' | Message: ' . $body;
+            $lines[] = 'Subject: ' . self::plain((string) $m['message_subject'], 100) . ' | Message: ' . $body;
             $combined .= ' ' . $body;
         }
         $combined = trim($combined);
         $subjectPlain = self::plain((string) $msgs[0]['message_subject'], 200);
         $lang = self::detectLanguage($combined, $ctx['persona']['language'] ?? 'de');
-        $text = null;
 
-        $tone = match ($stance) {
-            'hostile' => 'You dislike this player (curt, cold, may warn them off, but no insults or real threats).',
-            'friendly' => 'You like this player (warm and friendly).',
-            default => 'You have no strong feelings about this player.',
-        };
-        $prompt = 'Another player wrote you ' . count($msgs) . " private message(s), oldest first:\n" . implode("\n", $numbered)
-            . "\nRelationship: " . $this->relations->summary($relation) . '. ' . $tone
-            . "\nYour situation: " . $this->situation($ctx)
-            . "\nWrite ONE reply that answers all messages, in " . ($lang === 'de' ? 'German' : 'English') . ', max 400 characters.';
-        $llm = $this->persona->ask($uni, $bot, self::systemPrompt($ctx, 400), $prompt, 300);
+        $prompt = BotPrompts::reply(
+            $lines,
+            $this->history($bot, $senderId, $uni, (int) $msgs[0]['message_id']),
+            $this->relationText($ctx, $senderId, $relation, $stance),
+            $this->situation($ctx),
+            $lang === 'de' ? 'German' : 'English',
+            400,
+        );
+        $llm = $this->persona->ask($uni, $bot, self::systemPrompt($ctx, 400), $prompt, 350);
+        $text = null;
         if ($llm !== null) {
-            $clean = BotPersona::cleanText($llm, 400);
+            $parsed = BotPrompts::parseReply($llm, (string) ($ctx['me']['username'] ?? ''));
+            $clean = BotPersona::cleanText($parsed['reply'], 400);
             if (BotPersona::looksBroken($clean)) {
                 $this->botLog->log($bot, $uni, 'llm_error', 'reply rejected');
             } else {
                 $text = $clean;
+                $this->recordMood($bot, $senderId, $uni, $parsed['mood']);
             }
         }
         if ($text === null) {
@@ -274,6 +275,64 @@ class BotSocialMessaging
         $this->botLog->log($bot, $uni, 'reply', ($replied ? 'to #' : 'skipped #') . $senderId . ' (' . count($msgs) . ' msg, ' . $stance . ')' . ($llm !== null ? ' llm' : ''));
 
         return $replied;
+    }
+
+    /** Records the relation event of a mood word (neutral: nothing). */
+    private function recordMood(int $bot, int $player, int $uni, string $mood): void
+    {
+        $event = $this->relations->moodEvent($mood);
+        if ($event !== null) {
+            $this->relations->record($bot, $player, $uni, $event);
+        }
+    }
+
+    /**
+     * The last 6 private messages between the bot and a player that came before message `$beforeId` (both directions, not
+     * deleted), oldest first, as plain lines prefixed "you:" (the bot) or "them:", each cut to 200 characters.
+     *
+     * @return list<string>
+     */
+    private function history(int $bot, int $player, int $uni, int $beforeId): array
+    {
+        $rows = $this->db->select(
+            'SELECT m.message_sender, m.message_text FROM %%MESSAGES%% m
+             INNER JOIN %%USERS_TO_MESSAGES%% um ON um.message_id = m.message_id
+             WHERE m.message_type = :type AND m.message_universe = :uni AND m.message_id < :before
+               AND ((m.message_sender = :p AND um.user_id = :b) OR (m.message_sender = :b2 AND um.user_id = :p2))
+               AND um.deleted_at IS NULL AND m.message_deleted IS NULL
+             ORDER BY m.message_id DESC LIMIT 6;',
+            [':type' => MessageType::User->value, ':uni' => $uni, ':before' => $beforeId, ':p' => $player, ':b' => $bot, ':b2' => $bot, ':p2' => $player],
+        );
+        $lines = [];
+        foreach (array_reverse($rows) as $row) {
+            $lines[] = ((int) $row['message_sender'] === $bot ? 'you: ' : 'them: ') . str_replace("\n", ' ', self::plain((string) $row['message_text'], 200));
+        }
+
+        return $lines;
+    }
+
+    /**
+     * The relation to a player in words for the reply prompt (stance, grudge, buddy, same alliance, interactions).
+     *
+     * @param array<string, mixed> $ctx
+     * @param array<string, mixed> $relation
+     */
+    private function relationText(array $ctx, int $player, array $relation, string $stance): string
+    {
+        $bot = (int) $ctx['bot'];
+        $db = $this->db;
+        $buddy = (int) $db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%BUDDY%% b
+             WHERE ((b.sender = :a AND b.owner = :b) OR (b.sender = :c AND b.owner = :d))
+               AND NOT EXISTS (SELECT 1 FROM %%BUDDY_REQUEST%% r WHERE r.id = b.id);',
+            [':a' => $bot, ':b' => $player, ':c' => $player, ':d' => $bot],
+            'c',
+        ) > 0;
+        $allies = $db->select('SELECT id, ally_id FROM %%USERS%% WHERE id IN (:a, :b);', [':a' => $bot, ':b' => $player]);
+        $ally = array_column($allies, 'ally_id', 'id');
+        $same = (int) ($ally[$bot] ?? 0) > 0 && (int) ($ally[$bot] ?? 0) === (int) ($ally[$player] ?? -1);
+
+        return BotPrompts::relationText($stance, $this->relations->grudge($relation, time()), $buddy, $same, (int) ($relation['interactions'] ?? 0));
     }
 
     /**
@@ -308,26 +367,27 @@ class BotSocialMessaging
                 $this->relations->record($bot, $player, $uni, BotRelations::EVENT_PLAYER_SPIED);
             } else {
                 $this->relations->record($bot, $player, $uni, BotRelations::EVENT_PLAYER_ATTACKED);
-                $attackers[$player] = true;
+                $attackers[$player] = ($attackers[$player] ?? 0) + 1;
             }
         }
 
         $sent = false;
-        foreach (array_keys($attackers) as $player) {
-            $sent = $this->reactToAttack($ctx, $player) || $sent;
+        foreach ($attackers as $player => $count) {
+            $sent = $this->reactToAttack($ctx, $player, $count) || $sent;
         }
 
         return $sent;
     }
 
     /**
-     * Short reaction to a player who attacked the bot, canned by stance and language. Sent regardless of `bot_chatter`, only if the
+     * Short reaction to a player who attacked the bot: LLM first (stance, number of attacks, grudge), else canned by stance and
+     * language. `$attacks` is the number of attacks in the checked window. Sent regardless of `bot_chatter`, only if the
      * player is contacted (always true after an attack), no DM block exists and the bot did not write to them within
      * `bot_reply_delay_hours`. Returns true when sent.
      *
      * @param array<string, mixed> $ctx bot context
      */
-    private function reactToAttack(array $ctx, int $player): bool
+    private function reactToAttack(array $ctx, int $player, int $attacks = 1): bool
     {
         $bot = $ctx['bot'];
         $uni = $ctx['uni'];
@@ -344,7 +404,15 @@ class BotSocialMessaging
         $targetLang = (string) $this->db->selectSingle('SELECT lang FROM %%USERS_SETTINGS%% WHERE user_id = :id;', [':id' => $player], 'lang');
         $lang = $this->pickLanguage($ctx, self::ATTACK_REACTIONS[$stance], $targetLang);
         [$subject, $text] = self::pick(self::ATTACK_REACTIONS[$stance][$lang]);
-        $sent = $this->send($ctx, $player, $subject, self::stylize($text, $ctx['persona']), null);
+        $repeat = $attacks > 1 || $this->relations->grudge($relation, time()) >= 12.0;
+        $llm = $this->llmShort($ctx, BotPrompts::attackReaction($stance, $attacks, $repeat, $lang === 'de' ? 'German' : 'English', 250), 250, 'attack_reaction');
+        if ($llm !== null) {
+            $subject = self::subjectFrom($llm, $subject);
+            $text = $llm;
+        } else {
+            $text = self::stylize($text, $ctx['persona']);
+        }
+        $sent = $this->send($ctx, $player, $subject, $text, null);
         if ($sent) {
             $this->relations->markBotMessage($bot, $player, $uni);
         }
@@ -386,14 +454,15 @@ class BotSocialMessaging
     }
 
     /**
-     * Short taunt after a successful raid, to the raided player: a canned phrase in the bot's language ('de' or 'en', else the
+     * Short taunt after a successful raid, to the raided player: LLM first (with the loot and stance), else a canned phrase in the bot's language ('de' or 'en', else the
      * target's, else German), styled like the persona writes. Only goes to players who contacted the bot before (it never opens
      * contact) and only if `bot_reply_delay_hours` passed since its last message to them. Refused DM blocks and forbidden
      * texts return false.
      *
-     * @param array<string, mixed> $ctx bot context (bot, uni, me, persona, profile; see BotSocial::act())
+     * @param array<string, mixed>  $ctx  bot context (bot, uni, me, persona, profile; see BotSocial::act())
+     * @param array<int, float|int> $loot resource id => amount taken (optional, for the LLM)
      */
-    public function taunt(array $ctx, int $receiverId, string $targetLang): bool
+    public function taunt(array $ctx, int $receiverId, string $targetLang, array $loot = []): bool
     {
         $bot = (int) $ctx['bot'];
         $relation = $this->relations->get($bot, $receiverId);
@@ -402,7 +471,15 @@ class BotSocialMessaging
         }
         $lang = $this->pickLanguage($ctx, self::TAUNTS, $targetLang);
         [$subject, $text] = self::pick(self::TAUNTS[$lang]);
-        $sent = $this->send($ctx, $receiverId, $subject, self::stylize($text, $ctx['persona']), null);
+        $stance = $this->relations->stance($relation);
+        $llm = $this->llmShort($ctx, BotPrompts::taunt($loot, $stance, $lang === 'de' ? 'German' : 'English', 250), 250, 'raid_taunt');
+        if ($llm !== null) {
+            $subject = self::subjectFrom($llm, $subject);
+            $text = $llm;
+        } else {
+            $text = self::stylize($text, $ctx['persona']);
+        }
+        $sent = $this->send($ctx, $receiverId, $subject, $text, null);
         if ($sent) {
             $this->relations->markBotMessage($bot, $receiverId, (int) $ctx['uni']);
         }
@@ -413,6 +490,38 @@ class BotSocialMessaging
     // ------------------------------------------------------------------------------------------------
     // helpers
     // ------------------------------------------------------------------------------------------------
+
+    /**
+     * Short free-text message from the LLM (budgeted via persona->ask), cleaned and cut to `$max`; null when the LLM is off, over
+     * budget or the answer looks broken (logged under `$action`).
+     *
+     * @param array<string, mixed> $ctx
+     */
+    private function llmShort(array $ctx, string $prompt, int $max, string $action): ?string
+    {
+        $raw = $this->persona->ask((int) $ctx['uni'], (int) $ctx['bot'], self::systemPrompt($ctx, $max), $prompt, 250);
+        if ($raw === null) {
+            return null;
+        }
+        $parsed = BotPrompts::parseReply($raw, (string) ($ctx['me']['username'] ?? ''));
+        $clean = BotPersona::cleanText($parsed['reply'], $max);
+        if (BotPersona::looksBroken($clean)) {
+            $this->botLog->log((int) $ctx['bot'], (int) $ctx['uni'], 'llm_error', $action . ' rejected');
+
+            return null;
+        }
+
+        return $clean;
+    }
+
+    /** Message subject from the first words of a text (max 30 characters), `$fallback` when empty. */
+    private static function subjectFrom(string $text, string $fallback): string
+    {
+        $words = array_slice(preg_split('/\s+/u', trim($text), -1, PREG_SPLIT_NO_EMPTY) ?: [], 0, 4);
+        $subject = trim(mb_substr(implode(' ', $words), 0, 30), " .,;:-");
+
+        return $subject === '' ? $fallback : $subject;
+    }
 
     /**
      * Whether an admin-entered forbidden-text pattern matches. A pattern that is not a valid regex counts as
@@ -489,33 +598,24 @@ class BotSocialMessaging
             $stat = $db->selectSingle('SELECT total_rank, total_points FROM %%STATPOINTS%% WHERE id_owner = :b AND stat_type = 1;', [':b' => $ctx['bot']]);
             $planets = $db->selectSingle('SELECT COUNT(*) AS c FROM %%PLANETS%% WHERE id_owner = :b AND planet_type = 1 AND destruyed = 0;', [':b' => $ctx['bot']], 'c');
 
+            $tag = (string) $db->selectSingle('SELECT a.ally_tag FROM %%USERS%% u INNER JOIN %%ALLIANCE%% a ON a.id = u.ally_id WHERE u.id = :b;', [':b' => $ctx['bot']], 'ally_tag');
+
             return 'You are rank ' . (int) ($stat['total_rank'] ?? 0) . ' with ' . (int) ($stat['total_points'] ?? 0)
-                . ' points and own ' . (int) $planets . ' planet(s).';
+                . ' points and own ' . (int) $planets . ' planet(s).' . ($tag !== '' ? ' You are in the alliance [' . $tag . '].' : '');
         } catch (Throwable $e) {
             return '';
         }
     }
 
     /**
-     * System prompt that makes the LLM write as the bot's persona (bio, tone, age hint, quirks, profile chat style) and
-     * never reveal being a bot; the output is limited to `$maxLen` characters.
+     * System prompt that makes the LLM write as the bot's persona and never reveal being a bot (see BotPrompts::system());
+     * the output is limited to `$maxLen` characters.
      *
      * @param array<string, mixed> $ctx bot context (me, persona, profile)
      */
     public static function systemPrompt(array $ctx, int $maxLen): string
     {
-        $p = $ctx['persona'];
-        $prompt = 'You are a human player named "' . $ctx['me']['username'] . '" in a browser space strategy game (like OGame). '
-            . 'Persona: ' . ($p['bio'] ?? '') . ' Tone: ' . ($p['tone'] ?? 'casual') . '. Age: ' . ($p['age_hint'] ?? 'unknown') . '.';
-        if (!empty($p['quirks'])) {
-            $prompt .= ' Quirks: ' . implode('; ', (array) $p['quirks']) . '.';
-        }
-        $prompt .= ' Writing style: ' . ($ctx['profile']['chat_style'] ?? 'short, casual') . '. '
-            . 'Rules: stay in character as a normal human player, never reveal or hint that you are an AI, bot or program, '
-            . 'no links, no markdown, no emojis spam, plain text only, at most ' . $maxLen . ' characters. '
-            . 'Output only the message text, nothing else.';
-
-        return $prompt;
+        return BotPrompts::system($ctx, $maxLen);
     }
 
     /** HTML message text to plain text: <br> to newline, tags stripped, entities decoded, cut to `$max` characters. */

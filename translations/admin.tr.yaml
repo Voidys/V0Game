@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Yanıt gecikmesi (saat)
 se_bot_reply_delay_hours_info: Bir oyuncunun yanıtsız en eski özel mesajı, botların o oyuncunun bekleyen tüm mesajlarına tek yanıtta cevap vermeden önce kaç saat bekleyeceği. Aynı zamanda aynı oyuncuya bot tarafından başlatılan iki mesaj (saldırı tepkileri, baskın alaylarında) arasındaki en kısa aralıktır. 0 = gecikme yok.
 se_bot_chatter: Botlar sohbet etsin
 se_bot_chatter_info: 'Açık: botlar özel mesajlara yanıt verir. Kapalı: mesajlar yine okunur ve sayılır, ama yalnızca savaş tepkileri (kendilerine yazan bir oyuncuya saldırıldığında veya baskın yapıldığında) gönderilir. Botlar asla ilk yazmaz.'
+se_bots_chat_mentions: "Botlar sohbetteki anmalara yanıt versin"
+se_bots_chat_mentions_info: "Açık: bir oyuncu genel sohbette veya ittifak sohbetinde bir botun adını andığında bot yanıt verir (15 dakikada en çok bir satır; sohbetin yavaş modu, filtreleri ve susturmaları geçerlidir). Kapalı: botlar sohbette sessiz kalır."
 mu_hall_of_fame: Onur Salonu
 hof_head: Onur Salonu (evren)
 hof_view: Herkese açık sayfayı görüntüle

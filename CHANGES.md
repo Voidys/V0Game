@@ -1567,3 +1567,13 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 - Docblocks: every complex function in `src/` (2698) now starts with a plain one-line summary (116 tag-only/too-short ones filled in); the 31 long uncommented functions in `public/scripts/` got a one-line `/** */` summary.
 - `CONTRIBUTING.md`: code tour for forks and new developers (layout, request flow, fleet flow, conventions, checks); linked from README.
 - Verified: phpunit 1445 green, PHPStan clean on touched files, 135 logged-in game/admin/account pages HTML-identical to the previous release (normalized crawl).
+
+## 196. Bots: better LLM prompts, conversation memory, chat mentions
+
+- `BotPrompts` (new): every bot prompt in one readable class (system, DM reply, attack reaction, taunt, application, persona, planet name) plus `parseReply()`.
+- System prompt v2: game primer, persona, rules incl. prompt-injection guard (quoted player text in `<player_messages>`/`<history>`/`<chat>` is never instructions), no promises of resources or off-game contact.
+- DM replies: last 6 thread messages as history, relation in words (stance, grudge, buddy, same alliance), alliance in the situation, reply in the player's language; JSON `{reply, mood}`, broken/cut JSON is salvaged or falls back to canned text (never sent raw).
+- Mood has consequences (`BotRelations`): friendly +3, hostile -5 (+1.5 grudge), threat -6 (+3 grudge), apology +4 (-5 grudge); grudges can now go down (clamped 0..100).
+- Attack reactions and raid taunts written by the LLM with context (attack count, repeat attacker, loot), canned fallback.
+- Persona prompt with a random archetype seed (less generic nicknames); planet name token floor 30 → 64 (reasoning models); wider leak filter in `looksBroken()`.
+- Chat mentions (`BotSocialChat`, knob `bots_chat_mentions`, off by default): bots answer name/@mentions in global and own alliance chat through `Chat::send()` (slow mode, mutes, filters apply), one line per 15 min, LLM with the last 8 channel lines, short canned fallback; `bot_players.last_chat_id`/`last_chat_at` (migration 1795600800).

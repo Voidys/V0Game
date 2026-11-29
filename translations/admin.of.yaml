@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Antwortverzögerung (Stunden)
 se_bot_reply_delay_hours_info: Stunden, die die älteste unbeantwortete private Nachricht eines Spielers wartet, bevor ein Bot alle offenen Nachrichten dieses Spielers mit ei Antwort beantwortet. Zugleisch Mindestabstand zwische zwei vom Bot ausgelösten Nachrichten (Angriffsreaktionen, Raubzug-Sprüche) an denselbe Spieler. 0 = keine Verzögerung.
 se_bot_chatter: Bots chatten
 se_bot_chatter_info: 'An: Bots antworten auf private Nachrichten. Aus: Nachrichten werden weiter gelesen un gezählt, gesendet werden nur Kampfreaktionen (nach ei Angriff auf den Bot oder ei Raubzug gegen ei Spieler, der ihm gschriebe had). Bots schreiben nie zuerst.'
+se_bots_chat_mentions: "Bots antworten auf Chat-Erwähnungen"
+se_bots_chat_mentions_info: "An: Bots antworten, wenn ein Spieler ihren Namen im globalen Chat oder im Allianzchat erwähnt (höchstens eine Zeile alle 15 Minuten, es gelten Slow-Mode, Filter und Stummschaltungen des Chats). Aus: Bots bleiben im Chat stumm."
 mu_hall_of_fame: Ruhmeshalle
 hof_head: Ruhmeshalle (Universum)
 hof_view: Öffentliche Seite ansehe

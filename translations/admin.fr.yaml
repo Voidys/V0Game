@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Délai de réponse (heures)
 se_bot_reply_delay_hours_info: Nombre d'heures pendant lesquelles le plus ancien message privé sans réponse d'un joueur attend avant qu'un bot réponde à tous les messages en attente de ce joueur dans une seule réponse. C'est aussi l'écart minimum entre deux messages initiés par les bots (réactions à une attaque, provocations lors d'un pillage) envoyés au même joueur. 0 = pas de délai.
 se_bot_chatter: Les bots discutent
 se_bot_chatter_info: 'Activé : les bots répondent aux messages privés. Désactivé : les messages sont toujours lus et comptés, mais seules les réactions de combat (après avoir été attaqué ou pillé par un joueur qui leur avait écrit) sont envoyées. Les bots n''écrivent jamais en premier aux joueurs.'
+se_bots_chat_mentions: "Les bots répondent aux mentions dans le chat"
+se_bots_chat_mentions_info: "Activé : les bots répondent quand un joueur mentionne leur nom dans le chat global ou dans le chat de l’alliance (au plus une ligne toutes les 15 minutes ; le mode lent, les filtres et les mises en sourdine du chat s’appliquent). Désactivé : les bots restent silencieux dans le chat."
 mu_hall_of_fame: Panthéon
 hof_head: Panthéon (univers)
 hof_view: Voir la page publique

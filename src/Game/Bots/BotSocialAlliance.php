@@ -253,8 +253,7 @@ class BotSocialAlliance
             $uni,
             $bot,
             BotSocialMessaging::systemPrompt($ctx, 250),
-            'Write a short application text (max 250 characters, in ' . ($lang === 'de' ? 'German' : 'English')
-                . ') to join the alliance "' . $alliance['ally_tag'] . '". ' . $this->messaging->situation($ctx),
+            BotPrompts::application((string) $alliance['ally_tag'], $this->messaging->situation($ctx), $lang === 'de' ? 'German' : 'English', 250),
             200,
         );
         if ($llm !== null) {

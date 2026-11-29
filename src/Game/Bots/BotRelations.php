@@ -20,6 +20,10 @@ class BotRelations
     public const EVENT_PLAYER_SPIED = 'player_spied';
     public const EVENT_PLAYER_ATTACKED = 'player_attacked';
     public const EVENT_BOT_RAIDED = 'bot_raided';
+    public const EVENT_MSG_FRIENDLY = 'msg_friendly';
+    public const EVENT_MSG_HOSTILE = 'msg_hostile';
+    public const EVENT_MSG_THREAT = 'msg_threat';
+    public const EVENT_MSG_APOLOGY = 'msg_apology';
 
     /** Balance change per event. */
     public const EVENTS = [
@@ -29,6 +33,10 @@ class BotRelations
         self::EVENT_PLAYER_SPIED => -2,
         self::EVENT_PLAYER_ATTACKED => -8,
         self::EVENT_BOT_RAIDED => -3,
+        self::EVENT_MSG_FRIENDLY => 3,
+        self::EVENT_MSG_HOSTILE => -5,
+        self::EVENT_MSG_THREAT => -6,
+        self::EVENT_MSG_APOLOGY => 4,
     ];
 
     /** Events that mean the player got in touch with the bot (sets `player_contacted`). */
@@ -38,6 +46,9 @@ class BotRelations
     public const GRUDGE_EVENTS = [
         self::EVENT_PLAYER_SPIED => 2.0,
         self::EVENT_PLAYER_ATTACKED => 10.0,
+        self::EVENT_MSG_HOSTILE => 1.5,
+        self::EVENT_MSG_THREAT => 3.0,
+        self::EVENT_MSG_APOLOGY => -5.0,
     ];
 
     /** Daily decay factor of a grudge. */
@@ -63,14 +74,14 @@ class BotRelations
         $grudge = self::GRUDGE_EVENTS[$event] ?? 0.0;
         $now = time();
         // grudge first, then its time: MySQL evaluates the assignments left to right, the decay needs the old time
-        $grudgeSql = $grudge > 0
-            ? 'grudge = LEAST(100, grudge * POW(' . self::GRUDGE_DECAY . ', GREATEST(0, :now3 - grudge_at) / 86400) + :g2), grudge_at = :now4,'
+        $grudgeSql = $grudge != 0.0
+            ? 'grudge = GREATEST(0, LEAST(100, grudge * POW(' . self::GRUDGE_DECAY . ', GREATEST(0, :now3 - grudge_at) / 86400) + :g2)), grudge_at = :now4,'
             : '';
         $params = [
             ':bot' => $bot, ':bot2' => $bot, ':player' => $player, ':uni' => $uni, ':delta' => $delta,
-            ':delta2' => $delta, ':contact' => $contact, ':contact2' => $contact, ':now' => $now, ':now2' => $now, ':now6' => $now, ':g' => $grudge,
+            ':delta2' => $delta, ':contact' => $contact, ':contact2' => $contact, ':now' => $now, ':now2' => $now, ':now6' => $now, ':g' => max(0.0, $grudge),
         ];
-        if ($grudge > 0) {
+        if ($grudge != 0.0) {
             $params += [':now3' => $now, ':now4' => $now, ':g2' => $grudge];
         }
         $this->db->insert(
@@ -84,6 +95,18 @@ class BotRelations
                last_interaction = :now2;',
             $params,
         );
+    }
+
+    /** Relation event for a mood word of a player's message ('friendly', 'hostile', 'threat', 'apology'); null for neutral or unknown. */
+    public function moodEvent(string $mood): ?string
+    {
+        return match ($mood) {
+            'friendly' => self::EVENT_MSG_FRIENDLY,
+            'hostile' => self::EVENT_MSG_HOSTILE,
+            'threat' => self::EVENT_MSG_THREAT,
+            'apology' => self::EVENT_MSG_APOLOGY,
+            default => null,
+        };
     }
 
     /**

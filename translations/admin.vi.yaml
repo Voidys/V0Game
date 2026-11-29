@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Độ trễ trả lời (giờ)
 se_bot_reply_delay_hours_info: Số giờ tin nhắn riêng chưa trả lời lâu nhất của người chơi phải chờ trước khi bot trả lời tất cả tin đang chờ của người đó trong một lần. Cũng là khoảng cách tối thiểu giữa hai tin do bot chủ động gửi (phản ứng khi bị tấn công, chọc tức khi tấn công) tới cùng một người chơi. 0 = không trễ.
 se_bot_chatter: Bot trò chuyện
 se_bot_chatter_info: 'Bật: bot trả lời tin nhắn riêng. Tắt: tin nhắn vẫn được đọc và đếm, nhưng chỉ gửi phản ứng chiến đấu (sau khi bị tấn công hoặc tấn công người chơi đã nhắn cho chúng). Bot không bao giờ nhắn trước.'
+se_bots_chat_mentions: "Bot trả lời khi được nhắc đến trong chat"
+se_bots_chat_mentions_info: "Bật: bot trả lời khi người chơi nhắc tên chúng trong chat toàn cục hoặc chat liên minh (tối đa một dòng mỗi 15 phút; chế độ chậm, bộ lọc và lệnh cấm chat vẫn áp dụng). Tắt: bot im lặng trong chat."
 mu_hall_of_fame: Bảng vinh danh
 hof_head: Bảng vinh danh (vũ trụ)
 hof_view: Xem trang công khai

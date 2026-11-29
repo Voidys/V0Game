@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Antwoordvertraging (uren)
 se_bot_reply_delay_hours_info: Uren die het oudste onbeantwoorde privébericht van een speler wacht voordat een bot alle openstaande berichten van die speler in één antwoord beantwoordt. Ook de minimale tussenpoos tussen twee door bots gestarte berichten (reacties op aanvallen, uitdagingen bij overvallen) aan dezelfde speler. 0 = geen vertraging.
 se_bot_chatter: Bots chatten
 se_bot_chatter_info: 'Aan: bots antwoorden op privéberichten. Uit: berichten worden nog wel gelezen en geteld, maar er worden alleen gevechtsreacties verstuurd (na een aanval of overval op een speler die hen heeft geschreven). Bots schrijven nooit als eerste.'
+se_bots_chat_mentions: "Bots reageren op vermeldingen in de chat"
+se_bots_chat_mentions_info: "Aan: bots antwoorden wanneer een speler hun naam noemt in de globale chat of in de alliantiechat (hoogstens één regel per 15 minuten, slowmode, filters en mutes van de chat gelden). Uit: bots zwijgen in de chat."
 mu_hall_of_fame: Hall of Fame
 hof_head: Hall of Fame (universum)
 hof_view: Openbare pagina bekijken

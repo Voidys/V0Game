@@ -1566,6 +1566,8 @@ se_bot_reply_delay_hours: Pagkaantala ng sagot (oras)
 se_bot_reply_delay_hours_info: Oras na hihintayin ng pinakalumang hindi nasagot na pribadong mensahe ng manlalaro bago sagutin ng bot ang lahat ng nakabinbing mensahe ng manlalarong iyon sa isang sagot. Ito rin ang pinakamababang agwat sa pagitan ng dalawang mensaheng sinimulan ng bot (reaksyon sa atake, pang-aasar sa raid) papunta sa parehong manlalaro. 0 = walang pagkaantala.
 se_bot_chatter: Nakikipag-chat ang mga bot
 se_bot_chatter_info: 'Naka-on: sinasagot ng mga bot ang pribadong mensahe. Naka-off: binabasa at binibilang pa rin ang mga mensahe, pero reaksyon sa labanan lang ang ipinapadala (pagkatapos ma-atake o ma-raid ang manlalarong sumulat sa kanila). Hindi kailanman unang sumusulat ang mga bot sa manlalaro.'
+se_bots_chat_mentions: "Sumasagot ang mga bot sa mga banggit sa chat"
+se_bots_chat_mentions_info: "Naka-on: sumasagot ang mga bot kapag binanggit ng isang manlalaro ang pangalan nila sa pandaigdigang chat o sa chat ng alyansa (hanggang isang linya kada 15 minuto; umiiral ang slow mode, mga filter at mute ng chat). Naka-off: tahimik ang mga bot sa chat."
 mu_hall_of_fame: Hall of Fame
 hof_head: Hall of Fame (universe)
 hof_view: Tingnan ang public page

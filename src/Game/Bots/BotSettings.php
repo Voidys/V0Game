@@ -32,6 +32,7 @@ final class BotSettings
         'llmDailyLimit' => ['bots_llm_daily_limit', 'int', 20, 0, 10000],
         'replyDelayHours' => ['bot_reply_delay_hours', 'int', 3, 0, 168],
         'chatter' => ['bot_chatter', 'bool', true, 0, 1],
+        'chatMentions' => ['bots_chat_mentions', 'bool', false, 0, 1],
 
         'raidsEnabled' => ['bots_raids_enabled', 'bool', false, 0, 1],
         'aggression' => ['bots_aggression', 'int', 50, 0, 100],
@@ -95,6 +96,7 @@ final class BotSettings
         public readonly int $llmDailyLimit,
         public readonly int $replyDelayHours,
         public readonly bool $chatter,
+        public readonly bool $chatMentions,
         public readonly bool $raidsEnabled,
         public readonly int $aggression,
         public readonly bool $attackActives,

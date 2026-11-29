@@ -15,7 +15,7 @@ final class UniBotsFields
 {
     /** Categories (cards) of the bots settings and the knobs (BotSettings property names) each one shows, in order. */
     private const GROUPS = [
-        'bots' => ['enabled', 'maxCount', 'ticksPerRun', 'preset', 'maxFleets', 'alliancesEnabled', 'joinHumanAlliances', 'llmEnabled', 'llmDailyLimit', 'replyDelayHours', 'chatter'],
+        'bots' => ['enabled', 'maxCount', 'ticksPerRun', 'preset', 'maxFleets', 'alliancesEnabled', 'joinHumanAlliances', 'llmEnabled', 'llmDailyLimit', 'replyDelayHours', 'chatter', 'chatMentions'],
         'bots_raids' => [
             'raidsEnabled', 'aggression', 'attackActives', 'raidsPerTargetDay', 'targetCooldownHours', 'minTargetPoints', 'minTargetRatioPercent',
             'probesPerTargetDay', 'probesWanted', 'minLoot', 'escortShares', 'simulationRuns', 'spyCooldownMinutes', 'spyCooldownStreakMinutes',

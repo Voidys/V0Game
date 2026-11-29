@@ -41,6 +41,11 @@ class BotPersona
         'Dennis', 'Kevin', 'Marco', 'Dave', 'Mike', 'Steve', 'Ryan', 'Leon', 'Finn', 'Timo', 'Jens', 'Olli',
     ];
 
+    private const ARCHETYPES = [
+        'veteran', 'miner', 'night owl', 'student', 'trader', 'turtle', 'raider', 'explorer', 'builder', 'tinkerer',
+        'lurker', 'diplomat', 'hoarder', 'speedrunner', 'family person', 'commuter', 'collector', 'grumbler',
+    ];
+
     private const TONES = ['friendly', 'casual', 'grumpy', 'enthusiastic', 'shy', 'nerdy', 'laconic', 'cheeky'];
 
     private const QUIRKS = [
@@ -137,11 +142,8 @@ class BotPersona
 
         try {
             $system = 'You name planets in a browser space strategy game. Answer with the name only.';
-            $prompt = 'Invent one short planet name (1-3 words, max 18 characters, only letters, digits and spaces) for '
-                . ($home ? 'the home planet' : 'a new colony') . ' of a player. Player style: '
-                . ($persona['tone'] ?? 'casual') . ', language: ' . ($persona['language'] ?? 'en')
-                . ', bio: ' . ($persona['bio'] ?? '') . '. Output only the name.';
-            $text = $this->ask($universe, $userId, $system, $prompt, 30);
+            $prompt = BotPrompts::planetName($home, (string) ($persona['tone'] ?? 'casual'), (string) ($persona['language'] ?? 'en'), (string) ($persona['bio'] ?? ''));
+            $text = $this->ask($universe, $userId, $system, $prompt, 64);
             if ($text !== null) {
                 $name = trim(strtok(trim($text), "\n"), " \t\"'`*.");
                 if ($this->validPlanetName($name)) {
@@ -298,7 +300,8 @@ class BotPersona
     /** True if the LLM answer looks like a refusal/leak instead of in-character text. */
     public static function looksBroken(string $text): bool
     {
-        return $text === '' || preg_match('/\b(as an ai|language model|i cannot|i can\'t assist|als ki|sprachmodell|openai|anthropic)\b/i', $text) === 1;
+        return $text === '' || preg_match('/\b(as an ai|language model|i cannot|i can\'t assist|als ki|sprachmodell|openai|anthropic|i am an ai|i\'m an ai|as a bot|ich bin ein bot|ich bin eine ki|chatgpt|system prompt)\b/i', $text) === 1
+            || preg_match('/gpt-|claude|player_messages|<history>/i', $text) === 1;
     }
 
     /** Same treatment RequestInput::typed() gives user input: escape, trim; optionally newline to <br>. */
@@ -370,11 +373,8 @@ class BotPersona
     {
         $system = 'You create fictional human players for a browser space strategy game. '
             . 'Answer with one strict JSON object only, no markdown.';
-        $prompt = 'Create a player. Player type: ' . $style . '. Language: ' . ($language === 'de' ? 'German' : 'English')
-            . '. JSON keys: "nickname" (3-16 chars, a believable gamer handle, letters/digits/space/_/./- only, '
-            . 'must NOT contain "bot", "ai" or "npc"), "bio" (max 140 chars, first person, in the language), '
-            . '"tone" (one word), "quirks" (array of 1-3 short strings), "age_hint" (e.g. "mid 20s"). '
-            . 'Nickname must be original and different from common examples.';
+        $seed = array_rand(array_flip(self::ARCHETYPES), 2);
+        $prompt = BotPrompts::persona($style, $language === 'de' ? 'German' : 'English', array_values((array) $seed));
 
         for ($try = 0; $try < 2; ++$try) {
             $text = $this->ask($universe, 0, $system, $prompt, 300);
