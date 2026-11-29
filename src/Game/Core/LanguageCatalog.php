@@ -107,10 +107,27 @@ class LanguageCatalog
     {
         static $packs = null;
 
-        if ($packs === null) {
-            $root = \App\Runtime\ProjectPaths::ROOT;
-            $packs = \Symfony\Component\Yaml\Yaml::parseFile($root . 'config/languages.yaml');
+        return $packs ??= self::readPacksFile(\App\Runtime\ProjectPaths::ROOT . 'config/languages.yaml');
+    }
+
+    /**
+     * Parses config/languages.yaml once and keeps the result as a PHP array cache (var/game/cache.languages.php,
+     * served by opcache), so page requests do not run the YAML parser. The cache is renewed when the file's mtime or
+     * size changes.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private static function readPacksFile(string $file): array
+    {
+        $cacheFile = \App\Runtime\ProjectPaths::CACHE . 'cache.languages.php';
+        $stamp = @filemtime($file) . ':' . @filesize($file);
+        $cached = \App\Game\Cache\Resource\PhpArrayFile::read($cacheFile);
+        if ($cached !== null && ($cached['stamp'] ?? null) === $stamp && is_array($cached['packs'] ?? null)) {
+            return $cached['packs'];
         }
+
+        $packs = (array) \Symfony\Component\Yaml\Yaml::parseFile($file);
+        \App\Game\Cache\Resource\PhpArrayFile::write($cacheFile, ['stamp' => $stamp, 'packs' => $packs]);
 
         return $packs;
     }

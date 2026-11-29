@@ -36,8 +36,7 @@ class ServerInfoGame
             }
         }
 
-        $last = $this->db->selectSingle('SELECT MAX(executionTime) AS t FROM %%CRONJOBS_LOG%%;', [], 't');
-        $lastTs = $last ? strtotime((string) $last) : false;
+        $lastTs = (new \App\Game\Cronjob\CronjobLog($this->db))->lastRun();
 
         return [
             'jobs' => $jobs,
@@ -124,12 +123,7 @@ class ServerInfoGame
     /** Timestamp of the last statistics cronjob run, false when it never ran. */
     private function lastStatisticRunTimestamp(): int|false
     {
-        $lastStats = $this->db->selectSingle(
-            "SELECT MAX(l.executionTime) AS t FROM %%CRONJOBS_LOG%% l INNER JOIN %%CRONJOBS%% c ON c.cronjobID = l.cronjobId WHERE c.class = 'StatisticCronjob';",
-            [],
-            't',
-        );
-        return $lastStats ? strtotime((string) $lastStats) : false;
+        return (new \App\Game\Cronjob\CronjobLog($this->db))->lastRun(jobClass: 'StatisticCronjob');
     }
 
     /**

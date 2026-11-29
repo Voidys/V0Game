@@ -3,7 +3,6 @@
 namespace App\Runtime;
 
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\Yaml\Yaml;
 
 /**
  * Metadata (config/languages.yaml) and text templates (templates/texts/<locale>/) of the game languages.
@@ -72,7 +71,7 @@ final class LanguagePacks
      */
     private function readConfig(string $locale): array
     {
-        $this->packs ??= Yaml::parseFile($this->projectDir . '/config/languages.yaml');
+        $this->packs ??= (new \App\Game\Core\LanguageCatalog())->getPacks(); // cached copy of config/languages.yaml
 
         return $this->packs[$locale] ?? [];
     }

@@ -17,7 +17,6 @@
 
 namespace App\Controller\Admin;
 
-use DateTime;
 use DirectoryIterator;
 use Exception;
 use App\Game\Cronjob\Cronjob;
@@ -171,15 +170,9 @@ class CronjobController extends AbstractAdminController
             return $this->messageResponse($LNG['cronjob_no_data']);
         }
         $CronjobArray = [];
+        $lastRuns = (new \App\Game\Cronjob\CronjobLog($db))->lastRunsByJob(); // one query for all jobs
         foreach ($data as $CronjobRow) {
-            $cronjobLogLastExecSql = "SELECT MAX(`executionTime`) AS lastExecution FROM %%CRONJOBS_LOG%%
-                 WHERE cronjobID = :cronjobID;";
-            $dataCronjobLog = $this->db->selectSingle($cronjobLogLastExecSql, [':cronjobID' => $CronjobRow['cronjobID']]);
-            $lastExecutionTimestamp = 0;
-            if (!is_null($dataCronjobLog['lastExecution'])) {
-                $lastExecutionTimestamp = (new DateTime($dataCronjobLog['lastExecution']))->getTimestamp();
-            }
-            $lastExecutionTimestamp = isset($lastExecutionTimestamp) ? $lastExecutionTimestamp : 0;
+            $lastExecutionTimestamp = $lastRuns[(int) $CronjobRow['cronjobID']] ?? 0;
             $CronjobArray[] = [
                 'id'            => $CronjobRow['cronjobID'],
                 'isActive'      => $CronjobRow['isActive'],

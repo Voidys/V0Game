@@ -1606,3 +1606,11 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 - Shared JS helpers in `app/core.js`: `arrivalClock()`, `zoneOffset()`, `store` (localStorage that never throws) replace copies in timers, live events, fleet table/fleet steps, actions, tabs, techtree, overview; unused `readChartData` removed.
 - Dead CSS selectors removed from 11 app stylesheets (content.css old messages/galaxy grid/tutorial/repair blocks, duplicate `.center`), -14 KB raw.
 - Empire: no empty `class=""` attributes (-6 KB per page).
+
+## 200. PHP performance round
+
+- Profiled game pages with xhprof (prod container): no app-level hotspot above 2 ms left; the rest is framework boot, Twig and DB.
+- `config/languages.yaml` no longer parsed per request (6.6 ms, ~7 % of a page): `LanguageCatalog::getPacks()` keeps a PHP array cache (`var/game/cache.languages.php`, renewed on mtime/size change, served by opcache); `Runtime\LanguagePacks` reads the same cache instead of its own YAML parse. Peak memory of a page -2 MB.
+- `Language::includeData()`: English fallback and current language merged first, game name/community links filled once (was: every string of both, and the English packs were included twice).
+- Empire: planet points via `StatScores` with the already loaded catalog instead of a full `Statbuilder` (universe query + game data of every universe).
+- `CronjobLog` (new): index-friendly cron log reads (MAX per job id = loose index scan, ~30 index reads instead of a full scan of the ever-growing log) for the server info, admin dashboard, admin cron list (one query instead of one per job) and `Cronjob::getLastExecutionTime()`; the cleaner cron job prunes log rows older than `del_oldstuff` days, keeping each job's newest run.

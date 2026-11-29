@@ -146,8 +146,7 @@ class OverviewController extends AbstractAdminController
     private function cronWarning(): ?string
     {
         $LNG = $this->state->LNG;
-        $last = $this->db->selectSingle('SELECT MAX(executionTime) AS t FROM %%CRONJOBS_LOG%%;', [], 't');
-        $lastTs = $last ? strtotime((string) $last) : false;
+        $lastTs = (new \App\Game\Cronjob\CronjobLog($this->db))->lastRun();
         if ($lastTs === false) {
             return $LNG['adm_dash_cron_never'];
         }

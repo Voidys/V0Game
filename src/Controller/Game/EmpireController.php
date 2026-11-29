@@ -24,7 +24,7 @@ use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\StoredData;
 use App\Game\Core\ResourceUpdate;
-use App\Game\Core\Statbuilder;
+use App\Game\Statistics\StatScores;
 use App\Game\Model\Planet;
 use App\Game\Model\User;
 use App\Game\Core\ResourceCollector;
@@ -55,14 +55,16 @@ class EmpireController extends AbstractGameController
 
         $sumBuildings = $this->emptyBuildingSums();
 
-        $statbuidler = new Statbuilder($this->db, $this->configs, $this->state);
+        // planet points only: the current universe's catalog is loaded already (a full Statbuilder would query and
+        // build the game data of every universe)
+        $scores = new StatScores($this->configs, [(int) $this->state->USER['universe'] => $this->elements()]);
 
         $ownFleets = $this->ownFleets();
 
         // read-only overview: the player snapshot is shared, every planet gets its own typed snapshot
         $userModel = $this->models()->user($this->state->USER);
         foreach ($PLANETS as $Planet) {
-            $this->addPlanetColumns($planetList, $sumBuildings, $Planet, $userModel, $statbuidler, $config, $ownFleets);
+            $this->addPlanetColumns($planetList, $sumBuildings, $Planet, $userModel, $scores, $config, $ownFleets);
         }
 
         $avgBuildings = $this->averageBuildings($sumBuildings);
@@ -147,10 +149,10 @@ class EmpireController extends AbstractGameController
      * @param array<int, array<int, array{sum: int|float, cnt: int}>> $sumBuildings extended in place
      * @param array<string, mixed> $Planet recalculated planet row
      */
-    private function addPlanetColumns(array &$planetList, array &$sumBuildings, array $Planet, User $userModel, Statbuilder $statbuidler, object $config, mixed $ownFleets): void
+    private function addPlanetColumns(array &$planetList, array &$sumBuildings, array $Planet, User $userModel, StatScores $scores, object $config, mixed $ownFleets): void
     {
         $planetModel = $this->models()->planet($Planet);
-        $this->addPlanetBasics($planetList, $Planet, $planetModel, $statbuidler, $config);
+        $this->addPlanetBasics($planetList, $Planet, $planetModel, $scores, $config);
         $this->addBuildingColumns($planetList, $sumBuildings, $Planet, $userModel, $planetModel);
         $this->addShipColumns($planetList, $Planet, $userModel, $planetModel);
         $this->addFlyingFleets($planetList, $Planet, $ownFleets);
@@ -250,9 +252,9 @@ class EmpireController extends AbstractGameController
      * @param array<string, mixed> $planetList template matrix (column => planet id => value), extended in place
      * @param array<string, mixed> $Planet recalculated planet row
      */
-    private function addPlanetBasics(array &$planetList, array $Planet, Planet $planetModel, Statbuilder $statbuidler, object $config): void
+    private function addPlanetBasics(array &$planetList, array $Planet, Planet $planetModel, StatScores $scores, object $config): void
     {
-        $planetList['points'][$Planet['id']] = $statbuidler->getBuildingScoreByPlanet($Planet)['points'];
+        $planetList['points'][$Planet['id']] = $scores->buildingByPlanet($Planet)['points'];
         $planetList['image'][$Planet['id']]['id'] = $Planet['id'];
         $planetList['name'][$Planet['id']] = $Planet['name'];
         $planetList['image'][$Planet['id']]['picture'] = $Planet['image'];

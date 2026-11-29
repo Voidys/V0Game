@@ -73,12 +73,6 @@ parameters:
 			path: src/Controller/Admin/CronjobController.php
 
 		-
-			message: '#^Variable \$lastExecutionTimestamp in isset\(\) always exists and is not nullable\.$#'
-			identifier: isset.variable
-			count: 1
-			path: src/Controller/Admin/CronjobController.php
-
-		-
 			message: '#^Property App\\Controller\\Admin\\ErrorController\:\:\$message has no type specified\.$#'
 			identifier: missingType.property
 			count: 1

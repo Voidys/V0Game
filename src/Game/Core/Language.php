@@ -152,7 +152,8 @@ class Language implements ArrayAccess
 
     /**
      * Loads the language domains (e.g. 'L18N', 'INGAME', 'TECH') from the cache files: English as fallback, then the
-     * current language over it. Rebuilds the language cache once if an English file is missing.
+     * current language over it. Rebuilds the language cache once if an English file is missing. All files are merged
+     * first and the game name / community links are filled in once (the same result as filling every file on its own).
      * @param string[] $files domain names in upper case.
      */
     public function includeData(array $files): void
@@ -160,45 +161,46 @@ class Language implements ArrayAccess
         // Fixed BOM problems.
         ob_start();
 
-        //FALLBACK
         $path = $this->configs->gameState()->runtime->cachePath . 'languages/';
-
-        // A pack file that is missing although its translations exist (cache cleared or older than a new
-        // domain) would leave raw keys in messages written by missions: rebuild the packs once.
-        foreach ($files as $file) {
-            if (
-                \App\Game\Cache\Resource\PhpArrayFile::read($path . 'en-' . $file) === null
-                && file_exists(\App\Runtime\ProjectPaths::ROOT . 'translations/' . strtolower($file) . '.en.yaml')
-            ) {
-                (new \App\Game\Cache\Builder\LanguageBuildCache())->buildCache();
-                break;
-            }
+        $data = $this->readPacks($path, 'en', $files, true);
+        if ($this->getLanguage() !== 'en') {
+            $data = array_replace_recursive($data, $this->readPacks($path, $this->getLanguage(), $files, false));
         }
-
-        foreach ($files as $file) {
-            $data = \App\Game\Cache\Resource\PhpArrayFile::read($path . 'en-' . $file);
-            if ($data !== null) {
-                try {
-                    $this->addData($this->withGameName($data));
-                } catch (Exception $e) {
-                    error_log("YAML-Fehler: " . $e->getMessage());
-                }
-            }
-        }
-
-        // Get current client language
-        foreach ($files as $file) {
-            $data = \App\Game\Cache\Resource\PhpArrayFile::read($path . $this->getLanguage() . '-' . $file);
-            if ($data !== null) {
-                try {
-                    $this->addData($this->withGameName($data));
-                } catch (Exception $e) {
-                    error_log("YAML-Fehler: " . $e->getMessage());
-                }
+        if ($data !== []) {
+            try {
+                $this->addData($this->withGameName($data));
+            } catch (Exception $e) {
+                error_log("YAML-Fehler: " . $e->getMessage());
             }
         }
 
         ob_end_clean();
+    }
+
+    /**
+     * The cached language packs of one language merged in the given order. With $rebuildMissing, a pack file that is
+     * missing although its translations exist (cache cleared or older than a new domain) triggers one rebuild of the
+     * packs first; otherwise missions would write raw keys into messages.
+     *
+     * @param string[] $files domain names in upper case
+     * @return array<mixed>
+     */
+    private function readPacks(string $path, string $lang, array $files, bool $rebuildMissing): array
+    {
+        $packs = [];
+        foreach ($files as $file) {
+            $packs[$file] = \App\Game\Cache\Resource\PhpArrayFile::read($path . $lang . '-' . $file);
+            if (
+                $rebuildMissing && $packs[$file] === null
+                && file_exists(\App\Runtime\ProjectPaths::ROOT . 'translations/' . strtolower($file) . '.' . $lang . '.yaml')
+            ) {
+                (new \App\Game\Cache\Builder\LanguageBuildCache())->buildCache();
+
+                return $this->readPacks($path, $lang, $files, false);
+            }
+        }
+
+        return array_replace_recursive([], ...array_values(array_filter($packs, 'is_array')));
     }
 
     /** community tokens of a text template ({wiki_url}, ...) filled from the config; mail texts also lose their Discord sentence when none is set */
