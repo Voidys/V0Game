@@ -850,7 +850,7 @@ ft_absenden: Envoyer
 ft_charge: Taux du marchand
 ft_count: Nombre
 ft_empty: Tu n'as rien à échanger avec le ferrailleur.
-ft_head: Ferraileur Intergalactique
+ft_head: Ferrailleur Intergalactique
 ft_max: max
 ft_total: Total
 general_colors: Couleurs générales

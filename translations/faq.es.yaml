@@ -1,12 +1,12 @@
 faq_overview: "FAQ"
-faq_intro: "Respuestas sobre la mecánica del juego, las reglas y los menús. Busca o elige una categoría."
+faq_intro: "Respuestas sobre mecánica, reglas y menús. Busca o elige una categoría."
 faq_search_label: "Buscar en las preguntas frecuentes"
-faq_search_placeholder: "Buscar preguntas y respuestas (pulsa / para buscar)"
+faq_search_placeholder: "Buscar (pulsa / para ir al campo)"
 faq_clear: "Borrar búsqueda"
 faq_results_one: "1 resultado"
 faq_results_many: "{n} resultados"
 faq_no_results: "Sin resultados para «{q}»"
-faq_no_results_hint: "Revisa la ortografía, prueba con menos palabras o más generales, o explora las categorías."
+faq_no_results_hint: "Revisa la ortografía, prueba con menos palabras o más sencillas, o explora las categorías."
 faq_show_all: "Mostrar todas las categorías"
 faq_entries_one: "1 artículo"
 faq_entries_many: "{n} artículos"
@@ -14,39 +14,39 @@ faq_contents: "En este artículo"
 faq_prev: "Anterior"
 faq_next: "Siguiente"
 faq_back: "Volver a las preguntas frecuentes"
-faq_copy_link: "Copiar enlace a esta sección"
+faq_copy_link: "Copiar enlace de la sección"
 faq_link_copied: "Enlace copiado"
 faq_to_top: "Arriba"
 faq_start_title: "Empieza aquí"
-faq_start_intro: "¿Nuevo en el juego? Sigue la lista de la primera semana y lee los artículos recomendados abajo."
+faq_start_intro: "¿Nuevo por aquí? Sigue la lista de la primera semana y lee los artículos de abajo."
 faq_start_reading: "Lectura recomendada"
 faq_check_title: "Lista de la primera semana"
-faq_check_intro: "Los pasos que llevan a un jugador nuevo a una economía estable, a una primera flota y a una colonia. Se marcan solos mientras juegas; los edificios, naves y defensas cuentan en tu planeta de origen."
+faq_check_intro: "Estos pasos te llevan a una economía estable, una primera flota y una colonia. Se marcan solos mientras juegas. Edificios, naves y defensas cuentan en tu planeta de origen."
 faq_check_done: "%1$s de %2$s completados"
 faq_check_solar_4: "Construye la planta de energía solar hasta el nivel 4"
-faq_check_solar_4_why: "Sin energía suficiente, todas las minas funcionan a un ritmo reducido."
+faq_check_solar_4_why: "Sin energía suficiente, todas las minas se ralentizan."
 faq_check_metal_6: "Construye la mina de metal hasta el nivel 6"
 faq_check_metal_6_why: "El metal se necesita para casi todos los edificios y naves."
 faq_check_crystal_4: "Construye la mina de cristal hasta el nivel 4"
 faq_check_crystal_4_why: "El cristal se necesita para investigar, para las naves y para el laboratorio de investigación."
 faq_check_deut_2: "Construye el sintetizador de deuterio hasta el nivel 2"
-faq_check_deut_2_why: "El deuterio es el combustible de tu flota y un coste de varias investigaciones."
+faq_check_deut_2_why: "El deuterio alimenta tu flota y paga varias investigaciones."
 faq_check_robot_2: "Construye la fábrica de robots hasta el nivel 2"
-faq_check_robot_2_why: "Desbloquea el hangar y acorta todas las construcciones posteriores."
+faq_check_robot_2_why: "Desbloquea el hangar y acelera todas las construcciones posteriores."
 faq_check_lab_1: "Construye el laboratorio de investigación"
 faq_check_lab_1_why: "La investigación desbloquea motores, espionaje y astrofísica."
 faq_check_shipyard_2: "Construye el hangar hasta el nivel 2"
-faq_check_shipyard_2_why: "Es necesario para tus primeras naves y defensas."
+faq_check_shipyard_2_why: "Lo necesitas para tus primeras naves y defensas."
 faq_check_combustion_2: "Investiga el motor de combustión hasta el nivel 2"
-faq_check_combustion_2_why: "Hace más rápidas las naves de carga y las sondas, y desbloquea la nave pequeña de carga."
+faq_check_combustion_2_why: "Acelera las naves de carga y las sondas, y desbloquea la nave pequeña de carga."
 faq_check_espionage_2: "Investiga la tecnología de espionaje hasta el nivel 2"
 faq_check_espionage_2_why: "Es necesaria para las sondas de espionaje y da informes de espionaje mejores."
 faq_check_cargo_2: "Construye 2 naves de carga (pequeña o grande)"
-faq_check_cargo_2_why: "Mueven recursos y, más adelante, transportan el botín de tus ataques."
+faq_check_cargo_2_why: "Mueven recursos y, más adelante, llevan el botín de tus ataques."
 faq_check_probe_1: "Construye una sonda de espionaje"
-faq_check_probe_1_why: "Observa un objetivo antes de atacarlo o de volar hacia él."
-faq_check_defense_5: "Construye 5 lanzamisiles o láseres"
-faq_check_defense_5_why: "La defensa barata (lanzamisiles, láser pequeño o láser pesado) hace menos rentables los ataques contra ti."
+faq_check_probe_1_why: "Echa un vistazo a un objetivo antes de atacar."
+faq_check_defense_5: "Construye 5 lanzamisiles o láseres pequeños"
+faq_check_defense_5_why: "Una defensa barata, como el lanzamisiles, hace menos rentables los ataques contra ti."
 faq_check_astro_1: "Investiga la astrofísica hasta el nivel 1"
 faq_check_astro_1_why: "Te permite colonizar un segundo planeta y enviar expediciones."
 faq_check_colony_1: "Funda tu primera colonia"
@@ -59,13 +59,13 @@ questions:
     '1':
       title: "Tus primeros pasos"
       body: |-
-        <p>Empiezas con un planeta y algunos recursos ({v:start_metal} de metal y {v:start_crystal} de cristal). Todo lo demás se construye con tres recursos, metal, cristal y deuterio, y con la energía que mantiene en marcha tus minas.</p>
+        <p>Empiezas con un planeta y algunos recursos: {v:start_metal} de metal y {v:start_crystal} de cristal. Todo se construye con tres recursos (metal, cristal y deuterio) y con la energía que mantiene en marcha tus minas.</p>
         <h2 id="order">Un buen comienzo</h2>
         <ol>
-        <li><b>Planta de energía solar</b> primero. Las minas no funcionan bien sin energía.</li>
-        <li><b>Mina de metal</b> después, y luego la <b>Mina de cristal</b>. El metal se necesita para casi todo; al principio, mantenlo unos niveles por delante de las otras minas.</li>
-        <li><b>Sintetizador de deuterio</b>. El deuterio es el combustible de la flota y se necesita para varios edificios e investigaciones importantes.</li>
-        <li><b>Fábrica de robots</b> y <b>Laboratorio de investigación</b> en cuanto la construcción se haga lenta o aparezcan las primeras investigaciones.</li>
+        <li><b>Planta de energía solar</b> primero. Las minas se ralentizan sin energía.</li>
+        <li><b>Mina de metal</b> después, y luego la <b>Mina de cristal</b>. El metal se necesita para casi todo. Al principio, mantenlo unos niveles por delante de las otras minas.</li>
+        <li><b>Sintetizador de deuterio</b>. El deuterio es el combustible de la flota, y varios edificios e investigaciones clave lo necesitan.</li>
+        <li><b>Fábrica de robots</b> y <b>Laboratorio de investigación</b> en cuanto la construcción se haga lenta o se desbloqueen las primeras investigaciones.</li>
         <li><b>Hangar</b> para unas cuantas naves pequeñas de carga y algo de defensa.</li>
         </ol>
         <h2 id="queues">Colas</h2>
@@ -78,15 +78,15 @@ questions:
         <p>El panel lateral agrupa todas las páginas. Las más importantes:</p>
         <table class="faq-table">
         <tr><th>Página</th><th>Para qué sirve</th></tr>
-        <tr><td>Resumen</td><td>Tus planetas, las colas en marcha y las flotas entrantes o salientes.</td></tr>
+        <tr><td>Vista general</td><td>Tus planetas, las colas en marcha y las flotas entrantes o salientes.</td></tr>
         <tr><td>Recursos</td><td>Producción por hora, balance de energía y el porcentaje de producción de cada edificio.</td></tr>
-        <tr><td>Edificios, Investigación, Hangar, Defensa</td><td>Construcción, investigación, naves y defensa. Cada una muestra costes, tiempo de construcción y requisitos.</td></tr>
-        <tr><td>Tecnologías</td><td>El árbol tecnológico con los requisitos de cada edificio, investigación, nave y defensa.</td></tr>
-        <tr><td>Flota, Galaxia</td><td>Envía flotas; explora sistemas, espía, ataca, recicla, lanza misiles.</td></tr>
-        <tr><td>Alianza, Amigos</td><td>Gestión de la alianza y lista de amigos.</td></tr>
-        <tr><td>Mercado, Comerciante de flotas</td><td>Intercambia recursos o naves con otros jugadores; vende naves por recursos.</td></tr>
+        <tr><td>Edificios, Investigación, Hangar, Defensas</td><td>Construcción, investigación, naves y defensa. Cada una muestra costes, tiempo de construcción y requisitos.</td></tr>
+        <tr><td>Tecnología</td><td>El árbol tecnológico con los requisitos de cada edificio, investigación, nave y defensa.</td></tr>
+        <tr><td>Flotas, Galaxia</td><td>Envía flotas; explora sistemas, espía, ataca, recicla, lanza misiles.</td></tr>
+        <tr><td>Alianza, Amigos</td><td>Tu alianza y tu lista de amigos.</td></tr>
+        <tr><td>Mercado, Mercader de flotas</td><td>Intercambia recursos o naves con otros jugadores; vende naves por recursos.</td></tr>
         <tr><td>Simulador</td><td>Prueba combates antes de enviar una flota.</td></tr>
-        <tr><td>Estadísticas, Récords, Salón de la fama</td><td>Clasificaciones, récords del universo y las batallas más grandes.</td></tr>
+        <tr><td>Estadísticas, Récords, Salón de batallas</td><td>Clasificaciones, récords del universo y las batallas más grandes.</td></tr>
         <tr><td>Imperio</td><td>Todos tus planetas y lunas en una sola tabla.</td></tr>
         <tr><td>Mensajes, Notas, Soporte</td><td>Informes y correo, notas personales, tickets al equipo.</td></tr>
         <tr><td>Opciones, Reglas</td><td>Ajustes de la cuenta, modo vacaciones y las reglas de este universo.</td></tr>
@@ -95,7 +95,7 @@ questions:
     '3':
       title: "Tutorial y logros"
       body: |-
-        <p>Si el universo tiene el tutorial activado, un cuadro de tutorial te guía paso a paso: construir tus primeras minas y defensas, enviar un primer transporte, espiar a un jugador, reciclar escombros, colonizar, enviar una expedición, renombrar un planeta, enviar una solicitud de amistad o una solicitud de alianza. Los objetivos completados pueden dar recompensas; puedes saltar objetivos sueltos o el tutorial entero. La <b>interfaz para principiantes</b> de Opciones mantiene el menú corto hasta que completes el tutorial.</p>
+        <p>Si el universo tiene el tutorial activo, un cuadro de tutorial te guía paso a paso: construir tus primeras minas y defensas, enviar un primer transporte, espiar a un jugador, reciclar escombros, colonizar, enviar una expedición, renombrar un planeta, enviar una solicitud de amistad o una solicitud de alianza. Los objetivos completados pueden dar recompensas. Puedes saltar objetivos sueltos o el tutorial entero. La <b>interfaz para principiantes</b> de Opciones mantiene el menú corto hasta que termines el tutorial.</p>
         <h2 id="achievements">Logros</h2>
         <p>La página de Logros recoge metas a largo plazo (primera luna, hallazgos de expedición, grandes batallas y más). Se desbloquean solos mientras juegas.</p>
     '4':
@@ -110,24 +110,24 @@ questions:
         <p>Este plan te lleva del inicio desnudo a una economía estable, una flota pequeña y tu primera colonia. La <b>lista de la primera semana</b> de la página de inicio de las preguntas frecuentes marca los mismos pasos automáticamente, así que puedes ver qué te queda. Cada paso tiene su motivo; la versión corta aparece en cada línea de la lista.</p>
         <h2 id="day1">Día 1: primero la economía</h2>
         <ol>
-        <li><b>Planta de energía solar</b> hasta el nivel 4, después <b>Mina de metal</b> hasta el nivel 6 y <b>Mina de cristal</b> hasta el nivel 4. Primero la energía, o las minas funcionan a ritmo reducido; ver <a href="game/faq/2/2">Energía</a>.</li>
+        <li><b>Planta de energía solar</b> hasta el nivel 4, después <b>Mina de metal</b> hasta el nivel 6 y <b>Mina de cristal</b> hasta el nivel 4. La energía va primero, o las minas funcionan a ritmo reducido; ver <a href="game/faq/2/2">Energía</a>.</li>
         <li><b>Sintetizador de deuterio</b> hasta el nivel 2. El deuterio es combustible y se necesita para varias investigaciones.</li>
         <li><b>Fábrica de robots</b> hasta el nivel 2. Es necesaria para el hangar y acorta todas las construcciones posteriores. Después construye un <b>Laboratorio de investigación</b> (nivel 1).</li>
         <li>Antes de desconectarte, llena las colas con trabajos largos. Los recursos que ya has gastado no pueden ser saqueados; ver <a href="game/faq/2/3">Almacenes y protección de recursos</a>.</li>
         </ol>
         <h2 id="days">Días 2 a 4: primera flota e investigación</h2>
         <ol>
-        <li><b>Hangar</b> hasta el nivel 2, e investiga el <b>Motor de combustión</b> nivel 2 (necesita Tecnología de energía 1) y la <b>Tecnología de espionaje</b> nivel 2 (necesita Laboratorio de investigación nivel 3).</li>
+        <li><b>Hangar</b> hasta el nivel 2, e investiga el <b>Motor de combustión</b> hasta el nivel 2 (necesita Tecnología de energía 1) y la <b>Tecnología de espionaje</b> hasta el nivel 2 (necesita Laboratorio de investigación nivel 3).</li>
         <li>Construye 2 <b>Naves pequeñas de carga</b>: transportan tus recursos entre planetas y, más adelante, saquean a jugadores inactivos; ver <a href="game/faq/4/1">Enviar una flota</a>.</li>
         <li>Construye una <b>Sonda de espionaje</b> (Hangar 3, Motor de combustión 3, Tecnología de espionaje 2). Mira los planetas cercanos en la vista de Galaxia; ver <a href="game/faq/6/1">Espiar con sondas</a>.</li>
-        <li>Construye un puñado de unidades de defensa, por ejemplo Lanzamisiles (Hangar 1). Son baratas y frenan los ataques que no compensan al atacante.</li>
+        <li>Construye un puñado de unidades de defensa, por ejemplo Lanzamisiles (Hangar 1). Son baratas y hacen que los ataques no compensen a los atacantes.</li>
         <li>Sigue haciendo crecer las minas y añade un edificio de almacenamiento antes de que se llene un recurso; ver <a href="game/faq/2/1">Recursos y producción</a>.</li>
         </ol>
         <h2 id="days-5-7">Días 5 a 7: expandirse</h2>
         <ol>
-        <li>Investiga la <b>Astrofísica</b> nivel 1 (necesita Tecnología de espionaje 3 y Motor de impulso 3) y envía un <b>Colonizador</b>. Elige el lugar con ayuda de <a href="game/faq/colony-positions">Posiciones de colonia</a>.</li>
+        <li>Investiga la <b>Astrofísica</b> nivel 1 (necesita Tecnología de espionaje 3, Motor de impulso 3 y Laboratorio de investigación nivel 3) y envía un <b>Colonizador</b>. Usa <a href="game/faq/colony-positions">Posiciones de colonia</a> para elegir el lugar.</li>
         <li>Únete a una <b>alianza</b>. Los jugadores experimentados responden preguntas, y una alianza puede protegerte; ver <a href="game/faq/9/1">Fundar y gestionar una alianza</a>.</li>
-        <li>Vigila la <a href="game/faq/10/1">protección de principiante</a>: termina cuando tus puntos superan el límite ({v:noob_points}), así que prepárate para las visitas.</li>
+        <li>Vigila tu <a href="game/faq/10/1">protección de novato</a>: termina cuando tus puntos superan {v:noob_points}, así que prepárate para las visitas.</li>
         </ol>
         <p>¿Terminado? Sigue con <a href="game/faq/beginner-mistakes">Errores habituales de principiante</a>, aprende a <a href="game/faq/fleet-saving">salvar tu flota</a> y a <a href="game/faq/farming-and-raids">atacar a jugadores inactivos</a>. El <a href="game/faq/1/3">tutorial</a> paga recompensas por muchos de estos pasos.</p>
     '6':
@@ -147,14 +147,14 @@ questions:
         <ul>
         <li><b>Dejar la flota en casa al desconectarte.</b> Una flota parada en un planeta puede destruirse y saquearse. Sácala, ver <a href="game/faq/fleet-saving">Salvar la flota</a>.</li>
         <li><b>Espiar con una sola sonda en un planeta fuerte.</b> Obtienes poca información y puedes perder la sonda. Envía más; ver <a href="game/faq/6/1">Espiar con sondas</a>.</li>
-        <li><b>No revisar el combustible.</b> Los vuelos largos al 100&nbsp;% de velocidad cuestan mucho deuterio. La página de Flota muestra el coste antes de confirmar; ver <a href="game/faq/4/2">Velocidad, tiempo de vuelo y combustible</a>.</li>
+        <li><b>No revisar el combustible.</b> Los vuelos largos al 100&nbsp;% de velocidad cuestan mucho deuterio. La página de Flotas muestra el coste antes de confirmar; ver <a href="game/faq/4/2">Velocidad, tiempo de vuelo y combustible</a>.</li>
         <li><b>Atacar sin simulación.</b> Usa antes el Simulador; ver <a href="game/faq/5/6">Simulador e informes de combate</a>.</li>
-        <li><b>Atacar a jugadores mucho más fuertes.</b> Responden al ataque, y puedes convertirte en proscrito; ver <a href="game/faq/10/1">Protección de principiante y proscritos</a>.</li>
+        <li><b>Atacar a jugadores mucho más fuertes.</b> Responden al ataque, y puedes convertirte en proscrito; ver <a href="game/faq/10/1">Protección de novato y proscritos</a>.</li>
         </ul>
         <h2 id="research">Investigación y planificación</h2>
         <ul>
         <li><b>Investigar un poco de todo.</b> Elige una dirección: primero economía y Motor de combustión, después Astrofísica.</li>
-        <li><b>Ignorar las colas.</b> Edificios, investigación y naves tienen colas separadas; usa las tres; ver <a href="game/faq/1/1">Tus primeros pasos</a>.</li>
+        <li><b>Ignorar las colas.</b> Edificios, investigación y naves tienen colas separadas. Usa las tres; ver <a href="game/faq/1/1">Tus primeros pasos</a>.</li>
         <li><b>Ignorar las reglas.</b> Las cuentas múltiples, los empujes y el abuso de comercio se comprueban automáticamente; ver <a href="game/faq/10/5">Límites de empujes y comercio</a>.</li>
         <li><b>Quedarse solo.</b> Las alianzas ofrecen ayuda, informes de espionaje compartidos y protección; ver <a href="game/faq/9/1">Alianzas</a>.</li>
         </ul>
@@ -162,40 +162,40 @@ questions:
     '7':
       title: "Glosario de jerga de jugadores"
       body: |-
-        <p>Los jugadores usan muchas abreviaturas en el chat, los mensajes de alianza y los foros. Estas son las habituales, de la A a la Z.</p>
+        <p>Los jugadores usan muchas abreviaturas en el chat, los mensajes de alianza y los foros. Estas son las habituales.</p>
         <table class="faq-table">
         <tr><th>Término</th><th>Significado</th></tr>
         <tr><td>ABM</td><td>Misil antibalístico, aquí el Misil interceptor; ver <a href="game/faq/5/5">Misiles</a>.</td></tr>
-        <tr><td>ACS</td><td>Sistema de combate de alianza: varios jugadores atacan o defienden juntos; ver <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>ACS, SAC</td><td>Ataque grupal: varios jugadores atacan o defienden juntos; ver <a href="game/faq/9/3">SAC</a>.</td></tr>
         <tr><td>Astro</td><td>Investigación de astrofísica: colonias y expediciones.</td></tr>
         <tr><td>Bash</td><td>Atacar al mismo objetivo una y otra vez; limitado por el <a href="game/faq/10/2">límite de bash</a>.</td></tr>
-        <tr><td>BC</td><td>Crucero de batalla.</td></tr>
+        <tr><td>BC</td><td>Acorazado.</td></tr>
         <tr><td>BS</td><td>Nave de batalla.</td></tr>
         <tr><td>Búnker</td><td>Un planeta con muchísima defensa y pocos recursos.</td></tr>
         <tr><td>CS</td><td>Colonizador.</td></tr>
         <tr><td>DF</td><td>Campo de escombros; ver <a href="game/faq/4/4">Campos de escombros y reciclaje</a>.</td></tr>
-        <tr><td>Deathstar, RIP</td><td>Estrella de la muerte, la nave más grande; también se usa para destruir lunas. RIP = «Descansa en pedazos».</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Estrella de la muerte, el destructor de lunas clásico. RIP = «Descansa en pedazos».</td></tr>
         <tr><td>Deut, deuti</td><td>Deuterio.</td></tr>
         <tr><td>Expo</td><td>Expedición; ver <a href="game/faq/8/1">Enviar una expedición</a>.</td></tr>
         <tr><td>Farm, farming</td><td>Atacar con regularidad a los mismos jugadores inactivos; ver <a href="game/faq/farming-and-raids">Farmeo y ataques</a>.</td></tr>
         <tr><td>FS, fleet save</td><td>Enviar la flota lejos para que no pueda ser atacada; ver <a href="game/faq/fleet-saving">Salvar la flota</a>.</td></tr>
         <tr><td>Gala, sys</td><td>Galaxia y sistema en las coordenadas galaxia:sistema:posición.</td></tr>
-        <tr><td>HC, LC, SC</td><td>Gran y pequeña nave de carga. SC (small cargo) es un nombre antiguo de la nave pequeña de carga.</td></tr>
+        <tr><td>HC, LC, SC</td><td>Nave grande de carga y nave pequeña de carga. SC (small cargo) es un nombre antiguo de la nave pequeña de carga.</td></tr>
         <tr><td>HF, LF</td><td>Cazador pesado y cazador ligero. No confundir con «lf» más abajo.</td></tr>
         <tr><td>(i), (I)</td><td>Inactivo durante {v:inactive_days} días / {v:inactive_long_days} días; ver <a href="game/faq/11/2">Inactividad</a>. Los jugadores inactivos son los objetivos habituales del farmeo.</td></tr>
         <tr><td>IPM</td><td>Misil interplanetario.</td></tr>
         <tr><td>Lab</td><td>Laboratorio de investigación.</td></tr>
-        <tr><td>MSE</td><td>Cambio estándar de metal: convierte cristal y deuterio a metal para comparar recursos y comercios.</td></tr>
-        <tr><td>Moonshot</td><td>Ataque o movimiento de flota hacia una luna, a menudo para subir la probabilidad de luna con una gran batalla; ver <a href="game/faq/7/1">Cómo se crean las lunas</a>.</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: cristal y deuterio valorados en metal, para comparar recursos y comercios.</td></tr>
+        <tr><td>Moonshot</td><td>Una gran batalla librada a propósito para crear una luna; ver <a href="game/faq/7/1">Cómo se crean las lunas</a>.</td></tr>
         <tr><td>Ninja</td><td>Coger escombros o botín que otro jugador iba a tomar.</td></tr>
-        <tr><td>Noob protection</td><td>Protección por puntos para jugadores pequeños; ver <a href="game/faq/10/1">Protección de principiante</a>. Se marca con N en la vista de galaxia.</td></tr>
-        <tr><td>Outlaw</td><td>Jugador débil que atacó a uno mucho más fuerte y perdió su protección durante unos días.</td></tr>
+        <tr><td>Noob protection</td><td>Protección por puntos para jugadores pequeños; ver <a href="game/faq/10/1">Protección de novato</a>. Se marca con N en la vista de galaxia.</td></tr>
+        <tr><td>Outlaw</td><td>Jugador débil que atacó a uno mucho más fuerte y perdió su protección durante unos días (proscrito).</td></tr>
         <tr><td>Phalanx</td><td>Sensor Phalanx en una luna; muestra los movimientos de flotas; ver <a href="game/faq/7/3">Sensor Phalanx</a>.</td></tr>
         <tr><td>Push</td><td>Enviar recursos o naves a otro jugador; va contra las reglas; ver <a href="game/faq/10/5">Empujes</a>.</td></tr>
         <tr><td>Rec, recs</td><td>Reciclador(es); ver <a href="game/faq/4/4">Reciclaje</a>.</td></tr>
-        <tr><td>Saven</td><td>Término alemán para fleet save.</td></tr>
+        <tr><td>Saven</td><td>Jerga alemana para fleet save.</td></tr>
         <tr><td>Sat</td><td>Satélite solar.</td></tr>
-        <tr><td>Spio, probe</td><td>Sonda de espionaje o la misión de espionaje; ver <a href="game/faq/6/1">Espionaje</a>.</td></tr>
+        <tr><td>Spio, probe</td><td>Sonda de espionaje, o la misión Espiar; ver <a href="game/faq/6/1">Espionaje</a>.</td></tr>
         <tr><td>VM</td><td>Modo vacaciones; ver <a href="game/faq/10/4">Modo vacaciones</a>.</td></tr>
         </table>
         <p>«lf» también aparece como «looking for» (buscando), por ejemplo «lf alianza». El significado depende del contexto.</p>
@@ -219,7 +219,7 @@ questions:
     '2':
       title: "Energía"
       body: |-
-        <p>Las minas consumen energía; la página de Recursos muestra la energía producida y la usada. Si el consumo supera la producción, <b>cada productor va a ritmo reducido</b>, en la proporción producida / necesaria de su salida normal, así que un déficit de energía te cuesta metal, cristal y deuterio por igual.</p>
+        <p>Las minas consumen energía; la página de Recursos muestra la energía producida y la usada. Si el consumo supera la producción, <b>cada productor se ralentiza</b>, en la proporción producida / necesaria de su salida normal, así que un déficit de energía te cuesta metal, cristal y deuterio por igual.</p>
         <h2 id="sources">Fuentes</h2>
         <ul>
         <li><b>Planta de energía solar</b>: barata, sin coste de funcionamiento. Constrúyela primero.</li>
@@ -231,7 +231,7 @@ questions:
       body: |-
         <p>Cada recurso tiene una capacidad de almacenamiento (10 000 unidades sin edificio de almacén) que crece deprisa con el nivel del Almacén de Metal, del Almacén de Cristal y del Contenedor de deuterio.</p>
         <h2 id="stash">Protección frente a ataques</h2>
-        <p>Si el universo usa el escondite de recursos, cada nivel de almacén protege de los saqueos el 1&nbsp;% de la producción diaria de ese recurso en el planeta, hasta un 10&nbsp;% (nivel 10 de almacén). Además, un ataque nunca puede llevarse más de la mitad de un recurso presente en el planeta; ver <a href="game/faq/5/2">Botín</a>.</p>
+        <p>Si el universo usa el escondite de recursos, cada nivel de almacén protege de los saqueos el 1&nbsp;% de la producción diaria de ese recurso en el planeta, hasta un 10&nbsp;% (nivel 10 de almacén). Encima, un ataque nunca se lleva más de la mitad de un recurso del planeta; ver <a href="game/faq/5/2">Botín</a>.</p>
         <p>La mejor protección sigue siendo gastar los recursos antes de desconectarte, o tenerlos en una cola.</p>
     '4':
       title: "Construir edificios"
@@ -296,7 +296,7 @@ questions:
         <li><b>Posiciones 4 a 12</b> están abiertas desde el nivel 1 de Astrofísica y tienen más campos; de la 7 a la 9 son las mayores. Buenas para minas y como colonia principal.</li>
         <li><b>Posiciones 13 a 15</b> son frías: los mejores Sintetizadores de deuterio, pero pequeñas. Las posiciones 1 a 3 son calientes, buenas para satélites, y necesitan más Astrofísica. Ver <a href="game/faq/2/6">Colonias</a> para los niveles.</li>
         <li>Elige un sistema cercano a tu planeta de origen: los vuelos cortos ahorran combustible.</li>
-        <li>Una colonia aleatoria puede ser más pobre que la media. Los campos se pueden aumentar con el Terraformer.</li>
+        <li>Las colonias posteriores son aleatorias y pueden quedar por debajo de la media. El Terraformer añade campos.</li>
         </ul>
         <p>El número de planetas que puedes poseer depende de la Astrofísica ({v:planets_start} + nivel / {v:astro_per_planet}, redondeado hacia arriba, como máximo {v:planets_max}), así que cada plaza cuenta: no malgastes una en un planeta diminuto. Planifica la primera colonia junto con la <a href="game/faq/first-week">primera semana</a>.</p>
   '3':
@@ -304,7 +304,7 @@ questions:
     '1':
       title: "Investigación y el Laboratorio de investigación"
       body: |-
-        <p>La investigación se hace en el <b>Laboratorio de investigación</b> y cuenta para todos tus planetas. El nivel del laboratorio y una lista de requisitos deciden lo que puedes investigar; la página de Tecnologías los muestra.</p>
+        <p>La investigación se hace en el <b>Laboratorio de investigación</b> y cuenta para todos tus planetas. El nivel del laboratorio y una lista de requisitos deciden lo que puedes investigar; la página de Tecnología los muestra.</p>
         <ul>
         <li>Solo se investiga una cosa a la vez (la cola admite {v:queue_research}). Mientras haya una investigación en curso, no se puede mejorar ningún Laboratorio de investigación.</li>
         <li>Tiempo de investigación = (coste de metal + cristal) / (1000 x (1 + nivel de laboratorio)) horas a velocidad normal. Una <b>Universidad</b> lo acorta, un 8&nbsp;% por nivel por defecto.</li>
@@ -316,7 +316,7 @@ questions:
       body: |-
         <h2 id="fleet">Flota</h2>
         <ul>
-        <li><b>Tecnología de computación</b>: +1 plaza de flota por nivel (empiezas con 1 plaza).</li>
+        <li><b>Tecnología de computación</b>: +1 slot de flota por nivel (empiezas con 1 slot).</li>
         <li><b>Motor de combustión / de impulso / propulsor hiperespacial</b>: las naves que usan ese propulsor vuelan +10 / +20 / +30&nbsp;% de la velocidad base por nivel. Algunas naves cambian de propulsor a cierto nivel (por ejemplo, la nave pequeña de carga con el Motor de impulso). El nivel del motor de impulso también fija el alcance de los misiles.</li>
         <li><b>Eficiencia de combustible</b>: -2&nbsp;% de consumo de combustible por nivel.</li>
         <li><b>Astrofísica</b>: colonias, expediciones y posiciones colonizables; ver <a href="game/faq/2/6">Colonias</a> y <a href="game/faq/8/1">Expediciones</a>.</li>
@@ -338,12 +338,12 @@ questions:
       title: "Enviar una flota"
       body: |-
         <ol>
-        <li><b>Selecciona las naves</b> en la página de Flota (o envía todo desde la vista de Galaxia).</li>
+        <li><b>Selecciona las naves</b> en la página de Flotas (o envía todo desde la vista de Galaxia).</li>
         <li><b>Objetivo y velocidad</b>: introduce las coordenadas (galaxia:sistema:posición) y el tipo: planeta, campo de escombros o luna. La velocidad va del 10 al 100&nbsp;% en pasos de 10; más lenta es más barata y tarda más.</li>
-        <li><b>Misión y carga</b>: elige una misión disponible para ese objetivo, carga recursos si hace falta y confirma. En Estacionar, Expedición y Comercio eliges también cuánto tiempo quedarse.</li>
+        <li><b>Misión y carga</b>: elige una misión disponible para ese objetivo, carga recursos si hace falta y confirma. En Mantener, Expedición y Comercio eliges también cuánto tiempo quedarse.</li>
         </ol>
         <p>La página muestra el tiempo de vuelo, la hora de llegada y el combustible antes de confirmar. La flota necesita suficiente deuterio en el planeta para pagar el vuelo.</p>
-        <p>Puedes tener volando como mucho tantas flotas a la vez como <b>plazas de flota</b> tengas: 1 + nivel de Tecnología de computación. Las expediciones tienen su propio límite; ver <a href="game/faq/8/1">Expediciones</a>.</p>
+        <p>Puedes tener volando como mucho tantas flotas a la vez como <b>slots de flota</b> tengas: 1 + nivel de Tecnología de computación. Las expediciones tienen su propio límite; ver <a href="game/faq/8/1">Expediciones</a>.</p>
     '2':
       title: "Velocidad, tiempo de vuelo y combustible"
       body: |-
@@ -351,22 +351,22 @@ questions:
         <li>Una flota vuela tan rápido como su <b>nave más lenta</b>.</li>
         <li>Velocidad de la nave = velocidad base x (1 + 0,1 / 0,2 / 0,3 x nivel de propulsor) con el mejor propulsor que la nave pueda usar; ver <a href="game/faq/3/2">tecnologías</a>.</li>
         <li>Tiempo de vuelo = (3500 / (velocidad&nbsp;% x 0,1) x raíz cuadrada de (distancia x 10 / velocidad de la flota) + 10) / velocidad de flota del universo. El mínimo es de 5 segundos.</li>
-        <li>La distancia crece con el número de galaxias y sistemas que se cruzan; la misma galaxia y sistema es mucho más corta que otro sistema.</li>
+        <li>La distancia crece con el número de galaxias y sistemas que se cruzan; volar dentro del mismo sistema es mucho más corto que volar a otro.</li>
         <li>El consumo de combustible sube más deprisa de lo que baja el tiempo de vuelo: volar más lento ahorra deuterio. Cada nivel de Eficiencia de combustible reduce el consumo un 2&nbsp;%.</li>
         </ul>
-        <p>Algunos universos son circulares (los sistemas o las galaxias dan la vuelta). La página de Flota ya lo incluye en su cálculo.</p>
+        <p>Algunos universos son circulares (los sistemas o las galaxias dan la vuelta). La página de Flotas ya lo incluye en su cálculo.</p>
     '3':
       title: "Todas las misiones de un vistazo"
       body: |-
         <table class="faq-table">
         <tr><th>Misión</th><th>Objetivo</th><th>Qué pasa</th></tr>
-        <tr><td>Ataque</td><td>planeta o luna de otro jugador</td><td>Batalla; los supervivientes vuelven con botín. Ver <a href="game/faq/5/1">Combate</a>.</td></tr>
-        <tr><td>Ataque de alianza</td><td>igual, en grupo</td><td>Varios jugadores atacan juntos; ver <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>Atacar</td><td>planeta o luna de otro jugador</td><td>Batalla; los supervivientes vuelven con botín. Ver <a href="game/faq/5/1">Combate</a>.</td></tr>
+        <tr><td>Ataque grupal</td><td>igual, en grupo</td><td>Varios jugadores atacan juntos; ver <a href="game/faq/9/3">SAC</a>.</td></tr>
         <tr><td>Transporte</td><td>cualquier planeta habitado</td><td>Entrega recursos y vuelve.</td></tr>
         <tr><td>Desplegar</td><td>tus propios planetas o lunas</td><td>Las naves y la carga se quedan allí; sin vuelo de regreso.</td></tr>
-        <tr><td>Estacionar</td><td>planeta de un miembro de la alianza o de un amigo</td><td>La flota espera y defiende el planeta; ver <a href="game/faq/9/4">Estacionar</a>.</td></tr>
+        <tr><td>Mantener</td><td>planeta de un miembro de la alianza o de un amigo</td><td>La flota espera y defiende el planeta; ver <a href="game/faq/9/4">Mantener</a>.</td></tr>
         <tr><td>Transferir</td><td>planeta de un miembro de la alianza o de un amigo</td><td>Regala naves y carga; no vuelven.</td></tr>
-        <tr><td>Espionaje</td><td>planeta o luna de otro jugador</td><td>Solo una flota de sondas puede espiar; ver <a href="game/faq/6/1">Espionaje</a>.</td></tr>
+        <tr><td>Espiar</td><td>planeta o luna de otro jugador</td><td>Solo una flota de sondas puede espiar; ver <a href="game/faq/6/1">Espionaje</a>.</td></tr>
         <tr><td>Colonizar</td><td>posición de planeta libre</td><td>Necesita un Colonizador; ver <a href="game/faq/2/6">Colonias</a>.</td></tr>
         <tr><td>Reciclar</td><td>campo de escombros</td><td>Necesita Recicladores; ver <a href="game/faq/4/4">Reciclaje</a>.</td></tr>
         <tr><td>Destruir</td><td>una luna</td><td>Necesita Estrellas de la muerte; ver <a href="game/faq/7/5">Destrucción de lunas</a>.</td></tr>
@@ -388,17 +388,17 @@ questions:
     '5':
       title: "Hacer regresar flotas"
       body: |-
-        <p>Puedes hacer regresar una flota saliente desde la página de Flota o desde el Resumen. Da la vuelta y tarda en volver lo mismo que lleva ya volando.</p>
+        <p>Puedes hacer regresar una flota saliente desde la página de Flotas o desde la Vista general. Da la vuelta y tarda en volver lo mismo que lleva ya volando.</p>
         <ul>
         <li><b>No puedes hacer regresar</b> una flota que ya llegó a su objetivo (primero se resuelve la llegada, así que no puedes esquivar una batalla), las flotas de expedición tras la llegada, ni los misiles interplanetarios.</li>
-        <li>Una flota en Estacionar puede hacerse regresar antes; entonces tarda lo mismo que tardó en ir.</li>
-        <li>Si el fundador de un ataque ACS hace regresar, se hace regresar a todo el grupo. Las flotas que se unieron solo regresan ellas.</li>
+        <li>Una flota en Mantener puede hacerse regresar antes; entonces tarda lo mismo que tardó en ir.</li>
+        <li>Si el fundador de un ataque SAC hace regresar, se hace regresar a todo el grupo. Las flotas que se unieron solo regresan ellas.</li>
         </ul>
     '6':
-      title: "Comerciante de flotas, mercado y transferencias"
+      title: "Mercader de flotas, mercado y transferencias"
       body: |-
-        <h2 id="dealer">Comerciante de flotas</h2>
-        <p>El Comerciante de flotas te compra naves por su coste en recursos menos una comisión ({v:trade_fee}&nbsp;%). Solo se pueden vender las naves de una lista configurada (por defecto, desde la nave pequeña de carga hasta el crucero de batalla, sin las naves más grandes). No está disponible en modo vacaciones.</p>
+        <h2 id="dealer">Mercader de flotas</h2>
+        <p>El Mercader de flotas te compra naves por su coste en recursos menos una comisión ({v:trade_fee}&nbsp;%). Solo se pueden vender las naves de una lista configurada (por defecto, desde la nave pequeña de carga hasta el acorazado, sin las naves más grandes). No está disponible en modo vacaciones.</p>
         <h2 id="market">Mercado</h2>
         <p>Los jugadores ofrecen recursos o naves y fijan su precio en otros recursos. Los comercios se entregan con flotas que vuelan a la posición de comercio del sistema de la oferta (posición 17 en sistemas de 15 planetas, misión Comercio). Los precios de referencia se derivan de los comercios completados en los últimos 7 días (se mantienen entre 0,5 y 5).</p>
         <h2 id="transfer">Transferir</h2>
@@ -413,16 +413,16 @@ questions:
         <li><b>Desplegar</b> en tu propio planeta o luna. Las naves se quedan allí y no hace falta vuelo de regreso; ver <a href="game/faq/4/3">Todas las misiones de un vistazo</a>. Una luna es un buen destino: nada de allí merece saquearse.</li>
         <li><b>Transporte</b> con recursos. Así también te llevas los recursos del planeta y la flota vuelve al punto de partida.</li>
         <li><b>Expedición</b>: la flota se va durante horas y puede traer algo (o encontrarse con piratas); ver <a href="game/faq/8/1">Enviar una expedición</a>. No puedes hacerla regresar tras la llegada.</li>
-        <li>Elige un vuelo que termine <b>después</b> de la hora en que esperas volver a estar conectado, y compara el tiempo de regreso de la flota con el momento de la amenaza.</li>
+        <li>Elige un vuelo que termine <b>después</b> de que vuelvas a estar conectado, y compara el tiempo de regreso de la flota con el momento de la amenaza.</li>
         </ul>
         <h2 id="cost">Tiempo y deuterio</h2>
         <p>Un vuelo cuesta deuterio, y un vuelo lento cuesta mucho menos. El consumo sube más deprisa que la velocidad: en la misma ruta, el 50&nbsp;% necesita algo más de la mitad del combustible del 100&nbsp;%, y el 10&nbsp;% unos 30&nbsp;% (ver <a href="game/faq/4/2">Velocidad, tiempo de vuelo y combustible</a>). Un vuelo más lento también mantiene la flota lejos más tiempo, que es el sentido de FS. Guarda algo de deuterio en el planeta o no podrás enviar.</p>
-        <h2 id="caveats">Falange, ACS y regreso</h2>
+        <h2 id="caveats">Falange, SAC y regreso</h2>
         <ul>
         <li>Un <b>Sensor Phalanx</b> muestra las flotas que salen de un planeta o van hacia él; ver <a href="game/faq/7/3">Sensor Phalanx</a>. Un atacante puede ver tu flota y esperar a que regrese. Los despliegues no se muestran; sí los vuelos de salida y de regreso.</li>
-        <li>Un <b>ataque ACS</b> llega junto con la flota más lenta y puede durar más que un vuelo individual; ver <a href="game/faq/9/3">ACS</a>.</li>
+        <li>Un <b>ataque grupal (SAC)</b> llega junto con la flota más lenta y puede durar más que un vuelo individual; ver <a href="game/faq/9/3">SAC</a>.</li>
         <li>Puedes <b>hacer regresar</b> una flota durante el vuelo, no después de que haya llegado; ver <a href="game/faq/4/5">Hacer regresar flotas</a>. Una flota que haces regresar vuelve a casa en el tiempo que ya había volado.</li>
-        <li>Luna y salto cuántico: el salto cuántico mueve naves entre dos lunas propias al instante; ver <a href="game/faq/7/4">Salto cuántico</a>.</li>
+        <li>Un salto cuántico mueve naves entre dos de tus lunas al instante; ver <a href="game/faq/7/4">Salto cuántico</a>.</li>
         </ul>
         <h2 id="tips">Consejos</h2>
         <ul>
@@ -434,12 +434,12 @@ questions:
     '1':
       title: "Cómo funciona una batalla"
       body: |-
-        <p>Cuando una flota atacante llega a su objetivo, todas las flotas atacantes (incluidos los participantes de ACS) luchan contra la defensa propia del planeta y la flota, más todas las flotas que estén allí estacionadas. Hay como máximo <b>6 rondas</b>.</p>
+        <p>Cuando una flota atacante llega a su objetivo, todas las flotas atacantes (incluidos los participantes de SAC) luchan contra la defensa propia del planeta y la flota, más todas las flotas que estén allí en Mantener. Hay como máximo <b>6 rondas</b>.</p>
         <ul>
         <li>En cada ronda, cada nave dispara una vez contra una nave enemiga al azar (el fuego rápido puede añadir disparos).</li>
         <li>El escudo absorbe primero el disparo; un disparo más débil que el 1&nbsp;% del escudo del objetivo rebota. Los escudos se restauran después de cada ronda; el daño al blindaje no.</li>
         <li>El blindaje de una nave = (coste de metal + cristal) / 10. Las naves por debajo del 70&nbsp;% de su blindaje pueden explotar en el siguiente impacto; cuanto más dañadas, más probable.</li>
-        <li><b>Fuego rápido</b>: si el tipo de objetivo está en la lista de fuego rápido del atacante con valor N, el atacante dispara de nuevo con probabilidad (N-1)/N. Se muestra en la página de Tecnologías.</li>
+        <li><b>Fuego rápido</b>: si el tipo de objetivo está en la lista de fuego rápido del atacante con valor N, el atacante dispara de nuevo con probabilidad (N-1)/N. Se muestra en la página de Tecnología.</li>
         <li>Las tecnologías militar, de defensa y de blindaje suman un 10&nbsp;% por nivel al ataque, al escudo y al blindaje.</li>
         <li>Todos los disparos de una ronda se producen a la vez; las naves que llegan a 0 de blindaje se eliminan al final de la ronda.</li>
         </ul>
@@ -455,7 +455,7 @@ questions:
         <li>el resto con deuterio,</li>
         <li>cualquier espacio que aún quede se rellena con metal (la mitad) y cristal.</li>
         </ol>
-        <p>De cada recurso se puede tomar como máximo <b>la mitad de las existencias del planeta</b>. Otros límites: la parte protegida por los <a href="game/faq/2/3">almacenes</a> (si está activada). Los jugadores con un historial de honor muy malo pueden ser saqueados por más de la mitad; ver <a href="game/faq/5/7">Puntos de honor</a>.</p>
+        <p>De cada recurso se puede tomar como máximo <b>la mitad de las existencias del planeta</b>. Otro límite es la parte protegida por los <a href="game/faq/2/3">almacenes</a> (si está activada). Los jugadores con un historial de honor muy malo pueden ser saqueados por más de la mitad; ver <a href="game/faq/5/7">Puntos de honor</a>.</p>
         <p>Las bases piratas son la excepción: al atacar una, te llevas todo lo que permita la capacidad.</p>
     '3':
       title: "Escombros, restos y el Muelle de reparación"
@@ -492,8 +492,8 @@ questions:
     '6':
       title: "Simulador e informes de combate"
       body: |-
-        <p>El <b>Simulador</b> hace un combate con las tecnologías y las flotas que introduces y muestra el resultado y las pérdidas. Los informes de espionaje enlazan con él con un clic. Los combates simulados siguen las mismas reglas que los reales, pero el azar (fuego rápido, explosiones) hace que los resultados puedan diferir un poco de la batalla real; ejecútalo varias veces para hacerte una idea.</p>
-        <p>Los informes de combate reales se guardan en tus mensajes y tienen un enlace público, así que puedes compartirlos. El Salón de la fama recoge las batallas más grandes del universo.</p>
+        <p>El <b>Simulador</b> hace un combate con las tecnologías y las flotas que introduces y muestra el resultado y las pérdidas. Los informes de espionaje enlazan con él con un clic. Los combates simulados siguen las mismas reglas que los reales. El azar (fuego rápido, explosiones) puede hacer que el resultado real difiera un poco, así que ejecútalo varias veces para hacerte una idea.</p>
+        <p>Los informes de combate reales se guardan en tus mensajes y tienen un enlace público, así que puedes compartirlos. El Salón de batallas recoge las batallas más grandes del universo.</p>
     '7':
       title: "Puntos de honor"
       body: |-
@@ -516,31 +516,31 @@ questions:
         <ul>
         <li>En la vista de Galaxia, los jugadores marcados con <b>(i)</b> llevan 7 días sin conectarse y los marcados con <b>(I)</b> 28 días; ver <a href="game/faq/11/2">Inactividad</a>. Los filtros de galaxia pueden mostrar solo jugadores inactivos y ocultar los que están en modo vacaciones.</li>
         <li>Espíalos. El informe muestra los recursos, y con suficientes sondas también la flota y la defensa; ver <a href="game/faq/6/1">Espiar con sondas</a>. Descarta los objetivos con defensa o naves que no puedes vencer; prueba con el <a href="game/faq/5/6">Simulador</a>.</li>
-        <li>Los jugadores protegidos (N o S) o en modo vacaciones no se pueden atacar; ver <a href="game/faq/10/1">Protección de principiante</a>. Los planetas de jugadores activos pueden defenderse, así que vuelve a revisar el informe antes de cada ataque.</li>
+        <li>Los jugadores protegidos (N o S) o en modo vacaciones no se pueden atacar; ver <a href="game/faq/10/1">Protección de novato</a>. Los planetas de jugadores activos pueden defenderse, así que vuelve a revisar el informe antes de cada ataque.</li>
         </ul>
         <h2 id="cargo">Cuentas de carga</h2>
         <p>Un atacante que gana puede llevarse como máximo la <b>mitad</b> de cada recurso del planeta, limitado por la capacidad libre de las naves supervivientes; ver <a href="game/faq/5/2">Botín</a>. Capacidades por defecto: nave pequeña de carga 5 000, nave grande de carga 25 000, Reciclador 20 000, Crucero 800, Nave de batalla 1 500; las sondas de espionaje no llevan nada.</p>
-        <p>Ejemplo: un planeta tiene 200 000 de metal, 100 000 de cristal y 50 000 de deuterio. Puedes llevarte como máximo 100 000 + 50 000 + 25 000 = 175 000, lo que necesita 35 naves pequeñas de carga o 7 grandes. El metal se carga primero (hasta un tercio de la capacidad) y el espacio sobrante se rellena con metal y cristal, así que una flota algo mayor no hace daño. Envía lo que necesites: el espacio vacío es combustible desperdiciado. El informe de la misión de espionaje y la lista de farmeo muestran las naves necesarias.</p>
+        <p>Ejemplo: un planeta tiene 200 000 de metal, 100 000 de cristal y 50 000 de deuterio. Puedes llevarte como máximo 100 000 + 50 000 + 25 000 = 175 000, lo que necesita 35 naves pequeñas de carga o 7 grandes. El metal se carga primero (hasta un tercio de la capacidad) y el espacio sobrante se rellena con metal y cristal, así que una flota algo mayor no hace daño. Envía lo que necesites: el espacio vacío es combustible desperdiciado. El informe de espionaje y la lista de farmeo muestran las naves necesarias.</p>
         <h2 id="profit">Beneficio y combustible</h2>
         <p>Resta el deuterio del viaje al botín. Los objetivos cercanos con velocidad más lenta son los más baratos; ver <a href="game/faq/4/2">Velocidad, tiempo de vuelo y combustible</a>. Contra un planeta sin flota ni defensa no pierdes nada. Si mueren naves en cualquiera de los dos bandos, aparece un campo de escombros que los Recicladores pueden recoger; ver <a href="game/faq/4/4">Campos de escombros y reciclaje</a>.</p>
         <h2 id="bash">Límite de bash</h2>
         <p>Puedes atacar el mismo planeta como máximo <b>{v:bash_planet} veces en 24 horas</b>; los objetivos inactivos no están cubiertos; ver <a href="game/faq/10/2">Límite de bash</a>. Los jugadores inactivos suelen volver a conectarse tras un tiempo: comprueba el estado antes de cada ataque. Vuelve a espiar justo antes del ataque.</p>
         <p>La <a href="game/faq/farm-list">lista de farmeo</a> guarda el último informe de espionaje de cada objetivo, con el botín, la defensa y las naves necesarias, para que puedas lanzar un ataque con un clic. Más sobre la jerga en el <a href="game/faq/glossary">Glosario</a>; si quieres mantener tu propia flota a salvo, lee <a href="game/faq/fleet-saving">Salvar la flota</a>.</p>
   '6':
-    category: "Espionaje"
+    category: "Espiar"
     '1':
       title: "Espiar con sondas"
       body: |-
-        <p>Solo una flota formada <b>únicamente por Sondas de espionaje</b> puede usar la misión Espionaje. Recibes un informe en tus mensajes y al objetivo se le avisa de que se vio una flota extranjera.</p>
+        <p>Solo una flota de <b>Sondas de espionaje</b> puede usar la misión Espiar. Recibes un informe en tus mensajes y al objetivo se le avisa de que se vio una flota extranjera.</p>
         <h2 id="level">Qué muestra el informe</h2>
-        <p>Los recursos siempre son visibles. Lo que más ves depende del número de sondas y de los niveles de Tecnología de espionaje de ambos jugadores (el tuyo <i>s</i>, el del objetivo <i>t</i>): las sondas necesarias para las flotas son n0 = (|s - t|)^2, negativo si tienes el nivel más alto. La defensa necesita n0 + 1 sondas, los edificios n0 + 3 y la investigación n0 + 5. Envía más sondas de las que crees necesitar.</p>
+        <p>Los recursos siempre son visibles. Lo que más ves depende del número de sondas y de los niveles de Tecnología de espionaje de ambos jugadores (el tuyo <i>s</i>, el del objetivo <i>t</i>): las sondas necesarias para las flotas son n0 = (s - t)^2 si el nivel del objetivo es mayor, y n0 = -(s - t)^2 si el tuyo es mayor, así que unas pocas sondas ya ven mucho. La defensa necesita n0 + 1 sondas, los edificios n0 + 3 y la investigación n0 + 5. Envía más sondas de las que crees necesitar.</p>
         <h2 id="risk">Contraespionaje</h2>
         <p>El planeta objetivo puede derribar las sondas. Probabilidad en&nbsp;% = 2^(t - s) x sondas x (naves y defensa del planeta) x 0,0025, como máximo 100. Los planetas sin naves ni defensa nunca disparan. Las sondas perdidas dejan escombros. El informe se entrega en cualquier caso.</p>
         <p>Un informe de espionaje tiene un enlace al Simulador con los datos del objetivo ya cargados.</p>
     '2':
       title: "Lo que ves de las flotas entrantes"
       body: |-
-        <p>El nivel de tu propia Tecnología de espionaje también decide lo que muestra el Resumen sobre las flotas extranjeras que se dirigen hacia ti:</p>
+        <p>El nivel de tu propia Tecnología de espionaje también decide lo que muestra la Vista general sobre las flotas extranjeras que se dirigen hacia ti:</p>
         <ul>
         <li>Nivel 0-1: solo que se acerca una flota.</li>
         <li>Nivel 2-3: cuántas naves.</li>
@@ -565,14 +565,14 @@ questions:
     '2':
       title: "Edificios lunares"
       body: |-
-        <p>En una luna puedes construir la Fábrica de robots, el Hangar, los tres edificios de almacenamiento y los edificios exclusivos de lunas:</p>
+        <p>En una luna puedes construir la Fábrica de robots, el Hangar y los tres edificios de almacenamiento. Los edificios exclusivos de lunas son:</p>
         <h2 id="base">Base lunar</h2>
         <p>Cada nivel da 3 campos y ocupa uno. No puede desmantelarse. Constrúyela primero.</p>
         <h2 id="phalanx">Sensor Phalanx</h2>
         <p>Ver <a href="game/faq/7/3">Sensor Phalanx</a>.</p>
         <h2 id="gate">Salto cuántico</h2>
         <p>Ver <a href="game/faq/7/4">Salto cuántico</a>.</p>
-        <p>Las lunas no producen recursos y, con pocos campos, no pueden albergarlo todo: planifica el presupuesto de campos antes de construir.</p>
+        <p>Las lunas no producen recursos y tienen pocos campos, así que planifica tus campos antes de construir.</p>
     '3':
       title: "Sensor Phalanx"
       body: |-
@@ -580,7 +580,7 @@ questions:
         <ul>
         <li><b>Alcance</b> = nivel^2 - 1 sistemas (el nivel 1 cubre solo el propio sistema), multiplicado por el factor del universo.</li>
         <li><b>Coste</b>: 5 000 de deuterio por escaneo, tomados de la luna.</li>
-        <li>Ves las flotas que salen del planeta escaneado o van hacia él: llegadas, finales de estacionamiento y regresos. Los despliegues y los misiles no se muestran.</li>
+        <li>Ves las flotas que salen del planeta escaneado o van hacia él: llegadas, finales de Mantener y regresos. Los despliegues y los misiles no se muestran.</li>
         <li>No funciona en modo vacaciones, ni contra jugadores que no puedes atacar por la protección.</li>
         </ul>
         <p>Abre la vista de Galaxia desde la luna y haz clic en un planeta dentro del alcance.</p>
@@ -599,7 +599,7 @@ questions:
         <ul>
         <li><b>Probabilidad de destruir la luna</b> en&nbsp;% = (100 - raíz cuadrada del diámetro de la luna) x raíz cuadrada del número de Estrellas de la muerte, como máximo 100. Las lunas grandes son más difíciles de destruir.</li>
         <li><b>Riesgo para la flota</b>: la flota atacante se pierde con una probabilidad de (raíz cuadrada del diámetro) / 2&nbsp;%, se destruya o no la luna.</li>
-        <li>Las flotas estacionadas en la luna se mueven al planeta cuando la luna se destruye. Una luna destruida no deja escombros.</li>
+        <li>Las flotas en Mantener en la luna se mueven al planeta cuando la luna se destruye. Una luna destruida no deja escombros.</li>
         </ul>
   '8':
     category: "Expediciones"
@@ -608,7 +608,7 @@ questions:
       body: |-
         <p>Las expediciones van a la <b>posición 16</b> (la que está tras el último planeta, en sistemas de 15 planetas) de cualquier sistema. Necesitan la investigación de <b>Astrofísica</b>.</p>
         <ul>
-        <li><b>Plazas</b>: raíz cuadrada redondeada hacia abajo del nivel de Astrofísica (nivel 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Son independientes de tus plazas de flota normales.</li>
+        <li><b>Slots</b>: raíz cuadrada redondeada hacia abajo del nivel de Astrofísica (nivel 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Son independientes de tus slots de flota normales.</li>
         <li><b>Permanencia</b>: como máximo 1 hora por nivel de Astrofísica (un factor del universo puede cambiarlo).</li>
         <li>Una flota formada solo por sondas no puede ir de expedición.</li>
         <li>Una vez llegada, una expedición <b>no puede hacerse regresar</b>. El suceso se resuelve al terminar la permanencia y luego la flota vuelve a casa.</li>
@@ -641,7 +641,7 @@ questions:
         <p>Abre <b>Alianza</b> en el panel lateral y crea una con una etiqueta y un nombre (letras, números y espacios; ambos deben estar sin usar). Algunos universos exigen una puntuación mínima para fundar una alianza.</p>
         <h2 id="manage">Gestión</h2>
         <ul>
-        <li><b>Rangos</b>: define los derechos de cada rango (solicitudes, expulsiones, mensajes masivos, ...).</li>
+        <li><b>Rangos</b>: define los derechos de cada rango (solicitudes, expulsar miembros, mensajes masivos, ...).</li>
         <li><b>Miembros</b>: asigna rangos, expulsa miembros y consulta cuándo se conectaron por última vez.</li>
         <li><b>Solicitudes</b>: abre o cierra el reclutamiento, lee y responde solicitudes; el texto de solicitud es una plantilla para los aspirantes.</li>
         <li><b>Textos</b>: el texto externo es público, el interno solo para los miembros.</li>
@@ -655,10 +655,10 @@ questions:
         <p>Las alianzas pueden proponerse pactos entre sí; la otra parte los acepta o los rechaza. Tipos: Principal, Ala, Alianza, Pacto comercial, Pacto de no agresión, Guerra, Alianza secreta y Paz.</p>
         <p>Los pactos registran la relación entre dos alianzas. Los ataques entre alianzas en <b>guerra</b> pueden quedar exentos del límite de bash (ajuste del universo) una vez que la guerra se aceptó hace más de un día y el atacante no está vinculado al objetivo por un vínculo de cuenta.</p>
     '3':
-      title: "Atacar juntos (ACS)"
+      title: "Atacar juntos (SAC)"
       body: |-
         <h2 id="start">Iniciar un grupo</h2>
-        <p>Primero envía una flota con la misión <b>Ataque</b>. Luego abre la página de Flota, usa la función ACS sobre esa flota e invita a otros jugadores. Cada jugador invitado envía su propia flota a las mismas coordenadas con la misión <b>Ataque de alianza</b>.</p>
+        <p>Primero envía una flota con la misión <b>Atacar</b>. Luego abre la página de Flotas, usa la función SAC sobre esa flota e invita a otros jugadores. Cada jugador invitado envía su propia flota a las mismas coordenadas con la misión <b>Ataque grupal</b>.</p>
         <h2 id="rules">Reglas</h2>
         <ul>
         <li>El grupo llega junto con la flota más lenta.</li>
@@ -668,29 +668,29 @@ questions:
         </ul>
         <p><b>Cuidado:</b> si el fundador hace regresar su flota, se hace regresar todo el grupo.</p>
     '4':
-      title: "Defender: Estacionar y el Depósito de la alianza"
+      title: "Defender: Mantener y el Depósito de la alianza"
       body: |-
-        <p>Envía una flota con la misión <b>Estacionar</b> a un planeta de un miembro de la alianza o de un amigo. Espera 1, 2, 4, 8, 12, 16 o 32 horas y, si el planeta es atacado mientras tanto, lucha como defensor. Aparece en los informes de espionaje como si formara parte del planeta.</p>
+        <p>Envía una flota con la misión <b>Mantener</b> a un planeta de un miembro de la alianza o de un amigo. Espera 1, 2, 4, 8, 12, 16 o 32 horas y, si el planeta es atacado mientras tanto, lucha como defensor. Aparece en los informes de espionaje como si formara parte del planeta.</p>
         <ul>
         <li>No hay coste extra al lanzarla más allá del combustible del vuelo.</li>
-        <li>El número de flotas estacionadas y de jugadores por planeta está limitado por los ajustes ACS del universo.</li>
-        <li>Puedes hacer regresar una flota estacionada en cualquier momento.</li>
+        <li>El número de flotas en Mantener y de jugadores por planeta está limitado por los ajustes SAC del universo.</li>
+        <li>Puedes hacer regresar una flota en Mantener en cualquier momento.</li>
         </ul>
         <h2 id="depot">Depósito de la alianza</h2>
-        <p>El propietario del planeta puede abastecer de deuterio a las flotas estacionadas desde el Depósito de la alianza, para que puedan quedarse más tiempo: de 1 a (nivel del depósito) horas por abastecimiento. El coste por hora es una décima parte del consumo base de combustible sumado de la flota, redondeado hacia arriba. Una flota nunca tiene más de 32 horas de permanencia restantes.</p>
+        <p>El propietario del planeta puede abastecer de deuterio a las flotas en Mantener desde el Depósito de la alianza, para que puedan quedarse más tiempo: de 1 a (nivel del depósito) horas por abastecimiento. El coste por hora es una décima parte del consumo base de combustible sumado de la flota, redondeado hacia arriba. Una flota nunca tiene más de 32 horas de permanencia restantes.</p>
     '5':
       title: "Amigos"
       body: |-
-        <p>Los amigos (buddies) pueden enviarse solicitudes desde la página de Amigos o desde el perfil del jugador. Los amigos pueden usar Estacionar y Transferir entre sí, están exentos de cambios de honor y se ven en la lista de amigos.</p>
+        <p>Los amigos (buddies) pueden enviarse solicitudes desde la página de Amigos o desde un perfil de jugador. Los amigos pueden usar Mantener y Transferir entre sí, los combates entre ellos no cambian el honor, y se ven en la lista de Amigos.</p>
         <p>Si el universo lo activa, los jugadores que pasen más de 7 días sin conectarse (fuera del modo vacaciones) se eliminan automáticamente de las listas de amigos y de las alianzas.</p>
   '10':
     category: "Protección y vacaciones"
     '1':
-      title: "Protección de principiante y proscritos"
+      title: "Protección de novato y proscritos"
       body: |-
         <p>La protección se basa en los <b>puntos</b>. Un jugador está protegido cuando tiene {v:noob_points} puntos o menos <b>y</b> el otro jugador tiene más de {v:noob_multi} veces sus puntos. La protección entera puede desactivarse por universo.</p>
         <ul>
-        <li>Cubre los ataques, los ataques de alianza, la destrucción de lunas, las estacionadas, el espionaje, los ataques con misiles y los escaneos del Sensor Phalanx.</li>
+        <li>Cubre los ataques, los ataques grupales, la destrucción de lunas, Mantener, el espionaje, los ataques con misiles y los escaneos del Sensor Phalanx.</li>
         <li>Funciona en los dos sentidos: si <i>tú</i> estás por debajo del límite de puntos y el otro jugador tiene más de {v:noob_multi} veces tus puntos, tampoco puedes atacarlo (salvo que el universo use el sistema de proscritos, ver abajo).</li>
         <li>La protección no se aplica a los jugadores baneados y, según el universo, tampoco a los jugadores que llevan {v:inactive_days} días sin conectarse.</li>
         <li>La vista de galaxia marca a los jugadores protegidos (N = débil, S = fuerte).</li>
@@ -702,7 +702,7 @@ questions:
       body: |-
         <p>El límite de bash frena los ataques repetidos contra el mismo objetivo. Puedes atacar el mismo <b>planeta como máximo {v:bash_planet} veces en 24 horas</b> (0 = sin límite); también se puede fijar un límite por jugador (actualmente {v:bash_user}, 0 = desactivado). Los ataques con misiles cuentan, salvo que el universo lo desactive.</p>
         <ul>
-        <li>Varias flotas de un mismo grupo ACS cuentan como un solo ataque.</li>
+        <li>Varias flotas de un mismo grupo SAC cuentan como un solo ataque.</li>
         <li>El espionaje con una sola sonda no cuenta.</li>
         <li>Los objetivos inactivos ({v:inactive_days} días) no están protegidos.</li>
         <li>Si el universo tiene «las guerras levantan el límite de bash», los ataques entre alianzas en guerra tampoco cuentan.</li>
@@ -710,7 +710,7 @@ questions:
     '3':
       title: "Protección de reconstrucción"
       body: |-
-        <p>Desactivada por defecto. Si el universo la activa (necesita la protección de principiante), un jugador que pierde la mayor parte de sus posesiones en un combate obtiene <b>protección de reconstrucción</b>: más del 70&nbsp;% del valor de su flota y su defensa, o más del 80&nbsp;% de su capacidad de transporte, y al menos un valor mínimo que sigue al límite de la protección de principiante (como máximo 5 000 000 unidades).</p>
+        <p>Desactivada por defecto. Si el universo la activa (necesita la protección de novato), un jugador que pierde la mayor parte de sus posesiones en un combate obtiene <b>protección de reconstrucción</b>: más del 70&nbsp;% del valor de su flota y su defensa, o más del 80&nbsp;% de su capacidad de transporte, y al menos un valor mínimo que sigue al límite de la protección de novato (como máximo 5 000 000 unidades).</p>
         <ul>
         <li>Empieza 3 horas después del combate (6 horas para los jugadores que lo atacaron) y termina 48 horas después del combate. Durante ese tiempo no se le puede atacar.</li>
         <li>El jugador puede terminarla antes.</li>
@@ -721,8 +721,8 @@ questions:
       body: |-
         <p>El modo vacaciones congela tu cuenta mientras no estás. Actívalo en <b>Opciones</b>.</p>
         <ul>
-        <li>Necesitas <b>no tener flotas</b> en vuelo.</li>
-        <li>La producción se detiene en todos los planetas; tus colas se pausan y continúan cuando vuelves. Las flotas estacionadas en tus planetas se envían a casa.</li>
+        <li>Solo puedes activarlo con <b>ninguna flota</b> en vuelo.</li>
+        <li>La producción se detiene en todos los planetas; tus colas se pausan y continúan cuando vuelves. Las flotas en Mantener en tus planetas se envían a casa.</li>
         <li>Las misiones hostiles contra ti dan media vuelta (ataques, espionaje, misiles).</li>
         <li>Solo puedes salir cuando pase el tiempo mínimo ({v:vmode_hours} horas).</li>
         <li>Al volver, la producción se reinicia al 100&nbsp;% en todos los planetas. Mientras estás fuera no se produce nada.</li>
@@ -734,7 +734,7 @@ questions:
       body: |-
         <p>Empujar significa dar recursos o naves a otro jugador (a menudo una segunda cuenta). Va contra las reglas y se comprueba automáticamente.</p>
         <ul>
-        <li>Un transporte, estacionamiento o transferencia a otro jugador se rechaza si, en los últimos 7 días, le enviaste a ese jugador un valor superior en más de {v:push_limit} a lo que él te devolvió (en equivalente de deuterio).</li>
+        <li>Un transporte, una misión Mantener o una transferencia a otro jugador se rechaza si, en los últimos 7 días, le enviaste a ese jugador más de {v:push_limit} (en equivalente de deuterio) de valor por encima de lo que él te devolvió.</li>
         <li>Los comercios del mercado deben mantenerse dentro de la tolerancia de empujes del universo (el valor ofrecido y el pedido deben estar cerca).</li>
         <li>Las cuentas con la misma IP, dispositivo o grupo multi se vinculan y se tratan con más rigor.</li>
         </ul>
@@ -780,12 +780,12 @@ questions:
     '1':
       title: "Eventos del universo"
       body: |-
-        <p>El equipo del universo puede planificar eventos con fecha que cambian algunas reglas para todos los jugadores a la vez. Mientras un evento está en marcha, un banner en el Resumen muestra su nombre y cuánto durará. Los próximos eventos se anuncian allí con antelación ({v:events_upcoming_hours} horas antes). La página de Eventos los recoge todos.</p>
+        <p>El equipo del universo puede planificar eventos con fecha que cambian algunas reglas para todos los jugadores a la vez. Mientras un evento está en marcha, un banner en la Vista general muestra su nombre y cuánto durará. Los próximos eventos se anuncian allí con antelación ({v:events_upcoming_hours} horas antes). La página de Eventos los recoge todos.</p>
         <h2 id="effects">Qué puede cambiar un evento</h2>
         <ul>
         <li>Hallazgos de expedición (más grandes o más pequeños)</li>
         <li>Velocidad de flota</li>
-        <li>La comisión del Comerciante de flotas</li>
+        <li>La comisión del Mercader de flotas</li>
         <li>Producción de energía solar</li>
         <li>Velocidad de construcción y de investigación</li>
         <li>Fuerza de los piratas y botín de los piratas</li>
@@ -795,14 +795,14 @@ questions:
         <table class="faq-table">
         <tr><th>Evento</th><th>Efecto</th></tr>
         <tr><td>Tormenta iónica</td><td>Hallazgos de expedición +25 %, velocidad de flota -15 %</td></tr>
-        <tr><td>Feria comercial</td><td>Comisión del comerciante -10 %</td></tr>
+        <tr><td>Feria comercial</td><td>Comisión del Mercader de flotas -10 %</td></tr>
         <tr><td>Máximo solar</td><td>Energía solar +20 %</td></tr>
         <tr><td>Oleada pirata</td><td>Piratas un 30 % más fuertes, con un 30 % más de botín</td></tr>
         <tr><td>Fin de semana de velocidad</td><td>Construcción e investigación un 50 % más rápidas, flotas un 25 % más rápidas</td></tr>
         </table>
         <p>El equipo también puede crear un evento especial con sus propios factores. Estos son los valores iniciales de los eventos preparados; el equipo puede cambiarlos antes de que un evento entre en vigor.</p>
         <h2 id="limits">Reglas</h2>
-        <p>Un evento dura como máximo 14 días y puede programarse hasta 90 días antes. Al iniciar y terminar un evento se publica una noticia (y, si el equipo lo quiere, un mensaje en Discord). Los eventos afectan igual a todos los jugadores del universo. Si la función está desactivada, nada cambia y nada se muestra.</p>
+        <p>Un evento dura como máximo 14 días y puede programarse hasta 90 días antes. Al iniciar y terminar un evento se crea una noticia (y un mensaje en Discord, si el equipo lo quiere). Los eventos afectan igual a todos los jugadores del universo. Si la función está desactivada, nada cambia y nada se muestra.</p>
         <p>Relacionado: <a href="game/faq/catch-up-and-returning">impulso para rezagados y bienvenida de vuelta</a>.</p>
     '2':
       title: "Impulso para rezagados y bienvenida de vuelta"
@@ -818,7 +818,7 @@ questions:
         </ul>
         <p>Mientras se aplica, la página de Recursos muestra una línea como «Impulso para rezagados +30 % (termina en 9 días)».</p>
         <h2 id="return">Bienvenida de vuelta</h2>
-        <p>Si el equipo lo ha activado y entras tras estar fuera {v:returning_days} días o más (el tiempo en modo vacaciones no cuenta), ves un resumen único en el Resumen:</p>
+        <p>Si el equipo lo ha activado y entras tras estar fuera {v:returning_days} días o más (el tiempo en modo vacaciones no cuenta), ves un resumen único en la Vista general:</p>
         <ul>
         <li>cuántos combates te implicaron y cuántos perdiste</li>
         <li>tu rango antes y ahora</li>
@@ -910,10 +910,10 @@ questions:
       body: |-
         <p>Las reliquias son hallazgos raros que dan a un planeta un bono duradero. Las consigues sobre todo en expediciones y las equipas en tus planetas desde la página de Reliquias.</p>
         <h2 id="finding">Encontrar reliquias</h2>
-        <p>Una expedición que no se pierde (agujero negro, destruida en combate) tira una vez para una reliquia. La probabilidad base es del {v:relic_drop} % con el valor máximo de hallazgo de la expedición; las flotas más pequeñas obtienen proporcionalmente menos, así que unas pocas expediciones diminutas no encuentran casi nada. Una protección contra la mala suerte hace que cada {v:relic_pity}.ª reliquia sin ser rara o mejor sea como mínimo rara. El equipo también puede entregar reliquias por destruir una nave nodriza pirata, terminar una historia de expedición o ganar una categoría de temporada.</p>
+        <p>Una expedición que no se pierde (agujero negro, destruida en combate) tira una vez para una reliquia. La probabilidad base es del {v:relic_drop} % con el valor máximo de hallazgo de la expedición; las flotas más pequeñas obtienen proporcionalmente menos, así que unas pocas expediciones diminutas no encuentran casi nada. La protección contra la mala suerte hace que cada {v:relic_pity}.ª reliquia sea como mínimo rara si antes no salió ninguna rara o mejor. El equipo también puede entregar reliquias por destruir una nave nodriza pirata, terminar una historia de expedición o ganar una categoría de temporada.</p>
         <p>Las reliquias tienen cuatro rarezas: común, poco común, rara y épica. Puedes tener {v:relic_inventory}. Un hallazgo por encima del límite se convierte en polvo de reliquia al instante.</p>
         <h2 id="slots">Equipar</h2>
-        <p>Cada planeta tiene cuatro ranuras: Resonador central, Red de fusión, Nanoensamblador y Bóveda gravítica. Las lunas no pueden albergar reliquias. Una reliquia está en un solo planeta a la vez. Después de equipar, quitar o sustituir una reliquia, no se puede volver a mover durante {v:relic_cooldown_hours} horas.</p>
+        <p>Cada planeta tiene cuatro ranuras: Resonador central, Retícula de fusión, Nano-ensamblador y Bóveda gravítica. Las lunas no pueden albergar reliquias. Una reliquia está en un solo planeta a la vez. Después de equipar, quitar o sustituir una reliquia, no se puede volver a mover durante {v:relic_cooldown_hours} horas.</p>
         <p>Las reliquias dan bonos como producción de metal, cristal o deuterio, producción de energía, tiempos más cortos de construcción, hangar o investigación, almacenamiento, menor consumo de combustible y hallazgos de expedición mayores. Las reliquias del mismo conjunto dan además bonos de conjunto: con dos piezas en un planeta se activa el primer bono, con cuatro, el siguiente. Los totales del planeta se muestran en la página, y cada bono tiene un tope.</p>
         <h2 id="storage">Almacenamiento, polvo y reforja</h2>
         <ul>
@@ -932,7 +932,7 @@ questions:
         <li>Se quema una comisión del {v:bounty_fee} % de la apuesta, y la apuesta tiene un mínimo ({v:bounty_min}).</li>
         <li>Puedes tener {v:bounty_max_open} recompensas abiertas a la vez, y solo una sobre el mismo objetivo cada {v:bounty_cooldown_hours} horas.</li>
         </ol>
-        <p>No puedes apuntarte a ti mismo, a bots, a jugadores en modo vacaciones ni a jugadores baneados, ni a nadie bajo protección de principiante o de bienvenida frente a ti, ni a amigos (alianza, amigos, socios de pacto, cuentas vinculadas). Tampoco se puede apuntar a jugadores por debajo de {v:bounty_min_points} puntos. A cada rechazo le corresponde la misma respuesta corta, para que el formulario no sirva para consultar a otros jugadores. Además, no puedes poner recompensas en modo vacaciones ni estando baneado.</p>
+        <p>No puedes apuntarte a ti mismo, a bots, a jugadores en modo vacaciones ni a jugadores baneados, ni a nadie bajo protección de novato o de bienvenida frente a ti, ni a amigos (alianza, amigos, socios de pacto, cuentas vinculadas). Tampoco se puede apuntar a jugadores por debajo de {v:bounty_min_points} puntos. A cada rechazo le corresponde la misma respuesta corta, para que el formulario no sirva para consultar a otros jugadores. Además, no puedes poner recompensas en modo vacaciones ni estando baneado.</p>
         <h2 id="hunting">Cobrar</h2>
         <p>Un cazador tiene que destruir al menos el {v:bounty_threshold} % del valor de la flota actual del objetivo, y como mínimo la apuesta multiplicada por la proporción de valor del equipo. La página muestra el valor destruido necesario y tu progreso. Cuando alguien lo completa, la recompensa va al planeta principal del cazador, y el cazador, quien la puso y el objetivo reciben cada uno un mensaje.</p>
         <h2 id="expiry">Caducidad y cancelación</h2>
@@ -946,7 +946,7 @@ questions:
         <p>Una relación de guerra que aceptaron los dos líderes abre un marcador. Por cada combate entre miembros de las dos alianzas, cada bando suma:</p>
         <ul>
         <li><b>Valor destruido</b>: el valor en metal y cristal que perdió la otra alianza</li>
-        <li><b>Botín</b>: recursos saqueados (repartidos a partes iguales entre las alianzas atacantes)</li>
+        <li><b>Botín</b>: recursos saqueados (repartido por jugador entre los atacantes)</li>
         <li><b>Combates</b>: el número de combates contados</li>
         </ul>
         <p>Solo cuentan los jugadores humanos de alianzas. Se omiten los combates por debajo de un valor perdido mínimo ({v:war_min_value}).</p>
@@ -972,7 +972,7 @@ questions:
       body: |-
         <p>Los campos de restos a la deriva son campos de salvamento con metal y cristal que aparecen durante un tiempo limitado en posiciones vacías al azar del mapa de la galaxia. Se muestran allí con una ayuda emergente que indica la cantidad y el tiempo restante.</p>
         <h2 id="collect">Recoger</h2>
-        <p>Solo los recicladores pueden recoger de un campo de restos a la deriva. Envía una flota de recicladores a la posición con la misión de reciclaje. Si la flota no puede cargarlo todo, lo que sobra se queda para la siguiente flota. Un campo desaparece cuando se vacía o cuando se acaba su tiempo, junto con lo que quede.</p>
+        <p>Solo los Recicladores pueden recoger de un campo de restos a la deriva. Envía una flota de Recicladores a la posición con la misión Reciclar. Si la flota no puede cargarlo todo, lo que sobra se queda para la siguiente flota. Un campo desaparece cuando se vacía o cuando se acaba su tiempo, junto con lo que quede.</p>
         <h2 id="defaults">Valores por defecto</h2>
         <table class="faq-table">
         <tr><th>Ajuste</th><th>Por defecto</th></tr>
@@ -982,14 +982,14 @@ questions:
         <tr><td>Tope diario por jugador</td><td>{v:derelict_daily_cap} de metal y cristal en total (0 = sin tope)</td></tr>
         </table>
         <p>Los tamaños y el tope diario se escalan a la velocidad económica del universo. El equipo puede cambiar todos estos números o desactivar la función.</p>
-        <p>Planifica un viaje como cualquier otro: revisa antes la distancia y el coste de deuterio, y envía suficientes recicladores. Para lo básico del reciclaje, ver <a href="game/faq/farming-and-raids">farmeo y ataques</a>.</p>
+        <p>Planifica un viaje como cualquier otro: revisa antes la distancia y el coste de deuterio, y envía suficientes Recicladores. Para lo básico del reciclaje, ver <a href="game/faq/farming-and-raids">farmeo y ataques</a>.</p>
     '12':
       title: "Nave nodriza pirata"
       body: |-
         <p>La nave nodriza pirata es un jefe de mundo. Aparece en una posición vacía al azar del mapa de la galaxia una flota pirata pesada, y solo puede vencerla varios jugadores juntos.</p>
         <h2 id="attack">Atacarla</h2>
         <ul>
-        <li>Necesitas un grupo de combate de alianza (ataque ACS) con flotas de al menos {v:mothership_min_players} jugadores distintos. Las cuentas en la misma conexión cuentan una vez.</li>
+        <li>Necesitas un grupo de combate de alianza (ataque grupal) con flotas de al menos {v:mothership_min_players} jugadores distintos. Las cuentas en la misma conexión cuentan una vez.</li>
         <li>Un grupo más pequeño no combate: las flotas dan media vuelta sin daño y recibes un mensaje.</li>
         <li>Puedes espiarla como cualquier otra base pirata para ver a qué te enfrentas.</li>
         </ul>
@@ -1025,14 +1025,14 @@ questions:
         <h2 id="messages">Lo que te cuenta</h2>
         <p>Sus mensajes llegan por categorías:</p>
         <ul>
-        <li><b>Informativos:</b> amenazas (flotas hostiles, misiles, sondas enemigas), combate, flotas, economía (déficits de energía, almacenes llenos), construcción (edificios, investigaciones y naves terminados, colas inactivas), imperio (colonias nuevas, plazas libres, protección, vacaciones), comunidad (solicitudes de alianza, mercado, eventos, contratos) y un resumen de regreso.</li>
-        <li><b>Charla:</b> reacciones a lo que haces, conversación trivial, comentarios aleatorios y comentarios de inactividad tras dejar la pantalla quieta un rato.</li>
+        <li><b>Informativo:</b> Amenazas (flotas hostiles, misiles, sondas enemigas), Combate, Flotas, Economía (déficits de energía, almacenes llenos), Construcción (edificios, investigaciones y naves terminados, colas paradas), Imperio (colonias nuevas, casillas de colonia libres, protección, vacaciones), Comunidad (solicitudes de alianza, mercado, eventos, contratos) y Resumen al volver.</li>
+        <li><b>Charla:</b> Reacciones a lo que haces, Charla (saludos y comentarios sobre las páginas que abres), Comentarios al azar y Comentarios de inactividad cuando dejas la pantalla quieta un rato.</li>
         </ul>
         <p>Muchos mensajes llevan un enlace y una cuenta atrás, por ejemplo para una flota en camino. Una página muestra hasta tres elementos a la vez.</p>
-        <h2 id="briefing">Resumen de regreso</h2>
+        <h2 id="briefing">Resumen al volver</h2>
         <p>Cuando vuelves tras unas horas fuera, resume lo ocurrido: ataques, batallas, expediciones que regresan, flotas de vuelta, edificios e investigaciones terminados y más o menos cuántos recursos se produjeron.</p>
         <h2 id="settings">Subirla o bajarla</h2>
-        <p>Cada jugador la controla en Opciones, en LYRA. Elige un preajuste (Apagada, Solo informativa, Equilibrada, Charlatana, Todo) o marca las categorías tú mismo. Equilibrada es la opción por defecto. Elige el tiempo mínimo entre comentarios de charla, de 2 a 60 minutos (10 por defecto). Los informes sobre tu imperio nunca se retienen por ese tiempo.</p>
+        <p>La controlas en Opciones, en LYRA. Elige un preajuste (Apagado, Solo informativo, Equilibrado, Parlanchín, Todo) o marca tú mismo las categorías. Equilibrado es la opción por defecto. Elige la Pausa de charla, el tiempo mínimo entre comentarios de charla, de 2 a 60 minutos (10 por defecto). Los informes sobre tu imperio nunca se retienen por ese tiempo.</p>
         <p>El equipo puede desactivar LYRA para todo el universo, y entonces no se muestra.</p>
     '2':
       title: "Lista de farmeo"
@@ -1046,7 +1046,7 @@ questions:
         <tr><td>Antigüedad del informe</td><td>Cuánto tiempo tiene el informe de espionaje</td></tr>
         <tr><td>Botín</td><td>Lo que podrías tomar (la mitad de las existencias, ver <a href="game/faq/raid-planner">planificador de ataques</a>)</td></tr>
         <tr><td>Defensa, Flota</td><td>Valor de la defensa y las naves visibles</td></tr>
-        <tr><td>Cargueros grandes</td><td>Cuántas naves grandes de carga llevan el botín completo</td></tr>
+        <tr><td>Naves grandes de carga</td><td>Cuántas naves grandes de carga llevan el botín completo</td></tr>
         <tr><td>Distancia</td><td>Desde el planeta en el que estás</td></tr>
         </table>
         <h2 id="use">Cómo trabajar con ella</h2>
@@ -1065,33 +1065,33 @@ questions:
         <table class="faq-table">
         <tr><th>Fila</th><th>Significado</th></tr>
         <tr><td>Botín</td><td>La mitad de cada recurso de las existencias, la parte que puede tomar un ataque</td></tr>
-        <tr><td>Cargueros para el botín completo</td><td>Naves grandes de carga necesarias para llevarlo todo</td></tr>
+        <tr><td>Naves de carga para el botín completo</td><td>Naves grandes de carga necesarias para llevarlo todo</td></tr>
         <tr><td>Deuterio, ida y vuelta</td><td>Combustible para el viaje de ida y vuelta con esas naves a velocidad máxima</td></tr>
         <tr><td>Beneficio neto</td><td>Botín menos ese combustible</td></tr>
         <tr><td>Valor de flota y defensa</td><td>Lo que mostraba el informe en el objetivo</td></tr>
         <tr><td>Antigüedad del informe</td><td>Cuánto tiempo tienen los datos</td></tr>
         </table>
-        <p>Dos botones te permiten actuar de inmediato: Enviar ataque (abre la página de flota con el objetivo rellenado) y Volver a espiar.</p>
+        <p>Dos botones te permiten actuar de inmediato: Enviar ataque (abre la página de Flotas con el objetivo rellenado) y Volver a espiar.</p>
         <h2 id="limits">Límites</h2>
         <ul>
         <li>La cifra del botín usa la parte base de la mitad de las existencias. El rango de honor del objetivo no forma parte del informe, así que no se incluye un posible bono o penalización.</li>
         <li>El combustible se calcula a velocidad máxima desde tu planeta actual. Las velocidades más lentas son más baratas, y otros planetas dan otras distancias.</li>
         <li>El planificador no predice una batalla. Si el informe muestra defensa o naves, prueba el combate en el simulador.</li>
-        <li>Un nuevo ciclo de producción puede cambiar las existencias antes de que llegue tu flota.</li>
+        <li>La producción nueva puede cambiar las existencias antes de que llegue tu flota.</li>
         </ul>
         <p>La <a href="game/faq/farm-list">lista de farmeo</a> muestra los mismos números para todos tus objetivos a la vez. Para saber cómo funcionan los ataques, ver <a href="game/faq/farming-and-raids">farmeo y ataques</a>.</p>
     '4':
       title: "Plantillas de flota y ayuda para salvar flotas"
       body: |-
-        <p>En la primera página de flota (donde eliges las naves) hay un panel llamado «Plantillas de flota y salvar flota». Te evita hacer clic en las mismas naves cada vez.</p>
+        <p>En la primera página de Flotas (donde eliges las naves) hay un panel llamado «Plantillas de flota y salvar flota». Te evita hacer clic en las mismas naves cada vez.</p>
         <h2 id="templates">Plantillas</h2>
         <ol>
-        <li>Elige en la página de flota las naves que quieres.</li>
+        <li>Elige en la página de Flotas las naves que quieres.</li>
         <li>Escribe un nombre (hasta 40 caracteres) en «Guardar la selección actual como plantilla» y pulsa Guardar. La flota debe contener naves que puedan volar.</li>
         <li>Más tarde, elige la plantilla de la lista de plantillas guardadas. La página se recarga con esas naves seleccionadas.</li>
         </ol>
         <p>Puedes guardar hasta 20 plantillas. Borra una para hacer sitio. Una plantilla solo recuerda tipos de naves y cantidades, no un objetivo.</p>
-        <p>La misma lista de naves también funciona en un enlace: la página de flota acepta una lista como <code>202:50,210:2</code> (id de nave y cantidad) para rellenar la selección.</p>
+        <p>La misma lista de naves también funciona en un enlace: la página de Flotas acepta una lista como <code>202:50,210:2</code> (id de nave y cantidad) para rellenar la selección.</p>
         <h2 id="save">Ayuda para salvar flotas</h2>
         <p>Bajo «Salvar flota», el panel puede sugerir destinos para salvar tu flota de un ataque; ver <a href="game/faq/fleet-saving">salvar la flota</a>. Enumera tus planetas y lunas propios a los que la flota puede llegar con el deuterio del planeta en el que estás, con el tiempo de vuelo y el coste de combustible, y un botón de Usar para cada sugerencia.</p>
         <p>También hay una herramienta de «llegar a las»: introduce la hora a la que quieres llegar, y elige el porcentaje de velocidad que más se acerca. Te avisa si incluso la velocidad más lenta llega antes, o si la más rápida llega después de lo que deseas.</p>
@@ -1109,10 +1109,10 @@ questions:
         <ul>
         <li>Tu cuenta necesita una antigüedad mínima ({v:chat_min_age_hours} horas) y, si el equipo la fija, un número mínimo de puntos.</li>
         <li>Los enlaces están bloqueados por defecto, salvo los dominios que permita el equipo. El equipo puede añadir una lista de palabras bloqueadas, que se sustituyen por ***.</li>
-        <li>No se escribe en mayúsculas y no se repite el mismo mensaje en un minuto.</li>
+        <li>Nada de mensajes en mayúsculas ni repetir el mismo mensaje en un minuto.</li>
         <li>El equipo puede activar un modo lento: un número de segundos entre tus mensajes.</li>
         </ul>
-        <p>Los líderes de alianza pueden activar un modo lento para su propio canal (de 10 segundos a 5 minutos), que no se aplica al líder. Todos están limitados a cierta velocidad; si ves «baja el ritmo», espera un momento.</p>
+        <p>Los líderes de alianza pueden activar un modo lento para su propio canal (de 10 segundos a 5 minutos), que no se aplica al líder. También hay un límite de velocidad general: si ves «baja el ritmo», espera un momento.</p>
         <h2 id="moderation">Bloquear, denunciar, moderación</h2>
         <p>Usa el menú «más» de un mensaje para bloquear a un jugador (hasta 200) o para denunciar el mensaje como spam, insulto, trampa, publicidad u otro motivo, con un comentario opcional. Puedes tener 20 denuncias abiertas a la vez. Los moderadores pueden borrar mensajes y silenciar a un jugador durante 24 horas. Los jugadores baneados o silenciados no pueden escribir.</p>
     '6':

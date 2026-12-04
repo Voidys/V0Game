@@ -1,12 +1,12 @@
 faq_overview: "FAQ"
-faq_intro: "Odpovědi o herních mechanikách, pravidlech a menu. Hledej, nebo si vyber kategorii."
+faq_intro: "Odpovědi o mechanikách, pravidlech a menu. Hledej, nebo si vyber kategorii."
 faq_search_label: "Hledat ve FAQ"
-faq_search_placeholder: "Hledej otázky a odpovědi (stisk / zaostří pole)"
+faq_search_placeholder: "Hledej (stiskni / pro výběr pole)"
 faq_clear: "Smazat hledání"
 faq_results_one: "1 výsledek"
 faq_results_many: "{n} výsledků"
 faq_no_results: "Pro „{q}“ nic nenalezeno"
-faq_no_results_hint: "Zkontroluj překlepy, zkus méně nebo obecnější slova, nebo si prohlédni kategorie."
+faq_no_results_hint: "Zkontroluj překlepy, zkus míň nebo jednodušších slov, nebo si prohlédni kategorie."
 faq_show_all: "Zobrazit všechny kategorie"
 faq_entries_one: "1 článek"
 faq_entries_many: "{n} článků"
@@ -14,17 +14,17 @@ faq_contents: "V tomto článku"
 faq_prev: "Předchozí"
 faq_next: "Další"
 faq_back: "Zpět do FAQ"
-faq_copy_link: "Zkopírovat odkaz na tuto sekci"
+faq_copy_link: "Zkopírovat odkaz na sekci"
 faq_link_copied: "Odkaz zkopírován"
 faq_to_top: "Zpět nahoru"
 faq_start_title: "Začni tady"
-faq_start_intro: "Nový ve hře? Projdi kontrolní seznam prvního týdne a přečti doporučené články níže."
+faq_start_intro: "Jsi tu nový? Projdi kontrolní seznam prvního týdne a přečti si články níže."
 faq_start_reading: "Doporučené čtení"
 faq_check_title: "Kontrolní seznam prvního týdne"
-faq_check_intro: "Kroky, které dovedou nového hráče ke stabilní ekonomice, první flotile a kolonii. Odškrtávají se samy, jak hraješ; budovy, lodě a obrana se počítají na tvé domovské planetě."
+faq_check_intro: "Tyhle kroky tě dovedou ke stabilní ekonomice, první flotile a kolonii. Odškrtávají se samy, jak hraješ. Budovy, lodě a obrana se počítají na domovské planetě."
 faq_check_done: "%1$s z %2$s splněno"
 faq_check_solar_4: "Postav solární elektrárnu na úroveň 4"
-faq_check_solar_4_why: "Bez dostatku energie běží každý důl na snížený výkon."
+faq_check_solar_4_why: "Bez dostatku energie každý důl zpomalí."
 faq_check_metal_6: "Postav důl na kovy na úroveň 6"
 faq_check_metal_6_why: "Kov potřebuješ téměř pro každou budovu a loď."
 faq_check_crystal_4: "Postav důl na krystaly na úroveň 4"
@@ -32,22 +32,22 @@ faq_check_crystal_4_why: "Krystal potřebuješ na výzkum, lodě a výzkumnou la
 faq_check_deut_2: "Postav syntetizér deuteria na úroveň 2"
 faq_check_deut_2_why: "Deuterium je palivo tvé flotily a součást ceny několika výzkumů."
 faq_check_robot_2: "Postav továrnu na roboty na úroveň 2"
-faq_check_robot_2_why: "Odemyká loděnici a zkracuje každou pozdější stavbu."
+faq_check_robot_2_why: "Odemyká loděnici a zrychluje všechny pozdější stavby."
 faq_check_lab_1: "Postav výzkumnou laboratoř"
 faq_check_lab_1_why: "Výzkum odemyká motory, špionáž a astrofyziku."
 faq_check_shipyard_2: "Postav loděnici na úroveň 2"
 faq_check_shipyard_2_why: "Potřebuješ ji pro první lodě a obranu."
-faq_check_combustion_2: "Vyzkumej spalovací motor na úroveň 2"
+faq_check_combustion_2: "Vyzkoumej spalovací motor na úroveň 2"
 faq_check_combustion_2_why: "Zrychlí lodě s nákladem a sondy a odemkne malý transportér."
-faq_check_espionage_2: "Vyzkumej špionážní technologii na úroveň 2"
+faq_check_espionage_2: "Vyzkoumej špionážní technologii na úroveň 2"
 faq_check_espionage_2_why: "Potřebuješ ji pro špionážní sondy a lepší špionážní zprávy."
 faq_check_cargo_2: "Postav 2 transportní lodě (malý nebo velký transportér)"
-faq_check_cargo_2_why: "Přepravují suroviny mezi planetami a později vezou kořist z tvých výprav."
+faq_check_cargo_2_why: "Převážejí suroviny a později vezou kořist z tvých nájezdů."
 faq_check_probe_1: "Postav špionážní sondu"
-faq_check_probe_1_why: "Podívej se na cíl, než na něj zaútočíš nebo k němu odletíš."
-faq_check_defense_5: "Postav 5 raketometů nebo laserů"
-faq_check_defense_5_why: "Levná obrana (raketomet, lehký nebo těžký laser) znehodnotí nájezdy na tebe."
-faq_check_astro_1: "Vyzkumej astrofyziku na úroveň 1"
+faq_check_probe_1_why: "Podívej se na cíl, než na něj zaútočíš."
+faq_check_defense_5: "Postav 5 raketometů nebo lehkých laserových věží"
+faq_check_defense_5_why: "Levná obrana, třeba raketomet, znehodnotí nájezdy na tebe."
+faq_check_astro_1: "Vyzkoumej astrofyziku na úroveň 1"
 faq_check_astro_1_why: "Umožní ti kolonizovat druhou planetu a posílat expedice."
 faq_check_colony_1: "Založ první kolonii"
 faq_check_colony_1_why: "Více planet znamená víc produkce a víc míst pro budovy."
@@ -60,13 +60,13 @@ questions:
     '1':
       title: "Tvoje první kroky"
       body: |-
-        <p>Začínáš s jednou planetou a trochou surovin ({v:start_metal} kovu a {v:start_crystal} krystalů). Všechno ostatní se staví ze tří surovin, kovu, krystalu a deuteria, a z energie, která drží tvé doly v chodu.</p>
-        <h2 id="order">Rozumný začátek</h2>
+        <p>Začínáš s jednou planetou a trochou surovin: {v:start_metal} kovu a {v:start_crystal} krystalů. Všechno ostatní se staví ze tří surovin (kovu, krystalu a deuteria) a z energie, která drží tvé doly v chodu.</p>
+        <h2 id="order">Dobrý start</h2>
         <ol>
-        <li>Nejdřív <b>solární elektrárna</b>. Bez energie doly pořádně nefungují.</li>
-        <li>Pak <b>důl na kovy</b>, potom <b>důl na krystaly</b>. Kov je potřeba skoro na všechno; na začátku ho drž o pár úrovní před ostatními doly.</li>
-        <li><b>Syntetizér deuteria</b>. Deuterium je palivo pro flotilu a je potřeba pro několik důležitých budov a výzkumů.</li>
-        <li><b>Továrna na roboty</b> a <b>výzkumná laboratoř</b>, jakmile se stavba začne vléct nebo se odemknou první výzkumy.</li>
+        <li>Nejdřív <b>solární elektrárna</b>. Bez energie doly zpomalí.</li>
+        <li>Pak <b>důl na kovy</b>, potom <b>důl na krystaly</b>. Kov je potřeba skoro na všechno. Na začátku ho drž o pár úrovní před ostatními doly.</li>
+        <li><b>Syntetizér deuteria</b>. Deuterium je palivo pro flotilu a potřebuje ho pár klíčových budov a výzkumů.</li>
+        <li><b>Továrna na roboty</b> a <b>výzkumná laboratoř</b>, jakmile se stavba začne vléct nebo se první výzkumy odemknou.</li>
         <li><b>Loděnice</b> pro pár malých transportérů a trochu obrany.</li>
         </ol>
         <h2 id="queues">Fronty</h2>
@@ -84,10 +84,10 @@ questions:
         <tr><td>Budovy, Výzkum, Hangár, Obrana</td><td>Stavba, výzkum, lodě a obrana. Každá stránka ukazuje ceny, dobu stavby a požadavky.</td></tr>
         <tr><td>Technologie</td><td>Strom technologií s požadavky pro každou budovu, výzkum, loď i obranu.</td></tr>
         <tr><td>Flotila, Galaxie</td><td>Posílej flotily; prohlížej systémy, špehuj, útoč, recykluj, vypouštěj rakety.</td></tr>
-        <tr><td>Aliance, Přátelé</td><td>Správa aliance a seznam přátel.</td></tr>
+        <tr><td>Aliance, Přátelé</td><td>Tvoje aliance a tvůj seznam přátel.</td></tr>
         <tr><td>Tržiště, Obchodník s loděmi</td><td>Obchoduj se surovinami nebo loděmi s ostatními hráči; prodávej lodě za suroviny.</td></tr>
         <tr><td>Simulátor</td><td>Vyzkoušej si boje, než pošleš flotilu.</td></tr>
-        <tr><td>Statistiky, Rekordy, Síň slávy</td><td>Žebříčky, rekordy vesmíru a největší bitvy.</td></tr>
+        <tr><td>Statistiky, Rekordy, Bojová síň</td><td>Žebříčky, rekordy vesmíru a největší bitvy.</td></tr>
         <tr><td>Impérium</td><td>Všechny tvoje planety a měsíce v jedné tabulce.</td></tr>
         <tr><td>Zprávy, Poznámky, Podpora</td><td>Hlášení a pošta, osobní poznámky, tickety pro tým.</td></tr>
         <tr><td>Možnosti, Pravidla</td><td>Nastavení účtu, režim dovolené a pravidla tohoto vesmíru.</td></tr>
@@ -96,7 +96,7 @@ questions:
     '3':
       title: "Tutoriál a úspěchy"
       body: |-
-        <p>Pokud má vesmír zapnutý tutoriál, provede tě krok za krokem okno s tutoriálem: postav první doly a obranu, pošli první transport, vyšpehuj hráče, recykluj trosky, kolonizuj, pošli expedici, přejmenuj planetu, pošli žádost o přátelství nebo přihlášku do aliance. Splněné cíle mohou vynést odměny; jednotlivé cíle i celý tutoriál můžeš přeskočit. <b>Rozhraní pro začátečníky</b> v Možnostech drží menu krátké, dokud tutoriál neprojdeš.</p>
+        <p>Pokud má vesmír tutoriál zapnutý, provede tě krok za krokem okno s tutoriálem: postav první doly a obranu, pošli první transport, vyšpehuj hráče, recykluj trosky, kolonizuj, pošli expedici, přejmenuj planetu, pošli žádost o přátelství nebo přihlášku do aliance. Splněné cíle mohou vynést odměny. Jednotlivé cíle i celý tutoriál můžeš přeskočit. <b>Rozhraní pro začátečníky</b> v Možnostech drží menu krátké, dokud tutoriál nedokončíš.</p>
         <h2 id="achievements">Úspěchy</h2>
         <p>Stránka Úspěchy uvádí dlouhodobé cíle (první měsíc, první nálezy z expedic, velké bitvy a další). Odemykají se samy, jak hraješ.</p>
     '4':
@@ -111,36 +111,36 @@ questions:
         <p>Tento plán tě provede od úplného začátku ke stabilní ekonomice, malé flotile a první kolonii. <b>Kontrolní seznam prvního týdne</b> na úvodní stránce FAQ odškrtává stejné kroky automaticky, takže vidíš, co zbývá. Každý krok má důvod; krátká verze je u každé položky seznamu.</p>
         <h2 id="day1">Den 1: nejdřív ekonomika</h2>
         <ol>
-        <li><b>Solární elektrárnu</b> na úroveň 4, pak <b>důl na kovy</b> na úroveň 6 a <b>důl na krystaly</b> na úroveň 4. Nejdřív energie, jinak doly běží na snížený výkon, viz <a href="game/faq/2/2">Energie</a>.</li>
-        <li><b>Syntetizér deuteria</b> na úroveň 2. Deuterium je palivo a je potřeba pro několik výzkumů.</li>
+        <li><b>Solární elektrárnu</b> na úroveň 4, pak <b>důl na kovy</b> na úroveň 6 a <b>důl na krystaly</b> na úroveň 4. Energie je první, jinak doly běží na snížený výkon, viz <a href="game/faq/2/2">Energie</a>.</li>
+        <li><b>Syntetizér deuteria</b> na úroveň 2. Deuterium je palivo a platí se jím několik výzkumů.</li>
         <li><b>Továrnu na roboty</b> na úroveň 2. Je potřeba pro loděnici a zkracuje každou pozdější stavbu. Pak postav <b>výzkumnou laboratoř</b> (úroveň 1).</li>
-        <li>Než se odhlásíš, zaplň fronty dlouhými úkoly. Suroviny, které už jsi utratil, se nedají vyloupit, viz <a href="game/faq/2/3">Sklady a ochrana surovin</a>.</li>
+        <li>Než se odhlásíš, zaplň fronty dlouhými úkoly. Utracené suroviny se nedají vyloupit, viz <a href="game/faq/2/3">Sklady a ochrana surovin</a>.</li>
         </ol>
         <h2 id="days">Dny 2 až 4: první flotila a výzkum</h2>
         <ol>
-        <li><b>Loděnici</b> na úroveň 2 a vyzkumej <b>spalovací motor</b> na úroveň 2 (potřebuje energetickou technologii 1) a <b>špionážní technologii</b> na úroveň 2 (potřebuje výzkumnou laboratoř na úrovni 3).</li>
+        <li><b>Loděnici</b> na úroveň 2 a vyzkoumej <b>spalovací motor</b> na úroveň 2 (potřebuje energetickou technologii 1) a <b>špionážní technologii</b> na úroveň 2 (potřebuje výzkumnou laboratoř na úrovni 3).</li>
         <li>Postav 2 <b>malé transportéry</b>: převážejí suroviny mezi planetami a později vyloupí neaktivní hráče, viz <a href="game/faq/4/1">Odeslání flotily</a>.</li>
         <li>Postav <b>špionážní sondu</b> (loděnice 3, spalovací motor 3, špionážní technologie 2). Podívej se na planety kolem sebe v zobrazení galaxie, viz <a href="game/faq/6/1">Špehování sondami</a>.</li>
-        <li>Postav pár kusů obrany, například raketomety (loděnice 1). Jsou levné a odradí nájezdy, které se útočníkovi nevyplatí.</li>
+        <li>Postav pár kusů obrany, například raketomety (loděnice 1). Jsou levné a nájezdy na tebe se útočníkům nevyplatí.</li>
         <li>Nech doly růst a před zaplněním suroviny přidej skladovací budovu, viz <a href="game/faq/2/1">Suroviny a produkce</a>.</li>
         </ol>
         <h2 id="days-5-7">Dny 5 až 7: rozšiřování</h2>
         <ol>
-        <li>Vyzkumej <b>astrofyziku</b> na úroveň 1 (potřebuje špionážní technologii 3 a impulzní motor 3) a pošli <b>kolonizační loď</b>. Místo vyber s pomocí <a href="game/faq/colony-positions">Pozice kolonií</a>.</li>
+        <li>Vyzkoumej <b>astrofyziku</b> na úroveň 1 (potřebuje špionážní technologii 3, impulzní motor 3 a výzkumnou laboratoř na úrovni 3) a pošli <b>kolonizační loď</b>. Místo vyber podle <a href="game/faq/colony-positions">Pozice kolonií</a>.</li>
         <li>Přidej se k <b>alianci</b>. Zkušení hráči odpovídají na otázky a aliance tě může chránit, viz <a href="game/faq/9/1">Založení a správa aliance</a>.</li>
-        <li>Sleduj <a href="game/faq/10/1">ochranu nováčků</a>: skončí, až tvé body překročí limit ({v:noob_points}), takže buď připraven na návštěvy.</li>
+        <li>Hlídej svou <a href="game/faq/10/1">ochranu nováčků</a>: skončí, jakmile tvé body přesáhnou {v:noob_points}, takže čekej návštěvy.</li>
         </ol>
         <p>Hotovo? Pokračuj s <a href="game/faq/beginner-mistakes">Časté chyby začátečníků</a>, nauč se <a href="game/faq/fleet-saving">zachránit flotilu</a> a jak <a href="game/faq/farming-and-raids">vyloupit neaktivní hráče</a>. <a href="game/faq/1/3">Tutoriál</a> odměňuje mnoho z těchto kroků.</p>
     '6':
       title: "Časté chyby začátečníků"
       body: |-
-        <p>Téměř každý dělá některé z těchto chyb. Vyhnutí se jim ušetří dny.</p>
+        <p>Skoro každý udělá pár z těchto chyb. Když se jim vyhneš, ušetříš dny.</p>
         <h2 id="economy">Ekonomika</h2>
         <ul>
         <li><b>Žádná energie.</b> Více dolů než energie znamená, že každý výrobce běží na snížený výkon, takže platíš za doly, které nic nedodávají. Zkontroluj energetickou bilanci na stránce Suroviny, viz <a href="game/faq/2/2">Energie</a>.</li>
-        <li><b>Zanedbaný kov.</b> Kov potřebuješ téměř na všechno. Měj důl na kovy o několik úrovní před dolem na krystaly.</li>
+        <li><b>Zanedbaný kov.</b> Kov potřebuješ skoro na všechno. Měj důl na kovy o několik úrovní před dolem na krystaly.</li>
         <li><b>Plné sklady.</b> Produkce se zastaví, jakmile je sklad plný. Postav sklad nebo suroviny utrať, viz <a href="game/faq/2/3">Skladování</a>.</li>
-        <li><b>Prázdné fronty v noci.</b> Suroviny ležící bez užitku se vyloupí; dlouhá stavba nebo výzkum je v bezpečí a běží dál, i když spíš.</li>
+        <li><b>Prázdné fronty v noci.</b> Suroviny ležící bez užitku se vyloupí. Dlouhá stavba nebo výzkum je v bezpečí a běží dál, i když spíš.</li>
         <li><b>Příliš brzy velká flotila.</b> Lodě nepřinášejí příjem. Nejdřív doly, pak malá flotila na transporty, špehování a recyklaci.</li>
         <li><b>Plýtvání poli.</b> Každá úroveň budovy zabere jedno z omezených polí planety, viz <a href="game/faq/2/5">Pole planety a terraformer</a>.</li>
         </ul>
@@ -148,25 +148,25 @@ questions:
         <ul>
         <li><b>Flotila zůstane doma, když jsi offline.</b> Flotila stojící na planetě může být zničena a vyloupena. Pošli ji pryč, viz <a href="game/faq/fleet-saving">Záchrana flotily</a>.</li>
         <li><b>Špehování jednou sondou na silné planetě.</b> Získáš málo informací a můžeš o sondu přijít. Pošli jich víc, viz <a href="game/faq/6/1">Špehování sondami</a>.</li>
-        <li><b>Nekontrola paliva.</b> Dlouhé lety rychlostí 100&nbsp;% stojí hodně deuteria. Stránka Flotila ukáže cenu před potvrzením, viz <a href="game/faq/4/2">Rychlost, doba letu a palivo</a>.</li>
+        <li><b>Nehlídané palivo.</b> Dlouhé lety rychlostí 100&nbsp;% stojí hodně deuteria. Stránka Flotila ukáže cenu před potvrzením, viz <a href="game/faq/4/2">Rychlost, doba letu a palivo</a>.</li>
         <li><b>Útok bez simulace.</b> Nejdřív spusť simulátor, viz <a href="game/faq/5/6">Simulátor a bojové zprávy</a>.</li>
-        <li><b>Útok na hráče mnohem silnější než ty.</b> Oni vrátí úder a ty se můžeš stát psancem, viz <a href="game/faq/10/1">Ochrana nováčků a psanci</a>.</li>
+        <li><b>Útok na hráče mnohem silnější než ty.</b> Vrátí ti to a můžeš se stát psancem, viz <a href="game/faq/10/1">Ochrana nováčků a psanci</a>.</li>
         </ul>
         <h2 id="research">Výzkum a plánování</h2>
         <ul>
         <li><b>Výzkum všeho trochu.</b> Zvol směr: nejdřív ekonomika a spalovací motor, pak astrofyzika.</li>
-        <li><b>Ignorování front.</b> Budovy, výzkum a lodě mají oddělené fronty; používej všechny tři, viz <a href="game/faq/1/1">Tvoje první kroky</a>.</li>
-        <li><b>Ignorování pravidel.</b> Několik účtů, pushing a obchodní zneužívání se kontrolují automaticky, viz <a href="game/faq/10/5">Pushing a obchodní limity</a>.</li>
+        <li><b>Ignorování front.</b> Budovy, výzkum a lodě mají oddělené fronty. Používej všechny tři, viz <a href="game/faq/1/1">Tvoje první kroky</a>.</li>
+        <li><b>Ignorování pravidel.</b> Více účtů, pushing a obchodní zneužívání se kontrolují automaticky, viz <a href="game/faq/10/5">Pushing a obchodní limity</a>.</li>
         <li><b>Zůstávat sám.</b> Aliance nabízí pomoc, sdílené špionážní zprávy a ochranu, viz <a href="game/faq/9/1">Založení a správa aliance</a>.</li>
         </ul>
-        <p>Nerozumíš slangu? Podívej se do <a href="game/faq/glossary">slovníčku</a>. Plán na týden je v <a href="game/faq/first-week">Tvůj první den a první týden</a>.</p>
+        <p>Nerozumíš slangu? Mrkni do <a href="game/faq/glossary">slovníčku</a>. Plán na týden je v <a href="game/faq/first-week">Tvůj první den a první týden</a>.</p>
     '7':
       title: "Slovníček hráčského slangu"
       body: |-
-        <p>Hráči v chatu, zprávách aliance a na fórech používají spoustu zkratek. Tady jsou ty běžné, od A do Z.</p>
+        <p>Hráči v chatu, zprávách aliance a na fórech používají spoustu zkratek. Tady jsou ty běžné.</p>
         <table class="faq-table">
         <tr><th>Výraz</th><th>Význam</th></tr>
-        <tr><td>ABM</td><td>Protiraketa, zde Interceptor, viz <a href="game/faq/5/5">Rakety</a>.</td></tr>
+        <tr><td>ABM</td><td>Antibalistická raketa, viz <a href="game/faq/5/5">Rakety</a>.</td></tr>
         <tr><td>ACS</td><td>Alianční bojový systém: více hráčů útočí nebo brání společně, viz <a href="game/faq/9/3">ACS</a>.</td></tr>
         <tr><td>Astro</td><td>Výzkum astrofyziky: kolonie a expedice.</td></tr>
         <tr><td>Bash</td><td>Opakovaný útok na stejný cíl; omezuje ho <a href="game/faq/10/2">limit útoků</a>.</td></tr>
@@ -175,7 +175,7 @@ questions:
         <tr><td>Bunker</td><td>Planeta s hodně obrany a málo surovinami.</td></tr>
         <tr><td>CS</td><td>Kolonizační loď.</td></tr>
         <tr><td>DF</td><td>Pole trosek, viz <a href="game/faq/4/4">Pole trosek a recyklace</a>.</td></tr>
-        <tr><td>Deathstar, RIP</td><td>Hvězda smrti, největší loď; používá se i k ničení měsíců. RIP = „Rest In Pieces“.</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Hvězda smrti, klasický ničitel měsíců. RIP = „Rest In Pieces“.</td></tr>
         <tr><td>Deut, deuti</td><td>Deuterium.</td></tr>
         <tr><td>Expo</td><td>Expedice, viz <a href="game/faq/8/1">Odeslání expedice</a>.</td></tr>
         <tr><td>Farm, farming</td><td>Pravidelné vyloupení stejných neaktivních hráčů, viz <a href="game/faq/farming-and-raids">Farmení a nájezdy</a>.</td></tr>
@@ -186,18 +186,18 @@ questions:
         <tr><td>(i), (I)</td><td>Neaktivní {v:inactive_days} resp. {v:inactive_long_days} dnů, viz <a href="game/faq/11/2">Neaktivita</a>. Neaktivní hráči jsou obvyklé cíle farmení.</td></tr>
         <tr><td>IPM</td><td>Meziplanetární raketa.</td></tr>
         <tr><td>Lab</td><td>Výzkumná laboratoř.</td></tr>
-        <tr><td>MSE</td><td>Metal Standard Exchange: přepočítává krystal a deuterium na kov, aby šly porovnat suroviny a obchody.</td></tr>
-        <tr><td>Moonshot</td><td>Útok nebo pohyb flotily na měsíc, často s velkým bojem kvůli vyšší šanci na měsíc, viz <a href="game/faq/7/1">Jak vznikají měsíce</a>.</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: krystal a deuterium oceněné v kovu, aby šly porovnat suroviny a obchody.</td></tr>
+        <tr><td>Moonshot</td><td>Velká bitva vedená schválně kvůli vzniku měsíce, viz <a href="game/faq/7/1">Jak vznikají měsíce</a>.</td></tr>
         <tr><td>Ninja</td><td>Sebrání trosek nebo kořisti, kterou chtěl vzít jiný hráč.</td></tr>
-        <tr><td>Noob protection</td><td>Ochrana malých hráčů podle bodů, viz <a href="game/faq/10/1">Ochrana nováčků</a>. V pohledu galaxie označena N.</td></tr>
+        <tr><td>Noob protection</td><td>Ochrana malých hráčů podle bodů, viz <a href="game/faq/10/1">Ochrana nováčků</a>. V pohledu Galaxie označená N.</td></tr>
         <tr><td>Outlaw</td><td>Slabý hráč, který napadl mnohem silnějšího a na několik dnů přišel o ochranu.</td></tr>
         <tr><td>Phalanx</td><td>Senzorová falanga na měsíci, ukazuje pohyby flotil, viz <a href="game/faq/7/3">Senzorová falanga</a>.</td></tr>
         <tr><td>Push</td><td>Krmení jiného hráče surovinami nebo loděmi; proti pravidlům, viz <a href="game/faq/10/5">Pushing</a>.</td></tr>
         <tr><td>Rec, recs</td><td>Recyklátor(y), viz <a href="game/faq/4/4">Recyklace</a>.</td></tr>
-        <tr><td>Saven</td><td>Německý výraz pro záchranu flotily.</td></tr>
+        <tr><td>Saven</td><td>Německý slang pro záchranu flotily.</td></tr>
         <tr><td>Sat</td><td>Solární satelit.</td></tr>
-        <tr><td>Spio, probe</td><td>Špionážní sonda nebo špionážní mise, viz <a href="game/faq/6/1">Špehování</a>.</td></tr>
-        <tr><td>VM</td><td>Režim dovolené, viz <a href="game/faq/10/4">Režim dovolené</a>.</td></tr>
+        <tr><td>Spio, probe</td><td>Špionážní sonda nebo mise Špionáž, viz <a href="game/faq/6/1">Špehování</a>.</td></tr>
+        <tr><td>RD, VM</td><td>Režim dovolené, viz <a href="game/faq/10/4">Režim dovolené</a>.</td></tr>
         </table>
         <p>„lf“ se také používá jako „looking for“, například „lf alliance“. Význam závisí na kontextu.</p>
   '2':
@@ -221,7 +221,7 @@ questions:
     '2':
       title: "Energie"
       body: |-
-        <p>Doly spotřebovávají energii; stránka Suroviny ukazuje vyrobenou a spotřebovanou energii. Pokud spotřeba převýší produkci, <b>každý producent se přiškrtí</b> na vyrobená / potřebná část své běžné produkce, takže nedostatek energie stojí kov, krystal i deuterium stejně.</p>
+        <p>Doly spotřebovávají energii; stránka Suroviny ukazuje vyrobenou a spotřebovanou energii. Pokud spotřeba převýší produkci, <b>každý producent zpomalí</b> na vyrobená / potřebná část své běžné produkce, takže nedostatek energie stojí kov, krystal i deuterium stejně.</p>
         <h2 id="sources">Zdroje</h2>
         <ul>
         <li><b>Solární elektrárna</b>: levná, bez provozních nákladů. Postav ji jako první.</li>
@@ -233,7 +233,7 @@ questions:
       body: |-
         <p>Každá surovina má skladovou kapacitu (10 000 jednotek bez skladové budovy), která rychle roste s úrovní skladu kovu, skladu krystalů a nádrže na deuterium.</p>
         <h2 id="stash">Ochrana před nájezdy</h2>
-        <p>Pokud vesmír používá skrýš surovin, každá úroveň skladu chrání před vyloupením 1&nbsp;% z denní produkce dané suroviny na planetě, nejvýše 10&nbsp;% (úroveň skladu 10). Kromě toho nájezd nikdy nevezme víc než polovinu suroviny, která na planetě je; viz <a href="game/faq/5/2">Kořist</a>.</p>
+        <p>Pokud vesmír používá skrýš surovin, každá úroveň skladu chrání před vyloupením 1&nbsp;% z denní produkce dané suroviny na planetě, nejvýše 10&nbsp;% (úroveň skladu 10). Navíc nájezd nikdy nevezme víc než polovinu suroviny na planetě; viz <a href="game/faq/5/2">Kořist</a>.</p>
         <p>Nejlepší ochrana je stále suroviny utratit, než se odhlásíš, nebo je mít ve frontě.</p>
     '4':
       title: "Stavba budov"
@@ -265,7 +265,7 @@ questions:
     '7':
       title: "Pozice kolonií: velikost, teplota a produkce"
       body: |-
-        <p>Nová planeta dostane velikost a teplotu podle své pozice v systému (1 až 15). Kde kolonizuješ, tedy určuje, kolik budov se na ni vejde a v čem je dobrá. Hodnoty níže jsou standardní; vesmíry je mohou změnit.</p>
+        <p>Nová planeta dostane velikost a teplotu podle své pozice v systému (1 až 15). Podle toho, kde kolonizuješ, se řídí, kolik budov se na planetu vejde a v čem je dobrá. Hodnoty níže jsou standardní; vesmíry je mohou změnit.</p>
         <h2 id="table">Velikost a teplota podle pozice</h2>
         <table class="faq-table">
         <tr><th>Pozice</th><th>Max. teplota</th><th>Pole</th></tr>
@@ -298,7 +298,7 @@ questions:
         <li><b>Pozice 4 až 12</b> jsou otevřené od astrofyziky úrovně 1 a mají nejvíc polí; 7 až 9 jsou největší. Dobré na doly a jako hlavní kolonie.</li>
         <li><b>Pozice 13 až 15</b> jsou chladné: nejlepší syntetizéry deuteria, ale malé. Pozice 1 až 3 jsou horké, dobré pro satelity, a potřebují víc astrofyziky. Úrovně viz <a href="game/faq/2/6">Kolonie</a>.</li>
         <li>Vyber systém blízko domovské planety: kratší lety šetří palivo.</li>
-        <li>Náhodná kolonie může být chudší než průměr. Pole lze zvýšit terraformerem.</li>
+        <li>Další kolonie jsou náhodné a mohou být podprůměrné. Terraformer přidá pole.</li>
         </ul>
         <p>Počet planet, které můžeš vlastnit, závisí na astrofyzice ({v:planets_start} + úroveň / {v:astro_per_planet}, zaokrouhleno nahoru, nejvýše {v:planets_max}), takže každé místo se počítá: neplýtvej jím na malou planetu. Plánuj první kolonii spolu s <a href="game/faq/first-week">prvním týdnem</a>.</p>
   '3':
@@ -355,7 +355,7 @@ questions:
         <li>Flotila letí tak rychle jako její <b>nejpomalejší loď</b>.</li>
         <li>Rychlost lodi = základní rychlost x (1 + 0,1 / 0,2 / 0,3 x úroveň pohonu) pro nejlepší pohon, který loď může použít; viz <a href="game/faq/3/2">technologie</a>.</li>
         <li>Doba letu = (3500 / (rychlost&nbsp;% x 0,1) x druhá odmocnina z (vzdálenost x 10 / rychlost flotily) + 10) / rychlost flotil ve vesmíru. Minimum je 5 sekund.</li>
-        <li>Vzdálenost roste s počtem překonaných galaxií a systémů; stejná galaxie a systém je mnohem blíž než jiný systém.</li>
+        <li>Vzdálenost roste s počtem překonaných galaxií a systémů; let v rámci jednoho systému je mnohem kratší než do jiného.</li>
         <li>Spotřeba paliva roste rychleji, než klesá doba letu: pomalejší let šetří deuterium. Každá úroveň palivové účinnosti snižuje spotřebu o 2&nbsp;%.</li>
         </ul>
         <p>Některé vesmíry jsou kruhové (systémy nebo galaxie se zacyklují). Stránka Flotila to už ve výpočtu zohledňuje.</p>
@@ -394,7 +394,7 @@ questions:
       body: |-
         <p>Odchozí flotilu můžeš odvolat na stránce Flotila nebo v Přehledu. Otočí se a na návrat potřebuje stejně dlouho, jak už letěla.</p>
         <ul>
-        <li><b>Odvolat nelze</b> flotilu, která už dorazila k cíli (příletu se řeší dřív, takže se bitvě nevyhneš), expediční flotily po příletu ani meziplanetární rakety.</li>
+        <li><b>Odvolat nelze</b> flotilu, která už dorazila k cíli (přílety se řeší dřív, takže se bitvě nevyhneš), expediční flotily po příletu ani meziplanetární rakety.</li>
         <li>Flotilu při Držení lze odvolat předčasně; pak potřebuje tak dlouho, jak trval let tam.</li>
         <li>Pokud odvolá zakladatel útoku ACS, odvolá se celá skupina. Připojené flotily odvolají jen samy sebe.</li>
         </ul>
@@ -414,10 +414,10 @@ questions:
         <p>Flotila, která je doma, když dorazí útok, může být zničena a planeta je zároveň vyloupena. Flotila na cestě nemůže být zasažena nepřátelskou flotilou, takže hráči posílají lodě pryč, než se odhlásí. Tomu se říká <b>záchrana flotily</b> (FS).</p>
         <h2 id="how">Jak zachránit</h2>
         <ul>
-        <li><b>Umístit</b> na vlastní planetu nebo měsíc. Lodě tam zůstanou a není potřeba zpáteční let, viz <a href="game/faq/4/3">Všechny mise přehledně</a>. Měsíc je dobrý cíl: nic tam nestojí za vyloupení.</li>
+        <li><b>Rozmístění</b> na vlastní planetu nebo měsíc. Lodě tam zůstanou a není potřeba zpáteční let, viz <a href="game/faq/4/3">Všechny mise přehledně</a>. Měsíc je dobrý cíl: nic tam nestojí za vyloupení.</li>
         <li><b>Transport</b> s surovinami. Odnese suroviny z planety a flotila se vrátí na start.</li>
         <li><b>Expedice</b>: flotila je pryč několik hodin a může něco přinést (nebo narazit na piráty), viz <a href="game/faq/8/1">Odeslání expedice</a>. Po příletu ji nelze odvolat.</li>
-        <li>Vyber let, který skončí <b>až poté</b>, co očekáváš návrat online, a porovnej čas návratu flotily s časem hrozby.</li>
+        <li>Vyber let, který skončí <b>až poté</b>, co budeš zase online, a porovnej čas návratu flotily s časem hrozby.</li>
         </ul>
         <h2 id="cost">Načasování a deuterium</h2>
         <p>Let stojí deuterium a pomalý let stojí mnohem méně. Spotřeba paliva roste rychleji než rychlost: na stejné trase 50&nbsp;% potřebuje něco málo přes polovinu paliva oproti 100&nbsp;%, 10&nbsp;% asi 30&nbsp;% (viz <a href="game/faq/4/2">Rychlost, doba letu a palivo</a>). Pomalejší let drží flotilu pryč déle, a to je v FS smysl. Nech na planetě trochu deuteria, jinak neodešleš.</p>
@@ -426,7 +426,7 @@ questions:
         <li><b>Senzorová falanga</b> ukazuje flotily, které startují z planety nebo k ní letí, viz <a href="game/faq/7/3">Senzorová falanga</a>. Útočník může vidět tvou flotilu a počkat na její návrat. Umístění nejsou vidět; odlety a návraty ano.</li>
         <li><b>Útok ACS</b> dorazí spolu s nejpomalejší flotilou a může trvat déle než jeden let, viz <a href="game/faq/9/3">ACS</a>.</li>
         <li>Flotilu můžeš <b>odvolat</b> během letu, ne až po příletu, viz <a href="game/faq/4/5">Odvolání flotil</a>. Odvolaná flotila se vrátí za čas, který už naletěla.</li>
-        <li>Měsíc a skoková brána: skoková brána přesune lodě okamžitě mezi dvěma tvými měsíci, viz <a href="game/faq/7/4">Skoková brána</a>.</li>
+        <li>Skoková brána přesune lodě okamžitě mezi dvěma tvými měsíci, viz <a href="game/faq/7/4">Skoková brána</a>.</li>
         </ul>
         <h2 id="tips">Tipy</h2>
         <ul>
@@ -460,7 +460,7 @@ questions:
         <li>zbytek deuteriem,</li>
         <li>místo, které stále zbývá, se doplní kovem (polovina) a krystalem.</li>
         </ol>
-        <p>Z každé suroviny lze vzít nejvýše <b>polovinu zásoby planety</b>. Další limity: chráněná část ze <a href="game/faq/2/3">skladů</a> (pokud je zapnutá). Hráče se velmi špatnou čestnou pověstí lze vyloupit o víc než polovinu, viz <a href="game/faq/5/7">Čestné body</a>.</p>
+        <p>Z každé suroviny lze vzít nejvýše <b>polovinu zásoby planety</b>. Dalším limitem je část chráněná <a href="game/faq/2/3">sklady</a> (pokud je zapnutá). Hráče se velmi špatnou čestnou pověstí lze vyloupit o víc než polovinu, viz <a href="game/faq/5/7">Čestné body</a>.</p>
         <p>Výjimkou jsou pirátské základny: při nájezdu na ni se bere všechno, co kapacita dovolí.</p>
     '3':
       title: "Trosky, vraky a opravárenský dok"
@@ -497,8 +497,8 @@ questions:
     '6':
       title: "Simulátor a bojové zprávy"
       body: |-
-        <p><b>Simulátor</b> provede boj s technologiemi a flotilami, které zadáš, a ukáže výsledek a ztráty. Špionážní zprávy do něj odkazují jedním kliknutím. Simulované boje mají stejná pravidla jako skutečné, ale kvůli náhodě (rychlá palba, výbuchy) se výsledky mohou od skutečné bitvy mírně lišit; pro odhad ho spusť několikrát.</p>
-        <p>Skutečné bojové zprávy se ukládají do tvých zpráv a mají veřejný odkaz, takže je můžeš sdílet. Síň slávy uvádí největší bitvy vesmíru.</p>
+        <p><b>Simulátor</b> provede boj s technologiemi a flotilami, které zadáš, a ukáže výsledek a ztráty. Špionážní zprávy do něj odkazují jedním kliknutím. Simulované boje se řídí stejnými pravidly jako skutečné. Náhoda (rychlá palba, výbuchy) ale může skutečný výsledek mírně změnit, takže pro odhad simulaci spusť několikrát.</p>
+        <p>Skutečné bojové zprávy se ukládají do tvých zpráv a mají veřejný odkaz, takže je můžeš sdílet. Bojová síň uvádí největší bitvy vesmíru.</p>
     '7':
       title: "Čestné body"
       body: |-
@@ -525,7 +525,7 @@ questions:
         </ul>
         <h2 id="cargo">Výpočet nákladu</h2>
         <p>Vítězný útočník může vzít nejvýš <b>polovinu</b> každé suroviny na planetě, omezeno volnou kapacitou přežívajících lodí, viz <a href="game/faq/5/2">Kořist</a>. Kapacity ve výchozím nastavení: malý transportér 5 000, velký transportér 25 000, recyklátor 20 000, křižník 800, bitevní loď 1 500; špionážní sondy nic neberou.</p>
-        <p>Příklad: planeta má 200 000 kovu, 100 000 krystalů a 50 000 deuteria. Můžeš vzít nejvýš 100 000 + 50 000 + 25 000 = 175 000, což potřebuje 35 malých nebo 7 velkých transportérů. Kov se nakládá první (až třetinu kapacity) a zbylé místo se doplní kovem a krystalem, takže o něco větší flotila neškodí. Posílej zhruba to, co potřebuješ: prázdné místo je spálené palivo. Zpráva o špionáži a seznam farmení ukážou potřebné lodě.</p>
+        <p>Příklad: planeta má 200 000 kovu, 100 000 krystalů a 50 000 deuteria. Můžeš vzít nejvýš 100 000 + 50 000 + 25 000 = 175 000, což potřebuje 35 malých nebo 7 velkých transportérů. Kov se nakládá první (až třetinu kapacity) a zbylé místo se doplní kovem a krystalem, takže o něco větší flotila neškodí. Posílej zhruba to, co potřebuješ: prázdné místo je spálené palivo. Špionážní zpráva a seznam farmení ukážou potřebné lodě.</p>
         <h2 id="profit">Zisk a palivo</h2>
         <p>Od kořisti odečti deuterium na cestu. Nejlevnější jsou blízké cíle s pomalejší rychlostí, viz <a href="game/faq/4/2">Rychlost, doba letu a palivo</a>. Proti planetě bez flotily a obrany nic neztratíš. Pokud na některé straně zemřou lodě, vznikne pole trosek, které mohou sebrat recyklátory, viz <a href="game/faq/4/4">Pole trosek a recyklace</a>.</p>
         <h2 id="bash">Limit útoků</h2>
@@ -537,9 +537,9 @@ questions:
     '1':
       title: "Špehování sondami"
       body: |-
-        <p>Misi Špionáž může použít jen flotila složená <b>jen ze špionážních sond</b>. Zprávu dostaneš do zpráv a cíl se dozví, že byla spatřena cizí flotila.</p>
+        <p>Misi Špionáž může použít jen flotila <b>špionážních sond</b>. Zprávu dostaneš do zpráv a cíl se dozví, že byla spatřena cizí flotila.</p>
         <h2 id="level">Co zpráva ukazuje</h2>
-        <p>Suroviny jsou vidět vždy. Co uvidíš dál, závisí na počtu sond a úrovních špionážní technologie obou hráčů (tvé <i>s</i>, cíle <i>t</i>): sond potřebných pro flotily je n0 = (|s - t|)^2, záporně, pokud máš vyšší úroveň. Obrana potřebuje n0 + 1 sond, budovy n0 + 3 a výzkum n0 + 5. Pošli víc sond, než si myslíš, že potřebuješ.</p>
+        <p>Suroviny jsou vidět vždy. Co uvidíš dál, závisí na počtu sond a úrovních špionážní technologie obou hráčů (tvé <i>s</i>, cíle <i>t</i>): sond potřebných pro flotily je n0 = (s - t)^2, když má cíl vyšší úroveň, a n0 = -(s - t)^2, když ji máš vyšší ty, takže i pár sond uvidí hodně. Obrana potřebuje n0 + 1 sond, budovy n0 + 3 a výzkum n0 + 5. Pošli víc sond, než si myslíš, že potřebuješ.</p>
         <h2 id="risk">Kontrašpionáž</h2>
         <p>Cílová planeta může sondy sestřelit. Šance v&nbsp;% = 2^(t - s) x sondy x (lodě a obrana na planetě) x 0,0025, nejvýše 100. Planety bez lodí a obrany nestřílejí. Ztracené sondy zanechají trosky. Zpráva se doručí v každém případě.</p>
         <p>Špionážní zpráva má odkaz do Simulátoru s předvyplněnými daty cíle.</p>
@@ -572,14 +572,14 @@ questions:
     '2':
       title: "Budovy na měsíci"
       body: |-
-        <p>Na měsíci můžeš postavit továrnu na roboty, loděnici, tři skladové budovy a budovy jen pro měsíce:</p>
+        <p>Na měsíci můžeš postavit továrnu na roboty, loděnici a tři skladové budovy. Budovy jen pro měsíce jsou:</p>
         <h2 id="base">Měsíční základna</h2>
         <p>Každá úroveň dává 3 pole a jedno zabírá. Nelze ji zbourat. Postav ji jako první.</p>
         <h2 id="phalanx">Senzorová falanga</h2>
         <p>Viz <a href="game/faq/7/3">Senzorová falanga</a>.</p>
         <h2 id="gate">Skoková brána</h2>
         <p>Viz <a href="game/faq/7/4">Skoková brána</a>.</p>
-        <p>Měsíce neprodukují suroviny a s málem polí na nich nelze mít všechno: naplánuj si rozpočet polí dřív, než začneš stavět.</p>
+        <p>Měsíce neprodukují suroviny a mají málo polí, takže si pole naplánuj dřív, než začneš stavět.</p>
     '3':
       title: "Senzorová falanga"
       body: |-
@@ -650,7 +650,7 @@ questions:
         <p>Otevři <b>Alianci</b> v bočním panelu a vytvoř ji se značkou a jménem (písmena, číslice a mezery; obojí musí být nepoužité). Některé vesmíry vyžadují k založení aliance minimální skóre.</p>
         <h2 id="manage">Správa</h2>
         <ul>
-        <li><b>Hodnosti</b>: urči práva pro každou hodnost (přihlášky, vyhazování, hromadné zprávy, ...).</li>
+        <li><b>Hodnosti</b>: urči práva pro každou hodnost (přihlášky, vyhazování členů, hromadné zprávy, ...).</li>
         <li><b>Členové</b>: přidělují se hodnosti, vyhazují členové, vidíš, kdy byli naposledy online.</li>
         <li><b>Přihlášky</b>: otevři nebo zavři nábor, čti přihlášky a odpovídej na ně; text přihlášky je šablona pro uchazeče.</li>
         <li><b>Texty</b>: externí text je veřejný, interní jen pro členy.</li>
@@ -677,7 +677,7 @@ questions:
         </ul>
         <p><b>Pozor:</b> pokud zakladatel odvolá, odvolá se celá skupina.</p>
     '4':
-      title: "Obrana: Držení a aliancní sklad"
+      title: "Obrana: Držení a alianční sklad"
       body: |-
         <p>Pošli flotilu s misí <b>Držení</b> na planetu člena aliance nebo přítele. Čeká 1, 2, 4, 8, 12, 16 nebo 32 hodin, a pokud je mezitím planeta napadena, bojuje jako obránce. Ve špionážních zprávách se objeví, jako by byla součástí planety.</p>
         <ul>
@@ -690,7 +690,7 @@ questions:
     '5':
       title: "Přátelé"
       body: |-
-        <p>Přátelé si mohou posílat žádosti ze stránky Přátelé nebo z profilu hráče. Přátelé mohou používat Držení a Převod navzájem, nevztahují se na ně změny cti a vidí se v seznamu přátel.</p>
+        <p>Přátelé si mohou posílat žádosti ze stránky Přátelé nebo z profilu hráče. Přátelé mohou na sebe používat Držení a Převod, souboje mezi nimi nemění čest a navzájem se vidí v seznamu přátel.</p>
         <p>Pokud to vesmír zapne, hráči, kteří jsou offline déle než 7 dnů (mimo režim dovolené), se automaticky odstraní ze seznamů přátel a z aliancí.</p>
   '10':
     category: "Ochrana a dovolená"
@@ -731,7 +731,7 @@ questions:
       body: |-
         <p>Režim dovolené zmrazí tvůj účet, dokud jsi pryč. Zapneš ho v <b>Možnostech</b>.</p>
         <ul>
-        <li>Nesmíš mít <b>žádné flotily</b> na cestě.</li>
+        <li>Zapnout ho můžeš, jen když nemáš <b>žádné flotily</b> na cestě.</li>
         <li>Produkce se zastaví na všech planetách; fronty se pozastaví a po tvém návratu pokračují. Flotily držící na tvých planetách se pošlou domů.</li>
         <li>Nepřátelské mise proti tobě se otočí (útoky, špehování, rakety).</li>
         <li>Odejít z něj můžeš až po minimální době (ve výchozím nastavení {v:vmode_hours} hodin).</li>
@@ -744,7 +744,7 @@ questions:
       body: |-
         <p>Pushing znamená krmit jiného hráče (často druhý účet) surovinami nebo loděmi. Je to proti pravidlům a kontroluje se automaticky.</p>
         <ul>
-        <li>Ve výchozím nastavení se transport, držení nebo převod jinému hráči odmítne, pokud jsi mu za posledních 7 dnů poslal o více než {v:push_limit} (v ekvivalentu deuteria) hodnoty, než poslal zpět on.</li>
+        <li>Ve výchozím nastavení se transport, držení nebo převod jinému hráči odmítne, pokud jsi mu za posledních 7 dnů poslal hodnotu vyšší o víc než {v:push_limit} (v ekvivalentu deuteria), než poslal zpět on.</li>
         <li>Obchody na tržišti musí zůstat v toleranci pushingu vesmíru (nabízená a požadovaná hodnota musí být blízko sebe).</li>
         <li>Účty se stejnou IP, zařízením nebo multi skupinou jsou propojené a posuzují se přísněji.</li>
         </ul>
@@ -791,35 +791,35 @@ questions:
     '1':
       title: "Události vesmíru"
       body: |-
-        <p>Tým vesmíru může plánovat časově omezené události, které najednou změní několik pravidel pro každého hráče. Během události ukáže banner na Přehledu její název a dobu trvání. Nadcházející události se tam oznamují s předstihem ({v:events_upcoming_hours} hodin). Stránka Události je všechny vypíše.</p>
+        <p>Tým vesmíru může plánovat časově omezené události, které najednou změní několik pravidel pro každého hráče. Během události ukáže banner na Přehledu její název a dobu trvání. Nadcházející události se tam oznamují s předstihem ({v:events_upcoming_hours} hodin). Stránka Události je všechny vypisuje.</p>
         <h2 id="effects">Co může událost změnit</h2>
         <ul>
         <li>Nálezy expedic (větší nebo menší)</li>
         <li>Rychlost flotily</li>
         <li>Poplatek u obchodníka s loděmi</li>
-        <li>Výstup solární energie</li>
+        <li>Sluneční energie</li>
         <li>Rychlost stavby a rychlost výzkumu</li>
-        <li>Síla piratů a kořist od piratů</li>
+        <li>Síla pirátů a kořist od pirátů</li>
         </ul>
         <p>Každý účinek je násobek mezi 0,5 a 3,0 (1,0 znamená žádnou změnu). Událost může změnit několik věcí najednou.</p>
         <h2 id="presets">Hotové události</h2>
         <table class="faq-table">
         <tr><th>Událost</th><th>Účinek</th></tr>
         <tr><td>Iontová bouře</td><td>Nálezy expedic +25 %, rychlost flotily -15 %</td></tr>
-        <tr><td>Obchodní veletrh</td><td>Poplatek obchodníka -10 %</td></tr>
-        <tr><td>Solární maximum</td><td>Solární energie +20 %</td></tr>
-        <tr><td>Pirátská vlna</td><td>Piráti o 30 % silnější, s o 30 % větší kořistí</td></tr>
-        <tr><td>Rychlý víkend</td><td>Stavba a výzkum o 50 % rychleji, flotily o 25 % rychleji</td></tr>
+        <tr><td>Obchodní veletrh</td><td>Poplatek obchodníka s loděmi -10 %</td></tr>
+        <tr><td>Sluneční maximum</td><td>Sluneční energie +20 %</td></tr>
+        <tr><td>Pirátský nápor</td><td>Piráti o 30 % silnější, s o 30 % větší kořistí</td></tr>
+        <tr><td>Víkend rychlosti</td><td>Stavba a výzkum o 50 % rychleji, flotily o 25 % rychleji</td></tr>
         </table>
         <p>Tým může připravit i speciální událost s vlastními násobiteli. Tyto hodnoty jsou výchozí pro hotové události; tým je může před spuštěním události změnit.</p>
         <h2 id="limits">Pravidla</h2>
         <p>Událost trvá nejvýše 14 dnů a dá se naplánovat až 90 dnů dopředu. Spuštění a konec události vytvoří záznam ve zprávách (a případně příspěvek na Discordu, pokud to tým chce). Události platí pro všechny ve vesmíru stejně. Pokud je funkce vypnutá, nic se nemění a nic se nezobrazí.</p>
-        <p>Související: <a href="game/faq/catch-up-and-returning">bonus pro pozdní příchozí a vítání zpět</a>.</p>
+        <p>Související: <a href="game/faq/catch-up-and-returning">bonus pro pozdní hráče a Vítej zpět</a>.</p>
     '2':
-      title: "Bonus pro pozdní příchozí a vítání zpět"
+      title: "Bonus pro pozdní hráče a Vítej zpět"
       body: |-
-        <p>Dvě oddělené pomoci pomáhají hráčům, kteří jsou pozadu, nebo se vracejí po dlouhé pauze. Tým může každou z nich zapnout nebo vypnout a upravit čísla níže.</p>
-        <h2 id="boost">Bonus pro pozdní příchozí</h2>
+        <p>Dvě oddělené pomůcky pomáhají hráčům, kteří zaostávají nebo se vrací po dlouhé pauze. Tým může každou z nich zapnout nebo vypnout a upravit čísla níže.</p>
+        <h2 id="boost">Bonus pro pozdní hráče</h2>
         <p>Mladý účet, který je daleko za průměrem, dostane bonus na produkci dolů (kov, krystal a deuterium). Ve výchozím nastavení:</p>
         <ul>
         <li>Bonus začíná na {v:catchup_bonus} % v prvním dni a rovnoměrně klesá na 0 během {v:catchup_days} dnů po registraci.</li>
@@ -827,15 +827,15 @@ questions:
         <li>Jakmile tvé body tuto hranici překročí, bonus skončí natrvalo. Pozdější ztráta bodů ho nevrátí.</li>
         <li>Boti ho nikdy nedostanou. Účty, které sdílejí připojení s jiným lidským účtem nebo jsou ve skupině více účtů, nedostanou nic.</li>
         </ul>
-        <p>Dokud bonus platí, ukazuje stránka Suroviny řádek například „Bonus pro pozdní příchozí +30 % (končí za 9 dnů)“.</p>
-        <h2 id="return">Vítání zpět</h2>
+        <p>Dokud bonus platí, ukazuje stránka Suroviny řádek například „Bonus pro pozdní hráče +30 % (končí za 9 dnů)“.</p>
+        <h2 id="return">Vítej zpět</h2>
         <p>Pokud ho tým zapnul a přihlásíš se po {v:returning_days} dnech nebo více pryč (čas v režimu dovolené se nepočítá), uvidíš na Přehledu jednorázové shrnutí:</p>
         <ul>
         <li>kolik bitev se tě týkalo a kolik jsi jich prohrál</li>
         <li>tvé pořadí před a teď</li>
         <li>události, které právě běží</li>
         </ul>
-        <p>Dostaneš také krátkou ochranu, {v:returning_protect_hours} hodin. Po tu dobu tě nikdo nemůže napadnout, špehovat ani na tebe střílet raketami. Ochrana skončí, jakmile sám zaútočíš, špehuješ nebo vystřelíš rakety. Můžeš ji dostat nejvýše jednou za {v:returning_cooldown_days} dnů. Ostatní hráči, kteří se na tebe pokusí zaměřit, uvidí upozornění, že jsi se právě vrátil a máš ochranu pro vítání zpět.</p>
+        <p>Dostaneš také krátkou ochranu, {v:returning_protect_hours} hodin. Po tu dobu tě nikdo nemůže napadnout, špehovat ani na tebe střílet raketami. Ochrana skončí, jakmile sám zaútočíš, špehuješ nebo vystřelíš rakety. Můžeš ji dostat nejvýše jednou za {v:returning_cooldown_days} dnů. Ostatní hráči, kteří se na tebe pokusí zaměřit, uvidí upozornění, že jsi se právě vrátil a máš uvítací ochranu.</p>
         <p>Srovnej s <a href="game/faq/universe-events">událostmi vesmíru</a>, které se týkají všech.</p>
     '3':
       title: "Týdenní kontrakty"
@@ -871,7 +871,7 @@ questions:
         <ul>
         <li><b>Expedice členů</b></li>
         <li><b>Recyklované suroviny</b> členů</li>
-        <li><b>Zničená hodnota nepřátel</b> od členů</li>
+        <li><b>Nepřátelská hodnota zničená členy</b></li>
         </ul>
         <p>Cíl má minimum, které roste s alianci: {v:goal_min_per_member}násobek počtu členů krát jednotka pro daný druh (1 expedice, 10 000 recyklovaných surovin, 25 000 hodnoty zničené). Nesmí být vyšší než 100násobek minima. Cíl lze měnit jen dokud nemá žádný postup; poté je na týden uzamčen.</p>
         <h2 id="progress">Postup</h2>
@@ -894,7 +894,7 @@ questions:
         </table>
         <p>Tým může jednotlivé kategorie vypnout. Stránka Sezóna ukazuje aktuální žebříček, tvé pořadí a body, první tři a archiv minulých sezón.</p>
         <h2 id="prizes">Ceny</h2>
-        <p>Nejlepších {v:season_badges_top} v každé kategorii dostane odznak. Vítěz kategorie dostane navíc titul a zlatou barvu jména. Každý, kdo odznak získal, dostane zprávu. Ceny jsou kosmetické: viz <a href="game/faq/cosmetics">odznaky a tituly</a>. Tým může přidat relikt pro vítěze kategorií, viz <a href="game/faq/relics">relikty</a>.</p>
+        <p>Nejlepších {v:season_badges_top} v každé kategorii dostane odznak. Vítěz kategorie dostane navíc titul a zlatou barvu jména. Každý, kdo odznak získal, dostane zprávu. Ceny jsou kosmetické: viz <a href="game/faq/cosmetics">odznaky a tituly</a>. Tým může přidat relikvii pro vítěze kategorií, viz <a href="game/faq/relics">relikvie</a>.</p>
         <h2 id="fair">Co se nepočítá</h2>
         <ul>
         <li>Boti a personál nikdy nezískávají body. Boti jako soupeři se počítají na {v:season_bot_factor} % skóre.</li>
@@ -908,7 +908,7 @@ questions:
         <p>Odznaky, tituly a barvy jmen slouží jen k chlubení. Nemají vliv na produkci, flotily ani boje. Zobrazují se na tvé hráčské kartě a tvůj zvolený titul a barva jména se ukazují u tvého jména.</p>
         <h2 id="sources">Odkud se berou</h2>
         <ul>
-        <li><b>Sezóny</b>: odznak za vysoké umístění v kategorii, a vítěz navíc titul a zlatou barvu jména „Champion gold“. Viz <a href="game/faq/seasons">sezóny</a>.</li>
+        <li><b>Sezóny</b>: odznak za vysoké umístění v kategorii, a vítěz navíc titul a zlatou barvu jména „Šampionské zlato“. Viz <a href="game/faq/seasons">sezóny</a>.</li>
         <li><b>Týdenní kontrakty</b>: odznaky za série 4 a 12 týdnů po sobě se všemi vyzvednutými kontrakty. Viz <a href="game/faq/contracts">kontrakty</a>.</li>
         <li><b>Cíle aliance</b>: odznaky za 1, 5, 10 a 25 splněných cílů. Viz <a href="game/faq/alliance-goals">cíle aliance</a>.</li>
         </ul>
@@ -917,48 +917,48 @@ questions:
         <h2 id="switch">Když je funkce vypnutá</h2>
         <p>Tým může odznaky, tituly a barvy skrýt. Odměny, které jsi získal, zůstanou uložené a znovu se ukážou, až se funkce zapne.</p>
     '7':
-      title: "Relikty"
+      title: "Relikvie"
       body: |-
-        <p>Relikty jsou vzácné nálezy, které dávají planetě trvalý bonus. Získáváš je hlavně z expedic a nasazuješ je na své planety na stránce Relikty.</p>
-        <h2 id="finding">Jak se relikty nachází</h2>
-        <p>Expedice, která se nevrátila ztracená (černá díra, zničena v boji), jednou losuje na relikt. Základní šance je {v:relic_drop} % při maximální hodnotě nálezu expedice; menší flotily dostávají úměrně méně, takže několik malých expedic téměř nic nenajde. Ochrana proti smůle zajistí, že každý {v:relic_pity}. relikt bez vzácnosti aspoň vzácný. Tým může relikty také rozdávat za zničení pirátské mateřské lodi, dokončení příběhu expedice nebo výhru v kategorii sezóny.</p>
-        <p>Relikty mají čtyři vzácnosti: běžný, neobvyklý, vzácný a epický. Můžeš vlastnit {v:relic_inventory}. Nález nad limit se hned promění v prach reliktů.</p>
+        <p>Relikvie jsou vzácné nálezy, které dávají planetě trvalý bonus. Získáváš je hlavně z expedic a nasazuješ je na své planety na stránce Relikvie.</p>
+        <h2 id="finding">Jak se relikvie nacházejí</h2>
+        <p>Expedice, která se nevrátila ztracená (černá díra, zničena v boji), jednou losuje na relikvii. Základní šance je {v:relic_drop} % při maximální hodnotě nálezu expedice; menší flotily dostávají úměrně méně, takže několik malých expedic téměř nic nenajde. Ochrana proti smůle zajistí, že každá {v:relic_pity}. relikvie je aspoň vzácná, pokud předtím žádná vzácná nebo lepší nepadla. Tým může relikvie také rozdávat za zničení pirátské mateřské lodi, dokončení příběhu expedice nebo výhru v kategorii sezóny.</p>
+        <p>Relikvie mají čtyři vzácnosti: běžná, neobvyklá, vzácná a epická. Můžeš jich vlastnit {v:relic_inventory}. Nález nad limit se hned promění v prach relikvií.</p>
         <h2 id="slots">Nasazení</h2>
-        <p>Každá planeta má čtyři sloty: Jádrový rezonátor, Fúzní mřížka, Nanosestavovač a Gravitační trezor. Měsíce relikty držet nemohou. Relikt sedí vždy jen na jedné planetě. Po nasazení, odebrání nebo výměně reliktu ho nelze {v:relic_cooldown_hours} hodin přesunout.</p>
-        <p>Relikty dávají bonusy, například na produkci kovu, krystalu nebo deuteria, výstup energie, kratší dobu stavby, loděnice nebo výzkumu, skladování, nižší spotřebu paliva a větší nálezy expedic. Relikty stejné sady dávají i bonusy za sadu: se dvěma kusy na planetě se aktivuje první bonus, se čtyřmi další. Součty za planetu se ukazují na stránce a každý bonus má strop.</p>
-        <h2 id="storage">Skladování, prach a přetavení</h2>
+        <p>Každá planeta má čtyři sloty: Jaderný rezonátor, Fúzní mřížka, Nano-montážník a Gravitační trezor. Měsíce relikvie držet nemohou. Relikvie sedí vždy jen na jedné planetě. Po nasazení, sundání nebo výměně ji nelze {v:relic_cooldown_hours} hodin přesunout.</p>
+        <p>Relikvie dávají bonusy, například na produkci kovu, krystalu nebo deuteria, výkon energie, kratší dobu stavby, loděnice nebo výzkumu, skladování, nižší spotřebu paliva a větší nálezy expedic. Relikvie stejné sady dávají i bonusy sady: se dvěma kusy na planetě se aktivuje první bonus, se čtyřmi další. Součty za planetu se ukazují na stránce a každý bonus má strop.</p>
+        <h2 id="storage">Úložiště, prach a překování</h2>
         <ul>
-        <li><b>Zamkni</b> relikt, aby ho nešlo omylem rozebrat.</li>
-        <li><b>Rozeber</b> relikt na prach reliktů. Nelze vrátit zpět.</li>
-        <li><b>Přetavení</b>: vynaložením prachu a surovin přehodíš jeden vedlejší parametr reliktu. Nová hodnota může být nižší.</li>
+        <li><b>Zamknout</b> relikvii, aby šla omylem rozebrat.</li>
+        <li><b>Rozebrat</b> relikvii na prach relikvií. Nelze vrátit zpět.</li>
+        <li><b>Překovat</b>: za prach a suroviny přehodíš jednu vedlejší vlastnost relikvie. Nová hodnota může být nižší.</li>
         </ul>
-        <p>Když je funkce vypnutá, bonusy a nálezy reliktů se zastaví, ale tvé relikty zůstanou zachovány. Tým může upravit šanci na nález, velikost skladu, dobu přesunu a celkovou sílu reliktů.</p>
+        <p>Když je funkce vypnutá, bonusy a nálezy relikvií se zastaví, ale tvé relikvie zůstanou zachovány. Tým může upravit šanci na nález, velikost úložiště, dobu přesunu a celkovou sílu relikvií.</p>
     '8':
-      title: "Odměny za hlavu"
+      title: "Odměny"
       body: |-
-        <p>Odměna za hlavu položí suroviny na hlavu jiného hráče. Kdo zničí dost jeho flotily, získá odměnu. Na stránce Odměny za hlavu ji můžeš vypsat, nebo sledovat otevřené odměny a svůj postup.</p>
+        <p>Odměna za hlavu položí suroviny na hlavu jiného hráče. Kdo zničí dost jeho flotily, získá odměnu. Na stránce Odměny ji můžeš vypsat, nebo sledovat otevřené odměny a svůj postup.</p>
         <h2 id="placing">Vypsání odměny</h2>
         <ol>
         <li>Zadej jméno cíle a množství kovu, krystalu a deuteria. Suroviny se berou z planety, na které jsi.</li>
         <li>Poplatek {v:bounty_fee} % ze sázky se spálí a sázka má minimum ({v:bounty_min}).</li>
         <li>Můžeš mít {v:bounty_max_open} otevřených odměn najednou a na stejný cíl jen jednu každých {v:bounty_cooldown_hours} hodin.</li>
         </ol>
-        <p>Nemůžeš cílit na sebe, boty, hráče v režimu dovolené ani zabanované hráče, na nikoho pod ochranou nováčka nebo ochranou pro vítání zpět vůči tobě, ani na přátele (aliance, přátelé, spojenci z paktu, propojené účty). Hráči pod {v:bounty_min_points} body se také nedají vybrat. Každé odmítnutí dostaneš stejnou krátkou odpověď, takže formulář nejde použít k vyhledávání jiných hráčů. Odměny nemůžeš vypisovat ani v režimu dovolené, ani když jsi zabanovaný.</p>
+        <p>Nemůžeš cílit na sebe, boty, hráče v režimu dovolené ani zabanované hráče, na nikoho pod ochranou nováčků nebo uvítací ochranou vůči tobě, ani na přátele (aliance, přátelé, spojenci z paktu, propojené účty). Hráči pod {v:bounty_min_points} body se také nedají vybrat. Každé odmítnutí dostaneš stejnou krátkou odpověď, takže formulář nejde použít k vyhledávání jiných hráčů. Odměny nemůžeš vypisovat ani v režimu dovolené, ani když jsi zabanovaný.</p>
         <h2 id="hunting">Sbírání</h2>
         <p>Lovec musí zničit alespoň {v:bounty_threshold} % aktuální hodnoty flotily cíle a alespoň násobek sázky podle poměru hodnot týmu. Stránka ukazuje potřebnou zničenou hodnotu a tvůj postup. Když ji někdo splní, odměna jde na hlavní planetu lovce a lovec, zadavatel i cíl dostanou zprávu.</p>
         <h2 id="expiry">Vypršení a zrušení</h2>
         <p>Otevřená odměna trvá {v:bounty_days} dnů. Pokud vyprší nevyzvednutá, sázka minus poplatek se vrátí na tvou hlavní planetu. Odměnu můžeš zrušit sám se stejným vrácením, ale jen dokud na ní nikdo nepostoupil.</p>
         <p>Odměny podporují souboje; viz <a href="game/faq/battle-feed">zpravodajský kanál bitev</a> pro velké souboje oznámené v chatu.</p>
     '9':
-      title: "Alianční války"
+      title: "Války aliancí"
       body: |-
         <p>Když jsou dvě aliance ve válce podle diplomacie, hra pro válku vede skóre. Stránka aliance ukazuje aktivní i minulé války.</p>
         <h2 id="how">Jak se válka sleduje</h2>
         <p>Válečný vztah, který oba vůdci přijali, otevře skóre. Za každý souboj mezi členy obou aliancí si každá strana připíše:</p>
         <ul>
         <li><b>Zničená hodnota</b>: hodnota kovu a krystalu, kterou druhá aliance ztratila</li>
-        <li><b>Kořist</b>: odebrané suroviny (rozdělené rovným dílem mezi útočící aliance)</li>
-        <li><b>Souboje</b>: počet započítaných soubojů</li>
+        <li><b>Kořist</b>: odebrané suroviny (rozdělené po hráčích mezi útočníky)</li>
+        <li><b>Bitvy</b>: počet započítaných bitev</li>
         </ul>
         <p>Počítají se jen lidští hráči v aliancích. Souboje pod minimální ztrátou ({v:war_min_value}) se přeskočí.</p>
         <h2 id="end">Jak válka končí</h2>
@@ -981,9 +981,9 @@ questions:
     '11':
       title: "Opuštěná pole"
       body: |-
-        <p>Opuštěná pole jsou pole vraku s kovem a krystalem, která se na omezenou dobu objevují na náhodných prázdných pozicích galaktické mapy. Tam jsou označena s tooltipem, který ukazuje množství a zbývající čas.</p>
+        <p>Opuštěná pole jsou pole vraků s kovem a krystalem, která se na omezenou dobu objevují na náhodných prázdných pozicích galaktické mapy. Tam jsou označena s tooltipem, který ukazuje množství a zbývající čas.</p>
         <h2 id="collect">Sběr</h2>
-        <p>Z opuštěného pole mohou sbírat jen recyklátory. Pošli flotilu recyklátorů na pozici s misí recyklace. Pokud flotila neunese všechno, zbytek zůstane pro další flotilu. Pole zmizí, když je vyprázdněné nebo když vyprší jeho čas, spolu s tím, co zbylo.</p>
+        <p>Z opuštěného pole mohou sbírat jen recyklátory. Pošli flotilu recyklátorů na pozici s misí Recyklace. Pokud flotila neunese všechno, zbytek zůstane pro další flotilu. Pole zmizí, když je vyprázdněné nebo když vyprší jeho čas, spolu s tím, co zbylo.</p>
         <h2 id="defaults">Výchozí hodnoty</h2>
         <table class="faq-table">
         <tr><th>Nastavení</th><th>Výchozí hodnota</th></tr>
@@ -1007,7 +1007,7 @@ questions:
         <h2 id="strength">Síla a kořist</h2>
         <p>Mateřská loď stojí {v:mothership_strength} % průměrné hodnoty flotily top 10 hráčů (bez botů), s pevnou úrovní zbraní, štítů a pancéřování {v:mothership_tech}, bez ohledu na tvůj vlastní výzkum. Poškození z každého souboje se sčítá. Když zemře poslední loď, kořist se rozdělí podle podílu každého hráče na poškození a vyplatí se na hlavní planetu každého účastníka. Kořist odpovídá {v:mothership_loot_hours} hodinám průměrné produkce top 10 hráčů.</p>
         <h2 id="timing">Načasování</h2>
-        <p>Nová mateřská loď se objeví každých {v:mothership_interval_days} dnů, a jen když žádná nežije. Odletí po {v:mothership_lifetime_hours} hodinách bez vyplacení kořisti. Je vidět na galaktické mapě. Tým může také nechat účastníky najít relikt, viz <a href="game/faq/relics">relikty</a>.</p>
+        <p>Nová mateřská loď se objeví každých {v:mothership_interval_days} dnů, a jen když žádná nežije. Odletí po {v:mothership_lifetime_hours} hodinách bez vyplacení kořisti. Je vidět na galaktické mapě. Tým může také nechat účastníky najít relikvii, viz <a href="game/faq/relics">relikvie</a>.</p>
         <p>Souboj zorganizuj ve své alianci: jiné věci, které můžete dělat společně, najdeš v <a href="game/faq/alliance-goals">cílech aliance</a>. Všechna čísla výše může tým upravit nebo funkci vypnout.</p>
     '13':
       title: "Příběhy expedic"
@@ -1026,24 +1026,24 @@ questions:
         <li>Odměnou je velký nález expedice vynásobený {v:story_reward}, ale stále v rámci běžných limitů expedic.</li>
         <li>Expedice musí skončit přesně na dané pozici, takže před odesláním zkontroluj souřadnice.</li>
         </ul>
-        <p>Tým může také přidat relikt k poslednímu kroku, viz <a href="game/faq/relics">relikty</a>, a může změnit šanci, dosah i násobek odměny.</p>
+        <p>Tým může také přidat relikvii k poslednímu kroku, viz <a href="game/faq/relics">relikvie</a>, a může změnit šanci, dosah i násobek odměny.</p>
   '13':
     category: "Nástroje a komunita"
     '1':
       title: "LYRA, tvá pobočnice"
       body: |-
-        <p>LYRA je textová pobočnice, která komentuje tvé impérium. Objeví se v malém panelu na stránce, na které jsi, varuje před přicházejícími útoky a špehováním, hlásí bitvy a dokončenou práci a občas něco poznamená.</p>
+        <p>LYRA je textová pobočnice, která komentuje tvé impérium. Objeví se v malém panelu na stránce, na které jsi, varuje před útoky a špehováním, hlásí bitvy a hotovou práci a občas něco poznamená.</p>
         <h2 id="messages">Co ti říká</h2>
         <p>Její zprávy přicházejí v kategoriích:</p>
         <ul>
-        <li><b>Informativní:</b> hrozby (nepřátelské flotily, rakety, nepřátelské sondy), boje, flotily, ekonomika (nedostatek energie, plné sklady), stavba (dokončené budovy, výzkum, lodě, nečinné fronty), impérium (nové kolonie, volné sloty, ochrana, dovolená), komunita (žádosti o aliance, tržiště, události, kontrakty) a shrnutí po návratu.</li>
-        <li><b>Klábosení:</b> reakce na to, co děláš, drobné řeči, náhodné poznámky a poznámky v nečinnosti, když jsi chvíli nechal obrazovku bez zásahu.</li>
+        <li><b>Informační:</b> Hrozby (nepřátelské flotily, rakety, nepřátelské sondy), Boj, Flotily, Ekonomika (nedostatek energie, plné sklady), Stavba (hotové budovy, výzkumy a lodě, prázdné fronty), Impérium (nové kolonie, volné sloty, ochrana, dovolená), Komunita (žádosti do aliance, tržiště, události, kontrakty) a Přehled po návratu.</li>
+        <li><b>Pokec:</b> Reakce na to, co děláš, Řeči, Náhodné poznámky a Poznámky při nečinnosti, když chvíli nic neděláš.</li>
         </ul>
         <p>Mnohé zprávy nesou odkaz a odpočet, například pro flotilu na cestě. Stránka ukáže až tři položky najednou.</p>
-        <h2 id="briefing">Shrnutí po návratu</h2>
-        <p>Když se vrátíš po několika hodinách pryč, shrne, co se stalo: útoky, bitvy, expedice, které se vrátily, flotily, které se vrátily, dokončené budovy a výzkum a přibližně kolik surovin se vyrobilo.</p>
-        <h2 id="settings">Jak ji ztišit nebo zesílit</h2>
-        <p>Každý hráč ji ovládá v Možnostech pod LYRA. Vyber předvolbu (Vypnuto, Jen informativní, Vyvážené, Upovídané, Všechno) nebo zaškrtni kategorie sám. Výchozí je Vyvážené. Zvol minimální čas mezi poznámkami klábosení, od 2 do 60 minut (výchozích 10). Hlášení o tvém impériu se tímto časem nikdy nezadrží.</p>
+        <h2 id="briefing">Přehled po návratu</h2>
+        <p>Když se vrátíš po několika hodinách pryč, shrne, co se stalo: útoky, bitvy, návraty z expedic, vrácené flotily, hotové budovy a výzkumy a zhruba kolik surovin se vyrobilo.</p>
+        <h2 id="settings">Jak ji ztišit nebo pustit víc</h2>
+        <p>Ovládáš ji v Možnostech pod LYRA. Vyber Předvolbu (Vypnuto, Jen informace, Vyvážená, Upovídaná, Vše) nebo zaškrtni kategorie sám (pak je to Vlastní). Výchozí je Vyvážená. U Pauzy mezi řečmi nastav minimální čas mezi poznámkami Pokecu, od 2 do 60 minut (výchozích 10). Hlášení o tvém impériu se touto pauzou nikdy nezdrží.</p>
         <p>Tým může LYRU vypnout pro celý vesmír, a pak se nezobrazuje.</p>
     '2':
       title: "Seznam farmení"
@@ -1057,7 +1057,7 @@ questions:
         <tr><td>Stáří zprávy</td><td>Jak stará je špionážní zpráva</td></tr>
         <tr><td>Kořist</td><td>Co bys mohl vzít (polovina zásob, viz <a href="game/faq/raid-planner">plánovač nájezdů</a>)</td></tr>
         <tr><td>Obrana, flotila</td><td>Hodnota viditelné obrany a lodí</td></tr>
-        <tr><td>Velké náklaďáky</td><td>Kolik velkých transportérů unese celou kořist</td></tr>
+        <tr><td>Velké transportéry</td><td>Kolik velkých transportérů unese celou kořist</td></tr>
         <tr><td>Vzdálenost</td><td>Od planety, na které jsi</td></tr>
         </table>
         <h2 id="use">Práce se seznamem</h2>
@@ -1076,8 +1076,8 @@ questions:
         <table class="faq-table">
         <tr><th>Řádek</th><th>Význam</th></tr>
         <tr><td>Kořist</td><td>Polovina každé zásoby surovin, podíl, který nájezd smí vzít</td></tr>
-        <tr><td>Náklaďáky pro celou kořist</td><td>Velké transportéry potřebné k odvezení všeho</td></tr>
-        <tr><td>Deuterium, zpáteční cesta</td><td>Palivo na cestu tam a zpět s těmito náklaďáky plnou rychlostí</td></tr>
+        <tr><td>Transportéry pro celou kořist</td><td>Velké transportéry potřebné k odvezení všeho</td></tr>
+        <tr><td>Deuterium, zpáteční cesta</td><td>Palivo na cestu tam a zpět s těmito transportéry plnou rychlostí</td></tr>
         <tr><td>Čistý zisk</td><td>Kořist minus to palivo</td></tr>
         <tr><td>Hodnota flotily a obrany</td><td>Co zpráva ukazovala u cíle</td></tr>
         <tr><td>Stáří zprávy</td><td>Jak staré jsou údaje</td></tr>
@@ -1088,7 +1088,7 @@ questions:
         <li>Číslo kořisti používá základní podíl poloviny zásob. Čestná hodnost cíle není součástí zprávy, takže případný bonus nebo postih nezahrnuje.</li>
         <li>Palivo se počítá při plné rychlosti z tvé aktuální planety. Pomalejší rychlosti jsou levnější a jiné planety mají jiné vzdálenosti.</li>
         <li>Plánovač nepředpovídá bitvu. Pokud zpráva ukazuje obranu nebo lodě, otestuj boj v simulátoru.</li>
-        <li>Nový výrobní cyklus může změnit zásoby dříve, než tvá flotila dorazí.</li>
+        <li>Nová produkce může změnit zásoby dřív, než tvá flotila dorazí.</li>
         </ul>
         <p><a href="game/faq/farm-list">Seznam farmení</a> ukazuje stejná čísla pro všechny tvé cíle najednou. Jak nájezdy fungují, viz <a href="game/faq/farming-and-raids">farmení a nájezdy</a>.</p>
     '4':
@@ -1120,19 +1120,19 @@ questions:
         <ul>
         <li>Tvůj účet potřebuje minimální stáří ({v:chat_min_age_hours} hodin) a, pokud ho tým nastaví, minimální počet bodů.</li>
         <li>Odkazy jsou ve výchozím nastavení blokované, kromě domén, které tým povolí. Tým může přidat seznam zakázaných slov, která se nahradí za ***.</li>
-        <li>Žádné psaní velkými písmeny a žádné opakování stejné zprávy do minuty.</li>
+        <li>Žádné zprávy psané jen velkými písmeny a žádné opakování stejné zprávy do minuty.</li>
         <li>Tým může nastavit pomalý režim, počet sekund mezi tvými zprávami.</li>
         </ul>
-        <p>Vůdci aliancí mohou nastavit pomalý režim pro svůj vlastní kanál (od 10 sekund do 5 minut), který se na vůdce nevztahuje. Každý má omezenou rychlost; pokud vidíš „zpomal“, chvíli počkej.</p>
+        <p>Vůdci aliancí mohou nastavit pomalý režim pro svůj vlastní kanál (od 10 sekund do 5 minut), který se na vůdce nevztahuje. Platí i obecný limit rychlosti: když uvidíš „zpomal“, chvíli počkej.</p>
         <h2 id="moderation">Blokování, hlášení, moderace</h2>
         <p>Použij menu „více“ u zprávy k zablokování hráče (až 200) nebo k nahlášení zprávy jako spam, urážka, podvádění, reklama, nebo jiné, s volitelným komentářem. Můžeš mít 20 otevřených hlášení najednou. Moderátoři mohou mazat zprávy a ztlumit hráče na 24 hodin. Zabanovaní nebo ztlumení hráči nemohou psát.</p>
     '6':
       title: "Hlasování pro hru"
       body: |-
-        <p>Hlasování na výpisech webů pomáhá, aby hru lidé našli. Za to dostaneš odměnu. Stránka Hlasování vypisuje každý web, který tým nastavil.</p>
+        <p>Hlasování na výpisech webů pomáhá, aby hru lidé našli. Za to dostaneš odměnu. Stránka Hlasovat vypisuje každý web, který tým nastavil.</p>
         <h2 id="how">Jak to funguje</h2>
         <ol>
-        <li>Otevři stránku Hlasování. Každý web ukazuje svou odměnu (kov, krystal, deuterium nebo směs) a zda můžeš hlasovat hned, nebo jak dlouho musíš čekat.</li>
+        <li>Otevři stránku Hlasovat. Každý web ukazuje svou odměnu (kov, krystal, deuterium nebo směs) a zda můžeš hlasovat hned, nebo jak dlouho musíš čekat.</li>
         <li>Stiskni Hlasovat. Jsi přesměrován na web, kde hlas odevzdáš.</li>
         <li>Odměna se přidá na tvou hlavní planetu.</li>
         </ol>
@@ -1144,7 +1144,7 @@ questions:
         </ul>
         <h2 id="cooldown">Doba čekání</h2>
         <p>Každý web vyplácí jednou za časové okno a hráče, počítáno od tvé poslední odměny. Zbývající čas do dalšího hlasování se ukáže na stránce („Znovu za 3 h 20 min“). Hlasování před koncem čekací doby nic nedá.</p>
-        <p>Hlasování je modul: tým ho může zapnout nebo vypnout a volí weby, odměny a čekací doby. Pokud stránka Hlasování chybí, modul je v tomto vesmíru vypnutý.</p>
+        <p>Hlasování je modul: tým ho může zapnout nebo vypnout a volí weby, odměny a čekací doby. Pokud stránka Hlasovat chybí, modul je v tomto vesmíru vypnutý.</p>
     '7':
       title: "Upozornění: prohlížečová zpráva a Discord"
       body: |-
@@ -1177,7 +1177,7 @@ questions:
         </ol>
         <p>Můžeš mít až 5 aktivních tokenů. Token kdykoli zruš; nástroje, které ho používají, pak přestanou fungovat. Stránka také ukazuje, kdy byl každý token naposledy použit.</p>
         <h2 id="use">Použití</h2>
-        <p>Pošli token jako bearer token v hlavičce <code>Authorization</code>. Odpovědi jsou JSON. Cesty jsou pod <code>/api/v1/</code> na adrese hry:</p>
+        <p>Pošli token jako bearer token v hlavičce <code>Authorization</code>. Odpovědi jsou ve formátu JSON. Cesty jsou pod <code>/api/v1/</code> na adrese hry:</p>
         <table class="faq-table">
         <tr><th>Cesta</th><th>Rozsah</th><th>Vrací</th></tr>
         <tr><td><code>GET /me</code></td><td>žádný</td><td>ID hráče, jméno, vesmír, body a pořadí</td></tr>

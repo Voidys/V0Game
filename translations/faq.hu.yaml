@@ -1,12 +1,12 @@
 faq_overview: "GYIK"
-faq_intro: "Válaszok a játékmechanikáról, a szabályokról és a menükről. Keress, vagy válassz egy kategóriát."
+faq_intro: "Válaszok a mechanikáról, a szabályokról és a menükről. Keress, vagy válassz egy kategóriát."
 faq_search_label: "Keresés a GYIK-ben"
-faq_search_placeholder: "Keresés a kérdések és válaszok között (a / gombbal fókuszálhatsz)"
+faq_search_placeholder: "Keresés (a / gombbal fókuszálhatsz)"
 faq_clear: "Keresés törlése"
 faq_results_one: "1 találat"
 faq_results_many: "{n} találat"
 faq_no_results: "Nincs találat erre: „{q}”"
-faq_no_results_hint: "Ellenőrizd a helyesírást, próbálj kevesebb vagy általánosabb szót, vagy böngéssz a kategóriák között."
+faq_no_results_hint: "Ellenőrizd a helyesírást, próbálj kevesebb vagy egyszerűbb szót, vagy böngéssz a kategóriák között."
 faq_show_all: "Összes kategória mutatása"
 faq_entries_one: "1 cikk"
 faq_entries_many: "{n} cikk"
@@ -14,27 +14,27 @@ faq_contents: "Ebben a cikkben"
 faq_prev: "Előző"
 faq_next: "Következő"
 faq_back: "Vissza a GYIK-hez"
-faq_copy_link: "A szakasz linkjének másolása"
+faq_copy_link: "Szakasz linkjének másolása"
 faq_link_copied: "Link kimásolva"
 faq_to_top: "Vissza az elejére"
 faq_start_title: "Kezdd itt"
-faq_start_intro: "Új vagy a játékban? Járd végig az első hét ellenőrzőlistáját, és olvasd el az alábbi ajánlott cikkeket."
+faq_start_intro: "Új vagy itt? Járd végig az első hét ellenőrzőlistáját, és olvasd el az alábbi cikkeket."
 faq_start_reading: "Ajánlott olvasmányok"
 faq_check_title: "Első heti ellenőrzőlista"
-faq_check_intro: "Azok a lépések, amelyek egy új játékost stabil gazdasághoz, első flottához és kolóniához vezetnek. Játék közben magától pipálódnak; az épületek, hajók és védelem az anyabolygódon számítanak."
+faq_check_intro: "Ezek a lépések stabil gazdasághoz, első flottához és kolóniához vezetnek. Játék közben maguktól pipálódnak ki. Az épületek, hajók és védelem az anyabolygódon számítanak."
 faq_check_done: "%1$s / %2$s kész"
 faq_check_solar_4: "Építsd fel a Naperőművet 4. szintre"
-faq_check_solar_4_why: "Elegendő energia nélkül minden bánya fojtott üzemben fut."
+faq_check_solar_4_why: "Elegendő energia nélkül minden bánya lelassul."
 faq_check_metal_6: "Építsd fel a Fémbányát 6. szintre"
 faq_check_metal_6_why: "A fémre szinte minden épülethez és hajóhoz szükség van."
 faq_check_crystal_4: "Építsd fel a Kristálybányát 4. szintre"
 faq_check_crystal_4_why: "A kristályra kutatáshoz, hajókhoz és a Kutatólaborhoz van szükség."
 faq_check_deut_2: "Építsd fel a Deutérium-szintetizálót 2. szintre"
-faq_check_deut_2_why: "A deutérium a flottád üzemanyaga, és több kutatás költségének a része."
+faq_check_deut_2_why: "A deutérium a flottád üzemanyaga, és több kutatást is ebből fizetsz."
 faq_check_robot_2: "Építsd fel a Robotgyárat 2. szintre"
 faq_check_robot_2_why: "Feloldja a Hajógyárat, és minden későbbi építést gyorsít."
-faq_check_lab_1: "Építsd fel a Kutatólaborat"
-faq_check_lab_1_why: "A kutatás hajtóműveket, kémkedést és az Asztrofizikát nyitja meg."
+faq_check_lab_1: "Építsd fel a Kutatólabort"
+faq_check_lab_1_why: "A kutatás hajtóműveket, kémkedést és az Asztrofizikát oldja fel."
 faq_check_shipyard_2: "Építsd fel a Hajógyárat 2. szintre"
 faq_check_shipyard_2_why: "Az első hajóidhoz és a védelmedhez szükséges."
 faq_check_combustion_2: "Kutasd az Égésmotort 2. szintre"
@@ -42,11 +42,11 @@ faq_check_combustion_2_why: "Gyorsabbá teszi a szállítóhajókat és a szond�
 faq_check_espionage_2: "Kutasd a Kémtechnikát 2. szintre"
 faq_check_espionage_2_why: "A kémszondákhoz kell, és jobb kémjelentéseket ad."
 faq_check_cargo_2: "Építs 2 szállítóhajót (Kis vagy Nagy szállító)"
-faq_check_cargo_2_why: "A nyersanyagokat mozgatják a bolygók között, később pedig a rajtaütéseid zsákmányát szállítják."
+faq_check_cargo_2_why: "Nyersanyagot mozgatnak, később pedig a rajtaütéseid zsákmányát viszik."
 faq_check_probe_1: "Építs egy Kémszondát"
-faq_check_probe_1_why: "Nézd meg a célpontot, mielőtt megtámadnád vagy odarepülnél."
-faq_check_defense_5: "Építs 5 Rakétakilövőt vagy lézerágyút"
-faq_check_defense_5_why: "Az olcsó védelem (Rakétakilövő, Kis vagy Nagy lézerágyú) kevésbé kifizetődővé teszi a rád irányuló rajtaütéseket."
+faq_check_probe_1_why: "Nézd meg a célpontot, mielőtt megtámadod."
+faq_check_defense_5: "Építs 5 Rakétakilövőt vagy Kis lézerágyút"
+faq_check_defense_5_why: "Az olcsó védelem, például a Rakétakilövő, kevésbé kifizetődővé teszi a rád irányuló rajtaütéseket."
 faq_check_astro_1: "Kutasd az Asztrofizikát 1. szintre"
 faq_check_astro_1_why: "Második bolygó gyarmatosítását és expedíciók küldését teszi lehetővé."
 faq_check_colony_1: "Alapítsd meg az első kolóniádat"
@@ -60,13 +60,13 @@ questions:
     '1':
       title: "Az első lépéseid"
       body: |-
-        <p>Egy bolygóval és némi nyersanyaggal indulsz ({v:start_metal} fém és {v:start_crystal} kristály). Minden más három nyersanyagból épül fel: fémből, kristályból és deutériumból, meg az energiából, amely a bányáidat működteti.</p>
-        <h2 id="order">Ésszerű kezdés</h2>
+        <p>Egy bolygóval és némi nyersanyaggal indulsz: {v:start_metal} fémmel és {v:start_crystal} kristállyal. Minden három nyersanyagból (fém, kristály és deutérium) és az energiából épül fel, amely a bányáidat működteti.</p>
+        <h2 id="order">Jó kezdés</h2>
         <ol>
-        <li>Először a <b>Naperőmű</b>. Energia nélkül a bányák nem működnek rendesen.</li>
-        <li>Utána a <b>Fémbánya</b>, majd a <b>Kristálybánya</b>. Fémre szinte mindenhez szükség van; az elején tartsd néhány szinttel a többi bánya előtt.</li>
-        <li><b>Deutérium-szintetizáló</b>. A deutérium a flották üzemanyaga, és több fontos épülethez és kutatáshoz kell.</li>
-        <li><b>Robotgyár</b> és <b>Kutatólabor</b>, amint lassúvá válik az építkezés, vagy elérhetővé válnak az első kutatások.</li>
+        <li>Először a <b>Naperőmű</b>. Energia nélkül a bányák lelassulnak.</li>
+        <li>Utána a <b>Fémbánya</b>, majd a <b>Kristálybánya</b>. Fémre szinte mindenhez szükség van. Az elején tartsd néhány szinttel a többi bánya előtt.</li>
+        <li><b>Deutérium-szintetizáló</b>. A deutérium a flották üzemanyaga, és több kulcsfontosságú épülethez és kutatáshoz kell.</li>
+        <li><b>Robotgyár</b> és <b>Kutatólabor</b>, amint lassúvá válik az építkezés, vagy feloldódnak az első kutatások.</li>
         <li><b>Hajógyár</b> néhány Kis szállítóhoz és egy kis védelemhez.</li>
         </ol>
         <h2 id="queues">Sorok</h2>
@@ -84,10 +84,10 @@ questions:
         <tr><td>Épületek, Kutatás, Hangár, Védelem</td><td>Építés, kutatás, hajók és védelem. Mindegyik mutatja a költségeket, az építési időt és a követelményeket.</td></tr>
         <tr><td>Technológiák</td><td>A technológiai fa minden épület, kutatás, hajó és védelmi rendszer követelményeivel.</td></tr>
         <tr><td>Flotta, Galaxis</td><td>Flották küldése; rendszerek böngészése, kémkedés, támadás, hasznosítás, rakéták kilövése.</td></tr>
-        <tr><td>Szövetség, Barátok</td><td>Szövetségkezelés és barátlista.</td></tr>
+        <tr><td>Szövetség, Barátok</td><td>A szövetséged és a barátlistád.</td></tr>
         <tr><td>Piactér, Flottakereskedő</td><td>Nyersanyag vagy hajók cseréje más játékosokkal; hajók eladása nyersanyagért.</td></tr>
         <tr><td>Szimulátor</td><td>Csaták kipróbálása, mielőtt flottát küldesz.</td></tr>
-        <tr><td>Statisztika, Rekordok, Hírességek csarnoka</td><td>Ranglisták, univerzumrekordok és a legnagyobb csaták.</td></tr>
+        <tr><td>Statisztika, Rekordok, Csatacsarnok</td><td>Ranglisták, univerzumrekordok és a legnagyobb csaták.</td></tr>
         <tr><td>Birodalom</td><td>Az összes bolygód és holdad egy táblázatban.</td></tr>
         <tr><td>Üzenetek, Jegyzetek, Támogatás</td><td>Jelentések és levelek, személyes jegyzetek, jegyek a csapatnak.</td></tr>
         <tr><td>Beállítások, Szabályok</td><td>Fiókbeállítások, nyaralás mód és az univerzum szabályai.</td></tr>
@@ -96,7 +96,7 @@ questions:
     '3':
       title: "Bemutató és teljesítmények"
       body: |-
-        <p>Ha az univerzumban be van kapcsolva a bemutató, egy bemutatódoboz lépésről lépésre vezet: építsd meg az első bányáidat és védelmedet, küldj egy első szállítást, kémkedj egy játékos után, hasznosíts újra törmeléket, gyarmatosíts, küldj expedíciót, nevezz át egy bolygót, küldj barátkérelmet vagy szövetségi jelentkezést. A teljesített célok jutalmat adhatnak; kihagyhatsz egyes célokat vagy az egész bemutatót. A Beállításokban a <b>kezdő felület</b> rövidre fogja a menüt, amíg végig nem csinálod a bemutatót.</p>
+        <p>Ha az univerzumban be van kapcsolva a bemutató, egy bemutatódoboz lépésről lépésre vezet: építsd meg az első bányáidat és védelmedet, küldj egy első szállítást, kémkedj egy játékos után, hasznosíts újra törmeléket, gyarmatosíts, küldj expedíciót, nevezz át egy bolygót, küldj barátkérelmet vagy szövetségi jelentkezést. A teljesített célok jutalmat adhatnak. Kihagyhatsz egyes célokat vagy az egész bemutatót. A Beállításokban a <b>kezdő felület</b> rövidre fogja a menüt, amíg be nem fejezed a bemutatót.</p>
         <h2 id="achievements">Teljesítmények</h2>
         <p>A Teljesítmények oldal hosszú távú célokat sorol fel (első Hold, első expedíciós leletek, nagy csaták és még több). Játék közben maguktól feloldódnak.</p>
     '4':
@@ -111,9 +111,9 @@ questions:
         <p>Ez a terv a nulláról egy stabil gazdaságig, egy kis flottáig és az első kolóniáig vezet. Az <b>Első heti ellenőrzőlista</b> a FAQ kezdőoldalán ugyanezeket a lépéseket automatikusan pipálja, így látod, mi van hátra. Minden lépésnek van oka; a rövid változat minden listaelemnél ott van.</p>
         <h2 id="day1">1. nap: előbb a gazdaság</h2>
         <ol>
-        <li><b>Naperőmű</b> 4. szintre, aztán <b>Fémbánya</b> 6. szintre és <b>Kristálybánya</b> 4. szintre. Először az energia, különben a bányák fojtott üzemben futnak, lásd: <a href="game/faq/2/2">Energia</a>.</li>
+        <li><b>Naperőmű</b> 4. szintre, aztán <b>Fémbánya</b> 6. szintre és <b>Kristálybánya</b> 4. szintre. Az energia az első, különben a bányák fojtott üzemben futnak, lásd: <a href="game/faq/2/2">Energia</a>.</li>
         <li><b>Deutérium-szintetizáló</b> 2. szintre. A deutérium üzemanyag, és több kutatáshoz kell.</li>
-        <li><b>Robotgyár</b> 2. szintre. A Hajógyárhoz kell, és minden későbbi építést gyorsít. Utána építs <b>Kutatólaborat</b> (1. szint).</li>
+        <li><b>Robotgyár</b> 2. szintre. A Hajógyárhoz kell, és minden későbbi építést gyorsít. Utána építs <b>Kutatólabort</b> (1. szint).</li>
         <li>Mielőtt kilépsz, töltsd meg a sorokat hosszú feladatokkal. Az már elköltött nyersanyagot nem lehet kifosztani, lásd: <a href="game/faq/2/3">Raktározás és a nyersanyagok védelme</a>.</li>
         </ol>
         <h2 id="days">2–4. nap: első flotta és kutatás</h2>
@@ -121,14 +121,14 @@ questions:
         <li><b>Hajógyár</b> 2. szintre, és kutasd az <b>Égésmotort</b> 2. szintre (ehhez Energiatechnika 1 kell) és a <b>Kémtechnikát</b> 2. szintre (ehhez 3. szintű Kutatólabor kell).</li>
         <li>Építs 2 <b>Kis szállítót</b>: a nyersanyagokat bolygók között viszik, később pedig az inaktív játékosokat fosztogathatod velük, lásd: <a href="game/faq/4/1">Flotta küldése</a>.</li>
         <li>Építs egy <b>Kémszondát</b> (Hajógyár 3, Égésmotor 3, Kémtechnika 2). Nézd meg a közeli bolygókat a Galaxis nézetben, lásd: <a href="game/faq/6/1">Kémkedés szondákkal</a>.</li>
-        <li>Építs néhány védelmi egységet, például Rakétakilövőt (Hajógyár 1). Olcsók, és megállítják azokat a rajtaütéseket, amelyek a támadónak nem érnek meg.</li>
+        <li>Építs néhány védelmi egységet, például Rakétakilövőt (Hajógyár 1). Olcsók, és a támadónak nem érik meg a rád indított rajtaütést.</li>
         <li>Tartsd növekedésben a bányákat, és építs tárolóépületet, mielőtt egy nyersanyag megtelik, lásd: <a href="game/faq/2/1">Nyersanyagok és termelés</a>.</li>
         </ol>
         <h2 id="days-5-7">5–7. nap: terjeszkedés</h2>
         <ol>
-        <li>Kutasd az <b>Asztrofizikát</b> 1. szintre (ehhez Kémtechnika 3 és Impulzushajtómű 3 kell), és küldj egy <b>Kolóniahajót</b>. A helyet a <a href="game/faq/colony-positions">Kolónia-pozíciók</a> segítségével válaszd ki.</li>
+        <li>Kutasd az <b>Asztrofizikát</b> 1. szintre (ehhez Kémtechnika 3, Impulzushajtómű 3 és 3. szintű Kutatólabor kell), és küldj egy <b>Kolóniahajót</b>. A <a href="game/faq/colony-positions">Kolónia-pozíciók</a> segít kiválasztani a helyet.</li>
         <li>Csatlakozz egy <b>szövetséghez</b>. A tapasztalt játékosok válaszolnak a kérdéseidre, és a szövetség védelmet is nyújthat, lásd: <a href="game/faq/9/1">Szövetség alapítása és kezelése</a>.</li>
-        <li>Figyeld az <a href="game/faq/10/1">újoncvédelmet</a>: akkor ér véget, ha a pontjaid átlépik a határt ({v:noob_points}), ezért légy felkészülve a látogatókra.</li>
+        <li>Figyeld az <a href="game/faq/10/1">újoncvédelmedet</a>: véget ér, ha a pontjaid meghaladják a {v:noob_points}-t, ezért számíts látogatókra.</li>
         </ol>
         <p>Készen vagy? Folytasd a <a href="game/faq/beginner-mistakes">Gyakori kezdői hibákkal</a>, tanuld meg, hogyan <a href="game/faq/fleet-saving">mentsd meg a flottádat</a>, és hogyan <a href="game/faq/farming-and-raids">fosztogass inaktív játékosokat</a>. A <a href="game/faq/1/3">bemutató</a> sok ilyen lépésért jutalmat ad.</p>
     '6':
@@ -140,7 +140,7 @@ questions:
         <li><b>Nincs energia.</b> Ha több a bánya, mint az energia, minden termelő fojtott üzemben fut, így olyan bányákért fizetsz, amelyek nem termelnek. Ellenőrizd az energiamérleget a Nyersanyagok oldalon, lásd: <a href="game/faq/2/2">Energia</a>.</li>
         <li><b>A fém elhanyagolása.</b> Fémre szinte mindenhez szükség van. Tartsd a Fémbányát néhány szinttel a Kristálybánya előtt.</li>
         <li><b>Tele raktár.</b> A termelés megáll, amint a raktár megtelik. Építs raktárat, vagy költsd el a nyersanyagot, lásd: <a href="game/faq/2/3">Raktározás</a>.</li>
-        <li><b>Üres sorok éjszaka.</b> A heverő nyersanyagot fosztogatják; egy hosszú építés vagy kutatás biztonságban van, és alvás közben is fut.</li>
+        <li><b>Üres sorok éjszaka.</b> A heverő nyersanyagot kifosztják. Egy hosszú építés vagy kutatás biztonságban van, és alvás közben is fut.</li>
         <li><b>Túl korai nagy flotta.</b> A hajók nem hoznak bevételt. Előbb bányák, aztán egy kis flotta szállításra, kémkedésre és hasznosításra.</li>
         <li><b>Mezők pazarlása.</b> Minden épületszint a bolygó korlátozott mezőinek egyikét foglalja el, lásd: <a href="game/faq/2/5">Bolygómezők és a Terraformer</a>.</li>
         </ul>
@@ -148,25 +148,25 @@ questions:
         <ul>
         <li><b>A flotta otthon hagyása, miközben offline vagy.</b> Egy bolygón álló flotta megsemmisülhet és kifosztható. Küldd el, lásd: <a href="game/faq/fleet-saving">Flottamentés</a>.</li>
         <li><b>Egyetlen szondával kémkedés erős bolygón.</b> Keveset tudsz meg, és elveszítheted a szondát. Küldj többet, lásd: <a href="game/faq/6/1">Kémkedés szondákkal</a>.</li>
-        <li><b>Az üzemanyag nem ellenőrzése.</b> A hosszú repülések 100&nbsp;% sebességgel sok deutériumba kerülnek. A Flotta oldal a megerősítés előtt mutatja a költséget, lásd: <a href="game/faq/4/2">Sebesség, repülési idő és üzemanyag</a>.</li>
+        <li><b>Az üzemanyag figyelmen kívül hagyása.</b> A hosszú repülések 100&nbsp;% sebességgel sok deutériumba kerülnek. A Flotta oldal a megerősítés előtt mutatja a költséget, lásd: <a href="game/faq/4/2">Sebesség, repülési idő és üzemanyag</a>.</li>
         <li><b>Szimuláció nélküli támadás.</b> Először futtasd a Szimulátort, lásd: <a href="game/faq/5/6">Szimulátor és csatajelentések</a>.</li>
         <li><b>Sokkal erősebb játékosok támadása.</b> Visszaütnek, és törvényen kívüli lehetsz, lásd: <a href="game/faq/10/1">Újoncvédelem és törvényen kívüliek</a>.</li>
         </ul>
         <h2 id="research">Kutatás és tervezés</h2>
         <ul>
         <li><b>Mindenből egy kicsit kutatni.</b> Válassz irányt: előbb a gazdaság és az Égésmotor, aztán az Asztrofizika.</li>
-        <li><b>Az ütemezések figyelmen kívül hagyása.</b> Az épületek, a kutatás és a hajók külön sorokat használnak; használd mind a hármat, lásd: <a href="game/faq/1/1">Az első lépéseid</a>.</li>
+        <li><b>A sorok figyelmen kívül hagyása.</b> Az épületeknek, a kutatásnak és a hajóknak külön soruk van. Használd mind a hármat, lásd: <a href="game/faq/1/1">Az első lépéseid</a>.</li>
         <li><b>A szabályok figyelmen kívül hagyása.</b> A több fiókot, a tolást és a kereskedelmi visszaéléseket automatikusan ellenőrizzük, lásd: <a href="game/faq/10/5">Tolás és kereskedelmi korlátok</a>.</li>
         <li><b>Egyedül maradni.</b> A szövetségek segítséget, megosztott kémjelentéseket és védelmet nyújtanak, lásd: <a href="game/faq/9/1">Szövetségek</a>.</li>
         </ul>
-        <p>Nem ismersz egy szót sem a slangból? Nézd meg a <a href="game/faq/glossary">Szószedetet</a>. A heti terv a <a href="game/faq/first-week">Az első napod és az első heted</a> cikkben van.</p>
+        <p>Nem érted a slanget? Nézd meg a <a href="game/faq/glossary">Szószedetet</a>. A heti terv a <a href="game/faq/first-week">Az első napod és az első heted</a> cikkben van.</p>
     '7':
       title: "Játékos-slang szószedet"
       body: |-
-        <p>A játékosok sok rövidítést használnak a csevegésben, szövetségi üzenetekben és fórumokon. Itt vannak a gyakoriak, A-tól Z-ig.</p>
+        <p>A játékosok sok rövidítést használnak a csevegésben, szövetségi üzenetekben és fórumokon. Itt vannak a gyakoriak.</p>
         <table class="faq-table">
         <tr><th>Kifejezés</th><th>Jelentés</th></tr>
-        <tr><td>ABM</td><td>Rakétaelhárító, itt az Elfogó rakéta, lásd: <a href="game/faq/5/5">Rakéták</a>.</td></tr>
+        <tr><td>ABM</td><td>Elhárító rakéta, lásd: <a href="game/faq/5/5">Rakéták</a>.</td></tr>
         <tr><td>ACS</td><td>Szövetségi harci rendszer: több játékos közösen támad vagy véd, lásd: <a href="game/faq/9/3">ACS</a>.</td></tr>
         <tr><td>Astro</td><td>Asztrofizika kutatás: kolóniák és expedíciók.</td></tr>
         <tr><td>Bash</td><td>Ugyanazon célpont ismételt támadása; a <a href="game/faq/10/2">bash-limit</a> korlátozza.</td></tr>
@@ -175,29 +175,29 @@ questions:
         <tr><td>Bunker</td><td>Sok védelmet és kevés nyersanyagot tartalmazó bolygó.</td></tr>
         <tr><td>CS</td><td>Kolóniahajó.</td></tr>
         <tr><td>DF</td><td>Törmelékmező, lásd: <a href="game/faq/4/4">Törmelékmezők és hasznosítás</a>.</td></tr>
-        <tr><td>Deathstar, RIP</td><td>Halálcsillag, a legnagyobb hajó; holdak elpusztítására is használják. RIP = „Rest In Pieces”.</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Halálcsillag, a klasszikus holdromboló. RIP = „Rest In Pieces”.</td></tr>
         <tr><td>Deut, deuti</td><td>Deutérium.</td></tr>
         <tr><td>Expo</td><td>Expedíció, lásd: <a href="game/faq/8/1">Expedíció küldése</a>.</td></tr>
         <tr><td>Farm, farming</td><td>Ugyanazon inaktív játékosok rendszeres fosztogatása, lásd: <a href="game/faq/farming-and-raids">Fosztogatás és rajtaütések</a>.</td></tr>
         <tr><td>FS, fleet save</td><td>A flotta elküldése, hogy ne lehessen megtámadni, lásd: <a href="game/faq/fleet-saving">Flottamentés</a>.</td></tr>
         <tr><td>Gala, sys</td><td>Galaxis és rendszer a galaxis:rendszer:pozíció koordinátákban.</td></tr>
         <tr><td>HC, LC, SC</td><td>Nagy szállító és Kis szállító. Az SC (small cargo) a Kis szállító régi neve.</td></tr>
-        <tr><td>HF, LF</td><td>Nehéz harcos és Könnyű harcos. Ne tévessszük össze az alábbi „lf”-fel.</td></tr>
+        <tr><td>HF, LF</td><td>Nehéz harcos és Könnyű harcos. Ne keverd össze az alábbi „lf”-fel.</td></tr>
         <tr><td>(i), (I)</td><td>Inaktív {v:inactive_days} / {v:inactive_long_days} napja, lásd: <a href="game/faq/11/2">Inaktivitás</a>. Az inaktív játékosok a szokásos fosztogatási célpontok.</td></tr>
         <tr><td>IPM</td><td>Bolygóközi rakéta.</td></tr>
         <tr><td>Lab</td><td>Kutatólabor.</td></tr>
-        <tr><td>MSE</td><td>Metal Standard Exchange: a kristályt és a deutériumot fémben számolja, hogy a nyersanyagokat és az üzleteket össze lehessen hasonlítani.</td></tr>
-        <tr><td>Moonshot</td><td>Támadás vagy flottamozgás holdra, gyakran nagy csatával a Hold-esély növeléséért, lásd: <a href="game/faq/7/1">Hogyan jönnek létre a holdak</a>.</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: a kristály és a deutérium fémben kifejezett ára, hogy a nyersanyagokat és az üzleteket össze lehessen hasonlítani.</td></tr>
+        <tr><td>Moonshot</td><td>Szándékosan megvívott nagy csata egy Hold létrehozására, lásd: <a href="game/faq/7/1">Hogyan jönnek létre a holdak</a>.</td></tr>
         <tr><td>Ninja</td><td>Egy másik játékos által elvinni készült törmelék vagy zsákmány elkapása.</td></tr>
-        <tr><td>Noob protection</td><td>Pontalapú védelem a kis játékosoknak, lásd: <a href="game/faq/10/1">Újoncvédelem</a>. A galaxisnézetben N jelöli.</td></tr>
+        <tr><td>Noob protection</td><td>Pontalapú védelem a kis játékosoknak, lásd: <a href="game/faq/10/1">Újoncvédelem</a>. A galaxisnézetben Ú jelöli.</td></tr>
         <tr><td>Outlaw</td><td>Gyenge játékos, aki egy sokkal erősebbet támadott meg, és néhány napra elvesztette a védelmét.</td></tr>
         <tr><td>Phalanx</td><td>Szenzorfalanx holdon, a flottamozgásokat mutatja, lásd: <a href="game/faq/7/3">Szenzorfalanx</a>.</td></tr>
         <tr><td>Push</td><td>Nyersanyagok vagy hajók táplálása egy másik játékosba; szabályellenes, lásd: <a href="game/faq/10/5">Tolás</a>.</td></tr>
         <tr><td>Rec, recs</td><td>Szemetes(ek), lásd: <a href="game/faq/4/4">Hasznosítás</a>.</td></tr>
-        <tr><td>Saven</td><td>A flottamentés német kifejezése.</td></tr>
+        <tr><td>Saven</td><td>A flottamentés német szlengje.</td></tr>
         <tr><td>Sat</td><td>Napműhold.</td></tr>
-        <tr><td>Spio, probe</td><td>Kémszonda vagy kémkedési küldetés, lásd: <a href="game/faq/6/1">Kémkedés</a>.</td></tr>
-        <tr><td>VM</td><td>Nyaralás mód, lásd: <a href="game/faq/10/4">Nyaralás mód</a>.</td></tr>
+        <tr><td>Spio, probe</td><td>Kémszonda vagy a Kémkedés küldetés, lásd: <a href="game/faq/6/1">Kémkedés</a>.</td></tr>
+        <tr><td>NM, VM</td><td>Nyaralás mód, lásd: <a href="game/faq/10/4">Nyaralás mód</a>.</td></tr>
         </table>
         <p>Az „lf” „looking for” jelentésben is előfordul, például „lf alliance”. A jelentés a kontextustól függ.</p>
   '2':
@@ -221,7 +221,7 @@ questions:
     '2':
       title: "Energia"
       body: |-
-        <p>A bányák energiát fogyasztanak; a Nyersanyagok oldal mutatja a termelt és felhasznált energiát. Ha a fogyasztás meghaladja a termelést, <b>minden termelő vissza van fogva</b> a termelt / szükséges arányra a normál teljesítményéhez képest, így az energiahiány fémből, kristályból és deutériumból is egyaránt levesz.</p>
+        <p>A bányák energiát fogyasztanak; a Nyersanyagok oldal mutatja a termelt és felhasznált energiát. Ha a fogyasztás meghaladja a termelést, <b>minden termelő lelassul</b> a termelt / szükséges arányra a normál teljesítményéhez képest, így az energiahiány fémből, kristályból és deutériumból is egyaránt levesz.</p>
         <h2 id="sources">Források</h2>
         <ul>
         <li><b>Naperőmű</b>: olcsó, nincs üzemeltetési költsége. Ezt építsd először.</li>
@@ -233,7 +233,7 @@ questions:
       body: |-
         <p>Minden nyersanyagnak van tárolókapacitása (10 000 egység raktárépület nélkül), amely gyorsan nő a Fémraktár, Kristályraktár és Deutériumtartály szintjével.</p>
         <h2 id="stash">Védelem a fosztogatás ellen</h2>
-        <p>Ha az univerzum használja a nyersanyag-rejtekhelyet, a raktár minden szintje megvédi az adott nyersanyag bolygón termelt napi mennyiségének 1&nbsp;%-át a fosztogatástól, legfeljebb 10&nbsp;%-ig (10. raktárszint). Ezen kívül egy támadás soha nem vihet el többet, mint a bolygón lévő nyersanyag fele; lásd: <a href="game/faq/5/2">Zsákmány</a>.</p>
+        <p>Ha az univerzum használja a nyersanyag-rejtekhelyet, a raktár minden szintje megvédi az adott nyersanyag bolygón termelt napi mennyiségének 1&nbsp;%-át a fosztogatástól, legfeljebb 10&nbsp;%-ig (10. raktárszint). Ráadásul egy támadás soha nem visz el többet, mint a bolygón lévő nyersanyag fele; lásd: <a href="game/faq/5/2">Zsákmány</a>.</p>
         <p>A legjobb védelem még mindig az, ha kijelentkezés előtt elköltöd a nyersanyagot, vagy sorban tartod.</p>
     '4':
       title: "Épületek építése"
@@ -298,7 +298,7 @@ questions:
         <li><b>A 4–12. pozíció</b> az Asztrofizika 1. szintjétől nyitott, és itt van a legtöbb mező; a 7–9 a legnagyobb. Jó bányáknak és főkolóniának.</li>
         <li><b>A 13–15. pozíció</b> hideg: a legjobb Deutérium-szintetizálók, de kicsik. Az 1–3. pozíció forró, jó műholdaknak, és több Asztrofizika kell hozzájuk. A szinteket lásd: <a href="game/faq/2/6">Kolóniák</a>.</li>
         <li>Válassz az anyabolygódhoz közeli rendszert: a rövidebb repülés üzemanyagot takarít meg.</li>
-        <li>Egy véletlen kolónia szegényebb lehet az átlagnál. A mezőket a Terraformerrel lehet növelni.</li>
+        <li>A későbbi kolóniák véletlenszerűek, és az átlag alatt is lehetnek. A Terraformer mezőket ad hozzá.</li>
         </ul>
         <p>A birtokolható bolygók száma az Asztrofizikától függ ({v:planets_start} + szint / {v:astro_per_planet}, felfelé kerekítve, legfeljebb {v:planets_max}), ezért minden hely számít: ne pazarold egy apró bolygóra. Az első kolóniát az <a href="game/faq/first-week">első héttel</a> együtt tervezd.</p>
   '3':
@@ -355,7 +355,7 @@ questions:
         <li>A flotta olyan gyorsan repül, mint a <b>leglassabb hajója</b>.</li>
         <li>Hajósebesség = alapsebesség x (1 + 0,1 / 0,2 / 0,3 x hajtómű szintje) a hajó által használható legjobb hajtóműre; lásd: <a href="game/faq/3/2">technológiák</a>.</li>
         <li>Repülési idő = (3500 / (sebesség&nbsp;% x 0,1) x négyzetgyök(távolság x 10 / flottasebesség) + 10) / univerzum flottasebessége. A minimum 5 másodperc.</li>
-        <li>A távolság a keresztezett galaxisok és rendszerek számával nő; ugyanabban a galaxisban és rendszerben jóval rövidebb, mint egy másik rendszerbe.</li>
+        <li>A távolság a keresztezett galaxisok és rendszerek számával nő; egy rendszeren belül repülni jóval rövidebb, mint egy másik rendszerbe.</li>
         <li>Az üzemanyag-felhasználás gyorsabban nő, mint ahogy a repülési idő csökken: a lassabb repülés deutériumot takarít meg. Az Üzemanyag-hatékonyság minden szintje 2&nbsp;%-kal csökkenti a fogyasztást.</li>
         </ul>
         <p>Egyes univerzumok körkörösek (a rendszerek vagy galaxisok körbeérnek). A Flotta oldal ezt már beleszámítja.</p>
@@ -414,19 +414,19 @@ questions:
         <p>Egy otthon álló flotta megsemmisülhet, ha támadás érkezik, és a bolygó ugyanekkor ki is fosztódik. A repülés közben lévő flottát az ellenséges flotta nem tudja eltalálni, ezért a játékosok a kilépés előtt elküldik a hajóikat. Ezt hívják <b>flottamentésnek</b> (FS).</p>
         <h2 id="how">Hogyan mentsd meg</h2>
         <ul>
-        <li><b>Telepítés</b> a saját bolygódra vagy holdadra. A hajók ott maradnak, és nincs szükség visszaútra, lásd: <a href="game/faq/4/3">Az összes küldetés egy pillantásra</a>. A hold jó célpont: ott nincs mit kifosztani.</li>
+        <li><b>Állomásoztatás</b> a saját bolygódra vagy holdadra. A hajók ott maradnak, és nincs szükség visszaútra, lásd: <a href="game/faq/4/3">Az összes küldetés egy pillantásra</a>. A hold jó célpont: ott nincs mit kifosztani.</li>
         <li><b>Szállítás</b> nyersanyagokkal. Ez a nyersanyagokat is elviszi a bolygóról, és a flottát visszahozza az indulási pontra.</li>
         <li><b>Expedíció</b>: a flotta órákra eltűnik, és hozhat valamit (vagy kalózokba futhat), lásd: <a href="game/faq/8/1">Expedíció küldése</a>. Érkezés után nem lehet visszahívni.</li>
-        <li>Válassz olyan repülést, amely <b>azután</b> ér véget, hogy várhatóan újra online leszel, és hasonlítsd össze a flotta visszatérési idejét a fenyegetés idejével.</li>
+        <li>Válassz olyan repülést, amely <b>azután</b> ér véget, hogy újra online vagy, és vesd össze a flotta visszatérési idejét a fenyegetés idejével.</li>
         </ul>
         <h2 id="cost">Időzítés és deutérium</h2>
         <p>A repülés deutériumba kerül, a lassú repülés pedig sokkal kevesebbe. Az üzemanyag-fogyasztás gyorsabban nő, mint a sebesség: ugyanazon az útvonalon az 50&nbsp;% valamivel több mint a fele az 100&nbsp;% üzemanyagának, a 10&nbsp;% pedig kb. a 30&nbsp;%-a (lásd: <a href="game/faq/4/2">Sebesség, repülési idő és üzemanyag</a>). A lassabb repülés a flottát tovább tartja távol, és ez a FS lényege. Hagyj a bolygón egy kis deutériumot, különben nem tudsz küldeni.</p>
         <h2 id="caveats">Falanx, ACS és visszahívás</h2>
         <ul>
-        <li>A <b>Szenzorfalanx</b> megmutatja azokat a flottákat, amelyek egy bolygóról indulnak vagy oda tartanak, lásd: <a href="game/faq/7/3">Szenzorfalanx</a>. Egy támadó láthatja a flottádat, és megvárhatja a visszatérését. A telepítések nem látszanak; a kimenő és visszatérő repülések igen.</li>
+        <li>A <b>Szenzorfalanx</b> megmutatja azokat a flottákat, amelyek egy bolygóról indulnak vagy oda tartanak, lásd: <a href="game/faq/7/3">Szenzorfalanx</a>. Egy támadó láthatja a flottádat, és megvárhatja a visszatérését. Az állomásoztatások nem látszanak; a kimenő és visszatérő repülések igen.</li>
         <li>Egy <b>ACS-támadás</b> a leglassabb flottával együtt érkezik, és egy egyedüli repülésnél tovább tarthat, lásd: <a href="game/faq/9/3">ACS</a>.</li>
         <li>A flottát a repülés közben <b>visszahívhatod</b>, érkezés után már nem, lásd: <a href="game/faq/4/5">Flották visszahívása</a>. A visszahívott flotta annyi idő alatt tér vissza, amennyit már repült.</li>
-        <li>Hold és ugrókapu: az Ugrókapu azonnal átvisz hajókat két saját holdad között, lásd: <a href="game/faq/7/4">Ugrókapu</a>.</li>
+        <li>Az Ugrókapu azonnal átvisz hajókat két saját holdad között, lásd: <a href="game/faq/7/4">Ugrókapu</a>.</li>
         </ul>
         <h2 id="tips">Tippek</h2>
         <ul>
@@ -460,7 +460,7 @@ questions:
         <li>a többit deutériummal,</li>
         <li>a még megmaradt helyet újra fémmel (fele) és kristállyal töltjük.</li>
         </ol>
-        <p>Minden nyersanyagból legfeljebb a <b>bolygó készletének fele</b> vihető el. További korlátok: a <a href="game/faq/2/3">raktárak</a> védett része (ha engedélyezett). A nagyon rossz becsületű játékosok a felénél többet is veszíthetnek, lásd: <a href="game/faq/5/7">Becsületpontok</a>.</p>
+        <p>Minden nyersanyagból legfeljebb a <b>bolygó készletének fele</b> vihető el. Másik korlát a <a href="game/faq/2/3">raktárak</a> által védett rész (ha engedélyezett). A nagyon rossz becsületű játékosok a felénél többet is veszíthetnek, lásd: <a href="game/faq/5/7">Becsületpontok</a>.</p>
         <p>A kalózbázisok kivételek: kifosztásuk mindent elvisz, amit a kapacitás enged.</p>
     '3':
       title: "Törmelék, roncsok és a javítódokk"
@@ -497,8 +497,8 @@ questions:
     '6':
       title: "Szimulátor és csatajelentések"
       body: |-
-        <p>A <b>Szimulátor</b> lefuttat egy csatát az általad megadott technológiákkal és flottákkal, és megmutatja az eredményt és a veszteségeket. A kémjelentésekből egy kattintással ide lehet ugrani. A szimulált csaták szabályai megegyeznek a valódiakéval, de a véletlenszerűség (gyorstűz, robbanások) miatt az eredmények kissé eltérhetnek a valódi csatától; futtasd le többször, hogy becslést kapj.</p>
-        <p>A valódi csatajelentések az üzeneteidben tárolódnak, és nyilvános linkjük van, így megoszthatod őket. A Hírességek csarnoka felsorolja az univerzum legnagyobb csatáit.</p>
+        <p>A <b>Szimulátor</b> lefuttat egy csatát az általad megadott technológiákkal és flottákkal, és megmutatja az eredményt és a veszteségeket. A kémjelentésekből egy kattintással ide lehet ugrani. A szimulált csaták ugyanazokat a szabályokat követik, mint a valódiak. A véletlen (gyorstűz, robbanások) miatt a valódi eredmény kissé eltérhet, ezért futtasd le többször, hogy becslést kapj.</p>
+        <p>A valódi csatajelentések az üzeneteidben tárolódnak, és nyilvános linkjük van, így megoszthatod őket. A Csatacsarnok felsorolja az univerzum legnagyobb csatáit.</p>
     '7':
       title: "Becsületpontok"
       body: |-
@@ -521,11 +521,11 @@ questions:
         <ul>
         <li>A Galaxis nézetben a <b>(i)</b> jelzésű játékosok 7 napja, a <b>(I)</b> jelzésűek 28 napja távol vannak, lásd: <a href="game/faq/11/2">Inaktivitás</a>. A galaxisszűrők csak az inaktív játékosokat mutathatják, és elrejthetik a nyaralás módot.</li>
         <li>Figyeld meg őket. A jelentés megmutatja a nyersanyagokat, és elegendő szondával a flottát és a védelmet is, lásd: <a href="game/faq/6/1">Kémkedés szondákkal</a>. Hagyd ki azokat a célpontokat, amelyek védelme vagy hajói túl erősek; teszteld a <a href="game/faq/5/6">Szimulátorral</a>.</li>
-        <li>A védett (N vagy S) vagy nyaralás módban lévő játékosokat nem lehet támadni, lásd: <a href="game/faq/10/1">Újoncvédelem</a>. Az aktív játékosok bolygói védekezhetnek, ezért minden támadás előtt ellenőrizd újra a jelentést.</li>
+        <li>A védett (Ú vagy E) vagy nyaralás módban lévő játékosokat nem lehet támadni, lásd: <a href="game/faq/10/1">Újoncvédelem</a>. Az aktív játékosok bolygói védekezhetnek, ezért minden támadás előtt ellenőrizd újra a jelentést.</li>
         </ul>
         <h2 id="cargo">Rakománykalkuláció</h2>
         <p>A győztes támadó legfeljebb minden nyersanyag <b>felét</b> viheti el a bolygóról, a túlélő hajók szabad kapacitásának korlátjáig, lásd: <a href="game/faq/5/2">Zsákmány</a>. Alapértelmezett kapacitások: Kis szállító 5 000, Nagy szállító 25 000, Szemetes 20 000, Cirkáló 800, Csatahajó 1 500; a kémszondák nem visznek semmit.</p>
-        <p>Példa: egy bolygón 200 000 fém, 100 000 kristály és 50 000 deutérium van. Legfeljebb 100 000 + 50 000 + 25 000 = 175 000-et vihetsz el, ehhez 35 Kis szállító vagy 7 Nagy szállító kell. A fém kerül be először (legfeljebb a kapacitás egyharmadáig), a maradék helyet fém és kristály tölti ki, így egy kicsit nagyobb flotta sem árt. Körülbelül annyit küldj, amennyi kell: az üres hely elégetett üzemanyag. A kémkedési küldetés jelentése és a farmlista megmutatja a szükséges hajókat.</p>
+        <p>Példa: egy bolygón 200 000 fém, 100 000 kristály és 50 000 deutérium van. Legfeljebb 100 000 + 50 000 + 25 000 = 175 000-et vihetsz el, ehhez 35 Kis szállító vagy 7 Nagy szállító kell. A fém kerül be először (legfeljebb a kapacitás egyharmadáig), a maradék helyet fém és kristály tölti ki, így egy kicsit nagyobb flotta sem árt. Körülbelül annyit küldj, amennyi kell: az üres hely elégetett üzemanyag. A kémjelentés és a farmlista megmutatja a szükséges hajókat.</p>
         <h2 id="profit">Profit és üzemanyag</h2>
         <p>A zsákmányból vond le a deutériumot az útra. A lassabb sebességű közeli célpontok a legolcsóbbak, lásd: <a href="game/faq/4/2">Sebesség, repülési idő és üzemanyag</a>. Flotta és védelem nélküli bolygó ellen semmit nem veszítesz. Ha bármelyik oldalon hajók pusztulnak, törmelékmező keletkezik, amelyet a Szemetesek begyűjthetnek, lásd: <a href="game/faq/4/4">Törmelékmezők és hasznosítás</a>.</p>
         <h2 id="bash">Bash-limit</h2>
@@ -537,9 +537,9 @@ questions:
     '1':
       title: "Kémkedés szondákkal"
       body: |-
-        <p>A Kémkedés küldetést csak <b>kizárólag Kémszondákból álló</b> flotta használhatja. Jelentést kapsz az üzeneteidben, a célpont pedig értesül róla, hogy idegen flottát láttak.</p>
+        <p>A Kémkedés küldetést csak <b>Kémszondákból álló</b> flotta használhatja. Jelentést kapsz az üzeneteidben, a célpont pedig értesül róla, hogy idegen flottát láttak.</p>
         <h2 id="level">Mit mutat a jelentés</h2>
-        <p>A nyersanyagok mindig láthatók. Hogy mit látsz még, az a szondák számától és mindkét játékos Kémtechnika-szintjétől függ (a tiéd <i>s</i>, a célpontodé <i>t</i>): a flottákhoz szükséges szondák száma n0 = (|s - t|)^2, negatív, ha neked van magasabb szinted. A védelemhez n0 + 1 szonda kell, az épületekhez n0 + 3, a kutatáshoz n0 + 5. Küldj több szondát, mint amennyire szükségesnek hiszed.</p>
+        <p>A nyersanyagok mindig láthatók. Hogy mit látsz még, az a szondák számától és mindkét játékos Kémtechnika-szintjétől függ (a tiéd <i>s</i>, a célpontodé <i>t</i>): a flottákhoz szükséges szondák száma n0 = (s - t)^2, ha a célpont szintje magasabb, és n0 = -(s - t)^2, ha a tiéd, így már néhány szonda is sokat lát. A védelemhez n0 + 1 szonda kell, az épületekhez n0 + 3, a kutatáshoz n0 + 5. Küldj több szondát, mint amennyire szükségesnek hiszed.</p>
         <h2 id="risk">Kémelhárítás</h2>
         <p>A célbolygó lelőheti a szondákat. Az esély %-ban = 2^(t - s) x szondák x (a bolygón lévő hajók és védelem) x 0,0025, legfeljebb 100. A hajók és védelem nélküli bolygók soha nem lőnek. Az elveszett szondák törmeléket hagynak. A jelentés minden esetben megérkezik.</p>
         <p>A kémjelentésben van egy link a Szimulátorhoz, a célpont adataival előre kitöltve.</p>
@@ -572,14 +572,14 @@ questions:
     '2':
       title: "Holdépületek"
       body: |-
-        <p>Egy Holdon építhetsz Robotgyárat, Hajógyárat, a három raktárépületet, valamint a csak holdakra szóló épületeket:</p>
+        <p>Egy Holdon építhetsz Robotgyárat, Hajógyárat és a három raktárépületet. A csak holdakra szóló épületek:</p>
         <h2 id="base">Holdbázis</h2>
         <p>Minden szint 3 mezőt ad, és egyet használ. Nem bontható le. Ezt építsd először.</p>
         <h2 id="phalanx">Szenzorfalanx</h2>
         <p>Lásd: <a href="game/faq/7/3">Szenzorfalanx</a>.</p>
         <h2 id="gate">Ugrókapu</h2>
         <p>Lásd: <a href="game/faq/7/4">Ugrókapu</a>.</p>
-        <p>A holdak nem termelnek nyersanyagot, és kevés mezőjük miatt nem fér rájuk minden: építés előtt tervezd meg a mezőkeretet.</p>
+        <p>A holdak nem termelnek nyersanyagot, és kevés mezőjük van, ezért építés előtt tervezd meg a mezőket.</p>
     '3':
       title: "Szenzorfalanx"
       body: |-
@@ -650,7 +650,7 @@ questions:
         <p>Nyisd meg a <b>Szövetség</b> menüpontot az oldalpanelen, és hozz létre egyet egy címkével és egy névvel (betűk, számok és szóközök; mindkettő szabad kell legyen). Egyes univerzumokban minimális pontszám kell a szövetség alapításához.</p>
         <h2 id="manage">Kezelés</h2>
         <ul>
-        <li><b>Rangok</b>: rangonként jogokat határozhatsz meg (jelentkezések, kirúgás, tömeges üzenetek, ...).</li>
+        <li><b>Rangok</b>: rangonként jogokat határozhatsz meg (jelentkezések, tagok kirúgása, tömeges üzenetek, ...).</li>
         <li><b>Tagok</b>: rangok kiosztása, tagok kirúgása, annak megtekintése, mikor voltak utoljára online.</li>
         <li><b>Jelentkezések</b>: a toborzás megnyitása vagy lezárása, jelentkezések elolvasása és megválaszolása; a jelentkezési szöveg sablon a jelentkezőknek.</li>
         <li><b>Szövegek</b>: a külső szöveg nyilvános, a belső csak a tagoknak szól.</li>
@@ -690,7 +690,7 @@ questions:
     '5':
       title: "Barátok"
       body: |-
-        <p>A barátok (buddyk) kérelmeket küldhetnek egymásnak a Barátok oldalról vagy a játékosprofilból. A barátok használhatják egymásra a Tartózkodást és az Átvitelt, mentesek a becsületváltozások alól, és látják egymást a barátlistán.</p>
+        <p>A barátok (buddyk) kérelmeket küldhetnek egymásnak a Barátok oldalról vagy a játékosprofilból. A barátok használhatják egymásra a Tartózkodást és az Átvitelt, a köztük zajló csaták nem változtatják a becsületet, és látják egymást a Barátok listán.</p>
         <p>Ha az univerzum engedélyezi, a 7 napnál tovább offline maradó játékosokat (nyaralás módon kívül) automatikusan eltávolítjuk a barátlistákról és a szövetségekből.</p>
   '10':
     category: "Védelem és nyaralás"
@@ -731,7 +731,7 @@ questions:
       body: |-
         <p>A nyaralás mód befagyasztja a fiókodat, amíg távol vagy. A <b>Beállításokban</b> kapcsolhatod be.</p>
         <ul>
-        <li>Nem lehet <b>repülő flottád</b>.</li>
+        <li>Csak akkor kapcsolhatod be, ha nincs <b>repülő flottád</b>.</li>
         <li>A termelés minden bolygón leáll; a soraid szünetelnek, és visszatérésedkor folytatódnak. A bolygóidon tartózkodó flották hazamennek.</li>
         <li>Az ellened irányuló ellenséges küldetések visszafordulnak (támadások, kémkedés, rakéták).</li>
         <li>Csak a minimális idő után léphetsz ki (alapból {v:vmode_hours} óra).</li>
@@ -744,7 +744,7 @@ questions:
       body: |-
         <p>A tolás azt jelenti, hogy nyersanyagot vagy hajókat táplálsz egy másik játékosba (gyakran egy második fiókba). Szabályellenes, és automatikusan ellenőrizzük.</p>
         <ul>
-        <li>Alapból egy másik játékosnak küldött szállítás, tartózkodás vagy átvitel megtagadásra kerül, ha az elmúlt 7 napban több mint {v:push_limit}-val (deutérium-egyenértékben) nagyobb értéket küldtél neki, mint amennyit ő visszaküldött.</li>
+        <li>Alapból egy másik játékosnak küldött szállítás, tartózkodás vagy átvitel megtagadásra kerül, ha az elmúlt 7 napban több mint {v:push_limit} (deutérium-egyenértékben) értékkel többet küldtél neki, mint amennyit ő visszaküldött.</li>
         <li>A piactéri ügyleteknek az univerzum tolási toleranciáján belül kell maradniuk (a kínált és a kért értéknek közel kell lennie).</li>
         <li>Az azonos IP-jű, eszközű vagy multi-csoportú fiókok összekapcsoltnak számítanak, és szigorúbban kezeljük őket.</li>
         </ul>
@@ -797,7 +797,7 @@ questions:
         <li>Expedíciós leletek (nagyobbak vagy kisebbek)</li>
         <li>Flottasebesség</li>
         <li>A Flottakereskedő díja</li>
-        <li>Napenergia-kimenet</li>
+        <li>Napenergia</li>
         <li>Építési sebesség és kutatási sebesség</li>
         <li>Kalózok ereje és kalózzsákmánya</li>
         </ul>
@@ -806,17 +806,17 @@ questions:
         <table class="faq-table">
         <tr><th>Esemény</th><th>Hatás</th></tr>
         <tr><td>Ionvihar</td><td>Expedíciós leletek +25 %, flottasebesség -15 %</td></tr>
-        <tr><td>Kereskedelmi vásár</td><td>Kereskedő díja -10 %</td></tr>
-        <tr><td>Napmaximum</td><td>Napenergia +20 %</td></tr>
-        <tr><td>Kalózhullám</td><td>A kalózok 30 %-kal erősebbek, 30 %-kal nagyobb zsákmánnyal</td></tr>
+        <tr><td>Kereskedelmi vásár</td><td>Flottakereskedő díja -10 %</td></tr>
+        <tr><td>Napkitörés</td><td>Napenergia +20 %</td></tr>
+        <tr><td>Kalózrohamok</td><td>A kalózok 30 %-kal erősebbek, 30 %-kal nagyobb zsákmánnyal</td></tr>
         <tr><td>Gyorsasági hétvége</td><td>Építés és kutatás 50 %-kal gyorsabb, flották 25 %-kal gyorsabbak</td></tr>
         </table>
         <p>A csapat saját szorzókkal külön eseményt is készíthet. Ezek a kész események kiindulási értékei; a csapat egy esemény élesítése előtt módosíthatja őket.</p>
         <h2 id="limits">Szabályok</h2>
-        <p>Egy esemény legfeljebb 14 napig tart, és legfeljebb 90 nappal előre ütemezhető. Egy esemény kezdete és vége hírbejegyzést készít (és ha a csapat úgy dönt, Discord-üzenetet). Az események az univerzum minden játékosára egyformán vonatkoznak. Ha a funkció ki van kapcsolva, semmi nem változik, és semmi nem jelenik meg.</p>
-        <p>Kapcsolódó: <a href="game/faq/catch-up-and-returning">késői csatlakozók bónusza és üdvözlés visszatérés után</a>.</p>
+        <p>Egy esemény legfeljebb 14 napig tart, és legfeljebb 90 nappal előre ütemezhető. Egy esemény kezdete és vége hírbejegyzést hoz létre (és Discord-üzenetet, ha a csapat akarja). Az események az univerzum minden játékosára egyformán vonatkoznak. Ha a funkció ki van kapcsolva, semmi nem változik, és semmi nem jelenik meg.</p>
+        <p>Kapcsolódó: <a href="game/faq/catch-up-and-returning">késői csatlakozók bónusza és Üdvözlünk újra</a>.</p>
     '2':
-      title: "Késői csatlakozók bónusza és üdvözlés visszatérés után"
+      title: "Késői csatlakozók bónusza és Üdvözlünk újra"
       body: |-
         <p>Két külön segítség áll azoknak a játékosoknak, akik lemaradtak, vagy hosszú szünet után térnek vissza. A csapat mindkettőt be- és kikapcsolhatja, és az alábbi számokat is hangolhatja.</p>
         <h2 id="boost">Késői csatlakozók bónusza</h2>
@@ -828,7 +828,7 @@ questions:
         <li>A botok soha nem kapják meg. Azok a fiókok, amelyek kapcsolatot osztanak egy másik emberi fiókkal, vagy több fiókos csoportban vannak, semmit nem kapnak.</li>
         </ul>
         <p>Amíg érvényes, a Nyersanyagok oldal ilyen sort mutat: „Késői csatlakozók bónusza +30 % (9 nap múlva lejár)”.</p>
-        <h2 id="return">Üdvözlés visszatérés után</h2>
+        <h2 id="return">Üdvözlünk újra</h2>
         <p>Ha a csapat engedélyezte, és {v:returning_days} vagy több napos távollét után jelentkezel be (a nyaralás módban töltött idő nem számít), az Áttekintőn egyszeri összefoglalót látsz:</p>
         <ul>
         <li>hány csata érintett téged, és hányat vesztettél el</li>
@@ -838,10 +838,10 @@ questions:
         <p>Kapsz egy rövid védelmet is: {v:returning_protect_hours} órát. Ez alatt senki nem támadhat, nem kémkedhet és nem lőhet rád rakétákkal. A védelem megszűnik, amint te magad támadsz, kémkedsz vagy rakétát lősz ki. Legfeljebb {v:returning_cooldown_days} naponta kaphatod meg. Más játékosok, akik rád próbálnának célozni, azt látják, hogy most tértél vissza, és üdvözlő védelem alatt állsz.</p>
         <p>Hasonlítsd össze a <a href="game/faq/universe-events">univerzumeseményekkel</a>, amelyek mindenkit érintenek.</p>
     '3':
-      title: "Heti megbízások"
+      title: "Heti szerződések"
       body: |-
-        <p>A megbízások kis célok, amelyek hetente változnak. Mindegyiknek van haladásjelzője, és teljesítés után megjelenik a Begyűjtés gomb. A Megbízások oldalon nyisd meg őket.</p>
-        <h2 id="kinds">Mit kérnek a megbízások</h2>
+        <p>A szerződések kis célok, amelyek hetente változnak. Mindegyiknek van haladásjelzője, és teljesítés után megjelenik a Begyűjtés gomb. A Szerződések oldalon nyisd meg őket.</p>
+        <h2 id="kinds">Mit kérnek a szerződések</h2>
         <ul>
         <li>Expedíciók küldése</li>
         <li>Fém és kristály hasznosítása törmelékmezőkről</li>
@@ -851,17 +851,17 @@ questions:
         <li>Nyersanyagok fosztogatása ellenségektől</li>
         <li>Győzelmek valódi ellenségek elleni csatákban</li>
         </ul>
-        <p>A célérték a pontjaidhoz igazodik, mindegyik fajtánál egy minimum és maximum között, így egy kis fiók kis célokat kap. A hét hétfőn 00:00-kor kezdődik a szerveridő szerint. Hetente {v:contracts_count} megbízást kapsz, és ha kettő vagy több van, legalább az egyik harci megbízás.</p>
+        <p>A célérték a pontjaidhoz igazodik, mindegyik fajtánál egy minimum és maximum között, így egy kis fiók kis célokat kap. A hét hétfőn 00:00-kor kezdődik a szerveridő szerint. Hetente {v:contracts_count} szerződést kapsz, és ha kettő vagy több van, legalább az egyik harci szerződés.</p>
         <h2 id="fights">Mely csaták számítanak</h2>
-        <p>A harci megbízások csak valódi ellenfelek elleni csatákat számítanak. A másik oldalnak legalább 10 000 fém- és kristályértéket kell elvesztenie, az ellenfél pedig nem lehetsz te, nem lehet szövetségi tag, barát, szövetségi paktumpartner vagy ugyanazon a kapcsolaton lévő játékos. A kalóztámaszpontok nem számítanak, és az sem, amelyben a saját egységeid csak elenyésző részt tettek ki a te oldaladon.</p>
-        <h2 id="rewards">Jutalmak, újradobások és sorozatok</h2>
+        <p>A harci szerződések csak valódi ellenfelek elleni csatákat számítanak. A másik oldalnak legalább 10 000 fém- és kristályértéket kell elvesztenie, az ellenfél pedig nem lehetsz te, nem lehet szövetségi tag, barát, szövetségi paktumpartner vagy ugyanazon a kapcsolaton lévő játékos. A kalózbázisok nem számítanak, és az sem, amelyben a saját egységeid csak elenyésző részt tettek ki a te oldaladon.</p>
+        <h2 id="rewards">Jutalmak, cserék és sorozatok</h2>
         <ul>
-        <li>Alapértelmezés szerint a jutalom kozmetikai: ha egy hét minden megbízását begyűjted, sorozat épül. Négy egymást követő hétért jelvényt kapsz, tizenkettőért egy másodikat. Lásd: <a href="game/faq/cosmetics">jelvények és címek</a>.</li>
+        <li>Alapértelmezés szerint a jutalom kozmetikai: ha egy hét minden szerződését begyűjted, sorozat épül. Négy egymást követő hétért jelvényt kapsz, tizenkettőért egy másodikat. Lásd: <a href="game/faq/cosmetics">jelvények és címek</a>.</li>
         <li>A csapat nyersanyag-jutalmakat is bekapcsolhat: ekkor a begyűjtés az aktuális bolygód bányatermelésének óráit fizeti ki ({v:contracts_reward_hours} óra), begyűjtésenként egy felső határig.</li>
-        <li>A nem szeretett, befejezetlen megbízásokat lecserélheted. Hetente {v:contracts_rerolls} cseréd van.</li>
-        <li>Az előző heti teljesített megbízások a hét vége után 48 óráig begyűjthetők.</li>
+        <li>A nem szeretett, befejezetlen szerződéseket lecserélheted. Hetente {v:contracts_rerolls} cseréd van.</li>
+        <li>Az előző heti teljesített szerződések a hét vége után 48 óráig begyűjthetők.</li>
         </ul>
-        <p>A botok, a kitiltott játékosok és a nyaralás módban lévők nem kapnak új megbízásokat.</p>
+        <p>A botok, a kitiltott játékosok és a nyaralás módban lévők nem kapnak új szerződéseket.</p>
     '4':
       title: "Szövetségi célok"
       body: |-
@@ -875,7 +875,7 @@ questions:
         </ul>
         <p>A célnak van egy minimuma, amely a szövetséggel együtt nő: {v:goal_min_per_member}-szerese a tagok számának, szorozva az adott fajta egységével (1 expedíció, 10 000 hasznosított nyersanyag, 25 000 megsemmisített érték). Nem lehet több a minimum 100-szorosánál. A cél csak addig módosítható, amíg nincs haladása; utána az adott hétre zárolódik.</p>
         <h2 id="progress">Haladás</h2>
-        <p>A tagok a tevékenységükkel automatikusan hozzáadnak a célhoz: expedíciók, hasznosítás és csaták révén. A csaták csak valódi ellenségek ellen számítanak, a <a href="game/faq/contracts">heti megbízásokhoz</a> hasonlóan: nem a saját szövetség, nem barátok, paktumpartnerek vagy ugyanazon a kapcsolaton lévő játékosok, és az ellenfélnek jelentős mennyiséget kell veszítenie.</p>
+        <p>A tagok a tevékenységükkel automatikusan hozzáadnak a célhoz: expedíciók, hasznosítás és csaták révén. A csaták csak valódi ellenségek ellen számítanak, a <a href="game/faq/contracts">heti szerződésekhez</a> hasonlóan: nem a saját szövetség, nem barátok, paktumpartnerek vagy ugyanazon a kapcsolaton lévő játékosok, és az ellenfélnek jelentős mennyiséget kell veszítenie.</p>
         <h2 id="reward">A cél elérése</h2>
         <p>Minden tag szövetségi üzenetet kap. A szövetség nyilvántartja a teljesített célok számát. A tagok 1, 5, 10 és 25 teljesített cél után kapnak jelvényt, feltéve, hogy legalább 7 nappal korábban csatlakoztak a szövetséghez. A botok nem kapnak semmit. A jelvények a <a href="game/faq/cosmetics">jelvények és címek</a> alatt láthatók, és a játékra nincs hatásuk.</p>
         <p>A csapat kikapcsolhatja a szövetségi célokat, vagy módosíthatja a minimális tagszámot és a minimális célt.</p>
@@ -890,11 +890,11 @@ questions:
         <tr><td>Harcos</td><td>Támadóként megsemmisített ellenséges hajók értéke</td></tr>
         <tr><td>Védő</td><td>Védőként megsemmisített támadó hajók értéke</td></tr>
         <tr><td>Felfedező</td><td>Expedíciók száma</td></tr>
-        <tr><td>Hasznosító</td><td>Törmelékmezőkről hasznosított fém és kristály</td></tr>
+        <tr><td>Újrahasznosító</td><td>Törmelékmezőkről hasznosított fém és kristály</td></tr>
         </table>
         <p>A csapat egyes kategóriákat kikapcsolhat. A Szezon oldal mutatja az aktuális rangsort, a helyezésedet és pontjaidat, az első 3-at és a korábbi szezonok archívumát.</p>
         <h2 id="prizes">Díjak</h2>
-        <p>Minden kategória első {v:season_badges_top} helyezettje jelvényt kap. A kategória győztese emellett címet és arany névszínt kap. Minden jelvényt szerző játékos üzenetet kap. A díjak kozmetikaiak: lásd <a href="game/faq/cosmetics">jelvények és címek</a>. A csapat a kategóriagyőztesek számára reliktumot is adhat, lásd: <a href="game/faq/relics">reliktumok</a>.</p>
+        <p>Minden kategória első {v:season_badges_top} helyezettje jelvényt kap. A kategória győztese emellett címet és arany névszínt kap. Minden jelvényt szerző játékos üzenetet kap. A díjak kozmetikaiak: lásd <a href="game/faq/cosmetics">jelvények és címek</a>. A csapat a kategóriagyőztesek számára ereklyét is adhat, lásd: <a href="game/faq/relics">ereklyék</a>.</p>
         <h2 id="fair">Mi nem számít</h2>
         <ul>
         <li>A botok és a személyzet soha nem szereznek pontot. A botok ellenfélként {v:season_bot_factor} %-kal számítanak a pontszámba.</li>
@@ -908,8 +908,8 @@ questions:
         <p>A jelvények, címek és névszínek kizárólag dicsekvésre valók. Nincs hatásuk a termelésre, a flottákra vagy a csatákra. A játékoskártyádon jelennek meg, a kiválasztott címed és névszíned pedig a neved mellett látszik.</p>
         <h2 id="sources">Honnan származnak</h2>
         <ul>
-        <li><b>Szezonok</b>: jelvény a kategóriában elért előkelő helyezésért, a győztesnek pedig cím és az arany „Champion gold” névszín. Lásd: <a href="game/faq/seasons">szezonok</a>.</li>
-        <li><b>Heti megbízások</b>: sorozatjelvények 4 és 12 egymást követő héthez, minden megbízás begyűjtésével. Lásd: <a href="game/faq/contracts">megbízások</a>.</li>
+        <li><b>Szezonok</b>: jelvény a kategóriában elért előkelő helyezésért, a győztesnek pedig cím és az arany „Bajnoki arany” névszín. Lásd: <a href="game/faq/seasons">szezonok</a>.</li>
+        <li><b>Heti szerződések</b>: sorozatjelvények 4 és 12 egymást követő héthez, minden szerződés begyűjtésével. Lásd: <a href="game/faq/contracts">szerződések</a>.</li>
         <li><b>Szövetségi célok</b>: jelvények 1, 5, 10 és 25 teljesített célért. Lásd: <a href="game/faq/alliance-goals">szövetségi célok</a>.</li>
         </ul>
         <h2 id="choose">Mit mutatsz meg</h2>
@@ -917,22 +917,22 @@ questions:
         <h2 id="switch">Ha a funkció ki van kapcsolva</h2>
         <p>A csapat elrejtheti a jelvényeket, címeket és színeket. A megszerzett jutalmak tárolva maradnak, és újra megjelennek, ha visszakapcsolják a funkciót.</p>
     '7':
-      title: "Reliktumok"
+      title: "Ereklyék"
       body: |-
-        <p>A reliktumok ritka leletek, amelyek tartós bónuszt adnak egy bolygónak. Főleg expedíciókon gyűjtöd őket, és a Reliktumok oldalon szereled fel a bolygóidra.</p>
-        <h2 id="finding">Reliktumok megtalálása</h2>
-        <p>Az az expedíció, amely nem veszett el (fekete lyuk, csatában megsemmisült), egyszer sorsol reliktumra. Az alap esély {v:relic_drop} % az expedíció maximális leletértékénél; a kisebb flották arányosan kevesebbet kapnak, így néhány apró expedíció szinte semmit nem talál. A szerencsétlenség elleni védelem gondoskodik arról, hogy minden {v:relic_pity}. reliktum ritka vagy annál jobb legyen. A csapat reliktumokat adhat még egy kalóz-anyahajó megsemmisítéséért, egy expedíciós történet befejezéséért vagy egy szezon-kategória megnyeréséért is.</p>
-        <p>A reliktumoknak négy ritkasági szintjük van: átlagos, nem mindennapi, ritka és epikus. {v:relic_inventory} reliktumot birtokolhatsz. A korlátot meghaladó lelet azonnal reliktumporrá alakul.</p>
+        <p>Az ereklyék ritka leletek, amelyek tartós bónuszt adnak egy bolygónak. Főleg expedíciókon gyűjtöd őket, és az Ereklyék oldalon szereled fel a bolygóidra.</p>
+        <h2 id="finding">Ereklyék megtalálása</h2>
+        <p>Az az expedíció, amely nem veszett el (fekete lyuk, csatában megsemmisült), egyszer sorsol ereklyére. Az alap esély {v:relic_drop} % az expedíció maximális leletértékénél; a kisebb flották arányosan kevesebbet kapnak, így néhány apró expedíció szinte semmit nem talál. A balszerencse elleni védelem gondoskodik arról, hogy minden {v:relic_pity}. ereklye legalább ritka legyen, ha előtte nem jött ritka vagy jobb. A csapat ereklyéket adhat még egy kalóz-anyahajó megsemmisítéséért, egy expedíciós történet befejezéséért vagy egy szezon-kategória megnyeréséért is.</p>
+        <p>Az ereklyéknek négy ritkasági szintjük van: gyakori, nem gyakori, ritka és epikus. {v:relic_inventory} ereklyét birtokolhatsz. A korlátot meghaladó lelet azonnal ereklyeporrá alakul.</p>
         <h2 id="slots">Felszerelés</h2>
-        <p>Minden bolygónak négy helye van: Mag-rezonátor, Fúziós rács, Nanoösszeszerelő és Gravitációs boltozat. A holdak nem tartanak reliktumot. Egy reliktum egyszerre csak egy bolygón lehet. Miután felszerelsz, eltávolítasz vagy kicserélsz egy reliktumot, azt {v:relic_cooldown_hours} óráig nem lehet áthelyezni.</p>
-        <p>A reliktumok olyan bónuszokat adnak, mint a fém-, kristály- vagy deutériumtermelés, az energiakimenet, a rövidebb építési, hajógyári vagy kutatási idő, a tárolókapacitás, a kisebb üzemanyag-fogyasztás és a nagyobb expedíciós leletek. Az azonos sorozathoz tartozó reliktumok szettbónuszt is adnak: egy bolygón két darabbal az első bónusz aktiválódik, négy darabbal a következő. A bolygó összesített értékei az oldalon láthatók, és minden bónusznak van felső határa.</p>
-        <h2 id="storage">Tárolás, por és átalakítás</h2>
+        <p>Minden bolygónak négy helye van: Magrezonátor, Fúziós rács, Nano-összeszerelő és Gravitációs boltozat. A holdak nem tartanak ereklyét. Egy ereklye egyszerre csak egy bolygón lehet. Miután felszerelsz, eltávolítasz vagy kicserélsz egy ereklyét, azt {v:relic_cooldown_hours} óráig nem lehet áthelyezni.</p>
+        <p>Az ereklyék olyan bónuszokat adnak, mint a fém-, kristály- vagy deutériumtermelés, az energiakimenet, a rövidebb építési, hajógyári vagy kutatási idő, a tárolókapacitás, a kisebb üzemanyag-fogyasztás és a nagyobb expedíciós leletek. Az azonos sorozathoz tartozó ereklyék szettbónuszt is adnak: egy bolygón két darabbal az első bónusz aktiválódik, négy darabbal a következő. A bolygó összesített értékei az oldalon láthatók, és minden bónusznak van felső határa.</p>
+        <h2 id="storage">Tárolás, por és újrakovácsolás</h2>
         <ul>
-        <li><b>Zárolj</b> egy reliktumot, hogy véletlenül se lehessen szétszedni.</li>
-        <li><b>Szedd szét</b> a reliktumot reliktumporrá. Ezt nem lehet visszavonni.</li>
-        <li><b>Átalakítás</b>: por és némi nyersanyag elköltésével újradobhatsz egy reliktum egyik mellékparaméterét. Az új érték alacsonyabb lehet.</li>
+        <li><b>Zárolás</b>: egy ereklyét nem lehet véletlenül szétszedni.</li>
+        <li><b>Szétszerelés</b>: az ereklyéből ereklyepor lesz. Ezt nem lehet visszavonni.</li>
+        <li><b>Újrakovácsolás</b>: por és némi nyersanyag elköltésével újradobhatsz egy ereklye egyik mellékparaméterét. Az új érték alacsonyabb lehet.</li>
         </ul>
-        <p>Ha a funkció ki van kapcsolva, a reliktum-bónuszok és -leletek megállnak, de a reliktumaid megmaradnak. A csapat hangolhatja az esélyt, a tárolókapacitást, az áthelyezési időt és a reliktumok összteljesítményét.</p>
+        <p>Ha a funkció ki van kapcsolva, az ereklyebónuszok és -leletek megállnak, de az ereklyéid megmaradnak. A csapat hangolhatja az esélyt, a tárolókapacitást, az áthelyezési időt és az ereklyék összteljesítményét.</p>
     '8':
       title: "Vérdíjak"
       body: |-
@@ -957,7 +957,7 @@ questions:
         <p>Az a háborús viszony, amelyet mindkét vezető elfogadott, eredménytáblát nyit. A két szövetség tagjai közötti minden csatánál mindkét oldal pontot szerez:</p>
         <ul>
         <li><b>Megsemmisített érték</b>: a másik szövetség által elveszített fém- és kristályérték</li>
-        <li><b>Zsákmány</b>: elvitt nyersanyagok (a támadó szövetségek között fejenként osztva)</li>
+        <li><b>Zsákmány</b>: elvitt nyersanyagok (játékosonként elosztva a támadók között)</li>
         <li><b>Csaták</b>: a beszámított csaták száma</li>
         </ul>
         <p>Csak a szövetségekben lévő emberi játékosok számítanak. Az {v:war_min_value} minimális elveszett értéket el nem érő csaták kimaradnak.</p>
@@ -981,9 +981,9 @@ questions:
     '11':
       title: "Elhagyott mezők"
       body: |-
-        <p>Az elhagyott mezők nyersanyag-mezők fémmel és kristállyal, amelyek korlátozott ideig jelennek meg a galaxistérkép véletlenszerű üres pozícióin. Ott egy tooltip mutatja a mennyiséget és a hátralévő időt.</p>
+        <p>Az elhagyott mezők roncsmezők fémmel és kristállyal, amelyek korlátozott ideig jelennek meg a galaxistérkép véletlenszerű üres pozícióin. Ott egy tooltip mutatja a mennyiséget és a hátralévő időt.</p>
         <h2 id="collect">Begyűjtés</h2>
-        <p>Elhagyott mezőről csak Szemetesek gyűjthetnek. Küldj egy Szemetes-flottát a pozícióra a hasznosítás küldetéssel. Ha a flotta nem bír el mindent, a maradék a következő flottára vár. A mező eltűnik, ha kiürítették, vagy ha lejárt az ideje, a benne maradt készlettel együtt.</p>
+        <p>Elhagyott mezőről csak Szemetesek gyűjthetnek. Küldj egy Szemetes-flottát a pozícióra a Hasznosítás küldetéssel. Ha a flotta nem bír el mindent, a maradék a következő flottára vár. A mező eltűnik, ha kiürítették, vagy ha lejárt az ideje, a benne maradt készlettel együtt.</p>
         <h2 id="defaults">Alapértékek</h2>
         <table class="faq-table">
         <tr><th>Beállítás</th><th>Alapérték</th></tr>
@@ -1002,12 +1002,12 @@ questions:
         <ul>
         <li>Szövetségi harci csoport kell hozzá (ACS-támadás) legalább {v:mothership_min_players} különböző játékos flottáival. Az azonos kapcsolaton lévő fiókok egyszer számítanak.</li>
         <li>A kisebb csoport nem harcol: a flották sérülés nélkül megfordulnak, és üzenetet kapsz.</li>
-        <li>Ugyanúgy kémkedhetsz rá, mint bármely más kalóztámaszpontra, hogy lásd, mivel állsz szemben.</li>
+        <li>Ugyanúgy kémkedhetsz rá, mint bármely más kalózbázisra, hogy lásd, mivel állsz szemben.</li>
         </ul>
         <h2 id="strength">Erő és zsákmány</h2>
         <p>Az anyahajó értéke a top 10 játékos átlagos flottaértékének {v:mothership_strength} %-a (botok nélkül), rögzített {v:mothership_tech} szintű fegyver-, pajzs- és páncéltechnológiával, a saját kutatásodtól függetlenül. Minden csatából származó sérülés halmozódik. Amikor az utolsó hajó is elpusztul, a zsákmányt minden játékos sérülésarány szerint osztják el, és minden résztvevő főbolygójára kifizetik. A zsákmány a top 10 játékos átlagos termelésének {v:mothership_loot_hours} órányi mennyisége.</p>
         <h2 id="timing">Időzítés</h2>
-        <p>Új anyahajó {v:mothership_interval_days} naponta jelenik meg, és csak akkor, ha nincs élő. {v:mothership_lifetime_hours} óra után elhagyja a térképet zsákmány kifizetése nélkül. A galaxistérképen látható. A csapat azt is megengedheti, hogy a résztvevők reliktumot találjanak, lásd: <a href="game/faq/relics">reliktumok</a>.</p>
+        <p>Új anyahajó {v:mothership_interval_days} naponta jelenik meg, és csak akkor, ha nincs élő. {v:mothership_lifetime_hours} óra után elhagyja a térképet zsákmány kifizetése nélkül. A galaxistérképen látható. A csapat azt is megengedheti, hogy a résztvevők ereklyét találjanak, lásd: <a href="game/faq/relics">ereklyék</a>.</p>
         <p>A csatát a szövetségedben szervezd meg: más közös tevékenységekért lásd a <a href="game/faq/alliance-goals">szövetségi célokat</a>. A fenti számokat a csapat mind hangolhatja, vagy kikapcsolhatja a funkciót.</p>
     '13':
       title: "Expedíciós történetek"
@@ -1026,7 +1026,7 @@ questions:
         <li>A jutalom egy nagy expedíciós lelet, megszorozva {v:story_reward}-vel, de továbbra is a normál expedíciós korlátokon belül.</li>
         <li>Az expedíciódnak pontosan a megadott pozícióban kell véget érnie, ezért küldés előtt ellenőrizd a koordinátákat.</li>
         </ul>
-        <p>A csapat az utolsó lépéshez reliktumot is adhat, lásd: <a href="game/faq/relics">reliktumok</a>, és módosíthatja az esélyt, a hatókört és a jutalom szorzóját.</p>
+        <p>A csapat az utolsó lépéshez ereklyét is adhat, lásd: <a href="game/faq/relics">ereklyék</a>, és módosíthatja az esélyt, a hatókört és a jutalom szorzóját.</p>
   '13':
     category: "Eszközök és közösség"
     '1':
@@ -1036,14 +1036,14 @@ questions:
         <h2 id="messages">Mit mond neked</h2>
         <p>Üzenetei kategóriákba sorolva érkeznek:</p>
         <ul>
-        <li><b>Tájékoztató:</b> fenyegetések (ellenséges flották, rakéták, ellenséges szondák), harc, flották, gazdaság (energiahiány, tele raktár), építkezés (elkészült épületek, kutatás, hajók, üresjárati sorok), birodalom (új kolóniák, szabad helyek, védelem, nyaralás), közösség (szövetségi jelentkezések, piac, események, megbízások) és egy visszatérési összefoglaló.</li>
-        <li><b>Csevegés:</b> reakciók arra, amit csinálsz, apró beszélgetés, véletlen megjegyzések és üresjárati megjegyzések, miután egy ideig békén hagytad a képernyőt.</li>
+        <li><b>Tájékoztató:</b> Fenyegetések (ellenséges flották, rakéták, ellenséges szondák), Harc, Flották, Gazdaság (energiahiány, tele raktár), Építkezés (elkészült épületek, kutatások és hajók, üres sorok), Birodalom (új kolóniák, szabad helyek, védelem, nyaralás), Közösség (szövetségi jelentkezések, piactér, események, szerződések) és Visszatérési összefoglaló.</li>
+        <li><b>Csevegő:</b> Reakciók arra, amit csinálsz, Csevegés, Véletlen megjegyzések és Tétlenségi megjegyzések, ha egy ideig nem csinálsz semmit.</li>
         </ul>
         <p>Sok üzenet link és visszaszámláló órát hordoz, például egy úton lévő flottához. Egy oldalon egyszerre legfeljebb három elem jelenik meg.</p>
         <h2 id="briefing">Visszatérési összefoglaló</h2>
-        <p>Amikor néhány órás távollét után visszatérsz, összefoglalja, mi történt: támadások, csaták, visszatérő expedíciók, visszaérkezett flották, elkészült épületek és kutatások, és nagyjából mennyi nyersanyag termelődött.</p>
+        <p>Amikor néhány órás távollét után visszatérsz, összefoglalja, mi történt: támadások, csaták, hazatért expedíciók, visszaérkezett flották, elkészült épületek és kutatások, és nagyjából mennyi nyersanyag termelődött.</p>
         <h2 id="settings">Hogyan halkítsd vagy hangosítsd</h2>
-        <p>Minden játékos a Beállításokban, a LYRA alatt irányítja. Válassz egy előre beállított módot (Ki, Csak tájékoztató, Kiegyensúlyozott, Beszédes, Minden), vagy jelöld be a kategóriákat magad. Az alapérték a Kiegyensúlyozott. Válaszd ki a csevegési megjegyzések közötti minimális időt 2 és 60 perc között (alapból 10). A birodalmadra vonatkozó jelentéseket ez az idő soha nem tartja vissza.</p>
+        <p>Te irányítod a Beállításokban, a LYRA alatt. Válassz Előbeállítást (Ki, Csak tájékoztató, Kiegyensúlyozott, Szószátyár, Minden), vagy jelöld be a kategóriákat magad (ez az Egyéni). Az alapérték a Kiegyensúlyozott. A Csevegési szünetnél add meg a Csevegő megjegyzések közötti minimális időt 2 és 60 perc között (alapból 10). A birodalmadra vonatkozó jelentéseket ez az idő soha nem tartja vissza.</p>
         <p>A csapat az egész univerzumra kikapcsolhatja a LYRÁT, és akkor nem jelenik meg.</p>
     '2':
       title: "Farmlista"
@@ -1088,7 +1088,7 @@ questions:
         <li>A zsákmányszám a készlet felének alap részesedését használja. A célpont becsületrangja nem része a jelentésnek, ezért az esetleges bónusz vagy levonás nincs benne.</li>
         <li>Az üzemanyag teljes sebességgel, az aktuális bolygódtól számolódik. A lassabb sebességek olcsóbbak, és más bolygók más távolságot jelentenek.</li>
         <li>A tervező nem jósolja meg a csatát. Ha a jelentés védelmet vagy hajókat mutat, teszteld a harcot a szimulátorban.</li>
-        <li>Egy új termelési ciklus megváltoztathatja a készletet, mielőtt a flottád megérkezik.</li>
+        <li>Az új termelés megváltoztathatja a készletet, mielőtt a flottád megérkezik.</li>
         </ul>
         <p>A <a href="game/faq/farm-list">farmlista</a> ugyanezeket a számokat mutatja egyszerre az összes célpontra. A rajtaütések működéséhez lásd: <a href="game/faq/farming-and-raids">fosztogatás és rajtaütések</a>.</p>
     '4':
@@ -1120,10 +1120,10 @@ questions:
         <ul>
         <li>A fiókodnak minimális életkor kell ({v:chat_min_age_hours} óra) és, ha a csapat beállítja, minimális pontszám.</li>
         <li>A linkek alapból blokkoltak, kivéve a csapat által engedélyezett domaineket. A csapat tiltott szavak listáját adhatja meg, amelyeket *** helyettesít.</li>
-        <li>Nagybetűs írás nem megengedett, és ugyanazt az üzenetet nem szabad egy percen belül megismételni.</li>
+        <li>Tilos csupa nagybetűvel írni, és egy percen belül ugyanazt az üzenetet megismételni.</li>
         <li>A csapat lassú módot állíthat be, azaz hány másodperc teljen el az üzeneteid között.</li>
         </ul>
-        <p>A szövetségi vezetők beállíthatnak lassú módot a saját csatornájukra (10 másodperctől 5 percig), ez a vezetőre nem vonatkozik. Mindenkire van egy bizonyos sebességkorlát; ha a „lassíts” üzenetet látod, várj egy kicsit.</p>
+        <p>A szövetségi vezetők beállíthatnak lassú módot a saját csatornájukra (10 másodperctől 5 percig), ez a vezetőre nem vonatkozik. Általános sebességkorlát is van: ha a „lassíts” üzenetet látod, várj egy kicsit.</p>
         <h2 id="moderation">Blokkolás, jelentés, moderálás</h2>
         <p>Egy üzenet „továbbiak” menüjével blokkolhatsz egy játékost (legfeljebb 200), vagy jelentheted az üzenetet spamként, sértésként, csalásként, reklámként vagy egyéb okból, opcionális megjegyzéssel. Egyszerre 20 nyitott jelentésed lehet. A moderátorok törölhetnek üzeneteket, és 24 órára elnémíthatnak egy játékost. A kitiltott vagy elnémított játékosok nem írhatnak.</p>
     '6':
@@ -1177,7 +1177,7 @@ questions:
         </ol>
         <p>Legfeljebb 5 aktív tokened lehet. Bármikor visszavonhatod; az azt használó eszközök ekkor leállnak. Az oldal azt is mutatja, mikor használtak utoljára az egyes tokenek.</p>
         <h2 id="use">Használat</h2>
-        <p>A tokent bearer tokenként küldd a <code>Authorization</code> fejlécben. A válaszok JSON-ek. Az útvonalak a játék címén a <code>/api/v1/</code> alatt vannak:</p>
+        <p>A tokent bearer tokenként küldd a <code>Authorization</code> fejlécben. A válaszok JSON formátumúak. Az útvonalak a játék címén a <code>/api/v1/</code> alatt vannak:</p>
         <table class="faq-table">
         <tr><th>Útvonal</th><th>Hatókör</th><th>Visszaad</th></tr>
         <tr><td><code>GET /me</code></td><td>nincs</td><td>Játékosazonosító, név, univerzum, pontok és helyezés</td></tr>

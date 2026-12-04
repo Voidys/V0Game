@@ -1,12 +1,12 @@
 faq_overview: "FAQ"
 faq_intro: "Antwoorden over spelmechanica, regels en menu's. Zoek of kies een categorie."
 faq_search_label: "Zoeken in de FAQ"
-faq_search_placeholder: "Zoek vragen en antwoorden (druk op / om te zoeken)"
+faq_search_placeholder: "Zoeken (druk op / om te focussen)"
 faq_clear: "Zoekopdracht wissen"
 faq_results_one: "1 resultaat"
 faq_results_many: "{n} resultaten"
 faq_no_results: "Geen resultaten voor “{q}”"
-faq_no_results_hint: "Controleer de spelling, probeer minder of algemenere woorden, of blader door de categorieën."
+faq_no_results_hint: "Controleer de spelling, probeer minder of eenvoudigere woorden, of blader door de categorieën."
 faq_show_all: "Alle categorieën tonen"
 faq_entries_one: "1 artikel"
 faq_entries_many: "{n} artikelen"
@@ -14,39 +14,39 @@ faq_contents: "In dit artikel"
 faq_prev: "Vorige"
 faq_next: "Volgende"
 faq_back: "Terug naar de FAQ"
-faq_copy_link: "Link naar deze sectie kopiëren"
+faq_copy_link: "Sectielink kopiëren"
 faq_link_copied: "Link gekopieerd"
 faq_to_top: "Naar boven"
 faq_start_title: "Begin hier"
-faq_start_intro: "Nieuw in het spel? Werk de checklist van de eerste week af en lees hieronder de aanbevolen artikelen."
+faq_start_intro: "Nieuw hier? Werk de checklist voor de eerste week af en lees de artikelen hieronder."
 faq_start_reading: "Aanbevolen lezen"
 faq_check_title: "Checklist eerste week"
-faq_check_intro: "De stappen die een nieuwe speler naar een stabiele economie, een eerste vloot en een kolonie brengen. Ze vinken zichzelf af terwijl je speelt; gebouwen, schepen en verdediging tellen mee op je thuisplaneet."
+faq_check_intro: "Deze stappen brengen je naar een stabiele economie, een eerste vloot en een kolonie. Ze vinken zichzelf af terwijl je speelt. Gebouwen, schepen en verdediging tellen mee op je thuisplaneet."
 faq_check_done: "%1$s van %2$s voltooid"
 faq_check_solar_4: "Bouw de Zonne-energiecentrale tot niveau 4"
-faq_check_solar_4_why: "Zonder genoeg energie draaien alle mijnen op een laag pitje."
+faq_check_solar_4_why: "Zonder genoeg energie vertragen alle mijnen."
 faq_check_metal_6: "Bouw de Metaalmijn tot niveau 6"
 faq_check_metal_6_why: "Metaal is nodig voor bijna elk gebouw en elk schip."
 faq_check_crystal_4: "Bouw de Kristalmijn tot niveau 4"
 faq_check_crystal_4_why: "Kristal is nodig voor onderzoek, schepen en het Onderzoekslab."
 faq_check_deut_2: "Bouw de Deuteriumsynthesizer tot niveau 2"
-faq_check_deut_2_why: "Deuterium is brandstof voor je vloot en kost bij verschillende onderzoeken."
+faq_check_deut_2_why: "Deuterium is brandstof voor je vloot en betaalt verschillende onderzoeken."
 faq_check_robot_2: "Bouw de Robotfabriek tot niveau 2"
-faq_check_robot_2_why: "Ze ontgrendelt de Werf en verkort elke latere bouw."
+faq_check_robot_2_why: "Ze ontgrendelt de Werf en versnelt alle latere bouw."
 faq_check_lab_1: "Bouw het Onderzoekslab"
-faq_check_lab_1_why: "Onderzoek opent motoren, spionage en Astrofysica."
+faq_check_lab_1_why: "Onderzoek ontgrendelt motoren, spionage en Astrofysica."
 faq_check_shipyard_2: "Bouw de Werf tot niveau 2"
-faq_check_shipyard_2_why: "Ze is nodig voor je eerste schepen en verdediging."
+faq_check_shipyard_2_why: "Je hebt haar nodig voor je eerste schepen en verdediging."
 faq_check_combustion_2: "Onderzoek de Verbrandingsmotor tot niveau 2"
-faq_check_combustion_2_why: "Hij maakt vrachtschepen en sondes sneller en ontgrendelt het Klein vrachtschip."
+faq_check_combustion_2_why: "Hij versnelt vrachtschepen en sondes en ontgrendelt het Klein vrachtschip."
 faq_check_espionage_2: "Onderzoek Spionagetechniek tot niveau 2"
 faq_check_espionage_2_why: "Je hebt het nodig voor Spionagesondes en betere spionageverslagen."
 faq_check_cargo_2: "Bouw 2 vrachtschepen (Klein of Groot vrachtschip)"
 faq_check_cargo_2_why: "Ze verplaatsen grondstoffen en vervoeren later de buit van je aanvallen."
 faq_check_probe_1: "Bouw een Spionagesonde"
-faq_check_probe_1_why: "Bekijk een doel voordat je het aanvalt of er naartoe vliegt."
-faq_check_defense_5: "Bouw 5 Raketwerpers of lasers"
-faq_check_defense_5_why: "Goedkope verdediging (Raketwerper, Kleine of Grote laser) maakt aanvallen op jou minder winstgevend."
+faq_check_probe_1_why: "Bekijk een doel voordat je aanvalt."
+faq_check_defense_5: "Bouw 5 Raketwerpers of Kleine lasers"
+faq_check_defense_5_why: "Goedkope verdediging zoals de Raketwerper maakt aanvallen op jou minder winstgevend."
 faq_check_astro_1: "Onderzoek Astrofysica tot niveau 1"
 faq_check_astro_1_why: "Je kunt dan een tweede planeet koloniseren en expedities sturen."
 faq_check_colony_1: "Sticht je eerste kolonie"
@@ -59,13 +59,13 @@ questions:
     '1':
       title: "Je eerste stappen"
       body: |-
-        <p>Je begint met één planeet en een paar grondstoffen ({v:start_metal} metaal en {v:start_crystal} kristal). Al het andere wordt gebouwd uit drie grondstoffen, metaal, kristal en deuterium, plus de energie die je mijnen aan de gang houdt.</p>
-        <h2 id="order">Een verstandige start</h2>
+        <p>Je begint met één planeet en een paar grondstoffen ({v:start_metal} metaal en {v:start_crystal} kristal). Alles wordt gebouwd met drie grondstoffen (metaal, kristal en deuterium) en de energie die je mijnen draaiende houdt.</p>
+        <h2 id="order">Een goede start</h2>
         <ol>
-        <li><b>Zonne-energiecentrale</b> eerst. Mijnen werken niet goed zonder energie.</li>
+        <li><b>Zonne-energiecentrale</b> eerst. Zonder energie vertragen je mijnen.</li>
         <li><b>Metaalmijn</b> daarna, dan de <b>Kristalmijn</b>. Metaal is nodig voor bijna alles; houd het in het begin een paar niveaus voor op de andere mijnen.</li>
         <li><b>Deuteriumsynthesizer</b>. Deuterium is brandstof voor vloten en is nodig voor verschillende belangrijke gebouwen en onderzoeken.</li>
-        <li><b>Robotfabriek</b> en <b>Onderzoekslab</b> zodra de bouw traag gaat of de eerste onderzoeken beschikbaar komen.</li>
+        <li><b>Robotfabriek</b> en <b>Onderzoekslab</b> zodra de bouw traag wordt of de eerste onderzoeken vrijkomen.</li>
         <li><b>Werf</b> voor een paar Kleine vrachtschepen en wat verdediging.</li>
         </ol>
         <h2 id="queues">Wachtrijen</h2>
@@ -80,14 +80,14 @@ questions:
         <tr><th>Pagina</th><th>Waarvoor</th></tr>
         <tr><td>Overzicht</td><td>Je planeten, lopende wachtrijen en inkomende of uitgaande vloten.</td></tr>
         <tr><td>Grondstoffen</td><td>Productie per uur, energiebalans en het productiepercentage van elk gebouw.</td></tr>
-        <tr><td>Gebouwen, Onderzoek, Hangar, Verdediging</td><td>Bouwen, onderzoek, schepen en verdediging. Elk toont kosten, bouwtijd en vereisten.</td></tr>
+        <tr><td>Gebouwen, Onderzoek, Werf, Verdedigingen</td><td>Bouwen, onderzoek, schepen en verdediging. Elk toont kosten, bouwtijd en vereisten.</td></tr>
         <tr><td>Technologieën</td><td>De technologieboom met de vereisten voor elk gebouw, onderzoek, schip en elke verdediging.</td></tr>
         <tr><td>Vloot, Melkweg</td><td>Vloten sturen; door systemen bladeren, spioneren, aanvallen, recyclen, raketten lanceren.</td></tr>
-        <tr><td>Alliantie, Vrienden</td><td>Alliantiebeheer en vriendenlijst.</td></tr>
-        <tr><td>Marktplaats, Vlootmakelaar</td><td>Grondstoffen of schepen ruilen met andere spelers; schepen verkopen voor grondstoffen.</td></tr>
+        <tr><td>Alliantie, Vrienden</td><td>Je alliantie en je vriendenlijst.</td></tr>
+        <tr><td>Marktplaats, Vlootmarkt</td><td>Grondstoffen of schepen ruilen met andere spelers; schepen verkopen voor grondstoffen.</td></tr>
         <tr><td>Simulator</td><td>Gevechten testen voordat je een vloot stuurt.</td></tr>
-        <tr><td>Statistieken, Records, Eregalerij</td><td>Ranglijsten, universumrecords en de grootste gevechten.</td></tr>
-        <tr><td>Imperium</td><td>Al je planeten en manen in één tabel.</td></tr>
+        <tr><td>Statistieken, Records, Gevechtshal</td><td>Ranglijsten, universumrecords en de grootste gevechten.</td></tr>
+        <tr><td>Rijk</td><td>Al je planeten en manen in één tabel.</td></tr>
         <tr><td>Berichten, Notities, Support</td><td>Rapporten en post, persoonlijke notities, tickets naar het team.</td></tr>
         <tr><td>Opties, Regels</td><td>Accountinstellingen, vakantiemodus en de regels van dit universum.</td></tr>
         </table>
@@ -95,7 +95,7 @@ questions:
     '3':
       title: "Tutorial en prestaties"
       body: |-
-        <p>Als het universum de tutorial heeft ingeschakeld, begeleidt een tutorialvenster je stap voor stap: bouw je eerste mijnen en verdediging, stuur een eerste transport, bespioneer een speler, recycle puin, koloniseer, stuur een expeditie, hernoem een planeet, stuur een vriendschapsverzoek of een alliantieaanvraag. Voltooide doelen kunnen beloningen opleveren; je kunt losse doelen overslaan of de hele tutorial. De <b>beginnersinterface</b> in Opties houdt het menu kort totdat je de tutorial hebt doorlopen.</p>
+        <p>Staat de tutorial aan in het universum, dan begeleidt een tutorialvenster je stap voor stap: bouw je eerste mijnen en verdediging, stuur een eerste transport, bespioneer een speler, recycle puin, koloniseer, stuur een expeditie, hernoem een planeet, stuur een vriendschapsverzoek of een alliantieaanvraag. Voltooide doelen kunnen beloningen opleveren. Je kunt losse doelen of de hele tutorial overslaan. De <b>beginnersinterface</b> in Opties houdt het menu kort totdat je de tutorial hebt doorlopen.</p>
         <h2 id="achievements">Prestaties</h2>
         <p>De pagina Prestaties toont doelen op lange termijn (eerste maan, eerste expeditievondsten, grote gevechten en meer). Ze worden vanzelf ontgrendeld terwijl je speelt.</p>
     '4':
@@ -110,30 +110,30 @@ questions:
         <p>Dit plan brengt je van de kale start naar een stabiele economie, een kleine vloot en je eerste kolonie. De <b>checklist van de eerste week</b> op de startpagina van de FAQ vinkt dezelfde stappen automatisch af, zodat je ziet wat er nog over is. Elke stap heeft een reden; de korte versie staat bij elke regel van de checklist.</p>
         <h2 id="day1">Dag 1: eerst de economie</h2>
         <ol>
-        <li><b>Zonne-energiecentrale</b> tot niveau 4, dan <b>Metaalmijn</b> tot niveau 6 en <b>Kristalmijn</b> tot niveau 4. Eerst energie, anders draaien de mijnen op een laag pitje; zie <a href="game/faq/2/2">Energie</a>.</li>
+        <li><b>Zonne-energiecentrale</b> tot niveau 4, dan <b>Metaalmijn</b> tot niveau 6 en <b>Kristalmijn</b> tot niveau 4. Energie eerst, anders lopen de mijnen op een laag pitje; zie <a href="game/faq/2/2">Energie</a>.</li>
         <li><b>Deuteriumsynthesizer</b> tot niveau 2. Deuterium is brandstof en is nodig voor verschillende onderzoeken.</li>
-        <li><b>Robotfabriek</b> tot niveau 2. Ze is vereist voor de Werf en verkort elke latere bouw. Bouw daarna een <b>Onderzoekslab</b> (niveau 1).</li>
+        <li><b>Robotfabriek</b> tot niveau 2. Je hebt haar nodig voor de Werf en ze versnelt alle latere bouw. Bouw daarna een <b>Onderzoekslab</b> (niveau 1).</li>
         <li>Voordat je uitlogt, vul je de wachtrijen met lange opdrachten. Grondstoffen die je al hebt uitgegeven, kunnen niet worden geplunderd; zie <a href="game/faq/2/3">Opslag en grondstoffen beschermen</a>.</li>
         </ol>
         <h2 id="days">Dag 2 tot 4: eerste vloot en onderzoek</h2>
         <ol>
-        <li><b>Werf</b> tot niveau 2, en onderzoek <b>Verbrandingsmotor</b> 2 (vereist Energietechniek 1) en <b>Spionagetechniek</b> 2 (vereist een Onderzoekslab van niveau 3).</li>
+        <li><b>Werf</b> tot niveau 2, en onderzoek de <b>Verbrandingsmotor</b> tot niveau 2 (vereist Energietechniek 1) en <b>Spionagetechniek</b> tot niveau 2 (vereist een Onderzoekslab van niveau 3).</li>
         <li>Bouw 2 <b>Kleine vrachtschepen</b>: ze vervoeren je grondstoffen tussen planeten en plunderen later inactieve spelers; zie <a href="game/faq/4/1">Een vloot sturen</a>.</li>
         <li>Bouw een <b>Spionagesonde</b> (Werf 3, Verbrandingsmotor 3, Spionagetechniek 2). Bekijk de planeten bij jou in de buurt in de Melkwegweergave; zie <a href="game/faq/6/1">Spioneren met sondes</a>.</li>
-        <li>Bouw een handvol verdedigingseenheden, bijvoorbeeld Raketwerpers (Werf 1). Ze zijn goedkoop en stoppen aanvallen die voor de aanvaller niet de moeite waard zijn.</li>
+        <li>Bouw een handvol verdedigingseenheden, bijvoorbeeld Raketwerpers (Werf 1). Ze zijn goedkoop en maken aanvallen voor aanvallers niet de moeite waard.</li>
         <li>Laat de mijnen groeien en voeg een opslaggebouw toe voordat een grondstof vol raakt; zie <a href="game/faq/2/1">Grondstoffen en productie</a>.</li>
         </ol>
         <h2 id="days-5-7">Dag 5 tot 7: uitbreiden</h2>
         <ol>
-        <li>Onderzoek <b>Astrofysica</b> niveau 1 (vereist Spionagetechniek 3 en Impulsaandrijving 3) en stuur een <b>Kolonisatieschip</b>. Kies de plek met hulp van <a href="game/faq/colony-positions">Kolonieposities</a>.</li>
+        <li>Onderzoek <b>Astrofysica</b> niveau 1 (vereist Spionagetechniek 3, Impulsaandrijving 3 en een Onderzoekslab van niveau 3) en stuur een <b>Kolonisatieschip</b>. Kies de plek met hulp van <a href="game/faq/colony-positions">Kolonieposities</a>.</li>
         <li>Word lid van een <b>alliantie</b>. Ervaren spelers beantwoorden vragen, en een alliantie kan je beschermen; zie <a href="game/faq/9/1">Een alliantie oprichten en beheren</a>.</li>
-        <li>Let op de <a href="game/faq/10/1">beginnersbescherming</a>: die eindigt zodra je punten de grens passeren ({v:noob_points}), dus houd rekening met bezoekers.</li>
+        <li>Let op je <a href="game/faq/10/1">noobbescherming</a>: die eindigt zodra je boven {v:noob_points} punten komt, dus verwacht bezoek.</li>
         </ol>
         <p>Klaar? Ga verder met <a href="game/faq/beginner-mistakes">Veelgemaakte fouten van beginners</a>, leer hoe je <a href="game/faq/fleet-saving">je vloot redt</a> en hoe je <a href="game/faq/farming-and-raids">inactieve spelers plundert</a>. De <a href="game/faq/1/3">tutorial</a> betaalt beloningen uit voor veel van deze stappen.</p>
     '6':
       title: "Veelgemaakte fouten van beginners"
       body: |-
-        <p>Vrijwel iedereen maakt een paar van deze fouten. Ze vermijden kost dagen.</p>
+        <p>Vrijwel iedereen maakt een paar van deze fouten. Wie ze vermijdt, wint dagen.</p>
         <h2 id="economy">Economie</h2>
         <ul>
         <li><b>Geen energie.</b> Meer mijnen dan energie betekent dat elke producent gedrosseld wordt, dus je betaalt voor mijnen die niets opleveren. Controleer de energiebalans op de pagina Grondstoffen; zie <a href="game/faq/2/2">Energie</a>.</li>
@@ -145,16 +145,16 @@ questions:
         </ul>
         <h2 id="fleet">Vloot</h2>
         <ul>
-        <li><b>De vloot thuis laten als je offline bent.</b> Een vloot die op een planeet staat, kan worden vernietigd en geplunderd. Stuur hem weg; zie <a href="game/faq/fleet-saving">Vloot redden</a>.</li>
+        <li><b>De vloot thuis laten als je offline bent.</b> Een vloot op een planeet kan worden vernietigd en geplunderd. Stuur hem weg; zie <a href="game/faq/fleet-saving">Vloot redden</a>.</li>
         <li><b>Met één sonde op een sterke planeet spioneren.</b> Je krijgt weinig informatie en kunt de sonde verliezen. Stuur er meer; zie <a href="game/faq/6/1">Spioneren met sondes</a>.</li>
         <li><b>De brandstof niet controleren.</b> Lange vluchten op 100&nbsp;% snelheid kosten veel deuterium. De pagina Vloot toont de kosten voordat je bevestigt; zie <a href="game/faq/4/2">Snelheid, vluchttijd en brandstof</a>.</li>
         <li><b>Aanvallen zonder simulatie.</b> Draai eerst de Simulator; zie <a href="game/faq/5/6">Simulator en gevechtsrapporten</a>.</li>
-        <li><b>Aanvallen op spelers die veel sterker zijn.</b> Zij slaan terug, en jij kunt vogelvrij worden; zie <a href="game/faq/10/1">Beginnersbescherming en vogelvrijen</a>.</li>
+        <li><b>Aanvallen op spelers die veel sterker zijn.</b> Zij slaan terug, en jij kunt vogelvrij worden; zie <a href="game/faq/10/1">Noobbescherming en vogelvrije spelers</a>.</li>
         </ul>
         <h2 id="research">Onderzoek en planning</h2>
         <ul>
         <li><b>Een beetje van alles onderzoeken.</b> Kies een richting: eerst economie en Verbrandingsmotor, dan Astrofysica.</li>
-        <li><b>De wachtrijen negeren.</b> Gebouwen, onderzoek en schepen hebben aparte wachtrijen; gebruik alle drie; zie <a href="game/faq/1/1">Je eerste stappen</a>.</li>
+        <li><b>De wachtrijen negeren.</b> Gebouwen, onderzoek en schepen hebben aparte wachtrijen. Gebruik ze alle drie; zie <a href="game/faq/1/1">Je eerste stappen</a>.</li>
         <li><b>De regels negeren.</b> Meerdere accounts, pushen en handelsmisbruik worden automatisch gecontroleerd; zie <a href="game/faq/10/5">Pushen en handelslimieten</a>.</li>
         <li><b>Alleen blijven.</b> Allianties bieden hulp, gedeelde spionagerapporten en bescherming; zie <a href="game/faq/9/1">Allianties</a>.</li>
         </ul>
@@ -162,7 +162,7 @@ questions:
     '7':
       title: "Woordenlijst van spelersjargon"
       body: |-
-        <p>Spelers gebruiken veel afkortingen in chat, alliantieberichten en fora. Hier zijn de gebruikelijke, van A tot Z.</p>
+        <p>Spelers gebruiken veel afkortingen in chat, alliantieberichten en fora. Dit zijn de gangbare.</p>
         <table class="faq-table">
         <tr><th>Term</th><th>Betekenis</th></tr>
         <tr><td>ABM</td><td>Anti-ballistische raket, hier de Onderscheppingsraket, zie <a href="game/faq/5/5">Raketten</a>.</td></tr>
@@ -174,28 +174,28 @@ questions:
         <tr><td>Bunker</td><td>Een planeet met veel verdediging en weinig grondstoffen.</td></tr>
         <tr><td>CS</td><td>Kolonisatieschip.</td></tr>
         <tr><td>DF</td><td>Puinveld, zie <a href="game/faq/4/4">Puinvelden en recyclen</a>.</td></tr>
-        <tr><td>Deathstar, RIP</td><td>Ster des Doods, het grootste schip; ook gebruikt om manen te vernietigen. RIP = "Rust in stukken".</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Ster des Doods, de klassieke maanvernietiger. RIP = "Rust in stukken".</td></tr>
         <tr><td>Deut, deuti</td><td>Deuterium.</td></tr>
         <tr><td>Expo</td><td>Expeditie, zie <a href="game/faq/8/1">Een expeditie sturen</a>.</td></tr>
         <tr><td>Farm, farming</td><td>Regelmatig inactieve spelers plunderen, zie <a href="game/faq/farming-and-raids">Farmen en aanvallen</a>.</td></tr>
         <tr><td>FS, fleet save</td><td>De vloot wegsturen zodat hij niet kan worden aangevallen, zie <a href="game/faq/fleet-saving">Vloot redden</a>.</td></tr>
         <tr><td>Gala, sys</td><td>Melkweg en systeem in de coördinaten melkweg:systeem:positie.</td></tr>
-        <tr><td>HC, LC, SC</td><td>Grote vrachtschip en Klein vrachtschip. SC (small cargo) is een oude naam voor het Klein vrachtschip.</td></tr>
+        <tr><td>HC, LC, SC</td><td>Groot vrachtschip en Klein vrachtschip. SC (small cargo) is een oude naam voor het Klein vrachtschip.</td></tr>
         <tr><td>HF, LF</td><td>Zwaar gevechtsschip en Licht gevechtsschip. Niet te verwarren met "lf" hieronder.</td></tr>
         <tr><td>(i), (I)</td><td>Inactief voor {v:inactive_days} dagen / {v:inactive_long_days} dagen, zie <a href="game/faq/11/2">Inactiviteit</a>. Inactieve spelers zijn de gebruikelijke farmdoelen.</td></tr>
         <tr><td>IPM</td><td>Interplanetaire raket.</td></tr>
         <tr><td>Lab</td><td>Onderzoekslab.</td></tr>
-        <tr><td>MSE</td><td>Metal Standard Exchange: waardeert kristal en deuterium in metaal om grondstoffen en handel te vergelijken.</td></tr>
-        <tr><td>Moonshot</td><td>Aanval of vlootbeweging naar een maan, vaak om de maankans met een grote strijd te verhogen, zie <a href="game/faq/7/1">Hoe manen ontstaan</a>.</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: kristal en deuterium gewaardeerd in metaal, om grondstoffen en ruilen te vergelijken.</td></tr>
+        <tr><td>Moonshot</td><td>Een bewust uitgevochten grote veldslag om een maan te maken, zie <a href="game/faq/7/1">Hoe manen ontstaan</a>.</td></tr>
         <tr><td>Ninja</td><td>Puin of buit grijpen die een andere speler net wilde nemen.</td></tr>
-        <tr><td>Noob protection</td><td>Puntgebaseerde bescherming voor kleine spelers, zie <a href="game/faq/10/1">Beginnersbescherming</a>. In de melkwegweergave aangeduid met N.</td></tr>
-        <tr><td>Outlaw</td><td>Een zwakke speler die een veel sterkere aanviel en enkele dagen zijn bescherming verloor.</td></tr>
+        <tr><td>Noobbescherming</td><td>Puntgebaseerde bescherming voor kleine spelers, zie <a href="game/faq/10/1">Noobbescherming</a>. In de melkwegweergave aangeduid met N.</td></tr>
+        <tr><td>Outlaw, vogelvrij</td><td>Een zwakke speler die een veel sterkere aanviel en enkele dagen zijn noobbescherming kwijt is.</td></tr>
         <tr><td>Phalanx</td><td>Sensor phalanx op een maan, toont vlootbewegingen, zie <a href="game/faq/7/3">Sensor phalanx</a>.</td></tr>
         <tr><td>Push</td><td>Grondstoffen of schepen naar een andere speler sturen; tegen de regels, zie <a href="game/faq/10/5">Pushen</a>.</td></tr>
         <tr><td>Rec, recs</td><td>Recycler(s), zie <a href="game/faq/4/4">Recyclen</a>.</td></tr>
-        <tr><td>Saven</td><td>Duits voor vloot redden.</td></tr>
+        <tr><td>Saven</td><td>Duits jargon voor fleet save.</td></tr>
         <tr><td>Sat</td><td>Zonne-energiesatelliet.</td></tr>
-        <tr><td>Spio, probe</td><td>Spionagesonde of de spionagemissie, zie <a href="game/faq/6/1">Spioneren</a>.</td></tr>
+        <tr><td>Spio, probe</td><td>Spionagesonde of de missie Spioneren, zie <a href="game/faq/6/1">Spioneren</a>.</td></tr>
         <tr><td>VM</td><td>Vakantiemodus, zie <a href="game/faq/10/4">Vakantiemodus</a>.</td></tr>
         </table>
         <p>"lf" komt ook voor als "looking for", bijvoorbeeld "lf alliance". De betekenis hangt af van de context.</p>
@@ -219,19 +219,19 @@ questions:
     '2':
       title: "Energie"
       body: |-
-        <p>Mijnen verbruiken energie; de pagina Grondstoffen toont de geproduceerde en gebruikte energie. Als het verbruik de productie overtreft, wordt <b>elke producent gedrosseld</b> tot geproduceerd / nodig van zijn normale opbrengst, dus een energietekort kost je metaal, kristal en deuterium evenzeer.</p>
+        <p>Mijnen verbruiken energie; de pagina Grondstoffen toont de geproduceerde en gebruikte energie. Als het verbruik de productie overtreft, vertraagt <b>elke producent</b> tot geproduceerd / nodig van zijn normale opbrengst, dus een energietekort kost je metaal, kristal en deuterium net zo goed.</p>
         <h2 id="sources">Bronnen</h2>
         <ul>
         <li><b>Zonne-energiecentrale</b>: goedkoop, geen bedrijfskosten. Bouw hem als eerste.</li>
         <li><b>Fusiecentrale</b>: verbrandt deuterium. Energie = 30 x niveau x (1,05 + 0,01 x niveau Energietechniek)^niveau, dus Energietechniek maakt hem beter.</li>
-        <li><b>Zonne-energiesatellieten</b>: gebouwd in de Hangar, geen velden nodig; de energie hangt af van de temperatuur van de planeet. Ze kunnen worden neergeschoten, dus ze tellen als schepen in gevechten.</li>
+        <li><b>Zonne-energiesatellieten</b>: gebouwd op de Werf, geen velden nodig; de energie hangt af van de temperatuur van de planeet. Ze kunnen worden neergeschoten, dus ze tellen als schepen in gevechten.</li>
         </ul>
     '3':
       title: "Opslag en grondstoffen beschermen"
       body: |-
         <p>Elke grondstof heeft een opslagcapaciteit (10.000 eenheden zonder opslaggebouw) die snel groeit met het niveau van de Metaalopslag, Kristalopslag en Deuteriumtank.</p>
         <h2 id="stash">Bescherming tegen aanvallen</h2>
-        <p>Als het universum de grondstofreserve gebruikt, beschermt elk opslagniveau 1&nbsp;% van de dagelijkse productie van die grondstof op de planeet tegen plunderen, tot 10&nbsp;% (opslagniveau 10). Daarnaast kan een aanval nooit meer dan de helft nemen van een grondstof die op de planeet aanwezig is; zie <a href="game/faq/5/2">Buit</a>.</p>
+        <p>Als het universum de grondstofreserve gebruikt, beschermt elk opslagniveau 1&nbsp;% van de dagelijkse productie van die grondstof op de planeet tegen plunderen, tot 10&nbsp;% (opslagniveau 10). Daarbovenop neemt een aanval nooit meer dan de helft van een grondstof op de planeet; zie <a href="game/faq/5/2">Buit</a>.</p>
         <p>De beste bescherming blijft om grondstoffen uit te geven voordat je uitlogt, of ze in een wachtrij te houden.</p>
     '4':
       title: "Gebouwen bouwen"
@@ -254,7 +254,7 @@ questions:
     '6':
       title: "Kolonies"
       body: |-
-        <p>Koloniseer vrije planeten met een <b>Kolonisatieschip</b> (missie Kolonisatie). Het schip wordt opgebruikt en verandert in de nieuwe kolonie. Je hebt het onderzoek Astrofysica nodig.</p>
+        <p>Koloniseer vrije planeten met een <b>Kolonisatieschip</b> (missie Koloniseren). Het schip wordt opgebruikt en verandert in de nieuwe kolonie. Je hebt het onderzoek Astrofysica nodig.</p>
         <h2 id="limit">Hoeveel planeten</h2>
         <p>Het totaal aantal planeten (inclusief je thuisplaneet) is {v:planets_start} + niveau Astrofysica / {v:astro_per_planet}, naar boven afgerond, met een maximum van {v:planets_max} planeten. Met de standaardinstellingen geeft dat:</p>
         <p>Niveaus 1-2 = 2 planeten, 3-4 = 3, 5-6 = 4, 7-8 = 5, 9-10 = 6, 11-12 = 7, 13-14 = 8, 15-16 = 9, 17-18 = 10, 19-20 = 11, 21+ = 12.</p>
@@ -296,7 +296,7 @@ questions:
         <li><b>Posities 4 tot 12</b> zijn open vanaf Astrofysica niveau 1 en hebben de meeste velden; 7 tot 9 zijn het grootst. Goed voor mijnen en als hoofdkolonie.</li>
         <li><b>Posities 13 tot 15</b> zijn koud: de beste Deuteriumsynthesizers, maar klein. Posities 1 tot 3 zijn heet, goed voor satellieten, en vragen meer Astrofysica. Zie <a href="game/faq/2/6">Kolonies</a> voor de niveaus.</li>
         <li>Kies een stelsel dicht bij je thuisplaneet: kortere vluchten besparen brandstof.</li>
-        <li>Een willekeurige kolonie kan armer zijn dan gemiddeld. Velden kun je verhogen met de Terraformer.</li>
+        <li>Latere kolonies zijn willekeurig en kunnen onder het gemiddelde liggen. De Terraformer voegt velden toe.</li>
         </ul>
         <p>Het aantal planeten dat je mag bezitten hangt af van Astrofysica ({v:planets_start} + niveau / {v:astro_per_planet}, naar boven afgerond, hooguit {v:planets_max}), dus elke plek telt: verspil er geen aan een kleine planeet. Plan de eerste kolonie samen met de <a href="game/faq/first-week">eerste week</a>.</p>
   '3':
@@ -351,7 +351,7 @@ questions:
         <li>Een vloot vliegt zo snel als het <b>langzaamste schip</b>.</li>
         <li>Scheepssnelheid = basissnelheid x (1 + 0,1 / 0,2 / 0,3 x niveau aandrijving) voor de beste aandrijving die het schip kan gebruiken; zie <a href="game/faq/3/2">technologieën</a>.</li>
         <li>Vluchttijd = (3500 / (snelheid&nbsp;% x 0,1) x wortel van (afstand x 10 / vlootsnelheid) + 10) / vlootsnelheid van het universum. Het minimum is 5 seconden.</li>
-        <li>De afstand groeit met het aantal melkwegstelsels en systemen dat je passeert; dezelfde melkweg en hetzelfde systeem zijn veel korter dan een ander systeem.</li>
+        <li>De afstand groeit met het aantal melkwegstelsels en systemen dat je passeert; vliegen binnen hetzelfde systeem is veel korter dan naar een ander systeem.</li>
         <li>Het brandstofverbruik stijgt sneller dan de vluchttijd daalt: langzamer vliegen bespaart deuterium. Elk niveau Brandstofefficiëntie verlaagt het verbruik met 2&nbsp;%.</li>
         </ul>
         <p>Sommige universa zijn rond (systemen of melkwegstelsels lopen aan de randen door). De pagina Vloot houdt daar al rekening mee in de berekening.</p>
@@ -366,7 +366,7 @@ questions:
         <tr><td>Stationeren</td><td>je eigen planeten of manen</td><td>Schepen en lading blijven daar; geen terugvlucht.</td></tr>
         <tr><td>Vasthouden</td><td>planeet van een alliantielid of vriend</td><td>De vloot wacht en verdedigt de planeet; zie <a href="game/faq/9/4">Vasthouden</a>.</td></tr>
         <tr><td>Overdracht</td><td>planeet van een alliantielid of vriend</td><td>Geeft schepen en lading weg; ze komen niet terug.</td></tr>
-        <tr><td>Spionage</td><td>planeet of maan van een andere speler</td><td>Alleen een vloot van sondes kan spioneren; zie <a href="game/faq/6/1">Spionage</a>.</td></tr>
+        <tr><td>Spioneren</td><td>planeet of maan van een andere speler</td><td>Alleen een vloot van sondes kan spioneren; zie <a href="game/faq/6/1">Spioneren</a>.</td></tr>
         <tr><td>Kolonisatie</td><td>vrije planeetpositie</td><td>Heeft een Kolonisatieschip nodig; zie <a href="game/faq/2/6">Kolonies</a>.</td></tr>
         <tr><td>Recyclen</td><td>puinveld</td><td>Heeft Recyclers nodig; zie <a href="game/faq/4/4">Recyclen</a>.</td></tr>
         <tr><td>Vernietigen</td><td>een maan</td><td>Heeft Sterren des Doods nodig; zie <a href="game/faq/7/5">Maan vernietigen</a>.</td></tr>
@@ -395,10 +395,10 @@ questions:
         <li>Als de oprichter van een ACS-aanval terugroept, wordt de hele groep teruggeroepen. Aansluitende vloten roepen alleen zichzelf terug.</li>
         </ul>
     '6':
-      title: "Vlootmakelaar, Marktplaats en overdrachten"
+      title: "Vlootmarkt, Marktplaats en overdrachten"
       body: |-
-        <h2 id="dealer">Vlootmakelaar</h2>
-        <p>De Vlootmakelaar koopt schepen van je op voor hun grondstofkosten min een commissie ({v:trade_fee}&nbsp;%). Alleen een ingestelde lijst schepen kan worden verkocht (standaard van het Klein vrachtschip tot en met de Gevechtskruiser, zonder de grootste schepen). Hij is niet beschikbaar in de vakantiemodus.</p>
+        <h2 id="dealer">Vlootmarkt</h2>
+        <p>De Vlootmarkt koopt schepen van je op voor hun grondstofkosten min een commissie ({v:trade_fee}&nbsp;%). Alleen een ingestelde lijst schepen kan worden verkocht (standaard van het Klein vrachtschip tot en met de Slagkruiser, zonder de grootste schepen). Hij is niet beschikbaar in de vakantiemodus.</p>
         <h2 id="market">Marktplaats</h2>
         <p>Spelers bieden grondstoffen of schepen aan en stellen hun prijs in andere grondstoffen. Handel wordt geleverd door vloten die naar de handelspositie van het systeem van het aanbod vliegen (positie 17 in systemen met 15 planeten, missie Handel). De referentieprijzen komen uit voltooide handel van de afgelopen 7 dagen (begrensd tussen 0,5 en 5).</p>
         <h2 id="transfer">Overdracht</h2>
@@ -413,21 +413,21 @@ questions:
         <li><b>Stationeren</b> op je eigen planeet of maan. De schepen blijven daar en er is geen terugvlucht nodig; zie <a href="game/faq/4/3">Alle missies in één overzicht</a>. Een maan is een goed doel: daar valt niets te plunderen.</li>
         <li><b>Transport</b> met grondstoffen. Dit haalt ook je grondstoffen van de planeet weg en brengt de vloot terug naar het vertrekpunt.</li>
         <li><b>Expeditie</b>: de vloot is urenlang weg en brengt misschien iets mee (of ontmoet piraten); zie <a href="game/faq/8/1">Een expeditie sturen</a>. Na aankomst kun je hem niet meer terugroepen.</li>
-        <li>Kies een vlucht die eindigt <b>nadat</b> je naar verwachting weer online bent, en vergelijk de terugkeertijd van de vloot met het tijdstip van de dreiging.</li>
+        <li>Kies een vlucht die eindigt <b>nadat</b> je weer online bent, en vergelijk de terugkeertijd van de vloot met de dreiging.</li>
         </ul>
         <h2 id="cost">Timing en deuterium</h2>
         <p>Een vlucht kost deuterium, en een trage vlucht kost veel minder. Het brandstofverbruik stijgt sneller dan de snelheid: op dezelfde route heeft 50&nbsp;% iets meer dan de helft van de brandstof van 100&nbsp;% nodig, en 10&nbsp;% ongeveer 30&nbsp;% (zie <a href="game/faq/4/2">Snelheid, vluchttijd en brandstof</a>). Een langzamere vlucht houdt de vloot ook langer weg, en dat is precies het doel van FS. Houd wat deuterium op de planeet, anders kun je niets sturen.</p>
-        <h2 id="caveats">Falanx, ACS en terugroepen</h2>
+        <h2 id="caveats">Sensor phalanx, ACS en terugroepen</h2>
         <ul>
         <li>Een <b>Sensor phalanx</b> toont vloten die vanaf een planeet vertrekken of ernaartoe vliegen; zie <a href="game/faq/7/3">Sensor phalanx</a>. Een aanvaller kan je vloot zien en wachten tot hij terugkeert. Stationeringen worden niet getoond; uitgaande en terugkerende vluchten wel.</li>
         <li>Een <b>ACS-aanval</b> komt samen aan met de langzaamste vloot en kan langer duren dan een enkele vlucht; zie <a href="game/faq/9/3">ACS</a>.</li>
         <li>Je kunt een vloot <b>terugroepen</b> tijdens de vlucht, niet nadat hij is aangekomen; zie <a href="game/faq/4/5">Vloten terugroepen</a>. Een teruggeroepen vloot keert terug in de tijd die hij al heeft gevlogen.</li>
-        <li>Maan en Sprongpoort: de Sprongpoort verplaatst schepen direct tussen twee eigen manen; zie <a href="game/faq/7/4">Sprongpoort</a>.</li>
+        <li>Een Sprongpoort verplaatst schepen direct tussen twee eigen manen; zie <a href="game/faq/7/4">Sprongpoort</a>.</li>
         </ul>
         <h2 id="tips">Tips</h2>
         <ul>
         <li>Geef grondstoffen uit in plaats van ze te sparen: ze zijn de buit. Zet lange bouwopdrachten in de wachtrijen.</li>
-        <li>Verdediging blijft staan en vecht; een elders gered vloot helpt haar niet. De vakantiemodus beschermt een account volledig, zie <a href="game/faq/10/4">Vakantiemodus</a>, maar alleen als er geen vloten onderweg zijn.</li>
+        <li>Verdediging blijft staan en vecht; een elders geredde vloot helpt haar niet. De vakantiemodus beschermt een account volledig, zie <a href="game/faq/10/4">Vakantiemodus</a>, maar alleen als er geen vloten onderweg zijn.</li>
         </ul>
   '5':
     category: "Gevechten"
@@ -455,7 +455,7 @@ questions:
         <li>de rest met deuterium,</li>
         <li>eventuele overgebleven ruimte wordt opnieuw gevuld met metaal (de helft) en kristal.</li>
         </ol>
-        <p>Per grondstof kan maximaal <b>de helft van de voorraad op de planeet</b> worden meegenomen. Verdere grenzen: het beschermde deel uit de <a href="game/faq/2/3">opslag</a> (indien ingeschakeld). Spelers met een zeer slechte eerregistratie kunnen voor meer dan de helft worden geplunderd; zie <a href="game/faq/5/7">Eerpunten</a>.</p>
+        <p>Per grondstof kan maximaal <b>de helft van de voorraad op de planeet</b> worden meegenomen. Een andere grens is het deel dat de <a href="game/faq/2/3">opslag</a> beschermt (indien ingeschakeld). Spelers met een zeer slechte eerregistratie kunnen voor meer dan de helft worden geplunderd; zie <a href="game/faq/5/7">Eerepunten</a>.</p>
         <p>Piratenbases vormen de uitzondering: als je er een aanvalt, neem je alles mee wat de capaciteit toelaat.</p>
     '3':
       title: "Puin, wrakken en het Reparatiedok"
@@ -492,12 +492,12 @@ questions:
     '6':
       title: "Simulator en gevechtsrapporten"
       body: |-
-        <p>De <b>Simulator</b> laat een gevecht lopen met de technologieën en vloten die je invoert, en toont de uitkomst en de verliezen. Spionagerapporten linken er met één klik naartoe. Gesimuleerde gevechten gelden dezelfde regels als echte, maar door de toeval (snelvuur, explosies) kunnen de uitkomsten iets afwijken van het echte gevecht; draai het meerdere keren voor een schatting.</p>
-        <p>Echte gevechtsrapporten worden in je berichten bewaard en hebben een openbare link, zodat je ze kunt delen. De Eregalerij toont de grootste gevechten van het universum.</p>
+        <p>De <b>Simulator</b> laat een gevecht lopen met de technologieën en vloten die je invoert, en toont de uitkomst en de verliezen. Spionagerapporten linken er met één klik naartoe. Gesimuleerde gevechten volgen dezelfde regels als echte. Door toeval (snelvuur, explosies) kan de echte uitkomst iets afwijken, dus draai hem meerdere keren voor een schatting.</p>
+        <p>Echte gevechtsrapporten worden in je berichten bewaard en hebben een openbare link, zodat je ze kunt delen. De Gevechtshal toont de grootste gevechten van het universum.</p>
     '7':
-      title: "Eerpunten"
+      title: "Eerepunten"
       body: |-
-        <p>Als het universum eerpunten gebruikt, geven eerlijke gevechten van 1 tegen 1 beide spelers eerpunten, terwijl het aanvallen van een duidelijk zwakkere speler de aanvaller punten kost.</p>
+        <p>Als het universum eerepunten gebruikt, geven eerlijke gevechten van 1 tegen 1 beide spelers eerepunten, terwijl het aanvallen van een duidelijk zwakkere speler de aanvaller punten kost.</p>
         <ul>
         <li><b>Eervol</b> (beiden krijgen punten): de aanvaller heeft niet meer punten dan de verdediger en is militair niet meer dan twee keer zo sterk, of de verdediger is een bekende bandiet.</li>
         <li><b>Oneervol</b> (de aanvaller verliest punten): de militaire score van de aanvaller is meer dan twee keer die van de verdediger (en het verschil is meer dan 10 punten), terwijl de verdediger een goede eerrang heeft.</li>
@@ -516,24 +516,24 @@ questions:
         <ul>
         <li>In de Melkweg zijn spelers met <b>(i)</b> zeven dagen weg geweest en met <b>(I)</b> 28 dagen; zie <a href="game/faq/11/2">Inactiviteit</a>. De filters van de melkweg kunnen alleen inactieve spelers tonen en de vakantiemodus verbergen.</li>
         <li>Bespioneer ze. Het rapport toont grondstoffen, en bij voldoende sondes ook vloot en verdediging; zie <a href="game/faq/6/1">Spioneren met sondes</a>. Sla doelen met verdediging of schepen die je niet kunt verslaan over; test met de <a href="game/faq/5/6">Simulator</a>.</li>
-        <li>Spelers die beschermd zijn (N of S) of in de vakantiemodus staan, kunnen niet worden aangevallen; zie <a href="game/faq/10/1">Beginnersbescherming</a>. Planeten van actieve spelers kunnen zich verdedigen, dus controleer het rapport opnieuw vóór elke aanval.</li>
+        <li>Spelers die beschermd zijn (N of S) of in de vakantiemodus staan, kunnen niet worden aangevallen; zie <a href="game/faq/10/1">Noobbescherming</a>. Planeten van actieve spelers kunnen zich verdedigen, dus controleer het rapport opnieuw vóór elke aanval.</li>
         </ul>
         <h2 id="cargo">Ladingberekening</h2>
         <p>Een winnende aanvaller kan maximaal de <b>helft</b> van elke grondstof op de planeet meenemen, beperkt door de vrije capaciteit van de overlevende schepen; zie <a href="game/faq/5/2">Buit</a>. Standaardcapaciteiten: Klein vrachtschip 5.000, Groot vrachtschip 25.000, Recycler 20.000, Kruiser 800, Slagschip 1.500; spionagesondes dragen niets.</p>
-        <p>Voorbeeld: een planeet heeft 200.000 metaal, 100.000 kristal en 50.000 deuterium. Je kunt maximaal 100.000 + 50.000 + 25.000 = 175.000 meenemen, wat 35 Kleine vrachtschepen of 7 Grote vrachtschepen vraagt. Metaal wordt eerst geladen (tot een derde van de capaciteit) en de overgebleven ruimte wordt opnieuw gevuld met metaal en kristal, dus een iets grotere vloot kwaad niet. Stuur ongeveer wat je nodig hebt: lege ruimte is verspilde brandstof. Het rapport van de spionagemissie en de farmlijst tonen de benodigde schepen.</p>
+        <p>Voorbeeld: een planeet heeft 200.000 metaal, 100.000 kristal en 50.000 deuterium. Je kunt maximaal 100.000 + 50.000 + 25.000 = 175.000 meenemen, wat 35 Kleine vrachtschepen of 7 Grote vrachtschepen vraagt. Metaal wordt eerst geladen (tot een derde van de capaciteit) en de overgebleven ruimte wordt opnieuw gevuld met metaal en kristal, dus een iets grotere vloot kan geen kwaad. Stuur ongeveer wat je nodig hebt: lege ruimte is verspilde brandstof. Het spionagerapport en de farmlijst tonen de benodigde schepen.</p>
         <h2 id="profit">Winst en brandstof</h2>
         <p>Trek het deuterium voor de reis af van de buit. Nabije doelen met een langzamere snelheid zijn het goedkoopst; zie <a href="game/faq/4/2">Snelheid, vluchttijd en brandstof</a>. Tegen een planeet zonder vloot en verdediging verlies je niets. Als er aan beide kanten schepen sneuvelen, ontstaat een puinveld dat Recyclers kunnen ophalen; zie <a href="game/faq/4/4">Puinvelden en recyclen</a>.</p>
         <h2 id="bash">Bashlimiet</h2>
         <p>Je kunt dezelfde planeet hooguit <b>{v:bash_planet} keer per 24 uur</b> aanvallen; inactieve doelen vallen er niet onder; zie <a href="game/faq/10/2">Bashlimiet</a>. Inactieve spelers komen na een tijd vaak weer online: controleer de status voor elke aanval. Bespioneer vlak voor de aanval opnieuw.</p>
         <p>De <a href="game/faq/farm-list">farmlijst</a> bewaart het laatste spionagerapport van elk doel met buit, verdediging en de benodigde schepen, zodat je met één klik een aanval kunt sturen. Meer over jargon vind je in de <a href="game/faq/glossary">Woordenlijst</a>; wil je je eigen vloot veilig houden, lees dan <a href="game/faq/fleet-saving">Vloot redden</a>.</p>
   '6':
-    category: "Spionage"
+    category: "Spioneren"
     '1':
       title: "Spioneren met sondes"
       body: |-
-        <p>Alleen een vloot die uit <b>alleen Spionagesondes</b> bestaat, kan de missie Spionage uitvoeren. Je krijgt een rapport in je berichten, en het doel krijgt te horen dat er een vreemde vloot is gezien.</p>
+        <p>Alleen een vloot van <b>Spionagesondes</b> kan de missie Spioneren gebruiken. Je krijgt een rapport in je berichten, en het doel krijgt te horen dat er een vreemde vloot is gezien.</p>
         <h2 id="level">Wat het rapport toont</h2>
-        <p>Grondstoffen zijn altijd zichtbaar. Wat je verder ziet, hangt af van het aantal sondes en de niveaus Spionagetechniek van beide spelers (de jouwe <i>s</i>, die van het doel <i>t</i>): de sondes die nodig zijn voor vloten zijn n0 = (|s - t|)^2, negatief als jij het hogere niveau hebt. Verdediging heeft n0 + 1 sondes nodig, gebouwen n0 + 3 en onderzoek n0 + 5. Stuur meer sondes dan je denkt nodig te hebben.</p>
+        <p>Grondstoffen zijn altijd zichtbaar. Wat je verder ziet, hangt af van het aantal sondes en de niveaus Spionagetechniek van beide spelers (de jouwe <i>s</i>, die van het doel <i>t</i>): de sondes die nodig zijn voor vloten zijn n0 = (s - t)^2 als het niveau van het doel hoger is, en n0 = -(s - t)^2 als het jouwe hoger is, dus een paar sondes zien al veel. Verdediging heeft n0 + 1 sondes nodig, gebouwen n0 + 3 en onderzoek n0 + 5. Stuur meer sondes dan je denkt nodig te hebben.</p>
         <h2 id="risk">Contra-spionage</h2>
         <p>De planeet van het doel kan de sondes neerschieten. Kans in&nbsp;% = 2^(t - s) x sondes x (schepen en verdediging op de planeet) x 0,0025, hooguit 100. Planeten zonder schepen of verdediging schieten nooit. Verloren sondes laten puin achter. Het rapport wordt in elk geval afgeleverd.</p>
         <p>Een spionagerapport bevat een link naar de Simulator met de gegevens van het doel al ingevuld.</p>
@@ -565,14 +565,14 @@ questions:
     '2':
       title: "Gebouwen op manen"
       body: |-
-        <p>Op een maan kun je een Robotfabriek, een Werf, de drie opslaggebouwen en de gebouwen die alleen op manen kunnen, bouwen:</p>
+        <p>Op een maan kun je de Robotfabriek, de Werf en de drie opslaggebouwen bouwen. De gebouwen die alleen op manen kunnen, zijn:</p>
         <h2 id="base">Maanbasis</h2>
         <p>Elk niveau geeft 3 velden en gebruikt er één. Hij kan niet worden afgebroken. Bouw hem als eerste.</p>
         <h2 id="phalanx">Sensor phalanx</h2>
         <p>Zie <a href="game/faq/7/3">Sensor phalanx</a>.</p>
         <h2 id="gate">Sprongpoort</h2>
         <p>Zie <a href="game/faq/7/4">Sprongpoort</a>.</p>
-        <p>Manen produceren geen grondstoffen en bieden met weinig velden niet plaats aan alles: plan het veldenbudget voordat je bouwt.</p>
+        <p>Manen produceren geen grondstoffen en hebben weinig velden, dus plan je velden voordat je bouwt.</p>
     '3':
       title: "Sensor phalanx"
       body: |-
@@ -617,7 +617,7 @@ questions:
     '2':
       title: "Wat een expeditie kan vinden"
       body: |-
-        <p>Elke speler trekt gebeurtenissen uit een persoonlijk stapel kaarten die wordt geschud en aangevuld wanneer hij leeg is, zodat de frequenties op den duur overeenkomen. Het standaardstapel van 1.000 kaarten (het universum kan dat wijzigen):</p>
+        <p>Elke speler trekt gebeurtenissen uit een persoonlijke stapel kaarten die wordt geschud en aangevuld wanneer hij leeg is, zodat de frequenties op den duur overeenkomen. De standaardstapel van 1.000 kaarten (het universum kan dat wijzigen):</p>
         <table class="faq-table">
         <tr><th>Gebeurtenis</th><th>Aandeel</th><th>Details</th></tr>
         <tr><td>Grondstoffen</td><td>37&nbsp;%</td><td>Kleine, middelgrote of grote vondst. Metaal {v:expo_metal}&nbsp;%, kristal {v:expo_crystal}&nbsp;%, deuterium {v:expo_deuterium}&nbsp;% van de tijd.</td></tr>
@@ -650,7 +650,7 @@ questions:
         <li>Je kunt de alliantie aan een ander lid overdragen of ontbinden.</li>
         </ul>
     '2':
-      title: "Allianties diplomatie"
+      title: "Alliantiediplomatie"
       body: |-
         <p>Allianties kunnen elkaar pacten voorstellen; de andere kant accepteert of weigert ze. Soorten: Hoofd, Vleugel, Alliantie, Handelspact, Non-agressiepact, Oorlog, Geheime alliantie en Vrede.</p>
         <p>Pacten leggen de verhouding tussen twee allianties vast. Aanvallen tussen allianties die in <b>oorlog</b> zijn, kunnen zijn vrijgesteld van de bashlimiet (instelling van het universum), zodra de oorlog meer dan een dag geleden is aanvaard en de aanvaller niet via een accountkoppeling aan het doel is verbonden.</p>
@@ -681,38 +681,38 @@ questions:
     '5':
       title: "Vrienden"
       body: |-
-        <p>Vrienden (buddies) kunnen elkaar verzoeken sturen vanaf de pagina Vrienden of het spelerprofiel. Vrienden kunnen Vasthouden en Overdracht naar elkaar gebruiken, zijn vrijgesteld van eerwijzigingen en zien elkaar in de vriendenlijst.</p>
+        <p>Vrienden (buddies) kunnen elkaar verzoeken sturen vanaf de pagina Vrienden of een spelersprofiel. Ze kunnen Vasthouden en Overdracht op elkaar gebruiken, gevechten tussen hen veranderen de eer niet en ze staan in elkaars vriendenlijst.</p>
         <p>Als het universum dat inschakelt, worden spelers die langer dan 7 dagen offline blijven (buiten de vakantiemodus) automatisch uit vriendenlijsten en allianties verwijderd.</p>
   '10':
     category: "Bescherming en vakantie"
     '1':
-      title: "Beginnersbescherming en vogelvrijen"
+      title: "Noobbescherming en vogelvrije spelers"
       body: |-
-        <p>Bescherming is gebaseerd op <b>punten</b>. Een speler is beschermd wanneer hij {v:noob_points} punten of minder heeft <b>en</b> de andere speler meer dan {v:noob_multi} keer zoveel punten heeft. De hele bescherming kan per universum worden uitgeschakeld.</p>
+        <p>Bescherming is gebaseerd op <b>punten</b>. Een speler is beschermd wanneer die {v:noob_points} punten of minder heeft <b>en</b> de andere speler meer dan {v:noob_multi} keer zoveel punten heeft. De hele bescherming kan per universum worden uitgeschakeld.</p>
         <ul>
         <li>Ze dekt aanvallen, Alliantie-aanvallen, het vernietigen van manen, vasthouden, spioneren, raketaanvallen en scans met de Sensor phalanx.</li>
-        <li>Ze werkt in beide richtingen: als <i>jij</i> onder de puntengrens zit en de andere speler meer dan {v:noob_multi} keer jouw punten heeft, kun jij hem ook niet aanvallen (tenzij het universum het vogelvrijsysteem gebruikt, zie hieronder).</li>
-        <li>De bescherming geldt niet voor geblokkeerde spelers, en afhankelijk van het universum ook niet voor spelers die {v:inactive_days} dagen offline waren.</li>
+        <li>Ze werkt in beide richtingen: als <i>jij</i> onder de puntengrens zit en de andere speler meer dan {v:noob_multi} keer jouw punten heeft, kun je die speler ook niet aanvallen (tenzij het universum het vogelvrijsysteem gebruikt, zie hieronder).</li>
+        <li>De bescherming geldt niet voor verbannen spelers, en afhankelijk van het universum ook niet voor spelers die {v:inactive_days} dagen offline waren.</li>
         <li>De melkwegweergave markeert beschermde spelers (N = zwak, S = sterk).</li>
         </ul>
-        <h2 id="outlaw">Vogelvrijen</h2>
-        <p>Als het universum het vogelvrijsysteem gebruikt, mag een zwakke speler toch een veel sterkere aanvallen. Hij wordt dan een <b>vogelvrije</b>: de bescherming geldt voor hem dan 2 dagen niet (de eerste keer) of 7 dagen (elke volgende keer), zodat de sterke speler terug kan slaan.</p>
+        <h2 id="outlaw">Vogelvrije spelers</h2>
+        <p>Als het universum het vogelvrijsysteem gebruikt, mag een zwakke speler toch een veel sterkere aanvallen. Die wordt dan <b>vogelvrij</b>: de bescherming geldt dan 2 dagen niet (de eerste keer) of 7 dagen (elke volgende keer), zodat de sterke speler terug kan slaan.</p>
     '2':
       title: "Bashlimiet"
       body: |-
         <p>De bashlimiet stopt herhaalde aanvallen op hetzelfde doel. Je kunt dezelfde <b>planeet hooguit {v:bash_planet} keer per 24 uur</b> aanvallen (0 = geen limiet); een limiet per speler kan ook worden ingesteld (momenteel {v:bash_user}, 0 = uit). Raketaanvallen tellen mee, tenzij het universum dat uitschakelt.</p>
         <ul>
         <li>Meerdere vloten van één ACS-groep tellen als één aanval.</li>
-        <li>Spionage met één sonde telt niet mee.</li>
+        <li>Spioneren met één sonde telt niet mee.</li>
         <li>Inactieve doelen ({v:inactive_days} dagen) zijn niet beschermd.</li>
         <li>Als het universum "oorlog heft de bashlimiet op" heeft, tellen aanvallen tussen allianties in oorlog ook niet mee.</li>
         </ul>
     '3':
       title: "Wederopbouwbescherming"
       body: |-
-        <p>Standaard uit. Als het universum dit inschakelt (het vereist de beginnersbescherming), krijgt een speler die in één gevecht het grootste deel van zijn bezit verliest, de <b>wederopbouwbescherming</b>: meer dan 70&nbsp;% van de waarde van zijn vloot en verdediging, of meer dan 80&nbsp;% van zijn transportcapaciteit, en minstens een minimale waarde die de limiet van de beginnersbescherming volgt (hooguit 5.000.000 eenheden).</p>
+        <p>Standaard uit. Als het universum dit inschakelt (het vereist de noobbescherming), krijgt een speler die in één gevecht het grootste deel van hun bezit verliest, de <b>wederopbouwbescherming</b>: meer dan 70&nbsp;% van de waarde van hun vloot en verdediging, of meer dan 80&nbsp;% van hun transportcapaciteit, en minstens een minimale waarde die de limiet van de noobbescherming volgt (hooguit 5.000.000 eenheden).</p>
         <ul>
-        <li>Ze begint 3 uur na het gevecht (6 uur voor de spelers die hem aanvielen) en eindigt 48 uur na het gevecht. In die tijd kan hij niet worden aangevallen.</li>
+        <li>Ze begint 3 uur na het gevecht (6 uur voor de spelers die hen aanvielen) en eindigt 48 uur na het gevecht. In die tijd kunnen ze niet worden aangevallen.</li>
         <li>De speler kan ze eerder beëindigen.</li>
         <li>Ze wordt hooguit één keer per maand geactiveerd, en niet als alle tegenstanders met de verliezer zijn verbonden (zelfde IP, apparaat of multigroep, alliantie, vriend).</li>
         </ul>
@@ -721,10 +721,10 @@ questions:
       body: |-
         <p>De vakantiemodus bevriest je account terwijl je weg bent. Schakel hem in onder <b>Opties</b>.</p>
         <ul>
-        <li>Je moet <b>geen vloten</b> onderweg hebben.</li>
+        <li>Je kunt hem alleen starten als je <b>geen vloten</b> onderweg hebt.</li>
         <li>De productie stopt op alle planeten; je wachtrijen pauzeren en lopen door als je terugkomt. Vloten die bij jouw planeten vasthouden, worden naar huis gestuurd.</li>
         <li>Vijandelijke missies tegen jou draaien om (aanvallen, spioneren, raketten).</li>
-        <li>Je kunt pas uitgaan na de minimumduur ({v:vmode_hours} uur).</li>
+        <li>Je kunt er pas uit na de minimumduur ({v:vmode_hours} uur).</li>
         <li>Als je terugkomt, start de productie op alle planeten weer op 100&nbsp;%. Tijdens je afwezigheid wordt niets geproduceerd.</li>
         <li>Als het universum dit inschakelt, worden spelers in de vakantiemodus die {v:inactive_long_days} dagen offline waren, eruit verwijderd.</li>
         </ul>
@@ -734,7 +734,7 @@ questions:
       body: |-
         <p>Pushen betekent grondstoffen of schepen aan een andere speler geven (vaak een tweede account). Het is tegen de regels en wordt automatisch gecontroleerd.</p>
         <ul>
-        <li>Een transport, vasthouden of overdracht naar een andere speler wordt geweigerd als je die speler in de afgelopen 7 dagen meer waarde hebt gestuurd dan hij terugstuurde, met meer dan {v:push_limit} (in deuteriumequivalent).</li>
+        <li>Een transport, vasthouden of overdracht naar een andere speler wordt geweigerd als je die speler in de afgelopen 7 dagen meer dan {v:push_limit} (in deuteriumequivalent) meer waarde hebt gestuurd dan die terugstuurde.</li>
         <li>Marktplaatshandel moet binnen de pushtolerantie van het universum blijven (het aangeboden en het gevraagde bedrag moeten dicht bij elkaar liggen).</li>
         <li>Accounts met hetzelfde IP, apparaat of multigroep worden gekoppeld en strenger behandeld.</li>
         </ul>
@@ -776,60 +776,60 @@ questions:
         <h2 id="support">Support</h2>
         <p>Vragen over je account of bugs: open een ticket op de pagina <b>Support</b>. Lees de pagina <b>Regels</b> voordat je aanvalt, handelt of meerdere accounts gebruikt.</p>
   '12':
-    category: "Evenementen en voortgang"
+    category: "Events en voortgang"
     '1':
-      title: "Universumevenementen"
+      title: "Universumevents"
       body: |-
-        <p>Het universumteam kan geplande evenementen organiseren die voor elke speler tegelijk een paar regels veranderen. Terwijl een evenement loopt, toont een banner op het Overzicht de naam en hoe lang het duurt. Aankomende evenementen worden daar al een tijd van tevoren aangekondigd ({v:events_upcoming_hours} uur vooraf). De pagina Evenementen somt ze allemaal op.</p>
-        <h2 id="effects">Wat een evenement kan veranderen</h2>
+        <p>Het universumteam kan geplande events organiseren die voor elke speler tegelijk een paar regels veranderen. Terwijl een event loopt, toont een banner op het Overzicht de naam en hoe lang het duurt. Aankomende events worden daar al een tijd van tevoren aangekondigd ({v:events_upcoming_hours} uur vooraf). De pagina Events somt ze allemaal op.</p>
+        <h2 id="effects">Wat een event kan veranderen</h2>
         <ul>
         <li>Expeditievondsten (groter of kleiner)</li>
         <li>Vlootsnelheid</li>
-        <li>De commissie bij de Vlootmakelaar</li>
+        <li>De kosten bij de Vlootmarkt</li>
         <li>Zonne-energieopbrengst</li>
         <li>Bouw- en onderzoekssnelheid</li>
         <li>Piratensterkte en piratenbuit</li>
         </ul>
-        <p>Elk effect is een factor tussen 0,5 en 3,0 (1,0 betekent geen verandering). Een evenement kan er meerdere tegelijk veranderen.</p>
-        <h2 id="presets">Kant-en-klare evenementen</h2>
+        <p>Elk effect is een factor tussen 0,5 en 3,0 (1,0 betekent geen verandering). Een event kan er meerdere tegelijk veranderen.</p>
+        <h2 id="presets">Kant-en-klare events</h2>
         <table class="faq-table">
-        <tr><th>Evenement</th><th>Effect</th></tr>
+        <tr><th>Event</th><th>Effect</th></tr>
         <tr><td>Ionenstorm</td><td>Expeditievondsten +25 %, vlootsnelheid -15 %</td></tr>
-        <tr><td>Handelsbeurs</td><td>Commissie Vlootmakelaar -10 %</td></tr>
+        <tr><td>Handelsbeurs</td><td>Kosten Vlootmarkt -10 %</td></tr>
         <tr><td>Zonnemaximum</td><td>Zonne-energie +20 %</td></tr>
-        <tr><td>Piratenvloed</td><td>Piraten 30 % sterker, met 30 % meer buit</td></tr>
+        <tr><td>Piratenaanval</td><td>Piraten 30 % sterker, met 30 % meer buit</td></tr>
         <tr><td>Snelheidsweekend</td><td>Bouwen en onderzoek 50 % sneller, vloten 25 % sneller</td></tr>
         </table>
-        <p>Het team kan ook een speciaal evenement maken met eigen factoren. Dit zijn de startwaarden voor de kant-en-klare evenementen; het team kan ze aanpassen voordat een evenement live gaat.</p>
+        <p>Het team kan ook een speciaal event maken met eigen factoren. Dit zijn de startwaarden voor de kant-en-klare events; het team kan ze aanpassen voordat een event live gaat.</p>
         <h2 id="limits">Regels</h2>
-        <p>Een evenement duurt hooguit 14 dagen en kan tot 90 dagen vooruit worden ingepland. Het starten en eindigen van een evenement levert een nieuwsbericht op (en, als het team dat wil, een Discord-bericht). Evenementen gelden even sterk voor iedereen in het universum. Is de functie uitgeschakeld, dan verandert er niets en wordt niets getoond.</p>
-        <p>Verwant: <a href="game/faq/catch-up-and-returning">inhaalbonus en welkom terug</a>.</p>
+        <p>Een event duurt hooguit 14 dagen en kan tot 90 dagen vooruit worden ingepland. Het starten en eindigen van een event levert een nieuwsbericht op (en, als het team dat wil, een Discord-bericht). Events gelden even sterk voor iedereen in het universum. Is de functie uitgeschakeld, dan verandert er niets en wordt niets getoond.</p>
+        <p>Verwant: <a href="game/faq/catch-up-and-returning">bonus voor late instappers en welkom terug</a>.</p>
     '2':
-      title: "Inhaalbonus en welkom terug"
+      title: "Bonus voor late instappers en welkom terug"
       body: |-
         <p>Twee afzonderlijke hulpmiddelen helpen spelers die achterlopen of die na een lange pauze terugkomen. Het team kan elk ervan aan- of uitzetten en de getallen hieronder afstellen.</p>
-        <h2 id="boost">Inhaalbonus</h2>
+        <h2 id="boost">Bonus voor late instappers</h2>
         <p>Een jong account dat ver achterloopt op het gemiddelde, krijgt een bonus op de mijnproductie (metaal, kristal en deuterium). Standaard:</p>
         <ul>
         <li>De bonus begint op dag één op {v:catchup_bonus} % en neemt gelijkmatig af tot 0 binnen {v:catchup_days} dagen na registratie.</li>
         <li>Je komt ervoor in aanmerking zolang je punten lager zijn dan {v:catchup_threshold} % van het gemiddelde van de spelers die de afgelopen 7 dagen actief waren. Het gemiddelde wordt elke dag opnieuw berekend.</li>
-        <li>Zodra je punten die grens passeren, eindigt de bonus voorgoed. Later punten verliezen brengt hem niet terug.</li>
-        <li>Bots krijgen hem nooit. Accounts die een verbinding delen met een ander menselijk account, of in een multigroep zitten, krijgen niets.</li>
+        <li>Zodra je punten die grens passeren, eindigt de bonus voorgoed. Later punten verliezen brengt de bonus niet terug.</li>
+        <li>Bots krijgen de bonus nooit. Accounts die een verbinding delen met een ander menselijk account, of in een multigroep zitten, krijgen niets.</li>
         </ul>
-        <p>Zolang hij geldt, toont de pagina Grondstoffen een regel als "Inhaalbonus +30 % (eindigt over 9 dagen)".</p>
+        <p>Zolang de bonus geldt, toont de pagina Grondstoffen een regel als "Bonus voor late instappers +30 % (eindigt over 9 dagen)".</p>
         <h2 id="return">Welkom terug</h2>
         <p>Als het team dit heeft ingeschakeld en je logt in na {v:returning_days} dagen of meer weg te zijn geweest (de tijd in de vakantiemodus telt niet mee), zie je op het Overzicht een eenmalig overzicht:</p>
         <ul>
         <li>hoeveel gevechten jou betroffen en hoeveel je er verloor</li>
         <li>je rang vroeger en nu</li>
-        <li>de evenementen die lopen</li>
+        <li>de events die lopen</li>
         </ul>
         <p>Je krijgt ook een korte bescherming van {v:returning_protect_hours} uur. Gedurende die tijd kan niemand je aanvallen, bespioneren of je met raketten beschieten. De bescherming eindigt zodra jijzelf aanvalt, spioneert of raketten afvuurt. Je kunt haar hooguit eens per {v:returning_cooldown_days} dagen krijgen. Andere spelers die je proberen aan te vallen, zien een melding dat je net bent teruggekeerd en onder welkomstbescherming staat.</p>
-        <p>Vergelijk met <a href="game/faq/universe-events">universumevenementen</a>, die iedereen raken.</p>
+        <p>Vergelijk met <a href="game/faq/universe-events">universumevents</a>, die iedereen raken.</p>
     '3':
       title: "Wekelijkse contracten"
       body: |-
-        <p>Contracten zijn een paar kleine doelen die elke week wisselen. Elk heeft een voortgangsbalk en een knop Claimen zodra het klaar is. Open ze op de pagina Contracten.</p>
+        <p>Contracten zijn een paar kleine doelen die elke week wisselen. Elk heeft een voortgangsbalk en een knop Innen zodra het klaar is. Open ze op de pagina Contracten.</p>
         <h2 id="kinds">Wat contracten vragen</h2>
         <ul>
         <li>Expedities sturen</li>
@@ -843,18 +843,18 @@ questions:
         <p>Het doel schaalt mee met je punten, binnen een minimum en maximum per soort, zodat een klein account kleine doelen krijgt. Een week begint op maandag om 00:00 servertijd. Je krijgt {v:contracts_count} contracten per week, en bij twee of meer contracten is er minstens één gevechtscontract.</p>
         <h2 id="fights">Welke gevechten tellen</h2>
         <p>Gevechtscontracten tellen alleen gevechten tegen echte tegenstanders. De andere partij moet minstens 10.000 aan metaal en kristal hebben verloren, en de tegenstander mag niet jijzelf zijn, een alliantielid, een vriend, een pactpartner van je alliantie of een speler op dezelfde verbinding. Piratenbases tellen niet mee, en een gevecht waarin je eigen eenheden maar een klein deel van jouw kant vormden, ook niet.</p>
-        <h2 id="rewards">Beloningen, herwerpen en reeksen</h2>
+        <h2 id="rewards">Beloningen, vervangen en reeksen</h2>
         <ul>
-        <li>Standaard is de beloning cosmetisch: het claimen van alle contracten van een week bouwt een reeks op. Vier weken achter elkaar leveren een badge op, twaalf weken een tweede. Zie <a href="game/faq/cosmetics">badges en titels</a>.</li>
-        <li>Het team kan ook grondstofbeloningen inschakelen: een claim betaalt dan uren van de mijnproductie van je huidige planeet ({v:contracts_reward_hours} uur), tot een maximum per claim.</li>
-        <li>Je mag onafgemaakte contracten die je niet bevallen vervangen. Je hebt {v:contracts_rerolls} herwerping(en) per week.</li>
-        <li>Afgeronde contracten van vorige week blijven 48 uur na het einde van de week claimbaar.</li>
+        <li>Standaard is de beloning cosmetisch: alle contracten van een week innen bouwt een reeks op. Vier weken achter elkaar leveren een insigne op, twaalf weken een tweede. Zie <a href="game/faq/cosmetics">insignes en titels</a>.</li>
+        <li>Het team kan ook grondstofbeloningen inschakelen: een geïnd contract betaalt dan uren van de mijnproductie van je huidige planeet ({v:contracts_reward_hours} uur), tot een maximum per contract.</li>
+        <li>Je mag onafgemaakte contracten die je niet bevallen vervangen. Je hebt {v:contracts_rerolls} vervanging(en) per week.</li>
+        <li>Afgeronde contracten van vorige week blijven 48 uur na het einde van de week te innen.</li>
         </ul>
-        <p>Bots, geblokkeerde spelers en spelers in de vakantiemodus krijgen geen nieuwe contracten.</p>
+        <p>Bots, verbannen spelers en spelers in de vakantiemodus krijgen geen nieuwe contracten.</p>
     '4':
-      title: "Allianciedoelen"
+      title: "Alliantiedoelen"
       body: |-
-        <p>Een alliantie kan per week één gezamenlijk doel instellen. Alle leden helpen het te vullen, en het bereiken ervan stuurt een bericht en levert badges op. Het doel wordt op de pagina van de alliantie getoond.</p>
+        <p>Een alliantie kan per week één gezamenlijk doel instellen. Alle leden helpen het te vullen, en het bereiken ervan stuurt een bericht en levert insignes op. Het doel wordt op de pagina van de alliantie getoond.</p>
         <h2 id="set">Een doel instellen</h2>
         <p>Alleen de leider, of een lid met het beheerrecht van de alliantie, kan het doel instellen. De alliantie heeft minstens {v:goal_min_members} leden nodig. Kies één soort:</p>
         <ul>
@@ -866,24 +866,24 @@ questions:
         <h2 id="progress">Voortgang</h2>
         <p>Leden dragen automatisch bij aan het doel via wat ze doen: expedities, recyclen en gevechten. Gevechten tellen alleen tegen echte vijanden, net als bij <a href="game/faq/contracts">wekelijkse contracten</a>: niet je eigen alliantie, vrienden, pactpartners of spelers op dezelfde verbinding, en de tegenstander moet een zinvolle hoeveelheid hebben verloren.</p>
         <h2 id="reward">Het doel bereiken</h2>
-        <p>Elk lid krijgt een alliantiebericht. De alliantie houdt bij hoeveel doelen zijn voltooid. Leden krijgen een badge bij 1, 5, 10 en 25 voltooide doelen, zolang ze minstens 7 dagen eerder zijn toegetreden. Bots krijgen er geen. De badges worden getoond onder <a href="game/faq/cosmetics">badges en titels</a> en hebben geen effect op het spel zelf.</p>
-        <p>Het team kan allianciedoelen uitschakelen of het minimum aantal leden en het minimumdoel wijzigen.</p>
+        <p>Elk lid krijgt een alliantiebericht. De alliantie houdt bij hoeveel doelen zijn voltooid. Leden krijgen een insigne bij 1, 5, 10 en 25 voltooide doelen, zolang ze minstens 7 dagen eerder zijn toegetreden. Bots krijgen er geen. De insignes worden getoond onder <a href="game/faq/cosmetics">insignes en titels</a> en hebben geen effect op het spel zelf.</p>
+        <p>Het team kan alliantiedoelen uitschakelen of het minimum aantal leden en het minimumdoel wijzigen.</p>
     '5':
       title: "Seizoenen"
       body: |-
-        <p>Een seizoen is een ranglijst die een vast aantal dagen loopt ({v:season_days}). Niets in je economie wordt gereset. Wanneer een seizoen eindigt, verdienen de beste spelers van elke categorie badges en begint het volgende seizoen meteen.</p>
+        <p>Een seizoen is een ranglijst die een vast aantal dagen loopt ({v:season_days}). Niets in je economie wordt gereset. Wanneer een seizoen eindigt, verdienen de beste spelers van elke categorie insignes en begint het volgende seizoen meteen.</p>
         <h2 id="categories">Categorieën</h2>
         <table class="faq-table">
         <tr><th>Categorie</th><th>Wat telt</th></tr>
         <tr><td>Plunderaar</td><td>Grondstoffen gestolen van andere spelers</td></tr>
         <tr><td>Krijger</td><td>Waarde van vijandelijke schepen die je als aanvaller vernietigde</td></tr>
         <tr><td>Verdediger</td><td>Waarde van aanvallende schepen die je als verdediger vernietigde</td></tr>
-        <tr><td>Verkenner</td><td>Aantal expedities</td></tr>
+        <tr><td>Ontdekker</td><td>Aantal expedities</td></tr>
         <tr><td>Recycler</td><td>Metaal en kristal gerecycled uit puinvelden</td></tr>
         </table>
         <p>Het team kan afzonderlijke categorieën uitschakelen. De pagina Seizoen toont de huidige ranglijst, je rang en punten, de top 3 en het archief van vorige seizoenen.</p>
         <h2 id="prizes">Prijzen</h2>
-        <p>De top {v:season_badges_top} van elke categorie krijgt een badge. De winnaar van een categorie krijgt daarnaast een titel en een gouden naamkleur. Iedereen die een badge verdient, krijgt een bericht. Prijzen zijn cosmetisch: zie <a href="game/faq/cosmetics">badges en titels</a>. Het team kan voor categoriewinnaars een relikwie toevoegen; zie <a href="game/faq/relics">relikwieën</a>.</p>
+        <p>De top {v:season_badges_top} van elke categorie krijgt een insigne. De winnaar van een categorie krijgt daarnaast een titel en een gouden naamkleur. Iedereen die een insigne verdient, krijgt een bericht. Prijzen zijn cosmetisch: zie <a href="game/faq/cosmetics">insignes en titels</a>. Het team kan voor categoriewinnaars een relikt toevoegen; zie <a href="game/faq/relics">relikten</a>.</p>
         <h2 id="fair">Wat niet telt</h2>
         <ul>
         <li>Bots en medewerkers scoren nooit. Bots als tegenstander tellen mee voor {v:season_bot_factor} % van de score.</li>
@@ -892,36 +892,36 @@ questions:
         <li>Het herhaald farmen van dezelfde tegenstander levert steeds minder op: {v:season_pair_fights} gevechten per tegenstander en seizoen tellen volledig, latere tellen voor 10 %. Hetzelfde geldt na {v:season_daily_fights} scorende gevechten op één dag.</li>
         </ul>
     '6':
-      title: "Badges, titels en naamkleuren"
+      title: "Insignes, titels en naamkleuren"
       body: |-
-        <p>Badges, titels en naamkleuren zijn puur om mee te pronken. Ze hebben geen effect op productie, vloten of gevechten. Ze worden op je spelerskaart getoond, en je gekozen titel en naamkleur verschijnen naast je naam.</p>
+        <p>Insignes, titels en naamkleuren zijn puur om mee te pronken. Ze hebben geen effect op productie, vloten of gevechten. Ze worden op je spelerskaart getoond, en je gekozen titel en naamkleur verschijnen naast je naam.</p>
         <h2 id="sources">Waar ze vandaan komen</h2>
         <ul>
-        <li><b>Seizoenen</b>: een badge voor een topranglijstplek in een categorie, en voor de winnaar ook een titel en de gouden naamkleur "Champion-goud". Zie <a href="game/faq/seasons">seizoenen</a>.</li>
-        <li><b>Wekelijkse contracten</b>: reeksbadges voor 4 en 12 weken achter elkaar met elk contract geclaimd. Zie <a href="game/faq/contracts">contracten</a>.</li>
-        <li><b>Allianciedoelen</b>: badges voor 1, 5, 10 en 25 voltooide doelen. Zie <a href="game/faq/alliance-goals">allianciedoelen</a>.</li>
+        <li><b>Seizoenen</b>: een insigne voor een topplek in een categorie, en voor de winnaar ook een titel en de gouden naamkleur "Kampioensgoud". Zie <a href="game/faq/seasons">seizoenen</a>.</li>
+        <li><b>Wekelijkse contracten</b>: reeksinsignes voor 4 en 12 weken achter elkaar met elk contract geïnd. Zie <a href="game/faq/contracts">contracten</a>.</li>
+        <li><b>Alliantiedoelen</b>: insignes voor 1, 5, 10 en 25 voltooide doelen. Zie <a href="game/faq/alliance-goals">alliantiedoelen</a>.</li>
         </ul>
         <h2 id="choose">Kiezen wat je toont</h2>
-        <p>Open de pagina Badges. Ze toont elke badge die je hebt verdiend met de bron ervan, en laat je één titel en één naamkleur kiezen uit die je bezit (of geen). Druk op Opslaan. Je kunt niets kiezen wat je niet hebt verdiend.</p>
+        <p>Open de pagina Insignes. Die toont elk insigne dat je hebt verdiend met de bron ervan, en laat je één titel en één naamkleur kiezen uit die je bezit (of geen). Druk op Opslaan. Je kunt niets kiezen wat je niet hebt verdiend.</p>
         <h2 id="switch">Als de functie uit staat</h2>
-        <p>Het team kan badges, titels en kleuren verbergen. Verdiende beloningen blijven bewaard en verschijnen weer wanneer de functie weer aan gaat.</p>
+        <p>Het team kan insignes, titels en kleuren verbergen. Verdiende beloningen blijven bewaard en verschijnen weer wanneer de functie weer aan gaat.</p>
     '7':
-      title: "Relikwieën"
+      title: "Relikten"
       body: |-
-        <p>Relikwieën zijn zeldzame vondsten die een planeet een blijvende bonus geven. Je verzamelt ze vooral op expedities en rust ze op je planeten uit via de pagina Relikwieën.</p>
-        <h2 id="finding">Relikwieën vinden</h2>
-        <p>Een expeditie die niet verloren gaat (zwart gat, vernietigd in een gevecht) rolt één keer voor een relikwie. De basiskans is {v:relic_drop} % bij de maximale vondstwaarde van de expeditie; kleinere vloten krijgen evenredig minder, zodat een paar kleine expedities bijna niets opleveren. Een pechbescherming zorgt dat elke {v:relic_pity}e relikwie zonder zeldzaam of beter minstens zeldzaam is. Het team kan relikwieën ook uitdelen voor het vernietigen van een piratenmoederschip, het afronden van een expeditieverhaal of het winnen van een seizoenscategorie.</p>
-        <p>Relikwieën hebben vier zeldzaamheden: gewoon, ongewoon, zeldzaam en episch. Je kunt er {v:relic_inventory} bezitten. Een vondst boven de limiet wordt meteen relikwiestof.</p>
+        <p>Relikten zijn zeldzame vondsten die een planeet een blijvende bonus geven. Je verzamelt ze vooral op expedities en rust ze op je planeten uit via de pagina Relikten.</p>
+        <h2 id="finding">Relikten vinden</h2>
+        <p>Een expeditie die niet verloren gaat (zwart gat, vernietigd in een gevecht) rolt één keer voor een relikt. De basiskans is {v:relic_drop} % bij de maximale vondstwaarde van de expeditie; kleinere vloten krijgen evenredig minder, zodat een paar kleine expedities bijna niets opleveren. Een pechbescherming zorgt dat elke {v:relic_pity}e relikt zonder zeldzaam of beter minstens zeldzaam is. Het team kan relikten ook uitdelen voor het vernietigen van een piratenmoederschip, het afronden van een expeditieverhaal of het winnen van een seizoenscategorie.</p>
+        <p>Relikten hebben vier zeldzaamheden: gewoon, ongewoon, zeldzaam en episch. Je kunt er {v:relic_inventory} bezitten. Een vondst boven de limiet wordt meteen relictstof.</p>
         <h2 id="slots">Uitrusten</h2>
-        <p>Elke planeet heeft vier plekken: Kernresonator, Fusieraster, Nano-assembler en Zwaartekrachtkluis. Manen kunnen geen relikwieën bevatten. Een relikwie zit op één planeet tegelijk. Nadat je een relikwie hebt uitgerust, afgenomen of vervangen, kan hij {v:relic_cooldown_hours} uur niet opnieuw worden verplaatst.</p>
-        <p>Relikwieën geven bonussen zoals metaal-, kristal- of deuteriumproductie, energieopbrengst, kortere bouw-, werf- of onderzoekstijd, opslag, lager brandstofverbruik en grotere expeditievondsten. Relikwieën van dezelfde set geven ook setbonussen: met twee stuks op een planeet activeert de eerste bonus, met vier stuks de volgende. De totalen per planeet staan op de pagina, en elke bonus heeft een maximum.</p>
-        <h2 id="storage">Opslag, stof en herslaan</h2>
+        <p>Elke planeet heeft vier plekken: Kernresonator, Fusierooster, Nano-assembleerder en Gravitatiekluis. Manen kunnen geen relikten bevatten. Een relikt zit op één planeet tegelijk. Nadat je een relikt hebt uitgerust, afgedaan of vervangen, kan het {v:relic_cooldown_hours} uur niet opnieuw worden verplaatst.</p>
+        <p>Relikten geven bonussen zoals metaal-, kristal- of deuteriumproductie, energieopbrengst, kortere bouw-, werf- of onderzoekstijd, opslag, lager brandstofverbruik en grotere expeditievondsten. Relikten van dezelfde set geven ook setbonussen: met twee stuks op een planeet activeert de eerste bonus, met vier stuks de volgende. De totalen per planeet staan op de pagina, en elke bonus heeft een maximum.</p>
+        <h2 id="storage">Opslag, stof en hersmeden</h2>
         <ul>
-        <li><b>Vergrendel</b> een relikwie om te voorkomen dat hij per ongeluk wordt ontmanteld.</li>
-        <li><b>Ontmanteel</b> een relikwie tot relikwiestof. Dit kan niet ongedaan worden gemaakt.</li>
-        <li><b>Herslaan</b>: besteed stof en wat grondstoffen om één substat van een relikwie opnieuw te laten rollen. De nieuwe waarde kan lager zijn.</li>
+        <li><b>Vergrendel</b> een relikt zodat je het niet per ongeluk ontmantelt.</li>
+        <li><b>Ontmanteel</b> een relikt tot relictstof. Dit kan niet ongedaan worden gemaakt.</li>
+        <li><b>Hersmeden</b>: besteed stof en wat grondstoffen om één substat van een relikt opnieuw te laten rollen. De nieuwe waarde kan lager zijn.</li>
         </ul>
-        <p>Als de functie uit staat, stoppen de relikwiebonussen en -vondsten, maar blijven je relikwieën bewaard. Het team kan de kans op vondsten, de opslagruimte, de verplaatsingstijd en de totale kracht van relikwieën afstellen.</p>
+        <p>Als de functie uit staat, stoppen de relictbonussen en -vondsten, maar blijven je relikten bewaard. Het team kan de kans op vondsten, de opslagruimte, de verplaatsingstijd en de totale kracht van relikten afstellen.</p>
     '8':
       title: "Premies"
       body: |-
@@ -929,24 +929,24 @@ questions:
         <h2 id="placing">Een premie plaatsen</h2>
         <ol>
         <li>Voer de naam van het doel in en de hoeveelheid metaal, kristal en deuterium. De grondstoffen worden van de planeet genomen waarop je staat.</li>
-        <li>Er wordt een commissie van {v:bounty_fee} % van de inzet verbrand, en de inzet heeft een minimum ({v:bounty_min}).</li>
+        <li>Er wordt een toeslag van {v:bounty_fee} % van de inzet als kosten verbrand, en de inzet heeft een minimum ({v:bounty_min}).</li>
         <li>Je kunt tegelijk {v:bounty_max_open} openstaande premies hebben, en er maar één op hetzelfde doel elke {v:bounty_cooldown_hours} uur.</li>
         </ol>
-        <p>Je kunt jezelf niet als doel kiezen, bots, spelers in de vakantiemodus of geblokkeerde spelers, iemand die tegen jou beschermd is door beginners- of welkomstbescherming, of vrienden (alliantie, vrienden, pactpartners, gekoppelde accounts). Spelers onder {v:bounty_min_points} punten kunnen ook niet worden gekozen. Op elke weigering krijg je hetzelfde korte antwoord, zodat het formulier niet kan worden gebruikt om andere spelers op te zoeken. Je kunt ook geen premies plaatsen terwijl je in de vakantiemodus zit of geblokkeerd bent.</p>
-        <h2 id="hunting">Innen</h2>
-        <p>Een jager moet minstens {v:bounty_threshold} % van de huidige vlootwaarde van het doel vernietigen, en minstens de inzet maal de waardeverhouding van het team. De pagina toont de benodigde vernietigde waarde en je voortgang. Wie hem voltooit, krijgt de beloning op zijn hoofdplaneet, en de jager, de plaatser en het doel krijgen elk een bericht.</p>
+        <p>Je kunt jezelf niet als doel kiezen, bots, spelers in de vakantiemodus of verbannen spelers, iemand die tegen jou beschermd is door noob- of welkomstbescherming, of vrienden (alliantie, vrienden, pactpartners, gekoppelde accounts). Spelers onder {v:bounty_min_points} punten kunnen ook niet worden gekozen. Op elke weigering krijg je hetzelfde korte antwoord, zodat het formulier niet kan worden gebruikt om andere spelers op te zoeken. Je kunt ook geen premies plaatsen terwijl je in de vakantiemodus zit of verbannen bent.</p>
+        <h2 id="hunting">Incasseren</h2>
+        <p>Een jager moet minstens {v:bounty_threshold} % van de huidige vlootwaarde van het doel vernietigen, en minstens de inzet maal de waardeverhouding van het team. De pagina toont de benodigde vernietigde waarde en je voortgang. Wie dat voltooit, krijgt de beloning op de hoofdplaneet, en de jager, de plaatser en het doel krijgen elk een bericht.</p>
         <h2 id="expiry">Verlopen en annuleren</h2>
-        <p>Een openstaande premie duurt {v:bounty_days} dagen. Verloopt hij zonder dat hij is geclaimd, dan gaat de inzet min de commissie terug naar je hoofdplaneet. Je kunt een premie zelf annuleren met dezelfde terugbetaling, maar alleen zolang niemand er voortgang op heeft gemaakt.</p>
+        <p>Een openstaande premie duurt {v:bounty_days} dagen. Verloopt hij zonder dat iemand incasseert, dan gaat de inzet min de kosten terug naar je hoofdplaneet. Je kunt een premie zelf annuleren met dezelfde terugbetaling, maar alleen zolang niemand er voortgang op heeft gemaakt.</p>
         <p>Premies stimuleren gevechten; zie de <a href="game/faq/battle-feed">gevechtenfeed</a> voor grote gevechten die in de chat worden aangekondigd.</p>
     '9':
-      title: "Allianteoorlogen"
+      title: "Alliantieoorlogen"
       body: |-
         <p>Wanneer twee allianties via diplomatie in oorlog zijn, houdt het spel een scorebord bij voor die oorlog. De pagina van de alliantie toont actieve en vorige oorlogen.</p>
         <h2 id="how">Hoe een oorlog wordt bijgehouden</h2>
         <p>Een oorlogsrelatie die beide leiders hebben geaccepteerd, opent een scorebord. Voor elk gevecht tussen leden van de twee allianties scoort elke kant:</p>
         <ul>
         <li><b>Vernietigde waarde</b>: de metaal- en kristalwaarde die de andere alliantie verloor</li>
-        <li><b>Buit</b>: meegenomen grondstoffen (gedeeld per hoofd onder de aanvallende allianties)</li>
+        <li><b>Buit</b>: meegenomen grondstoffen (verdeeld per speler onder de aanvallers)</li>
         <li><b>Gevechten</b>: het aantal meegetelde gevechten</li>
         </ul>
         <p>Alleen menselijke spelers in allianties tellen mee. Gevechten onder een minimumwaarde aan verloren schepen ({v:war_min_value}) worden overgeslagen.</p>
@@ -958,7 +958,7 @@ questions:
       body: |-
         <p>De gevechtenfeed kondigt grote gevechten tussen spelers aan in de globale chat. Elke regel noemt beide partijen, toont hoeveel eenheden er verloren zijn en linkt naar het openbare gevechtsrapport, zodat je kunt lezen wat er is gebeurd.</p>
         <h2 id="example">Hoe een regel eruitziet</h2>
-        <p>Iets als "Alice vs Bob: 2,1 mln eenheden verloren", gevolgd door een link Rapport. Het team kan ook de coördinaten van het gevecht toevoegen.</p>
+        <p>Iets als "Alice tegen Bob: 2,1 mln eenheden verloren", gevolgd door een link Verslag. Het team kan ook de coördinaten van het gevecht toevoegen.</p>
         <h2 id="rules">Wanneer een gevecht wordt aangekondigd</h2>
         <ul>
         <li>Beide partijen samen hebben minstens {v:feed_min_units} eenheden verloren.</li>
@@ -968,11 +968,11 @@ questions:
         </ul>
         <p>De regels komen van het systeem, niet van een speler, en kunnen niet worden beantwoord. Open het rapport om te zien wat er verloren ging, en gebruik de knop Simuleren om je eigen vloot tegen dezelfde opstelling te testen. Onbekende woorden worden uitgelegd in de <a href="game/faq/glossary">woordenlijst</a>.</p>
     '11':
-      title: "Verlaten velden"
+      title: "Wrakkenvelden"
       body: |-
-        <p>Verlaten velden zijn bergingsvelden met metaal en kristal die een beperkte tijd op willekeurige lege plekken op de melkwegkaart verschijnen. Ze worden daar getoond met een tooltip die de hoeveelheid en de resterende tijd noemt.</p>
-        <h2 id="collect">Innen</h2>
-        <p>Alleen recyclers kunnen uit een verlaten veld halen. Stuur een vloot recyclers naar de plek met de missie recyclen. Kan de vloot niet alles dragen, dan blijft de rest voor de volgende vloot. Een veld verdwijnt wanneer het leeg is of wanneer zijn tijd voorbij is, samen met wat er nog op ligt.</p>
+        <p>Wrakkenvelden zijn bergingsvelden met metaal en kristal die een beperkte tijd op willekeurige lege plekken op de melkwegkaart verschijnen. Ze worden daar getoond met een tooltip die de hoeveelheid en de resterende tijd noemt.</p>
+        <h2 id="collect">Ophalen</h2>
+        <p>Alleen Recyclers kunnen uit een wrakkenveld halen. Stuur een vloot Recyclers naar de plek met de missie Recyclen. Kan de vloot niet alles dragen, dan blijft de rest voor de volgende vloot. Een veld verdwijnt wanneer het leeg is of wanneer zijn tijd voorbij is, samen met wat er nog op ligt.</p>
         <h2 id="defaults">Standaardwaarden</h2>
         <table class="faq-table">
         <tr><th>Instelling</th><th>Standaard</th></tr>
@@ -982,7 +982,7 @@ questions:
         <tr><td>Dagelijks maximum per speler</td><td>{v:derelict_daily_cap} metaal en kristal samen (0 = geen maximum)</td></tr>
         </table>
         <p>De groottes en het dagelijkse maximum worden geschaald naar de economiesnelheid van het universum. Het team kan al deze getallen wijzigen of de functie uitschakelen.</p>
-        <p>Plan een reis zoals elke andere: controleer eerst de afstand en de deuteriumkosten, en stuur genoeg recyclers. Voor de basis van recyclen zie <a href="game/faq/farming-and-raids">farmen en aanvallen</a>.</p>
+        <p>Plan een reis zoals elke andere: controleer eerst de afstand en de deuteriumkosten, en stuur genoeg Recyclers. Voor de basis van recyclen zie <a href="game/faq/farming-and-raids">farmen en aanvallen</a>.</p>
     '12':
       title: "Piratenmoederschip"
       body: |-
@@ -996,12 +996,12 @@ questions:
         <h2 id="strength">Sterkte en buit</h2>
         <p>Een moederschip is {v:mothership_strength} % waard van de gemiddelde vlootwaarde van de top 10 spelers (bots niet meegerekend), met vaste wapen-, schild- en pantsertechnologie op niveau {v:mothership_tech}, wat je eigen onderzoek ook is. Schade uit elk gevecht telt op. Wanneer het laatste schip sneuvelt, wordt de buit verdeeld naar het aandeel van elke speler in de schade en uitbetaald op de hoofdplaneet van elke deelnemer. De buit is {v:mothership_loot_hours} uur van de gemiddelde productie van de top 10 spelers.</p>
         <h2 id="timing">Timing</h2>
-        <p>Elke {v:mothership_interval_days} dagen verschijnt er een nieuw moederschip, en alleen als er geen meer leeft. Het vertrekt na {v:mothership_lifetime_hours} uur zonder buit uit te keren. Het wordt op de melkwegkaart getoond. Het team kan deelnemers ook een relikwie laten vinden; zie <a href="game/faq/relics">relikwieën</a>.</p>
-        <p>Organiseer het gevecht in je alliantie: zie <a href="game/faq/alliance-goals">allianciedoelen</a> voor andere dingen om samen te doen. Alle bovenstaande getallen kan het team afstellen, of de functie uitschakelen.</p>
+        <p>Elke {v:mothership_interval_days} dagen verschijnt er een nieuw moederschip, en alleen als er geen meer leeft. Het vertrekt na {v:mothership_lifetime_hours} uur zonder buit uit te keren. Het wordt op de melkwegkaart getoond. Het team kan deelnemers ook een relikt laten vinden; zie <a href="game/faq/relics">relikten</a>.</p>
+        <p>Organiseer het gevecht in je alliantie: zie <a href="game/faq/alliance-goals">alliantiedoelen</a> voor andere dingen om samen te doen. Alle bovenstaande getallen kan het team afstellen, of de functie uitschakelen.</p>
     '13':
       title: "Expeditieverhalen"
       body: |-
-        <p>Af en toe pikt een expeditie een zwak signaal op in plaats van een gewone vondst. Het volgen ervan leidt naar verdere expeditiepositielen en uiteindelijk naar een grote beloning.</p>
+        <p>Af en toe pikt een expeditie een zwak signaal op in plaats van een gewone vondst. Het volgen ervan leidt naar verdere expeditieposities en uiteindelijk naar een grote beloning.</p>
         <h2 id="chain">Hoe een verhaal verloopt</h2>
         <ol>
         <li><b>Signaal.</b> {v:story_chance} % van je expedities (die zonder actief verhaal) vangt een signaal op. Het rapport noemt een positie in een ander systeem van dezelfde melkweg, binnen {v:story_range} systemen.</li>
@@ -1015,7 +1015,7 @@ questions:
         <li>De beloning is een grote expeditievondst vermenigvuldigd met {v:story_reward}, maar blijft binnen de gewone expeditielimieten.</li>
         <li>Je expeditie moet precies op de opgegeven positie eindigen, dus controleer de coördinaten voordat je hem stuurt.</li>
         </ul>
-        <p>Het team kan ook een relikwie aan de laatste stap toevoegen; zie <a href="game/faq/relics">relikwieën</a>, en kan de kans, het bereik en de beloningsfactor wijzigen.</p>
+        <p>Het team kan ook een relikt aan de laatste stap toevoegen; zie <a href="game/faq/relics">relikten</a>, en kan de kans, het bereik en de beloningsfactor wijzigen.</p>
   '13':
     category: "Hulpmiddelen en community"
     '1':
@@ -1025,14 +1025,14 @@ questions:
         <h2 id="messages">Wat ze je vertelt</h2>
         <p>Haar berichten komen in categorieën:</p>
         <ul>
-        <li><b>Informatief:</b> dreigingen (vijandelijke vloten, raketten, vijandelijke sondes), gevechten, vloten, economie (energietekorten, volle opslag), bouw (afgeronde gebouwen, onderzoek, schepen, stilliggende wachtrijen), rijk (nieuwe kolonies, vrije plekken, bescherming, vakantie), community (alliantieaanvragen, markt, evenementen, contracten) en een overzicht bij terugkomst.</li>
-        <li><b>Geklets:</b> reacties op wat je doet, kleine praatjes, willekeurige opmerkingen en opmerkingen als je een tijdje niets hebt gedaan.</li>
+        <li><b>Informatief:</b> Bedreigingen (vijandelijke vloten, raketten, vijandelijke sondes), Gevecht, Vloten, Economie (energietekorten, volle opslag), Bouw (afgeronde gebouwen, onderzoek, schepen, lege wachtrijen), Rijk (nieuwe kolonies, vrije plekken, bescherming, vakantie), Community (alliantieaanvragen, markt, events, contracten) en de Terugkeerbriefing.</li>
+        <li><b>Gebabbel:</b> Reacties op wat je doet, Kletspraat, Willekeurige opmerkingen en Opmerkingen bij inactiviteit als je het scherm een tijdje met rust laat.</li>
         </ul>
         <p>Veel berichten hebben een link en een aftelling, bijvoorbeeld voor een vloot die onderweg is. Een pagina toont tegelijk maximaal drie items.</p>
-        <h2 id="briefing">Overzicht bij terugkomst</h2>
+        <h2 id="briefing">Terugkeerbriefing</h2>
         <p>Wanneer je na een paar uur weg terugkomt, vat ze samen wat er is gebeurd: aanvallen, gevechten, expedities die terug zijn, vloten die zijn teruggekeerd, afgeronde gebouwen en onderzoeken, en ongeveer hoeveel grondstoffen er zijn geproduceerd.</p>
         <h2 id="settings">Haar harder of zachter zetten</h2>
-        <p>Elke speler regelt haar in de Opties onder LYRA. Kies een voorinstelling (Uit, Alleen informatief, Gebalanceerd, Praatgraag, Alles) of vink de categorieën zelf aan. Gebalanceerd is de standaard. Kies de minimale tijd tussen geklets-opmerkingen, van 2 tot 60 minuten (standaard 10). Meldingen over je rijk worden nooit door die tijd tegengehouden.</p>
+        <p>Je regelt haar in Opties onder LYRA. Kies een voorinstelling (Uit, Alleen informatief, Gebalanceerd, Spraakzaam, Alles) of vink de categorieën zelf aan. Gebalanceerd is de standaard. Stel de Babbelpauze in, de minimale tijd tussen opmerkingen uit het Gebabbel, van 2 tot 60 minuten (standaard 10). Meldingen over je rijk worden nooit door die pauze tegengehouden.</p>
         <p>Het team kan LYRA voor het hele universum uitschakelen; dan wordt ze niet getoond.</p>
     '2':
       title: "Farmlijst"
@@ -1068,7 +1068,7 @@ questions:
         <tr><td>Vrachtschepen voor de volledige buit</td><td>Grote vrachtschepen die nodig zijn om alles mee te nemen</td></tr>
         <tr><td>Deuterium, heen en terug</td><td>Brandstof voor de reis erheen en terug met die vrachtschepen op volle snelheid</td></tr>
         <tr><td>Netto winst</td><td>Buit min die brandstof</td></tr>
-        <tr><td>Waarde vloot en verdediging</td><td>Wat het rapport bij het doel stond getoond</td></tr>
+        <tr><td>Waarde vloot en verdediging</td><td>Wat het rapport bij het doel liet zien</td></tr>
         <tr><td>Leeftijd rapport</td><td>Hoe oud de gegevens zijn</td></tr>
         </table>
         <p>Twee knoppen laten je meteen handelen: Aanval sturen (opent de pagina Vloot met het doel ingevuld) en Opnieuw spioneren.</p>
@@ -1077,9 +1077,9 @@ questions:
         <li>Het buitcijfer gebruikt het basisaandeel van de helft van de voorraad. De eerrang van het doel maakt geen deel uit van het rapport, dus een mogelijke bonus of korting is niet meegerekend.</li>
         <li>Brandstof wordt berekend op volle snelheid vanaf je huidige planeet. Lagere snelheden zijn goedkoper, en andere planeten geven andere afstanden.</li>
         <li>De planner voorspelt geen gevecht. Toont het rapport verdediging of schepen, test het gevecht dan in de simulator.</li>
-        <li>Een nieuwe productietik kan de voorraad veranderen voordat je vloot aankomt.</li>
+        <li>Nieuwe productie kan de voorraad veranderen voordat je vloot aankomt.</li>
         </ul>
-        <p>De <a href="game/faq/farm-list">farmlijst</a> toont dezelfde getallen voor al je doelen tegelijk. Voor hoe aanvallen werkt, zie <a href="game/faq/farming-and-raids">farmen en aanvallen</a>.</p>
+        <p>De <a href="game/faq/farm-list">farmlijst</a> toont dezelfde getallen voor al je doelen tegelijk. Hoe plunderen werkt, lees je in <a href="game/faq/farming-and-raids">farmen en aanvallen</a>.</p>
     '4':
       title: "Vlootsjablonen en hulp bij vlootbehoud"
       body: |-
@@ -1104,7 +1104,7 @@ questions:
         <li><b>Globaal:</b> iedereen in het universum. Het team kan dit kanaal uitzetten; dan werkt alleen de alliantiechat.</li>
         <li><b>Alliantie:</b> alleen je eigen alliantie. Je moet in een alliantie zitten, anders meldt het paneel dat.</li>
         </ul>
-        <p>De chat controleert regelmatig op nieuwe berichten en toont een badge met het aantal ongelezen berichten. Berichten worden 7 dagen bewaard. Het systeem plaatst hier ook grote gevechten; zie de <a href="game/faq/battle-feed">gevechtenfeed</a>.</p>
+        <p>De chat controleert regelmatig op nieuwe berichten en toont een teller met het aantal ongelezen berichten. Berichten worden 7 dagen bewaard. Het systeem plaatst hier ook grote gevechten; zie de <a href="game/faq/battle-feed">gevechtenfeed</a>.</p>
         <h2 id="rules">Regels van het globale kanaal</h2>
         <ul>
         <li>Je account heeft een minimale leeftijd nodig ({v:chat_min_age_hours} uur) en, als het team die instelt, een minimum aantal punten.</li>
@@ -1112,9 +1112,9 @@ questions:
         <li>Niet in hoofdletters schrijven en niet hetzelfde bericht binnen een minuut herhalen.</li>
         <li>Het team kan een langzame modus instellen: een aantal seconden tussen je berichten.</li>
         </ul>
-        <p>Alliantieleiders kunnen een langzame modus voor hun eigen kanaal instellen (10 seconden tot 5 minuten), die niet voor de leider geldt. Iedereen is aan een bepaald tempo gebonden; zie je "langzamer", wacht dan even.</p>
+        <p>Alliantieleiders kunnen een langzame modus voor hun eigen kanaal instellen (10 seconden tot 5 minuten), die niet voor de leider geldt. Er geldt ook een algemene snelheidslimiet: zie je "langzamer", wacht dan even.</p>
         <h2 id="moderation">Blokkeren, melden, moderatie</h2>
-        <p>Gebruik het menu "meer" van een bericht om een speler te blokkeren (tot 200) of het bericht te melden als spam, belediging, valsspelen of reclame, of anders, met een optionele toelichting. Je mag tegelijk 20 openstaande meldingen hebben. Moderators kunnen berichten verwijderen en een speler 24 uur dempen. Geblokkeerde of gedempte spelers kunnen niet schrijven.</p>
+        <p>Gebruik het menu "meer" van een bericht om een speler te blokkeren (tot 200) of het bericht te melden als spam, belediging, valsspelen of reclame, of anders, met een optionele toelichting. Je mag tegelijk 20 openstaande meldingen hebben. Moderators kunnen berichten verwijderen en een speler 24 uur dempen. Verbannen of gedempte spelers kunnen niet schrijven.</p>
     '6':
       title: "Stemmen voor het spel"
       body: |-
@@ -1129,7 +1129,7 @@ questions:
         <p>Dat hangt van de site af:</p>
         <ul>
         <li><b>Zonder verificatie</b> wordt de beloning uitbetaald zodra je op Stemmen drukt.</li>
-        <li><b>Met verificatie (postback)</b> komt de beloning nadat de site je stem aan het spel heeft bevestigd. Een melding op de pagina laat zien dat hij in behandeling is. Breng de stem uit op de site en geef het even de tijd.</li>
+        <li><b>Met verificatie (postback)</b> komt de beloning nadat de site je stem aan het spel heeft bevestigd. Een melding op de pagina laat zien dat de beloning in behandeling is. Breng de stem uit op de site en geef het even de tijd.</li>
         </ul>
         <h2 id="cooldown">Wachttijd</h2>
         <p>Elke site betaalt eenmaal per wachtvenster en per speler, geteld vanaf je laatste beloning. De tijd die je nog moet wachten voordat je opnieuw kunt stemmen, staat op de pagina ("Opnieuw over 3 u 20 min"). Opnieuw stemmen voordat de wachttijd voorbij is, levert niets op.</p>
@@ -1161,7 +1161,7 @@ questions:
         <p>Scripts en tools kunnen je eigen gegevens uit het spel lezen met een API-token. De API is alleen-lezen: ze kan nooit iets in je account wijzigen. Beheer tokens op de pagina API-tokens.</p>
         <h2 id="token">Een token aanmaken</h2>
         <ol>
-        <li>Geef het token een naam (tot 40 tekens) en kies minstens één bereik: <b>rapporten</b> (je spionage- en gevechtsrapporten) of <b>imperium</b> (planeten, grondstoffen, gebouwen, schepen en verdediging).</li>
+        <li>Geef het token een naam (tot 40 tekens) en kies minstens één bereik: <b>rapporten</b> (je spionage- en gevechtsrapporten) of <b>rijk</b> (planeten, grondstoffen, gebouwen, schepen en verdediging).</li>
         <li>Druk op Token aanmaken en kopieer het token meteen. Het wordt maar één keer getoond; het spel bewaart alleen een hash en kan het niet opnieuw tonen.</li>
         </ol>
         <p>Je kunt tot 5 actieve tokens hebben. Trek een token op elk moment in; tools die het gebruiken, werken dan niet meer. De pagina toont ook wanneer elk token voor het laatst is gebruikt.</p>
@@ -1170,9 +1170,9 @@ questions:
         <table class="faq-table">
         <tr><th>Route</th><th>Bereik</th><th>Geeft terug</th></tr>
         <tr><td><code>GET /me</code></td><td>geen</td><td>Speler-id, naam, universum, punten en rang</td></tr>
-        <tr><td><code>GET /empire</code></td><td>imperium</td><td>Alle planeten en manen met coördinaten, velden, grondstoffen, productie per uur, gebouwen, schepen en verdediging</td></tr>
+        <tr><td><code>GET /empire</code></td><td>rijk</td><td>Alle planeten en manen met coördinaten, velden, grondstoffen, productie per uur, gebouwen, schepen en verdediging</td></tr>
         <tr><td><code>GET /reports/spy</code>, <code>GET /reports/combat</code></td><td>rapporten</td><td>Je eigen rapporten, nieuwste eerst. Optionele query: <code>since</code> (unixtijd) en <code>limit</code> (1 tot 50)</td></tr>
         </table>
         <h2 id="limits">Beperkingen</h2>
-        <p>60 verzoeken per minuut en per token. Daarboven is het antwoord HTTP 429 met een Retry-After-header. Andere fouten: 401 voor een onbekend of ingetrokken token, 403 voor een geblokkeerde speler of een token zonder het vereiste bereik.</p>
-        <p>Houd tokens privé. Wie er een heeft, kan je imperium en je rapporten lezen.</p>
+        <p>60 verzoeken per minuut en per token. Daarboven is het antwoord HTTP 429 met een Retry-After-header. Andere fouten: 401 voor een onbekend of ingetrokken token, 403 voor een verbannen speler of een token zonder het vereiste bereik.</p>
+        <p>Houd tokens privé. Wie er een heeft, kan je rijk en je rapporten lezen.</p>

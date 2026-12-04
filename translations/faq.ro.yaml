@@ -1,12 +1,12 @@
 faq_overview: "FAQ"
-faq_intro: "Răspunsuri despre mecanica jocului, reguli și meniuri. Caută sau alege o categorie."
+faq_intro: "Răspunsuri despre mecanică, reguli și meniuri. Caută sau alege o categorie."
 faq_search_label: "Caută în FAQ"
-faq_search_placeholder: "Caută în întrebări și răspunsuri (apasă / pentru focus)"
+faq_search_placeholder: "Caută (apasă / pentru focus)"
 faq_clear: "Șterge căutarea"
 faq_results_one: "1 rezultat"
 faq_results_many: "{n} rezultate"
 faq_no_results: "Nu s-a găsit nimic pentru „{q}”"
-faq_no_results_hint: "Verifică ortografia, încearcă mai puține cuvinte sau cuvinte mai generale ori răsfoiește categoriile."
+faq_no_results_hint: "Verifică ortografia, încearcă mai puține cuvinte sau cuvinte mai simple ori răsfoiește categoriile."
 faq_show_all: "Arată toate categoriile"
 faq_entries_one: "1 articol"
 faq_entries_many: "{n} articole"
@@ -14,29 +14,29 @@ faq_contents: "În acest articol"
 faq_prev: "Înapoi"
 faq_next: "Înainte"
 faq_back: "Înapoi la FAQ"
-faq_copy_link: "Copiază linkul către această secțiune"
+faq_copy_link: "Copiază linkul secțiunii"
 faq_link_copied: "Link copiat"
 faq_to_top: "La început"
 faq_start_title: "Începe aici"
-faq_start_intro: "Ești nou în joc? Parcurge lista de verificare a primei săptămâni și citește articolele recomandate de mai jos."
+faq_start_intro: "Ești nou aici? Parcurge lista primei săptămâni și citește articolele de mai jos."
 faq_start_reading: "Lectură recomandată"
 faq_check_title: "Lista de verificare a primei săptămâni"
-faq_check_intro: "Pașii care duc un jucător nou la o economie stabilă, o primă flotă și o colonie. Se bifează singuri pe măsură ce joci; clădirile, navele și apărarea contează pe planeta ta de origine."
+faq_check_intro: "Acești pași te duc la o economie stabilă, o primă flotă și o colonie. Se bifează singuri pe măsură ce joci. Clădirile, navele și apărarea contează pe planeta ta de origine."
 faq_check_done: "%1$s din %2$s finalizate"
 faq_check_solar_4: "Construiește Centrala solară până la nivelul 4"
-faq_check_solar_4_why: "Fără suficientă energie, fiecare mină funcționează limitat."
+faq_check_solar_4_why: "Fără suficientă energie, fiecare mină încetinește."
 faq_check_metal_6: "Construiește Mina de metal până la nivelul 6"
 faq_check_metal_6_why: "Metalul e necesar pentru aproape fiecare clădire și navă."
 faq_check_crystal_4: "Construiește Mina de cristal până la nivelul 4"
 faq_check_crystal_4_why: "Cristalul e necesar pentru cercetare, nave și Laboratorul de cercetare."
 faq_check_deut_2: "Construiește Sintetizatorul de deuteriu până la nivelul 2"
-faq_check_deut_2_why: "Deuteriul e combustibilul flotei și un cost al mai multor cercetări."
+faq_check_deut_2_why: "Deuteriul alimentează flota și plătește mai multe cercetări."
 faq_check_robot_2: "Construiește Fabrica de roboți până la nivelul 2"
-faq_check_robot_2_why: "Deblochează Șantierul naval și scurtează fiecare construcție ulterioară."
+faq_check_robot_2_why: "Deblochează Șantierul naval și accelerează toate construcțiile ulterioare."
 faq_check_lab_1: "Construiește Laboratorul de cercetare"
-faq_check_lab_1_why: "Cercetarea deschide motoarele, spionajul și Astrofizica."
+faq_check_lab_1_why: "Cercetarea deblochează motoarele, spionajul și Astrofizica."
 faq_check_shipyard_2: "Construiește Șantierul naval până la nivelul 2"
-faq_check_shipyard_2_why: "E necesar pentru primele tale nave și apărare."
+faq_check_shipyard_2_why: "Ai nevoie de el pentru primele nave și apărare."
 faq_check_combustion_2: "Cercetează Propulsia cu combustie până la nivelul 2"
 faq_check_combustion_2_why: "Face navele de transport și sondele mai rapide și deblochează Transportorul mic."
 faq_check_espionage_2: "Cercetează Tehnologia de spionaj până la nivelul 2"
@@ -44,9 +44,9 @@ faq_check_espionage_2_why: "E necesară pentru Sondele de spionaj și dă rapoar
 faq_check_cargo_2: "Construiește 2 nave de transport (Transportor mic sau mare)"
 faq_check_cargo_2_why: "Mută resursele și mai târziu transportă prada raidurilor tale."
 faq_check_probe_1: "Construiește o Sondă de spionaj"
-faq_check_probe_1_why: "Uită-te la o țintă înainte să o ataci sau să zbori spre ea."
-faq_check_defense_5: "Construiește 5 Lansatoare de rachete sau Turele laser"
-faq_check_defense_5_why: "Apărarea ieftină (Lansator de rachete, Turelă laser ușoară sau grea) face raidurile asupra ta mai puțin profitabile."
+faq_check_probe_1_why: "Uită-te la o țintă înainte s-o ataci."
+faq_check_defense_5: "Construiește 5 Lansatoare de rachete sau Turele laser ușoare"
+faq_check_defense_5_why: "Apărarea ieftină, precum Lansatorul de rachete, face raidurile asupra ta mai puțin profitabile."
 faq_check_astro_1: "Cercetează Astrofizica până la nivelul 1"
 faq_check_astro_1_why: "Îți permite să colonizezi o a doua planetă și să trimiți expediții."
 faq_check_colony_1: "Întemeiază prima ta colonie"
@@ -60,13 +60,13 @@ questions:
     '1':
       title: "Primii tăi pași"
       body: |-
-        <p>Începi cu o planetă și câteva resurse ({v:start_metal} metal și {v:start_crystal} cristal). Tot restul se construiește din trei resurse, metal, cristal și deuteriu, plus energia care îți ține minele în funcțiune.</p>
-        <h2 id="order">O deschidere rezonabilă</h2>
+        <p>Începi cu o planetă și câteva resurse ({v:start_metal} metal și {v:start_crystal} cristal). Totul se construiește din trei resurse (metal, cristal și deuteriu) plus energia care îți ține minele în funcțiune.</p>
+        <h2 id="order">O deschidere bună</h2>
         <ol>
-        <li><b>Centrala solară</b> prima. Minele nu funcționează cum trebuie fără energie.</li>
-        <li><b>Mina de metal</b> apoi, după aceea <b>Mina de cristal</b>. Metalul e necesar aproape pentru orice; ține-l câteva niveluri înaintea celorlalte mine la început.</li>
-        <li><b>Sintetizatorul de deuteriu</b>. Deuteriul este combustibilul flotei și e necesar pentru mai multe clădiri și cercetări importante.</li>
-        <li><b>Fabrica de roboți</b> și <b>Laboratorul de cercetare</b> imediat ce construcția devine lentă sau apar primele cercetări disponibile.</li>
+        <li><b>Centrala solară</b> prima. Fără energie, minele încetinesc.</li>
+        <li><b>Mina de metal</b> apoi, după aceea <b>Mina de cristal</b>. Metalul e necesar aproape pentru orice. Ține-l la început câteva niveluri înaintea celorlalte mine.</li>
+        <li><b>Sintetizatorul de deuteriu</b>. Deuteriul este combustibilul flotei, iar mai multe clădiri și cercetări cheie au nevoie de el.</li>
+        <li><b>Fabrica de roboți</b> și <b>Laboratorul de cercetare</b> imediat ce construcția devine lentă sau se deblochează primele cercetări.</li>
         <li><b>Șantierul naval</b> pentru câteva Transportoare mici și ceva apărare.</li>
         </ol>
         <h2 id="queues">Cozi</h2>
@@ -81,22 +81,22 @@ questions:
         <tr><th>Pagina</th><th>La ce folosește</th></tr>
         <tr><td>Prezentare generală</td><td>Planetele tale, cozile în desfășurare și flotele care sosesc sau pleacă.</td></tr>
         <tr><td>Resurse</td><td>Producția pe oră, bilanțul energetic și procentul de producție al fiecărei clădiri.</td></tr>
-        <tr><td>Clădiri, Cercetare, Hangar, Apărare</td><td>Construcție, cercetare, nave și apărare. Fiecare arată costuri, timp de construcție și cerințe.</td></tr>
+        <tr><td>Clădiri, Cercetare, Hangar, Apărări</td><td>Construcție, cercetare, nave și apărare. Fiecare arată costuri, timp de construcție și cerințe.</td></tr>
         <tr><td>Tehnologii</td><td>Arborele tehnologic cu cerințele pentru fiecare clădire, cercetare, navă și apărare.</td></tr>
         <tr><td>Flotă, Galaxie</td><td>Trimite flote; răsfoiește sisteme, spionează, atacă, reciclează, lansează rachete.</td></tr>
-        <tr><td>Alianță, Prieteni</td><td>Gestionarea alianței și lista de prieteni.</td></tr>
+        <tr><td>Alianță, Prieteni</td><td>Alianța ta și lista ta de prieteni.</td></tr>
         <tr><td>Piață, Negustor de flote</td><td>Fă comerț cu resurse sau nave cu alți jucători; vinde nave pe resurse.</td></tr>
         <tr><td>Simulator</td><td>Testează luptele înainte să trimiți o flotă.</td></tr>
-        <tr><td>Statistici, Recorduri, Hall of Fame</td><td>Clasamente, recordurile universului și cele mai mari bătălii.</td></tr>
+        <tr><td>Statistici, Recorduri, Sala bătăliilor</td><td>Clasamente, recordurile universului și cele mai mari bătălii.</td></tr>
         <tr><td>Imperiu</td><td>Toate planetele și lunile tale într-un singur tabel.</td></tr>
         <tr><td>Mesaje, Notițe, Suport</td><td>Rapoarte și mesaje, notițe personale, tichete către echipă.</td></tr>
         <tr><td>Opțiuni, Reguli</td><td>Setările contului, modul vacanță și regulile acestui univers.</td></tr>
         </table>
-        <p>Unele pagini există doar când universul activează modulul respectiv; dacă lipsește ceva descris aici, întreabă la <a href="game/faq/11/4">Suport</a>.</p>
+        <p>Unele pagini există doar când universul activează modulul respectiv; dacă lipsește ceva, întreabă la <a href="game/faq/11/4">Suport</a>.</p>
     '3':
       title: "Tutorial și realizări"
       body: |-
-        <p>Dacă universul are tutorialul activat, o casetă de tutorial te ghidează pas cu pas: construiește-ți primele mine și prima apărare, trimite un prim transport, spionează un jucător, reciclează resturi, colonizează, trimite o expediție, redenumește o planetă, trimite o cerere de prietenie sau de aderare la o alianță. Obiectivele îndeplinite pot aduce recompense; poți sări peste obiective individuale sau peste tot tutorialul. <b>Interfața pentru începători</b> din Opțiuni ține meniul scurt până parcurgi tutorialul.</p>
+        <p>Dacă tutorialul e activat în univers, o casetă de tutorial te ghidează pas cu pas: construiește-ți primele mine și prima apărare, trimite un prim transport, spionează un jucător, reciclează resturi, colonizează, trimite o expediție, redenumește o planetă, trimite o cerere de prietenie sau de aderare la o alianță. Obiectivele îndeplinite pot aduce recompense. Poți sări peste obiective individuale sau peste tot tutorialul. <b>Interfața pentru începători</b> din Opțiuni ține meniul scurt până parcurgi tutorialul.</p>
         <h2 id="achievements">Realizări</h2>
         <p>Pagina Realizări listează obiective pe termen lung (prima lună, primele găsiri din expediții, bătălii mari și altele). Se deblochează singure pe măsură ce joci.</p>
     '4':
@@ -118,17 +118,17 @@ questions:
         </ol>
         <h2 id="days">Zilele 2 până la 4: prima flotă și cercetarea</h2>
         <ol>
-        <li><b>Șantierul naval</b> până la nivelul 2, și cercetează <b>Propulsia cu combustie</b> 2 (necesită Tehnologia energiei 1) și <b>Tehnologia de spionaj</b> 2 (necesită Laboratorul de cercetare nivelul 3).</li>
+        <li><b>Șantierul naval</b> până la nivelul 2, și cercetează <b>Propulsia cu combustie</b> până la nivelul 2 (necesită Tehnologia energiei 1) și <b>Tehnologia de spionaj</b> până la nivelul 2 (necesită Laboratorul de cercetare nivelul 3).</li>
         <li>Construiește 2 <b>Transportoare mici</b>: transportă resursele între planete și mai târziu jefuiesc jucătorii inactivi, vezi <a href="game/faq/4/1">Trimiterea unei flote</a>.</li>
         <li>Construiește o <b>Sondă de spionaj</b> (Șantierul naval 3, Propulsia cu combustie 3, Tehnologia de spionaj 2). Uită-te la planetele din apropiere în vizualizarea Galaxie, vezi <a href="game/faq/6/1">Spionajul cu sonde</a>.</li>
-        <li>Construiește câteva unități de apărare, de exemplu Lansatoare de rachete (Șantierul naval 1). Sunt ieftine și opresc raidurile care nu merită pentru atacator.</li>
+        <li>Construiește câteva unități de apărare, de exemplu Lansatoare de rachete (Șantierul naval 1). Sunt ieftine și fac raidurile nerentabile pentru atacatori.</li>
         <li>Continuă să crești minele și adaugă o clădire de depozitare înainte ca o resursă să se umple, vezi <a href="game/faq/2/1">Resurse și producție</a>.</li>
         </ol>
         <h2 id="days-5-7">Zilele 5 până la 7: extindere</h2>
         <ol>
-        <li>Cercetează <b>Astrofizica</b> nivelul 1 (necesită Tehnologia de spionaj 3 și Propulsia cu impuls 3) și trimite o <b>Navă de colonizare</b>. Alege locul cu ajutorul <a href="game/faq/colony-positions">Pozițiilor de colonie</a>.</li>
+        <li>Cercetează <b>Astrofizica</b> nivelul 1 (necesită Tehnologia de spionaj 3, Propulsia cu impuls 3 și Laboratorul de cercetare nivelul 3) și trimite o <b>Navă de colonizare</b>. Alege locul cu ajutorul <a href="game/faq/colony-positions">Pozițiilor de colonie</a>.</li>
         <li>Alătură-te unei <b>alianțe</b>. Jucătorii experimentați răspund la întrebări, iar o alianță te poate proteja, vezi <a href="game/faq/9/1">Întemeierea și administrarea unei alianțe</a>.</li>
-        <li>Urmărește <a href="game/faq/10/1">protecția începătorilor</a>: se termină când punctele tale depășesc limita ({v:noob_points}), așa că fii pregătit pentru vizite.</li>
+        <li>Urmărește <a href="game/faq/10/1">protecția începătorilor</a>: se termină când punctele tale depășesc {v:noob_points}, așa că așteaptă-te la vizite.</li>
         </ol>
         <p>Ai terminat? Continuă cu <a href="game/faq/beginner-mistakes">Greșelile frecvente ale începătorilor</a>, află cum să <a href="game/faq/fleet-saving">salvezi flota</a> și cum să <a href="game/faq/farming-and-raids">jefuiești jucătorii inactivi</a>. <a href="game/faq/1/3">Tutorialul</a> oferă recompense pentru mulți dintre acești pași.</p>
     '6':
@@ -142,7 +142,7 @@ questions:
         <li><b>Depozit plin.</b> Producția se oprește când depozitul e plin. Construiește depozite sau cheltuiește resursele, vezi <a href="game/faq/2/3">Depozitul</a>.</li>
         <li><b>Cozi goale noaptea.</b> Resursele lăsate la vedere sunt jefuite; o construcție sau o cercetare lungă e în siguranță și continuă să lucreze cât dormi.</li>
         <li><b>Flotă construită prea devreme.</b> Navele nu aduc venit. Întâi minele, apoi o flotă mică pentru transporturi, spionaj și reciclare.</li>
-        <li><b>Risipirea câmpurilor.</b> Fiecare nivel de clădire ocupă unul din câmpurile limitate ale planetei, vezi <a href="game/faq/2/5">Câmpurile planetei și Terraformerul</a>.</li>
+        <li><b>Risipirea câmpurilor.</b> Fiecare nivel de clădire ocupă unul din câmpurile limitate ale planetei, vezi <a href="game/faq/2/5">Câmpurile planetei și Terraformatorul</a>.</li>
         </ul>
         <h2 id="fleet">Flotă</h2>
         <ul>
@@ -155,18 +155,18 @@ questions:
         <h2 id="research">Cercetare și planificare</h2>
         <ul>
         <li><b>Cercetarea puțin din toate.</b> Alege o direcție: întâi economia și Propulsia cu combustie, apoi Astrofizica.</li>
-        <li><b>Ignorarea cozilor.</b> Construcțiile, cercetarea și navele au cozi separate; folosește-le pe toate trei, vezi <a href="game/faq/1/1">Primii tăi pași</a>.</li>
+        <li><b>Ignorarea cozilor.</b> Construcțiile, cercetarea și navele au cozi separate. Folosește-le pe toate trei, vezi <a href="game/faq/1/1">Primii tăi pași</a>.</li>
         <li><b>Ignorarea regulilor.</b> Mai multe conturi, pushing-ul și abuzul din comerț sunt verificate automat, vezi <a href="game/faq/10/5">Pushing și limite de comerț</a>.</li>
-        <li><b>Stat singur.</b> Alianțele oferă ajutor, rapoarte de spionaj comune și protecție, vezi <a href="game/faq/9/1">Alianțe</a>.</li>
+        <li><b>Jocul pe cont propriu.</b> Alianțele oferă ajutor, rapoarte de spionaj comune și protecție, vezi <a href="game/faq/9/1">Alianțe</a>.</li>
         </ul>
         <p>Nu cunoști argoul? Vezi <a href="game/faq/glossary">Glosarul</a>. Un plan pe săptămână este în <a href="game/faq/first-week">Prima zi și prima săptămână</a>.</p>
     '7':
       title: "Glosar de argou al jucătorilor"
       body: |-
-        <p>Jucătorii folosesc multe abrevieri în chat, mesajele alianței și forumuri. Iată cele mai comune, de la A la Z.</p>
+        <p>Jucătorii folosesc multe abrevieri în chat, mesajele alianței și forumuri. Iată cele mai comune.</p>
         <table class="faq-table">
         <tr><th>Termen</th><th>Înțeles</th></tr>
-        <tr><td>ABM</td><td>Anti-ballistic missile, aici Racheta interceptoare, vezi <a href="game/faq/5/5">Rachete</a>.</td></tr>
+        <tr><td>ABM</td><td>Anti-ballistic missile, aici racheta Interceptor, vezi <a href="game/faq/5/5">Rachete</a>.</td></tr>
         <tr><td>ACS</td><td>Alliance Combat System: mai mulți jucători atacă sau apără împreună, vezi <a href="game/faq/9/3">ACS</a>.</td></tr>
         <tr><td>Astro</td><td>Cercetarea Astrofizică: colonii și expediții.</td></tr>
         <tr><td>Bash</td><td>Atacarea repetată a aceleiași ținte; limitat de <a href="game/faq/10/2">limita de bash</a>.</td></tr>
@@ -175,7 +175,7 @@ questions:
         <tr><td>Bunker</td><td>O planetă cu multă apărare și puține resurse.</td></tr>
         <tr><td>CS</td><td>Navă de colonizare.</td></tr>
         <tr><td>DF</td><td>Câmp de resturi, vezi <a href="game/faq/4/4">Câmpuri de resturi și reciclare</a>.</td></tr>
-        <tr><td>Deathstar, RIP</td><td>Steaua morții, cea mai mare navă; folosită și pentru a distruge lunile. RIP = „Rest In Pieces” (odihnă în bucăți).</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Steaua morții, distrugătorul clasic de luni. RIP = „Rest In Pieces” (odihnă în bucăți).</td></tr>
         <tr><td>Deut, deuti</td><td>Deuteriu.</td></tr>
         <tr><td>Expo</td><td>Expediție, vezi <a href="game/faq/8/1">Trimiterea unei expediții</a>.</td></tr>
         <tr><td>Farm, farming</td><td>Raidurile regulate asupra acelorași jucători inactivi, vezi <a href="game/faq/farming-and-raids">Farming și raiduri</a>.</td></tr>
@@ -186,17 +186,17 @@ questions:
         <tr><td>(i), (I)</td><td>Inactiv de {v:inactive_days} zile / {v:inactive_long_days} zile, vezi <a href="game/faq/11/2">Inactivitatea</a>. Jucătorii inactivi sunt țintele obișnuite pentru farming.</td></tr>
         <tr><td>IPM</td><td>Interplanetary Missile (rachetă interplanetară).</td></tr>
         <tr><td>Lab</td><td>Laboratorul de cercetare.</td></tr>
-        <tr><td>MSE</td><td>Metal Standard Exchange: evaluează cristalul și deuteriul în metal ca să compare resursele și schimburile.</td></tr>
-        <tr><td>Moonshot</td><td>Atac sau mișcare de flotă spre o lună, adesea ca să crești șansa unei lune printr-o bătălie mare, vezi <a href="game/faq/7/1">Cum se creează lunile</a>.</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: cristalul și deuteriul evaluate în metal, ca să compari resursele și schimburile.</td></tr>
+        <tr><td>Moonshot</td><td>O bătălie mare dată intenționat pentru a crea o lună, vezi <a href="game/faq/7/1">Cum se creează lunile</a>.</td></tr>
         <tr><td>Ninja</td><td>Luarea resturilor sau a prăzii pe care alt jucător era gata să le ia.</td></tr>
-        <tr><td>Noob protection</td><td>Protecție pe bază de puncte pentru jucătorii mici, vezi <a href="game/faq/10/1">Protecția începătorilor</a>. Marcată cu N în vizualizarea galaxiei.</td></tr>
+        <tr><td>Noob protection</td><td>Protecție pe bază de puncte pentru jucătorii mici, vezi <a href="game/faq/10/1">Protecția începătorilor</a>. Marcată cu N în vizualizarea Galaxiei.</td></tr>
         <tr><td>Outlaw</td><td>Un jucător slab care a atacat unul mult mai puternic și și-a pierdut protecția câteva zile.</td></tr>
         <tr><td>Phalanx</td><td>Falanga senzorială de pe o lună, arată mișcările flotelor, vezi <a href="game/faq/7/3">Falanga senzorială</a>.</td></tr>
         <tr><td>Push</td><td>Dăruirea de resurse sau nave altui jucător; este împotriva regulilor, vezi <a href="game/faq/10/5">Pushing</a>.</td></tr>
         <tr><td>Rec, recs</td><td>Reciclator(oare), vezi <a href="game/faq/4/4">Reciclarea</a>.</td></tr>
-        <tr><td>Saven</td><td>Termen german pentru fleet save (salvarea flotei).</td></tr>
+        <tr><td>Saven</td><td>Argou german pentru fleet save (salvarea flotei).</td></tr>
         <tr><td>Sat</td><td>Satelit solar.</td></tr>
-        <tr><td>Spio, probe</td><td>Sondă de spionaj sau misiunea de spionaj, vezi <a href="game/faq/6/1">Spionajul</a>.</td></tr>
+        <tr><td>Spio, probe</td><td>Sondă de spionaj sau misiunea Spionaj, vezi <a href="game/faq/6/1">Spionajul</a>.</td></tr>
         <tr><td>VM</td><td>Modul vacanță, vezi <a href="game/faq/10/4">Modul vacanță</a>.</td></tr>
         </table>
         <p>„lf” apare și ca „looking for” (caut), de exemplu „lf alliance”. Sensul depinde de context.</p>
@@ -221,7 +221,7 @@ questions:
     '2':
       title: "Energie"
       body: |-
-        <p>Minele consumă energie; pagina Resurse arată energia produsă și cea folosită. Dacă consumul depășește producția, <b>fiecare producător este încetinit</b> la raportul produs / necesar din producția lui normală, deci un deficit de energie te costă deopotrivă metal, cristal și deuteriu.</p>
+        <p>Minele consumă energie; pagina Resurse arată energia produsă și cea folosită. Dacă consumul depășește producția, <b>fiecare producător încetinește</b> la raportul produs / necesar din producția lui normală, deci un deficit de energie te costă deopotrivă metal, cristal și deuteriu.</p>
         <h2 id="sources">Surse</h2>
         <ul>
         <li><b>Centrala solară</b>: ieftină, fără costuri de funcționare. Construiește-o prima.</li>
@@ -233,7 +233,7 @@ questions:
       body: |-
         <p>Fiecare resursă are o capacitate de depozitare (10.000 de unități fără clădire de depozitare) care crește rapid cu nivelul Depozitului de metal, Depozitului de cristal și Rezervorului de deuteriu.</p>
         <h2 id="stash">Protecție împotriva raidurilor</h2>
-        <p>Dacă universul folosește ascunzătoarea de resurse, fiecare nivel de depozit protejează de jefuire 1&nbsp;% din producția zilnică a acelei resurse pe planetă, până la 10&nbsp;% (nivelul 10 de depozit). În afară de asta, un raid nu poate lua niciodată mai mult de jumătate dintr-o resursă aflată pe planetă; vezi <a href="game/faq/5/2">Prada</a>.</p>
+        <p>Dacă universul folosește ascunzătoarea de resurse, fiecare nivel de depozit protejează de jefuire 1&nbsp;% din producția zilnică a acelei resurse pe planetă, până la 10&nbsp;% (nivelul 10 de depozit). În plus, un raid nu ia niciodată mai mult de jumătate dintr-o resursă de pe planetă; vezi <a href="game/faq/5/2">Prada</a>.</p>
         <p>Cea mai bună protecție rămâne să cheltuiești resursele înainte să te deconectezi sau să le ții într-o coadă.</p>
     '4':
       title: "Construirea clădirilor"
@@ -292,13 +292,13 @@ questions:
         <li><b>Sateliții solari</b>: mai cald e mai bine. Fiecare satelit dă (temperatura + 160) / 6 energie, circa 27 la 0 &deg;C și circa 60 la 200 &deg;C.</li>
         <li><b>Minele de metal și cristal</b> nu depind de temperatură sau poziție. Unele universuri adaugă un bonus de resurse pe poziție (dezactivat implicit).</li>
         </ul>
-        <p>Câmpurile nu schimbă producția, dar fiecare nivel de clădire ocupă un câmp, deci o planetă mai mare găzduiește mai multe mine, depozite și Terraformerul, vezi <a href="game/faq/2/5">Câmpurile planetei și Terraformerul</a>.</p>
+        <p>Câmpurile nu schimbă producția, dar fiecare nivel de clădire ocupă un câmp, deci o planetă mai mare găzduiește mai multe mine, depozite și Terraformatorul, vezi <a href="game/faq/2/5">Câmpurile planetei și Terraformatorul</a>.</p>
         <h2 id="where">Unde să colonizezi</h2>
         <ul>
         <li><b>Pozițiile 4 până la 12</b> sunt deschise din nivelul 1 de Astrofizică și au cele mai multe câmpuri; 7 până la 9 sunt cele mai mari. Bune pentru mine și ca colonie principală.</li>
         <li><b>Pozițiile 13 până la 15</b> sunt reci: cele mai bune Sintetizatoare de deuteriu, dar mici. Pozițiile 1 până la 3 sunt fierbinți, bune pentru sateliți, și cer mai multă Astrofizică. Pentru niveluri vezi <a href="game/faq/2/6">Colonii</a>.</li>
         <li>Alege un sistem aproape de planeta ta de origine: zboruri mai scurte economisesc combustibil.</li>
-        <li>O colonie aleatoare poate fi mai săracă decât media. Câmpurile pot fi mărite cu Terraformerul.</li>
+        <li>Coloniile următoare sunt aleatorii și pot fi sub medie. Terraformatorul adaugă câmpuri.</li>
         </ul>
         <p>Numărul de planete pe care le poți deține depinde de Astrofizică ({v:planets_start} + nivel / {v:astro_per_planet}, rotunjit în sus, cel mult {v:planets_max}), deci fiecare slot contează: nu-l irosi pe o planetă minusculă. Planifică prima colonie împreună cu <a href="game/faq/first-week">prima săptămână</a>.</p>
   '3':
@@ -355,7 +355,7 @@ questions:
         <li>O flotă zboară cu viteza <b>celei mai lente nave</b>.</li>
         <li>Viteza navei = viteza de bază x (1 + 0,1 / 0,2 / 0,3 x nivelul propulsiei) pentru cea mai bună propulsie pe care o poate folosi nava; vezi <a href="game/faq/3/2">tehnologiile</a>.</li>
         <li>Timp de zbor = (3500 / (viteză&nbsp;% x 0,1) x rădăcina pătrată din (distanță x 10 / viteza flotei) + 10) / viteza flotelor din univers. Minimul este 5 secunde.</li>
-        <li>Distanța crește cu numărul de galaxii și sisteme traversate; aceeași galaxie și același sistem este mult mai aproape decât alt sistem.</li>
+        <li>Distanța crește cu numărul de galaxii și sisteme traversate; un zbor în același sistem este mult mai scurt decât unul spre alt sistem.</li>
         <li>Consumul de combustibil crește mai repede decât scade timpul de zbor: zborul mai lent economisește deuteriu. Fiecare nivel de Eficiență a combustibilului reduce consumul cu 2&nbsp;%.</li>
         </ul>
         <p>Unele universuri sunt circulare (sistemele sau galaxiile se închid în cerc). Pagina Flotă include deja asta în calcul.</p>
@@ -414,19 +414,19 @@ questions:
         <p>O flotă care se află acasă când sosește un atac poate fi distrusă, iar planeta este jefuită în același timp. O flotă în zbor nu poate fi lovită de flota inamică, așa că jucătorii își trimit navele departe înainte să se deconecteze. Asta se numește <b>salvarea flotei</b> (FS).</p>
         <h2 id="how">Cum salvezi</h2>
         <ul>
-        <li><b>Desfă</b> pe planeta sau luna ta. Navele rămân acolo și nu e nevoie de drum de întoarcere, vezi <a href="game/faq/4/3">Toate misiunile pe scurt</a>. O lună este o țintă bună: nu e nimic de jefuit acolo.</li>
+        <li><b>Staționare</b> pe planeta sau luna ta. Navele rămân acolo și nu e nevoie de drum de întoarcere, vezi <a href="game/faq/4/3">Toate misiunile pe scurt</a>. O lună este o țintă bună: nu e nimic de jefuit acolo.</li>
         <li><b>Transport</b> cu resurse. Asta îți ia resursele și de pe planetă și aduce flota înapoi la plecare.</li>
         <li><b>Expediție</b>: flota e plecată ore întregi și poate aduce ceva (sau poate întâlni pirați), vezi <a href="game/faq/8/1">Trimiterea unei expediții</a>. Nu o poți rechema după sosire.</li>
-        <li>Alege un zbor care se termină <b>după</b> ora la care speri să fii din nou online și compară ora întoarcerii flotei cu ora amenințării.</li>
+        <li>Alege un zbor care se termină <b>după</b> ce revii online și compară ora întoarcerii flotei cu ora amenințării.</li>
         </ul>
         <h2 id="cost">Timp și deuteriu</h2>
         <p>Un zbor costă deuteriu, iar un zbor lent costă mult mai puțin. Consumul de combustibil crește mai repede decât viteza: pe aceeași rută, 50&nbsp;% necesită puțin peste jumătate din combustibilul de la 100&nbsp;%, iar 10&nbsp;% circa 30&nbsp;% (vezi <a href="game/faq/4/2">Viteza, timpul de zbor și combustibilul</a>). Un zbor mai lent ține și flota departe mai mult timp, ceea ce e scopul FS. Păstrează ceva deuteriu pe planetă, altfel nu poți trimite.</p>
         <h2 id="caveats">Falanga, ACS și rechemarea</h2>
         <ul>
-        <li>O <b>Falangă senzorială</b> arată flotele care pleacă de la o planetă sau zboară spre ea, vezi <a href="game/faq/7/3">Falanga senzorială</a>. Un atacator poate vedea flota ta și poate aștepta întoarcerea ei. Desfășurările nu se arată; plecările și întoarcerile da.</li>
+        <li>O <b>Falangă senzorială</b> arată flotele care pleacă de la o planetă sau zboară spre ea, vezi <a href="game/faq/7/3">Falanga senzorială</a>. Un atacator poate vedea flota ta și poate aștepta întoarcerea ei. Staționările nu se arată; plecările și întoarcerile da.</li>
         <li>Un <b>atac ACS</b> sosește odată cu cea mai lentă flotă și poate dura mai mult decât un singur zbor, vezi <a href="game/faq/9/3">ACS</a>.</li>
         <li>Poți <b>rechema</b> o flotă în timpul zborului, nu după ce a sosit, vezi <a href="game/faq/4/5">Rechemarea flotelor</a>. O flotă rechemată se întoarce în timpul pe care l-a zburat deja.</li>
-        <li>Lună și Poarta de salt: Poarta de salt mută navele între două dintre lunile tale instantaneu, vezi <a href="game/faq/7/4">Poarta de salt</a>.</li>
+        <li>O Poartă de salt mută navele între două dintre lunile tale instantaneu, vezi <a href="game/faq/7/4">Poarta de salt</a>.</li>
         </ul>
         <h2 id="tips">Sfaturi</h2>
         <ul>
@@ -460,7 +460,7 @@ questions:
         <li>restul cu deuteriu,</li>
         <li>orice spațiu rămas liber este umplut din nou cu metal (jumătate) și cristal.</li>
         </ol>
-        <p>Pentru fiecare resursă se poate lua cel mult <b>jumătate din stocul planetei</b>. Alte limite: partea protejată de <a href="game/faq/2/3">depozitare</a> (dacă e activată). Jucătorii cu un istoric de onoare foarte prost pot fi jefuiți de mai mult de jumătate, vezi <a href="game/faq/5/7">Puncte de onoare</a>.</p>
+        <p>Pentru fiecare resursă se poate lua cel mult <b>jumătate din stocul planetei</b>. O altă limită este partea protejată de <a href="game/faq/2/3">depozitare</a> (dacă e activată). Jucătorii cu un istoric de onoare foarte prost pot fi jefuiți de mai mult de jumătate, vezi <a href="game/faq/5/7">Puncte de onoare</a>.</p>
         <p>Bazele de pirați sunt excepția: când o jefuiești, iei tot ce permite capacitatea.</p>
     '3':
       title: "Resturi, epave și Docul de reparații"
@@ -479,26 +479,26 @@ questions:
         <li>După o bătălie, <b>apărarea distrusă este reconstruită parțial gratuit</b>: dacă s-au pierdut mai mult de 10 unități de un tip, revin 60-80&nbsp;% din ele (aleatoriu); dacă 10 sau mai puține, fiecare unitate are 70&nbsp;% șanse.</li>
         <li>Apărarea care nu este reconstruită nu lasă resturi implicit.</li>
         <li>Rachetele distrug apărarea care <b>nu</b> este reconstruită, vezi <a href="game/faq/5/5">Rachete</a>.</li>
-        <li>Cupolele de scut, Scutul atmosferic și Platforma orbitală de apărare pot fi construite o singură dată pe planetă.</li>
+        <li>Cupola de scut mică, Cupola de scut mare, Scutul atmosferic și Platforma orbitală de apărare pot fi construite o singură dată pe planetă.</li>
         <li>Sateliții solari de pe planetă luptă ca nave și contează ca flotă, nu ca apărare.</li>
         </ul>
     '5':
       title: "Rachete"
       body: |-
-        <p>Ai nevoie de un <b>Siloz de rachete</b>. Implicit, fiecare nivel ține 10 sloturi; o Rachetă interceptoare ocupă 1 slot, o Rachetă interplanetară ocupă 2.</p>
+        <p>Ai nevoie de un <b>Siloz de rachete</b>. Implicit, fiecare nivel ține 10 sloturi; o rachetă Interceptor ocupă 1 slot, o Rachetă interplanetară ocupă 2.</p>
         <ul>
         <li><b>Rachetele interplanetare</b> atacă apărarea unei planete din aceeași galaxie aflate în rază. Se consumă, nu pot fi rechemate, iar dauna depinde de Tehnologia armelor.</li>
         <li>Raza = 5 x nivelul Propulsiei cu impuls - 1 sisteme (un factor al universului o poate schimba). Timp de zbor = (30 + 60 x distanța în sisteme) / viteza flotelor din univers secunde.</li>
         <li>Alege o <b>țintă principală</b>: acel tip de apărare este lovit primul. Altfel încep Lansatoarele de rachete.</li>
-        <li><b>Rachetele interceptoare</b> doboară rachetele care sosesc una la una; apărătorul pierde o Interceptoare pentru fiecare rachetă interceptată.</li>
+        <li><b>Rachetele Interceptor</b> doboară rachetele care sosesc una la una; apărătorul pierde un Interceptor pentru fiecare rachetă interceptată.</li>
         <li>Apărarea distrusă nu este reconstruită.</li>
         <li>Atacurile cu rachete contează la limitele de bash, dacă universul nu dezactivează asta.</li>
         </ul>
     '6':
       title: "Simulator și rapoarte de luptă"
       body: |-
-        <p><b>Simulatorul</b> rulează o luptă cu tehnologiile și flotele pe care le introduci și arată rezultatul și pierderile. Rapoartele de spionaj trimit în el cu un clic. Luptele simulate au aceleași reguli ca cele reale, dar aleatoriul (foc rapid, explozii) face ca rezultatele să difere ușor de bătălia reală; rulează-l de mai multe ori pentru o estimare.</p>
-        <p>Rapoartele de luptă reale sunt stocate în mesajele tale și au un link public, ca să le poți distribui. Hall of Fame listează cele mai mari bătălii ale universului.</p>
+        <p><b>Simulatorul</b> rulează o luptă cu tehnologiile și flotele pe care le introduci și arată rezultatul și pierderile. Rapoartele de spionaj trimit în el cu un clic. Luptele simulate au aceleași reguli ca cele reale. Aleatoriul (foc rapid, explozii) poate face rezultatul real să difere ușor, așa că rulează-l de mai multe ori pentru o estimare.</p>
+        <p>Rapoartele de luptă reale sunt stocate în mesajele tale și au un link public, ca să le poți distribui. Sala bătăliilor listează cele mai mari bătălii ale universului.</p>
     '7':
       title: "Puncte de onoare"
       body: |-
@@ -525,7 +525,7 @@ questions:
         </ul>
         <h2 id="cargo">Calculul încărcăturii</h2>
         <p>Un atacator câștigător poate lua cel mult <b>jumătate</b> din fiecare resursă de pe planetă, limitat de capacitatea liberă a navelor supraviețuitoare, vezi <a href="game/faq/5/2">Prada</a>. Capacități implicite: Transportor mic 5.000, Transportor mare 25.000, Reciclator 20.000, Crucișător 800, Navă de luptă 1.500; Sondele de spionaj nu transportă nimic.</p>
-        <p>Exemplu: o planetă are 200.000 de metal, 100.000 de cristal și 50.000 de deuteriu. Poți lua cel mult 100.000 + 50.000 + 25.000 = 175.000, ceea ce necesită 35 de Transportoare mici sau 7 Transportoare mari. Metalul se încarcă primul (până la o treime din capacitate), iar spațiul rămas se umple cu metal și cristal, deci o flotă puțin mai mare nu strică. Trimite cam cât ai nevoie: spațiul gol e combustibil irosit. Raportul misiunii de spionaj și lista de farm arată navele necesare.</p>
+        <p>Exemplu: o planetă are 200.000 de metal, 100.000 de cristal și 50.000 de deuteriu. Poți lua cel mult 100.000 + 50.000 + 25.000 = 175.000, ceea ce necesită 35 de Transportoare mici sau 7 Transportoare mari. Metalul se încarcă primul (până la o treime din capacitate), iar spațiul rămas se umple cu metal și cristal, deci o flotă puțin mai mare nu strică. Trimite cam cât ai nevoie: spațiul gol e combustibil irosit. Raportul de spionaj și lista de farm arată navele necesare.</p>
         <h2 id="profit">Profit și combustibil</h2>
         <p>Scade din pradă deuteriul pentru drum. Țintele apropiate cu viteză mai mică sunt cele mai ieftine, vezi <a href="game/faq/4/2">Viteza, timpul de zbor și combustibilul</a>. Împotriva unei planete fără flotă și apărare nu pierzi nimic. Dacă navele mor de ambele părți, apare un câmp de resturi pe care Reciclatoarele îl pot colecta, vezi <a href="game/faq/4/4">Câmpuri de resturi și reciclare</a>.</p>
         <h2 id="bash">Limita de bash</h2>
@@ -539,7 +539,7 @@ questions:
       body: |-
         <p>Doar o flotă formată <b>exclusiv din Sonde de spionaj</b> poate folosi misiunea Spionaj. Primești un raport în mesaje, iar ținta este anunțată că a fost văzută o flotă străină.</p>
         <h2 id="level">Ce arată raportul</h2>
-        <p>Resursele sunt mereu vizibile. Ce mai vezi depinde de numărul de sonde și de nivelurile Tehnologiei de spionaj ale ambilor jucători (al tău <i>s</i>, al țintei <i>t</i>): sondele necesare pentru flote sunt n0 = (|s - t|)^2, negativ dacă ai nivelul mai mare. Apărarea cere n0 + 1 sonde, clădirile n0 + 3 și cercetarea n0 + 5. Trimite mai multe sonde decât crezi că ai nevoie.</p>
+        <p>Resursele sunt mereu vizibile. Ce mai vezi depinde de numărul de sonde și de nivelurile Tehnologiei de spionaj ale ambilor jucători (al tău <i>s</i>, al țintei <i>t</i>): sondele necesare pentru flote sunt n0 = (s - t)^2 dacă nivelul țintei e mai mare și n0 = -(s - t)^2 dacă al tău e mai mare, așa că și câteva sonde văd deja mult. Apărarea cere n0 + 1 sonde, clădirile n0 + 3 și cercetarea n0 + 5. Trimite mai multe sonde decât crezi că ai nevoie.</p>
         <h2 id="risk">Contraspionaj</h2>
         <p>Planeta țintă poate doborî sondele. Șansa în&nbsp;% = 2^(t - s) x sonde x (nave și apărare de pe planetă) x 0,0025, cel mult 100. Planetele fără nave sau apărare nu trag niciodată. Sondele pierdute lasă resturi. Raportul este livrat oricum.</p>
         <p>Un raport de spionaj are un link către Simulator cu datele țintei precompletate.</p>
@@ -572,14 +572,14 @@ questions:
     '2':
       title: "Clădirile lunii"
       body: |-
-        <p>Pe o lună poți construi Fabrica de roboți, Șantierul naval, cele trei clădiri de depozitare și clădirile doar pentru luni:</p>
+        <p>Pe o lună poți construi Fabrica de roboți, Șantierul naval și cele trei clădiri de depozitare. Clădirile doar pentru luni sunt:</p>
         <h2 id="base">Bază lunară</h2>
         <p>Fiecare nivel oferă 3 câmpuri și folosește unul. Nu poate fi demolată. Construiește-o prima.</p>
         <h2 id="phalanx">Falanga senzorială</h2>
         <p>Vezi <a href="game/faq/7/3">Falanga senzorială</a>.</p>
         <h2 id="gate">Poarta de salt</h2>
         <p>Vezi <a href="game/faq/7/4">Poarta de salt</a>.</p>
-        <p>Lunile nu produc resurse și, cu puține câmpuri, nu pot ține de toate: planifică-ți bugetul de câmpuri înainte să construiești.</p>
+        <p>Lunile nu produc resurse și au puține câmpuri, așa că planifică-ți câmpurile înainte să construiești.</p>
     '3':
       title: "Falanga senzorială"
       body: |-
@@ -606,7 +606,7 @@ questions:
         <ul>
         <li><b>Șansa de distrugere a lunii</b> în&nbsp;% = (100 - rădăcina pătrată din diametrul lunii) x rădăcina pătrată din numărul de Stele ale morții, cel mult 100. Lunile mai mari sunt mai greu de distrus.</li>
         <li><b>Riscul pentru flotă</b>: flota atacatoare se pierde cu o șansă de (rădăcina pătrată din diametru) / 2&nbsp;%, indiferent dacă luna este distrusă sau nu.</li>
-        <li>Flotele staționate la lună sunt mutate pe planetă când luna este distrusă. O lună distrusă nu lasă resturi.</li>
+        <li>Flotele din Menținere la lună sunt mutate pe planetă când luna este distrusă. O lună distrusă nu lasă resturi.</li>
         </ul>
   '8':
     category: "Expediții"
@@ -617,9 +617,9 @@ questions:
         <p>Expedițiile merg la <b>poziția 16</b> (cea de după ultima planetă, în sistemele cu 15 planete) din orice sistem. Au nevoie de cercetarea <b>Astrofizică</b>.</p>
         <ul>
         <li><b>Sloturi</b>: rădăcina pătrată a nivelului Astrofizicii, rotunjită în jos (nivelul 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Sunt separate de sloturile tale normale de flotă.</li>
-        <li><b>Staționare</b>: cel mult 1 oră pe nivel de Astrofizică (un factor al universului o poate schimba).</li>
+        <li><b>Durata șederii</b>: cel mult 1 oră pe nivel de Astrofizică (un factor al universului o poate schimba).</li>
         <li>O flotă formată doar din sonde nu poate pleca în expediție.</li>
-        <li>După ce a ajuns, o expediție <b>nu poate fi rechemată</b>. Evenimentul se rezolvă când se termină staționarea, apoi flota zboară acasă.</li>
+        <li>După ce a ajuns, o expediție <b>nu poate fi rechemată</b>. Evenimentul se rezolvă când se termină șederea, apoi flota zboară acasă.</li>
         <li>Rezultatele expedițiilor sunt raportate în mesajele tale și numărate în Statisticile tale.</li>
         </ul>
     '2':
@@ -638,7 +638,7 @@ questions:
         <tr><td>Gaură neagră</td><td>0,3&nbsp;%</td><td>Întreaga flotă este pierdută.</td></tr>
         </table>
         <h2 id="size">Cât găsești</h2>
-        <p>O găsire de resurse scalează cu valoarea flotei tale (până la un plafon al universului) și este limitată de capacitatea de transport a flotei: găsirile mici sunt de 10-50 x, cele medii de 50-100 x, cele mari de 100-200 x o unitate de valoare; găsirile de cristal sunt înjumătățite, cele de deuteriu împărțite la trei. Adu cargouri pentru găsirile mari.</p>
+        <p>O găsire de resurse scalează cu valoarea flotei tale (până la un plafon al universului) și este limitată de capacitatea de transport a flotei: găsirile mici sunt de 10-50 x, cele medii de 50-100 x, cele mari de 100-200 x o unitate de valoare; găsirile de cristal sunt înjumătățite, cele de deuteriu împărțite la trei. Adu transportoare pentru găsirile mari.</p>
         <h2 id="depletion">Poziții epuizate</h2>
         <p>Dacă multe expediții au mers la aceleași coordonate în ultimele 24 de ore, cartea poate deveni „nimic”: peste 10 expediții dau 25&nbsp;% șanse, peste 25 dau 50&nbsp;% șanse, peste 50 dau 75&nbsp;% șanse. Împrăștie-ți expedițiile.</p>
   '9':
@@ -650,7 +650,7 @@ questions:
         <p>Deschide <b>Alianță</b> din panoul lateral și creează una cu un tag și un nume (litere, cifre și spații; ambele nefolosite). Unele universuri cer un scor minim pentru a întemeia o alianță.</p>
         <h2 id="manage">Gestionare</h2>
         <ul>
-        <li><b>Ranguri</b>: definește drepturi per rang (cereri, excluderi, mesaje în masă, ...).</li>
+        <li><b>Ranguri</b>: definește drepturi per rang (cereri, excluderea membrilor, mesaje în masă, ...).</li>
         <li><b>Membri</b>: atribuie ranguri, exclude membri, vezi când au fost ultima dată online.</li>
         <li><b>Cereri</b>: deschide sau închide recrutarea, citește și răspunde la cereri; textul cererii este un șablon pentru solicitanți.</li>
         <li><b>Texte</b>: textul extern este public, cel intern doar pentru membri.</li>
@@ -686,7 +686,7 @@ questions:
         <li>Poți rechema o flotă în Menținere oricând.</li>
         </ul>
         <h2 id="depot">Depozitul de alianță</h2>
-        <p>Proprietarul planetei poate aproviziona flotele în Menținere cu deuteriu din Depozitul de alianță, ca să poată rămâne mai mult: de la 1 până la (nivelul depozitului) ore per aprovizionare. Costul pe oră este o zecime din consumul de bază de combustibil însumat al flotei, rotunjit în sus. O flotă nu are niciodată mai mult de 32 de ore de staționare rămase.</p>
+        <p>Proprietarul planetei poate aproviziona flotele în Menținere cu deuteriu din Depozitul de alianță, ca să poată rămâne mai mult: de la 1 până la (nivelul depozitului) ore per aprovizionare. Costul pe oră este o zecime din consumul de bază de combustibil însumat al flotei, rotunjit în sus. O flotă nu are niciodată mai mult de 32 de ore de ședere rămase.</p>
     '5':
       title: "Prieteni"
       body: |-
@@ -731,7 +731,7 @@ questions:
       body: |-
         <p>Modul vacanță îți îngheață contul cât timp ești plecat. Îl activezi din <b>Opțiuni</b>.</p>
         <ul>
-        <li>Trebuie să nu ai <b>nicio flotă</b> în zbor.</li>
+        <li>O poți porni doar fără <b>nicio flotă</b> în zbor.</li>
         <li>Producția se oprește pe toate planetele; cozile tale se opresc și continuă când te întorci. Flotele în Menținere la planetele tale sunt trimise acasă.</li>
         <li>Misiunile ostile împotriva ta se întorc din drum (atacuri, spionaj, rachete).</li>
         <li>Poți ieși doar după timpul minim ({v:vmode_hours} ore).</li>
@@ -791,7 +791,7 @@ questions:
     '1':
       title: "Evenimentele universului"
       body: |-
-        <p>Echipa universului poate planifica evenimente cu durată limitată care schimbă câteva reguli pentru toți jucătorii deodată. Cât timp rulează un eveniment, un banner din Prezentare arată numele și cât durează. Evenimentele viitoare sunt anunțate acolo cu o anumită anticipare ({v:events_upcoming_hours} ore înainte de start). Pagina Evenimente le listează pe toate.</p>
+        <p>Echipa universului poate planifica evenimente cu durată limitată care schimbă câteva reguli pentru toți jucătorii deodată. Cât timp rulează un eveniment, un banner din Prezentare generală arată numele și cât durează. Evenimentele viitoare sunt anunțate acolo cu o anumită anticipare ({v:events_upcoming_hours} ore înainte de start). Pagina Evenimente le listează pe toate.</p>
         <h2 id="effects">Ce poate schimba un eveniment</h2>
         <ul>
         <li>Descoperirile expedițiilor (mai mari sau mai mici)</li>
@@ -806,14 +806,14 @@ questions:
         <table class="faq-table">
         <tr><th>Eveniment</th><th>Efect</th></tr>
         <tr><td>Furtună ionică</td><td>Descoperiri în expediții +25 %, viteza flotei -15 %</td></tr>
-        <tr><td>Târg comercial</td><td>Comisionul negustorului -10 %</td></tr>
+        <tr><td>Târg comercial</td><td>Comisionul Negustorului de flote -10 %</td></tr>
         <tr><td>Maximul solar</td><td>Energie solară +20 %</td></tr>
         <tr><td>Val de pirați</td><td>Pirații cu 30 % mai puternici, cu 30 % mai multă pradă</td></tr>
         <tr><td>Weekend rapid</td><td>Construcție și cercetare cu 50 % mai rapide, flote cu 25 % mai rapide</td></tr>
         </table>
         <p>Echipa poate crea și un eveniment special cu factorii lui. Acestea sunt valorile de pornire ale presetărilor; echipa le poate schimba înainte ca un eveniment să fie lansat.</p>
         <h2 id="limits">Reguli</h2>
-        <p>Un eveniment durează cel mult 14 zile și poate fi programat cu până la 90 de zile înainte. Începerea și încheierea unui eveniment produc o intrare de știri (și, dacă echipa dorește, o postare pe Discord). Evenimentele se aplică tuturor din univers în mod egal. Dacă funcția e dezactivată, nimic nu se schimbă și nimic nu se afișează.</p>
+        <p>Un eveniment durează cel mult 14 zile și poate fi programat cu până la 90 de zile înainte. Începerea și încheierea unui eveniment creează o intrare de știri (și, dacă echipa dorește, o postare pe Discord). Evenimentele se aplică tuturor din univers în mod egal. Dacă funcția e dezactivată, nimic nu se schimbă și nimic nu se afișează.</p>
         <p>Conex: <a href="game/faq/catch-up-and-returning">bonusul pentru cei care au intrat târziu și bun venit înapoi</a>.</p>
     '2':
       title: "Bonus pentru cei care au intrat târziu și bun venit înapoi"
@@ -829,7 +829,7 @@ questions:
         </ul>
         <p>Cât timp se aplică, pagina Resurse arată o linie de tipul „Bonus pentru cei care au intrat târziu +30 % (se termină în 9 zile)”.</p>
         <h2 id="return">Bun venit înapoi</h2>
-        <p>Dacă echipa a activat-o și te conectezi după ce ai lipsit {v:returning_days} zile sau mai mult (timpul în modul vacanță nu se numără), vezi o dată un rezumat în Prezentare:</p>
+        <p>Dacă echipa a activat-o și te conectezi după ce ai lipsit {v:returning_days} zile sau mai mult (timpul în modul vacanță nu se numără), vezi o dată un rezumat în Prezentare generală:</p>
         <ul>
         <li>câte lupte te-au implicat și câte ai pierdut</li>
         <li>rangul tău înainte și acum</li>
@@ -957,7 +957,7 @@ questions:
         <p>O relație de război acceptată de ambii lideri deschide un tablou. Pentru fiecare luptă între membrii celor două alianțe, fiecare parte primește puncte:</p>
         <ul>
         <li><b>Valoare distrusă</b>: valoarea în metal și cristal pierdută de cealaltă alianță</li>
-        <li><b>Pradă</b>: resurse luate (împărțite între alianțele atacatoare)</li>
+        <li><b>Pradă</b>: resurse luate (împărțite pe jucător între atacatori)</li>
         <li><b>Lupte</b>: numărul de lupte numărate</li>
         </ul>
         <p>Numără doar jucătorii umani din alianțe. Luptele sub o valoare pierdută minimă ({v:war_min_value}) sunt ignorate.</p>
@@ -983,7 +983,7 @@ questions:
       body: |-
         <p>Câmpurile abandonate sunt câmpuri de recuperare cu metal și cristal care apar pentru un timp limitat în sloturi goale alese aleatoriu pe harta galaxiei. Acolo sunt afișate cu o indicație care arată cantitatea și timpul rămas.</p>
         <h2 id="collect">Colectarea</h2>
-        <p>Doar reciclatoarele pot colecta dintr-un câmp abandonat. Trimite o flotă de reciclatoare la slot cu misiunea de reciclare. Dacă flota nu poate duce tot, restul rămâne pentru următoarea flotă. Un câmp dispare când este golit sau când i-a expirat timpul, împreună cu ce a rămas în el.</p>
+        <p>Doar Reciclatoarele pot colecta dintr-un câmp abandonat. Trimite o flotă de Reciclatoare la slot cu misiunea Reciclare. Dacă flota nu poate duce tot, restul rămâne pentru următoarea flotă. Un câmp dispare când este golit sau când i-a expirat timpul, împreună cu ce a rămas în el.</p>
         <h2 id="defaults">Valori implicite</h2>
         <table class="faq-table">
         <tr><th>Setare</th><th>Implicit</th></tr>
@@ -993,7 +993,7 @@ questions:
         <tr><td>Plafon zilnic per jucător</td><td>{v:derelict_daily_cap} metal și cristal la un loc (0 = fără plafon)</td></tr>
         </table>
         <p>Mărimile și plafonul zilnic sunt scalate la viteza economică a universului. Echipa poate schimba toate aceste valori sau poate dezactiva funcția.</p>
-        <p>Planifică o călătorie ca orice alta: verifică întâi distanța și costul în deuteriu și trimite suficiente reciclatoare. Pentru bazele reciclării vezi <a href="game/faq/farming-and-raids">farming și raiduri</a>.</p>
+        <p>Planifică o călătorie ca orice alta: verifică întâi distanța și costul în deuteriu și trimite suficiente Reciclatoare. Pentru bazele reciclării vezi <a href="game/faq/farming-and-raids">farming și raiduri</a>.</p>
     '12':
       title: "Nava-mamă pirată"
       body: |-
@@ -1030,20 +1030,20 @@ questions:
   '13':
     category: "Instrumente și comunitate"
     '1':
-      title: "LYRA, ajutorul tău"
+      title: "LYRA, adjutanta ta"
       body: |-
-        <p>LYRA este un ajutor doar cu text care comentează imperiul tău. Apare într-un mic panou pe pagina pe care te afli, te avertizează despre atacurile și scanările care sosesc, raportează bătălii și lucrări terminate și, din când în când, face o remarcă.</p>
+        <p>LYRA este o adjutantă doar cu text care comentează imperiul tău. Apare într-un mic panou pe pagina pe care te afli, te avertizează despre atacurile și scanările care sosesc, raportează bătălii și lucrări terminate și, din când în când, face o remarcă.</p>
         <h2 id="messages">Ce îți spune</h2>
         <p>Mesajele ei vin pe categorii:</p>
         <ul>
-        <li><b>Informative:</b> amenințări (flote ostile, rachete, sonde inamice), luptă, flote, economie (deficite de energie, depozit plin), construcții (clădiri terminate, cercetări, nave, cozi goale), imperiu (colonii noi, sloturi libere, protecție, vacanță), comunitate (cereri de alianță, piață, evenimente, contracte) și un rezumat la întoarcere.</li>
-        <li><b>Conversație:</b> reacții la ce faci, mici conversații, remarci întâmplătoare și remarci inactive după ce ai lăsat ecranul neatins o vreme.</li>
+        <li><b>Informative:</b> Amenințări (flote ostile, rachete, sonde inamice), Luptă, Flote, Economie (deficite de energie, depozit plin), Construcții (clădiri terminate, cercetări, nave, cozi goale), Imperiu (colonii noi, sloturi libere, protecție, vacanță), Comunitate (cereri de alianță, piață, evenimente, contracte) și Raport la întoarcere.</li>
+        <li><b>Palavre:</b> Reacții la ce faci, Conversații ușoare, Remarci întâmplătoare și Remarci de inactivitate după ce ai lăsat ecranul neatins o vreme.</li>
         </ul>
         <p>Multe mesaje au un link și un cronometru, de exemplu pentru o flotă în drum. O pagină arată până la trei elemente deodată.</p>
-        <h2 id="briefing">Rezumatul la întoarcere</h2>
+        <h2 id="briefing">Raport la întoarcere</h2>
         <p>Când te întorci după câteva ore de absență, ea rezumă ce s-a întâmplat: atacuri, lupte, expediții care s-au întors, flote revenite, clădiri și cercetări terminate și cam câte resurse s-au produs.</p>
         <h2 id="settings">Cum o reglezi</h2>
-        <p>Fiecare jucător o controlează în Opțiuni, sub LYRA. Alege un preset (Oprit, Doar informativ, Echilibrat, Vorbăreț, Tot) sau bifează categoriile tu. Echilibrat este implicit. Alege timpul minim între remarcile de conversație, de la 2 la 60 de minute (10 implicit). Rapoartele despre imperiul tău nu sunt niciodată reținute de acest timp.</p>
+        <p>O controlezi în Opțiuni, sub LYRA. Alege o Presetare (Oprit, Doar informații, Echilibrat, Vorbăreț, Tot) sau bifează categoriile tu, ceea ce dă „Personalizat”. Echilibrat este implicit. Pauza între mesaje este de la 2 la 60 de minute (10 implicit) și se aplică palavrelor. Rapoartele despre imperiu nu sunt niciodată reținute.</p>
         <p>Echipa poate opri LYRA pentru tot universul, caz în care nu mai este afișată.</p>
     '2':
       title: "Lista de farm"
@@ -1088,7 +1088,7 @@ questions:
         <li>Cifra prăzii folosește partea de bază din jumătatea stocului. Rangul de onoare al țintei nu face parte din raport, deci un eventual bonus sau penalizare nu este inclus.</li>
         <li>Combustibilul este calculat la viteză maximă de pe planeta ta curentă. Vitezele mai mici sunt mai ieftine, iar alte planete dau alte distanțe.</li>
         <li>Planificatorul nu prevede o luptă. Dacă raportul arată apărare sau nave, testează lupta în simulator.</li>
-        <li>Un nou ciclu de producție poate schimba stocul înainte să ajungă flota ta.</li>
+        <li>O nouă producție poate schimba stocul înainte să ajungă flota ta.</li>
         </ul>
         <p>Lista de <a href="game/faq/farm-list">farm</a> arată aceleași cifre pentru toate țintele tale deodată. Pentru cum funcționează raidurile, vezi <a href="game/faq/farming-and-raids">farming și raiduri</a>.</p>
     '4':
@@ -1123,7 +1123,7 @@ questions:
         <li>Fără scris cu majuscule și fără repetarea aceluiași mesaj într-un minut.</li>
         <li>Echipa poate seta un mod lent, adică un număr de secunde între mesajele tale.</li>
         </ul>
-        <p>Liderii de alianță pot seta un mod lent pentru canalul lor (de la 10 secunde până la 5 minute), care nu se aplică liderului. Toată lumea este limitată la o anumită viteză; dacă vezi „încetinește”, așteaptă puțin.</p>
+        <p>Liderii de alianță pot seta un mod lent pentru canalul lor (de la 10 secunde până la 5 minute), care nu se aplică liderului. Există și o limită generală de viteză: dacă vezi „încetinește”, așteaptă puțin.</p>
         <h2 id="moderation">Blocare, raportare, moderare</h2>
         <p>Folosește meniul „mai mult” al unui mesaj ca să blochezi un jucător (până la 200) sau ca să raportezi mesajul ca spam, insultă, trișare sau reclamă, sau altceva, cu un comentariu opțional. Poți avea 20 de rapoarte deschise odată. Moderatorii pot șterge mesaje și pot reduce la tăcere un jucător pentru 24 de ore. Cei banați sau reduși la tăcere nu pot scrie.</p>
     '6':
