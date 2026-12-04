@@ -151,7 +151,7 @@ final class LyraTest extends GameTestCase
         $this->assertSame([], $shell['history']);
         $this->assertLessThanOrEqual(Lyra::MAX_ITEMS, count($shell['items']));
         foreach ($shell['items'] as $item) {
-            $this->assertSame(['topic', 'category', 'kind', 'text', 'face', 'link', 'countdown'], array_keys($item));
+            $this->assertSame(['topic', 'category', 'kind', 'text', 'face', 'link', 'help', 'countdown'], array_keys($item));
             $this->assertContains($item['kind'], ['info', 'chatter']);
             $this->assertSame(3, strlen($item['face']));
         }
@@ -184,6 +184,9 @@ final class LyraTest extends GameTestCase
         $this->assertSame('/game_overview_show', $acs['link']['url']);
         $this->assertStringContainsString('[' . $this->state->PLANET['galaxy'] . ':', $acs['text']);
         $this->assertSame('threats', $acs['category']);
+        $attack = array_values(array_filter($shell['items'], static fn(array $item): bool => $item['topic'] === 'attack'))[0];
+        $this->assertSame('/game_questions_slug?slug=fleet-saving', $attack['help']['url']);
+        $this->assertNull($acs['help'], 'topics without an article have no help link');
 
         $this->now += 120;
         $this->assertSame([], $this->topics($this->visit($lyra, '/game/b')), 'said once per event');
@@ -263,6 +266,8 @@ final class LyraTest extends GameTestCase
         $this->assertContains('storage', $this->topics($shell));
         $item = array_values(array_filter($shell['items'], static fn(array $item): bool => $item['topic'] === 'storage'))[0];
         $this->assertSame('/game_resources_show?cp=' . $planetId, $item['link']['url']);
+        $this->assertSame('/game_questions_slug?slug=storage-and-protection', $item['help']['url'], 'the tip carries its FAQ article');
+        $this->assertNotSame('', $item['help']['label']);
     }
 
     public function testReactionsFollowTheCategoryAndAreSaidOnTheNextPage(): void

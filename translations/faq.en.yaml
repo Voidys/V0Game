@@ -17,6 +17,42 @@ faq_back: "Back to FAQ"
 faq_copy_link: "Copy link to this section"
 faq_link_copied: "Link copied"
 faq_to_top: "Back to top"
+faq_start_title: "Start here"
+faq_start_intro: "New to the game? Work through the first-week checklist and read the recommended articles below."
+faq_start_reading: "Recommended reading"
+faq_check_title: "First-week checklist"
+faq_check_intro: "The steps that get a new player to a stable economy, a first fleet and a colony. They tick off by themselves while you play; buildings, ships and defense count on your home planet."
+faq_check_done: "%1$s of %2$s done"
+faq_check_solar_4: "Build the Solar Power Plant to level 4"
+faq_check_solar_4_why: "Without enough energy every mine runs throttled."
+faq_check_metal_6: "Build the Metal Mine to level 6"
+faq_check_metal_6_why: "Metal is needed for almost every building and ship."
+faq_check_crystal_4: "Build the Crystal Mine to level 4"
+faq_check_crystal_4_why: "Crystal is needed for research, ships and the Research Lab."
+faq_check_deut_2: "Build the Deuterium Refinery to level 2"
+faq_check_deut_2_why: "Deuterium is fuel for your fleet and a cost of several researches."
+faq_check_robot_2: "Build the Robot Factory to level 2"
+faq_check_robot_2_why: "It unlocks the Shipyard and shortens every later construction."
+faq_check_lab_1: "Build the Research Lab"
+faq_check_lab_1_why: "Research opens engines, spying and Astrophysics."
+faq_check_shipyard_2: "Build the Shipyard to level 2"
+faq_check_shipyard_2_why: "It is required for your first ships and defense."
+faq_check_combustion_2: "Research the Combustion Engine to level 2"
+faq_check_combustion_2_why: "It makes cargo ships and probes faster and unlocks the Light Cargo."
+faq_check_espionage_2: "Research Spy Technology to level 2"
+faq_check_espionage_2_why: "It is needed for Spy Probes and gives better spy reports."
+faq_check_cargo_2: "Build 2 cargo ships (Light or Heavy Cargo)"
+faq_check_cargo_2_why: "They move resources and later carry the loot of your raids."
+faq_check_probe_1: "Build a Spy Probe"
+faq_check_probe_1_why: "Look at a target before you attack or fly to it."
+faq_check_defense_5: "Build 5 Rocket Launchers or Lasers"
+faq_check_defense_5_why: "Cheap defense (Rocket Launcher, Light or Heavy Laser) makes raids on you less profitable."
+faq_check_astro_1: "Research Astrophysics to level 1"
+faq_check_astro_1_why: "It lets you colonize a second planet and send expeditions."
+faq_check_colony_1: "Found your first colony"
+faq_check_colony_1_why: "More planets mean more production and more building fields."
+faq_check_alliance: "Join an alliance"
+faq_check_alliance_why: "Alliances offer help, shared information and protection."
 questions:
   '1':
     category: "Getting started"
@@ -24,7 +60,7 @@ questions:
     '1':
       title: "Your first steps"
       body: |-
-        <p>You start with one planet and a few resources (500 metal and 500 crystal by default). Everything else is built from three resources, metal, crystal and deuterium, and the energy that keeps your mines running.</p>
+        <p>You start with one planet and a few resources ({v:start_metal} metal and {v:start_crystal} crystal). Everything else is built from three resources, metal, crystal and deuterium, and the energy that keeps your mines running.</p>
         <h2 id="order">A sensible opening</h2>
         <ol>
         <li><b>Solar Power Plant</b> first. Mines stop working properly without energy.</li>
@@ -34,9 +70,9 @@ questions:
         <li><b>Shipyard</b> for a few Light Cargos and some defense.</li>
         </ol>
         <h2 id="queues">Queues</h2>
-        <p>Buildings, research and the shipyard each have their own queue, so you can build, research and produce ships at the same time. By default the queues hold 5 buildings, 2 researches and 10 shipyard orders per planet; universes may change that.</p>
+        <p>Buildings, research and the shipyard each have their own queue, so you can build, research and produce ships at the same time. The queues hold {v:queue_build} buildings, {v:queue_research} researches and {v:queue_shipyard} shipyard orders per planet.</p>
         <h2 id="progress">How progress is measured</h2>
-        <p>Your score comes from the resources you invest, by default 1 point per 1,000 resource units (see <a href="game/faq/11/3">Statistics and points</a>). The <a href="game/faq/1/3">tutorial</a> walks you through the first steps and hands out rewards.</p>
+        <p>Your score comes from the resources you invest, 1 point per {v:points_per} resource units (see <a href="game/faq/11/3">Statistics and points</a>). The <a href="game/faq/1/3">tutorial</a> walks you through the first steps and hands out rewards.</p>
     '2':
       title: "Where to find what"
       body: |-
@@ -68,14 +104,115 @@ questions:
       body: |-
         <p>Every universe is shared with other players. Depending on the universe settings, server-run <b>bots</b> may play along. Bots follow the same rules as players; if bot raids are enabled, they scout, spy and attack under the same limits (bash limit, protection, vacation mode).</p>
         <h2 id="pirates">Pirate bases</h2>
-        <p>If the universe enables pirate bases, one base per active player (online within the last 7 days and above a minimum score) appears in a system of one of the player's planets and is replaced weekly. A base holds a share of that player's ships and a few hours of production; raiding one takes all of the resources, not just half. The universe settings define the share and the minimum score.</p>
+        <p>If the universe enables pirate bases, one base per active player (online within the last {v:inactive_days} days and above a minimum score) appears in a system of one of the player's planets and is replaced weekly. A base holds a share of that player's ships and a few hours of production; raiding one takes all of the resources, not just half. The universe settings define the share and the minimum score.</p>
+    '5':
+      title: "Your first day and first week"
+      slug: "first-week"
+      audience: "beginner"
+      body: |-
+        <p>This plan takes you from the bare start to a stable economy, a small fleet and your first colony. The <b>First-week checklist</b> on the FAQ start page ticks off the same steps automatically, so you can see what is left. Every step has a reason; the short version is in each checklist line.</p>
+        <h2 id="day1">Day 1: economy first</h2>
+        <ol>
+        <li><b>Solar Power Plant</b> to level 4, then <b>Metal Mine</b> to level 6 and <b>Crystal Mine</b> to level 4. Energy first, or the mines run throttled, see <a href="game/faq/2/2">Energy</a>.</li>
+        <li><b>Deuterium Refinery</b> to level 2. Deuterium is fuel and is needed for several researches.</li>
+        <li><b>Robot Factory</b> to level 2. It is required for the Shipyard and shortens every later construction. Then build a <b>Research Lab</b> (level 1).</li>
+        <li>Before you log off, fill the queues with long jobs. Resources you have already spent cannot be raided, see <a href="game/faq/2/3">Storage and protecting resources</a>.</li>
+        </ol>
+        <h2 id="days">Days 2 to 4: first fleet and research</h2>
+        <ol>
+        <li><b>Shipyard</b> to level 2, and research <b>Combustion Engine</b> 2 (it needs Energy Technology 1) and <b>Spy Technology</b> 2 (it needs a Research Lab level 3).</li>
+        <li>Build 2 <b>Light Cargos</b>: they carry your resources between planets and later loot inactive players, see <a href="game/faq/4/1">Sending a fleet</a>.</li>
+        <li>Build a <b>Spy Probe</b> (Shipyard 3, Combustion Engine 3, Spy Technology 2). Look at the planets near you in the Galaxy view, see <a href="game/faq/6/1">Spying with probes</a>.</li>
+        <li>Build a handful of defense units, for example Missile Launchers (Shipyard 1). They are cheap and stop raids that are not worth it for the attacker.</li>
+        <li>Keep the mines growing and add a storage building before a resource fills up, see <a href="game/faq/2/1">Resources and production</a>.</li>
+        </ol>
+        <h2 id="days-5-7">Days 5 to 7: expand</h2>
+        <ol>
+        <li>Research <b>Astrophysics</b> level 1 (it needs Spy Technology 3 and Impulse Engine 3) and send a <b>Colony Ship</b>. Pick the spot with the help of <a href="game/faq/colony-positions">Colony positions</a>.</li>
+        <li>Join an <b>alliance</b>. Experienced players answer questions, and an alliance can protect you, see <a href="game/faq/9/1">Founding and managing an alliance</a>.</li>
+        <li>Watch the <a href="game/faq/10/1">newbie protection</a>: it ends when your points pass the limit ({v:noob_points}), so be ready for visitors.</li>
+        </ol>
+        <p>Finished? Continue with <a href="game/faq/beginner-mistakes">Common beginner mistakes</a>, learn how to <a href="game/faq/fleet-saving">save your fleet</a> and how to <a href="game/faq/farming-and-raids">raid inactive players</a>. The <a href="game/faq/1/3">tutorial</a> pays rewards for many of these steps.</p>
+    '6':
+      title: "Common beginner mistakes"
+      slug: "beginner-mistakes"
+      audience: "beginner"
+      body: |-
+        <p>Almost everybody makes some of these. Avoiding them saves days.</p>
+        <h2 id="economy">Economy</h2>
+        <ul>
+        <li><b>No energy.</b> More mines than energy means every producer is throttled, so you pay for mines that do not deliver. Check the energy balance on the Resources page, see <a href="game/faq/2/2">Energy</a>.</li>
+        <li><b>Neglecting metal.</b> Metal is needed for almost everything. Keep the Metal Mine a few levels ahead of the Crystal Mine.</li>
+        <li><b>Full storage.</b> Production stops once storage is full. Build storage or spend the resources, see <a href="game/faq/2/3">Storage</a>.</li>
+        <li><b>Empty queues at night.</b> Resources lying around get raided; a long build or research is safe and keeps working while you sleep.</li>
+        <li><b>Building a fleet too early.</b> Ships bring no income. Mines first, then a small fleet for transports, spying and recycling.</li>
+        <li><b>Wasting fields.</b> Every building level uses one of the planet's limited fields, see <a href="game/faq/2/5">Planet fields and the Terraformer</a>.</li>
+        </ul>
+        <h2 id="fleet">Fleet</h2>
+        <ul>
+        <li><b>Leaving the fleet at home while offline.</b> A fleet that sits on a planet can be destroyed and looted. Send it out, see <a href="game/faq/fleet-saving">Fleet saving</a>.</li>
+        <li><b>Spying with a single probe on a strong planet.</b> You get little information and may lose the probe. Send more, see <a href="game/faq/6/1">Spying with probes</a>.</li>
+        <li><b>Not checking fuel.</b> Long flights at 100&nbsp;% speed cost a lot of deuterium. The Fleet page shows the cost before you confirm, see <a href="game/faq/4/2">Speed, flight time and fuel</a>.</li>
+        <li><b>Attacking without a simulation.</b> Run the Simulator first, see <a href="game/faq/5/6">Simulator and combat reports</a>.</li>
+        <li><b>Attacking players much stronger than you.</b> They hit back, and you may become an outlaw, see <a href="game/faq/10/1">Newbie protection and outlaws</a>.</li>
+        </ul>
+        <h2 id="research">Research and planning</h2>
+        <ul>
+        <li><b>Researching everything a little.</b> Pick a direction: economy and Combustion Engine first, then Astrophysics.</li>
+        <li><b>Ignoring the queues.</b> Buildings, research and ships have separate queues, use all three, see <a href="game/faq/1/1">Your first steps</a>.</li>
+        <li><b>Ignoring the rules.</b> Several accounts, pushing and trade abuse are checked automatically, see <a href="game/faq/10/5">Pushing and trade limits</a>.</li>
+        <li><b>Staying alone.</b> Alliances offer help, shared spy reports and protection, see <a href="game/faq/9/1">Alliances</a>.</li>
+        </ul>
+        <p>New to the slang? See the <a href="game/faq/glossary">Glossary</a>. A week plan is in <a href="game/faq/first-week">Your first day and first week</a>.</p>
+    '7':
+      title: "Glossary of player slang"
+      slug: "glossary"
+      audience: "beginner"
+      body: |-
+        <p>Players use many abbreviations in chat, alliance messages and forums. Here are the common ones, from A to Z.</p>
+        <table class="faq-table">
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>ABM</td><td>Anti-ballistic missile, here the Interceptor Missile, see <a href="game/faq/5/5">Missiles</a>.</td></tr>
+        <tr><td>ACS</td><td>Alliance Combat System: several players attack or defend together, see <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>Astro</td><td>Astrophysics research: colonies and expeditions.</td></tr>
+        <tr><td>Bash</td><td>Attacking the same target again and again; limited by the <a href="game/faq/10/2">bash limit</a>.</td></tr>
+        <tr><td>BC</td><td>Battle Cruiser.</td></tr>
+        <tr><td>BS</td><td>Battleship.</td></tr>
+        <tr><td>Bunker</td><td>A planet with a lot of defense and few resources.</td></tr>
+        <tr><td>CS</td><td>Colony Ship.</td></tr>
+        <tr><td>DF</td><td>Debris field, see <a href="game/faq/4/4">Debris fields and recycling</a>.</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Death Star, the largest ship; also used to destroy moons. RIP = "Rest In Pieces".</td></tr>
+        <tr><td>Deut, deuti</td><td>Deuterium.</td></tr>
+        <tr><td>Expo</td><td>Expedition, see <a href="game/faq/8/1">Sending an expedition</a>.</td></tr>
+        <tr><td>Farm, farming</td><td>Raiding the same inactive players regularly, see <a href="game/faq/farming-and-raids">Farming and raids</a>.</td></tr>
+        <tr><td>FS, fleet save</td><td>Sending the fleet away so it cannot be attacked, see <a href="game/faq/fleet-saving">Fleet saving</a>.</td></tr>
+        <tr><td>Gala, sys</td><td>Galaxy and system in the coordinates galaxy:system:position.</td></tr>
+        <tr><td>HC, LC, SC</td><td>Heavy Cargo and Light Cargo. SC (small cargo) is an old name for the Light Cargo.</td></tr>
+        <tr><td>HF, LF</td><td>Heavy Fighter and Light Fighter. Not to be confused with "lf" below.</td></tr>
+        <tr><td>(i), (I)</td><td>Inactive for {v:inactive_days} days / {v:inactive_long_days} days, see <a href="game/faq/11/2">Inactivity</a>. Inactive players are the usual farming targets.</td></tr>
+        <tr><td>IPM</td><td>Interplanetary Missile.</td></tr>
+        <tr><td>Lab</td><td>Research Lab.</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: values crystal and deuterium in metal to compare resources and trades.</td></tr>
+        <tr><td>Moonshot</td><td>Attack or fleet movement to a moon, often to raise the moon chance with a big battle, see <a href="game/faq/7/1">How moons are created</a>.</td></tr>
+        <tr><td>Ninja</td><td>Grabbing debris or loot that another player was about to take.</td></tr>
+        <tr><td>Noob protection</td><td>Point-based protection for small players, see <a href="game/faq/10/1">Newbie protection</a>. Marked N in the galaxy view.</td></tr>
+        <tr><td>Outlaw</td><td>A weak player who attacked a much stronger one and lost his protection for some days.</td></tr>
+        <tr><td>Phalanx</td><td>Sensor Phalanx on a moon, shows fleet movements, see <a href="game/faq/7/3">Sensor Phalanx</a>.</td></tr>
+        <tr><td>Push</td><td>Feeding resources or ships to another player; against the rules, see <a href="game/faq/10/5">Pushing</a>.</td></tr>
+        <tr><td>Rec, recs</td><td>Recycler(s), see <a href="game/faq/4/4">Recycling</a>.</td></tr>
+        <tr><td>Saven</td><td>German for fleet save.</td></tr>
+        <tr><td>Sat</td><td>Solar Satellite.</td></tr>
+        <tr><td>Spio, probe</td><td>Spy Probe or the espionage mission, see <a href="game/faq/6/1">Spying</a>.</td></tr>
+        <tr><td>VM</td><td>Vacation mode, see <a href="game/faq/10/4">Vacation mode</a>.</td></tr>
+        </table>
+        <p>"lf" also appears as "looking for", for example "lf alliance". The meaning depends on the context.</p>
   '2':
     category: "Economy and buildings"
     icon: "building-2"
     '1':
       title: "Resources and production"
       body: |-
-        <p>Metal, crystal and deuterium are produced by the mines on each planet, plus a small <b>basic income</b> per hour (by default 20 metal and 10 crystal). Every mine needs energy.</p>
+        <p>Metal, crystal and deuterium are produced by the mines on each planet, plus a small <b>basic income</b> per hour ({v:income_metal} metal and {v:income_crystal} crystal). Every mine needs energy.</p>
         <h2 id="percent">Production percentage</h2>
         <p>On the Resources page you can set each producer to 0-100&nbsp;%. Lower settings use less energy and deuterium (the Fusion Power Plant burns deuterium) and produce less. Use this to balance energy.</p>
         <h2 id="factors">What changes production</h2>
@@ -113,7 +250,7 @@ questions:
         <h2 id="cancel">Cancelling and demolishing</h2>
         <p>Cancelling a building or a research refunds the full cost. Cancelling a shipyard order refunds 60&nbsp;%. Demolishing a building takes much less time than building it (about 36&nbsp;%).</p>
         <h2 id="catchup">Catch-up</h2>
-        <p>Universes may enable a catch-up mechanic: players far behind the leader build and research cheaper and faster, up to the configured maximum (by default 50&nbsp;%).</p>
+        <p>Universes may enable a catch-up mechanic: players far behind the leader build and research cheaper and faster, up to the configured maximum (currently {v:catchup_percent}&nbsp;%).</p>
     '5':
       title: "Planet fields and the Terraformer"
       body: |-
@@ -127,10 +264,51 @@ questions:
       body: |-
         <p>Colonize free planets with a <b>Colony Ship</b> (mission Colonize). The ship is used up and turns into the new colony. You need the Astrophysics research.</p>
         <h2 id="limit">How many planets</h2>
-        <p>By default the total number of planets (home planet included) is 1 + Astrophysics level / 2, rounded up, with a maximum of 12 planets:</p>
+        <p>The total number of planets (home planet included) is {v:planets_start} + Astrophysics level / {v:astro_per_planet}, rounded up, with a maximum of {v:planets_max} planets. With the standard settings that gives:</p>
         <p>Levels 1-2 = 2 planets, 3-4 = 3, 5-6 = 4, 7-8 = 5, 9-10 = 6, 11-12 = 7, 13-14 = 8, 15-16 = 9, 17-18 = 10, 19-20 = 11, 21+ = 12.</p>
         <h2 id="positions">Which positions</h2>
         <p>The outer and inner positions need more Astrophysics: positions 4-12 from level 1, positions 3 and 13 from level 4, positions 2 and 14 from level 6, positions 1 and 15 from level 8 (for a 15-position system).</p>
+    '7':
+      title: "Colony positions: size, temperature and production"
+      slug: "colony-positions"
+      audience: "beginner"
+      body: |-
+        <p>A new planet gets its size and temperature from its position in the system (1 to 15). Where you colonize therefore decides how many buildings it can hold and which resources it is good at. The values below are the standard ones; universes can change them.</p>
+        <h2 id="table">Size and temperature by position</h2>
+        <table class="faq-table">
+        <tr><th>Position</th><th>Max. temperature</th><th>Fields</th></tr>
+        <tr><td>1</td><td>220 to 260 &deg;C</td><td>96 to 172</td></tr>
+        <tr><td>2</td><td>170 to 210 &deg;C</td><td>104 to 176</td></tr>
+        <tr><td>3</td><td>120 to 160 &deg;C</td><td>112 to 182</td></tr>
+        <tr><td>4</td><td>70 to 110 &deg;C</td><td>118 to 208</td></tr>
+        <tr><td>5</td><td>60 to 100 &deg;C</td><td>133 to 232</td></tr>
+        <tr><td>6</td><td>50 to 90 &deg;C</td><td>146 to 242</td></tr>
+        <tr><td>7</td><td>40 to 80 &deg;C</td><td>152 to 248</td></tr>
+        <tr><td>8</td><td>30 to 70 &deg;C</td><td>156 to 252</td></tr>
+        <tr><td>9</td><td>20 to 60 &deg;C</td><td>150 to 246</td></tr>
+        <tr><td>10</td><td>10 to 50 &deg;C</td><td>142 to 232</td></tr>
+        <tr><td>11</td><td>0 to 40 &deg;C</td><td>136 to 210</td></tr>
+        <tr><td>12</td><td>-10 to 30 &deg;C</td><td>125 to 186</td></tr>
+        <tr><td>13</td><td>-50 to -10 &deg;C</td><td>114 to 172</td></tr>
+        <tr><td>14</td><td>-90 to -50 &deg;C</td><td>100 to 168</td></tr>
+        <tr><td>15</td><td>-130 to -90 &deg;C</td><td>90 to 164</td></tr>
+        </table>
+        <p>Your <b>first colony</b> gets the average of its position; every further colony gets a random value in the range. The universe's size factor scales the fields. Your home planet is placed in the middle of a system and has {v:start_fields} fields and 50 &deg;C by default.</p>
+        <h2 id="effects">What temperature does</h2>
+        <ul>
+        <li><b>Deuterium Refinery</b>: colder is better. Output is multiplied by (1.44 - 0.004 x temperature), so a planet at -100 &deg;C yields about 1.84, one at 200 &deg;C only about 0.64.</li>
+        <li><b>Solar Satellites</b>: warmer is better. Each satellite gives (temperature + 160) / 6 energy, about 27 at 0 &deg;C and about 60 at 200 &deg;C.</li>
+        <li><b>Metal and Crystal Mines</b> do not depend on temperature or position. Some universes add a resource bonus per position (off by default).</li>
+        </ul>
+        <p>Fields do not change production, but every building level uses one field, so a bigger planet holds more mines, storage and the Terraformer, see <a href="game/faq/2/5">Planet fields and the Terraformer</a>.</p>
+        <h2 id="where">Where to colonize</h2>
+        <ul>
+        <li><b>Positions 4 to 12</b> are open from Astrophysics level 1 and have the most fields; 7 to 9 are the largest. Good for mines and as a main colony.</li>
+        <li><b>Positions 13 to 15</b> are cold: the best Deuterium Refineries, but small. Positions 1 to 3 are hot, good for satellites, and need more Astrophysics. See <a href="game/faq/2/6">Colonies</a> for the levels.</li>
+        <li>Choose a system near your home planet: shorter flights save fuel.</li>
+        <li>A random colony can be poorer than average. Fields can be raised with the Terraformer.</li>
+        </ul>
+        <p>The number of planets you may own depends on Astrophysics ({v:planets_start} + level / {v:astro_per_planet}, rounded up, at most {v:planets_max}), so every slot matters: do not waste one on a tiny planet. Plan the first colony together with the <a href="game/faq/first-week">first week</a>.</p>
   '3':
     category: "Research"
     icon: "flask-conical"
@@ -139,8 +317,8 @@ questions:
       body: |-
         <p>Research is done in the <b>Research Lab</b> and counts for all your planets. The lab level and a list of requirements decide what you can research; the Technologies page shows them.</p>
         <ul>
-        <li>Only one research runs at a time (the queue holds 2 by default). While a research is running, no Research Lab can be upgraded.</li>
-        <li>Research time = (metal + crystal cost) / (1000 x (1 + lab level)) hours at normal speed. A <b>University</b> shortens it, by default 8&nbsp;% per level.</li>
+        <li>Only one research runs at a time (the queue holds {v:queue_research}). While a research is running, no Research Lab can be upgraded.</li>
+        <li>Research time = (metal + crystal cost) / (1000 x (1 + lab level)) hours at normal speed. A <b>University</b> shortens it, 8&nbsp;% per level by default.</li>
         <li>The <b>Intergalactic Research Network</b> lets the labs of your other planets help: each level adds one more lab (the highest ones that meet the research's own lab requirement), and their levels add up for the calculation.</li>
         <li>Cancelling a running research refunds the full cost.</li>
         </ul>
@@ -212,7 +390,7 @@ questions:
     '4':
       title: "Debris fields and recycling"
       body: |-
-        <p>Ships destroyed in battle leave a <b>debris field</b> at the target's position. By default it holds 30&nbsp;% of the metal and crystal cost of all ships destroyed on both sides, and 0&nbsp;% for defense; deuterium never becomes debris. Universes can change both percentages.</p>
+        <p>Ships destroyed in battle leave a <b>debris field</b> at the target's position. It holds {v:debris_fleet}&nbsp;% of the metal and crystal cost of all ships destroyed on both sides, and {v:debris_defense}&nbsp;% for defense; deuterium never becomes debris.</p>
         <ul>
         <li>Send <b>Recyclers</b> (mission Recycle, target type debris field) to collect it. A fleet loads as much as it can carry; metal and crystal are taken proportionally, the rest stays in the field.</li>
         <li>Anyone can collect a debris field. It belongs to whoever gets there first.</li>
@@ -232,12 +410,39 @@ questions:
       title: "Fleet Trader, Marketplace and transfers"
       body: |-
         <h2 id="dealer">Fleet Trader</h2>
-        <p>The Fleet Trader buys ships from you for their resource cost minus a fee (by default 30&nbsp;%). Only a configured list of ships can be sold (by default Light Cargo up to Battle Cruiser, without the largest ships). It is unavailable in vacation mode.</p>
+        <p>The Fleet Trader buys ships from you for their resource cost minus a fee ({v:trade_fee}&nbsp;%). Only a configured list of ships can be sold (by default Light Cargo up to Battle Cruiser, without the largest ships). It is unavailable in vacation mode.</p>
         <h2 id="market">Marketplace</h2>
         <p>Players offer resources or ships and set their price in other resources. Trades are delivered by fleets flying to the trade position of the offer's system (position 17 in systems with 15 planets, mission Trade). The reference prices are derived from completed trades of the last 7 days (kept between 0.5 and 5).</p>
         <h2 id="transfer">Transfer</h2>
         <p>The mission Transfer gives ships and resources to an alliance member or a buddy. Nothing comes back.</p>
         <p>Large one-sided gifts are checked, see <a href="game/faq/10/5">Pushing and trade limits</a>.</p>
+    '7':
+      title: "Fleet saving"
+      slug: "fleet-saving"
+      audience: "beginner"
+      body: |-
+        <p>A fleet that is at home when an attack arrives can be destroyed, and the planet is looted at the same time. A fleet in flight cannot be hit by the enemy fleet, so players send their ships away before they go offline. This is called <b>fleet saving</b> (FS).</p>
+        <h2 id="how">How to save</h2>
+        <ul>
+        <li><b>Deploy</b> to your own planet or moon. The ships stay there and no return trip is needed, see <a href="game/faq/4/3">All missions at a glance</a>. A moon is a good target: nothing there is worth looting.</li>
+        <li><b>Transport</b> with resources. This takes your resources away from the planet as well and brings the fleet back to the start.</li>
+        <li><b>Expedition</b>: the fleet is gone for hours and may bring back something (or meet pirates), see <a href="game/faq/8/1">Sending an expedition</a>. You cannot recall it after arrival.</li>
+        <li>Choose a flight that ends <b>after</b> the time you expect to be back online, and compare the fleet's return time with the time of the threat.</li>
+        </ul>
+        <h2 id="cost">Timing and deuterium</h2>
+        <p>A flight costs deuterium, and a slow flight costs much less. Fuel use rises faster than speed: on the same route 50&nbsp;% needs a bit over half the fuel of 100&nbsp;%, and 10&nbsp;% about 30&nbsp;% (see <a href="game/faq/4/2">Speed, flight time and fuel</a>). A slower flight also keeps the fleet away longer, which is the point of FS. Keep some deuterium on the planet or you cannot send.</p>
+        <h2 id="caveats">Phalanx, ACS and recall</h2>
+        <ul>
+        <li>A <b>Sensor Phalanx</b> shows fleets that start from or fly to a planet, see <a href="game/faq/7/3">Sensor Phalanx</a>. An attacker may see your fleet and wait for its return. Deployments are not shown; outgoing and returning flights are.</li>
+        <li>An <b>ACS attack</b> arrives together with the slowest fleet and can be longer than a single flight, see <a href="game/faq/9/3">ACS</a>.</li>
+        <li>You can <b>recall</b> a fleet during the flight, not after it has arrived, see <a href="game/faq/4/5">Recalling fleets</a>. A fleet you recall comes home in the time it has already flown.</li>
+        <li>Moon and Jumpgate: the Jumpgate moves ships between two own moons instantly, see <a href="game/faq/7/4">Jumpgate</a>.</li>
+        </ul>
+        <h2 id="tips">Tips</h2>
+        <ul>
+        <li>Spend resources instead of saving them: they are the loot. Put long builds in the queues.</li>
+        <li>Defense stays and fights; a fleet saved elsewhere does not help it. Vacation mode protects an account fully, see <a href="game/faq/10/4">Vacation mode</a>, but only with no fleets flying.</li>
+        </ul>
   '5':
     category: "Combat"
     icon: "swords"
@@ -271,9 +476,9 @@ questions:
       title: "Debris, wrecks and the Repair Dock"
       body: |-
         <h2 id="debris">Debris</h2>
-        <p>See <a href="game/faq/4/4">Debris fields and recycling</a>: 30&nbsp;% of the lost ships' metal and crystal by default.</p>
+        <p>See <a href="game/faq/4/4">Debris fields and recycling</a>: {v:debris_fleet}&nbsp;% of the lost ships' metal and crystal.</p>
         <h2 id="wreck">Wreck field</h2>
-        <p>If the universe has the Repair Dock module, ships lost by the <b>planet's owner</b> (not defense) can leave a <b>wreck field</b>, but only if a lot was lost at once: by default at least 150,000 units of value and 75&nbsp;% of the fleet. The wreck holds the part of the ships that did not become debris.</p>
+        <p>If the universe has the Repair Dock module, ships lost by the <b>planet's owner</b> (not defense) can leave a <b>wreck field</b>, but only if a lot was lost at once: at least {v:wreck_min_units} units of value and {v:wreck_percent}&nbsp;% of the fleet. The wreck holds the part of the ships that did not become debris.</p>
         <h2 id="dock">Repair Dock</h2>
         <p>A Repair Dock (planets only) can repair wrecked ships: the repair rate is 24&nbsp;% + level^1.5&nbsp;% of the wrecks, at most 100&nbsp;%. The repair order takes the ships' build time, but at least 30 minutes after the wreck appeared and at most 12 hours. Start it within 3 days, then put the repaired ships into service on the Repair Dock page; if you forget, they return to service automatically after 3 days. Wrecks expire after 72 hours.</p>
     '4':
@@ -311,13 +516,33 @@ questions:
         <ul>
         <li><b>Honorable</b> (both gain): the attacker has no more points than the defender and is not more than twice as strong militarily, or the defender is a known bandit.</li>
         <li><b>Dishonorable</b> (attacker loses points): the attacker's military score is more than twice the defender's (and the gap is more than 10 points) while the defender has a good honor rank.</li>
-        <li>Fights against inactive players, alliance members and buddies are neutral. By default the same two players can earn honor from at most 3 fights in 24 hours.</li>
+        <li>Fights against inactive players, alliance members and buddies are neutral. The same two players can earn honor from at most {v:honor_pair_cap} fights in 24 hours.</li>
         </ul>
         <h2 id="effects">Effects</h2>
         <ul>
         <li>High honor (500 points and a place in the top 30 / 20 / 10&nbsp;% of the universe) reduces your flight fuel by 5 / 12 / 20&nbsp;%.</li>
         <li>Very low honor (-500 points or worse, bottom 30 / 20 / 10&nbsp;%) means attackers may loot up to 60 / 80 / 100&nbsp;% of your stock instead of half. See <a href="game/faq/5/2">Loot</a>.</li>
         </ul>
+    '8':
+      title: "Farming and raids"
+      slug: "farming-and-raids"
+      audience: "beginner"
+      body: |-
+        <p><b>Farming</b> means raiding the same inactive players again and again. Their planets still produce, but nobody collects the resources, so a cargo fleet can pick them up. It is the usual way to grow after the early game.</p>
+        <h2 id="find">Finding targets</h2>
+        <ul>
+        <li>In the Galaxy view, players marked <b>(i)</b> have been away for 7 days and <b>(I)</b> for 28 days, see <a href="game/faq/11/2">Inactivity</a>. The galaxy filters can show only inactive players and hide vacation mode.</li>
+        <li>Spy them. The report shows resources, and with enough probes also fleet and defense, see <a href="game/faq/6/1">Spying with probes</a>. Skip targets with defense or ships you cannot beat; test with the <a href="game/faq/5/6">Simulator</a>.</li>
+        <li>Players who are protected (N or S) or in vacation mode cannot be attacked, see <a href="game/faq/10/1">Newbie protection</a>. Planets of active players can be defended, so check the report again before every attack.</li>
+        </ul>
+        <h2 id="cargo">Cargo math</h2>
+        <p>A winning attacker can take at most <b>half</b> of each resource on the planet, limited by the free capacity of the surviving ships, see <a href="game/faq/5/2">Loot</a>. Capacities by default: Light Cargo 5,000, Heavy Cargo 25,000, Recycler 20,000, Cruiser 800, Battleship 1,500; Spy Probes carry nothing.</p>
+        <p>Example: a planet has 200,000 metal, 100,000 crystal and 50,000 deuterium. You can take at most 100,000 + 50,000 + 25,000 = 175,000, which needs 35 Light Cargos or 7 Heavy Cargos. Metal is loaded first (up to a third of the capacity) and leftover space is refilled with metal and crystal, so a slightly larger fleet does no harm. Send about what you need: empty space is fuel wasted. The report of the spy mission and the farm list show the ships needed.</p>
+        <h2 id="profit">Profit and fuel</h2>
+        <p>Subtract the deuterium for the trip from the loot. Close targets with slower speed are the cheapest, see <a href="game/faq/4/2">Speed, flight time and fuel</a>. Against a planet without fleet and defense you lose nothing. If ships die on either side, a debris field appears that Recyclers can collect, see <a href="game/faq/4/4">Debris fields and recycling</a>.</p>
+        <h2 id="bash">Bash limit</h2>
+        <p>You can attack the same planet at most <b>{v:bash_planet} times in 24 hours</b>; inactive targets are not covered, see <a href="game/faq/10/2">Bash limit</a>. Inactive players often come back online after some time: check the status before each raid. Spy again right before the raid.</p>
+        <p>The <a href="game/faq/farm-list">farm list</a> keeps the latest spy report of each target with loot, defense and the ships needed, so you can send a raid in a click. More on slang in the <a href="game/faq/glossary">Glossary</a>; if you want to keep your own fleet safe, read <a href="game/faq/fleet-saving">Fleet saving</a>.</p>
   '6':
     category: "Espionage"
     icon: "scan-eye"
@@ -347,7 +572,7 @@ questions:
     '1':
       title: "How moons are created"
       body: |-
-        <p>A moon can form after a battle on a <b>planet</b> that has none yet. The chance is <b>1&nbsp;% per 100,000 units of debris created in that battle</b> (universe factor applies), at most the universe maximum (20&nbsp;% by default). Moons never form at moons.</p>
+        <p>A moon can form after a battle on a <b>planet</b> that has none yet. The chance is <b>{v:moon_per_100k}&nbsp;% per 100,000 units of debris created in that battle</b> (universe factor applies), at most the universe maximum ({v:moon_chance_max}&nbsp;%). Moons never form at moons.</p>
         <ul>
         <li>Only the debris of that battle counts: lost ships of both sides, and defense if the universe lets defense make debris.</li>
         <li>Some universes clear the debris field when a moon forms.</li>
@@ -415,7 +640,7 @@ questions:
         <p>Each player draws event cards from a personal deck that is shuffled and refilled when empty, so over time the frequencies match. The default deck of 1,000 cards (the universe can change it):</p>
         <table class="faq-table">
         <tr><th>Event</th><th>Share</th><th>Details</th></tr>
-        <tr><td>Resources</td><td>37&nbsp;%</td><td>Small, medium or big find. Metal 50&nbsp;%, crystal 33&nbsp;%, deuterium 17&nbsp;% of the time by default.</td></tr>
+        <tr><td>Resources</td><td>37&nbsp;%</td><td>Small, medium or big find. Metal {v:expo_metal}&nbsp;%, crystal {v:expo_crystal}&nbsp;%, deuterium {v:expo_deuterium}&nbsp;% of the time.</td></tr>
         <tr><td>Ships</td><td>26.4&nbsp;%</td><td>Ships join your fleet; only certain ship types can be found.</td></tr>
         <tr><td>Nothing</td><td>19&nbsp;%</td><td>The fleet comes back empty-handed.</td></tr>
         <tr><td>Delay</td><td>6.7&nbsp;%</td><td>The return takes 2, 3 or 5 hours longer (small, medium, big).</td></tr>
@@ -459,7 +684,7 @@ questions:
         <ul>
         <li>The group arrives together with the slowest fleet.</li>
         <li>A joining fleet can delay the group by at most <b>30&nbsp;%</b> of the remaining time.</li>
-        <li>By default a group takes at most 16 fleets from at most 5 players (universe settings).</li>
+        <li>A group takes at most {v:acs_fleets} fleets from at most {v:acs_players} players.</li>
         <li>The loot is split by capacity; all participants take part in the battle.</li>
         </ul>
         <p><b>Careful:</b> if the founder recalls, the whole group is recalled.</p>
@@ -485,11 +710,11 @@ questions:
     '1':
       title: "Newbie protection and outlaws"
       body: |-
-        <p>Protection is based on <b>points</b>. By default a player is protected when he has 5,000 points or fewer <b>and</b> the other player has more than 5 times his points. Both numbers are universe settings, and the whole protection can be turned off.</p>
+        <p>Protection is based on <b>points</b>. A player is protected when he has {v:noob_points} points or fewer <b>and</b> the other player has more than {v:noob_multi} times his points. The whole protection can be turned off per universe.</p>
         <ul>
         <li>It covers attacks, Alliance Attacks, moon destruction, holding, spying, missile attacks and Sensor Phalanx scans.</li>
-        <li>It works both ways: if <i>you</i> are below the point limit and the other player has more than 5 times your points, you cannot attack him either (unless the universe uses the outlaw system, see below).</li>
-        <li>Protection does not apply to banned players, and by default not to players who were offline for 7 days.</li>
+        <li>It works both ways: if <i>you</i> are below the point limit and the other player has more than {v:noob_multi} times your points, you cannot attack him either (unless the universe uses the outlaw system, see below).</li>
+        <li>Protection does not apply to banned players, and, depending on the universe, not to players who were offline for {v:inactive_days} days.</li>
         <li>The galaxy view marks protected players (N = weak, S = strong).</li>
         </ul>
         <h2 id="outlaw">Outlaws</h2>
@@ -497,11 +722,11 @@ questions:
     '2':
       title: "Bash limit"
       body: |-
-        <p>The bash limit stops repeated attacks on the same target. By default you can attack the same <b>planet at most 6 times in 24 hours</b>; a limit per player can be set as well (off by default). Missile attacks count unless the universe turns that off.</p>
+        <p>The bash limit stops repeated attacks on the same target. You can attack the same <b>planet at most {v:bash_planet} times in 24 hours</b> (0 = no limit); a limit per player can be set as well (currently {v:bash_user}, 0 = off). Missile attacks count unless the universe turns that off.</p>
         <ul>
         <li>Several fleets of one ACS group count as one attack.</li>
         <li>Single-probe espionage does not count.</li>
-        <li>Inactive targets (7 days) are not protected.</li>
+        <li>Inactive targets ({v:inactive_days} days) are not protected.</li>
         <li>If the universe has "wars lift the bash limit", attacks between alliances at war do not count either.</li>
         </ul>
     '3':
@@ -521,9 +746,9 @@ questions:
         <li>You need to have <b>no fleets</b> flying.</li>
         <li>Production stops on all planets; your queues pause and continue when you return. Fleets holding at your planets are sent home.</li>
         <li>Hostile missions against you turn around (attacks, spying, missiles).</li>
-        <li>You can leave only after the minimum time (48 hours by default).</li>
+        <li>You can leave only after the minimum time ({v:vmode_hours} hours).</li>
         <li>On your return, production restarts at 100&nbsp;% on all planets. Nothing is produced while you are away.</li>
-        <li>If the universe enables it, players in vacation mode who were offline for 28 days are removed from it.</li>
+        <li>If the universe enables it, players in vacation mode who were offline for {v:inactive_long_days} days are removed from it.</li>
         </ul>
         <p>Accounts that are inactive for long are still deleted, vacation or not, see <a href="game/faq/11/2">Inactivity and account deletion</a>.</p>
     '5':
@@ -531,7 +756,7 @@ questions:
       body: |-
         <p>Pushing means feeding resources or ships to another player (often a second account). It is against the rules and checked automatically.</p>
         <ul>
-        <li>By default a transport, hold or transfer to another player is refused if, over the last 7 days, you sent that player more value than he sent back by more than 100,000 (in deuterium equivalent).</li>
+        <li>A transport, hold or transfer to another player is refused if, over the last 7 days, you sent that player more value than he sent back by more than {v:push_limit} (in deuterium equivalent).</li>
         <li>Market trades must stay within the universe's push tolerance (the offered and the requested value must be close).</li>
         <li>Accounts with the same IP, device or multi group are linked and treated more strictly.</li>
         </ul>
@@ -553,8 +778,8 @@ questions:
       title: "Inactivity and account deletion"
       body: |-
         <ul>
-        <li>After <b>7 days</b> without a login a player is shown as inactive (i); after <b>28 days</b> as long inactive (I). Inactive players are not covered by the bash limit, and by default not by the point-based protection.</li>
-        <li>After <b>90 days</b> offline (universe setting, 0 = never) the account is deleted automatically, together with its planets and fleets.</li>
+        <li>After <b>{v:inactive_days} days</b> without a login a player is shown as inactive (i); after <b>{v:inactive_long_days} days</b> as long inactive (I). Inactive players are not covered by the bash limit, and, depending on the universe, not by the point-based protection.</li>
+        <li>After <b>{v:delete_days} days</b> offline (universe setting, 0 = never) the account is deleted automatically, together with its planets and fleets.</li>
         <li>If you request deletion yourself under Options, it happens after at least 7 days (universe setting); you can cancel it in the meantime.</li>
         </ul>
     '3':
@@ -562,8 +787,8 @@ questions:
       body: |-
         <p>The Statistics page ranks players and alliances by total points and by buildings, research, fleet and defense. They are updated on a schedule, not live.</p>
         <ul>
-        <li>Points = resources invested divided by 1,000 (default; universe setting).</li>
-        <li>Alliance points count only members who were online within 7 days.</li>
+        <li>Points = resources invested divided by {v:points_per}.</li>
+        <li>Alliance points count only members who were online within {v:inactive_days} days.</li>
         <li>Records show the highest building and research levels in the universe.</li>
         <li>If the universe enables it, some statistics are only visible with enough Spy Technology.</li>
         </ul>
@@ -573,3 +798,443 @@ questions:
         <!--wiki_url--><h2 id="wiki">Wiki and community</h2><p><a href="{wiki_url}/wiki/En/Hauptseite" target="_blank">Wiki home</a>, <a href="{wiki_url}/wiki/En/Buildorder" target="_blank">build orders</a>, <a href="{wiki_url}/wiki/En/Saven" target="_blank">fleet saving</a>, <a href="{wiki_url}/wiki/En/Expoanleitung" target="_blank">expeditions</a>.</p><!--/wiki_url-->
         <h2 id="support">Support</h2>
         <p>Questions about your account or bugs: open a ticket on the <b>Support</b> page. Read the <b>Rules</b> page before you raid, trade or use several accounts.</p>
+  '12':
+    category: "Events and progression"
+    icon: "sparkles"
+    '1':
+      title: "Universe events"
+      slug: "universe-events"
+      requires: "events_enabled"
+      body: |-
+        <p>The universe team can plan timed events that change a few rules for every player at once. While an event runs, a banner on the Overview shows its name and how long it lasts. Upcoming events are announced there a while before they start ({v:events_upcoming_hours} hours ahead). The Events page lists them all.</p>
+        <h2 id="effects">What an event can change</h2>
+        <ul>
+        <li>Expedition finds (bigger or smaller)</li>
+        <li>Fleet speed</li>
+        <li>The fee at the Fleet Trader</li>
+        <li>Solar energy output</li>
+        <li>Construction speed and research speed</li>
+        <li>Pirate strength and pirate loot</li>
+        </ul>
+        <p>Each effect is a factor between 0.5 and 3.0 (1.0 means no change). An event can change several at once.</p>
+        <h2 id="presets">Ready-made events</h2>
+        <table class="faq-table">
+        <tr><th>Event</th><th>Effect</th></tr>
+        <tr><td>Ion storm</td><td>Expedition finds +25 %, fleet speed -15 %</td></tr>
+        <tr><td>Trade fair</td><td>Trader fee -10 %</td></tr>
+        <tr><td>Solar maximum</td><td>Solar energy +20 %</td></tr>
+        <tr><td>Pirate surge</td><td>Pirates 30 % stronger, with 30 % more loot</td></tr>
+        <tr><td>Speed weekend</td><td>Construction and research 50 % faster, fleets 25 % faster</td></tr>
+        </table>
+        <p>The team can also build a special event with its own factors. These are the starting values for the presets; the team may change them before an event goes live.</p>
+        <h2 id="limits">Rules</h2>
+        <p>An event lasts at most 14 days and can be scheduled up to 90 days ahead. Starting and ending an event produces a news entry (and, if the team wants, a Discord post). Events apply to everybody in the universe equally. If the feature is switched off, nothing changes and nothing is shown.</p>
+        <p>Related: <a href="game/faq/catch-up-and-returning">late-joiner boost and welcome back</a>.</p>
+    '2':
+      title: "Late-joiner boost and welcome back"
+      slug: "catch-up-and-returning"
+      requires: "catchup_enabled"
+      body: |-
+        <p>Two separate aids help players who are behind or who come back after a long break. The team can switch each one on or off, and tune the numbers below.</p>
+        <h2 id="boost">Late-joiner boost</h2>
+        <p>A young account that is far behind the average gets a bonus on mine production (metal, crystal and deuterium). By default:</p>
+        <ul>
+        <li>The bonus starts at {v:catchup_bonus} % on day one and shrinks evenly to 0 over {v:catchup_days} days after registration.</li>
+        <li>You qualify while your points are below {v:catchup_threshold} % of the average of the players who were active in the last 7 days. The average is recalculated once a day.</li>
+        <li>Once your points pass that threshold, the boost ends for good. Losing points later does not bring it back.</li>
+        <li>Bots never get it. Accounts that share a connection with another human account, or sit in a multi-account group, get nothing.</li>
+        </ul>
+        <p>While it applies, the Resources page shows a line such as "Late-joiner boost +30 % (ends in 9 days)".</p>
+        <h2 id="return">Welcome back</h2>
+        <p>If the team has enabled it and you log in after being away for {v:returning_days} days or more (vacation mode time does not count), you see a one-time summary on the Overview:</p>
+        <ul>
+        <li>how many fights involved you and how many you lost</li>
+        <li>your rank before and now</li>
+        <li>the events that are running</li>
+        </ul>
+        <p>You also get a short protection, {v:returning_protect_hours} hours. During it nobody can attack you, spy on you or fire missiles at you. The protection ends as soon as you attack, spy or fire missiles yourself. You can get it at most once every {v:returning_cooldown_days} days. Other players who try to target you see a note that you have just returned and are under welcome protection.</p>
+        <p>Compare with <a href="game/faq/universe-events">universe events</a>, which affect everyone.</p>
+    '3':
+      title: "Weekly contracts"
+      slug: "contracts"
+      requires: "contracts_enabled"
+      body: |-
+        <p>Contracts are a few small goals that rotate every week. Each one has a progress bar and a Claim button once it is done. Open them on the Contracts page.</p>
+        <h2 id="kinds">What contracts ask for</h2>
+        <ul>
+        <li>Send expeditions</li>
+        <li>Recycle metal and crystal from debris fields</li>
+        <li>Build ships (probes and solar satellites do not count) or defense units</li>
+        <li>Use deuterium as fuel</li>
+        <li>Destroy enemy units worth a given metal and crystal value</li>
+        <li>Raid resources from enemies</li>
+        <li>Win fights against real enemies</li>
+        </ul>
+        <p>The target scales with your points, within a minimum and maximum for each kind, so a small account gets small goals. A week starts on Monday 00:00 server time. You get {v:contracts_count} contracts per week, and with two or more contracts at least one is a fight contract.</p>
+        <h2 id="fights">Which fights count</h2>
+        <p>Fight contracts only count fights against real opponents. The other side must have lost at least 10,000 in metal and crystal, and the opponent must not be you, an alliance member, a buddy, an alliance pact partner or a player on the same connection. Pirate bases do not count, and neither does a fight in which your own units were a tiny share of your side.</p>
+        <h2 id="rewards">Rewards, rerolls and streaks</h2>
+        <ul>
+        <li>By default the reward is cosmetic: claiming every contract of a week builds a streak. Four weeks in a row earn a badge, twelve weeks a second one. See <a href="game/faq/cosmetics">badges and titles</a>.</li>
+        <li>The team can also switch on resource rewards: a claim then pays hours of your current planet's mine production ({v:contracts_reward_hours} hours), up to a cap per claim.</li>
+        <li>You may replace unfinished contracts you dislike. You have {v:contracts_rerolls} reroll(s) per week.</li>
+        <li>Finished contracts of last week stay claimable for 48 hours after the week ends.</li>
+        </ul>
+        <p>Bots, banned players and players in vacation mode get no new contracts.</p>
+    '4':
+      title: "Alliance goals"
+      slug: "alliance-goals"
+      requires: "alliance_goals_enabled"
+      body: |-
+        <p>An alliance can set one shared goal per week. All members help fill it, and reaching it sends a message and earns badges. The goal is shown on the alliance page.</p>
+        <h2 id="set">Setting a goal</h2>
+        <p>Only the leader, or a member with the alliance admin right, can set the goal. The alliance needs at least {v:goal_min_members} members. Pick one kind:</p>
+        <ul>
+        <li><b>Member expeditions</b></li>
+        <li><b>Recycled resources</b> of the members</li>
+        <li><b>Enemy value destroyed</b> by the members</li>
+        </ul>
+        <p>The target has a minimum that grows with the alliance: {v:goal_min_per_member} times the member count times a unit for the kind (1 expedition, 10,000 recycled resources, 25,000 destroyed value). It may not be more than 100 times the minimum. The goal can be changed only while it has no progress yet; after that it is locked for the week.</p>
+        <h2 id="progress">Progress</h2>
+        <p>Members add to the goal automatically through what they do: expeditions, recycling and fights. Fights only count against real enemies, as with <a href="game/faq/contracts">weekly contracts</a>: not your own alliance, buddies, pact partners or players on the same connection, and the opponent must have lost a meaningful amount.</p>
+        <h2 id="reward">Reaching the goal</h2>
+        <p>Every member gets an alliance message. The alliance keeps a count of completed goals. Members receive a badge at 1, 5, 10 and 25 completed goals, as long as they joined the alliance at least 7 days earlier. Bots get none. The badges are shown under <a href="game/faq/cosmetics">badges and titles</a> and have no effect on the game itself.</p>
+        <p>The team can switch alliance goals off or change the minimum number of members and the minimum target.</p>
+    '5':
+      title: "Seasons"
+      slug: "seasons"
+      requires: "seasons_enabled"
+      body: |-
+        <p>A season is a ladder that runs for a fixed number of days ({v:season_days}). Nothing in your economy is reset. When a season ends, the best players of each category earn badges and the next season starts at once.</p>
+        <h2 id="categories">Categories</h2>
+        <table class="faq-table">
+        <tr><th>Category</th><th>What counts</th></tr>
+        <tr><td>Raider</td><td>Resources stolen from other players</td></tr>
+        <tr><td>Warrior</td><td>Value of enemy ships you destroyed as attacker</td></tr>
+        <tr><td>Defender</td><td>Value of attacking ships you destroyed as defender</td></tr>
+        <tr><td>Explorer</td><td>Number of expeditions</td></tr>
+        <tr><td>Recycler</td><td>Metal and crystal recycled from debris fields</td></tr>
+        </table>
+        <p>The team can switch single categories off. The Season page shows the current ladder, your rank and points, the top 3 and the archive of past seasons.</p>
+        <h2 id="prizes">Prizes</h2>
+        <p>The top {v:season_badges_top} of each category get a badge. The winner of a category also gets a title and a gold name colour. Everyone who earned a badge gets a message. Prizes are cosmetic: see <a href="game/faq/cosmetics">badges and titles</a>. The team may add a relic for category winners, see <a href="game/faq/relics">relics</a>.</p>
+        <h2 id="fair">What does not count</h2>
+        <ul>
+        <li>Bots and staff never score. Bots as opponents count at {v:season_bot_factor} % of the score.</li>
+        <li>Fights between players of the same alliance, buddies, pact partners and players on the same connection do not count.</li>
+        <li>Small fights do not count. A fight needs at least {v:season_min_fight} in lost ships or loot.</li>
+        <li>Farming the same opponent has diminishing returns: {v:season_pair_fights} fights per opponent and season count fully, later ones count 10 %. The same applies after {v:season_daily_fights} scoring fights in one day.</li>
+        </ul>
+    '6':
+      title: "Badges, titles and name colours"
+      slug: "cosmetics"
+      requires: "cosmetics_enabled"
+      body: |-
+        <p>Badges, titles and name colours are pure bragging rights. They have no effect on production, fleets or fights. They are shown on your player card, and your chosen title and name colour are shown with your name.</p>
+        <h2 id="sources">Where they come from</h2>
+        <ul>
+        <li><b>Seasons</b>: a badge for a top rank in a category, and for the winner also a title and the gold name colour "Champion gold". See <a href="game/faq/seasons">seasons</a>.</li>
+        <li><b>Weekly contracts</b>: streak badges for 4 and 12 weeks in a row with every contract claimed. See <a href="game/faq/contracts">contracts</a>.</li>
+        <li><b>Alliance goals</b>: badges for 1, 5, 10 and 25 completed goals. See <a href="game/faq/alliance-goals">alliance goals</a>.</li>
+        </ul>
+        <h2 id="choose">Choosing what you show</h2>
+        <p>Open the Badges page. It lists every badge you earned with its source, and lets you pick one title and one name colour from the ones you own (or none). Press Save. You cannot pick something you have not earned.</p>
+        <h2 id="switch">If the feature is off</h2>
+        <p>The team can hide badges, titles and colours. Rewards you earned are still stored and show up again when it is switched back on.</p>
+    '7':
+      title: "Relics"
+      slug: "relics"
+      requires: "relics_enabled"
+      body: |-
+        <p>Relics are rare finds that give a planet a lasting bonus. You collect them mainly on expeditions and equip them on your planets from the Relics page.</p>
+        <h2 id="finding">Finding relics</h2>
+        <p>An expedition that is not lost (black hole, destroyed in a fight) rolls once for a relic. The base chance is {v:relic_drop} % at the expedition's maximum find value; smaller fleets get proportionally less, so a few tiny expeditions find almost nothing. A bad-luck protection makes every {v:relic_pity}th relic without a rare or better at least rare. The team may also hand out relics for destroying a pirate mothership, finishing an expedition story, or winning a season category.</p>
+        <p>Relics have four rarities: common, uncommon, rare and epic. You can own {v:relic_inventory}. A find above the limit turns into relic dust right away.</p>
+        <h2 id="slots">Equipping</h2>
+        <p>Every planet has four slots: Core Resonator, Fusion Lattice, Nano-Assembler and Gravitic Vault. Moons cannot hold relics. A relic sits on one planet at a time. After you equip, remove or replace a relic it cannot be moved again for {v:relic_cooldown_hours} hours.</p>
+        <p>Relics give bonuses such as metal, crystal or deuterium production, energy output, shorter building, shipyard or research time, storage, lower fuel use and bigger expedition finds. Relics of the same set also give set bonuses: with two pieces on a planet the first bonus activates, with four pieces the next. The planet totals are shown on the page, and each bonus has a cap.</p>
+        <h2 id="storage">Storage, dust and reforging</h2>
+        <ul>
+        <li><b>Lock</b> a relic to protect it from being dismantled by mistake.</li>
+        <li><b>Dismantle</b> a relic for relic dust. This cannot be undone.</li>
+        <li><b>Reforge</b>: spend dust and some resources to reroll one substat of a relic. The new value can be lower.</li>
+        </ul>
+        <p>If the feature is switched off, relic bonuses and drops stop, but your relics are kept. The team can tune drop chance, storage size, move cooldown and the overall power of relics.</p>
+    '8':
+      title: "Bounties"
+      slug: "bounties"
+      requires: "bounties_enabled"
+      body: |-
+        <p>A bounty puts resources on another player's head. Whoever destroys enough of that player's fleet collects the reward. Use the Bounties page to place one or to see open bounties and your own progress.</p>
+        <h2 id="placing">Placing a bounty</h2>
+        <ol>
+        <li>Enter the target's name and the amount of metal, crystal and deuterium. The resources are taken from the planet you are on.</li>
+        <li>A fee of {v:bounty_fee} % of the stake is burnt, and the stake has a minimum ({v:bounty_min}).</li>
+        <li>You can have {v:bounty_max_open} open bounties at a time, and only one on the same target every {v:bounty_cooldown_hours} hours.</li>
+        </ol>
+        <p>You cannot target yourself, bots, players in vacation mode or banned players, anyone under noob or welcome-back protection against you, or friends (alliance, buddies, pact partners, linked accounts). Players below {v:bounty_min_points} points cannot be targeted either. For every refusal you get the same short answer, so the form cannot be used to look up other players. You also cannot place bounties while you are in vacation mode or banned.</p>
+        <h2 id="hunting">Collecting</h2>
+        <p>A hunter has to destroy at least {v:bounty_threshold} % of the target's current fleet value, and at least the stake times the team's value ratio. The page shows the destroyed value needed and your progress. When someone completes it, the reward goes to the hunter's main planet and the hunter, the placer and the target each get a message.</p>
+        <h2 id="expiry">Expiry and cancelling</h2>
+        <p>An open bounty lasts {v:bounty_days} days. If it expires unclaimed, the stake minus the fee returns to your main planet. You can cancel a bounty yourself with the same refund, but only while nobody has made progress on it.</p>
+        <p>Bounties encourage fights; see <a href="game/faq/battle-feed">battle feed</a> for big fights announced in chat.</p>
+    '9':
+      title: "Alliance wars"
+      slug: "alliance-wars"
+      requires: "alliance_wars_enabled"
+      body: |-
+        <p>When two alliances are at war through diplomacy, the game keeps a scoreboard for the war. The alliance page shows active and past wars.</p>
+        <h2 id="how">How a war is tracked</h2>
+        <p>A war relation that both leaders accepted opens a scoreboard. For every fight between members of the two alliances, each side scores:</p>
+        <ul>
+        <li><b>Value destroyed</b>: the metal and crystal value the other alliance lost</li>
+        <li><b>Loot</b>: resources taken (shared by head among the attacking alliances)</li>
+        <li><b>Fights</b>: the number of fights counted</li>
+        </ul>
+        <p>Only human players in alliances count. Fights below a minimum lost value ({v:war_min_value}) are skipped.</p>
+        <h2 id="end">How a war ends</h2>
+        <p>The scoreboard closes when the war relation ends, for example through an accepted peace. The team can also set a maximum war length in days (unlimited by default); when it is reached, the war ends and the war relation is lifted. The alliance with the higher score wins, an equal score is a draw. The leaders and diplomats of both alliances get a message with the result.</p>
+        <p>The scoreboard only counts; it does not change who may attack whom.</p>
+    '10':
+      title: "Battle feed"
+      slug: "battle-feed"
+      requires: "battle_feed_enabled"
+      body: |-
+        <p>The battle feed announces big fights between players in the global chat. Each line names both sides, shows how many units were lost and links to the public combat report, so you can read what happened.</p>
+        <h2 id="example">What a line looks like</h2>
+        <p>Something like "Alice vs Bob: 2.1M units lost", followed by a Report link. The team can also add the coordinates of the fight.</p>
+        <h2 id="rules">When a fight is announced</h2>
+        <ul>
+        <li>Both sides together lost at least {v:feed_min_units} units.</li>
+        <li>Both sides are players. Fights against pirates are not announced.</li>
+        <li>At most {v:feed_max_per_hour} lines per hour are posted, so the chat does not flood.</li>
+        <li>The chat module and its global channel are on. See <a href="game/faq/chat">chat</a>.</li>
+        </ul>
+        <p>The lines come from the system, not from a player, and cannot be answered. Open the report to see what was lost, and use its Simulate button to test your own fleet against the same setup. Unfamiliar words are explained in the <a href="game/faq/glossary">glossary</a>.</p>
+    '11':
+      title: "Derelict fields"
+      slug: "derelicts"
+      requires: "derelicts_enabled"
+      body: |-
+        <p>Derelict fields are salvage fields with metal and crystal that appear for a limited time at random empty slots on the galaxy map. They are shown there with a tooltip that names the amount and the time left.</p>
+        <h2 id="collect">Collecting</h2>
+        <p>Only recyclers can collect from a derelict field. Send a fleet of recyclers to the slot with the recycling mission. If the fleet cannot carry everything, the rest stays for the next fleet. A field disappears when it is emptied or when its time is up, together with whatever is left.</p>
+        <h2 id="defaults">Defaults</h2>
+        <table class="faq-table">
+        <tr><th>Setting</th><th>Default</th></tr>
+        <tr><td>New fields</td><td>{v:derelict_per_galaxy} per galaxy, at most once every {v:derelict_interval_hours} hours</td></tr>
+        <tr><td>Size</td><td>{v:derelict_min} to {v:derelict_max} metal and the same range of crystal</td></tr>
+        <tr><td>Lifetime</td><td>{v:derelict_lifetime_hours} hours</td></tr>
+        <tr><td>Daily cap per player</td><td>{v:derelict_daily_cap} metal and crystal together (0 = no cap)</td></tr>
+        </table>
+        <p>Sizes and the daily cap are scaled to the universe's economy speed. The team can change all of these numbers or switch the feature off.</p>
+        <p>Plan a trip like any other: check the distance and the deuterium cost first, and send enough recyclers. For recycling basics see <a href="game/faq/farming-and-raids">farming and raids</a>.</p>
+    '12':
+      title: "Pirate mothership"
+      slug: "mothership"
+      requires: "mothership_enabled"
+      body: |-
+        <p>The pirate mothership is a world boss. A heavy pirate fleet appears at a random empty slot on the galaxy map and can only be beaten by several players together.</p>
+        <h2 id="attack">Attacking it</h2>
+        <ul>
+        <li>You need an alliance combat group (ACS attack) with fleets of at least {v:mothership_min_players} different players. Accounts on the same connection count once.</li>
+        <li>A smaller group does not fight: the fleets turn around unharmed and you get a message.</li>
+        <li>You can spy on it like any other pirate base to see what you face.</li>
+        </ul>
+        <h2 id="strength">Strength and loot</h2>
+        <p>A mothership is worth {v:mothership_strength} % of the average fleet value of the top 10 players (bots excluded), with fixed weapon, shield and armor technology of level {v:mothership_tech}, whatever your own research is. Damage from every fight accumulates. When the last ship dies, the loot is split by each player's share of the damage and paid to every participant's main planet. The loot is {v:mothership_loot_hours} hours of the average production of the top 10 players.</p>
+        <h2 id="timing">Timing</h2>
+        <p>A new mothership appears every {v:mothership_interval_days} days, and only when none is alive. It leaves after {v:mothership_lifetime_hours} hours without paying loot. It is shown on the galaxy map. The team may also let participants find a relic, see <a href="game/faq/relics">relics</a>.</p>
+        <p>Organise the fight in your alliance: see <a href="game/faq/alliance-goals">alliance goals</a> for other things to do together. All numbers above can be tuned by the team, or the feature switched off.</p>
+    '13':
+      title: "Expedition stories"
+      slug: "expedition-stories"
+      requires: "expedition_stories_enabled"
+      body: |-
+        <p>Now and then an expedition picks up a faint signal instead of a normal find. Following it leads to further expedition positions and, at the end, to a big reward.</p>
+        <h2 id="chain">How a story runs</h2>
+        <ol>
+        <li><b>Signal.</b> {v:story_chance} % of your expeditions (those without an active story) pick up a signal. The report names a position in another system of the same galaxy, within {v:story_range} systems.</li>
+        <li><b>Relay.</b> Send your next expedition so that it ends exactly at that position. Instead of a normal result it finds a relay and points you to a second position.</li>
+        <li><b>Reward.</b> The expedition that reaches the second position finds the end of the trail: either a derelict carrier, which adds capital ships to your fleet, or a hidden cache that fills your holds with resources.</li>
+        </ol>
+        <h2 id="rules">Rules</h2>
+        <ul>
+        <li>You have 48 hours for each step. After that the story is gone.</li>
+        <li>A story belongs to you alone, and you can have only one at a time. Other players flying to the same position find nothing special.</li>
+        <li>The reward is a large expedition find multiplied by {v:story_reward}, but still within the normal expedition limits.</li>
+        <li>Your expedition has to end exactly at the given position, so check the coordinates before you send it.</li>
+        </ul>
+        <p>The team may also add a relic to the final step, see <a href="game/faq/relics">relics</a>, and can change the chance, the range and the reward factor.</p>
+  '13':
+    category: "Tools and community"
+    icon: "wrench"
+    '1':
+      title: "LYRA, your adjutant"
+      slug: "lyra"
+      requires: "lyra_enabled"
+      body: |-
+        <p>LYRA is a text-only adjutant who comments on your empire. She appears in a small panel on the page you are on, warns you about incoming attacks and scans, reports battles and finished work, and now and then makes a remark.</p>
+        <h2 id="messages">What she tells you</h2>
+        <p>Her messages come in categories:</p>
+        <ul>
+        <li><b>Informative:</b> threats (hostile fleets, missiles, enemy probes), combat, fleets, economy (energy deficits, full storage), construction (finished buildings, research, ships, idle queues), empire (new colonies, free slots, protection, vacation), community (alliance applications, market, events, contracts) and a return briefing.</li>
+        <li><b>Chatter:</b> reactions to what you do, small talk, random remarks and idle remarks after you left the screen alone for a while.</li>
+        </ul>
+        <p>Many messages carry a link and a countdown, for example for a fleet on its way. A page shows up to three items at once.</p>
+        <h2 id="briefing">Return briefing</h2>
+        <p>When you come back after a few hours away, she summarises what happened: attacks, battles, expeditions back, fleets returned, finished buildings and research and about how many resources were produced.</p>
+        <h2 id="settings">Turning her up or down</h2>
+        <p>Every player controls her in the Options under LYRA. Pick a preset (Off, Informative only, Balanced, Chatty, Everything) or tick the categories yourself. Balanced is the default. Choose the minimum time between chatter remarks, from 2 to 60 minutes (10 by default). Reports about your empire are never held back by that time.</p>
+        <p>The team can switch LYRA off for the whole universe, and then she is not shown.</p>
+    '2':
+      title: "Farm list"
+      slug: "farm-list"
+      body: |-
+        <p>The farm list turns your spy reports into a worklist for raids. It shows the latest spy report of every target you scouted, so you can pick the best one without opening each report. It needs the messages module.</p>
+        <h2 id="columns">What you see</h2>
+        <table class="faq-table">
+        <tr><th>Column</th><th>Meaning</th></tr>
+        <tr><td>Coordinates, Player</td><td>The target planet and its owner</td></tr>
+        <tr><td>Activity</td><td>i or I when the owner is inactive. A tag "awake" marks a player who was inactive when you spied but has been online since.</td></tr>
+        <tr><td>Report age</td><td>How old the spy report is</td></tr>
+        <tr><td>Loot</td><td>What you could take (half of the stock, see <a href="game/faq/raid-planner">raid planner</a>)</td></tr>
+        <tr><td>Defense, Fleet</td><td>Value of the visible defense and ships</td></tr>
+        <tr><td>Large cargos</td><td>How many Large Cargos carry the full loot</td></tr>
+        <tr><td>Distance</td><td>From the planet you are on</td></tr>
+        </table>
+        <h2 id="use">Working with it</h2>
+        <ul>
+        <li>Click a column heading to sort. The default is loot, highest first.</li>
+        <li>Filter by inactive players only, by a maximum defense value, or by a maximum report age in hours.</li>
+        <li>For each row you can send an attack, open the report or spy again.</li>
+        <li>The list shows 200 targets per page and uses your newest spy reports.</li>
+        </ul>
+        <p>Spy again before you attack: old reports are out of date. You can get a ping when an inactive target wakes up, see <a href="game/faq/notifications">notifications</a>. Raid basics: <a href="game/faq/farming-and-raids">farming and raids</a>.</p>
+    '3':
+      title: "Raid planner in spy reports"
+      slug: "raid-planner"
+      body: |-
+        <p>Every spy report has a Raid planner block that does the cargo maths for you. The numbers are calculated from the report and from the planet you are on.</p>
+        <h2 id="rows">What it shows</h2>
+        <table class="faq-table">
+        <tr><th>Row</th><th>Meaning</th></tr>
+        <tr><td>Loot</td><td>Half of each resource stock, the share a raid may take</td></tr>
+        <tr><td>Cargos for the full loot</td><td>Large Cargos needed to carry it all</td></tr>
+        <tr><td>Deuterium, round trip</td><td>Fuel for the trip there and back with those cargos at full speed</td></tr>
+        <tr><td>Net profit</td><td>Loot minus that fuel</td></tr>
+        <tr><td>Fleet and defense value</td><td>What the report showed standing at the target</td></tr>
+        <tr><td>Report age</td><td>How old the data is</td></tr>
+        </table>
+        <p>Two buttons let you act at once: Send attack (opens the fleet page with the target filled in) and Spy again.</p>
+        <h2 id="limits">Limits</h2>
+        <ul>
+        <li>The loot figure uses the base share of half the stock. The target's honor rank is not part of the report, so a possible bonus or reduction is not included.</li>
+        <li>Fuel is calculated at full speed from your current planet. Slower speeds are cheaper, and other planets give other distances.</li>
+        <li>The planner does not predict a battle. If the report shows defense or ships, test the fight in the simulator.</li>
+        <li>A new production tick can change the stock before your fleet arrives.</li>
+        </ul>
+        <p>The <a href="game/faq/farm-list">farm list</a> shows the same numbers for all your targets at once. For how raiding works, see <a href="game/faq/farming-and-raids">farming and raids</a>.</p>
+    '4':
+      title: "Fleet templates and fleet save helper"
+      slug: "fleet-templates"
+      body: |-
+        <p>On the first fleet page (where you choose ships) there is a panel called "Fleet templates and fleet save". It saves you from clicking the same ships every time.</p>
+        <h2 id="templates">Templates</h2>
+        <ol>
+        <li>Choose the ships you want on the fleet page.</li>
+        <li>Enter a name (up to 40 characters) under "Save current selection as template" and press Save. The fleet must contain flyable ships.</li>
+        <li>Later, pick the template from the list of saved templates. The page reloads with those ships selected.</li>
+        </ol>
+        <p>You can store up to 20 templates. Delete one to make room. A template remembers only ship types and counts, not a target.</p>
+        <p>The same ship list also works in a link: the fleet page accepts a list like <code>202:50,210:2</code> (ship id and count) to pre-fill the selection.</p>
+        <h2 id="save">Fleet save helper</h2>
+        <p>Under "Fleet save" the panel can suggest destinations for saving your fleet from an attack, see <a href="game/faq/fleet-saving">fleet saving</a>. It lists your own planets and moons that the fleet can reach with the deuterium on the planet you are on, with the flight time and the fuel cost, and a Use button for each suggestion.</p>
+        <p>There is also an "arrive at" tool: enter the time you want to arrive, and it picks the speed percentage that gets closest. It tells you if even the slowest speed arrives earlier or the fastest speed arrives later than your wish.</p>
+    '5':
+      title: "Chat"
+      slug: "chat"
+      requires: "module:MODULE_CHAT"
+      body: |-
+        <p>The chat button opens a panel with up to two channels. Messages are short text only, up to 300 characters.</p>
+        <h2 id="channels">Channels</h2>
+        <ul>
+        <li><b>Global:</b> everyone in the universe. The team can switch this channel off; then only alliance chat works.</li>
+        <li><b>Alliance:</b> only your own alliance. You need to be in an alliance, otherwise the panel says so.</li>
+        </ul>
+        <p>The chat checks for new messages regularly and shows a badge with the number of unread ones. Messages are kept for 7 days. The system also posts big fights here, see <a href="game/faq/battle-feed">battle feed</a>.</p>
+        <h2 id="rules">Rules of the global channel</h2>
+        <ul>
+        <li>Your account needs a minimum age ({v:chat_min_age_hours} hours) and, if the team sets one, a minimum number of points.</li>
+        <li>Links are blocked by default, except for domains the team allows. The team can add a list of blocked words, which are replaced by ***.</li>
+        <li>No writing in capitals and no repeating the same message within a minute.</li>
+        <li>The team can set a slow mode, a number of seconds between your messages.</li>
+        </ul>
+        <p>Alliance leaders can set a slow mode for their own channel (10 seconds up to 5 minutes), which does not apply to the leader. Everyone is limited to a certain speed; if you see "slow down", wait a moment.</p>
+        <h2 id="moderation">Blocking, reporting, moderation</h2>
+        <p>Use the "more" menu of a message to block a player (up to 200) or to report the message as spam, insult, cheating or advertising, or other, with an optional comment. You may have 20 open reports at a time. Moderators can delete messages and mute a player for 24 hours. Banned or muted players cannot write.</p>
+    '6':
+      title: "Voting for the game"
+      slug: "voting"
+      requires: "module:MODULE_VOTING"
+      body: |-
+        <p>Voting on listing sites helps the game get found. In return you get a reward. The Vote page lists every site the team has set up.</p>
+        <h2 id="how">How it works</h2>
+        <ol>
+        <li>Open the Vote page. Each site shows its reward (metal, crystal, deuterium or a mix) and whether you can vote now or how long you must wait.</li>
+        <li>Press Vote. You are sent to the site to cast your vote there.</li>
+        <li>The reward is added to your main planet.</li>
+        </ol>
+        <h2 id="verification">When the reward arrives</h2>
+        <p>That depends on the site:</p>
+        <ul>
+        <li><b>Without verification</b>, the reward is paid when you press Vote.</li>
+        <li><b>With verification (postback)</b>, the reward arrives after the site has confirmed your vote to the game. A page notice tells you it is pending. Cast the vote on the site and give it a moment.</li>
+        </ul>
+        <h2 id="cooldown">Cooldown</h2>
+        <p>Each site pays once per cooldown window and player, counted from your last reward. The time that remains until you can vote again is shown on the page ("Again in 3 h 20 min"). Voting again before the cooldown is over gives nothing.</p>
+        <p>Voting is a module: the team can switch it on or off and chooses sites, rewards and cooldowns. If there is no Vote page, the module is off in this universe.</p>
+    '7':
+      title: "Notifications: browser push and Discord"
+      slug: "notifications"
+      body: |-
+        <p>The game can tell you about things that happen while you are away, either as a browser notification or as a Discord message. Set it up in the Options under Notifications.</p>
+        <h2 id="channels">Channels</h2>
+        <ul>
+        <li><b>Browser notifications:</b> press "Enable on this device" and allow notifications when the browser asks. This is per device; repeat it on every device you want. If the browser blocks notifications or does not support them, the page says so.</li>
+        <li><b>Discord:</b> enter a Discord webhook URL of a channel you control, then save your settings. The game posts the message there.</li>
+        </ul>
+        <p>Use "Send test notification" to check that it works. Save your settings first so a new webhook is used.</p>
+        <h2 id="events">What you can be told about</h2>
+        <p>Tick the events you want under "Notify me about":</p>
+        <ul>
+        <li>Incoming attack, with the attacker, origin, target and arrival time</li>
+        <li>Incoming espionage</li>
+        <li>Own fleet returned</li>
+        <li>Building finished, research finished, shipyard queue finished</li>
+        <li>An inactive farm target woke up: a player you spied as inactive is active again (see <a href="game/faq/farm-list">farm list</a>)</li>
+        </ul>
+        <h2 id="notes">Good to know</h2>
+        <p>The game checks for new events once a minute, so a notification can arrive a little after the event itself. Each event is reported once. An attack warning is a chance to react, for example with a fleet save, see <a href="game/faq/fleet-saving">fleet saving</a>.</p>
+    '8':
+      title: "Read-only player API"
+      slug: "player-api"
+      body: |-
+        <p>Scripts and tools can read your own data from the game with an API token. The API is read-only: it can never change anything in your account. Manage tokens on the API tokens page.</p>
+        <h2 id="token">Creating a token</h2>
+        <ol>
+        <li>Give the token a name (up to 40 characters) and pick at least one scope: <b>reports</b> (your spy and combat reports) or <b>empire</b> (planets, resources, buildings, ships and defense).</li>
+        <li>Press Create token and copy the token at once. It is shown only once; the game stores only a hash and cannot show it again.</li>
+        </ol>
+        <p>You can have up to 5 active tokens. Revoke a token at any time; tools using it then stop working. The page also shows when each token was last used.</p>
+        <h2 id="use">Using it</h2>
+        <p>Send the token as a bearer token in the <code>Authorization</code> header. Answers are JSON. The routes live under <code>/api/v1/</code> on the game's address:</p>
+        <table class="faq-table">
+        <tr><th>Route</th><th>Scope</th><th>Returns</th></tr>
+        <tr><td><code>GET /me</code></td><td>none</td><td>Player id, name, universe, points and rank</td></tr>
+        <tr><td><code>GET /empire</code></td><td>empire</td><td>All planets and moons with coordinates, fields, resources, production per hour, buildings, ships and defense</td></tr>
+        <tr><td><code>GET /reports/spy</code>, <code>GET /reports/combat</code></td><td>reports</td><td>Your own reports, newest first. Optional query: <code>since</code> (unix time) and <code>limit</code> (1 to 50)</td></tr>
+        </table>
+        <h2 id="limits">Limits</h2>
+        <p>60 requests per minute and token. Beyond that the answer is HTTP 429 with a Retry-After header. Other errors: 401 for an unknown or revoked token, 403 for a banned player or a token without the needed scope.</p>
+        <p>Keep tokens private. Anyone who has one can read your empire and your reports.</p>

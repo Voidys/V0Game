@@ -1,4 +1,5 @@
 {% import '_macros/ui.html.twig' as ui -%}
+{% macro article_url(category, entry) %}{% if entry.slug %}{{ path('game_questions_slug', {slug: entry.slug}) }}{% else %}{{ path('game_questions_single', {categoryID: category.id, questionID: entry.id}) }}{% endif %}{% endmacro %}
 {% extends layout_template %}
 {% block title %}{{ LNG.lm_faq }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.faq_overview, 'circle-help', LNG.faq_intro) }}{% endblock %}
@@ -9,7 +10,7 @@
 {% for category in catalog %}
   {% set cats = cats|merge([{id: category.id, name: category.name, icon: category.icon}]) %}
   {% for entry in category.entries %}
-    {% set index = index|merge([{c: category.id, i: entry.id, t: entry.title, x: entry.text, u: path('game_questions_single', {categoryID: category.id, questionID: entry.id})}]) %}
+    {% set index = index|merge([{c: category.id, i: entry.id, t: entry.title, x: entry.text, u: _self.article_url(category, entry)|trim}]) %}
   {% endfor %}
 {% endfor %}
 {{ data_island('faq-index', {entries: index, categories: cats}) }}
@@ -22,6 +23,49 @@
 }) }}
 
 <div class="faq stack" data-faq-index>
+  {% if start.texts.title and (start.items or start.reading) %}
+  <details class="panel accordion faq-start"{% if start.open %} open{% endif %} data-faq-start>
+    <summary class="faq-start__head">
+      <span class="faq-start__icon" aria-hidden="true">{{ icon('rocket') }}</span>
+      <span class="faq-start__heading">
+        <strong>{{ start.texts.title }}</strong>
+        {% if start.texts.intro %}<small>{{ start.texts.intro }}</small>{% endif %}
+      </span>
+      {% if start.items %}<span class="faq-start__count mono">{{ start.done }}/{{ start.total }}</span>{% endif %}
+      <span class="accordion__sign" aria-hidden="true"></span>
+    </summary>
+    <div class="panel__body faq-start__body">
+      {% if start.items %}
+      <section class="faq-check" aria-labelledby="faq-check-title">
+        <h2 class="faq-start__sub" id="faq-check-title">{{ start.texts.check_title|default(LNG.faq_start_title) }}</h2>
+        {% if start.texts.check_intro %}<p class="muted">{{ start.texts.check_intro }}</p>{% endif %}
+        <p class="faq-check__summary" role="status"><span class="meter meter--thin" style="--fill: {{ (start.done / start.total)|round(3) }}" aria-hidden="true"></span> {{ start.summary }}</p>
+        <ul class="faq-check__list">
+          {% for item in start.items %}
+          <li class="{{ item.done ? 'is-done' : '' }}">
+            {{ icon(item.done ? 'circle-check' : 'circle') }}
+            <span class="faq-check__text">
+              {% if item.slug %}<a href="{{ path('game_questions_slug', {slug: item.slug}) }}">{{ item.text|default(item.key) }}</a>{% else %}{{ item.text|default(item.key) }}{% endif %}
+              {% if item.why %}<small class="muted">{{ item.why }}</small>{% endif %}
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% if start.reading %}
+      <section class="faq-reading" aria-labelledby="faq-reading-title">
+        <h2 class="faq-start__sub" id="faq-reading-title">{{ start.texts.reading|default(LNG.faq_start_title) }}</h2>
+        <ul class="faq-cat__list">
+          {% for article in start.reading %}
+          <li><a href="{{ path('game_questions_slug', {slug: article.slug}) }}"><span>{{ article.title }}</span>{{ icon('chevron-right') }}</a></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
   <section class="panel">
     <div class="panel__body">
       <form class="faq-search" role="search" action="{{ path('game_questions_show') }}" method="get">
@@ -51,7 +95,7 @@
       </header>
       <ul class="faq-cat__list">
         {% for entry in category.entries %}
-        <li><a href="{{ path('game_questions_single', {categoryID: category.id, questionID: entry.id}) }}"><span>{{ entry.title }}</span>{{ icon('chevron-right') }}</a></li>
+        <li><a href="{{ _self.article_url(category, entry) }}"><span>{{ entry.title }}</span>{{ icon('chevron-right') }}</a></li>
         {% endfor %}
       </ul>
     </section>

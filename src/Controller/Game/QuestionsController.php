@@ -17,38 +17,66 @@
 
 namespace App\Controller\Game;
 
+use App\Game\Faq\FaqCatalog;
+use App\Game\Faq\FaqLinks;
+use App\Game\Faq\FaqService;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * FAQ pages: a searchable category index and one page per entry (translations/faq.<locale>.yaml,
- * `questions.<category>.<entry>.{title,body}`, `questions.<category>.{category,icon}`).
+ * FAQ pages: a searchable category index with the beginner start block and one page per article, reachable by id
+ * (`/game/faq/<category>/<article>`) or by slug (`/game/faq/<slug>`). Content: translations/faq.<locale>.yaml, see FaqCatalog;
+ * gating, live values and the start page data: FaqService.
  */
 class QuestionsController extends AbstractGameController
 {
     /**
-     * FAQ category overview with the data island for the client-side search.
+     * FAQ category overview with the data island for the client-side search, and the start block for beginners.
      */
     #[GameRoute('game', 'game/faq', 'questions')]
     public function show(): Response
     {
+        $faq = $this->faq();
+
         return $this->render('game/page.questions.default.html.twig', [
-            'catalog' => $this->catalog(),
+            'catalog' => $faq->catalog(),
+            'start' => $this->startBlock($faq),
         ]);
     }
 
     /**
-     * One FAQ entry (request: categoryID, questionID); unknown ids redirect to the overview.
+     * One FAQ article by id (request: categoryID, questionID); unknown or hidden articles redirect to the overview.
      */
     #[GameRoute('game', 'game/faq/{categoryID}/{questionID}', 'questions', 'single', requirements: ['categoryID' => '\d+', 'questionID' => '\d+'])]
     public function single(): Response
     {
-        $categoryID	= $this->input()->int('categoryID');
-        $questionID	= $this->input()->int('questionID');
+        return $this->article($this->input()->int('categoryID'), $this->input()->int('questionID'));
+    }
 
-        $catalog = $this->catalog();
+    /**
+     * One FAQ article by slug (`/game/faq/fleet-saving`); unknown or hidden articles redirect to the overview.
+     */
+    #[GameRoute('game', 'game/faq/{slug}', 'questions', 'slug', requirements: ['slug' => FaqCatalog::SLUG_PATTERN])]
+    public function slug(): Response
+    {
+        $found = FaqCatalog::locate($this->faq()->catalog(), (string) $this->input()->rawString('slug'));
+
+        return $found === null ? $this->redirectToRoute('game_questions_show') : $this->article($found['category'], $found['id']);
+    }
+
+    private function faq(): FaqService
+    {
+        return new FaqService($this->db, $this->configs, $this->state);
+    }
+
+    /**
+     * Renders one article with its table of contents and the previous/next article of the visible catalog; redirects to the
+     * overview when the article does not exist or is hidden in this universe.
+     */
+    private function article(int $categoryID, int $questionID): Response
+    {
         $flat = [];
-        foreach ($catalog as $category) {
+        foreach ($this->faq()->catalog() as $category) {
             foreach ($category['entries'] as $entry) {
                 $flat[] = ['category' => $category, 'entry' => $entry];
             }
@@ -72,6 +100,7 @@ class QuestionsController extends AbstractGameController
             'category'	=> ['id' => $current['category']['id'], 'name' => $current['category']['name'], 'icon' => $current['category']['icon']],
             'entry'		=> [
                 'id'	=> $entry['id'],
+                'slug'	=> $entry['slug'],
                 'title'	=> $entry['title'],
                 'body'	=> new \Twig\Markup($entry['body'], 'UTF-8'),
             ],
@@ -85,89 +114,72 @@ class QuestionsController extends AbstractGameController
 
     /**
      * @param array{category: array<string, mixed>, entry: array<string, mixed>} $item
-     * @return array{categoryID: int, questionID: int, title: string, category: string}
+     * @return array{categoryID: int, questionID: int, slug: ?string, title: string, category: string}
      */
     private function neighbour(array $item): array
     {
         return [
             'categoryID'	=> $item['category']['id'],
             'questionID'	=> $item['entry']['id'],
+            'slug'			=> $item['entry']['slug'],
             'title'			=> $item['entry']['title'],
             'category'		=> $item['category']['name'],
         ];
     }
 
     /**
-     * The FAQ as an ordered list of categories (translation keys `questions.<id>.*`; the player's language over
-     * English, so missing keys fall back to English). Per entry: the title, the HTML body (stored HTML), the plain
-     * text of the body for the search, and the `<h2 id="...">` headings as a table of contents.
+     * The "start here" block of the index: the first-week checklist with the player's progress and the reading list of
+     * beginner articles. `open` = the player is a beginner (the block starts expanded). Texts that are not translated yet
+     * come as null, the template skips them.
      *
-     * @return list<array{id: int, name: string, icon: string, entries: list<array{id: int, title: string, body: string, text: string, toc: list<array{id: string, title: string}>}>}>
+     * @return array<string, mixed>
      */
-    private function catalog(): array
+    private function startBlock(FaqService $faq): array
     {
-        $LNG = $this->state->LNG;
-        $LNG->includeData(['FAQ']);
-
-        $questions = $LNG['questions'] ?? [];
-        if (!is_array($questions)) {
-            return [];
+        $texts = [];
+        foreach (['title', 'intro', 'reading'] as $key) {
+            $texts[$key] = $faq->text('faq_start_' . $key);
         }
-
-        $catalog = [];
-        foreach ($questions as $categoryID => $category) {
-            if (!is_numeric($categoryID) || !is_array($category)) {
-                continue;
-            }
-
-            $entries = [];
-            foreach ($category as $questionID => $entry) {
-                if (!is_numeric($questionID) || !is_array($entry) || !isset($entry['title'], $entry['body'])) {
-                    continue;
-                }
-                $entries[(int) $questionID] = $this->entryData((int) $questionID, (string) $entry['title'], (string) $entry['body']);
-            }
-            if ($entries === []) {
-                continue;
-            }
-            ksort($entries);
-
-            $icon = (string) ($category['icon'] ?? '');
-            $catalog[(int) $categoryID] = [
-                'id'		=> (int) $categoryID,
-                'name'		=> (string) ($category['category'] ?? ''),
-                'icon'		=> preg_match('/^[a-z0-9-]+$/', $icon) ? $icon : 'circle-help',
-                'entries'	=> array_values($entries),
+        $items = [];
+        $done = 0;
+        foreach ($faq->checklist() as $row) {
+            $slug = FaqLinks::CHECKLIST[$row['key']] ?? null;
+            $done += $row['done'] ? 1 : 0;
+            $items[] = $row + [
+                'text' => $faq->text('faq_check_' . $row['key']),
+                'why' => $faq->text('faq_check_' . $row['key'] . '_why'),
+                'slug' => $slug !== null && $faq->resolve($slug) !== null ? $slug : null,
             ];
         }
-        ksort($catalog);
+        $summary = $faq->text('faq_check_done');
 
-        return array_values($catalog);
+        return [
+            'open' => $faq->isBeginner(),
+            'texts' => $texts + ['check_title' => $faq->text('faq_check_title'), 'check_intro' => $faq->text('faq_check_intro')],
+            'items' => $items,
+            'done' => $done,
+            'total' => count($items),
+            'summary' => sprintf($summary ?? '%1$s / %2$s', $done, count($items)),
+            'reading' => $this->readingList($faq),
+        ];
     }
 
     /**
-     * Builds one help entry with its table of contents (h2 headings) and a plain-text copy for the search.
+     * Beginner articles (`audience: beginner`) in catalog order.
      *
-     * @return array{id: int, title: string, body: string, text: string, toc: list<array{id: string, title: string}>}
+     * @return list<array{slug: string, title: string, category: string}>
      */
-    private function entryData(int $id, string $title, string $body): array
+    private function readingList(FaqService $faq): array
     {
-        $toc = [];
-        if (preg_match_all('~<h2 id="([A-Za-z0-9_-]+)">(.*?)</h2>~s', $body, $matches, PREG_SET_ORDER)) {
-            foreach ($matches as $match) {
-                $toc[] = ['id' => $match[1], 'title' => trim(html_entity_decode(strip_tags($match[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8'))];
+        $list = [];
+        foreach ($faq->catalog() as $category) {
+            foreach ($category['entries'] as $entry) {
+                if ($entry['audience'] === 'beginner' && $entry['slug'] !== null) {
+                    $list[] = ['slug' => $entry['slug'], 'title' => $entry['title'], 'category' => $category['name']];
+                }
             }
         }
 
-        $text = str_replace(['</p>', '</li>', '</h2>', '</tr>', '</td>', '</th>', '<br>', '<br />'], ' ', $body);
-        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-
-        return [
-            'id'	=> $id,
-            'title'	=> $title,
-            'body'	=> $body,
-            'text'	=> trim((string) preg_replace('/\s+/u', ' ', $text)),
-            'toc'	=> $toc,
-        ];
+        return $list;
     }
 }

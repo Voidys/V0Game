@@ -34,13 +34,13 @@
       </div>
       <nav class="panel__foot faq-pager" aria-label="{{ LNG.faq_prev }} / {{ LNG.faq_next }}">
         {% if prev %}
-        <a class="faq-pager__link faq-pager__link--prev" rel="prev" href="{{ path('game_questions_single', {categoryID: prev.categoryID, questionID: prev.questionID}) }}">
+        <a class="faq-pager__link faq-pager__link--prev" rel="prev" href="{{ prev.slug ? path('game_questions_slug', {slug: prev.slug}) : path('game_questions_single', {categoryID: prev.categoryID, questionID: prev.questionID}) }}">
           <small>{{ icon('chevron-left') }}{{ LNG.faq_prev }}</small>
           <strong>{{ prev.title }}</strong>
         </a>
         {% endif %}
         {% if next %}
-        <a class="faq-pager__link faq-pager__link--next" rel="next" href="{{ path('game_questions_single', {categoryID: next.categoryID, questionID: next.questionID}) }}">
+        <a class="faq-pager__link faq-pager__link--next" rel="next" href="{{ next.slug ? path('game_questions_slug', {slug: next.slug}) : path('game_questions_single', {categoryID: next.categoryID, questionID: next.questionID}) }}">
           <small>{{ LNG.faq_next }}{{ icon('chevron-right') }}</small>
           <strong>{{ next.title }}</strong>
         </a>

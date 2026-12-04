@@ -1,6 +1,7 @@
 {# LYRA, the adjutant: a text-only box at the top of the empire rail (shell var `lyra`, null/undefined = feature off for this player).
    Items (max 3: facts first, at most one chatter line), return briefing, history; behaviour in public/scripts/game/lyra.js (reads #lyra-config). #}
 {% macro link(link) %}{% if link %}<a class="lyra-link" href="{{ link.url }}">{{ link.label }}</a>{% endif %}{% endmacro %}
+{% macro help(help) %}{% if help %}<a class="lyra-link lyra-link--help" href="{{ help.url }}">{{ help.label }}</a>{% endif %}{% endmacro %}
 {% if lyra is defined and lyra is not null %}
   {% set items = lyra.items|default([]) %}
   {% set briefing = lyra.briefing|default(null) %}
@@ -40,6 +41,7 @@
           <p class="lyra-text">{{ item.text }}
             {% if item.countdown is not null and item.countdown > 0 %}<span class="lyra-count">{{ LNG.lyra_ui_in|replace({'%1$s': '<span class="countdown" data-time="' ~ item.countdown ~ '"></span>'})|raw }}</span>{% endif %}
             {{ _self.link(item.link) }}
+            {{ _self.help(item.help|default(null)) }}
           </p>
           <button type="button" class="lyra-dismiss" data-lyra-dismiss aria-label="{{ LNG.lyra_ui_dismiss }}" data-tip="{{ LNG.lyra_ui_dismiss }}">{{ icon('x') }}</button>
         </li>

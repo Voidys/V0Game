@@ -1002,6 +1002,8 @@ lm_defenses: Verteidigung
 lm_empire: Imperium
 lm_faq: FAQ
 lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Hilfe zu diesem Thema"
+faq_learn_more: "Mehr erfahren"
 lm_fleet: Flotte
 lm_fleettrader: Schrotthändler
 lm_galaxy: Galaxie

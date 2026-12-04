@@ -25,7 +25,7 @@
     </summary>
 
     <div id="tutorial" class="tut__body">
-      <div class="tut__text">{{ tutorial.text }}</div>
+      <div class="tut__text">{{ tutorial.text }}{% set learnUrl = faq_tutorial_url(tutorial.key|default('')) %}{% if learnUrl %}<p class="tut__learn"><a href="{{ learnUrl }}">{{ icon('circle-help') }}{{ faq_learn_more() }}</a></p>{% endif %}</div>
       {% if goals or tutorial.rewards %}
         <div class="tut__side">
           {% if goals %}

@@ -165,6 +165,7 @@ class TutorialUtil
             }
         }
         $tutorial = [
+            'key' => (string) $translationKey,
             'title' => new \Twig\Markup((string) $LNG['tutorial_title'][$translationKey], 'UTF-8'),
             'text' => new \Twig\Markup((string) $LNG['tutorial_text'][$translationKey], 'UTF-8'),
             'fullfilled' => $fullfilled,

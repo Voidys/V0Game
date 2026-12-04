@@ -77,6 +77,8 @@
   .page-head__title > .icon { inline-size: 1.25rem; block-size: 1.25rem; color: var(--c-muted); }
   .page-head__meta { margin: var(--space-1) 0 0; font-size: var(--fs-sm); color: var(--c-muted); }
   .page-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .page-head__help { color: var(--c-muted); }
+  .page-head__help:hover, .page-head__help:focus-visible { color: var(--c-accent, currentColor); }
 
   /* ------------------------------------------------------------------ panel */
   .panel {

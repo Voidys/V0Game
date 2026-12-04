@@ -1008,6 +1008,8 @@ lm_defenses: Defenses
 lm_empire: Empire
 lm_faq: FAQ
 lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Help for this topic"
+faq_learn_more: "Learn more"
 lm_fleet: Fleet
 lm_fleettrader: Fleet Trader
 lm_galaxy: Galaxy

@@ -8,6 +8,7 @@ use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
 use App\Game\Core\Singleton;
 use App\Game\Core\ViewHelpers;
+use App\Game\Faq\FaqService;
 use App\Game\Enum\MessageType;
 use App\Game\Enum\Mission;
 
@@ -84,6 +85,7 @@ final class Lyra
     private bool $languageLoaded = false;
     private ?bool $isBot = null;
     private ?ViewHelpers $helpers = null;
+    private ?FaqService $faq = null;
 
     public function __construct(
         private readonly Database $db,
@@ -362,9 +364,23 @@ final class Lyra
         return [
             'topic' => $entry['topic'], 'category' => LyraTopics::category($entry['topic']),
             'kind' => LyraTopics::isInfo($entry['topic']) ? 'info' : 'chatter',
-            'text' => $line['text'], 'face' => $line['face'], 'link' => $link,
+            'text' => $line['text'], 'face' => $line['face'], 'link' => $link, 'help' => $this->help($entry['topic'], $url),
             'until' => $entry['until'], 'at' => $now,
         ];
+    }
+
+    /**
+     * The "Learn more" FAQ link of a topic (FaqLinks::LYRA); null when the topic has no article or it is hidden here.
+     *
+     * @param \Closure(string, array<string, mixed>=): string $url
+     * @return array{url: string, label: string}|null
+     */
+    private function help(string $topic, \Closure $url): ?array
+    {
+        $this->faq ??= new FaqService($this->db, $this->configs, $this->state);
+        $slug = $this->faq->lyraSlug($topic);
+
+        return $slug === null ? null : ['url' => $url('game_questions_slug', ['slug' => $slug]), 'label' => $this->faq->label('faq_learn_more', 'Learn more')];
     }
 
     /**

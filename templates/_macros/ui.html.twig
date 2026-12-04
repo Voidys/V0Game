@@ -3,14 +3,16 @@
   {% import '_macros/ui.html.twig' as ui %}
 #}
 
-{# Page header: first block of every page. meta and actions are optional (actions = already rendered HTML). #}
+{# Page header: first block of every page. meta and actions are optional (actions = already rendered HTML). Pages with a mapped FAQ article
+   (App\Game\Faq\FaqLinks::ROUTES) get the "?" help link after the actions. #}
 {% macro page_head(title, iconName = null, meta = null, actions = null) %}
+{% set help = faq_help() %}
 <header class="page-head">
   <div>
     <h1 class="page-head__title">{% if iconName %}{{ icon(iconName) }}{% endif %}<span>{{ title }}</span></h1>
     {% if meta %}<p class="page-head__meta">{{ meta }}</p>{% endif %}
   </div>
-  {% if actions %}<div class="page-head__actions">{{ actions }}</div>{% endif %}
+  {% if actions or help %}<div class="page-head__actions">{{ actions }}{% if help %}<a class="icon-btn page-head__help" href="{{ help.url }}" aria-label="{{ help.label }}" data-tip="{{ help.label }}">{{ icon('circle-help') }}</a>{% endif %}</div>{% endif %}
 </header>
 {% endmacro %}
 

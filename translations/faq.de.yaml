@@ -23,7 +23,7 @@ questions:
     '1':
       title: "Deine ersten Schritte"
       body: |-
-        <p>Du startest mit einem Planeten und ein paar Rohstoffen (standardmäßig 500 Metall und 500 Kristall). Alles Weitere entsteht aus drei Rohstoffen, Metall, Kristall und Deuterium, sowie der Energie, die deine Minen am Laufen hält.</p>
+        <p>Du startest mit einem Planeten und ein paar Rohstoffen ({v:start_metal} Metall und {v:start_crystal} Kristall). Alles Weitere entsteht aus drei Rohstoffen, Metall, Kristall und Deuterium, sowie der Energie, die deine Minen am Laufen hält.</p>
         <h2 id="order">Ein sinnvoller Start</h2>
         <ol>
         <li>Zuerst ein <b>Solarkraftwerk</b>. Ohne Energie laufen die Minen nicht richtig.</li>
@@ -33,7 +33,7 @@ questions:
         <li>Die <b>Raumschiffwerft</b> für ein paar Kleine Transporter und etwas Verteidigung.</li>
         </ol>
         <h2 id="queues">Bauschleifen</h2>
-        <p>Gebäude, Forschung und Werft haben jeweils eine eigene Schleife, du kannst also gleichzeitig bauen, forschen und Schiffe produzieren. Standardmäßig fasst die Schleife 5 Gebäude, 2 Forschungen und 10 Werftaufträge pro Planet; Universen können das ändern.</p>
+        <p>Gebäude, Forschung und Werft haben jeweils eine eigene Schleife, du kannst also gleichzeitig bauen, forschen und Schiffe produzieren. Die Schleife fasst {v:queue_build} Gebäude, {v:queue_research} Forschungen und {v:queue_shipyard} Werftaufträge pro Planet.</p>
         <h2 id="progress">Wie Fortschritt gemessen wird</h2>
         <p>Deine Punkte entstehen aus den investierten Rohstoffen, standardmäßig 1 Punkt je 1.000 Rohstoffeinheiten (siehe <a href="game/faq/11/3">Statistik und Punkte</a>). Das <a href="game/faq/1/3">Tutorial</a> führt dich durch die ersten Schritte und verteilt Belohnungen.</p>
     '2':
@@ -67,13 +67,13 @@ questions:
       body: |-
         <p>Jedes Universum teilst du mit anderen Spielern. Je nach Einstellung spielen auch serverseitige <b>Bots</b> mit. Bots folgen denselben Regeln wie Spieler; sind Bot-Raids aktiviert, erkunden, spionieren und greifen sie unter denselben Grenzen an (Bash-Limit, Schutz, Urlaubsmodus).</p>
         <h2 id="pirates">Piratenbasen</h2>
-        <p>Hat das Universum Piratenbasen aktiviert, erscheint pro aktivem Spieler (in den letzten 7 Tagen online und mit Mindestpunktzahl) eine Basis in einem System eines seiner Planeten; sie wird wöchentlich ersetzt. Eine Basis enthält einen Teil der Schiffe dieses Spielers und einige Stunden Produktion; ein Raid erbeutet alle Rohstoffe, nicht nur die Hälfte. Anteil und Mindestpunktzahl legen die Universumseinstellungen fest.</p>
+        <p>Hat das Universum Piratenbasen aktiviert, erscheint pro aktivem Spieler (in den letzten {v:inactive_days} Tagen online und mit Mindestpunktzahl) eine Basis in einem System eines seiner Planeten; sie wird wöchentlich ersetzt. Eine Basis enthält einen Teil der Schiffe dieses Spielers und einige Stunden Produktion; ein Raid erbeutet alle Rohstoffe, nicht nur die Hälfte. Anteil und Mindestpunktzahl legen die Universumseinstellungen fest.</p>
   '2':
     category: "Wirtschaft und Gebäude"
     '1':
       title: "Rohstoffe und Produktion"
       body: |-
-        <p>Metall, Kristall und Deuterium erzeugen die Minen auf jedem Planeten, dazu kommt ein kleines <b>Grundeinkommen</b> pro Stunde (standardmäßig 20 Metall und 10 Kristall). Jede Mine braucht Energie.</p>
+        <p>Metall, Kristall und Deuterium erzeugen die Minen auf jedem Planeten, dazu kommt ein kleines <b>Grundeinkommen</b> pro Stunde ({v:income_metal} Metall und {v:income_crystal} Kristall). Jede Mine braucht Energie.</p>
         <h2 id="percent">Produktionsanteil</h2>
         <p>Auf der Rohstoffseite kannst du jeden Produzenten auf 0-100&nbsp;% stellen. Niedrigere Werte brauchen weniger Energie und Deuterium (das Fusionskraftwerk verbrennt Deuterium) und produzieren weniger. So gleichst du Energie aus.</p>
         <h2 id="factors">Was die Produktion beeinflusst</h2>
@@ -111,7 +111,7 @@ questions:
         <h2 id="cancel">Abbrechen und abreißen</h2>
         <p>Beim Abbrechen eines Gebäudes oder einer Forschung bekommst du die vollen Kosten zurück. Ein abgebrochener Werftauftrag erstattet 60&nbsp;%. Ein Gebäude abzureißen dauert deutlich kürzer als es zu bauen (etwa 36&nbsp;%).</p>
         <h2 id="catchup">Aufholhilfe</h2>
-        <p>Universen können eine Aufholhilfe aktivieren: Spieler weit hinter dem Führenden bauen und forschen günstiger und schneller, bis zum eingestellten Maximum (standardmäßig 50&nbsp;%).</p>
+        <p>Universen können eine Aufholhilfe aktivieren: Spieler weit hinter dem Führenden bauen und forschen günstiger und schneller, bis zum eingestellten Maximum (derzeit {v:catchup_percent}&nbsp;%).</p>
     '5':
       title: "Planetenfelder und Terraformer"
       body: |-
@@ -125,7 +125,7 @@ questions:
       body: |-
         <p>Freie Planeten besiedelst du mit einem <b>Kolonieschiff</b> (Mission Kolonisieren). Das Schiff wird verbraucht und wird zur neuen Kolonie. Du brauchst die Forschung Astrophysik.</p>
         <h2 id="limit">Wie viele Planeten</h2>
-        <p>Standardmäßig ist die Gesamtzahl der Planeten (Heimatplanet eingerechnet) 1 + Astrophysik-Stufe / 2, aufgerundet, höchstens 12 Planeten:</p>
+        <p>Die Gesamtzahl der Planeten (Heimatplanet eingerechnet) ist {v:planets_start} + Astrophysik-Stufe / {v:astro_per_planet}, aufgerundet, höchstens {v:planets_max} Planeten. Mit den Standardeinstellungen ergibt das:</p>
         <p>Stufe 1-2 = 2 Planeten, 3-4 = 3, 5-6 = 4, 7-8 = 5, 9-10 = 6, 11-12 = 7, 13-14 = 8, 15-16 = 9, 17-18 = 10, 19-20 = 11, ab 21 = 12.</p>
         <h2 id="positions">Welche Positionen</h2>
         <p>Die äußeren und inneren Positionen erfordern mehr Astrophysik: Positionen 4-12 ab Stufe 1, Positionen 3 und 13 ab Stufe 4, Positionen 2 und 14 ab Stufe 6, Positionen 1 und 15 ab Stufe 8 (bei Systemen mit 15 Positionen).</p>
@@ -136,8 +136,8 @@ questions:
       body: |-
         <p>Geforscht wird im <b>Forschungslabor</b>, und das Ergebnis gilt für alle deine Planeten. Laborstufe und eine Liste von Voraussetzungen bestimmen, was du erforschen kannst; die Seite Technologien zeigt sie.</p>
         <ul>
-        <li>Es läuft immer nur eine Forschung (die Schleife fasst standardmäßig 2). Solange geforscht wird, kann kein Forschungslabor ausgebaut werden.</li>
-        <li>Forschungszeit = (Metall- + Kristallkosten) / (1000 x (1 + Laborstufe)) Stunden bei normaler Geschwindigkeit. Ein <b>TechnoDome</b> verkürzt sie, standardmäßig um 8&nbsp;% pro Stufe.</li>
+        <li>Es läuft immer nur eine Forschung (die Schleife fasst {v:queue_research}). Solange geforscht wird, kann kein Forschungslabor ausgebaut werden.</li>
+        <li>Forschungszeit = (Metall- + Kristallkosten) / (1000 x (1 + Laborstufe)) Stunden bei normaler Geschwindigkeit. Ein <b>TechnoDome</b> verkürzt sie, um 8&nbsp;% pro Stufe.</li>
         <li>Das <b>Intergalaktische Forschungsnetzwerk</b> lässt die Labore deiner anderen Planeten mithelfen: Jede Stufe nimmt ein weiteres Labor dazu (die höchsten, die die Laborvoraussetzung der Forschung selbst erfüllen), und ihre Stufen werden für die Berechnung addiert.</li>
         <li>Beim Abbrechen einer laufenden Forschung bekommst du die vollen Kosten zurück.</li>
         </ul>
@@ -208,7 +208,7 @@ questions:
     '4':
       title: "Trümmerfelder und Recycling"
       body: |-
-        <p>Im Kampf zerstörte Schiffe hinterlassen ein <b>Trümmerfeld</b> an der Position des Ziels. Standardmäßig enthält es 30&nbsp;% der Metall- und Kristallkosten aller auf beiden Seiten zerstörten Schiffe und 0&nbsp;% für Verteidigung; Deuterium wird nie zu Trümmern. Beide Prozentwerte kann das Universum ändern.</p>
+        <p>Im Kampf zerstörte Schiffe hinterlassen ein <b>Trümmerfeld</b> an der Position des Ziels. Es enthält {v:debris_fleet}&nbsp;% der Metall- und Kristallkosten aller auf beiden Seiten zerstörten Schiffe und {v:debris_defense}&nbsp;% für Verteidigung; Deuterium wird nie zu Trümmern.</p>
         <ul>
         <li>Schicke <b>Recycler</b> (Mission Abbauen, Zieltyp Trümmerfeld), um es einzusammeln. Eine Flotte lädt, soviel sie tragen kann; Metall und Kristall werden anteilig genommen, der Rest bleibt im Feld.</li>
         <li>Jeder kann ein Trümmerfeld abbauen. Es gehört dem, der zuerst dort ist.</li>
@@ -228,7 +228,7 @@ questions:
       title: "Schrotthändler, Marktplatz und Transfer"
       body: |-
         <h2 id="dealer">Schrotthändler</h2>
-        <p>Der Schrotthändler kauft dir Schiffe für ihre Rohstoffkosten abzüglich einer Gebühr ab (standardmäßig 30&nbsp;%). Nur eine festgelegte Liste von Schiffen kann verkauft werden (standardmäßig vom Kleinen Transporter bis zum Schlachtkreuzer, ohne die größten Schiffe). Im Urlaubsmodus ist er nicht verfügbar.</p>
+        <p>Der Schrotthändler kauft dir Schiffe für ihre Rohstoffkosten abzüglich einer Gebühr ab ({v:trade_fee}&nbsp;%). Nur eine festgelegte Liste von Schiffen kann verkauft werden (standardmäßig vom Kleinen Transporter bis zum Schlachtkreuzer, ohne die größten Schiffe). Im Urlaubsmodus ist er nicht verfügbar.</p>
         <h2 id="market">Marktplatz</h2>
         <p>Spieler bieten Rohstoffe oder Schiffe an und setzen ihren Preis in anderen Rohstoffen. Die Lieferung übernehmen Flotten, die zur Handelsposition des Angebotssystems fliegen (Position 17 bei Systemen mit 15 Planeten, Mission Marktplatz). Die Referenzpreise ergeben sich aus abgeschlossenen Handeln der letzten 7 Tage (zwischen 0,5 und 5 gehalten).</p>
         <h2 id="transfer">Transfer</h2>
@@ -266,9 +266,9 @@ questions:
       title: "Trümmer, Wracks und Reparaturdock"
       body: |-
         <h2 id="debris">Trümmer</h2>
-        <p>Siehe <a href="game/faq/4/4">Trümmerfelder und Recycling</a>: standardmäßig 30&nbsp;% des Metalls und Kristalls verlorener Schiffe.</p>
+        <p>Siehe <a href="game/faq/4/4">Trümmerfelder und Recycling</a>: {v:debris_fleet}&nbsp;% des Metalls und Kristalls verlorener Schiffe.</p>
         <h2 id="wreck">Wrackfeld</h2>
-        <p>Hat das Universum das Modul Reparaturdock, können Schiffe, die der <b>Planetenbesitzer</b> verliert (keine Verteidigung), ein <b>Wrackfeld</b> hinterlassen, aber nur wenn auf einmal viel verloren geht: standardmäßig mindestens 150.000 Wert-Einheiten und 75&nbsp;% der Flotte. Das Wrack enthält den Teil der Schiffe, der nicht zu Trümmern wurde.</p>
+        <p>Hat das Universum das Modul Reparaturdock, können Schiffe, die der <b>Planetenbesitzer</b> verliert (keine Verteidigung), ein <b>Wrackfeld</b> hinterlassen, aber nur wenn auf einmal viel verloren geht: mindestens {v:wreck_min_units} Wert-Einheiten und {v:wreck_percent}&nbsp;% der Flotte. Das Wrack enthält den Teil der Schiffe, der nicht zu Trümmern wurde.</p>
         <h2 id="dock">Reparaturdock</h2>
         <p>Ein Reparaturdock (nur Planeten) kann Wrackschiffe reparieren: Die Reparaturrate beträgt 24&nbsp;% + Stufe^1,5&nbsp;% der Wracks, höchstens 100&nbsp;%. Der Reparaturauftrag dauert so lange wie der Bau der Schiffe, aber mindestens bis 30 Minuten nach Entstehung des Wracks und höchstens 12 Stunden. Starte ihn innerhalb von 3 Tagen, dann nimm die reparierten Schiffe auf der Reparaturdock-Seite in Dienst; vergisst du es, kehren sie nach 3 Tagen automatisch in Dienst zurück. Wracks verfallen nach 72 Stunden.</p>
     '4':
@@ -306,7 +306,7 @@ questions:
         <ul>
         <li><b>Ehrenhaft</b> (beide gewinnen): Der Angreifer hat nicht mehr Punkte als der Verteidiger und ist militärisch nicht mehr als doppelt so stark, oder der Verteidiger ist ein bekannter Bandit.</li>
         <li><b>Unehrenhaft</b> (Angreifer verliert Punkte): Die Militärpunkte des Angreifers sind mehr als doppelt so hoch wie die des Verteidigers (und der Abstand beträgt mehr als 10 Punkte), während der Verteidiger einen guten Ehrenrang hat.</li>
-        <li>Kämpfe gegen inaktive Spieler, Allianzmitglieder und Buddys sind neutral. Standardmäßig können dieselben zwei Spieler höchstens aus 3 Kämpfen in 24 Stunden Ehre erhalten.</li>
+        <li>Kämpfe gegen inaktive Spieler, Allianzmitglieder und Buddys sind neutral. Dieselben zwei Spieler können höchstens aus {v:honor_pair_cap} Kämpfen in 24 Stunden Ehre erhalten.</li>
         </ul>
         <h2 id="effects">Auswirkungen</h2>
         <ul>
@@ -340,7 +340,7 @@ questions:
     '1':
       title: "Wie Monde entstehen"
       body: |-
-        <p>Nach einem Kampf auf einem <b>Planeten</b>, der noch keinen Mond hat, kann ein Mond entstehen. Die Chance beträgt <b>1&nbsp;% je 100.000 Einheiten Trümmer, die in diesem Kampf entstehen</b> (Universumsfaktor gilt), höchstens das Maximum des Universums (standardmäßig 20&nbsp;%). Auf Monden entstehen keine Monde.</p>
+        <p>Nach einem Kampf auf einem <b>Planeten</b>, der noch keinen Mond hat, kann ein Mond entstehen. Die Chance beträgt <b>{v:moon_per_100k}&nbsp;% je 100.000 Einheiten Trümmer, die in diesem Kampf entstehen</b> (Universumsfaktor gilt), höchstens das Maximum des Universums ({v:moon_chance_max}&nbsp;%). Auf Monden entstehen keine Monde.</p>
         <ul>
         <li>Nur die Trümmer dieses Kampfes zählen: verlorene Schiffe beider Seiten und Verteidigung, wenn das Universum sie Trümmer erzeugen lässt.</li>
         <li>Manche Universen leeren das Trümmerfeld, wenn ein Mond entsteht.</li>
@@ -407,7 +407,7 @@ questions:
         <p>Jeder Spieler zieht Ereigniskarten aus einem persönlichen Deck, das gemischt und bei Leerung neu gefüllt wird; über die Zeit stimmen die Häufigkeiten also. Das Standarddeck mit 1.000 Karten (das Universum kann es ändern):</p>
         <table class="faq-table">
         <tr><th>Ereignis</th><th>Anteil</th><th>Details</th></tr>
-        <tr><td>Rohstoffe</td><td>37&nbsp;%</td><td>Kleiner, mittlerer oder großer Fund. Standardmäßig Metall zu 50&nbsp;%, Kristall zu 33&nbsp;%, Deuterium zu 17&nbsp;%.</td></tr>
+        <tr><td>Rohstoffe</td><td>37&nbsp;%</td><td>Kleiner, mittlerer oder großer Fund. Metall zu {v:expo_metal}&nbsp;%, Kristall zu {v:expo_crystal}&nbsp;%, Deuterium zu {v:expo_deuterium}&nbsp;%.</td></tr>
         <tr><td>Schiffe</td><td>26,4&nbsp;%</td><td>Schiffe schließen sich deiner Flotte an; nur bestimmte Schiffstypen können gefunden werden.</td></tr>
         <tr><td>Nichts</td><td>19&nbsp;%</td><td>Die Flotte kehrt mit leeren Händen zurück.</td></tr>
         <tr><td>Verzögerung</td><td>6,7&nbsp;%</td><td>Die Rückkehr dauert 2, 3 oder 5 Stunden länger (klein, mittel, groß).</td></tr>
@@ -450,7 +450,7 @@ questions:
         <ul>
         <li>Die Gruppe kommt zusammen mit der langsamsten Flotte an.</li>
         <li>Eine hinzukommende Flotte darf die Gruppe um höchstens <b>30&nbsp;%</b> der Restzeit verzögern.</li>
-        <li>Standardmäßig nimmt ein Verband höchstens 16 Flotten von höchstens 5 Spielern auf (Universumseinstellungen).</li>
+        <li>Ein Verband nimmt höchstens {v:acs_fleets} Flotten von höchstens {v:acs_players} Spielern auf.</li>
         <li>Die Beute wird nach Ladekapazität aufgeteilt; alle Teilnehmer kämpfen mit.</li>
         </ul>
         <p><b>Vorsicht:</b> Ruft der Gründer zurück, wird die ganze Gruppe zurückgerufen.</p>
@@ -475,11 +475,11 @@ questions:
     '1':
       title: "Anfängerschutz und Vogelfreie"
       body: |-
-        <p>Der Schutz basiert auf <b>Punkten</b>. Standardmäßig ist ein Spieler geschützt, wenn er 5.000 Punkte oder weniger hat <b>und</b> der andere Spieler mehr als das Fünffache seiner Punkte hat. Beide Zahlen sind Universumseinstellungen, und der ganze Schutz kann abgeschaltet sein.</p>
+        <p>Der Schutz basiert auf <b>Punkten</b>. Ein Spieler ist geschützt, wenn er {v:noob_points} Punkte oder weniger hat <b>und</b> der andere Spieler mehr als das {v:noob_multi}-Fache seiner Punkte hat. Der ganze Schutz kann je Universum abgeschaltet sein.</p>
         <ul>
         <li>Er gilt für Angriffe, Verbandsangriffe, Monddestruktion, Halten, Spionage, Raketenangriffe und Phalanx-Scans.</li>
-        <li>Er wirkt in beide Richtungen: Liegst <i>du</i> unter der Punktegrenze und der andere hat mehr als das Fünffache deiner Punkte, kannst du ihn ebenfalls nicht angreifen (außer das Universum nutzt das Vogelfrei-System, siehe unten).</li>
-        <li>Der Schutz gilt nicht für gesperrte Spieler und standardmäßig nicht für Spieler, die 7 Tage offline waren.</li>
+        <li>Er wirkt in beide Richtungen: Liegst <i>du</i> unter der Punktegrenze und der andere hat mehr als das {v:noob_multi}-Fache deiner Punkte, kannst du ihn ebenfalls nicht angreifen (außer das Universum nutzt das Vogelfrei-System, siehe unten).</li>
+        <li>Der Schutz gilt nicht für gesperrte Spieler und je nach Universum nicht für Spieler, die {v:inactive_days} Tage offline waren.</li>
         <li>Die Galaxieansicht markiert geschützte Spieler (n = schwach, s = stark).</li>
         </ul>
         <h2 id="outlaw">Vogelfreie</h2>
@@ -487,11 +487,11 @@ questions:
     '2':
       title: "Bash-Limit"
       body: |-
-        <p>Das Bash-Limit verhindert wiederholte Angriffe auf dasselbe Ziel. Standardmäßig kannst du denselben <b>Planeten höchstens 6 Mal in 24 Stunden</b> angreifen; ein Limit pro Spieler lässt sich ebenfalls setzen (standardmäßig aus). Raketenangriffe zählen, sofern das Universum das nicht abschaltet.</p>
+        <p>Das Bash-Limit verhindert wiederholte Angriffe auf dasselbe Ziel. Du kannst denselben <b>Planeten höchstens {v:bash_planet} Mal in 24 Stunden</b> angreifen (0 = kein Limit); ein Limit pro Spieler lässt sich ebenfalls setzen (derzeit {v:bash_user}, 0 = aus). Raketenangriffe zählen, sofern das Universum das nicht abschaltet.</p>
         <ul>
         <li>Mehrere Flotten einer Verbandsgruppe zählen als ein Angriff.</li>
         <li>Spionage mit einer einzelnen Sonde zählt nicht.</li>
-        <li>Inaktive Ziele (7 Tage) sind nicht geschützt.</li>
+        <li>Inaktive Ziele ({v:inactive_days} Tage) sind nicht geschützt.</li>
         <li>Hat das Universum „Krieg hebt das Bash-Limit auf“, zählen auch Angriffe zwischen Allianzen im Krieg nicht.</li>
         </ul>
     '3':
@@ -511,9 +511,9 @@ questions:
         <li>Es dürfen <b>keine Flotten</b> unterwegs sein.</li>
         <li>Die Produktion stoppt auf allen Planeten; deine Bauschleifen pausieren und laufen bei deiner Rückkehr weiter. Bei dir haltende Flotten werden nach Hause geschickt.</li>
         <li>Feindliche Missionen gegen dich kehren um (Angriffe, Spionage, Raketen).</li>
-        <li>Du kannst ihn erst nach der Mindestdauer verlassen (standardmäßig 48 Stunden).</li>
+        <li>Du kannst ihn erst nach der Mindestdauer verlassen ({v:vmode_hours} Stunden).</li>
         <li>Bei deiner Rückkehr startet die Produktion auf allen Planeten wieder mit 100&nbsp;%. Während deiner Abwesenheit wird nichts produziert.</li>
-        <li>Aktiviert das Universum es, werden Spieler im Urlaubsmodus, die 28 Tage offline waren, daraus entfernt.</li>
+        <li>Aktiviert das Universum es, werden Spieler im Urlaubsmodus, die {v:inactive_long_days} Tage offline waren, daraus entfernt.</li>
         </ul>
         <p>Lange inaktive Konten werden trotzdem gelöscht, ob mit oder ohne Urlaubsmodus, siehe <a href="game/faq/11/2">Inaktivität und Kontolöschung</a>.</p>
     '5':
@@ -521,7 +521,7 @@ questions:
       body: |-
         <p>Pushing bedeutet, einem anderen Spieler (oft einem Zweitaccount) Rohstoffe oder Schiffe zuzuschieben. Es verstößt gegen die Regeln und wird automatisch geprüft.</p>
         <ul>
-        <li>Standardmäßig wird ein Transport, Halten oder Transfer zu einem anderen Spieler abgelehnt, wenn du ihm in den letzten 7 Tagen mehr Wert geschickt hast, als er zurückgeschickt hat, und die Differenz größer als 100.000 ist (in Deuteriumäquivalent).</li>
+        <li>Ein Transport, Halten oder Transfer zu einem anderen Spieler wird abgelehnt, wenn du ihm in den letzten 7 Tagen mehr Wert geschickt hast, als er zurückgeschickt hat, und die Differenz größer als {v:push_limit} ist (in Deuteriumäquivalent).</li>
         <li>Marktplatz-Handel muss innerhalb der Push-Toleranz des Universums bleiben (angebotener und gewünschter Wert müssen nah beieinander liegen).</li>
         <li>Konten mit derselben IP, demselben Gerät oder derselben Multi-Gruppe gelten als verknüpft und werden strenger behandelt.</li>
         </ul>
@@ -542,8 +542,8 @@ questions:
       title: "Inaktivität und Kontolöschung"
       body: |-
         <ul>
-        <li>Nach <b>7 Tagen</b> ohne Login wird ein Spieler als inaktiv (i) angezeigt, nach <b>28 Tagen</b> als lange inaktiv (I). Inaktive Spieler fallen nicht unter das Bash-Limit und standardmäßig nicht unter den punktebasierten Schutz.</li>
-        <li>Nach <b>90 Tagen</b> Offline-Zeit (Universumseinstellung, 0 = nie) wird das Konto automatisch gelöscht, samt Planeten und Flotten.</li>
+        <li>Nach <b>{v:inactive_days} Tagen</b> ohne Login wird ein Spieler als inaktiv (i) angezeigt, nach <b>{v:inactive_long_days} Tagen</b> als lange inaktiv (I). Inaktive Spieler fallen nicht unter das Bash-Limit und je nach Universum nicht unter den punktebasierten Schutz.</li>
+        <li>Nach <b>{v:delete_days} Tagen</b> Offline-Zeit (Universumseinstellung, 0 = nie) wird das Konto automatisch gelöscht, samt Planeten und Flotten.</li>
         <li>Beantragst du die Löschung selbst unter Einstellungen, geschieht sie nach mindestens 7 Tagen (Universumseinstellung); in der Zwischenzeit kannst du sie abbrechen.</li>
         </ul>
     '3':
@@ -551,8 +551,8 @@ questions:
       body: |-
         <p>Die Statistikseite ordnet Spieler und Allianzen nach Gesamtpunkten sowie nach Gebäuden, Forschung, Flotte und Verteidigung. Sie werden nach Zeitplan aktualisiert, nicht live.</p>
         <ul>
-        <li>Punkte = investierte Rohstoffe geteilt durch 1.000 (Standard; Universumseinstellung).</li>
-        <li>Allianzpunkte zählen nur Mitglieder, die in den letzten 7 Tagen online waren.</li>
+        <li>Punkte = investierte Rohstoffe geteilt durch {v:points_per}.</li>
+        <li>Allianzpunkte zählen nur Mitglieder, die in den letzten {v:inactive_days} Tagen online waren.</li>
         <li>Die Rekorde zeigen die höchsten Gebäude- und Forschungsstufen des Universums.</li>
         <li>Hat das Universum es aktiviert, sind manche Statistiken nur mit genug Spionagetechnik sichtbar.</li>
         </ul>
