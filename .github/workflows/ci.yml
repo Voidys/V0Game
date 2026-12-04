@@ -52,6 +52,13 @@ jobs:
       - name: Service container
         run: php bin/console lint:container
 
+      # phpstan-symfony reads the dev debug container (var/cache/dev/App_KernelDevDebugContainer.xml); .env says prod
+      - name: Warm up the dev container for PHPStan
+        run: php bin/console cache:warmup --env=dev
+        env:
+          APP_ENV: dev
+          APP_DEBUG: '1'
+
       - name: PHPStan (level 6)
         run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
