@@ -55,13 +55,7 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
      */
     public function themeSrcset(string $url): ?string
     {
-        if (!str_ends_with($url, '.webp') || !str_starts_with($url, './')) {
-            return null;
-        }
-        $file = \App\Runtime\ProjectPaths::ROOT . 'public/' . substr($url, 2);
-        $info = \App\Runtime\SafeFile::imageSize($file);
-
-        return $info === false ? null : \App\Content\ImageProcessor::srcset($file, $url, (int) $info[0]);
+        return ThemeAssets::srcset($url);
     }
 
     /** BCP 47 tag of a language pack for <html lang> (pack `tag`, e.g. br => pt-BR, tw => zh-Hant-TW), else the pack code */

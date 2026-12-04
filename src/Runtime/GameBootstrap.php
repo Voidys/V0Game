@@ -385,13 +385,13 @@ final class GameBootstrap
 
             $session->selectActivePlanet();
 
-            $sql    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;";
+            $sql    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
             $this->state->PLANET = $db->selectSingle($sql, [
                 ':planetId' => $session->planetId,
             ]);
 
             if (empty($this->state->PLANET) || !empty($this->state->PLANET['destruyed'])) {
-                $sql    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;";
+                $sql    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
                 $this->state->PLANET = $db->selectSingle($sql, [
                     ':planetId' => $this->state->USER['id_planet'],
                 ]);
@@ -573,16 +573,22 @@ final class GameBootstrap
         }
     }
 
+    /** @var array<int|string, string>|null cached MODULE_* constant map (built once per worker process) */
+    private static ?array $moduleMap = null;
+
     /** module id => MODULE_* name map (game state "modules"), from the MODULE_* consts (game_constants.php) */
     private function registerModules(): void
     {
-        $modules = [];
-        foreach (get_defined_constants(true)['user'] as $key => $value) {
-            if (str_starts_with($key, 'MODULE_')) {
-                $modules[$value] = $key;
+        if (self::$moduleMap === null) {
+            $modules = [];
+            foreach (get_defined_constants(true)['user'] as $key => $value) {
+                if (str_starts_with($key, 'MODULE_')) {
+                    $modules[$value] = $key;
+                }
             }
+            self::$moduleMap = $modules;
         }
-        $this->state->modules = $modules;
+        $this->state->modules = self::$moduleMap;
     }
 
     /**

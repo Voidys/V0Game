@@ -26,9 +26,13 @@ class PlanetManager
         protected Singleton $state,
     ) {}
 
+    /** @var array<string, array<int, array<string, mixed>>> process-level cache of planet_data by cache key */
+    private static array $planetDataCache = [];
+
     /**
      * Position-band planet data (size, temperature, resource bonus per planet position): the generic rows
-     * (universe 0) overridden per position by the rows of the current universe.
+     * (universe 0) overridden per position by the rows of the current universe. Cached in `var/game/` per
+     * database, prefix and universe; invalidated by ConfigPlanetsController and Maintenance::clearCache().
      *
      * @return array<int, array> rows of planet_data, re-indexed from 0
      */
@@ -36,40 +40,62 @@ class PlanetManager
     {
         $db = $this->db;
         $currentUniverse = (int) $this->universe()->current();
+        $cacheKey = md5($db->getDatabaseName() . '|' . $db->getTablePrefix() . '|' . $currentUniverse);
+        if (isset(self::$planetDataCache[$cacheKey])) {
+            return self::$planetDataCache[$cacheKey];
+        }
+        $cacheFile = $this->state->runtime->cachePath . 'cache.planet-data-' . $cacheKey . '.php';
+        if (is_file($cacheFile) && is_readable($cacheFile)) {
+            $cached = include $cacheFile;
+            if (is_array($cached)) {
+                return self::$planetDataCache[$cacheKey] = $cached;
+            }
+        }
 
-        // the generic rows (universe 0) and the ones of this universe in one query
-        $sql = "SELECT * FROM %%PLANET_DATA%% WHERE universe IN (0, :universe)";
-        $rows = $db->select($sql, [
-            ':universe' => $currentUniverse,
-        ]);
-        $planetDataBackend = [];
-        $planetDataBackend_universe = [];
+        $planetDataBackend = $this->loadPlanetDataFromDb($currentUniverse);
+        \App\Runtime\SafeFile::write($cacheFile, '<?php return ' . var_export($planetDataBackend, true) . ';');
+        if (function_exists('opcache_invalidate')) {
+            opcache_invalidate($cacheFile, true);
+        }
+
+        return self::$planetDataCache[$cacheKey] = $planetDataBackend;
+    }
+
+    /**
+     * Queries `PLANET_DATA` for universe 0 and `$universe`, overriding generic positions with universe-specific rows.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function loadPlanetDataFromDb(int $universe): array
+    {
+        $rows = $this->db->select('SELECT * FROM %%PLANET_DATA%% WHERE universe IN (0, :universe)', [':universe' => $universe]);
+        $byPosition = [];
         foreach ($rows as $row) {
             if ((int) $row['universe'] === 0) {
-                $planetDataBackend[] = $row;
-            }
-            if ((int) $row['universe'] === $currentUniverse) {
-                $planetDataBackend_universe[] = $row;
+                $byPosition[$row['planet_position']] = $row;
             }
         }
-
-        // Step 1: Re-index generic array by `planet_position`
-        $genericByPosition = [];
-        foreach ($planetDataBackend as $entry) {
-            $genericByPosition[$entry['planet_position']] = $entry;
+        foreach ($rows as $row) {
+            if ((int) $row['universe'] === $universe) {
+                $byPosition[$row['planet_position']] = $row;
+            }
         }
 
-        // Step 2: Replace entries in the indexed array with specific entries based on `planet_position`
-        foreach ($planetDataBackend_universe as $specificEntry) {
-            $positionSorted = $specificEntry['planet_position'];
-            // If the position exists in the generic array, replace it
-            $genericByPosition[$positionSorted] = $specificEntry;
+        return array_values($byPosition);
+    }
+
+    /** Clears the cached planet_data for one universe (called after admin edits). */
+    public function invalidatePlanetDataCache(int $universe): void
+    {
+        $cacheKey = md5($this->db->getDatabaseName() . '|' . $this->db->getTablePrefix() . '|' . $universe);
+        unset(self::$planetDataCache[$cacheKey]);
+        $cacheFile = $this->state->runtime->cachePath . 'cache.planet-data-' . $cacheKey . '.php';
+        if (is_file($cacheFile)) {
+            @unlink($cacheFile);
+            if (function_exists('opcache_invalidate')) {
+                opcache_invalidate($cacheFile, true);
+            }
         }
-
-        // Step 3: Re-index the array by resetting the keys to a numeric index if needed
-        $planetDataBackend = array_values($genericByPosition);
-
-        return $planetDataBackend;
     }
 
     /**

@@ -39,6 +39,39 @@ final class ThemeAssets
     /** @var array<string, array<string, string>> per-process memo: theme => path => URL */
     private static array $maps = [];
 
+    /** @var array<string, ?string>|null per-process memo of srcset strings by relative WebP URL */
+    private static ?array $srcsets = null;
+
+    /**
+     * Cached `srcset` of a theme WebP image URL (`./styles/...webp`), persisted in `var/game/theme-srcsets.php`
+     * so repeated page renders avoid per-image `getimagesize()` and `is_file()` syscalls.
+     */
+    public static function srcset(string $url): ?string
+    {
+        if (!str_ends_with($url, '.webp') || !str_starts_with($url, './')) {
+            return null;
+        }
+        $cacheFile = ProjectPaths::CACHE . 'theme-srcsets.php';
+        if (self::$srcsets === null) {
+            $loaded = is_file($cacheFile) && is_readable($cacheFile) ? include $cacheFile : null;
+            self::$srcsets = is_array($loaded) ? $loaded : [];
+        }
+        if (array_key_exists($url, self::$srcsets)) {
+            return self::$srcsets[$url];
+        }
+
+        $file = ProjectPaths::ROOT . 'public/' . substr($url, 2);
+        $info = SafeFile::imageSize($file);
+        $value = $info === false ? null : \App\Content\ImageProcessor::srcset($file, $url, (int) $info[0]);
+        self::$srcsets[$url] = $value;
+        SafeFile::write($cacheFile, '<?php return ' . var_export(self::$srcsets, true) . ';');
+        if (function_exists('opcache_invalidate')) {
+            opcache_invalidate($cacheFile, true);
+        }
+
+        return $value;
+    }
+
     /**
      * URL of the asset for the theme (the theme folder URL when no file is found).
      */

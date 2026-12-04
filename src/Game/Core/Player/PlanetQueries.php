@@ -117,8 +117,22 @@ class PlanetQueries
 
         $order = $USER['planet_sort_order'] == 1 ? "DESC" : "ASC";
 
+        $columns = [
+            'id', 'name', 'galaxy', '`system`', 'planet', 'planet_type', 'image', 'planet_style',
+            'b_building', 'b_building_id', 'watch_id', 'id_luna', 'field_current', 'field_max',
+            'b_hangar_id', 'last_update', 'metal', 'crystal', 'deuterium',
+            'metal_max', 'crystal_max', 'deuterium_max',
+            'metal_perhour', 'crystal_perhour', 'deuterium_perhour',
+        ];
+        if ($this->state->elementCatalog !== null) {
+            $elements = $this->elements();
+            $columns[] = '`' . $elements->column(TERRAFORMER) . '` AS terraformer';
+            $columns[] = '`' . $elements->column(MOONBASE) . '` AS moonbase';
+            $columns[] = '`' . $elements->column(SHIPYARD) . '` AS shipyard';
+        }
+
         $qb = $this->db->qb()
-            ->select('id', 'name', 'galaxy', '`system`', 'planet', 'planet_type', 'image', 'planet_style', 'b_building', 'b_building_id', 'watch_id')
+            ->select(...$columns)
             ->from($this->db->table('PLANETS'))
             ->where('id_owner = :userId')
             ->andWhere('destruyed = :destruyed')

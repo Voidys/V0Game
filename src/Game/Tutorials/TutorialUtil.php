@@ -136,29 +136,39 @@ class TutorialUtil
             return [];
         }
 
-        $LNG = $this->state->LNG;
-        $LNG->includeData(['TUTORIAL']);
-        $USER = $this->state->USER;
-
         if ($this->idle) {
             return [];
         }
 
-        $tutorialStep = $this->getCurrentStep($USER['id'], $USER['universe']);
+        $USER = $this->state->USER;
+        $tutorialStep = $this->getCurrentStep((int) $USER['id'], (int) $USER['universe'], true);
         if (empty($tutorialStep)) {
             return [];
         }
 
+        $LNG = $this->state->LNG;
+        $LNG->includeData(['TUTORIAL']);
+
         $supportClass = $this->getSupportClass($tutorialStep, $USER);
         $translationKey = $tutorialStep['translation_key'];
 
-        // "last" = no enabled step with a higher order: total minus the steps up to this one (saves the next-step query)
-        $position = $this->stepPosition((int) $tutorialStep['order'], (int) $USER['universe']);
+        $position = [
+            'position' => (int) ($tutorialStep['_position'] ?? 0),
+            'total' => (int) ($tutorialStep['_total'] ?? 0),
+        ];
+        $goals = $supportClass->listGoals();
+        $fullfilled = true;
+        foreach ($goals as $goalRow) {
+            if (empty($goalRow['fullfilled'])) {
+                $fullfilled = false;
+                break;
+            }
+        }
         $tutorial = [
             'title' => new \Twig\Markup((string) $LNG['tutorial_title'][$translationKey], 'UTF-8'),
             'text' => new \Twig\Markup((string) $LNG['tutorial_text'][$translationKey], 'UTF-8'),
-            'fullfilled' => $supportClass->isFullfilled(),
-            'goals' => $supportClass->listGoals(),
+            'fullfilled' => $fullfilled,
+            'goals' => $goals,
             'rewards' => $supportClass->listRewards(),
             'last' => $position['position'] >= $position['total'],
             'skippable' => $tutorialStep['skippable'],
@@ -167,24 +177,6 @@ class TutorialUtil
         ];
 
         return $tutorial + $position;
-    }
-
-    /**
-     * Position of a step among the steps enabled in the universe (for "step 3 of 12" and the progress bar).
-     *
-     * @return array{position: int, total: int}
-     */
-    private function stepPosition(int $order, int $universe): array
-    {
-        $row = $this->db->selectSingle("SELECT COUNT(*) AS total, COALESCE(SUM(t.`order` <= :order), 0) AS position
-            FROM %%TUTORIALS%% t
-            LEFT JOIN %%TUTORIAL_UNIVERSE%% tu ON tu.`tutorialID` = t.`id` AND tu.`universe` = :universe AND tu.`enabled` = 0
-            WHERE t.`enabled` = 1 AND tu.`id` IS NULL;", [
-            ':order' => $order,
-            ':universe' => $universe,
-        ]);
-
-        return ['position' => (int) ($row['position'] ?? 0), 'total' => (int) ($row['total'] ?? 0)];
     }
 
     /**
@@ -327,25 +319,32 @@ class TutorialUtil
     }
 
     /**
-     * Returns the current tutorial step for the given user
+     * Returns the current tutorial step for the given user (optionally with its 1-based position and total enabled count).
      *
      * @param integer $userID
      * @param integer $universe
+     * @param bool $withPosition include _position and _total in the same query
      * @return array<mixed>
      */
-    private function getCurrentStep(int $userID, int $universe): array
+    private function getCurrentStep(int $userID, int $universe, bool $withPosition = false): array
     {
         /**
          * @var Database
          */
         $db = $this->db;
 
-        $sql = "SELECT t.* FROM %%USERS_TUTORIAL%% ut
+        $extra = $withPosition
+            ? ", ut.`claimed` AS _claimed,
+                (SELECT COUNT(*) FROM %%TUTORIALS%% t2 LEFT JOIN %%TUTORIAL_UNIVERSE%% tu2 ON tu2.`tutorialID` = t2.`id` AND tu2.`universe` = :universe AND tu2.`enabled` = 0 WHERE t2.`enabled` = 1 AND tu2.`id` IS NULL) AS _total,
+                (SELECT COUNT(*) FROM %%TUTORIALS%% t3 LEFT JOIN %%TUTORIAL_UNIVERSE%% tu3 ON tu3.`tutorialID` = t3.`id` AND tu3.`universe` = :universe AND tu3.`enabled` = 0 WHERE t3.`enabled` = 1 AND tu3.`id` IS NULL AND t3.`order` <= t.`order`) AS _position"
+            : ", ut.`claimed` AS _claimed";
+
+        $sql = "SELECT t.*{$extra} FROM %%USERS_TUTORIAL%% ut
             JOIN %%TUTORIALS%% t ON t.`id` = ut.`tutorialID`
             LEFT JOIN %%TUTORIAL_UNIVERSE%% tu ON tu.`tutorialID` = t.`id` AND tu.`universe` = :universe AND tu.`enabled` = 0
             WHERE ut.`userID` = :userID AND ut.`completed` = 0 AND ut.`skipped` = 0 
               AND t.`enabled` = 1 AND tu.`id` IS NULL
-            ORDER BY t.`order`;";
+            ORDER BY t.`order` LIMIT 1;";
         $tutorialStep = $db->selectSingle($sql, [
             ':userID' => $userID,
             ':universe' => $universe,

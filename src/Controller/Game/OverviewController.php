@@ -192,14 +192,26 @@ class OverviewController extends AbstractGameController
      */
     private function moonOf(array $PLANET, array $USER): array|false
     {
-        $db = $this->db;
         $Moon = [];
+        $planets = $USER['PLANETS'] ?? [];
         if ($PLANET['id_luna'] != 0) {
-            $sql = "SELECT id, name, image, planet_style, planet_type, b_building_id, b_building FROM %%PLANETS%% WHERE id = :lunaID;";
-            $Moon = $db->selectSingle($sql, [':lunaID'   => $PLANET['id_luna']]);
+            if (isset($planets[$PLANET['id_luna']])) {
+                $Moon = $planets[$PLANET['id_luna']];
+            } else {
+                $sql = "SELECT id, name, image, planet_style, planet_type, b_building_id, b_building FROM %%PLANETS%% WHERE id = :lunaID;";
+                $Moon = $this->db->selectSingle($sql, [':lunaID' => $PLANET['id_luna']]);
+            }
         } elseif ($PLANET['planet_type'] == PlanetType::Moon->value) {
-            $sql = "SELECT id, name, image, planet_style, planet_type, b_building_id, b_building FROM %%PLANETS%% WHERE id_luna = :id;";
-            $Moon = $db->selectSingle($sql, [':id'   => $PLANET['id']]);
+            foreach ($planets as $row) {
+                if ((int) ($row['id_luna'] ?? 0) === (int) $PLANET['id']) {
+                    $Moon = $row;
+                    break;
+                }
+            }
+            if ($Moon === []) {
+                $sql = "SELECT id, name, image, planet_style, planet_type, b_building_id, b_building FROM %%PLANETS%% WHERE id_luna = :id;";
+                $Moon = $this->db->selectSingle($sql, [':id' => $PLANET['id']]);
+            }
         }
         if (!empty($Moon)) {
             if (!empty($Moon['b_building']) && !empty($Moon['b_building_id']) && $Moon['b_building'] > $this->state->runtime->timestamp) {
@@ -272,8 +284,14 @@ class OverviewController extends AbstractGameController
     private function repairEntry(array $PLANET, array $USER): array|false
     {
         $LNG = $this->state->LNG;
-        $sql = "SELECT * FROM %%PLANET_WRECKFIELD%% WHERE `planetID` = :planetID;";
-        $wreckfield = $this->db->selectSingle($sql, [':planetID' => $PLANET['id']]);
+        $planetId = (int) $PLANET['id'];
+        if (array_key_exists($planetId, $this->state->wreckfields)) {
+            $wreckfield = $this->state->wreckfields[$planetId];
+        } else {
+            $sql = "SELECT * FROM %%PLANET_WRECKFIELD%% WHERE `planetID` = :planetID;";
+            $wreckfield = $this->db->selectSingle($sql, [':planetID' => $planetId]);
+            $this->state->wreckfields[$planetId] = is_array($wreckfield) ? $wreckfield : false;
+        }
         if (empty($wreckfield['repair_order'])) {
             return false;
         }
@@ -323,13 +341,16 @@ class OverviewController extends AbstractGameController
      */
     private function rankInfo(array $USER, object $config): ?array
     {
-        $sql    = 'SELECT total_points, total_rank FROM %%STATPOINTS%%
+        if (array_key_exists('total_rank', $USER) && array_key_exists('total_points', $USER)) {
+            $statData = ['total_points' => $USER['total_points'], 'total_rank' => $USER['total_rank']];
+        } else {
+            $sql    = 'SELECT total_points, total_rank FROM %%STATPOINTS%%
 		    WHERE id_owner = :userId AND stat_type = :statType';
-
-        $statData   = $this->db->selectSingle($sql, [
-            ':userId'   => $USER['id'],
-            ':statType' => 1,
-        ]);
+            $statData   = $this->db->selectSingle($sql, [
+                ':userId'   => $USER['id'],
+                ':statType' => 1,
+            ]);
+        }
 
         if (($statData['total_rank'] ?? 0) == 0) {
             return null;
@@ -350,14 +371,18 @@ class OverviewController extends AbstractGameController
      */
     private function outlawUntil(array $USER): ?string
     {
+        $outlawAt = (int) ($USER['outlaw_time'] ?? 0);
+        if ($outlawAt <= 0 || $this->state->runtime->timestamp - $outlawAt > 7 * TIME_24_HOURS) {
+            return null;
+        }
         $LNG = $this->state->LNG;
         $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
         $outlawTime = null;
         $outlawActivations = $statsHandler->getValue($USER['id'], AdvancedStatsEnum::OUTLAW_ACTIVATIONS);
-        if ($outlawActivations > 1 && $this->state->runtime->timestamp - $USER['outlaw_time'] <= 7 * TIME_24_HOURS) {
-            $outlawTime = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $USER['outlaw_time'] + 7 * TIME_24_HOURS, $USER['timezone']);
-        } elseif ($outlawActivations == 1 && $this->state->runtime->timestamp - $USER['outlaw_time'] <= 2 * TIME_24_HOURS) {
-            $outlawTime = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $USER['outlaw_time'] + 2 * TIME_24_HOURS, $USER['timezone']);
+        if ($outlawActivations > 1) {
+            $outlawTime = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $outlawAt + 7 * TIME_24_HOURS, $USER['timezone']);
+        } elseif ($outlawActivations == 1 && $this->state->runtime->timestamp - $outlawAt <= 2 * TIME_24_HOURS) {
+            $outlawTime = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $outlawAt + 2 * TIME_24_HOURS, $USER['timezone']);
         }
 
         return $outlawTime;

@@ -544,6 +544,17 @@ class PlanetPositions
      */
     public function currentPlanetCount(array $USER): int
     {
+        if (isset($USER['PLANETS']) && is_array($USER['PLANETS'])) {
+            $count = 0;
+            foreach ($USER['PLANETS'] as $planet) {
+                if ((int) ($planet['planet_type'] ?? 0) === PlanetType::Planet->value) {
+                    $count++;
+                }
+            }
+
+            return $count;
+        }
+
         $db = $this->db;
         $sql = 'SELECT COUNT(*) as state
             FROM %%PLANETS%%

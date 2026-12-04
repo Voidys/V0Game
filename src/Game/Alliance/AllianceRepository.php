@@ -50,16 +50,8 @@ class AllianceRepository
      */
     public function hasOpenApplication(int $userId): bool
     {
-        $db = $this->db;
-        $sql = "SELECT `allianceID` FROM %%ALLIANCE_REQUEST%% WHERE userId = :userId;";
-        $requestAllianceId = $db->selectSingle($sql, [
-            ':userId' => $userId,
-        ], 'allianceID');
-
-        $sql = "SELECT `id` FROM %%ALLIANCE%% WHERE `id` = :requestAllianceId;";
-        $allianceId = $db->selectSingle($sql, [
-            ':requestAllianceId' => $requestAllianceId,
-        ], 'id');
+        $sql = 'SELECT a.`id` FROM %%ALLIANCE_REQUEST%% r INNER JOIN %%ALLIANCE%% a ON a.`id` = r.`allianceID` WHERE r.`userId` = :userId LIMIT 1;';
+        $allianceId = $this->db->selectSingle($sql, [':userId' => $userId], 'id');
 
         return !empty($allianceId);
     }

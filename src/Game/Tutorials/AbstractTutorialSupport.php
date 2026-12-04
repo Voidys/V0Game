@@ -49,7 +49,19 @@ abstract class AbstractTutorialSupport
         array $USER,
     ) {
         $this->user = $USER;
-        $this->planet = $this->planetQueries()->getMainPlanet($USER);
+        $cur = $this->state->PLANET;
+        if (
+            is_array($cur) && !empty($cur['id'])
+            && (int) ($cur['planet_type'] ?? 0) === 1
+            && (int) ($cur['universe'] ?? 0) === (int) $USER['universe']
+            && (int) ($cur['galaxy'] ?? 0) === (int) $USER['galaxy']
+            && (int) ($cur['system'] ?? 0) === (int) $USER['system']
+            && (int) ($cur['planet'] ?? 0) === (int) $USER['planet']
+        ) {
+            $this->planet = $cur;
+        } else {
+            $this->planet = $this->planetQueries()->getMainPlanet($USER);
+        }
 
         $this->tutorialStep = $tutorialStep;
         $tutorialID = $tutorialStep['id'];
@@ -64,15 +76,19 @@ abstract class AbstractTutorialSupport
         ]);
         $this->tutorialGoals = is_array($result) ? $result : [];
 
-        $sql = "SELECT tr.* FROM %%TUTORIAL_REWARDS%% tr
-            JOIN %%USERS_TUTORIAL%% ut ON ut.`tutorialID` = tr.`tutorialID`
-            WHERE tr.`tutorialID` = :tutorialID AND ut.`claimed` = 0 AND ut.`userID` = :userID
-            ORDER BY tr.`elementID`;";
-        $result = $this->db->select($sql, [
-            ':tutorialID' => $tutorialID,
-            ':userID' => $this->user['id'],
-        ]);
-        $this->tutorialRewards = is_array($result) ? $result : [];
+        if (isset($tutorialStep['_claimed']) && (int) $tutorialStep['_claimed'] !== 0) {
+            $this->tutorialRewards = [];
+        } else {
+            $sql = "SELECT tr.* FROM %%TUTORIAL_REWARDS%% tr
+                JOIN %%USERS_TUTORIAL%% ut ON ut.`tutorialID` = tr.`tutorialID`
+                WHERE tr.`tutorialID` = :tutorialID AND ut.`claimed` = 0 AND ut.`userID` = :userID
+                ORDER BY tr.`elementID`;";
+            $result = $this->db->select($sql, [
+                ':tutorialID' => $tutorialID,
+                ':userID' => $this->user['id'],
+            ]);
+            $this->tutorialRewards = is_array($result) ? $result : [];
+        }
     }
 
     /**

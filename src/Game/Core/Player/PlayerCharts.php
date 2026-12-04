@@ -45,36 +45,33 @@ class PlayerCharts
         ]);
         $statpoints = array_reverse($statpoints);
 
-        $result = [];
-        $result['userId'] = $targetUserId;
-        $result['points'] = [
-            'time' => [],
-            'hoursAgo' => [],
-            'hoursBack' => [],
-            'total' => [],
-            'build' => [],
-            'tech' => [],
-            'fleet' => [],
-            'defence' => [],
-            'ownTotal' => [],
+        $result = [
+            'userId' => $targetUserId,
+            'points' => ['time' => [], 'hoursAgo' => [], 'hoursBack' => [], 'total' => [], 'build' => [], 'tech' => [], 'fleet' => [], 'defence' => [], 'ownTotal' => []],
         ];
-        $ownByTimestamp = $this->ownRowsAt($statpoints, $USER);
+        $isSelf = $targetUserId == $USER['id'];
+        $ownByTimestamp = $isSelf ? [] : $this->ownRowsAt($statpoints, $USER);
 
         $LNG = $this->state->LNG;
         $viewer = $this->models()->user($USER);
+        $rules = $this->protectionRules();
+        $allowBuild = $rules->spyTechAllowedFor(2, $targetUserId, $viewer);
+        $allowTech = $rules->spyTechAllowedFor(4, $targetUserId, $viewer);
+        $allowFleetDef = $rules->spyTechAllowedFor(6, $targetUserId, $viewer);
         foreach ($statpoints as $row) {
             $result['points']['time'][] = $this->viewHelpers()->formatDate("M d Y H:i", $row['timestamp'], $USER['timezone']);
             $result['points']['hoursAgo'][] = $this->formatChartHoursAgo((int) $row['timestamp'], $LNG);
             // exact age in hours for a time-proportional x axis (the snapshots are not evenly spaced)
             $result['points']['hoursBack'][] = round(max(0, $this->state->runtime->timestamp - (int) $row['timestamp']) / 3600, 2);
-            $result['points']['tech'][] = ($this->protectionRules()->spyTechAllowedFor(4, $targetUserId, $viewer) ? $row['tech_points'] : 0);
-            $result['points']['build'][] = ($this->protectionRules()->spyTechAllowedFor(2, $targetUserId, $viewer) ? $row['build_points'] : 0);
-            $result['points']['defence'][] = ($this->protectionRules()->spyTechAllowedFor(6, $targetUserId, $viewer) ? $row['defs_points'] : 0);
-            $result['points']['fleet'][] = ($this->protectionRules()->spyTechAllowedFor(6, $targetUserId, $viewer) ? $row['fleet_points'] : 0);
+            $result['points']['tech'][] = $allowTech ? $row['tech_points'] : 0;
+            $result['points']['build'][] = $allowBuild ? $row['build_points'] : 0;
+            $result['points']['defence'][] = $allowFleetDef ? $row['defs_points'] : 0;
+            $result['points']['fleet'][] = $allowFleetDef ? $row['fleet_points'] : 0;
             $result['points']['total'][] = $row['total_points'];
 
-            $ownStatpoints = $ownByTimestamp[$row['timestamp']] ?? null;
-            $result['points']['ownTotal'][] = $ownStatpoints['total_points'] ?? 0;
+            $result['points']['ownTotal'][] = $isSelf
+                ? $row['total_points']
+                : ($ownByTimestamp[$row['timestamp']]['total_points'] ?? 0);
         }
 
         $result['bars'] = $this->scoreBars($statpoints);

@@ -52,8 +52,8 @@ class AllianceController extends AbstractGameController
         parent::initialize();
         $this->rights = AllianceRights::all(false);
         $this->hasAlliance = $this->state->USER['ally_id'] != 0;
-        $this->hasApply = $this->alliance()->repository()->hasOpenApplication($this->state->USER['id']);
-        if ($this->hasAlliance && !$this->hasApply) {
+        $this->hasApply = !$this->hasAlliance && $this->alliance()->repository()->hasOpenApplication($this->state->USER['id']);
+        if ($this->hasAlliance) {
             if ($failure = $this->setAllianceData($this->state->USER['ally_id'])) {
                 throw EndOfRequest::withResponse($failure);
             }

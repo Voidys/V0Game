@@ -57,6 +57,8 @@ class ConfigPlanetsController extends AbstractAdminController
             $this->savePlanetPosition($i, $planetData[$i]);
         }
 
+        $this->planetManager()->invalidatePlanetDataCache((int) $this->universe()->getEmulated());
+
         return $this->show();
     }
 

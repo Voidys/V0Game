@@ -216,9 +216,25 @@ class BuildingsController extends AbstractGameController
      */
     private function repairDockBusy(): bool
     {
-        $wreckfield = $this->db->selectSingle('SELECT `repair_order` FROM %%PLANET_WRECKFIELD%% WHERE planetID = :planetID;', [':planetID' => $this->state->PLANET['id']]);
+        $wreckfield = $this->currentPlanetWreckfield();
 
         return !empty($wreckfield['repair_order']);
+    }
+
+    /**
+     * Wreckfield row of the current planet, cached in game state for the request.
+     *
+     * @return array<string, mixed>|false
+     */
+    private function currentPlanetWreckfield(): array|false
+    {
+        $planetId = (int) $this->state->PLANET['id'];
+        if (!array_key_exists($planetId, $this->state->wreckfields)) {
+            $row = $this->db->selectSingle('SELECT * FROM %%PLANET_WRECKFIELD%% WHERE planetID = :planetID;', [':planetID' => $planetId]);
+            $this->state->wreckfields[$planetId] = is_array($row) ? $row : false;
+        }
+
+        return $this->state->wreckfields[$planetId];
     }
 
     /**
@@ -421,8 +437,7 @@ class BuildingsController extends AbstractGameController
 
         $BuildInfoList = $this->buildingList($userModel, $planetModel, $queueData, $QueueCount, $catchupFactor, $config);
 
-        $sql = "SELECT `repair_order` FROM %%PLANET_WRECKFIELD%% WHERE planetID = :planetID;";
-        $wreckfield = $this->db->selectSingle($sql, [':planetID' => $this->state->PLANET['id']]);
+        $wreckfield = $this->currentPlanetWreckfield();
 
         if ($QueueCount != 0) {
             $this->addScript('buildlist.js');

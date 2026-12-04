@@ -82,6 +82,9 @@ class Singleton
     /** @var list<int>|null */
     public ?array $universeAvailable = null;
 
+    /** @var array<int, array<string, mixed>|false> per-request cache of PLANET_WRECKFIELD rows by planet id */
+    public array $wreckfields = [];
+
     /** shared container service: one game state per request / console run */
     public function __construct(
         /** request time, mode, paths and URLs of this request (the former runtime constants) */

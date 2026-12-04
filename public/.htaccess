@@ -12,10 +12,10 @@ AddCharset utf-8 .css .js .xml .json .rss .atom
 # Compression for text assets and SVG (the icon sprite is the biggest uncompressed one); mod_brotli wins when the client
 # accepts br, mod_deflate (gzip) otherwise
 <IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/css application/javascript text/javascript application/json image/svg+xml text/html
+    AddOutputFilterByType BROTLI_COMPRESS text/css application/javascript text/javascript application/json application/manifest+json image/svg+xml text/html
 </IfModule>
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/css application/javascript text/javascript application/json image/svg+xml text/html
+    AddOutputFilterByType DEFLATE text/css application/javascript text/javascript application/json application/manifest+json image/svg+xml text/html
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -31,6 +31,9 @@ AddCharset utf-8 .css .js .xml .json .rss .atom
     </FilesMatch>
     <FilesMatch "\.(gif|png|jpe?g|pdf|xml|oga|ogg|m4a|ogv|mp4|m4v|webm|svg|svgz|eot|ttf|otf|woff2?|ico|webp)$">
         Header set Cache-Control "public, max-age=31536000, stale-while-revalidate=604800"
+    </FilesMatch>
+    <FilesMatch "\.webmanifest$">
+        Header set Cache-Control "public, max-age=86400, stale-while-revalidate=86400"
     </FilesMatch>
     # mod_deflate appends "-gzip" to the ETag; the browser sends that back in If-None-Match, but Apache compares it with the
     # plain ETag and answers 200 with the whole body instead of 304. DeflateAlterETag NoChange fixes it, but is allowed in the
