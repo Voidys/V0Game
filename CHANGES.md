@@ -1640,3 +1640,23 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 ## 204. Release 1.26.16
 
 - `install/VERSION` 1.26.16 (tag `v1.26.16`): performance rounds (199, 200), admin layout and UX pass (201), upstream ports with translations for all 22 locales (202, migrations 1795601000–1795601100), README benchmark against pr0game (203).
+
+## 205. PHPStan in CI, perf round, planet art
+- PHPStan level 6 green (~100 errors fixed, baseline pruned) and a CI step; CI warms up the dev container, loads `ds` and a sample `config/game.php` for it. README: PHPStan/languages/last-commit badges, full-width screenshots.
+- Navigation badges in one query, cached planet list and srcsets, six new planet images; build queue footer spacing.
+
+## 206. LYRA (text adjutant)
+- Optional universe feature `lyra_enabled` (admin + installer), rail box above the planet list (items with countdowns/links, return briefing, history), per-player categories and presets (`users_settings.lyra_categories/lyra_gap/lyra_state`), prefetch-safe pacing, bots skipped; lines in all 22 locales with local jokes; origin story links voidverse.net.
+
+## 207. FAQ / Wiki
+- 27 new articles (beginner guides, v0game features), slugs, articles hidden while their feature/module is off, `{v:…}` live values, "?" help links in page headers, tutorial and LYRA "learn more", beginner start block with a first-week checklist, cached slug index; full FAQ in all 19 locales, English/German quality pass, informal address everywhere.
+- ~450 missing UI strings per locale (farm list, raid planner, templates, API, chat, notifications, installer) in 20 locales.
+
+## 208. Bot LLM providers and disclosure
+- OpenCode Go removed (terms forbid serving third parties); Groq, Gemini, Mistral, Cloudflare Workers AI and self-hosted Ollama (private addresses only for that provider, no key, per-provider timeout) added; better model hints, error bodies of all providers parsed, identifying user agent.
+- Admin providers tab: per-provider cost/limit notes and an estimated-need box (active bots × daily limit, free-tier fit, rough monthly cost).
+- Name variety: avoid lists and five candidates for planet names and nicknames, duplicate-free fallback names.
+- AI disclosure setting `bots_ai_disclosure`: `marked` (default, 🤖 prefix on LLM texts, admits being computer-controlled), `honest`, `human` (outside the EU only; EU AI Act Art. 50).
+
+## 209. Release 1.26.17
+- `install/VERSION` 1.26.17 (tag `v1.26.17`): steps 205–208, migrations 1796380900–1796395000.
