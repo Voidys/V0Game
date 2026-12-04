@@ -1033,6 +1033,8 @@ questions:
       title: "LYRA, sua ajudante"
       body: |-
         <p>LYRA é uma ajudante só de texto que comenta o seu império. Ela aparece em um pequeno painel na página em que você está, avisa sobre ataques e espionagens chegando, relata batalhas e trabalhos concluídos e, de vez em quando, faz um comentário.</p>
+        <h2 id="origin">De onde ela vem</h2>
+        <p>LYRA é uma convidada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, um jogo de estratégia espacial do mesmo desenvolvedor. Lá ela começou como uma rotina de migração de arquivos e passou a contar piadas porque as pessoas leem piadas e ninguém lia os alertas dela. Agora ela também fica de olho no seu império.</p>
         <h2 id="messages">O que ela diz</h2>
         <p>As mensagens dela vêm em categorias:</p>
         <ul>

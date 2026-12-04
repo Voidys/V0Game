@@ -1022,6 +1022,8 @@ questions:
       title: "LYRA, adjutanın"
       body: |-
         <p>LYRA, imparatorluğun hakkında yorum yapan, yalnızca metinden oluşan yaverin. Bulunduğun sayfada küçük bir panelde belirir; gelen saldırıları ve taramaları haber verir, savaşları ve biten işleri bildirir, arada bir de laf atar.</p>
+        <h2 id="origin">Nereden geliyor</h2>
+        <p>LYRA, aynı geliştiricinin uzay strateji oyunu <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a> dünyasından gelen bir misafir. Orada bir arşiv taşıma rutini olarak başladı ve şaka yapmaya başladı, çünkü insanlar şakaları okuyor ama uyarılarını kimse okumuyordu. Artık senin imparatorluğuna da göz kulak oluyor.</p>
         <h2 id="messages">Sana ne söyler</h2>
         <p>Mesajları kategorilere ayrılır:</p>
         <ul>

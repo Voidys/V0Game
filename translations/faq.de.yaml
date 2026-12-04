@@ -1022,6 +1022,8 @@ questions:
       title: "LYRA, deine Adjutantin"
       body: |-
         <p>LYRA ist eine reine Text-Adjutantin, die dein Imperium kommentiert. Sie erscheint in einem kleinen Panel auf der Seite, auf der du gerade bist, warnt dich vor eintreffenden Angriffen und Scans, meldet Kämpfe und abgeschlossene Arbeiten und macht hin und wieder eine Bemerkung.</p>
+        <h2 id="origin">Woher sie kommt</h2>
+        <p>LYRA ist zu Gast aus <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, einem Weltraum-Strategiespiel vom selben Entwickler. Dort hat sie als Archiv-Migrationsroutine angefangen und Witze erzählt, weil die Leute Witze lesen und niemand ihre Warnmeldungen. Jetzt passt sie auch auf dein Imperium auf.</p>
         <h2 id="messages">Was sie dir sagt</h2>
         <p>Ihre Nachrichten gibt es in Kategorien:</p>
         <ul>

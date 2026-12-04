@@ -1033,6 +1033,8 @@ questions:
       title: "LYRA, a segédtiszted"
       body: |-
         <p>A LYRA szöveges segédtiszt, aki a birodalmadról kommentál. Megjelenik egy kis panelben az aktuális oldalon, figyelmeztet a bejövő támadásokra és felderítésekre, jelenti a csatákat és a befejezett munkát, és időnként megjegyzést tesz.</p>
+        <h2 id="origin">Honnan jött</h2>
+        <p>LYRA vendégként érkezett a <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a> világából, ami ugyanannak a fejlesztőnek az űrstratégiai játéka. Ott archívum-migrációs rutinként kezdte, és azért kezdett viccelni, mert az emberek a vicceket elolvassák, a figyelmeztetéseit viszont senki. Most a te birodalmadra is figyel.</p>
         <h2 id="messages">Mit mond neked</h2>
         <p>Üzenetei kategóriákba sorolva érkeznek:</p>
         <ul>

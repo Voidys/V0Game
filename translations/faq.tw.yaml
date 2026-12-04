@@ -1033,6 +1033,8 @@ questions:
       title: "LYRA，你的副官"
       body: |-
         <p>LYRA 是一位純文字的副官，會評論你的帝國。她會出現在你所在頁面的小面板中，警告你即將到來的攻擊和偵查，回報戰鬥和完成的工作，並且偶爾發表一些評論。</p>
+        <h2 id="origin">她從哪裡來</h2>
+        <p>LYRA 是來自 <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a> 的客人，那是同一位開發者的太空策略遊戲。她在那裡原本是一個檔案遷移程序，後來開始講笑話，因為大家會看笑話，卻沒人看她的警告。現在她也幫你盯著你的帝國。</p>
         <h2 id="messages">她會告訴你什麼</h2>
         <p>她的訊息分為幾類：</p>
         <ul>

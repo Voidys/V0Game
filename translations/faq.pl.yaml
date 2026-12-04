@@ -1022,6 +1022,8 @@ questions:
       title: "LYRA, twoja adiutantka"
       body: |-
         <p>LYRA to adiutantka działająca wyłącznie tekstem, która komentuje twoje imperium. Pojawia się w małym panelu na stronie, na której jesteś, ostrzega przed nadlatującymi atakami i skanami, relacjonuje walki i zakończone prace oraz od czasu do czasu rzuca uwagę.</p>
+        <h2 id="origin">Skąd pochodzi</h2>
+        <p>LYRA jest gościem z <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, kosmicznej strategii od tego samego twórcy. Zaczynała tam jako procedura migracji archiwum i zaczęła opowiadać żarty, bo ludzie czytają żarty, a jej ostrzeżeń nikt. Teraz pilnuje też twojego imperium.</p>
         <h2 id="messages">Co ci mówi</h2>
         <p>Jej wiadomości mają kategorie:</p>
         <ul>

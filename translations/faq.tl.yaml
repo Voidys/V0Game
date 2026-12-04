@@ -1022,6 +1022,8 @@ questions:
       title: "LYRA, ang adjutant mo"
       body: |-
         <p>Si LYRA ay text-only na adjutant na nagkokomento sa imperyo mo. Lumalabas siya sa maliit na panel sa pahinang kinaroroonan mo, binabalaan ka tungkol sa mga papasok na atake at scan, nag-uulat ng mga laban at natapos na gawain, at paminsan-minsan ay may sinasabi.</p>
+        <h2 id="origin">Saan siya galing</h2>
+        <p>Bisita si LYRA mula sa <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, isang space strategy game ng parehong developer. Doon, nagsimula siya bilang archive migration routine at nagsimulang magbiro kasi binabasa ng mga tao ang biro, pero walang nagbabasa ng mga babala niya. Ngayon, binabantayan na rin niya ang imperyo mo.</p>
         <h2 id="messages">Ano ang sinasabi niya</h2>
         <p>May mga kategorya ang mga mensahe niya:</p>
         <ul>

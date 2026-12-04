@@ -1033,6 +1033,8 @@ questions:
       title: "LYRA, tvá pobočnice"
       body: |-
         <p>LYRA je textová pobočnice, která komentuje tvé impérium. Objeví se v malém panelu na stránce, na které jsi, varuje před útoky a špehováním, hlásí bitvy a hotovou práci a občas něco poznamená.</p>
+        <h2 id="origin">Odkud pochází</h2>
+        <p>LYRA je hostem z <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, vesmírné strategie od stejného vývojáře. Začínala tam jako rutina pro migraci archivu a začala vtipkovat, protože lidi čtou vtipy a její varování nikdo. Teď hlídá i tvoje impérium.</p>
         <h2 id="messages">Co ti říká</h2>
         <p>Její zprávy přicházejí v kategoriích:</p>
         <ul>

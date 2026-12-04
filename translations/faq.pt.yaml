@@ -1033,6 +1033,8 @@ questions:
       title: "LYRA, a tua adjunta"
       body: |-
         <p>A LYRA é uma adjunta só de texto que comenta o teu império. Aparece num pequeno painel na página em que estás, avisa sobre ataques e espionagens a chegar, relata combates e trabalhos concluídos e, de vez em quando, faz uma observação.</p>
+        <h2 id="origin">De onde ela vem</h2>
+        <p>A LYRA é uma convidada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, um jogo de estratégia espacial do mesmo programador. Lá começou como uma rotina de migração de arquivos e passou a contar piadas porque as pessoas leem piadas e ninguém lia os avisos dela. Agora também fica de olho no teu império.</p>
         <h2 id="messages">O que ela te conta</h2>
         <p>As mensagens dela vêm em categorias:</p>
         <ul>

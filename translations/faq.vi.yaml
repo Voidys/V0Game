@@ -1022,6 +1022,8 @@ questions:
       title: "LYRA, trợ lý của bạn"
       body: |-
         <p>LYRA là một trợ lý chỉ có văn bản, bình luận về đế chế của bạn. Cô xuất hiện trong một bảng nhỏ trên trang bạn đang xem, cảnh báo về các cuộc tấn công và quét đang tới, báo cáo các trận chiến và công việc đã hoàn thành, và thỉnh thoảng buông một câu nhận xét.</p>
+        <h2 id="origin">Cô ấy đến từ đâu</h2>
+        <p>LYRA là khách đến từ <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, một game chiến thuật không gian của cùng nhà phát triển. Ở đó cô bắt đầu là một trình di chuyển kho lưu trữ, rồi chuyển sang kể chuyện cười vì người ta đọc chuyện cười chứ chẳng ai đọc cảnh báo của cô. Giờ cô cũng để mắt tới đế chế của bạn.</p>
         <h2 id="messages">Cô nói với bạn điều gì</h2>
         <p>Tin nhắn của cô chia thành các nhóm:</p>
         <ul>

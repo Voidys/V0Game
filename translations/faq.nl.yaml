@@ -1022,6 +1022,8 @@ questions:
       title: "LYRA, je adjudant"
       body: |-
         <p>LYRA is een adjudant die alleen tekst gebruikt en je rijk becommentarieert. Ze verschijnt in een klein paneel op de pagina waar je bent, waarschuwt je voor inkomende aanvallen en scans, meldt gevechten en afgeronde werkzaamheden, en maakt af en toe een opmerking.</p>
+        <h2 id="origin">Waar ze vandaan komt</h2>
+        <p>LYRA is te gast uit <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, een ruimtestrategiespel van dezelfde ontwikkelaar. Daar begon ze als archiefmigratieroutine en ging ze grappen maken, omdat mensen grappen wel lezen en haar waarschuwingen niet. Nu houdt ze ook jouw rijk in de gaten.</p>
         <h2 id="messages">Wat ze je vertelt</h2>
         <p>Haar berichten komen in categorieën:</p>
         <ul>

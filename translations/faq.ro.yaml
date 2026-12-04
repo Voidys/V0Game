@@ -1033,6 +1033,8 @@ questions:
       title: "LYRA, adjutanta ta"
       body: |-
         <p>LYRA este o adjutantă doar cu text care comentează imperiul tău. Apare într-un mic panou pe pagina pe care te afli, te avertizează despre atacurile și scanările care sosesc, raportează bătălii și lucrări terminate și, din când în când, face o remarcă.</p>
+        <h2 id="origin">De unde vine</h2>
+        <p>LYRA e o invitată din <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un joc de strategie spațială de la același dezvoltator. Acolo a început ca rutină de migrare a arhivei și a început să spună glume pentru că oamenii citesc glumele, iar avertismentele ei nu le citea nimeni. Acum are grijă și de imperiul tău.</p>
         <h2 id="messages">Ce îți spune</h2>
         <p>Mesajele ei vin pe categorii:</p>
         <ul>

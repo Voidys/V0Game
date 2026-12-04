@@ -1075,6 +1075,8 @@ questions:
       requires: "lyra_enabled"
       body: |-
         <p>LYRA is a text-only adjutant who comments on your empire. She appears in a small panel on the page you are on, warns you about incoming attacks and scans, reports battles and finished work, and now and then makes a remark.</p>
+        <h2 id="origin">Where she comes from</h2>
+        <p>LYRA is a guest from <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, a space strategy game by the same developer. She started out there as an archive migration routine and began telling jokes because people read jokes and nobody read her warning flags. Now she keeps an eye on your empire, too.</p>
         <h2 id="messages">What she tells you</h2>
         <p>Her messages come in categories:</p>
         <ul>
