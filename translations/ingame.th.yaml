@@ -940,6 +940,9 @@ lm_dataPrivacy: ความเป็นส่วนตัว
 lm_defenses: สิ่งป้องกัน
 lm_empire: จักรวรรดิ
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / วิกิ"
+faq_help: "ความช่วยเหลือสำหรับหัวข้อนี้"
+faq_learn_more: "ดูเพิ่มเติม"
 lm_fleet: กองเรือ
 lm_fleettrader: พ่อค้ากองเรือ
 lm_galaxy: กาแล็กซี

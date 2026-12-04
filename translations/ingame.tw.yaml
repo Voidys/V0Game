@@ -986,6 +986,9 @@ lm_dataPrivacy: 資料隱私
 lm_defenses: 防禦
 lm_empire: 帝國
 lm_faq: FAQ
+lm_faq_wiki: "常見問題 / 維基"
+faq_help: "此主題的說明"
+faq_learn_more: "了解更多"
 lm_fleet: 艦隊
 lm_fleettrader: 艦隊商人
 lm_galaxy: 銀河系

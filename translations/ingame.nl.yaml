@@ -975,6 +975,9 @@ lm_dataPrivacy: Privacy
 lm_defenses: Verdedigingen
 lm_empire: Rijk
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Hulp bij dit onderwerp"
+faq_learn_more: "Meer weten"
 lm_fleet: Vloot
 lm_fleettrader: Vlootmarkt
 lm_galaxy: Melkweg

@@ -975,6 +975,9 @@ lm_dataPrivacy: Proteção de dados
 lm_defenses: Defesas
 lm_empire: Império
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Ajuda sobre este tema"
+faq_learn_more: "Saber mais"
 lm_fleet: Frota
 lm_fleettrader: Mercador de Frotas
 lm_galaxy: Galáxia

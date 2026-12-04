@@ -975,6 +975,9 @@ lm_dataPrivacy: Data Privacy
 lm_defenses: Mga Depensa
 lm_empire: Imperyo
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Tulong para sa paksang ito"
+faq_learn_more: "Alamin pa"
 lm_fleet: Fleet
 lm_fleettrader: Fleet Trader
 lm_galaxy: Galaxy

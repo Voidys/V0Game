@@ -938,6 +938,9 @@ lm_dataPrivacy: Конфіденційність
 lm_defenses: Оборона
 lm_empire: Імперія
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Вікі"
+faq_help: "Довідка з цієї теми"
+faq_learn_more: "Докладніше"
 lm_fleet: Флот
 lm_fleettrader: Торговець флотом
 lm_galaxy: Галактика

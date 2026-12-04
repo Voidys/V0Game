@@ -940,6 +940,9 @@ lm_dataPrivacy: Veri gizliliği
 lm_defenses: Savunma
 lm_empire: İmparatorluk
 lm_faq: SSS
+lm_faq_wiki: "SSS / Wiki"
+faq_help: "Bu konu hakkında yardım"
+faq_learn_more: "Daha fazla bilgi"
 lm_fleet: Filo
 lm_fleettrader: Hurdacı
 lm_galaxy: Galaksi

@@ -975,6 +975,9 @@ lm_dataPrivacy: Datenschutz
 lm_defenses: Werteidigung
 lm_empire: Imberium
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Hilfe zu dem Thema"
+faq_learn_more: "Mehr erfahrn"
 lm_fleet: Flodde
 lm_fleettrader: Schroddhändler
 lm_galaxy: Galaggsie

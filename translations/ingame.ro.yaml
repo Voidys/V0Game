@@ -1004,6 +1004,9 @@ lm_dataPrivacy: Confidențialitatea datelor
 lm_defenses: Apărări
 lm_empire: Imperiu
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Ajutor pentru acest subiect"
+faq_learn_more: "Află mai multe"
 lm_fleet: Flotă
 lm_fleettrader: Negustor de flote
 lm_galaxy: Galaxie

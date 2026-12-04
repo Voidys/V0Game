@@ -1,4 +1,4 @@
-faq_overview: FAQ
+faq_overview: "FAQ"
 faq_intro: "Mga sagot tungkol sa mekaniks ng laro, mga patakaran at mga menu. Maghanap o pumili ng kategorya."
 faq_search_label: "Maghanap sa FAQ"
 faq_search_placeholder: "Maghanap ng mga tanong at sagot (pindutin ang / para maghanap)"
@@ -17,3 +17,1162 @@ faq_back: "Bumalik sa FAQ"
 faq_copy_link: "Kopyahin ang link sa seksyong ito"
 faq_link_copied: "Nakopya ang link"
 faq_to_top: "Bumalik sa itaas"
+faq_start_title: "Magsimula dito"
+faq_start_intro: "Bago ka pa lang sa laro? Sundan ang checklist ng unang linggo at basahin ang mga inirerekomendang artikulo sa ibaba."
+faq_start_reading: "Inirerekomendang babasahin"
+faq_check_title: "Checklist ng unang linggo"
+faq_check_intro: "Ang mga hakbang na magdadala sa bagong manlalaro sa matatag na ekonomiya, unang fleet at kolonya. Kusa silang nagta-tick habang naglalaro ka; binibilang ang mga gusali, barko at depensa sa home planet mo."
+faq_check_done: "%1$s sa %2$s ang tapos"
+faq_check_solar_4: "Itayo ang Solar Power Plant hanggang level 4"
+faq_check_solar_4_why: "Kapag kulang ang energy, mabagal tatakbo ang bawat mine."
+faq_check_metal_6: "Itayo ang Metal Mine hanggang level 6"
+faq_check_metal_6_why: "Kailangan ang metal para sa halos bawat gusali at barko."
+faq_check_crystal_4: "Itayo ang Crystal Mine hanggang level 4"
+faq_check_crystal_4_why: "Kailangan ang crystal para sa research, barko at Research Lab."
+faq_check_deut_2: "Itayo ang Deuterium Refinery hanggang level 2"
+faq_check_deut_2_why: "Ang deuterium ang fuel ng fleet mo at gastos ng ilang research."
+faq_check_robot_2: "Itayo ang Robot Factory hanggang level 2"
+faq_check_robot_2_why: "Binubuksan nito ang Shipyard at pinaiikli ang bawat susunod na pagtatayo."
+faq_check_lab_1: "Itayo ang Research Lab"
+faq_check_lab_1_why: "Binubuksan ng research ang engine, espionage at Astrophysics."
+faq_check_shipyard_2: "Itayo ang Shipyard hanggang level 2"
+faq_check_shipyard_2_why: "Kailangan ito para sa unang barko at depensa mo."
+faq_check_combustion_2: "I-research ang Combustion Engine hanggang level 2"
+faq_check_combustion_2_why: "Pinabibilis nito ang cargo ship at probe at binubuksan ang Magaan na Cargo."
+faq_check_espionage_2: "I-research ang Spy Technology hanggang level 2"
+faq_check_espionage_2_why: "Kailangan ito para sa Spy Probe at mas magandang espionage report."
+faq_check_cargo_2: "Magtayo ng 2 cargo ship (Magaan o Mabigat na Cargo)"
+faq_check_cargo_2_why: "Naglilipat sila ng resources at kalaunan ay nagdadala ng loot mo mula sa mga raid."
+faq_check_probe_1: "Magtayo ng Spy Probe"
+faq_check_probe_1_why: "Tingnan muna ang target bago ka umatake o pumunta roon."
+faq_check_defense_5: "Magtayo ng 5 Rocket Launcher o Laser"
+faq_check_defense_5_why: "Murang depensa (Rocket Launcher, Magaan o Mabigat na Laser Turret) ang nagpapalugi sa mga raid laban sa iyo."
+faq_check_astro_1: "I-research ang Astrophysics hanggang level 1"
+faq_check_astro_1_why: "Pinapayagan ka nitong mag-kolonisa ng pangalawang planeta at magpadala ng expedition."
+faq_check_colony_1: "Itatag ang unang kolonya mo"
+faq_check_colony_1_why: "Mas maraming planeta ang ibig sabihin ng mas maraming produksyon at building field."
+faq_check_alliance: "Sumali sa isang alliance"
+faq_check_alliance_why: "Nag-aalok ang alliance ng tulong, pinagsasaluhang impormasyon at proteksyon."
+questions:
+  '1':
+    category: "Pagsisimula"
+    '1':
+      title: "Ang unang mga hakbang mo"
+      body: |-
+        <p>Nagsisimula ka sa isang planeta at ilang resources ({v:start_metal} metal at {v:start_crystal} crystal). Ang lahat ng iba pa ay binubuo mula sa tatlong resource, metal, crystal at deuterium, at sa energy na nagpapatakbo sa mga mine mo.</p>
+        <h2 id="order">Makatwirang simula</h2>
+        <ol>
+        <li><b>Solar Power Plant</b> muna. Hindi maayos gumagana ang mga mine kapag walang energy.</li>
+        <li><b>Metal Mine</b> ang sunod, tapos ang <b>Crystal Mine</b>. Kailangan ang metal para sa halos lahat; panatilihin itong ilang level na nangunguna sa ibang mine sa umpisa.</li>
+        <li><b>Deuterium Refinery</b>. Ang deuterium ang fleet fuel at kailangan ng ilang mahahalagang gusali at research.</li>
+        <li><b>Robot Factory</b> at <b>Research Lab</b> kapag bumagal na ang pagtatayo o naging available na ang unang research.</li>
+        <li><b>Shipyard</b> para sa ilang Magaan na Cargo at kaunting depensa.</li>
+        </ol>
+        <h2 id="queues">Mga pila</h2>
+        <p>May kanya-kanyang pila ang mga gusali, research at shipyard, kaya sabay kang makapagtatayo, makapagre-research at makapagpapagawa ng barko. Ang mga pila ay kayang maglaman ng {v:queue_build} gusali, {v:queue_research} research at {v:queue_shipyard} shipyard order bawat planeta.</p>
+        <h2 id="progress">Paano sinusukat ang progreso</h2>
+        <p>Galing ang score mo sa mga resource na ininvest mo, 1 puntos bawat {v:points_per} yunit ng resource (tingnan ang <a href="game/faq/11/3">Statistics at puntos</a>). Ginagabayan ka ng <a href="game/faq/1/3">tutorial</a> sa mga unang hakbang at nagbibigay ng gantimpala.</p>
+    '2':
+      title: "Nasaan ang ano"
+      body: |-
+        <p>Pinagpapangkat ng side panel ang bawat pahina. Ang pinakamahalaga:</p>
+        <table class="faq-table">
+        <tr><th>Pahina</th><th>Para saan</th></tr>
+        <tr><td>Overview</td><td>Ang mga planeta mo, mga tumatakbong pila at papasok o papalabas na fleet.</td></tr>
+        <tr><td>Resources</td><td>Produksyon bawat oras, energy balance at porsyento ng produksyon ng bawat gusali.</td></tr>
+        <tr><td>Buildings, Research, Hangar, Defenses</td><td>Pagtatayo, research, barko at depensa. Ipinapakita ng bawat isa ang gastos, build time at requirements.</td></tr>
+        <tr><td>Technologies</td><td>Ang tech tree na may requirements para sa bawat gusali, research, barko at depensa.</td></tr>
+        <tr><td>Fleet, Galaxy</td><td>Magpadala ng fleet; mag-browse ng system, mag-spy, umatake, mag-recycle, maglunsad ng missile.</td></tr>
+        <tr><td>Alliance, Friends</td><td>Pamamahala ng alliance at buddy list.</td></tr>
+        <tr><td>Marketplace, Fleet Trader</td><td>Magbenta ng resources o barko sa ibang manlalaro; magbenta ng barko kapalit ng resources.</td></tr>
+        <tr><td>Simulator</td><td>Subukan ang mga laban bago ka magpadala ng fleet.</td></tr>
+        <tr><td>Statistics, Records, Hall of Fame</td><td>Ranking, rekord ng universe at ang pinakamalalaking laban.</td></tr>
+        <tr><td>Empire</td><td>Lahat ng planeta at buwan mo sa iisang talahanayan.</td></tr>
+        <tr><td>Messages, Notes, Support</td><td>Mga report at mail, personal na note, at ticket sa team.</td></tr>
+        <tr><td>Options, Rules</td><td>Mga setting ng account, vacation mode, at ang mga patakaran ng universe na ito.</td></tr>
+        </table>
+        <p>May mga pahina na lumalabas lang kapag naka-enable ang kaukulang module ng universe; kung may nawawala sa inilalarawan dito, magtanong sa <a href="game/faq/11/4">Support</a>.</p>
+    '3':
+      title: "Tutorial at achievements"
+      body: |-
+        <p>Kapag naka-enable ang tutorial sa universe, gagabayan ka ng tutorial box hakbang-hakbang: magtayo ng unang mine at depensa, magpadala ng unang transport, mag-spy ng manlalaro, mag-recycle ng debris, mag-kolonisa, magpadala ng expedition, palitan ang pangalan ng planeta, magpadala ng buddy request o alliance application. Ang mga natapos na layunin ay maaaring magbigay ng gantimpala; puwede mong laktawan ang bawat layunin o ang buong tutorial. Pinapanatiling maikli ng <b>beginner interface</b> sa Options ang menu hanggang matapos mo ang tutorial.</p>
+        <h2 id="achievements">Achievements</h2>
+        <p>Nakalista sa Achievements page ang mga pangmatagalang layunin (unang buwan, mga nahanap sa expedition, malalaking laban at iba pa). Kusa itong nagbubukas habang naglalaro ka.</p>
+    '4':
+      title: "Ibang manlalaro, bot at pirate base"
+      body: |-
+        <p>Ibinabahagi ang bawat universe sa ibang manlalaro. Depende sa settings ng universe, maaaring sumali ang mga <b>bot</b> na pinapatakbo ng server. Sumusunod ang mga bot sa parehong patakaran ng mga manlalaro; kapag naka-enable ang bot raid, nag-iiskout, nag-iispy at umaatake sila sa parehong limitasyon (bash limit, protection, vacation mode).</p>
+        <h2 id="pirates">Pirate base</h2>
+        <p>Kapag naka-enable ang pirate base sa universe, may isang base para sa bawat aktibong manlalaro (online sa loob ng nakaraang {v:inactive_days} araw at lampas sa minimum na score) na lumilitaw sa isang system ng isa sa mga planeta ng manlalaro, at lingguhang pinapalitan. May hawak na bahagi ng barko ng manlalaro at ilang oras na produksyon ang base; ang pag-raid dito ay kumukuha ng lahat ng resources, hindi lang kalahati. Tinutukoy ng settings ng universe ang bahagi at ang minimum na score.</p>
+    '5':
+      title: "Ang unang araw at unang linggo mo"
+      body: |-
+        <p>Dinadala ka ng planong ito mula sa simpleng simula patungo sa matatag na ekonomiya, maliit na fleet at unang kolonya mo. Kusang nagta-tick ang <b>Checklist ng unang linggo</b> sa start page ng FAQ para sa parehong hakbang, para makita mo kung ano pa ang natitira. May dahilan ang bawat hakbang; nasa bawat linya ng checklist ang maikling bersyon.</p>
+        <h2 id="day1">Araw 1: ekonomiya muna</h2>
+        <ol>
+        <li><b>Solar Power Plant</b> hanggang level 4, tapos <b>Metal Mine</b> hanggang level 6 at <b>Crystal Mine</b> hanggang level 4. Energy muna, dahil kung hindi ay mabagal tatakbo ang mga mine, tingnan ang <a href="game/faq/2/2">Energy</a>.</li>
+        <li><b>Deuterium Refinery</b> hanggang level 2. Ang deuterium ang fuel at kailangan ng ilang research.</li>
+        <li><b>Robot Factory</b> hanggang level 2. Kailangan ito para sa Shipyard at pinaiikli ang bawat susunod na pagtatayo. Pagkatapos, magtayo ng <b>Research Lab</b> (level 1).</li>
+        <li>Bago ka mag-log off, punuin ang mga pila ng mahahabang trabaho. Hindi maaaring i-raid ang mga resource na nagastos mo na, tingnan ang <a href="game/faq/2/3">Storage at proteksyon ng resources</a>.</li>
+        </ol>
+        <h2 id="days">Araw 2 hanggang 4: unang fleet at research</h2>
+        <ol>
+        <li><b>Shipyard</b> hanggang level 2, at i-research ang <b>Combustion Engine</b> level 2 (kailangan nito ang Energy Technology 1) at <b>Spy Technology</b> level 2 (kailangan nito ang Research Lab level 3).</li>
+        <li>Magtayo ng 2 <b>Magaan na Cargo</b>: dinadala nila ang resources mo sa pagitan ng mga planeta at kalaunan ay nakakakuha ng loot mula sa mga hindi aktibong manlalaro, tingnan ang <a href="game/faq/4/1">Pagpapadala ng fleet</a>.</li>
+        <li>Magtayo ng <b>Spy Probe</b> (Shipyard 3, Combustion Engine 3, Spy Technology 2). Tingnan ang mga planetang malapit sa iyo sa Galaxy view, tingnan ang <a href="game/faq/6/1">Pag-spy gamit ang probe</a>.</li>
+        <li>Magtayo ng ilang yunit ng depensa, halimbawa Missile Launcher (Shipyard 1). Mura ang mga ito at pinipigilan ang mga raid na hindi sulit para sa umaatake.</li>
+        <li>Panatilihing lumalaki ang mga mine at magdagdag ng storage building bago mapuno ang isang resource, tingnan ang <a href="game/faq/2/1">Resources at produksyon</a>.</li>
+        </ol>
+        <h2 id="days-5-7">Araw 5 hanggang 7: lumawak</h2>
+        <ol>
+        <li>I-research ang <b>Astrophysics</b> level 1 (kailangan nito ang Spy Technology 3 at Impulse Engine 3) at magpadala ng <b>Colony Ship</b>. Piliin ang lugar sa tulong ng <a href="game/faq/colony-positions">Posisyon ng kolonya</a>.</li>
+        <li>Sumali sa isang <b>alliance</b>. Sinasagot ng mga beteranong manlalaro ang mga tanong, at kayang protektahan ka ng alliance, tingnan ang <a href="game/faq/9/1">Pagtatatag at pamamahala ng alliance</a>.</li>
+        <li>Bantayan ang <a href="game/faq/10/1">newbie protection</a>: matatapos ito kapag lumampas na sa limitasyon ang mga puntos mo ({v:noob_points}), kaya maghanda sa mga bisita.</li>
+        </ol>
+        <p>Tapos na? Magpatuloy sa <a href="game/faq/beginner-mistakes">Karaniwang pagkakamali ng baguhan</a>, alamin kung paano <a href="game/faq/fleet-saving">iligtas ang fleet mo</a> at kung paano <a href="game/faq/farming-and-raids">i-raid ang mga hindi aktibong manlalaro</a>. Nagbibigay ng gantimpala ang <a href="game/faq/1/3">tutorial</a> para sa marami sa mga hakbang na ito.</p>
+    '6':
+      title: "Karaniwang pagkakamali ng baguhan"
+      body: |-
+        <p>Halos lahat ay nagkakamali sa ilan dito. Ang pag-iwas sa mga ito ay nakakatipid ng ilang araw.</p>
+        <h2 id="economy">Ekonomiya</h2>
+        <ul>
+        <li><b>Walang energy.</b> Kapag mas marami ang mine kaysa energy, mabagal tatakbo ang bawat producer, kaya nagbabayad ka para sa mga mine na hindi naghahatid. Tingnan ang energy balance sa Resources page, tingnan ang <a href="game/faq/2/2">Energy</a>.</li>
+        <li><b>Pagpapabaya sa metal.</b> Kailangan ang metal para sa halos lahat. Panatilihing ilang level na nangunguna ang Metal Mine sa Crystal Mine.</li>
+        <li><b>Punong storage.</b> Humihinto ang produksyon kapag puno na ang storage. Magtayo ng storage o gastusin ang resources, tingnan ang <a href="game/faq/2/3">Storage</a>.</li>
+        <li><b>Walang laman na pila sa gabi.</b> Ang resources na nakatambak ay nire-raid; ligtas ang mahabang pagtatayo o research at patuloy itong gumagana habang natutulog ka.</li>
+        <li><b>Masyadong maagang fleet.</b> Walang kinikita ang barko. Mine muna, tapos maliit na fleet para sa transport, espionage at recycling.</li>
+        <li><b>Pag-aaksaya ng field.</b> Bawat level ng gusali ay gumagamit ng isa sa limitadong field ng planeta, tingnan ang <a href="game/faq/2/5">Planet field at Terraformer</a>.</li>
+        </ul>
+        <h2 id="fleet">Fleet</h2>
+        <ul>
+        <li><b>Pag-iwan ng fleet sa bahay habang offline.</b> Ang fleet na nakatigil sa planeta ay maaaring masira at manakawan. Ipadala ito palabas, tingnan ang <a href="game/faq/fleet-saving">Pagliligtas ng fleet</a>.</li>
+        <li><b>Pag-spy gamit ang iisang probe sa malakas na planeta.</b> Kaunti ang impormasyong makukuha mo at maaari mong mawala ang probe. Magpadala ng mas marami, tingnan ang <a href="game/faq/6/1">Pag-spy gamit ang probe</a>.</li>
+        <li><b>Hindi pagtingin sa fuel.</b> Ang mahabang biyahe sa 100&nbsp;% na bilis ay napakamahal sa deuterium. Ipinapakita ng Fleet page ang gastos bago mo kumpirmahin, tingnan ang <a href="game/faq/4/2">Bilis, oras ng biyahe at fuel</a>.</li>
+        <li><b>Pag-atake nang walang simulation.</b> Patakbuhin muna ang Simulator, tingnan ang <a href="game/faq/5/6">Simulator at combat report</a>.</li>
+        <li><b>Pag-atake sa mga manlalarong mas malakas nang malaki sa iyo.</b> Gaganti sila, at maaari kang maging outlaw, tingnan ang <a href="game/faq/10/1">Newbie protection at outlaws</a>.</li>
+        </ul>
+        <h2 id="research">Research at pagpaplano</h2>
+        <ul>
+        <li><b>Pag-research ng lahat nang kaunti.</b> Pumili ng direksyon: ekonomiya at Combustion Engine muna, tapos Astrophysics.</li>
+        <li><b>Pagbalewala sa mga pila.</b> May sariling pila ang mga gusali, research at barko, gamitin ang lahat ng tatlo, tingnan ang <a href="game/faq/1/1">Ang unang mga hakbang mo</a>.</li>
+        <li><b>Pagbalewala sa mga patakaran.</b> Awtomatikong sinusuri ang maraming account, pagtulak at pang-aabuso sa trade, tingnan ang <a href="game/faq/10/5">Mga limitasyon sa pagtulak at trade</a>.</li>
+        <li><b>Pananatiling mag-isa.</b> Nag-aalok ang alliance ng tulong, pinagsasaluhang spy report at proteksyon, tingnan ang <a href="game/faq/9/1">Alliance</a>.</li>
+        </ul>
+        <p>Hindi pamilyar sa slang? Tingnan ang <a href="game/faq/glossary">Glossary</a>. Nasa <a href="game/faq/first-week">Ang unang araw at unang linggo mo</a> ang plano para sa isang linggo.</p>
+    '7':
+      title: "Glossary ng slang ng mga manlalaro"
+      body: |-
+        <p>Maraming pinaikling salita ang ginagamit ng mga manlalaro sa chat, mensahe ng alliance at forum. Narito ang mga karaniwan, mula A hanggang Z.</p>
+        <table class="faq-table">
+        <tr><th>Termino</th><th>Ibig sabihin</th></tr>
+        <tr><td>ABM</td><td>Anti-ballistic missile, dito ang Interceptor Missile, tingnan ang <a href="game/faq/5/5">Missiles</a>.</td></tr>
+        <tr><td>ACS</td><td>Alliance Combat System: ilang manlalaro ang sabay na umaatake o nagdedepensa, tingnan ang <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>Astro</td><td>Astrophysics research: mga kolonya at expedition.</td></tr>
+        <tr><td>Bash</td><td>Paulit-ulit na pag-atake sa iisang target; limitado ng <a href="game/faq/10/2">bash limit</a>.</td></tr>
+        <tr><td>BC</td><td>Battle Cruiser.</td></tr>
+        <tr><td>BS</td><td>Battleship.</td></tr>
+        <tr><td>Bunker</td><td>Planetang maraming depensa at kaunting resources.</td></tr>
+        <tr><td>CS</td><td>Colony Ship.</td></tr>
+        <tr><td>DF</td><td>Debris field, tingnan ang <a href="game/faq/4/4">Debris field at recycling</a>.</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Death Star, ang pinakamalaking barko; ginagamit din para sirain ang mga buwan. RIP = "Rest In Pieces".</td></tr>
+        <tr><td>Deut, deuti</td><td>Deuterium.</td></tr>
+        <tr><td>Expo</td><td>Expedition, tingnan ang <a href="game/faq/8/1">Pagpapadala ng expedition</a>.</td></tr>
+        <tr><td>Farm, farming</td><td>Regular na pag-raid sa iisang hindi aktibong manlalaro, tingnan ang <a href="game/faq/farming-and-raids">Farming at raids</a>.</td></tr>
+        <tr><td>FS, fleet save</td><td>Pagpapadala ng fleet palayo para hindi ito maatake, tingnan ang <a href="game/faq/fleet-saving">Pagliligtas ng fleet</a>.</td></tr>
+        <tr><td>Gala, sys</td><td>Galaxy at system sa mga coordinate na galaxy:system:position.</td></tr>
+        <tr><td>HC, LC, SC</td><td>Heavy Cargo at Light Cargo. Ang SC (small cargo) ay lumang pangalan ng Light Cargo.</td></tr>
+        <tr><td>HF, LF</td><td>Heavy Fighter at Light Fighter. Huwag ipagkamali sa "lf" sa ibaba.</td></tr>
+        <tr><td>(i), (I)</td><td>Hindi aktibo nang {v:inactive_days} araw / {v:inactive_long_days} araw, tingnan ang <a href="game/faq/11/2">Hindi aktibidad</a>. Ang mga hindi aktibong manlalaro ang karaniwang target ng farming.</td></tr>
+        <tr><td>IPM</td><td>Interplanetary Missile.</td></tr>
+        <tr><td>Lab</td><td>Research Lab.</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: tinatantiya ang crystal at deuterium bilang metal para maikumpara ang mga resource at trade.</td></tr>
+        <tr><td>Moonshot</td><td>Pag-atake o paggalaw ng fleet papunta sa buwan, kadalasan para itaas ang tsansa ng buwan sa malaking laban, tingnan ang <a href="game/faq/7/1">Paano nabubuo ang mga buwan</a>.</td></tr>
+        <tr><td>Ninja</td><td>Pagkuha ng debris o loot na malapit nang kunin ng ibang manlalaro.</td></tr>
+        <tr><td>Noob protection</td><td>Proteksyon batay sa puntos para sa maliliit na manlalaro, tingnan ang <a href="game/faq/10/1">Newbie protection</a>. Minamarkahan ng N sa galaxy view.</td></tr>
+        <tr><td>Outlaw</td><td>Mahinang manlalaro na umatake sa mas malakas at nawalan ng proteksyon nang ilang araw.</td></tr>
+        <tr><td>Phalanx</td><td>Sensor Phalanx sa buwan, nagpapakita ng galaw ng fleet, tingnan ang <a href="game/faq/7/3">Sensor Phalanx</a>.</td></tr>
+        <tr><td>Push</td><td>Pagpapakain ng resources o barko sa ibang manlalaro; labag sa patakaran, tingnan ang <a href="game/faq/10/5">Pushing</a>.</td></tr>
+        <tr><td>Rec, recs</td><td>Recycler(s), tingnan ang <a href="game/faq/4/4">Recycling</a>.</td></tr>
+        <tr><td>Saven</td><td>Salitang Aleman para sa fleet save.</td></tr>
+        <tr><td>Sat</td><td>Solar Satellite.</td></tr>
+        <tr><td>Spio, probe</td><td>Spy Probe o ang espionage mission, tingnan ang <a href="game/faq/6/1">Espionage</a>.</td></tr>
+        <tr><td>VM</td><td>Vacation mode, tingnan ang <a href="game/faq/10/4">Vacation mode</a>.</td></tr>
+        </table>
+        <p>Lumilitaw din ang "lf" bilang "looking for", halimbawa "lf alliance". Nakadepende sa konteksto ang kahulugan.</p>
+  '2':
+    category: "Ekonomiya at mga gusali"
+    '1':
+      title: "Resources at produksyon"
+      body: |-
+        <p>Ang metal, crystal at deuterium ay ginagawa ng mga mine sa bawat planeta, dagdag ang maliit na <b>basic income</b> kada oras ({v:income_metal} metal at {v:income_crystal} crystal). Kailangan ng energy ang bawat mine.</p>
+        <h2 id="percent">Porsyento ng produksyon</h2>
+        <p>Sa Resources page maaari mong itakda ang bawat producer sa 0-100&nbsp;%. Ang mas mababang setting ay gumagamit ng mas kaunting energy at deuterium (sinusunog ng Fusion Power Plant ang deuterium) at mas kaunti ang nagagawa. Gamitin ito para balansehin ang energy.</p>
+        <h2 id="factors">Ano ang nagbabago sa produksyon</h2>
+        <ul>
+        <li>Ang level ng mine (mas mabilis tumaas ang produksyon kaysa linear, at ganoon din ang gastos).</li>
+        <li>Temperatura ng planeta: mas mataas ang output ng Deuterium Refinery sa mas malamig na planeta; mas marami ang nagagawa ng Solar Satellite sa mas maiinit.</li>
+        <li>Ang mga research sa produksyon (Metal, Crystal, Deuterium Production): +2&nbsp;% bawat level ang bawat isa.</li>
+        <li>Ang resource multiplier ng universe.</li>
+        </ul>
+        <h2 id="full">Punong storage</h2>
+        <p>Humihinto ang produksyon ng isang planeta para sa isang resource kapag puno na ang storage nito (karaniwan eksakto sa kapasidad). Ang resources na nakuha mula sa raid o expedition ay maaaring magtulak sa iyo lampas dito.</p>
+    '2':
+      title: "Energy"
+      body: |-
+        <p>Kumokonsumo ng energy ang mga mine; ipinapakita ng Resources page ang nagawa at nagamit na energy. Kapag mas malaki ang nagagamit kaysa nagagawa, <b>mabagal na tatakbo ang bawat producer</b> sa produced / needed ng normal nitong output, kaya ang kakulangan sa energy ay nagkakahalaga ng metal, crystal at deuterium nang sabay.</p>
+        <h2 id="sources">Mga pinagmumulan</h2>
+        <ul>
+        <li><b>Solar Power Plant</b>: mura, walang running cost. Itayo muna ito.</li>
+        <li><b>Fusion Power Plant</b>: sinusunog ang deuterium. Energy = 30 x level x (1.05 + 0.01 x level ng Energy Technology)^level, kaya pinapaganda ito ng Energy Technology.</li>
+        <li><b>Solar Satellites</b>: ginagawa sa Hangar, walang kailangang field; nakadepende ang energy sa temperatura ng planeta. Maaari silang mabaril, kaya bilang barko sila sa laban.</li>
+        </ul>
+    '3':
+      title: "Storage at proteksyon ng resources"
+      body: |-
+        <p>May kapasidad ng storage ang bawat resource (10,000 yunit nang walang storage building) na mabilis lumalaki kasabay ng level ng Metal Storage, Crystal Storage at Deuterium Storage.</p>
+        <h2 id="stash">Proteksyon laban sa raid</h2>
+        <p>Kapag ginagamit ng universe ang resource stash, pinoprotektahan ng bawat level ng storage ang 1&nbsp;% ng pang-araw-araw na produksyon ng resource na iyon sa planeta laban sa pagnanakaw, hanggang 10&nbsp;% (storage level 10). Bukod dito, hindi kailanman makukuha ng raid ang higit sa kalahati ng resource na nasa planeta; tingnan ang <a href="game/faq/5/2">Loot</a>.</p>
+        <p>Ang pinakamagandang proteksyon pa rin ay gastusin ang resources bago ka mag-log off, o itago ang mga ito sa pila.</p>
+    '4':
+      title: "Pagtatayo ng mga gusali"
+      body: |-
+        <p>Bawat level ay mas mahal ng nakapirming salik kaysa sa nauna (halimbawa 1.5 x para sa Metal Mine, 1.6 x para sa Crystal Mine, 2 x para sa karamihan ng iba pang gusali), kaya ang Buildings page ang lugar para tingnan ang totoong presyo.</p>
+        <h2 id="time">Oras ng pagtatayo</h2>
+        <p>Sa normal na bilis ng universe: (gastos sa metal + crystal) / (2500 x (1 + level ng Robot Factory)) na oras, nababawasan ng kalahati kada level ng Nanite Factory. Nakakatulong din ang Robot Factory sa mga buwan. Ginagawa ang mga barko sa (metal + crystal) / (2500 x (1 + level ng Shipyard)) na oras, muli nababawasan ng kalahati kada Nanite level; sakop ang research sa <a href="game/faq/3/1">Research</a>. Pinapalaki o pinapaliit ng settings ng bilis ng universe ang lahat ng ito.</p>
+        <h2 id="cancel">Pagkansela at pagwasak</h2>
+        <p>Kapag kinansela ang pagtatayo ng gusali o research, ibinabalik ang buong gastos. Kapag kinansela ang shipyard order, 60&nbsp;% ang ibinabalik. Mas maikli nang malaki ang oras ng pagwasak ng gusali kaysa sa pagtatayo nito (mga 36&nbsp;%).</p>
+        <h2 id="catchup">Catch-up</h2>
+        <p>Maaaring i-enable ng mga universe ang catch-up mechanic: ang mga manlalarong malayo sa nangunguna ay mas mura at mas mabilis magtayo at mag-research, hanggang sa naka-configure na maximum (kasalukuyang {v:catchup_percent}&nbsp;%).</p>
+    '5':
+      title: "Mga planeta field at Terraformer"
+      body: |-
+        <p>May limitadong bilang ng field ang bawat planeta at buwan; bawat level ng gusali sa planeta ay gumagamit ng isang field (hindi kasama ang research at barko).</p>
+        <ul>
+        <li><b>Terraformer</b> (planeta lamang): +5 field bawat level, at +1 pa sa bawat even na level; gumagamit din ito ng sarili niyang field bawat level. Kailangan nito ng energy (hindi nauubos) at hindi ito puwedeng wasakin.</li>
+        <li><b>Moon Base</b> (buwan lamang): +3 field bawat level, gumagamit din ng sarili niyang field. Tingnan ang <a href="game/faq/7/2">Mga gusali sa buwan</a>.</li>
+        </ul>
+    '6':
+      title: "Mga kolonya"
+      body: |-
+        <p>Mag-kolonisa ng mga bakanteng planeta gamit ang <b>Colony Ship</b> (mission Colonize). Nauubos ang barko at nagiging bagong kolonya. Kailangan mo ang Astrophysics research.</p>
+        <h2 id="limit">Ilang planeta</h2>
+        <p>Ang kabuuang bilang ng planeta (kasama ang home planet) ay {v:planets_start} + level ng Astrophysics / {v:astro_per_planet}, pataas na pinapa-round, hanggang sa maximum na {v:planets_max} planeta. Sa karaniwang settings, ganito ang resulta:</p>
+        <p>Level 1-2 = 2 planeta, 3-4 = 3, 5-6 = 4, 7-8 = 5, 9-10 = 6, 11-12 = 7, 13-14 = 8, 15-16 = 9, 17-18 = 10, 19-20 = 11, 21+ = 12.</p>
+        <h2 id="positions">Aling posisyon</h2>
+        <p>Mas maraming Astrophysics ang kailangan ng panlabas at panloob na posisyon: posisyon 4-12 mula level 1, posisyon 3 at 13 mula level 4, posisyon 2 at 14 mula level 6, posisyon 1 at 15 mula level 8 (para sa system na may 15 posisyon).</p>
+    '7':
+      title: "Posisyon ng kolonya: laki, temperatura at produksyon"
+      body: |-
+        <p>Ang bagong planeta ay nakukuha ang laki at temperatura nito mula sa posisyon nito sa system (1 hanggang 15). Kaya ang lugar kung saan ka mag-kolonisa ang nagpapasya kung ilang gusali ang kaya nitong hawakan at aling resources ang malakas doon. Ang mga halagang nasa ibaba ay ang karaniwan; maaaring baguhin ito ng mga universe.</p>
+        <h2 id="table">Laki at temperatura ayon sa posisyon</h2>
+        <table class="faq-table">
+        <tr><th>Posisyon</th><th>Pinakamataas na temperatura</th><th>Mga field</th></tr>
+        <tr><td>1</td><td>220 hanggang 260 &deg;C</td><td>96 hanggang 172</td></tr>
+        <tr><td>2</td><td>170 hanggang 210 &deg;C</td><td>104 hanggang 176</td></tr>
+        <tr><td>3</td><td>120 hanggang 160 &deg;C</td><td>112 hanggang 182</td></tr>
+        <tr><td>4</td><td>70 hanggang 110 &deg;C</td><td>118 hanggang 208</td></tr>
+        <tr><td>5</td><td>60 hanggang 100 &deg;C</td><td>133 hanggang 232</td></tr>
+        <tr><td>6</td><td>50 hanggang 90 &deg;C</td><td>146 hanggang 242</td></tr>
+        <tr><td>7</td><td>40 hanggang 80 &deg;C</td><td>152 hanggang 248</td></tr>
+        <tr><td>8</td><td>30 hanggang 70 &deg;C</td><td>156 hanggang 252</td></tr>
+        <tr><td>9</td><td>20 hanggang 60 &deg;C</td><td>150 hanggang 246</td></tr>
+        <tr><td>10</td><td>10 hanggang 50 &deg;C</td><td>142 hanggang 232</td></tr>
+        <tr><td>11</td><td>0 hanggang 40 &deg;C</td><td>136 hanggang 210</td></tr>
+        <tr><td>12</td><td>-10 hanggang 30 &deg;C</td><td>125 hanggang 186</td></tr>
+        <tr><td>13</td><td>-50 hanggang -10 &deg;C</td><td>114 hanggang 172</td></tr>
+        <tr><td>14</td><td>-90 hanggang -50 &deg;C</td><td>100 hanggang 168</td></tr>
+        <tr><td>15</td><td>-130 hanggang -90 &deg;C</td><td>90 hanggang 164</td></tr>
+        </table>
+        <p>Ang <b>unang kolonya</b> mo ay nakukuha ang average ng posisyon nito; bawat kasunod na kolonya ay nakakakuha ng random na halaga sa saklaw. Pinapalaki o pinapaliit ng size factor ng universe ang mga field. Ang home planet mo ay nasa gitna ng system at may {v:start_fields} field at 50 &deg;C bilang default.</p>
+        <h2 id="effects">Ano ang ginagawa ng temperatura</h2>
+        <ul>
+        <li><b>Deuterium Refinery</b>: mas mabuti ang malamig. Ang output ay minumultiply ng (1.44 - 0.004 x temperatura), kaya ang planetang nasa -100 &deg;C ay nagbibigay ng mga 1.84, ang nasa 200 &deg;C ay mga 0.64 lang.</li>
+        <li><b>Solar Satellites</b>: mas mabuti ang mainit. Bawat satellite ay nagbibigay ng (temperatura + 160) / 6 na energy, mga 27 sa 0 &deg;C at mga 60 sa 200 &deg;C.</li>
+        <li><b>Metal at Crystal Mines</b> ay hindi nakadepende sa temperatura o posisyon. May ilang universe na nagdaragdag ng resource bonus kada posisyon (naka-off bilang default).</li>
+        </ul>
+        <p>Hindi binabago ng mga field ang produksyon, pero bawat level ng gusali ay gumagamit ng isang field, kaya mas maraming mine, storage at Terraformer ang kayang hawakan ng mas malaking planeta, tingnan ang <a href="game/faq/2/5">Mga planeta field at Terraformer</a>.</p>
+        <h2 id="where">Saan mag-kolonisa</h2>
+        <ul>
+        <li><b>Posisyon 4 hanggang 12</b> ay bukas mula Astrophysics level 1 at may pinakamaraming field; ang 7 hanggang 9 ang pinakamalaki. Maganda para sa mga mine at bilang pangunahing kolonya.</li>
+        <li><b>Posisyon 13 hanggang 15</b> ay malamig: ang pinakamagandang Deuterium Refinery, pero maliit. Ang posisyon 1 hanggang 3 ay mainit, maganda para sa satellite, at nangangailangan ng mas maraming Astrophysics. Tingnan ang <a href="game/faq/2/6">Mga kolonya</a> para sa mga level.</li>
+        <li>Pumili ng system malapit sa home planet mo: mas maiikli ang biyahe at nakakatipid ng fuel.</li>
+        <li>Maaaring mas mahina sa karaniwan ang random na kolonya. Maaaring itaas ang mga field gamit ang Terraformer.</li>
+        </ul>
+        <p>Nakadepende sa Astrophysics ang bilang ng planetang maaari mong pagmay-ari ({v:planets_start} + level / {v:astro_per_planet}, pataas na pinapa-round, hanggang {v:planets_max}), kaya mahalaga ang bawat slot: huwag mag-aksaya ng isa sa maliit na planeta. Planuhin ang unang kolonya kasama ng <a href="game/faq/first-week">unang linggo</a>.</p>
+  '3':
+    category: "Research"
+    '1':
+      title: "Research at ang Research Lab"
+      body: |-
+        <p>Ginagawa ang research sa <b>Research Lab</b> at binibilang para sa lahat ng planeta mo. Ang level ng lab at listahan ng requirements ang nagpapasya kung ano ang puwede mong i-research; ipinapakita ito ng Technologies page.</p>
+        <ul>
+        <li>Isang research lang ang tumatakbo sa isang pagkakataon (kasya ang {v:queue_research} sa pila). Habang may tumatakbong research, walang Research Lab na puwedeng i-upgrade.</li>
+        <li>Oras ng research = (gastos sa metal + crystal) / (1000 x (1 + level ng lab)) na oras sa normal na bilis. Pinaiikli ito ng <b>University</b>, 8&nbsp;% bawat level bilang default.</li>
+        <li>Pinapayagan ng <b>Intergalactic Research Network</b> na tumulong ang mga lab ng iba mo pang planeta: bawat level ay nagdaragdag ng isa pang lab (ang pinakamataas na tumutugon sa sariling lab requirement ng research), at pinagsasama ang level nila sa kalkulasyon.</li>
+        <li>Kapag kinansela ang research na tumatakbo, ibinabalik ang buong gastos.</li>
+        </ul>
+    '2':
+      title: "Ano ang ginagawa ng mga teknolohiya"
+      body: |-
+        <h2 id="fleet">Fleet</h2>
+        <ul>
+        <li><b>Computer Technology</b>: +1 fleet slot bawat level (nagsisimula ka sa 1 slot).</li>
+        <li><b>Combustion / Impulse / Hyperspace Engine</b>: ang mga barkong gumagamit ng drive na iyon ay lumilipad nang +10 / +20 / +30&nbsp;% ng base speed bawat level. May ilang barkong nagpapalit ng drive sa tiyak na level (halimbawa ang Magaan na Cargo sa Impulse Engine). Ang level ng Impulse ay nagtatakda rin ng saklaw ng missile.</li>
+        <li><b>Fuel Efficiency</b>: -2&nbsp;% na konsumo ng fuel bawat level.</li>
+        <li><b>Astrophysics</b>: mga kolonya, expedition at mga posisyong puwedeng kolonisahin, tingnan ang <a href="game/faq/2/6">Mga kolonya</a> at <a href="game/faq/8/1">Expedition</a>.</li>
+        <li><b>Spy Technology</b>: mas magandang espionage report; tinutukoy din kung ano ang makikita mo tungkol sa papasok na fleet.</li>
+        </ul>
+        <h2 id="combat">Labanan</h2>
+        <ul>
+        <li><b>Weapons, Shield at Armour Technology</b>: +10&nbsp;% na atake, shield at armor bawat level para sa lahat ng unit mo.</li>
+        <li>Binubuksan ng Laser, Ion at Plasma Technology ang mga sandata; kailangan ang Graviton Research para sa pagwasak ng buwan.</li>
+        </ul>
+        <h2 id="economy">Ekonomiya</h2>
+        <ul>
+        <li><b>Energy Technology</b>: pinapataas ang output ng Fusion Power Plant at nagbubukas ng maraming teknolohiya.</li>
+        <li><b>Metal / Crystal / Deuterium Production</b>: +2&nbsp;% na produksyon bawat level.</li>
+        </ul>
+  '4':
+    category: "Fleet at mga misyon"
+    '1':
+      title: "Pagpapadala ng fleet"
+      body: |-
+        <ol>
+        <li><b>Pumili ng barko</b> sa Fleet page (o ipadala ang lahat mula sa Galaxy view).</li>
+        <li><b>Target at bilis</b>: ilagay ang mga coordinate (galaxy:system:position) at ang uri: planeta, debris field o buwan. Ang bilis ay 10-100&nbsp;% sa hakbang na 10; mas mura at mas matagal kapag mas mabagal.</li>
+        <li><b>Misyon at kargamento</b>: pumili ng misyon na available para sa target na iyon, magkarga ng resources kung kailangan at kumpirmahin. Para sa Hold, Expedition at Trade, pinipili mo rin kung gaano katagal mananatili.</li>
+        </ol>
+        <p>Ipinapakita ng page ang oras ng biyahe, oras ng pagdating at fuel bago mo kumpirmahin. Kailangan ng fleet ng sapat na deuterium sa planeta para bayaran ang biyahe.</p>
+        <p>Hanggang sa bilang ng <b>fleet slot</b> mo lang ang maaari mong padalhan nang sabay: 1 + level ng Computer Technology. May sariling limitasyon ang mga expedition, tingnan ang <a href="game/faq/8/1">Expedition</a>.</p>
+    '2':
+      title: "Bilis, oras ng biyahe at fuel"
+      body: |-
+        <ul>
+        <li>Lumilipad ang fleet sa bilis ng <b>pinakamabagal na barko</b> nito.</li>
+        <li>Bilis ng barko = base speed x (1 + 0.1 / 0.2 / 0.3 x level ng drive) para sa pinakamahusay na drive na kaya ng barko; tingnan ang <a href="game/faq/3/2">teknolohiya</a>.</li>
+        <li>Oras ng biyahe = (3500 / (bilis&nbsp;% x 0.1) x square root ng (distansya x 10 / bilis ng fleet) + 10) / bilis ng fleet ng universe. Ang minimum ay 5 segundo.</li>
+        <li>Tumataas ang distansya habang dumadaan sa mas maraming galaxy at system; ang parehong galaxy at system ay mas maikli nang malaki kaysa sa ibang system.</li>
+        <li>Mas mabilis tumaas ang konsumo ng fuel kaysa bumababa ang oras ng biyahe: ang mas mabagal na lipad ay nakakatipid ng deuterium. Bawat level ng Fuel Efficiency ay nagpapababa ng konsumo ng 2&nbsp;%.</li>
+        </ul>
+        <p>Ang ilang universe ay pabilog (umiikot ang mga system o galaxy). Kasama na ito ng Fleet page sa kalkulasyon nito.</p>
+    '3':
+      title: "Lahat ng misyon sa isang sulyap"
+      body: |-
+        <table class="faq-table">
+        <tr><th>Misyon</th><th>Target</th><th>Ano ang mangyayari</th></tr>
+        <tr><td>Attack</td><td>planeta o buwan ng ibang manlalaro</td><td>Laban; ang mga nakaligtas ay babalik na may loot. Tingnan ang <a href="game/faq/5/1">Labanan</a>.</td></tr>
+        <tr><td>Alliance Attack</td><td>pareho, bilang grupo</td><td>Ilang manlalaro ang sabay na umaatake, tingnan ang <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>Transport</td><td>kahit anong may-tao na planeta</td><td>Naghahatid ng resources at bumabalik.</td></tr>
+        <tr><td>Deploy</td><td>sarili mong mga planeta o buwan</td><td>Nananatili roon ang mga barko at kargamento; walang biyahe pabalik.</td></tr>
+        <tr><td>Hold</td><td>planeta ng miyembro ng alliance o buddy</td><td>Naghihintay at nagdedepensa ang fleet sa planeta, tingnan ang <a href="game/faq/9/4">Hold</a>.</td></tr>
+        <tr><td>Transfer</td><td>planeta ng miyembro ng alliance o buddy</td><td>Ibinibigay ang mga barko at kargamento; hindi na sila babalik.</td></tr>
+        <tr><td>Spying</td><td>planeta o buwan ng ibang manlalaro</td><td>Probe lang ang puwedeng mag-spy; tingnan ang <a href="game/faq/6/1">Espionage</a>.</td></tr>
+        <tr><td>Colonize</td><td>bakanteng posisyon ng planeta</td><td>Kailangan ng Colony Ship, tingnan ang <a href="game/faq/2/6">Mga kolonya</a>.</td></tr>
+        <tr><td>Recycle</td><td>debris field</td><td>Kailangan ng Recycler, tingnan ang <a href="game/faq/4/4">Recycling</a>.</td></tr>
+        <tr><td>Destroy</td><td>isang buwan</td><td>Kailangan ng Death Star, tingnan ang <a href="game/faq/7/5">Pagwasak ng buwan</a>.</td></tr>
+        <tr><td>Expedition</td><td>posisyon ng expedition (16) ng isang system</td><td>Random na event, tingnan ang <a href="game/faq/8/1">Expedition</a>.</td></tr>
+        <tr><td>Trade</td><td>posisyon ng trade (17) ng isang system</td><td>Naghahatid ng mga kalakal ng <a href="game/faq/4/6">marketplace</a> trade.</td></tr>
+        <tr><td>Missile attack</td><td>planeta sa saklaw ng missile</td><td>Tinatamaan ng missile ang depensa, tingnan ang <a href="game/faq/5/5">Missiles</a>.</td></tr>
+        </table>
+        <p>Kung inaalok ang isang misyon ay nakadepende sa target at sa mga module na naka-enable sa universe. Bumabalik ang mga hostile na misyon laban sa mga manlalarong nasa vacation mode.</p>
+    '4':
+      title: "Debris field at recycling"
+      body: |-
+        <p>Ang mga barkong nawasak sa laban ay nag-iiwan ng <b>debris field</b> sa posisyon ng target. Naglalaman ito ng {v:debris_fleet}&nbsp;% ng metal at crystal na gastos ng lahat ng barkong nawasak sa magkabilang panig, at {v:debris_defense}&nbsp;% para sa depensa; hindi kailanman nagiging debris ang deuterium.</p>
+        <ul>
+        <li>Magpadala ng <b>Recycler</b> (mission Recycle, target na uri debris field) para kolektahin ito. Kumukuha ang fleet ng kasya nitong dala; proporsyonal kinukuha ang metal at crystal, at ang natira ay nananatili sa field.</li>
+        <li>Sinuman ay puwedeng mangolekta ng debris field. Sa sinumang unang makarating ito mapupunta.</li>
+        <li>Ang mga probe na nabaril habang nag-spy ay nag-iiwan din ng debris.</li>
+        <li>Sinasabi ng recycle page at report kung ilang Recycler pa ang kailangan mo.</li>
+        </ul>
+    '5':
+      title: "Pagbawi ng fleet"
+      body: |-
+        <p>Maaari mong bawiin ang papalabas na fleet sa Fleet page o sa Overview. Bumabalik ito at kailangan ng kasing-haba ng oras ng lipad nito na pagbalik.</p>
+        <ul>
+        <li><b>Hindi mo puwedeng bawiin</b> ang fleet kapag nakarating na ito sa target (naiproseso muna ang pagdating, kaya hindi ka makakaiwas sa laban), ang mga fleet ng expedition pagkatapos dumating, o ang mga interplanetary missile.</li>
+        <li>Puwedeng bawiin nang maaga ang fleet na nasa Hold; kaya kailangan nito ang kasing-haba ng oras ng pag-alis nito.</li>
+        <li>Kung babawiin ng nagtatag ng ACS attack, babawiin ang buong grupo. Ang mga fleet na sumali ay sarili lamang nilang binabawi.</li>
+        </ul>
+    '6':
+      title: "Fleet Trader, Marketplace at transfer"
+      body: |-
+        <h2 id="dealer">Fleet Trader</h2>
+        <p>Binibili ng Fleet Trader ang mga barko mo sa halaga ng resource nito minus bayad na {v:trade_fee}&nbsp;%. Tanging nakatakdang listahan ng barko lang ang puwedeng ibenta (bilang default, mula Magaan na Cargo hanggang Battle Cruiser, hindi kasama ang pinakamalalaking barko). Hindi ito available sa vacation mode.</p>
+        <h2 id="market">Marketplace</h2>
+        <p>Nag-aalok ang mga manlalaro ng resources o barko at nagtatakda ng presyo nila sa ibang resources. Ang mga trade ay inihahatid ng mga fleet na lumilipad patungo sa trade position ng system ng alok (posisyon 17 sa mga system na may 15 planeta, mission Trade). Hinango ang mga reference na presyo mula sa mga nakumpletong trade sa nakaraang 7 araw (pinananatili sa pagitan ng 0.5 at 5).</p>
+        <h2 id="transfer">Transfer</h2>
+        <p>Ang mission na Transfer ay nagbibigay ng barko at resources sa miyembro ng alliance o buddy. Walang bumabalik.</p>
+        <p>Sinusuri ang malalaking regalong isang direksyon, tingnan ang <a href="game/faq/10/5">Mga limitasyon sa pagtulak at trade</a>.</p>
+    '7':
+      title: "Pagliligtas ng fleet"
+      body: |-
+        <p>Ang fleet na nasa bahay kapag dumating ang atake ay maaaring masira, at kasabay nito ay mananakaw ang planeta. Hindi matatamaan ng kalabang fleet ang fleet na nasa biyahe, kaya ipinapadala ng mga manlalaro ang mga barko nila palayo bago mag-offline. Tinatawag itong <b>fleet saving</b> (FS).</p>
+        <h2 id="how">Paano magligtas</h2>
+        <ul>
+        <li><b>Deploy</b> sa sarili mong planeta o buwan. Mananatili roon ang mga barko at hindi na kailangan ng biyahe pabalik, tingnan ang <a href="game/faq/4/3">Lahat ng misyon sa isang sulyap</a>. Magandang target ang buwan: walang halagang nakawin doon.</li>
+        <li><b>Transport</b> na may resources. Kinukuha nito ang resources mo mula sa planeta at ibinabalik ang fleet sa simula.</li>
+        <li><b>Expedition</b>: wala ang fleet nang ilang oras at maaaring magdala ng kung ano (o makasalamuha ang mga pirata), tingnan ang <a href="game/faq/8/1">Pagpapadala ng expedition</a>. Hindi mo ito mababawi pagkatapos dumating.</li>
+        <li>Pumili ng biyaheng <b>matatapos pagkatapos</b> ng oras na inaasahan mong makakabalik ka online, at ihambing ang oras ng pagbalik ng fleet sa oras ng banta.</li>
+        </ul>
+        <h2 id="cost">Oras at deuterium</h2>
+        <p>May gastos na deuterium ang biyahe, at mas mura nang malaki ang mabagal na biyahe. Mas mabilis tumaas ang konsumo ng fuel kaysa bilis: sa parehong ruta, ang 50&nbsp;% ay nangangailangan ng kaunting higit sa kalahati ng fuel ng 100&nbsp;%, at ang 10&nbsp;% ay mga 30&nbsp;% (tingnan ang <a href="game/faq/4/2">Bilis, oras ng biyahe at fuel</a>). Mas matagal ding nananatiling malayo ang fleet sa mas mabagal na biyahe, at iyon ang punto ng FS. Magtira ng deuterium sa planeta o hindi ka makakapagpadala.</p>
+        <h2 id="caveats">Phalanx, ACS at pagbawi</h2>
+        <ul>
+        <li>Ipinapakita ng <b>Sensor Phalanx</b> ang mga fleet na nagsisimula o patungo sa isang planeta, tingnan ang <a href="game/faq/7/3">Sensor Phalanx</a>. Maaaring makita ng umaatake ang fleet mo at maghintay sa pagbalik nito. Hindi ipinapakita ang mga deployment; ipinapakita ang mga papalabas at pabalik na biyahe.</li>
+        <li>Ang <b>ACS attack</b> ay dumarating kasabay ng pinakamabagal na fleet at maaaring mas matagal kaysa sa isang biyahe lang, tingnan ang <a href="game/faq/9/3">ACS</a>.</li>
+        <li>Maaari mong <b>bawiin</b> ang fleet habang nasa biyahe, hindi pagkatapos nitong dumating, tingnan ang <a href="game/faq/4/5">Pagbawi ng fleet</a>. Ang fleet na binawi mo ay babalik sa loob ng oras na nalipad na nito.</li>
+        <li>Moon at Jumpgate: agad na naglilipat ng barko ang Jumpgate sa pagitan ng dalawang sarili mong buwan, tingnan ang <a href="game/faq/7/4">Jumpgate</a>.</li>
+        </ul>
+        <h2 id="tips">Mga tip</h2>
+        <ul>
+        <li>Gastusin ang resources sa halip na itago: sila ang loot. Ilagay ang mahahabang pagtatayo sa mga pila.</li>
+        <li>Nananatili at lumalaban ang depensa; hindi ito natutulungan ng fleet na nailigtas sa ibang lugar. Ganap na pinoprotektahan ng vacation mode ang account, tingnan ang <a href="game/faq/10/4">Vacation mode</a>, pero kung walang lumilipad na fleet lamang.</li>
+        </ul>
+  '5':
+    category: "Labanan"
+    '1':
+      title: "Paano gumagana ang laban"
+      body: |-
+        <p>Kapag narating ng umaatakeng fleet ang target nito, lalabanan ng lahat ng umaatakeng fleet (kasama ang mga kalahok sa ACS) ang sariling depensa at fleet ng planeta, kasama ang lahat ng fleet na nakahold doon. Hanggang <b>6 na round</b> lang.</p>
+        <ul>
+        <li>Sa bawat round, bumabaril ang bawat barko nang isang beses sa random na kalabang barko (maaaring magdagdag ng putok ang rapid fire).</li>
+        <li>Unang sinisipsip ng shield ang tama; ang tamang mas mahina sa 1&nbsp;% ng shield ng target ay tumatalbog. Naibabalik ang mga shield pagkatapos ng bawat round, pero hindi ang pinsala sa armor.</li>
+        <li>Armor ng barko = (gastos sa metal + crystal) / 10. Ang mga barkong mas mababa sa 70&nbsp;% ng armor nila ay maaaring sumabog sa susunod na tama; mas malamang ito habang mas nasira ang barko.</li>
+        <li><b>Rapid fire</b>: kapag nasa listahan ng rapid-fire ng bumabaril ang uri ng target na may halagang N, muling bumabaril ang bumabaril na may tsansang (N-1)/N. Ipinapakita ito sa Technologies page.</li>
+        <li>Nagdaragdag ang Weapons, Shield at Armour Technology ng 10&nbsp;% bawat level sa atake, shield at armor.</li>
+        <li>Sabay-sabay na binabaril ang lahat ng putok sa isang round; tinatanggal ang mga barkong umabot sa 0 armor pagkatapos ng round.</li>
+        </ul>
+        <h2 id="result">Resulta</h2>
+        <p>Kapag nawasak ang mga nagdedepensa, nananalo ang umaatake at nanakawan. Kung may barko pa sa magkabilang panig pagkatapos ng 6 na round, tabla ang laban at walang nanakawan. Kapag nawasak ang mga umaatake, nananalo ang nagdedepensa. Ipinapadala ang combat report, kasama ang bawat round, sa lahat ng kalahok; may pampublikong link ang bawat report.</p>
+    '2':
+      title: "Loot"
+      body: |-
+        <p>Tanging ang nanalong umaatake ang nanunungkulan ng loot. Pinupuno ang natitirang libreng kapasidad ng kargamento ng mga nakaligtas na umaatakeng barko (hindi kasama ang spy probe) sa ganitong pagkakasunod:</p>
+        <ol>
+        <li>hanggang 1/3 ng kapasidad gamit ang metal,</li>
+        <li>kalahati ng natitirang kapasidad gamit ang crystal,</li>
+        <li>ang natitira gamit ang deuterium,</li>
+        <li>anumang espasyong natitira ay pupunuin muli ng metal (kalahati) at crystal.</li>
+        </ol>
+        <p>Para sa bawat resource, hanggang <b>kalahati ng stock ng planeta</b> lang ang makukuha. Karagdagang limitasyon: ang protektadong bahagi mula sa <a href="game/faq/2/3">storage</a> (kung naka-enable). Maaaring nakawan nang higit sa kalahati ang mga manlalaro na may napakasamang honor record, tingnan ang <a href="game/faq/5/7">Honor points</a>.</p>
+        <p>Ang pirate base ang eksepsyon: ang pag-raid dito ay kumukuha ng lahat ng kayang dalhin ng kapasidad.</p>
+    '3':
+      title: "Debris, wreck at Repair Dock"
+      body: |-
+        <h2 id="debris">Debris</h2>
+        <p>Tingnan ang <a href="game/faq/4/4">Debris field at recycling</a>: {v:debris_fleet}&nbsp;% ng metal at crystal ng mga nawalang barko.</p>
+        <h2 id="wreck">Wreck field</h2>
+        <p>Kapag may module na Repair Dock ang universe, ang mga barkong nawala ng <b>may-ari ng planeta</b> (hindi depensa) ay maaaring mag-iwan ng <b>wreck field</b>, pero kung malaki lang ang nawala nang sabay-sabay: hindi bababa sa {v:wreck_min_units} yunit ng halaga at {v:wreck_percent}&nbsp;% ng fleet. Nasa wreck ang bahagi ng mga barkong hindi naging debris.</p>
+        <h2 id="dock">Repair Dock</h2>
+        <p>Maaaring ayusin ng Repair Dock (planeta lamang) ang mga sirang barko: ang bilis ng pagkukumpuni ay 24&nbsp;% + level^1.5&nbsp;% ng mga wreck, hanggang 100&nbsp;% lang. Ang utos ng pagkukumpuni ay tumatagal ng build time ng mga barko, pero hindi bababa sa 30 minuto mula nang lumitaw ang wreck at hindi hihigit sa 12 oras. Simulan ito sa loob ng 3 araw, tapos ibalik sa serbisyo ang mga naayos na barko sa Repair Dock page; kung makalimutan mo, awtomatiko silang babalik sa serbisyo pagkalipas ng 3 araw. Nag-e-expire ang mga wreck pagkalipas ng 72 oras.</p>
+    '4':
+      title: "Depensa"
+      body: |-
+        <ul>
+        <li>Lumalaban ang mga yunit ng depensa kasama ng lahat ng fleet sa planeta. Hindi sila lumilipad kailanman.</li>
+        <li>Pagkatapos ng laban, <b>bahagyang muling naitatayo nang libre ang nawasak na depensa</b>: kung higit sa 10 yunit ng isang uri ang nawala, 60-80&nbsp;% ang bumabalik (random); kung 10 o mas kaunti, may 70&nbsp;% na tsansa ang bawat yunit.</li>
+        <li>Ang depensang hindi muling naitayo ay hindi nag-iiwan ng debris bilang default.</li>
+        <li>Winawasak ng missile ang depensang <b>hindi</b> muling naitatayo, tingnan ang <a href="game/faq/5/5">Missiles</a>.</li>
+        <li>Ang Shield Dome, Atmospheric Shield at Orbital Defence Platform ay puwedeng itayo nang isang beses lang bawat planeta.</li>
+        <li>Ang Solar Satellite sa planeta ay lumalaban bilang barko at binibilang bilang fleet, hindi depensa.</li>
+        </ul>
+    '5':
+      title: "Missiles"
+      body: |-
+        <p>Kailangan mo ng <b>Missile Silo</b>. Bilang default, 10 slot ang bawat level; ang Interceptor Missile ay kumukuha ng 1 slot, ang Interplanetary Missile ay 2.</p>
+        <ul>
+        <li><b>Interplanetary Missiles</b> ang umaatake sa depensa ng isang planeta sa parehong galaxy sa loob ng saklaw. Nauubos sila, hindi na mababawi, at nakadepende sa Weapons Technology mo ang pinsala.</li>
+        <li>Saklaw = 5 x level ng Impulse Engine - 1 system (maaaring baguhin ng universe factor). Oras ng biyahe = (30 + 60 x layo ng system) / bilis ng fleet ng universe, sa segundo.</li>
+        <li>Pumili ng <b>primary target</b>: ang uring iyon ng depensa ang unang tatamaan. Kung wala, unang pupunta ang Missile Launcher.</li>
+        <li><b>Interceptor Missiles</b> ay nagpapabagsak ng papasok na missile nang isa-isa; nawawalan ang nagdedepensa ng isang Interceptor sa bawat na-intercept na missile.</li>
+        <li>Hindi muling naitatayo ang nawasak na depensa.</li>
+        <li>Ang mga missile attack ay binibilang sa bash limit maliban kung ipinapatay ito ng universe.</li>
+        </ul>
+    '6':
+      title: "Simulator at combat report"
+      body: |-
+        <p>Pinapatakbo ng <b>Simulator</b> ang laban gamit ang mga teknolohiya at fleet na ilalagay mo, at ipinapakita ang resulta at mga pagkalugi. Nagli-link ang spy report dito gamit ang isang click. Sumusunod sa parehong patakaran ang mga simulated na laban, pero dahil sa randomness (rapid fire, pagsabog), maaaring bahagyang magkaiba ang resulta sa totoong laban; patakbuhin ito nang maraming beses para sa tantiya.</p>
+        <p>Naka-imbak sa iyong mga mensahe ang mga totoong combat report at may pampublikong link, kaya maaari mo itong ibahagi. Inililista ng Hall of Fame ang pinakamalalaking laban ng universe.</p>
+    '7':
+      title: "Honor points"
+      body: |-
+        <p>Kapag ginagamit ng universe ang honor points, ang patas na 1 vs 1 na laban ay nagbibigay ng honor points sa parehong manlalaro, habang ang pag-atake sa malinaw na mas mahinang manlalaro ay nagkakahalaga ng puntos sa umaatake.</p>
+        <ul>
+        <li><b>Marangal</b> (parehong nakakakuha): ang umaatake ay walang mas maraming puntos kaysa nagdedepensa at hindi hihigit sa dalawang beses ang lakas militar nito, o kilalang tulisan ang nagdedepensa.</li>
+        <li><b>Hindi marangal</b> (nawawalan ng puntos ang umaatake): ang military score ng umaatake ay higit sa dalawang beses ng nagdedepensa (at ang agwat ay higit sa 10 puntos) habang mataas ang honor rank ng nagdedepensa.</li>
+        <li>Walang epekto ang mga laban laban sa mga hindi aktibong manlalaro, miyembro ng alliance at buddy. Ang parehong dalawang manlalaro ay maaaring kumita ng honor mula sa hanggang {v:honor_pair_cap} laban sa loob ng 24 na oras.</li>
+        </ul>
+        <h2 id="effects">Mga epekto</h2>
+        <ul>
+        <li>Ang mataas na honor (500 puntos at pwesto sa top 30 / 20 / 10&nbsp;% ng universe) ay nagpapababa ng fuel ng biyahe mo ng 5 / 12 / 20&nbsp;%.</li>
+        <li>Napakababang honor (-500 puntos o mas masama, ibabang 30 / 20 / 10&nbsp;%) ay nangangahulugang maaaring nakawan ng mga umaatake hanggang 60 / 80 / 100&nbsp;% ng stock mo sa halip na kalahati. Tingnan ang <a href="game/faq/5/2">Loot</a>.</li>
+        </ul>
+    '8':
+      title: "Farming at raids"
+      body: |-
+        <p><b>Farming</b> ang pag-raid sa parehong hindi aktibong manlalaro nang paulit-ulit. Patuloy na gumagawa ang kanilang mga planeta, pero walang nangongolekta ng resources, kaya maaaring kunin ng cargo fleet ang mga ito. Ito ang karaniwang paraan ng paglago pagkatapos ng maagang laro.</p>
+        <h2 id="find">Paghahanap ng target</h2>
+        <ul>
+        <li>Sa Galaxy view, ang mga manlalarong minarkahan ng <b>(i)</b> ay wala nang 7 araw at ang <b>(I)</b> ay wala nang 28 araw, tingnan ang <a href="game/faq/11/2">Hindi aktibidad</a>. Maaaring ipakita ng mga filter ng galaxy ang mga hindi aktibong manlalaro lamang at itago ang vacation mode.</li>
+        <li>I-spy sila. Ipinapakita ng report ang resources, at kung sapat ang probe, pati fleet at depensa, tingnan ang <a href="game/faq/6/1">Pag-spy gamit ang probe</a>. Laktawan ang mga target na may depensa o barkong hindi mo matatalo; subukan gamit ang <a href="game/faq/5/6">Simulator</a>.</li>
+        <li>Hindi maaaring atakehin ang mga manlalarong protektado (N o S) o nasa vacation mode, tingnan ang <a href="game/faq/10/1">Newbie protection</a>. Maaaring ipagtanggol ang mga planeta ng aktibong manlalaro, kaya suriin muli ang report bago ang bawat atake.</li>
+        </ul>
+        <h2 id="cargo">Kuwenta ng kargamento</h2>
+        <p>Maaaring kunin ng nanalong umaatake ang hanggang <b>kalahati</b> ng bawat resource sa planeta, limitado ng libreng kapasidad ng mga nakaligtas na barko, tingnan ang <a href="game/faq/5/2">Loot</a>. Mga default na kapasidad: Magaan na Cargo 5,000, Mabigat na Cargo 25,000, Recycler 20,000, Cruiser 800, Battleship 1,500; walang dala ang Spy Probe.</p>
+        <p>Halimbawa: may 200,000 metal, 100,000 crystal at 50,000 deuterium ang isang planeta. Makukuha mo ang hanggang 100,000 + 50,000 + 25,000 = 175,000, na nangangailangan ng 35 Magaan na Cargo o 7 Mabigat na Cargo. Unang kinakarga ang metal (hanggang isang-katlo ng kapasidad) at pinupuno ng metal at crystal ang natitirang espasyo, kaya walang masama sa bahagyang mas malaking fleet. Magpadala ng halos kung ano ang kailangan mo: ang bakanteng espasyo ay nasayang na fuel. Ipinapakita ng report ng spy mission at ng farm list ang kailangang barko.</p>
+        <h2 id="profit">Kita at fuel</h2>
+        <p>Ibawas ang deuterium ng biyahe mula sa loot. Ang mga malapit na target na may mas mabagal na bilis ang pinakamura, tingnan ang <a href="game/faq/4/2">Bilis, oras ng biyahe at fuel</a>. Laban sa planetang walang fleet at depensa, wala kang nawawala. Kapag may nasirang barko sa alinmang panig, lilitaw ang isang debris field na maaaring kolektahin ng Recycler, tingnan ang <a href="game/faq/4/4">Debris field at recycling</a>.</p>
+        <h2 id="bash">Bash limit</h2>
+        <p>Maaari mong atakehin ang iisang planeta nang hanggang <b>{v:bash_planet} beses sa loob ng 24 na oras</b>; hindi sakop ang mga hindi aktibong target, tingnan ang <a href="game/faq/10/2">Bash limit</a>. Madalas bumalik online ang mga hindi aktibong manlalaro pagkalipas ng ilang oras: suriin ang status bago ang bawat raid. I-spy muli bago mismo ang raid.</p>
+        <p>Itinatago ng <a href="game/faq/farm-list">farm list</a> ang pinakabagong spy report ng bawat target na may loot, depensa at mga barkong kailangan, para makapagpadala ka ng raid sa isang click. Higit pang slang sa <a href="game/faq/glossary">Glossary</a>; kung gusto mong manatiling ligtas ang sarili mong fleet, basahin ang <a href="game/faq/fleet-saving">Pagliligtas ng fleet</a>.</p>
+  '6':
+    category: "Espionage"
+    '1':
+      title: "Pag-spy gamit ang probe"
+      body: |-
+        <p>Tanging ang fleet na binubuo ng <b>Spy Probe lang</b> ang puwedeng gumamit ng misyong Spying. Makakatanggap ka ng report sa iyong mga mensahe, at sasabihan ang target na may nakitang banyagang fleet.</p>
+        <h2 id="level">Ano ang makikita sa report</h2>
+        <p>Laging nakikita ang resources. Ang iba pang makikita ay nakadepende sa bilang ng probe at sa mga level ng Spy Technology ng dalawang manlalaro (sa iyo <i>s</i>, sa target <i>t</i>): ang probe na kailangan para sa fleet ay n0 = (|s - t|)^2, negatibo kapag mas mataas ang level mo. Kailangan ng n0 + 1 probe ang depensa, n0 + 3 ang mga gusali at n0 + 5 ang research. Magpadala ng mas marami kaysa sa iniisip mong kailangan.</p>
+        <h2 id="risk">Kontra-espionage</h2>
+        <p>Maaaring barilin ng planetang target ang mga probe. Tsansa sa % = 2^(t - s) x probe x (barko at depensa sa planeta) x 0.0025, hanggang 100. Ang mga planetang walang barko o depensa ay hindi kailanman bumabaril. Ang nawalang probe ay nag-iiwan ng debris. Naihahatid pa rin ang report sa anumang kaso.</p>
+        <p>May link ang spy report sa Simulator na may nakalagay nang datos ng target.</p>
+    '2':
+      title: "Ang nakikita mo sa papasok na fleet"
+      body: |-
+        <p>Tinutukoy din ng sarili mong level ng Spy Technology kung ano ang ipinapakita ng Overview tungkol sa mga banyagang fleet na papunta sa iyo:</p>
+        <ul>
+        <li>Level 0-1: tanging na may fleet na papalapit.</li>
+        <li>Level 2-3: ilang barko.</li>
+        <li>Level 4-7: anong uri ng barko.</li>
+        <li>Level 8 pataas: ilan sa bawat uri.</li>
+        </ul>
+        <p>Maaaring nakadepende rin sa iyong Spy Technology ang estadistika ng ibang manlalaro kung naka-enable ang module na iyon sa universe.</p>
+  '7':
+    category: "Mga buwan at phalanx"
+    '1':
+      title: "Paano nabubuo ang mga buwan"
+      body: |-
+        <p>Maaaring mabuo ang buwan pagkatapos ng laban sa isang <b>planeta</b> na wala pang buwan. Ang tsansa ay <b>{v:moon_per_100k}&nbsp;% kada 100,000 yunit ng debris na nalikha sa laban na iyon</b> (may bisa ang universe factor), hanggang sa maximum ng universe ({v:moon_chance_max}&nbsp;%). Hindi kailanman nabubuo ang buwan sa buwan.</p>
+        <ul>
+        <li>Ang debris lamang ng laban na iyon ang binibilang: mga nawalang barko ng magkabilang panig, at depensa kung pinapayagan ng universe na gumawa ng debris ang depensa.</li>
+        <li>May ilang universe na nililinis ang debris field kapag nabuo ang buwan.</li>
+        <li>Maaaring magdagdag ang mga universe ng cascading bonus pagkatapos ng paulit-ulit na pagkabigo sa pinakamataas na tsansa, hanggang may unang buwan.</li>
+        <li>Sa may-ari ng target na planeta ang buwan. Isa lang ang buwan ng isang planeta.</li>
+        </ul>
+        <h2 id="size">Laki</h2>
+        <p>Diametro = square root ng (10-20 + 3 x tsansa sa&nbsp;%) x 1,000 km, pinarami ng size factor ng universe. Sa tsansang 20&nbsp;%, nasa pagitan ng mga 8,370 at 8,940 km iyon. Ang bagong buwan ay may puwang para sa eksaktong 1 field.</p>
+    '2':
+      title: "Mga gusali sa buwan"
+      body: |-
+        <p>Sa buwan maaari kang magtayo ng Robot Factory, Shipyard, ang tatlong storage building, at ang mga gusaling para lamang sa buwan:</p>
+        <h2 id="base">Moon Base</h2>
+        <p>Ang bawat level ay nagbibigay ng 3 field at gumagamit ng isa. Hindi ito puwedeng wasakin. Itayo ito muna.</p>
+        <h2 id="phalanx">Sensor Phalanx</h2>
+        <p>Tingnan ang <a href="game/faq/7/3">Sensor Phalanx</a>.</p>
+        <h2 id="gate">Jumpgate</h2>
+        <p>Tingnan ang <a href="game/faq/7/4">Jumpgate</a>.</p>
+        <p>Hindi nagpoprodyus ng resources ang mga buwan at, dahil kakaunti ang field, hindi nila kayang hawakan ang lahat: planuhin ang badyet ng field bago magtayo.</p>
+    '3':
+      title: "Sensor Phalanx"
+      body: |-
+        <p>Ipinapakita ng Sensor Phalanx sa buwan ang galaw ng fleet ng isang planeta sa <b>parehong galaxy</b> sa loob ng saklaw. Hindi maaaring i-scan ang mga buwan.</p>
+        <ul>
+        <li><b>Saklaw</b> = level^2 - 1 na system (ang level 1 ay sakop lamang ang sariling system), pinarami ng universe factor.</li>
+        <li><b>Gastos</b>: 5,000 deuterium kada scan, kinukuha mula sa buwan.</li>
+        <li>Nakikita mo ang mga fleet na nagsisimula o patungo sa na-scan na planeta: mga dating, pagtatapos ng hold at pagbalik. Hindi ipinapakita ang mga deployment at missile.</li>
+        <li>Hindi ito gumagana sa vacation mode, o laban sa mga manlalaro na hindi mo maaaring atakehin dahil sa protection.</li>
+        </ul>
+        <p>Buksan ang Galaxy view mula sa buwan at i-click ang isang planeta sa saklaw.</p>
+    '4':
+      title: "Jumpgate"
+      body: |-
+        <p>Agad at walang fuel na naglilipat ng barko ang Jumpgate sa pagitan ng dalawa sa sarili mong buwan. Hindi maaaring ilipat ang resources.</p>
+        <ul>
+        <li>Parehong handa dapat ang dalawang gate. Pagkatapos ng isang talon, kailangan ng bawat gate ng cooldown: 60 minuto sa level 1, bumababa sa bawat level hanggang 10 minuto mula level 15 (maaaring baguhin ng universe factor).</li>
+        <li>Hindi maaaring tumalon ang Solar Satellite.</li>
+        </ul>
+    '5':
+      title: "Pagwasak ng buwan"
+      body: |-
+        <p>Available ang misyong <b>Destroy</b> laban sa mga buwan kung may <b>Death Star</b> ang fleet. Mangyayari lang ang pagwasak pagkatapos manalo ang umaatake sa laban.</p>
+        <ul>
+        <li><b>Tsansa ng pagwasak sa buwan</b> sa&nbsp;% = (100 - square root ng diyametro ng buwan) x square root ng bilang ng Death Star, hanggang 100. Mas mahirap wasakin ang mas malalaking buwan.</li>
+        <li><b>Panganib sa fleet</b>: nawawala ang umaatakeng fleet na may tsansang (square root ng diyametro) / 2&nbsp;%, nasira man o hindi ang buwan.</li>
+        <li>Inililipat sa planeta ang mga fleet na nakatigil sa buwan kapag nawasak ito. Ang nawasak na buwan ay hindi nag-iiwan ng debris.</li>
+        </ul>
+  '8':
+    category: "Expedition"
+    '1':
+      title: "Pagpapadala ng expedition"
+      body: |-
+        <p>Pumupunta ang mga expedition sa <b>posisyon 16</b> (ang nasa likod ng huling planeta, sa mga system na may 15 planeta) ng anumang system. Kailangan nila ang research na <b>Astrophysics</b>.</p>
+        <ul>
+        <li><b>Mga slot</b>: pinababang square root ng level ng Astrophysics (level 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Hiwalay ang mga ito sa normal na fleet slot mo.</li>
+        <li><b>Pananatili</b>: hanggang 1 oras bawat level ng Astrophysics (maaaring baguhin ng universe factor).</li>
+        <li>Hindi maaaring pumunta sa expedition ang fleet na binubuo lamang ng probe.</li>
+        <li>Pagkatapos dumating, <b>hindi na mababawi</b> ang expedition. Nareresolba ang event kapag natapos ang pananatili, saka lumilipad pauwi ang fleet.</li>
+        <li>Ang mga resulta ng expedition ay ipinapadala sa iyong mga mensahe at binibilang sa iyong Statistics.</li>
+        </ul>
+    '2':
+      title: "Ano ang maaaring mahanap ng expedition"
+      body: |-
+        <p>Bawat manlalaro ay kumukuha ng event card mula sa personal na deck na hinahalo at nire-refill kapag walang laman, kaya sa paglipas ng panahon ay tumutugma ang dalas. Ang default na deck na 1,000 card (maaaring baguhin ng universe):</p>
+        <table class="faq-table">
+        <tr><th>Event</th><th>Bahagi</th><th>Detalye</th></tr>
+        <tr><td>Resources</td><td>37&nbsp;%</td><td>Maliit, katamtaman o malaking nahanap. Metal {v:expo_metal}&nbsp;%, crystal {v:expo_crystal}&nbsp;%, deuterium {v:expo_deuterium}&nbsp;% ng oras.</td></tr>
+        <tr><td>Barko</td><td>26.4&nbsp;%</td><td>Sumasali ang mga barko sa fleet mo; tanging ilang uri ng barko lang ang mahahanap.</td></tr>
+        <tr><td>Wala</td><td>19&nbsp;%</td><td>Walang dalang anuman ang fleet pabalik.</td></tr>
+        <tr><td>Pagkaantala</td><td>6.7&nbsp;%</td><td>Dagdag na 2, 3 o 5 oras ang pagbalik (maliit, katamtaman, malaki).</td></tr>
+        <tr><td>Mga pirata</td><td>5.7&nbsp;%</td><td>Lalaban ka sa fleet ng mga pirata.</td></tr>
+        <tr><td>Mga dayuhan</td><td>2.6&nbsp;%</td><td>Lalaban ka sa fleet ng mga dayuhan.</td></tr>
+        <tr><td>Mas mabilis na pagbalik</td><td>2.3&nbsp;%</td><td>20, 30 o 50&nbsp;% na mas maikli ang biyahe pabalik.</td></tr>
+        <tr><td>Black hole</td><td>0.3&nbsp;%</td><td>Nawawala ang buong fleet.</td></tr>
+        </table>
+        <h2 id="size">Gaano karami ang mahahanap mo</h2>
+        <p>Nakadepende ang nahahanap na resource sa halaga ng fleet mo (hanggang sa limitasyon ng universe) at nalilimitahan ng kapasidad ng kargamento ng fleet: ang maliit na nahanap ay 10-50 x, katamtaman 50-100 x, malaki 100-200 x ng isang yunit ng halaga; hinahati sa dalawa ang nahanap na crystal, at hinahati sa tatlo ang nahanap na deuterium. Magdala ng cargo ship para sa malalaking nahanap.</p>
+        <h2 id="depletion">Mga nauubos na posisyon</h2>
+        <p>Kung maraming expedition ang napunta sa parehong coordinate sa nakalipas na 24 na oras, maaaring maging "wala" ang card: higit sa 10 expedition ay nagbibigay ng 25&nbsp;% na tsansa, higit sa 25 ay 50&nbsp;%, higit sa 50 ay 75&nbsp;%. Ikalat ang mga expedition mo.</p>
+  '9':
+    category: "Alliance at ACS"
+    '1':
+      title: "Pagtatatag at pamamahala ng alliance"
+      body: |-
+        <p>Buksan ang <b>Alliance</b> sa side panel at gumawa ng isa gamit ang tag at pangalan (mga letra, numero at espasyo; dapat parehong hindi pa ginagamit). May ilang universe na nangangailangan ng minimum na score para makapagtatag ng alliance.</p>
+        <h2 id="manage">Pamamahala</h2>
+        <ul>
+        <li><b>Ranggo</b>: magtakda ng karapatan kada ranggo (mga aplikasyon, pagpapaalis, mass message, ...).</li>
+        <li><b>Mga miyembro</b>: magtalaga ng ranggo, magpaalis ng miyembro, tingnan kung kailan huling online ang mga miyembro.</li>
+        <li><b>Mga aplikasyon</b>: buksan o isara ang pag-recruit, basahin at sagutin ang mga aplikasyon; ang teksto ng aplikasyon ay template para sa mga aplikante.</li>
+        <li><b>Mga teksto</b>: pampubliko ang panlabas na teksto, para sa mga miyembro lamang ang panloob.</li>
+        <li><b>Circular message</b> sa lahat o sa piniling mga ranggo.</li>
+        <li><b>Diplomasya</b> sa ibang alliance, tingnan ang <a href="game/faq/9/2">Diplomasya</a>.</li>
+        <li>Maaari mong ipasa ang alliance sa ibang miyembro o buwagin ito.</li>
+        </ul>
+    '2':
+      title: "Diplomasya ng alliance"
+      body: |-
+        <p>Maaaring magmungkahi ng kasunduan ang mga alliance sa isa't isa; tatanggapin o tatanggihan ito ng kabilang panig. Mga uri: Main, Wing, Alliance, Trade Pact, Non-Aggression Pact, War, Secret Alliance at Peace.</p>
+        <p>Itinatala ng mga kasunduan ang relasyon ng dalawang alliance. Maaaring exempt sa bash limit ang mga atake sa pagitan ng mga alliance na nasa <b>digmaan</b> (setting ng universe) kapag tinanggap ang digmaan nang higit sa isang araw na ang nakalipas at ang umaatake ay hindi konektado sa target sa pamamagitan ng account link.</p>
+    '3':
+      title: "Sabay-sabay na umatake (ACS)"
+      body: |-
+        <h2 id="start">Pagsisimula ng grupo</h2>
+        <p>Unang magpadala ng fleet gamit ang misyong <b>Attack</b>. Pagkatapos, buksan ang Fleet page, gamitin ang ACS function sa fleet na iyon, at anyayahan ang ibang manlalaro. Bawat inanyayahang manlalaro ay magpapadala ng sarili nilang fleet sa parehong coordinate gamit ang misyong <b>Alliance Attack</b>.</p>
+        <h2 id="rules">Mga patakaran</h2>
+        <ul>
+        <li>Sabay na dumarating ang grupo kasama ng pinakamabagal na fleet.</li>
+        <li>Maaaring maantala ng sumasamang fleet ang grupo ng hanggang <b>30&nbsp;%</b> ng natitirang oras.</li>
+        <li>Ang isang grupo ay kumukuha ng hanggang {v:acs_fleets} fleet mula sa hanggang {v:acs_players} manlalaro.</li>
+        <li>Hinahati ang loot ayon sa kapasidad; lahat ng kalahok ay lumalahok sa laban.</li>
+        </ul>
+        <p><b>Mag-ingat:</b> kapag binawi ng nagtatag, babawiin ang buong grupo.</p>
+    '4':
+      title: "Pagdedepensa: Hold at Alliance Depot"
+      body: |-
+        <p>Magpadala ng fleet gamit ang misyong <b>Hold</b> sa planeta ng miyembro ng alliance o buddy. Maghihintay ito nang 1, 2, 4, 8, 12, 16 o 32 na oras at, kung aatakehin ang planeta sa panahong iyon, lalaban ito bilang tagadepensa. Lumilitaw ito sa spy report na parang bahagi ng planeta.</p>
+        <ul>
+        <li>Walang dagdag na gastos sa pag-alis bukod sa fuel ng biyahe.</li>
+        <li>Nalilimitahan ng settings ng ACS ng universe ang bilang ng nakaholding na fleet at manlalaro bawat planeta.</li>
+        <li>Maaari mong bawiin ang nakaholding na fleet anumang oras.</li>
+        </ul>
+        <h2 id="depot">Alliance Depot</h2>
+        <p>Maaaring bigyan ng may-ari ng planeta ng deuterium mula sa Alliance Depot ang mga nakaholding na fleet, para mas matagal silang manatili: 1 hanggang (level ng depot) na oras bawat suplay. Ang gastos bawat oras ay isang-ikasampu ng pinagsamang base fuel consumption ng fleet, pinapa-round pataas. Hindi kailanman lalampas sa 32 oras ang natitirang pananatili ng fleet.</p>
+    '5':
+      title: "Buddy"
+      body: |-
+        <p>Maaaring magpadala ng request sa isa't isa ang mga kaibigan (buddy) mula sa Friends page o sa profile ng manlalaro. Maaaring gamitin ng mga buddy ang Hold at Transfer sa isa't isa, exempt sila sa pagbabago ng honor, at nakikita nila ang isa't isa sa buddy list.</p>
+        <p>Kung naka-enable ito sa universe, awtomatikong tinatanggal sa mga buddy list at alliance ang mga manlalarong offline nang higit sa 7 araw (maliban sa vacation mode).</p>
+  '10':
+    category: "Proteksyon at bakasyon"
+    '1':
+      title: "Newbie protection at outlaws"
+      body: |-
+        <p>Batay sa <b>puntos</b> ang proteksyon. Protektado ang isang manlalaro kapag mayroon siyang {v:noob_points} puntos o mas kaunti <b>at</b> ang ibang manlalaro ay may higit sa {v:noob_multi} beses ng puntos niya. Maaaring i-off ang buong proteksyon kada universe.</p>
+        <ul>
+        <li>Sakop nito ang mga atake, Alliance Attack, pagwasak ng buwan, hold, espionage, missile attack at mga scan ng Sensor Phalanx.</li>
+        <li>Gumagana ito sa magkabilang direksyon: kung <i>ikaw</i> ay nasa ibaba ng limitasyon ng puntos at ang ibang manlalaro ay may higit sa {v:noob_multi} beses ng puntos mo, hindi mo rin siya maaaring atakehin (maliban kung gumagamit ang universe ng sistema ng outlaw, tingnan sa ibaba).</li>
+        <li>Hindi nalalapat ang proteksyon sa mga na-ban na manlalaro at, depende sa universe, hindi rin sa mga offline nang {v:inactive_days} araw.</li>
+        <li>Minamarkahan ng galaxy view ang mga protektadong manlalaro (N = mahina, S = malakas).</li>
+        </ul>
+        <h2 id="outlaw">Outlaws</h2>
+        <p>Kung gumagamit ang universe ng sistema ng outlaw, maaaring umatake pa rin ang mahinang manlalaro sa mas malakas nang malaki. Nagiging <b>outlaw</b> siya: hindi na nalalapat sa kanya ang proteksyon sa loob ng 2 araw (sa unang pagkakataon) o 7 araw (sa bawat susunod), para makaganti ang malakas na manlalaro.</p>
+    '2':
+      title: "Bash limit"
+      body: |-
+        <p>Pinipigilan ng bash limit ang paulit-ulit na pag-atake sa iisang target. Maaari mong atakehin ang iisang <b>planeta nang hanggang {v:bash_planet} beses sa loob ng 24 na oras</b> (0 = walang limitasyon); maaari ring itakda ang limitasyon kada manlalaro (kasalukuyan {v:bash_user}, 0 = naka-off). Binibilang ang mga missile attack maliban kung ipinatay ito ng universe.</p>
+        <ul>
+        <li>Isang atake lang ang binibilang ng ilang fleet ng isang grupo ng ACS.</li>
+        <li>Hindi binibilang ang espionage gamit ang iisang probe.</li>
+        <li>Hindi protektado ang mga hindi aktibong target ({v:inactive_days} araw).</li>
+        <li>Kung may opsyong "wars lift the bash limit" ang universe, hindi rin binibilang ang mga atake sa pagitan ng mga alliance na nasa digmaan.</li>
+        </ul>
+    '3':
+      title: "Rebuild protection"
+      body: |-
+        <p>Naka-off bilang default. Kung naka-enable ito sa universe (kailangan nito ang noob protection), ang manlalarong nawalan ng halos lahat ng ari-arian sa isang laban ay makakakuha ng <b>rebuild protection</b>: higit sa 70&nbsp;% ng halaga ng fleet at depensa niya, o higit sa 80&nbsp;% ng kapasidad niya sa transport, at kahit man lang ng minimum na halaga na sumusunod sa limitasyon ng noob protection (hanggang 5,000,000 yunit).</p>
+        <ul>
+        <li>Nagsisimula ito 3 oras pagkatapos ng laban (6 na oras para sa mga manlalarong umatake sa kanya) at nagtatapos 48 oras pagkatapos ng laban. Sa panahong iyon, hindi siya maaaring atakehin.</li>
+        <li>Maaaring tapusin ito nang maaga ng manlalaro.</li>
+        <li>Nagaganap ito nang hanggang isang beses sa isang buwan at hindi kung ang lahat ng kalaban ay konektado sa natalo (parehong IP, device o multi group, alliance, buddy).</li>
+        </ul>
+    '4':
+      title: "Vacation mode"
+      body: |-
+        <p>Nagyeyelo ang account mo habang wala ka sa vacation mode. I-enable ito sa ilalim ng <b>Options</b>.</p>
+        <ul>
+        <li>Kailangan mong walang <b>fleet</b> na lumilipad.</li>
+        <li>Humihinto ang produksyon sa lahat ng planeta; humihinto ang mga pila mo at nagpapatuloy kapag bumalik ka. Ang mga fleet na nakahold sa mga planeta mo ay ipinapadala pauwi.</li>
+        <li>Bumabalik ang mga hostile na misyon laban sa iyo (atake, espionage, missile).</li>
+        <li>Makakalabas ka lamang pagkatapos ng minimum na oras ({v:vmode_hours} oras).</li>
+        <li>Pagbalik mo, magsisimula muli ang produksyon sa 100&nbsp;% sa lahat ng planeta. Walang nagagawa habang wala ka.</li>
+        <li>Kung naka-enable ito sa universe, ang mga manlalaro sa vacation mode na offline nang {v:inactive_long_days} araw ay awtomatikong aalisin dito.</li>
+        </ul>
+        <p>Ang mga account na hindi aktibo nang matagal ay tinatanggal pa rin, nasa vacation mode man o hindi, tingnan ang <a href="game/faq/11/2">Hindi aktibidad at pagtanggal ng account</a>.</p>
+    '5':
+      title: "Pagtulak at limitasyon sa trade"
+      body: |-
+        <p>Ang pagtulak ay pagpapakain ng resources o barko sa ibang manlalaro (kadalasan ay pangalawang account). Labag ito sa patakaran at awtomatikong sinusuri.</p>
+        <ul>
+        <li>Tinatanggihan ang transport, hold o transfer sa ibang manlalaro kung, sa nakalipas na 7 araw, nagpadala ka sa kanya ng higit na halaga kaysa sa ibinalik niya nang higit sa {v:push_limit} (sa katumbas na deuterium).</li>
+        <li>Dapat nasa loob ng push tolerance ng universe ang mga trade sa marketplace (malapit sa isa't isa ang inaalok at hinihinging halaga).</li>
+        <li>Ang mga account na may parehong IP, device o multi group ay naka-link at mas mahigpit na tinatrato.</li>
+        </ul>
+        <p>Nasa Rules page ang mga patakaran ng universe.</p>
+  '11':
+    category: "Account at settings"
+    '1':
+      title: "Mga setting ng account"
+      body: |-
+        <p>Buksan ang <b>Options</b> para sa:</p>
+        <ul>
+        <li><b>User data</b>: username (mga letra at numero lang, puwedeng palitan minsan kada 7 araw), e-mail address, bagong password (hindi bababa sa 8 karakter; kailangan mo ang kasalukuyang password para sa mga pagbabago), wika, time zone at tema.</li>
+        <li><b>General</b>: pagsasaayos ng planeta, pagpapalabo ng hindi kayang bilhin, filter ng shipyard, pinagsamang spy report, opsyon sa mensahe, pagharang ng pribadong mensahe, at ang <b>beginner interface</b> (pinasimpleng menu na nagbubukas ng mga entry habang sumusulong ka sa tutorial).</li>
+        <li><b>Galaxy at espionage</b>: ilang probe ang ipinapadala mula sa Galaxy view at gaano kaluma ang spy report para mabilang na bago o kamakailan.</li>
+        <li><a href="game/faq/10/4">Vacation mode</a> at pagtanggal ng account (ang "Danger Zone").</li>
+        </ul>
+    '2':
+      title: "Hindi aktibidad at pagtanggal ng account"
+      body: |-
+        <ul>
+        <li>Pagkatapos ng <b>{v:inactive_days} araw</b> nang walang login, ipinapakita ang manlalaro bilang hindi aktibo (i); pagkatapos ng <b>{v:inactive_long_days} araw</b>, bilang matagal nang hindi aktibo (I). Hindi sakop ng bash limit ang mga hindi aktibong manlalaro at, depende sa universe, hindi rin ng proteksyong batay sa puntos.</li>
+        <li>Pagkatapos ng <b>{v:delete_days} araw</b> na offline (setting ng universe, 0 = hindi kailanman), awtomatikong tinatanggal ang account kasama ang mga planeta at fleet nito.</li>
+        <li>Kung ikaw mismo ang humiling ng pagtanggal sa Options, mangyayari ito pagkalipas ng hindi bababa sa 7 araw (setting ng universe); maaari mo itong kanselahin sa panahong iyon.</li>
+        </ul>
+    '3':
+      title: "Estadistika at puntos"
+      body: |-
+        <p>Niraranggo ng Statistics page ang mga manlalaro at alliance ayon sa kabuuang puntos at ayon sa mga gusali, research, fleet at depensa. Na-a-update ang mga ito ayon sa iskedyul, hindi live.</p>
+        <ul>
+        <li>Puntos = mga resource na ininvest hinati sa {v:points_per}.</li>
+        <li>Binibilang lamang ng puntos ng alliance ang mga miyembrong online sa loob ng {v:inactive_days} araw.</li>
+        <li>Ipinapakita ng Records ang pinakamataas na level ng gusali at research sa universe.</li>
+        <li>Kung naka-enable ito sa universe, ilang estadistika ay nakikita lamang sa sapat na Spy Technology.</li>
+        </ul>
+    '4':
+      title: "Karagdagang tulong"
+      body: |-
+        <!--wiki_url--><h2 id="wiki">Wiki at komunidad</h2><p><a href="{wiki_url}/wiki/En/Hauptseite" target="_blank">Pangunahing pahina ng wiki</a>, <a href="{wiki_url}/wiki/En/Buildorder" target="_blank">build order</a>, <a href="{wiki_url}/wiki/En/Saven" target="_blank">pagliligtas ng fleet</a>, <a href="{wiki_url}/wiki/En/Expoanleitung" target="_blank">expedition</a>.</p><!--/wiki_url-->
+        <h2 id="support">Support</h2>
+        <p>Mga tanong tungkol sa account mo o bug: magbukas ng ticket sa <b>Support</b> page. Basahin ang <b>Rules</b> page bago ka mag-raid, mag-trade o gumamit ng maraming account.</p>
+  '12':
+    category: "Mga event at progreso"
+    '1':
+      title: "Mga event sa universe"
+      body: |-
+        <p>Maaaring magplano ang team ng universe ng mga timed event na nagbabago ng ilang patakaran para sa lahat ng manlalaro nang sabay-sabay. Habang tumatakbo ang event, may banner sa Overview na nagpapakita ng pangalan nito at kung gaano pa ito katagal. Inaanunsyo roon ang mga paparating na event ilang oras bago magsimula ({v:events_upcoming_hours} oras nang maaga). Nakalista lahat ng ito sa Events page.</p>
+        <h2 id="effects">Ano ang maaaring baguhin ng event</h2>
+        <ul>
+        <li>Mga nahanap sa expedition (mas malaki o mas maliit)</li>
+        <li>Bilis ng fleet</li>
+        <li>Bayad sa Fleet Trader</li>
+        <li>Output ng solar energy</li>
+        <li>Bilis ng pagtatayo at bilis ng research</li>
+        <li>Lakas ng pirata at loot ng pirata</li>
+        </ul>
+        <p>Ang bawat epekto ay isang salik sa pagitan ng 0.5 at 3.0 (1.0 ay walang pagbabago). Maaaring baguhin ng isang event ang ilan nang sabay.</p>
+        <h2 id="presets">Handang-gamitin na event</h2>
+        <table class="faq-table">
+        <tr><th>Event</th><th>Epekto</th></tr>
+        <tr><td>Ion storm</td><td>Mga nahanap sa expedition +25 %, bilis ng fleet -15 %</td></tr>
+        <tr><td>Trade fair</td><td>Bayad ng trader -10 %</td></tr>
+        <tr><td>Solar maximum</td><td>Solar energy +20 %</td></tr>
+        <tr><td>Pirate surge</td><td>Pirata 30 % na mas malakas, na may 30 % na mas maraming loot</td></tr>
+        <tr><td>Speed weekend</td><td>Pagtatayo at research 50 % na mas mabilis, fleet 25 % na mas mabilis</td></tr>
+        </table>
+        <p>Maaari ring gumawa ang team ng espesyal na event na may sariling salik. Ito ang panimulang halaga para sa mga preset; maaaring baguhin ng team ang mga ito bago mag-live ang event.</p>
+        <h2 id="limits">Mga patakaran</h2>
+        <p>Tumatagal nang hanggang 14 na araw ang isang event at maaaring iskedyul hanggang 90 araw nang maaga. Ang pagsisimula at pagtatapos ng event ay gumagawa ng news entry (at, kung gusto ng team, post sa Discord). Pantay na nalalapat ang mga event sa lahat ng manlalaro ng universe. Kapag naka-off ang feature, walang nagbabago at walang ipinapakita.</p>
+        <p>Kaugnay: <a href="game/faq/catch-up-and-returning">boost para sa huling sumali at welcome back</a>.</p>
+    '2':
+      title: "Boost para sa huling sumali at welcome back"
+      body: |-
+        <p>Dalawang magkahiwalay na tulong ang nakakatulong sa mga manlalarong nahuhuli o bumabalik pagkatapos ng mahabang pahinga. Maaaring i-on o i-off ng team ang bawat isa, at i-tune ang mga numero sa ibaba.</p>
+        <h2 id="boost">Boost para sa huling sumali</h2>
+        <p>Ang batang account na malayo sa karaniwan ay nakakakuha ng bonus sa produksyon ng mine (metal, crystal at deuterium). Bilang default:</p>
+        <ul>
+        <li>Nagsisimula ang bonus sa {v:catchup_bonus} % sa unang araw at unti-unting lumiliit hanggang 0 sa loob ng {v:catchup_days} araw pagkatapos ng pagpaparehistro.</li>
+        <li>Kwalipikado ka habang mas mababa sa {v:catchup_threshold} % ng average ng mga manlalarong aktibo sa nakalipas na 7 araw ang puntos mo. Muling kinakalkula ang average kada araw.</li>
+        <li>Kapag lumampas na ang puntos mo sa threshold na iyon, permanenteng magtatapos ang boost. Ang pagkawala ng puntos pagkatapos ay hindi ito ibabalik.</li>
+        <li>Hindi kailanman nakakakuha nito ang mga bot. Ang mga account na nagbabahagi ng koneksyon sa ibang totoong account, o nasa multi-account group, ay walang makukuha.</li>
+        </ul>
+        <p>Habang nalalapat ito, may linyang gaya ng "Late-joiner boost +30 % (ends in 9 days)" na ipinapakita sa Resources page.</p>
+        <h2 id="return">Welcome back</h2>
+        <p>Kung naka-enable ito ng team at mag-log in ka pagkatapos mawala nang {v:returning_days} araw o higit pa (hindi binibilang ang oras sa vacation mode), makikita mo ang isang beses na buod sa Overview:</p>
+        <ul>
+        <li>ilang laban ang kinasangkutan mo at ilan ang natalo mo</li>
+        <li>ang ranggo mo noon at ngayon</li>
+        <li>ang mga event na tumatakbo</li>
+        </ul>
+        <p>Makakakuha ka rin ng maikling proteksyon, {v:returning_protect_hours} oras. Sa panahong iyon, walang makakaatake, makakapag-spy o makakapagpaputok ng missile sa iyo. Nagtatapos agad ang proteksyon kapag ikaw mismo ang umatake, nag-spy o nagpaputok ng missile. Makakakuha ka nito nang hanggang isang beses lang kada {v:returning_cooldown_days} araw. Makakakita ang ibang manlalarong magtatangkang targetin ka ng paalala na kaka-balik mo lang at nasa ilalim ka ng welcome protection.</p>
+        <p>Ihambing sa <a href="game/faq/universe-events">mga event sa universe</a>, na nakakaapekto sa lahat.</p>
+    '3':
+      title: "Lingguhang kontrata"
+      body: |-
+        <p>Ang mga kontrata ay ilang maliliit na layunin na nagpapalit-palit kada linggo. May progress bar ang bawat isa at isang Claim button kapag tapos na. Buksan ang mga ito sa Contracts page.</p>
+        <h2 id="kinds">Ano ang hinihingi ng mga kontrata</h2>
+        <ul>
+        <li>Magpadala ng expedition</li>
+        <li>Mag-recycle ng metal at crystal mula sa debris field</li>
+        <li>Gumawa ng barko (hindi binibilang ang probe at solar satellite) o yunit ng depensa</li>
+        <li>Gumamit ng deuterium bilang fuel</li>
+        <li>Wasakin ang mga kalabang yunit na may tinukoy na halaga ng metal at crystal</li>
+        <li>Mag-raid ng resources mula sa mga kalaban</li>
+        <li>Manalo sa mga laban laban sa totoong kalaban</li>
+        </ul>
+        <p>Nakadepende sa mga puntos mo ang target, sa loob ng minimum at maximum para sa bawat uri, kaya ang maliit na account ay nakakakuha ng maliliit na layunin. Nagsisimula ang linggo sa Lunes 00:00 oras ng server. Makakakuha ka ng {v:contracts_count} kontrata bawat linggo, at kapag dalawa o higit pa ang mga ito, kahit isa ay kontrata ng laban.</p>
+        <h2 id="fights">Aling mga laban ang binibilang</h2>
+        <p>Binibilang lamang ng mga kontrata ng laban ang mga laban laban sa totoong kalaban. Ang kabilang panig ay dapat nawalan ng hindi bababa sa 10,000 metal at crystal, at ang kalaban ay hindi dapat ikaw, miyembro ng alliance, buddy, kasosyo sa kasunduan ng alliance o manlalaro sa parehong koneksyon. Hindi binibilang ang mga pirate base, at hindi rin ang laban kung saan maliit lang ang bahagi ng sarili mong mga yunit sa panig mo.</p>
+        <h2 id="rewards">Gantimpala, reroll at sunod-sunod</h2>
+        <ul>
+        <li>Bilang default, pampaganda lamang ang gantimpala: ang pag-claim ng bawat kontrata sa isang linggo ay bumubuo ng streak. Ang apat na sunod-sunod na linggo ay nagbibigay ng badge, at ang labindalawang linggo ng pangalawang badge. Tingnan ang <a href="game/faq/cosmetics">badges at titles</a>.</li>
+        <li>Maaari ring i-on ng team ang gantimpalang resource: nagbabayad ang claim ng oras ng produksyon ng mine ng kasalukuyan mong planeta ({v:contracts_reward_hours} oras), hanggang sa limitasyon kada claim.</li>
+        <li>Maaari mong palitan ang mga hindi natapos na kontratang ayaw mo. May {v:contracts_rerolls} reroll bawat linggo ka.</li>
+        <li>Mananatiling maaaring i-claim ang mga natapos na kontrata ng nakaraang linggo sa loob ng 48 oras pagkatapos matapos ang linggo.</li>
+        </ul>
+        <p>Hindi makakakuha ng bagong kontrata ang mga bot, na-ban na manlalaro at manlalarong nasa vacation mode.</p>
+    '4':
+      title: "Mga layunin ng alliance"
+      body: |-
+        <p>Maaaring magtakda ang isang alliance ng isang pinagsasaluhang layunin kada linggo. Tumutulong ang lahat ng miyembro na punan ito, at kapag naabot ito, may ipinapadalang mensahe at nakakakuha ng badge. Ipinapakita ang layunin sa alliance page.</p>
+        <h2 id="set">Pagtatakda ng layunin</h2>
+        <p>Ang lider lamang, o miyembrong may karapatang alliance admin, ang makapagtatakda ng layunin. Kailangan ng alliance ng hindi bababa sa {v:goal_min_members} miyembro. Pumili ng isang uri:</p>
+        <ul>
+        <li><b>Mga expedition ng miyembro</b></li>
+        <li><b>Mga na-recycle na resource</b> ng mga miyembro</li>
+        <li><b>Halaga ng kalabang nasira</b> ng mga miyembro</li>
+        </ul>
+        <p>May minimum ang target na lumalaki kasabay ng alliance: {v:goal_min_per_member} beses ang bilang ng miyembro, pinarami ng isang yunit para sa uri (1 expedition, 10,000 na na-recycle na resource, 25,000 na nasirang halaga). Hindi ito puwedeng lumampas sa 100 beses ng minimum. Mababago lamang ang layunin habang wala pa itong progreso; pagkatapos niyon ay naka-lock ito para sa linggo.</p>
+        <h2 id="progress">Progreso</h2>
+        <p>Awtomatikong nadaragdagan ng mga miyembro ang layunin sa pamamagitan ng ginagawa nila: mga expedition, recycling at laban. Binibilang lamang ng mga laban ang laban sa totoong kalaban, gaya ng <a href="game/faq/contracts">lingguhang kontrata</a>: hindi ang sariling alliance mo, mga buddy, kasosyo sa kasunduan o manlalaro sa parehong koneksyon, at dapat may malaking halagang nawala ang kalaban.</p>
+        <h2 id="reward">Pag-abot sa layunin</h2>
+        <p>Bawat miyembro ay nakakakuha ng mensahe ng alliance. Nagtatago ang alliance ng bilang ng natapos na layunin. Nakakakuha ang mga miyembro ng badge sa 1, 5, 10 at 25 na natapos na layunin, basta sumali sila sa alliance nang hindi bababa sa 7 araw bago nito. Walang nakukuha ang mga bot. Ipinapakita ang mga badge sa ilalim ng <a href="game/faq/cosmetics">badges at titles</a> at walang epekto sa laro mismo.</p>
+        <p>Maaaring i-off ng team ang mga layunin ng alliance o baguhin ang minimum na bilang ng miyembro at ang minimum na target.</p>
+    '5':
+      title: "Mga season"
+      body: |-
+        <p>Ang season ay isang ladder na tumatakbo nang nakapirming bilang ng araw ({v:season_days}). Walang nire-reset sa ekonomiya mo. Kapag natapos ang season, ang pinakamahuhusay na manlalaro ng bawat kategorya ay nakakakuha ng badge, at agad na nagsisimula ang susunod na season.</p>
+        <h2 id="categories">Mga kategorya</h2>
+        <table class="faq-table">
+        <tr><th>Kategorya</th><th>Ano ang binibilang</th></tr>
+        <tr><td>Raider</td><td>Mga resource na ninakaw sa ibang manlalaro</td></tr>
+        <tr><td>Warrior</td><td>Halaga ng kalabang barko na nasira mo bilang umaatake</td></tr>
+        <tr><td>Defender</td><td>Halaga ng umaatakeng barko na nasira mo bilang nagdedepensa</td></tr>
+        <tr><td>Explorer</td><td>Bilang ng expedition</td></tr>
+        <tr><td>Recycler</td><td>Metal at crystal na na-recycle mula sa debris field</td></tr>
+        </table>
+        <p>Maaaring i-off ng team ang mga indibidwal na kategorya. Ipinapakita ng Season page ang kasalukuyang ladder, ang ranggo at puntos mo, ang top 3, at ang archive ng mga nakaraang season.</p>
+        <h2 id="prizes">Mga premyo</h2>
+        <p>Ang nangungunang {v:season_badges_top} ng bawat kategorya ay nakakakuha ng badge. Ang panalo ng isang kategorya ay nakakakuha rin ng title at gintong kulay ng pangalan. Lahat ng nakakuha ng badge ay nakakatanggap ng mensahe. Pampaganda lamang ang mga premyo: tingnan ang <a href="game/faq/cosmetics">badges at titles</a>. Maaaring magdagdag ang team ng relic para sa mga panalo ng kategorya, tingnan ang <a href="game/faq/relics">relics</a>.</p>
+        <h2 id="fair">Ano ang hindi binibilang</h2>
+        <ul>
+        <li>Hindi kailanman nakakakuha ng puntos ang mga bot at staff. Ang mga bot bilang kalaban ay binibilang sa {v:season_bot_factor} % ng score.</li>
+        <li>Hindi binibilang ang mga laban sa pagitan ng manlalaro ng parehong alliance, buddy, kasosyo sa kasunduan at manlalaro sa parehong koneksyon.</li>
+        <li>Hindi binibilang ang maliliit na laban. Kailangan ng laban ng hindi bababa sa {v:season_min_fight} sa nawalang barko o loot.</li>
+        <li>Bumababa ang halaga ng paulit-ulit na pag-farm sa iisang kalaban: ang {v:season_pair_fights} laban bawat kalaban at season ay binibilang nang buo, ang mga kasunod ay 10 % lang ang bilang. Pareho ang nalalapat pagkatapos ng {v:season_daily_fights} na laban sa loob ng isang araw.</li>
+        </ul>
+    '6':
+      title: "Badges, titles at kulay ng pangalan"
+      body: |-
+        <p>Ang badges, titles at kulay ng pangalan ay purong pagyayabang lamang. Wala silang epekto sa produksyon, fleet o laban. Ipinapakita sila sa player card mo, at ang napili mong title at kulay ng pangalan ay ipinapakita kasama ng pangalan mo.</p>
+        <h2 id="sources">Saan sila galing</h2>
+        <ul>
+        <li><b>Mga season</b>: badge para sa nangungunang ranggo sa isang kategorya, at para sa panalo ay title at gintong kulay ng pangalan na "Champion gold". Tingnan ang <a href="game/faq/seasons">mga season</a>.</li>
+        <li><b>Lingguhang kontrata</b>: streak badge para sa 4 at 12 sunod-sunod na linggo na may bawat kontratang na-claim. Tingnan ang <a href="game/faq/contracts">kontrata</a>.</li>
+        <li><b>Mga layunin ng alliance</b>: badge para sa 1, 5, 10 at 25 natapos na layunin. Tingnan ang <a href="game/faq/alliance-goals">mga layunin ng alliance</a>.</li>
+        </ul>
+        <h2 id="choose">Pagpili ng ipapakita</h2>
+        <p>Buksan ang Badges page. Nakalista roon ang bawat badge na nakuha mo kasama ang pinagmulan nito, at pinapayagan kang pumili ng isang title at isang kulay ng pangalan mula sa mga pag-aari mo (o wala). Pindutin ang Save. Hindi ka makakapili ng bagay na hindi mo pa nakukuha.</p>
+        <h2 id="switch">Kapag naka-off ang feature</h2>
+        <p>Maaaring itago ng team ang mga badge, title at kulay. Nananatiling nakaimbak ang mga gantimpalang nakuha mo at muling lilitaw kapag ibinalik ito.</p>
+    '7':
+      title: "Mga relic"
+      body: |-
+        <p>Ang mga relic ay bihirang nahahanap na nagbibigay ng tuloy-tuloy na bonus sa isang planeta. Pangunahin silang nakukuha sa mga expedition at ikinakabit sa mga planeta mo mula sa Relics page.</p>
+        <h2 id="finding">Paghahanap ng relic</h2>
+        <p>Ang expedition na hindi nawala (black hole, nasira sa laban) ay umiikot nang isang beses para sa relic. Ang batayang tsansa ay {v:relic_drop} % sa pinakamataas na halaga ng nahanap ng expedition; ang mas maliliit na fleet ay nakakakuha nang proporsyonal na mas kaunti, kaya ang ilang maliliit na expedition ay halos walang mahahanap. May proteksyon sa malas na nagpapagawa sa bawat ika-{v:relic_pity} na relic na hindi bababa sa rare kung wala pang rare o mas mataas. Maaari ring mamigay ang team ng relic para sa pagwasak sa mothership ng pirata, pagtatapos ng kuwento ng expedition, o pagkapanalo sa kategorya ng season.</p>
+        <p>May apat na antas ng pambihira ang mga relic: common, uncommon, rare at epic. Maaari kang magkaroon ng {v:relic_inventory}. Ang nahanap na lampas sa limitasyon ay agad na nagiging relic dust.</p>
+        <h2 id="slots">Pagkakabit</h2>
+        <p>May apat na slot ang bawat planeta: Core Resonator, Fusion Lattice, Nano-Assembler at Gravitic Vault. Hindi maaaring maglaman ng relic ang mga buwan. Isang planeta lamang ang kinalalagyan ng isang relic. Pagkatapos mong ikabit, alisin o palitan ang isang relic, hindi na ito maililipat sa loob ng {v:relic_cooldown_hours} oras.</p>
+        <p>Nagbibigay ang mga relic ng mga bonus tulad ng produksyon ng metal, crystal o deuterium, output ng energy, mas maikling oras ng pagtatayo, shipyard o research, storage, mas mababang konsumo ng fuel at mas malalaking nahanap sa expedition. Nagbibigay din ng set bonus ang mga relic ng parehong set: sa dalawang piraso sa isang planeta, nag-a-activate ang unang bonus; sa apat na piraso, ang susunod. Ipinapakita sa page ang kabuuan ng planeta, at may limitasyon ang bawat bonus.</p>
+        <h2 id="storage">Imbakan, dust at reforging</h2>
+        <ul>
+        <li><b>I-lock</b> ang relic para hindi ito mabuwag nang hindi sinasadya.</li>
+        <li><b>I-dismantle</b> ang relic para sa relic dust. Hindi ito mababawi.</li>
+        <li><b>Reforge</b>: gumastos ng dust at ilang resource para i-reroll ang isang substat ng relic. Maaaring mas mababa ang bagong halaga.</li>
+        </ul>
+        <p>Kapag naka-off ang feature, humihinto ang mga bonus at pagbagsak ng relic, pero nananatili ang mga relic mo. Maaaring i-tune ng team ang tsansa ng pagbagsak, laki ng imbakan, cooldown sa paglilipat at kabuuang lakas ng mga relic.</p>
+    '8':
+      title: "Bounty"
+      body: |-
+        <p>Naglalagay ang bounty ng resources sa ulo ng ibang manlalaro. Ang sinumang makawasak ng sapat na fleet ng manlalarong iyon ang makakakuha ng gantimpala. Gamitin ang Bounties page para maglagay ng isa o tingnan ang mga bukas na bounty at ang sarili mong progreso.</p>
+        <h2 id="placing">Paglalagay ng bounty</h2>
+        <ol>
+        <li>Ilagay ang pangalan ng target at ang dami ng metal, crystal at deuterium. Kinukuha ang mga resource mula sa planetang kinaroroonan mo.</li>
+        <li>Nasusunog ang bayad na {v:bounty_fee} % ng taya, at may minimum ang taya ({v:bounty_min}).</li>
+        <li>Maaari kang magkaroon ng {v:bounty_max_open} bukas na bounty nang sabay-sabay, at isa lang sa iisang target kada {v:bounty_cooldown_hours} oras.</li>
+        </ol>
+        <p>Hindi mo maaaring i-target ang sarili mo, mga bot, manlalarong nasa vacation mode o na-ban na manlalaro, sinumang nasa noob o welcome-back protection laban sa iyo, o mga kaibigan (alliance, buddy, kasosyo sa kasunduan, naka-link na account). Hindi rin maaaring i-target ang mga manlalarong nasa ilalim ng {v:bounty_min_points} puntos. Sa bawat pagtanggi, pareho ang maikling sagot na makukuha mo, para hindi magamit ang form sa paghahanap ng ibang manlalaro. Hindi ka rin makakapaglagay ng bounty habang nasa vacation mode ka o na-ban.</p>
+        <h2 id="hunting">Pangongolekta</h2>
+        <p>Kailangang wasakin ng hunter ang hindi bababa sa {v:bounty_threshold} % ng kasalukuyang halaga ng fleet ng target, at hindi bababa sa taya na pinarami ng value ratio ng team. Ipinapakita ng page ang kailangang nasirang halaga at ang progreso mo. Kapag may nakakumpleto nito, mapupunta ang gantimpala sa pangunahing planeta ng hunter, at makakatanggap ng mensahe ang hunter, ang naglagay at ang target.</p>
+        <h2 id="expiry">Pag-expire at pagkansela</h2>
+        <p>Tumatagal ng {v:bounty_days} araw ang bukas na bounty. Kung mag-expire itong hindi nakuha, ang taya minus bayad ay ibinabalik sa pangunahing planeta mo. Maaari mong kanselahin ang bounty mo mismo na may parehong refund, pero habang walang nakakagawa ng progreso dito.</p>
+        <p>Hinihikayat ng mga bounty ang mga laban; tingnan ang <a href="game/faq/battle-feed">battle feed</a> para sa malalaking laban na ina-anunsyo sa chat.</p>
+    '9':
+      title: "Digmaan ng alliance"
+      body: |-
+        <p>Kapag nasa digmaan ang dalawang alliance sa pamamagitan ng diplomasya, nagtatago ang laro ng scoreboard para sa digmaan. Ipinapakita ng alliance page ang aktibo at nakaraang mga digmaan.</p>
+        <h2 id="how">Paano sinusubaybayan ang digmaan</h2>
+        <p>Ang relasyong digmaan na tinanggap ng parehong lider ay nagbubukas ng scoreboard. Sa bawat laban sa pagitan ng mga miyembro ng dalawang alliance, nakakakuha ng puntos ang bawat panig:</p>
+        <ul>
+        <li><b>Nasirang halaga</b>: ang halaga ng metal at crystal na nawala sa kabilang alliance</li>
+        <li><b>Loot</b>: mga resource na nakuha (hinahati nang pantay-pantay ayon sa ulo sa mga umaatakeng alliance)</li>
+        <li><b>Mga laban</b>: bilang ng mga laban na binilang</li>
+        </ul>
+        <p>Tanging mga totoong manlalaro sa mga alliance ang binibilang. Nilalaktawan ang mga laban na mas mababa sa minimum na nawalang halaga ({v:war_min_value}).</p>
+        <h2 id="end">Paano natatapos ang digmaan</h2>
+        <p>Nagsasara ang scoreboard kapag natapos ang relasyong digmaan, halimbawa sa pamamagitan ng tinanggap na kapayapaan. Maaari ring magtakda ang team ng pinakamataas na haba ng digmaan sa mga araw (walang limitasyon bilang default); kapag naabot ito, natatapos ang digmaan at inaalis ang relasyong digmaan. Ang alliance na may mas mataas na score ang mananalo; kapag pantay ang score, tabla. Ang mga lider at diplomat ng dalawang alliance ay nakakatanggap ng mensahe ukol sa resulta.</p>
+        <p>Nagbibilang lamang ang scoreboard; hindi nito binabago kung sino ang maaaring umatake sa kanino.</p>
+    '10':
+      title: "Battle feed"
+      body: |-
+        <p>Ina-anunsyo ng battle feed ang malalaking laban sa pagitan ng mga manlalaro sa global chat. Pinangangalanan ng bawat linya ang dalawang panig, ipinapakita kung ilang yunit ang nawala, at may link sa pampublikong combat report, para mabasa mo kung ano ang nangyari.</p>
+        <h2 id="example">Ganito ang itsura ng isang linya</h2>
+        <p>Halimbawa: "Alice vs Bob: 2.1M units lost", kasunod ang link na Report. Maaari ring idagdag ng team ang mga coordinate ng laban.</p>
+        <h2 id="rules">Kailan ina-anunsyo ang isang laban</h2>
+        <ul>
+        <li>Pinagsamang nawala sa magkabilang panig ay hindi bababa sa {v:feed_min_units} yunit.</li>
+        <li>Parehong panig ay mga manlalaro. Hindi ina-anunsyo ang mga laban laban sa pirata.</li>
+        <li>Hanggang {v:feed_max_per_hour} linya bawat oras ang ipino-post, para hindi bahain ang chat.</li>
+        <li>Naka-on ang chat module at ang global channel nito. Tingnan ang <a href="game/faq/chat">chat</a>.</li>
+        </ul>
+        <p>Galing sa sistema ang mga linya, hindi sa isang manlalaro, at hindi ito maaaring sagutin. Buksan ang report para makita kung ano ang nawala, at gamitin ang Simulate button nito para subukan ang sarili mong fleet laban sa parehong setup. Ipinapaliwanag sa <a href="game/faq/glossary">glossary</a> ang mga hindi pamilyar na salita.</p>
+    '11':
+      title: "Mga nasirang lupain (derelict field)"
+      body: |-
+        <p>Ang derelict field ay mga salvage field na may metal at crystal na lumilitaw sa limitadong panahon sa random na bakanteng slot sa galaxy map. Ipinapakita ang mga ito roon na may tooltip na nagsasabi ng dami at natitirang oras.</p>
+        <h2 id="collect">Pangongolekta</h2>
+        <p>Mga recycler lamang ang makakakolekta mula sa derelict field. Magpadala ng fleet ng recycler sa slot gamit ang misyong recycling. Kung hindi kayang dalhin ng fleet ang lahat, ang natira ay mananatili para sa susunod na fleet. Nawawala ang field kapag naubos ito o natapos na ang oras nito, kasama ng anumang natira.</p>
+        <h2 id="defaults">Mga default</h2>
+        <table class="faq-table">
+        <tr><th>Setting</th><th>Default</th></tr>
+        <tr><td>Mga bagong field</td><td>{v:derelict_per_galaxy} bawat galaxy, pinakamadalas isang beses kada {v:derelict_interval_hours} oras</td></tr>
+        <tr><td>Laki</td><td>{v:derelict_min} hanggang {v:derelict_max} metal at parehong saklaw ng crystal</td></tr>
+        <tr><td>Tagal</td><td>{v:derelict_lifetime_hours} oras</td></tr>
+        <tr><td>Pang-araw-araw na limitasyon bawat manlalaro</td><td>{v:derelict_daily_cap} metal at crystal sa kabuuan (0 = walang limitasyon)</td></tr>
+        </table>
+        <p>Naka-scale ang laki at pang-araw-araw na limitasyon sa bilis ng ekonomiya ng universe. Maaaring baguhin ng team ang lahat ng numerong ito o i-off ang feature.</p>
+        <p>Planuhin ang biyahe tulad ng iba: suriin muna ang distansya at gastos sa deuterium, at magpadala ng sapat na recycler. Para sa batayan ng recycling, tingnan ang <a href="game/faq/farming-and-raids">farming at raids</a>.</p>
+    '12':
+      title: "Pirate mothership"
+      body: |-
+        <p>Ang pirate mothership ay isang world boss. Lumilitaw ang isang mabigat na fleet ng pirata sa random na bakanteng slot sa galaxy map, at matatalo lamang ito ng ilang manlalarong sabay-sabay.</p>
+        <h2 id="attack">Pag-atake dito</h2>
+        <ul>
+        <li>Kailangan mo ng alliance combat group (ACS attack) na may fleet mula sa hindi bababa sa {v:mothership_min_players} magkakaibang manlalaro. Binibilang nang isang beses ang mga account sa parehong koneksyon.</li>
+        <li>Hindi lalaban ang mas maliit na grupo: babalik ang mga fleet na hindi nasaktan at makakatanggap ka ng mensahe.</li>
+        <li>Maaari mo itong i-spy gaya ng ibang pirate base para makita kung ano ang kakaharapin mo.</li>
+        </ul>
+        <h2 id="strength">Lakas at loot</h2>
+        <p>Ang mothership ay nagkakahalaga ng {v:mothership_strength} % ng average na halaga ng fleet ng nangungunang 10 manlalaro (hindi kasama ang mga bot), na may nakapirming teknolohiya ng sandata, shield at armor na level {v:mothership_tech}, anuman ang sarili mong research. Naiipon ang pinsala mula sa bawat laban. Kapag namatay ang huling barko, hinahati ang loot ayon sa bahagi ng bawat manlalaro sa pinsala at ibinabayad sa pangunahing planeta ng bawat kalahok. Ang loot ay {v:mothership_loot_hours} oras ng average na produksyon ng nangungunang 10 manlalaro.</p>
+        <h2 id="timing">Oras</h2>
+        <p>Lumilitaw ang bagong mothership kada {v:mothership_interval_days} araw, at kapag wala pang buhay. Umaalis ito pagkatapos ng {v:mothership_lifetime_hours} oras nang hindi nagbabayad ng loot. Nakikita ito sa galaxy map. Maaari ring payagan ng team ang mga kalahok na makahanap ng relic, tingnan ang <a href="game/faq/relics">relics</a>.</p>
+        <p>Ayusin ang laban sa loob ng iyong alliance: tingnan ang <a href="game/faq/alliance-goals">mga layunin ng alliance</a> para sa ibang bagay na magagawa nang sama-sama. Maaaring i-tune ng team ang lahat ng numerong nasa itaas, o i-off ang feature.</p>
+    '13':
+      title: "Mga kuwento ng expedition"
+      body: |-
+        <p>Paminsan-minsan, sa halip na karaniwang nahanap, may napupulot na mahinang signal ang isang expedition. Ang pagsunod dito ay humahantong sa karagdagang posisyon ng expedition at, sa dulo, sa malaking gantimpala.</p>
+        <h2 id="chain">Paano tumatakbo ang isang kuwento</h2>
+        <ol>
+        <li><b>Signal.</b> {v:story_chance} % ng mga expedition mo (ang mga walang aktibong kuwento) ang nakakapulot ng signal. Ang ulat ay nagpapangalan ng posisyon sa ibang system ng parehong galaxy, sa loob ng {v:story_range} system.</li>
+        <li><b>Relay.</b> Ipadala ang susunod mong expedition para eksaktong magtapos ito sa posisyong iyon. Sa halip na karaniwang resulta, makakahanap ito ng relay at ituturo ka sa pangalawang posisyon.</li>
+        <li><b>Gantimpala.</b> Ang expedition na makakarating sa pangalawang posisyon ay makakahanap ng dulo ng landas: alinman sa isang nasirang carrier, na nagdadagdag ng capital ship sa fleet mo, o isang nakatagong cache na pumupuno sa mga hold mo ng resources.</li>
+        </ol>
+        <h2 id="rules">Mga patakaran</h2>
+        <ul>
+        <li>May 48 oras ka para sa bawat hakbang. Pagkatapos nito, mawawala na ang kuwento.</li>
+        <li>Sa iyo lamang ang kuwento, at isa lang ang puwede mong magkaroon sa isang pagkakataon. Ang ibang manlalaro na papunta sa parehong posisyon ay walang makikitang kakaiba.</li>
+        <li>Ang gantimpala ay malaking nahanap ng expedition na pinarami ng {v:story_reward}, pero nasa loob pa rin ng normal na limitasyon ng expedition.</li>
+        <li>Dapat eksaktong magtapos ang expedition mo sa ibinigay na posisyon, kaya suriin ang mga coordinate bago mo ipadala.</li>
+        </ul>
+        <p>Maaari ring magdagdag ang team ng relic sa huling hakbang, tingnan ang <a href="game/faq/relics">relics</a>, at maaaring baguhin ang tsansa, saklaw at factor ng gantimpala.</p>
+  '13':
+    category: "Mga tool at komunidad"
+    '1':
+      title: "LYRA, ang iyong adjutant"
+      body: |-
+        <p>Ang LYRA ay isang adjutant na text lang na nagkokomento sa imperyo mo. Lumilitaw siya sa maliit na panel sa pahinang kinaroroonan mo, binabalaan ka sa paparating na atake at scan, iniuulat ang mga laban at natapos na gawain, at paminsan-minsan ay may sinasabi.</p>
+        <h2 id="messages">Ano ang sinasabi niya sa iyo</h2>
+        <p>Dumarating ang mga mensahe niya sa mga kategorya:</p>
+        <ul>
+        <li><b>Informative:</b> mga banta (hostile na fleet, missile, probe ng kalaban), laban, fleet, ekonomiya (kakulangan sa energy, punong storage), pagtatayo (tapos na mga gusali, research, barko, mga pilang walang laman), imperyo (mga bagong kolonya, bakanteng slot, proteksyon, bakasyon), komunidad (mga aplikasyon sa alliance, merkado, event, kontrata) at isang briefing sa pagbalik.</li>
+        <li><b>Chatter:</b> reaksyon sa ginagawa mo, maliit na usapan, random na komento at mga komentong walang gawain pagkatapos mong iwan ang screen nang ilang sandali.</li>
+        </ul>
+        <p>Maraming mensahe ang may link at countdown, halimbawa para sa fleet na nasa biyahe. Hanggang tatlong item ang ipinapakita ng isang pahina nang sabay.</p>
+        <h2 id="briefing">Briefing sa pagbalik</h2>
+        <p>Kapag bumalik ka pagkatapos ng ilang oras na pagkawala, ibubuod niya ang nangyari: mga atake, laban, expedition na bumalik, fleet na nakabalik, tapos na mga gusali at research, at kung tinatayang ilang resource ang nagawa.</p>
+        <h2 id="settings">Pagpapalakas o pagpapahina sa kanya</h2>
+        <p>Kinokontrol siya ng bawat manlalaro sa Options sa ilalim ng LYRA. Pumili ng preset (Off, Informative lamang, Balanced, Chatty, Everything) o lagyan ng tsek ang mga kategorya mo mismo. Ang Balanced ang default. Piliin ang pinakamababang oras sa pagitan ng mga chatter na komento, mula 2 hanggang 60 minuto (10 bilang default). Hindi pinipigilan ng oras na iyon ang mga ulat tungkol sa imperyo mo.</p>
+        <p>Maaaring i-off ng team ang LYRA para sa buong universe, at kapag ganoon ay hindi siya ipinapakita.</p>
+    '2':
+      title: "Farm list"
+      body: |-
+        <p>Ginagawang listahan ng trabaho para sa mga raid ang mga spy report mo ng farm list. Ipinapakita nito ang pinakabagong spy report ng bawat target na na-scout mo, para mapili mo ang pinakamahusay nang hindi binubuksan ang bawat report. Kailangan nito ang messages module.</p>
+        <h2 id="columns">Ano ang makikita mo</h2>
+        <table class="faq-table">
+        <tr><th>Column</th><th>Ibig sabihin</th></tr>
+        <tr><td>Coordinates, Player</td><td>Ang target na planeta at ang may-ari nito</td></tr>
+        <tr><td>Activity</td><td>i o I kapag hindi aktibo ang may-ari. Ang tag na "awake" ay nagmamarka ng manlalarong hindi aktibo nang mag-spy ka, pero online na mula noon.</td></tr>
+        <tr><td>Edad ng report</td><td>Gaano kaluma ang spy report</td></tr>
+        <tr><td>Loot</td><td>Ang maaari mong kunin (kalahati ng stock, tingnan ang <a href="game/faq/raid-planner">raid planner</a>)</td></tr>
+        <tr><td>Depensa, Fleet</td><td>Halaga ng nakikitang depensa at barko</td></tr>
+        <tr><td>Malalaking cargo</td><td>Ilang Mabigat na Cargo ang kayang magdala ng buong loot</td></tr>
+        <tr><td>Distansya</td><td>Mula sa planetang kinaroroonan mo</td></tr>
+        </table>
+        <h2 id="use">Paggamit nito</h2>
+        <ul>
+        <li>I-click ang heading ng column para mag-sort. Ang default ay loot, pinakamataas muna.</li>
+        <li>I-filter sa mga hindi aktibong manlalaro lamang, sa pinakamataas na halaga ng depensa, o sa pinakamataas na edad ng report sa oras.</li>
+        <li>Sa bawat hilera maaari kang magpadala ng atake, buksan ang report o mag-spy muli.</li>
+        <li>Nagpapakita ang listahan ng 200 target bawat pahina at ginagamit ang pinakabago mong spy report.</li>
+        </ul>
+        <p>Mag-spy muli bago umatake: luma na ang mga lumang report. Maaari kang makatanggap ng ping kapag gumising ang hindi aktibong target, tingnan ang <a href="game/faq/notifications">notification</a>. Batayan ng raid: <a href="game/faq/farming-and-raids">farming at raids</a>.</p>
+    '3':
+      title: "Raid planner sa spy report"
+      body: |-
+        <p>May block na Raid planner ang bawat spy report na gumagawa ng kuwenta ng kargamento para sa iyo. Kinakalkula ang mga numero mula sa report at sa planetang kinaroroonan mo.</p>
+        <h2 id="rows">Ano ang ipinapakita nito</h2>
+        <table class="faq-table">
+        <tr><th>Hilera</th><th>Ibig sabihin</th></tr>
+        <tr><td>Loot</td><td>Kalahati ng bawat stock ng resource, ang bahaging maaaring kunin ng raid</td></tr>
+        <tr><td>Mga cargo para sa buong loot</td><td>Mga Mabigat na Cargo na kailangan para dalhin ang lahat</td></tr>
+        <tr><td>Deuterium, round trip</td><td>Fuel para sa biyahe papunta at pabalik gamit ang mga cargo na iyon sa buong bilis</td></tr>
+        <tr><td>Netong kita</td><td>Loot minus ang fuel na iyon</td></tr>
+        <tr><td>Halaga ng fleet at depensa</td><td>Ang ipinakita ng report na nakatayo sa target</td></tr>
+        <tr><td>Edad ng report</td><td>Gaano kaluma ang datos</td></tr>
+        </table>
+        <p>Dalawang button ang nagpapahintulot sa iyong kumilos nang sabay: Send attack (bubukas ang fleet page na may nakalagay nang target) at Spy again.</p>
+        <h2 id="limits">Mga limitasyon</h2>
+        <ul>
+        <li>Ginagamit ng figure ng loot ang batayang bahagi na kalahati ng stock. Hindi bahagi ng report ang honor rank ng target, kaya hindi kasama ang posibleng bonus o bawas.</li>
+        <li>Kinakalkula ang fuel sa buong bilis mula sa kasalukuyan mong planeta. Mas mura ang mas mabagal na bilis, at ibang distansya ang ibinibigay ng ibang planeta.</li>
+        <li>Hindi hinuhulaan ng planner ang laban. Kung may depensa o barko ang report, subukan ang laban sa simulator.</li>
+        <li>Maaaring baguhin ng bagong tick ng produksyon ang stock bago dumating ang fleet mo.</li>
+        </ul>
+        <p>Ipinapakita ng <a href="game/faq/farm-list">farm list</a> ang parehong numero para sa lahat ng target mo nang sabay. Para sa kung paano gumagana ang raid, tingnan ang <a href="game/faq/farming-and-raids">farming at raids</a>.</p>
+    '4':
+      title: "Fleet template at fleet save helper"
+      body: |-
+        <p>Sa unang fleet page (kung saan ka pumipili ng barko) may panel na tinatawag na "Fleet templates and fleet save". Iniiwasan nitong paulit-ulit mong piliin ang parehong barko.</p>
+        <h2 id="templates">Mga template</h2>
+        <ol>
+        <li>Piliin ang mga barkong gusto mo sa fleet page.</li>
+        <li>Maglagay ng pangalan (hanggang 40 karakter) sa ilalim ng "Save current selection as template" at pindutin ang Save. Dapat may mga barkong maaaring lumipad ang fleet.</li>
+        <li>Pagkatapos, piliin ang template mula sa listahan ng mga naka-save na template. Mare-reload ang page na may napiling mga barkong iyon.</li>
+        </ol>
+        <p>Hanggang 20 template ang maaari mong itago. Magbura ng isa para magkaroon ng puwang. Ang template ay nagtatandaan lamang ng uri at bilang ng barko, hindi ng target.</p>
+        <p>Gumagana rin ang parehong listahan ng barko sa isang link: tumatanggap ang fleet page ng listahang gaya ng <code>202:50,210:2</code> (id ng barko at bilang) para i-pre-fill ang pagpili.</p>
+        <h2 id="save">Fleet save helper</h2>
+        <p>Sa ilalim ng "Fleet save", maaaring magmungkahi ang panel ng mga destinasyon para mailigtas ang fleet mo sa atake, tingnan ang <a href="game/faq/fleet-saving">pagliligtas ng fleet</a>. Nakalista rito ang sarili mong mga planeta at buwan na abot ng fleet gamit ang deuterium sa planetang kinaroroonan mo, kasama ang oras ng biyahe at gastos sa fuel, at may Use button sa bawat mungkahi.</p>
+        <p>May kasama ring tool na "arrive at": ilagay ang oras na gusto mong dumating, at pipiliin nito ang porsyento ng bilis na pinakamalapit. Sasabihin nito kung ang pinakamabagal na bilis ay dadating nang mas maaga o ang pinakamabilis ay dadating nang mas huli kaysa sa gusto mo.</p>
+    '5':
+      title: "Chat"
+      body: |-
+        <p>Binubuksan ng chat button ang panel na may hanggang dalawang channel. Maiikling teksto lamang ang mga mensahe, hanggang 300 karakter.</p>
+        <h2 id="channels">Mga channel</h2>
+        <ul>
+        <li><b>Global:</b> lahat sa universe. Maaaring i-off ng team ang channel na ito; kapag ganoon, alliance chat lamang ang gumagana.</li>
+        <li><b>Alliance:</b> ang sarili mong alliance lamang. Kailangan mong nasa alliance, kung hindi, sasabihin ito ng panel.</li>
+        </ul>
+        <p>Regular na sinusuri ng chat ang mga bagong mensahe at nagpapakita ng badge na may bilang ng mga hindi pa nababasa. Itinatago ang mga mensahe nang 7 araw. Nagpo-post din dito ang sistema ng malalaking laban, tingnan ang <a href="game/faq/battle-feed">battle feed</a>.</p>
+        <h2 id="rules">Mga patakaran ng global channel</h2>
+        <ul>
+        <li>Kailangan ng account mo ng minimum na edad ({v:chat_min_age_hours} oras) at, kung magtatakda ang team, minimum na bilang ng puntos.</li>
+        <li>Naka-block ang mga link bilang default, maliban sa mga domain na pinapayagan ng team. Maaaring magdagdag ang team ng listahan ng mga ipinagbabawal na salita, na papalitan ng ***.</li>
+        <li>Huwag magsulat sa malalaking titik at huwag ulitin ang parehong mensahe sa loob ng isang minuto.</li>
+        <li>Maaaring magtakda ang team ng slow mode, isang bilang ng segundo sa pagitan ng iyong mga mensahe.</li>
+        </ul>
+        <p>Maaaring magtakda ng slow mode ang mga lider ng alliance para sa sarili nilang channel (10 segundo hanggang 5 minuto), na hindi nalalapat sa lider. Lahat ay may limitasyon sa bilis; kung makita mo ang "slow down", maghintay sandali.</p>
+        <h2 id="moderation">Pag-block, pag-report, moderasyon</h2>
+        <p>Gamitin ang menu na "more" ng isang mensahe para i-block ang isang manlalaro (hanggang 200) o i-report ang mensahe bilang spam, insulto, panloloko o advertising, o iba pa, may opsyonal na komento. Maaari kang magkaroon ng 20 bukas na report nang sabay. Maaaring magbura ng mensahe at mag-mute ng manlalaro sa loob ng 24 na oras ang mga moderator. Hindi makasulat ang mga na-ban o naka-mute na manlalaro.</p>
+    '6':
+      title: "Pagboto para sa laro"
+      body: |-
+        <p>Nakakatulong ang pagboto sa mga listing site para mas madaling mahanap ang laro. Bilang kapalit, may gantimpala ka. Nakalista sa Vote page ang bawat site na inihanda ng team.</p>
+        <h2 id="how">Paano ito gumagana</h2>
+        <ol>
+        <li>Buksan ang Vote page. Ipinapakita ng bawat site ang gantimpala nito (metal, crystal, deuterium o halo) at kung makakaboto ka na ngayon o kung ilang oras pa ang hihintayin mo.</li>
+        <li>Pindutin ang Vote. Ipapadala ka sa site para ibigay doon ang iyong boto.</li>
+        <li>Idadagdag ang gantimpala sa pangunahing planeta mo.</li>
+        </ol>
+        <h2 id="verification">Kailan dumarating ang gantimpala</h2>
+        <p>Nakadepende ito sa site:</p>
+        <ul>
+        <li><b>Walang verification</b>, binabayaran ang gantimpala sa pagpindot ng Vote.</li>
+        <li><b>May verification (postback)</b>, dumarating ang gantimpala pagkatapos kumpirmahin ng site sa laro ang boto mo. May abiso sa pahina na nagsasabing nakabinbin ito. Ibigay ang boto sa site at bigyan ito ng kaunting oras.</li>
+        </ul>
+        <h2 id="cooldown">Cooldown</h2>
+        <p>Bawat site ay nagbabayad nang isang beses kada cooldown window at manlalaro, na binibilang mula sa huli mong gantimpala. Ipinapakita sa page ang oras na natitira bago ka makaboto muli ("Again in 3 h 20 min"). Ang pagboto muli bago matapos ang cooldown ay walang ibibigay.</p>
+        <p>Isang module ang pagboto: maaaring i-on o i-off ito ng team at pumili ng mga site, gantimpala at cooldown. Kung walang Vote page, naka-off ang module sa universe na ito.</p>
+    '7':
+      title: "Mga abiso: browser push at Discord"
+      body: |-
+        <p>Maaaring sabihan ka ng laro tungkol sa mga nangyayari habang wala ka, bilang browser notification o bilang mensahe sa Discord. I-set up ito sa Options sa ilalim ng Notifications.</p>
+        <h2 id="channels">Mga channel</h2>
+        <ul>
+        <li><b>Browser notification:</b> pindutin ang "Enable on this device" at payagan ang mga notification kapag itinanong ng browser. Kada device ito; ulitin sa bawat device na gusto mo. Kung hinaharang ng browser ang mga notification o hindi ito sinusuportahan, sasabihin ito ng page.</li>
+        <li><b>Discord:</b> ilagay ang Discord webhook URL ng isang channel na kontrolado mo, pagkatapos i-save ang settings mo. Ipo-post ng laro ang mensahe roon.</li>
+        </ul>
+        <p>Gamitin ang "Send test notification" para tingnan kung gumagana ito. I-save muna ang settings para magamit ang bagong webhook.</p>
+        <h2 id="events">Ano ang maaari mong ipaalam</h2>
+        <p>Lagyan ng tsek ang mga event na gusto mo sa ilalim ng "Notify me about":</p>
+        <ul>
+        <li>Papasok na atake, kasama ang umaatake, pinanggalingan, target at oras ng pagdating</li>
+        <li>Papasok na espionage</li>
+        <li>Nakabalik na sariling fleet</li>
+        <li>Tapos na gusali, tapos na research, tapos na pila ng shipyard</li>
+        <li>Gumising ang hindi aktibong farm target: ang manlalarong na-spy mong hindi aktibo ay aktibo na muli (tingnan ang <a href="game/faq/farm-list">farm list</a>)</li>
+        </ul>
+        <h2 id="notes">Magandang malaman</h2>
+        <p>Tumitingin ang laro ng mga bagong event kada minuto, kaya maaaring dumating ang notification nang kaunti pagkatapos ng mismong event. Iniuulat ang bawat event nang isang beses. Ang babala ng atake ay pagkakataong kumilos, halimbawa sa pamamagitan ng fleet save, tingnan ang <a href="game/faq/fleet-saving">pagliligtas ng fleet</a>.</p>
+    '8':
+      title: "Read-only na player API"
+      body: |-
+        <p>Mababasa ng mga script at tool ang sarili mong datos mula sa laro gamit ang API token. Read-only ang API: hindi nito kailanman mababago ang anuman sa account mo. Pamahalaan ang mga token sa API tokens page.</p>
+        <h2 id="token">Paglikha ng token</h2>
+        <ol>
+        <li>Bigyan ng pangalan ang token (hanggang 40 karakter) at pumili ng hindi bababa sa isang scope: <b>reports</b> (ang sarili mong spy at combat report) o <b>empire</b> (mga planeta, resources, gusali, barko at depensa).</li>
+        <li>Pindutin ang Create token at kopyahin agad ang token. Isang beses lang ito ipinapakita; tanging hash ang itinatago ng laro at hindi na ito maipapakita muli.</li>
+        </ol>
+        <p>Hanggang 5 aktibong token ang maaari mong magkaroon. I-revoke ang token anumang oras; hihinto sa paggana ang mga tool na gumagamit nito. Ipinapakita rin ng page kung kailan huling ginamit ang bawat token.</p>
+        <h2 id="use">Paggamit nito</h2>
+        <p>Ipadala ang token bilang bearer token sa <code>Authorization</code> header. JSON ang mga sagot. Nasa ilalim ng <code>/api/v1/</code> sa address ng laro ang mga route:</p>
+        <table class="faq-table">
+        <tr><th>Route</th><th>Scope</th><th>Ibinabalik</th></tr>
+        <tr><td><code>GET /me</code></td><td>wala</td><td>ID ng manlalaro, pangalan, universe, puntos at ranggo</td></tr>
+        <tr><td><code>GET /empire</code></td><td>empire</td><td>Lahat ng planeta at buwan na may coordinate, field, resources, produksyon kada oras, gusali, barko at depensa</td></tr>
+        <tr><td><code>GET /reports/spy</code>, <code>GET /reports/combat</code></td><td>reports</td><td>Ang sarili mong mga report, pinakabago muna. Opsyonal na query: <code>since</code> (unix time) at <code>limit</code> (1 hanggang 50)</td></tr>
+        </table>
+        <h2 id="limits">Mga limitasyon</h2>
+        <p>60 request kada minuto at token. Lampas doon, ang sagot ay HTTP 429 na may Retry-After header. Iba pang error: 401 para sa hindi kilala o na-revoke na token, 403 para sa na-ban na manlalaro o token na walang kinakailangang scope.</p>
+        <p>Itago nang pribado ang mga token. Sinumang may hawak nito ay makakabasa ng imperyo at mga report mo.</p>

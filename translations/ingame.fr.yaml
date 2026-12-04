@@ -975,6 +975,9 @@ lm_dataPrivacy: Confidentialité des données
 lm_defenses: Défense
 lm_empire: Empire
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Aide sur ce sujet"
+faq_learn_more: "En savoir plus"
 lm_fleet: Flotte
 lm_fleettrader: Ferrailleur Intergalactique
 lm_galaxy: Galaxie

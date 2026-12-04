@@ -1,4 +1,4 @@
-faq_overview: FAQ
+faq_overview: "FAQ"
 faq_intro: "Oyun mekanikleri, kurallar ve menüler hakkında yanıtlar. Arama yapın veya bir kategori seçin."
 faq_search_label: "SSS'de ara"
 faq_search_placeholder: "Soru ve yanıt ara (aramak için / tuşuna basın)"
@@ -17,3 +17,1162 @@ faq_back: "SSS'ye dön"
 faq_copy_link: "Bu bölümün bağlantısını kopyala"
 faq_link_copied: "Bağlantı kopyalandı"
 faq_to_top: "Başa dön"
+faq_start_title: "Buradan başla"
+faq_start_intro: "Oyuna yeni misin? İlk hafta kontrol listesini takip et ve aşağıdaki önerilen makaleleri oku."
+faq_start_reading: "Önerilen okumalar"
+faq_check_title: "İlk hafta kontrol listesi"
+faq_check_intro: "Yeni bir oyuncuyu istikrarlı bir ekonomiye, ilk filoya ve bir koloniye ulaştıran adımlar. Oynadıkça kendiliğinden işaretlenirler; binalar, gemiler ve savunmalar ana gezegeninde sayılır."
+faq_check_done: "%1$s / %2$s tamamlandı"
+faq_check_solar_4: "Solar Enerji Santralini 4. seviyeye yükselt"
+faq_check_solar_4_why: "Yeterli enerji yoksa her maden yavaş çalışır."
+faq_check_metal_6: "Metal Madenini 6. seviyeye yükselt"
+faq_check_metal_6_why: "Metal hemen hemen her bina ve gemi için gerekir."
+faq_check_crystal_4: "Kristal Madenini 4. seviyeye yükselt"
+faq_check_crystal_4_why: "Kristal; araştırmalar, gemiler ve Araştırma Laboratuvarı için gerekir."
+faq_check_deut_2: "Deuterium Sentezleyiciyi 2. seviyeye yükselt"
+faq_check_deut_2_why: "Deuterium filonun yakıtıdır ve birkaç araştırmanın maliyetidir."
+faq_check_robot_2: "Robot Fabrikasını 2. seviyeye yükselt"
+faq_check_robot_2_why: "Tersaneyi açar ve sonraki tüm inşaatları hızlandırır."
+faq_check_lab_1: "Araştırma Laboratuvarını inşa et"
+faq_check_lab_1_why: "Araştırmalar motorları, casusluğu ve Astrofiziği açar."
+faq_check_shipyard_2: "Tersaneyi 2. seviyeye yükselt"
+faq_check_shipyard_2_why: "İlk gemilerin ve savunmaların için gerekir."
+faq_check_combustion_2: "Yanmalı Motor Takımını 2. seviyeye araştır"
+faq_check_combustion_2_why: "Nakliye gemilerini ve sondaları hızlandırır ve Küçük Nakliyeyi açar."
+faq_check_espionage_2: "Casusluk Tekniğini 2. seviyeye araştır"
+faq_check_espionage_2_why: "Casus Sondaları için gerekir ve daha iyi casus raporları verir."
+faq_check_cargo_2: "2 nakliye gemisi inşa et (Küçük veya Büyük Nakliye)"
+faq_check_cargo_2_why: "Kaynakları taşırlar ve sonraki baskınlarında ganimeti taşırlar."
+faq_check_probe_1: "Bir Casus Sondası inşa et"
+faq_check_probe_1_why: "Saldırmadan veya oraya gitmeden önce hedefe bak."
+faq_check_defense_5: "5 Roket Atıcı veya Lazer inşa et"
+faq_check_defense_5_why: "Ucuz savunma (Roket Atıcı, Hafif veya Ağır Lazer) sana yapılan baskınları daha az kârlı hale getirir."
+faq_check_astro_1: "Astrofiziği 1. seviyeye araştır"
+faq_check_astro_1_why: "İkinci bir gezegeni kolonileştirmeni ve keşif göndermeni sağlar."
+faq_check_colony_1: "İlk kolonini kur"
+faq_check_colony_1_why: "Daha fazla gezegen daha fazla üretim ve inşaat alanı demektir."
+faq_check_alliance: "Bir ittifaka katıl"
+faq_check_alliance_why: "İttifaklar yardım, ortak bilgi ve koruma sunar."
+questions:
+  '1':
+    category: "Başlangıç"
+    '1':
+      title: "İlk adımların"
+      body: |-
+        <p>Bir gezegen ve birkaç kaynakla ({v:start_metal} metal ve {v:start_crystal} kristal) başlarsın. Geri kalan her şey üç kaynaktan, metal, kristalden ve deuteriumdan ve madenlerini çalıştıran enerjiden inşa edilir.</p>
+        <h2 id="order">Mantıklı bir başlangıç</h2>
+        <ol>
+        <li>Önce <b>Solar Enerji Santrali</b>. Enerji olmadan madenler düzgün çalışmaz.</li>
+        <li>Sonra <b>Metal Madeni</b>, ardından <b>Kristal Madeni</b>. Metal hemen hemen her şey için gerekir; başta diğer madenlerin birkaç seviye önünde tut.</li>
+        <li><b>Deuterium Sentezleyici</b>. Deuterium filo yakıtıdır ve birkaç önemli bina ile araştırma için gerekir.</li>
+        <li>İnşaat yavaşlamaya ya da ilk araştırmalar açılmaya başladığında <b>Robot Fabrikası</b> ve <b>Araştırma Laboratuvarı</b>.</li>
+        <li>Birkaç Küçük Nakliye ve biraz savunma için <b>Tersane</b>.</li>
+        </ol>
+        <h2 id="queues">Kuyruklar</h2>
+        <p>Binalar, araştırma ve tersanenin her birinin kendi kuyruğu vardır; böylece aynı anda inşa edebilir, araştırma yapabilir ve gemi üretebilirsin. Kuyruklar gezegen başına {v:queue_build} bina, {v:queue_research} araştırma ve {v:queue_shipyard} tersane siparişi tutar.</p>
+        <h2 id="progress">İlerleme nasıl ölçülür</h2>
+        <p>Puanın, yatırdığın kaynaklardan gelir; her {v:points_per} kaynak birimi için 1 puan (bkz. <a href="game/faq/11/3">İstatistikler ve puanlar</a>). <a href="game/faq/1/3">Öğretici</a>, ilk adımlarda sana rehberlik eder ve ödüller verir.</p>
+    '2':
+      title: "Neyi nerede bulursun"
+      body: |-
+        <p>Yan panel her sayfayı gruplar. En önemlileri:</p>
+        <table class="faq-table">
+        <tr><th>Sayfa</th><th>Ne için</th></tr>
+        <tr><td>Overview</td><td>Gezegenlerin, çalışan kuyrukların ve gelen veya giden filoların.</td></tr>
+        <tr><td>Resources</td><td>Saatlik üretim, enerji dengesi ve her binanın üretim yüzdesi.</td></tr>
+        <tr><td>Buildings, Research, Hangar, Defenses</td><td>İnşaat, araştırma, gemiler ve savunma. Her biri maliyeti, inşa süresini ve gereksinimleri gösterir.</td></tr>
+        <tr><td>Technologies</td><td>Her bina, araştırma, gemi ve savunma için gereksinimleri içeren teknoloji ağacı.</td></tr>
+        <tr><td>Fleet, Galaxy</td><td>Filo gönder; sistemlere göz at, casusluk yap, saldır, geri dönüşüm yap, füze fırlat.</td></tr>
+        <tr><td>Alliance, Friends</td><td>İttifak yönetimi ve arkadaş listesi.</td></tr>
+        <tr><td>Marketplace, Fleet Trader</td><td>Diğer oyuncularla kaynak veya gemi ticareti yap; gemilerini kaynak karşılığında sat.</td></tr>
+        <tr><td>Simulator</td><td>Filo göndermeden önce savaşları test et.</td></tr>
+        <tr><td>Statistics, Records, Hall of Fame</td><td>Sıralamalar, evren rekorları ve en büyük savaşlar.</td></tr>
+        <tr><td>Empire</td><td>Tüm gezegenlerin ve aylarının tek bir tabloda.</td></tr>
+        <tr><td>Messages, Notes, Support</td><td>Raporlar ve postalar, kişisel notlar, ekibe destek talepleri.</td></tr>
+        <tr><td>Options, Rules</td><td>Hesap ayarları, tatil modu ve bu evrenin kuralları.</td></tr>
+        </table>
+        <p>Bazı sayfalar yalnızca evren ilgili modülü açtığında görünür; burada anlatılan bir şey yoksa <a href="game/faq/11/4">Destek</a> bölümünden sor.</p>
+    '3':
+      title: "Öğretici ve başarımlar"
+      body: |-
+        <p>Evrende öğretici açıksa, bir öğretici kutusu seni adım adım yönlendirir: ilk madenlerini ve savunmanı inşa et, ilk nakliyeyi gönder, bir oyuncuyu casusluk yap, enkazı geri dönüştür, koloni kur, keşif gönder, bir gezegeni yeniden adlandır, arkadaşlık isteği ya da ittifak başvurusu gönder. Tamamlanan hedefler ödül verebilir; tek tek hedefleri ya da tüm öğreticiyi atlayabilirsin. Ayarlardaki <b>başlangıç arayüzü</b>, öğreticiyi bitirene kadar menüyü kısa tutar.</p>
+        <h2 id="achievements">Başarımlar</h2>
+        <p>Başarımlar sayfası uzun vadeli hedefleri listeler (ilk ay, keşiflerde bulunanlar, büyük savaşlar ve daha fazlası). Oynadıkça kendiliğinden açılırlar.</p>
+    '4':
+      title: "Diğer oyuncular, botlar ve korsan üsleri"
+      body: |-
+        <p>Her evren diğer oyuncularla paylaşılır. Evren ayarlarına bağlı olarak sunucu tarafından yönetilen <b>botlar</b> da oynayabilir. Botlar oyuncularla aynı kurallara uyar; bot baskınları açıksa, aynı sınırlar altında (bash limiti, koruma, tatil modu) keşif yapar, casusluk yapar ve saldırırlar.</p>
+        <h2 id="pirates">Korsan üsleri</h2>
+        <p>Evrende korsan üsleri açıksa, her aktif oyuncu için (son {v:inactive_days} günde çevrimiçi olan ve minimum puanın üzerindeki) bir üs, oyuncunun gezegenlerinden birinin bulunduğu sistemde belirir ve haftada bir yenilenir. Üs, oyuncunun gemilerinin bir kısmını ve birkaç saatlik üretimi tutar; bir üssü yağmalamak yalnızca yarısını değil, tüm kaynakları alır. Pay ve minimum puanı evren ayarları belirler.</p>
+    '5':
+      title: "İlk gün ve ilk hafta"
+      body: |-
+        <p>Bu plan seni sıfırdan istikrarlı bir ekonomiye, küçük bir filoya ve ilk kolonine götürür. FAQ başlangıç sayfasındaki <b>İlk hafta kontrol listesi</b>, aynı adımları kendiliğinden işaretler; böylece neyin kaldığını görebilirsin. Her adımın bir nedeni vardır; kısa açıklama her kontrol listesi satırındadır.</p>
+        <h2 id="day1">1. gün: önce ekonomi</h2>
+        <ol>
+        <li><b>Solar Enerji Santrali</b>'ni 4. seviyeye, ardından <b>Metal Madeni</b>'ni 6. seviyeye ve <b>Kristal Madeni</b>'ni 4. seviyeye yükselt. Önce enerji, yoksa madenler yavaş çalışır; bkz. <a href="game/faq/2/2">Enerji</a>.</li>
+        <li><b>Deuterium Sentezleyici</b>'yi 2. seviyeye yükselt. Deuterium yakıttır ve birkaç araştırma için gerekir.</li>
+        <li><b>Robot Fabrikası</b>'nı 2. seviyeye yükselt. Tersane için gereklidir ve sonraki tüm inşaatları hızlandırır. Sonra bir <b>Araştırma Laboratuvarı</b> (1. seviye) inşa et.</li>
+        <li>Çıkış yapmadan önce kuyrukları uzun işlerle doldur. Zaten harcadığın kaynaklar baskınla alınamaz; bkz. <a href="game/faq/2/3">Depolama ve kaynak koruma</a>.</li>
+        </ol>
+        <h2 id="days">2. ile 4. günler: ilk filo ve araştırma</h2>
+        <ol>
+        <li><b>Tersane</b>'yi 2. seviyeye yükselt ve <b>Yanmalı Motor Takımı</b>'nı 2. seviyeye (Enerji Tekniği 1 gerektirir) ve <b>Casusluk Tekniği</b>'ni 2. seviyeye (Araştırma Laboratuvarı 3. seviye gerektirir) araştır.</li>
+        <li>2 <b>Küçük Nakliye</b> inşa et: kaynaklarını gezegenler arasında taşırlar ve ilerleyen dönemde aktif olmayan oyunculardan ganimet alırlar; bkz. <a href="game/faq/4/1">Filo göndermek</a>.</li>
+        <li>Bir <b>Casus Sondası</b> inşa et (Tersane 3, Yanmalı Motor Takımı 3, Casusluk Tekniği 2). Galaksi görünümünde yakınındaki gezegenlere bak; bkz. <a href="game/faq/6/1">Sondalarla casusluk</a>.</li>
+        <li>Birkaç savunma birimi inşa et, örneğin Roket Atıcılar (Tersane 1). Ucuzdurlar ve saldırgan için karlı olmayan baskınları durdururlar.</li>
+        <li>Madenleri büyütmeye devam et ve bir kaynak dolmadan önce bir depolama binası ekle; bkz. <a href="game/faq/2/1">Kaynaklar ve üretim</a>.</li>
+        </ol>
+        <h2 id="days-5-7">5. ile 7. günler: genişle</h2>
+        <ol>
+        <li><b>Astrofizik</b>'i 1. seviyeye araştır (Casusluk Tekniği 3 ve İmpuls Motor Takımı 3 gerektirir) ve bir <b>Koloni Gemisi</b> gönder. Yeri <a href="game/faq/colony-positions">Koloni konumları</a> yardımıyla seç.</li>
+        <li>Bir <b>ittifaka</b> katıl. Deneyimli oyuncular sorularını yanıtlar ve bir ittifak seni koruyabilir; bkz. <a href="game/faq/9/1">İttifak kurmak ve yönetmek</a>.</li>
+        <li><a href="game/faq/10/1">Acemi korumasını</a> izle: puanların sınırı ({v:noob_points}) geçtiğinde biter, bu yüzden ziyaretçilere hazır ol.</li>
+        </ol>
+        <p>Bitirdin mi? <a href="game/faq/beginner-mistakes">Yeni oyuncuların sık yaptığı hatalar</a> bölümüne geç, <a href="game/faq/fleet-saving">filonu nasıl kurtaracağını</a> ve <a href="game/faq/farming-and-raids">aktif olmayan oyuncuları nasıl baskın yapacağını</a> öğren. <a href="game/faq/1/3">Öğretici</a>, bu adımların çoğu için ödül verir.</p>
+    '6':
+      title: "Yeni oyuncuların sık yaptığı hatalar"
+      body: |-
+        <p>Neredeyse herkes bunlardan bazılarını yapar. Bunlardan kaçınmak günler kazandırır.</p>
+        <h2 id="economy">Ekonomi</h2>
+        <ul>
+        <li><b>Enerji yok.</b> Enerjiden daha fazla maden olduğunda her üretici yavaşlatılır; yani sonuç vermeyen madenler için ödeme yaparsın. Enerji dengesini Resources sayfasında kontrol et; bkz. <a href="game/faq/2/2">Enerji</a>.</li>
+        <li><b>Metali ihmal etmek.</b> Metal hemen hemen her şey için gerekir. Metal Madeni'ni Kristal Madeni'nin birkaç seviye önünde tut.</li>
+        <li><b>Dolu depo.</b> Depo dolduğunda üretim durur. Depo inşa et ya da kaynakları harca; bkz. <a href="game/faq/2/3">Depolama</a>.</li>
+        <li><b>Gece boş kuyruklar.</b> Ortada duran kaynaklar baskınla alınır; uzun bir inşaat ya da araştırma güvendedir ve sen uyurken de çalışmaya devam eder.</li>
+        <li><b>Çok erken filo kurmak.</b> Gemiler gelir getirmez. Önce madenler, sonra nakliye, casusluk ve geri dönüşüm için küçük bir filo.</li>
+        <li><b>Alanları boşa harcamak.</b> Her bina seviyesi, gezegenin sınırlı alanlarından birini kullanır; bkz. <a href="game/faq/2/5">Gezegen alanları ve Terraformer</a>.</li>
+        </ul>
+        <h2 id="fleet">Filo</h2>
+        <ul>
+        <li><b>Çevrimdışıyken filoyu evde bırakmak.</b> Bir gezegende duran filo yok edilebilir ve yağmalanabilir. Gönder onu; bkz. <a href="game/faq/fleet-saving">Filo kurtarma</a>.</li>
+        <li><b>Güçlü bir gezegeni tek bir sondayla casusluk yapmak.</b> Az bilgi alırsın ve sondayı kaybedebilirsin. Daha fazla gönder; bkz. <a href="game/faq/6/1">Sondalarla casusluk</a>.</li>
+        <li><b>Yakıtı kontrol etmemek.</b> %100 hızda uzun uçuşlar çok deuterium harcar. Filo sayfası onaylamadan önce maliyeti gösterir; bkz. <a href="game/faq/4/2">Hız, uçuş süresi ve yakıt</a>.</li>
+        <li><b>Simülasyon olmadan saldırmak.</b> Önce Simulator'ı çalıştır; bkz. <a href="game/faq/5/6">Simülatör ve savaş raporları</a>.</li>
+        <li><b>Senden çok güçlü oyunculara saldırmak.</b> Karşılık verirler ve haydut olabilirsin; bkz. <a href="game/faq/10/1">Acemi koruması ve haydutlar</a>.</li>
+        </ul>
+        <h2 id="research">Araştırma ve planlama</h2>
+        <ul>
+        <li><b>Her şeyi biraz araştırmak.</b> Bir yön seç: önce ekonomi ve Yanmalı Motor Takımı, sonra Astrofizik.</li>
+        <li><b>Kuyrukları görmezden gelmek.</b> Binalar, araştırma ve gemilerin ayrı kuyrukları vardır; üçünü de kullan; bkz. <a href="game/faq/1/1">İlk adımların</a>.</li>
+        <li><b>Kuralları görmezden gelmek.</b> Birden fazla hesap, itme ve ticaret kötüye kullanımı otomatik olarak denetlenir; bkz. <a href="game/faq/10/5">İtme ve ticaret sınırları</a>.</li>
+        <li><b>Yalnız kalmak.</b> İttifaklar yardım, ortak casus raporları ve koruma sunar; bkz. <a href="game/faq/9/1">İttifaklar</a>.</li>
+        </ul>
+        <p>Jargona yabancı mısın? <a href="game/faq/glossary">Sözlüğe</a> bak. Bir haftalık plan <a href="game/faq/first-week">İlk gün ve ilk hafta</a> bölümünde.</p>
+    '7':
+      title: "Oyuncu jargonu sözlüğü"
+      body: |-
+        <p>Oyuncular sohbette, ittifak mesajlarında ve forumlarda birçok kısaltma kullanır. İşte yaygın olanlar, A'dan Z'ye.</p>
+        <table class="faq-table">
+        <tr><th>Terim</th><th>Anlamı</th></tr>
+        <tr><td>ABM</td><td>Balistik füze karşıtı, burada Önleyici Roket, bkz. <a href="game/faq/5/5">Füzeler</a>.</td></tr>
+        <tr><td>ACS</td><td>İttifak Savaş Sistemi: birkaç oyuncu birlikte saldırır ya da savunur; bkz. <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>Astro</td><td>Astrofizik araştırması: koloniler ve keşifler.</td></tr>
+        <tr><td>Bash</td><td>Aynı hedefe tekrar tekrar saldırmak; <a href="game/faq/10/2">bash limiti</a> ile sınırlandırılır.</td></tr>
+        <tr><td>BC</td><td>Savaş Kruvazörü (Battle Cruiser).</td></tr>
+        <tr><td>BS</td><td>Savaş Gemisi (Battleship).</td></tr>
+        <tr><td>Bunker</td><td>Çok savunması ve az kaynağı olan gezegen.</td></tr>
+        <tr><td>CS</td><td>Koloni Gemisi (Colony Ship).</td></tr>
+        <tr><td>DF</td><td>Enkaz alanı, bkz. <a href="game/faq/4/4">Enkaz alanları ve geri dönüşüm</a>.</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Ölüm Yıldızı, en büyük gemi; ayları yok etmek için de kullanılır. RIP = "Parçalar İçinde Huzur".</td></tr>
+        <tr><td>Deut, deuti</td><td>Deuterium.</td></tr>
+        <tr><td>Expo</td><td>Keşif, bkz. <a href="game/faq/8/1">Keşif göndermek</a>.</td></tr>
+        <tr><td>Farm, farming</td><td>Aynı aktif olmayan oyunculara düzenli baskın yapmak, bkz. <a href="game/faq/farming-and-raids">Farming ve baskınlar</a>.</td></tr>
+        <tr><td>FS, fleet save</td><td>Filoyu saldırıya uğramaması için uzaklaştırmak, bkz. <a href="game/faq/fleet-saving">Filo kurtarma</a>.</td></tr>
+        <tr><td>Gala, sys</td><td>galaksi:sistem:konum biçimindeki koordinatlardaki galaksi ve sistem.</td></tr>
+        <tr><td>HC, LC, SC</td><td>Büyük Nakliye (Heavy Cargo) ve Küçük Nakliye (Light Cargo). SC (small cargo), Küçük Nakliye'nin eski adıdır.</td></tr>
+        <tr><td>HF, LF</td><td>Ağır Avcı (Heavy Fighter) ve Hafif Avcı (Light Fighter). Aşağıdaki "lf" ile karıştırma.</td></tr>
+        <tr><td>(i), (I)</td><td>{v:inactive_days} gündür / {v:inactive_long_days} gündür aktif değil, bkz. <a href="game/faq/11/2">Hareketsizlik</a>. Aktif olmayan oyuncular genellikle farming hedefleridir.</td></tr>
+        <tr><td>IPM</td><td>Gezegenler Arası Füze (Interplanetary Missile).</td></tr>
+        <tr><td>Lab</td><td>Araştırma Laboratuvarı.</td></tr>
+        <tr><td>MSE</td><td>Metal Standart Borsası: kristal ve deuteriumu metal cinsinden değerlendirir; kaynakları ve ticaretleri karşılaştırmak için kullanılır.</td></tr>
+        <tr><td>Moonshot</td><td>Bir aya saldırı ya da filo hareketi; genellikle büyük bir savaşla ay şansını artırmak için yapılır, bkz. <a href="game/faq/7/1">Aylar nasıl oluşur</a>.</td></tr>
+        <tr><td>Ninja</td><td>Başka bir oyuncunun almak üzere olduğu enkazı ya da ganimeti kapmak.</td></tr>
+        <tr><td>Noob protection</td><td>Küçük oyuncular için puan bazlı koruma, bkz. <a href="game/faq/10/1">Acemi koruması</a>. Galaksi görünümünde N ile işaretlenir.</td></tr>
+        <tr><td>Outlaw</td><td>Çok daha güçlü birine saldıran ve birkaç gün koruma hakkını kaybeden zayıf oyuncu.</td></tr>
+        <tr><td>Phalanx</td><td>Bir ayda bulunan Radar İstasyonu (Sensor Phalanx), filo hareketlerini gösterir; bkz. <a href="game/faq/7/3">Radar İstasyonu</a>.</td></tr>
+        <tr><td>Push</td><td>Başka bir oyuncuya kaynak ya da gemi beslemek; kurallara aykırıdır, bkz. <a href="game/faq/10/5">İtme</a>.</td></tr>
+        <tr><td>Rec, recs</td><td>Geri Dönüşümcü(ler), bkz. <a href="game/faq/4/4">Geri dönüşüm</a>.</td></tr>
+        <tr><td>Saven</td><td>Filo kurtarma için Almanca.</td></tr>
+        <tr><td>Sat</td><td>Solar Uydu.</td></tr>
+        <tr><td>Spio, probe</td><td>Casus Sondası ya da casusluk görevi, bkz. <a href="game/faq/6/1">Casusluk</a>.</td></tr>
+        <tr><td>VM</td><td>Tatil modu, bkz. <a href="game/faq/10/4">Tatil modu</a>.</td></tr>
+        </table>
+        <p>"lf" bazen "looking for" anlamında da kullanılır, örneğin "lf alliance" (ittifak arıyorum). Anlam bağlama göre değişir.</p>
+  '2':
+    category: "Ekonomi ve binalar"
+    '1':
+      title: "Kaynaklar ve üretim"
+      body: |-
+        <p>Metal, kristal ve deuterium, her gezegendeki madenler tarafından üretilir; buna saatte küçük bir <b>temel gelir</b> eklenir ({v:income_metal} metal ve {v:income_crystal} kristal). Her maden enerji ister.</p>
+        <h2 id="percent">Üretim yüzdesi</h2>
+        <p>Resources sayfasında her üreticiyi %0-100 aralığına ayarlayabilirsin. Düşük ayarlar daha az enerji ve deuterium kullanır (Füzyon Enerji Santrali deuterium yakar) ve daha az üretir. Enerjiyi dengelemek için bunu kullan.</p>
+        <h2 id="factors">Üretimi neler değiştirir</h2>
+        <ul>
+        <li>Maden seviyesi (üretim doğrusal olmayan biçimde artar, maliyet de öyle).</li>
+        <li>Gezegen sıcaklığı: Deuterium Sentezleyicinin çıktısı daha soğuk gezegenlerde daha yüksektir; Solar Uydu ise daha sıcaklarda daha fazla verir.</li>
+        <li>Üretim araştırmaları (Metal, Kristal, Deuterium Üretimi): her biri seviye başına +%2.</li>
+        <li>Evrenin kaynak çarpanı.</li>
+        </ul>
+        <h2 id="full">Dolu depo</h2>
+        <p>Bir gezegenin bir kaynak için üretimi, deposu dolduğunda durur (varsayılan olarak tam kapasitede). Bir baskın ya da keşiften gelen kaynaklar seni bunun üzerine çıkarabilir.</p>
+    '2':
+      title: "Enerji"
+      body: |-
+        <p>Madenler enerji tüketir; Resources sayfası üretilen ve kullanılan enerjiyi gösterir. Tüketim üretimi aşarsa, <b>her üretici</b> normal çıktısının üretilen / gereken oranına düşürülür; yani enerji açığı metal, kristal ve deuteriumun üçüne birden mal olur.</p>
+        <h2 id="sources">Kaynaklar</h2>
+        <ul>
+        <li><b>Solar Enerji Santrali</b>: ucuz, çalışma maliyeti yok. Önce bunu inşa et.</li>
+        <li><b>Füzyon Enerji Santrali</b>: deuterium yakar. Enerji = 30 x seviye x (1.05 + 0.01 x Enerji Tekniği seviyesi)^seviye; Enerji Tekniği bunu daha iyi yapar.</li>
+        <li><b>Solar Uydular</b>: Hangar'da inşa edilirler, alan gerektirmezler; enerjileri gezegenin sıcaklığına bağlıdır. Düşürülebilirler, bu yüzden savaşta gemi sayılırlar.</li>
+        </ul>
+    '3':
+      title: "Depolama ve kaynakları koruma"
+      body: |-
+        <p>Her kaynağın bir depolama kapasitesi vardır (depolama binası olmadan 10.000 birim); bu kapasite Metal Deposu, Kristal Deposu ve Deuterium Tankeri seviyeleriyle hızla artar.</p>
+        <h2 id="stash">Baskınlara karşı koruma</h2>
+        <p>Evren kaynak stash'ini kullanıyorsa, her depo seviyesi gezegendeki o kaynağın günlük üretiminin %1'ini yağmadan korur; en fazla %10'a kadar (depo seviyesi 10). Bunun dışında bir baskın, gezegende bulunan bir kaynağın yarısından fazlasını asla alamaz; bkz. <a href="game/faq/5/2">Ganimet</a>.</p>
+        <p>En iyi koruma yine de çıkış yapmadan önce kaynakları harcamak ya da onları kuyrukta tutmaktır.</p>
+    '4':
+      title: "Bina inşa etmek"
+      body: |-
+        <p>Her seviye, bir öncekinden sabit bir çarpan kadar daha pahalıya mal olur (örneğin Metal Madeni için 1.5 x, Kristal Madeni için 1.6 x, çoğu diğer bina için 2 x); bu yüzden gerçek fiyatları Buildings sayfasında kontrol et.</p>
+        <h2 id="time">İnşaat süresi</h2>
+        <p>Normal evren hızında: (metal + kristal maliyeti) / (2500 x (1 + Robot Fabrikası seviyesi)) saat; her Nanit Fabrikası seviyesi için yarıya iner. Robot Fabrikası aylarda da yardımcı olur. Gemiler (metal + kristal) / (2500 x (1 + Tersane seviyesi)) saatte inşa edilir; yine her Nanit seviyesi için yarıya iner; araştırma <a href="game/faq/3/1">Araştırma</a> bölümünde ele alınır. Evren hız ayarları bunların hepsini ölçekler.</p>
+        <h2 id="cancel">İptal ve yıkım</h2>
+        <p>Bir bina ya da araştırmayı iptal etmek tüm maliyeti geri verir. Bir tersane siparişini iptal etmek %60 geri verir. Bir binayı yıkmak, inşa etmekten çok daha az sürer (yaklaşık %36).</p>
+        <h2 id="catchup">Yetişme</h2>
+        <p>Evrenler bir yetişme mekaniği açabilir: liderin çok gerisinde kalan oyuncular daha ucuz ve daha hızlı inşa eder ve araştırır; yapılandırılmış maksimuma kadar (şu an {v:catchup_percent}&nbsp;%).</p>
+    '5':
+      title: "Gezegen alanları ve Terraformer"
+      body: |-
+        <p>Her gezegenin ve ayın sınırlı sayıda alanı vardır; gezegendeki her bina seviyesi bir alan kullanır (araştırma ve gemiler kullanmaz).</p>
+        <ul>
+        <li><b>Terraformer</b> (yalnızca gezegenler): seviye başına +5 alan, ayrıca her çift seviyede +1 alan; her seviye de kendi alanını kullanır. Enerji ister (tükenmez) ve yıkılamaz.</li>
+        <li><b>Ay Merkez İstasyonu</b> (yalnızca aylar): seviye başına +3 alan, o da kendi alanını kullanır. Bkz. <a href="game/faq/7/2">Ay binaları</a>.</li>
+        </ul>
+    '6':
+      title: "Koloniler"
+      body: |-
+        <p>Boş gezegenleri bir <b>Koloni Gemisi</b> (Colonize görevi) ile kolonileştir. Gemi tüketilir ve yeni koloni olur. Astrofizik araştırmasına ihtiyacın var.</p>
+        <h2 id="limit">Kaç gezegen</h2>
+        <p>Toplam gezegen sayısı (ana gezegen dahil) {v:planets_start} + Astrofizik seviyesi / {v:astro_per_planet}, yukarı yuvarlanmış, en fazla {v:planets_max} gezegendir. Standart ayarlarla şu sonuç çıkar:</p>
+        <p>Seviye 1-2 = 2 gezegen, 3-4 = 3, 5-6 = 4, 7-8 = 5, 9-10 = 6, 11-12 = 7, 13-14 = 8, 15-16 = 9, 17-18 = 10, 19-20 = 11, 21+ = 12.</p>
+        <h2 id="positions">Hangi konumlar</h2>
+        <p>Dış ve iç konumlar daha fazla Astrofizik gerektirir: 4-12 numaralı konumlar seviye 1'den, 3 ve 13 seviye 4'ten, 2 ve 14 seviye 6'dan, 1 ve 15 seviye 8'den itibaren (15 konumlu bir sistem için).</p>
+    '7':
+      title: "Koloni konumları: boyut, sıcaklık ve üretim"
+      body: |-
+        <p>Yeni bir gezegen boyutunu ve sıcaklığını sistemdeki konumundan (1 ila 15) alır. Bu yüzden nereye kolonileştirdiğin, orada kaç bina barındırabileceğini ve hangi kaynaklarda iyi olduğunu belirler. Aşağıdaki değerler standarttır; evrenler bunları değiştirebilir.</p>
+        <h2 id="table">Konuma göre boyut ve sıcaklık</h2>
+        <table class="faq-table">
+        <tr><th>Konum</th><th>En yüksek sıcaklık</th><th>Alanlar</th></tr>
+        <tr><td>1</td><td>220 ile 260 &deg;C</td><td>96 ile 172</td></tr>
+        <tr><td>2</td><td>170 ile 210 &deg;C</td><td>104 ile 176</td></tr>
+        <tr><td>3</td><td>120 ile 160 &deg;C</td><td>112 ile 182</td></tr>
+        <tr><td>4</td><td>70 ile 110 &deg;C</td><td>118 ile 208</td></tr>
+        <tr><td>5</td><td>60 ile 100 &deg;C</td><td>133 ile 232</td></tr>
+        <tr><td>6</td><td>50 ile 90 &deg;C</td><td>146 ile 242</td></tr>
+        <tr><td>7</td><td>40 ile 80 &deg;C</td><td>152 ile 248</td></tr>
+        <tr><td>8</td><td>30 ile 70 &deg;C</td><td>156 ile 252</td></tr>
+        <tr><td>9</td><td>20 ile 60 &deg;C</td><td>150 ile 246</td></tr>
+        <tr><td>10</td><td>10 ile 50 &deg;C</td><td>142 ile 232</td></tr>
+        <tr><td>11</td><td>0 ile 40 &deg;C</td><td>136 ile 210</td></tr>
+        <tr><td>12</td><td>-10 ile 30 &deg;C</td><td>125 ile 186</td></tr>
+        <tr><td>13</td><td>-50 ile -10 &deg;C</td><td>114 ile 172</td></tr>
+        <tr><td>14</td><td>-90 ile -50 &deg;C</td><td>100 ile 168</td></tr>
+        <tr><td>15</td><td>-130 ile -90 &deg;C</td><td>90 ile 164</td></tr>
+        </table>
+        <p><b>İlk kolonin</b> konumunun ortalamasını alır; sonraki her koloni bu aralıkta rastgele bir değer alır. Evrenin boyut faktörü alanları ölçekler. Ana gezegenin bir sistemin ortasına yerleşir ve varsayılan olarak {v:start_fields} alana ve 50 &deg;C sıcaklığa sahiptir.</p>
+        <h2 id="effects">Sıcaklık neyi etkiler</h2>
+        <ul>
+        <li><b>Deuterium Sentezleyici</b>: soğuk daha iyidir. Çıktı (1.44 - 0.004 x sıcaklık) ile çarpılır; yani -100 &deg;C'deki bir gezegen yaklaşık 1.84, 200 &deg;C'dekiler yalnızca 0.64 verir.</li>
+        <li><b>Solar Uydular</b>: sıcak daha iyidir. Her uydu (sıcaklık + 160) / 6 enerji verir; 0 &deg;C'de yaklaşık 27, 200 &deg;C'de yaklaşık 60.</li>
+        <li><b>Metal ve Kristal Madenleri</b> sıcaklığa ya da konuma bağlı değildir. Bazı evrenler konum başına bir kaynak bonusu ekler (varsayılan olarak kapalı).</li>
+        </ul>
+        <p>Alanlar üretimi değiştirmez, ama her bina seviyesi bir alan kullandığından daha büyük bir gezegen daha fazla maden, depo ve Terraformer barındırır; bkz. <a href="game/faq/2/5">Gezegen alanları ve Terraformer</a>.</p>
+        <h2 id="where">Nereye kolonileştirmeli</h2>
+        <ul>
+        <li><b>4 ile 12 arasındaki konumlar</b> Astrofizik seviye 1'den itibaren açıktır ve en fazla alana sahiptir; 7 ile 9 en büyükleridir. Madenler ve ana koloni için iyidir.</li>
+        <li><b>13 ile 15 arasındaki konumlar</b> soğuktur: en iyi Deuterium Sentezleyicileri, ama küçüktürler. 1 ile 3 sıcaktır, uydular için iyidir ve daha fazla Astrofizik gerektirir. Seviyeler için bkz. <a href="game/faq/2/6">Koloniler</a>.</li>
+        <li>Ana gezegenine yakın bir sistem seç: kısa uçuşlar yakıt tasarrufu sağlar.</li>
+        <li>Rastgele bir koloni ortalamadan daha zayıf olabilir. Alanlar Terraformer ile artırılabilir.</li>
+        </ul>
+        <p>Sahip olabileceğin gezegen sayısı Astrofiziğe bağlıdır ({v:planets_start} + seviye / {v:astro_per_planet}, yukarı yuvarlanmış, en fazla {v:planets_max}); bu yüzden her yuva önemlidir: küçük bir gezegene birini boşa harcama. İlk kolonini <a href="game/faq/first-week">ilk hafta</a> ile birlikte planla.</p>
+  '3':
+    category: "Araştırma"
+    '1':
+      title: "Araştırma ve Araştırma Laboratuvarı"
+      body: |-
+        <p>Araştırma <b>Araştırma Laboratuvarı</b>'nda yapılır ve tüm gezegenlerin için sayılır. Laboratuvarın seviyesi ve gereksinimlerin listesi neyi araştırabileceğini belirler; Technologies sayfası bunları gösterir.</p>
+        <ul>
+        <li>Aynı anda yalnızca bir araştırma çalışır (kuyruk {v:queue_research} tutar). Bir araştırma sürerken hiçbir Araştırma Laboratuvarı yükseltilemez.</li>
+        <li>Araştırma süresi = (metal + kristal maliyeti) / (1000 x (1 + laboratuvar seviyesi)) saat, normal hızda. Bir <b>Üniversite</b> bunu kısaltır, varsayılan olarak seviye başına %8.</li>
+        <li><b>Gezegenler Arası Araştırma Ağı</b>, diğer gezegenlerinin laboratuvarlarının yardım etmesini sağlar: her seviye bir laboratuvar daha ekler (araştırmanın kendi laboratuvar gereksinimini karşılayan en yüksek olanlar) ve seviyeleri hesaplamada toplanır.</li>
+        <li>Çalışan bir araştırmayı iptal etmek tüm maliyeti geri verir.</li>
+        </ul>
+    '2':
+      title: "Teknolojiler ne yapar"
+      body: |-
+        <h2 id="fleet">Filo</h2>
+        <ul>
+        <li><b>Bilgisayar Tekniği</b>: seviye başına +1 filo yuvası (1 yuvayla başlarsın).</li>
+        <li><b>Yanmalı / İmpuls / Hiper İtici</b>: o iticiyi kullanan gemiler, seviye başına temel hızın +%10 / +%20 / +%30'u kadar hızlanır. Bazı gemiler belli bir seviyede iticisini değiştirir (örneğin Küçük Nakliye, İmpuls Motor Takımı ile). İmpuls seviyesi füze menzilini de belirler.</li>
+        <li><b>Yakıt Verimliliği</b>: seviye başına -%2 yakıt tüketimi.</li>
+        <li><b>Astrofizik</b>: kolonileri, keşifleri ve kolonileştirilebilir konumları açar; bkz. <a href="game/faq/2/6">Koloniler</a> ve <a href="game/faq/8/1">Keşifler</a>.</li>
+        <li><b>Casusluk Tekniği</b>: daha iyi casusluk raporları; ayrıca gelen filolar hakkında ne göreceğini de belirler.</li>
+        </ul>
+        <h2 id="combat">Savaş</h2>
+        <ul>
+        <li><b>Silah, Kalkan ve Zırhlandırma Tekniği</b>: tüm birimlerin için seviye başına saldırı, kalkan ve zırhta +%10.</li>
+        <li>Lazer, İyon ve Plazma Tekniği silahların kilidini açar; Gravitasyon Araştırması ay yıkımı için gereklidir.</li>
+        </ul>
+        <h2 id="economy">Ekonomi</h2>
+        <ul>
+        <li><b>Enerji Tekniği</b>: Füzyon Enerji Santralinin çıktısını artırır ve birçok teknolojinin önünü açar.</li>
+        <li><b>Metal / Kristal / Deuterium Üretimi</b>: seviye başına +%2 üretim.</li>
+        </ul>
+  '4':
+    category: "Filo ve görevler"
+    '1':
+      title: "Filo göndermek"
+      body: |-
+        <ol>
+        <li><b>Gemileri seç</b>: Fleet sayfasında (ya da Galaksi görünümünden hepsini gönder).</li>
+        <li><b>Hedef ve hız</b>: koordinatları (galaksi:sistem:konum) ve türü gir: gezegen, enkaz alanı ya da ay. Hız %10-100 arasında, 10'ar adımla; yavaş olan daha ucuzdur ama daha uzun sürer.</li>
+        <li><b>Görev ve kargo</b>: o hedef için uygun bir görev seç, gerekirse kaynak yükle ve onayla. Konuşlandırma, Keşif ve Ticaret için ne kadar kalacağını da seçersin.</li>
+        </ol>
+        <p>Sayfa onaylamadan önce uçuş süresini, varış zamanını ve yakıtı gösterir. Filonun uçuşu ödeyebilmesi için gezegende yeterli deuterium olmalıdır.</p>
+        <p>Aynı anda en fazla <b>filo yuvası</b> kadar filo uçurabilirsin: 1 + Bilgisayar Tekniği seviyesi. Keşiflerin kendi sınırı vardır; bkz. <a href="game/faq/8/1">Keşifler</a>.</p>
+    '2':
+      title: "Hız, uçuş süresi ve yakıt"
+      body: |-
+        <ul>
+        <li>Bir filo, en <b>yavaş gemisi</b> kadar hızlı uçar.</li>
+        <li>Gemi hızı = temel hız x (1 + 0.1 / 0.2 / 0.3 x iticinin seviyesi), geminin kullanabildiği en iyi itici için; bkz. <a href="game/faq/3/2">teknolojiler</a>.</li>
+        <li>Uçuş süresi = (3500 / (hız&nbsp;% x 0.1) x karekök(mesafe x 10 / filo hızı) + 10) / evren filo hızı. En az 5 saniyedir.</li>
+        <li>Mesafe, geçilen galaksi ve sistem sayısıyla artar; aynı galaksi ve sistem, başka bir sistemden çok daha kısadır.</li>
+        <li>Yakıt tüketimi, uçuş süresinin azalmasından daha hızlı artar: daha yavaş uçmak deuterium tasarrufu sağlar. Yakıt Verimliliğinin her seviyesi tüketimi %2 düşürür.</li>
+        </ul>
+        <p>Bazı evrenler dairesel çalışır (sistemler ya da galaksiler sarar). Fleet sayfası bunu zaten hesabına katar.</p>
+    '3':
+      title: "Tüm görevlere bir bakış"
+      body: |-
+        <table class="faq-table">
+        <tr><th>Görev</th><th>Hedef</th><th>Ne olur</th></tr>
+        <tr><td>Attack</td><td>başka bir oyuncunun gezegeni ya da ayı</td><td>Savaş; sağ kalanlar ganimetle döner. Bkz. <a href="game/faq/5/1">Savaş</a>.</td></tr>
+        <tr><td>Alliance Attack</td><td>aynısı, grup olarak</td><td>Birkaç oyuncu birlikte saldırır, bkz. <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>Transport</td><td>herhangi bir iskânlı gezegen</td><td>Kaynakları teslim eder ve döner.</td></tr>
+        <tr><td>Deploy</td><td>kendi gezegenlerin ya da ayların</td><td>Gemiler ve kargo orada kalır; dönüş uçuşu yoktur.</td></tr>
+        <tr><td>Hold</td><td>bir ittifak üyesinin ya da arkadaşın gezegeni</td><td>Filo bekler ve gezegeni savunur, bkz. <a href="game/faq/9/4">Hold</a>.</td></tr>
+        <tr><td>Transfer</td><td>bir ittifak üyesinin ya da arkadaşın gezegeni</td><td>Gemileri ve kargoyu verir; geri dönmezler.</td></tr>
+        <tr><td>Spying</td><td>başka bir oyuncunun gezegeni ya da ayı</td><td>Yalnızca sondalardan oluşan bir filo casusluk yapabilir; bkz. <a href="game/faq/6/1">Casusluk</a>.</td></tr>
+        <tr><td>Colonize</td><td>boş bir gezegen konumu</td><td>Koloni Gemisi gerekir, bkz. <a href="game/faq/2/6">Koloniler</a>.</td></tr>
+        <tr><td>Recycle</td><td>enkaz alanı</td><td>Geri Dönüşümcü gerekir, bkz. <a href="game/faq/4/4">Geri dönüşüm</a>.</td></tr>
+        <tr><td>Destroy</td><td>bir ay</td><td>Ölüm Yıldızı gerekir, bkz. <a href="game/faq/7/5">Ay yıkımı</a>.</td></tr>
+        <tr><td>Expedition</td><td>bir sistemin keşif konumu (16)</td><td>Olay çekilişi, bkz. <a href="game/faq/8/1">Keşifler</a>.</td></tr>
+        <tr><td>Trade</td><td>bir sistemin ticaret konumu (17)</td><td>Bir <a href="game/faq/4/6">pazar yeri</a> ticaretinin mallarını teslim eder.</td></tr>
+        <tr><td>Missile attack</td><td>füze menzilindeki bir gezegen</td><td>Füzeler savunmaya çarpar, bkz. <a href="game/faq/5/5">Füzeler</a>.</td></tr>
+        </table>
+        <p>Bir görevin sunulup sunulmadığı hedefe ve evrenin hangi modülleri açtığına bağlıdır. Tatil modundaki oyunculara yönelik düşmanca görevler geri döner.</p>
+    '4':
+      title: "Enkaz alanları ve geri dönüşüm"
+      body: |-
+        <p>Savaşta yok edilen gemiler, hedefin konumunda bir <b>enkaz alanı</b> bırakır. İki taraftaki yok edilen tüm gemilerin metal ve kristal maliyetinin {v:debris_fleet}&nbsp;%'ini içerir, savunma için {v:debris_defense}&nbsp;%; deuterium asla enkaza dönüşmez.</p>
+        <ul>
+        <li>Enkazı toplamak için <b>Geri Dönüşümcüler</b> gönder (Recycle görevi, hedef türü enkaz alanı). Bir filo taşıyabildiği kadarını yükler; metal ve kristal orantılı alınır, kalan enkazda kalır.</li>
+        <li>Herkes bir enkaz alanını toplayabilir. Oraya ilk ulaşan sahip olur.</li>
+        <li>Casusluk sırasında düşürülen sondalar da enkaz bırakır.</li>
+        <li>Geri dönüşüm sayfası ve raporu, kaç Geri Dönüşümcü daha gerektiğini söyler.</li>
+        </ul>
+    '5':
+      title: "Filoları geri çağırmak"
+      body: |-
+        <p>Giden bir filoyu Fleet sayfasında ya da Overview'da geri çağırabilirsin. Döner ve dönmesi için, daha önce uçtuğu süre kadar zamana ihtiyacı olur.</p>
+        <ul>
+        <li>Hedefine ulaştıktan sonra bir filoyu <b>geri çağıramazsın</b> (varış önce çözülür, yani bir savaştan kaçamazsın), keşif filolarını varıştan sonra, ya da gezegenler arası füzeleri.</li>
+        <li>Hold'daki bir filo erken geri çağrılabilir; bu durumda gidişte uçtuğu süre kadar zamana ihtiyacı olur.</li>
+        <li>Bir ACS saldırısının kurucusu geri çağırırsa, tüm grup geri çağrılır. Katılan filolar yalnızca kendilerini geri çağırır.</li>
+        </ul>
+    '6':
+      title: "Filo Tüccarı, pazar yeri ve transferler"
+      body: |-
+        <h2 id="dealer">Filo Tüccarı</h2>
+        <p>Filo Tüccarı, gemilerini kaynak maliyetinden bir ücret ({v:trade_fee}&nbsp;%) düşülerek satın alır. Yalnızca yapılandırılmış bir gemi listesi satılabilir (varsayılan olarak Küçük Nakliye'den Kruvazör'e kadar, en büyük gemiler hariç). Tatil modunda kullanılamaz.</p>
+        <h2 id="market">Pazar yeri</h2>
+        <p>Oyuncular kaynak ya da gemi sunar ve fiyatlarını başka kaynaklarla belirler. Ticaretler, teklifin sisteminin ticaret konumuna (15 gezegenli sistemlerde 17. konum, Trade görevi) uçan filolarla teslim edilir. Referans fiyatlar son 7 günün tamamlanmış ticaretlerinden türetilir (0.5 ile 5 arasında tutulur).</p>
+        <h2 id="transfer">Transfer</h2>
+        <p>Transfer görevi, bir ittifak üyesine ya da arkadaşa gemi ve kaynak verir. Hiçbir şey geri dönmez.</p>
+        <p>Büyük tek yönlü hediyeler denetlenir; bkz. <a href="game/faq/10/5">İtme ve ticaret sınırları</a>.</p>
+    '7':
+      title: "Filo kurtarma"
+      body: |-
+        <p>Bir saldırı geldiğinde evde duran bir filo yok edilebilir ve gezegen aynı anda yağmalanır. Yolda olan bir filo düşman filosu tarafından vurulamaz; bu yüzden oyuncular çevrimdışı olmadan önce gemilerini uzaklaştırır. Buna <b>filo kurtarma</b> (FS) denir.</p>
+        <h2 id="how">Nasıl kurtarılır</h2>
+        <ul>
+        <li><b>Deploy</b>, kendi gezegenine ya da ayına. Gemiler orada kalır ve dönüş yolculuğuna gerek yoktur; bkz. <a href="game/faq/4/3">Tüm görevlere bir bakış</a>. Bir ay iyi bir hedeftir: orada yağmalanacak bir şey yoktur.</li>
+        <li>Kaynakla birlikte <b>Transport</b>. Bu, kaynaklarını da gezegenden çeker ve filoyu başlangıca geri getirir.</li>
+        <li><b>Expedition</b>: filo saatlerce gitmiş olur ve bir şey getirebilir (ya da korsanlarla karşılaşabilir); bkz. <a href="game/faq/8/1">Keşif göndermek</a>. Varıştan sonra geri çağıramazsın.</li>
+        <li>Geri döneceğini umduğun süreden <b>sonra</b> biten bir uçuş seç ve filonun dönüş süresini tehdidin zamanıyla karşılaştır.</li>
+        </ul>
+        <h2 id="cost">Zamanlama ve deuterium</h2>
+        <p>Bir uçuş deuterium harcar ve yavaş bir uçuş çok daha az harcar. Yakıt tüketimi hızdan daha hızlı artar: aynı rotada %50, %100'ün yakıtının biraz üstünde yarısını, %10 ise yaklaşık %30'unu gerektirir (bkz. <a href="game/faq/4/2">Hız, uçuş süresi ve yakıt</a>). Daha yavaş bir uçuş filoyu da daha uzun süre uzakta tutar; FS'nin amacı budur. Gezegende biraz deuterium tut, yoksa gönderemezsin.</p>
+        <h2 id="caveats">Phalanx, ACS ve geri çağırma</h2>
+        <ul>
+        <li>Bir <b>Radar İstasyonu</b> (Sensor Phalanx), bir gezegenden kalkan ya da ona giden filoları gösterir; bkz. <a href="game/faq/7/3">Radar İstasyonu</a>. Bir saldırgan filonu görebilir ve dönüşünü bekleyebilir. Konuşlandırmalar gösterilmez; giden ve dönen uçuşlar gösterilir.</li>
+        <li>Bir <b>ACS saldırısı</b>, en yavaş filoyla birlikte varır ve tek bir uçuştan daha uzun sürebilir; bkz. <a href="game/faq/9/3">ACS</a>.</li>
+        <li>Filoyu uçuş sırasında <b>geri çağırabilirsin</b>, varıştan sonra değil; bkz. <a href="game/faq/4/5">Filoları geri çağırmak</a>. Geri çağırdığın bir filo, zaten uçtuğu süre kadarda döner.</li>
+        <li>Ay ve Sıçrama Geçidi: Sıçrama Geçidi, iki kendi ayın arasında gemileri anında taşır; bkz. <a href="game/faq/7/4">Sıçrama Geçidi</a>.</li>
+        </ul>
+        <h2 id="tips">İpuçları</h2>
+        <ul>
+        <li>Kaynakları biriktirmek yerine harca: ganimet onlardır. Uzun inşaatları kuyruklara koy.</li>
+        <li>Savunma yerinde kalır ve savaşır; başka yerde kurtarılan bir filo ona yardım etmez. Tatil modu bir hesabı tamamen korur, bkz. <a href="game/faq/10/4">Tatil modu</a>, ama yalnızca hiçbir filo uçmuyorken.</li>
+        </ul>
+  '5':
+    category: "Savaş"
+    '1':
+      title: "Bir savaş nasıl işler"
+      body: |-
+        <p>Saldıran bir filo hedefine ulaştığında, tüm saldıran filolar (ACS katılımcıları dahil) gezegenin kendi savunmasına ve filosuna, orada bekleyen tüm filolarla birlikte karşı savaşır. En fazla <b>6 tur</b> vardır.</p>
+        <ul>
+        <li>Her turda her gemi, rastgele bir düşman gemisine bir kez ateş eder (hızlı ateş ek atışlar ekleyebilir).</li>
+        <li>Bir kalkan atışı önce emer; hedefin kalkanının %1'inden zayıf bir atış geri seker. Kalkanlar her turdan sonra yenilenir, zırhtaki hasar yenilenmez.</li>
+        <li>Bir geminin zırhı = (metal + kristal maliyeti) / 10. Zırhının %70'inin altına düşen gemiler bir sonraki vuruşta patlayabilir; ne kadar hasarlıysa o kadar olasıdır.</li>
+        <li><b>Hızlı ateş</b>: atıcının hedef türü, N değerli hızlı ateş listesindeyse, atıcı (N-1)/N olasılıkla yeniden ateş eder. Teknolojiler sayfasında gösterilir.</li>
+        <li>Silah, Kalkan ve Zırhlandırma Tekniği, saldırıya, kalkana ve zırha seviye başına %10 ekler.</li>
+        <li>Bir turdaki tüm atışlar aynı anda yapılır; turdan sonra 0 zırha ulaşan gemiler kaldırılır.</li>
+        </ul>
+        <h2 id="result">Sonuç</h2>
+        <p>Savunanlar tamamen yok edilirse saldıran kazanır ve yağmalar. 6 turdan sonra iki tarafta da gemi kalırsa savaş berabere biter ve kimse yağmalamaz. Saldıranlar tamamen yok edilirse savunan kazanır. Her turu içeren savaş raporu tüm taraflara gönderilir; her raporun herkese açık bir bağlantısı vardır.</p>
+    '2':
+      title: "Ganimet"
+      body: |-
+        <p>Yalnızca kazanan saldırgan ganimet alır. Sağ kalan saldıran gemilerin boş kargo kapasitesi (casus sondaları sayılmaz) şu sırayla doldurulur:</p>
+        <ol>
+        <li>kapasitenin 1/3'üne kadar metal,</li>
+        <li>kalan kapasitenin yarısı kristal,</li>
+        <li>kalanı deuterium,</li>
+        <li>hâlâ boş kalan alan metalle (yarısı) ve kristalle yeniden doldurulur.</li>
+        </ol>
+        <p>Her kaynak için en fazla <b>gezegendeki stokun yarısı</b> alınabilir. Ek sınırlar: <a href="game/faq/2/3">depodan</a> korunan kısım (etkinse). Çok kötü onur kaydı olan oyuncular yarıdan fazlasıyla yağmalanabilir; bkz. <a href="game/faq/5/7">Onur puanları</a>.</p>
+        <p>Korsan üsleri istisnadır: birini yağmalamak, kapasitenin taşıyabildiği her şeyi alır.</p>
+    '3':
+      title: "Enkaz, gemi enkazı ve Onarım Rıhtımı"
+      body: |-
+        <h2 id="debris">Enkaz</h2>
+        <p>Bkz. <a href="game/faq/4/4">Enkaz alanları ve geri dönüşüm</a>: kaybedilen gemilerin metal ve kristalinin {v:debris_fleet}&nbsp;%'i.</p>
+        <h2 id="wreck">Gemi enkaz alanı</h2>
+        <p>Evrende Onarım Rıhtımı modülü varsa, <b>gezegenin sahibi</b> tarafından kaybedilen gemiler (savunma değil) bir <b>gemi enkaz alanı</b> bırakabilir; ama yalnızca bir seferde çok şey kaybedilmişse: en az {v:wreck_min_units} birim değer ve filonun {v:wreck_percent}&nbsp;%'i. Enkaz, enkaz alanına dönüşmeyen gemilerin kısmını tutar.</p>
+        <h2 id="dock">Onarım Rıhtımı</h2>
+        <p>Bir Onarım Rıhtımı (yalnızca gezegenler) hasarlı gemileri onarabilir: onarım oranı enkazın %24 + seviye^1.5&nbsp;%'i kadardır, en fazla %100. Onarım siparişi gemilerin inşa süresini alır; ancak enkaz ortaya çıktıktan sonra en az 30 dakika ve en fazla 12 saat sürer. 3 gün içinde başlat, sonra onarılan gemileri Onarım Rıhtımı sayfasından hizmete al; unutursan 3 gün sonra otomatik olarak hizmete döner. Enkaz 72 saat sonra sona erer.</p>
+    '4':
+      title: "Savunma"
+      body: |-
+        <ul>
+        <li>Savunma birimleri, gezegendeki tüm filolarla birlikte savaşır. Asla uçmazlar.</li>
+        <li>Bir savaştan sonra, <b>yok edilen savunma kısmen ücretsiz olarak yeniden inşa edilir</b>: bir türden 10'dan fazla birim kaybedildiyse, bunların %60-80'i geri gelir (rastgele); 10 veya daha az kaybedildiyse her birimin %70 şansı vardır.</li>
+        <li>Yeniden inşa edilmeyen savunma varsayılan olarak enkaz bırakmaz.</li>
+        <li>Füzeler, yeniden inşa <b>edilmeyen</b> savunmayı yok eder; bkz. <a href="game/faq/5/5">Füzeler</a>.</li>
+        <li>Kalkan Kubbeleri, Dev (Atmosfer) Kalkan Kubbesi ve Orbital Savunma Platformu gezegen başına yalnızca bir kez inşa edilebilir.</li>
+        <li>Gezegendeki Solar Uydular, gemi gibi savaşır ve savunma değil, filo sayılır.</li>
+        </ul>
+    '5':
+      title: "Füzeler"
+      body: |-
+        <p>Bir <b>Füze Silosu</b>'na ihtiyacın var. Varsayılan olarak her seviye 10 yuva tutar; bir Önleyici Roket 1 yuva, bir Gezegenler Arası Roket 2 yuva kullanır.</p>
+        <ul>
+        <li><b>Gezegenler Arası Füzeler</b>, menzil içindeki aynı galaksideki bir gezegenin savunmasına saldırır. Tüketilirler, geri çağrılamazlar ve hasar Silah Tekniğine bağlıdır.</li>
+        <li>Menzil = 5 x İmpuls Motor Takımı seviyesi - 1 sistem (bir evren çarpanı bunu değiştirebilir). Uçuş süresi = (30 + 60 x sistem mesafesi) / evren filo hızı saniye.</li>
+        <li><b>Birincil hedef</b> seç: o savunma türü önce vurulur. Aksi halde Roket Atıcılar önce gider.</li>
+        <li><b>Önleyici Roketler</b> gelen füzeleri birebir düşürür; savunan, yakalanan her füze için bir Önleyici kaybeder.</li>
+        <li>Yok edilen savunma yeniden inşa edilmez.</li>
+        <li>Füze saldırıları, evren bunu kapatmadıkça bash limitlerine dahil edilir.</li>
+        </ul>
+    '6':
+      title: "Simülatör ve savaş raporları"
+      body: |-
+        <p><b>Simulator</b>, girdiğin teknolojiler ve filolarla bir savaş çalıştırır ve sonucu ile kayıpları gösterir. Casusluk raporları tek tıkla oraya bağlanır. Simüle edilen savaşlar gerçekler gibi kurallara uyar, ama rastgelelik (hızlı ateş, patlamalar) sonuçların gerçek savaştan biraz farklı çıkabileceği anlamına gelir; tahmin için birkaç kez çalıştır.</p>
+        <p>Gerçek savaş raporları mesajlarında saklanır ve herkese açık bir bağlantıya sahiptir; bu yüzden onları paylaşabilirsin. Onur Salonu, evrenin en büyük savaşlarını listeler.</p>
+    '7':
+      title: "Onur puanları"
+      body: |-
+        <p>Evren onur puanlarını kullanıyorsa, adil 1 vs 1 savaşlar her iki oyuncuya da onur puanı verir; açıkça daha zayıf bir oyuncuya saldırmak ise saldırgana puan kaybettirir.</p>
+        <ul>
+        <li><b>Onurlu</b> (ikisi de kazanır): saldıranın puanı savunandan fazla değildir ve askerî olarak iki katından fazla güçlü değildir; ya da savunan bilinen bir haydut.</li>
+        <li><b>Onursuz</b> (saldıran puan kaybeder): saldıranın askerî puanı savunanın iki katından fazladır (ve fark 10 puandan fazladır), savunanın onur sıralaması iyiyken.</li>
+        <li>Etkin olmayan oyuncularla, ittifak üyeleriyle ve arkadaşlarla yapılan savaşlar nötrdür. Aynı iki oyuncu, 24 saat içinde en fazla {v:honor_pair_cap} savaştan onur kazanabilir.</li>
+        </ul>
+        <h2 id="effects">Etkileri</h2>
+        <ul>
+        <li>Yüksek onur (500 puan ve evrenin ilk %30 / %20 / %10'unda bir yer) uçuş yakıtını %5 / %12 / %20 azaltır.</li>
+        <li>Çok düşük onur (-500 puan veya daha kötü, alt %30 / %20 / %10) saldırganların stokunun yarısı yerine %60 / %80 / %100'üne kadar yağma yapabileceği anlamına gelir. Bkz. <a href="game/faq/5/2">Ganimet</a>.</li>
+        </ul>
+    '8':
+      title: "Farming ve baskınlar"
+      body: |-
+        <p><b>Farming</b>, aynı etkin olmayan oyuncuları tekrar tekrar baskın yapmaktır. Gezegenleri hâlâ üretir, ama kimse kaynakları toplamaz; bu yüzden bir kargo filosu onları alabilir. Erken oyundan sonra büyümenin olağan yoludur.</p>
+        <h2 id="find">Hedef bulmak</h2>
+        <ul>
+        <li>Galaksi görünümünde <b>(i)</b> ile işaretli oyuncular 7 gündür, <b>(I)</b> ile işaretlenenler 28 gündür uzaktadır; bkz. <a href="game/faq/11/2">Hareketsizlik</a>. Galaksi filtreleri yalnızca etkin olmayan oyuncuları gösterebilir ve tatil modunu gizleyebilir.</li>
+        <li>Onları casusluk yap. Rapor kaynakları gösterir; yeterli sonda varsa filoyu ve savunmayı da. Yenemeyeceğin savunma ya da gemileri olan hedefleri atla; <a href="game/faq/5/6">Simülatör</a> ile test et. Ayrıntılar için bkz. <a href="game/faq/6/1">Sondalarla casusluk</a>.</li>
+        <li>Korunan (N ya da S) ya da tatil modundaki oyunculara saldırılamaz; bkz. <a href="game/faq/10/1">Acemi koruması</a>. Etkin oyuncuların gezegenleri savunulabilir, bu yüzden her saldırıdan önce raporu yeniden kontrol et.</li>
+        </ul>
+        <h2 id="cargo">Kargo hesabı</h2>
+        <p>Kazanan bir saldırgan, her kaynaktan gezegendeki en fazla <b>yarısını</b> alabilir; bu, hayatta kalan gemilerin boş kapasitesiyle sınırlıdır, bkz. <a href="game/faq/5/2">Ganimet</a>. Varsayılan kapasiteler: Küçük Nakliye 5.000, Büyük Nakliye 25.000, Geri Dönüşümcü 20.000, Kruvazör 800, Savaş Gemisi 1.500; Casus Sondaları hiçbir şey taşımaz.</p>
+        <p>Örnek: bir gezegende 200.000 metal, 100.000 kristal ve 50.000 deuterium var. En fazla 100.000 + 50.000 + 25.000 = 175.000 alabilirsin; bu da 35 Küçük Nakliye ya da 7 Büyük Nakliye gerektirir. Metal önce yüklenir (kapasitenin üçte birine kadar) ve kalan boşluk metal ve kristalle doldurulur; bu yüzden biraz büyük bir filo zarar vermez. Kabaca ihtiyacın olanı gönder: boş alan boşa harcanmış yakıttır. Casusluk görevinin raporu ve farm listesi, gereken gemileri gösterir.</p>
+        <h2 id="profit">Kâr ve yakıt</h2>
+        <p>Seferin deuteriumunu ganimetten düş. En yavaş hızda en yakın hedefler en ucuzdur; bkz. <a href="game/faq/4/2">Hız, uçuş süresi ve yakıt</a>. Filo ve savunması olmayan bir gezegene karşı hiçbir şey kaybetmezsin. İki tarafta da gemi yok olursa, Geri Dönüşümcülerin toplayabileceği bir enkaz alanı oluşur; bkz. <a href="game/faq/4/4">Enkaz alanları ve geri dönüşüm</a>.</p>
+        <h2 id="bash">Bash limiti</h2>
+        <p>Aynı gezegene 24 saat içinde en fazla <b>{v:bash_planet} kez</b> saldırabilirsin; etkin olmayan hedefler kapsam dışıdır, bkz. <a href="game/faq/10/2">Bash limiti</a>. Etkin olmayan oyuncular bazen bir süre sonra geri çevrimiçi olur: her baskından önce durumu kontrol et. Baskından hemen önce tekrar casusluk yap.</p>
+        <p><a href="game/faq/farm-list">Farm listesi</a>, her hedefin en son casus raporunu ganimet, savunma ve gereken gemilerle birlikte tutar; böylece bir tıkla baskın gönderebilirsin. Jargon hakkında daha fazlası <a href="game/faq/glossary">Sözlük</a>te; kendi filonu güvende tutmak istiyorsan <a href="game/faq/fleet-saving">Filo kurtarma</a> bölümünü oku.</p>
+  '6':
+    category: "Casusluk"
+    '1':
+      title: "Sondalarla casusluk"
+      body: |-
+        <p>Casusluk görevini <b>yalnızca Casus Sondalarından</b> oluşan bir filo kullanabilir. Mesajlarında bir rapor alırsın ve hedefe yabancı bir filonun görüldüğü bildirilir.</p>
+        <h2 id="level">Rapor neyi gösterir</h2>
+        <p>Kaynaklar her zaman görünür. Başka neyin göründüğü sondaların sayısına ve iki oyuncunun Casusluk Tekniği seviyelerine bağlıdır (senin <i>s</i>, hedefin <i>t</i>): filolar için gereken sonda n0 = (|s - t|)^2'dir, senin seviyen daha yüksekse negatiftir. Depo için n0 + 1 sonda, binalar için n0 + 3 ve araştırma için n0 + 5 gerekir. İhtiyacın olduğunu düşündüğünden daha fazla gönder.</p>
+        <h2 id="risk">Karşı casusluk</h2>
+        <p>Hedef gezegen sondaları vurabilir. Şans yüzde olarak = 2^(t - s) x sonda x (gezegendeki gemiler ve savunma) x 0.0025, en fazla 100. Gemisi ya da savunması olmayan gezegenler asla ateş etmez. Kaybedilen sondalar enkaz bırakır. Rapor her durumda iletilir.</p>
+        <p>Bir casusluk raporu, hedefin verileri önceden doldurulmuş olarak Simulator'a bir bağlantı içerir.</p>
+    '2':
+      title: "Gelen filolarda ne görürsün"
+      body: |-
+        <p>Kendi Casusluk Tekniği seviyen, Overview'ın sana gelen yabancı filolar hakkında ne gösterdiğini de belirler:</p>
+        <ul>
+        <li>Seviye 0-1: yalnızca bir filonun yaklaştığı.</li>
+        <li>Seviye 2-3: kaç gemi olduğu.</li>
+        <li>Seviye 4-7: hangi gemi türleri olduğu.</li>
+        <li>Seviye 8 ve üzeri: her türden kaçar tane olduğu.</li>
+        </ul>
+        <p>Evren bu modülü açtıysa, diğer oyuncuların istatistikleri de Casusluk Tekniğine bağlı olabilir.</p>
+  '7':
+    category: "Aylar ve Phalanx"
+    '1':
+      title: "Aylar nasıl oluşur"
+      body: |-
+        <p>Henüz ayı olmayan bir <b>gezegende</b> bir savaştan sonra ay oluşabilir. Şans, o savaşta oluşan <b>100.000 birim enkaz başına {v:moon_per_100k}&nbsp;%</b>'dir (evren çarpanı geçerlidir), evrenin maksimumuna ({v:moon_chance_max}&nbsp;%) kadar. Aylarda asla ay oluşmaz.</p>
+        <ul>
+        <li>Yalnızca o savaşın enkazı sayılır: iki tarafın kaybettiği gemiler ve evren savunmanın enkaz yapmasına izin veriyorsa savunma.</li>
+        <li>Bazı evrenler bir ay oluştuğunda enkaz alanını temizler.</li>
+        <li>Evrenler, ay var olana kadar en yüksek şansta tekrarlanan başarısızlıklardan sonra bir basamaklı bonus ekleyebilir.</li>
+        <li>Ay, hedef gezegenin sahibine aittir. Bir gezegenin yalnızca bir ayı olabilir.</li>
+        </ul>
+        <h2 id="size">Boyut</h2>
+        <p>Çap = karekök(10-20 + 3 x şans %'si) x 1.000 km, evrenin boyut çarpanıyla çarpılır. %20 şansta bu yaklaşık 8.370 ile 8.940 km arasındadır. Yeni bir ayın tam olarak 1 alan için yeri vardır.</p>
+    '2':
+      title: "Ay binaları"
+      body: |-
+        <p>Bir ayda Robot Fabrikası, Tersane, üç depolama binası ve yalnızca ay için olan binaları inşa edebilirsin:</p>
+        <h2 id="base">Ay Merkez İstasyonu</h2>
+        <p>Her seviye 3 alan verir ve bir alan kullanır. Yıkılamaz. Önce bunu inşa et.</p>
+        <h2 id="phalanx">Radar İstasyonu (Sensor Phalanx)</h2>
+        <p>Bkz. <a href="game/faq/7/3">Radar İstasyonu</a>.</p>
+        <h2 id="gate">Sıçrama Geçidi</h2>
+        <p>Bkz. <a href="game/faq/7/4">Sıçrama Geçidi</a>.</p>
+        <p>Aylar kaynak üretmez ve az alanla her şeyi barındıramazlar: inşa etmeden önce alan bütçesini planla.</p>
+    '3':
+      title: "Radar İstasyonu (Sensor Phalanx)"
+      body: |-
+        <p>Bir ayda bulunan Radar İstasyonu, <b>aynı galaksideki</b> bir gezegenin filo hareketlerini menzil içinde gösterir. Aylar taranamaz.</p>
+        <ul>
+        <li><b>Menzil</b> = seviye^2 - 1 sistem (seviye 1 yalnızca kendi sistemini kapsar), evren çarpanıyla çarpılır.</li>
+        <li><b>Maliyet</b>: tarama başına 5.000 deuterium, aydan alınır.</li>
+        <li>Taranan gezegenden kalkan ya da oraya giden filoları görürsün: varışlar, beklemelerin bitişi ve dönüşler. Konuşlandırmalar ve füzeler gösterilmez.</li>
+        <li>Tatil modunda ya da korumadan dolayı saldırabileceğin oyunculara karşı çalışmaz.</li>
+        </ul>
+        <p>Aydan Galaksi görünümünü aç ve menzildeki bir gezegene tıkla.</p>
+    '4':
+      title: "Sıçrama Geçidi"
+      body: |-
+        <p>Sıçrama Geçitleri, gemileri iki kendi ayın arasında anında ve yakıt harcamadan taşır. Kaynaklar taşınamaz.</p>
+        <ul>
+        <li>İki geçidin de hazır olması gerekir. Bir sıçramadan sonra her geçidin bir bekleme süresi vardır: 1. seviyede 60 dakika, her seviyede düşer ve 15. seviyeden itibaren 10 dakikaya iner (evren çarpanı değiştirebilir).</li>
+        <li>Güneş Uyduları sıçrayamaz.</li>
+        </ul>
+    '5':
+      title: "Ayların yok edilmesi"
+      body: |-
+        <p>Filo <b>Ölüm Yıldızları</b> içeriyorsa, aylara karşı <b>Destroy</b> görevi kullanılabilir. Yok etme yalnızca saldırgan savaşı kazandıktan sonra olur.</p>
+        <ul>
+        <li><b>Ayın yok edilme şansı</b> %: (100 - ayın çapının karekökü) x Ölüm Yıldızı sayısının karekökü, en fazla 100. Büyük aylar yok etmek daha zordur.</li>
+        <li><b>Filo için risk</b>: saldıran filo, (çapın karekökü) / 2&nbsp;% şansla kaybedilir; ay yok edilse de edilmese de.</li>
+        <li>Ay yok edildiğinde aydaki filolar gezegene taşınır. Yok edilen ay enkaz bırakmaz.</li>
+        </ul>
+  '8':
+    category: "Keşifler"
+    '1':
+      title: "Keşif göndermek"
+      body: |-
+        <p>Keşifler, herhangi bir sistemin <b>16. konumuna</b> gider (15 gezegenli sistemlerde son gezegenin arkasındaki konum). <b>Astrofizik</b> araştırmasına ihtiyaçları vardır.</p>
+        <ul>
+        <li><b>Yuvalar</b>: Astrofizik seviyesinin karekökünün aşağı yuvarlanmış hali (seviye 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Normal filo yuvalarından ayrıdır.</li>
+        <li><b>Kalış</b>: en fazla Astrofizik seviyesi başına 1 saat (evren çarpanı değiştirebilir).</li>
+        <li>Yalnızca sondalardan oluşan bir filo keşfe çıkamaz.</li>
+        <li>Varıştan sonra bir keşif <b>geri çağrılamaz</b>. Olay, kalış bittiğinde çözülür, sonra filo eve döner.</li>
+        <li>Keşif sonuçları mesajlarında bildirilir ve İstatistiklerine sayılır.</li>
+        </ul>
+    '2':
+      title: "Bir keşifte ne bulunabilir"
+      body: |-
+        <p>Her oyuncu, boşaldığında karıştırılıp yeniden doldurulan kişisel bir desteden olay kartları çeker; bu yüzden zamanla sıklıklar eşleşir. Varsayılan 1.000 kartlık deste (evren değiştirebilir):</p>
+        <table class="faq-table">
+        <tr><th>Olay</th><th>Pay</th><th>Ayrıntılar</th></tr>
+        <tr><td>Kaynaklar</td><td>%37</td><td>Küçük, orta ya da büyük buluntu. Zamanın {v:expo_metal}&nbsp;%'inde metal, {v:expo_crystal}&nbsp;%'inde kristal, {v:expo_deuterium}&nbsp;%'inde deuterium.</td></tr>
+        <tr><td>Gemiler</td><td>%26.4</td><td>Gemiler filona katılır; yalnızca belirli gemi türleri bulunabilir.</td></tr>
+        <tr><td>Hiçbir şey</td><td>%19</td><td>Filo elleri boş döner.</td></tr>
+        <tr><td>Gecikme</td><td>%6.7</td><td>Dönüş 2, 3 ya da 5 saat uzar (küçük, orta, büyük).</td></tr>
+        <tr><td>Korsanlar</td><td>%5.7</td><td>Bir korsan filosuyla savaşırsın.</td></tr>
+        <tr><td>Yabancılar</td><td>%2.6</td><td>Bir yabancı filosuyla savaşırsın.</td></tr>
+        <tr><td>Daha hızlı dönüş</td><td>%2.3</td><td>Dönüş uçuşu %20, %30 ya da %50 kısalır.</td></tr>
+        <tr><td>Kara delik</td><td>%0.3</td><td>Tüm filo kaybedilir.</td></tr>
+        </table>
+        <h2 id="size">Ne kadar bulursun</h2>
+        <p>Kaynak buluntusu filonun değeriyle ölçeklenir (evren sınırına kadar) ve filonun kargo kapasitesiyle sınırlıdır: küçük buluntular bir değer biriminin 10-50 katı, orta 50-100 katı, büyük 100-200 katıdır; kristal buluntuları yarıya, deuterium buluntuları üçte birine bölünür. Büyük buluntular için kargo gemileri getir.</p>
+        <h2 id="depletion">Tükenmiş konumlar</h2>
+        <p>Son 24 saatte aynı koordinata çok sayıda keşif gittiyse, kart "hiçbir şey" olabilir: 10'dan fazla keşif %25 şans, 25'ten fazla %50, 50'den fazla %75 şans verir. Keşiflerini yay.</p>
+  '9':
+    category: "İttifaklar ve ACS"
+    '1':
+      title: "İttifak kurmak ve yönetmek"
+      body: |-
+        <p>Yan paneldeki <b>İttifak</b>'ı aç ve bir etiket ile ad vererek bir tane oluştur (harfler, rakamlar ve boşluklar; ikisi de kullanılmamış olmalı). Bazı evrenler ittifak kurmak için minimum puan ister.</p>
+        <h2 id="manage">Yönetim</h2>
+        <ul>
+        <li><b>Rütbeler</b>: rütbe başına hakları belirle (başvurular, atma, toplu mesaj, ...).</li>
+        <li><b>Üyeler</b>: rütbe ata, üyeleri at, üyelerin en son ne zaman çevrimiçi olduğunu gör.</li>
+        <li><b>Başvurular</b>: alımı aç ya da kapat; başvuruları oku ve yanıtla. Başvuru metni, başvuranlar için bir şablondur.</li>
+        <li><b>Metinler</b>: dış metin herkese açıktır, iç metin yalnızca üyelere.</li>
+        <li>Tüm üyelere ya da seçili rütbelere <b>dairesel mesaj</b>.</li>
+        <li>Diğer ittifaklarla <b>diplomasi</b>, bkz. <a href="game/faq/9/2">Diplomasi</a>.</li>
+        <li>İttifakı başka bir üyeye devredebilir ya da dağıtabilirsin.</li>
+        </ul>
+    '2':
+      title: "İttifak diplomasisi"
+      body: |-
+        <p>İttifaklar birbirlerine anlaşma önerebilir; diğer taraf bunları kabul eder ya da reddeder. Türler: Ana, Kanat, İttifak, Ticaret Anlaşması, Saldırmazlık Paktı, Savaş, Gizli İttifak ve Barış.</p>
+        <p>Anlaşmalar iki ittifak arasındaki ilişkiyi kaydeder. <b>Savaş</b> halindeki ittifaklar arasındaki saldırılar, savaş kabul edildikten bir günden fazla süre geçmişse ve saldıran hedefe bir hesap bağlantısıyla bağlı değilse, bash limitinden muaf olabilir (evren ayarı).</p>
+    '3':
+      title: "Birlikte saldırmak (ACS)"
+      body: |-
+        <h2 id="start">Bir grup başlatmak</h2>
+        <p>Önce <b>Attack</b> görevi ile bir filo gönder. Sonra Fleet sayfasını aç, o filo üzerinde ACS işlevini kullan ve diğer oyuncuları davet et. Davet edilen her oyuncu, aynı koordinata <b>Alliance Attack</b> görevi ile kendi filosunu gönderir.</p>
+        <h2 id="rules">Kurallar</h2>
+        <ul>
+        <li>Grup, en yavaş filoyla birlikte varır.</li>
+        <li>Katılan bir filo, grubu kalan sürenin en fazla <b>%30'u</b> kadar geciktirebilir.</li>
+        <li>Bir grup en fazla {v:acs_players} oyuncudan en fazla {v:acs_fleets} filo alır.</li>
+        <li>Ganimet kapasiteye göre bölünür; tüm katılımcılar savaşa katılır.</li>
+        </ul>
+        <p><b>Dikkat:</b> kurucu geri çağırırsa, tüm grup geri çağrılır.</p>
+    '4':
+      title: "Savunma: Hold ve İttifak Deposu"
+      body: |-
+        <p>Bir ittifak üyesinin ya da arkadaşın gezegenine <b>Hold</b> görevi ile bir filo gönder. 1, 2, 4, 8, 12, 16 ya da 32 saat bekler ve bu süre içinde gezegen saldırıya uğrarsa, savunmacı olarak savaşır. Casusluk raporlarında gezegenin bir parçasıymış gibi görünür.</p>
+        <ul>
+        <li>Yakıt dışında kalkış için ek bir maliyet yoktur.</li>
+        <li>Gezegen başına bekleyen filo ve oyuncu sayısı, evrenin ACS ayarlarıyla sınırlıdır.</li>
+        <li>Bekleyen bir filoyu istediğin zaman geri çağırabilirsin.</li>
+        </ul>
+        <h2 id="depot">İttifak Deposu</h2>
+        <p>Gezegenin sahibi, İttifak Deposu'ndan bekleyen filolara deuterium sağlayabilir; böylece daha uzun kalabilirler: ikmal başına 1 ile (depo seviyesi) saat. Saatlik maliyet, filonun toplam temel yakıt tüketiminin onda biridir, yukarı yuvarlanır. Bir filonun kalan kalış süresi asla 32 saati geçmez.</p>
+    '5':
+      title: "Arkadaşlar"
+      body: |-
+        <p>Arkadaşlar (buddy) Friends sayfasından ya da oyuncu profilinden birbirlerine istek gönderebilir. Arkadaşlar birbirlerine Hold ve Transfer kullanabilir, onur değişikliklerinden muaftırlar ve arkadaş listesinde birbirlerini görürler.</p>
+        <p>Evren bunu açtıysa, 7 günden uzun süre çevrimdışı kalan oyuncular (tatil modu dışında) arkadaş listelerinden ve ittifaklardan otomatik olarak çıkarılır.</p>
+  '10':
+    category: "Koruma ve tatil"
+    '1':
+      title: "Acemi koruması ve haydutlar"
+      body: |-
+        <p>Koruma, <b>puanlara</b> dayanır. Bir oyuncu {v:noob_points} puan ya da daha az puana sahipse <b>ve</b> diğer oyuncunun puanı onunkinin {v:noob_multi} katından fazlaysa korunur. Tüm koruma evren bazında kapatılabilir.</p>
+        <ul>
+        <li>Saldırıları, ittifak saldırılarını, ay yok etmeyi, beklemeyi, casusluğu, füze saldırılarını ve Radar İstasyonu taramalarını kapsar.</li>
+        <li>İki yönde de işler: <i>sen</i> puan sınırının altındaysan ve diğer oyuncunun puanı senin puanının {v:noob_multi} katından fazlaysa, sen de ona saldıramazsın (evren haydut sistemini kullanmıyorsa, aşağıya bak).</li>
+        <li>Koruma, yasaklı oyuncular için geçerli değildir ve evrene bağlı olarak {v:inactive_days} gündür çevrimdışı olanlar için de geçerli değildir.</li>
+        <li>Galaksi görünümü korumalı oyuncuları işaretler (N = zayıf, S = güçlü).</li>
+        </ul>
+        <h2 id="outlaw">Haydutlar</h2>
+        <p>Evren haydut sistemini kullanıyorsa, zayıf bir oyuncu yine de çok daha güçlü birine saldırabilir. Bu durumda <b>haydut</b> olur: koruma ona 2 gün (ilk kez) ya da 7 gün (her seferinde) uygulanmaz, böylece güçlü oyuncu karşılık verebilir.</p>
+    '2':
+      title: "Bash limiti"
+      body: |-
+        <p>Bash limiti, aynı hedefe tekrarlanan saldırıları durdurur. Aynı <b>gezegene 24 saatte en fazla {v:bash_planet} kez</b> saldırabilirsin (0 = sınır yok); oyuncu başına bir sınır da ayarlanabilir (şu an {v:bash_user}, 0 = kapalı). Evren kapatmadıkça füze saldırıları sayılır.</p>
+        <ul>
+        <li>Bir ACS grubunun birkaç filosu tek bir saldırı sayılır.</li>
+        <li>Tek sondayla casusluk sayılmaz.</li>
+        <li>Etkin olmayan hedefler ({v:inactive_days} gün) korunmaz.</li>
+        <li>Evrende "savaşlar bash limitini kaldırır" seçeneği varsa, savaştaki ittifaklar arasındaki saldırılar da sayılmaz.</li>
+        </ul>
+    '3':
+      title: "Yeniden inşa koruması"
+      body: |-
+        <p>Varsayılan olarak kapalıdır. Evren bunu açarsa (acemi koruması gerektirir), tek bir savaşta ana varlıklarının çoğunu kaybeden bir oyuncu <b>yeniden inşa koruması</b> alır: filosunun ve savunmasının değerinin %70'inden fazlası ya da taşıma kapasitesinin %80'inden fazlası, ve acemi koruması sınırını izleyen asgari bir değerin üzerinde (en fazla 5.000.000 birim).</p>
+        <ul>
+        <li>Savaştan 3 saat sonra başlar (kendisine saldıran oyuncular için 6 saat) ve savaştan 48 saat sonra biter. Bu süre boyunca ona saldırılamaz.</li>
+        <li>Oyuncu bunu erken bitirebilir.</li>
+        <li>En fazla ayda bir kez tetiklenir ve tüm rakipler kaybedene bağlı değilse (aynı IP, cihaz ya da çoklu grup, ittifak, arkadaş) tetiklenmez.</li>
+        </ul>
+    '4':
+      title: "Tatil modu"
+      body: |-
+        <p>Tatil modu, sen uzaktayken hesabını dondurur. <b>Options</b> altında etkinleştir.</p>
+        <ul>
+        <li>Uçan <b>filo</b> olmamalıdır.</li>
+        <li>Tüm gezegenlerde üretim durur; kuyrukların duraklar ve sen döndüğünde devam eder. Gezegenlerinde bekleyen filolar eve gönderilir.</li>
+        <li>Sana yönelik düşmanca görevler geri döner (saldırılar, casusluk, füzeler).</li>
+        <li>Yalnızca minimum süre ({v:vmode_hours} saat) geçtikten sonra çıkabilirsin.</li>
+        <li>Döndüğünde, üretim tüm gezegenlerde %100 ile yeniden başlar. Uzaktayken hiçbir şey üretilmez.</li>
+        <li>Evren bunu açtıysa, {v:inactive_long_days} gündür çevrimdışı olan tatil modundaki oyuncular bu moddan çıkarılır.</li>
+        </ul>
+        <p>Uzun süre etkin olmayan hesaplar tatilde olsun ya da olmasın hâlâ silinir, bkz. <a href="game/faq/11/2">Hareketsizlik ve hesap silme</a>.</p>
+    '5':
+      title: "İtme ve ticaret sınırları"
+      body: |-
+        <p>İtme, başka bir oyuncuya kaynak ya da gemi beslemek demektir (genellikle ikinci bir hesap). Kurallara aykırıdır ve otomatik olarak denetlenir.</p>
+        <ul>
+        <li>Son 7 günde, o oyuncuya gönderdiğin değer, onun geri gönderdiğinden {v:push_limit} (deuterium eşdeğeri olarak) fazlaysa, o oyuncuya bir transport, hold ya da transfer reddedilir.</li>
+        <li>Pazar yeri ticaretleri evrenin itme toleransı içinde kalmalıdır (teklif edilen ve istenen değer birbirine yakın olmalı).</li>
+        <li>Aynı IP, cihaz ya da çoklu gruptaki hesaplar bağlantılı sayılır ve daha sıkı değerlendirilir.</li>
+        </ul>
+        <p>Evrenin kuralları Rules sayfasındadır.</p>
+  '11':
+    category: "Hesap ve ayarlar"
+    '1':
+      title: "Hesap ayarları"
+      body: |-
+        <p>Şunlar için <b>Options</b>'ı aç:</p>
+        <ul>
+        <li><b>Kullanıcı verileri</b>: kullanıcı adı (yalnızca harf ve rakam, 7 günde bir değiştirilebilir), e-posta adresi, yeni şifre (en az 8 karakter; değişiklikler için mevcut şifreni girmelisin), dil, saat dilimi ve tema.</li>
+        <li><b>Genel</b>: gezegenlerin sıralanması, karşılanamayan öğelerin soluklaştırılması, tersane filtreleri, özetlenmiş casusluk raporları, mesaj seçenekleri, özel mesajların engellenmesi ve <b>başlangıç arayüzü</b> (öğreticide ilerledikçe girişleri açan sadeleştirilmiş bir menü).</li>
+        <li><b>Galaksi ve casusluk</b>: Galaksi görünümünden kaç sonda gönderileceği ve bir casus raporunun ne kadar eski olabileceği (taze ya da yakın sayılması için).</li>
+        <li><a href="game/faq/10/4">Tatil modu</a> ve hesap silme ("Tehlike Bölgesi").</li>
+        </ul>
+    '2':
+      title: "Hareketsizlik ve hesap silme"
+      body: |-
+        <ul>
+        <li>Giriş yapmadan <b>{v:inactive_days} gün</b> geçtikten sonra bir oyuncu etkin olmayan (i) olarak gösterilir; <b>{v:inactive_long_days} gün</b> sonra uzun süredir etkin olmayan (I) olarak. Etkin olmayan oyuncular bash limiti kapsamında değildir ve evrene bağlı olarak puan bazlı korumanın da dışındadırlar.</li>
+        <li>Çevrimdışı <b>{v:delete_days} gün</b> geçtikten sonra (evren ayarı, 0 = asla) hesap, gezegenleri ve filolarıyla birlikte otomatik olarak silinir.</li>
+        <li>Silinmeyi Options'tan kendin istersen, en az 7 gün sonra gerçekleşir (evren ayarı); bu süre içinde iptal edebilirsin.</li>
+        </ul>
+    '3':
+      title: "İstatistikler ve puanlar"
+      body: |-
+        <p>Statistics sayfası oyuncuları ve ittifakları toplam puana ve binalara, araştırmaya, filoya ve savunmaya göre sıralar. Bunlar bir takvime göre güncellenir, canlı değildir.</p>
+        <ul>
+        <li>Puan = yatırılan kaynaklar bölü {v:points_per}.</li>
+        <li>İttifak puanları, yalnızca {v:inactive_days} gün içinde çevrimiçi olmuş üyeleri sayar.</li>
+        <li>Records, evrendeki en yüksek bina ve araştırma seviyelerini gösterir.</li>
+        <li>Evren bunu açtıysa, bazı istatistikler yalnızca yeterli Casusluk Tekniğiyle görünür.</li>
+        </ul>
+    '4':
+      title: "Daha fazla yardım"
+      body: |-
+        <!--wiki_url--><h2 id="wiki">Wiki ve topluluk</h2><p><a href="{wiki_url}/wiki/En/Hauptseite" target="_blank">Wiki ana sayfası</a>, <a href="{wiki_url}/wiki/En/Buildorder" target="_blank">inşa sıraları</a>, <a href="{wiki_url}/wiki/En/Saven" target="_blank">filo kurtarma</a>, <a href="{wiki_url}/wiki/En/Expoanleitung" target="_blank">keşifler</a>.</p><!--/wiki_url-->
+        <h2 id="support">Destek</h2>
+        <p>Hesabınla ilgili sorular ya da hatalar: <b>Support</b> sayfasında bir bilet aç. Baskın yapmadan, ticaret yapmadan ya da birden fazla hesap kullanmadan önce <b>Rules</b> sayfasını oku.</p>
+  '12':
+    category: "Etkinlikler ve ilerleme"
+    '1':
+      title: "Evren etkinlikleri"
+      body: |-
+        <p>Evren ekibi, her oyuncu için aynı anda birkaç kuralı değiştiren zamanlı etkinlikler planlayabilir. Bir etkinlik sürerken Overview'da adını ve ne kadar süreceğini gösteren bir banner çıkar. Yaklaşan etkinlikler başlamadan bir süre önce burada duyurulur ({v:events_upcoming_hours} saat önceden). Events sayfası hepsini listeler.</p>
+        <h2 id="effects">Bir etkinlik neyi değiştirebilir</h2>
+        <ul>
+        <li>Keşif buluntuları (daha büyük ya da daha küçük)</li>
+        <li>Filo hızı</li>
+        <li>Filo Tüccarındaki ücret</li>
+        <li>Solar enerji çıktısı</li>
+        <li>İnşaat hızı ve araştırma hızı</li>
+        <li>Korsan gücü ve korsan ganimeti</li>
+        </ul>
+        <p>Her etki, 0.5 ile 3.0 arasında bir çarpandır (1.0 değişiklik yok demektir). Bir etkinlik birkaçını birden değiştirebilir.</p>
+        <h2 id="presets">Hazır etkinlikler</h2>
+        <table class="faq-table">
+        <tr><th>Etkinlik</th><th>Etki</th></tr>
+        <tr><td>İyon fırtınası</td><td>Keşif buluntuları +%25, filo hızı -%15</td></tr>
+        <tr><td>Ticaret fuarı</td><td>Tüccar ücreti -%10</td></tr>
+        <tr><td>Güneş maksimumu</td><td>Solar enerji +%20</td></tr>
+        <tr><td>Korsan dalgası</td><td>Korsanlar %30 daha güçlü, %30 daha fazla ganimetle</td></tr>
+        <tr><td>Hız haftasonu</td><td>İnşaat ve araştırma %50 daha hızlı, filolar %25 daha hızlı</td></tr>
+        </table>
+        <p>Ekip, kendi çarpanlarıyla özel bir etkinlik de oluşturabilir. Bunlar hazır ayarların başlangıç değerleridir; ekip bir etkinlik yayına girmeden önce bunları değiştirebilir.</p>
+        <h2 id="limits">Kurallar</h2>
+        <p>Bir etkinlik en fazla 14 gün sürer ve 90 güne kadar önceden planlanabilir. Bir etkinliğin başlaması ve bitmesi bir haber girdisi oluşturur (ekip isterse bir Discord paylaşımı da). Etkinlikler evrendeki herkese eşit uygulanır. Özellik kapalıysa hiçbir şey değişmez ve hiçbir şey gösterilmez.</p>
+        <p>İlgili: <a href="game/faq/catch-up-and-returning">geç katılanlara artış ve geri dönüş karşılama</a>.</p>
+    '2':
+      title: "Geç katılanlara artış ve geri dönüş karşılama"
+      body: |-
+        <p>Geride kalan ya da uzun bir aradan sonra geri dönen oyunculara iki ayrı yardım sağlanır. Ekip bunların her birini açıp kapatabilir ve aşağıdaki sayıları ayarlayabilir.</p>
+        <h2 id="boost">Geç katılanlara artış</h2>
+        <p>Ortalamanın çok gerisinde kalan genç bir hesap, maden üretimine (metal, kristal ve deuterium) bir bonus alır. Varsayılan olarak:</p>
+        <ul>
+        <li>Bonus birinci günde %{v:catchup_bonus} ile başlar ve kayıttan sonra {v:catchup_days} gün içinde eşit biçimde 0'a iner.</li>
+        <li>Puanların, son 7 günde etkin olan oyuncuların ortalamasının %{v:catchup_threshold}'inin altındayken uygunsun. Ortalama günde bir kez yeniden hesaplanır.</li>
+        <li>Puanların bu eşiği geçtiğinde, artış kalıcı olarak sona erer. Daha sonra puan kaybetmek onu geri getirmez.</li>
+        <li>Botlar bunu asla almaz. Başka bir gerçek hesapla bağlantı paylaşan ya da çoklu hesap grubunda olan hesaplar hiçbir şey alamaz.</li>
+        </ul>
+        <p>Uygulanırken, Resources sayfası "Late-joiner boost +30 % (ends in 9 days)" gibi bir satır gösterir.</p>
+        <h2 id="return">Geri dönüş karşılama</h2>
+        <p>Ekip bunu açtıysa ve {v:returning_days} gün veya daha uzun süre uzakta kaldıktan sonra giriş yaparsan (tatil modunda geçen süre sayılmaz), Overview'da tek seferlik bir özet görürsün:</p>
+        <ul>
+        <li>seni kaç savaşın ilgilendirdiği ve kaçını kaybettiğin</li>
+        <li>önceki ve şimdiki sıralaman</li>
+        <li>çalışan etkinlikler</li>
+        </ul>
+        <p>Ayrıca kısa bir koruma alırsın: {v:returning_protect_hours} saat. Bu süre içinde kimse sana saldıramaz, seni casusluk yapamaz ya da sana füze ateşleyemez. Koruma, sen kendin saldırdığında, casusluk yaptığında ya da füze ateşlediğinde sona erer. En fazla {v:returning_cooldown_days} günde bir kez alabilirsin. Sana hedef almaya çalışan diğer oyuncular, yeni döndüğünü ve geri dönüş koruması altında olduğunu belirten bir not görür.</p>
+        <p>Herkesi etkileyen <a href="game/faq/universe-events">evren etkinlikleriyle</a> karşılaştır.</p>
+    '3':
+      title: "Haftalık sözleşmeler"
+      body: |-
+        <p>Sözleşmeler, her hafta dönen birkaç küçük hedeftir. Her birinin bir ilerleme çubuğu vardır ve tamamlandığında bir Claim düğmesi çıkar. Contracts sayfasından aç.</p>
+        <h2 id="kinds">Sözleşmeler neyi ister</h2>
+        <ul>
+        <li>Keşif göndermek</li>
+        <li>Enkaz alanlarından metal ve kristal geri dönüştürmek</li>
+        <li>Gemi (sondalar ve solar uydular sayılmaz) ya da savunma birimi inşa etmek</li>
+        <li>Yakıt olarak deuterium kullanmak</li>
+        <li>Belirli bir metal ve kristal değerindeki düşman birimleri yok etmek</li>
+        <li>Düşmanlardan kaynak baskını yapmak</li>
+        <li>Gerçek düşmanlara karşı savaşları kazanmak</li>
+        </ul>
+        <p>Hedef puanlarınla ölçeklenir; her tür için bir minimum ve maksimum arasında kalır, bu yüzden küçük bir hesap küçük hedefler alır. Hafta, sunucu saatiyle Pazartesi 00:00'da başlar. Haftada {v:contracts_count} sözleşme alırsın ve ikisi ya da daha fazlaysa, en az biri bir savaş sözleşmesidir.</p>
+        <h2 id="fights">Hangi savaşlar sayılır</h2>
+        <p>Savaş sözleşmeleri yalnızca gerçek rakiplere karşı yapılan savaşları sayar. Karşı tarafın metal ve kristalden en az 10.000 kaybetmiş olması gerekir ve rakip sen, bir ittifak üyesi, bir arkadaş, bir ittifak paktı ortağı ya da aynı bağlantıdaki bir oyuncu olamaz. Korsan üsleri sayılmaz; kendi birimlerinin tarafındaki payı çok küçük olan bir savaş da sayılmaz.</p>
+        <h2 id="rewards">Ödüller, yeniden çekme ve seriler</h2>
+        <ul>
+        <li>Varsayılan olarak ödül kozmetiktir: bir haftanın her sözleşmesini almak bir seri oluşturur. Üst üste dört hafta bir rozet, on iki hafta ikinci bir rozet kazandırır. Bkz. <a href="game/faq/cosmetics">rozetler ve unvanlar</a>.</li>
+        <li>Ekip kaynak ödüllerini de açabilir: bir talep, mevcut gezegenindeki maden üretiminin saatlerini öder ({v:contracts_reward_hours} saat), talep başına bir sınıra kadar.</li>
+        <li>Sevmediğin tamamlanmamış sözleşmeleri değiştirebilirsin. Haftada {v:contracts_rerolls} yeniden çekme hakkın var.</li>
+        <li>Geçen haftanın tamamlanmış sözleşmeleri, hafta bittikten sonra 48 saat boyunca talep edilebilir kalır.</li>
+        </ul>
+        <p>Botlar, yasaklı oyuncular ve tatil modundaki oyuncular yeni sözleşme almaz.</p>
+    '4':
+      title: "İttifak hedefleri"
+      body: |-
+        <p>Bir ittifak haftada bir ortak hedef belirleyebilir. Tüm üyeler doldurmaya yardım eder ve hedefe ulaşıldığında bir mesaj gönderilir ve rozetler kazanılır. Hedef ittifak sayfasında gösterilir.</p>
+        <h2 id="set">Hedef belirlemek</h2>
+        <p>Yalnızca lider ya da ittifak yönetici hakkına sahip bir üye hedef belirleyebilir. İttifakın en az {v:goal_min_members} üyesi olmalıdır. Bir tür seç:</p>
+        <ul>
+        <li><b>Üye keşifleri</b></li>
+        <li>Üyelerin <b>geri dönüştürdüğü kaynaklar</b></li>
+        <li>Üyelerin <b>yok ettiği düşman değeri</b></li>
+        </ul>
+        <p>Hedefin, ittifakla birlikte büyüyen bir minimumu vardır: üye sayısının {v:goal_min_per_member} katı, türün birimiyle çarpılır (1 keşif, 10.000 geri dönüştürülmüş kaynak, 25.000 yok edilmiş değer). Minimumun 100 katından fazla olamaz. Hedef yalnızca henüz ilerleme yokken değiştirilebilir; sonrasında hafta boyunca kilitlenir.</p>
+        <h2 id="progress">İlerleme</h2>
+        <p>Üyeler yaptıklarıyla hedefe otomatik olarak katkıda bulunur: keşifler, geri dönüşüm ve savaşlar. Savaşlar yalnızca <a href="game/faq/contracts">haftalık sözleşmelerdeki</a> gibi gerçek düşmanlara karşı sayılır: kendi ittifakın, arkadaşların, pakt ortakların ya da aynı bağlantıdaki oyuncular değil ve rakip anlamlı bir miktar kaybetmiş olmalıdır.</p>
+        <h2 id="reward">Hedefe ulaşmak</h2>
+        <p>Her üye bir ittifak mesajı alır. İttifak tamamlanan hedeflerin sayısını tutar. Üyeler, en az 7 gün önce ittifaka katıldıkları sürece, 1, 5, 10 ve 25 tamamlanmış hedefte bir rozet alır. Botlar hiçbir şey almaz. Rozetler <a href="game/faq/cosmetics">rozetler ve unvanlar</a> altında gösterilir ve oyunun kendisi üzerinde hiçbir etkisi yoktur.</p>
+        <p>Ekip, ittifak hedeflerini kapatabilir ya da minimum üye sayısını ve minimum hedefi değiştirebilir.</p>
+    '5':
+      title: "Sezonlar"
+      body: |-
+        <p>Sezon, sabit bir gün sayısı ({v:season_days}) boyunca süren bir sıralamadır. Ekonomin sıfırlanmaz. Bir sezon bittiğinde, her kategorideki en iyi oyuncular rozet kazanır ve bir sonraki sezon hemen başlar.</p>
+        <h2 id="categories">Kategoriler</h2>
+        <table class="faq-table">
+        <tr><th>Kategori</th><th>Ne sayılır</th></tr>
+        <tr><td>Raider</td><td>Diğer oyunculardan çalınan kaynaklar</td></tr>
+        <tr><td>Warrior</td><td>Saldırgan olarak yok ettiğin düşman gemilerinin değeri</td></tr>
+        <tr><td>Defender</td><td>Savunan olarak yok ettiğin saldıran gemilerin değeri</td></tr>
+        <tr><td>Explorer</td><td>Keşiflerin sayısı</td></tr>
+        <tr><td>Recycler</td><td>Enkaz alanlarından geri dönüştürülen metal ve kristal</td></tr>
+        </table>
+        <p>Ekip tek tek kategorileri kapatabilir. Season sayfası güncel sıralamayı, senin sıralamanı ve puanlarını, ilk 3'ü ve geçmiş sezonların arşivini gösterir.</p>
+        <h2 id="prizes">Ödüller</h2>
+        <p>Her kategorinin ilk {v:season_badges_top} rozet kazanır. Bir kategorinin birincisi ayrıca bir unvan ve altın bir isim rengi alır. Rozet kazanan herkes bir mesaj alır. Ödüller kozmetiktir: bkz. <a href="game/faq/cosmetics">rozetler ve unvanlar</a>. Ekip, kategori birincileri için bir relic ekleyebilir, bkz. <a href="game/faq/relics">relikler</a>.</p>
+        <h2 id="fair">Neler sayılmaz</h2>
+        <ul>
+        <li>Botlar ve personel asla puan kazanmaz. Rakip olarak botlar, skorun {v:season_bot_factor} %'i kadar sayılır.</li>
+        <li>Aynı ittifaktan oyuncular, arkadaşlar, pakt ortakları ve aynı bağlantıdaki oyuncular arasındaki savaşlar sayılmaz.</li>
+        <li>Küçük savaşlar sayılmaz. Bir savaşın kaybedilen gemilerde ya da ganimette en az {v:season_min_fight} tutarında olması gerekir.</li>
+        <li>Aynı rakibe tekrar tekrar saldırmak giderek azalan getiri sağlar: rakip başına ve sezon başına {v:season_pair_fights} savaş tam sayılır, sonrakiler %10 sayılır. Aynı şey bir günde {v:season_daily_fights} puanlı savaştan sonra da geçerlidir.</li>
+        </ul>
+    '6':
+      title: "Rozetler, unvanlar ve isim renkleri"
+      body: |-
+        <p>Rozetler, unvanlar ve isim renkleri saf övünme amaçlıdır. Üretim, filolar ya da savaşlar üzerinde hiçbir etkisi yoktur. Oyuncu kartında gösterilirler ve seçtiğin unvan ile isim rengi adınla birlikte görünür.</p>
+        <h2 id="sources">Nereden gelirler</h2>
+        <ul>
+        <li><b>Sezonlar</b>: bir kategoride üst sıralamaya rozet; birinci için ayrıca unvan ve "Champion gold" altın isim rengi. Bkz. <a href="game/faq/seasons">sezonlar</a>.</li>
+        <li><b>Haftalık sözleşmeler</b>: her sözleşme talep edildiğinde üst üste 4 ve 12 hafta için seri rozetleri. Bkz. <a href="game/faq/contracts">sözleşmeler</a>.</li>
+        <li><b>İttifak hedefleri</b>: 1, 5, 10 ve 25 tamamlanmış hedef için rozetler. Bkz. <a href="game/faq/alliance-goals">ittifak hedefleri</a>.</li>
+        </ul>
+        <h2 id="choose">Neyi gösterdiğini seçmek</h2>
+        <p>Badges sayfasını aç. Kazandığın her rozeti kaynağıyla birlikte listeler ve sahip olduklarından bir unvan ile bir isim rengi seçmene izin verir (ya da hiçbiri). Save'e bas. Kazanmadığın bir şeyi seçemezsin.</p>
+        <h2 id="switch">Özellik kapalıysa</h2>
+        <p>Ekip rozetleri, unvanları ve renkleri gizleyebilir. Kazandığın ödüller saklanır ve tekrar açıldığında yeniden görünür.</p>
+    '7':
+      title: "Relikler"
+      body: |-
+        <p>Relikler, bir gezegene kalıcı bir bonus veren nadir buluntulardır. Bunları çoğunlukla keşiflerde toplarsın ve Relics sayfasından gezegenlerine takarsın.</p>
+        <h2 id="finding">Relik bulmak</h2>
+        <p>Kaybolmayan (kara delik, savaşta yok edilmiş değil) bir keşif, bir relik için bir kez zar atar. Temel şans, keşfin en yüksek buluntu değerinde %{v:relic_drop}'dir; daha küçük filolar orantılı olarak daha az alır, bu yüzden birkaç küçük keşif neredeyse hiçbir şey bulmaz. Bir şanssızlık koruması, her {v:relic_pity}. relikte nadir ya da daha iyi bir relik garanti eder. Ekip ayrıca bir korsan gemi anasını yok etmek, bir keşif hikayesini bitirmek ya da bir sezon kategorisini kazanmak için relik verebilir.</p>
+        <p>Reliklerin dört nadirlik derecesi vardır: yaygın (common), sıra dışı (uncommon), nadir (rare) ve epik (epic). {v:relic_inventory} tutabilirsin. Sınırı aşan bir buluntu anında relik tozuna dönüşür.</p>
+        <h2 id="slots">Takmak</h2>
+        <p>Her gezegenin dört yuvası vardır: Core Resonator, Fusion Lattice, Nano-Assembler ve Gravitic Vault. Aylar relik tutamaz. Bir relik aynı anda yalnızca bir gezegende bulunur. Bir relik taktıktan, çıkardıktan ya da değiştirdikten sonra {v:relic_cooldown_hours} saat boyunca taşınamaz.</p>
+        <p>Relikler metal, kristal ya da deuterium üretimi, enerji çıktısı, daha kısa inşaat, tersane ya da araştırma süresi, depolama, daha düşük yakıt tüketimi ve daha büyük keşif buluntuları gibi bonuslar verir. Aynı setten relikler set bonusları da verir: bir gezegende iki parçayla ilk bonus, dört parçayla bir sonraki bonus etkinleşir. Gezegen toplamları sayfada gösterilir ve her bonusun bir sınırı vardır.</p>
+        <h2 id="storage">Depolama, toz ve yeniden dövme</h2>
+        <ul>
+        <li>Yanlışlıkla sökülmesin diye bir relik <b>kilitle</b>.</li>
+        <li>Bir relik için relik tozu almak üzere <b>sök</b>. Bu geri alınamaz.</li>
+        <li><b>Yeniden dövme</b>: bir reliğin alt özelliklerinden birini yeniden çekmek için toz ve biraz kaynak harca. Yeni değer daha düşük olabilir.</li>
+        </ul>
+        <p>Özellik kapalıysa, relik bonusları ve düşüşleri durur, ama reliklerin korunur. Ekip düşme şansını, depolama boyutunu, taşıma bekleme süresini ve reliklerin genel gücünü ayarlayabilir.</p>
+    '8':
+      title: "Ödüller (bounty)"
+      body: |-
+        <p>Bir ödül (bounty), başka bir oyuncunun başına kaynak koyar. O oyuncunun filosunun yeterli kısmını yok eden kişi ödülü toplar. Bir tane koymak ya da açık ödülleri ve kendi ilerlemeni görmek için Bounties sayfasını kullan.</p>
+        <h2 id="placing">Ödül koymak</h2>
+        <ol>
+        <li>Hedefin adını ve metal, kristal ve deuterium miktarını gir. Kaynaklar bulunduğun gezegenden alınır.</li>
+        <li>Bahsin %{v:bounty_fee}'i yakılır ve bahsin bir minimumu vardır ({v:bounty_min}).</li>
+        <li>Aynı anda {v:bounty_max_open} açık ödülün olabilir ve aynı hedefe her {v:bounty_cooldown_hours} saatte yalnızca birini koyabilirsin.</li>
+        </ol>
+        <p>Kendini, botları, tatil modundaki ya da yasaklı oyuncuları, sana karşı acemi ya da geri dönüş korumasında olan herkesi ya da arkadaşları (ittifak, buddy, pakt ortakları, bağlı hesaplar) hedef alamazsın. {v:bounty_min_points} puanın altındaki oyuncular da hedef alınamaz. Her reddedilmede aynı kısa yanıtı alırsın; böylece form diğer oyuncuları aramak için kullanılamaz. Tatil modundayken ya da yasaklıyken de ödül koyamazsın.</p>
+        <h2 id="hunting">Toplamak</h2>
+        <p>Bir avcının, hedefin güncel filo değerinin en az %{v:bounty_threshold}'ini yok etmesi gerekir ve en az bahis, ekibin değer oranıyla çarpılmış tutar kadar. Sayfa gereken yok edilmiş değeri ve ilerlemeni gösterir. Biri bunu tamamladığında, ödül avcının ana gezegenine gider ve avcı, koyan ve hedef birer mesaj alır.</p>
+        <h2 id="expiry">Süresi dolması ve iptal</h2>
+        <p>Açık bir ödül {v:bounty_days} gün sürer. Talep edilmeden sona ererse, bahis eksi ücret ana gezegenine geri döner. Ödülü kendin aynı iadeyle iptal edebilirsin, ama yalnızca kimse üzerinde ilerleme kaydetmemişken.</p>
+        <p>Ödüller savaşları teşvik eder; sohbette duyurulan büyük savaşlar için <a href="game/faq/battle-feed">savaş akışına</a> bak.</p>
+    '9':
+      title: "İttifak savaşları"
+      body: |-
+        <p>İki ittifak diplomasi yoluyla savaştaysa, oyun savaş için bir skor tablosu tutar. İttifak sayfası aktif ve geçmiş savaşları gösterir.</p>
+        <h2 id="how">Bir savaş nasıl izlenir</h2>
+        <p>Her iki liderin kabul ettiği bir savaş ilişkisi bir skor tablosu açar. İki ittifağın üyeleri arasındaki her savaş için her taraf puan kazanır:</p>
+        <ul>
+        <li><b>Yok edilen değer</b>: diğer ittifakın kaybettiği metal ve kristal değeri</li>
+        <li><b>Ganimet</b>: alınan kaynaklar (saldıran ittifaklar arasında kafa sayısına göre paylaşılır)</li>
+        <li><b>Savaşlar</b>: sayılan savaşların sayısı</li>
+        </ul>
+        <p>Yalnızca ittifaklardaki gerçek oyuncular sayılır. Minimum kayıp değerinin ({v:war_min_value}) altındaki savaşlar atlanır.</p>
+        <h2 id="end">Bir savaş nasıl biter</h2>
+        <p>Savaş ilişkisi sona erdiğinde skor tablosu kapanır; örneğin kabul edilen bir barışla. Ekip ayrıca gün cinsinden bir azami savaş süresi belirleyebilir (varsayılan olarak sınırsız); bu sürede savaş biter ve savaş ilişkisi kaldırılır. Daha yüksek skora sahip ittifak kazanır; eşit skor berabereliktir. İki ittifakın liderleri ve diplomatları sonuçla ilgili bir mesaj alır.</p>
+        <p>Skor tablosu yalnızca sayar; kimin kimlere saldırabileceğini değiştirmez.</p>
+    '10':
+      title: "Savaş akışı"
+      body: |-
+        <p>Savaş akışı, global sohbette oyuncular arasındaki büyük savaşları duyurur. Her satır iki tarafı adlandırır, kaç birimin kaybedildiğini gösterir ve herkese açık savaş raporuna bir bağlantı verir; böylece neler olduğunu okuyabilirsin.</p>
+        <h2 id="example">Bir satır nasıl görünür</h2>
+        <p>Örneğin: "Alice vs Bob: 2.1M birim kayıp", ardından bir Report bağlantısı. Ekip ayrıca savaşın koordinatlarını da ekleyebilir.</p>
+        <h2 id="rules">Bir savaş ne zaman duyurulur</h2>
+        <ul>
+        <li>İki taraf birlikte en az {v:feed_min_units} birim kaybetmiş olmalıdır.</li>
+        <li>Her iki taraf da oyuncudur. Korsanlara karşı savaşlar duyurulmaz.</li>
+        <li>Sohbet boğulmasın diye saatte en fazla {v:feed_max_per_hour} satır gönderilir.</li>
+        <li>Sohbet modülü ve global kanalı açıktır. Bkz. <a href="game/faq/chat">sohbet</a>.</li>
+        </ul>
+        <p>Satırlar bir oyuncudan değil, sistemden gelir ve yanıtlanamazlar. Neyin kaybedildiğini görmek için raporu aç ve aynı kurulumda kendi filonu test etmek için raporun Simulate düğmesini kullan. Bilinmeyen kelimeler <a href="game/faq/glossary">sözlükte</a> açıklanır.</p>
+    '11':
+      title: "Terk edilmiş alanlar"
+      body: |-
+        <p>Terk edilmiş alanlar, galaksi haritasında rastgele boş yuvalarda sınırlı bir süre için beliren, metal ve kristal içeren kurtarma alanlarıdır. Orada miktarı ve kalan süreyi gösteren bir ipucuyla gösterilirler.</p>
+        <h2 id="collect">Toplamak</h2>
+        <p>Terk edilmiş bir alandan yalnızca geri dönüştürücüler (recycler) toplayabilir. Yuvaya geri dönüşüm görevi ile bir geri dönüştürücü filosu gönder. Filo her şeyi taşıyamazsa, kalan bir sonraki filo için bekler. Alan, boşaltıldığında ya da süresi dolduğunda, içinde kalanla birlikte kaybolur.</p>
+        <h2 id="defaults">Varsayılanlar</h2>
+        <table class="faq-table">
+        <tr><th>Ayar</th><th>Varsayılan</th></tr>
+        <tr><td>Yeni alanlar</td><td>Galaksi başına {v:derelict_per_galaxy}, en fazla {v:derelict_interval_hours} saatte bir</td></tr>
+        <tr><td>Boyut</td><td>{v:derelict_min} ile {v:derelict_max} metal ve aynı aralıkta kristal</td></tr>
+        <tr><td>Ömür</td><td>{v:derelict_lifetime_hours} saat</td></tr>
+        <tr><td>Oyuncu başına günlük sınır</td><td>Toplam {v:derelict_daily_cap} metal ve kristal (0 = sınır yok)</td></tr>
+        </table>
+        <p>Boyutlar ve günlük sınır, evrenin ekonomi hızına göre ölçeklenir. Ekip tüm bu sayıları değiştirebilir ya da özelliği kapatabilir.</p>
+        <p>Yolculuğu diğerleri gibi planla: önce mesafeyi ve deuterium maliyetini kontrol et ve yeterli geri dönüştürücü gönder. Geri dönüşümün temelleri için bkz. <a href="game/faq/farming-and-raids">farming ve baskınlar</a>.</p>
+    '12':
+      title: "Korsan anagemisi"
+      body: |-
+        <p>Korsan anagemisi bir dünya patronudur. Galaksi haritasında rastgele bir boş yuvada ağır bir korsan filosu belirir ve yalnızca birkaç oyuncu bir araya gelerek yenebilir.</p>
+        <h2 id="attack">Ona saldırmak</h2>
+        <ul>
+        <li>En az {v:mothership_min_players} farklı oyuncunun filolarından oluşan bir ittifak savaş grubuna (ACS attack) ihtiyacın var. Aynı bağlantıdaki hesaplar bir kez sayılır.</li>
+        <li>Daha küçük bir grup savaşmaz: filolar zarar görmeden döner ve bir mesaj alırsın.</li>
+        <li>Karşına ne çıkacağını görmek için, diğer tüm korsan üsleri gibi onu casusluk yapabilirsin.</li>
+        </ul>
+        <h2 id="strength">Güç ve ganimet</h2>
+        <p>Bir anagemi, ilk 10 oyuncunun (botlar hariç) ortalama filo değerinin {v:mothership_strength} %'i kadar değerindedir; seviye {v:mothership_tech} sabit silah, kalkan ve zırh teknolojisiyle, kendi araştırmanın ne olduğu fark etmeksizin. Her savaştan gelen hasar birikir. Son gemi yok olduğunda, ganimet her oyuncunun hasar payına göre bölünür ve her katılımcının ana gezegenine ödenir. Ganimet, ilk 10 oyuncunun ortalama üretiminin {v:mothership_loot_hours} saatidir.</p>
+        <h2 id="timing">Zamanlama</h2>
+        <p>Her {v:mothership_interval_days} günde bir ve yalnızca hiçbiri hayatta değilken yeni bir anagemi belirir. Ganimet ödemeden {v:mothership_lifetime_hours} saat sonra ayrılır. Galaksi haritasında gösterilir. Ekip ayrıca katılımcıların bir relik bulmasına izin verebilir, bkz. <a href="game/faq/relics">relikler</a>.</p>
+        <p>Savaşı ittifakında organize et: birlikte yapılacak başka şeyler için bkz. <a href="game/faq/alliance-goals">ittifak hedefleri</a>. Yukarıdaki tüm sayılar ekip tarafından ayarlanabilir ya da özellik kapatılabilir.</p>
+    '13':
+      title: "Keşif hikayeleri"
+      body: |-
+        <p>Zaman zaman bir keşif, normal bir buluntu yerine silik bir sinyal yakalar. Bunu takip etmek, ek keşif konumlarına ve sonunda büyük bir ödüle götürür.</p>
+        <h2 id="chain">Bir hikaye nasıl işler</h2>
+        <ol>
+        <li><b>Sinyal.</b> Keşiflerinin %{v:story_chance}'i (aktif bir hikayesi olmayanlar) bir sinyal yakalar. Rapor, aynı galaksinin başka bir sistemindeki bir konumu, {v:story_range} sistem içinde adlandırır.</li>
+        <li><b>Röle.</b> Bir sonraki keşfini tam olarak o konumda bitecek şekilde gönder. Normal bir sonuç yerine bir röle bulur ve seni ikinci bir konuma yönlendirir.</li>
+        <li><b>Ödül.</b> İkinci konuma ulaşan keşif, izin sonunu bulur: filona savaş gemisi ekleyen bir terk edilmiş taşıyıcı ya da kargo bölmelerini kaynakla dolduran gizli bir depo.</li>
+        </ol>
+        <h2 id="rules">Kurallar</h2>
+        <ul>
+        <li>Her adım için 48 saatin var. Bundan sonra hikaye yok olur.</li>
+        <li>Bir hikaye yalnızca sana aittir ve aynı anda yalnızca birine sahip olabilirsin. Aynı konuma giden diğer oyuncular özel bir şey bulmaz.</li>
+        <li>Ödül, büyük bir keşif buluntusunun {v:story_reward} ile çarpılmış halidir; ama yine de normal keşif sınırları içindedir.</li>
+        <li>Keşfin tam olarak verilen konumda bitmelidir, bu yüzden göndermeden önce koordinatları kontrol et.</li>
+        </ul>
+        <p>Ekip ayrıca son adıma bir relik ekleyebilir, bkz. <a href="game/faq/relics">relikler</a>; şansı, aralığı ve ödül çarpanını değiştirebilir.</p>
+  '13':
+    category: "Araçlar ve topluluk"
+    '1':
+      title: "LYRA, adjutanın"
+      body: |-
+        <p>LYRA, imparatorluğun hakkında yorum yapan yalnızca metin tabanlı bir adjutant. Bulunduğun sayfada küçük bir panelde görünür, gelen saldırılar ve taramalar hakkında uyarır, savaşları ve biten işleri bildirir ve arada bir söz eder.</p>
+        <h2 id="messages">Sana ne söyler</h2>
+        <p>Mesajları kategorilere ayrılır:</p>
+        <ul>
+        <li><b>Bilgilendirici:</b> tehditler (düşman filolar, füzeler, düşman sondaları), savaş, filolar, ekonomi (enerji açıkları, dolu depo), inşaat (biten binalar, araştırmalar, gemiler, boş kuyruklar), imparatorluk (yeni koloniler, boş yuvalar, koruma, tatil), topluluk (ittifak başvuruları, pazar, etkinlikler, sözleşmeler) ve bir dönüş brifingi.</li>
+        <li><b>Sohbet:</b> yaptıklarına tepkiler, küçük konuşmalar, rastgele sözler ve bir süre ekrandan ayrıldıktan sonra boşta kalma yorumları.</li>
+        </ul>
+        <p>Birçok mesaj bir bağlantı ve geri sayım taşır; örneğin yolda olan bir filo için. Bir sayfa aynı anda en fazla üç öğe gösterir.</p>
+        <h2 id="briefing">Dönüş brifingi</h2>
+        <p>Birkaç saat uzakta kaldıktan sonra döndüğünde, olanları özetler: saldırılar, savaşlar, dönen keşifler, geri gelen filolar, biten binalar ve araştırmalar ile yaklaşık ne kadar kaynak üretildiği.</p>
+        <h2 id="settings">Sesini açmak ya da kısmak</h2>
+        <p>Her oyuncu, Options içinde LYRA altından onu kontrol eder. Bir ön ayar seç (Off, Yalnızca bilgilendirici, Balanced, Chatty, Everything) ya da kategorileri kendin işaretle. Varsayılan Balanced'tır. Sohbet sözleri arasındaki minimum süreyi 2 ile 60 dakika arasında seç (varsayılan 10). Imparatorluğunla ilgili raporlar bu süre yüzünden asla geciktirilmez.</p>
+        <p>Ekip LYRA'yı evrenin tamamı için kapatabilir; bu durumda o hiç gösterilmez.</p>
+    '2':
+      title: "Farm listesi"
+      body: |-
+        <p>Farm listesi, casus raporlarını baskınlar için bir çalışma listesine dönüştürür. Keşfettiğin her hedefin en son casus raporunu gösterir; böylece her raporu açmadan en iyisini seçebilirsin. Mesajlar modülü gerektirir.</p>
+        <h2 id="columns">Ne görürsün</h2>
+        <table class="faq-table">
+        <tr><th>Sütun</th><th>Anlamı</th></tr>
+        <tr><td>Koordinatlar, Oyuncu</td><td>Hedef gezegen ve sahibi</td></tr>
+        <tr><td>Etkinlik</td><td>Sahip etkin değilse i ya da I. "awake" etiketi, casusluk yaptığında etkin olmayan ama o zamandan beri çevrimiçi olan bir oyuncuyu işaretler.</td></tr>
+        <tr><td>Rapor yaşı</td><td>Casus raporunun ne kadar eski olduğu</td></tr>
+        <tr><td>Ganimet</td><td>Alabileceğin miktar (stokun yarısı, bkz. <a href="game/faq/raid-planner">baskın planlayıcı</a>)</td></tr>
+        <tr><td>Savunma, Filo</td><td>Görünen savunma ve gemilerin değeri</td></tr>
+        <tr><td>Büyük kargolar</td><td>Tüm ganimeti kaç Büyük Nakliye taşır</td></tr>
+        <tr><td>Mesafe</td><td>Bulunduğun gezegenden</td></tr>
+        </table>
+        <h2 id="use">Onunla çalışmak</h2>
+        <ul>
+        <li>Sıralamak için bir sütun başlığına tıkla. Varsayılan ganimettir, en yüksek önce.</li>
+        <li>Yalnızca etkin olmayan oyunculara, en yüksek savunma değerine ya da en yüksek rapor yaşına (saat olarak) göre filtrele.</li>
+        <li>Her satır için bir saldırı gönderebilir, raporu açabilir ya da tekrar casusluk yapabilirsin.</li>
+        <li>Liste sayfa başına 200 hedef gösterir ve en yeni casus raporlarını kullanır.</li>
+        </ul>
+        <p>Saldırmadan önce tekrar casusluk yap: eski raporlar güncel değildir. Etkin olmayan bir hedef uyandığında bir ping alabilirsin; bkz. <a href="game/faq/notifications">bildirimler</a>. Baskın temelleri: <a href="game/faq/farming-and-raids">farming ve baskınlar</a>.</p>
+    '3':
+      title: "Casus raporlarında baskın planlayıcı"
+      body: |-
+        <p>Her casus raporunda, kargo hesabını senin için yapan bir Raid planner bloğu vardır. Sayılar rapordan ve bulunduğun gezegenden hesaplanır.</p>
+        <h2 id="rows">Ne gösterir</h2>
+        <table class="faq-table">
+        <tr><th>Satır</th><th>Anlamı</th></tr>
+        <tr><td>Ganimet</td><td>Her kaynak stokunun yarısı, bir baskının alabileceği pay</td></tr>
+        <tr><td>Tüm ganimet için kargolar</td><td>Hepsini taşımak için gereken Büyük Nakliyeler</td></tr>
+        <tr><td>Deuterium, gidiş-dönüş</td><td>O kargolarla, tam hızda gidip dönmek için yakıt</td></tr>
+        <tr><td>Net kâr</td><td>Ganimet eksi bu yakıt</td></tr>
+        <tr><td>Filo ve savunma değeri</td><td>Raporun hedefte gösterdiği şey</td></tr>
+        <tr><td>Rapor yaşı</td><td>Verinin ne kadar eski olduğu</td></tr>
+        </table>
+        <p>İki düğme aynı anda harekete geçmeni sağlar: Send attack (hedefi doldurulmuş filo sayfasını açar) ve Spy again.</p>
+        <h2 id="limits">Sınırlar</h2>
+        <ul>
+        <li>Ganimet rakamı, stokun yarısı olan temel payı kullanır. Hedefin onur sıralaması rapora dahil değildir; bu yüzden olası bir bonus ya da indirim hesaba katılmaz.</li>
+        <li>Yakıt, mevcut gezegenden tam hızda hesaplanır. Daha yavaş hızlar daha ucuzdur ve diğer gezegenler farklı mesafeler verir.</li>
+        <li>Planlayıcı bir savaşı tahmin etmez. Rapor savunma ya da gemi gösteriyorsa, savaşı simulatörde test et.</li>
+        <li>Yeni bir üretim tiki, filon varmadan önce stoku değiştirebilir.</li>
+        </ul>
+        <p><a href="game/faq/farm-list">Farm listesi</a>, aynı rakamları tüm hedeflerin için bir arada gösterir. Baskınların nasıl işlediği için bkz. <a href="game/faq/farming-and-raids">farming ve baskınlar</a>.</p>
+    '4':
+      title: "Filo şablonları ve filo kurtarma yardımcısı"
+      body: |-
+        <p>İlk filo sayfasında (gemileri seçtiğin yer) "Fleet templates and fleet save" adlı bir panel vardır. Aynı gemileri her seferinde tıklamanı önler.</p>
+        <h2 id="templates">Şablonlar</h2>
+        <ol>
+        <li>Filo sayfasında istediğin gemileri seç.</li>
+        <li>"Save current selection as template" altına bir ad gir (en fazla 40 karakter) ve Save'e bas. Filo uçabilen gemiler içermelidir.</li>
+        <li>Daha sonra, kayıtlı şablonlar listesinden şablonu seç. Sayfa, o gemiler seçili olarak yeniden yüklenir.</li>
+        </ol>
+        <p>En fazla 20 şablon saklayabilirsin. Yer açmak için birini sil. Bir şablon yalnızca gemi türlerini ve sayılarını hatırlar, hedefi değil.</p>
+        <p>Aynı gemi listesi bir bağlantıda da çalışır: filo sayfası, seçimi önceden doldurmak için <code>202:50,210:2</code> gibi bir listeyi (gemi kimliği ve sayısı) kabul eder.</p>
+        <h2 id="save">Filo kurtarma yardımcısı</h2>
+        <p>"Fleet save" altında panel, bir saldırıdan filonu kurtarmak için hedef önerebilir; bkz. <a href="game/faq/fleet-saving">filo kurtarma</a>. Bulunduğun gezegendeki deuteriumla filonun ulaşabildiği kendi gezegenlerini ve aylarını, uçuş süresi ve yakıt maliyetiyle birlikte listeler ve her öneri için bir Use düğmesi vardır.</p>
+        <p>Ayrıca bir "arrive at" aracı da vardır: varmak istediğin zamanı gir, en yakın hız yüzdesini seçer. En yavaş hızın daha erken mi, en hızlının daha geç mi varacağını sana söyler.</p>
+    '5':
+      title: "Sohbet"
+      body: |-
+        <p>Sohbet düğmesi, en fazla iki kanalı olan bir panel açar. Mesajlar kısa metinlerdir, en fazla 300 karakter.</p>
+        <h2 id="channels">Kanallar</h2>
+        <ul>
+        <li><b>Global:</b> evrendeki herkes. Ekip bu kanalı kapatabilir; bu durumda yalnızca ittifak sohbeti çalışır.</li>
+        <li><b>Alliance:</b> yalnızca kendi ittifakın. Bir ittifakta olman gerekir, aksi halde panel bunu söyler.</li>
+        </ul>
+        <p>Sohbet yeni mesajları düzenli olarak kontrol eder ve okunmamış sayısını gösteren bir rozet gösterir. Mesajlar 7 gün tutulur. Sistem, büyük savaşları da burada yayınlar; bkz. <a href="game/faq/battle-feed">savaş akışı</a>.</p>
+        <h2 id="rules">Global kanalın kuralları</h2>
+        <ul>
+        <li>Hesabın minimum yaşa ({v:chat_min_age_hours} saat) sahip olmalıdır ve ekip bir tane belirlerse minimum puana da.</li>
+        <li>Bağlantılar varsayılan olarak engellidir; ekibin izin verdiği alan adları hariç. Ekip, *** ile değiştirilen yasaklı kelimeler listesi ekleyebilir.</li>
+        <li>Büyük harfle yazma ve aynı mesajı bir dakika içinde tekrarlama.</li>
+        <li>Ekip, mesajların arasındaki saniye sayısı olan bir yavaş mod (slow mode) ayarlayabilir.</li>
+        </ul>
+        <p>İttifak liderleri kendi kanalları için yavaş mod ayarlayabilir (10 saniye ile 5 dakika arası); bu, lidere uygulanmaz. Herkes belli bir hıza sınırlıdır; "slow down" yazısı görürsen biraz bekle.</p>
+        <h2 id="moderation">Engelleme, bildirme, moderasyon</h2>
+        <p>Bir oyuncuyu engellemek (en fazla 200) ya da mesajı spam, hakaret, hile, reklam veya diğer olarak bildirmek için bir mesajın "more" menüsünü kullan; isteğe bağlı bir yorum ekleyebilirsin. Aynı anda 20 açık bildirimin olabilir. Moderatörler mesajları silebilir ve bir oyuncuyu 24 saat susturabilir. Yasaklı ya da susturulmuş oyuncular yazamaz.</p>
+    '6':
+      title: "Oyun için oy verme"
+      body: |-
+        <p>Listeleme sitelerinde oy vermek oyunun bulunmasına yardım eder. Karşılığında bir ödül alırsın. Vote sayfası, ekibin kurduğu her siteyi listeler.</p>
+        <h2 id="how">Nasıl çalışır</h2>
+        <ol>
+        <li>Vote sayfasını aç. Her site ödülünü (metal, kristal, deuterium ya da bir karışım) ve şimdi oy verip veremeyeceğini ya da ne kadar beklemen gerektiğini gösterir.</li>
+        <li>Vote'a bas. Oyunu orada vermen için siteye yönlendirilirsin.</li>
+        <li>Ödül ana gezegenine eklenir.</li>
+        </ol>
+        <h2 id="verification">Ödül ne zaman gelir</h2>
+        <p>Bu siteye bağlıdır:</p>
+        <ul>
+        <li><b>Doğrulama olmadan</b>, ödül Vote'a bastığında ödenir.</li>
+        <li><b>Doğrulamayla (postback)</b>, ödül site oyunu oyuna doğruladıktan sonra gelir. Bir sayfa bildirimi bunun beklemede olduğunu söyler. Oyunu siteye ver ve bir an bekle.</li>
+        </ul>
+        <h2 id="cooldown">Bekleme süresi</h2>
+        <p>Her site, son ödülünden itibaren sayılan bekleme penceresi ve oyuncu başına bir kez öder. Tekrar oy verebilmen için kalan süre sayfada gösterilir ("Again in 3 h 20 min"). Bekleme süresi dolmadan tekrar oy vermek bir şey kazandırmaz.</p>
+        <p>Oy verme bir modüldür: ekip bunu açıp kapatabilir ve siteleri, ödülleri ve bekleme sürelerini seçer. Vote sayfası yoksa, bu evrende modül kapalıdır.</p>
+    '7':
+      title: "Bildirimler: tarayıcı push ve Discord"
+      body: |-
+        <p>Oyun, sen uzaktayken olan şeyleri bir tarayıcı bildirimi ya da bir Discord mesajı olarak sana bildirebilir. Options altında Notifications bölümünde ayarla.</p>
+        <h2 id="channels">Kanallar</h2>
+        <ul>
+        <li><b>Tarayıcı bildirimleri:</b> "Enable on this device"a bas ve tarayıcı sorduğunda bildirimlere izin ver. Bu cihaz başınadır; bildirim almak istediğin her cihazda tekrarla. Tarayıcı bildirimleri engellerse ya da desteklemezse, sayfa bunu söyler.</li>
+        <li><b>Discord:</b> kontrol ettiğin bir kanalın Discord webhook URL'sini gir, sonra ayarlarını kaydet. Oyun mesajı oraya gönderir.</li>
+        </ul>
+        <p>Çalıştığını kontrol etmek için "Send test notification"ı kullan. Yeni webhook'un kullanılması için önce ayarlarını kaydet.</p>
+        <h2 id="events">Neler hakkında bilgilendirilebilirsin</h2>
+        <p>"Notify me about" altında istediğin olayları işaretle:</p>
+        <ul>
+        <li>Gelen saldırı; saldıranı, kaynağını, hedefini ve varış zamanını içerir</li>
+        <li>Gelen casusluk</li>
+        <li>Kendi filonun dönüşü</li>
+        <li>Bina tamamlandı, araştırma tamamlandı, tersane kuyruğu tamamlandı</li>
+        <li>Etkin olmayan bir farm hedefi uyandı: etkin olmadığını gördüğün bir oyuncu yeniden etkin (bkz. <a href="game/faq/farm-list">farm listesi</a>)</li>
+        </ul>
+        <h2 id="notes">Bilmekte fayda var</h2>
+        <p>Oyun yeni olayları dakikada bir kontrol eder; bu yüzden bir bildirim olayın kendisinden biraz sonra gelebilir. Her olay bir kez bildirilir. Bir saldırı uyarısı tepki verme fırsatıdır, örneğin filo kurtarma ile; bkz. <a href="game/faq/fleet-saving">filo kurtarma</a>.</p>
+    '8':
+      title: "Salt okunur oyuncu API'si"
+      body: |-
+        <p>Betikler ve araçlar, bir API token'ı ile oyundan kendi verilerini okuyabilir. API salt okunurdur: hesabında hiçbir şeyi değiştiremez. Token'ları API tokens sayfasında yönet.</p>
+        <h2 id="token">Token oluşturmak</h2>
+        <ol>
+        <li>Token'a bir ad ver (en fazla 40 karakter) ve en az bir kapsam seç: <b>reports</b> (casus ve savaş raporların) ya da <b>empire</b> (gezegenler, kaynaklar, binalar, gemiler ve savunma).</li>
+        <li>Create token'a bas ve token'ı hemen kopyala. Yalnızca bir kez gösterilir; oyun yalnızca bir karma saklar ve bunu bir daha gösteremez.</li>
+        </ol>
+        <p>En fazla 5 aktif token'ın olabilir. Bir token'ı istediğin zaman iptal edebilirsin; onu kullanan araçlar çalışmayı durdurur. Sayfa ayrıca her token'ın en son ne zaman kullanıldığını gösterir.</p>
+        <h2 id="use">Kullanmak</h2>
+        <p>Token'ı <code>Authorization</code> başlığında bearer token olarak gönder. Yanıtlar JSON'dur. Rotalar oyunun adresinde <code>/api/v1/</code> altındadır:</p>
+        <table class="faq-table">
+        <tr><th>Rota</th><th>Kapsam</th><th>Döndürür</th></tr>
+        <tr><td><code>GET /me</code></td><td>yok</td><td>Oyuncu kimliği, adı, evren, puanlar ve sıralama</td></tr>
+        <tr><td><code>GET /empire</code></td><td>empire</td><td>Koordinatları, alanları, kaynakları, saatlik üretimi, binaları, gemileri ve savunması olan tüm gezegenler ve aylar</td></tr>
+        <tr><td><code>GET /reports/spy</code>, <code>GET /reports/combat</code></td><td>reports</td><td>Kendi raporların, en yeniden eskiye. İsteğe bağlı sorgu: <code>since</code> (unix zamanı) ve <code>limit</code> (1 ile 50)</td></tr>
+        </table>
+        <h2 id="limits">Sınırlar</h2>
+        <p>Token başına dakikada 60 istek. Bunun ötesinde yanıt, bir Retry-After başlığı ile birlikte HTTP 429'dur. Diğer hatalar: bilinmeyen ya da iptal edilmiş token için 401, yasaklı bir oyuncu ya da gerekli kapsamı olmayan bir token için 403.</p>
+        <p>Token'ları gizli tut. Birine sahip olan herkes imparatorluğunu ve raporlarını okuyabilir.</p>

@@ -1004,6 +1004,9 @@ lm_dataPrivacy: Ochrana soukromí
 lm_defenses: Obrana
 lm_empire: Impérium
 lm_faq: FAQ
+lm_faq_wiki: "FAQ / Wiki"
+faq_help: "Nápověda k tomuto tématu"
+faq_learn_more: "Více informací"
 lm_fleet: Flotila
 lm_fleettrader: Obchodník s loděmi
 lm_galaxy: Galaxie

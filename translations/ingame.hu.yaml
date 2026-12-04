@@ -1005,6 +1005,9 @@ lm_dataPrivacy: Adatvédelem
 lm_defenses: Védelem
 lm_empire: Birodalom
 lm_faq: GYIK
+lm_faq_wiki: "GYIK / Wiki"
+faq_help: "Súgó ehhez a témához"
+faq_learn_more: "Tudj meg többet"
 lm_fleet: Flotta
 lm_fleettrader: Flottakereskedő
 lm_galaxy: Galaxis

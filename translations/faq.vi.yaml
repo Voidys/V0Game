@@ -1,4 +1,4 @@
-faq_overview: FAQ
+faq_overview: "FAQ"
 faq_intro: "Giải đáp về cơ chế game, luật chơi và các menu. Hãy tìm kiếm hoặc chọn một danh mục."
 faq_search_label: "Tìm trong FAQ"
 faq_search_placeholder: "Tìm câu hỏi và câu trả lời (nhấn / để tìm)"
@@ -17,3 +17,1162 @@ faq_back: "Quay lại FAQ"
 faq_copy_link: "Sao chép liên kết đến mục này"
 faq_link_copied: "Đã sao chép liên kết"
 faq_to_top: "Lên đầu trang"
+faq_start_title: "Bắt đầu tại đây"
+faq_start_intro: "Mới chơi? Hãy làm theo danh sách tuần đầu tiên và đọc các bài được đề xuất bên dưới."
+faq_start_reading: "Bài đọc được đề xuất"
+faq_check_title: "Danh sách tuần đầu tiên"
+faq_check_intro: "Các bước đưa người chơi mới đến một nền kinh tế ổn định, hạm đội đầu tiên và thuộc địa. Chúng tự đánh dấu khi bạn chơi; công trình, tàu và phòng thủ được tính trên hành tinh chính của bạn."
+faq_check_done: "Đã hoàn thành %1$s trên %2$s"
+faq_check_solar_4: "Xây Nhà máy điện mặt trời đến cấp 4"
+faq_check_solar_4_why: "Nếu không đủ năng lượng, mọi mỏ sẽ hoạt động bị giới hạn."
+faq_check_metal_6: "Xây Mỏ kim loại đến cấp 6"
+faq_check_metal_6_why: "Kim loại cần cho gần như mọi công trình và tàu."
+faq_check_crystal_4: "Xây Mỏ tinh thể đến cấp 4"
+faq_check_crystal_4_why: "Tinh thể cần cho nghiên cứu, tàu và Phòng nghiên cứu."
+faq_check_deut_2: "Xây Nhà máy tinh chế deuterium đến cấp 2"
+faq_check_deut_2_why: "Deuterium là nhiên liệu cho hạm đội và là chi phí của nhiều nghiên cứu."
+faq_check_robot_2: "Xây Nhà máy robot đến cấp 2"
+faq_check_robot_2_why: "Nó mở khóa Xưởng đóng tàu và rút ngắn mọi công trình về sau."
+faq_check_lab_1: "Xây Phòng nghiên cứu"
+faq_check_lab_1_why: "Nghiên cứu mở ra động cơ, do thám và vật lý thiên văn."
+faq_check_shipyard_2: "Xây Xưởng đóng tàu đến cấp 2"
+faq_check_shipyard_2_why: "Cần cho những tàu và phòng thủ đầu tiên của bạn."
+faq_check_combustion_2: "Nghiên cứu Động cơ đốt cháy đến cấp 2"
+faq_check_combustion_2_why: "Giúp tàu vận tải và tàu do thám nhanh hơn, đồng thời mở khóa Tàu vận tải nhẹ."
+faq_check_espionage_2: "Nghiên cứu Công nghệ do thám đến cấp 2"
+faq_check_espionage_2_why: "Cần cho Tàu do thám và cho báo cáo do thám tốt hơn."
+faq_check_cargo_2: "Xây 2 tàu vận tải (Vận tải nhẹ hoặc nặng)"
+faq_check_cargo_2_why: "Chúng chuyển tài nguyên giữa các hành tinh và về sau chở chiến lợi phẩm từ các cuộc đột kích."
+faq_check_probe_1: "Xây 1 Tàu do thám"
+faq_check_probe_1_why: "Xem mục tiêu trước khi tấn công hoặc bay tới."
+faq_check_defense_5: "Xây 5 Bệ phóng tên lửa hoặc Laser"
+faq_check_defense_5_why: "Phòng thủ rẻ (Bệ phóng tên lửa, Tháp laser nhẹ hoặc nặng) khiến các cuộc đột kích vào bạn kém sinh lợi."
+faq_check_astro_1: "Nghiên cứu Nghiên cứu vật lý thiên văn đến cấp 1"
+faq_check_astro_1_why: "Cho phép bạn lập thuộc địa trên hành tinh thứ hai và gửi thám hiểm."
+faq_check_colony_1: "Lập thuộc địa đầu tiên"
+faq_check_colony_1_why: "Nhiều hành tinh hơn nghĩa là sản xuất và ô xây dựng nhiều hơn."
+faq_check_alliance: "Gia nhập liên minh"
+faq_check_alliance_why: "Liên minh mang lại sự giúp đỡ, thông tin chung và sự bảo vệ."
+questions:
+  '1':
+    category: "Bắt đầu"
+    '1':
+      title: "Những bước đầu tiên"
+      body: |-
+        <p>Bạn bắt đầu với một hành tinh và một lượng tài nguyên nhất định ({v:start_metal} kim loại và {v:start_crystal} tinh thể). Mọi thứ khác được xây từ ba tài nguyên: kim loại, tinh thể và deuterium, cùng với năng lượng giữ cho các mỏ của bạn hoạt động.</p>
+        <h2 id="order">Khởi đầu hợp lý</h2>
+        <ol>
+        <li><b>Nhà máy điện mặt trời</b> trước hết. Các mỏ không hoạt động đúng nếu thiếu năng lượng.</li>
+        <li>Tiếp theo là <b>Mỏ kim loại</b>, rồi đến <b>Mỏ tinh thể</b>. Kim loại cần cho hầu hết mọi thứ; giai đoạn đầu hãy giữ nó cao hơn các mỏ khác vài cấp.</li>
+        <li><b>Nhà máy tinh chế deuterium</b>. Deuterium là nhiên liệu hạm đội và cần cho nhiều công trình và nghiên cứu quan trọng.</li>
+        <li><b>Nhà máy robot</b> và <b>Phòng nghiên cứu</b> ngay khi việc xây dựng bắt đầu chậm hoặc các nghiên cứu đầu tiên có thể thực hiện.</li>
+        <li><b>Xưởng đóng tàu</b> để đóng vài Tàu vận tải nhẹ và một ít phòng thủ.</li>
+        </ol>
+        <h2 id="queues">Hàng đợi</h2>
+        <p>Công trình, nghiên cứu và xưởng đóng tàu mỗi thứ có hàng đợi riêng, nên bạn có thể xây, nghiên cứu và sản xuất tàu cùng lúc. Hàng đợi giữ được {v:queue_build} công trình, {v:queue_research} nghiên cứu và {v:queue_shipyard} lệnh xưởng đóng tàu trên mỗi hành tinh.</p>
+        <h2 id="progress">Cách đo tiến độ</h2>
+        <p>Điểm của bạn đến từ tài nguyên bạn đầu tư, 1 điểm trên mỗi {v:points_per} đơn vị tài nguyên (xem <a href="game/faq/11/3">Thống kê và điểm</a>). <a href="game/faq/1/3">Hướng dẫn</a> sẽ dẫn bạn qua những bước đầu và trao phần thưởng.</p>
+    '2':
+      title: "Tìm mọi thứ ở đâu"
+      body: |-
+        <p>Thanh bên nhóm mọi trang lại. Những trang quan trọng nhất:</p>
+        <table class="faq-table">
+        <tr><th>Trang</th><th>Dùng để làm gì</th></tr>
+        <tr><td>Tổng quan</td><td>Các hành tinh, hàng đợi đang chạy và hạm đội đến hoặc đi.</td></tr>
+        <tr><td>Tài nguyên</td><td>Sản lượng mỗi giờ, cân bằng năng lượng và tỷ lệ sản xuất của từng công trình.</td></tr>
+        <tr><td>Công trình, Nghiên cứu, Hangar, Phòng thủ</td><td>Xây dựng, nghiên cứu, tàu và phòng thủ. Mỗi trang hiển thị chi phí, thời gian xây và điều kiện.</td></tr>
+        <tr><td>Công nghệ</td><td>Cây công nghệ với điều kiện cho mọi công trình, nghiên cứu, tàu và phòng thủ.</td></tr>
+        <tr><td>Hạm đội, Thiên hà</td><td>Gửi hạm đội; duyệt hệ sao, do thám, tấn công, tái chế, phóng tên lửa.</td></tr>
+        <tr><td>Liên minh, Bạn bè</td><td>Quản lý liên minh và danh sách bạn bè.</td></tr>
+        <tr><td>Chợ, Thương lái hạm đội</td><td>Giao dịch tài nguyên hoặc tàu với người chơi khác; bán tàu lấy tài nguyên.</td></tr>
+        <tr><td>Mô phỏng</td><td>Thử trận đánh trước khi gửi hạm đội.</td></tr>
+        <tr><td>Thống kê, Kỷ lục, Đại sảnh danh vọng</td><td>Bảng xếp hạng, kỷ lục vũ trụ và các trận lớn nhất.</td></tr>
+        <tr><td>Đế chế</td><td>Tất cả hành tinh và mặt trăng của bạn trong một bảng.</td></tr>
+        <tr><td>Tin nhắn, Ghi chú, Hỗ trợ</td><td>Báo cáo và thư, ghi chú cá nhân, phiếu gửi tới đội ngũ.</td></tr>
+        <tr><td>Tùy chọn, Luật</td><td>Cài đặt tài khoản, chế độ nghỉ và luật của vũ trụ này.</td></tr>
+        </table>
+        <p>Một số trang chỉ xuất hiện khi vũ trụ bật mô-đun tương ứng; nếu thiếu thứ được mô tả ở đây, hãy hỏi tại <a href="game/faq/11/4">Hỗ trợ</a>.</p>
+    '3':
+      title: "Hướng dẫn và thành tựu"
+      body: |-
+        <p>Nếu vũ trụ bật hướng dẫn, một hộp hướng dẫn sẽ dẫn bạn từng bước: xây mỏ và phòng thủ đầu tiên, gửi một chuyến vận tải đầu tiên, do thám một người chơi, thu gom mảnh vỡ, thuộc địa hóa, gửi thám hiểm, đổi tên hành tinh, gửi yêu cầu kết bạn hoặc đơn xin gia nhập liên minh. Các mục tiêu đã hoàn thành có thể nhận thưởng; bạn có thể bỏ qua từng mục tiêu hoặc toàn bộ hướng dẫn. <b>Giao diện cho người mới</b> trong Tùy chọn giữ menu ngắn gọn cho đến khi bạn hoàn thành hướng dẫn.</p>
+        <h2 id="achievements">Thành tựu</h2>
+        <p>Trang Thành tựu liệt kê các mục tiêu dài hạn (mặt trăng đầu tiên, phát hiện từ thám hiểm đầu tiên, các trận lớn và nhiều hơn nữa). Chúng tự mở khóa khi bạn chơi.</p>
+    '4':
+      title: "Người chơi khác, bot và căn cứ cướp biển"
+      body: |-
+        <p>Mỗi vũ trụ được chia sẻ với những người chơi khác. Tùy theo cài đặt vũ trụ, các <b>bot</b> do máy chủ điều khiển có thể tham gia. Bot tuân theo cùng luật với người chơi; nếu bật đột kích bằng bot, chúng sẽ do thám và tấn công trong cùng giới hạn (giới hạn bash, bảo vệ, chế độ nghỉ).</p>
+        <h2 id="pirates">Căn cứ cướp biển</h2>
+        <p>Nếu vũ trụ bật căn cứ cướp biển, mỗi người chơi đang hoạt động (trực tuyến trong vòng {v:inactive_days} ngày gần đây và có điểm trên mức tối thiểu) sẽ có một căn cứ xuất hiện trong một hệ sao của một trong các hành tinh của người đó, và được thay thế hằng tuần. Căn cứ giữ một phần tàu của người chơi đó và sản lượng vài giờ; đột kích căn cứ sẽ lấy toàn bộ tài nguyên, không chỉ một nửa. Cài đặt vũ trụ quy định tỷ lệ và điểm tối thiểu.</p>
+    '5':
+      title: "Ngày đầu và tuần đầu tiên"
+      body: |-
+        <p>Kế hoạch này đưa bạn từ điểm xuất phát đến một nền kinh tế ổn định, một hạm đội nhỏ và thuộc địa đầu tiên. <b>Danh sách tuần đầu tiên</b> trên trang bắt đầu của FAQ đánh dấu tự động các bước tương tự, để bạn thấy còn lại gì. Mỗi bước đều có lý do; phiên bản ngắn nằm trong từng dòng của danh sách.</p>
+        <h2 id="day1">Ngày 1: kinh tế trước</h2>
+        <ol>
+        <li><b>Nhà máy điện mặt trời</b> đến cấp 4, sau đó <b>Mỏ kim loại</b> đến cấp 6 và <b>Mỏ tinh thể</b> đến cấp 4. Năng lượng trước, nếu không các mỏ sẽ hoạt động bị giới hạn, xem <a href="game/faq/2/2">Năng lượng</a>.</li>
+        <li><b>Nhà máy tinh chế deuterium</b> đến cấp 2. Deuterium là nhiên liệu và cần cho nhiều nghiên cứu.</li>
+        <li><b>Nhà máy robot</b> đến cấp 2. Cần cho Xưởng đóng tàu và rút ngắn mọi công trình về sau. Sau đó xây <b>Phòng nghiên cứu</b> (cấp 1).</li>
+        <li>Trước khi thoát game, hãy lấp đầy hàng đợi bằng các công việc dài. Tài nguyên đã chi tiêu không thể bị cướp, xem <a href="game/faq/2/3">Kho và bảo vệ tài nguyên</a>.</li>
+        </ol>
+        <h2 id="days">Ngày 2 đến 4: hạm đội đầu tiên và nghiên cứu</h2>
+        <ol>
+        <li><b>Xưởng đóng tàu</b> đến cấp 2, và nghiên cứu <b>Động cơ đốt cháy</b> cấp 2 (cần Công nghệ năng lượng cấp 1) và <b>Công nghệ do thám</b> cấp 2 (cần Phòng nghiên cứu cấp 3).</li>
+        <li>Xây 2 <b>Tàu vận tải nhẹ</b>: chúng chở tài nguyên giữa các hành tinh và về sau cướp những người chơi không hoạt động, xem <a href="game/faq/4/1">Gửi hạm đội</a>.</li>
+        <li>Xây một <b>Tàu do thám</b> (Xưởng đóng tàu cấp 3, Động cơ đốt cháy cấp 3, Công nghệ do thám cấp 2). Nhìn các hành tinh gần bạn trong chế độ Thiên hà, xem <a href="game/faq/6/1">Do thám bằng tàu do thám</a>.</li>
+        <li>Xây một số đơn vị phòng thủ, ví dụ Bệ phóng tên lửa (Xưởng đóng tàu cấp 1). Chúng rẻ và chặn các cuộc đột kích không đáng với kẻ tấn công.</li>
+        <li>Giữ các mỏ phát triển và thêm một công trình kho trước khi tài nguyên đầy, xem <a href="game/faq/2/1">Tài nguyên và sản xuất</a>.</li>
+        </ol>
+        <h2 id="days-5-7">Ngày 5 đến 7: mở rộng</h2>
+        <ol>
+        <li>Nghiên cứu <b>Nghiên cứu vật lý thiên văn</b> cấp 1 (cần Công nghệ do thám cấp 3 và Động cơ xung cấp 3) rồi gửi <b>Tàu thực dân</b>. Chọn vị trí với sự trợ giúp của <a href="game/faq/colony-positions">Vị trí thuộc địa</a>.</li>
+        <li>Gia nhập một <b>liên minh</b>. Người chơi có kinh nghiệm trả lời câu hỏi, và liên minh có thể bảo vệ bạn, xem <a href="game/faq/9/1">Thành lập và quản lý liên minh</a>.</li>
+        <li>Theo dõi <a href="game/faq/10/1">bảo vệ người mới</a>: nó kết thúc khi điểm của bạn vượt giới hạn ({v:noob_points}), vì vậy hãy sẵn sàng đón khách viếng thăm.</li>
+        </ol>
+        <p>Xong rồi? Tiếp tục với <a href="game/faq/beginner-mistakes">Những sai lầm thường gặp của người mới</a>, học cách <a href="game/faq/fleet-saving">bảo toàn hạm đội</a> và cách <a href="game/faq/farming-and-raids">đột kích người chơi không hoạt động</a>. <a href="game/faq/1/3">Hướng dẫn</a> trao thưởng cho nhiều bước trong số này.</p>
+    '6':
+      title: "Những sai lầm thường gặp của người mới"
+      body: |-
+        <p>Hầu như ai cũng mắc vài lỗi sau. Tránh chúng sẽ tiết kiệm nhiều ngày.</p>
+        <h2 id="economy">Kinh tế</h2>
+        <ul>
+        <li><b>Không có năng lượng.</b> Mỏ nhiều hơn năng lượng nghĩa là mọi bộ phận sản xuất đều bị giới hạn, nên bạn trả tiền cho các mỏ không mang lại gì. Kiểm tra cân bằng năng lượng ở trang Tài nguyên, xem <a href="game/faq/2/2">Năng lượng</a>.</li>
+        <li><b>Bỏ quên kim loại.</b> Kim loại cần cho gần như mọi thứ. Giữ Mỏ kim loại cao hơn Mỏ tinh thể vài cấp.</li>
+        <li><b>Kho đầy.</b> Sản xuất dừng khi kho đầy. Xây thêm kho hoặc tiêu tài nguyên, xem <a href="game/faq/2/3">Kho</a>.</li>
+        <li><b>Hàng đợi trống vào ban đêm.</b> Tài nguyên nằm không sẽ bị cướp; một công trình hoặc nghiên cứu dài an toàn và vẫn chạy khi bạn ngủ.</li>
+        <li><b>Đóng hạm đội quá sớm.</b> Tàu không mang lại thu nhập. Làm mỏ trước, rồi một hạm đội nhỏ cho vận tải, do thám và tái chế.</li>
+        <li><b>Lãng phí ô.</b> Mỗi cấp công trình dùng một ô giới hạn của hành tinh, xem <a href="game/faq/2/5">Ô hành tinh và Máy tạo địa hình</a>.</li>
+        </ul>
+        <h2 id="fleet">Hạm đội</h2>
+        <ul>
+        <li><b>Để hạm đội ở nhà khi offline.</b> Hạm đội đứng yên trên hành tinh có thể bị phá hủy và bị cướp. Hãy đưa nó đi, xem <a href="game/faq/fleet-saving">Bảo toàn hạm đội</a>.</li>
+        <li><b>Do thám hành tinh mạnh chỉ bằng một tàu do thám.</b> Bạn nhận được ít thông tin và có thể mất tàu. Gửi nhiều hơn, xem <a href="game/faq/6/1">Do thám bằng tàu do thám</a>.</li>
+        <li><b>Không kiểm tra nhiên liệu.</b> Chuyến bay dài với tốc độ 100&nbsp;% tốn rất nhiều deuterium. Trang Hạm đội hiển thị chi phí trước khi bạn xác nhận, xem <a href="game/faq/4/2">Tốc độ, thời gian bay và nhiên liệu</a>.</li>
+        <li><b>Tấn công mà không mô phỏng.</b> Chạy Mô phỏng trước, xem <a href="game/faq/5/6">Mô phỏng và báo cáo chiến đấu</a>.</li>
+        <li><b>Tấn công người chơi mạnh hơn bạn nhiều.</b> Họ sẽ đánh trả, và bạn có thể trở thành kẻ ngoài vòng pháp luật, xem <a href="game/faq/10/1">Bảo vệ người mới và kẻ ngoài vòng pháp luật</a>.</li>
+        </ul>
+        <h2 id="research">Nghiên cứu và lập kế hoạch</h2>
+        <ul>
+        <li><b>Nghiên cứu mọi thứ một chút.</b> Chọn một hướng: kinh tế và Động cơ đốt cháy trước, rồi đến Nghiên cứu vật lý thiên văn.</li>
+        <li><b>Bỏ qua hàng đợi.</b> Công trình, nghiên cứu và tàu có hàng đợi riêng; hãy dùng cả ba, xem <a href="game/faq/1/1">Những bước đầu tiên</a>.</li>
+        <li><b>Bỏ qua luật.</b> Nhiều tài khoản, đẩy tài nguyên và lạm dụng giao dịch được kiểm tra tự động, xem <a href="game/faq/10/5">Giới hạn đẩy và giao dịch</a>.</li>
+        <li><b>Đứng một mình.</b> Liên minh mang lại sự giúp đỡ, báo cáo do thám chung và sự bảo vệ, xem <a href="game/faq/9/1">Liên minh</a>.</li>
+        </ul>
+        <p>Chưa quen với tiếng lóng? Xem <a href="game/faq/glossary">Thuật ngữ</a>. Kế hoạch theo tuần nằm trong <a href="game/faq/first-week">Ngày đầu và tuần đầu tiên</a>.</p>
+    '7':
+      title: "Từ điển tiếng lóng người chơi"
+      body: |-
+        <p>Người chơi dùng nhiều chữ viết tắt trong chat, tin nhắn liên minh và diễn đàn. Dưới đây là những từ phổ biến, từ A đến Z.</p>
+        <table class="faq-table">
+        <tr><th>Thuật ngữ</th><th>Nghĩa</th></tr>
+        <tr><td>ABM</td><td>Tên lửa chống tên lửa, ở đây là Tên lửa đánh chặn, xem <a href="game/faq/5/5">Tên lửa</a></td></tr>
+        <tr><td>ACS</td><td>Hệ thống chiến đấu liên minh: nhiều người chơi cùng tấn công hoặc phòng thủ, xem <a href="game/faq/9/3">ACS</a></td></tr>
+        <tr><td>Astro</td><td>Nghiên cứu vật lý thiên văn: thuộc địa và thám hiểm.</td></tr>
+        <tr><td>Bash</td><td>Tấn công cùng một mục tiêu lặp đi lặp lại; bị giới hạn bởi <a href="game/faq/10/2">giới hạn bash</a>.</td></tr>
+        <tr><td>BC</td><td>Battle Cruiser (Tuần dương chiến đấu).</td></tr>
+        <tr><td>BS</td><td>Battleship (Thiết giáp hạm).</td></tr>
+        <tr><td>Bunker</td><td>Hành tinh có rất nhiều phòng thủ và ít tài nguyên.</td></tr>
+        <tr><td>CS</td><td>Colony Ship (Tàu thực dân).</td></tr>
+        <tr><td>DF</td><td>Trường mảnh vỡ, xem <a href="game/faq/4/4">Trường mảnh vỡ và tái chế</a>.</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Death Star, tàu lớn nhất; cũng dùng để phá hủy mặt trăng. RIP = "Rest In Pieces".</td></tr>
+        <tr><td>Deut, deuti</td><td>Deuterium.</td></tr>
+        <tr><td>Expo</td><td>Thám hiểm, xem <a href="game/faq/8/1">Gửi thám hiểm</a>.</td></tr>
+        <tr><td>Farm, farming</td><td>Đột kích thường xuyên cùng những người chơi không hoạt động, xem <a href="game/faq/farming-and-raids">Farm và đột kích</a>.</td></tr>
+        <tr><td>FS, fleet save</td><td>Đưa hạm đội đi để nó không bị tấn công, xem <a href="game/faq/fleet-saving">Bảo toàn hạm đội</a>.</td></tr>
+        <tr><td>Gala, sys</td><td>Thiên hà và hệ sao trong tọa độ thiên hà:hệ sao:vị trí.</td></tr>
+        <tr><td>HC, LC, SC</td><td>Heavy Cargo (Vận tải nặng) và Light Cargo (Vận tải nhẹ). SC (small cargo) là tên cũ của Light Cargo.</td></tr>
+        <tr><td>HF, LF</td><td>Heavy Fighter (Chiến đấu cơ nặng) và Light Fighter (Chiến đấu cơ nhẹ). Đừng nhầm với "lf" bên dưới.</td></tr>
+        <tr><td>(i), (I)</td><td>Không hoạt động {v:inactive_days} ngày / {v:inactive_long_days} ngày, xem <a href="game/faq/11/2">Không hoạt động</a>. Người chơi không hoạt động là mục tiêu farm thông thường.</td></tr>
+        <tr><td>IPM</td><td>Interplanetary Missile (Tên lửa liên hành tinh).</td></tr>
+        <tr><td>Lab</td><td>Research Lab (Phòng nghiên cứu).</td></tr>
+        <tr><td>MSE</td><td>Metal Standard Exchange: quy đổi tinh thể và deuterium ra kim loại để so sánh tài nguyên và giao dịch.</td></tr>
+        <tr><td>Moonshot</td><td>Tấn công hoặc di chuyển hạm đội tới một mặt trăng, thường để tăng cơ hội có mặt trăng bằng một trận lớn, xem <a href="game/faq/7/1">Mặt trăng được hình thành thế nào</a>.</td></tr>
+        <tr><td>Ninja</td><td>Giành mảnh vỡ hoặc chiến lợi phẩm mà người chơi khác sắp lấy.</td></tr>
+        <tr><td>Noob protection</td><td>Bảo vệ theo điểm cho người chơi nhỏ, xem <a href="game/faq/10/1">Bảo vệ người mới</a>. Được đánh dấu N trong chế độ Thiên hà.</td></tr>
+        <tr><td>Outlaw</td><td>Người chơi yếu đã tấn công một người mạnh hơn nhiều và mất bảo vệ trong vài ngày.</td></tr>
+        <tr><td>Phalanx</td><td>Sensor Phalanx trên mặt trăng, hiển thị chuyển động hạm đội, xem <a href="game/faq/7/3">Sensor Phalanx</a>.</td></tr>
+        <tr><td>Push</td><td>Chuyển tài nguyên hoặc tàu cho người chơi khác; trái luật, xem <a href="game/faq/10/5">Đẩy tài nguyên</a>.</td></tr>
+        <tr><td>Rec, recs</td><td>Tàu tái chế (Recycler), xem <a href="game/faq/4/4">Tái chế</a>.</td></tr>
+        <tr><td>Saven</td><td>Tiếng Đức nghĩa là bảo toàn hạm đội.</td></tr>
+        <tr><td>Sat</td><td>Vệ tinh mặt trời (Solar Satellite).</td></tr>
+        <tr><td>Spio, probe</td><td>Tàu do thám hoặc nhiệm vụ do thám, xem <a href="game/faq/6/1">Do thám</a>.</td></tr>
+        <tr><td>VM</td><td>Chế độ nghỉ, xem <a href="game/faq/10/4">Chế độ nghỉ</a>.</td></tr>
+        </table>
+        <p>"lf" cũng xuất hiện với nghĩa "looking for", ví dụ "lf alliance". Nghĩa phụ thuộc vào ngữ cảnh.</p>
+  '2':
+    category: "Kinh tế và công trình"
+    '1':
+      title: "Tài nguyên và sản xuất"
+      body: |-
+        <p>Kim loại, tinh thể và deuterium được sản xuất bởi các mỏ trên mỗi hành tinh, cộng thêm một <b>thu nhập cơ bản</b> nhỏ mỗi giờ ({v:income_metal} kim loại và {v:income_crystal} tinh thể). Mọi mỏ đều cần năng lượng.</p>
+        <h2 id="percent">Tỷ lệ sản xuất</h2>
+        <p>Ở trang Tài nguyên, bạn có thể đặt từng bộ phận sản xuất ở mức 0-100&nbsp;%. Mức thấp hơn dùng ít năng lượng và deuterium hơn (Nhà máy điện nhiệt hạch đốt deuterium) và sản xuất ít hơn. Hãy dùng điều này để cân bằng năng lượng.</p>
+        <h2 id="factors">Điều gì thay đổi sản xuất</h2>
+        <ul>
+        <li>Cấp của mỏ (sản lượng tăng nhanh hơn tuyến tính, và chi phí cũng vậy).</li>
+        <li>Nhiệt độ hành tinh: sản lượng Nhà máy tinh chế deuterium cao hơn trên hành tinh lạnh hơn; Vệ tinh mặt trời cho nhiều hơn trên hành tinh ấm hơn.</li>
+        <li>Các nghiên cứu sản xuất (Sản xuất kim loại, tinh thể, deuterium): +2&nbsp;% mỗi cấp cho mỗi loại.</li>
+        <li>Hệ số tài nguyên của vũ trụ.</li>
+        </ul>
+        <h2 id="full">Kho đầy</h2>
+        <p>Sản xuất trên một hành tinh dừng cho một tài nguyên khi kho của nó đầy (mặc định đúng bằng sức chứa). Tài nguyên bạn nhận được từ đột kích hoặc thám hiểm có thể làm bạn vượt mức này.</p>
+    '2':
+      title: "Năng lượng"
+      body: |-
+        <p>Các mỏ tiêu thụ năng lượng; trang Tài nguyên hiển thị năng lượng sản xuất và sử dụng. Nếu tiêu thụ vượt quá sản xuất, <b>mọi bộ phận sản xuất sẽ bị giới hạn</b> xuống còn sản xuất / cần của sản lượng bình thường, nên thiếu năng lượng khiến bạn mất cả kim loại, tinh thể lẫn deuterium.</p>
+        <h2 id="sources">Nguồn</h2>
+        <ul>
+        <li><b>Nhà máy điện mặt trời</b>: rẻ, không tốn chi phí vận hành. Hãy xây nó trước tiên.</li>
+        <li><b>Nhà máy điện nhiệt hạch</b>: đốt deuterium. Năng lượng = 30 x cấp x (1.05 + 0.01 x cấp Công nghệ năng lượng)^cấp, nên Công nghệ năng lượng làm nó tốt hơn.</li>
+        <li><b>Vệ tinh mặt trời</b>: xây trong Hangar, không cần ô; năng lượng phụ thuộc nhiệt độ hành tinh. Chúng có thể bị bắn hạ, nên được tính như tàu trong chiến đấu.</li>
+        </ul>
+    '3':
+      title: "Kho và bảo vệ tài nguyên"
+      body: |-
+        <p>Mỗi tài nguyên có sức chứa kho (10.000 đơn vị nếu không có công trình kho) tăng nhanh theo cấp của Kho kim loại, Kho tinh thể và Kho deuterium.</p>
+        <h2 id="stash">Bảo vệ khỏi đột kích</h2>
+        <p>Nếu vũ trụ dùng hệ thống giấu tài nguyên, mỗi cấp kho bảo vệ 1&nbsp;% sản lượng ngày của tài nguyên đó trên hành tinh khỏi bị cướp, tối đa 10&nbsp;% (cấp kho 10). Ngoài ra, một đột kích không bao giờ có thể lấy quá một nửa tài nguyên đang có trên hành tinh; xem <a href="game/faq/5/2">Chiến lợi phẩm</a>.</p>
+        <p>Cách bảo vệ tốt nhất vẫn là tiêu tài nguyên trước khi thoát game, hoặc giữ chúng trong hàng đợi.</p>
+    '4':
+      title: "Xây dựng công trình"
+      body: |-
+        <p>Mỗi cấp tốn nhiều hơn cấp trước theo một hệ số cố định (ví dụ 1,5 lần cho Mỏ kim loại, 1,6 lần cho Mỏ tinh thể, 2 lần cho đa số công trình khác), nên trang Công trình là nơi kiểm tra giá thực.</p>
+        <h2 id="time">Thời gian xây dựng</h2>
+        <p>Ở tốc độ vũ trụ thông thường: (chi phí kim loại + tinh thể) / (2500 x (1 + cấp Nhà máy robot)) giờ, giảm một nửa cho mỗi cấp Nhà máy nanite. Nhà máy robot cũng giúp trên mặt trăng. Tàu được đóng trong (kim loại + tinh thể) / (2500 x (1 + cấp Xưởng đóng tàu)) giờ, cũng giảm một nửa cho mỗi cấp nanite; nghiên cứu được đề cập tại <a href="game/faq/3/1">Nghiên cứu</a>. Cài đặt tốc độ vũ trụ điều chỉnh tất cả những điều này.</p>
+        <h2 id="cancel">Hủy và phá dỡ</h2>
+        <p>Hủy một công trình hoặc nghiên cứu sẽ hoàn lại toàn bộ chi phí. Hủy một lệnh xưởng đóng tàu hoàn lại 60&nbsp;%. Phá dỡ một công trình mất thời gian ít hơn nhiều so với xây dựng (khoảng 36&nbsp;%).</p>
+        <h2 id="catchup">Bắt kịp</h2>
+        <p>Vũ trụ có thể bật cơ chế bắt kịp: người chơi bị tụt lại xa so với người dẫn đầu sẽ xây và nghiên cứu rẻ hơn và nhanh hơn, đến mức tối đa đã cấu hình (hiện là {v:catchup_percent}&nbsp;%).</p>
+    '5':
+      title: "Ô hành tinh và Máy tạo địa hình"
+      body: |-
+        <p>Mỗi hành tinh và mặt trăng có một số ô giới hạn; mỗi cấp công trình trên hành tinh dùng một ô (nghiên cứu và tàu không dùng ô).</p>
+        <ul>
+        <li><b>Máy tạo địa hình</b> (chỉ hành tinh): +5 ô mỗi cấp, và +1 ô thêm ở mỗi cấp chẵn; bản thân mỗi cấp dùng một ô. Nó cần năng lượng (không bị tiêu hao) và không thể phá dỡ.</li>
+        <li><b>Căn cứ mặt trăng</b> (chỉ mặt trăng): +3 ô mỗi cấp, cũng tự dùng một ô. Xem <a href="game/faq/7/2">Công trình trên mặt trăng</a>.</li>
+        </ul>
+    '6':
+      title: "Thuộc địa"
+      body: |-
+        <p>Thuộc địa hóa các hành tinh trống bằng <b>Tàu thực dân</b> (nhiệm vụ Thuộc địa hóa). Tàu bị tiêu hao và trở thành thuộc địa mới. Bạn cần nghiên cứu Nghiên cứu vật lý thiên văn.</p>
+        <h2 id="limit">Có bao nhiêu hành tinh</h2>
+        <p>Tổng số hành tinh (kể cả hành tinh chính) là {v:planets_start} + cấp Vật lý thiên văn / {v:astro_per_planet}, làm tròn lên, tối đa {v:planets_max} hành tinh. Với cài đặt tiêu chuẩn, con số là:</p>
+        <p>Cấp 1-2 = 2 hành tinh, 3-4 = 3, 5-6 = 4, 7-8 = 5, 9-10 = 6, 11-12 = 7, 13-14 = 8, 15-16 = 9, 17-18 = 10, 19-20 = 11, 21+ = 12.</p>
+        <h2 id="positions">Những vị trí nào</h2>
+        <p>Các vị trí ngoài và trong cần nhiều Vật lý thiên văn hơn: vị trí 4-12 từ cấp 1, vị trí 3 và 13 từ cấp 4, vị trí 2 và 14 từ cấp 6, vị trí 1 và 15 từ cấp 8 (với hệ sao 15 vị trí).</p>
+    '7':
+      title: "Vị trí thuộc địa: kích thước, nhiệt độ và sản xuất"
+      body: |-
+        <p>Một hành tinh mới nhận kích thước và nhiệt độ theo vị trí của nó trong hệ sao (1 đến 15). Vì vậy, nơi bạn thuộc địa hóa quyết định số công trình nó chứa được và loại tài nguyên nó mạnh về mặt nào. Các giá trị dưới đây là giá trị tiêu chuẩn; vũ trụ có thể thay đổi chúng.</p>
+        <h2 id="table">Kích thước và nhiệt độ theo vị trí</h2>
+        <table class="faq-table">
+        <tr><th>Vị trí</th><th>Nhiệt độ tối đa</th><th>Ô</th></tr>
+        <tr><td>1</td><td>220 đến 260 &deg;C</td><td>96 đến 172</td></tr>
+        <tr><td>2</td><td>170 đến 210 &deg;C</td><td>104 đến 176</td></tr>
+        <tr><td>3</td><td>120 đến 160 &deg;C</td><td>112 đến 182</td></tr>
+        <tr><td>4</td><td>70 đến 110 &deg;C</td><td>118 đến 208</td></tr>
+        <tr><td>5</td><td>60 đến 100 &deg;C</td><td>133 đến 232</td></tr>
+        <tr><td>6</td><td>50 đến 90 &deg;C</td><td>146 đến 242</td></tr>
+        <tr><td>7</td><td>40 đến 80 &deg;C</td><td>152 đến 248</td></tr>
+        <tr><td>8</td><td>30 đến 70 &deg;C</td><td>156 đến 252</td></tr>
+        <tr><td>9</td><td>20 đến 60 &deg;C</td><td>150 đến 246</td></tr>
+        <tr><td>10</td><td>10 đến 50 &deg;C</td><td>142 đến 232</td></tr>
+        <tr><td>11</td><td>0 đến 40 &deg;C</td><td>136 đến 210</td></tr>
+        <tr><td>12</td><td>-10 đến 30 &deg;C</td><td>125 đến 186</td></tr>
+        <tr><td>13</td><td>-50 đến -10 &deg;C</td><td>114 đến 172</td></tr>
+        <tr><td>14</td><td>-90 đến -50 &deg;C</td><td>100 đến 168</td></tr>
+        <tr><td>15</td><td>-130 đến -90 &deg;C</td><td>90 đến 164</td></tr>
+        </table>
+        <p><b>Thuộc địa đầu tiên</b> của bạn nhận giá trị trung bình của vị trí; mỗi thuộc địa tiếp theo nhận một giá trị ngẫu nhiên trong khoảng đó. Hệ số kích thước của vũ trụ điều chỉnh số ô. Hành tinh chính của bạn nằm giữa hệ sao và có {v:start_fields} ô cùng nhiệt độ 50 &deg;C theo mặc định.</p>
+        <h2 id="effects">Nhiệt độ ảnh hưởng thế nào</h2>
+        <ul>
+        <li><b>Nhà máy tinh chế deuterium</b>: càng lạnh càng tốt. Sản lượng được nhân với (1.44 - 0.004 x nhiệt độ), nên hành tinh -100 &deg;C cho khoảng 1,84, còn hành tinh 200 &deg;C chỉ khoảng 0,64.</li>
+        <li><b>Vệ tinh mặt trời</b>: càng ấm càng tốt. Mỗi vệ tinh cho (nhiệt độ + 160) / 6 năng lượng, khoảng 27 ở 0 &deg;C và khoảng 60 ở 200 &deg;C.</li>
+        <li><b>Mỏ kim loại và mỏ tinh thể</b> không phụ thuộc nhiệt độ hay vị trí. Một số vũ trụ thêm thưởng tài nguyên theo vị trí (mặc định tắt).</li>
+        </ul>
+        <p>Ô không làm thay đổi sản xuất, nhưng mỗi cấp công trình dùng một ô, nên hành tinh lớn hơn chứa được nhiều mỏ, kho và Máy tạo địa hình hơn, xem <a href="game/faq/2/5">Ô hành tinh và Máy tạo địa hình</a>.</p>
+        <h2 id="where">Nên thuộc địa hóa ở đâu</h2>
+        <ul>
+        <li><b>Vị trí 4 đến 12</b> mở từ Nghiên cứu vật lý thiên văn cấp 1 và có nhiều ô nhất; 7 đến 9 là lớn nhất. Tốt cho mỏ và làm thuộc địa chính.</li>
+        <li><b>Vị trí 13 đến 15</b> lạnh: Nhà máy tinh chế deuterium tốt nhất, nhưng nhỏ. Vị trí 1 đến 3 nóng, tốt cho vệ tinh, và cần nhiều Vật lý thiên văn hơn. Xem <a href="game/faq/2/6">Thuộc địa</a> để biết các cấp.</li>
+        <li>Chọn một hệ sao gần hành tinh chính của bạn: chuyến bay ngắn tiết kiệm nhiên liệu.</li>
+        <li>Thuộc địa ngẫu nhiên có thể kém trung bình. Có thể tăng số ô bằng Máy tạo địa hình.</li>
+        </ul>
+        <p>Số hành tinh bạn được sở hữu phụ thuộc Vật lý thiên văn ({v:planets_start} + cấp / {v:astro_per_planet}, làm tròn lên, tối đa {v:planets_max}), nên mỗi ô đều quan trọng: đừng lãng phí một ô vào hành tinh quá nhỏ. Lên kế hoạch thuộc địa đầu tiên cùng với <a href="game/faq/first-week">tuần đầu tiên</a>.</p>
+  '3':
+    category: "Nghiên cứu"
+    '1':
+      title: "Nghiên cứu và Phòng nghiên cứu"
+      body: |-
+        <p>Nghiên cứu được thực hiện trong <b>Phòng nghiên cứu</b> và tính cho mọi hành tinh của bạn. Cấp phòng nghiên cứu và danh sách điều kiện quyết định bạn có thể nghiên cứu gì; trang Công nghệ hiển thị chúng.</p>
+        <ul>
+        <li>Chỉ một nghiên cứu chạy cùng lúc (hàng đợi giữ được {v:queue_research}). Trong khi một nghiên cứu đang chạy, không Phòng nghiên cứu nào có thể nâng cấp.</li>
+        <li>Thời gian nghiên cứu = (chi phí kim loại + tinh thể) / (1000 x (1 + cấp phòng nghiên cứu)) giờ ở tốc độ bình thường. <b>Đại học</b> rút ngắn nó, mặc định 8&nbsp;% mỗi cấp.</li>
+        <li><b>Mạng nghiên cứu liên thiên hà</b> cho phép các phòng nghiên cứu của hành tinh khác giúp đỡ: mỗi cấp thêm một phòng nữa (các phòng cao nhất đáp ứng yêu cầu phòng nghiên cứu của chính nghiên cứu đó), và cấp của chúng được cộng lại khi tính.</li>
+        <li>Hủy một nghiên cứu đang chạy sẽ hoàn lại toàn bộ chi phí.</li>
+        </ul>
+    '2':
+      title: "Các công nghệ làm gì"
+      body: |-
+        <h2 id="fleet">Hạm đội</h2>
+        <ul>
+        <li><b>Công nghệ máy tính</b>: +1 ô hạm đội mỗi cấp (bạn bắt đầu với 1 ô).</li>
+        <li><b>Động cơ đốt cháy / xung / siêu không gian</b>: các tàu dùng động cơ đó bay nhanh hơn +10 / +20 / +30&nbsp;% tốc độ cơ bản mỗi cấp. Một số tàu đổi động cơ ở một cấp nhất định (ví dụ Tàu vận tải nhẹ với Động cơ xung). Cấp động cơ xung cũng quyết định tầm bắn tên lửa.</li>
+        <li><b>Hiệu suất nhiên liệu</b>: giảm -2&nbsp;% lượng nhiên liệu tiêu thụ mỗi cấp.</li>
+        <li><b>Vật lý thiên văn</b>: thuộc địa, thám hiểm và các vị trí có thể thuộc địa hóa, xem <a href="game/faq/2/6">Thuộc địa</a> và <a href="game/faq/8/1">Thám hiểm</a>.</li>
+        <li><b>Công nghệ do thám</b>: báo cáo do thám tốt hơn; cũng quyết định bạn thấy gì về các hạm đội đang tới.</li>
+        </ul>
+        <h2 id="combat">Chiến đấu</h2>
+        <ul>
+        <li><b>Công nghệ vũ khí, khiên và giáp</b>: +10&nbsp;% tấn công, khiên và giáp mỗi cấp cho mọi đơn vị của bạn.</li>
+        <li>Công nghệ laser, ion và plasma mở khóa vũ khí; Nghiên cứu graviton cần để phá hủy mặt trăng.</li>
+        </ul>
+        <h2 id="economy">Kinh tế</h2>
+        <ul>
+        <li><b>Công nghệ năng lượng</b>: tăng sản lượng Nhà máy điện nhiệt hạch và mở nhiều công nghệ khác.</li>
+        <li><b>Sản xuất kim loại / tinh thể / deuterium</b>: +2&nbsp;% sản lượng mỗi cấp.</li>
+        </ul>
+  '4':
+    category: "Hạm đội và nhiệm vụ"
+    '1':
+      title: "Gửi hạm đội"
+      body: |-
+        <ol>
+        <li><b>Chọn tàu</b> ở trang Hạm đội (hoặc gửi tất cả từ chế độ Thiên hà).</li>
+        <li><b>Mục tiêu và tốc độ</b>: nhập tọa độ (thiên hà:hệ sao:vị trí) và loại: hành tinh, trường mảnh vỡ hoặc mặt trăng. Tốc độ từ 10-100&nbsp;% theo bước 10; chậm hơn thì rẻ hơn và đi lâu hơn.</li>
+        <li><b>Nhiệm vụ và hàng hóa</b>: chọn một nhiệm vụ khả dụng cho mục tiêu đó, nạp tài nguyên nếu cần rồi xác nhận. Với Giữ, Thám hiểm và Giao dịch, bạn cũng chọn thời gian ở lại.</li>
+        </ol>
+        <p>Trang hiển thị thời gian bay, thời gian đến và nhiên liệu trước khi bạn xác nhận. Hạm đội cần đủ deuterium trên hành tinh để trả phí chuyến bay.</p>
+        <p>Bạn có thể bay tối đa bằng số <b>ô hạm đội</b> mình có cùng lúc: 1 + cấp Công nghệ máy tính. Thám hiểm có giới hạn riêng, xem <a href="game/faq/8/1">Thám hiểm</a>.</p>
+    '2':
+      title: "Tốc độ, thời gian bay và nhiên liệu"
+      body: |-
+        <ul>
+        <li>Một hạm đội bay với tốc độ của <b>tàu chậm nhất</b>.</li>
+        <li>Tốc độ tàu = tốc độ cơ bản x (1 + 0.1 / 0.2 / 0.3 x cấp động cơ) với động cơ tốt nhất mà tàu có thể dùng; xem <a href="game/faq/3/2">công nghệ</a>.</li>
+        <li>Thời gian bay = (3500 / (tốc độ&nbsp;% x 0.1) x căn bậc hai của (khoảng cách x 10 / tốc độ hạm đội) + 10) / tốc độ hạm đội của vũ trụ. Tối thiểu là 5 giây.</li>
+        <li>Khoảng cách tăng theo số thiên hà và hệ sao đi qua; cùng thiên hà và hệ sao thì ngắn hơn nhiều so với hệ sao khác.</li>
+        <li>Lượng nhiên liệu tiêu thụ tăng nhanh hơn thời gian bay giảm: bay chậm tiết kiệm deuterium. Mỗi cấp Hiệu suất nhiên liệu giảm tiêu thụ 2&nbsp;%.</li>
+        </ul>
+        <p>Một số vũ trụ có tính vòng tròn (hệ sao hoặc thiên hà nối lại thành vòng). Trang Hạm đội đã tính điều này trong phép tính.</p>
+    '3':
+      title: "Tất cả nhiệm vụ trong một nhìn"
+      body: |-
+        <table class="faq-table">
+        <tr><th>Nhiệm vụ</th><th>Mục tiêu</th><th>Điều gì xảy ra</th></tr>
+        <tr><td>Tấn công</td><td>hành tinh hoặc mặt trăng của người chơi khác</td><td>Trận chiến; những tàu sống sót quay về với chiến lợi phẩm. Xem <a href="game/faq/5/1">Chiến đấu</a>.</td></tr>
+        <tr><td>Tấn công liên minh</td><td>như trên, theo nhóm</td><td>Nhiều người chơi cùng tấn công, xem <a href="game/faq/9/3">ACS</a>.</td></tr>
+        <tr><td>Vận tải</td><td>bất kỳ hành tinh có người</td><td>Chuyển tài nguyên và quay về.</td></tr>
+        <tr><td>Triển khai</td><td>hành tinh hoặc mặt trăng của chính bạn</td><td>Tàu và hàng hóa ở lại đó; không có chuyến bay về.</td></tr>
+        <tr><td>Giữ</td><td>hành tinh của thành viên liên minh hoặc bạn bè</td><td>Hạm đội chờ và bảo vệ hành tinh, xem <a href="game/faq/9/4">Giữ</a>.</td></tr>
+        <tr><td>Chuyển giao</td><td>hành tinh của thành viên liên minh hoặc bạn bè</td><td>Tặng tàu và hàng hóa; chúng không quay về.</td></tr>
+        <tr><td>Do thám</td><td>hành tinh hoặc mặt trăng của người chơi khác</td><td>Chỉ một hạm đội gồm tàu do thám mới có thể do thám; xem <a href="game/faq/6/1">Do thám</a>.</td></tr>
+        <tr><td>Thuộc địa hóa</td><td>vị trí hành tinh trống</td><td>Cần Tàu thực dân, xem <a href="game/faq/2/6">Thuộc địa</a>.</td></tr>
+        <tr><td>Tái chế</td><td>trường mảnh vỡ</td><td>Cần Tàu tái chế, xem <a href="game/faq/4/4">Tái chế</a>.</td></tr>
+        <tr><td>Phá hủy</td><td>một mặt trăng</td><td>Cần Death Star, xem <a href="game/faq/7/5">Phá hủy mặt trăng</a>.</td></tr>
+        <tr><td>Thám hiểm</td><td>vị trí thám hiểm (16) của một hệ sao</td><td>Rút sự kiện ngẫu nhiên, xem <a href="game/faq/8/1">Thám hiểm</a>.</td></tr>
+        <tr><td>Giao dịch</td><td>vị trí giao dịch (17) của một hệ sao</td><td>Giao hàng của một giao dịch <a href="game/faq/4/6">chợ</a>.</td></tr>
+        <tr><td>Tấn công tên lửa</td><td>hành tinh trong tầm tên lửa</td><td>Tên lửa đánh vào phòng thủ, xem <a href="game/faq/5/5">Tên lửa</a>.</td></tr>
+        </table>
+        <p>Một nhiệm vụ có được đề nghị hay không phụ thuộc vào mục tiêu và các mô-đun mà vũ trụ đã bật. Nhiệm vụ thù địch nhắm vào người chơi đang ở chế độ nghỉ sẽ quay đầu.</p>
+    '4':
+      title: "Trường mảnh vỡ và tái chế"
+      body: |-
+        <p>Tàu bị phá hủy trong trận chiến để lại một <b>trường mảnh vỡ</b> tại vị trí của mục tiêu. Nó chứa {v:debris_fleet}&nbsp;% chi phí kim loại và tinh thể của mọi tàu bị phá hủy ở cả hai phía, và {v:debris_defense}&nbsp;% đối với phòng thủ; deuterium không bao giờ thành mảnh vỡ.</p>
+        <ul>
+        <li>Gửi <b>Tàu tái chế</b> (nhiệm vụ Tái chế, mục tiêu loại trường mảnh vỡ) để thu gom. Một hạm đội nạp nhiều nhất có thể chở; kim loại và tinh thể được lấy theo tỷ lệ, phần còn lại ở lại trường.</li>
+        <li>Bất kỳ ai cũng có thể thu gom một trường mảnh vỡ. Nó thuộc về người tới trước.</li>
+        <li>Tàu do thám bị bắn hạ khi đang do thám cũng để lại mảnh vỡ.</li>
+        <li>Trang tái chế và báo cáo cho bạn biết bạn cần thêm bao nhiêu Tàu tái chế.</li>
+        </ul>
+    '5':
+      title: "Thu hồi hạm đội"
+      body: |-
+        <p>Bạn có thể thu hồi một hạm đội đang đi ở trang Hạm đội hoặc Tổng quan. Nó quay đầu và cần thời gian quay về bằng thời gian nó đã bay.</p>
+        <ul>
+        <li>Bạn <b>không thể thu hồi</b> một hạm đội khi nó đã tới mục tiêu (việc đến nơi được xử lý trước, nên bạn không thể né trận đánh), hạm đội thám hiểm sau khi đến, hoặc tên lửa liên hành tinh.</li>
+        <li>Hạm đội đang Giữ có thể được thu hồi sớm; khi đó nó cần thời gian bằng với lúc bay đi.</li>
+        <li>Nếu người khởi xướng một đợt tấn công ACS thu hồi, toàn bộ nhóm bị thu hồi. Các hạm đội tham gia chỉ thu hồi chính chúng.</li>
+        </ul>
+    '6':
+      title: "Thương lái hạm đội, Chợ và chuyển giao"
+      body: |-
+        <h2 id="dealer">Thương lái hạm đội</h2>
+        <p>Thương lái hạm đội mua tàu từ bạn với giá bằng chi phí tài nguyên trừ phí ({v:trade_fee}&nbsp;%). Chỉ có thể bán những tàu nằm trong danh sách đã cấu hình (mặc định từ Tàu vận tải nhẹ đến Tuần dương chiến đấu, không gồm các tàu lớn nhất). Không dùng được ở chế độ nghỉ.</p>
+        <h2 id="market">Chợ</h2>
+        <p>Người chơi đưa ra tài nguyên hoặc tàu và đặt giá bằng tài nguyên khác. Giao dịch được giao bởi các hạm đội bay tới vị trí giao dịch của hệ sao của đề nghị (vị trí 17 trong hệ sao có 15 hành tinh, nhiệm vụ Giao dịch). Giá tham chiếu được tính từ các giao dịch đã hoàn thành trong 7 ngày gần đây (giữ trong khoảng 0,5 đến 5).</p>
+        <h2 id="transfer">Chuyển giao</h2>
+        <p>Nhiệm vụ Chuyển giao trao tàu và tài nguyên cho một thành viên liên minh hoặc bạn bè. Không có gì quay về.</p>
+        <p>Các món quà lớn một chiều được kiểm tra; xem <a href="game/faq/10/5">Đẩy tài nguyên và giới hạn giao dịch</a>.</p>
+    '7':
+      title: "Bảo toàn hạm đội"
+      body: |-
+        <p>Một hạm đội ở nhà khi cuộc tấn công đến có thể bị phá hủy, và hành tinh bị cướp cùng lúc. Một hạm đội đang bay không thể bị hạm đội địch đánh trúng, nên người chơi đưa tàu đi trước khi offline. Điều này gọi là <b>bảo toàn hạm đội</b> (FS).</p>
+        <h2 id="how">Cách bảo toàn</h2>
+        <ul>
+        <li><b>Triển khai</b> tới hành tinh hoặc mặt trăng của chính bạn. Tàu ở lại đó và không cần chuyến bay về, xem <a href="game/faq/4/3">Tất cả nhiệm vụ trong một nhìn</a>. Mặt trăng là mục tiêu tốt vì không có gì ở đó đáng để cướp.</li>
+        <li><b>Vận tải</b> kèm tài nguyên. Cách này cũng lấy tài nguyên khỏi hành tinh và đưa hạm đội về điểm xuất phát.</li>
+        <li><b>Thám hiểm</b>: hạm đội đi mất nhiều giờ và có thể mang về thứ gì đó (hoặc gặp cướp biển), xem <a href="game/faq/8/1">Gửi thám hiểm</a>. Bạn không thể thu hồi nó sau khi đến.</li>
+        <li>Chọn một chuyến bay <b>kết thúc sau</b> thời điểm bạn dự định trực tuyến trở lại, và so sánh thời gian quay về của hạm đội với thời điểm của mối đe dọa.</li>
+        </ul>
+        <h2 id="cost">Thời điểm và deuterium</h2>
+        <p>Một chuyến bay tốn deuterium, và chuyến bay chậm tốn ít hơn nhiều. Nhiên liệu tiêu thụ tăng nhanh hơn tốc độ: trên cùng tuyến đường, 50&nbsp;% tốn hơn một nửa nhiên liệu của 100&nbsp;% một chút, còn 10&nbsp;% tốn khoảng 30&nbsp;% (xem <a href="game/faq/4/2">Tốc độ, thời gian bay và nhiên liệu</a>). Chuyến bay chậm cũng giữ hạm đội đi xa lâu hơn, đó là điểm của FS. Giữ một ít deuterium trên hành tinh, nếu không bạn không thể gửi.</p>
+        <h2 id="caveats">Phalanx, ACS và thu hồi</h2>
+        <ul>
+        <li><b>Sensor Phalanx</b> hiển thị các hạm đội bắt đầu từ hoặc bay tới một hành tinh, xem <a href="game/faq/7/3">Sensor Phalanx</a>. Kẻ tấn công có thể thấy hạm đội của bạn và chờ nó quay về. Triển khai không được hiển thị; chuyến đi và quay về thì có.</li>
+        <li>Một <b>đợt tấn công ACS</b> đến cùng hạm đội chậm nhất và có thể lâu hơn một chuyến bay đơn lẻ, xem <a href="game/faq/9/3">ACS</a>.</li>
+        <li>Bạn có thể <b>thu hồi</b> một hạm đội trong khi nó đang bay, nhưng không sau khi nó đã đến, xem <a href="game/faq/4/5">Thu hồi hạm đội</a>. Hạm đội bạn thu hồi sẽ quay về sau thời gian nó đã bay.</li>
+        <li>Mặt trăng và Cổng nhảy: Cổng nhảy chuyển tàu giữa hai mặt trăng của bạn ngay lập tức, xem <a href="game/faq/7/4">Cổng nhảy</a>.</li>
+        </ul>
+        <h2 id="tips">Mẹo</h2>
+        <ul>
+        <li>Tiêu tài nguyên thay vì giữ chúng: chúng là chiến lợi phẩm. Đưa các công trình dài vào hàng đợi.</li>
+        <li>Phòng thủ ở lại và chiến đấu; một hạm đội được cứu đi nơi khác không giúp được nó. Chế độ nghỉ bảo vệ tài khoản hoàn toàn, xem <a href="game/faq/10/4">Chế độ nghỉ</a>, nhưng chỉ khi không có hạm đội nào đang bay.</li>
+        </ul>
+  '5':
+    category: "Chiến đấu"
+    '1':
+      title: "Trận chiến diễn ra thế nào"
+      body: |-
+        <p>Khi một hạm đội tấn công tới mục tiêu, mọi hạm đội tấn công (kể cả người tham gia ACS) sẽ chiến đấu với phòng thủ và hạm đội của hành tinh, cùng mọi hạm đội đang đứng tại đó. Có tối đa <b>6 vòng</b>.</p>
+        <ul>
+        <li>Trong mỗi vòng, mỗi tàu bắn một phát vào một tàu địch ngẫu nhiên (bắn liên thanh có thể thêm phát bắn).</li>
+        <li>Khiên hấp thụ phát bắn trước; phát bắn yếu hơn 1&nbsp;% khiên của mục tiêu sẽ bị bật ra. Khiên được phục hồi sau mỗi vòng, nhưng sát thương lên giáp thì không.</li>
+        <li>Giáp của tàu = (chi phí kim loại + tinh thể) / 10. Tàu có giáp dưới 70&nbsp;% có thể nổ ở cú đánh kế tiếp; càng hư hại nhiều, khả năng càng cao.</li>
+        <li><b>Bắn liên thanh</b>: nếu loại mục tiêu nằm trong danh sách bắn liên thanh của tàu bắn với giá trị N, tàu đó sẽ bắn thêm với xác suất (N-1)/N. Điều này hiển thị trong trang Công nghệ.</li>
+        <li>Công nghệ vũ khí, khiên và giáp cộng 10&nbsp;% mỗi cấp cho tấn công, khiên và giáp.</li>
+        <li>Mọi phát bắn trong một vòng diễn ra cùng lúc; tàu có giáp về 0 sẽ bị loại sau vòng đó.</li>
+        </ul>
+        <h2 id="result">Kết quả</h2>
+        <p>Nếu phe phòng thủ bị quét sạch, kẻ tấn công thắng và cướp bóc. Nếu cả hai bên vẫn còn tàu sau 6 vòng, trận đấu hòa và không ai cướp. Nếu phe tấn công bị quét sạch, phe phòng thủ thắng. Báo cáo chiến đấu, gồm mọi vòng, được gửi cho tất cả các bên; mỗi báo cáo có một liên kết công khai.</p>
+    '2':
+      title: "Chiến lợi phẩm"
+      body: |-
+        <p>Chỉ kẻ tấn công thắng mới được cướp. Sức chứa trống còn lại của các tàu tấn công sống sót (tàu do thám không tính) được lấp đầy theo thứ tự này:</p>
+        <ol>
+        <li>kim loại, tối đa 1/3 sức chứa;</li>
+        <li>tinh thể, một nửa sức chứa còn lại;</li>
+        <li>deuterium, phần còn lại;</li>
+        <li>mọi chỗ trống còn lại được lấp lại bằng kim loại (một nửa) và tinh thể.</li>
+        </ol>
+        <p>Với mỗi tài nguyên, tối đa <b>một nửa lượng dự trữ của hành tinh</b> có thể bị lấy. Các giới hạn khác: phần được bảo vệ từ <a href="game/faq/2/3">kho</a> (nếu được bật). Người chơi có điểm danh dự rất xấu có thể bị cướp hơn một nửa, xem <a href="game/faq/5/7">Điểm danh dự</a>.</p>
+        <p>Căn cứ cướp biển là ngoại lệ: đột kích một căn cứ sẽ lấy mọi thứ mà sức chứa cho phép.</p>
+    '3':
+      title: "Mảnh vỡ, xác tàu và Ụ sửa chữa"
+      body: |-
+        <h2 id="debris">Mảnh vỡ</h2>
+        <p>Xem <a href="game/faq/4/4">Trường mảnh vỡ và tái chế</a>: {v:debris_fleet}&nbsp;% kim loại và tinh thể của các tàu bị mất.</p>
+        <h2 id="wreck">Trường xác tàu</h2>
+        <p>Nếu vũ trụ có mô-đun Ụ sửa chữa, các tàu bị <b>chủ hành tinh</b> mất (không kể phòng thủ) có thể để lại một <b>trường xác tàu</b>, nhưng chỉ khi mất nhiều cùng lúc: ít nhất {v:wreck_min_units} đơn vị giá trị và {v:wreck_percent}&nbsp;% hạm đội. Xác tàu chứa phần tàu không biến thành mảnh vỡ.</p>
+        <h2 id="dock">Ụ sửa chữa</h2>
+        <p>Ụ sửa chữa (chỉ hành tinh) có thể sửa các tàu bị hỏng: tỷ lệ sửa là 24&nbsp;% + cấp^1.5&nbsp;% của xác tàu, tối đa 100&nbsp;%. Lệnh sửa mất thời gian đóng tàu, nhưng ít nhất 30 phút sau khi xác tàu xuất hiện và tối đa 12 giờ. Bắt đầu trong vòng 3 ngày, rồi đưa tàu đã sửa trở lại hoạt động trên trang Ụ sửa chữa; nếu quên, tàu sẽ tự trở lại hoạt động sau 3 ngày. Xác tàu hết hạn sau 72 giờ.</p>
+    '4':
+      title: "Phòng thủ"
+      body: |-
+        <ul>
+        <li>Các đơn vị phòng thủ chiến đấu cùng mọi hạm đội tại hành tinh. Chúng không bao giờ bay.</li>
+        <li>Sau trận đánh, <b>phòng thủ bị phá hủy được xây lại một phần miễn phí</b>: nếu mất hơn 10 đơn vị của một loại, 60-80&nbsp;% trong số đó quay lại (ngẫu nhiên); nếu mất 10 hoặc ít hơn, mỗi đơn vị có 70&nbsp;% cơ hội.</li>
+        <li>Phòng thủ không được xây lại không để lại mảnh vỡ theo mặc định.</li>
+        <li>Tên lửa phá hủy phòng thủ <b>không</b> được xây lại, xem <a href="game/faq/5/5">Tên lửa</a>.</li>
+        <li>Mái che khiên, Khiên khí quyển và Bệ phòng thủ quỹ đạo chỉ có thể xây một lần trên mỗi hành tinh.</li>
+        <li>Vệ tinh mặt trời trên hành tinh chiến đấu như tàu và được tính là hạm đội, không phải phòng thủ.</li>
+        </ul>
+    '5':
+      title: "Tên lửa"
+      body: |-
+        <p>Bạn cần một <b>Hầm tên lửa</b>. Mặc định mỗi cấp chứa 10 ô; Tên lửa đánh chặn dùng 1 ô, Tên lửa liên hành tinh dùng 2 ô.</p>
+        <ul>
+        <li><b>Tên lửa liên hành tinh</b> tấn công phòng thủ của một hành tinh trong cùng thiên hà nằm trong tầm. Chúng bị tiêu hao và không thể thu hồi; sát thương phụ thuộc vào Công nghệ vũ khí của bạn.</li>
+        <li>Tầm = 5 x cấp Động cơ xung - 1 hệ sao (hệ số của vũ trụ có thể thay đổi con số này). Thời gian bay = (30 + 60 x khoảng cách giữa các hệ sao) / tốc độ hạm đội của vũ trụ, tính bằng giây.</li>
+        <li>Chọn một <b>mục tiêu chính</b>: loại phòng thủ đó bị đánh trước. Nếu không, Bệ phóng tên lửa bị đánh trước.</li>
+        <li><b>Tên lửa đánh chặn</b> bắn hạ tên lửa đến, mỗi chiếc đổi một; người phòng thủ mất một tên lửa đánh chặn cho mỗi tên lửa bị chặn.</li>
+        <li>Phòng thủ bị phá hủy không được xây lại.</li>
+        <li>Các đợt tấn công bằng tên lửa tính vào giới hạn bash, trừ khi vũ trụ tắt điều đó.</li>
+        </ul>
+    '6':
+      title: "Mô phỏng và báo cáo chiến đấu"
+      body: |-
+        <p><b>Mô phỏng</b> chạy một trận đánh với công nghệ và hạm đội bạn nhập, rồi hiển thị kết quả và tổn thất. Báo cáo do thám có liên kết sang Mô phỏng với dữ liệu của mục tiêu đã được điền sẵn. Các trận mô phỏng dùng cùng luật với trận thật, nhưng do có yếu tố ngẫu nhiên (bắn liên thanh, nổ tàu) nên kết quả có thể hơi khác trận thật; hãy chạy nhiều lần để ước lượng.</p>
+        <p>Báo cáo chiến đấu thật được lưu trong tin nhắn của bạn và có liên kết công khai, nên bạn có thể chia sẻ. Đại sảnh danh vọng liệt kê các trận lớn nhất của vũ trụ.</p>
+    '7':
+      title: "Điểm danh dự"
+      body: |-
+        <p>Nếu vũ trụ dùng điểm danh dự, các trận 1 chọi 1 công bằng sẽ cho cả hai người chơi điểm danh dự, còn tấn công một người chơi yếu hơn rõ rệt sẽ làm kẻ tấn công mất điểm.</p>
+        <ul>
+        <li><b>Danh dự</b> (cả hai được cộng): kẻ tấn công không có nhiều điểm hơn người phòng thủ và không mạnh hơn về quân sự quá gấp đôi, hoặc người phòng thủ là tên cướp đã biết.</li>
+        <li><b>Mất danh dự</b> (kẻ tấn công bị trừ điểm): điểm quân sự của kẻ tấn công cao hơn gấp đôi người phòng thủ (và chênh lệch trên 10 điểm) trong khi người phòng thủ có thứ hạng danh dự tốt.</li>
+        <li>Các trận với người chơi không hoạt động, thành viên liên minh và bạn bè là trung lập. Hai người chơi giống nhau chỉ có thể nhận danh dự từ tối đa {v:honor_pair_cap} trận trong 24 giờ.</li>
+        </ul>
+        <h2 id="effects">Tác động</h2>
+        <ul>
+        <li>Danh dự cao (500 điểm và nằm trong nhóm 30 / 20 / 10&nbsp;% đầu của vũ trụ) giảm nhiên liệu chuyến bay của bạn đi 5 / 12 / 20&nbsp;%.</li>
+        <li>Danh dự rất thấp (-500 điểm hoặc tệ hơn, nằm trong nhóm 30 / 20 / 10&nbsp;% dưới cùng) nghĩa là kẻ tấn công có thể cướp tới 60 / 80 / 100&nbsp;% kho của bạn thay vì một nửa. Xem <a href="game/faq/5/2">Chiến lợi phẩm</a>.</li>
+        </ul>
+    '8':
+      title: "Farm và đột kích"
+      body: |-
+        <p><b>Farm</b> nghĩa là đột kích cùng những người chơi không hoạt động lặp đi lặp lại. Hành tinh của họ vẫn sản xuất, nhưng không ai thu tài nguyên, nên một hạm đội vận tải có thể lấy chúng. Đây là cách phát triển thông thường sau giai đoạn đầu.</p>
+        <h2 id="find">Tìm mục tiêu</h2>
+        <ul>
+        <li>Trong chế độ Thiên hà, người chơi được đánh dấu <b>(i)</b> đã vắng mặt 7 ngày và <b>(I)</b> vắng mặt 28 ngày, xem <a href="game/faq/11/2">Không hoạt động</a>. Bộ lọc thiên hà có thể chỉ hiển thị người chơi không hoạt động và ẩn chế độ nghỉ.</li>
+        <li>Hãy do thám họ. Báo cáo hiển thị tài nguyên, và với đủ tàu do thám cũng hiển thị hạm đội và phòng thủ, xem <a href="game/faq/6/1">Do thám bằng tàu do thám</a>. Bỏ qua các mục tiêu có phòng thủ hoặc tàu mà bạn không thắng được; kiểm tra bằng <a href="game/faq/5/6">Mô phỏng</a>.</li>
+        <li>Người chơi được bảo vệ (N hoặc S) hoặc ở chế độ nghỉ không thể bị tấn công, xem <a href="game/faq/10/1">Bảo vệ người mới</a>. Hành tinh của người chơi đang hoạt động có thể được phòng thủ, nên hãy kiểm tra lại báo cáo trước mỗi đợt tấn công.</li>
+        </ul>
+        <h2 id="cargo">Tính toán sức chứa</h2>
+        <p>Kẻ tấn công thắng có thể lấy tối đa <b>một nửa</b> mỗi tài nguyên trên hành tinh, giới hạn bởi sức chứa trống của các tàu còn sống, xem <a href="game/faq/5/2">Chiến lợi phẩm</a>. Sức chứa mặc định: Tàu vận tải nhẹ 5.000, Tàu vận tải nặng 25.000, Tàu tái chế 20.000, Tuần dương 800, Thiết giáp hạm 1.500; Tàu do thám không chở gì.</p>
+        <p>Ví dụ: một hành tinh có 200.000 kim loại, 100.000 tinh thể và 50.000 deuterium. Bạn có thể lấy tối đa 100.000 + 50.000 + 25.000 = 175.000, cần 35 Tàu vận tải nhẹ hoặc 7 Tàu vận tải nặng. Kim loại được nạp trước (tối đa một phần ba sức chứa), và chỗ trống còn lại được lấp bằng kim loại và tinh thể, nên một hạm đội lớn hơn một chút cũng không hại gì. Chỉ gửi những gì cần thiết: chỗ trống là nhiên liệu lãng phí. Báo cáo của nhiệm vụ do thám và danh sách farm cho biết số tàu cần thiết.</p>
+        <h2 id="profit">Lợi nhuận và nhiên liệu</h2>
+        <p>Trừ deuterium cho chuyến đi khỏi chiến lợi phẩm. Mục tiêu gần với tốc độ chậm là rẻ nhất, xem <a href="game/faq/4/2">Tốc độ, thời gian bay và nhiên liệu</a>. Với một hành tinh không có hạm đội và phòng thủ, bạn không mất gì. Nếu tàu chết ở cả hai phía, một trường mảnh vỡ xuất hiện để Tàu tái chế thu gom, xem <a href="game/faq/4/4">Trường mảnh vỡ và tái chế</a>.</p>
+        <h2 id="bash">Giới hạn bash</h2>
+        <p>Bạn có thể tấn công cùng một hành tinh tối đa <b>{v:bash_planet} lần trong 24 giờ</b>; mục tiêu không hoạt động không nằm trong giới hạn này, xem <a href="game/faq/10/2">Giới hạn bash</a>. Người chơi không hoạt động thường quay lại sau một thời gian: hãy kiểm tra trạng thái trước mỗi đợt đột kích. Do thám lại ngay trước khi đột kích.</p>
+        <p><a href="game/faq/farm-list">Danh sách farm</a> giữ báo cáo do thám mới nhất của mỗi mục tiêu với chiến lợi phẩm, phòng thủ và số tàu cần dùng, nên bạn có thể gửi đột kích chỉ bằng một cú nhấp. Thêm về tiếng lóng trong <a href="game/faq/glossary">Thuật ngữ</a>; nếu bạn muốn giữ hạm đội của mình an toàn, hãy đọc <a href="game/faq/fleet-saving">Bảo toàn hạm đội</a>.</p>
+  '6':
+    category: "Do thám"
+    '1':
+      title: "Do thám bằng tàu do thám"
+      body: |-
+        <p>Chỉ một hạm đội gồm <b>toàn Tàu do thám</b> mới có thể dùng nhiệm vụ Do thám. Bạn nhận báo cáo trong tin nhắn, và mục tiêu được thông báo rằng có một hạm đội lạ đã được phát hiện.</p>
+        <h2 id="level">Báo cáo hiển thị gì</h2>
+        <p>Tài nguyên luôn nhìn thấy được. Những thứ khác bạn thấy phụ thuộc vào số tàu do thám và cấp Công nghệ do thám của cả hai người chơi (của bạn <i>s</i>, của mục tiêu <i>t</i>): số tàu cần cho hạm đội là n0 = (|s - t|)^2, âm nếu bạn có cấp cao hơn. Phòng thủ cần n0 + 1 tàu, công trình cần n0 + 3 và nghiên cứu cần n0 + 5. Hãy gửi nhiều tàu hơn mức bạn nghĩ là cần.</p>
+        <h2 id="risk">Phản do thám</h2>
+        <p>Hành tinh mục tiêu có thể bắn hạ tàu do thám. Cơ hội tính bằng % = 2^(t - s) x số tàu x (tàu và phòng thủ trên hành tinh) x 0.0025, tối đa 100. Hành tinh không có tàu hoặc phòng thủ sẽ không bao giờ bắn. Tàu do thám bị mất để lại mảnh vỡ. Báo cáo vẫn được gửi trong mọi trường hợp.</p>
+        <p>Báo cáo do thám có một liên kết tới Mô phỏng với dữ liệu của mục tiêu đã được điền sẵn.</p>
+    '2':
+      title: "Bạn thấy gì về các hạm đội đang tới"
+      body: |-
+        <p>Cấp Công nghệ do thám của chính bạn cũng quyết định Tổng quan hiển thị gì về các hạm đội lạ đang hướng tới bạn:</p>
+        <ul>
+        <li>Cấp 0-1: chỉ biết có một hạm đội đang tiến đến.</li>
+        <li>Cấp 2-3: biết có bao nhiêu tàu.</li>
+        <li>Cấp 4-7: biết các loại tàu.</li>
+        <li>Cấp 8 trở lên: biết số lượng của từng loại.</li>
+        </ul>
+        <p>Thống kê của người chơi khác cũng có thể phụ thuộc vào Công nghệ do thám của bạn nếu vũ trụ bật mô-đun đó.</p>
+  '7':
+    category: "Mặt trăng và Phalanx"
+    '1':
+      title: "Mặt trăng được hình thành thế nào"
+      body: |-
+        <p>Một mặt trăng có thể hình thành sau trận chiến trên một <b>hành tinh</b> chưa có mặt trăng. Cơ hội là <b>{v:moon_per_100k}&nbsp;% cho mỗi 100.000 đơn vị mảnh vỡ được tạo ra trong trận đó</b> (áp dụng hệ số của vũ trụ), tối đa là giới hạn của vũ trụ ({v:moon_chance_max}&nbsp;%). Mặt trăng không bao giờ hình thành trên mặt trăng.</p>
+        <ul>
+        <li>Chỉ mảnh vỡ của trận đó được tính: tàu bị mất của cả hai bên, và phòng thủ nếu vũ trụ cho phép phòng thủ tạo mảnh vỡ.</li>
+        <li>Một số vũ trụ xóa trường mảnh vỡ khi mặt trăng hình thành.</li>
+        <li>Vũ trụ có thể thêm thưởng dồn sau nhiều lần thất bại ở mức cơ hội tối đa, cho đến khi có mặt trăng đầu tiên.</li>
+        <li>Mặt trăng thuộc về chủ hành tinh mục tiêu. Một hành tinh chỉ có thể có một mặt trăng.</li>
+        </ul>
+        <h2 id="size">Kích thước</h2>
+        <p>Đường kính = căn bậc hai của (10-20 + 3 x cơ hội tính bằng %) x 1.000 km, nhân với hệ số kích thước của vũ trụ. Với cơ hội 20&nbsp;%, con số nằm giữa khoảng 8.370 và 8.940 km. Một mặt trăng mới có đúng 1 ô.</p>
+    '2':
+      title: "Công trình trên mặt trăng"
+      body: |-
+        <p>Trên mặt trăng bạn có thể xây Nhà máy robot, Xưởng đóng tàu, ba loại kho, và các công trình chỉ có trên mặt trăng:</p>
+        <h2 id="base">Căn cứ mặt trăng</h2>
+        <p>Mỗi cấp cho 3 ô và dùng một ô. Không thể phá dỡ. Hãy xây nó trước tiên.</p>
+        <h2 id="phalanx">Sensor Phalanx</h2>
+        <p>Xem <a href="game/faq/7/3">Sensor Phalanx</a>.</p>
+        <h2 id="gate">Cổng nhảy</h2>
+        <p>Xem <a href="game/faq/7/4">Cổng nhảy</a>.</p>
+        <p>Mặt trăng không sản xuất tài nguyên và, với ít ô, không chứa được mọi thứ: hãy lên kế hoạch ngân sách ô trước khi xây.</p>
+    '3':
+      title: "Sensor Phalanx"
+      body: |-
+        <p>Sensor Phalanx trên mặt trăng hiển thị chuyển động hạm đội của một hành tinh trong <b>cùng thiên hà</b> nằm trong tầm. Mặt trăng không thể được quét.</p>
+        <ul>
+        <li><b>Tầm</b> = cấp^2 - 1 hệ sao (cấp 1 chỉ bao phủ hệ sao của chính nó), nhân với hệ số của vũ trụ.</li>
+        <li><b>Chi phí</b>: 5.000 deuterium mỗi lần quét, lấy từ mặt trăng.</li>
+        <li>Bạn thấy các hạm đội bắt đầu từ hoặc bay tới hành tinh được quét: lúc đến, kết thúc giữ và quay về. Triển khai và tên lửa không được hiển thị.</li>
+        <li>Không hoạt động trong chế độ nghỉ, hoặc với người chơi mà bạn không thể tấn công vì bảo vệ.</li>
+        </ul>
+        <p>Mở chế độ Thiên hà từ mặt trăng và nhấp vào một hành tinh trong tầm.</p>
+    '4':
+      title: "Cổng nhảy"
+      body: |-
+        <p>Cổng nhảy chuyển tàu giữa hai mặt trăng của bạn ngay lập tức và không tốn nhiên liệu. Tài nguyên không thể được chuyển.</p>
+        <ul>
+        <li>Cả hai cổng phải sẵn sàng. Sau mỗi lần nhảy, mỗi cổng cần thời gian hồi: 60 phút ở cấp 1, giảm theo mỗi cấp xuống còn 10 phút từ cấp 15 (hệ số của vũ trụ có thể thay đổi).</li>
+        <li>Vệ tinh mặt trời không thể nhảy.</li>
+        </ul>
+    '5':
+      title: "Phá hủy mặt trăng"
+      body: |-
+        <p>Nhiệm vụ <b>Phá hủy</b> có thể dùng với mặt trăng nếu hạm đội có <b>Death Star</b>. Việc phá hủy chỉ xảy ra sau khi kẻ tấn công thắng trận đánh.</p>
+        <ul>
+        <li><b>Cơ hội phá hủy mặt trăng</b> tính bằng % = (100 - căn bậc hai đường kính mặt trăng) x căn bậc hai số Death Star, tối đa 100. Mặt trăng lớn hơn thì khó phá hủy hơn.</li>
+        <li><b>Rủi ro cho hạm đội</b>: hạm đội tấn công bị mất với cơ hội (căn bậc hai đường kính) / 2&nbsp;%, bất kể mặt trăng có bị phá hủy hay không.</li>
+        <li>Các hạm đội đóng tại mặt trăng sẽ được chuyển về hành tinh khi mặt trăng bị phá hủy. Mặt trăng bị phá hủy không để lại mảnh vỡ.</li>
+        </ul>
+  '8':
+    category: "Thám hiểm"
+    '1':
+      title: "Gửi thám hiểm"
+      body: |-
+        <p>Thám hiểm đi tới <b>vị trí 16</b> (vị trí nằm sau hành tinh cuối cùng, trong các hệ sao có 15 hành tinh) của bất kỳ hệ sao nào. Chúng cần nghiên cứu <b>Vật lý thiên văn</b>.</p>
+        <ul>
+        <li><b>Số ô</b>: căn bậc hai của cấp Vật lý thiên văn, làm tròn xuống (cấp 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Chúng tách biệt với các ô hạm đội thông thường của bạn.</li>
+        <li><b>Thời gian ở lại</b>: tối đa 1 giờ mỗi cấp Vật lý thiên văn (hệ số của vũ trụ có thể thay đổi).</li>
+        <li>Hạm đội chỉ gồm tàu do thám không thể đi thám hiểm.</li>
+        <li>Khi đã đến, thám hiểm <b>không thể thu hồi</b>. Sự kiện được giải quyết khi thời gian ở lại kết thúc, rồi hạm đội bay về.</li>
+        <li>Kết quả thám hiểm được báo cáo trong tin nhắn của bạn và được tính vào Thống kê.</li>
+        </ul>
+    '2':
+      title: "Thám hiểm có thể tìm thấy gì"
+      body: |-
+        <p>Mỗi người chơi rút thẻ sự kiện từ một bộ bài riêng, được xáo và làm đầy lại khi hết, nên theo thời gian tần suất sẽ khớp với tỷ lệ. Bộ bài mặc định 1.000 lá (vũ trụ có thể thay đổi):</p>
+        <table class="faq-table">
+        <tr><th>Sự kiện</th><th>Tỷ lệ</th><th>Chi tiết</th></tr>
+        <tr><td>Tài nguyên</td><td>37&nbsp;%</td><td>Phát hiện nhỏ, vừa hoặc lớn. Kim loại {v:expo_metal}&nbsp;%, tinh thể {v:expo_crystal}&nbsp;%, deuterium {v:expo_deuterium}&nbsp;% thời gian.</td></tr>
+        <tr><td>Tàu</td><td>26.4&nbsp;%</td><td>Tàu gia nhập hạm đội của bạn; chỉ một số loại tàu nhất định có thể được tìm thấy.</td></tr>
+        <tr><td>Không có gì</td><td>19&nbsp;%</td><td>Hạm đội trở về tay không.</td></tr>
+        <tr><td>Trì hoãn</td><td>6.7&nbsp;%</td><td>Chuyến về mất thêm 2, 3 hoặc 5 giờ (nhỏ, vừa, lớn).</td></tr>
+        <tr><td>Cướp biển</td><td>5.7&nbsp;%</td><td>Bạn chiến đấu với một hạm đội cướp biển.</td></tr>
+        <tr><td>Người ngoài hành tinh</td><td>2.6&nbsp;%</td><td>Bạn chiến đấu với một hạm đội người ngoài hành tinh.</td></tr>
+        <tr><td>Về nhanh hơn</td><td>2.3&nbsp;%</td><td>Chuyến về ngắn hơn 20, 30 hoặc 50&nbsp;%.</td></tr>
+        <tr><td>Hố đen</td><td>0.3&nbsp;%</td><td>Toàn bộ hạm đội bị mất.</td></tr>
+        </table>
+        <h2 id="size">Bạn tìm được bao nhiêu</h2>
+        <p>Phát hiện tài nguyên tỷ lệ với giá trị hạm đội của bạn (có giới hạn trần của vũ trụ) và bị giới hạn bởi sức chứa của hạm đội: phát hiện nhỏ là 10-50 lần, vừa là 50-100 lần, lớn là 100-200 lần một đơn vị giá trị; phát hiện tinh thể bị chia đôi, phát hiện deuterium bị chia ba. Mang theo tàu vận tải để nhận phát hiện lớn.</p>
+        <h2 id="depletion">Các vị trí đã cạn</h2>
+        <p>Nếu nhiều thám hiểm đã đi tới cùng tọa độ trong 24 giờ gần đây, lá bài có thể trở thành "không có gì": trên 10 thám hiểm cho 25&nbsp;% cơ hội, trên 25 cho 50&nbsp;%, trên 50 cho 75&nbsp;%. Hãy rải các thám hiểm của bạn ra.</p>
+  '9':
+    category: "Liên minh và ACS"
+    '1':
+      title: "Thành lập và quản lý liên minh"
+      body: |-
+        <p>Mở <b>Liên minh</b> trên thanh bên và tạo một liên minh với thẻ và tên (chữ cái, số và khoảng trắng; cả hai phải chưa được dùng). Một số vũ trụ yêu cầu điểm tối thiểu để thành lập liên minh.</p>
+        <h2 id="manage">Quản lý</h2>
+        <ul>
+        <li><b>Cấp bậc</b>: xác định quyền cho từng cấp (đơn xin gia nhập, đuổi thành viên, tin nhắn hàng loạt, ...).</li>
+        <li><b>Thành viên</b>: gán cấp bậc, đuổi thành viên, xem lần cuối thành viên trực tuyến.</li>
+        <li><b>Đơn xin gia nhập</b>: mở hoặc đóng tuyển thành viên, đọc và trả lời đơn; nội dung đơn là mẫu cho người xin gia nhập.</li>
+        <li><b>Văn bản</b>: văn bản bên ngoài là công khai, văn bản nội bộ chỉ dành cho thành viên.</li>
+        <li><b>Thư thông báo</b> gửi cho mọi người hoặc các cấp bậc được chọn.</li>
+        <li><b>Ngoại giao</b> với các liên minh khác, xem <a href="game/faq/9/2">Ngoại giao</a>.</li>
+        <li>Bạn có thể trao liên minh cho thành viên khác hoặc giải tán nó.</li>
+        </ul>
+    '2':
+      title: "Ngoại giao liên minh"
+      body: |-
+        <p>Các liên minh có thể đề xuất hiệp ước cho nhau; bên kia chấp nhận hoặc từ chối. Các loại: Chính, Cánh, Liên minh, Hiệp ước thương mại, Hiệp ước không xâm phạm, Chiến tranh, Liên minh bí mật và Hòa bình.</p>
+        <p>Hiệp ước ghi lại quan hệ giữa hai liên minh. Các cuộc tấn công giữa các liên minh đang <b>chiến tranh</b> có thể được miễn giới hạn bash (cài đặt vũ trụ) khi chiến tranh đã được chấp nhận hơn một ngày và kẻ tấn công không liên kết với mục tiêu qua liên kết tài khoản.</p>
+    '3':
+      title: "Tấn công cùng nhau (ACS)"
+      body: |-
+        <h2 id="start">Bắt đầu một nhóm</h2>
+        <p>Trước tiên gửi một hạm đội với nhiệm vụ <b>Tấn công</b>. Sau đó mở trang Hạm đội, dùng chức năng ACS trên hạm đội đó, và mời những người chơi khác. Mỗi người được mời gửi hạm đội của mình tới cùng tọa độ với nhiệm vụ <b>Tấn công liên minh</b>.</p>
+        <h2 id="rules">Quy tắc</h2>
+        <ul>
+        <li>Nhóm đến cùng hạm đội chậm nhất.</li>
+        <li>Một hạm đội tham gia có thể làm chậm nhóm tối đa <b>30&nbsp;%</b> thời gian còn lại.</li>
+        <li>Một nhóm nhận tối đa {v:acs_fleets} hạm đội từ tối đa {v:acs_players} người chơi.</li>
+        <li>Chiến lợi phẩm được chia theo sức chứa; mọi người tham gia đều dự trận đánh.</li>
+        </ul>
+        <p><b>Cẩn thận:</b> nếu người khởi xướng thu hồi, toàn bộ nhóm bị thu hồi.</p>
+    '4':
+      title: "Phòng thủ: Giữ và Kho liên minh"
+      body: |-
+        <p>Gửi một hạm đội với nhiệm vụ <b>Giữ</b> đến một hành tinh của thành viên liên minh hoặc bạn bè. Nó chờ 1, 2, 4, 8, 12, 16 hoặc 32 giờ và, nếu hành tinh bị tấn công trong thời gian đó, sẽ chiến đấu như một bên phòng thủ. Nó xuất hiện trong báo cáo do thám như thể là một phần của hành tinh.</p>
+        <ul>
+        <li>Không có chi phí thêm khi xuất phát ngoài nhiên liệu chuyến bay.</li>
+        <li>Số hạm đội đang giữ và số người chơi trên mỗi hành tinh bị giới hạn bởi cài đặt ACS của vũ trụ.</li>
+        <li>Bạn có thể thu hồi một hạm đội đang giữ bất cứ lúc nào.</li>
+        </ul>
+        <h2 id="depot">Kho liên minh</h2>
+        <p>Chủ hành tinh có thể cấp deuterium từ Kho liên minh cho các hạm đội đang giữ, để chúng ở lại lâu hơn: 1 đến (cấp kho) giờ mỗi lần cấp. Chi phí mỗi giờ là một phần mười tổng mức tiêu thụ nhiên liệu cơ bản của các tàu trong hạm đội, làm tròn lên. Một hạm đội không bao giờ có quá 32 giờ ở lại còn lại.</p>
+    '5':
+      title: "Bạn bè"
+      body: |-
+        <p>Bạn bè (buddy) có thể gửi yêu cầu cho nhau từ trang Bạn bè hoặc hồ sơ người chơi. Bạn bè có thể dùng Giữ và Chuyển giao với nhau, được miễn thay đổi danh dự, và thấy nhau trong danh sách bạn bè.</p>
+        <p>Nếu vũ trụ bật tính năng này, những người chơi offline quá 7 ngày (ngoài chế độ nghỉ) sẽ tự động bị xóa khỏi danh sách bạn bè và liên minh.</p>
+  '10':
+    category: "Bảo vệ và chế độ nghỉ"
+    '1':
+      title: "Bảo vệ người mới và kẻ ngoài vòng pháp luật"
+      body: |-
+        <p>Bảo vệ dựa trên <b>điểm</b>. Một người chơi được bảo vệ khi có {v:noob_points} điểm trở xuống <b>và</b> người chơi kia có số điểm nhiều hơn {v:noob_multi} lần của người đó. Toàn bộ cơ chế bảo vệ có thể tắt theo từng vũ trụ.</p>
+        <ul>
+        <li>Nó bao gồm tấn công, Tấn công liên minh, phá hủy mặt trăng, giữ, do thám, tấn công bằng tên lửa và quét Sensor Phalanx.</li>
+        <li>Nó có tác dụng hai chiều: nếu <i>bạn</i> dưới ngưỡng điểm và người chơi kia có số điểm nhiều hơn {v:noob_multi} lần của bạn, bạn cũng không thể tấn công họ (trừ khi vũ trụ dùng hệ thống kẻ ngoài vòng pháp luật, xem bên dưới).</li>
+        <li>Bảo vệ không áp dụng cho người chơi bị cấm, và tùy vũ trụ, không áp dụng cho người chơi đã offline {v:inactive_days} ngày.</li>
+        <li>Chế độ Thiên hà đánh dấu người chơi được bảo vệ (N = yếu, S = mạnh).</li>
+        </ul>
+        <h2 id="outlaw">Kẻ ngoài vòng pháp luật</h2>
+        <p>Nếu vũ trụ dùng hệ thống kẻ ngoài vòng pháp luật, một người chơi yếu vẫn có thể tấn công một người mạnh hơn nhiều. Khi đó người đó trở thành <b>kẻ ngoài vòng pháp luật</b>: bảo vệ không còn áp dụng cho họ trong 2 ngày (lần đầu) hoặc 7 ngày (mỗi lần sau), để người chơi mạnh có thể đánh trả.</p>
+    '2':
+      title: "Giới hạn bash"
+      body: |-
+        <p>Giới hạn bash ngăn các đợt tấn công lặp lại vào cùng một mục tiêu. Bạn có thể tấn công cùng một <b>hành tinh</b> tối đa {v:bash_planet} lần trong 24 giờ (0 = không giới hạn); cũng có thể đặt giới hạn theo từng người chơi (hiện là {v:bash_user}, 0 = tắt). Các đợt tấn công bằng tên lửa được tính, trừ khi vũ trụ tắt điều đó.</p>
+        <ul>
+        <li>Nhiều hạm đội của cùng một nhóm ACS được tính là một cuộc tấn công.</li>
+        <li>Do thám bằng một tàu do thám không được tính.</li>
+        <li>Mục tiêu không hoạt động ({v:inactive_days} ngày) không được bảo vệ.</li>
+        <li>Nếu vũ trụ có "chiến tranh gỡ bỏ giới hạn bash", các cuộc tấn công giữa các liên minh đang chiến tranh cũng không được tính.</li>
+        </ul>
+    '3':
+      title: "Bảo vệ tái thiết"
+      body: |-
+        <p>Mặc định tắt. Nếu vũ trụ bật tính năng này (cần bảo vệ người mới), một người chơi mất phần lớn tài sản trong một trận đánh sẽ nhận <b>bảo vệ tái thiết</b>: hơn 70&nbsp;% giá trị hạm đội và phòng thủ của họ, hoặc hơn 80&nbsp;% sức chứa vận tải, và ít nhất một giá trị tối thiểu theo giới hạn bảo vệ người mới (tối đa 5.000.000 đơn vị).</p>
+        <ul>
+        <li>Nó bắt đầu sau 3 giờ kể từ trận đánh (6 giờ đối với những người chơi đã tấn công họ) và kết thúc sau 48 giờ kể từ trận đánh. Trong thời gian đó họ không thể bị tấn công.</li>
+        <li>Người chơi có thể kết thúc sớm.</li>
+        <li>Nó kích hoạt tối đa một lần mỗi tháng và không kích hoạt nếu mọi đối thủ đều liên kết với người thua (cùng IP, thiết bị hoặc nhóm nhiều tài khoản, liên minh, bạn bè).</li>
+        </ul>
+    '4':
+      title: "Chế độ nghỉ"
+      body: |-
+        <p>Chế độ nghỉ đóng băng tài khoản của bạn khi bạn vắng mặt. Bật nó trong <b>Tùy chọn</b>.</p>
+        <ul>
+        <li>Bạn cần <b>không có hạm đội nào</b> đang bay.</li>
+        <li>Sản xuất dừng trên mọi hành tinh; hàng đợi của bạn tạm dừng và tiếp tục khi bạn quay lại. Các hạm đội đang giữ trên hành tinh của bạn được đưa về nhà.</li>
+        <li>Các nhiệm vụ thù địch nhắm vào bạn sẽ quay đầu (tấn công, do thám và tên lửa).</li>
+        <li>Bạn chỉ có thể thoát chế độ này sau thời gian tối thiểu ({v:vmode_hours} giờ).</li>
+        <li>Khi bạn quay lại, sản xuất khởi động lại ở 100&nbsp;% trên mọi hành tinh. Không có gì được sản xuất khi bạn vắng mặt.</li>
+        <li>Nếu vũ trụ bật tính năng này, người chơi ở chế độ nghỉ đã offline {v:inactive_long_days} ngày sẽ bị đưa ra khỏi chế độ đó.</li>
+        </ul>
+        <p>Các tài khoản không hoạt động quá lâu vẫn bị xóa, dù có ở chế độ nghỉ hay không, xem <a href="game/faq/11/2">Không hoạt động và xóa tài khoản</a>.</p>
+    '5':
+      title: "Đẩy tài nguyên và giới hạn giao dịch"
+      body: |-
+        <p>Đẩy nghĩa là đưa tài nguyên hoặc tàu cho một người chơi khác (thường là tài khoản thứ hai của chính mình). Đây là hành vi trái luật và được kiểm tra tự động.</p>
+        <ul>
+        <li>Một chuyến vận tải, giữ hoặc chuyển giao cho người chơi khác sẽ bị từ chối nếu, trong 7 ngày gần đây, bạn đã gửi cho người đó nhiều giá trị hơn số họ gửi lại cho bạn quá {v:push_limit} (quy đổi ra deuterium).</li>
+        <li>Giao dịch trên chợ phải nằm trong dung sai đẩy của vũ trụ (giá trị được đề nghị và giá trị được yêu cầu phải gần nhau).</li>
+        <li>Các tài khoản có cùng IP, thiết bị hoặc nhóm nhiều tài khoản sẽ được liên kết và bị xử lý nghiêm hơn.</li>
+        </ul>
+        <p>Luật của vũ trụ nằm ở trang Luật.</p>
+  '11':
+    category: "Tài khoản và cài đặt"
+    '1':
+      title: "Cài đặt tài khoản"
+      body: |-
+        <p>Mở <b>Tùy chọn</b> để:</p>
+        <ul>
+        <li><b>Dữ liệu người dùng</b>: tên người dùng (chỉ chữ cái và số, chỉ đổi được một lần mỗi 7 ngày), địa chỉ e-mail, mật khẩu mới (ít nhất 8 ký tự; cần mật khẩu hiện tại để thay đổi), ngôn ngữ, múi giờ và giao diện.</li>
+        <li><b>Chung</b>: sắp xếp hành tinh, làm mờ các mục không đủ tài nguyên, bộ lọc xưởng đóng tàu, báo cáo do thám tóm tắt, tùy chọn tin nhắn, chặn tin nhắn riêng, và <b>giao diện cho người mới</b> (menu đơn giản hóa mở khóa các mục khi bạn tiến qua hướng dẫn).</li>
+        <li><b>Thiên hà và do thám</b>: số tàu do thám được gửi từ chế độ Thiên hà và tuổi tối đa của báo cáo do thám để được coi là mới hoặc gần đây.</li>
+        <li><a href="game/faq/10/4">Chế độ nghỉ</a> và xóa tài khoản ("Vùng nguy hiểm").</li>
+        </ul>
+    '2':
+      title: "Không hoạt động và xóa tài khoản"
+      body: |-
+        <ul>
+        <li>Sau <b>{v:inactive_days} ngày</b> không đăng nhập, người chơi được hiển thị là không hoạt động (i); sau <b>{v:inactive_long_days} ngày</b> là không hoạt động lâu (I). Người chơi không hoạt động không nằm trong giới hạn bash và, tùy vũ trụ, cũng không nằm trong bảo vệ theo điểm.</li>
+        <li>Sau <b>{v:delete_days} ngày</b> offline (cài đặt của vũ trụ, 0 = không bao giờ), tài khoản sẽ tự động bị xóa cùng với các hành tinh và hạm đội của nó.</li>
+        <li>Nếu bạn tự yêu cầu xóa trong Tùy chọn, việc xóa sẽ diễn ra sau ít nhất 7 ngày (cài đặt của vũ trụ); bạn có thể hủy trong thời gian đó.</li>
+        </ul>
+    '3':
+      title: "Thống kê và điểm"
+      body: |-
+        <p>Trang Thống kê xếp hạng người chơi và liên minh theo tổng điểm và theo công trình, nghiên cứu, hạm đội và phòng thủ. Chúng được cập nhật theo lịch, không phải theo thời gian thực.</p>
+        <ul>
+        <li>Điểm = tài nguyên đã đầu tư chia cho {v:points_per}.</li>
+        <li>Điểm của liên minh chỉ tính các thành viên đã trực tuyến trong vòng {v:inactive_days} ngày.</li>
+        <li>Kỷ lục hiển thị cấp công trình và nghiên cứu cao nhất trong vũ trụ.</li>
+        <li>Nếu vũ trụ bật tính năng này, một số thống kê chỉ hiển thị khi có đủ Công nghệ do thám.</li>
+        </ul>
+    '4':
+      title: "Thêm trợ giúp"
+      body: |-
+        <!--wiki_url--><h2 id="wiki">Wiki và cộng đồng</h2><p><a href="{wiki_url}/wiki/En/Hauptseite" target="_blank">Trang chủ wiki</a>, <a href="{wiki_url}/wiki/En/Buildorder" target="_blank">thứ tự xây dựng</a>, <a href="{wiki_url}/wiki/En/Saven" target="_blank">bảo toàn hạm đội</a>, <a href="{wiki_url}/wiki/En/Expoanleitung" target="_blank">thám hiểm</a>.</p><!--/wiki_url-->
+        <h2 id="support">Hỗ trợ</h2>
+        <p>Câu hỏi về tài khoản hoặc lỗi: mở một phiếu trên trang <b>Hỗ trợ</b>. Đọc trang <b>Luật</b> trước khi bạn đột kích, giao dịch hoặc dùng nhiều tài khoản.</p>
+  '12':
+    category: "Sự kiện và tiến trình"
+    '1':
+      title: "Sự kiện vũ trụ"
+      body: |-
+        <p>Đội ngũ vũ trụ có thể lên kế hoạch các sự kiện theo thời gian, thay đổi một vài luật cho mọi người chơi cùng lúc. Khi một sự kiện đang chạy, một biểu ngữ trên Tổng quan hiển thị tên và thời gian còn lại. Các sự kiện sắp tới được thông báo tại đó trước khi bắt đầu một khoảng thời gian ({v:events_upcoming_hours} giờ trước). Trang Sự kiện liệt kê tất cả.</p>
+        <h2 id="effects">Một sự kiện có thể thay đổi gì</h2>
+        <ul>
+        <li>Kết quả thám hiểm (nhiều hơn hoặc ít hơn)</li>
+        <li>Tốc độ hạm đội</li>
+        <li>Phí tại Thương lái hạm đội</li>
+        <li>Sản lượng năng lượng mặt trời</li>
+        <li>Tốc độ xây dựng và tốc độ nghiên cứu</li>
+        <li>Sức mạnh cướp biển và chiến lợi phẩm của cướp biển</li>
+        </ul>
+        <p>Mỗi hiệu ứng là một hệ số từ 0,5 đến 3,0 (1,0 nghĩa là không thay đổi). Một sự kiện có thể thay đổi nhiều thứ cùng lúc.</p>
+        <h2 id="presets">Sự kiện có sẵn</h2>
+        <table class="faq-table">
+        <tr><th>Sự kiện</th><th>Hiệu ứng</th></tr>
+        <tr><td>Bão ion</td><td>Kết quả thám hiểm +25 %, tốc độ hạm đội -15 %</td></tr>
+        <tr><td>Hội chợ thương mại</td><td>Phí thương lái -10 %</td></tr>
+        <tr><td>Cực đại mặt trời</td><td>Năng lượng mặt trời +20 %</td></tr>
+        <tr><td>Cướp biển tăng vọt</td><td>Cướp biển mạnh hơn 30 %, với chiến lợi phẩm nhiều hơn 30 %</td></tr>
+        <tr><td>Cuối tuần tốc độ</td><td>Xây dựng và nghiên cứu nhanh hơn 50 %, hạm đội nhanh hơn 25 %</td></tr>
+        </table>
+        <p>Đội ngũ cũng có thể tạo một sự kiện đặc biệt với hệ số riêng. Đây là các giá trị khởi đầu cho các sự kiện có sẵn; đội ngũ có thể thay đổi chúng trước khi sự kiện được công bố.</p>
+        <h2 id="limits">Quy tắc</h2>
+        <p>Một sự kiện kéo dài tối đa 14 ngày và có thể được lên lịch trước tối đa 90 ngày. Việc bắt đầu và kết thúc một sự kiện sẽ tạo một mục tin tức (và, nếu đội ngũ muốn, một bài đăng Discord). Các sự kiện áp dụng như nhau cho mọi người trong vũ trụ. Nếu tính năng bị tắt, không có gì thay đổi và không có gì được hiển thị.</p>
+        <p>Liên quan: <a href="game/faq/catch-up-and-returning">Tăng tốc cho người vào muộn và chào mừng trở lại</a>.</p>
+    '2':
+      title: "Tăng tốc cho người vào muộn và chào mừng trở lại"
+      body: |-
+        <p>Có hai hỗ trợ riêng biệt dành cho người chơi đang tụt lại hoặc quay lại sau một thời gian dài nghỉ. Đội ngũ có thể bật hoặc tắt từng cái, và điều chỉnh các con số dưới đây.</p>
+        <h2 id="boost">Tăng tốc cho người vào muộn</h2>
+        <p>Một tài khoản mới đang tụt xa so với mức trung bình sẽ nhận thưởng cho sản xuất từ mỏ (kim loại, tinh thể và deuterium). Mặc định:</p>
+        <ul>
+        <li>Thưởng bắt đầu ở mức {v:catchup_bonus} % vào ngày đầu và giảm đều về 0 trong {v:catchup_days} ngày sau khi đăng ký.</li>
+        <li>Bạn đủ điều kiện khi điểm của bạn thấp hơn {v:catchup_threshold} % mức trung bình của những người chơi hoạt động trong 7 ngày gần đây. Mức trung bình được tính lại mỗi ngày một lần.</li>
+        <li>Khi điểm của bạn vượt ngưỡng đó, thưởng kết thúc vĩnh viễn. Việc mất điểm sau đó không mang nó trở lại.</li>
+        <li>Bot không bao giờ nhận. Các tài khoản dùng chung kết nối với một tài khoản người thật khác, hoặc thuộc nhóm nhiều tài khoản, sẽ không nhận được gì.</li>
+        </ul>
+        <p>Trong khi thưởng có hiệu lực, trang Tài nguyên hiển thị một dòng như "Tăng tốc cho người vào muộn +30 % (kết thúc sau 9 ngày)".</p>
+        <h2 id="return">Chào mừng trở lại</h2>
+        <p>Nếu đội ngũ đã bật tính năng này và bạn đăng nhập sau khi vắng mặt từ {v:returning_days} ngày trở lên (thời gian ở chế độ nghỉ không tính), bạn sẽ thấy một bản tóm tắt một lần trên Tổng quan:</p>
+        <ul>
+        <li>có bao nhiêu trận đánh liên quan đến bạn và bạn đã thua bao nhiêu</li>
+        <li>thứ hạng của bạn trước đây và hiện tại</li>
+        <li>các sự kiện đang chạy</li>
+        </ul>
+        <p>Bạn cũng được bảo vệ ngắn hạn, {v:returning_protect_hours} giờ. Trong thời gian đó không ai có thể tấn công, do thám hay bắn tên lửa vào bạn. Bảo vệ kết thúc ngay khi chính bạn tấn công, do thám hoặc bắn tên lửa. Bạn có thể nhận nó nhiều nhất một lần mỗi {v:returning_cooldown_days} ngày. Những người chơi khác cố nhắm vào bạn sẽ thấy thông báo rằng bạn vừa quay lại và đang được bảo vệ chào mừng.</p>
+        <p>So sánh với <a href="game/faq/universe-events">sự kiện vũ trụ</a>, vốn ảnh hưởng đến tất cả mọi người.</p>
+    '3':
+      title: "Hợp đồng hằng tuần"
+      body: |-
+        <p>Hợp đồng là một vài mục tiêu nhỏ luân phiên mỗi tuần. Mỗi cái có một thanh tiến độ và nút Nhận khi đã hoàn thành. Mở chúng ở trang Hợp đồng.</p>
+        <h2 id="kinds">Hợp đồng yêu cầu gì</h2>
+        <ul>
+        <li>Gửi thám hiểm</li>
+        <li>Tái chế kim loại và tinh thể từ trường mảnh vỡ</li>
+        <li>Đóng tàu (tàu do thám và vệ tinh mặt trời không tính) hoặc đơn vị phòng thủ</li>
+        <li>Dùng deuterium làm nhiên liệu</li>
+        <li>Phá hủy đơn vị địch có giá trị kim loại và tinh thể nhất định</li>
+        <li>Cướp tài nguyên từ kẻ thù</li>
+        <li>Thắng các trận đánh với kẻ thù thật</li>
+        </ul>
+        <p>Mục tiêu tỷ lệ theo điểm của bạn, trong giới hạn tối thiểu và tối đa của mỗi loại, nên tài khoản nhỏ nhận mục tiêu nhỏ. Một tuần bắt đầu vào thứ Hai lúc 00:00 theo giờ máy chủ. Bạn nhận {v:contracts_count} hợp đồng mỗi tuần, và nếu có từ hai hợp đồng trở lên, ít nhất một trong số đó là hợp đồng chiến đấu.</p>
+        <h2 id="fights">Những trận đánh nào được tính</h2>
+        <p>Hợp đồng chiến đấu chỉ tính các trận với đối thủ thật. Phía bên kia phải đã mất ít nhất 10.000 kim loại và tinh thể, và đối thủ không được là bạn, thành viên liên minh, bạn bè, đối tác hiệp ước liên minh hay người chơi cùng kết nối. Căn cứ cướp biển không được tính, và một trận mà đơn vị của bạn chỉ chiếm một phần rất nhỏ bên phía bạn cũng không được tính.</p>
+        <h2 id="rewards">Phần thưởng, đổi mới và chuỗi</h2>
+        <ul>
+        <li>Mặc định, phần thưởng chỉ mang tính trang trí: nhận mọi hợp đồng trong một tuần sẽ tạo thành một chuỗi. Bốn tuần liên tiếp nhận một huy hiệu, mười hai tuần nhận thêm một huy hiệu nữa. Xem <a href="game/faq/cosmetics">huy hiệu và danh hiệu</a>.</li>
+        <li>Đội ngũ cũng có thể bật phần thưởng tài nguyên: khi nhận, nó trả bằng số giờ sản xuất mỏ của hành tinh hiện tại của bạn ({v:contracts_reward_hours} giờ), đến một mức trần cho mỗi lần nhận.</li>
+        <li>Bạn có thể thay thế những hợp đồng chưa xong mà bạn không thích. Bạn có {v:contracts_rerolls} lần đổi mỗi tuần.</li>
+        <li>Các hợp đồng đã xong của tuần trước vẫn có thể nhận trong 48 giờ sau khi tuần đó kết thúc.</li>
+        </ul>
+        <p>Bot, người chơi bị cấm và người chơi ở chế độ nghỉ không nhận được hợp đồng mới.</p>
+    '4':
+      title: "Mục tiêu liên minh"
+      body: |-
+        <p>Một liên minh có thể đặt một mục tiêu chung mỗi tuần. Tất cả thành viên cùng góp phần lấp đầy nó, và khi đạt được sẽ gửi một tin nhắn và trao huy hiệu. Mục tiêu được hiển thị trên trang liên minh.</p>
+        <h2 id="set">Đặt mục tiêu</h2>
+        <p>Chỉ thủ lĩnh, hoặc thành viên có quyền quản trị liên minh, mới có thể đặt mục tiêu. Liên minh cần ít nhất {v:goal_min_members} thành viên. Chọn một loại:</p>
+        <ul>
+        <li><b>Thám hiểm của thành viên</b></li>
+        <li><b>Tài nguyên tái chế</b> của các thành viên</li>
+        <li><b>Giá trị địch bị phá hủy</b> bởi các thành viên</li>
+        </ul>
+        <p>Mục tiêu có mức tối thiểu tăng theo quy mô liên minh: {v:goal_min_per_member} lần số thành viên nhân với một đơn vị của loại đó (1 thám hiểm, 10.000 tài nguyên tái chế, 25.000 giá trị bị phá hủy). Nó không được vượt quá 100 lần mức tối thiểu. Mục tiêu chỉ có thể thay đổi khi nó chưa có tiến độ nào; sau đó nó bị khóa cho cả tuần.</p>
+        <h2 id="progress">Tiến độ</h2>
+        <p>Các thành viên tự động đóng góp vào mục tiêu qua những việc họ làm: thám hiểm, tái chế và chiến đấu. Các trận đánh chỉ tính với kẻ thù thật, như với <a href="game/faq/contracts">hợp đồng hằng tuần</a>: không tính liên minh của bạn, bạn bè, đối tác hiệp ước hay người chơi cùng kết nối, và đối thủ phải đã mất một lượng đáng kể.</p>
+        <h2 id="reward">Khi đạt mục tiêu</h2>
+        <p>Mọi thành viên nhận một tin nhắn liên minh. Liên minh giữ số đếm các mục tiêu đã hoàn thành. Thành viên nhận huy hiệu khi đạt 1, 5, 10 và 25 mục tiêu hoàn thành, miễn là họ đã gia nhập liên minh ít nhất 7 ngày trước đó. Bot không nhận gì. Huy hiệu hiển thị dưới <a href="game/faq/cosmetics">huy hiệu và danh hiệu</a> và không có tác dụng gì với chính trò chơi.</p>
+        <p>Đội ngũ có thể tắt mục tiêu liên minh hoặc thay đổi số thành viên tối thiểu và mục tiêu tối thiểu.</p>
+    '5':
+      title: "Mùa giải"
+      body: |-
+        <p>Mùa giải là một bảng xếp hạng kéo dài một số ngày cố định ({v:season_days} ngày). Không có gì trong nền kinh tế của bạn bị đặt lại. Khi mùa giải kết thúc, những người chơi giỏi nhất của mỗi hạng mục nhận huy hiệu, và mùa tiếp theo bắt đầu ngay.</p>
+        <h2 id="categories">Hạng mục</h2>
+        <table class="faq-table">
+        <tr><th>Hạng mục</th><th>Điều gì được tính</th></tr>
+        <tr><td>Kẻ cướp</td><td>Tài nguyên bị lấy từ người chơi khác</td></tr>
+        <tr><td>Chiến binh</td><td>Giá trị tàu địch bạn đã phá hủy khi là kẻ tấn công</td></tr>
+        <tr><td>Người phòng thủ</td><td>Giá trị tàu tấn công bạn đã phá hủy khi là người phòng thủ</td></tr>
+        <tr><td>Nhà thám hiểm</td><td>Số lượng thám hiểm</td></tr>
+        <tr><td>Người tái chế</td><td>Kim loại và tinh thể được tái chế từ trường mảnh vỡ</td></tr>
+        </table>
+        <p>Đội ngũ có thể tắt từng hạng mục riêng lẻ. Trang Mùa giải hiển thị bảng xếp hạng hiện tại, thứ hạng và điểm của bạn, top 3 và kho lưu trữ các mùa đã qua.</p>
+        <h2 id="prizes">Phần thưởng</h2>
+        <p>Top {v:season_badges_top} của mỗi hạng mục nhận một huy hiệu. Người thắng của hạng mục cũng nhận một danh hiệu và màu tên vàng. Mọi người nhận được huy hiệu đều nhận một tin nhắn. Phần thưởng chỉ mang tính trang trí: xem <a href="game/faq/cosmetics">huy hiệu và danh hiệu</a>. Đội ngũ có thể thêm một di vật cho người thắng hạng mục, xem <a href="game/faq/relics">di vật</a>.</p>
+        <h2 id="fair">Những gì không được tính</h2>
+        <ul>
+        <li>Bot và nhân viên không bao giờ được điểm. Bot làm đối thủ được tính {v:season_bot_factor} % điểm.</li>
+        <li>Các trận giữa người chơi cùng liên minh, bạn bè, đối tác hiệp ước và người chơi cùng kết nối không được tính.</li>
+        <li>Các trận nhỏ không được tính. Một trận cần có ít nhất {v:season_min_fight} tàu bị mất hoặc chiến lợi phẩm.</li>
+        <li>Farm cùng một đối thủ có lợi suất giảm dần: {v:season_pair_fights} trận mỗi đối thủ mỗi mùa được tính đầy đủ, các trận sau chỉ được tính 10 %. Tương tự sau {v:season_daily_fights} trận được tính điểm trong một ngày.</li>
+        </ul>
+    '6':
+      title: "Huy hiệu, danh hiệu và màu tên"
+      body: |-
+        <p>Huy hiệu, danh hiệu và màu tên chỉ để khoe. Chúng không có tác dụng đối với sản xuất, hạm đội hay trận đánh. Chúng được hiển thị trên thẻ người chơi của bạn, và danh hiệu cùng màu tên bạn chọn sẽ hiển thị cùng tên bạn.</p>
+        <h2 id="sources">Chúng đến từ đâu</h2>
+        <ul>
+        <li><b>Mùa giải</b>: huy hiệu cho thứ hạng cao nhất trong một hạng mục, và cho người thắng còn có danh hiệu cùng màu tên vàng "Vô địch vàng". Xem <a href="game/faq/seasons">mùa giải</a>.</li>
+        <li><b>Hợp đồng hằng tuần</b>: huy hiệu chuỗi cho 4 và 12 tuần liên tiếp nhận mọi hợp đồng. Xem <a href="game/faq/contracts">hợp đồng</a>.</li>
+        <li><b>Mục tiêu liên minh</b>: huy hiệu cho 1, 5, 10 và 25 mục tiêu đã hoàn thành. Xem <a href="game/faq/alliance-goals">mục tiêu liên minh</a>.</li>
+        </ul>
+        <h2 id="choose">Chọn những gì bạn hiển thị</h2>
+        <p>Mở trang Huy hiệu. Trang liệt kê mọi huy hiệu bạn đã nhận kèm nguồn gốc, và cho phép bạn chọn một danh hiệu và một màu tên từ những thứ bạn sở hữu (hoặc không chọn gì). Nhấn Lưu. Bạn không thể chọn thứ mình chưa nhận được.</p>
+        <h2 id="switch">Nếu tính năng bị tắt</h2>
+        <p>Đội ngũ có thể ẩn huy hiệu, danh hiệu và màu sắc. Phần thưởng bạn đã nhận vẫn được lưu và sẽ hiển thị lại khi bật lại.</p>
+    '7':
+      title: "Di vật"
+      body: |-
+        <p>Di vật là những món hiếm mang lại một bonus lâu dài cho hành tinh. Bạn thu thập chúng chủ yếu từ thám hiểm và trang bị chúng trên hành tinh của mình từ trang Di vật.</p>
+        <h2 id="finding">Tìm di vật</h2>
+        <p>Một thám hiểm không bị mất (hố đen, hoặc bị phá hủy trong chiến đấu) sẽ quay một lần để tìm di vật. Cơ hội cơ bản là {v:relic_drop} % ở giá trị phát hiện tối đa của thám hiểm; hạm đội nhỏ hơn nhận ít hơn theo tỷ lệ, nên vài thám hiểm nhỏ gần như chẳng tìm được gì. Một cơ chế bảo vệ xui xẻo khiến cứ mỗi {v:relic_pity} di vật thì có ít nhất một cái ở mức hiếm trở lên. Đội ngũ cũng có thể trao di vật khi tiêu diệt một hạm mẫu cướp biển, hoàn thành một câu chuyện thám hiểm, hoặc thắng một hạng mục mùa giải.</p>
+        <p>Di vật có bốn độ hiếm: thường, không thường, hiếm và sử thi. Bạn có thể sở hữu {v:relic_inventory}. Một phát hiện vượt giới hạn sẽ biến thành bụi di vật ngay lập tức.</p>
+        <h2 id="slots">Trang bị</h2>
+        <p>Mỗi hành tinh có bốn ô: Bộ cộng hưởng lõi, Mạng tinh hợp nhiệt hạch, Lắp ráp nano và Kho chân không hấp dẫn. Mặt trăng không thể giữ di vật. Một di vật chỉ nằm trên một hành tinh tại một thời điểm. Sau khi trang bị, gỡ hoặc thay một di vật, nó không thể được di chuyển lại trong {v:relic_cooldown_hours} giờ.</p>
+        <p>Di vật mang lại các bonus như sản xuất kim loại, tinh thể hoặc deuterium, sản lượng năng lượng, thời gian xây dựng, xưởng đóng tàu hoặc nghiên cứu ngắn hơn, kho chứa, mức tiêu thụ nhiên liệu thấp hơn và phát hiện thám hiểm lớn hơn. Các di vật cùng bộ cũng cho bonus bộ: với hai mảnh trên một hành tinh, bonus đầu tiên được kích hoạt; với bốn mảnh, bonus tiếp theo được kích hoạt. Tổng của hành tinh được hiển thị trên trang, và mỗi bonus có một mức trần.</p>
+        <h2 id="storage">Lưu trữ, bụi và rèn lại</h2>
+        <ul>
+        <li><b>Khóa</b> một di vật để bảo vệ nó khỏi bị tháo rời do nhầm lẫn.</li>
+        <li><b>Tháo rời</b> một di vật thành bụi di vật. Việc này không thể hoàn tác.</li>
+        <li><b>Rèn lại</b>: tiêu bụi và một ít tài nguyên để quay lại một chỉ số phụ của di vật. Giá trị mới có thể thấp hơn.</li>
+        </ul>
+        <p>Nếu tính năng bị tắt, bonus và việc rơi di vật sẽ dừng, nhưng các di vật của bạn vẫn được giữ lại. Đội ngũ có thể điều chỉnh tỷ lệ rơi, kích thước kho, thời gian hồi di chuyển và sức mạnh tổng thể của di vật.</p>
+    '8':
+      title: "Tiền thưởng truy nã"
+      body: |-
+        <p>Tiền thưởng truy nã đặt tài nguyên lên đầu một người chơi khác. Ai phá hủy đủ hạm đội của người đó sẽ nhận phần thưởng. Dùng trang Tiền thưởng để đặt một khoản hoặc xem các khoản đang mở và tiến độ của chính bạn.</p>
+        <h2 id="placing">Đặt tiền thưởng</h2>
+        <ol>
+        <li>Nhập tên mục tiêu và số lượng kim loại, tinh thể và deuterium. Tài nguyên được lấy từ hành tinh bạn đang ở.</li>
+        <li>Phí {v:bounty_fee} % tiền cược bị đốt, và tiền cược có mức tối thiểu ({v:bounty_min}).</li>
+        <li>Bạn có thể có {v:bounty_max_open} khoản tiền thưởng đang mở cùng lúc, và chỉ một khoản nhắm vào cùng một mục tiêu mỗi {v:bounty_cooldown_hours} giờ.</li>
+        </ol>
+        <p>Bạn không thể nhắm vào chính mình, bot, người chơi ở chế độ nghỉ hay người chơi bị cấm, bất kỳ ai đang được bảo vệ người mới hoặc bảo vệ chào mừng trở lại đối với bạn, hoặc bạn bè (liên minh, bạn bè, đối tác hiệp ước, tài khoản liên kết). Người chơi dưới {v:bounty_min_points} điểm cũng không thể bị nhắm. Với mọi lần từ chối, bạn nhận cùng một câu trả lời ngắn, để biểu mẫu không thể dùng để tra cứu người chơi khác. Bạn cũng không thể đặt tiền thưởng khi đang ở chế độ nghỉ hoặc bị cấm.</p>
+        <h2 id="hunting">Thu tiền thưởng</h2>
+        <p>Thợ săn phải phá hủy ít nhất {v:bounty_threshold} % giá trị hạm đội hiện tại của mục tiêu, và ít nhất bằng tiền cược nhân với tỷ lệ giá trị của đội ngũ. Trang hiển thị giá trị bị phá hủy cần thiết và tiến độ của bạn. Khi có người hoàn thành, phần thưởng đi tới hành tinh chính của thợ săn, và thợ săn, người đặt và mục tiêu mỗi người đều nhận một tin nhắn.</p>
+        <h2 id="expiry">Hết hạn và hủy</h2>
+        <p>Một khoản tiền thưởng đang mở có hiệu lực {v:bounty_days} ngày. Nếu hết hạn mà không có ai nhận, tiền cược trừ phí sẽ trả về hành tinh chính của bạn. Bạn có thể tự hủy một khoản tiền thưởng và được hoàn lại theo cách tương tự, nhưng chỉ khi chưa ai có tiến độ trên khoản đó.</p>
+        <p>Tiền thưởng khuyến khích các trận đánh; xem <a href="game/faq/battle-feed">nguồn cấp trận đánh</a> cho các trận lớn được thông báo trong chat.</p>
+    '9':
+      title: "Chiến tranh liên minh"
+      body: |-
+        <p>Khi hai liên minh ở trong chiến tranh qua ngoại giao, trò chơi giữ một bảng điểm cho cuộc chiến đó. Trang liên minh hiển thị các cuộc chiến đang diễn ra và đã qua.</p>
+        <h2 id="how">Cách theo dõi chiến tranh</h2>
+        <p>Một quan hệ chiến tranh mà cả hai thủ lĩnh đều chấp nhận sẽ mở một bảng điểm. Với mỗi trận đánh giữa các thành viên của hai liên minh, mỗi bên ghi điểm như sau:</p>
+        <ul>
+        <li><b>Giá trị bị phá hủy</b>: giá trị kim loại và tinh thể mà liên minh kia đã mất</li>
+        <li><b>Chiến lợi phẩm</b>: tài nguyên bị lấy (chia theo đầu người giữa các liên minh tấn công)</li>
+        <li><b>Trận đánh</b>: số trận được tính</li>
+        </ul>
+        <p>Chỉ người chơi là con người trong liên minh mới được tính. Các trận có giá trị mất dưới mức tối thiểu ({v:war_min_value}) sẽ bị bỏ qua.</p>
+        <h2 id="end">Chiến tranh kết thúc thế nào</h2>
+        <p>Bảng điểm đóng khi quan hệ chiến tranh kết thúc, ví dụ khi một hòa bình được chấp nhận. Đội ngũ cũng có thể đặt độ dài tối đa của chiến tranh bằng ngày (mặc định không giới hạn); khi đạt tới mức đó, chiến tranh kết thúc và quan hệ chiến tranh được gỡ bỏ. Liên minh có điểm cao hơn thắng; điểm bằng nhau là hòa. Các thủ lĩnh và nhà ngoại giao của cả hai liên minh nhận một tin nhắn với kết quả.</p>
+        <p>Bảng điểm chỉ ghi nhận; nó không thay đổi việc ai có thể tấn công ai.</p>
+    '10':
+      title: "Nguồn cấp trận đánh"
+      body: |-
+        <p>Nguồn cấp trận đánh thông báo các trận lớn giữa người chơi trong chat toàn cầu. Mỗi dòng nêu tên cả hai bên, hiển thị số đơn vị đã mất và liên kết tới báo cáo chiến đấu công khai, để bạn đọc được chuyện gì đã xảy ra.</p>
+        <h2 id="example">Một dòng trông như thế nào</h2>
+        <p>Kiểu như "Alice vs Bob: 2,1M đơn vị bị mất", theo sau là liên kết Báo cáo. Đội ngũ cũng có thể thêm tọa độ của trận đánh.</p>
+        <h2 id="rules">Khi nào một trận đánh được thông báo</h2>
+        <ul>
+        <li>Cả hai bên cộng lại đã mất ít nhất {v:feed_min_units} đơn vị.</li>
+        <li>Cả hai bên đều là người chơi. Các trận với cướp biển không được thông báo.</li>
+        <li>Tối đa {v:feed_max_per_hour} dòng được đăng mỗi giờ, để chat không bị ngập.</li>
+        <li>Mô-đun chat và kênh toàn cầu của nó phải được bật. Xem <a href="game/faq/chat">chat</a>.</li>
+        </ul>
+        <p>Các dòng này đến từ hệ thống, không phải từ người chơi, và không thể trả lời. Mở báo cáo để xem đã mất gì, và dùng nút Mô phỏng để thử hạm đội của bạn với cùng thiết lập. Các từ chưa quen được giải thích trong <a href="game/faq/glossary">thuật ngữ</a>.</p>
+    '11':
+      title: "Các khu vực hoang tàn"
+      body: |-
+        <p>Các khu vực hoang tàn là những vùng trục vớt có kim loại và tinh thể, xuất hiện trong một thời gian giới hạn tại các ô trống ngẫu nhiên trên bản đồ thiên hà. Chúng được hiển thị ở đó với một chú thích khi rê chuột, nêu số lượng và thời gian còn lại.</p>
+        <h2 id="collect">Thu gom</h2>
+        <p>Chỉ tàu tái chế mới có thể thu gom từ một khu vực hoang tàn. Gửi một hạm đội tàu tái chế tới ô đó với nhiệm vụ tái chế. Nếu hạm đội không thể chở hết, phần còn lại sẽ được giữ cho hạm đội tiếp theo. Một khu vực biến mất khi bị lấy cạn hoặc khi hết thời gian, cùng với những gì còn lại.</p>
+        <h2 id="defaults">Mặc định</h2>
+        <table class="faq-table">
+        <tr><th>Cài đặt</th><th>Mặc định</th></tr>
+        <tr><td>Khu vực mới</td><td>{v:derelict_per_galaxy} mỗi thiên hà, tối đa một lần mỗi {v:derelict_interval_hours} giờ</td></tr>
+        <tr><td>Kích thước</td><td>{v:derelict_min} đến {v:derelict_max} kim loại và cùng khoảng của tinh thể</td></tr>
+        <tr><td>Thời gian tồn tại</td><td>{v:derelict_lifetime_hours} giờ</td></tr>
+        <tr><td>Giới hạn ngày cho mỗi người chơi</td><td>{v:derelict_daily_cap} kim loại và tinh thể cộng lại (0 = không giới hạn)</td></tr>
+        </table>
+        <p>Kích thước và giới hạn ngày được điều chỉnh theo tốc độ kinh tế của vũ trụ. Đội ngũ có thể thay đổi tất cả các con số này hoặc tắt tính năng.</p>
+        <p>Lên kế hoạch chuyến đi như mọi thứ khác: kiểm tra khoảng cách và chi phí deuterium trước, rồi gửi đủ tàu tái chế. Về kiến thức cơ bản của tái chế, xem <a href="game/faq/farming-and-raids">farm và đột kích</a>.</p>
+    '12':
+      title: "Hạm mẫu cướp biển"
+      body: |-
+        <p>Hạm mẫu cướp biển là một trùm thế giới. Một hạm đội cướp biển hạng nặng xuất hiện tại một ô trống ngẫu nhiên trên bản đồ thiên hà, và chỉ có thể bị đánh bại khi nhiều người chơi cùng hợp sức.</p>
+        <h2 id="attack">Tấn công nó</h2>
+        <ul>
+        <li>Bạn cần một nhóm chiến đấu liên minh (tấn công ACS) với các hạm đội từ ít nhất {v:mothership_min_players} người chơi khác nhau. Các tài khoản trên cùng một kết nối được tính là một.</li>
+        <li>Một nhóm nhỏ hơn sẽ không chiến đấu: các hạm đội quay đầu mà không bị thương và bạn nhận một tin nhắn.</li>
+        <li>Bạn có thể do thám nó như bất kỳ căn cứ cướp biển nào khác để xem mình sẽ đối đầu với gì.</li>
+        </ul>
+        <h2 id="strength">Sức mạnh và chiến lợi phẩm</h2>
+        <p>Hạm mẫu có giá trị bằng {v:mothership_strength} % giá trị hạm đội trung bình của 10 người chơi hàng đầu (không tính bot), với công nghệ vũ khí, khiên và giáp cố định ở cấp {v:mothership_tech}, bất kể nghiên cứu của chính bạn là gì. Sát thương từ mọi trận đánh được cộng dồn. Khi chiếc tàu cuối cùng bị phá hủy, chiến lợi phẩm được chia theo phần sát thương của mỗi người chơi và trả cho hành tinh chính của mọi người tham gia. Chiến lợi phẩm bằng {v:mothership_loot_hours} giờ sản xuất trung bình của 10 người chơi hàng đầu.</p>
+        <h2 id="timing">Thời gian</h2>
+        <p>Một hạm mẫu mới xuất hiện mỗi {v:mothership_interval_days} ngày, và chỉ khi không còn chiếc nào đang sống. Nó rời đi sau {v:mothership_lifetime_hours} giờ mà không trả chiến lợi phẩm. Nó được hiển thị trên bản đồ thiên hà. Đội ngũ cũng có thể cho người tham gia tìm thấy một di vật, xem <a href="game/faq/relics">di vật</a>.</p>
+        <p>Hãy tổ chức trận đánh trong liên minh của bạn: xem <a href="game/faq/alliance-goals">mục tiêu liên minh</a> để biết những việc khác có thể làm cùng nhau. Mọi con số trên đều có thể được đội ngũ điều chỉnh, hoặc tính năng có thể bị tắt.</p>
+    '13':
+      title: "Câu chuyện thám hiểm"
+      body: |-
+        <p>Thỉnh thoảng một thám hiểm bắt được một tín hiệu yếu thay vì một phát hiện thông thường. Theo dõi nó dẫn đến các vị trí thám hiểm tiếp theo và, ở cuối, một phần thưởng lớn.</p>
+        <h2 id="chain">Một câu chuyện diễn ra thế nào</h2>
+        <ol>
+        <li><b>Tín hiệu.</b> {v:story_chance} % thám hiểm của bạn (những cái không có câu chuyện đang hoạt động) bắt được một tín hiệu. Báo cáo nêu một vị trí trong một hệ sao khác của cùng thiên hà, trong vòng {v:story_range} hệ sao.</li>
+        <li><b>Trạm chuyển tiếp.</b> Gửi thám hiểm tiếp theo của bạn để nó kết thúc đúng tại vị trí đó. Thay vì kết quả thông thường, nó tìm thấy một trạm chuyển tiếp và chỉ cho bạn một vị trí thứ hai.</li>
+        <li><b>Phần thưởng.</b> Thám hiểm đến vị trí thứ hai sẽ tìm thấy phần cuối của dấu vết: hoặc một hàng không mẫu hạm bị bỏ rơi, bổ sung tàu chiến lớn vào hạm đội của bạn, hoặc một kho giấu kín làm đầy khoang chứa của bạn bằng tài nguyên.</li>
+        </ol>
+        <h2 id="rules">Quy tắc</h2>
+        <ul>
+        <li>Bạn có 48 giờ cho mỗi bước. Sau đó câu chuyện biến mất.</li>
+        <li>Một câu chuyện chỉ thuộc về bạn, và bạn chỉ có thể có một câu chuyện tại một thời điểm. Người chơi khác bay tới cùng vị trí sẽ không tìm thấy gì đặc biệt.</li>
+        <li>Phần thưởng là một phát hiện thám hiểm lớn nhân với {v:story_reward}, nhưng vẫn trong giới hạn thám hiểm thông thường.</li>
+        <li>Thám hiểm của bạn phải kết thúc đúng tại vị trí đã cho, vì vậy hãy kiểm tra tọa độ trước khi gửi.</li>
+        </ul>
+        <p>Đội ngũ cũng có thể thêm một di vật vào bước cuối, xem <a href="game/faq/relics">di vật</a>, và có thể thay đổi cơ hội, tầm và hệ số phần thưởng.</p>
+  '13':
+    category: "Công cụ và cộng đồng"
+    '1':
+      title: "LYRA, trợ lý của bạn"
+      body: |-
+        <p>LYRA là một trợ lý chỉ có văn bản, bình luận về đế chế của bạn. Cô xuất hiện trong một bảng nhỏ trên trang bạn đang xem, cảnh báo về các cuộc tấn công và quét đang tới, báo cáo các trận chiến và công việc đã hoàn thành, và thỉnh thoảng đưa ra nhận xét.</p>
+        <h2 id="messages">Cô nói với bạn điều gì</h2>
+        <p>Tin nhắn của cô được chia thành các nhóm:</p>
+        <ul>
+        <li><b>Thông tin:</b> mối đe dọa (hạm đội địch, tên lửa, tàu do thám địch), chiến đấu, hạm đội, kinh tế (thiếu năng lượng, kho đầy), xây dựng (công trình, nghiên cứu, tàu đã xong và hàng đợi rỗi), đế chế (thuộc địa mới, ô trống, bảo vệ, chế độ nghỉ), cộng đồng (đơn xin liên minh, chợ, sự kiện, hợp đồng) và bản tóm tắt khi quay lại.</li>
+        <li><b>Trò chuyện:</b> phản ứng với những gì bạn làm, chuyện phiếm, nhận xét ngẫu nhiên và nhận xét khi bạn để màn hình yên một lúc sau khi rời đi.</li>
+        </ul>
+        <p>Nhiều tin nhắn có một liên kết và đếm ngược, ví dụ cho một hạm đội đang trên đường. Một trang hiển thị tối đa ba mục cùng lúc.</p>
+        <h2 id="briefing">Bản tóm tắt khi quay lại</h2>
+        <p>Khi bạn quay lại sau vài giờ vắng mặt, cô tóm tắt những gì đã xảy ra: các cuộc tấn công, trận chiến, thám hiểm đã về, hạm đội đã về nhà, công trình và nghiên cứu đã xong, và khoảng bao nhiêu tài nguyên đã được sản xuất.</p>
+        <h2 id="settings">Tăng hoặc giảm mức độ của cô</h2>
+        <p>Mọi người chơi đều điều khiển cô trong Tùy chọn, mục LYRA. Chọn một cấu hình sẵn (Tắt, Chỉ thông tin, Cân bằng, Nhiều lời, Tất cả) hoặc tự chọn các nhóm. Cân bằng là mặc định. Chọn thời gian tối thiểu giữa các nhận xét trò chuyện, từ 2 đến 60 phút (mặc định 10 phút). Các báo cáo về đế chế của bạn không bao giờ bị giữ lại bởi khoảng thời gian đó.</p>
+        <p>Đội ngũ có thể tắt LYRA cho toàn bộ vũ trụ, và khi đó cô không được hiển thị.</p>
+    '2':
+      title: "Danh sách farm"
+      body: |-
+        <p>Danh sách farm biến các báo cáo do thám của bạn thành một danh sách công việc cho các đợt đột kích. Nó hiển thị báo cáo do thám mới nhất của mọi mục tiêu bạn đã trinh sát, để bạn chọn mục tiêu tốt nhất mà không cần mở từng báo cáo. Nó cần mô-đun tin nhắn.</p>
+        <h2 id="columns">Bạn thấy gì</h2>
+        <table class="faq-table">
+        <tr><th>Cột</th><th>Ý nghĩa</th></tr>
+        <tr><td>Tọa độ, Người chơi</td><td>Hành tinh mục tiêu và chủ của nó</td></tr>
+        <tr><td>Hoạt động</td><td>i hoặc I khi chủ không hoạt động. Thẻ "đã thức" đánh dấu một người chơi không hoạt động lúc bạn do thám nhưng đã online từ đó.</td></tr>
+        <tr><td>Tuổi báo cáo</td><td>Báo cáo do thám đã cũ đến đâu</td></tr>
+        <tr><td>Chiến lợi phẩm</td><td>Những gì bạn có thể lấy (một nửa lượng dự trữ, xem <a href="game/faq/raid-planner">trình lập kế hoạch đột kích</a>)</td></tr>
+        <tr><td>Phòng thủ, Hạm đội</td><td>Giá trị phòng thủ và tàu nhìn thấy được</td></tr>
+        <tr><td>Tàu vận tải lớn</td><td>Cần bao nhiêu Tàu vận tải nặng để chở toàn bộ chiến lợi phẩm</td></tr>
+        <tr><td>Khoảng cách</td><td>Từ hành tinh bạn đang ở</td></tr>
+        </table>
+        <h2 id="use">Làm việc với nó</h2>
+        <ul>
+        <li>Nhấp vào tiêu đề cột để sắp xếp. Mặc định là chiến lợi phẩm, cao nhất trước.</li>
+        <li>Lọc theo chỉ người chơi không hoạt động, theo giá trị phòng thủ tối đa, hoặc theo tuổi báo cáo tối đa tính bằng giờ.</li>
+        <li>Với mỗi dòng bạn có thể gửi một đợt tấn công, mở báo cáo hoặc do thám lại.</li>
+        <li>Danh sách hiển thị 200 mục tiêu mỗi trang và dùng các báo cáo do thám mới nhất của bạn.</li>
+        </ul>
+        <p>Hãy do thám lại trước khi tấn công: báo cáo cũ đã lỗi thời. Bạn có thể nhận thông báo khi một mục tiêu không hoạt động thức dậy, xem <a href="game/faq/notifications">thông báo</a>. Kiến thức cơ bản về đột kích: <a href="game/faq/farming-and-raids">farm và đột kích</a>.</p>
+    '3':
+      title: "Trình lập kế hoạch đột kích trong báo cáo do thám"
+      body: |-
+        <p>Mọi báo cáo do thám đều có một khối Trình lập kế hoạch đột kích, tự tính toán sức chứa cho bạn. Các con số được tính từ báo cáo và hành tinh bạn đang ở.</p>
+        <h2 id="rows">Những gì được hiển thị</h2>
+        <table class="faq-table">
+        <tr><th>Dòng</th><th>Ý nghĩa</th></tr>
+        <tr><td>Chiến lợi phẩm</td><td>Một nửa mỗi lượng dự trữ tài nguyên, phần mà một đột kích có thể lấy</td></tr>
+        <tr><td>Tàu vận tải cho toàn bộ chiến lợi phẩm</td><td>Số Tàu vận tải nặng cần để chở tất cả</td></tr>
+        <tr><td>Deuterium, khứ hồi</td><td>Nhiên liệu cho chuyến đi và về với các tàu vận tải đó ở tốc độ tối đa</td></tr>
+        <tr><td>Lợi nhuận ròng</td><td>Chiến lợi phẩm trừ đi nhiên liệu đó</td></tr>
+        <tr><td>Giá trị hạm đội và phòng thủ</td><td>Những gì báo cáo cho thấy đang đứng tại mục tiêu</td></tr>
+        <tr><td>Tuổi báo cáo</td><td>Dữ liệu đã cũ đến đâu</td></tr>
+        </table>
+        <p>Hai nút cho phép bạn hành động ngay: Gửi tấn công (mở trang hạm đội với mục tiêu đã được điền) và Do thám lại.</p>
+        <h2 id="limits">Giới hạn</h2>
+        <ul>
+        <li>Con số chiến lợi phẩm dùng tỷ lệ cơ bản là một nửa lượng dự trữ. Cấp danh dự của mục tiêu không nằm trong báo cáo, nên một khoản thưởng hoặc giảm trừ có thể có sẽ không được tính.</li>
+        <li>Nhiên liệu được tính ở tốc độ tối đa từ hành tinh hiện tại của bạn. Tốc độ chậm hơn thì rẻ hơn, và các hành tinh khác cho khoảng cách khác.</li>
+        <li>Trình lập kế hoạch không dự đoán trận đánh. Nếu báo cáo hiển thị phòng thủ hoặc tàu, hãy thử trận chiến trong mô phỏng.</li>
+        <li>Một chu kỳ sản xuất mới có thể thay đổi lượng dự trữ trước khi hạm đội của bạn đến nơi.</li>
+        </ul>
+        <p><a href="game/faq/farm-list">Danh sách farm</a> hiển thị cùng các con số cho tất cả mục tiêu của bạn cùng lúc. Về cách đột kích hoạt động, xem <a href="game/faq/farming-and-raids">farm và đột kích</a>.</p>
+    '4':
+      title: "Mẫu hạm đội và trợ lý bảo toàn hạm đội"
+      body: |-
+        <p>Trên trang hạm đội đầu tiên (nơi bạn chọn tàu) có một bảng tên là "Mẫu hạm đội và bảo toàn hạm đội". Nó giúp bạn khỏi phải nhấp lại cùng các tàu mỗi lần.</p>
+        <h2 id="templates">Mẫu</h2>
+        <ol>
+        <li>Chọn các tàu bạn muốn trên trang hạm đội.</li>
+        <li>Nhập tên (tối đa 40 ký tự) dưới "Lưu lựa chọn hiện tại thành mẫu" và nhấn Lưu. Hạm đội phải chứa tàu có thể bay.</li>
+        <li>Sau đó, chọn mẫu từ danh sách các mẫu đã lưu. Trang sẽ tải lại với các tàu đó được chọn sẵn.</li>
+        </ol>
+        <p>Bạn có thể lưu tối đa 20 mẫu. Xóa một mẫu để có chỗ trống. Một mẫu chỉ ghi nhớ loại tàu và số lượng, không ghi nhớ mục tiêu.</p>
+        <p>Cùng danh sách tàu cũng hoạt động trong một liên kết: trang hạm đội chấp nhận một danh sách như <code>202:50,210:2</code> (mã tàu và số lượng) để điền trước lựa chọn.</p>
+        <h2 id="save">Trợ lý bảo toàn hạm đội</h2>
+        <p>Dưới "Bảo toàn hạm đội", bảng có thể gợi ý điểm đến để bảo toàn hạm đội khi bị tấn công, xem <a href="game/faq/fleet-saving">bảo toàn hạm đội</a>. Nó liệt kê các hành tinh và mặt trăng của bạn mà hạm đội có thể tới với deuterium trên hành tinh bạn đang ở, kèm thời gian bay và chi phí nhiên liệu, cùng một nút Dùng cho mỗi gợi ý.</p>
+        <p>Cũng có công cụ "đến lúc": nhập thời điểm bạn muốn đến, và nó chọn phần trăm tốc độ gần nhất. Nó cho bạn biết nếu ngay cả tốc độ chậm nhất cũng đến sớm hơn, hoặc tốc độ nhanh nhất cũng đến muộn hơn mong muốn của bạn.</p>
+    '5':
+      title: "Chat"
+      body: |-
+        <p>Nút chat mở một bảng với tối đa hai kênh. Tin nhắn chỉ là văn bản ngắn, tối đa 300 ký tự.</p>
+        <h2 id="channels">Kênh</h2>
+        <ul>
+        <li><b>Toàn cầu:</b> mọi người trong vũ trụ. Đội ngũ có thể tắt kênh này; khi đó chỉ còn chat liên minh.</li>
+        <li><b>Liên minh:</b> chỉ liên minh của bạn. Bạn cần ở trong một liên minh, nếu không bảng sẽ thông báo như vậy.</li>
+        </ul>
+        <p>Chat kiểm tra tin nhắn mới thường xuyên và hiển thị một huy hiệu với số tin chưa đọc. Tin nhắn được giữ trong 7 ngày. Hệ thống cũng đăng các trận lớn ở đây, xem <a href="game/faq/battle-feed">nguồn cấp trận đánh</a>.</p>
+        <h2 id="rules">Quy tắc của kênh toàn cầu</h2>
+        <ul>
+        <li>Tài khoản của bạn cần tuổi tối thiểu ({v:chat_min_age_hours} giờ) và, nếu đội ngũ đặt, một số điểm tối thiểu.</li>
+        <li>Liên kết bị chặn theo mặc định, trừ các tên miền mà đội ngũ cho phép. Đội ngũ có thể thêm danh sách từ bị chặn, và các từ này sẽ được thay bằng ***.</li>
+        <li>Không viết hoa toàn bộ và không lặp lại cùng một tin nhắn trong vòng một phút.</li>
+        <li>Đội ngũ có thể đặt chế độ chậm, một số giây giữa các tin nhắn của bạn.</li>
+        </ul>
+        <p>Thủ lĩnh liên minh có thể đặt chế độ chậm cho kênh riêng của họ (từ 10 giây đến 5 phút), việc này không áp dụng cho thủ lĩnh. Mọi người đều bị giới hạn tốc độ nhất định; nếu bạn thấy "chậm lại", hãy đợi một chút.</p>
+        <h2 id="moderation">Chặn, báo cáo, kiểm duyệt</h2>
+        <p>Dùng menu "thêm" của một tin nhắn để chặn một người chơi (tối đa 200) hoặc báo cáo tin nhắn là spam, lăng mạ, gian lận, quảng cáo hoặc khác, kèm nhận xét tùy chọn. Bạn có thể có tối đa 20 báo cáo đang mở cùng lúc. Quản trị viên có thể xóa tin nhắn và tắt tiếng một người chơi trong 24 giờ. Người chơi bị cấm hoặc bị tắt tiếng không thể viết.</p>
+    '6':
+      title: "Bình chọn cho trò chơi"
+      body: |-
+        <p>Bình chọn trên các trang danh sách giúp trò chơi dễ được tìm thấy. Đổi lại, bạn nhận được phần thưởng. Trang Bình chọn liệt kê mọi trang đội ngũ đã thiết lập.</p>
+        <h2 id="how">Cách hoạt động</h2>
+        <ol>
+        <li>Mở trang Bình chọn. Mỗi trang hiển thị phần thưởng (kim loại, tinh thể, deuterium hoặc hỗn hợp) và cho biết bạn có thể bình chọn ngay hay phải chờ bao lâu.</li>
+        <li>Nhấn Bình chọn. Bạn được chuyển tới trang để bỏ phiếu ở đó.</li>
+        <li>Phần thưởng được cộng vào hành tinh chính của bạn.</li>
+        </ol>
+        <h2 id="verification">Khi nào phần thưởng đến</h2>
+        <p>Điều đó phụ thuộc vào trang:</p>
+        <ul>
+        <li><b>Không xác minh</b>, phần thưởng được trả khi bạn nhấn Bình chọn.</li>
+        <li><b>Có xác minh (postback)</b>, phần thưởng đến sau khi trang xác nhận phiếu của bạn với trò chơi. Một thông báo trên trang cho bạn biết nó đang chờ. Hãy bình chọn trên trang và đợi một chút.</li>
+        </ul>
+        <h2 id="cooldown">Thời gian hồi</h2>
+        <p>Mỗi trang trả thưởng một lần cho mỗi khoảng hồi và mỗi người chơi, tính từ phần thưởng gần nhất của bạn. Thời gian còn lại trước khi bạn có thể bình chọn lại được hiển thị trên trang ("Sau 3 h 20 phút nữa"). Bình chọn lại trước khi thời gian hồi kết thúc sẽ không nhận được gì.</p>
+        <p>Bình chọn là một mô-đun: đội ngũ có thể bật hoặc tắt, và chọn trang, phần thưởng và thời gian hồi. Nếu không có trang Bình chọn, mô-đun đang tắt trong vũ trụ này.</p>
+    '7':
+      title: "Thông báo: đẩy trên trình duyệt và Discord"
+      body: |-
+        <p>Trò chơi có thể cho bạn biết về những việc xảy ra khi bạn vắng mặt, dưới dạng thông báo trình duyệt hoặc tin nhắn Discord. Thiết lập trong Tùy chọn, mục Thông báo.</p>
+        <h2 id="channels">Kênh</h2>
+        <ul>
+        <li><b>Thông báo trình duyệt:</b> nhấn "Bật trên thiết bị này" và cho phép thông báo khi trình duyệt hỏi. Điều này áp dụng theo từng thiết bị; hãy lặp lại trên mọi thiết bị bạn muốn. Nếu trình duyệt chặn hoặc không hỗ trợ thông báo, trang sẽ nói rõ.</li>
+        <li><b>Discord:</b> nhập URL webhook Discord của một kênh bạn kiểm soát, rồi lưu cài đặt. Trò chơi sẽ đăng tin nhắn lên đó.</li>
+        </ul>
+        <p>Dùng "Gửi thông báo thử" để kiểm tra nó hoạt động. Lưu cài đặt trước để webhook mới được sử dụng.</p>
+        <h2 id="events">Bạn có thể được thông báo về điều gì</h2>
+        <p>Chọn các sự kiện bạn muốn dưới "Thông báo cho tôi về":</p>
+        <ul>
+        <li>Tấn công đến, kèm người tấn công, điểm xuất phát, mục tiêu và thời điểm đến</li>
+        <li>Do thám đến</li>
+        <li>Hạm đội của bạn đã về</li>
+        <li>Công trình xong, nghiên cứu xong, hàng đợi xưởng đóng tàu xong</li>
+        <li>Một mục tiêu farm không hoạt động đã thức dậy: một người chơi bạn đã do thám là không hoạt động nay lại hoạt động (xem <a href="game/faq/farm-list">danh sách farm</a>)</li>
+        </ul>
+        <h2 id="notes">Điều nên biết</h2>
+        <p>Trò chơi kiểm tra sự kiện mới mỗi phút, nên một thông báo có thể đến hơi muộn so với sự kiện. Mỗi sự kiện được báo một lần. Cảnh báo tấn công là cơ hội để bạn phản ứng, ví dụ bằng bảo toàn hạm đội, xem <a href="game/faq/fleet-saving">bảo toàn hạm đội</a>.</p>
+    '8':
+      title: "API người chơi chỉ đọc"
+      body: |-
+        <p>Các script và công cụ có thể đọc dữ liệu của chính bạn từ trò chơi bằng một token API. API chỉ đọc: nó không bao giờ có thể thay đổi bất cứ thứ gì trong tài khoản của bạn. Quản lý token trên trang Token API.</p>
+        <h2 id="token">Tạo token</h2>
+        <ol>
+        <li>Đặt tên cho token (tối đa 40 ký tự) và chọn ít nhất một phạm vi: <b>reports</b> (báo cáo do thám và chiến đấu của bạn) hoặc <b>empire</b> (hành tinh, tài nguyên, công trình, tàu và phòng thủ).</li>
+        <li>Nhấn Tạo token và sao chép token ngay. Nó chỉ được hiển thị một lần; trò chơi chỉ lưu một băm và không thể hiển thị lại.</li>
+        </ol>
+        <p>Bạn có thể có tối đa 5 token đang hoạt động. Thu hồi một token bất cứ lúc nào; các công cụ dùng nó sẽ ngừng hoạt động. Trang này cũng hiển thị lần cuối mỗi token được dùng.</p>
+        <h2 id="use">Cách dùng</h2>
+        <p>Gửi token dưới dạng bearer token trong header <code>Authorization</code>. Phản hồi là JSON. Các đường dẫn nằm dưới <code>/api/v1/</code> trên địa chỉ của trò chơi:</p>
+        <table class="faq-table">
+        <tr><th>Đường dẫn</th><th>Phạm vi</th><th>Trả về</th></tr>
+        <tr><td><code>GET /me</code></td><td>không có</td><td>Mã người chơi, tên, vũ trụ, điểm và thứ hạng</td></tr>
+        <tr><td><code>GET /empire</code></td><td>empire</td><td>Tất cả hành tinh và mặt trăng kèm tọa độ, ô, tài nguyên, sản lượng mỗi giờ, công trình, tàu và phòng thủ</td></tr>
+        <tr><td><code>GET /reports/spy</code>, <code>GET /reports/combat</code></td><td>reports</td><td>Báo cáo của chính bạn, mới nhất trước. Tham số tùy chọn: <code>since</code> (thời gian unix) và <code>limit</code> (1 đến 50)</td></tr>
+        </table>
+        <h2 id="limits">Giới hạn</h2>
+        <p>60 yêu cầu mỗi phút cho mỗi token. Vượt quá, phản hồi là HTTP 429 với header Retry-After. Các lỗi khác: 401 cho token không rõ hoặc đã bị thu hồi, 403 cho người chơi bị cấm hoặc token thiếu phạm vi cần thiết.</p>
+        <p>Giữ token thật kín. Ai có token đều có thể đọc đế chế và báo cáo của bạn.</p>

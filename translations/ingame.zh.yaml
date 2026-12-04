@@ -936,6 +936,9 @@ lm_dataPrivacy: 数据隐私
 lm_defenses: 防御
 lm_empire: 帝国
 lm_faq: 常见问题
+lm_faq_wiki: "常见问题 / 维基"
+faq_help: "此主题的帮助"
+faq_learn_more: "了解更多"
 lm_fleet: 舰队
 lm_fleettrader: 舰队商人
 lm_galaxy: 星系
