@@ -51,7 +51,7 @@
     {% if queueLength > 0 and umode == 0 %}
       {% set totalTime = 0 %}
       {% for List in Queue %}{% set totalTime = totalTime + (loop.first ? List.resttime : List.time) %}{% endfor %}
-      <footer class="panel__foot build-queue__total">{{ LNG.ui_queue_done|replace({'%at%': (Queue|last).display, '%in%': '<span class="countdown" data-time="' ~ totalTime ~ '"></span>'})|raw }}</footer>
+      <footer class="panel__foot build-queue__total">{# one flex item: the footer's gap would otherwise split the text around the countdown #}<span>{{ LNG.ui_queue_done|replace({'%at%': (Queue|last).display, '%in%': '<span class="countdown" data-time="' ~ totalTime ~ '"></span>'})|raw }}</span></footer>
     {% endif %}
   </section>
 {% endif %}
