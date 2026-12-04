@@ -1053,7 +1053,7 @@ questions:
         <table class="faq-table">
         <tr><th>Oszlop</th><th>Jelentés</th></tr>
         <tr><td>Koordináták, játékos</td><td>A célbolygó és tulajdonosa</td></tr>
-        <tr><td>Aktivitás</td><td>i vagy I, ha a tulajdonos inaktív. Az „awake” címke olyan játékost jelöl, aki inaktív volt, amikor kémkedtél, de azóta online van.</td></tr>
+        <tr><td>Aktivitás</td><td>i vagy I, ha a tulajdonos inaktív. Az „felébredt” címke olyan játékost jelöl, aki inaktív volt, amikor kémkedtél, de azóta online van.</td></tr>
         <tr><td>Jelentés kora</td><td>Milyen régi a kémjelentés</td></tr>
         <tr><td>Zsákmány</td><td>Amit elvihetsz (a készlet fele, lásd: <a href="game/faq/raid-planner">rajtaütés-tervező</a>)</td></tr>
         <tr><td>Védelem, flotta</td><td>A látható védelem és hajók értéke</td></tr>

@@ -1041,12 +1041,12 @@ questions:
         <h2 id="columns">Ne görürsün</h2>
         <table class="faq-table">
         <tr><th>Sütun</th><th>Anlamı</th></tr>
-        <tr><td>Coordinates, Player</td><td>Hedef gezegen ve sahibi</td></tr>
-        <tr><td>Activity</td><td>Sahip pasifse i ya da I. "awake" etiketi, casusluk yaptığında pasif olan ama o zamandan beri çevrimiçi olan oyuncuyu işaretler.</td></tr>
-        <tr><td>Report age</td><td>Casus raporunun ne kadar eski olduğu</td></tr>
+        <tr><td>Koordinatlar, Oyuncu</td><td>Hedef gezegen ve sahibi</td></tr>
+        <tr><td>Activity</td><td>Sahip pasifse i ya da I. "uyandı" etiketi, casusluk yaptığında pasif olan ama o zamandan beri çevrimiçi olan oyuncuyu işaretler.</td></tr>
+        <tr><td>Rapor yaşı</td><td>Casus raporunun ne kadar eski olduğu</td></tr>
         <tr><td>Loot</td><td>Alabileceğin miktar (stokun yarısı, bkz. <a href="game/faq/raid-planner">baskın planlayıcı</a>)</td></tr>
         <tr><td>Defense, Fleet</td><td>Görünen savunma ve gemilerin değeri</td></tr>
-        <tr><td>Heavy Cargos</td><td>Tüm ganimeti kaç Büyük Nakliye taşır</td></tr>
+        <tr><td>Büyük Nakliyeler</td><td>Tüm ganimeti kaç Büyük Nakliye taşır</td></tr>
         <tr><td>Distance</td><td>Bulunduğun gezegenden</td></tr>
         </table>
         <h2 id="use">Onunla çalışmak</h2>
@@ -1060,7 +1060,7 @@ questions:
     '3':
       title: "Casus raporlarında baskın planlayıcı"
       body: |-
-        <p>Her casus raporunda, kargo hesabını senin yerine yapan bir "Raid planner" bloğu vardır. Sayılar rapordan ve bulunduğun gezegenden hesaplanır.</p>
+        <p>Her casus raporunda, kargo hesabını senin yerine yapan bir "Yağma planlayıcı" bloğu vardır. Sayılar rapordan ve bulunduğun gezegenden hesaplanır.</p>
         <h2 id="rows">Ne gösterir</h2>
         <table class="faq-table">
         <tr><th>Satır</th><th>Anlamı</th></tr>
@@ -1071,7 +1071,7 @@ questions:
         <tr><td>Filo ve savunma değeri</td><td>Raporun hedefte gösterdiği şey</td></tr>
         <tr><td>Rapor yaşı</td><td>Verinin ne kadar eski olduğu</td></tr>
         </table>
-        <p>İki düğmeyle hemen harekete geçebilirsin: "Send attack" (Filo sayfasını hedef doldurulmuş olarak açar) ve "Spy again".</p>
+        <p>İki düğmeyle hemen harekete geçebilirsin: "Saldırı gönder" (Filo sayfasını hedef doldurulmuş olarak açar) ve "Tekrar casusluk yap".</p>
         <h2 id="limits">Sınırlar</h2>
         <ul>
         <li>Ganimet rakamı, stokun yarısı olan temel payı kullanır. Hedefin onur sıralaması rapora dahil değildir; bu yüzden olası bir bonus ya da indirim hesaba katılmaz.</li>
@@ -1083,17 +1083,17 @@ questions:
     '4':
       title: "Filo şablonları ve filo kurtarma yardımcısı"
       body: |-
-        <p>İlk filo sayfasında (gemileri seçtiğin yer) "Fleet templates and fleet save" adlı bir panel vardır. Aynı gemileri her seferinde tıklamanı önler.</p>
+        <p>İlk filo sayfasında (gemileri seçtiğin yer) "Filo şablonları ve filo kurtarma" adlı bir panel vardır. Aynı gemileri her seferinde tıklamanı önler.</p>
         <h2 id="templates">Şablonlar</h2>
         <ol>
         <li>Filo sayfasında istediğin gemileri seç.</li>
-        <li>"Save current selection as template" altına bir ad gir (en fazla 40 karakter) ve Save'e bas. Filo uçabilen gemiler içermelidir.</li>
+        <li>"Mevcut seçimi şablon olarak kaydet" altına bir ad gir (en fazla 40 karakter) ve Save'e bas. Filo uçabilen gemiler içermelidir.</li>
         <li>Daha sonra, kayıtlı şablonlar listesinden şablonu seç. Sayfa, o gemiler seçili olarak yeniden yüklenir.</li>
         </ol>
         <p>En fazla 20 şablon saklayabilirsin. Yer açmak için birini sil. Bir şablon yalnızca gemi türlerini ve sayılarını hatırlar, hedefi değil.</p>
         <p>Aynı gemi listesi bir bağlantıda da çalışır: filo sayfası, seçimi önceden doldurmak için <code>202:50,210:2</code> gibi bir listeyi (gemi kimliği ve sayısı) kabul eder.</p>
         <h2 id="save">Filo kurtarma yardımcısı</h2>
-        <p>"Fleet save" altında panel, bir saldırıdan filonu kurtarmak için hedef önerebilir; bkz. <a href="game/faq/fleet-saving">filo kurtarma</a>. Bulunduğun gezegendeki deuteriumla filonun ulaşabildiği kendi gezegenlerini ve aylarını, uçuş süresi ve yakıt maliyetiyle birlikte listeler ve her öneri için bir Use düğmesi vardır.</p>
+        <p>"Filo kurtarma" altında panel, bir saldırıdan filonu kurtarmak için hedef önerebilir; bkz. <a href="game/faq/fleet-saving">filo kurtarma</a>. Bulunduğun gezegendeki deuteriumla filonun ulaşabildiği kendi gezegenlerini ve aylarını, uçuş süresi ve yakıt maliyetiyle birlikte listeler ve her öneri için bir Use düğmesi vardır.</p>
         <p>Ayrıca bir "arrive at" aracı da vardır: varmak istediğin zamanı gir, en yakın hız yüzdesini seçer. En yavaş hızın daha erken mi, en hızlının daha geç mi varacağını sana söyler.</p>
     '5':
       title: "Sohbet"
@@ -1140,12 +1140,12 @@ questions:
         <p>Oyun, sen uzaktayken olan şeyleri bir tarayıcı bildirimi ya da bir Discord mesajı olarak sana bildirebilir. Ayarlar altında Bildirimler bölümünde ayarla.</p>
         <h2 id="channels">Kanallar</h2>
         <ul>
-        <li><b>Tarayıcı bildirimleri:</b> "Enable on this device"a bas ve tarayıcı sorduğunda bildirimlere izin ver. Bu cihaz başınadır; bildirim almak istediğin her cihazda tekrarla. Tarayıcı bildirimleri engellerse ya da desteklemezse, sayfa bunu söyler.</li>
+        <li><b>Tarayıcı bildirimleri:</b> "Bu cihazda aç"a bas ve tarayıcı sorduğunda bildirimlere izin ver. Bu cihaz başınadır; bildirim almak istediğin her cihazda tekrarla. Tarayıcı bildirimleri engellerse ya da desteklemezse, sayfa bunu söyler.</li>
         <li><b>Discord:</b> kontrol ettiğin bir kanalın Discord webhook URL'sini gir, sonra ayarlarını kaydet. Oyun mesajı oraya gönderir.</li>
         </ul>
-        <p>Çalıştığını kontrol etmek için "Send test notification"ı kullan. Yeni webhook'un kullanılması için önce ayarlarını kaydet.</p>
+        <p>Çalıştığını kontrol etmek için "Test bildirimi gönder"ı kullan. Yeni webhook'un kullanılması için önce ayarlarını kaydet.</p>
         <h2 id="events">Neler hakkında bilgilendirilebilirsin</h2>
-        <p>"Notify me about" altında istediğin olayları işaretle:</p>
+        <p>"Şunlarda bildir" altında istediğin olayları işaretle:</p>
         <ul>
         <li>Gelen saldırı; saldıranı, kaynağını, hedefini ve varış zamanını içerir</li>
         <li>Gelen casusluk</li>
@@ -1158,11 +1158,11 @@ questions:
     '8':
       title: "Salt okunur oyuncu API'si"
       body: |-
-        <p>Betikler ve araçlar, bir API token'ı ile oyundan kendi verilerini okuyabilir. API salt okunurdur: hesabında hiçbir şeyi değiştiremez. Token'ları API tokens sayfasında yönet.</p>
+        <p>Betikler ve araçlar, bir API token'ı ile oyundan kendi verilerini okuyabilir. API salt okunurdur: hesabında hiçbir şeyi değiştiremez. Token'ları API anahtarları sayfasında yönet.</p>
         <h2 id="token">Token oluşturmak</h2>
         <ol>
         <li>Token'a bir ad ver (en fazla 40 karakter) ve en az bir kapsam seç: <b>reports</b> (casus ve savaş raporların) ya da <b>empire</b> (gezegenler, kaynaklar, binalar, gemiler ve savunma).</li>
-        <li>Create token'a bas ve token'ı hemen kopyala. Yalnızca bir kez gösterilir; oyun yalnızca bir karma saklar ve bunu bir daha gösteremez.</li>
+        <li>"Anahtar oluştur" düğmesine bas ve token'ı hemen kopyala. Yalnızca bir kez gösterilir; oyun yalnızca bir karma saklar ve bunu bir daha gösteremez.</li>
         </ol>
         <p>En fazla 5 aktif token'ın olabilir. Bir token'ı istediğin zaman iptal edebilirsin; onu kullanan araçlar çalışmayı durdurur. Sayfa ayrıca her token'ın en son ne zaman kullanıldığını gösterir.</p>
         <h2 id="use">Kullanmak</h2>

@@ -1053,7 +1053,7 @@ questions:
         <table class="faq-table">
         <tr><th>Sloupec</th><th>Význam</th></tr>
         <tr><td>Souřadnice, hráč</td><td>Cílová planeta a její vlastník</td></tr>
-        <tr><td>Aktivita</td><td>i nebo I, když je vlastník neaktivní. Značka „awake“ označuje hráče, který byl neaktivní, když jsi ho špehoval, ale od té doby je online.</td></tr>
+        <tr><td>Aktivita</td><td>i nebo I, když je vlastník neaktivní. Značka „vzhůru“ označuje hráče, který byl neaktivní, když jsi ho špehoval, ale od té doby je online.</td></tr>
         <tr><td>Stáří zprávy</td><td>Jak stará je špionážní zpráva</td></tr>
         <tr><td>Kořist</td><td>Co bys mohl vzít (polovina zásob, viz <a href="game/faq/raid-planner">plánovač nájezdů</a>)</td></tr>
         <tr><td>Obrana, flotila</td><td>Hodnota viditelné obrany a lodí</td></tr>
