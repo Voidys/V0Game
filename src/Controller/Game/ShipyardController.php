@@ -428,6 +428,7 @@ class ShipyardController extends AbstractGameController
             $this->state->PLANET = $db->selectSingle("SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;", [':planetId' => $this->state->PLANET['id']]);
             $this->cancelAuftr();
             $db->commit();
+            $this->lyra()->react('cancelled');
 
             return $this->redirectToHangar($mode);
         }

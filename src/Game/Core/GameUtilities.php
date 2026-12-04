@@ -288,6 +288,12 @@ trait GameUtilities
         return $this->gameUtility(\App\Game\Engagement\Events\UniverseEvents::class);
     }
 
+    /** LYRA, the text-only adjutant (shell variable, idle remarks, reactions to the player's actions) */
+    protected function lyra(): \App\Game\Lyra\Lyra
+    {
+        return $this->gameUtility(\App\Game\Lyra\Lyra::class);
+    }
+
     /** relic bonuses of a planet (factors are 1.0 and no query runs while the relics are off) */
     protected function relicBonus(): \App\Game\Engagement\Relics\RelicBonus
     {

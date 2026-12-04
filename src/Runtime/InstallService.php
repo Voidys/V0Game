@@ -768,6 +768,7 @@ final class InstallService
         'mothership' => 'mothership_enabled',
         'expedition_stories' => 'expedition_stories_enabled',
         'relics' => 'relics_enabled',
+        'lyra' => 'lyra_enabled',
     ];
 
     /**

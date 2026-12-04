@@ -560,7 +560,9 @@ class ResearchController extends AbstractGameController
         $validCommand = true;
         switch ($TheCommand) {
             case 'cancel':
-                $this->cancelResearchFromQueue();
+                if ($this->cancelResearchFromQueue()) {
+                    $this->lyra()->react('cancelled');
+                }
                 break;
             case 'remove':
                 $this->removeResearchFromQueue($ListID);

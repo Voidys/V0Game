@@ -5,6 +5,7 @@
 {% block title %}{{ LNG.lm_options }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.lm_options, 'settings') }}{% endblock %}
 {% block content %}
+	{% if lyraOn and lyraSettings is defined %}{% set lyraBits = {} %}{% for group in lyraSettings.groups %}{% for cat in group %}{% set lyraBits = lyraBits|merge({(cat.key): cat.bit}) %}{% endfor %}{% endfor %}<script type="application/json" id="lyra-presets">{{ {presets: lyraSettings.presets, bits: lyraBits}|json_script }}</script><script type="module" src="./scripts/game/lyra-settings.js?v={{ asset_version }}"></script>{% endif %}
 	<div class="tabs settings-tabs stack" data-tabs="settings">
 	<div class="tabs__list segmented" role="tablist" aria-label="{{ LNG.lm_options|e('html_attr') }}">
 		<button type="button" class="tabs__tab" role="tab" id="settings-tab-account" data-tab="account" aria-controls="settings-panel-account" aria-selected="true" tabindex="0">{{ LNG.op_user_data }}</button>
@@ -137,6 +138,47 @@
 					<td><label for="set_colonyWarn">{{ LNG.colonyWarn }}</label></td>
 					<td><input id="set_colonyWarn" name="colonyWarn" type="checkbox" value="1" {% if colonyWarn == 1 %}checked="checked" {% endif %}></td>
 				</tr>
+				{% if lyraOn and lyraSettings is defined %}
+				<tr>
+					<th colspan="2">LYRA</th>
+				</tr>
+				<tr>
+					<td><label for="set_lyraPreset">{{ LNG.lyra_ui_preset_label }}</label></td>
+					<td>
+						<input type="hidden" name="lyraForm" value="1">
+						<select id="set_lyraPreset" name="lyraPreset" data-lyra-preset>
+							{% for name in ['off', 'informative', 'balanced', 'chatty', 'everything', 'custom'] %}
+								<option value="{{ name }}"{% if lyraSettings.preset == name %} selected{% endif %}>{{ LNG['lyra_ui_preset_' ~ name] }}</option>
+							{% endfor %}
+						</select>
+					</td>
+				</tr>
+				{% for group in ['info', 'chatter'] %}
+				<tr>
+					<td>{{ LNG['lyra_ui_group_' ~ group] }}</td>
+					<td>
+						<div class="lyra-cats">
+							{% for cat in lyraSettings.groups[group] %}
+								<label class="lyra-cat" for="set_lyraCat_{{ cat.key }}">
+									<input id="set_lyraCat_{{ cat.key }}" name="lyraCat[]" type="checkbox" value="{{ cat.key }}" data-lyra-cat{% if cat.checked %} checked{% endif %}>
+									<span><strong>{{ LNG['lyra_ui_cat_' ~ cat.key] }}</strong> <small class="muted">{{ LNG['lyra_ui_cat_' ~ cat.key ~ '_help'] }}</small></span>
+								</label>
+							{% endfor %}
+						</div>
+					</td>
+				</tr>
+				{% endfor %}
+				<tr>
+					<td><label for="set_lyraGap">{{ LNG.lyra_ui_gap_label }}</label><br><small>{{ LNG.lyra_ui_gap_help }}</small></td>
+					<td>
+						<select id="set_lyraGap" name="lyraGap">
+							{% for minutes in lyraSettings.gaps %}
+								<option value="{{ minutes }}"{% if lyraSettings.gap == minutes %} selected{% endif %}>{{ LNG.lyra_ui_minutes|replace({'%1$s': minutes}) }}</option>
+							{% endfor %}
+						</select>
+					</td>
+				</tr>
+				{% endif %}
 				<tr>
 					<td><label for="set_messagesPerPage">{{ LNG.messagesPerPage }}</label></td>
 					<td><input id="set_messagesPerPage" name="messagesPerPage" value="{{ messagesPerPage }}" type="number" inputmode="numeric" min="3" max="50"></td>

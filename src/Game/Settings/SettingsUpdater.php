@@ -10,6 +10,7 @@ use App\Game\Core\GameUtilities;
 use App\Game\Core\NumberAbbreviation;
 use App\Game\Core\Singleton;
 use App\Game\Core\Theme;
+use App\Game\Lyra\LyraCategories;
 
 /**
  * Saves the player's settings form (game/settings, POST): reads and validates the posted values, renames the player
@@ -273,6 +274,23 @@ class SettingsUpdater
     }
 
     /**
+     * The hangar filter groups ticked in the form (civil, military, recycler, all).
+     *
+     * @return list<string>
+     */
+    private function postedHangarGroups(): array
+    {
+        $groups = [];
+        foreach (['hangarFilterCivil' => 'civil', 'hangarFilterMilitary' => 'military', 'hangarFilterRecycler' => 'recycler', 'hangarFilterAll' => 'all'] as $field => $group) {
+            if ($this->input()->int($field)) {
+                $groups[] = $group;
+            }
+        }
+
+        return $groups;
+    }
+
+    /**
      * Reads the posted settings form with the defaults of each field (the form can be partial): the users_settings
      * columns of FIELDS, the user-level fields (admin protection, discord, username), language, separator, themes,
      * spy/fleet/message counts and the hangar filter groups merged into the stored filters (encoded).
@@ -293,23 +311,16 @@ class SettingsUpdater
         if (!in_array((int) $values['rapidfireDisplay'], [0, 1, 2, 3], true)) {
             $values['rapidfireDisplay'] = 1;
         }
+        if ($this->input()->int('lyraForm') === 1) {
+            // LYRA: the mask is built from the ticked categories (the preset select is only a helper of the form)
+            $values['lyra_categories'] = LyraCategories::maskOf($this->input()->stringList('lyraCat'));
+            $values['lyra_gap'] = LyraCategories::cleanGap($this->input()->int('lyraGap', LyraCategories::DEFAULT_GAP));
+        }
         $imageThemeInput    = $this->input()->string('imageTheme');
         if ($imageThemeInput === '') {
             $imageThemeInput = $this->input()->typed('theme', $THEME->getImageThemeName());
         }
-        $hangarFilterGroups = [];
-        if ($this->input()->int('hangarFilterCivil')) {
-            $hangarFilterGroups[] = 'civil';
-        }
-        if ($this->input()->int('hangarFilterMilitary')) {
-            $hangarFilterGroups[] = 'military';
-        }
-        if ($this->input()->int('hangarFilterRecycler')) {
-            $hangarFilterGroups[] = 'recycler';
-        }
-        if ($this->input()->int('hangarFilterAll')) {
-            $hangarFilterGroups[] = 'all';
-        }
+        $hangarFilterGroups = $this->postedHangarGroups();
 
         return [
             'values'          => $values,

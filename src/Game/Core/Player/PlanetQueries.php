@@ -122,7 +122,7 @@ class PlanetQueries
             'b_building', 'b_building_id', 'watch_id', 'id_luna', 'field_current', 'field_max',
             'b_hangar_id', 'last_update', 'metal', 'crystal', 'deuterium',
             'metal_max', 'crystal_max', 'deuterium_max',
-            'metal_perhour', 'crystal_perhour', 'deuterium_perhour',
+            'metal_perhour', 'crystal_perhour', 'deuterium_perhour', 'low_energy_since',
         ];
         if ($this->state->elementCatalog !== null) {
             $elements = $this->elements();

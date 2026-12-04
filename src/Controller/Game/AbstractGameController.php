@@ -264,7 +264,22 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             ...$this->chatNavigation($config),
             'voteNav' => $badges['voteNav'],
             ...$this->engagementNav($config),
+            'lyra' => $this->lyraShell(),
         ];
+    }
+
+    /**
+     * LYRA's shell variable (null when she is off for the universe or the player; no work then, not even the URLs).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function lyraShell(): ?array
+    {
+        if (!$this->lyra()->enabled()) {
+            return null;
+        }
+
+        return $this->lyra()->shell(fn(string $route, array $params = []): string => $this->router->generate($route, $params));
     }
 
     /** @var array{0: string, 1: string}|null process-level cache of .git/FETCH_HEAD */

@@ -1,0 +1,69 @@
+{# LYRA, the adjutant: a text-only box at the top of the empire rail (shell var `lyra`, null/undefined = feature off for this player).
+   Items (max 3: facts first, at most one chatter line), return briefing, history; behaviour in public/scripts/game/lyra.js (reads #lyra-config). #}
+{% macro link(link) %}{% if link %}<a class="lyra-link" href="{{ link.url }}">{{ link.label }}</a>{% endif %}{% endmacro %}
+{% if lyra is defined and lyra is not null %}
+  {% set items = lyra.items|default([]) %}
+  {% set briefing = lyra.briefing|default(null) %}
+  {% set history = lyra.history|default([]) %}
+  {% set active = items|length > 0 or briefing %}
+  {% set lyraFace = (items[0].face|default(lyra.face|default('o_o')))|slice(0, 3) %}
+  {% set statusKey = 'lyra_ui_status_' ~ random(1, 8) %}
+  {% set statusText = LNG[statusKey]|default(statusKey) %}
+  {% if statusText == statusKey %}{% set statusText = '' %}{% endif %}
+  {% set gotKey = 'lyra_ui_got_it' %}
+  {% set gotText = LNG[gotKey]|default(gotKey) %}
+  {% if gotText == gotKey %}{% set gotText = LNG.lyra_ui_dismiss %}{% endif %}
+  {% set catIcons = {threats: 'shield-alert', combat: 'swords', fleets: 'rocket', economy: 'zap', construction: 'hammer', empire: 'globe', community: 'users', briefing: 'package'} %}
+  <section class="panel lyra{{ active ? ' lyra--active' : '' }}" data-lyra aria-label="{{ LNG.lyra_ui_title|default('LYRA') }}">
+    <header class="panel__head">
+      <h2><span class="lyra-face mono" data-lyra-face aria-hidden="true">{{ lyraFace }}</span> {{ LNG.lyra_ui_name }}</h2>
+      <span class="lyra-tools">
+        <button type="button" class="lyra-tool" data-lyra-history-toggle aria-expanded="false" aria-controls="lyra-history" aria-label="{{ LNG.lyra_ui_history }}" data-tip="{{ LNG.lyra_ui_history }}">{{ icon('history') }}</button>
+        <a class="lyra-tool" href="{{ lyra.settingsUrl }}" data-tip="{{ LNG.lyra_ui_settings_link }}" aria-label="{{ LNG.lyra_ui_settings_link }}">{{ icon('settings') }}</a>
+      </span>
+    </header>
+    {% if briefing %}
+      <div class="lyra-briefing" data-lyra-briefing>
+        <h3>{{ briefing.title|default(LNG.lyra_ui_briefing_title) }}</h3>
+        <ul>
+          {% for row in briefing.rows|default([]) %}
+            <li>{{ icon(row.icon|default('info')) }}<span>{{ row.text }} {{ _self.link(row.link) }}</span></li>
+          {% endfor %}
+        </ul>
+        <button type="button" class="lyra-gotit" data-lyra-briefing-dismiss>{{ icon('check') }}{{ gotText }}</button>
+      </div>
+    {% endif %}
+    <ul class="lyra-items" data-lyra-items>
+      {% for item in items %}
+        <li class="lyra-item lyra-item--{{ item.kind|default('info') }}" data-lyra-item data-topic="{{ item.topic }}">
+          {{ icon(item.kind == 'chatter' ? 'message-circle' : catIcons[item.category]|default('info')) }}
+          <p class="lyra-text">{{ item.text }}
+            {% if item.countdown is not null and item.countdown > 0 %}<span class="lyra-count">{{ LNG.lyra_ui_in|replace({'%1$s': '<span class="countdown" data-time="' ~ item.countdown ~ '"></span>'})|raw }}</span>{% endif %}
+            {{ _self.link(item.link) }}
+          </p>
+          <button type="button" class="lyra-dismiss" data-lyra-dismiss aria-label="{{ LNG.lyra_ui_dismiss }}" data-tip="{{ LNG.lyra_ui_dismiss }}">{{ icon('x') }}</button>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="lyra-status" data-lyra-status{% if active %} hidden{% endif %}>{{ statusText }}</p>
+    <div class="lyra-history" id="lyra-history" data-lyra-history hidden>
+      {% if history %}
+        <ol>
+          {% for entry in history %}
+            <li><span class="lyra-hist-text">{{ entry.text }}</span> <time class="lyra-hist-time mono muted" data-at="{{ entry.at }}"></time></li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="muted">{{ LNG.lyra_ui_history_empty }}</p>
+      {% endif %}
+    </div>
+    <template data-lyra-chatter>
+      <li class="lyra-item lyra-item--chatter" data-lyra-item>
+        {{ icon('message-circle') }}
+        <p class="lyra-text"></p>
+        <button type="button" class="lyra-dismiss" data-lyra-dismiss aria-label="{{ LNG.lyra_ui_dismiss }}" data-tip="{{ LNG.lyra_ui_dismiss }}">{{ icon('x') }}</button>
+      </li>
+    </template>
+    <script type="application/json" id="lyra-config">{{ {idleUrl: lyra.idleUrl|default(''), idleAfter: lyra.idleAfter|default(0), face: 'o_o', status: statusText}|json_script }}</script>
+  </section>
+{% endif %}

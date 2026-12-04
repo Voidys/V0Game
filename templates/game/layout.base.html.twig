@@ -67,6 +67,7 @@
 
   <script type="module" src="./scripts/app/main.js?v={{ asset_version }}" data-turbo-track="reload"></script>
   {% if chatEnabled|default(false) %}<script type="module" src="./scripts/game/chat.js?v={{ asset_version }}"></script>{% endif %}
+  {% if lyra|default(null) %}<script type="module" src="./scripts/game/lyra.js?v={{ asset_version }}"></script>{% endif %}
   {# page scripts are ES modules; vendor libraries (../base/...) stay classic, deferred keeps the order #}
   {% for scriptname in scripts %}
     {% if scriptname starts with '../' %}

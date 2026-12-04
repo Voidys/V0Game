@@ -117,6 +117,22 @@ class FleetDispatch
         return $this->resultVariables();
     }
 
+    /** Mission of the fleet just sent (after dispatch()). */
+    public function sentMission(): int
+    {
+        return (int) $this->targetMission;
+    }
+
+    /**
+     * The target planet row of the fleet just sent (after dispatch()).
+     *
+     * @return array<string, mixed>
+     */
+    public function sentTarget(): array
+    {
+        return (array) $this->targetPlanetData;
+    }
+
     /**
      * Refuses the dispatch with a message and a single "back" button to the given page ($url is a route name).
      *

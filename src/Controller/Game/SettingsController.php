@@ -202,6 +202,27 @@ class SettingsController extends AbstractGameController
             'missing_requirements_opacity'  => $USER['missing_requirements_opacity'],
             'missing_resources_opacity'     => $USER['missing_resources_opacity'],
             'hide_useless'                  => $USER['hide_useless'],
+            ...$this->lyraSettings($USER),
+        ];
+    }
+
+    /**
+     * LYRA's settings section (only when the universe has her switched on): the category mask, the gap, the presets and the
+     * category groups with their checked state; loads her UI texts.
+     *
+     * @param array<string, mixed> $USER
+     * @return array<string, mixed>
+     */
+    private function lyraSettings(array $USER): array
+    {
+        if (!$this->lyra()->enabled()) {
+            return ['lyraOn' => false];
+        }
+        $this->state->LNG->includeData(['LYRA']);
+
+        return [
+            'lyraOn' => true,
+            'lyraSettings' => \App\Game\Lyra\LyraCategories::settingsVar($this->lyra()->mask(), $this->lyra()->gap()),
         ];
     }
 

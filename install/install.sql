@@ -1193,6 +1193,9 @@ CREATE TABLE `%PREFIX%users_settings` (
   `colonyWarn` int(1) unsigned NOT NULL DEFAULT 1,
   `noob_interface` tinyint(1) NOT NULL DEFAULT 1,
   `decimal_separator` tinyint(1) NOT NULL DEFAULT '0',
+  `lyra_categories` int unsigned NOT NULL DEFAULT 2559,
+  `lyra_gap` tinyint unsigned NOT NULL DEFAULT 10,
+  `lyra_state` text NULL,
   PRIMARY KEY (`user_id`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 

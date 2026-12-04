@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Unit\Game\Lyra;
+
+use App\Game\Lyra\LyraBriefing;
+use PHPUnit\Framework\TestCase;
+
+/** The return briefing rows: only what happened, in a fixed order, with icon and link. */
+final class LyraBriefingTest extends TestCase
+{
+    /**
+     * @param array<string, int> $tally
+     * @return list<array<string, mixed>>
+     */
+    private function rows(array $tally): array
+    {
+        return LyraBriefing::rows($tally, static fn(string $key): string => $key . ' %1$s', static fn(float $n): string => number_format($n, 0, ',', '.'));
+    }
+
+    public function testNothingHappenedGivesNoRows(): void
+    {
+        $this->assertSame([], $this->rows([]));
+        $this->assertSame([], $this->rows(['battles' => 0, 'attacks' => 0]));
+    }
+
+    public function testRowsKeepTheOrderAndTheIcons(): void
+    {
+        $rows = $this->rows(['resources' => 1234567, 'builds' => 2, 'attacks' => 1, 'expeditions' => 3, 'research' => 1, 'fleets' => 4, 'battles' => 5]);
+        $this->assertSame(
+            ['shield-alert', 'swords', 'compass', 'rocket', 'hammer', 'flask-conical', 'package'],
+            array_column($rows, 'icon'),
+        );
+        $this->assertSame('lyra_ui_briefing_attacks 1', $rows[0]['text']);
+        $this->assertSame('lyra_ui_briefing_resources 1.234.567', $rows[6]['text']);
+        $this->assertSame('overview', $rows[0]['link']['label']);
+        $this->assertSame('game_resources_show', $rows[6]['link']['route']);
+    }
+}
