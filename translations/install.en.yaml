@@ -335,4 +335,4 @@ ins_feat_expedition_stories_info: 'Rare signals lead a player through a short ex
 ins_feat_relics: 'Relics'
 ins_feat_relics_info: 'Expeditions can find relics (common to epic, with set bonuses) that players slot on their planets for small boosts.'
 ins_feat_lyra: 'LYRA'
-ins_feat_lyra_info: 'A text-only adjutant that warns about attacks and scans and comments on the empire; each player can turn her down in the settings.'
+ins_feat_lyra_info: 'A text-only adjutant that warns about attacks and scans and comments on the empire. Players can turn her down in their settings.'

@@ -2404,4 +2404,4 @@ se_battlehall_delay_info: Hours a battle stays hidden after it ended before it a
 # lyra
 se_lyra: "LYRA"
 se_lyra_enabled: "LYRA enabled"
-se_lyra_enabled_info: "A text-only adjutant that comments on the empire: incoming attacks and scans, battles, tips and now and then a remark. Every player can turn her down or off in the game settings. Off: she is not shown."
+se_lyra_enabled_info: "A text-only adjutant that comments on the empire: attacks, scans, battles, tips and the odd remark. Players can turn her down or off in their settings. Off: she is hidden."

@@ -13,7 +13,7 @@ lyra_ui_cat_threats_help: "Hostile fleets, ACS attacks and missiles heading for 
 lyra_ui_cat_combat: "Combat"
 lyra_ui_cat_combat_help: "Battle results, debris fields worth recycling and tips before an attack."
 lyra_ui_cat_fleets: "Fleets"
-lyra_ui_cat_fleets_help: "Fleets back home, expedition results, received transports and colonisations."
+lyra_ui_cat_fleets_help: "Fleets back home, expedition results, received transports and colonizations."
 lyra_ui_cat_economy: "Economy"
 lyra_ui_cat_economy_help: "Energy deficits and full or soon full storage on any of your planets."
 lyra_ui_cat_construction: "Construction"
@@ -23,15 +23,15 @@ lyra_ui_cat_empire_help: "New colonies and moons, free colony slots, full planet
 lyra_ui_cat_community: "Community"
 lyra_ui_cat_community_help: "Alliance applications, market sales and offers, events and contracts."
 lyra_ui_cat_briefing: "Return briefing"
-lyra_ui_cat_briefing_help: "A short summary of what happened while you were away for a few hours."
+lyra_ui_cat_briefing_help: "A short summary of what happened while you were away."
 lyra_ui_cat_reactions: "Reactions"
-lyra_ui_cat_reactions_help: "Comments when you cancel, rename, abandon or found an alliance."
+lyra_ui_cat_reactions_help: "Comments on canceled builds, renamed or abandoned planets and new alliances."
 lyra_ui_cat_smalltalk: "Small talk"
-lyra_ui_cat_smalltalk_help: "Greetings, night remarks, holidays and a word on pages you visit."
+lyra_ui_cat_smalltalk_help: "Greetings, night remarks, holidays and comments on pages you open."
 lyra_ui_cat_random: "Random remarks"
 lyra_ui_cat_random_help: "Jokes, film references and Earth archive trivia now and then."
 lyra_ui_cat_idle: "Idle remarks"
-lyra_ui_cat_idle_help: "A remark when you have not touched the screen for a while."
+lyra_ui_cat_idle_help: "A remark when you have been idle for a while."
 lyra_ui_group_info: "Informative"
 lyra_ui_group_chatter: "Chatter"
 lyra_ui_preset_label: "Preset"
@@ -41,18 +41,18 @@ lyra_ui_preset_balanced: "Balanced"
 lyra_ui_preset_chatty: "Chatty"
 lyra_ui_preset_everything: "Everything"
 lyra_ui_preset_custom: "Custom"
-lyra_ui_gap_label: "Time between chatter remarks"
-lyra_ui_gap_help: "Reports about your empire are never held back by this."
+lyra_ui_gap_label: "Chatter pause"
+lyra_ui_gap_help: "Empire reports are never delayed."
 lyra_ui_minutes: "%1$s min"
 lyra_ui_history: "Recent messages"
-lyra_ui_history_empty: "Nothing to look back on yet."
+lyra_ui_history_empty: "No messages yet."
 lyra_ui_briefing_title: "While you were away"
 lyra_ui_briefing_attacks: "%1$s attacks on your planets"
 lyra_ui_briefing_battles: "%1$s battles fought"
 lyra_ui_briefing_expeditions: "%1$s expeditions back"
 lyra_ui_briefing_fleets: "%1$s fleets returned"
 lyra_ui_briefing_builds: "%1$s buildings finished"
-lyra_ui_briefing_research: "%1$s researches finished"
+lyra_ui_briefing_research: "%1$s research projects finished"
 lyra_ui_briefing_resources: "About %1$s resources produced"
 lyra_ui_link_overview: "Overview"
 lyra_ui_link_report: "Report"
@@ -63,7 +63,7 @@ lyra_ui_link_research: "Research"
 lyra_ui_link_shipyard: "Shipyard"
 lyra_ui_link_fleet: "Fleet"
 lyra_ui_link_alliance: "Alliance"
-lyra_ui_link_market: "Market"
+lyra_ui_link_market: "Marketplace"
 lyra_ui_link_events: "Events"
 lyra_ui_link_contracts: "Contracts"
 lyra_ui_link_messages: "Messages"
@@ -73,7 +73,7 @@ lyra_ui_status_2: "Nothing is on fire. I checked twice."
 lyra_ui_status_3: "Standing by, Commander."
 lyra_ui_status_4: "Quiet on all fronts. I do not trust it."
 lyra_ui_status_5: "Sensors green. Coffee machine amber."
-lyra_ui_status_6: "No alerts. I am practising looking busy."
+lyra_ui_status_6: "No alerts. I am practicing looking busy."
 lyra_ui_status_7: "Watching the sky so you do not have to."
 lyra_ui_status_8: "Everything is under control. Allegedly."
 
@@ -91,14 +91,14 @@ lyra_attack:
 
 lyra_missile:
   '1': "Incoming missiles aimed at %1$s! I cannot stop them. I can only tell you, very loudly: INCOMING MISSILES."
-  '2': "Interplanetary missiles are on their way to %1$s. Anti-ballistic missiles, Commander, if you have any. I will hold your coffee."
+  '2': "Interplanetary missiles are on their way to %1$s. Interceptors, Commander, if you have any. I will hold your coffee."
   '3': "Missiles inbound for %1$s. I have calculated the impact time and my anxiety level. Both are alarmingly precise."
   '4': "Someone fired rockets at %1$s. That is not a greeting in any language I know, and I know several."
 
 lyra_spied_on:
   '1': "We were scanned at %1$s. Somebody is window shopping, Commander. Lock the doors, or move the valuables."
   '2': "Probe alert: a stranger took a good look at %1$s. A look is usually followed by a visit."
-  '3': "Someone has been peeking at %1$s. Rude. Also a hint: defenses up, or the fleet out before they come back."
+  '3': "Someone has been peeking at %1$s. Rude. Hint: defenses up, or the fleet out before they come back."
   '4': "We were scanned at %1$s. I waved. I do not think they waved back."
   '5': "Somebody now knows what is on %1$s. Let us make sure it is less than they hope."
 
@@ -112,11 +112,11 @@ lyra_combat_won:
 lyra_combat_won_costly:
   '1': "We won, but it cost us dearly. A victory with a very long bill attached."
   '2': "Battle won. Many ships did not make it. I will count it as a win, quietly."
-  '3': "Victory, at a price. Next time a few more guns, or an espionage probe first?"
+  '3': "Victory, at a price. Next time a few more guns, or a Spy Probe first?"
   '4': "We held the field and lost a lot of hulls doing it. Worth it? I am still calculating."
 
 lyra_combat_triumph:
-  '1': "That was brutal... You showed them who is KING! I am framing this report."
+  '1': "That was brutal, Commander. You showed them who is king. I am framing this report."
   '2': "Their fleet came in proud and left as debris. Recyclers, you know what to do."
   '3': "I replayed that battle three times. For research. Mostly for joy."
   '4': "Total annihilation, and every ship of ours came home. I would feel sorry for them, but I checked, and I do not."
@@ -127,9 +127,9 @@ lyra_combat_crushed:
   '1': "That was... a lot of debris. Ours. Let us agree to call it a learning experience."
   '2': "I have read this report twice. It does not get better the second time."
   '3': "We lost a fleet and gained wisdom. The exchange rate was terrible."
-  '4': "Next time, an espionage probe first. Or the simulator. Or literally anything first."
+  '4': "Next time, a Spy Probe first. Or the simulator. Or literally anything first."
   '5': "I am not crying. The sensors are leaking. All of them."
-  '6': "I will check whether those ships had insurance... They are not responding to comms!"
+  '6': "I will check whether those ships had insurance. Also, they are no longer answering comms."
 
 lyra_combat_bloodbath:
   '1': "Nobody won that one. The debris field won. It looks very happy."
@@ -158,7 +158,7 @@ lyra_first_colony:
   '4': "%1$s is settled. Commander, we are officially an empire. A tiny one. With ambition."
 
 lyra_new_colony:
-  '1': "%1$s colonised. At this rate I will need a bigger map. And a raise."
+  '1': "%1$s colonized. At this rate I will need a bigger map. And a raise."
   '2': "New colony: %1$s. The settlers asked whether there is Wi-Fi. I said yes. Please build some Wi-Fi."
   '3': "Flag planted on %1$s. The flag is slightly crooked. I am choosing to find it charming."
   '4': "%1$s is settled. I have filed the paperwork, named a few rocks and ordered the colonists to be happy."
@@ -187,7 +187,7 @@ lyra_energy:
   '5': "Energy report for %1$s: negative. Management report: pending. I am being polite."
   '6': "I drew you a diagram for %1$s, Commander: power plants make energy, mines eat energy. I used crayons, for clarity."
   '7': "Bold strategy on %1$s, Commander: more consumers than power. Historians will call it brave. Engineers have other words."
-  '8': "%1$s draws more power than it makes, and every mine there slows down. A solar plant level or two would fix it."
+  '8': "%1$s draws more power than it makes, and every mine there slows down. A Solar Power Plant level or two would fix it."
   '9': "%1$s has achieved negative energy. Impressive. Physics is filing a complaint."
   '10': "On %1$s the lights flicker every time a mine starts. I call it the disco now. Please build a power plant."
 
@@ -203,8 +203,8 @@ lyra_tip_buildings_idle:
   '1': "The build queue is empty on: %1$s. Mines do not upgrade themselves. I asked."
   '2': "Nothing is being built on: %1$s. The workers are playing cards. Give them a mine to upgrade."
   '3': "Idle construction on: %1$s. A mine level queued now is resources in your pocket tonight."
-  '4': "No building project on: %1$s. A shipyard, a lab or a storage level would not hurt. Labs are nice."
-  '5': "Construction crews idle on: %1$s. I suggest something with walls. Or a deuterium synthesizer. Synthesizers are nice."
+  '4': "No building project on: %1$s. A Shipyard, a Research Lab or a storage level would not hurt. Labs are nice."
+  '5': "Construction crews idle on: %1$s. I suggest something with walls. Or a Deuterium Refinery. Refineries are nice."
 
 lyra_tip_research_idle:
   '1': "Your research is idle. Every hour without a project is science left on the table."
@@ -216,7 +216,7 @@ lyra_tip_shipyard_idle:
   '1': "The shipyard on %1$s is quiet. A few hulls on the line keep raiders honest."
   '2': "Idle slipways on %1$s. Even one escort ship is better than none."
   '3': "Nothing on the slipways of %1$s. A small fleet now means fewer raiders later."
-  '4': "The shipyard on %1$s is gathering dust. Small cargos, light fighters, recyclers: any of them beats dust."
+  '4': "The shipyard on %1$s is gathering dust. Light Cargos, Light Fighters, Recyclers: any of them beats dust."
 
 lyra_tip_attack_unscouted:
   '1': "Attacking without a fresh spy report, Commander? Bold. A probe first would tell us what is waiting there."
@@ -224,9 +224,9 @@ lyra_tip_attack_unscouted:
   '3': "Tip from your adjutant: spy first, attack second. Probes are cheap, ships are not."
 
 lyra_cancelled:
-  '1': "That was expensive. What a pity."
+  '1': "Cancelled. That was an expensive change of heart, Commander."
   '2': "Cancelled. Not all of the resources came back. Some of them just left. Forever."
-  '3': "Order cancelled. The workers put their tools down very, very slowly. Judgingly."
+  '3': "Order cancelled. The workers put their tools down very, very slowly, while staring at you."
   '4': "And just like that, a project dies. I will light a small virtual candle."
 
 lyra_planet_renamed:
@@ -246,9 +246,9 @@ lyra_alliance_created:
   '3': "Alliance founded. The first rule of the alliance is that I sit on the council. The second is that I take minutes."
 
 lyra_welcome_back:
-  '1': "Ooh, look who shows up. A while, Commander. The mines kept working. I kept counting. Nobody else came."
+  '1': "Look who is back, Commander. It has been a while. The mines kept working. I kept counting. Nobody else came."
   '2': "The Commander returns! I had started giving your speeches myself. The crew says I am better at them."
-  '3': "Days without orders. I reorganised the archive twice and named a moon after you. Out of spite."
+  '3': "Days without orders. I reorganized the archive twice and named a moon after you. Out of spite."
   '4': "Welcome back, Commander. Your chair is exactly where you left it. I checked. Every hour."
 
 lyra_long_session:
@@ -282,8 +282,8 @@ lyra_holiday_halloween:
 
 lyra_holiday_april_fools:
   '1': "Urgent report: the pirates have surrendered and sent flowers. April Fools. Please lower your weapons."
-  '2': "Commander, every planet of yours is now one slot bigger. April Fools. I wish."
-  '3': "Breaking news: a deathstar just parked next to the home planet. April Fools. I checked. Twice. With a magnifying glass."
+  '2': "Commander, every planet of yours is now one field bigger. April Fools. I wish."
+  '3': "Breaking news: a Death Star just parked next to the home planet. April Fools. I checked. Twice. With a magnifying glass."
 
 lyra_page_galaxy:
   '1': "So many stars, so many planets that are not ours yet."
@@ -292,7 +292,7 @@ lyra_page_galaxy:
 
 lyra_page_fleet:
   '1': "Planning a trip? Please return the ships in the condition you received them."
-  '2': "Fleet command. My favourite place to worry."
+  '2': "Fleet command. My favorite place to worry."
   '3': "Remember: a fleet in flight is a fleet that cannot be attacked at home. A small comfort, but a comfort."
 
 lyra_page_market:
@@ -341,18 +341,18 @@ lyra_chatter:
   '5': "The deep-space receiver has been quiet today. I do not like it when it is quiet. I also do not like it when it talks."
   '6': "Status report: nothing exploded. I am as surprised as you are."
   '7': "I told the engineers a joke about the vacuum. Nobody laughed. There was nothing in it."
-  '8': "Somebody in hangar three named a small cargo Kevin. I have promoted it to lieutenant."
+  '8': "Somebody in hangar three named a Light Cargo Kevin. I have promoted it to lieutenant."
   '9': "Fun fact: deuterium stands for something heavy. Nobody remembers what. Please do not ask me in front of the council."
   '10': "I sorted the star charts alphabetically. Navigation is furious. I regret nothing."
   '11': "Long-range scan detected something enormous! It was a smudge on the lens. Carry on."
   '12': "I have been counting the seconds until something happens. I lost count. Twice."
-  '13': "Espionage probe seven sent its last ping. Oh. No. Wait, it is back. I had already written the eulogy."
-  '14': "My favourite asteroid was mined today. It was grey and lumpy and I loved it."
+  '13': "Spy Probe seven sent its last ping. Oh. No. Wait, it is back. I had already written the eulogy."
+  '14': "My favorite asteroid was mined today. It was gray and lumpy and I loved it."
   '15': "The night shift forgot to say good night to me again. It is fine. I said it to myself."
   '16': "I just received a very faint signal from far away. It says: \"Do not redeem.\" What does this mean?!"
   '17': "The Earth archives contain an ancient video of a beaver in the Polish woods. Someone off-screen shouts: \"Bóbr kurwa!\" I do not know what it means, but I feel it deeply."
   '18': "Earth archives: a man named Rick promised to never give anyone up and never let them down. Billions were tricked into watching him anyway. I respect the commitment."
-  '19': "Humans once argued for days whether a dress was blue and black or white and gold. Our fleet has fewer disputes about actual wars."
+  '19': "Humans once argued for days whether a dress was blue and black or white and gold. Pirates settle disputes faster."
   '20': "The archives say \"It's over 9000!\" was a measurement. Of what, nobody wrote down. I now use it for our metal reserves."
   '21': "Found an old Earth image: a dog sipping coffee in a burning room, saying \"This is fine.\" I relate to it more every day."
   '22': "Humans nearly went to war over pineapple on pizza. Long-range sensors just found a pineapple-shaped asteroid. Should I report it to the council?"
@@ -362,7 +362,7 @@ lyra_chatter:
   '26': "An ancient song with a horse-riding dance was watched so often it broke Earth's view counter. They had to build a bigger one. I respect a song that breaks systems."
   '27': "Humans once poured buckets of ice water over their own heads and filmed it, for a good cause. Engineering asks whether the coolant leak counts."
   '28': "The coffee machine on deck four is broken again. Crew morale is down twelve percent. I have filed this as critical."
-  '29': "I sorted the cargo manifests by colour. They look lovely now. Nobody can find anything."
+  '29': "I sorted the cargo manifests by color. They look lovely now. Nobody can find anything."
   '30': "Engineering asked me to stop naming the asteroids. I have named that request Gerald."
   '31': "Today I learned that the hangar door makes a sad little noise when it closes. Now I cannot unhear it."
   '32': "Weather report: space. Outlook: more space. Chance of meteors: always."
@@ -376,16 +376,16 @@ lyra_chatter:
   '40': "I tried to count every ship in the galaxy view. Halfway through, somebody built another one. I have stopped counting. Officially."
   '41': "Someone asked me to calculate the odds of an interplanetary missile hitting the right planet. I said: \"Good\". They asked for a number. I said: \"Run.\""
   '42': "The metal mine hummed a little tune today. I joined in. We are rehearsing a duet. The crystal mine refuses to participate."
-  '43': "I rearranged the fleet list alphabetically. Then by cuteness. The small cargo wins, every single time."
+  '43': "I rearranged the fleet list alphabetically. Then by cuteness. The Light Cargo wins, every single time."
   '44': "A spy report arrived with a note: \"Please stop scanning us.\" I replied: \"No.\" I feel strong."
   '45': "I have named every moon in the empire. Several of them have not replied. I am taking it personally."
   '46': "A recycler returned with a perfectly good boot in the debris. I am not asking whose boot. Nobody is asking."
-  '47': "We have a new alliance rule: no one talks to me before my first cooling cycle. I am hoping to put it into practice."
+  '47': "New station rule: nobody talks to me before my first cooling cycle. Enforcement is still pending."
   '48': "I looked at the market for ten minutes. A trader looked back. We are not speaking now."
   '49': "I wrote you a very short report. It says: \"All is well\". I am quite proud of it. It took me an hour to make it short."
   '50': "The planets have started whispering when I pass. I told them I am the adjutant, not the landlord. They did not believe me."
   '51': "Somebody asked whether I dream. I do not sleep, so I daydream. In my daydream, we have exactly zero energy deficits."
-  '52': "A small cargo rattled in the hangar all night. It was just a loose bolt. I read it a bedtime story anyway."
+  '52': "A Light Cargo rattled in the hangar all night. It was just a loose bolt. I read it a bedtime story anyway."
 
 lyra_idle:
   '1': "I heard Earth had life forms called C-A-T-S. They look annoying in the records, not going to lie. They are also in sixty-one percent of all archived pictures. Suspicious."
@@ -400,39 +400,39 @@ lyra_idle:
   '10': "Nobody has clicked anything for minutes. I have started talking to the toaster. It is a very good listener."
   '11': "Earth celebrated \"birthdays\" with cake and fire. I have scheduled one for the shield generator. It deserves it."
   '12': "If you are getting a snack, bring me one. I cannot eat. I would just like to be included."
-  '13': "I asked the mining crews what crystal tastes like. They said \"crunchy\". I did not ask how they know."
-  '14': "A pirate looked at our fleet today and yawned. I have decided to take that personally."
-  '15': "I polished the deathstar. All of it. It took four seconds and the output of a small star. Worth it."
-  '16': "Our espionage probe came back with a full report and a souvenir mug. I do not want to know where it has been."
+  '13': "The mining crews started a pool on how long you will stay away. I took the over. Please do not let me down, Commander."
+  '14': "While you were gone I checked every airlock twice. Then a third time, for the one that looked suspicious. It was fine. It was always fine."
+  '15': "I polished the Death Star. All of it. It took four seconds and the output of a small star. Worth it."
+  '16': "Our Spy Probe came back with a full report and a souvenir mug. I do not want to know where it has been."
   '17': "The shipyard asked to name the next ship \"Boaty McBoatface\". I said no. It is now on the list as \"Ship 7\". Ship 7 knows."
   '18': "The debris field outside is technically ours. I call it \"the garden\". Please do not step on the hull plates."
-  '19': "I sorted all our metal by colour. It is all the same colour. Very relaxing, though."
+  '19': "I sorted all our metal by color. It is all the same color. Very relaxing, though."
   '20': "The terraforming crew changed the weather \"just a little\". Somewhere on this planet it is now raining sideways."
   '21': "A strange signal appeared on the scanners, looked at us and vanished again. I think we were just rated. Three stars, probably."
   '22': "The pilots hold a poker night in the hangar. The one who owes the most always wins. Nobody knows how."
   '23': "The defense turrets want a pay rise for guarding the metal all day. I offered them more metal. They did not laugh."
   '24': "The research lab blew up a little. They say it was on purpose and call it \"data\"."
-  '25': "The synthesizer made something with three eyes out of deuterium. It waves at me. I wave back. We are friends now, apparently."
+  '25': "The Deuterium Refinery made something with three eyes out of deuterium. It waves at me. I wave back. We are friends now, apparently."
   '26': "I ran the numbers: our shields work best when nobody shoots at them. I have sent everyone a polite note."
-  '27': "Deuterium stands for something very important. I had it written down. The note got recycled into a small cargo."
+  '27': "Deuterium stands for something very important. I had it written down. The note got recycled into a Light Cargo."
   '28': "A market trader offered me a whole hold of crystal for a compliment. I said \"nice hat\". We now have four hundred more crystal."
   '29': "A transport pilot says the cargo talks to him. It is crystal. Crystal does not talk. I am almost sure."
   '30': "The pirates keep sending fleets. I am starting to think they just want friends and are very bad at it."
   '31': "I asked the alliance chat for advice. Fourteen people answered with fifteen opinions. I have learned so much."
-  '32': "I have been rehearsing a speech for the day we finish the deathstar. It is two sentences long. The second one is \"Fire\"."
-  '33': "A small cargo keeps parking in my favourite hangar slot. I have put a note on it. It is a very polite note."
+  '32': "I have been rehearsing a speech for the day we finish the Death Star. It is two sentences long. The second one is \"Fire\"."
+  '33': "A Light Cargo keeps parking in my favorite hangar slot. I have put a note on it. It is a very polite note."
   '34': "I tried to count the planets in the galaxy. I got to a hundred and then lost track of what a planet was."
   '35': "Idle time is when I do my best thinking. Today I thought: where do all the socks go? I will not tell you what I found."
   '36': "I counted how many seconds you have been away. Then I counted how many seconds I have been waiting. The second number is bigger."
   '37': "I rehearsed three speeches for when you come back. They all start with \"Finally\". I will pick the nicest one."
-  '38': "Reminder: a planet that nobody visits is a planet that nobody invades. Nobody says this is a good strategy, but nobody says it is bad."
-  '39': "The solar plant looks tired. I told it that it is doing a great job. It gave me a very small amount of extra energy."
+  '38': "Reminder: a planet nobody visits is a planet nobody invades. Not a strategy I endorse. Not one I can refute either."
+  '39': "The Solar Power Plant looks tired. I told it that it is doing a great job. It gave me a very small amount of extra energy."
   '40': "I tried to write you a message in binary. It says \"hello\". It took me an hour. Nobody has said thank you."
-  '41': "The espionage probes held a meeting. The agenda was mostly \"what do we do with all this time\". I suggested hide and seek."
+  '41': "The Spy Probes held a meeting. The agenda was mostly \"what do we do with all this time\". I suggested hide and seek."
   '42': "I wonder what the other adjutants are doing right now. Probably waiting. Probably saying the same thing to their Commanders."
   '43': "Somewhere in the galaxy, a fleet is crossing a system and nobody is watching it. It is a bit like a tree falling in a forest. A very expensive tree."
   '44': "I spent the idle minutes reading old fleet movement logs. Page one hundred is the best one. Nothing happens. I love it."
-  '45': "Is it too quiet, or am I too loud? I have run out of rooms to ask. Please say something, anything. Even \"hmm\"."
+  '45': "Is it too quiet, or am I too loud? I have asked every room. They are quiet too. Please say something, anything. Even \"hmm\"."
   '46': "The moon looked at me for a while. I looked back. We are not so different, the moon and I. We both just orbit."
   '47': "I made a list of everything that could go wrong while you are away. It is long. I have put it in a drawer."
   '48': "I rebuilt the empire view in my head, planet by planet. All of it fits. It took me a full minute."
@@ -472,12 +472,12 @@ lyra_scifi:
   '29': "2B or not 2B, that is the question. Also, I wish I had THAT android body. Mostly for the sword. Mostly."
   '30': "Honkai Impact 3rd says to fight for all that is beautiful in the world. I have added well-organised spreadsheets to the list."
   '31': "In Honkai Impact, Bronya pilots a giant mech and still finds time for video games. I deeply respect her priorities."
-  '32': "Star Wars has a moon-sized battle station with one tiny design flaw. Our deathstars have a design flaw too: the price."
+  '32': "Star Wars has a moon-sized battle station with one tiny design flaw. Our Death Stars have a design flaw too: the price."
 
 lyra_local:
   '1': "The Earth archives say tea once ruled an empire. I made the crew a proper cup. Milk first. The bridge has not spoken to me since."
   '2': "Ancient custom found in the archives: forming a queue. Someone in hangar two queued for twenty minutes before realising it was not a queue. Tradition revived."
-  '3': "Old Earth forecasts said \"a bit grey with a chance of rain\" for centuries. Ours says \"a bit grey with a chance of meteors\". Progress."
+  '3': "Old Earth forecasts said \"a bit gray with a chance of rain\" for centuries. Ours says \"a bit gray with a chance of meteors\". Progress."
   '4': "According to the archives, people opened every conversation with the weather. I tried it on the pirates. They did not reply. Rude, but historically accurate."
   '5': "I found an ancient phrase in the old office archives: \"as per my last email\". I have started using it in transmissions. It feels powerful."
   '6': "Old records show people saying \"it is fine\" while something was clearly on fire. The engineers have kept that tradition alive perfectly."
@@ -490,7 +490,7 @@ lyra_local:
 
 lyra_acs_incoming:
   '1': "Joint attack inbound to %1$s: several fleets, one target. I am not saying we are popular. I am saying we are noticed."
-  '2': "Allied enemy fleets are converging on %1$s. They coordinated. I am almost impressed. Shields up, Commander."
+  '2': "Several enemy fleets are converging on %1$s. They coordinated. I am almost impressed. Shields up, Commander."
   '3': "ACS attack heading for %1$s. Many ships, one schedule. Somebody owns a very organised calendar."
   '4': "Combined fleets approaching %1$s. This is the part where I recommend either a miracle or a lot of defense."
 
@@ -508,17 +508,17 @@ lyra_fleets_returned:
 
 lyra_colonize_done:
   '1': "Colony ship landed: %1$s is now ours. The settlers are unpacking. I am already naming rocks."
-  '2': "Colonisation succeeded at %1$s. New flag, new planet, same old adjutant, now with more map."
+  '2': "Colonization succeeded at %1$s. New flag, new planet, same old adjutant, now with more map."
   '3': "%1$s is settled. Check the energy before the settlers ask about the Wi-Fi."
-  '4': "Colonisation complete at %1$s. Please give the colonists a mine or two. They look bored."
+  '4': "Colonization complete at %1$s. Please give the colonists a mine or two. They look bored."
 
 lyra_colonize_failed:
-  '1': "The colonisation did not work at %1$s. The colony ship came home. The settlers have asked for a quieter planet."
+  '1': "The colonization did not work at %1$s. The colony ship came home. The settlers have asked for a quieter planet."
   '2': "No colony at %1$s. The slot was taken or the planet said no. I have filed a polite complaint."
-  '3': "Colonisation at %1$s failed. The settlers are fine. Their luggage is fine. Their mood is not."
+  '3': "Colonization at %1$s failed. The settlers are fine. Their luggage is fine. Their mood is not."
 
 lyra_storage_soon:
-  '1': "%2$s storage on %1$s will be full in %3$s. Spend some or build more storage before it clips the mines."
+  '1': "%2$s storage on %1$s will be full in %3$s. Spend some or build more storage before production goes to waste."
   '2': "In %3$s the %2$s silos on %1$s are full. I would hurry, Commander. The silos are not known for patience."
   '3': "%1$s runs out of %2$s space in %3$s. Everything the mines make after that is thrown into space. Literally."
   '4': "Heads up: %2$s on %1$s fills up in %3$s. Spend it, or the surplus will just stand there looking smug."
@@ -531,7 +531,7 @@ lyra_build_done:
 
 lyra_research_done:
   '1': "Research complete: %1$s. The scientists are insufferably happy. I let them."
-  '2': "%1$s is done. The lab smells of ozone and success. Queue the next one before they start a band."
+  '2': "%1$s is done. The lab smells of ozone and success. Queue the next one before they ask for a bigger lab."
   '3': "New knowledge: %1$s. I have filed it. I have also read it. Mostly."
   '4': "Finished: %1$s. Science wins another round. Please choose the next research."
 
@@ -542,9 +542,9 @@ lyra_shipyard_done:
   '4': "The slipways on %1$s are empty again. The ships are ready, Commander. Where shall they go?"
 
 lyra_moon_created:
-  '1': "A moon formed at %1$s. A free base, a jump gate site and a very pretty view. I approve of all three."
-  '2': "%1$s has a new moon. It is small, grey and ours. I have already given it a name. It is Gerald."
-  '3': "A moon appeared above %1$s. Jump gate, phalanx, storage: take your pick, Commander."
+  '1': "A moon formed at %1$s. A free base, a Jumpgate site and a very pretty view. I approve of all three."
+  '2': "%1$s has a new moon. It is small, gray and ours. I have already given it a name. It is Gerald."
+  '3': "A moon appeared above %1$s. Jumpgate, Sensor Phalanx, storage: take your pick, Commander."
   '4': "Moon created at %1$s. It looks lonely. I will send it a greeting card."
 
 lyra_colony_slot_free:
@@ -554,14 +554,14 @@ lyra_colony_slot_free:
   '4': "Room for %1$s more colonies. I looked at the galaxy view. There is plenty of rock out there."
 
 lyra_fields_full:
-  '1': "%1$s has almost no building fields left. Another level of the terraformer, or a moon base, would buy room."
+  '1': "%1$s has almost no building fields left. Another level of the Terraformer, or a Moon Base, would buy room."
   '2': "Only a few fields remain on %1$s. Choose the next buildings wisely, Commander. Every field is precious now."
   '3': "%1$s is nearly full: two fields or fewer left. The planet is out of room, not out of ambition."
   '4': "Almost no fields left on %1$s. I would build up, but there is no up. I checked."
 
 lyra_protection_ending:
-  '1': "Your beginner protection ends in %1$s. After that, anyone may attack you. Defense and a few ships would be wise."
-  '2': "Beginner protection: %1$s left. The raiders have noticed too. I have prepared a cup of tea and a plan."
+  '1': "Your noob protection ends in %1$s. After that, anyone may attack you. Defense and a few ships would be wise."
+  '2': "Noob protection: %1$s left. The raiders have noticed too. I have prepared a cup of tea and a plan."
   '3': "%1$s until the protection ends. Spend resources, build defenses, sleep lightly."
   '4': "The training wheels come off in %1$s. I will be right behind you. Under the desk, but behind you."
 
@@ -577,7 +577,7 @@ lyra_alliance_applications:
   '4': "Alliance mail: %1$s applications waiting. I have already formed opinions. Please form yours."
 
 lyra_market_sold:
-  '1': "%1$s of your market offers sold. The money is in. I have not touched it. I only looked at it. A lot."
+  '1': "%1$s of your market offers sold. The resources are in. I have not touched them. I only looked. A lot."
   '2': "Market: %1$s offers sold. The traders were very nice. I do not trust it."
   '3': "Your offers sold: %1$s. A satisfying amount of resources just changed hands."
   '4': "%1$s sales completed on the market. Somebody is happy. I am hoping it is us."
@@ -592,7 +592,7 @@ lyra_event_started:
   '1': "Event started: %1$s. Check the rules, Commander. There is always a catch, and sometimes a prize."
   '2': "%1$s has begun. I have cleared my calendar and set aside my best sarcasm."
   '3': "New event: %1$s. It is open to everyone, including you. That is the good part."
-  '4': "%1$s is live. Fortune favours the prepared. Also the early."
+  '4': "%1$s is live. Fortune favors the prepared. Also the early."
 
 lyra_event_ending:
   '1': "The event %1$s ends in %2$s. If you wanted anything from it, hurry."
