@@ -2444,3 +2444,7 @@ adm_rank_save: "Rang speichern"
 rp_confirm: "Alle Planeten dieses Universums neu verteilen? Das kann nicht rückgängig gemacht werden."
 se_battlehall_delay: Verzögerung Kampfhalle
 se_battlehall_delay_info: Stunden, die ein Kampf nach seinem Ende verborgen bleibt, bevor er in der Kampfhalle erscheint (Standard 6)
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA aktiv"
+se_lyra_enabled_info: "Eine reine Text-Adjutantin, die das Imperium kommentiert: Angriffe, Scans, Kämpfe, Tipps und ab und zu eine Bemerkung. Spieler können sie in ihren Einstellungen leiser stellen oder ausschalten. Aus: Sie wird ausgeblendet."
