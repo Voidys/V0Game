@@ -25,16 +25,7 @@ class BotsController extends AbstractAdminController
 {
     private const TABS = ['providers', 'profiles', 'bots'];
 
-    private const MODEL_HINTS = [
-        'openai' => 'gpt-4.1-mini',
-        'claude' => 'claude-sonnet-4-5',
-        'deepseek' => 'deepseek-chat',
-        'openrouter' => 'openai/gpt-4.1-mini',
-        'groq' => 'openai/gpt-oss-20b',
-        'gemini' => 'gemini-2.5-flash-lite',
-        'mistral' => 'mistral-small-latest',
-        'cloudflare' => '@cf/meta/llama-3.1-8b-instruct-fp8-fast',
-    ];
+    private const MODEL_HINTS = LlmClientFactory::MODEL_HINTS;
 
     private const WEIGHT_KEYS = ['mines', 'energy', 'storage', 'facilities', 'research', 'ships', 'defense'];
 
@@ -220,6 +211,7 @@ class BotsController extends AbstractAdminController
                 (string) ($post['api_key'] ?? ''),
                 (string) ($post['model'] ?? ''),
                 (string) ($post['base_url'] ?? ''),
+                isset($post['timeout']) && $post['timeout'] !== '' ? LlmClientFactory::clampTimeout((int) $post['timeout']) : null,
             );
 
             return new JsonResponse($client->test());
@@ -250,10 +242,11 @@ class BotsController extends AbstractAdminController
                 trim((string) ($row['api_key'] ?? '')),
                 mb_substr(trim((string) ($row['model'] ?? '')), 0, 128),
                 $url,
+                LlmClientFactory::clampTimeout((int) ($row['timeout'] ?? 0)),
             ];
         }
-        foreach ($rows as $provider => [$key, $model, $url]) {
-            $this->llm->saveProvider($provider, $key === '' ? null : $key, $model, $url, $active === $provider);
+        foreach ($rows as $provider => [$key, $model, $url, $timeout]) {
+            $this->llm->saveProvider($provider, $key === '' ? null : $key, $model, $url, $active === $provider, $timeout);
         }
         $this->flash($LNG['bot_saved']);
 
@@ -503,6 +496,7 @@ class BotsController extends AbstractAdminController
                 'model' => (string) ($row['model'] ?? ''),
                 'base_url' => (string) ($row['base_url'] ?? ''),
                 'default_url' => (string) ($row['default_url'] ?? ''),
+                'timeout' => (int) ($row['timeout'] ?? LlmClient::TIMEOUT_DEFAULT),
                 'is_active' => !empty($row['is_active']),
                 'model_hint' => (string) ($row['model_hint'] ?? (self::MODEL_HINTS[$name] ?? '')),
                 'last_test_at' => (string) ($row['last_test_at_text'] ?? ''),

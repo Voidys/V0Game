@@ -20,6 +20,7 @@ onPage(import.meta.url, () => {
       data.append('api_key', row.querySelector('.js-key').value);
       data.append('model', row.querySelector('.js-model').value);
       data.append('base_url', row.querySelector('.js-url').value);
+      data.append('timeout', row.querySelector('.js-timeout').value);
       out.textContent = text.testing;
       button.disabled = true;
       try {

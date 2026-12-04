@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Game\Bots;
 
+use App\Game\Bots\BotDisclosure;
 use App\Game\Bots\BotPrompts;
 use PHPUnit\Framework\TestCase;
 
@@ -61,5 +62,71 @@ final class BotPromptsTest extends TestCase
         $text = BotPrompts::relationText('hostile', 42.5, false, true, 17);
         $this->assertSame(0, preg_match('/\d/', $text));
         $this->assertStringContainsString('grudge', $text);
+    }
+
+    public function testCandidatesFromLines(): void
+    {
+        $raw = "Here are 5 names:\n1. Rustwind\n2) \"Copper Hollow\"\n- **Ember Quay**\n* `Tidepool`\n• Moss Gate,\n\nrustwind\n";
+        $this->assertSame(['Rustwind', 'Copper Hollow', 'Ember Quay', 'Tidepool', 'Moss Gate'], BotPrompts::parseCandidates($raw));
+    }
+
+    public function testCandidatesFromJsonArray(): void
+    {
+        $this->assertSame(['A1x', 'B2y'], BotPrompts::parseCandidates("```json\n[\"A1x\", \"B2y\", \"a1x\", 5.5, \"\"]\n```"));
+    }
+
+    public function testCandidatesLimit(): void
+    {
+        $this->assertCount(2, BotPrompts::parseCandidates("a1\nb2\nc3\nd4", 2));
+        $this->assertSame([], BotPrompts::parseCandidates("\n```\n"));
+    }
+
+    public function testPlanetPromptHasAvoidListSeedsAndCandidates(): void
+    {
+        $p = BotPrompts::planetName(true, 'casual', 'English', 'bio', ['Nova Prime', 'Homeworld'], ['rust', 'tide']);
+        $this->assertStringContainsString('Nova Prime, Homeworld', $p);
+        $this->assertStringContainsString('rust, tide', $p);
+        $this->assertStringContainsString('5 different', $p);
+        $this->assertStringNotContainsString('Existing planet names', BotPrompts::planetName(false, 'c', 'e', 'b'));
+    }
+
+    public function testPersonaPromptHasAvoidListAndNicknamesArray(): void
+    {
+        $p = BotPrompts::persona('noob', 'English', ['miner', 'turtle'], ['ShadowStrike', 'Kaffee']);
+        $this->assertStringContainsString('"nicknames" (array of 5', $p);
+        $this->assertStringContainsString('ShadowStrike, Kaffee', $p);
+    }
+
+    public function testSystemPromptPerDisclosureMode(): void
+    {
+        $ctx = ['me' => ['username' => 'Tim'], 'persona' => ['bio' => 'x'], 'profile' => []];
+        $human = BotPrompts::system($ctx + ['disclosure' => 'human'], 100);
+        $this->assertStringContainsString('Never reveal or hint that you are an AI', $human);
+        $this->assertStringNotContainsString('computer-controlled', $human);
+
+        $honest = BotPrompts::system($ctx + ['disclosure' => 'honest'], 100);
+        $this->assertStringContainsString('computer-controlled player', $honest);
+        $this->assertStringContainsString('never claim to be human', $honest);
+        $this->assertStringNotContainsString('robot label', $honest);
+
+        $marked = BotPrompts::system($ctx + ['disclosure' => 'marked'], 100);
+        $this->assertStringContainsString('robot label', $marked);
+        $this->assertStringContainsString('computer-controlled player', $marked);
+        $this->assertSame($marked, BotPrompts::system($ctx, 100), 'default is marked');
+        $this->assertSame($marked, BotPrompts::system($ctx + ['disclosure' => 'bogus'], 100));
+        $this->assertStringNotContainsString('normal human player', $marked);
+    }
+
+    public function testDisclosureMarkOnlyInMarkedMode(): void
+    {
+        $this->assertSame("\u{1F916} hi", BotDisclosure::mark('hi', 'marked'));
+        $this->assertSame("\u{1F916} hi", BotDisclosure::mark("\u{1F916} hi", 'marked'), 'no double marker');
+        $this->assertSame('hi', BotDisclosure::mark('hi', 'honest'));
+        $this->assertSame('hi', BotDisclosure::mark('hi', 'human'));
+        $this->assertSame('', BotDisclosure::mark('', 'marked'));
+        $this->assertSame(10, mb_strlen(BotDisclosure::mark(str_repeat('x', 50), 'marked', 10)));
+        $this->assertSame('marked', BotDisclosure::normalize(null));
+        $this->assertTrue(BotDisclosure::admits('honest'));
+        $this->assertFalse(BotDisclosure::admits('human'));
     }
 }

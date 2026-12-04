@@ -21,6 +21,7 @@
               <th>{{ LNG.bot_api_key }}</th>
               <th>{{ LNG.bot_model }}</th>
               <th>{{ LNG.bot_base_url }}</th>
+              <th>{{ LNG.bot_timeout }}</th>
               <th class="text-center">{{ LNG.bot_active }}</th>
               <th>{{ LNG.bot_last_test }}</th>
               <th></th>
@@ -36,6 +37,7 @@
               </td>
               <td><input type="text" name="providers[{{ p.provider }}][model]" value="{{ p.model }}" class="js-model" placeholder="{{ p.model_hint }}" maxlength="128" aria-label="{{ LNG.bot_model }}: {{ p.provider }}"></td>
               <td><input type="text" name="providers[{{ p.provider }}][base_url]" value="{{ p.base_url }}" class="js-url" placeholder="{{ p.default_url }}" maxlength="255" aria-label="{{ LNG.bot_base_url }}: {{ p.provider }}"></td>
+              <td><input type="number" name="providers[{{ p.provider }}][timeout]" value="{{ p.timeout }}" class="js-timeout" min="5" max="120" step="1" aria-label="{{ LNG.bot_timeout }}: {{ p.provider }}"></td>
               <td class="text-center"><input type="radio" name="active" value="{{ p.provider }}" {% if p.is_active %}checked{% endif %} aria-label="{{ LNG.bot_active }}: {{ p.provider }}"></td>
               <td>
                 {% if p.last_test_at %}
@@ -48,7 +50,7 @@
             </tr>
             {% endfor %}
             <tr>
-              <td colspan="4">{{ LNG.bot_active_none }}</td>
+              <td colspan="5">{{ LNG.bot_active_none }}</td>
               <td class="text-center"><input type="radio" name="active" value="none" {% if not anyActive %}checked{% endif %} aria-label="{{ LNG.bot_active_none }}"></td>
               <td colspan="2"></td>
             </tr>
@@ -72,7 +74,10 @@
           {% for t in capacity.tiers %}
           <tr>
             <td>{{ attribute(LNG, (t.free ? 'bot_cap_' : 'bot_cap_paid_') ~ t.key) }}</td>
-            {% if t.free %}
+            {% if t.hardware|default(false) %}
+            <td class="num">{{ LNG.bot_need_hardware }}</td>
+            <td>-</td>
+            {% elseif t.free %}
             <td class="num">{{ t.capacity|number_format(0, ',', '.') }}</td>
             <td><span class="badge badge--{{ t.fits ? 'ok' : 'danger' }}">{{ t.fits ? LNG.bot_need_fits : LNG.bot_need_too_small }}</span></td>
             {% else %}
@@ -84,7 +89,7 @@
         </tbody>
       </table>
     </div>
-    <div class="card__body small muted"><p>{{ LNG.bot_need_prices_note }}</p><p>{{ LNG.bot_need_rule }}</p></div>
+    <div class="card__body small muted"><p>{{ LNG.bot_need_prices_note }}</p><p>{{ LNG.bot_need_rule }}</p><p>{{ LNG.bot_need_model_size }}</p></div>
   </section>
 
   <script type="application/json" id="bots-config">{{ {csrf: csrf, testUrl: path('admin_bots_test'), text: jsStrings}|json_script }}</script>

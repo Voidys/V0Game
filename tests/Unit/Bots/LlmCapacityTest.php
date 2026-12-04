@@ -26,15 +26,28 @@ final class LlmCapacityTest extends TestCase
         self::assertSame(0, LlmCapacity::need(5, -1, true)['calls_day']);
     }
 
-    public function testFiftyBotsFitCloudflareButNotGroq(): void
+    public function testFortyBotsJustFitCloudflareButNotGroq(): void
     {
+        self::assertTrue(array_column(LlmCapacity::tiers(800), null, 'key')['cloudflare_free']['fits']);
+        self::assertFalse(array_column(LlmCapacity::tiers(801), null, 'key')['cloudflare_free']['fits']);
+
         $tiers = array_column(LlmCapacity::tiers(1000), null, 'key');
 
-        self::assertTrue($tiers['cloudflare_free']['fits']);
+        self::assertFalse($tiers['cloudflare_free']['fits']);
         self::assertFalse($tiers['groq_free']['fits']);
         self::assertFalse($tiers['openrouter_free']['fits']);
         self::assertTrue($tiers['openrouter_credit']['fits']);
         self::assertTrue($tiers['gemini_free']['fits']);
+    }
+
+    public function testOllamaIsLimitedByHardware(): void
+    {
+        $tiers = array_column(LlmCapacity::tiers(100000), null, 'key');
+
+        self::assertTrue($tiers['ollama']['fits']);
+        self::assertTrue($tiers['ollama']['hardware']);
+        self::assertNull($tiers['ollama']['capacity']);
+        self::assertNull($tiers['ollama']['monthly_cost']);
     }
 
     public function testPaidTiersGetAMonthlyCost(): void

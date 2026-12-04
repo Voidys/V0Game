@@ -14,13 +14,14 @@ class LlmClientFactory
     /** Example model name per provider (placeholder in the admin form). */
     public const MODEL_HINTS = [
         'openai' => 'gpt-4.1-mini',
-        'claude' => 'claude-sonnet-4-5',
+        'claude' => 'claude-haiku-4-5',
         'deepseek' => 'deepseek-chat',
-        'openrouter' => 'openai/gpt-4.1-mini',
+        'openrouter' => 'openai/gpt-oss-20b:free',
         'groq' => 'openai/gpt-oss-20b',
         'gemini' => 'gemini-2.5-flash-lite',
         'mistral' => 'mistral-small-latest',
-        'cloudflare' => '@cf/meta/llama-3.1-8b-instruct-fp8-fast',
+        'cloudflare' => '@cf/openai/gpt-oss-20b',
+        'ollama' => 'qwen2.5:7b',
     ];
 
     public function __construct(
@@ -34,11 +35,11 @@ class LlmClientFactory
     public function active(): ?LlmClient
     {
         $row = $this->db->selectSingle('SELECT * FROM %%BOT_LLM_PROVIDERS%% WHERE is_active = 1 LIMIT 1;');
-        if (empty($row) || trim((string) $row['api_key']) === '' || trim((string) $row['model']) === '') {
+        if (empty($row) || (trim((string) $row['api_key']) === '' && $row['provider'] !== LlmClient::SELF_HOSTED) || trim((string) $row['model']) === '') {
             return null;
         }
 
-        return $this->build((string) $row['provider'], (string) $row['api_key'], (string) $row['model'], (string) $row['base_url']);
+        return $this->build((string) $row['provider'], (string) $row['api_key'], (string) $row['model'], (string) $row['base_url'], (int) $row['timeout']);
     }
 
     /**
@@ -48,7 +49,7 @@ class LlmClientFactory
      *
      * @throws LlmException
      */
-    public function forProvider(string $provider, ?string $apiKey = null, ?string $model = null, ?string $baseUrl = null): LlmClient
+    public function forProvider(string $provider, ?string $apiKey = null, ?string $model = null, ?string $baseUrl = null, ?int $timeout = null): LlmClient
     {
         if (!in_array($provider, LlmClient::PROVIDERS, true)) {
             throw new LlmException('Unknown provider.');
@@ -66,13 +67,13 @@ class LlmClientFactory
             throw new LlmException('Changed base URL: enter the API key again (or save first).');
         }
 
-        return $this->build($provider, $key, $mod, $url);
+        return $this->build($provider, $key, $mod, $url, $timeout ?? (int) ($row['timeout'] ?? 0));
     }
 
     /**
      * All provider rows in the fixed provider order, without the key itself.
      *
-     * @return list<array{provider: string, has_key: bool, key_hint: string, model: string, base_url: string,
+     * @return list<array{provider: string, has_key: bool, key_hint: string, model: string, base_url: string, timeout: int,
      *     default_url: string, model_hint: string, is_active: int, last_test_at: int, last_test_at_text: string,
      *     last_test_ok: int, last_test_message: string}>
      */
@@ -87,6 +88,7 @@ class LlmClientFactory
                 'key_hint' => $key !== '' ? '••••' . mb_substr($key, -4) : '',
                 'model' => (string) $row['model'],
                 'base_url' => (string) $row['base_url'],
+                'timeout' => self::clampTimeout((int) ($row['timeout'] ?? 0)),
                 'default_url' => LlmClient::defaultBaseUrl((string) $row['provider']),
                 'model_hint' => self::MODEL_HINTS[$row['provider']] ?? '',
                 'is_active' => (int) $row['is_active'],
@@ -113,7 +115,7 @@ class LlmClientFactory
      *
      * @throws LlmException on unknown provider or invalid base URL
      */
-    public function saveProvider(string $provider, ?string $apiKey, string $model, string $baseUrl, bool $active): void
+    public function saveProvider(string $provider, ?string $apiKey, string $model, string $baseUrl, bool $active, ?int $timeout = null): void
     {
         if (!in_array($provider, LlmClient::PROVIDERS, true)) {
             throw new LlmException('Unknown provider.');
@@ -129,8 +131,11 @@ class LlmClientFactory
         }
 
         $params = [':m' => $model, ':u' => $baseUrl, ':a' => $active ? 1 : 0, ':p' => $provider];
+        if ($timeout !== null) {
+            $this->db->update('UPDATE %%BOT_LLM_PROVIDERS%% SET timeout = :t WHERE provider = :p;', [':t' => self::clampTimeout($timeout), ':p' => $provider]);
+        }
         $key = $apiKey === null ? '' : trim($apiKey);
-        if ($key === '' && $this->baseUrlChanged($provider, $baseUrl)) {
+        if ($key === '' && $provider !== LlmClient::SELF_HOSTED && $this->baseUrlChanged($provider, $baseUrl)) {
             // the stored key must never travel to a different URL: it has to be entered again
             $this->db->update('UPDATE %%BOT_LLM_PROVIDERS%% SET api_key = \'\', is_active = 0 WHERE provider = :p;', [':p' => $provider]);
             $params[':a'] = 0;
@@ -148,6 +153,12 @@ class LlmClientFactory
         }
     }
 
+    /** Timeout in seconds within the allowed range; 0 (unset) gives the default. */
+    public static function clampTimeout(int $seconds): int
+    {
+        return $seconds <= 0 ? LlmClient::TIMEOUT_DEFAULT : max(LlmClient::TIMEOUT_MIN, min(LlmClient::TIMEOUT_MAX, $seconds));
+    }
+
     /** Does `$baseUrl` differ from the stored one (an empty URL means the provider default)? */
     private function baseUrlChanged(string $provider, string $baseUrl): bool
     {
@@ -158,7 +169,7 @@ class LlmClientFactory
     }
 
     /** Creates the client; the referer sent to OpenRouter is this game's URL. */
-    private function build(string $provider, string $key, string $model, string $url): LlmClient
+    private function build(string $provider, string $key, string $model, string $url, int $timeout = 0): LlmClient
     {
         $runtime = $this->state->runtime;
         $referer = $runtime->httpHost !== '' ? $runtime->protocol . $runtime->httpHost . $runtime->httpBase : 'https://v0game.local/';
@@ -172,6 +183,7 @@ class LlmClientFactory
             $url,
             $referer,
             $this->guard,
+            self::clampTimeout($timeout),
         );
     }
 }

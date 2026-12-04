@@ -29,6 +29,7 @@ final class BotSettings
         'alliancesEnabled' => ['bots_alliances_enabled', 'bool', true, 0, 1],
         'joinHumanAlliances' => ['bots_join_human_alliances', 'bool', false, 0, 1],
         'llmEnabled' => ['bots_llm_enabled', 'bool', false, 0, 1],
+        'aiDisclosure' => ['bots_ai_disclosure', 'disclosure', BotDisclosure::MARKED, 0, 0],
         'llmDailyLimit' => ['bots_llm_daily_limit', 'int', 20, 0, 10000],
         'replyDelayHours' => ['bot_reply_delay_hours', 'int', 3, 0, 168],
         'chatter' => ['bot_chatter', 'bool', true, 0, 1],
@@ -93,6 +94,7 @@ final class BotSettings
         public readonly bool $alliancesEnabled,
         public readonly bool $joinHumanAlliances,
         public readonly bool $llmEnabled,
+        public readonly string $aiDisclosure,
         public readonly int $llmDailyLimit,
         public readonly int $replyDelayHours,
         public readonly bool $chatter,
@@ -179,6 +181,8 @@ final class BotSettings
         if (!in_array($args['preset'], BotPresets::NAMES, true)) {
             $args['preset'] = BotPresets::CUSTOM;
         }
+
+        $args['aiDisclosure'] = BotDisclosure::normalize($args['aiDisclosure']);
 
         return new self(...$args);
     }

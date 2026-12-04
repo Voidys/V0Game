@@ -21,12 +21,14 @@ final class LlmUrlGuard
     }
 
     /**
-     * Checks the URL and returns the host with its (public) addresses.
+     * Checks the URL and returns the host with its (public) addresses. $allowPrivate (self-hosted provider only)
+     * also accepts loopback, private and LAN addresses, but still refuses link-local (cloud metadata), multicast,
+     * unspecified and reserved targets.
      *
      * @return array{host: string, ips: list<string>}
      * @throws LlmException for a bad scheme, credentials, an unresolvable host or any non-public address
      */
-    public function check(string $url): array
+    public function check(string $url, bool $allowPrivate = false): array
     {
         $parts = parse_url(trim($url));
         $scheme = strtolower((string) ($parts['scheme'] ?? ''));
@@ -40,12 +42,33 @@ final class LlmUrlGuard
             throw new LlmException('The base URL host cannot be resolved.');
         }
         foreach ($ips as $ip) {
-            if (!self::isPublic($ip)) {
+            if (!($allowPrivate ? self::isAllowedLocal($ip) : self::isPublic($ip))) {
                 throw new LlmException('The base URL points to a private or reserved address.');
             }
         }
 
         return ['host' => $host, 'ips' => array_values($ips)];
+    }
+
+    /** True for a target a self-hosted server may live on: public or loopback/private/LAN, but never link-local, multicast, unspecified or reserved. */
+    public static function isAllowedLocal(string $ip): bool
+    {
+        if (preg_match('/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i', $ip, $m) === 1) {
+            $ip = $m[1];
+        }
+        if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+            return false;
+        }
+        $packed = inet_pton($ip);
+        if (strlen($packed) === 16) {
+            $first = ord($packed[0]);
+            $second = ord($packed[1]);
+
+            return !($packed === inet_pton('::') || $first === 0xff || ($first === 0xfe && ($second & 0xc0) === 0x80));
+        }
+        $long = ip2long($ip);
+
+        return !($long < ip2long('1.0.0.0') || ($long >= ip2long('169.254.0.0') && $long <= ip2long('169.254.255.255')) || $long >= ip2long('224.0.0.0'));
     }
 
     /** True for a globally routable address (IPv4-mapped IPv6 is judged by its IPv4 part). */

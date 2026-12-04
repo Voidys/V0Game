@@ -258,8 +258,8 @@ class BotSocialAlliance
         );
         if ($llm !== null) {
             $clean = BotPersona::cleanText($llm, 250);
-            if (!BotPersona::looksBroken($clean)) {
-                $text = $clean;
+            if (!BotPersona::looksBroken($clean, BotDisclosure::admits(BotSocialMessaging::disclosureOf($ctx)))) {
+                $text = BotDisclosure::mark($clean, BotSocialMessaging::disclosureOf($ctx), 250);
             }
         }
         if ($text === null) {

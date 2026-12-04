@@ -240,8 +240,8 @@ class BotSocialChat
         $llm = $this->persona->ask($uni, $bot, BotSocialMessaging::systemPrompt($ctx, self::MAX_LEN), $this->prompt($ctx, $mention), self::MAX_LEN);
         if ($llm !== null) {
             $clean = BotPersona::cleanText(str_replace("\n", ' ', $llm), self::MAX_LEN);
-            if (!BotPersona::looksBroken($clean)) {
-                return $clean;
+            if (!BotPersona::looksBroken($clean, BotDisclosure::admits(BotSocialMessaging::disclosureOf($ctx)))) {
+                return BotDisclosure::mark($clean, BotSocialMessaging::disclosureOf($ctx), self::MAX_LEN);
             }
             $this->botLog->log($bot, $uni, 'llm_error', 'chat rejected');
         }

@@ -64,4 +64,40 @@ final class LlmUrlGuardTest extends TestCase
         $this->expectException(LlmException::class);
         (new LlmUrlGuard(static fn(string $host): array => []))->check('https://nowhere.example/');
     }
+
+    /** @return iterable<string, array{string, bool}> */
+    public static function selfHostedTargets(): iterable
+    {
+        yield 'loopback' => ['http://127.0.0.1:11434/v1', true];
+        yield 'localhost ipv6' => ['http://[::1]:11434/v1', true];
+        yield 'lan 192.168' => ['http://192.168.1.20:11434/v1', true];
+        yield 'lan 10.x' => ['http://10.0.0.8/v1', true];
+        yield 'docker 172.x' => ['http://172.17.0.1:11434/v1', true];
+        yield 'public' => ['https://93.184.216.34/v1', true];
+        yield 'cloud metadata' => ['http://169.254.169.254/v1', false];
+        yield 'link-local ipv6' => ['http://[fe80::1]/v1', false];
+        yield 'multicast' => ['http://224.0.0.1/v1', false];
+        yield 'multicast ipv6' => ['http://[ff02::1]/v1', false];
+        yield 'unspecified' => ['http://0.0.0.0:11434/v1', false];
+        yield 'unspecified ipv6' => ['http://[::]/v1', false];
+        yield 'reserved' => ['http://240.0.0.1/v1', false];
+        yield 'mapped metadata' => ['http://[::ffff:169.254.169.254]/v1', false];
+    }
+
+    #[DataProvider('selfHostedTargets')]
+    public function testSelfHostedAllowsPrivateButNotDangerousTargets(string $url, bool $allowed): void
+    {
+        $guard = new LlmUrlGuard(static fn(string $host): array => ['127.0.0.1']);
+
+        if (!$allowed) {
+            $this->expectException(LlmException::class);
+        }
+        self::assertNotEmpty($guard->check($url, true)['ips']);
+    }
+
+    public function testPrivateTargetsStayRefusedWithoutTheSelfHostedFlag(): void
+    {
+        $this->expectException(LlmException::class);
+        (new LlmUrlGuard())->check('http://192.168.1.20:11434/v1');
+    }
 }

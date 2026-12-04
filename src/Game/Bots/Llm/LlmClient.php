@@ -13,7 +13,7 @@ class LlmClient
 {
     public const USER_AGENT = 'V0Game-bots/1.0';
 
-    public const PROVIDERS = ['openai', 'claude', 'deepseek', 'openrouter', 'groq', 'gemini', 'mistral', 'cloudflare'];
+    public const PROVIDERS = ['openai', 'claude', 'deepseek', 'openrouter', 'groq', 'gemini', 'mistral', 'cloudflare', 'ollama'];
 
     /** Used when no base URL is stored or entered. */
     public const DEFAULT_BASE_URLS = [
@@ -25,10 +25,19 @@ class LlmClient
         'gemini'      => 'https://generativelanguage.googleapis.com/v1beta/openai',
         'mistral'     => 'https://api.mistral.ai/v1',
         'cloudflare'  => 'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',
+        'ollama'      => 'http://localhost:11434/v1',
     ];
+
+    /** Self-hosted provider: no API key needed, private/LAN addresses allowed. */
+    public const SELF_HOSTED = 'ollama';
+
+    public const TIMEOUT_MIN = 5;
+    public const TIMEOUT_MAX = 120;
+    public const TIMEOUT_DEFAULT = 10;
 
     /**
      * @param string $referer game URL sent to OpenRouter
+     * @param int $timeout total request time in seconds (connect/idle timeout is min(8, $timeout))
      */
     public function __construct(
         private readonly Database $db,
@@ -39,6 +48,7 @@ class LlmClient
         private string $baseUrl,
         private readonly string $referer = 'https://v0game.local/',
         private readonly ?LlmUrlGuard $guard = null,
+        private readonly int $timeout = self::TIMEOUT_DEFAULT,
     ) {
         if (trim($this->baseUrl) === '') {
             $this->baseUrl = self::DEFAULT_BASE_URLS[$provider] ?? '';
@@ -53,7 +63,7 @@ class LlmClient
 
     /**
      * Sends one prompt and returns the model's text. POST (JSON) to /messages (claude) or /chat/completions
-     * (others); 10 s total, 8 s connect/idle, no redirects. openai gets max_completion_tokens, openrouter
+     * (others); the provider's timeout in total (default 10 s), min(8, timeout) connect/idle, no redirects. openai gets max_completion_tokens, openrouter
      * referer/title headers; every request sends a V0Game User-Agent.
      *
      * @throws LlmException on missing config, transport error, non-2xx status (HTTP code + provider message,
@@ -63,8 +73,8 @@ class LlmClient
     {
         $this->assertConfigured();
 
-        // public hosts only; the client is pinned to the checked addresses (no second lookup)
-        $target = ($this->guard ?? new LlmUrlGuard())->check($this->baseUrl);
+        // public hosts only (ollama: also private/LAN ones); the client is pinned to the checked addresses (no second lookup)
+        $target = ($this->guard ?? new LlmUrlGuard())->check($this->baseUrl, $this->provider === self::SELF_HOSTED);
 
         [$url, $headers, $body] = $this->buildRequest($system, $prompt, $maxTokens);
 
@@ -72,8 +82,8 @@ class LlmClient
             $response = $this->httpClient->request('POST', $url, [
                 'headers' => $headers,
                 'body' => json_encode($body),
-                'timeout' => 8, // connect / idle
-                'max_duration' => 10,
+                'timeout' => (float) min(8, $this->timeout), // connect / idle
+                'max_duration' => (float) $this->timeout,
                 'max_redirects' => 0,
                 'resolve' => [$target['host'] => $target['ips'][0]],
             ]);
@@ -104,7 +114,7 @@ class LlmClient
     /** @throws LlmException when the API key, the model or the base URL is missing or invalid */
     private function assertConfigured(): void
     {
-        if ($this->apiKey === '') {
+        if ($this->apiKey === '' && $this->provider !== self::SELF_HOSTED) {
             throw new LlmException('No API key set.');
         }
         if ($this->model === '') {
@@ -163,7 +173,9 @@ class LlmClient
             ];
         } else {
             $url = $base . '/chat/completions';
-            $headers['Authorization'] = 'Bearer ' . $this->apiKey;
+            if ($this->apiKey !== '') {
+                $headers['Authorization'] = 'Bearer ' . $this->apiKey;
+            }
             if ($this->provider === 'openrouter') {
                 $headers['HTTP-Referer'] = $this->referer;
                 $headers['X-Title'] = 'V0Game';

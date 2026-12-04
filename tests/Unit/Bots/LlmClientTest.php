@@ -26,7 +26,7 @@ final class LlmClientTest extends TestCase
     private array $requests = [];
 
     /** @param list<MockResponse>|MockResponse $responses */
-    private function client(string $provider, array|MockResponse $responses, string $base = ''): LlmClient
+    private function client(string $provider, array|MockResponse $responses, string $base = '', string $key = self::KEY, ?\Closure $resolver = null, int $timeout = 10): LlmClient
     {
         $queue = new \ArrayIterator(\is_array($responses) ? $responses : [$responses]);
         $recording = new MockHttpClient(function (string $method, string $url, array $options) use ($queue): MockResponse {
@@ -37,7 +37,7 @@ final class LlmClientTest extends TestCase
             return $response;
         });
 
-        return new LlmClient($this->createStub(Database::class), $recording, $provider, self::KEY, 'model-x', $base, 'https://game.test/', new LlmUrlGuard(static fn(string $host): array => ['93.184.216.34']));
+        return new LlmClient($this->createStub(Database::class), $recording, $provider, $key, 'model-x', $base, 'https://game.test/', new LlmUrlGuard($resolver ?? static fn(string $host): array => ['93.184.216.34']), $timeout);
     }
 
     /** @return array<string, string> lower-cased header name => value of the last request */
@@ -132,11 +132,70 @@ final class LlmClientTest extends TestCase
         }
     }
 
+    private static function ok(): MockResponse
+    {
+        return new MockResponse('{"choices":[{"message":{"content":"hi"}}]}');
+    }
+
+    public function testOllamaNeedsNoKeyAndSendsNoAuthorization(): void
+    {
+        $client = $this->client('ollama', self::ok(), '', '', static fn(string $host): array => ['127.0.0.1']);
+
+        self::assertSame('hi', $client->complete('s', 'p'));
+        self::assertSame('http://localhost:11434/v1/chat/completions', $this->requests[0]['url']);
+        self::assertArrayNotHasKey('authorization', $this->headers());
+        self::assertSame(400, $this->body()['max_tokens']);
+    }
+
+    public function testOllamaSendsTheKeyWhenOneIsSet(): void
+    {
+        $this->client('ollama', self::ok(), 'http://192.168.1.20:11434/v1', 'tok', static fn(string $host): array => ['192.168.1.20'])->complete('s', 'p');
+
+        self::assertSame('Bearer tok', $this->headers()['authorization']);
+    }
+
+    public function testOtherProvidersStillNeedAKeyAndPublicHosts(): void
+    {
+        foreach ([['openai', '', 'No API key set.'], ['openai', 'k', 'The base URL points to a private or reserved address.']] as [$provider, $key, $message]) {
+            $client = $this->client($provider, self::ok(), 'http://localhost:11434/v1', $key, static fn(string $host): array => ['127.0.0.1']);
+            try {
+                $client->complete('s', 'p');
+                self::fail('LlmException expected');
+            } catch (LlmException $e) {
+                self::assertSame($message, $e->getMessage());
+            }
+        }
+        self::assertSame([], $this->requests);
+    }
+
+    public function testOllamaRefusesMetadataAddress(): void
+    {
+        $client = $this->client('ollama', self::ok(), 'http://169.254.169.254/v1', '', static fn(string $host): array => ['169.254.169.254']);
+
+        $this->expectException(LlmException::class);
+        $client->complete('s', 'p');
+    }
+
+    public function testTimeoutComesFromTheProvider(): void
+    {
+        $this->client('ollama', self::ok(), '', '', static fn(string $host): array => ['127.0.0.1'], 60)->complete('s', 'p');
+        self::assertSame(60.0, (float) $this->requests[0]['options']['max_duration']);
+        self::assertSame(8.0, (float) $this->requests[0]['options']['timeout']);
+
+        $this->client('openai', self::ok(), '', self::KEY, null, 5)->complete('s', 'p');
+        self::assertSame(5.0, (float) $this->requests[1]['options']['max_duration']);
+        self::assertSame(5.0, (float) $this->requests[1]['options']['timeout']);
+
+        $this->client('openai', self::ok())->complete('s', 'p');
+        self::assertSame(10.0, (float) $this->requests[2]['options']['max_duration']);
+    }
+
     public function testProviderListAndDefaultUrls(): void
     {
-        self::assertSame(['openai', 'claude', 'deepseek', 'openrouter', 'groq', 'gemini', 'mistral', 'cloudflare'], array_keys(LlmClient::DEFAULT_BASE_URLS));
+        self::assertSame(['openai', 'claude', 'deepseek', 'openrouter', 'groq', 'gemini', 'mistral', 'cloudflare', 'ollama'], array_keys(LlmClient::DEFAULT_BASE_URLS));
         self::assertSame(array_keys(LlmClient::DEFAULT_BASE_URLS), array_keys(\App\Game\Bots\Llm\LlmClientFactory::MODEL_HINTS));
         self::assertSame('', LlmClient::defaultBaseUrl('opencode_go'));
+        self::assertSame('http://localhost:11434/v1', LlmClient::defaultBaseUrl('ollama'));
         self::assertSame('https://api.mistral.ai/v1', LlmClient::defaultBaseUrl('mistral'));
         self::assertStringContainsString('{account_id}', LlmClient::defaultBaseUrl('cloudflare'));
     }

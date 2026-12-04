@@ -60,6 +60,7 @@ class BotSocial
                 'row' => $botRow,
                 'persona' => BotPersona::decode($botRow['persona'] ?? null),
                 'profile' => $profile,
+                'disclosure' => BotDisclosure::normalize($this->configs->get($universe)->bots_ai_disclosure ?? null),
             ];
         } catch (Throwable $e) {
             return;

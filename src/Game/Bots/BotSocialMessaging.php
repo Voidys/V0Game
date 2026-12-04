@@ -256,10 +256,10 @@ class BotSocialMessaging
         if ($llm !== null) {
             $parsed = BotPrompts::parseReply($llm, (string) ($ctx['me']['username'] ?? ''));
             $clean = BotPersona::cleanText($parsed['reply'], 400);
-            if (BotPersona::looksBroken($clean)) {
+            if (BotPersona::looksBroken($clean, BotDisclosure::admits(self::disclosureOf($ctx)))) {
                 $this->botLog->log($bot, $uni, 'llm_error', 'reply rejected');
             } else {
-                $text = $clean;
+                $text = BotDisclosure::mark($clean, self::disclosureOf($ctx), 400);
                 $this->recordMood($bot, $senderId, $uni, $parsed['mood']);
             }
         }
@@ -505,13 +505,13 @@ class BotSocialMessaging
         }
         $parsed = BotPrompts::parseReply($raw, (string) ($ctx['me']['username'] ?? ''));
         $clean = BotPersona::cleanText($parsed['reply'], $max);
-        if (BotPersona::looksBroken($clean)) {
+        if (BotPersona::looksBroken($clean, BotDisclosure::admits(self::disclosureOf($ctx)))) {
             $this->botLog->log((int) $ctx['bot'], (int) $ctx['uni'], 'llm_error', $action . ' rejected');
 
             return null;
         }
 
-        return $clean;
+        return BotDisclosure::mark($clean, self::disclosureOf($ctx), $max);
     }
 
     /** Message subject from the first words of a text (max 30 characters), `$fallback` when empty. */
@@ -616,6 +616,16 @@ class BotSocialMessaging
     public static function systemPrompt(array $ctx, int $maxLen): string
     {
         return BotPrompts::system($ctx, $maxLen);
+    }
+
+    /**
+     * The AI disclosure mode of the bot context (BotDisclosure mode, default `marked`); shared by all social senders.
+     *
+     * @param array<string, mixed> $ctx
+     */
+    public static function disclosureOf(array $ctx): string
+    {
+        return BotDisclosure::normalize($ctx['disclosure'] ?? null);
     }
 
     /** HTML message text to plain text: <br> to newline, tags stripped, entities decoded, cut to `$max` characters. */
