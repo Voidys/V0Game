@@ -8,14 +8,15 @@ use App\Game\Bots\Llm\LlmClient;
 use App\Game\Bots\Llm\LlmException;
 use App\Game\Bots\Llm\LlmUrlGuard;
 use App\Game\Core\Database;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 
 /**
  * Pins the request shape and error mapping of LlmClient (no network: MockHttpClient). The provider quirks are
- * the point: openai needs max_completion_tokens, claude uses /messages with x-api-key, opencode_go sends a
- * session header, and errors must carry the HTTP status and provider message but never the API key.
+ * the point: openai needs max_completion_tokens, claude uses /messages with x-api-key, every request carries a
+ * User-Agent, and errors must carry the HTTP status and provider message but never the API key.
  */
 final class LlmClientTest extends TestCase
 {
@@ -36,7 +37,7 @@ final class LlmClientTest extends TestCase
             return $response;
         });
 
-        return new LlmClient($this->createStub(Database::class), $recording, $provider, self::KEY, 'model-x', $base, 'install-1', 'https://game.test/', new LlmUrlGuard(static fn(string $host): array => ['93.184.216.34']));
+        return new LlmClient($this->createStub(Database::class), $recording, $provider, self::KEY, 'model-x', $base, 'https://game.test/', new LlmUrlGuard(static fn(string $host): array => ['93.184.216.34']));
     }
 
     /** @return array<string, string> lower-cased header name => value of the last request */
@@ -87,15 +88,79 @@ final class LlmClientTest extends TestCase
         self::assertSame([['role' => 'user', 'content' => 'prompt']], $this->body()['messages']);
     }
 
-    public function testOpenCodeGoSendsSessionHeaderAndMaxTokens(): void
+    /** @return iterable<string, array{string, string}> */
+    public static function compatibleProviders(): iterable
     {
-        $client = $this->client('opencode_go', new MockResponse(json_encode(['choices' => [['message' => ['content' => 'ok']]]])));
+        yield 'groq' => ['groq', 'https://api.groq.com/openai/v1/chat/completions'];
+        yield 'gemini' => ['gemini', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'];
+        yield 'mistral' => ['mistral', 'https://api.mistral.ai/v1/chat/completions'];
+        yield 'deepseek' => ['deepseek', 'https://api.deepseek.com/chat/completions'];
+    }
+
+    #[DataProvider('compatibleProviders')]
+    public function testCompatibleProvidersUseMaxTokensAndUserAgent(string $provider, string $url): void
+    {
+        $client = $this->client($provider, new MockResponse(json_encode(['choices' => [['message' => ['content' => 'ok']]]])));
 
         self::assertSame('ok', $client->complete('s', 'p', 10));
-        self::assertSame('https://opencode.ai/zen/go/v1/chat/completions', $this->requests[0]['url']);
-        self::assertSame('install-1', $this->headers()['x-opencode-session']);
+        self::assertSame($url, $this->requests[0]['url']);
+        self::assertSame('Bearer ' . self::KEY, $this->headers()['authorization']);
+        self::assertSame('V0Game-bots/1.0', $this->headers()['user-agent']);
         self::assertSame(10, $this->body()['max_tokens']);
         self::assertArrayNotHasKey('max_completion_tokens', $this->body());
+    }
+
+    public function testCloudflareUsesTheAccountIdFromTheBaseUrl(): void
+    {
+        $client = $this->client('cloudflare', new MockResponse(json_encode(['choices' => [['message' => ['content' => 'ok']]]])), 'https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1');
+
+        self::assertSame('ok', $client->complete('s', 'p', 10));
+        self::assertSame('https://api.cloudflare.com/client/v4/accounts/abc123/ai/v1/chat/completions', $this->requests[0]['url']);
+        self::assertSame(10, $this->body()['max_tokens']);
+    }
+
+    public function testCloudflarePlaceholderIsNotConfigured(): void
+    {
+        $client = $this->client('cloudflare', new MockResponse('{}'));
+
+        try {
+            $client->complete('s', 'p');
+            self::fail('LlmException expected');
+        } catch (LlmException $e) {
+            self::assertSame('Enter your Cloudflare account ID in the base URL.', $e->getMessage());
+            self::assertSame([], $this->requests);
+        }
+    }
+
+    public function testProviderListAndDefaultUrls(): void
+    {
+        self::assertSame(['openai', 'claude', 'deepseek', 'openrouter', 'groq', 'gemini', 'mistral', 'cloudflare'], array_keys(LlmClient::DEFAULT_BASE_URLS));
+        self::assertSame(array_keys(LlmClient::DEFAULT_BASE_URLS), array_keys(\App\Game\Bots\Llm\LlmClientFactory::MODEL_HINTS));
+        self::assertSame('', LlmClient::defaultBaseUrl('opencode_go'));
+        self::assertSame('https://api.mistral.ai/v1', LlmClient::defaultBaseUrl('mistral'));
+        self::assertStringContainsString('{account_id}', LlmClient::defaultBaseUrl('cloudflare'));
+    }
+
+    /** @return iterable<string, array{string, int, string}> */
+    public static function errorBodies(): iterable
+    {
+        yield 'openai style' => ['{"error":{"message":"bad key ' . self::KEY . '"}}', 401, 'HTTP 401: bad key ***'];
+        yield 'gemini array' => ['[{"error":{"code":400,"message":"API key not valid"}}]', 400, 'HTTP 400: API key not valid'];
+        yield 'mistral detail' => ['{"detail":"Payment required ' . self::KEY . '"}', 402, 'HTTP 402: Payment required ***'];
+        yield 'cloudflare errors' => ['{"success":false,"errors":[{"code":10000,"message":"Authentication error"}]}', 403, 'HTTP 403: Authentication error'];
+    }
+
+    #[DataProvider('errorBodies')]
+    public function testErrorMessageFormats(string $body, int $status, string $expected): void
+    {
+        $client = $this->client('openai', new MockResponse($body, ['http_code' => $status]));
+
+        try {
+            $client->complete('s', 'p');
+            self::fail('LlmException expected');
+        } catch (LlmException $e) {
+            self::assertSame($expected, $e->getMessage());
+        }
     }
 
     public function testOpenRouterSendsRefererAndCustomBaseUrlIsTrimmed(): void
@@ -105,7 +170,7 @@ final class LlmClientTest extends TestCase
         $client->complete('s', 'p');
         self::assertSame('https://proxy.test/v9/chat/completions', $this->requests[0]['url']);
         self::assertSame('https://game.test/', $this->headers()['http-referer']);
-        self::assertArrayNotHasKey('x-opencode-session', $this->headers());
+        self::assertSame('V0Game-bots/1.0', $this->headers()['user-agent']);
     }
 
     public function testHttpErrorShowsStatusAndProviderMessage(): void

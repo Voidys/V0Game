@@ -8,6 +8,7 @@ use App\Game\Bots\BotPresets;
 use App\Game\Bots\BotProfiles;
 use App\Game\Bots\BotRegistry;
 use App\Game\Bots\BotSpawner;
+use App\Game\Bots\Llm\LlmCapacity;
 use App\Game\Bots\Llm\LlmClient;
 use App\Game\Bots\Llm\LlmClientFactory;
 use App\Game\Bots\Llm\LlmException;
@@ -27,9 +28,12 @@ class BotsController extends AbstractAdminController
     private const MODEL_HINTS = [
         'openai' => 'gpt-4.1-mini',
         'claude' => 'claude-sonnet-4-5',
-        'opencode_go' => 'deepseek-v4.1-flash',
         'deepseek' => 'deepseek-chat',
         'openrouter' => 'openai/gpt-4.1-mini',
+        'groq' => 'openai/gpt-oss-20b',
+        'gemini' => 'gemini-2.5-flash-lite',
+        'mistral' => 'mistral-small-latest',
+        'cloudflare' => '@cf/meta/llama-3.1-8b-instruct-fp8-fast',
     ];
 
     private const WEIGHT_KEYS = ['mines', 'energy', 'storage', 'facilities', 'research', 'ships', 'defense'];
@@ -514,6 +518,7 @@ class BotsController extends AbstractAdminController
         }
         $vars['providers'] = $ordered;
         $vars['anyActive'] = (bool) array_filter($ordered, static fn(array $p): bool => $p['is_active']);
+        $vars['capacity'] = $this->capacityVars();
         $vars['jsStrings'] = [
             'testing' => $LNG['bot_testing'],
             'failed' => $LNG['bot_failed'],
@@ -521,6 +526,27 @@ class BotsController extends AbstractAdminController
         ];
 
         return $vars;
+    }
+
+    /**
+     * The "estimated need" box: active bots and daily LLM limit of the emulated universe, the resulting load and the fit of the tiers.
+     *
+     * @return array<string, mixed> template variables of the box
+     */
+    private function capacityVars(): array
+    {
+        $universe = $this->universe()->getEmulated();
+        $config = $this->configs->get($universe);
+        $bots = count($this->registry->listBots($universe));
+        $limit = (int) ($config->bots_llm_daily_limit ?? 20);
+        $enabled = (bool) $config->bots_llm_enabled;
+        $need = LlmCapacity::need($bots, $limit, true);
+
+        return $need + [
+            'enabled' => $enabled,
+            'tokens_per_call' => LlmCapacity::TOKENS_PER_CALL,
+            'tiers' => LlmCapacity::tiers($need['calls_day']),
+        ];
     }
 
     /**

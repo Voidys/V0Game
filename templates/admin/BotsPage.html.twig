@@ -29,7 +29,7 @@
           <tbody>
             {% for p in providers %}
             <tr data-provider="{{ p.provider }}">
-              <td><strong>{{ p.provider }}</strong></td>
+              <td><strong>{{ p.provider }}</strong><div class="small muted">{{ attribute(LNG, 'bot_provider_note_' ~ p.provider) }}</div></td>
               <td>
                 <input type="password" name="providers[{{ p.provider }}][api_key]" value="" autocomplete="new-password" class="js-key" placeholder="{{ LNG.bot_key_keep }}" aria-label="{{ LNG.bot_api_key }}: {{ p.provider }}">
                 <div class="small muted">{% if p.has_key %}{{ LNG.bot_key_stored }}: {{ p.key_hint }}{% else %}{{ LNG.bot_key_not_set }}{% endif %}</div>
@@ -58,6 +58,35 @@
     </section>
     <div class="form-actions"><button type="submit" class="btn--primary">{{ icon('save') }}{{ LNG.se_save_parameters }}</button></div>
   </form>
+  <section class="card" id="bots-need">
+    <header class="card__head"><h2 class="card__title">{{ icon('info') }}{{ LNG.bot_need_title }}</h2></header>
+    <div class="card__body">
+      {% if not capacity.enabled %}<div class="notice notice--warning">{{ icon('triangle-alert') }}<div>{{ LNG.bot_need_llm_off }}</div></div>{% endif %}
+      <p>{{ LNG.bot_need_bots }}: <strong>{{ capacity.bots }}</strong> &middot; {{ LNG.bot_need_limit }}: <strong>{{ capacity.limit }}</strong> &middot; {{ LNG.bot_need_calls }}: <strong>{{ capacity.calls_day|number_format(0, ',', '.') }}</strong> &middot; {{ LNG.bot_need_tokens_day }}: <strong>{{ capacity.tokens_day|number_format(0, ',', '.') }}</strong> &middot; {{ LNG.bot_need_tokens_month }}: <strong>{{ capacity.tokens_month|number_format(0, ',', '.') }}</strong></p>
+      <p class="small muted">{{ LNG.bot_need_assumption }} ({{ capacity.tokens_per_call }})</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>{{ LNG.bot_need_tier }}</th><th class="num">{{ LNG.bot_need_capacity }}</th><th>{{ LNG.bot_need_fit }}</th></tr></thead>
+        <tbody>
+          {% for t in capacity.tiers %}
+          <tr>
+            <td>{{ attribute(LNG, (t.free ? 'bot_cap_' : 'bot_cap_paid_') ~ t.key) }}</td>
+            {% if t.free %}
+            <td class="num">{{ t.capacity|number_format(0, ',', '.') }}</td>
+            <td><span class="badge badge--{{ t.fits ? 'ok' : 'danger' }}">{{ t.fits ? LNG.bot_need_fits : LNG.bot_need_too_small }}</span></td>
+            {% else %}
+            <td class="num">{{ LNG.bot_need_unlimited }}</td>
+            <td>&asymp; ${{ t.monthly_cost|number_format(2, '.', ',') }} / {{ LNG.bot_need_month }}</td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card__body small muted"><p>{{ LNG.bot_need_prices_note }}</p><p>{{ LNG.bot_need_rule }}</p></div>
+  </section>
+
   <script type="application/json" id="bots-config">{{ {csrf: csrf, testUrl: path('admin_bots_test'), text: jsStrings}|json_script }}</script>
   <script type="module" src="./scripts/admin/pages/bots.js?v={{ asset_version }}"></script>
 

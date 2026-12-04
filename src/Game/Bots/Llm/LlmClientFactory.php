@@ -15,9 +15,12 @@ class LlmClientFactory
     public const MODEL_HINTS = [
         'openai' => 'gpt-4.1-mini',
         'claude' => 'claude-sonnet-4-5',
-        'opencode_go' => 'deepseek-v4.1-flash',
         'deepseek' => 'deepseek-chat',
         'openrouter' => 'openai/gpt-4.1-mini',
+        'groq' => 'openai/gpt-oss-20b',
+        'gemini' => 'gemini-2.5-flash-lite',
+        'mistral' => 'mistral-small-latest',
+        'cloudflare' => '@cf/meta/llama-3.1-8b-instruct-fp8-fast',
     ];
 
     public function __construct(
@@ -154,7 +157,7 @@ class LlmClientFactory
         return $normalize($stored) !== $normalize($baseUrl);
     }
 
-    /** Creates the client; the OpenCode session id is stable per installation (hash of the project path), the referer is this game's URL. */
+    /** Creates the client; the referer sent to OpenRouter is this game's URL. */
     private function build(string $provider, string $key, string $model, string $url): LlmClient
     {
         $runtime = $this->state->runtime;
@@ -167,7 +170,6 @@ class LlmClientFactory
             $key,
             $model,
             $url,
-            'v0game-' . substr(hash('sha256', $runtime->rootPath), 0, 24),
             $referer,
             $this->guard,
         );

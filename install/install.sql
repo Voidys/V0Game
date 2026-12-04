@@ -1726,9 +1726,12 @@ CREATE TABLE `%PREFIX%bot_log` (
 INSERT IGNORE INTO `%PREFIX%bot_llm_providers` (`provider`, `api_key`, `model`, `base_url`) VALUES
 ('openai', '', '', 'https://api.openai.com/v1'),
 ('claude', '', '', 'https://api.anthropic.com/v1'),
-('opencode_go', '', '', 'https://opencode.ai/zen/go/v1'),
 ('deepseek', '', '', 'https://api.deepseek.com'),
-('openrouter', '', '', 'https://openrouter.ai/api/v1');
+('openrouter', '', '', 'https://openrouter.ai/api/v1'),
+('groq', '', '', 'https://api.groq.com/openai/v1'),
+('gemini', '', '', 'https://generativelanguage.googleapis.com/v1beta/openai'),
+('mistral', '', '', 'https://api.mistral.ai/v1'),
+('cloudflare', '', '', 'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1');
 
 INSERT IGNORE INTO `%PREFIX%bot_profiles` (`profile_key`, `name`, `description`, `is_default`, `settings`, `created_at`) VALUES
 ('office_worker', 'Office worker', 'Plays before work, at lunch and in the evening.', 1, '{"activity":[0.05,0.05,0.05,0.05,0.05,0.05,0.6,0.6,0.15,0.15,0.15,0.15,0.6,0.15,0.15,0.15,0.15,0.7,0.7,0.7,0.7,0.7,0.7,0.3],"check_interval":[20,60],"session_minutes":[5,15],"actions_per_session":[2,5],"weights":{"mines":42,"energy":15,"storage":6,"facilities":12,"research":17,"ships":5,"defense":3},"expedition_chance":6,"colonize_chance":30,"skill_start":0.75,"skill_max":0.9,"mistake_chance":8,"randomness":20,"reply_chance":50,"message_chance":3,"alliance_chance":10,"buddy_accept_chance":50,"chat_style":"short, polite, businesslike, few words","pattern_shift_hours":0,"pattern_shift_days":0,"skill_gain_per_day":0,"llm_advice":true}', 0),

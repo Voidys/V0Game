@@ -11,20 +11,24 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  */
 class LlmClient
 {
-    public const PROVIDERS = ['openai', 'claude', 'opencode_go', 'deepseek', 'openrouter'];
+    public const USER_AGENT = 'V0Game-bots/1.0';
+
+    public const PROVIDERS = ['openai', 'claude', 'deepseek', 'openrouter', 'groq', 'gemini', 'mistral', 'cloudflare'];
 
     /** Used when no base URL is stored or entered. */
     public const DEFAULT_BASE_URLS = [
         'openai'      => 'https://api.openai.com/v1',
         'claude'      => 'https://api.anthropic.com/v1',
-        'opencode_go' => 'https://opencode.ai/zen/go/v1',
         'deepseek'    => 'https://api.deepseek.com',
         'openrouter'  => 'https://openrouter.ai/api/v1',
+        'groq'        => 'https://api.groq.com/openai/v1',
+        'gemini'      => 'https://generativelanguage.googleapis.com/v1beta/openai',
+        'mistral'     => 'https://api.mistral.ai/v1',
+        'cloudflare'  => 'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',
     ];
 
     /**
-     * @param string $installId stable id of this installation (OpenCode Go session header)
-     * @param string $referer   game URL sent to OpenRouter
+     * @param string $referer game URL sent to OpenRouter
      */
     public function __construct(
         private readonly Database $db,
@@ -33,7 +37,6 @@ class LlmClient
         private readonly string $apiKey,
         private readonly string $model,
         private string $baseUrl,
-        private readonly string $installId = 'v0game',
         private readonly string $referer = 'https://v0game.local/',
         private readonly ?LlmUrlGuard $guard = null,
     ) {
@@ -50,8 +53,8 @@ class LlmClient
 
     /**
      * Sends one prompt and returns the model's text. POST (JSON) to /messages (claude) or /chat/completions
-     * (others); 10 s total, 8 s connect/idle, no redirects. openai gets max_completion_tokens, opencode_go the
-     * x-opencode-session header, openrouter referer/title headers.
+     * (others); 10 s total, 8 s connect/idle, no redirects. openai gets max_completion_tokens, openrouter
+     * referer/title headers; every request sends a V0Game User-Agent.
      *
      * @throws LlmException on missing config, transport error, non-2xx status (HTTP code + provider message,
      *                      API key masked) or an empty/invalid response
@@ -107,6 +110,9 @@ class LlmClient
         if ($this->model === '') {
             throw new LlmException('No model set.');
         }
+        if (str_contains($this->baseUrl, '{account_id}')) {
+            throw new LlmException('Enter your Cloudflare account ID in the base URL.');
+        }
         if (!preg_match('~^https?://~i', $this->baseUrl)) {
             throw new LlmException('Invalid base URL.');
         }
@@ -135,7 +141,7 @@ class LlmClient
 
     /**
      * The provider specific request: URL (/messages for claude, /chat/completions otherwise), headers (API key, version,
-     * session or referer headers) and body (claude: system field and max_tokens; others: system message; openai gets
+     * referer headers) and body (claude: system field and max_tokens; others: system message; openai gets
      * max_completion_tokens as its newer models only accept that).
      *
      * @return array{0: string, 1: array<string, string>, 2: array<string, mixed>} url, headers, body
@@ -143,7 +149,7 @@ class LlmClient
     private function buildRequest(string $system, string $prompt, int $maxTokens): array
     {
         $base = rtrim($this->baseUrl, '/');
-        $headers = ['Content-Type' => 'application/json', 'Accept' => 'application/json'];
+        $headers = ['Content-Type' => 'application/json', 'Accept' => 'application/json', 'User-Agent' => self::USER_AGENT];
 
         if ($this->provider === 'claude') {
             $url = $base . '/messages';
@@ -158,10 +164,6 @@ class LlmClient
         } else {
             $url = $base . '/chat/completions';
             $headers['Authorization'] = 'Bearer ' . $this->apiKey;
-            if ($this->provider === 'opencode_go') {
-                // OpenCode Go routes requests by session; one stable id per installation.
-                $headers['x-opencode-session'] = $this->installId;
-            }
             if ($this->provider === 'openrouter') {
                 $headers['HTTP-Referer'] = $this->referer;
                 $headers['X-Title'] = 'V0Game';
@@ -188,16 +190,34 @@ class LlmClient
      */
     private function errorMessage(int $status, mixed $json, string $raw): string
     {
-        $msg = '';
-        if (is_array($json)) {
-            $err = $json['error'] ?? $json['message'] ?? null;
-            $msg = is_array($err) ? (string) ($err['message'] ?? json_encode($err)) : (string) $err;
-        }
+        $msg = is_array($json) ? $this->providerMessage($json) : '';
         if ($msg === '') {
             $msg = mb_substr(trim(strip_tags((string) $raw)), 0, 150);
         }
 
         return 'HTTP ' . $status . ($msg !== '' ? ': ' . $this->clean($msg) : '');
+    }
+
+    /**
+     * The message out of a decoded error body: {error: {message}}, {error: "..."}, {message}, {detail} (Mistral),
+     * {errors: [{message}]} (Cloudflare) or a list of those (Gemini: [{error: {message}}]). '' when none is found.
+     *
+     * @param array<mixed> $json
+     */
+    private function providerMessage(array $json): string
+    {
+        if (array_is_list($json)) {
+            $json = is_array($json[0] ?? null) ? $json[0] : [];
+        }
+        $err = $json['error'] ?? $json['message'] ?? $json['detail'] ?? null;
+        if ($err === null && is_array($json['errors'] ?? null)) {
+            $err = $json['errors'][0] ?? null;
+        }
+        if (is_array($err)) {
+            return (string) ($err['message'] ?? json_encode($err));
+        }
+
+        return is_scalar($err) ? (string) $err : '';
     }
 
     /**
