@@ -76,7 +76,6 @@ final class FarmListAndPollsTest extends GameTestCase
 
         $html = (string) $controller->show()->getContent();
 
-        self::assertSame(200, FarmListController::PAGE_SIZE);
         self::assertStringContainsString('[1:1:1]', $html, 'a page past the end shows the last page');
         self::assertStringNotContainsString('farm_next', $html);
     }

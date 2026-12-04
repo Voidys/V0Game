@@ -14,7 +14,11 @@ use App\Tests\Support\GameTestCase;
  */
 final class HangarProductionStepsTest extends GameTestCase
 {
-    /** an energy-starved planet (production throttled) with a queue of solar satellites */
+    /**
+     * an energy-starved planet (production throttled) with a queue of solar satellites
+     *
+     * @return array{0: array<string, mixed>, 1: array<string, mixed>} user and planet row
+     */
     private function starvedPlanet(int $satellites, int $lastUpdate): array
     {
         return $this->createPlayer([], [
@@ -36,6 +40,11 @@ final class HangarProductionStepsTest extends GameTestCase
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $user
+     * @param array<string, mixed> $planet
+     * @return array<string, mixed>
+     */
     private function update(array $user, array $planet, int $time): array
     {
         [, $planet] = (new ResourceUpdate($this->db, $this->configs, $this->state))->CalcResource($user, $planet, true, $time);

@@ -84,7 +84,7 @@ class QueueOverview
         }
         $USER = $this->state->USER;
         $queue = StoredData::decode($Planet['b_building_id']);
-        if (!is_array($queue) || !isset($queue[0][0], $queue[0][1])) {
+        if (!isset($queue[0][0], $queue[0][1])) {
             return false;
         }
         $left = $USER['urlaubs_modus'] ? $Planet['b_building'] - $USER['urlaubs_start'] : $Planet['b_building'] - $this->state->runtime->timestamp;
@@ -114,7 +114,7 @@ class QueueOverview
         }
         $USER = $this->state->USER;
         $queue = StoredData::decode($Planet['b_hangar_id']);
-        if (!is_array($queue) || !isset($queue[0][0], $queue[0][1])) {
+        if (!isset($queue[0][0], $queue[0][1])) {
             return false;
         }
         $total = -$Planet['b_hangar'];
@@ -144,7 +144,7 @@ class QueueOverview
             return false;
         }
         $queue = StoredData::decode($USER['b_tech_queue']);
-        if (!is_array($queue) || !isset($queue[0][0], $queue[0][1])) {
+        if (!isset($queue[0][0], $queue[0][1])) {
             return false;
         }
         $left = $USER['urlaubs_modus'] ? $USER['b_tech'] - $USER['urlaubs_start'] : $USER['b_tech'] - $this->state->runtime->timestamp;

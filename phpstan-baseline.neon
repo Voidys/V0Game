@@ -13,6 +13,24 @@ parameters:
 			path: src/Command/InstallCommand.php
 
 		-
+			message: '#^Method App\\Controller\\Account\\AbstractAccountController\:\:redirectTo\(\) has parameter \$url with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Controller/Account/AbstractAccountController.php
+
+		-
+			message: '#^Method App\\Controller\\Account\\AbstractAccountController\:\:sendJSON\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Controller/Account/AbstractAccountController.php
+
+		-
+			message: '#^Property App\\Controller\\Account\\ErrorController\:\:\$disableEcoSystem has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Controller/Account/ErrorController.php
+
+		-
 			message: '#^Offset mixed on array\{\} in isset\(\) does not exist\.$#'
 			identifier: isset.offset
 			count: 1
@@ -313,12 +331,6 @@ parameters:
 			path: src/Controller/Game/AbstractGameController.php
 
 		-
-			message: '#^Property App\\Controller\\Game\\AbstractGameController\:\:\$disableEcoSystem has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Controller/Game/AbstractGameController.php
-
-		-
 			message: '#^Variable \$tutorialDetails in empty\(\) always exists and is not falsy\.$#'
 			identifier: empty.variable
 			count: 1
@@ -379,12 +391,6 @@ parameters:
 			path: src/Controller/Game/BuildingsController.php
 
 		-
-			message: '#^Property App\\Controller\\Game\\ErrorController\:\:\$disableEcoSystem has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Controller/Game/ErrorController.php
-
-		-
 			message: '#^Method App\\Controller\\Game\\FleetAjaxController\:\:handleRequest\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -399,12 +405,6 @@ parameters:
 		-
 			message: '#^Method App\\Controller\\Game\\FleetAjaxController\:\:sendData\(\) has parameter \$Message with no type specified\.$#'
 			identifier: missingType.parameter
-			count: 1
-			path: src/Controller/Game/FleetAjaxController.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Controller/Game/FleetAjaxController.php
 
@@ -425,12 +425,6 @@ parameters:
 			identifier: missingType.return
 			count: 1
 			path: src/Controller/Game/FleetStep1Controller.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Controller/Game/FleetStep2Controller.php
 
 		-
 			message: '#^Property App\\Controller\\Game\\FleetStepAjaxController\:\:\$returnData has no type specified\.$#'
@@ -739,12 +733,6 @@ parameters:
 			path: src/Controller/Game/RaportController.php
 
 		-
-			message: '#^Property App\\Controller\\Game\\RaportController\:\:\$disableEcoSystem has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Controller/Game/RaportController.php
-
-		-
 			message: '#^Method App\\Controller\\Game\\RecordsController\:\:groupRecords\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -811,12 +799,6 @@ parameters:
 			path: src/Controller/Game/WikiLoginController.php
 
 		-
-			message: '#^Property App\\Controller\\Game\\WikiLoginController\:\:\$disableEcoSystem has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Controller/Game/WikiLoginController.php
-
-		-
 			message: '#^Variable \$wikiSsoCodeStore might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -827,6 +809,48 @@ parameters:
 			identifier: variable.undefined
 			count: 1
 			path: src/Controller/Game/WikiLoginController.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: src/Controller/Login/AbstractLoginController.php
+
+		-
+			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:getUniverseSelector\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Controller/Login/AbstractLoginController.php
+
+		-
+			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:redirectTo\(\) has parameter \$url with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Controller/Login/AbstractLoginController.php
+
+		-
+			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:save\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: src/Controller/Login/AbstractLoginController.php
+
+		-
+			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:sendJSON\(\) has parameter \$data with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: src/Controller/Login/AbstractLoginController.php
+
+		-
+			message: '#^Property App\\Controller\\Login\\AbstractLoginController\:\:\$defaultWindow has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Controller/Login/AbstractLoginController.php
+
+		-
+			message: '#^Property App\\Controller\\Login\\ErrorController\:\:\$disableEcoSystem has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: src/Controller/Login/ErrorController.php
 
 		-
 			message: '#^Method App\\DataCollector\\GameDatabaseCollector\:\:getTemplate\(\) never returns null so it can be removed from the return type\.$#'
@@ -1059,18 +1083,6 @@ parameters:
 		-
 			message: '#^PHPDoc tag @param references unknown parameter\: \$userId$#'
 			identifier: parameter.notFound
-			count: 1
-			path: src/Game/Achievements/PlayerUtilAchievement.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, float\|int\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Achievements/PlayerUtilAchievement.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, int\> given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Game/Achievements/PlayerUtilAchievement.php
 
@@ -1531,21 +1543,9 @@ parameters:
 			path: src/Game/BattleEngine/BattleHandler.php
 
 		-
-			message: '#^Parameter \#1 \$fleet of method App\\Game\\Core\\FleetFunctions\:\:serialize\(\) expects array\<string, mixed\>, array\<int, float\|int\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/BattleEngine/BattleHandler.php
-
-		-
 			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 4
-			path: src/Game/Bots/BotActions.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, int\> given\.$#'
-			identifier: argument.type
-			count: 1
 			path: src/Game/Bots/BotActions.php
 
 		-
@@ -1559,12 +1559,6 @@ parameters:
 			identifier: parameterByRef.type
 			count: 1
 			path: src/Game/Bots/BotEngine.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Bots/BotLogistics.php
 
 		-
 			message: '#^Method App\\Game\\Bots\\BotPersona\:\:generate\(\) return type has no value type specified in iterable type array\.$#'
@@ -1589,12 +1583,6 @@ parameters:
 			identifier: missingType.iterableValue
 			count: 1
 			path: src/Game/Bots/BotProfiles.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Bots/Raid/BotRaids.php
 
 		-
 			message: '#^Parameter &\$mem by\-ref type of method App\\Game\\Bots\\Raid\\BotRaids\:\:decide\(\) expects array\<string, mixed\>, array\<mixed\> given\.$#'
@@ -1637,18 +1625,6 @@ parameters:
 			identifier: parameterByRef.type
 			count: 1
 			path: src/Game/Bots/Raid/RaidFollowUp.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, int\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Bots/Raid/RaidPlanner.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Bots/Raid/RaidPlanner.php
 
 		-
 			message: '#^Method App\\Game\\Cache\\Builder\\VarsBuildCache\:\:buildCache\(\) return type has no value type specified in iterable type array\.$#'
@@ -1897,24 +1873,6 @@ parameters:
 			path: src/Game/Core/FleetMath.php
 
 		-
-			message: '#^Offset 0 does not exist on array\<string, mixed\>\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: src/Game/Core/FleetMath.php
-
-		-
-			message: '#^Offset 1 does not exist on array\<string, mixed\>\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: src/Game/Core/FleetMath.php
-
-		-
-			message: '#^Offset 2 does not exist on array\<string, mixed\>\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: src/Game/Core/FleetMath.php
-
-		-
 			message: '#^Method App\\Game\\Core\\FleetMissionRules\:\:allowPhalanx\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -2005,36 +1963,6 @@ parameters:
 			path: src/Game/Core/Maintenance.php
 
 		-
-			message: '#^PHPDoc tag @param has invalid value \(array \[''metal'' \=\> x, ''crystal'' \=\> y, ''deuterium'' \=\> z\]\)\: Unexpected token "\[", expected variable at offset 24 on line 2$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/Game/Core/MarketManager.php
-
-		-
-			message: '#^PHPDoc tag @param has invalid value \(array \[901, 902, 903\] mkd \*\)\: Unexpected token "\[", expected variable at offset 24 on line 2$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/Game/Core/MarketManager.php
-
-		-
-			message: '#^PHPDoc tag @param has invalid value \(fleetarray optional\: check if fleet size is push\-relevant\)\: Unexpected token "optional", expected variable at offset 87 on line 3$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/Game/Core/MarketManager.php
-
-		-
-			message: '#^PHPDoc tag @param has invalid value \(int \[1, 2, 3\] mkd \- matching exp_res_type \*\)\: Unexpected token "\[", expected variable at offset 15 on line 1$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/Game/Core/MarketManager.php
-
-		-
-			message: '#^PHPDoc tag @return has invalid value \(int \| default\: MSE\. \$useScore \= true\: score\)\: Unexpected token "\:", expected TOKEN_HORIZONTAL_WS at offset 149 on line 7$#'
-			identifier: phpDoc.parseError
-			count: 1
-			path: src/Game/Core/MarketManager.php
-
-		-
 			message: '#^Parameter \#2 \$limit of method App\\Game\\AdvancedStats\\AdvancedStatsHandler\:\:getHonorList\(\) expects int, float given\.$#'
 			identifier: argument.type
 			count: 3
@@ -2119,15 +2047,15 @@ parameters:
 			path: src/Game/Core/Player/VacationMode.php
 
 		-
-			message: '#^Parameter &\$USER by\-ref type of method App\\Game\\Core\\Player\\VacationMode\:\:recalculatePlanetsAfterVacation\(\) expects array\<string, mixed\>, array given\.$#'
-			identifier: parameterByRef.type
-			count: 2
-			path: src/Game/Core/Player/VacationMode.php
-
-		-
 			message: '#^Parameter &\$USER by\-ref type of method App\\Game\\Core\\Player\\VacationMode\:\:disable_vmode\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
 			identifier: parameterByRef.type
 			count: 1
+			path: src/Game/Core/Player/VacationMode.php
+
+		-
+			message: '#^Parameter &\$USER by\-ref type of method App\\Game\\Core\\Player\\VacationMode\:\:recalculatePlanetsAfterVacation\(\) expects array\<string, mixed\>, array given\.$#'
+			identifier: parameterByRef.type
+			count: 2
 			path: src/Game/Core/Player/VacationMode.php
 
 		-
@@ -2911,12 +2839,6 @@ parameters:
 			path: src/Game/Fleet/FleetDispatch.php
 
 		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 2
-			path: src/Game/Market/MarketOfferListing.php
-
-		-
 			message: '#^Method App\\Game\\Market\\MarketPurchase\:\:buyerTripDistance\(\) never returns float so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
@@ -2926,18 +2848,6 @@ parameters:
 			message: '#^Method App\\Game\\Market\\MarketPurchase\:\:sendBuyerFleet\(\) never returns string so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1
-			path: src/Game/Market/MarketPurchase.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, float\|int\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Market/MarketPurchase.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 3
 			path: src/Game/Market/MarketPurchase.php
 
 		-
@@ -3163,12 +3073,6 @@ parameters:
 			path: src/Game/Missions/MissionCasePiratebaseAttack.php
 
 		-
-			message: '#^Parameter \#1 \$fleet of method App\\Game\\Core\\FleetFunctions\:\:serialize\(\) expects array\<string, mixed\>, array\<int, float\|int\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Missions/MissionCasePiratebaseAttack.php
-
-		-
 			message: '#^Method App\\Game\\Missions\\MissionCasePiratebaseRecycling\:\:EndStayEvent\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -3355,12 +3259,6 @@ parameters:
 			path: src/Game/Missions/MissionCaseStay.php
 
 		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Game/Missions/MissionCaseStay.php
-
-		-
 			message: '#^Method App\\Game\\Missions\\MissionCaseStayAlly\:\:EndStayEvent\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -3411,12 +3309,6 @@ parameters:
 		-
 			message: '#^Method App\\Game\\Missions\\MissionCaseTrade\:\:sendHoldMessage\(\) has no return type specified\.$#'
 			identifier: missingType.return
-			count: 1
-			path: src/Game/Missions/MissionCaseTrade.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
 			count: 1
 			path: src/Game/Missions/MissionCaseTrade.php
 
@@ -3979,6 +3871,24 @@ parameters:
 			path: src/Runtime/Installer.php
 
 		-
+			message: '#^Method App\\Security\\LoginFormAuthenticator\:\:onAuthenticationFailure\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Security/LoginFormAuthenticator.php
+
+		-
+			message: '#^Method App\\Security\\LoginFormAuthenticator\:\:onAuthenticationSuccess\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Security/LoginFormAuthenticator.php
+
+		-
+			message: '#^Parameter \#1 \$customCredentialsChecker of class Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Credentials\\CustomCredentials constructor expects callable\(mixed, Symfony\\Component\\Security\\Core\\User\\UserInterface\)\: bool, Closure\(string, App\\Security\\Account\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Security/LoginFormAuthenticator.php
+
+		-
 			message: '#^Class App\\Twig\\LanguageView implements generic interface ArrayAccess but does not specify its types\: TKey, TValue$#'
 			identifier: missingType.generics
 			count: 1
@@ -4021,6 +3931,18 @@ parameters:
 			path: tests/Integration/AllianceServicesTest.php
 
 		-
+			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertNotFalse\(\) with array will always evaluate to true\.$#'
+			identifier: method.alreadyNarrowedType
+			count: 1
+			path: tests/Integration/AuthRound2Test.php
+
+		-
+			message: '#^Method App\\Tests\\Integration\\AuthRound2Test\:\:login\(\) should return App\\Security\\Account but returns Symfony\\Component\\Security\\Core\\User\\UserInterface\.$#'
+			identifier: return.type
+			count: 1
+			path: tests/Integration/AuthRound2Test.php
+
+		-
 			message: '#^Constant App\\Tests\\Integration\\BattleEngineTest\:\:GOLDEN is unused\.$#'
 			identifier: classConstant.unused
 			count: 1
@@ -4055,12 +3977,6 @@ parameters:
 			identifier: argument.type
 			count: 2
 			path: tests/Integration/BotRaidTest.php
-
-		-
-			message: '#^Parameter \#2 \$target of method App\\Game\\Core\\FleetFunctions\:\:getTargetDistance\(\) expects array\<string, mixed\>, array\<int, mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: tests/Integration/BotSmartTest.php
 
 		-
 			message: '#^Constant App\\Tests\\Integration\\BuildFunctionsTest\:\:GOLDEN is unused\.$#'
@@ -4165,12 +4081,6 @@ parameters:
 			path: tests/Integration/FleetFunctionsTest.php
 
 		-
-			message: '#^Parameter \#1 \$fleet of method App\\Game\\Core\\FleetFunctions\:\:serialize\(\) expects array\<string, mixed\>, array\<int, int\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: tests/Integration/FleetLauncherTest.php
-
-		-
 			message: '#^Constant App\\Tests\\Integration\\FlyingFleetsTableTextTest\:\:GOLDEN is unused\.$#'
 			identifier: classConstant.unused
 			count: 1
@@ -4217,108 +4127,6 @@ parameters:
 			identifier: classConstant.unused
 			count: 1
 			path: tests/Integration/StatbuilderTest.php
-
-		-
-			message: '#^Parameter \#1 \$fleet of method App\\Game\\Core\\FleetFunctions\:\:serialize\(\) expects array\<string, mixed\>, array\<int, float\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: tests/Unit/FleetStringTest.php
-
-		-
-			message: '#^Parameter \#1 \$fleet of method App\\Game\\Core\\FleetFunctions\:\:serialize\(\) expects array\<string, mixed\>, array\<int, int\> given\.$#'
-			identifier: argument.type
-			count: 3
-			path: tests/Unit/FleetStringTest.php
-
-		-
-			message: '#^Method App\\Controller\\Account\\AbstractAccountController\:\:redirectTo\(\) has parameter \$url with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Controller/Account/AbstractAccountController.php
-
-		-
-			message: '#^Method App\\Controller\\Account\\AbstractAccountController\:\:sendJSON\(\) has parameter \$data with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Controller/Account/AbstractAccountController.php
-
-		-
-			message: '#^Property App\\Controller\\Account\\ErrorController\:\:\$disableEcoSystem has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Controller/Account/ErrorController.php
-
-		-
-			message: '#^If condition is always false\.$#'
-			identifier: if.alwaysFalse
-			count: 1
-			path: src/Controller/Login/AbstractLoginController.php
-
-		-
-			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:getUniverseSelector\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Controller/Login/AbstractLoginController.php
-
-		-
-			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:redirectTo\(\) has parameter \$url with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Controller/Login/AbstractLoginController.php
-
-		-
-			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:save\(\) has no return type specified\.$#'
-			identifier: missingType.return
-			count: 1
-			path: src/Controller/Login/AbstractLoginController.php
-
-		-
-			message: '#^Method App\\Controller\\Login\\AbstractLoginController\:\:sendJSON\(\) has parameter \$data with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Controller/Login/AbstractLoginController.php
-
-		-
-			message: '#^Property App\\Controller\\Login\\AbstractLoginController\:\:\$defaultWindow has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Controller/Login/AbstractLoginController.php
-
-		-
-			message: '#^Property App\\Controller\\Login\\ErrorController\:\:\$disableEcoSystem has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Controller/Login/ErrorController.php
-
-		-
-			message: '#^Method App\\Security\\LoginFormAuthenticator\:\:onAuthenticationFailure\(\) never returns null so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: src/Security/LoginFormAuthenticator.php
-
-		-
-			message: '#^Method App\\Security\\LoginFormAuthenticator\:\:onAuthenticationSuccess\(\) never returns null so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: src/Security/LoginFormAuthenticator.php
-
-		-
-			message: '#^Parameter \#1 \$customCredentialsChecker of class Symfony\\Component\\Security\\Http\\Authenticator\\Passport\\Credentials\\CustomCredentials constructor expects callable\(mixed, Symfony\\Component\\Security\\Core\\User\\UserInterface\)\: bool, Closure\(string, App\\Security\\Account\)\: bool given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Security/LoginFormAuthenticator.php
-
-		-
-			message: '#^Call to method PHPUnit\\Framework\\Assert\:\:assertNotFalse\(\) with array will always evaluate to true\.$#'
-			identifier: method.alreadyNarrowedType
-			count: 1
-			path: tests/Integration/AuthRound2Test.php
-
-		-
-			message: '#^Method App\\Tests\\Integration\\AuthRound2Test\:\:login\(\) should return App\\Security\\Account but returns Symfony\\Component\\Security\\Core\\User\\UserInterface\.$#'
-			identifier: return.type
-			count: 1
-			path: tests/Integration/AuthRound2Test.php
 
 		-
 			message: '#^Using nullsafe method call on non\-nullable type Symfony\\Component\\HttpFoundation\\Response\. Use \-\> instead\.$#'

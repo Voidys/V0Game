@@ -40,7 +40,7 @@ final class ResourceCollector
             }
             $fuel = $newFuel;
         }
-        if ($picked === [] || $fuel > floor((float) ($stock[903] ?? 0))) {
+        if ($fuel > floor((float) ($stock[903] ?? 0))) {
             return null;
         }
 

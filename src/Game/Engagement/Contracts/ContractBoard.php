@@ -24,7 +24,6 @@ final class ContractBoard
     public function __construct(
         private \App\Game\Core\Database $db,
         private \App\Game\Core\ConfigRegistry $configs,
-        private \App\Game\Core\Singleton $state,
     ) {}
 
     /**

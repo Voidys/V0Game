@@ -28,6 +28,7 @@ final class ApiTokenTest extends GameTestCase
         $this->controller = self::container()->get(ApiController::class);
     }
 
+    /** @param list<string> $scopes */
     private function token(int $userId, array $scopes = ['reports', 'empire'], int $universe = 1): string
     {
         return (string) $this->tokens->create($userId, $universe, 'test', $scopes, time());

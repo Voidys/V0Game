@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   php:
-    name: PHP lint, Twig, YAML, container
+    name: PHP lint, PHPStan, Twig, YAML, container
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +51,9 @@ jobs:
 
       - name: Service container
         run: php bin/console lint:container
+
+      - name: PHPStan (level 6)
+        run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
       - name: Every complex function and class has a docblock
         run: php tools/ci/docblock-check.php src

@@ -42,7 +42,11 @@ final class MothershipBattle
         return $row ?: null;
     }
 
-    /** Different players needed in the combat group, as frozen when the mothership spawned. */
+    /**
+     * Different players needed in the combat group, as frozen when the mothership spawned.
+     *
+     * @param array<string, mixed> $mothership
+     */
     public function minPlayers(array $mothership): int
     {
         return max(1, (int) $mothership['min_players']);

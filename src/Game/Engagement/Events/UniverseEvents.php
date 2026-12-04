@@ -118,7 +118,11 @@ final class UniverseEvents extends EngagementFeature
         return $out;
     }
 
-    /** Title of the event, the translated preset name when the admin left it empty. */
+    /**
+     * Title of the event, the translated preset name when the admin left it empty.
+     *
+     * @param array<string, mixed> $event
+     */
     public function titleOf(array $event, Language $LNG): string
     {
         $title = trim((string) $event['title']);
@@ -241,7 +245,11 @@ final class UniverseEvents extends EngagementFeature
         return $this->db->rowCount() === 1;
     }
 
-    /** News entry and Discord message of a started event. */
+    /**
+     * News entry and Discord message of a started event.
+     *
+     * @param array<string, mixed> $event
+     */
     private function announceStart(int $universe, array $event): void
     {
         $LNG = $this->state->LNG;
@@ -254,7 +262,11 @@ final class UniverseEvents extends EngagementFeature
         $this->discordMessage($universe, $LNG->format('ev_news_start_title', $title), ['effects' => implode(', ', $effects), 'until' => $until]);
     }
 
-    /** Discord message of an ended event. */
+    /**
+     * Discord message of an ended event.
+     *
+     * @param array<string, mixed> $event
+     */
     private function announceEnd(int $universe, array $event): void
     {
         $LNG = $this->state->LNG;

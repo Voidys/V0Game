@@ -150,7 +150,7 @@ class FleetMath
      * Changes needs to be done in scripts/game/flotten.js#GetDistance() aswell
      *
      * @param array<mixed> $start
-     * @param array<string, mixed> $target
+     * @param array<int, mixed> $target
      * @return int
      */
     public function getTargetDistance(array $start, array $target): int

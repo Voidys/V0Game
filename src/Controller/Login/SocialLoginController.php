@@ -149,7 +149,7 @@ class SocialLoginController extends AbstractLoginController
         }
 
         return $this->render('login/page.socialLink.default.html.twig', [
-            'provider' => SocialProvider::find($identity->provider)?->label ?? '',
+            'provider' => SocialProvider::find($identity->provider)->label,
             'email' => $identity->email,
         ]);
     }
@@ -197,7 +197,7 @@ class SocialLoginController extends AbstractLoginController
         $lang = $this->state->requestCookies['lang'] ?? 'de';
 
         return $this->render('login/page.socialComplete.default.html.twig', [
-            'provider' => SocialProvider::find($identity->provider)?->label ?? '',
+            'provider' => SocialProvider::find($identity->provider)->label,
             'email' => $identity->email,
             'accountName' => $identity->suggestedName(),
             'rulesUrl' => $this->router->generate('login_rules', ['lang' => $lang]),

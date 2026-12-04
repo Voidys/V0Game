@@ -41,7 +41,14 @@ final class ResourceCollectionTest extends GameTestCase
         parent::tearDown();
     }
 
-    /** Adds a second planet of the player at another position of the same system. */
+    /**
+     * Adds a second planet of the player at another position of the same system.
+     *
+     * @param array<string, mixed> $user
+     * @param array<string, mixed> $first
+     * @param array<string, int> $values columns to set
+     * @return array<string, mixed>
+     */
     private function secondPlanet(array $user, array $first, array $values): array
     {
         $this->db->insert(

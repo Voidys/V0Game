@@ -6,6 +6,7 @@ use App\Game\Enum\MessageType;
 use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
 use App\Game\Core\GameUtilities;
+use App\Game\Core\Language;
 use App\Game\Core\Singleton;
 
 /**
@@ -156,7 +157,7 @@ class AllianceMessenger
     }
 
     /** One alliance-type system message (sender: the alliance system) to a user, in his language. */
-    private function sendSystem(int|string $userId, \ArrayAccess|array $lang, string $subject, string $text): void
+    private function sendSystem(int|string $userId, Language $lang, string $subject, string $text): void
     {
         $this->playerMessenger()->sendMessage(
             $userId,

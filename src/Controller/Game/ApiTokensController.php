@@ -7,6 +7,8 @@ namespace App\Controller\Game;
 use App\Api\ApiTokens;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
+use Symfony\Component\HttpFoundation\Session\Flash\FlashBagInterface;
 
 /**
  * Personal tokens of the read-only player API (/api/v1, see App\Controller\Api\ApiController): list, create (the plaintext token
@@ -14,7 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class ApiTokensController extends AbstractGameController
 {
-    protected $disableEcoSystem = true;
+    protected bool $disableEcoSystem = true;
 
     private ApiTokens $tokens;
 
@@ -24,11 +26,22 @@ class ApiTokensController extends AbstractGameController
         $this->tokens = $tokens;
     }
 
+    /** Flash bag of the request session (the session of a web request is always flash-aware). */
+    private function flashBag(): FlashBagInterface
+    {
+        $session = $this->sessions()->symfonySession();
+        if (!$session instanceof FlashBagAwareSessionInterface) {
+            throw new \LogicException('The session has no flash bag.');
+        }
+
+        return $session->getFlashBag();
+    }
+
     /** The token page: active tokens, the create form and the API documentation. */
     #[GameRoute('game', 'game/api', 'api')]
     public function show(): Response
     {
-        $flash = $this->state->request->getSession()->getFlashBag()->get('api_token');
+        $flash = $this->flashBag()->get('api_token');
 
         return $this->page($flash[0] ?? null, null);
     }
@@ -53,7 +66,7 @@ class ApiTokensController extends AbstractGameController
         }
 
         // post-redirect-get: the plaintext waits in the session flash for exactly one display
-        $this->state->request->getSession()->getFlashBag()->add('api_token', $token);
+        $this->flashBag()->add('api_token', $token);
 
         return $this->redirectToRoute('game_api_show');
     }

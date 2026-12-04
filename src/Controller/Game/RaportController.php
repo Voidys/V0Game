@@ -29,7 +29,7 @@ use App\Game\Enum\PlanetType;
  */
 class RaportController extends AbstractGameController
 {
-    protected $disableEcoSystem = true;
+    protected bool $disableEcoSystem = true;
 
     /**
      * Marks whether a wreck field was created and hides repair data from viewers that are not the defender.

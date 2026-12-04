@@ -100,6 +100,7 @@ final class BotBehavioursTest extends GameTestCase
     /**
      * @param array<mixed> $fleet
      * @param array<mixed> $defense
+     * @param list<int> $resources metal, crystal, deuterium
      * @return array<string, mixed> parsed spy report
      */
     private function report(array $fleet = [], array $defense = [], array $resources = [400000, 200000, 100000]): array
@@ -109,6 +110,7 @@ final class BotBehavioursTest extends GameTestCase
 
     /**
      * @param array<string, mixed> $planet
+     * @param array<string, mixed> $extra
      * @return array<string, mixed>
      */
     private function targetOf(array $planet, array $extra = []): array

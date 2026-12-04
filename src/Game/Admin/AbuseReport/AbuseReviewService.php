@@ -63,8 +63,11 @@ final class AbuseReviewService
                 $cur['signals'][$flag] = !empty($cur['signals'][$flag]) || !empty($signals[$flag]);
             }
             $cur['signals']['multiKnown'] = ($cur['signals']['multiKnown'] ?? true) && ($signals['multiKnown'] ?? true);
-            foreach (['transferNet', 'transferSent', 'skewedTrades', 'trades'] as $number) {
+            foreach (['transferNet', 'transferSent'] as $number) {
                 $cur['signals'][$number] = max((float) ($cur['signals'][$number] ?? 0), (float) ($signals[$number] ?? 0));
+            }
+            foreach (['skewedTrades', 'trades'] as $number) {
+                $cur['signals'][$number] = max((int) ($cur['signals'][$number] ?? 0), (int) ($signals[$number] ?? 0));
             }
             $pairs[$key] = $cur;
         };
@@ -164,7 +167,11 @@ final class AbuseReviewService
         return array_map(fn(array $row): array => $this->decorate($row), $rows);
     }
 
-    /** One review of the universe (null when missing). @return array<string, mixed>|null */
+    /**
+     * One review of the universe (null when missing).
+     *
+     * @return array<string, mixed>|null
+     */
     public function find(int $universe, int $id): ?array
     {
         $row = $this->db->selectSingle(

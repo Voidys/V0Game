@@ -21,7 +21,7 @@ class WikiLoginController extends AbstractGameController
         $this->cspNonce = $cspNonce;
     }
 
-    protected $disableEcoSystem = true;
+    protected bool $disableEcoSystem = true;
 
     /**
      * Single sign-on to the wiki: for a logged-in account stores a one-time code (WikiSsoCodeStore, with account id and name) and renders an auto-submitting

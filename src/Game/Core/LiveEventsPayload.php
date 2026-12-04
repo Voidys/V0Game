@@ -43,7 +43,11 @@ final class LiveEventsPayload
         return ['events' => $events, 'hostile' => $hostile, 'hash' => self::hash($events)];
     }
 
-    /** Hash over everything that is rendered except the moving countdown (`rest`). @param list<array<string, mixed>> $events */
+    /**
+     * Hash over everything that is rendered except the moving countdown (`rest`).
+     *
+     * @param list<array<string, mixed>> $events
+     */
     public static function hash(array $events): string
     {
         foreach ($events as &$event) {

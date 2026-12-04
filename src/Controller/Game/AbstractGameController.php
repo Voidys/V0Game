@@ -90,7 +90,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
     protected ?ResourceUpdate $ecoObj = null;
 
     /** true: skip the resource update of the current planet (pages that do not show resources) */
-    protected $disableEcoSystem = false;
+    protected bool $disableEcoSystem = false;
 
     /**
      * Runs before every in-game page. Full page loads (not XHR) lock the player row and then the current planet row (always in that

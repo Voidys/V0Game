@@ -50,13 +50,21 @@ final class RelicRoller
         return array_key_last($weights);
     }
 
-    /** Slots that can roll a relic: at least one main stat configured. @return list<int> */
+    /**
+     * Slots that can roll a relic: at least one main stat configured.
+     *
+     * @return list<int>
+     */
     public function slots(): array
     {
         return array_values(array_filter(array_keys(RelicCatalog::SLOTS), fn(int $slot): bool => ($this->config['slots'][$slot] ?? []) !== []));
     }
 
-    /** Codes of the enabled sets. @return list<string> */
+    /**
+     * Codes of the enabled sets.
+     *
+     * @return list<string>
+     */
     public function sets(): array
     {
         return array_keys(array_filter($this->config['sets'], static fn(array $set): bool => $set['enabled']));

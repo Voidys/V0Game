@@ -19,6 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Routing\GameRoute;
 use App\Fleet\FleetTemplateStore;
 use App\Fleet\ShipPreset;
+use App\Game\Enum\Mission;
 use App\Game\Core\FleetFunctions;
 use App\Game\Engagement\MapContent\NpcTargets;
 use App\Game\Core\Session;
@@ -29,6 +30,9 @@ use App\Game\Core\Universe;
 class FleetStep1Controller extends AbstractGameController
 {
     use FleetTargetProtection;
+
+    /** Missions the dispatch checks against the protection rules. */
+    private const PROTECTED_MISSIONS = [Mission::Attack->value, Mission::Acs->value, Mission::Hold->value, Mission::Spy->value, Mission::Destruction->value];
 
     /** Prepared fleets (tokens) kept per session; each open fleet page uses one. */
     private const MAX_PREPARED_FLEETS = 20;
@@ -178,7 +182,11 @@ class FleetStep1Controller extends AbstractGameController
         return $query;
     }
 
-    /** Galaxy and system of the player's pirate base (module MODULE_PIRATE_BASES), null without the module or a base. */
+    /**
+     * Galaxy and system of the player's pirate base (module MODULE_PIRATE_BASES), null without the module or a base.
+     *
+     * @return array<string, mixed>|null
+     */
     private function pirateBase(int $userId): ?array
     {
         if (!$this->viewHelpers()->isModuleAvailable(MODULE_PIRATE_BASES)) {

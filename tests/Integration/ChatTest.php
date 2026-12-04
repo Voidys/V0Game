@@ -31,7 +31,10 @@ final class ChatTest extends GameTestCase
         return new Chat($this->db, $factory('gap', $gapLimit, '3 seconds'), $factory('burst', $burstLimit, '30 seconds'), $factory('report', $reportLimit, '10 minutes'));
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * @param array<string, mixed> $user
+     * @return array<string, mixed>
+     */
     private function player(array $user = []): array
     {
         return $this->createPlayer($user)[0];

@@ -23,5 +23,5 @@ namespace App\Controller\Game;
 class ErrorController extends AbstractGameController
 {
     use \App\Controller\Shared\ErrorResponsePage;
-    protected $disableEcoSystem = true;
+    protected bool $disableEcoSystem = true;
 }

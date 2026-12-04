@@ -255,7 +255,6 @@ class UniverseRules
             'max_participants_per_acs' => ['ur_acs_players', ''],
             'transport_push_check' => ['ur_push_check', 'bool', self::flag(...)],
         ]);
-        return $rows;
     }
 
     /** @return list<array{label: string, value: int|float|string|bool, unit: string}> */

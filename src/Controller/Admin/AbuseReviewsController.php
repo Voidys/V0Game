@@ -116,7 +116,12 @@ class AbuseReviewsController extends AbstractAdminController
         return $this->redirectToRoute('admin_abuse_reviews_detail', ['id' => $id]);
     }
 
-    /** Admin log entry (type 8: abuse review, target = review id). */
+    /**
+     * Admin log entry (type 8: abuse review, target = review id).
+     *
+     * @param array<string, mixed> $old
+     * @param array<string, mixed> $new
+     */
     private function log(int $id, array $old, array $new): void
     {
         $log = new Log($this->db, $this->configs, $this->state, '8');

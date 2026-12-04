@@ -48,7 +48,7 @@ final class PlayerEngagementExtension extends AbstractExtension
      */
     public function contractsLine(): ?array
     {
-        $user = $this->state->USER ?? [];
+        $user = $this->state->USER;
         $universe = (int) ($user['universe'] ?? 0);
         $feature = new Contracts($this->db, $this->configs, $this->state);
         if (empty($user['id']) || !$feature->enabled($universe)) {
@@ -58,7 +58,7 @@ final class PlayerEngagementExtension extends AbstractExtension
         if (!$feature->ensureWeek($universe, (int) $user['id'], $now)) {
             return null;
         }
-        $board = (new ContractBoard($this->db, $this->configs, $this->state))->summary((int) $user['id'], $universe, $now);
+        $board = (new ContractBoard($this->db, $this->configs))->summary((int) $user['id'], $universe, $now);
 
         return ['done' => $board['done'], 'total' => count($board['contracts'])];
     }
@@ -70,7 +70,7 @@ final class PlayerEngagementExtension extends AbstractExtension
      */
     public function returningSummary(): ?array
     {
-        $user = $this->state->USER ?? [];
+        $user = $this->state->USER;
         if (empty($user['id'])) {
             return null;
         }
@@ -85,7 +85,7 @@ final class PlayerEngagementExtension extends AbstractExtension
      */
     public function allianceGoal(): ?array
     {
-        $user = $this->state->USER ?? [];
+        $user = $this->state->USER;
         $universe = (int) ($user['universe'] ?? 0);
         $goals = new AllianceGoals($this->db, $this->configs, $this->state);
         if (empty($user['id']) || (int) ($user['ally_id'] ?? 0) <= 0 || !$goals->enabled($universe)) {

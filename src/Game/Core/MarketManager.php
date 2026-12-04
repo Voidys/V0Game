@@ -458,8 +458,7 @@ class MarketManager
     /**
      * Converts a metal/crystal/deuterium amount into its value in deuterium, rounded up.
      *
-     * @param array ['metal' => x, 'crystal' => y, 'deuterium' => z]
-     * @param array<mixed> $input
+     * @param array<mixed> $input amounts keyed 'metal', 'crystal', 'deuterium' (missing keys count as 0)
      * round AND int-cast because only int-cast just cuts off decimals
      */
     public function convertToDeut(array $input): int
@@ -481,8 +480,7 @@ class MarketManager
     /**
      * Like convertToDeut(), but the amounts are keyed by resource id (901, 902, 903).
      *
-     * @param array [901, 902, 903] mkd *
-     * @param array<mixed> $input
+     * @param array<mixed> $input amounts keyed 901, 902, 903
      */
     public function convertToDeutNumeric(array $input): int
     {
@@ -498,7 +496,8 @@ class MarketManager
     /**
      * Converts an expedition resource amount (type 1 metal, 2 crystal, 3 deuterium) into deuterium value.
      *
-     * @param int [1, 2, 3] mkd - matching exp_res_type
+     * @param int $expResType 1, 2 or 3, matching exp_res_type
+     * @param float $expResAmount
      */
     public function convertExpResTypeToDeut(int $expResType, float $expResAmount): int
     {
@@ -528,7 +527,7 @@ class MarketManager
      * 		202 => 5, // kt?
      * 		203 => 4, // gt?
      * ]
-     * @return int | default: MSE. $useScore = true: score
+     * @return int the value in metal standard units (MSE), or the score when $useScore is true
      */
     public function getFleetValue(array $fleetArray, bool $useScore = false): int
     {
@@ -582,8 +581,9 @@ class MarketManager
     /**
      * Checks whether a trade looks like push trading (one side gets far more value), using scores and tolerance.
      *
-     * @param $offer & $ask: suggest metal standard units
-     * @param fleetarray optional: check if fleet size is push-relevant
+     * @param int $offer metal standard units
+     * @param int $ask metal standard units
+     * @param int $fleetScore optional: check if fleet size is push-relevant
      * @return bool
      */
     public function isPush(int $offer, int $ask, int $sellerId, int $buyerId, int $fleetScore = 0): bool

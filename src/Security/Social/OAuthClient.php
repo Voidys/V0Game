@@ -117,6 +117,8 @@ final class OAuthClient
      * POST of the token endpoint; returns the access token.
      *
      * @throws SocialLoginException
+     * @throws ExceptionInterface
+     * @throws \JsonException
      */
     private function exchangeCode(SocialProvider $provider, string $clientId, string $clientSecret, string $code, string $redirectUri, string $verifier): string
     {
@@ -150,6 +152,8 @@ final class OAuthClient
      *
      * @return array<mixed>
      * @throws SocialLoginException
+     * @throws ExceptionInterface
+     * @throws \JsonException
      */
     private function getJson(string $url, string $token): array
     {

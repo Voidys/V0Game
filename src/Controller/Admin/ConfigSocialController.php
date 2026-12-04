@@ -44,7 +44,7 @@ class ConfigSocialController extends AbstractAdminController
         }
         $config->saveGlobalKeys();
 
-        $LOG = new Log($this->db, $this->configs, $this->state, 3);
+        $LOG = new Log($this->db, $this->configs, $this->state, '3');
         $LOG->target = 0;
         $LOG->old = ConfigFieldProcessor::maskSecrets($before, $schema);
         $LOG->new = ConfigFieldProcessor::maskSecrets($after, $schema);

@@ -10,7 +10,11 @@ use PHPUnit\Framework\TestCase;
 /** Filter flags and recycler count of a galaxy row. */
 final class GalaxyRowFlagsTest extends TestCase
 {
-    /** @param list<string> $classes */
+    /**
+     * @param list<string> $classes
+     * @param array<string, mixed> $extra
+     * @return array<string, mixed>
+     */
     private function row(array $classes = [], array $extra = []): array
     {
         return $extra + [

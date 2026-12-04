@@ -171,7 +171,7 @@ final class BotSettings
             $args[$property] = match (true) {
                 $value === null => $default,
                 $kind === 'bool' => (bool) $value,
-                $kind === 'int' => max($min, min($max, (int) $value)),
+                $kind === 'int' => self::clamp((int) $value, $min, $max),
                 $kind === 'shares' => self::parseShares($value, $default),
                 default => (string) $value,
             };
@@ -181,6 +181,12 @@ final class BotSettings
         }
 
         return new self(...$args);
+    }
+
+    /** Keeps $value within $min..$max. */
+    private static function clamp(int $value, int $min, int $max): int
+    {
+        return max($min, min($max, $value));
     }
 
     /**

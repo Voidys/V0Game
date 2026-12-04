@@ -111,7 +111,7 @@ class ViewHelpers
      * Number for big tables (statistics, ...): the full number with separators, or with the number format setting the
      * abbreviated one (three significant digits). Never use it for input fields: they need the raw value.
      */
-    public function displayNumber($number, $dec = 0)
+    public function displayNumber(int|float|string|null $number, int $dec = 0): ?string
     {
         if (!is_numeric($number) || !$this->abbreviatedNumbers()) {
             return $this->prettyNumber($number, $dec);
@@ -160,7 +160,7 @@ class ViewHelpers
      * Full number below 1e9, from 1e9 on the value in billions with three decimals (floored to millions) and the language's
      * billion suffix, e.g. 8,980 Mrd (de) / 8.980 B (en) — the unit the compact phone figures use. Top bar resource values.
      */
-    public function millionsNumber($number): string
+    public function millionsNumber(int|float|string|null $number): string
     {
         if (abs($number) < 1000000000) {
             return $this->prettyNumber($number);
@@ -177,7 +177,7 @@ class ViewHelpers
      * floored to at most 6 letters + digits in total (decimals = clamp(6 - suffix length - integer digits, 0, 2)),
      * trailing zeros trimmed, e.g. 12,8K / 1,63 Mio / 25 Mio / 8 Mrd.
      */
-    public function compactNumber($number): string
+    public function compactNumber(int|float|string|null $number): string
     {
         $number = (float) $number;
         if (abs($number) < ($this->abbreviatedNumbers() ? 1000 : 100000)) {

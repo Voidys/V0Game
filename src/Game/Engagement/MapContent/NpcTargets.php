@@ -149,7 +149,11 @@ final class NpcTargets
         return null;
     }
 
-    /** Remaining fleet value (metal + crystal of the ships) in percent of the start value of a mothership row (0..100). */
+    /**
+     * Remaining fleet value (metal + crystal of the ships) in percent of the start value of a mothership row (0..100).
+     *
+     * @param array<string, mixed> $row
+     */
     public function hpPercent(array $row): int
     {
         $start = (float) ($row['start_value'] ?? 0);

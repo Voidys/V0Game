@@ -120,7 +120,7 @@ class FleetFunctions
 
     /**
      * @param array<mixed> $start
-     * @param array<string, mixed> $target
+     * @param array<int, mixed> $target
      * @see FleetMath::getTargetDistance()
      */
     public function getTargetDistance(array $start, array $target): int
@@ -280,7 +280,7 @@ class FleetFunctions
     }
 
     /**
-     * @param array<string, mixed> $fleet
+     * @param array<int|string, mixed> $fleet ship id => count
      * @see FleetString::serialize()
      */
     public function serialize(array $fleet): string

@@ -38,7 +38,7 @@ class ContractsController extends AbstractGameController
         $universe = (int) $USER['universe'];
         $now = $this->state->runtime->timestamp;
         (new Contracts($this->db, $this->configs, $this->state))->ensureWeek($universe, (int) $USER['id'], $now);
-        $board = (new ContractBoard($this->db, $this->configs, $this->state))->summary((int) $USER['id'], $universe, $now);
+        $board = (new ContractBoard($this->db, $this->configs))->summary((int) $USER['id'], $universe, $now);
         foreach ($board['contracts'] as &$contract) {
             $contract['label'] = $LNG->format('eng_ct_kind_' . $contract['kind'], $this->viewHelpers()->prettyNumber($contract['target']));
             $contract['progressText'] = $this->viewHelpers()->prettyNumber($contract['progress']) . ' / ' . $this->viewHelpers()->prettyNumber($contract['target']);
@@ -67,7 +67,7 @@ class ContractsController extends AbstractGameController
     public function claim(): Response
     {
         $USER = $this->state->USER;
-        $result = (new ContractBoard($this->db, $this->configs, $this->state))->claim(
+        $result = (new ContractBoard($this->db, $this->configs))->claim(
             (int) $USER['id'],
             (int) $USER['universe'],
             $this->input()->int('id'),
@@ -85,7 +85,7 @@ class ContractsController extends AbstractGameController
     public function reroll(): Response
     {
         $USER = $this->state->USER;
-        $done = (new ContractBoard($this->db, $this->configs, $this->state))->reroll(
+        $done = (new ContractBoard($this->db, $this->configs))->reroll(
             (int) $USER['id'],
             (int) $USER['universe'],
             $this->input()->int('id'),

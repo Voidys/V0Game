@@ -646,6 +646,7 @@ class EmpireController extends AbstractGameController
      *
      * @param array<string, mixed> $row collection row, filled in place
      * @param array<string, mixed> $target
+     * @param array{target: array<string, mixed>, include: array<int, bool>, keep: int} $request
      * @param array<int, int|float> $capacity
      */
     private function planSource(array &$row, array $target, array $request, array $capacity, User $userModel): string

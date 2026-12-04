@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace App\Game\Engagement\Wars;
 
 use App\Game\BattleEngine\BattleSide;
-use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
-use App\Game\Core\Singleton;
 use App\Game\Engagement\BattleOutcome;
 use App\Game\Engagement\Seasons\FightNeutrality;
 
@@ -21,8 +19,6 @@ final class WarScoring
 {
     public function __construct(
         private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
         private readonly AllianceWars $wars,
     ) {}
 

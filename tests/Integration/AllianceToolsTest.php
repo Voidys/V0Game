@@ -35,7 +35,10 @@ final class AllianceToolsTest extends GameTestCase
         return [$this->loadUser((int) $owner['id']), $alliance];
     }
 
-    /** @param array<mixed> $alliance @return array<mixed> */
+    /**
+     * @param array<mixed> $alliance
+     * @return array<string, mixed>
+     */
     private function member(array $alliance): array
     {
         $player = $this->createPlayer()[0];

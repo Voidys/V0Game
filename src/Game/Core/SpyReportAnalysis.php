@@ -65,7 +65,11 @@ final class SpyReportAnalysis
         ];
     }
 
-    /** Sum of a loot or resource array. */
+    /**
+     * Sum of a loot or resource array.
+     *
+     * @param array{metal: int|float, crystal: int|float, deuterium: int|float} $res
+     */
     public static function total(array $res): float
     {
         return (float) ($res['metal'] + $res['crystal'] + $res['deuterium']);

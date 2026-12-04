@@ -613,7 +613,7 @@ class BotLogistics
     {
         $queue = !empty($planet['b_hangar_id']) ? StoredData::decode($planet['b_hangar_id']) : [];
         $sum = 0.0;
-        foreach (is_array($queue) ? $queue : [] as $item) {
+        foreach ($queue as $item) {
             $sum += (int) $item[1] * $this->buildFunctions()->getBuildingTime($ctx->user, $planet, (int) $item[0]);
         }
 

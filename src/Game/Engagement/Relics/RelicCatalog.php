@@ -386,6 +386,7 @@ final class RelicCatalog
     /**
      * Display name of a set: the translation of its configured name key (the key itself when untranslated).
      *
+     * @param \ArrayAccess<string, mixed> $LNG
      * @param array<string, mixed> $config effective catalog
      */
     public static function setLabel(\ArrayAccess $LNG, array $config, string $code): string

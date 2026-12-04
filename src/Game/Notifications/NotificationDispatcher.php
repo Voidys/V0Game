@@ -2,7 +2,6 @@
 
 namespace App\Game\Notifications;
 
-use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
 use App\Game\Core\Discord;
 use App\Game\Core\Singleton;
@@ -46,7 +45,6 @@ class NotificationDispatcher
      */
     public function __construct(
         private readonly Database $db,
-        private readonly ConfigRegistry $configs,
         private readonly Singleton $state,
         ?NotificationTransport $transport = null,
         #[Autowire('%env(DEFAULT_URI)%')]
@@ -116,7 +114,11 @@ class NotificationDispatcher
         }
     }
 
-    /** Whether the player's settings row switches this notification type on (unknown types: always). */
+    /**
+     * Whether the player's settings row switches this notification type on (unknown types: always).
+     *
+     * @param array<string, mixed> $settings
+     */
     public static function wants(array $settings, string $type): bool
     {
         $column = self::PREFERENCE_COLUMNS[$type] ?? null;

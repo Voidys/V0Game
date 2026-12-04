@@ -2,17 +2,12 @@
 
 namespace App\Controller\Game;
 
-use App\Game\Enum\Mission;
-
 /**
  * Early warning for the dispatch steps: whether the final dispatch would be refused because the target player is under
  * noob protection or too strong (the same rules and the same texts as FleetDispatchMissionRules, nothing is changed).
  */
 trait FleetTargetProtection
 {
-    /** Missions the dispatch checks against the protection rules. */
-    private const PROTECTED_MISSIONS = [Mission::Attack->value, Mission::Acs->value, Mission::Hold->value, Mission::Spy->value, Mission::Destruction->value];
-
     /**
      * Refusal text for hostile missions against the owner of the target, '' when the dispatch is allowed. A too strong target
      * only blocks when the universe has no outlaw rule (otherwise the dispatch makes the player an outlaw and step 2 asks first).

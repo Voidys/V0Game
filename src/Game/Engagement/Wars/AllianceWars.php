@@ -28,7 +28,7 @@ final class AllianceWars extends EngagementFeature
     /** Adds the fight to the wars between the alliances of the two sides. */
     public function onBattle(BattleOutcome $outcome): void
     {
-        (new WarScoring($this->db, $this->configs, $this->state, $this))->apply($outcome);
+        (new WarScoring($this->db, $this))->apply($outcome);
     }
 
     /** Days after which a war ends (0 = unlimited). */

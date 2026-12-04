@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 class ChatController extends AbstractGameController
 {
     /** polls must not touch the planet (no resource update, no online time: the session is not written for a poll) */
-    protected $disableEcoSystem = true;
+    protected bool $disableEcoSystem = true;
 
     private Chat $chat;
 
@@ -36,7 +36,11 @@ class ChatController extends AbstractGameController
         return ChatSettings::fromConfig($this->configs->get(), (string) preg_replace('/:\d+$/', '', (string) $this->state->runtime->httpHost));
     }
 
-    /** JSON answer of the chat endpoints: application/json, `<>&'"` escaped, no content sniffing (the project helper sends text/html) */
+    /**
+     * JSON answer of the chat endpoints: application/json, `<>&'"` escaped, no content sniffing (the project helper sends text/html)
+     *
+     * @param array<string, mixed> $data
+     */
     private function json(array $data): Response
     {
         $this->beforeResponse();
@@ -80,7 +84,7 @@ class ChatController extends AbstractGameController
         // game requests keep the rights column undecoded (only the admin boot decodes it)
         $rights = is_array($user['rights'] ?? null) ? $user['rights'] : StoredData::tryDecode($user['rights'] ?? '');
 
-        return is_array($rights) && ($rights['ShowAbuseReportPage'] ?? 0) == 1;
+        return ($rights['ShowAbuseReportPage'] ?? 0) == 1;
     }
 
     /** Admin action log entry (type 8, target = message id), the same as written by the admin chat page. */

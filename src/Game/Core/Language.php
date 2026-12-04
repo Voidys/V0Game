@@ -106,7 +106,11 @@ class Language implements ArrayAccess
         }
     }
 
-    /** Like includeData(), but the packs are read on the first access: a request that prints no text never reads them. @param string[] $files */
+    /**
+     * Like includeData(), but the packs are read on the first access: a request that prints no text never reads them.
+     *
+     * @param string[] $files
+     */
     public function includeDataLazily(array $files): void
     {
         $this->pendingFiles = array_merge($this->pendingFiles, $files);

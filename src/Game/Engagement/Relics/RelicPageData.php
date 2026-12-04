@@ -76,6 +76,7 @@ final class RelicPageData
      *
      * @param array<string, mixed> $row relic row joined with its planet
      * @param array<string, mixed> $config
+     * @param \ArrayAccess<string, mixed> $LNG
      * @return array<string, mixed>
      */
     private function relic(array $row, array $config, \ArrayAccess $LNG, int $planetId, int $cooldown, int $now, int $universe, RelicInventory $inventory): array
@@ -114,6 +115,7 @@ final class RelicPageData
 
     /**
      * @param bool $inactive the catalog does not allow this stat on the relic any more: it gives nothing (value is the stored one)
+     * @param \ArrayAccess<string, mixed> $LNG
      * @return array{stat: string, label: string, value: float, text: string, inactive: bool}
      */
     private function statLine(string $stat, float $value, \ArrayAccess $LNG, bool $inactive = false): array
@@ -125,6 +127,7 @@ final class RelicPageData
      * The four slots of the planet with the relic that sits in each.
      *
      * @param list<array<string, mixed>> $storage
+     * @param \ArrayAccess<string, mixed> $LNG
      * @return list<array<string, mixed>>
      */
     private function slots(array $storage, \ArrayAccess $LNG): array
@@ -149,6 +152,7 @@ final class RelicPageData
      *
      * @param array<string, int> $pieces set code => pieces on the planet
      * @param array<string, mixed> $config
+     * @param \ArrayAccess<string, mixed> $LNG
      * @return list<array<string, mixed>>
      */
     private function sets(array $pieces, array $config, \ArrayAccess $LNG, float $power): array
@@ -175,6 +179,7 @@ final class RelicPageData
      * "Metal +1.50 %, Crystal +1.00 %" (the values the planet gets: configured value times the power percent).
      *
      * @param list<array{stat: string, value: float}> $lines
+     * @param \ArrayAccess<string, mixed> $LNG
      */
     private function bonusText(array $lines, \ArrayAccess $LNG, float $power): string
     {
@@ -188,6 +193,7 @@ final class RelicPageData
 
     /**
      * @param array{values: array<string, float>, capped: array<string, bool>, sets: array<string, int>} $bonus
+     * @param \ArrayAccess<string, mixed> $LNG
      * @return list<array{stat: string, label: string, text: string, capped: bool}>
      */
     private function totals(array $bonus, \ArrayAccess $LNG): array
@@ -211,6 +217,7 @@ final class RelicPageData
      * Builds the slot, set and rarity options of the storage filter with their translated labels.
      *
      * @param array<string, mixed> $config
+     * @param \ArrayAccess<string, mixed> $LNG
      * @return array{slots: list<array{code: string, label: string}>, sets: list<array{code: string, label: string}>, rarities: list<array{key: string, label: string}>}
      */
     private function filters(array $config, \ArrayAccess $LNG): array

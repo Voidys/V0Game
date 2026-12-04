@@ -218,7 +218,7 @@ final class InstallService
      * The first failure stops the step; every check is returned as a list.
      *
      * @param array{host: string, port: string|int, user: string, dbname: string, prefix: string, createdb: bool|string, migrationpw?: string} $form
-     * @return array{checks: list<array{label: string, ok: bool, detail: string}>, passed: bool, migrationpw: string, generated: bool}
+     * @return array{checks: list<array{label: string, ok: bool, detail: string, field?: string}>, passed: bool, migrationpw: string, generated: bool}
      */
     public function prepareDatabase(array $form, string $password, string $locale, string $baseUrl = ''): array
     {

@@ -73,7 +73,11 @@ class NotificationDetector
         return $this->optedIn[$flag];
     }
 
-    /** SQL fragment restricting a column to the opted-in players (`AND col IN (...)`); the caller returns early for an empty set. */
+    /**
+     * SQL fragment restricting a column to the opted-in players (`AND col IN (...)`); the caller returns early for an empty set.
+     *
+     * @param array<int, true> $optedIn user ids as keys
+     */
     private function ownerIn(string $column, array $optedIn): string
     {
         return count($optedIn) > 2000 ? '' : ' AND ' . $column . ' IN (' . implode(',', array_keys($optedIn)) . ')';

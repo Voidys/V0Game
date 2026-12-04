@@ -12,7 +12,11 @@ final class ResourceCollectorTest extends TestCase
 {
     private const CAP = [203 => 25000, 202 => 5000];
 
-    /** fuel: 100 per ship */
+    /**
+     * fuel: 100 per ship
+     *
+     * @param array<int, int> $ships
+     */
     private static function fuel(array $ships): float
     {
         return 100.0 * array_sum($ships);

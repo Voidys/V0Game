@@ -11,6 +11,9 @@ in alliances.
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
 [![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Symfony 8.1](https://img.shields.io/badge/Symfony-8.1-000000?logo=symfony&logoColor=white)](https://symfony.com/)
+[![PHPStan level 6](https://img.shields.io/badge/PHPStan-level%206-2a5ea7)](phpstan.dist.neon)
+[![Languages: 20](https://img.shields.io/badge/languages-20-blue)](translations/)
+[![Last commit](https://img.shields.io/github/last-commit/Voidys/V0Game)](https://github.com/Voidys/V0Game/commits/main)
 
 [**Install**](#quick-start) · [**Download**](https://github.com/Voidys/V0Game/releases/latest) ·
 [Changelog](CHANGES.md) · [Report a bug](https://github.com/Voidys/V0Game/issues)
@@ -24,17 +27,15 @@ everything around them is new. Developed by **Abraxis**.
 
 ## Screenshots
 
-| | | |
-| :---: | :---: | :---: |
-| <a href="public/styles/resource/images/login/screens/01-overview.webp"><img src="public/styles/resource/images/login/screens/01-overview-720w.webp" alt="Planet overview" width="280"></a> | <a href="public/styles/resource/images/login/screens/08-galaxy.webp"><img src="public/styles/resource/images/login/screens/08-galaxy-720w.webp" alt="Galaxy view" width="280"></a> | <a href="public/styles/resource/images/login/screens/11-admin-overview.webp"><img src="public/styles/resource/images/login/screens/11-admin-overview-720w.webp" alt="Admin panel home" width="280"></a> |
-| Planet overview | Galaxy | Admin panel |
+<p align="center"><a href="public/styles/resource/images/login/screens/01-overview.webp"><img src="public/styles/resource/images/login/screens/01-overview.webp" alt="Planet overview" width="100%"></a><br><em>Planet overview</em></p>
 
-| | |
-| :---: | :---: |
-| <a href="public/styles/resource/images/login/screens/12-admin-configUni.webp"><img src="public/styles/resource/images/login/screens/12-admin-configUni-720w.webp" alt="Universe settings in the admin panel" width="280"></a> | <a href="public/styles/resource/images/login/screens/15-installer-options.webp"><img src="public/styles/resource/images/login/screens/15-installer-options-720w.webp" alt="Installer: optional settings and game features" width="280"></a> |
-| Universe settings | Installer: optional sections and game features |
+<p align="center"><a href="public/styles/resource/images/login/screens/08-galaxy.webp"><img src="public/styles/resource/images/login/screens/08-galaxy.webp" alt="Galaxy view" width="100%"></a><br><em>Galaxy</em></p>
 
-| | | | |
+<p align="center"><a href="public/styles/resource/images/login/screens/11-admin-overview.webp"><img src="public/styles/resource/images/login/screens/11-admin-overview.webp" alt="Admin panel home" width="100%"></a><br><em>Admin panel</em></p>
+
+<p align="center"><a href="public/styles/resource/images/login/screens/12-admin-configUni.webp"><img src="public/styles/resource/images/login/screens/12-admin-configUni.webp" alt="Universe settings in the admin panel" width="100%"></a><br><em>Universe settings</em></p>
+
+| Overview | Buildings | Fleet | Menu |
 | :---: | :---: | :---: | :---: |
 | <a href="public/styles/resource/images/login/screens/20-mobile-overview.webp"><img src="public/styles/resource/images/login/screens/20-mobile-overview-720w.webp" alt="Planet overview on a phone" width="160"></a> | <a href="public/styles/resource/images/login/screens/21-mobile-buildings.webp"><img src="public/styles/resource/images/login/screens/21-mobile-buildings-720w.webp" alt="Buildings on a phone" width="160"></a> | <a href="public/styles/resource/images/login/screens/23-mobile-fleet.webp"><img src="public/styles/resource/images/login/screens/23-mobile-fleet-720w.webp" alt="Fleet dispatch on a phone" width="160"></a> | <a href="public/styles/resource/images/login/screens/24-mobile-drawer.webp"><img src="public/styles/resource/images/login/screens/24-mobile-drawer-720w.webp" alt="Menu sheet on a phone" width="160"></a> |
 

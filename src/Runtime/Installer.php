@@ -143,9 +143,7 @@ final class Installer
             $verifyString = 'KEEP_FILE';
             if (trim($content) !== $verifyString) {
                 // Delete the file if it is older than 3600s (1 hour)
-                if (is_file($enableInstallToolFile)) {
-                    unlink($enableInstallToolFile);
-                }
+                unlink($enableInstallToolFile);
             }
         }
         if (!is_file($enableInstallToolFile) && !($mode === 'upgrade' || $mode === 'doupgrade')) {
@@ -254,9 +252,7 @@ final class Installer
         $results = $this->migrations()->run();
         foreach ($results as $result) {
             if (!$result['ok']) {
-                if (is_file($enableInstallToolFile)) {
-                    unlink($enableInstallToolFile);
-                }
+                unlink($enableInstallToolFile);
                 $session->delete();
                 throw new Exception(
                     sprintf(
@@ -387,7 +383,7 @@ final class Installer
             $checks = $result['checks'];
             foreach ($checks as $check) {
                 if (!$check['ok']) {
-                    $fieldErrors[$check['field'] ?: 'general'] = $check['detail'];
+                    $fieldErrors[($check['field'] ?? '') ?: 'general'] = $check['detail'];
                 }
             }
         }

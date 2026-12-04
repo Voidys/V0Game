@@ -76,6 +76,7 @@ final class NotificationsTest extends GameTestCase
         $this->db->insert('INSERT INTO %%PUSH_SUBSCRIPTIONS%% (user_id, endpoint, p256dh, auth, created_at) VALUES (:u, :e, \'p\', \'a\', 1);', [':u' => $userId, ':e' => $endpoint]);
     }
 
+    /** @param array<string, int|string> $prefs */
     private function setPrefs(int $userId, array $prefs): void
     {
         $set = implode(', ', array_map(static fn(string $c): string => "`$c` = :$c", array_keys($prefs)));
@@ -84,7 +85,7 @@ final class NotificationsTest extends GameTestCase
 
     private function dispatcher(object $transport): NotificationDispatcher
     {
-        return new NotificationDispatcher($this->db, $this->configs, $this->state, $transport, 'https://game.example');
+        return new NotificationDispatcher($this->db, $this->state, $transport, 'https://game.example');
     }
 
     public function testDispatcherSendsOnlyWhatThePlayerSwitchedOn(): void
@@ -343,7 +344,8 @@ final class NotificationsTest extends GameTestCase
         $mine = static fn(array $e): bool => $e['user_id'] === $s;
 
         $this->db->update('UPDATE %%USERS%% SET onlinetime = :t, urlaubs_modus = 0 WHERE id = :id;', [':t' => self::NOW - 7 * 86400, ':id' => $t]);
-        self::assertSame([], array_filter($this->detector()->awakeFarms(self::NOW), $mine), 'still inactive');
+        $stillInactive = array_filter($this->detector()->awakeFarms(self::NOW), $mine);
+        self::assertSame([], $stillInactive, 'still inactive');
 
         $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => self::NOW - 60, ':id' => $t]);
         $events = array_values(array_filter($this->detector()->awakeFarms(self::NOW), $mine));

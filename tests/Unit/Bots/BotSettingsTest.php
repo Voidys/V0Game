@@ -68,9 +68,10 @@ final class BotSettingsTest extends TestCase
                 self::assertLessThanOrEqual(5, $settings->raidsPerTargetDay);
             }
         }
-        self::assertGreaterThan(BotPresets::VALUES[BotPresets::NORMAL]['aggression'], BotPresets::VALUES[BotPresets::HARD]['aggression']);
-        self::assertGreaterThan(BotPresets::VALUES[BotPresets::HARD]['aggression'], BotPresets::VALUES[BotPresets::BRUTAL]['aggression']);
-        self::assertLessThan(BotPresets::VALUES[BotPresets::NORMAL]['aggression'], BotPresets::VALUES[BotPresets::RELAXED]['aggression']);
+        $aggression = static fn(string $preset): int|bool => BotPresets::values($preset)['aggression'];
+        self::assertGreaterThan($aggression(BotPresets::NORMAL), $aggression(BotPresets::HARD));
+        self::assertGreaterThan($aggression(BotPresets::HARD), $aggression(BotPresets::BRUTAL));
+        self::assertLessThan($aggression(BotPresets::NORMAL), $aggression(BotPresets::RELAXED));
     }
 
     public function testPresetKeepsRaidsAndCapacitySettings(): void

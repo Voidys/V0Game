@@ -30,7 +30,11 @@ final class Seasons extends EngagementFeature
         return (bool) $this->setting($universe, 'seasons_enabled', false);
     }
 
-    /** Categories the admin switched on for the universe. @return list<string> */
+    /**
+     * Categories the admin switched on for the universe.
+     *
+     * @return list<string>
+     */
     public function categories(int $universe): array
     {
         return array_values(array_filter(
