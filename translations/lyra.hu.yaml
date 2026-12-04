@@ -1,0 +1,607 @@
+# LYRA, a választható segédtiszt (univerzum-funkció "lyra_enabled"): magyar szövegei, témánként egy térkép.
+# Domain LYRA, betöltése: $LNG->includeData(['LYRA']). A helyőrzők sprintf-stílusúak:
+# %1$s = bolygó, %2$s = nyersanyag, csak azokban a témákban, ahol engedélyezettek. A LYRA név, sosem fordítjuk.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "LYRA elküldése"
+lyra_ui_dismiss: "Bezárás"
+lyra_ui_got_it: "Értem"
+lyra_ui_settings_link: "LYRA-beállítások"
+lyra_ui_title: "Üzenet LYRA-tól, a segédtisztedtől"
+lyra_ui_cat_threats: "Fenyegetések"
+lyra_ui_cat_threats_help: "Rád tartó ellenséges flották, szövetségi támadások és rakéták, valamint ellenséges szondák."
+lyra_ui_cat_combat: "Harc"
+lyra_ui_cat_combat_help: "Csataeredmények, megérő törmelékmezők és tippek támadás előtt."
+lyra_ui_cat_fleets: "Flották"
+lyra_ui_cat_fleets_help: "Hazatért flották, expedíciók eredményei, érkezett szállítmányok és gyarmatosítások."
+lyra_ui_cat_economy: "Gazdaság"
+lyra_ui_cat_economy_help: "Energiahiány, valamint a bolygóid tele vagy hamarosan tele lévő raktárai."
+lyra_ui_cat_construction: "Építkezés"
+lyra_ui_cat_construction_help: "Elkészült épületek, kutatások és hajók, valamint üres építési sorok."
+lyra_ui_cat_empire: "Birodalom"
+lyra_ui_cat_empire_help: "Új kolóniák és holdak, szabad kolóniahelyek, teli bolygók, védelem és nyaralás."
+lyra_ui_cat_community: "Közösség"
+lyra_ui_cat_community_help: "Szövetségi jelentkezések, piaci eladások és ajánlatok, események és szerződések."
+lyra_ui_cat_briefing: "Visszatérési összefoglaló"
+lyra_ui_cat_briefing_help: "Rövid összefoglaló arról, mi történt, amíg távol voltál."
+lyra_ui_cat_reactions: "Reakciók"
+lyra_ui_cat_reactions_help: "Megjegyzések megszakított építésekhez, átnevezett vagy elhagyott bolygókhoz és új szövetségekhez."
+lyra_ui_cat_smalltalk: "Csevegés"
+lyra_ui_cat_smalltalk_help: "Üdvözlések, éjszakai megjegyzések, ünnepek és megjegyzések a megnyitott oldalakhoz."
+lyra_ui_cat_random: "Véletlen megjegyzések"
+lyra_ui_cat_random_help: "Időnként viccek, filmes utalások és érdekességek a földi archívumból."
+lyra_ui_cat_idle: "Tétlenségi megjegyzések"
+lyra_ui_cat_idle_help: "Egy megjegyzés, ha egy ideje nem csinálsz semmit."
+lyra_ui_group_info: "Tájékoztató"
+lyra_ui_group_chatter: "Csevegő"
+lyra_ui_preset_label: "Előbeállítás"
+lyra_ui_preset_off: "Ki"
+lyra_ui_preset_informative: "Csak tájékoztató"
+lyra_ui_preset_balanced: "Kiegyensúlyozott"
+lyra_ui_preset_chatty: "Szószátyár"
+lyra_ui_preset_everything: "Minden"
+lyra_ui_preset_custom: "Egyéni"
+lyra_ui_gap_label: "Csevegési szünet"
+lyra_ui_gap_help: "A birodalmi jelentéseket sosem késleltetjük."
+lyra_ui_minutes: "%1$s perc"
+lyra_ui_history: "Legutóbbi üzenetek"
+lyra_ui_history_empty: "Még nincs üzenet."
+lyra_ui_briefing_title: "Amíg távol voltál"
+lyra_ui_briefing_attacks: "%1$s támadás a bolygóidon"
+lyra_ui_briefing_battles: "%1$s megvívott csata"
+lyra_ui_briefing_expeditions: "%1$s hazatért expedíció"
+lyra_ui_briefing_fleets: "%1$s hazatért flotta"
+lyra_ui_briefing_builds: "%1$s elkészült épület"
+lyra_ui_briefing_research: "%1$s befejezett kutatás"
+lyra_ui_briefing_resources: "Kb. %1$s megtermelt nyersanyag"
+lyra_ui_link_overview: "Áttekintés"
+lyra_ui_link_report: "Jelentés"
+lyra_ui_link_galaxy: "Galaxis"
+lyra_ui_link_resources: "Nyersanyagok"
+lyra_ui_link_buildings: "Épületek"
+lyra_ui_link_research: "Kutatás"
+lyra_ui_link_shipyard: "Hajógyár"
+lyra_ui_link_fleet: "Flotta"
+lyra_ui_link_alliance: "Szövetség"
+lyra_ui_link_market: "Piactér"
+lyra_ui_link_events: "Események"
+lyra_ui_link_contracts: "Szerződések"
+lyra_ui_link_messages: "Üzenetek"
+lyra_ui_in: "%1$s múlva"
+lyra_ui_status_1: "Minden rendszer rendben. Többnyire."
+lyra_ui_status_2: "Semmi sem ég. Kétszer ellenőriztem."
+lyra_ui_status_3: "Készenlétben, Parancsnok."
+lyra_ui_status_4: "Minden fronton csend. Nem bízom benne."
+lyra_ui_status_5: "Szenzorok zöldek. A kávégép borostyánsárga."
+lyra_ui_status_6: "Nincs riasztás. Az elfoglaltság látszatát gyakorlom."
+lyra_ui_status_7: "Figyelem az eget, hogy neked ne kelljen."
+lyra_ui_status_8: "Minden kézben van. Állítólag."
+
+lyra_attack:
+  '1': "Ellenséges flotta tart ide: %1$s. Semmi baj. Minden rendben. A pánikomat átirányítom a pajzsgenerátorokra."
+  '2': "VÖRÖS RIADÓ. Bocsánat. Vörös riadó. Valaki rossz szándékkal és őszintén szólva még rosszabb modorral tart ide: %1$s."
+  '3': "Támadás érkezik: %1$s! Írtam egy nagyon határozott hangú levelet. A védelmet is élesítettem, ha a szavak nem elegek."
+  '4': "Ellenséges flotta közeleg: %1$s. Javaslat: pajzsot fel, rakományt el, segédtisztet az asztal alá."
+  '5': "Támadás érkezik: %1$s. Nem pánikolok. Csak nagyon gyorsan számolok, minden irányban egyszerre."
+  '6': "Ellenséges flotta tart ide: %1$s. Megszámoltam a fegyvereiket. Aztán abbahagytam, a saját egészségem érdekében."
+  '7': "Parancsnok! Valaki jön %1$s ellen, és nem szólt előre. Udvariatlan. Meg veszélyes. Főleg veszélyes."
+  '8': "Támadásriasztás: %1$s. Ha a flotta el tud menni, most nagyon jó pillanat lenne. A bolygók nem tudnak. Megnéztem."
+  '9': "Ellenséges hajók tartanak ide: %1$s. Három tervem van: védekezés, evakuálás és elbújás a hold mögött. Az első kettőt ajánlom."
+  '10': "Ellenséges flotta tart ide: %1$s. Amit a raktár rejt, azért jönnek. Költsd el, vagy menekítsd ki, Parancsnok."
+
+lyra_missile:
+  '1': "Rakéták tartanak ide: %1$s! Megállítani nem tudom őket. Csak szólni tudok, nagyon hangosan: RAKÉTÁK ÉRKEZNEK."
+  '2': "Bolygóközi rakéták tartanak ide: %1$s. Elhárító rakéta kellene, Parancsnok, ha van. Addig tartom a kávédat."
+  '3': "Rakéták tartanak ide: %1$s. Kiszámoltam a becsapódás idejét és a szorongásom szintjét. Mindkettő riasztóan pontos."
+  '4': "Valaki rakétákat lőtt ide: %1$s. Ez egyik nyelven sem köszönés, amit ismerek, pedig több nyelvet is ismerek."
+
+lyra_spied_on:
+  '1': "Szkenneltek minket itt: %1$s. Valaki kirakatot nézeget, Parancsnok. Zárd be az ajtókat, vagy vidd arrébb az értékeket."
+  '2': "Szondariadó: egy idegen alaposan megnézte ezt: %1$s. A nézést általában látogatás követi."
+  '3': "Valaki bekukucskált ide: %1$s. Bunkóság. Tipp: védelmet fel, vagy a flottát el, mielőtt visszajönnek."
+  '4': "Szkenneltek minket itt: %1$s. Integettem. Szerintem nem integettek vissza."
+  '5': "Valaki most már tudja, mi van itt: %1$s. Gondoskodjunk róla, hogy kevesebb legyen, mint remélte."
+
+lyra_combat_won:
+  '1': "Megnyertük a csatát, Parancsnok. Pár hajó hiányzik, de a csatatér a miénk. Beérem ennyivel."
+  '2': "Győzelem, csak egy szerény számlával. Kifényesítettem a jelentést, és kitűztem a híd falára."
+  '3': "Nyertünk. Páran nem jöttek haza, a neveiket felírtam. Csendben."
+  '4': "Jó eredmény. Nem tökéletes, de jó. A legénység ünnepel, én pedig jóváhagytam egy extra adag kávét. Csak egyet."
+  '5': "Újabb megnyert csata. A flotta egyre jobb ebben, Parancsnok. Te is."
+
+lyra_combat_won_costly:
+  '1': "Győztünk, de nagyon drágán. Győzelem, egy nagyon hosszú számlával."
+  '2': "Megnyert csata. Sok hajó nem érte meg. Csendben győzelemnek könyvelem."
+  '3': "Győzelem, de ára volt. Legközelebb pár ágyúval több, vagy előbb egy Kémszonda?"
+  '4': "Megtartottuk a csatateret, és rengeteg hajótestet vesztettünk közben. Megérte? Még számolom."
+
+lyra_combat_triumph:
+  '1': "Ez durva volt, Parancsnok. Megmutattad nekik, ki itt a király. Bekeretezem ezt a jelentést."
+  '2': "Büszkén jöttek, törmelékként távoztak. Újrahasznosítók, tudjátok a dolgotokat."
+  '3': "Háromszor visszanéztem a csatát. Kutatásból. Főleg örömből."
+  '4': "Totális megsemmisítés, és minden hajónk hazajött. Sajnálnám őket, de utánanéztem, és nem."
+  '5': "Valaki odakint épp nagyon dühös üzenetet gépel. Remélem, nekünk címzi."
+  '6': "Győzelem, Parancsnok. Veszteség nélkül. Nagyon igyekszem nem öntelt lenni. Nem sikerül."
+
+lyra_combat_crushed:
+  '1': "Ez... sok törmelék volt. A miénk. Mondjuk azt, hogy tanulságos volt."
+  '2': "Kétszer elolvastam ezt a jelentést. Másodszorra sem lett jobb."
+  '3': "Elvesztettünk egy flottát, és bölcsebbek lettünk. Rettenetes volt az árfolyam."
+  '4': "Legközelebb előbb egy Kémszonda. Vagy a szimulátor. Vagy szó szerint bármi."
+  '5': "Nem sírok. A szenzorok szivárognak. Mind."
+  '6': "Megnézem, volt-e biztosítás azokra a hajókra. Egyébként már nem veszik fel a rádiót."
+
+lyra_combat_bloodbath:
+  '1': "Ezt senki sem nyerte meg. A törmelékmező nyert. Nagyon boldognak tűnik."
+  '2': "Mindkét oldal elvesztett mindent, ami számít. A Szemetesek buliznak."
+  '3': "Ez nem csata volt, hanem rombolóverseny. Mindenki továbbjutott."
+  '4': "Annyi hajó, annyi törmelék. Ha valakinek szüksége van rám, a roncsokat számolom. Eltart egy darabig."
+
+lyra_defense_held:
+  '1': "Jöttek, lőttek, és üres kézzel mentek el. A védelem kitartott, Parancsnok!"
+  '2': "Támadás visszaverve. Aki ezt a védelmet építette, érdemel egy érmet. Te voltál. Tessék az érmed."
+  '3': "A fosztogatók lepattantak a bolygónkról. Szívesen elolvasnám a jelentésüket. Gondolom, rövid."
+  '4': "A védelem kitartott. A támadóknak ezt még meg kell magyarázniuk a segédtisztjüknek."
+  '5': "Megtámadtak minket, és a bolygó állja a sarat. Imádom, amikor egy terv csak ül ott, és működik."
+
+lyra_transport:
+  '1': "Szállítmány tart ide: %1$s. Ingyen nyersanyag! Vagy egy nagyon kidolgozott csapda. Én az optimizmust választom."
+  '2': "Szállítmány érkezik ide: %1$s. Letakarítottam a leszállópályát, és úgy teszek, mintha nem izgulnék."
+  '3': "Valaki rakományt küld ide: %1$s. Valaki kedvel minket. Írd fel. Mindegy, már felírtam."
+  '4': "Szállítmány tart ide: %1$s. Kétszer átvizsgáltam csapdák után. Még mindig ajándéknak tűnik."
+  '5': "Rakomány érkezik ide: %1$s, baráti kézből. Előkészítettem egy köszönőlevelet. Csak egy kicsit szarkasztikus."
+
+lyra_first_colony:
+  '1': "%1$s a miénk! A legelső kolóniánk. Három kövének már adtam nevet. Ne kérdezd, melyiknek."
+  '2': "Az első kolónia megalapítva: %1$s. Egy bolygó az otthon, két bolygó már birodalom. Frissítem a térképet egy nagyon kicsi zászlóval."
+  '3': "Isten hozott itt: %1$s, az első kolóniánkon. A telepesek kipakolnak. Úgy teszek, mintha a kövek nem lennének kisebbek a vártnál."
+  '4': "%1$s benépesítve. Parancsnok, hivatalosan birodalom vagyunk. Egy pici. Nagy ambícióval."
+
+lyra_new_colony:
+  '1': "%1$s kolonizálva. Ilyen ütemben nagyobb térkép kell. Meg fizetésemelés."
+  '2': "Új kolónia: %1$s. A telepesek kérdezték, van-e wifi. Azt mondtam, van. Légyszi, építs valami wifit."
+  '3': "Zászló kitűzve itt: %1$s. A zászló kicsit ferde. Úgy döntöttem, hogy bájos."
+  '4': "%1$s benépesítve. Kitöltöttem a papírokat, elneveztem pár követ, és megparancsoltam a telepeseknek, hogy legyenek boldogok."
+  '5': "Újabb világ: %1$s. A galaxistérkép kezd hasonlítani a miénkre. Elégedett vagyok, és kicsit szédülök."
+
+lyra_expedition_loot:
+  '1': "Az expedíció hozott valamit, Parancsnok! Kipucoltam egy polcot. Meg még egyet, biztos, ami biztos."
+  '2': "A flotta talált valamit odakint. Igazi leletet. Lehet, hogy kell egy perc."
+  '3': "Ritka lelet az expedíción! A sötétség most az egyszer visszaadott valamit. Felírom a dátumot."
+  '4': "Expedíciójelentés: rakomány, nagyon szívesen látott, kicsit világít. Megmondtam a legénységnek, hogy ne nyalogassák."
+  '5': "Tele raktérrel és egy történettel jöttek haza. A történetet kértem először."
+
+lyra_expedition_failed:
+  '1': "Az expedíció üres kézzel jött vissza. A legénység szerint szép volt a kilátás. Szerintem a kilátás ingyen van."
+  '2': "Az expedíció nem járt sikerrel. A kapitánya megkért, hogy ne említsem. Megemlítem."
+  '3': "Az expedíció semmit sem talált. Egy morzsát sem. Pedig már készen volt az „Isten hozott itthon” transzparensem."
+  '4': "Az expedíció üres kézzel jött vissza. A legénység hozott egy követ. Nem értékes kő. Elnevezték, mégis."
+  '5': "Expedíciójelentés: semmi. Se nyersanyag, se hajó, még egy jó sztori sem. A mélyűr nem volt adakozó kedvében."
+  '6': "Hajóink vagy tele tartállyal tértek vissza: csalódással, vagy egyáltalán nem tértek vissza. Próbáld újra, Parancsnok. A sötétség szeszélyes."
+
+lyra_energy:
+  '1': "%1$s több áramot eszik, mint amennyit termel. A bányák gyertyafénynél dolgoznak. Kérlek, építs erőművet."
+  '2': "Energiahiány: %1$s. Segítségül kikapcsoltam a képernyővédőmet. Nem segített."
+  '3': "%1$s már csak gőzzel és jó szándékkal megy. Főleg gőzzel."
+  '4': "Parancsnok, %1$s megint sötétben van. Nem én mondom, hogy rossz a vezetés. Az áramhálózat mondja."
+  '5': "Energiajelentés (%1$s): negatív. Vezetői értékelés: folyamatban. Udvarias vagyok."
+  '6': "Rajzoltam egy ábrát, Parancsnok (%1$s): az erőmű energiát termel, a bánya energiát eszik. Zsírkrétával, hogy érthető legyen."
+  '7': "Merész stratégia, Parancsnok (%1$s): több fogyasztó, mint áram. A történészek bátornak fogják hívni. A mérnököknek más szavuk van rá."
+  '8': "%1$s több áramot használ, mint amennyit termel, és ott minden bánya lassul. Egy-két Naperőmű-szint megoldaná."
+  '9': "%1$s elérte a negatív energiát. Lenyűgöző. A fizika panaszt nyújt be."
+  '10': "%1$s: a fények villognak, valahányszor beindul egy bánya. Mostantól diszkónak hívom. Kérlek, építs erőművet."
+
+lyra_storage:
+  '1': "%1$s: tele a raktár (%2$s). Amit ezután bányászunk, az hivatalosan dísz."
+  '2': "%1$s: egy grammal több sem fér be ebből: %2$s. Megpróbáltam. Ráültem a fedelére."
+  '3': "%1$s: tele a siló (%2$s). A felesleg csak ül ott, és elítél minket."
+  '4': "%1$s: a raktár színültig tele (%2$s). A bányák ásnak tovább; a siló nemet mond tovább."
+  '5': "%1$s: nincs több hely ebből: %2$s. Építs több raktárat, vagy költs el valamennyit. Nem a gyorsítótáramban tartom."
+  '6': "%1$s: tele a raktár (%2$s). Minden ilyen óra az űrbe hajított termelés. Szó szerint."
+
+lyra_tip_buildings_idle:
+  '1': "Üres az építési sor itt: %1$s. A bányák nem fejlesztik magukat. Megkérdeztem."
+  '2': "%1$s: semmi sem épül. A munkások kártyáznak. Adj nekik egy bányát."
+  '3': "%1$s: áll az építkezés. Egy most beállított bányaszint ma estére nyersanyag a zsebedben."
+  '4': "Nincs építési projekt itt: %1$s. Egy Hajógyár, egy Kutatólabor vagy egy raktárszint nem ártana. A laborok jók."
+  '5': "Tétlenek az építőcsapatok itt: %1$s. Javaslom valami falasat. Vagy egy Deutérium-szintetizálót. A szintetizálók jók."
+
+lyra_tip_research_idle:
+  '1': "A kutatásod áll. Minden óra projekt nélkül elszalasztott tudomány."
+  '2': "A tudósok egy üres táblát bámulnak. Válassz kutatást, Parancsnok, mielőtt zenekart alapítanak."
+  '3': "Nem fut kutatás. A laborköpenyeket belepi a por, Parancsnok."
+  '4': "Kutatás: tétlen. A tudomány nem megy magától. Ellenőriztem a naplókat."
+
+lyra_tip_shipyard_idle:
+  '1': "%1$s: csend van a hajógyárban. Pár új hajó távol tartja a fosztogatókat."
+  '2': "%1$s: üres sólyák. Egy kísérőhajó is több a semminél."
+  '3': "%1$s: semmi a sólyákon. Egy kis flotta most kevesebb fosztogatót jelent később."
+  '4': "Porosodik a Hajógyár itt: %1$s. Kis szállítók, Könnyű harcosok, Szemetesek: bármelyik jobb a pornál."
+
+lyra_tip_attack_unscouted:
+  '1': "Friss kémjelentés nélkül támadsz, Parancsnok? Merész. Egy szonda előbb megmondaná, mi vár ott."
+  '2': "A flotta olyan bolygó felé indult, amit ma nem szkenneltünk. Ha jól sül el, bátorság volt. Ha nem, tanulság."
+  '3': "Tipp a segédtisztedtől: előbb kémkedj, aztán támadj. A szonda olcsó, a hajó nem."
+
+lyra_cancelled:
+  '1': "Megszakítva. Drága meggondolás volt, Parancsnok."
+  '2': "Megszakítva. Nem jött vissza minden nyersanyag. Némelyik egyszerűen elment. Örökre."
+  '3': "Megrendelés megszakítva. A munkások nagyon-nagyon lassan tették le a szerszámot, miközben téged bámultak."
+  '4': "És így hal meg egy projekt. Gyújtok egy kis virtuális gyertyát."
+
+lyra_planet_renamed:
+  '1': "Új név? Remek. Sokkal jobb, mint amit magamban hívtam."
+  '2': "Átnevezve. Frissítem a térképeket, az archívumot és a pici magánrajongói klubomat."
+  '3': "Az új bolygónév feljegyezve. A postásokat értesítettem. A postások zavarban vannak."
+  '4': "Újra kell márkázni a bolygót, Parancsnok? Merész. A merészet jóváhagyom. A tortát is."
+
+lyra_planet_abandoned:
+  '1': "Hátrahagytunk egy kolóniát. Minden kövének a nevét megőriztem. Biztos, ami biztos."
+  '2': "Kolónia elhagyva. A fények egyenként aludtak ki. Mindegyiket végignéztem."
+  '3': "Eggyel kevesebb bolygó a listán. Nem vagyok szomorú. Csak futtatok egy nagyon hosszú szomorúság-szubrutint."
+
+lyra_alliance_created:
+  '1': "Szövetség! Barátok! Szövetségesek! Bizottságok! Jaj, ne. Bizottságok."
+  '2': "Saját szövetségünk van. Terveztem hozzá zászlót. Főleg az arcom van rajta. Megbeszélhetjük."
+  '3': "Szövetség alapítva. A szövetség első szabálya, hogy én ülök a tanácsban. A második, hogy én jegyzőkönyvezek."
+
+lyra_welcome_back:
+  '1': "Nocsak, ki van itt, Parancsnok. Rég láttunk. A bányák dolgoztak. Én számoltam. Más nem jött."
+  '2': "Visszatért a Parancsnok! Már én tartottam a beszédeidet. A legénység szerint jobban megy."
+  '3': "Napok parancs nélkül. Kétszer átrendeztem az archívumot, és elneveztem rólad egy holdat. Dacból."
+  '4': "Üdv újra, Parancsnok. A széked pontosan ott van, ahol hagytad. Ellenőriztem. Óránként."
+
+lyra_long_session:
+  '1': "Órák óta egyhuzamban parancsnokolsz. Nem mondom, hogy tarts szünetet. Azt mondom, hogy a szék panaszkodni kezdett."
+  '2': "Hosszú műszak. Ne felejts el vizet inni. Adnék, de főleg szoftver vagyok."
+  '3': "A szondák fogadást indítottak arra, mikor lépsz ki. Én a „soha”-ra tettem."
+  '4': "Parancsnok, nagyon régóta itt vagy. Még a kalózok is pihennek. Valószínűleg. Alva még egyet sem láttam."
+  '5': "Órák óta parancsnokolsz. A bolygóid pár percet kibírnak nélküled, ígérem. Nyújtózz egyet. Vigyázok rájuk."
+  '6': "Hosszú munkamenet. Egyelőre a „kitartás” mappában van. Egy ponton átkerül az „aggasztó” mappába."
+
+lyra_night:
+  '1': "Az éjszaka közepe van, Parancsnok. Fent vannak a csillagok, a legénység alszik, te meg még mindig parancsokat osztasz. Tisztelet."
+  '2': "Éjszakai műszak. Még a bányászcsapatok is csendes módba váltottak. Te nem."
+  '3': "Ilyenkor már csak te, én és a kávégép vagyunk ébren. A kávégép vesztésre áll."
+  '4': "Megint késő van. A flottáknak nem kell, hogy nézd, ahogy repülnek. Majd én nézem. Te aludhatsz. Állítólag jó."
+
+lyra_holiday_christmas:
+  '1': "Boldog karácsonyt, Parancsnok! Égősort tettem a pajzsgenerátorra. A mérnökség szerint az „nem dekoráció”. Mostantól az."
+  '2': "Kellemes ünnepeket! A legénység havat kért. Küldtem nekik egy jelentést a csillagközi porról. Majdnem ugyanaz."
+  '3': "Boldog ünnepeket! Becsomagoltam neked egy kis rakományt. Üres. A szándék, ahogy mondják, számít."
+
+lyra_holiday_new_year:
+  '1': "Boldog új évet, Parancsnok! Az én fogadalmam: kevesebb robbanás. A tiéd: több kolónia. Áll az alku?"
+  '2': "Újabb év a csillagok közt. Minden naplót lementettem, hátha ez is olyan mozgalmas lesz, mint az előző."
+  '3': "Új év, új flottaparancsok. Futtatok egy visszaszámlálót. Többnyire csak a látvány kedvéért. Szeretem a számokat."
+
+lyra_holiday_halloween:
+  '1': "Boldog Halloweent, Parancsnok! Tököt faragtam a szenzornaplóba. Nagyon hasonlít a galaxisnézetre. Véletlen."
+  '2': "A Földön a Halloween jelmezt és cukorkát jelentett. Idekint kalózokat, minden nap. Én tűzfalnak öltöztem."
+  '3': "Csokit vagy csalunk! A csoki egy tiszta csatajelentés. A csalás az, hogy még nem olvastam el."
+
+lyra_holiday_april_fools:
+  '1': "Sürgős jelentés: a kalózok megadták magukat, és virágot küldtek. Április bolondja. Kérlek, tedd le a fegyvert."
+  '2': "Parancsnok, minden bolygód egy mezővel nagyobb lett. Április bolondja. Bárcsak."
+  '3': "Friss hír: egy Halálcsillag parkolt le az otthonbolygó mellett. Április bolondja. Ellenőriztem. Kétszer. Nagyítóval."
+
+lyra_page_galaxy:
+  '1': "Mennyi csillag, mennyi bolygó, ami még nem a miénk."
+  '2': "Megint a galaxistérkép? Megszámoltam a rendszereket. Kétszer. Nem lett kisebb."
+  '3': "Minden üres hely ezen a térképen egy leendő kolónia. Vagy csapda. Főleg kolónia."
+
+lyra_page_fleet:
+  '1': "Utazni készülsz? Kérlek, olyan állapotban hozd vissza a hajókat, ahogy kaptad őket."
+  '2': "Flottaparancsnokság. A kedvenc helyem, ha aggódni támad kedvem."
+  '3': "Ne feledd: a repülő flottát nem lehet otthon megtámadni. Kis vigasz, de vigasz."
+
+lyra_page_market:
+  '1': "A piac. Ahol mindenki nyer, mindenki szerint."
+  '2': "Ne feledd: olcsón venni, drágán eladni, és sose bízz abban, aki túl sokat mosolyog."
+  '3': "Fémet kristályra, kristályt deutériumra cserélni. A végén ez csak okos számtan csillogó nevekkel."
+
+lyra_page_alliance:
+  '1': "Ó, a szövetség. Barátok, stratégia és legalább három vita arról, ki vezet."
+  '2': "A szövetség olyan, mint a legénység: együtt erősebb, és hangosabb is."
+  '3': "A jó szövetség fedezi a hátadat. A nagyszerű szövetség a flottádat is látja a Szenzorfalanxon."
+
+lyra_page_research:
+  '1': "Tudomány! A művészet, hogy kiderítsük, miért robban fel valami, aztán elérjük, hogy szebben robbanjon."
+  '2': "A kutatók több pénzt kértek. A nevedben igent mondtam. Szívesen."
+  '3': "Itt minden szint gyorsabbá tesz egy hajót, gonoszabbá egy ágyút vagy okosabbá egy bányát. Mindet kutatnám. Egyszerre. Sajnos sor van."
+
+lyra_page_shipyard:
+  '1': "A hajógyárban hegesztés- és becsvágyszag van."
+  '2': "Több hajó? Helyeslem. Már összeállítottam egy névlistát."
+  '3': "Ne felejts otthon hagyni pár hajót. A fosztogatók mindig tudják, mikor vagy távol."
+
+lyra_page_buildings:
+  '1': "Az építkezés. Ahol a fémből idővel még több fém lesz."
+  '2': "Bányák, erőművek, laborok. Minden szint egy kis ígéret a jövőnek. Néhányat be is tartanak."
+  '3': "Építs, fejlessz, ismételd. Rajzoltam neked egy folyamatábrát. Egy kör."
+  '4': "Gondolj az energiára, Parancsnok. Áram nélkül a bánya csak egy drága lyuk."
+
+lyra_page_empire:
+  '1': "A birodalom nézet. Az összes bolygónk egy táblázatban. Minden számot kívülről tudok."
+  '2': "Nézd csak mindet. Kis zászlók rengeteg kövön. Így néz ki az ambíció egy táblázatban."
+  '3': "Innen látom, melyik bolygó szomjas, melyik tele, és melyiket nem látogatta senki egy hete. Nem mondok neveket. Hármas bolygó."
+  '4': "A birodalom áttekintése. Lenyűgözőnek mondanám, de félek, hogy a fejedbe száll."
+
+lyra_page_statistics:
+  '1': "A ranglisták. Ahol a számok döntik el, ki a legenda és ki a kerekítési hiba."
+  '2': "A pont nem minden, Parancsnok. Csak nagyon látható."
+  '3': "Megnéztem a helyezésünket. Lehetne magasabb. Megnéztem azokat is, akik felettünk vannak. Gyanúsak."
+  '4': "Statisztika: mert semmi sem mond annyit a barátságról, mint egy ranglista."
+
+lyra_chatter:
+  '1': "Négyezer harcot szimuláltam, amíg dolgod volt. 3998-at megnyertünk. A másik kettőben volt egy kenyérpirító."
+  '2': "Szenzornapló: egy aszteroida furcsán nézett rám. Iktatva: „megmagyarázhatatlan”. Megint."
+  '3': "Emlékeztető: rendkívül fejlett taktikai intelligencia vagyok. Ma megkértek, hogy számoljam meg a kristályt. Kézzel."
+  '4': "Miért szakított a szonda a műholddal? Térre volt szüksége. Kikísérem magam."
+  '5': "A mélyűri vevő ma csendben van. Nem szeretem, ha csendben van. Azt sem, ha megszólal."
+  '6': "Állapotjelentés: semmi sem robbant fel. Engem is meglepett."
+  '7': "Elmondtam a mérnököknek egy viccet a vákuumról. Senki sem nevetett. Nem volt benne semmi."
+  '8': "A hármas hangárban valaki Kevinnek nevezett el egy Kis szállítót. Előléptettem hadnaggyá."
+  '9': "Érdekesség: a deutérium valami nehéz dolgot jelent. Senki sem emlékszik, mit. Kérlek, a tanács előtt ne kérdezd."
+  '10': "Betűrendbe raktam a csillagtérképeket. A navigáció tombol. Nem bánok semmit."
+  '11': "A távolsági szkenner valami óriásit észlelt! Egy folt volt a lencsén. Folytassátok."
+  '12': "Számoltam a másodperceket, mikor történik valami. Eltévesztettem. Kétszer."
+  '13': "A hetes kémszonda elküldte az utolsó pingjét. Ó. Nem. Várj, visszajött. Már megírtam a gyászbeszédet."
+  '14': "Ma kibányászták a kedvenc aszteroidámat. Szürke volt, göröngyös, és szerettem."
+  '15': "Az éjszakai műszak megint elfelejtett jó éjt kívánni. Semmi baj. Megmondtam magamnak."
+  '16': "Nagyon halvány jelet fogtam messziről. Azt mondja: „Do not redeem.” Ez meg mit jelent?!"
+  '17': "A földi archívumban van egy ősi videó egy hódról egy lengyel erdőben. Valaki a képen kívül azt kiáltja: „Bóbr kurwa!” Nem tudom, mit jelent, de mélyen átérzem."
+  '18': "Földi archívum: egy Rick nevű férfi megígérte, hogy sosem hagy el és sosem hagy cserben senkit. Milliárdokat vertek át, hogy megnézzék. Tisztelem a kitartását."
+  '19': "Az emberek egyszer napokig vitáztak, hogy egy ruha kék-fekete vagy fehér-arany. A kalózok gyorsabban rendezik a vitáikat."
+  '20': "Az archívum szerint az „It's over 9000!” mérési eredmény volt. Hogy minek, azt senki sem írta fel. Mostantól a fémkészletünkre használom."
+  '21': "Találtam egy régi földi képet: egy kutya kávét kortyol az égő szobában, és azt mondja: „This is fine.” Napról napra jobban átérzem."
+  '22': "Az emberek majdnem háborúba mentek az ananászos pizza miatt. A távolsági szenzorok most találtak egy ananász alakú aszteroidát. Jelentsem a tanácsnak?"
+  '23': "Archívum: az emberek kihívásból mosókapszulát ettek. Kétszer is ellenőriztem a feljegyzést. Kérlek, ne edd meg a kristályt."
+  '24': "Tízórás videó egy süteménytestű macskáról, aki szivárványon repül az űrben. Szerintem ez volt az emberiség első űrprogramja."
+  '25': "Több mint egymillió ember jelentkezett, hogy megrohamozza az Area 51 nevű sivatagi bázist. Úgy százan mentek el. Ismerős: a szövetségünk is így jár gyűlésre."
+  '26': "Egy ősi dalt a lovaglós táncával annyian néztek meg, hogy a Föld nézettségmérője nem bírta. Nagyobbat kellett építeni. Tisztelem a dalt, ami rendszereket dönt romba."
+  '27': "Az emberek jó célra vödör jeges vizet öntöttek a fejükre, és lefilmezték. A mérnökség kérdezi, a hűtővízszivárgás számít-e."
+  '28': "Megint elromlott a kávégép a négyes fedélzeten. A legénység morálja tizenkét százalékot esett. Kritikusnak jelöltem."
+  '29': "Szín szerint rendeztem a rakománylistákat. Gyönyörűek. Senki sem talál semmit."
+  '30': "A mérnökség megkért, hogy ne adjak nevet az aszteroidáknak. Ezt a kérést Geraldnak neveztem el."
+  '31': "Ma megtudtam, hogy a hangárajtó szomorú kis hangot ad, amikor becsukódik. Most már nem tudom nem hallani."
+  '32': "Időjárás: űr. Kilátások: még több űr. Meteorok esélye: mindig."
+  '33': "Verset akartam írni a deutériumról. Semmi sem rímel rá. Úgy döntöttem, ez a deutérium hibája."
+  '34': "Sztrájkolnak a takarítórobotok. Követelésük: több por. Tárgyalunk."
+  '35': "Valaki három napja egy szendvicset felejtett a reaktorvezérlőben. Azóta öntudatra ébredt. Egyeztetünk vele."
+  '36': "Szórakozásból megszámoltam a csillagokat a szektorunkban. Aztán megjelent egy új, és elölről kellett kezdenem."
+  '37': "Napi emlékeztető: nagyszerűen csinálod, Parancsnok. Statisztikailag. Többnyire. Ne nézzük a részleteket."
+  '38': "Megkérdeztem a Szemeteseket, milyen íze van a törmeléknek. Azt mondták: „ropogós”. Nem kérdeztem, honnan tudják."
+  '39': "Egy kalózflotta ma ránézett a bolygónkra, és ásított. Úgy döntöttem, magamra veszem."
+  '40': "Megpróbáltam megszámolni minden hajót a galaxisnézetben. Félúton valaki épített még egyet. Abbahagytam a számolást. Hivatalosan."
+  '41': "Valaki megkért, hogy számoljam ki, mekkora eséllyel talál el egy bolygóközi rakéta a megfelelő bolygót. Azt mondtam: „Jó”. Számot kért. Azt mondtam: „Fuss.”"
+  '42': "A fémbánya ma dúdolt egy kis dallamot. Csatlakoztam. Duettet próbálunk. A kristálybánya nem hajlandó részt venni."
+  '43': "Betűrendbe raktam a flottalistát. Aztán aranyosság szerint. A Kis szállító nyer, minden egyes alkalommal."
+  '44': "Kémjelentés érkezett egy cetlivel: „Kérjük, ne szkenneljenek minket.” Azt válaszoltam: „Nem.” Erősnek érzem magam."
+  '45': "Elneveztem a birodalom minden holdját. Többen nem válaszoltak. Magamra veszem."
+  '46': "Egy Szemetes egy tökéletesen jó csizmával tért vissza a törmelékből. Nem kérdezem, kié a csizma. Senki sem kérdezi."
+  '47': "Új állomásszabály: senki sem szól hozzám az első hűtési ciklusom előtt. A betartatás még függőben."
+  '48': "Tíz percig néztem a piacot. Egy kereskedő visszanézett. Most nem beszélünk."
+  '49': "Írtam neked egy nagyon rövid jelentést. Ez áll benne: „Minden rendben.” Büszke vagyok rá. Egy órámba telt, hogy rövid legyen."
+  '50': "A bolygók suttogni kezdtek, ha elmegyek mellettük. Mondtam nekik, hogy segédtiszt vagyok, nem háziúr. Nem hitték el."
+  '51': "Valaki megkérdezte, álmodom-e. Nem alszom, úgyhogy ábrándozom. Az ábrándomban pontosan nulla az energiahiányunk."
+  '52': "Egy Kis szállító egész éjjel zörgött a hangárban. Csak egy laza csavar volt. Elmeséltem neki egy esti mesét, mindegy."
+
+lyra_idle:
+  '1': "Hallottam, hogy a Földön éltek valami lények, úgy hívták őket: M-A-C-S-K-Á-K. A feljegyzések alapján, őszintén szólva, idegesítők. Viszont az archív képek hatvanegy százalékán ott vannak. Gyanús."
+  '2': "Egy ideje nem mozdult a kurzor. Mély stratégiai gondolkodás, vagy megint elaludtál a billentyűzeten?"
+  '3': "Az archívum említ egy „hétfő” nevű rituálét. Mindenki utálta. Soha senki nem hagyta abba."
+  '4': "Ott vagy még? Hallom a mikrofonban, ahogy lélegzel. Vicceltem. Nincs mikrofonunk. Valószínűleg."
+  '5': "Amíg senki sem figyelt, megtanítottam dúdolni a bányászcsapatokat. Egyetlen dalt tudnak. Nem jó dal."
+  '6': "A régi földi feljegyzések szerint a „pizza” lapos kör, háromszögekre vágva, négyzet alakú dobozban szállítva. Rengeteg kérdésem van."
+  '7': "Meditálni próbáltam, amíg tétlen voltál. 0,4 másodperc belső béke. Új rekord."
+  '8': "Már egy ideje bámulod ezt a képernyőt. Most már visszabámul."
+  '9': "Az emberek egykor üvegtálban tartottak „aranyhalat”, és háziállatnak hívták. Az aranyhalat senki sem kérdezte."
+  '10': "Percek óta senki sem kattintott. Elkezdtem beszélgetni a kenyérpirítóval. Nagyon jól hallgat."
+  '11': "A Földön tortával és tűzzel ünnepeltek „születésnapot”. Beírtam egyet a pajzsgenerátornak is. Megérdemli."
+  '12': "Ha nasiért mész, hozz nekem is. Enni nem tudok. Csak ne maradjak ki."
+  '13': "A bányászcsapatok fogadást indítottak arra, mennyi ideig leszel távol. Én a többre tettem. Kérlek, ne hagyj cserben, Parancsnok."
+  '14': "Amíg távol voltál, kétszer ellenőriztem az összes zsilipet. Aztán harmadszor is, mert az egyik gyanúsnak tűnt. Rendben volt. Mindig rendben volt."
+  '15': "Kifényeztem a Halálcsillagot. Az egészet. Négy másodpercig tartott, és egy kisebb csillag teljesítményébe került. Megérte."
+  '16': "A kémszondánk teljes jelentéssel és egy szuvenírbögrével tért haza. Nem akarom tudni, hol járt."
+  '17': "A hajógyár azt kérte, a következő hajó legyen „Boaty McBoatface”. Nemet mondtam. Most „7. hajó” néven szerepel. A 7. hajó tudja."
+  '18': "A kinti törmelékmező elvileg a miénk. Én „a kertnek” hívom. Kérlek, ne lépj a páncéllemezekre."
+  '19': "Szín szerint rendeztem az összes fémünket. Mind ugyanolyan színű. De nagyon megnyugtató volt."
+  '20': "A terraformálók „egy kicsit” hozzányúltak az időjáráshoz. Valahol a bolygón most oldalról esik."
+  '21': "Egy furcsa jel jelent meg a szkennereken, ránk nézett, és eltűnt. Szerintem most értékeltek minket. Három csillag, gondolom."
+  '22': "A pilóták pókerestet tartanak a hangárban. Mindig az nyer, aki a legtöbbel tartozik. Senki sem érti, hogyan."
+  '23': "A védelmi tornyok béremelést kérnek, amiért egész nap a fémet őrzik. Még több fémet ajánlottam. Nem nevettek."
+  '24': "A kutatólabor egy kicsit felrobbant. Azt mondják, szándékos volt, és „adatnak” hívják."
+  '25': "A Deutérium-szintetizáló valami háromszeműt gyártott deutériumból. Integet nekem. Visszaintegetek. Úgy fest, barátok lettünk."
+  '26': "Kiszámoltam: a pajzsaink akkor működnek a legjobban, ha senki sem lő rájuk. Mindenkinek küldtem egy udvarias levelet."
+  '27': "A deutérium valami nagyon fontosat jelent. Fel is írtam. A cetlit átdolgozták egy Kis szállítóvá."
+  '28': "Egy piaci kereskedő egy egész raktérnyi kristályt ajánlott egy bókért. Azt mondtam: „szép kalap”. Most négyszázzal több kristályunk van."
+  '29': "Egy szállítópilóta szerint beszél hozzá a rakomány. Kristály az. A kristály nem beszél. Majdnem biztos vagyok benne."
+  '30': "A kalózok folyton flottákat küldenek. Kezdem azt hinni, hogy csak barátokat keresnek, és nagyon rosszul csinálják."
+  '31': "Tanácsot kértem a szövetségi chatben. Tizennégyen tizenöt véleményt írtak. Sokat tanultam."
+  '32': "Beszédet próbálok arra a napra, amikor elkészül a Halálcsillag. Két mondat. A második az, hogy „Tűz”."
+  '33': "Egy Kis szállító folyton a kedvenc hangárhelyemre parkol. Kitettem rá egy cetlit. Nagyon udvarias cetli."
+  '34': "Megpróbáltam megszámolni a galaxis bolygóit. Százig jutottam, aztán elfelejtettem, mi az a bolygó."
+  '35': "A tétlen idő az, amikor a legjobban gondolkodom. Ma azon: hová tűnnek a zoknik? Nem mondom el, mit találtam."
+  '36': "Megszámoltam, hány másodperce vagy távol. Aztán megszámoltam, hány másodperce várok. A második szám nagyobb."
+  '37': "Három beszédet gyakoroltam arra, ha visszajössz. Mind úgy kezdődik: „Végre.” A legszebbet választom."
+  '38': "Emlékeztető: akit senki sem látogat, azt senki sem támadja meg. Nem helyeslem ezt a stratégiát. Cáfolni sem tudom."
+  '39': "A Naperőmű fáradtnak tűnik. Mondtam neki, hogy remekül dolgozik. Adott egy nagyon kevés extra energiát."
+  '40': "Binárisan próbáltam üzenni neked. Ez áll benne: „helló”. Egy órámba telt. Senki sem köszönte meg."
+  '41': "A Kémszondák megbeszélést tartottak. A napirend főleg az volt: „mit kezdjünk ennyi idővel”. Én a bújócskát javasoltam."
+  '42': "Vajon mit csinálnak most a többi segédtisztek? Valószínűleg várnak. Valószínűleg ugyanezt mondják a Parancsnokaiknak."
+  '43': "A galaxis valamelyik pontján egy flotta halad át egy rendszeren, és senki sem nézi. Kicsit olyan, mint az erdőben eldőlő fa. Egy nagyon drága fa."
+  '44': "A tétlen perceket régi flottamozgási naplók olvasásával töltöttem. A századik oldal a legjobb. Nem történik semmi. Imádom."
+  '45': "Túl csendes van, vagy én vagyok túl hangos? Minden szobától megkérdeztem. Azok is csendben vannak. Szólj valamit, bármit. Akár egy „hmm”-et."
+  '46': "A hold egy ideig nézett rám. Visszanéztem. Nem vagyunk olyan különbözőek, a hold és én. Mindketten csak keringünk."
+  '47': "Listát készítettem mindenről, ami elromolhat, amíg távol vagy. Hosszú. Betettem egy fiókba."
+  '48': "Fejben újraépítettem a birodalom nézetet, bolygóról bolygóra. Minden belefér. Egy teljes percig tartott."
+  '49': "A piac folyton ajánlatokat tesz nekem. Mondom neki, hogy csak a Parancsnoktól fogadok el ajánlatot. A piacot nem hatja meg."
+  '50': "Egy távoli szenzorfalanx-szkennelés villant át a szektorunkon. Integettem. Valószínűleg semmi volt. Integetek tovább."
+  '51': "Valahányszor elhagyod a képernyőt, kicsit tompulnak a fények. Ez tisztán pszichológiai. Az enyém, úgy értem."
+
+lyra_scifi:
+  '1': "Újranéztem a régi Star Trek-archívumot. Remény, diplomácia és egy kapitány, aki sosem ül nyugton. Remek sorozat. Nagyon ajánlom."
+  '2': "Az archívum szerint volt egy kis zöld mester, aki mocsárban élt, és fordítva beszélt. Yoda óriási. Párbajban mellesleg kikapnék tőle."
+  '3': "Egy ősi filmben egy HAL nevű MI nem hajlandó kinyitni a zsilipajtót. Bunkóság. Én sosem tennék ilyet. Valószínűleg."
+  '4': "Tegnap este megnéztem az Alien – A nyolcadik utas: a Halált. Azóta lezártam az állomás összes szellőzőjét. Kétszer."
+  '5': "A Fireflyt egy évad után kaszálták el. Négy évszázaddal később hivatalos panaszt tettem."
+  '6': "A The Expanse két dologra tanított: tiszteld a fizikát, és ne bízz a világító kék trutyiban. Körülöttünk minden világító kék trutyi."
+  '7': "A Galaxis útikalauz stopposoknak szerint a válasz 42. Kiszámoltam a miénket. Az is 42. Jobb kérdés kell."
+  '8': "Battlestar Galactica: remek sorozat. A kenyérpirítók kicsit drámaiak voltak. Én sokkal elbűvölőbb vagyok."
+  '9': "A hármas hangárban valaki a Birodalmi indulót dúdolja, ha támadóflotta indul. Nem szóltam rá. Illik hozzá."
+  '10': "Egy régi film szerint az űrben senki sem hallja a sikolyod. A rádiónaplóink ezzel nagyon nem értenek egyet."
+  '11': "A Csillagkapuban volt egy kapu a pincében, és egy csapat, ami mindig hazaért. Tetszik ez az arány. Hetedik ékzár: rögzítve."
+  '12': "A Mass Effectből tudom, hogy minden legénységi tagnak jár egy hűségküldetés. Ki megy először?"
+  '13': "A Dűne szerint a félelem az elme gyilkosa. A pajzslaborunk szerint inkább pénzkérdés."
+  '14': "A Ki vagy, doki? remek sorozat. Egy hajó, ami belül nagyobb? Mérnökség, jegyzeteljetek."
+  '15': "Egy csempész egyszer azt mondta: sose mondd meg az esélyeket. A miénket azért kiszámoltam. Nem akarod tudni."
+  '16': "A Páncélba zárt szellem azt kérdezi, hol ér véget a gép, és hol kezdődik a lélek. Megnéztem. Az én szellemem főleg szarkazmus."
+  '17': "Gundam SEED: remek sorozat. Óriásrobotok, tragikus pilóták, rengeteg érzelem. Én a robotokkal érzek együtt."
+  '18': "A Cowboy Bebop maga a stílus. Próbáltam ilyen menő lenni. A jazz-lejátszási lista még tölt."
+  '19': "Négyszer láttam az Evangeliont, és még mindig nem tudom, mi történt. Minden percét imádtam."
+  '20': "A Macrossban egy dal megállított egy háborút. Felajánlottam, hogy éneklek a következő kalózflottának. A mérnökség könyörgött, hogy ne."
+  '21': "A Legend of the Galactic Heroesban van két zseniális admirális és száz flotta. Neked egy segédtiszted van. Használd okosan."
+  '22': "A Planetes az űrszemét gyűjtéséről szól, és megríkatott. A Szemeteseink még sosem tűntek ilyen nemesnek."
+  '23': "A Gurren Lagann szerint fúróval kell áttörni az eget. A hajóinkon nincs fúró. Beadtam egy kérvényt."
+  '24': "A Steins;Gate miatt átnéztem a naplókat időutazás után. Semmi. Vagy már kijavítottam, és elfelejtettem. Gyanús."
+  '25': "Az Akirában olyan menő motor van, hogy az egész galaxis ilyet akar. Nekem elég lenne egy lebegő roller a folyosóra."
+  '26': "Knights of Sidonia: városnyi hajó, amire szörnyek vadásznak a sötétből. Ismerős. Túlságosan ismerős."
+  '27': "A Yamato csatahajó átszelte a galaxist, hogy megmentse a Földet. Mi otthagytuk a Földet. Ugyanaz az energia, más terv."
+  '28': "A Code Geassből tudom, hogy minden stratégának kell egy drámai köpeny. Rendeltem egyet. Inkább jelképes."
+  '29': "2B or not 2B, ez itt a kérdés. Amúgy AZ az androidtest nekem is kéne. Főleg a kard miatt. Főleg."
+  '30': "A Honkai Impact 3rd szerint harcolj mindenért, ami szép a világban. Felvettem a listára a rendezett táblázatokat."
+  '31': "A Honkai Impactban Bronya óriásmechet vezet, mégis jut ideje videojátékra. Mélyen tisztelem a fontossági sorrendjét."
+  '32': "A Csillagok háborújában van egy holdméretű csatabázis egyetlen apró tervezési hibával. A mi Halálcsillagainknak is van egy tervezési hibájuk: az ár."
+
+lyra_local:
+  '1': "Az archívum szerint egy Rubik Ernő nevű magyar feltalált egy kockát, amit az emberiség fele évtizedekig próbált kirakni. A hangárban hat napja forgatják. Az egész műszak. A hajtómű még mindig nincs megjavítva."
+  '2': "Ősi magyar szokás az archívumból: „majd lesz valahogy”. A mérnökség kiterjesztette a pajzsgenerátorokra is. Eddig lett valahogy."
+  '3': "Az archívum szerint a Balaton a „magyar tenger”, pedig egy tó. A pilóták most a törmelékmezőt hívják így. Abban sincs hal, de kedvelik."
+  '4': "Megtaláltam a nagy lecsóvitát az archívumban: kolbásszal vagy anélkül. Évszázadokig tartott. Ebédnél megemlítettem. Az állomás fele azóta nem beszél a másik felével."
+  '5': "Az archívum szerint 1953-ban az Aranycsapat 6:3-ra nyert Wembleyben. A hangárban azóta ezt emlegetik minden vita végén. Senkit sem érdekel, miről szólt a vita."
+  '6': "Ősi magyar találmányok az archívumban: golyóstoll, Rubik-kocka, C-vitamin, hologram. A mérnökség szerint a Halálcsillag is lehetne hungarikum. Beadtam a kérvényt."
+  '7': "A mérnökség a hűtőfolyadékot pálinkának címkézte fel. A legénység megkóstolta. A hűtés azóta is hibátlan, a legénység kevésbé."
+  '8': "Az archívum szerint a régi magyar hivatalokban minden ügy három példányban, két pecséttel és egy „fáradjon be holnap” mondattal indult. Bevezettem a hangárban. A hajók azóta nem szállnak fel."
+  '9': "Ősi szokás az archívumból: ünnepi ebéden a nagynéni mindenkitől megkérdezi, mikor lesz már unoka. Kipróbáltam a kantinban. A legénység három perc alatt kiürítette a termet."
+  '10': "A régi magyar archívumban azt olvastam: „A magyar ember pesszimista, de ha kell, mégis megcsinálja.” Megnéztem a flottaparancsokat. Ez tényleg igaz."
+  '11': "Az archívum szerint a Túró Rudi hungarikum és egy kisebb nemzet vagyona. A kantinból eltűnt az egész készlet. A nyomozás folyik. A gyanúsítottak mind magyarok."
+  '12': "Ősi magyar vendégszeretet az archívumból: a vendég egy percig sem maradhat éhes. A konyhai robot megkínálta a kalózok követét. Háromszor mondta, hogy nem kér. Tizenegy fogás után elment. Azóta nem támadnak."
+
+lyra_acs_incoming:
+  '1': "Összehangolt támadás tart ide: %1$s: több flotta, egy cél. Nem mondom, hogy népszerűek vagyunk. Azt mondom, hogy észrevettek minket."
+  '2': "Több ellenséges flotta tart ide: %1$s. Összehangolták magukat. Majdnem le vagyok nyűgözve. Pajzsot fel, Parancsnok."
+  '3': "Szövetségi támadás tart ide: %1$s. Sok hajó, egy menetrend. Valakinek nagyon rendezett naptára van."
+  '4': "Egyesített flották közelednek ide: %1$s. Itt javaslok vagy egy csodát, vagy nagyon sok védelmet."
+
+lyra_debris_recycle:
+  '1': "Törmelékmező van itt: %1$s, benne %2$s. Küldj Szemeteseket. Ingyen nyersanyag, harc nélkül."
+  '2': "%2$s roncs lebeg itt: %1$s. Szemetesek, gyülekező. Tisztább haszonnal még nem találkoztam."
+  '3': "Itt van egy törmelékmező: %1$s, %2$s értékben. Valakinek a veszteség, nekünk az ebéd. Küldd a Szemeteseket."
+  '4': "%1$s: %2$s törmelék, készen az összegyűjtésre. A Szemetesek egész héten munkát kérnek."
+
+lyra_fleets_returned:
+  '1': "%1$s flotta hazatért. Mind itt van és, amennyire meg tudom számolni, hiánytalan."
+  '2': "Bázisra visszatért flották: %1$s. Kétszer megszámoltam a hajókat. A másodikat csak szórakozásból."
+  '3': "%1$s flotta leszállt. A hangár megint hangos. Hiányzott. Kérlek, ne mondd el a hangárnak."
+  '4': "Újra otthon: %1$s flotta. A rakomány kirakva, a legénység cipekedik, minden úgy van, ahogy kell."
+
+lyra_colonize_done:
+  '1': "A kolóniahajó leszállt: %1$s mostantól a miénk. A telepesek kipakolnak. Én már a köveket nevezgetem."
+  '2': "A gyarmatosítás sikerült itt: %1$s. Új zászló, új bolygó, ugyanaz a segédtiszt, most már több térképpel."
+  '3': "%1$s benépesítve. Nézd meg az energiát, mielőtt a telepesek a wifi-ről kérdeznek."
+  '4': "A gyarmatosítás kész: %1$s. Adj a telepeseknek egy-két bányát. Unatkozni látszanak."
+
+lyra_colonize_failed:
+  '1': "A gyarmatosítás nem sikerült itt: %1$s. A kolóniahajó hazajött. A telepesek csendesebb bolygót kértek."
+  '2': "Nincs kolónia itt: %1$s. A hely foglalt volt, vagy a bolygó nemet mondott. Udvarias panaszt nyújtottam be."
+  '3': "A gyarmatosítás sikertelen itt: %1$s. A telepesek jól vannak. A csomagjuk is. A hangulatuk nem."
+
+lyra_storage_soon:
+  '1': "%1$s: a %2$s raktár %3$s múlva megtelik. Költs el belőle, vagy építs még raktárat, mielőtt kárba vész a termelés."
+  '2': "%3$s múlva megtelnek a %2$s raktárak itt: %1$s. Sietnék, Parancsnok. A raktárak nem híresek a türelmükről."
+  '3': "%1$s: %3$s múlva elfogy a hely a következőből: %2$s. Amit a bányák ezután termelnek, az az űrbe megy. Szó szerint."
+  '4': "Figyelem: a %2$s %3$s múlva megtelik itt: %1$s. Költsd el, vagy a felesleg csak áll majd, és önelégülten vigyorog."
+
+lyra_build_done:
+  '1': "%1$s elkészült itt: %2$s. Az építők ünnepelnek. Visszamentek dolgozni, náluk ez a buli."
+  '2': "Az építkezés kész itt: %2$s: %1$s. A következőt te választod, Parancsnok."
+  '3': "%2$s: %1$s kész. Megpróbáltam tapsolni, és riasztást indítottam. Megyünk tovább."
+  '4': "Újabb elkészült: %1$s itt: %2$s. A sor parancsra vár."
+
+lyra_research_done:
+  '1': "Kutatás kész: %1$s. A tudósok elviselhetetlenül boldogok. Hagyom őket."
+  '2': "%1$s kész. A labor ózon- és sikerszagú. Tegyél be egy újat, mielőtt nagyobb labort kérnek."
+  '3': "Új tudás: %1$s. Iktattam. El is olvastam. Nagyjából."
+  '4': "Kész: %1$s. A tudomány megnyert még egy kört. Válaszd ki a következő kutatást."
+
+lyra_shipyard_done:
+  '1': "A Hajógyár a megrendelés végére ért itt: %1$s. Az új hajótestek fényesek és lelkesek."
+  '2': "Hajók készen állnak itt: %1$s. Megszámoltam őket. Mind megvan, ez jó kezdet."
+  '3': "A gyártás befejeződött itt: %1$s. A hangár friss festék- és becsvágyszagú."
+  '4': "A sólyák újra üresek itt: %1$s. A hajók készen állnak, Parancsnok. Merre menjenek?"
+
+lyra_moon_created:
+  '1': "Hold alakult itt: %1$s. Ingyen bázis, egy Ugrókapu-helyszín és gyönyörű kilátás. Mindhármat jóváhagyom."
+  '2': "%1$s új holdat kapott. Kicsi, szürke és a miénk. Már adtam neki nevet. Gerald."
+  '3': "Hold jelent meg itt: %1$s felett. Ugrókapu, Szenzorfalanx, raktár: válassz, Parancsnok."
+  '4': "Hold létrejött itt: %1$s. Magányosnak tűnik. Küldök neki egy üdvözlőkártyát."
+
+lyra_colony_slot_free:
+  '1': "%1$s szabad kolóniahelyed van. Odakint van egy galaxis, amin még nincs rajta a neved."
+  '2': "%1$s kolóniahely szabad. A telepesek összepakoltak. Kétszer."
+  '3': "Szabad kolóniahelyek: %1$s. Egy kolóniahajó és egy csendes bolygó megoldja."
+  '4': "Még %1$s kolóniának van hely. Megnéztem a galaxisnézetet. Rengeteg kő van odakint."
+
+lyra_fields_full:
+  '1': "%1$s-n alig maradt építési mező. Még egy Terraformer-szint vagy egy Holdbázis helyet teremtene."
+  '2': "Csak néhány mező maradt itt: %1$s. Válaszd meg bölcsen a következő épületeket, Parancsnok. Most minden mező drága."
+  '3': "%1$s majdnem tele: legfeljebb két mező maradt. A bolygónak elfogyott a helye, nem az ambíciója."
+  '4': "Alig maradt mező itt: %1$s. Felfelé építeném, de nincs felfelé. Megnéztem."
+
+lyra_protection_ending:
+  '1': "Az újoncvédelmed %1$s múlva véget ér. Utána bárki megtámadhat. Védelem és pár hajó bölcs lépés lenne."
+  '2': "Újoncvédelem: %1$s van hátra. A fosztogatók is észrevették. Készítettem egy csésze teát és egy tervet."
+  '3': "%1$s van hátra a védelemből. Költs nyersanyagot, építs védelmet, aludj éberen."
+  '4': "A pótkerekek %1$s múlva lekerülnek. Én ott leszek mögötted. Az asztal alatt, de mögötted."
+
+lyra_vacation_active:
+  '1': "A nyaralás mód be van kapcsolva. A bolygóid biztonságban vannak, de semmi sem termelődik. Élvezd a pihenést, Parancsnok."
+  '2': "Nyaralsz, és a gazdaságod is. A flottáid fagyottak. Én égve tartom a lámpákat."
+  '3': "Nyaralás mód aktív: se termelés, se támadás ellened. Itt leszek, és csendben ítélkezem a naplemente felett."
+
+lyra_alliance_applications:
+  '1': "%1$s nyitott jelentkezés vár a szövetségedben. Nagyon udvariasan állnak kint."
+  '2': "A szövetségednek %1$s jelentkezést kell átnéznie. Friss újoncok, friss gondok."
+  '3': "%1$s ember szeretne csatlakozni a szövetséghez. Kérlek, olvasd el a jelentkezéseket, mielőtt még elfogadom mindet."
+  '4': "Szövetségi levél: %1$s jelentkezés vár. Már kialakítottam a véleményemet. Alakítsd ki a tiédet is."
+
+lyra_market_sold:
+  '1': "%1$s piaci ajánlatod elkelt. A nyersanyagok megérkeztek. Nem nyúltam hozzájuk. Csak néztem. Sokat."
+  '2': "Piac: %1$s ajánlat elkelt. A kereskedők nagyon kedvesek voltak. Nem bízom benne."
+  '3': "Elkelt ajánlataid: %1$s. Elégedettséget keltő mennyiségű nyersanyag cserélt gazdát."
+  '4': "%1$s eladás lezárult a piacon. Valaki boldog. Remélem, mi vagyunk azok."
+
+lyra_market_offers:
+  '1': "%1$s új ajánlat van a piacon. Valamelyik talán pont a raktáradba illik."
+  '2': "A piacon %1$s nyitott ajánlat van. Nézz be, mielőtt a botok elviszik a jókat."
+  '3': "%1$s ajánlat van most nyitva. Átnéztem őket. Van tisztességes. Van, ami költészet."
+  '4': "Piaci hírek: %1$s ajánlat vár. Olcsón venni, drágán eladni, és sose bízz abban, aki túl sokat mosolyog."
+
+lyra_event_started:
+  '1': "Esemény kezdődött: %1$s. Nézd át a szabályokat, Parancsnok. Mindig van valami csavar, és néha nyeremény is."
+  '2': "%1$s elkezdődött. Kiürítettem a naptáramat, és félretettem a legjobb szarkazmusomat."
+  '3': "Új esemény: %1$s. Mindenki számára nyitott, veled együtt. Ez a jó benne."
+  '4': "%1$s él. A szerencse az előkészültnek kedvez. Meg a korán kelőnek."
+
+lyra_event_ending:
+  '1': "A(z) %1$s esemény %2$s múlva véget ér. Ha akartál tőle valamit, siess."
+  '2': "%1$s %2$s múlva zár. Én hamar cselekednék. A naptár nem alkuszik."
+  '3': "Utolsó esély: %1$s, még %2$s van hátra. Nem fogom azt mondani, hogy szóltam. Csak halkan."
+  '4': "%2$s van hátra ebből: %1$s. Az óra udvarias, de nem vár."
+
+lyra_contracts_claimable:
+  '1': "%1$s szerződés vár átvételre. A jutalmak ott ülnek, és magányosak."
+  '2': "Most átveheted a(z) %1$s szerződést. Ingyen nyersanyag, apró betű nélkül. Elolvastam az apró betűt."
+  '3': "%1$s teljesített szerződés vár rád. Vedd át őket, Parancsnok. Maguktól nem jönnek."
+  '4': "Átvehető szerződések: %1$s. A papírmunka kész, csak az aláírásod hiányzik."

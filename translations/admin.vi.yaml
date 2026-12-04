@@ -2300,3 +2300,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Độ trễ Sảnh chiến đấu"
 se_battlehall_delay_info: "Số giờ một trận chiến bị ẩn sau khi kết thúc trước khi xuất hiện trong Sảnh chiến đấu (mặc định 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "Bật LYRA"
+se_lyra_enabled_info: "Trợ lý chỉ có văn bản, bình luận về đế chế: tấn công, quét, trận chiến, mẹo và vài câu tán gẫu. Người chơi có thể giảm hoặc tắt trong cài đặt. Tắt: cô ấy bị ẩn."

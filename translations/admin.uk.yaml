@@ -2300,3 +2300,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Затримка зали битв"
 se_battlehall_delay_info: "Скільки годин битва залишається прихованою після завершення, перш ніж з'явитися в залі битв (за замовчуванням 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA ввімкнена"
+se_lyra_enabled_info: "Текстова ад'ютантка, яка коментує імперію: атаки, сканування, битви, поради та випадкові репліки. Гравці можуть приглушити або вимкнути її у своїх налаштуваннях. Вимк.: її приховано."

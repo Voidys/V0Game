@@ -2300,3 +2300,8 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Verzögerung Kampfhalle"
 se_battlehall_delay_info: "Stunden, die eine Schlacht nach ihrem Ende versteckt bleibt, bevor sie in der Kampfhalle erscheint (Standard 6)"
+
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA aktiv"
+se_lyra_enabled_info: "Eine reine Text-Adjutantin, die das Imperium kommentiert: Angriffe, Spähberichte, Kämpfe, Tipps und ab und zu ein Seemannsgarn, Arr. Spieler können sie in ihren Einstellungen leiser stellen oder ausschalten. Aus: Sie wird ausgeblendet."

@@ -1,0 +1,607 @@
+# LYRA, die optionale Adjudandin (Universumsfunggtion "lyra_enabled"): ihre ogerfränggischen Zeilen, a Map bro Thema.
+# Domain LYRA, geladen mit $LNG->includeData(['LYRA']). Blatzhalter im sprintf-Schdil: %1$s = Blanet, %2$s = Rohschdoff,
+# nur in den Themen, die sie erlaubn. LYRA is a Name und wird nie übersetzd.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "LYRA wegschiggn"
+lyra_ui_dismiss: "Verwerfn"
+lyra_ui_got_it: "Basd scho"
+lyra_ui_settings_link: "LYRA-Eischdellungen"
+lyra_ui_title: "Nachrichd vo da LYRA, deiner Adjudandin"
+lyra_ui_cat_threats: "Bedrohungne"
+lyra_ui_cat_threats_help: "Feindliche Floddn, Verbandsangriffe und Ragetn im Anflug und fremde Sonden."
+lyra_ui_cat_combat: "Gambf"
+lyra_ui_cat_combat_help: "Gambfergebnisse, lohnende Drümmerfelder und Dibbs vor am Angriff."
+lyra_ui_cat_fleets: "Floddn"
+lyra_ui_cat_fleets_help: "Hamgekehrte Floddn, Expeditionsergebnisse, ang'kommene Dransborde und Golonisierungne."
+lyra_ui_cat_economy: "Wirdschafd"
+lyra_ui_cat_economy_help: "Enegiedefizite und volle oder bald volle Lager auf all deine Blanetn."
+lyra_ui_cat_construction: "Bau"
+lyra_ui_cat_construction_help: "Fertige Gebäudne, Forschungne und Schiffe und leere Bauschlaufn."
+lyra_ui_cat_empire: "Imberium"
+lyra_ui_cat_empire_help: "Neue Golonien und Monde, freie Golonieplädze, volle Blanetn, Schudz und Urlaub."
+lyra_ui_cat_community: "Community"
+lyra_ui_cat_community_help: "Allianzbewerbungne, Margtverkäufe und -angebode, Ereignisse und Aufdräche."
+lyra_ui_cat_briefing: "Rückkehr-Briefing"
+lyra_ui_cat_briefing_help: "A kurze Zusammafassung vo dem, was in deiner Abwesenheid bassierd is."
+lyra_ui_cat_reactions: "Reagdionen"
+lyra_ui_cat_reactions_help: "Kommentare zu abgebrochenen Bauten, umbenannden oder aufgegebenen Blanetn und neuen Allianzn."
+lyra_ui_cat_smalltalk: "Schmoltalk"
+lyra_ui_cat_smalltalk_help: "Begrüßungne, Nachtbemerkungne, Feierdäche und Kommentare zu Seidn, die du aufmachsd."
+lyra_ui_cat_random: "Zufällige Sprüch"
+lyra_ui_cat_random_help: "Witze, Filmreferenzn und Drivia aus den Erdarchiven ab und zu."
+lyra_ui_cat_idle: "Leerlauf-Sprüch"
+lyra_ui_cat_idle_help: "A Spruch, wennsd a weng untädig warsd."
+lyra_ui_group_info: "Infos"
+lyra_ui_group_chatter: "Gschmarri"
+lyra_ui_preset_label: "Voreischdellung"
+lyra_ui_preset_off: "Aus"
+lyra_ui_preset_informative: "Nur Infos"
+lyra_ui_preset_balanced: "Ausgewogn"
+lyra_ui_preset_chatty: "Gschwädzich"
+lyra_ui_preset_everything: "Alles"
+lyra_ui_preset_custom: "Eigene"
+lyra_ui_gap_label: "Gschmarri-Bause"
+lyra_ui_gap_help: "Imberiumsberichde werdn nie verzögerd."
+lyra_ui_minutes: "%1$s Min."
+lyra_ui_history: "Letzde Nachrichdn"
+lyra_ui_history_empty: "Noch kane Nachrichdn."
+lyra_ui_briefing_title: "Wie du weg warsd"
+lyra_ui_briefing_attacks: "%1$s Angriffe auf deine Blanetn"
+lyra_ui_briefing_battles: "%1$s Schlachdn gschlogn"
+lyra_ui_briefing_expeditions: "%1$s Expeditionen zurück"
+lyra_ui_briefing_fleets: "%1$s Floddn hamgekehrd"
+lyra_ui_briefing_builds: "%1$s Gebäudne fertich"
+lyra_ui_briefing_research: "%1$s Forschungne fertich"
+lyra_ui_briefing_resources: "Etwa %1$s Rohschdoffe brodudiert"
+lyra_ui_link_overview: "Übersichd"
+lyra_ui_link_report: "Berichd"
+lyra_ui_link_galaxy: "Galaggsie"
+lyra_ui_link_resources: "Rohschdoffe"
+lyra_ui_link_buildings: "Gebäudne"
+lyra_ui_link_research: "Forschunk"
+lyra_ui_link_shipyard: "Schiffswerfd"
+lyra_ui_link_fleet: "Flodde"
+lyra_ui_link_alliance: "Allianz"
+lyra_ui_link_market: "Margtplatz"
+lyra_ui_link_events: "Ereignisse"
+lyra_ui_link_contracts: "Wochenaufdräche"
+lyra_ui_link_messages: "Nachrichden"
+lyra_ui_in: "in %1$s"
+lyra_ui_status_1: "Alle Systeme normal. Meischdens."
+lyra_ui_status_2: "Nix brennd. Hab zweimal nachgschaud."
+lyra_ui_status_3: "Bereid, Commander. Gell?"
+lyra_ui_status_4: "Ruh an allen Fronden. Ich drau dem ned."
+lyra_ui_status_5: "Sensorn grün. Kaffeemaschin orange."
+lyra_ui_status_6: "Kane Alarme. Ich üb, beschäfdigt auszuschaua."
+lyra_ui_status_7: "Ich schau in Himmel, damit du ned musst."
+lyra_ui_status_8: "Alles unter Kondrolle. Angeblich."
+
+lyra_attack:
+  '1': "Feindliche Flodde im Anflug auf %1$s. Basd scho. Alles bestens. Ich leid mei Banik grad auf die Schildgeneradorn um."
+  '2': "ROTALARM. Endschuldigung. Rotalarm. Do fliecht aner mid üblen Absichdn und noch übleren Manieren auf %1$s zu."
+  '3': "Angriff auf %1$s! Ich hab a geharnischde Nachrichd aufgsetzd. Die Werteidigung hab ich vorsichdshalber a scharf gmachd, falls Worde ned reichn."
+  '4': "Feindflodde nähert sich %1$s. Empfehlung: Schilde hoch, Fracht verschdeggn, Adjudandin unterm Disch."
+  '5': "Angriff auf %1$s. Ich ge ned in Banik. Ich rechn bloß sakrisch schnell in alle Richdungne gleichzeidich."
+  '6': "Feindflodde im Anflug auf %1$s. Ich hab ihre Ganonen zählt. Dann hab ich aufghörd zu zähln, zu meim eichenen Wohl."
+  '7': "Commander! Do will aner was von %1$s und hat sich ned amal ang'meldt. Unhöflich. Und gfährlich. Vor allem gfährlich."
+  '8': "Angriffswarnung für %1$s. Wenn die Flodde wegkann, wär etz a schöner Zeidpunkd. Blanetn könna ned wech. Ich hab nachgschaud."
+  '9': "Feindschiffe auf'm Weech nach %1$s. Ich hab drei Bläne: werteidichn, evagguiern und sich hinterm Mond verschdeggn. Ich empfehl die ersdn zwa."
+  '10': "Feinde im Anflug auf %1$s. Was im Lager liegd, is der Grund, warum se kommen. Gib's aus oder flieg's naus, Commander."
+
+lyra_missile:
+  '1': "Ragetn im Anflug auf %1$s! Ich ka se ned aufhaltn. Ich ka dir nur sakrisch laut sagn: RAGETN IM ANFLUG."
+  '2': "Interplanetarragetn sin unterwegs nach %1$s. Abfangragetn, Commander, wenn du welche hasd. Ich halt solang dein Kaffee."
+  '3': "Ragetn im Anflug auf %1$s. Ich hab die Einschlagzeid und mein Angschdbegl berechnet. Beides is erschreckend gnau."
+  '4': "Do hat aner Ragetn auf %1$s abgfeuerd. Des is in kaner Sprach, die ich kenn, a Begrüßung, und ich kenn a baar."
+
+lyra_spied_on:
+  '1': "Mer worn gscandt auf %1$s. Do schaud aner Schaufenster, Commander. Sperr zu oder schaff die Wertsachen weg."
+  '2': "Sondenalarm: a Fremder hat si %1$s genau angschaud. Auf's Schaua folgd meischdens a Besuch."
+  '3': "Do hat aner auf %1$s rumgschnüffeld. Unhöflich. Tibb: Werteidigung hoch oder Flodde naus, eh se wiederkommen."
+  '4': "Mer worn gscandt auf %1$s. Ich hab gwunken. Ich glaub, die ham ned zurückgwunken."
+  '5': "Aner woaß etz, was auf %1$s liegd. Schaun mer, dass es weniger is, als se hoffn."
+
+lyra_combat_won:
+  '1': "Schlachd gwonna, Commander. A paar Schiffe weniger, aber's Feld gehörd uns. Nehm ich."
+  '2': "Sieg, mid nur a kleina Rechnung dro. Ich hab den Berichd poliert und an die Brüggnwand ghefded."
+  '3': "Mer ham gwonna. A paar vo uns sin ned hamkomma, und ich hab ihre Namen aufgschriem. Leise."
+  '4': "Gudes Ergebnis. Ned perfeggd, aber gud. Die Crew feierd, und ich hab a Extra-Kaffeeration genehmichd. Bloß a anne."
+  '5': "Widder a Schlachd gwonna. Die Flodde werd gud, Commander. Du a."
+
+lyra_combat_won_costly:
+  '1': "Mer ham gwonna, aber's hat uns deier kosd. A Sieg mid a ganz langa Rechnung dro."
+  '2': "Schlachd gwonna. Viele Schiffe ham's ned gschafft. Ich zähl's als Sieg, aber leise."
+  '3': "Sieg, aber deier. Nächsdes Mal a baar Ganonen mehr oder erschd a Schbionagesonde?"
+  '4': "Mer ham's Feld ghalten und viele Rümpfe verlorn. Hat sich's glohnd? Ich rechn noch."
+
+lyra_combat_triumph:
+  '1': "Des war brudal, Commander. Du hasd ihnen zeigd, wer der Chef is. Den Berichd lass ich einrahma."
+  '2': "Ihre Flodde kam stolz rein und is als Drümmer wieder naus. Rescheikler, ihr wisst, was zu dun is."
+  '3': "Ich hab die Schlachd dreimal abgspielt. Für die Forschung. Hauptsächlich aus Freude."
+  '4': "Totale Vernichdung, und jedes unsrer Schiffe is hamgekomma. Ich dät mich fei erbarmen, aber ich hab nachgschaud, und ich erbarm mich ned."
+  '5': "Irgendwo dud etz aner an ganz zornicha Nachrichd dibbn. Ich hoff, sie geht an uns."
+  '6': "Sieg, Commander. Kane Verluste bei uns. Ich versuch sakrisch, ned überheblich zu sein. Ich scheider."
+
+lyra_combat_crushed:
+  '1': "Des war... a ganze Menge Drümmer. Unsere. Nennen mer's a Lerneffegd. Gell?"
+  '2': "Ich hab den Berichd zweimal gläsen. Beim zweidn Mal wird er ned besser."
+  '3': "Mer ham a Flodde verlorn und Weisheid gwonna. Der Wechselkurs war scheißlich."
+  '4': "Nächsdes Mal erschd a Schbionagesonde. Oder der Simulador. Oder wirglich irchendwas anders zuerschd."
+  '5': "Ich wein ned. Die Sensorn laufen aus. Alle."
+  '6': "Ich schau nach, ob die Schiffe versichert warn. Außerdem melden se si nimmer."
+
+lyra_combat_bloodbath:
+  '1': "Kaner hat do gwonna. Des Drümmerfeld hat gwonna. Es schaud sakrisch zufriedn aus."
+  '2': "Beide Seiden ham alles verlorn, was zählt hat. Die Rescheikler feiern a Party."
+  '3': "Des war ka Schlachd, des war a Abrissweddbewerb. Alle ham si qualifiziert."
+  '4': "So viele Schiffe, so viel Drümmer. Wenn mich aner sucht: Ich zähl die Wracks. Des dauert a weng."
+
+lyra_defense_held:
+  '1': "Se san kumma, ham gschossn, und sin mid nix wieder ab. Die Werteidigung hat ghalten, Commander!"
+  '2': "Angriff abgwehrd. Wer die Werteidigung baud hat, verdient a Medallie. Warsd du. Do is deine Medallie."
+  '3': "Die Plünderer sin an unserm Blaneten abgebrallt. Ich dät gern ihrn Berichd lesn. Der is bestimmt kurz."
+  '4': "Werteidigung hat ghalten. Des müssen die Angreifer ihrer Adjudandin erklärn."
+  '5': "Mer worn angegriffn und der Blanet is gschdandn. Ich lieb's, wenn a Plan einfach do rumsitzd und funggtionierd."
+
+lyra_transport:
+  '1': "A Dransporter is auf'm Weg nach %1$s. Gratis Rohschdoffe! Oder a ganz aufwändiche Falle. Ich nehm Opdimismus."
+  '2': "Lieferung im Anflug auf %1$s. Ich hab den Landeblatz freigräumt und so dua, als wär ich ned aufgregt."
+  '3': "Aner schiggd Fracht nach %1$s. Aner mechd uns. Schreib dir des auf. Eigendlich hab ich's scho."
+  '4': "A Dransporter im Anflug auf %1$s. Ich hab'n zweimal auf Fallen gscandt. Er schaud immer noch wie a Gschenk aus."
+  '5': "Fracht für %1$s von a freundlichen Hand. Ich hab a Dankeschön-Karte vorbereid. Sie is bloß a weng sarkasdisch."
+
+lyra_first_colony:
+  '1': "%1$s is unser! Unsre allererschde Golonie. Ich hab scho drei Felsn davon benannd. Frag ned, welche."
+  '2': "Erschde Golonie gründed: %1$s. A Blanet is a Dahaam, zwa Blanetn sin a Imberium. Ich aggdualisier die Karde mid a ganz klana Fahne."
+  '3': "Willkomma auf %1$s, unsrer erschdn Golonie. Die Siedler packn aus. Ich dua so, als wärn die Felsn do ned kleiner, als erwarded."
+  '4': "%1$s is besiedeld. Commander, mer sin offiziell a Imberium. A winzichs. Mid Ehrgeiz."
+
+lyra_new_colony:
+  '1': "%1$s golonisierd. In dem Tembo brauch ich bald a größere Karde. Und a Gehaldserhöhung."
+  '2': "Neue Golonie: %1$s. Die Siedler ham gfragd, ob's do WLAN gibd. Ich hab ja gsagd. Bitte bau a WLAN."
+  '3': "Fahne auf %1$s gsetzd. Die Fahne is a weng schief. Ich find des charmand, basd scho."
+  '4': "%1$s is besiedeld. Ich hab den Babierkram erledichd, a baar Felsn benannd und die Golonisden zum Glüggschein befohln."
+  '5': "Widder a Welt: %1$s. Die Galaggsiekarde fängd an, wie unsre auszuschaua. Ich bin zufriedn und a weng schwindlich."
+
+lyra_expedition_loot:
+  '1': "Die Expedition hat was mitbrachd, Commander! Ich hab a Regal freigmachd. Und a zweids, falls was is."
+  '2': "Die Flodde hat dadraußn was gfunden. A echder Fund. Ich brauch kurz a Momend."
+  '3': "Seldener Fund auf der Expedition! Die Dunkelheid hat amal was zurückgebn. Ich schreib des Dadum auf."
+  '4': "Expeditionsberichd: Fracht, sakrisch willkomma, a weng leuchdend. Ich hab der Crew gsagd, se solln ned dro schlecka."
+  '5': "Se san mid vollen Lagerräumen und a Gschichd hamkomma. Ich hab erschd amal um die Gschichd gebeedn."
+
+lyra_expedition_failed:
+  '1': "Die Expedition is mid nix zurückkomma. Die Crew sachd, die Aussichd war schön. Ich sag, die Aussichd war umsonsd."
+  '2': "Expedition gscheidert. Der Käbdn hat mich gebeedn, es ned zu erwähna. Ich erwähn's."
+  '3': "Nix gfunden auf der Expedition. Ned amal a Brösl. Ich hab scho a klans Willkomma-Banner bereid ghabt."
+  '4': "Die Expedition kam mid leeren Händn zurück. Die Crew hat an Stan mitbrachd. Is ka wertvoller Stan. Se ham'n drotzdem benannd."
+  '5': "Expeditionsberichd: nix. Kane Rohschdoffe, kane Schiffe, ned amal a gude Gschichd. Der Weldraum war ned in Geblaune."
+  '6': "Unsre Schiffe sin entweder mid vollen Tanks voll Endtäuschung zurück oder gor ned. Versuch's nochmal, Commander. Die Dunkelheid is launisch."
+
+lyra_energy:
+  '1': "%1$s verbrauchd mehr Strom, als's macht. Die Minen arbeitn bei Kerzenlichd. Bau halt a Kraftwerg."
+  '2': "Enegiedefizit auf %1$s. Ich hab sogar mein eichenen Bildschirmschoner abgschaltd. Hat nix gholfn."
+  '3': "%1$s läufd auf Dambf und gudem Willn. Mehr Dambf."
+  '4': "Commander, %1$s sitzd widder im Dunkeln. Ich sag ned, dass des schlechdes Management is. Des Stromnetz sachd's."
+  '5': "Enegiebericht für %1$s: negadiv. Managementbericht: ausständich. Ich bin höflich."
+  '6': "Ich hab dir a Diagramm für %1$s gmalt, Commander: Kraftwerge machn Enegie, Minen fressn Enegie. Mid Buntstifdn, damit's glar is."
+  '7': "Muddige Schdradegie auf %1$s, Commander: mehr Verbraucher als Strom. Die Historiker wern's mudig nenna. Die Ingenieure ham andre Wörder."
+  '8': "%1$s zieht mehr Strom, als's macht, und jede Mine dort werd langsamer. A Level oder zwa Solahrkraftwerg dädn's richdn."
+  '9': "%1$s hat negadive Enegie erreichd. Beeindruggend. Die Physig reicht a Beschwerde ein."
+  '10': "Auf %1$s flackerd's Lichd jedes Mal, wenn a Mine ansdarded. Ich nenn's etz die Disco. Bau bidde a Kraftwerg."
+
+lyra_storage:
+  '1': "Des %2$s-Lager auf %1$s is voll. Alles andre, was mer abbaun, is etz offiziell Dekoration."
+  '2': "Auf %1$s passd ka Gramm %2$s mehr rein. Ich hab's brobierd. Ich hab mich auf'n Deckel gsetzd."
+  '3': "Die %2$s-Lager auf %1$s sin voll. Der Übaschuss sitzd nur do rum und beurdeilt uns."
+  '4': "Des %2$s-Lager auf %1$s is bis obn voll. Die Minen grabn weiter, des Lager sachd nee."
+  '5': "%1$s hat kan Plaz mehr für %2$s. Bau mehr Lager oder gib was aus. Ich heb's ned in meim Cache auf."
+  '6': "Volles %2$s-Lager auf %1$s. Jede Schdund so is Brodugtion, die ins All gschmissn werd. Wördlich."
+
+lyra_tip_buildings_idle:
+  '1': "Die Bauschlaufe is leer auf: %1$s. Minen baun sich ned von alleene aus. Ich hab gfragd."
+  '2': "Nix wird gebaud auf: %1$s. Die Arbeiter schbieln Karden. Gib ihnen a Mine zum Ausbaun."
+  '3': "Bau im Leerlauf auf: %1$s. A Minenlevel jetzd is heid Abend Rohschdoff in deiner Dasche."
+  '4': "Kaa Bauvorhaben auf: %1$s. A Raumschiffwerfd, a Forschungslabor oder a Lagerlevel schadd ned. Labore sin schön."
+  '5': "Bautrubbs im Leerlauf auf: %1$s. Ich schlag was mid Wändn vor. Oder an Deuderiumsyndhedisierer. Syndhedisierer sin schön."
+
+lyra_tip_research_idle:
+  '1': "Deine Forschung sitzd rum. Jede Schdund ohne Brojegd is Wissenschafd, die auf'm Disch liegn bleibd."
+  '2': "Die Wissenschafdler starrn auf a leere Dafel. Such a Forschung aus, Commander, eh se a Band gründn."
+  '3': "Es läufd kane Forschung. Die Labormäntl sammeln Staub, Commander."
+  '4': "Forschung: leer. Wissenschafd bassierd ned von alleene. Ich hab die Logs gebrüfd."
+
+lyra_tip_shipyard_idle:
+  '1': "Die Schiffswerfd auf %1$s is ruhig. A baar Rümpfe am Band halden die Blünderer ehrlich."
+  '2': "Leere Hellinge auf %1$s. Sogar ans Begleidschiff is besser als kans."
+  '3': "Nix auf den Hellingen von %1$s. A klane Flodde etz heißd weniger Blünderer später."
+  '4': "Die Schiffswerfd auf %1$s sammeld Staub. Kleine Dransporter, Leichde Jäger, Rescheikler: jedes davon schlägd Staub."
+
+lyra_tip_attack_unscouted:
+  '1': "Angriff ohne frischn Schbionagebericht, Commander? Muddig. Erschd a Sonde dät uns sagn, was dord wardet."
+  '2': "Flodde auf an Blaneten gschiggd, den mer heid ned gscandt ham. Wenn's gud geht, war's Mud. Wenn ned, a Lehre."
+  '3': "Dibb von deiner Adjudandin: erschd schbioniern, dann angreifn. Sonden sin billich, Schiffe ned."
+
+lyra_cancelled:
+  '1': "Abgebrochn. Des war a deierer Sinneswandel, Commander."
+  '2': "Abgebrochn. Ned alle Rohschdoffe sin zurückkomma. Manche sin einfach gangen. Für immer."
+  '3': "Auftrag abgebrochn. Die Arbeiter legn ihr Werkzeuch ganz, ganz langsam hin und schaun dich dabei an."
+  '4': "Und scho is a Brojegd dod. Ich zünd a klans virduelles Kerzle an."
+
+lyra_planet_renamed:
+  '1': "A neier Name? Schön. Viel besser als des, was ich privad gsachd hab."
+  '2': "Umbenannd. Ich aggdualisier die Karden, die Archive und mein winzichn persönlichn Fanklub."
+  '3': "Neier Blanetname vermerggd. Die Briefdräger sin informierd. Die Briefdräger sin verwirrd."
+  '4': "Rebranding vom Blaneten, Commander? Muddig. Ich bin für Mud. Ich bin a für Kuchn."
+
+lyra_planet_abandoned:
+  '1': "Mer ham a Golonie zurückglassn. Ich hab die Namen von all ihren Felsn aufghobn. Fürn Fall der Fälle."
+  '2': "Golonie aufgegebn. Die Lichder gingen aus, ans nach'm andern. Ich hab jedes ang'schaud."
+  '3': "Ans weniger auf der Lisde. Ich bin ned draurich. Ich lass bloß a ganz langs draurichs Unterbrogramm laufn."
+
+lyra_alliance_created:
+  '1': "A Allianz! Freunde! Verbündete! Ausschüsse! Ach nee. Ausschüsse."
+  '2': "Unsre eichene Allianz. Ich hab a Fahne endworfn. Sie is größdendeils mei Gesichd. Mer könna drüber rädn."
+  '3': "Allianz gegründed. Erschde Regel: Ich sitz im Rad. Zweide Regel: Ich führ's Brodogoll."
+
+lyra_welcome_back:
+  '1': "Ja, wer is denn do widder, Commander. Hasd gedauerd. Die Minen ham weiter gschafft. Ich hab weiter zähld. Kaner sonsd is kumma."
+  '2': "Der Commander kehrd zurück! Ich hab scho angfangd, deine Reden selber zu hälden. Die Crew sachd, ich bin besser."
+  '3': "Dache ohne Befehle. Ich hab's Archiv zweimal umgräumd und an Mond nach dir benannd. Aus Drotz."
+  '4': "Willkomma zurück, Commander. Dein Schduhl schdehd genau do, wo du'n verlassn hasd. Ich hab nachgschaud. Jede Schdund."
+
+lyra_long_session:
+  '1': "Du bisd scho schdundenlang am Kommando. Ich sag ned, mach a Bause. Ich sag, der Schduhl fängd an, sich zu beschwern."
+  '2': "Lange Schichd. Denk ans Drinkn. Ich dät dir was gebn, aber ich bin größdendeils Sofdware."
+  '3': "Die Sonden ham a Wedde laufn, wann du dich ausloggsd. Ich hab auf \"nie\" gsetzd."
+  '4': "Commander, du bisd scho sakrisch lang do. Sogar Biraden machen Bausen. Wahrscheinlich. Ich hab noch kan schlafn sehn."
+  '5': "Schdundenlang am Kommando. Deine Blanetn überlebn a baar Minuten ohne dich, versprochn. Reck dich. Ich pass auf."
+  '6': "A lange Sidzung. Ich hab's vorerschd unter \"Hingabe\" abgeleechd. Irchendwann wandert's unter \"Sorge\"."
+
+lyra_night:
+  '1': "Es is mitten in der Nachd, Commander. Die Sterne sin draußn, die Crew schläfd, und du gibsd immer noch Befehle. Respegd."
+  '2': "Nachdschichd. Sogar die Abbautrubbs sin in den Ruhemodus gwechseld. Du ned."
+  '3': "Um die Uhrzeid sin nur noch du, ich und die Kaffeemaschin wach. Die Kaffeemaschin verlierd."
+  '4': "Widder spät. Die Floddn brauchn dich ned, um beim Fliegn zuzuschaun. Ich schau zu. Du kannsd schlafn. Soll schön sein, hör ich."
+
+lyra_holiday_christmas:
+  '1': "Frohe Weihnachdn, Commander! Ich hab Lichder an den Schildgeneradorn ghängd. Die Technig sachd, des is \"keine Dekoradion\". Etz is es ans."
+  '2': "Frohes Fesd! Die Crew wollde Schnee. Ich hab ihnen an Berichd über interschdellaren Staub gschiggd. Fasd des Gleiche."
+  '3': "Schöne Feierdäche! Ich hab dir a klans Frachdbaggl eingebagd. Es is leer. Der Gedanke zählt, wie mer sachd."
+
+lyra_holiday_new_year:
+  '1': "Prosichd Neijahr, Commander! Mein Vorsadz: weniger Explosionen. Deiner: mehr Golonien. Abgmachd?"
+  '2': "Widder a Jahr zwischn den Sternen. Ich hab jedes Log gsichert, falls des so aufregend wird wie's letzde."
+  '3': "Neis Jahr, neie Flodden-Befehle. Ich hab an Countdown laufn. Is größdendeils für die Show. Ich mog die Zahln."
+
+lyra_holiday_halloween:
+  '1': "Fröhliches Halloween, Commander! Ich hab an Kürbis in's Sensorlog gschnitzd. Er schaud sakrisch wie die Galaggsieansichd aus. Zufall."
+  '2': "Halloween auf der Erd hieß Kosdüme und Süßes. Do draußn heißd's jeden Dach Biraden. Ich hab mich als Firewall verkleidd."
+  '3': "Süßes oder Saures! Des Süße is a sauberer Schlachdberichd. Des Saure is, dass ich'n noch ned gläsen hab."
+
+lyra_holiday_april_fools:
+  '1': "Dringender Berichd: Die Biraden ham sich ergebn und Blumen gschiggd. April, April. Bidde senk die Waffn."
+  '2': "Commander, jeder deiner Blanetn is etz a Feld größer. April, April. Wär schön."
+  '3': "Eilmeldung: A Dodesschdern hat grad neben dem Hamatblaneten gebarkd. April, April. Ich hab nachgschaud. Zweimal. Mid Lubbe."
+
+lyra_page_galaxy:
+  '1': "So viele Sterne, so viele Blanetn, die uns noch ned gehörn."
+  '2': "Schaud mer widder die Galaggsiekarde an? Ich hab die Systeme zähld. Zweimal. Es worn ned weniger."
+  '3': "Jeder leere Blatz auf der Karde is a Golonie, die drauf wardet. Oder a Falle. Meischdens a Golonie."
+
+lyra_page_fleet:
+  '1': "A Reise gblant? Bidde bring die Schiffe im Zusdand zurück, wie de se griegd hasd."
+  '2': "Flodden-Kommando. Mei Lieblingsordd zum Sorgn machn."
+  '3': "Denk dro: A Flodde im Flug is a Flodde, die dahaam ned angegriffn werdn ka. A klans Drösdle, aber a Drösdle."
+
+lyra_page_market:
+  '1': "Der Margd. Wo jeder a Gewinner is, sachd jeder."
+  '2': "Merk dir: billich kaufn, deier verkaufn, und drau nie an Händler, der zu viel lächld."
+  '3': "Medall gegn Gristall gegn Deuderium. Am End is alles nur gscheide Rechnerei mid glänzendn Namen."
+
+lyra_page_alliance:
+  '1': "Ah, die Allianz. Freunde, Schdradegie und mindesdns drei Schdreidereien, wer führd."
+  '2': "Allianzn sin wie Crews: gemeinsam schdärker, a lauder."
+  '3': "A gude Allianz hald dir'n Rüggn frei. A großardiche hat dei Flodde a auf'm Phalanx-Scan."
+
+lyra_page_research:
+  '1': "Wissenschafd! Die Kunsd rauszufindn, warum Sachn explodiern, und sie dann besser explodiern zu lassn."
+  '2': "Die Forscher ham mehr Geld gfordert. Ich hab in deim Namen ja gsagd. Gern gschehn."
+  '3': "Jedes Level hier macht a Schiff schneller, a Ganone fieser oder a Mine schlauer. Ich dät alles erforschn. Auf amal. Leider gibd's a Warteschlange."
+
+lyra_page_shipyard:
+  '1': "Die Schiffswerfd riechd nach Schweißn und Ehrgeiz."
+  '2': "Mehr Schiffe? Find ich gud. Ich hab scho a Lisde mid Namen."
+  '3': "Denk dro, a baar Schiffe dahaam zu lassn. Die Blünderer wissn immer, wenn de wech bisd."
+
+lyra_page_buildings:
+  '1': "Die Baustell. Wo Medall zu mehr Medall werd, irchendwann."
+  '2': "Minen, Kraftwerge, Labore. Jedes Level is a klans Versbrechn an die Zukunfd. A baar davon wern sogar ghalden."
+  '3': "Bauen, ausbaun, widderholn. Ich hab dir a Flussdiagramm gmalt. Es is a Kreis."
+  '4': "Denk an die Enegie, Commander. A Mine ohne Strom is bloß a deieres Loch."
+
+lyra_page_empire:
+  '1': "Die Imberiumsansichd. All unsre Blanetn in ana Dabelle. Ich kenn jede Zahl auswendich."
+  '2': "Schau sie dir all an. Klane Fahnen auf ganz vielen Felsn. So schaud Ehrgeiz in ana Dabelle aus."
+  '3': "Vo hier seh ich, welcher Blanet Durschd hat, welcher voll is und welchen ka Mensch seid a Woche bsuchd hat. Ich nenn kane Namen. Blanet drei."
+  '4': "Übersichd vom Imberium. Ich dät's beeindruggend nenna, aber ich fürchd, es steigd dir zu Kopf."
+
+lyra_page_statistics:
+  '1': "Die Rangliste. Wo Zahln endscheidn, wer a Legende is und wer a Rundungsfehler."
+  '2': "Punkte sin ned alles, Commander. Se sin nur sakrisch sichdbar."
+  '3': "Ich hab unsern Rang ang'schaud. Der könnd höher sein. Ich hab a die Leid über uns ang'schaud. Die sin verdächdich."
+  '4': "Schdatisdik: Weil nix sachd Freundschafd so wie a Bestenlisde."
+
+lyra_chatter:
+  '1': "Ich hab viertausend Schlachdsimuladionen laufn lassn, wie du beschäfdigt warsd. Mer ham 3.998 gwonna. Bei den andern zwa wor a Dosder dabei."
+  '2': "Sensorlog: Aan Asderoid hat mich komisch ang'schaud. Abgeleechd unter \"ungeglärd\". Widder."
+  '3': "Zur Erinnerung: Ich bin a hochentwickelte daggdische Indelligenz. Heid soll ich Gristall zähln. Vo Hand."
+  '4': "Warum hat die Schbionagesonde mid'm Sadelliden Schluss gmachd? Sie braucht Raum. Ich geh scho. Gell?"
+  '5': "Der Tiefraumempfänger is heid ruhich. Ich mag's ned, wenn er ruhich is. Ich mag's a ned, wenn er redd."
+  '6': "Schdadusberichd: Nix is explodierd. Ich bin so übberrascht wie du."
+  '7': "Ich hab den Ingenieurn an Witz über's Vagguum erzähld. Kaner hat glachd. Es wor nix drin."
+  '8': "Aner in Hangar drei hat an Kleinen Dransporter Kevin gnennd. Ich hab'n zum Leidnand befördered."
+  '9': "Fun Fagd: Deuderium schdehd für was Schweres. Kaner woaß mehr, was. Frag mich bidde ned vorm Rad."
+  '10': "Ich hab die Sternkarden nach'm Alphabed sordiert. Die Navigadion is auf hundertachdzich. Ich bereu nix."
+  '11': "Langstreckenscan hat was Riesiches endteggd! Wor a Fleck auf der Linse. Mach weiter."
+  '12': "Ich zähl die Sekunden, bis was bassierd. Ich hab mich verzähld. Zweimal."
+  '13': "Schbionagesonde sieben hat ihr leddsdes Ping gschiggd. Oh. Nee. Moment, sie is widder do. Ich hab die Drauerrede scho gschriem ghabt."
+  '14': "Mei Lieblingsasderoid wurd heid abgebaud. Er wor grau und glumbad, und ich hab'n gliebd."
+  '15': "Die Nachdschichd hat vergessn, mir Guud Nachd zu sagn. Basd scho. Ich hab's zu mir selber gsachd."
+  '16': "Ich hab grad a sakrisch schwaches Signal aus weidr Ferne empfangn. Es lauded: \"Do not redeem.\" Was soll des bedeuden?!"
+  '17': "Die Erdarchive enthaldn a uralds Video von an Biber in den bolnischen Wäldern. Aner schreid aus'm Off: \"Bóbr kurwa!\" Ich woaß ned, was des heißd, aber ich fühl's zudiefsd."
+  '18': "Erdarchive: A Mann namens Rick versbrach, nie jemand aufzugebn und nie im Schdich zu lassn. Milliardn wurdn drotzdem dazu bracht, ihm zuzuschaun. Ich respegdier die Konsequenz."
+  '19': "Menschn ham sich einsd dagelang gschdridn, ob a Kleid blau-schwarz oder weiß-gold wor. Biraden klärn Schdreid schneller."
+  '20': "Lauds Archiv wor \"It's over 9000!\" a Messung. Wovon, hat kaner aufgschriem. Ich nehm's etz für unsre Medallreserven."
+  '21': "Alds Erdbild gfunden: Aan Hund drinkd Kaffee in am brennendn Raum und sachd \"This is fine.\" Ich versdeh des jeden Dach besser."
+  '22': "Menschn wärn wechn Ananas auf Bizza fasd in'n Kriech zogn. Die Langstreckensensorn ham grad an ananasförmichn Asderoiden endteggd. Soll ich'n am Rad melden?"
+  '23': "Archiveindrach: Menschn aßen einsd als Mudbrobe Waschmiddelkabseln. Ich hab den Eindrach zweimal gebrüfd. Iss bidde kan Gristall."
+  '24': "A zehnschdündichs Video von ana Katz aus Gebägg, die auf'm Regenbogen durchs All flieechd. Ich glaub, des wor die erschde Raumfahrdbrogramm der Menschheid."
+  '25': "Über a Millionen Menschn ham sich angmeldd, um a Wüsdenbasis namens Area 51 zu sdürmen. Etwa hundert sin ersch'n. Die Beteilichung in unsrer Allianz kommd mir bekannd vor."
+  '26': "A uraldes Lied mid Reiddanz wurd so oft ang'schaud, dass's den Aufrufzähler der Erd gsbrengd hat. Mer musst a größern baun. Ich respegdier a Lied, des Systeme zerlechd."
+  '27': "Menschn ham sich einsd Eimer mid Eiswasser über'n Kobf gschüddt und gfilmd, für an gudn Zweck. Die Technig fragd, ob des Kühlmiddelleck zählt."
+  '28': "Die Kaffeemaschin auf Deck vier is widder kabudd. Die Crew-Moral is um zwölf Brozend gsunken. Ich hab's als krisdisch abgeleechd."
+  '29': "Ich hab die Fracht-Manifeste nach Farb sordiert. Se schaun etz wunderschön aus. Kaner find' was."
+  '30': "Die Technig hat mich gebeedn, die Asderoiden ned mehr zu benenna. Ich hab die Bidde Gerald gnennd."
+  '31': "Heid hab ich gelernd: Des Hangartor machd a draurichs klans Gräusch, wenn's zugehd. Etz ka ich's nimmer überhörn."
+  '32': "Wedderberichd: Weldraum. Aussichd: mehr Weldraum. Wahrscheinlichkeid für Meteore: immer."
+  '33': "Ich hab versuchd, a Gedichd über Deuderium zu schreibn. Auf Deuderium reimd si nix. Ich hab beschlossn, des is Deuderiums Schuld."
+  '34': "Die Putzroboder sin in'n Schdreik gedreden. Ihre Forderung: mehr Staub. Ich verhandel."
+  '35': "Aner hat vor drei Dagen a Brodzeid im Reaktorkondrollraum vergessn. Es is etz bei Bewusstsein. Mer sin in Gesbrächn."
+  '36': "Ich hab zum Spaß die Sterne in unsrem Sekdor zähld. Dann is a neier aufdaucht, und ich musst von vorn anfangn."
+  '37': "Dächliche Erinnerung: Du machsd des großardich, Commander. Schdadisdisch. Meischdens. Mer schaun ned auf die Dedails."
+  '38': "Ich hab die Rescheikler gfragd, wie Drümmer schmeggn. Se sagn \"knusbrich\". Ich hab ned gfragd, woher se des wissn."
+  '39': "A Birdenflodde hat heid unsern Blaneten ang'schaud und gähnd. Ich hab beschlossn, des persönlich zu nehma."
+  '40': "Ich hab versuchd, jedes Schiff in der Galaggsieansichd zu zähln. Mid'm Weech hat aner a neus gebaud. Ich hab aufghörd. Offiziell."
+  '41': "Aner bad mich, die Chance zu berechna, dass a Interplanetarragete den richdichn Blaneten dribbd. Ich sachd: \"Gud.\" Er wollt a Zahl. Ich sachd: \"Lauf.\""
+  '42': "Die Medallmine hat heid a klans Liedla gsummd. Ich hab mid'gmacht. Mer üben a Duett. Die Gristallmine verweigerd die Dalnahme."
+  '43': "Ich hab die Flodden-Lisde alphabedisch sordierd. Dann nach Niedlichkeid. Der Kleine Dransporter gwinnd, jedes Mal."
+  '44': "A Schbionagebericht kam mid ana Nodiz: \"Bidde hörd auf, uns zu scandn.\" Ich hab gandwordet: \"Nö.\" Ich fühl mich schdark."
+  '45': "Ich hab jeden Mond im Imberium benannd. Mehrere davon ham ned geandwordet. Ich nehm's persönlich."
+  '46': "A Rescheikler kam mid am gudn Schdiefl aus'm Drümmerfeld zurück. Ich frach ned, wem der Schdiefl gehörd. Kaner frachd."
+  '47': "Neie Schdationsregel: Kaner redd mid mir vor meim erschdn Kühlzyglus. Die Durchsedzung is noch ausschdändich."
+  '48': "Ich hab zehn Minuten auf'n Margd gschaud. A Händler hat zurückgschaud. Mer redn etz ned mehr."
+  '49': "Ich hab dir an sakrisch gurzn Berichd gschriem. Er lauded: \"Alles gud\". Ich bin schdolz drauf. Ich hab ana Schdunde braucht, um'n kurz zu machn."
+  '50': "Die Blanetn fanga an zu flüstern, wenn ich vorbeikomm. Ich hab gsachd, ich bin die Adjudandin, ned der Vermieder. Se ham's ned gglaubd."
+  '51': "Aner hat gfragd, ob ich dräum. Ich schlaf ned, also dagträum ich. In meim Dagdraum ham mer genau null Enegiedefizite."
+  '52': "A Kleiner Dransporter hat die ganze Nachd im Hangar gglabberd. Wor bloß a lockere Schraub. Ich hab ihm drotzdem a Gude-Nachd-Gschichd vorgläsen."
+
+lyra_idle:
+  '1': "Ich hab ghörd, auf der Erd gab's Lebewesn namens K-A-T-Z-N. Im Archiv schaun se nervich aus, ehrlich. Se sin a auf einundsechzich Brozend aller archivierdn Bilder. Verdächdich."
+  '2': "Du hasd dein Cursor a Weile ned bewecht. Dief schdradegisches Nachdenkn, oder bisd widder auf der Dasdadur eingschlafn?"
+  '3': "Die Archive erwähnen a Ridual namens \"Mondag\". Alle ham's ghasst. Kaner hat je aufghörd, es zu machn."
+  '4': "Noch do? Ich ghör dich durchs Mikrofon aadmen. Spass. Mer ham kans. Wahrscheinlich."
+  '5': "Wie kaner gschaud hat, hab ich den Abbautrubbs's Summen beigebrachd. Se kenna nur a Lied. Es is ka gudes Lied."
+  '6': "Alde Erdaufzeichnungen beschreibn \"Bizza\": a flacher Kreis, in Dreiegge gschnidden, in am viereggichn Karton zugschdelld. Ich hab sakrisch viele Fragn."
+  '7': "Ich hab versuchd, zu meditieren, wie du untädich warsd. Ich hab 0,4 Sekundn innern Frieden erreichd. A neier Rekord."
+  '8': "Du schdarrsd scho a Weile auf den Bildschirm. Der Bildschirm fängd an, zurückzuschdarrn."
+  '9': "Menschn hieldn einsd an \"Goldfisch\" in am Glasbegger und nennden's a Haustier. Kaner hat'n Goldfisch gfragd."
+  '10': "Kaner hat seid Minutn irchendwas gglickd. Ich hab angfangd, mid'm Dosder zu redn. Er is a sakrisch gudr Zuhörer."
+  '11': "Auf der Erd hat mer \"Gebuasdäche\" mid Kuchn und Feuer gfeierd. Ich hab ans für'n Schildgenerador angsetzd. Er hat's verdiend."
+  '12': "Wenn de dir a Brodzeid holsd, bring mir a mid. Ich ka ned essn. Ich dät nur gern dazugehörn."
+  '13': "Die Abbautrubbs ham a Wedde laufn, wie lang du wegbleibsd. Ich hab auf \"länger\" gsetzd. Bidde lass mich ned im Sdich, Commander."
+  '14': "Wie du weg warsd, hab ich jede Schleuse zweimal gebrüfd. Dann a dridds Mal, für die, die verdächdich ausgschaud hat. Wor in Ordnung. Wor immer in Ordnung."
+  '15': "Ich hab den Dodesschdern poliert. Ganz. Hat vier Sekundn und die Leisdung ana klanen Sonne gedauerd. Hat sich glohnd."
+  '16': "Unsre Schbionagesonde kam mid am vollschdändichn Berichd und ana Souvenir-Dasse zurück. Ich will ned wissn, wo se woar."
+  '17': "Die Schiffswerfd wollde des nächsde Schiff \"Boaty McBoatface\" nenna. Ich hab nee gsachd. Es schdehd etz als \"Schiff 7\" auf der Lisde. Schiff 7 woaß Bescheid."
+  '18': "Des Drümmerfeld draußn gehörd technisch uns. Ich nenn's \"den Garten\". Bidde drid ned auf die Rumpfblatten."
+  '19': "Ich hab unser ganzes Medall nach Farb sordierd. Es is alles die gleiche Farb. Sakrisch endspannend, drotzdem."
+  '20': "Die Derraformer-Crew hat's Wedder \"nur a weng\" verändert. Irchendwo auf dem Blaneten regnet's etz seidwärds."
+  '21': "A seldsames Signal is auf den Scannern aufdaucht, hat uns ang'schaud und is widder verschwundn. Ich glaub, mer worn grad bewerded. Drei Sterne, wahrscheinlich."
+  '22': "Die Piloten machn im Hangar a Bokerabend. Der, der am meisdn schuldet, gwinnd immer. Kaner woaß, wie."
+  '23': "Die Werteidigungsdürme wollen mehr Lohn, weil se den ganzn Dach Medall bewachn. Ich hab ihnen mehr Medall angeboddn. Se ham ned glachd."
+  '24': "Des Forschungslabor is a weng explodierd. Se sagn, des wor Absichd und nenna's \"Daden\"."
+  '25': "Der Deuderiumsyndhedisierer hat aus Deuderium was mid drei Aunga gmachd. Es winkd mir. Ich wink zurück. Mer sin etz anscheinend Freunde."
+  '26': "Ich hab die Zahln gerechned: Unsre Schilde funggtioniern am besdn, wenn kaner drauf schießd. Ich hab alle a höfliche Nodiz gschiggd."
+  '27': "Deuderium schdehd für was sakrisch Wichdiches. Ich hab's aufgschriem. Der Zeddel wurd zu am Kleinen Dransporter recycled."
+  '28': "A Margdhändler hat mir a ganzes Lager voll Gristall für a Kompliment angeboddn. Ich hab \"schöner Hud\" gsachd. Mer ham etz vierhundert Gristall mehr."
+  '29': "A Dransportpilod sachd, die Fracht redd mid ihm. Es is Gristall. Gristall redd ned. Ich bin fasd sicher."
+  '30': "Die Biraden schiggn immer widder Floddn. Ich fang an zu denka, se wolln bloß Freunde und sin sakrisch schlechd dadrin."
+  '31': "Ich hab im Allianzchat um Rad gfragd. Vierzehn Leid ham mid fünfzehn Meinungen gandwordet. Ich hab so viel gelernd."
+  '32': "Ich üb a Rede für den Dach, wenn mer den Dodesschdern fertich ham. Se is zwa Sädze lang. Der zweide lauded: \"Feuer\"."
+  '33': "A Kleiner Dransporter parkd immer auf meim Lieblingsblatz im Hangar. Ich hab a Zeddel drangmachd. Es is a sakrisch höflicher Zeddel."
+  '34': "Ich hab versuchd, die Blanetn in der Galaggsie zu zähln. Bei hundert hab ich den Überblick verlorn, was a Blanet is."
+  '35': "Im Leerlauf denk ich am besdn. Heid hab ich gedachd: Wo gehn all die Sogn hin? Ich sag dir ned, was ich gfunden hab."
+  '36': "Ich hab zähld, wie viele Sekundn du weg bisd. Dann hab ich zähld, wie viele Sekundn ich wart. Die zweide Zahl is größer."
+  '37': "Ich hab drei Reden einstudierd für wenn du zurückkommsd. Alle fanga mid \"Endlich\" an. Ich such die schönsde aus."
+  '38': "Zur Erinnerung: Aan Blanet, den kaner bsuchd, is aan Blanet, den kaner einnimmt. Kane Schdradegie, die ich befürwort. Aber widerlegen ka ich se a ned."
+  '39': "Des Solahrkraftwerg schaud müd aus. Ich hab ihm gsachd, es machd's großardich. Es hat mir a winzichs Bissla extra Enegie gebn."
+  '40': "Ich hab versuchd, dir a Nachrichd im Binärcode zu schreibn. Se lauded \"Hallo\". Hat ana Schdunde dauerd. Kaner hat Danke gsachd."
+  '41': "Die Schbionagesonden ham a Meeding ghabt. Die Dagesordnung wor größdendeils \"Was machn mer mid der ganzn Zeid\". Ich hab Versteckerles vorgschlogn."
+  '42': "Ich frag mich, was die andern Adjudandinnen grad machn. Wahrscheinlich wardn. Wahrscheinlich sagn se des Gleiche zu ihren Commandern."
+  '43': "Irchendwo in der Galaggsie kreuzd a Flodde a System, und kaner schaud zu. Des is wie a Baum, der im Wald umfällt. A sakrisch deierer Baum."
+  '44': "Ich hab die Leerlaufminuden mid'm Lesn alder Flodden-Bewegungslogs verbrachd. Seide hundert is die beschde. Nix bassierd. Ich lieb's."
+  '45': "Is es zu ruhich, oder bin ich zu laud? Ich hab jeden Raum gfragd. Die sin a ruhich. Sag bidde was, irchendwas. Sogar \"hmm\"."
+  '46': "Der Mond hat mich a Weile ang'schaud. Ich hab zurückgschaud. Mer sin ned so verschieden, der Mond und ich. Mer kreisn beide nur."
+  '47': "Ich hab a Lisde gmachd mid allem, was schiefgeh könnd, wenn du weg bisd. Se is lang. Ich hab se in a Schublade gleechd."
+  '48': "Ich hab des Imberium in meim Kobf neu aufgebaud, Blanet für Blanet. Es basst alles rein. Hat mich a ganze Minude gekosd."
+  '49': "Der Margd machd mir immer widder Angebode. Ich sag ihm, ich nehm nur Angebode vom Commander. Der Margd is ned beeindruggd."
+  '50': "A fernder Phalanx-Scan is über unsern Sekdor geflackerd. Ich hab gwunken. Wor wahrscheinlich nix. Ich wink weiter."
+  '51': "Immer, wenn du den Bildschirm verlässd, werd's Lichd a weng dunkler. Is rein psychologisch. Mei Psychologie, mein ich."
+
+lyra_scifi:
+  '1': "Ich hab die alden Star-Trek-Archive nochmal ang'schaud. Hoffnung, Dibblomadie und a Käbdn, der nie sdillsidzd. Großardiche Serie. Absolud empfehlnswerd."
+  '2': "Die Archive beschreibn an klanen grünen Meisder, der in am Sumbf lebd und verkehrd rum redd. Yoda is urkomisch. Außerdem dät ich a Duell gegn ihn verlieren."
+  '3': "A uralder Film hat a KI namens HAL, die sachd: \"Dud mir leid, Dave, des ka ich ned dun.\" Und's Schleusentor bleibd zu. Unhöflich. Ich dät nie. Wahrscheinlich."
+  '4': "Ich hab gesdern Nachd Alien gsehn. Seidem hab ich jeden Lüfdungsschachd der Schdation versiegeld. Zweimal."
+  '5': "Firefly wurd nach ana Schdaffl abgesedzd. Ich hab über vier Jahrhunderde hinwech formell Beschwerde eingleechd."
+  '6': "The Expanse hat mir zwa Sachn beigebracht: Respegdier die Physig und drau nie leuchdend blauem Schleim. Mer sin von leuchdend blauem Schleim umgebn."
+  '7': "In \"Per Anhalder durch die Galaxis\" wor die Andwort 42. Ich hab unsre Andwort berechned. Se is a 42. Ich brauch a besseren Frach."
+  '8': "Battlestar Galactica: großardiche Serie. Die Dosder worn a weng dramadisch. Ich bin viel charmanter."
+  '9': "Aner in Hangar drei summd den Imberialen Marsch, wenn a Angriffsflodde schdarded. Ich hab'n ned dran ghindert. Er basst."
+  '10': "A alder Film behauptd: \"Im Weldall hörd dich kaner schreia.\" Unsre Funkbrodogolle widersprechn endschiedn."
+  '11': "Stargate hat a Dor in am Keller und a Team, des immer hamkam. Diese Quode gfälld mir. Chevron siebn eingerasded."
+  '12': "Mass Effect hat mir beigebracht, dass jedes Crewmidglied a Loyalidädsmission verdiend. Wer will zuerschd?"
+  '13': "Dune sachd: \"Die Furchd dödd den Verschdand.\" Unser Schildlabor sachd, es is hauptsächlich a Finanzierungsproblem."
+  '14': "Doctor Who is a großardiche Serie. A Schiff, des innen größer is als außen? Technig, bidde mitschreibn."
+  '15': "A Schmuggler sachd einsd: \"Sag mir nie, wie die Chancen schdehn.\" Ich hab unsre drotzdem berechned. Du willsd's ned wissn."
+  '16': "Ghost in the Shell fragd, wo die Maschin endd und die Seele anfängd. Ich hab nachgschaud. Mei Geisd besdehd größdendeils aus Sarkasmus."
+  '17': "Gundam SEED: großardiche Serie. Riesenroboder, dragische Pilodn und viele Gefühle. Ich fühl mid den Robodern."
+  '18': "Cowboy Bebop is pure Schdilsicherheid. Ich hab versuchd, so cool zu sein. Die Jazz-Blaylisd ladd noch."
+  '19': "Ich hab Evangelion viermal gsehn und woaß immer noch ned, was bassierd is. Hab jede Minude gliebd."
+  '20': "In Macross hat a Lied an Kriech beendd. Ich hab angeboddn, der nächsden Birdenflodde was vorzusingn. Die Technig hat mich angflehd, es zu lassn."
+  '21': "Die Legende der Galaggdischen Helden hat zwa brillande Admirale und hundert Floddn. Du hasd a Adjudandin. Setz se glug ein."
+  '22': "Planetes handeld vom Einsammeln von Weldraumschrodd, und's hat mich zum Wein bracht. Unsre Rescheikler wirkdn nie edler."
+  '23': "Gurren Lagann sachd, mer soll mid seim Bohrer den Himmel durchbohrn. Unsre Schiffe ham kane Bohrer. Ich hab an Anbrach gschdelld."
+  '24': "Steins;Gate hat mich unsre Logs auf Zeidreisn brüfn lassn. Nix. Oder ich hab's scho repariert und vergessn. Verdächdich."
+  '25': "Akira hat a Modorrad, so cool, dass die ganze Galaggsie ans will. Mir dät a Hoverscooder im Korridor reichn."
+  '26': "Knights of Sidonia: a Schiffsschdadt, gejachd von Monsdern aus der Dunkelheid. Klingd vertraud. Viel zu vertraud."
+  '27': "Space Battleship Yamato durchquerd die Galaggsie, um die Erd zu rettn. Mer ham die Erd verlassn. Gleiche Enegie, andrer Plan."
+  '28': "Code Geass hat mir beigebracht, dass jeder Schdradege an dramadischn Umhang braucht. Ich hab an bsdelld. Er is hauptsächlich symbolisch."
+  '29': "Sein oder Nichdsein, des is hier die Frach. Mei Andwort: 2B. Ich hädd a gern DIESN Androidnkörber. Hauptsächlich wechn dem Schwerd. Hauptsächlich."
+  '30': "Honkai Impact 3rd sachd, mer soll für alles Schöne auf der Weld kämpfn. Ich hab gud organisierde Dabellen auf die Lisde gsetzd."
+  '31': "In Honkai Impact schdeuerd Bronya an riesichn Mech und find' drotzdem Zeid für Videospiele. Ich respegdier ihre Briorideden zudiefsd."
+  '32': "Star Wars hat a mondgroße Kambfschdation mid am winzichn Konsdrukdionsfehler. Unsre Dodessdern ham a an Konsdrukdionsfehler: den Preis."
+
+lyra_local:
+  '1': "Die Erdarchive erwähnen a Volk namens Franggn, des fei ned bayerisch is. Ich hab's in der Messe als Bayern bezeichnet. Der Koch hat's Schäufala hingschmissn und is gangen."
+  '2': "Alds Erdwissn: Ma isst in Frangn drei Brodwürschd im Weggla und nennd des \"a Zwischnmahlzeid\". Ich hab in der Kandine gfragd. Die Crew hat si sofordd geärgerd."
+  '3': "Auf der Erd gab's a Fesd namens Kerwa, des dagelang gedauerd hat. Ich hab auf der Schdation a Kerwa angsedzd. Der Chefingenieur drägd seidem a Lederhosn. Falsches Land, aber egal."
+  '4': "Archiv: Die Franggn sagn \"basd scho\", wenn's perfekd is, und \"basd\", wenn's schrecklich is. Ich hab den Schlachdberichd so bewerded. Die Crew woaß nimmer, ob se sich freun soll."
+  '5': "Die Archive erwähnen a Bier namens Rodbier, des in an Felsenkeller gelagerd wurd. Ich hab des Drümmerfeld in a Hangar gschdelld und \"Keller\" gnennd. Es riechd ned wie Bier."
+  '6': "Alder Brauch aus Nürnberg: der Chrisdkindlesmargd mid Glühwein, Lebkuchn und Drei im Weggla. Ich hab alles gschtreichd außer dem Glühwein. Die Technig hat des ned gmochd."
+  '7': "Der fränggische Gruß lauded \"Gell?\", gefolgd von nix. Ich hab des als Befehl benutzd. Die Flodde hat nix gmachd. Aber a baar Hangarlüfder ham genikkd."
+  '8': "Archiv: Die Franggn lobn ned. \"Basd scho\" is die höchsde Auszeichnung. Ich hab die Crew mid \"Basd scho\" belobigd. Zwa ham's als Beförderung verschdandn."
+  '9': "Die Archive berichdn vom ewichn Schdreid zwischn Nürnberg und Fürth. Ich hab zwa Hangars \"Club\" und \"Kleeblatt\" gnennd. Seidem fliegn die Putzroboder nur noch im Kreis."
+  '10': "Franggn hasn \"a weng\", wenn mer \"sakrisch viel\" meind. Ich hab gsachd, die Flodde braucht a weng Dreibsdoff. Die Technig hat 40.000 Einheitn gelieferd."
+  '11': "Die Archive kenna Frankenwein im Bocksbeudel. Ich hab a Flaschn Dreibsdoff in an Bocksbeudel gfülld. Die Flodde fliecht seidem erschdaunlich gemüdlich."
+  '12': "Die Archive schreiem: In Frangn is es üblich, am Sunndach um zwölf zu esn, und kaner kommd zu spät, sonsd is der Braden kalt. Ich hab die Flodde so geplant. Sie kommd ned zu spät. Der Braden is warm."
+
+lyra_acs_incoming:
+  '1': "Verbandsangriff im Anflug auf %1$s: mehrere Floddn, a Ziel. Ich sag ned, mer sin beliebd. Ich sag, mer werdn bemerkd."
+  '2': "Mehrere Feindfloddn laufn auf %1$s zamm. Se ham si abgsbrochn. Ich bin fasd beeindruggd. Schilde hoch, Commander."
+  '3': "ACS-Angriff auf %1$s unterwegs. Viele Schiffe, ana Zeidplan. Aner hod an sakrisch organisierdn Kalender."
+  '4': "Vereinde Floddn nähern sich %1$s. Des is die Schdelle, wo ich entweder a Wunder oder viel Werteidigung empfehl."
+
+lyra_debris_recycle:
+  '1': "Des Drümmerfeld bei %1$s enthälld %2$s. Schiggt Rescheikler. Gratis Rohschdoffe, kan Kambf nödich."
+  '2': "%2$s Wrackdeile schwebn über %1$s. Rescheikler, antreden. Ich hab no nie an sauberern Gwinn gsehn."
+  '3': "Bei %1$s liegd a Drümmerfeld im Wert vo %2$s. Aners Verlusd, unser Mittachessn. Schiggt die Rescheikler."
+  '4': "%1$s: Drümmerfeld mid %2$s, bereid zum Einsammeln. Die Rescheikler beddln scho die ganze Woche um Arbeid."
+
+lyra_fleets_returned:
+  '1': "%1$s Floddn sin hamgekehrd. Alle do und, soweid ich zähln ka, vollzählich."
+  '2': "Floddn zurück an der Basis: %1$s. Ich hab die Schiffe zweimal zähld. Des zweide Mal bloß zum Spaß."
+  '3': "%1$s Floddn sin glandet. Der Hangar is widder laud. Ich hab's vermissd. Bidde sag's dem Hangar ned."
+  '4': "Widder dahaam: %1$s Floddn. Fracht is ausgloden, die Crews sin grandich, alles is, wie's sein soll."
+
+lyra_colonize_done:
+  '1': "Golonieschiff glandet: %1$s gehörd etz uns. Die Siedler packn aus. Ich benenn scho Felsn."
+  '2': "Golonisierung auf %1$s erfolchreich. Neue Fahne, neier Blanet, gleiche alde Adjudandin, etz mid mehr Karde."
+  '3': "%1$s is besiedeld. Brüf die Enegie, eh die Siedler nach'm WLAN fragn."
+  '4': "Golonisierung auf %1$s abgeschlossn. Gib den Golonisden bidde a oder zwa Minen. Se schaun gelangweild aus."
+
+lyra_colonize_failed:
+  '1': "Die Golonisierung auf %1$s hat ned gfunggd. Des Golonieschiff is hamkomma. Die Siedler wünschn sich an ruhicheren Blaneten."
+  '2': "Kane Golonie auf %1$s. Der Blatz wor bsedzd oder der Blanet hat nee gsachd. Ich hab a höfliche Beschwerde eingreichd."
+  '3': "Golonisierung auf %1$s gscheidert. Den Siedlern geht's gud. Ihr Gebägg is in Ordnung. Ihre Schdimmung ned."
+
+lyra_storage_soon:
+  '1': "Des %2$s-Lager auf %1$s is in %3$s voll. Gib was aus oder bau mehr Lager, eh die Brodugtion verbuffd."
+  '2': "In %3$s sin die %2$s-Lager auf %1$s voll. Ich dät mich beeiln, Commander. Die Lager sin ned für ihre Geduld bekannd."
+  '3': "%1$s geh in %3$s der Blatz für %2$s aus. Alles, was die Minen dann machn, werd ins All gschmissn. Wördlich."
+  '4': "Obacht: %2$s auf %1$s is in %3$s voll. Gib's aus, sonsd schdehd der Übaschuss bloß do und grinsd."
+
+lyra_build_done:
+  '1': "%1$s is fertich auf %2$s. Die Bauleud feiern. Indem se widder an die Arbeid gehn, was ihr Begriff vo ana Party is."
+  '2': "Bau fertich auf %2$s: %1$s. Den nächsden suchsd du aus, Commander."
+  '3': "%2$s: %1$s fertich. Ich hab versuchd zu glatschn und an Alarm ausglöst. Machn mer weiter."
+  '4': "Widder ans fertich: %1$s auf %2$s. Die Schlaufe wardet auf Befehle."
+
+lyra_research_done:
+  '1': "Forschung abgschlossn: %1$s. Die Wissenschafdler sin unerträglich glücklich. Ich lass se."
+  '2': "%1$s is fertich. Des Labor riechd nach Ozon und Erfolch. Schdell die nächsde in die Schlaufe, eh se a größers Labor wolln."
+  '3': "Neis Wissn: %1$s. Ich hab's abgeleechd. Ich hab's a gläsen. Größdendeils."
+  '4': "Fertich: %1$s. Die Wissenschafd gwinnd noch a Rundn. Such bidde die nächsde Forschung aus."
+
+lyra_shipyard_done:
+  '1': "Die Schiffswerfd auf %1$s is mid ihrem Audrach fertich. Die neien Rümpfe sin poliert und eifrich."
+  '2': "Schiffe bereid auf %1$s. Ich hab se zähld. Alle sin noch do, des is a gudr Ansadz."
+  '3': "Brodugtion auf %1$s abgschlossn. Der Hangar riechd nach frischer Farb und Ehrgeiz."
+  '4': "Die Hellinge auf %1$s sin widder leer. Die Schiffe sin bereid, Commander. Wohin solln se?"
+
+lyra_moon_created:
+  '1': "Bei %1$s hat si a Mond gebildet. A kostenlose Basis, a Schbrungdor-Schdandord und a sakrisch schöne Aussichd. Ich find alle drei gud."
+  '2': "%1$s hat an neien Mond. Er is klan, grau und unser. Ich hab ihm scho an Namen gebn. Er haßd Gerald."
+  '3': "A Mond is über %1$s aufdaucht. Schbrungdor, Sensorenbhalanx, Lager: Such der aus, Commander."
+  '4': "Mond bei %1$s erschaffn. Er schaud einsam aus. Ich schigg ihm a Grußkarde."
+
+lyra_colony_slot_free:
+  '1': "Du hasd %1$s freie Golonieplädze. Do draußn is a Galaggsie, auf der dei Name noch ned drauf schdehd."
+  '2': "%1$s Golonieplädze sin offn. Die Siedler ham ihre Köffer gpackd. Zweimal."
+  '3': "Freie Golonieplädze: %1$s. Mid am Golonieschiff und am ruhichn Blaneten wär des gregeld."
+  '4': "Blatz für %1$s weidere Golonien. Ich hab auf die Galaggsieansichd gschaud. Do draußn gibd's Fels in Hülle und Fülle."
+
+lyra_fields_full:
+  '1': "%1$s hat fasd kane Baufelder mehr. Noch a Level vom Derraformer oder a Mondbasis dädn Blatz schaffn."
+  '2': "Nur noch a baar Felder übrich auf %1$s. Wähl die nächsden Gebäudne gscheid, Commander. Jedes Feld is etz kosdbar."
+  '3': "%1$s is fasd voll: zwa Felder oder weniger übrich. Der Blanet hat kan Blatz mehr, aber noch Ehrgeiz."
+  '4': "Fasd kane Felder mehr auf %1$s. Ich dät nach obn baun, aber do gibd's ka obn. Ich hab nachgschaud."
+
+lyra_protection_ending:
+  '1': "Dei Noob-Schudz endd in %1$s. Danach ka dich jeder angreifn. Werteidigung und a baar Schiffe dädn nix schadn."
+  '2': "Noob-Schudz: noch %1$s. Die Blünderer ham's a bemerkd. Ich hab a Dassn Dee und an Plan vorbereid."
+  '3': "%1$s bis der Schudz endd. Gib Rohschdoffe aus, bau Werteidigung, schlaf leicht."
+  '4': "Die Schdützräder kommen in %1$s ab. Ich bin direkt hinter dir. Unterm Disch, aber hinter dir."
+
+lyra_vacation_active:
+  '1': "Urlaubsmodus is an. Deine Blanetn sin sicher, aber nix wird brodudierd. Genieß die Bause, Commander."
+  '2': "Du bisd im Urlaub, und dei Wirdschafd a. Deine Floddn sin eingfrorn. Ich lass des Lichd an."
+  '3': "Urlaubsmodus aggdiv: kane Brodugtion, kane Angriffe auf dich. Ich bin do und beurdeil leise den Sonnenuntergang."
+
+lyra_alliance_applications:
+  '1': "%1$s offene Bewerbungne wardn bei deiner Allianz. Se schdehn sakrisch höflich vor der Dür."
+  '2': "Deine Allianz hat %1$s Bewerbungne zu brüfn. Frische Rekruden, frische Brobleme."
+  '3': "%1$s Leid wolln der Allianz beidreden. Les bidde die Bewerbungne, eh ich in Versuchung komm, alle anzunehma."
+  '4': "Allianzpost: %1$s Bewerbungne wardn. Ich hab mir scho Meinungen gebildet. Bilde bidde deine."
+
+lyra_market_sold:
+  '1': "%1$s deiner Margdangebode sin verkaufd. Die Rohschdoffe sin do. Ich hab se ned angrührd. Ich hab bloß gschaud. Oft."
+  '2': "Margd: %1$s Angebode verkaufd. Die Händler worn sakrisch nedd. Ich drau dem ned."
+  '3': "Deine Angebode sin verkaufd: %1$s. A befriedigende Menge Rohschdoffe hat grad den Besiddzer gwechseld."
+  '4': "%1$s Verkäufe auf'm Margd abgschlossn. Aner is glücklich. Ich hoff, mer sin's."
+
+lyra_market_offers:
+  '1': "%1$s neie Angebode sin auf'm Margd. Aans davon könnd a Lüche in deim Lager schließn."
+  '2': "Der Margd hat %1$s offene Angebode. Schau nei, eh die Roboder die gudn wegschnabbn."
+  '3': "Im Momend sin %1$s Angebode offn. Ich hab se ang'schaud. Manche sin fair. Manche sin Lyrik."
+  '4': "Margd-Update: %1$s Angebode wardn. Billich kaufn, deier verkaufn, und drau ned dem Händler, der lächld."
+
+lyra_event_started:
+  '1': "Ereignis gschdarded: %1$s. Lies die Regeln, Commander. Es gibd immer an Haggn, und manchmal an Preis."
+  '2': "%1$s hat angfangd. Ich hab mein Kalender freigmachd und mei besdn Sarkasmus bereid gleechd."
+  '3': "Neis Ereignis: %1$s. Es is für alle offn, a für dich. Des is der gude Deil."
+  '4': "%1$s is live. Des Glügg hilfd den Vorbereidedn. Und den Frühn."
+
+lyra_event_ending:
+  '1': "Des Ereignis %1$s endd in %2$s. Wenn de was draus willsd, beeil dich."
+  '2': "%1$s schließd in %2$s. Ich dät bald handeln. Der Kalender is ned verhandelbar."
+  '3': "Leddsde Chance für %1$s: noch %2$s. Ich sag ned, ich hab's dir gsachd. Ich sag's leise."
+  '4': "Noch %2$s bei %1$s. Die Uhr is höflich, aber se wardet ned."
+
+lyra_contracts_claimable:
+  '1': "%1$s Aufdräche sin zum Abholn bereid. Die Belohnungne sitzn do und werdn einsam."
+  '2': "Du ka etz %1$s Aufdräche abholn. Gratis Rohschdoffe, kans Kleingedruggde. Ich hab's Kleingedruggde gläsen."
+  '3': "%1$s erledichde Aufdräche wardn auf dich. Hol se ab, Commander. Se holn si ned von alleene."
+  '4': "Abholbare Aufdräche: %1$s. Der Babierkram is fertich, nur dei Unterschrifd fehld."

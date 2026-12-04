@@ -1,0 +1,607 @@
+# LYRA, die optionale Adjutantin (Universumsfunktion "lyra_enabled"): ihre Piratenzeilen (SetSails), eine Map pro Thema.
+# Domain LYRA, geladen mit $LNG->includeData(['LYRA']). Platzhalter im sprintf-Stil: %1$s = Planet, %2$s = Rohstoff,
+# nur in den Themen, die sie erlauben. LYRA ist ein Name und wird nie übersetzt.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "LYRA wegschicken"
+lyra_ui_dismiss: "Verwerfen"
+lyra_ui_got_it: "Aye"
+lyra_ui_settings_link: "LYRA-Einstellungen"
+lyra_ui_title: "Nachricht von LYRA, deiner Adjutantin"
+lyra_ui_cat_threats: "Bedrohungen"
+lyra_ui_cat_threats_help: "Feindliche Flotten, Verbandsangriffe und Bomben im Anflug sowie fremde Papageien."
+lyra_ui_cat_combat: "Kampf"
+lyra_ui_cat_combat_help: "Kampfergebnisse, lohnende Trümmerfelder und Tipps vor einem Angriff."
+lyra_ui_cat_fleets: "Flotten"
+lyra_ui_cat_fleets_help: "Heimgekehrte Flotten, Expeditionsergebnisse, erhaltene Lieferungen und Kolonisierungen."
+lyra_ui_cat_economy: "Wirtschaft"
+lyra_ui_cat_economy_help: "Knurrende Mägen und volle oder bald volle Lager auf all deinen Planeten."
+lyra_ui_cat_construction: "Bau"
+lyra_ui_cat_construction_help: "Fertige Gebäude, Forschungen und Schiffe sowie leere Bauschleifen."
+lyra_ui_cat_empire: "Imperium"
+lyra_ui_cat_empire_help: "Neue Kolonien und Monde, freie Kolonieplätze, volle Planeten, Schutz und Urlaub."
+lyra_ui_cat_community: "Community"
+lyra_ui_cat_community_help: "Allianzbewerbungen, Marktverkäufe und -angebote, Ereignisse und Aufträge."
+lyra_ui_cat_briefing: "Rückkehr-Briefing"
+lyra_ui_cat_briefing_help: "Eine kurze Zusammenfassung dessen, was in deiner Abwesenheit passiert ist."
+lyra_ui_cat_reactions: "Reaktionen"
+lyra_ui_cat_reactions_help: "Kommentare zu abgebrochenen Bauten, umbenannten oder aufgegebenen Planeten und neuen Allianzen."
+lyra_ui_cat_smalltalk: "Seemannsgarn"
+lyra_ui_cat_smalltalk_help: "Begrüßungen, Nachtwachen, Feiertage und Kommentare zu Seiten, die du öffnest."
+lyra_ui_cat_random: "Zufällige Sprüche"
+lyra_ui_cat_random_help: "Witze, Filmreferenzen und Trivia aus den Erdarchiven ab und zu."
+lyra_ui_cat_idle: "Leerlauf-Sprüche"
+lyra_ui_cat_idle_help: "Ein Spruch, wenn du eine Weile untätig warst."
+lyra_ui_group_info: "Infos"
+lyra_ui_group_chatter: "Gequatsche"
+lyra_ui_preset_label: "Voreinstellung"
+lyra_ui_preset_off: "Aus"
+lyra_ui_preset_informative: "Nur Infos"
+lyra_ui_preset_balanced: "Ausgewogen"
+lyra_ui_preset_chatty: "Quasselstrippe"
+lyra_ui_preset_everything: "Alles"
+lyra_ui_preset_custom: "Eigene"
+lyra_ui_gap_label: "Quatschpause"
+lyra_ui_gap_help: "Imperiumsberichte werden nie verzögert."
+lyra_ui_minutes: "%1$s Min."
+lyra_ui_history: "Letzte Nachrichten"
+lyra_ui_history_empty: "Noch keine Nachrichten."
+lyra_ui_briefing_title: "Während du fort warst"
+lyra_ui_briefing_attacks: "%1$s Angriffe auf deine Planeten"
+lyra_ui_briefing_battles: "%1$s Kämpfe ausgetragen"
+lyra_ui_briefing_expeditions: "%1$s Expeditionen zurück"
+lyra_ui_briefing_fleets: "%1$s Flotten zurückgekehrt"
+lyra_ui_briefing_builds: "%1$s Gebäude fertig"
+lyra_ui_briefing_research: "%1$s Forschungen abgeschlossen"
+lyra_ui_briefing_resources: "Rund %1$s Rohstoffe produziert"
+lyra_ui_link_overview: "Übersicht"
+lyra_ui_link_report: "Bericht"
+lyra_ui_link_galaxy: "Weltmeer"
+lyra_ui_link_resources: "Rohstoffe"
+lyra_ui_link_buildings: "Gebäude"
+lyra_ui_link_research: "Forschung"
+lyra_ui_link_shipyard: "Schiffswerft"
+lyra_ui_link_fleet: "Flotte"
+lyra_ui_link_alliance: "Allianz"
+lyra_ui_link_market: "Marktplatz"
+lyra_ui_link_events: "Ereignisse"
+lyra_ui_link_contracts: "Wochenaufträge"
+lyra_ui_link_messages: "Flaschenpost"
+lyra_ui_in: "in %1$s"
+lyra_ui_status_1: "Alle Systeme normal. Meistens, Arr."
+lyra_ui_status_2: "Nichts brennt. Ich habe zweimal nachgesehen."
+lyra_ui_status_3: "Bereit, Commander."
+lyra_ui_status_4: "Ruhe an allen Fronten. Ich traue dem nicht, Landratte."
+lyra_ui_status_5: "Sensoren grün. Grogfass orange."
+lyra_ui_status_6: "Keine Alarme. Ich übe, beschäftigt auszusehen."
+lyra_ui_status_7: "Ich halte Ausschau, damit du es nicht musst."
+lyra_ui_status_8: "Alles unter Kontrolle. Angeblich."
+
+lyra_attack:
+  '1': "Feindliche Flotte im Anflug auf %1$s. Alles gut. Alles bestens. Ich leite meine Panik gerade auf die Schildgeneratoren um."
+  '2': "Beim Klabautermann! ROTALARM. Verzeihung. Rotalarm. Jemand fliegt mit üblen Absichten und noch übleren Manieren auf %1$s zu."
+  '3': "Angriff auf %1$s! Ich habe eine geharnischte Nachricht aufgesetzt. Die Verteidigung habe ich vorsichtshalber auch scharf gemacht, falls Worte nicht reichen."
+  '4': "Feindflotte nähert sich %1$s. Empfehlung: Schilde hoch, Fracht verstecken, Adjutantin unter den Tisch."
+  '5': "Arr. Angriff auf %1$s. Ich gerate nicht in Panik. Ich rechne nur sehr schnell in alle Richtungen gleichzeitig."
+  '6': "Feindflotte im Anflug auf %1$s. Ich habe ihre Kanonen gezählt. Dann habe ich aufgehört zu zählen, zu meinem eigenen Wohl."
+  '7': "Commander! Jemand hat es auf %1$s abgesehen und sich nicht mal angemeldet. Unhöflich. Außerdem gefährlich. Vor allem gefährlich."
+  '8': "Ahoi, Commander! Angriffswarnung für %1$s. Wenn die Flotte wegkann, wäre jetzt ein schöner Zeitpunkt. Planeten können nicht weg. Ich habe nachgesehen."
+  '9': "Feindschiffe auf dem Weg nach %1$s. Ich habe drei Pläne: verteidigen, evakuieren und hinter dem Mond verstecken. Ich empfehle die ersten beiden."
+  '10': "Feinde im Anflug auf %1$s. Was im Lager liegt, ist der Grund, warum sie kommen. Gib es aus oder flieg es raus, Commander."
+
+lyra_missile:
+  '1': "Bomben im Anflug auf %1$s! Ich kann sie nicht aufhalten. Ich kann dir nur sehr laut sagen: BOMBEN IM ANFLUG."
+  '2': "Brandbomben sind unterwegs nach %1$s. Löschvorrichtungen, Commander, falls du welche hast. Ich halte solange deinen Grog."
+  '3': "Bomben im Anflug auf %1$s. Ich habe die Einschlagzeit und meinen Angstpegel berechnet. Beide sind erschreckend genau."
+  '4': "Beim Klabautermann! Jemand hat Bomben auf %1$s abgefeuert. Das ist in keiner Sprache, die ich kenne, eine Begrüßung, und ich kenne einige."
+
+lyra_spied_on:
+  '1': "Arr! Wir wurden auf %1$s gescannt. Jemand macht einen Schaufensterbummel, Commander. Tür abschließen oder die Wertsachen wegschaffen."
+  '2': "Papageienalarm: Ein Fremder hat sich %1$s genau angesehen. Auf einen Blick folgt meistens ein Besuch."
+  '3': "Ahoi! Jemand hat auf %1$s herumgespäht. Unverschämt. Tipp: Verteidigung hoch oder die Flotte raus, bevor sie wiederkommen."
+  '4': "Wir wurden auf %1$s gescannt. Ich habe gewinkt. Ich glaube nicht, dass jemand zurückgewinkt hat."
+  '5': "Jemand weiß jetzt, was auf %1$s liegt. Sorgen wir dafür, dass es weniger ist, als er hofft."
+
+lyra_combat_won:
+  '1': "Ahoi! Kampf gewonnen, Commander. Ein paar Schiffe weniger, aber das Feld gehört uns. Das nehme ich."
+  '2': "Sieg, mit nur einer bescheidenen Rechnung dahinter. Ich habe den Bericht poliert und an den Großmast gepinnt."
+  '3': "Wir haben gewonnen. Ein paar von uns sind nicht heimgekehrt, und ich habe ihre Namen aufgeschrieben. Leise."
+  '4': "Arr. Gutes Ergebnis. Nicht perfekt, aber gut. Die Crews feiern, und ich habe eine zusätzliche Grogration genehmigt. Nur eine."
+  '5': "Wieder ein Kampf gewonnen. Die Flotte wird richtig gut darin, Commander. Du auch."
+
+lyra_combat_won_costly:
+  '1': "Wir haben gewonnen, aber es ist uns teuer zu stehen gekommen. Ein Sieg mit einer sehr langen Rechnung."
+  '2': "Kampf gewonnen. Viele Schiffe haben es nicht geschafft. Ich verbuche es leise als Sieg."
+  '3': "Sieg, aber nicht billig. Nächstes Mal ein paar Kanonen mehr, oder erst einen Spähpapagei?"
+  '4': "Wir haben das Feld gehalten und dabei viele Hüllen verloren. Hat es sich gelohnt? Ich rechne noch."
+
+lyra_combat_triumph:
+  '1': "Arr! Das war brutal, Commander. Du hast ihnen gezeigt, wer hier der Boss ist. Ich lasse diesen Bericht einrahmen."
+  '2': "Ahoi! Ihre Flotte kam stolz an und ging als Trümmer. Wracktaucher, ihr wisst, was zu tun ist."
+  '3': "Ich habe den Kampf dreimal abgespielt. Zu Forschungszwecken. Hauptsächlich aus Freude."
+  '4': "Totale Vernichtung, und jedes unserer Schiffe kam heim. Ich hätte Mitleid mit ihnen, aber ich habe nachgesehen, und ich habe keins."
+  '5': "Irgendwo da draußen tippt gerade jemand eine sehr wütende Nachricht. Ich hoffe, sie ist an uns adressiert."
+  '6': "Arr. Sieg, Commander. Keine Verluste auf unserer Seite. Ich versuche sehr, nicht überheblich zu sein. Es gelingt mir nicht."
+
+lyra_combat_crushed:
+  '1': "Arr. Das waren... viele Trümmer. Unsere. Einigen wir uns darauf, es eine Lektion zu nennen."
+  '2': "Ich habe diesen Bericht zweimal gelesen. Beim zweiten Mal wird er nicht besser."
+  '3': "Wir haben eine Flotte verloren und Weisheit gewonnen. Der Wechselkurs war miserabel."
+  '4': "Nächstes Mal erst einen Spähpapagei. Oder der Simulator. Oder buchstäblich irgendwas vorher."
+  '5': "Beim Klabautermann. Ich weine nicht. Die Sensoren laufen aus. Alle."
+  '6': "Ich prüfe, ob diese Schiffe versichert waren. Außerdem antworten sie nicht mehr auf Funk."
+
+lyra_combat_bloodbath:
+  '1': "Beim Klabautermann! Keiner hat den gewonnen. Das Trümmerfeld hat gewonnen. Es sieht sehr glücklich aus."
+  '2': "Beide Seiten haben alles verloren, was zählte. Die Wracktaucher schmeißen eine Party."
+  '3': "Das war kein Kampf, das war ein Abrisswettbewerb. Alle haben sich qualifiziert."
+  '4': "So viele Schiffe, so viele Trümmer. Wenn mich jemand sucht: Ich zähle die Wrackteile. Das dauert."
+
+lyra_defense_held:
+  '1': "Ahoi! Sie kamen, sie schossen, sie gingen mit nichts. Die Verteidigung hat gehalten, Commander!"
+  '2': "Angriff abgewehrt. Wer diese Verteidigung gebaut hat, verdient eine Medaille. Das warst du. Hier ist deine Medaille."
+  '3': "Die Plünderer sind an unserem Planeten abgeprallt. Ich würde gern ihren Bericht lesen. Ich stelle mir vor, er ist kurz."
+  '4': "Verteidigung gehalten. Die Angreifer müssen das ihrer Adjutantin erklären."
+  '5': "Wir wurden angegriffen und der Planet stand. Ich liebe es, wenn ein Plan einfach da sitzt und funktioniert."
+
+lyra_transport:
+  '1': "Ahoi! Ein Transport ist auf dem Weg nach %1$s. Gratis Rohstoffe! Oder eine sehr aufwendige Falle. Ich entscheide mich für Optimismus."
+  '2': "Lieferung im Anflug auf %1$s. Ich habe die Landefläche geräumt und so getan, als wäre ich nicht aufgeregt."
+  '3': "Jemand schickt Fracht nach %1$s. Jemand mag uns. Schreib dir das auf. Eigentlich habe ich es schon getan."
+  '4': "Ein Transport im Anflug auf %1$s. Ich habe ihn zweimal auf Fallen gescannt. Er sieht immer noch aus wie ein Geschenk."
+  '5': "Fracht für %1$s von freundlicher Hand. Ich habe eine Dankeskarte vorbereitet. Sie ist nur ein kleines bisschen sarkastisch."
+
+lyra_first_colony:
+  '1': "Ahoi! %1$s gehört uns! Unsere allererste Kolonie. Drei der Felsen dort habe ich schon getauft. Frag nicht, welche."
+  '2': "Erste Kolonie gegründet: %1$s. Ein Planet ist ein Zuhause, zwei Planeten sind ein Imperium. Ich ergänze die Karte um eine sehr kleine Flagge."
+  '3': "Willkommen auf %1$s, unserer ersten Kolonie. Die Siedler packen aus. Ich tue so, als wären die Felsen hier nicht kleiner als erwartet."
+  '4': "%1$s ist besiedelt. Commander, wir sind offiziell ein Imperium. Ein winziges. Mit Ehrgeiz."
+
+lyra_new_colony:
+  '1': "%1$s kolonisiert. In diesem Tempo brauche ich eine größere Karte. Und eine Gehaltserhöhung."
+  '2': "Neue Kolonie: %1$s. Die Siedler haben gefragt, ob es WLAN gibt. Ich habe Ja gesagt. Bau bitte WLAN."
+  '3': "Arr. Flagge auf %1$s gehisst. Die Flagge hängt leicht schief. Ich finde das charmant. Beschluss gefasst."
+  '4': "%1$s ist besiedelt. Ich habe den Papierkram abgeheftet, ein paar Felsen getauft und den Kolonisten befohlen, glücklich zu sein."
+  '5': "Noch eine Welt: %1$s. Die Seekarte sieht langsam nach uns aus. Ich bin zufrieden und ein bisschen schwindelig."
+
+lyra_expedition_loot:
+  '1': "Ahoi! Die Expedition hat etwas mitgebracht, Commander! Ich habe ein Regal freigeräumt. Und ein zweites, für alle Fälle."
+  '2': "Die Flotte hat da draußen etwas gefunden. Einen echten Fund. Ich brauche einen Moment."
+  '3': "Arr! Seltener Fund bei der Expedition! Die Dunkelheit hat zur Abwechslung mal etwas zurückgegeben. Ich schreibe mir das Datum auf."
+  '4': "Expeditionsbericht: Fracht, sehr willkommen, leicht leuchtend. Ich habe der Crew gesagt, sie soll nicht daran lecken."
+  '5': "Sie kamen mit vollen Laderäumen und einer Geschichte heim. Ich habe zuerst um die Geschichte gebeten."
+
+lyra_expedition_failed:
+  '1': "Die Expedition kam mit nichts zurück. Die Crew sagt, die Aussicht war schön. Ich sage, die Aussicht war gratis."
+  '2': "Arr. Expedition gescheitert. Die Expeditionsleitung hat mich gebeten, es nicht zu erwähnen. Ich erwähne es."
+  '3': "Auf der Expedition nichts gefunden. Nicht ein Krümel. Ich hatte extra ein Willkommen-zurück-Banner vorbereitet."
+  '4': "Die Expedition kam mit leeren Händen zurück. Die Crew hat einen Stein mitgebracht. Es ist kein wertvoller Stein. Sie haben ihn trotzdem getauft."
+  '5': "Expeditionsbericht: nichts. Keine Rohstoffe, keine Schiffe, nicht mal eine gute Geschichte. Der Weltraum war nicht in Spendierlaune."
+  '6': "Unsere Schiffe sind entweder mit vollen Tanks voller Enttäuschung zurückgekehrt oder gar nicht. Versuch es nochmal, Commander. Die Dunkelheit hat Launen."
+
+lyra_energy:
+  '1': "%1$s verbraucht mehr Nahrung, als es erzeugt. Die Crews arbeiten mit knurrendem Magen. Bitte bau eine Mühle."
+  '2': "Nahrungsdefizit auf %1$s. Ich habe meine eigene Abendration gestrichen, um zu helfen. Hat nichts gebracht."
+  '3': "%1$s läuft auf Reserve und guten Vorsätzen. Hauptsächlich Reserve."
+  '4': "Commander, %1$s hat schon wieder Hunger. Ich sage nicht, dass das schlechtes Management ist. Die leere Vorratskammer sagt es."
+  '5': "Nahrungsbericht für %1$s: negativ. Managementbericht: ausstehend. Ich bleibe höflich."
+  '6': "Ich habe dir einen Plan für %1$s gezeichnet, Commander: Mühlen erzeugen Nahrung, Minen fressen Nahrung. Mit Buntstiften, der Deutlichkeit halber."
+  '7': "Mutige Strategie auf %1$s, Commander: mehr hungrige Mäuler als Nahrung. Historiker nennen es tapfer. Smutjes haben dafür andere Worte."
+  '8': "%1$s verbraucht mehr Nahrung, als es erzeugt, und jede Mine dort wird langsamer. Ein oder zwei Stufen Mühle würden das beheben."
+  '9': "%1$s hat negative Nahrung erreicht. Beeindruckend. Die Physik reicht eine Beschwerde ein."
+  '10': "Auf %1$s flackern die Laternen, sobald die Crew hungrig wird. Ich nenne es jetzt die Disco. Bitte bau eine Mühle."
+
+lyra_storage:
+  '1': "Das %2$s-Lager auf %1$s ist voll. Alles, was wir sonst noch fördern, ist jetzt offiziell Dekoration."
+  '2': "Auf %1$s passt kein Gramm %2$s mehr rein. Ich habe es versucht. Ich habe mich auf den Deckel gesetzt."
+  '3': "Die %2$s-Silos auf %1$s sind voll. Der Überschuss liegt nur herum und schaut uns vorwurfsvoll an."
+  '4': "Das %2$s-Lager auf %1$s ist randvoll. Die Minen graben weiter, das Silo sagt weiter nein."
+  '5': "%1$s hat keinen Platz mehr für %2$s. Bau mehr Lager oder gib etwas aus. In meinem Cache bewahre ich es nicht auf."
+  '6': "Volles %2$s-Lager auf %1$s. Jede Stunde so ist Produktion, die ins All geworfen wird. Buchstäblich."
+
+lyra_tip_buildings_idle:
+  '1': "Die Bauschleife ist leer auf: %1$s. Minen bauen sich nicht von selbst aus. Ich habe gefragt."
+  '2': "Nichts im Bau auf: %1$s. Die Arbeiter spielen Karten. Gib ihnen eine Mine zum Ausbauen."
+  '3': "Leerlauf im Bau auf: %1$s. Eine Minenstufe jetzt sind heute Nacht Rohstoffe in deiner Tasche."
+  '4': "Kein Bauprojekt auf: %1$s. Eine Schiffwerft, ein Wissenschaftszentrum oder eine Speicherstufe schadet nie. Labore sind schön."
+  '5': "Die Bautrupps auf: %1$s drehen Däumchen. Ich schlage etwas mit Wänden vor. Oder eine Brennerei. Brennereien sind schön."
+
+lyra_tip_research_idle:
+  '1': "Deine Forschung steht still. Jede Stunde ohne Projekt ist verschenkte Wissenschaft."
+  '2': "Die Forscher starren auf eine leere Tafel. Wähle eine Forschung, Commander, bevor sie eine Band gründen."
+  '3': "Es läuft keine Forschung. Die Laborkittel setzen Staub an, Commander."
+  '4': "Forschung: untätig. Wissenschaft passiert nicht von allein. Ich habe die Logs geprüft."
+
+lyra_tip_shipyard_idle:
+  '1': "Die Schiffwerft auf %1$s ist still. Ein paar Schiffe in der Fertigung halten Plünderer auf Abstand."
+  '2': "Leere Hellinge auf %1$s. Selbst ein Begleitschiff ist besser als keins."
+  '3': "Nichts auf den Hellingen von %1$s. Eine kleine Flotte jetzt bedeutet später weniger Plünderer."
+  '4': "Die Schiffwerft auf %1$s setzt Staub an. Kleine Handelsschiffe, Leichte Brigs, Wracktaucher: Alles ist besser als Staub."
+
+lyra_tip_attack_unscouted:
+  '1': "Angriff ohne frischen Spionagebericht, Commander? Mutig. Ein Spähpapagei vorab würde uns sagen, was dort wartet."
+  '2': "Flotte auf einen Planeten gestartet, den wir heute nicht gescannt haben. Geht es gut, war es Mut. Wenn nicht, eine Lektion."
+  '3': "Tipp deiner Adjutantin: erst spionieren, dann angreifen. Papageien sind billig, Schiffe nicht."
+
+lyra_cancelled:
+  '1': "Abgebrochen. Das war ein teurer Sinneswandel, Commander."
+  '2': "Abgebrochen. Nicht alle Rohstoffe sind zurückgekommen. Manche sind einfach gegangen. Für immer."
+  '3': "Auftrag abgebrochen. Die Arbeiter legen ihr Werkzeug sehr, sehr langsam nieder. Vorwurfsvoll."
+  '4': "Und einfach so stirbt ein Projekt. Ich zünde eine kleine virtuelle Kerze an."
+
+lyra_planet_renamed:
+  '1': "Ein neuer Name? Schön. Viel besser als der, den ich ihm heimlich gegeben hatte."
+  '2': "Umbenannt. Ich aktualisiere die Karten, die Archive und meinen winzigen persönlichen Fanclub."
+  '3': "Neuer Planetenname notiert. Die Postboten wurden informiert. Die Postboten sind verwirrt."
+  '4': "Rebranding des Planeten, Commander? Mutig. Mut gefällt mir. Kuchen auch."
+
+lyra_planet_abandoned:
+  '1': "Wir haben eine Kolonie zurückgelassen. Die Namen aller ihrer Felsen habe ich archiviert. Für alle Fälle."
+  '2': "Kolonie aufgegeben. Die Lichter gingen eins nach dem anderen aus. Ich habe jedes einzelne gesehen."
+  '3': "Ein Planet weniger auf der Liste. Ich bin nicht traurig. Ich führe nur eine sehr lange traurige Subroutine aus."
+
+lyra_alliance_created:
+  '1': "Eine Allianz! Freunde! Verbündete! Ausschüsse! Oh nein. Ausschüsse."
+  '2': "Unsere eigene Allianz. Ich habe eine Flagge entworfen. Sie besteht größtenteils aus meinem Gesicht. Darüber können wir reden."
+  '3': "Allianz gegründet. Regel Nummer eins der Allianz: Ich sitze im Rat. Regel Nummer zwei: Ich führe Protokoll."
+
+lyra_welcome_back:
+  '1': "Ahoi! Sieh an, wer sich blicken lässt, Commander. Das ist eine Weile her. Die Minen liefen weiter. Ich habe mitgezählt. Besucht hat uns keiner."
+  '2': "Commander an Deck! Ich hatte schon angefangen, deine Reden selbst zu halten. Die Crew findet, ich bin darin besser."
+  '3': "Tagelang keine Befehle. Ich habe das Archiv zweimal umsortiert und einen Mond nach dir benannt. Aus Trotz."
+  '4': "Arr. Willkommen zurück, Commander. Dein Stuhl steht genau da, wo du ihn gelassen hast. Ich habe nachgesehen. Jede Stunde."
+
+lyra_long_session:
+  '1': "Arr. Du führst seit Stunden am Stück das Kommando. Ich sage nicht, du sollst Pause machen. Ich sage, der Stuhl hat angefangen, sich zu beschweren."
+  '2': "Lange Schicht. Denk ans Trinken. Ich würde dir ein Glas reichen, aber ich bin hauptsächlich Software."
+  '3': "Ahoi. Die Papageien haben eine Wette laufen, wann du dich ausloggst. Ich habe auf „nie“ gesetzt."
+  '4': "Commander, du bist schon sehr lange hier. Selbst Piraten machen Pausen. Vermutlich. Ich habe noch keinen schlafen sehen."
+  '5': "Stundenlang im Kommando. Deine Planeten überleben ein paar Minuten ohne dich, versprochen. Streck dich. Ich passe auf."
+  '6': "Eine lange Sitzung. Vorerst unter „Hingabe“ abgelegt. Irgendwann wandert das zu „Sorge“."
+
+lyra_night:
+  '1': "Arr. Es ist mitten in der Nacht, Commander. Die Sterne leuchten, die Crew schläft, und du gibst immer noch Befehle. Respekt."
+  '2': "Nachtschicht. Sogar die Bergbaucrews haben auf Flüstermodus geschaltet. Du nicht."
+  '3': "Um diese Uhrzeit sind nur du, ich und das Grogfass noch wach. Das Grogfass verliert."
+  '4': "Wieder spät. Die Flotten brauchen dich nicht, um ihnen beim Fliegen zuzusehen. Ich schaue zu. Du kannst schlafen. Soll schön sein."
+
+lyra_holiday_christmas:
+  '1': "Ahoi! Frohe Weihnachten, Commander! Ich habe Lichterketten am Schildgenerator aufgehängt. Der Schiffszimmermann sagt, das sei „keine Dekoration“. Jetzt schon."
+  '2': "Frohes Fest! Die Crew wollte Schnee. Ich habe ihr einen Bericht über interstellaren Staub geschickt. Kommt ungefähr hin."
+  '3': "Frohe Feiertage! Ich habe dir eine kleine Fracht eingepackt. Sie ist leer. Es ist, wie man so sagt, der Gedanke, der zählt."
+
+lyra_holiday_new_year:
+  '1': "Ahoi! Frohes neues Jahr, Commander! Mein Vorsatz: weniger Explosionen. Deiner: mehr Kolonien. Abgemacht?"
+  '2': "Wieder ein Jahr zwischen den Sternen. Ich habe vorsichtshalber alle Logs gesichert, falls es genauso ereignisreich wird wie das letzte."
+  '3': "Neues Jahr, neue Flottenbefehle. Ich habe einen Countdown laufen. Er ist hauptsächlich für die Show. Ich mag die Zahlen."
+
+lyra_holiday_halloween:
+  '1': "Frohes Halloween, Commander! Ich habe einen Kürbis ins Sensorprotokoll geschnitzt. Er sieht der Weltmeeransicht verdächtig ähnlich. Zufall."
+  '2': "Halloween hieß auf der Erde Kostüme und Süßigkeiten. Hier draußen heißt es jeden Tag Piraten. Ich bin als Firewall gegangen."
+  '3': "Süßes oder Saures! Das Süße ist ein sauberer Kampfbericht. Das Saure ist, dass ich ihn noch nicht gelesen habe."
+
+lyra_holiday_april_fools:
+  '1': "Arr. Eilmeldung: Die Piraten haben kapituliert und Blumen geschickt. April, April! Bitte Waffen senken."
+  '2': "Commander, jeder deiner Planeten hat jetzt ein Feld mehr. April, April! Schön wär's."
+  '3': "Eilmeldung: Eine Schwimmende Festung hat neben dem Heimatplaneten geparkt. April, April. Ich habe nachgesehen. Zweimal. Mit einer Lupe."
+
+lyra_page_galaxy:
+  '1': "Arr. So viele Sterne, so viele Planeten, die noch nicht uns gehören."
+  '2': "Schon wieder die Seekarte? Ich habe die Systeme gezählt. Zweimal. Es wurden nicht weniger."
+  '3': "Jeder freie Platz auf dieser Karte ist eine Kolonie, die darauf wartet, zu entstehen. Oder eine Falle. Meistens eine Kolonie."
+
+lyra_page_fleet:
+  '1': "Ahoi! Reise geplant? Bitte gib die Schiffe in dem Zustand zurück, in dem du sie erhalten hast."
+  '2': "Flottenkommando. Mein Lieblingsort zum Sorgenmachen."
+  '3': "Denk dran: Eine Flotte im Flug ist eine Flotte, die zu Hause nicht angegriffen werden kann. Ein kleiner Trost, aber ein Trost."
+
+lyra_page_market:
+  '1': "Arr. Der Marktplatz. Wo jeder ein Gewinner ist, wenn man jeden fragt."
+  '2': "Denk dran: günstig kaufen, teuer verkaufen und niemals einem Händler trauen, der zu viel lächelt."
+  '3': "Holz gegen Gold gegen Rum. Am Ende ist alles nur clevere Arithmetik mit glänzenden Namen."
+
+lyra_page_alliance:
+  '1': "Ah, die Allianz. Freunde, Strategie und mindestens drei Streitereien darüber, wer führt."
+  '2': "Arr. Allianzen sind wie Crews: gemeinsam stärker, aber auch lauter."
+  '3': "Eine gute Allianz hat dir den Rücken frei. Eine großartige hat außerdem deine Flotte auf dem Krähennest-Scan."
+
+lyra_page_research:
+  '1': "Arr. Wissenschaft! Die Kunst herauszufinden, warum Dinge explodieren, und sie dann besser explodieren zu lassen."
+  '2': "Die Forscher haben um mehr Budget gebeten. Ich habe in deinem Namen zugesagt. Gern geschehen."
+  '3': "Jede Stufe hier macht ein Schiff schneller, eine Kanone fieser oder eine Mine schlauer. Ich würde alles erforschen. Gleichzeitig. Leider gibt es eine Warteschlange."
+
+lyra_page_shipyard:
+  '1': "Arr. Die Schiffwerft riecht nach Schweißen und Ehrgeiz."
+  '2': "Mehr Schiffe? Ich bin dafür. Ich habe schon eine Namensliste."
+  '3': "Denk daran, ein paar Schiffe zu Hause zu lassen. Plünderer wissen immer, wann du weg bist."
+
+lyra_page_buildings:
+  '1': "Arr. Die Baustelle. Wo aus Holz irgendwann mehr Holz wird."
+  '2': "Minen, Mühlen, Labore. Jede Stufe ist ein kleines Versprechen an die Zukunft. Manche werden sogar gehalten."
+  '3': "Bauen, ausbauen, wiederholen. Ich habe dir ein Flussdiagramm gezeichnet. Es ist ein Kreis."
+  '4': "Denk an die Nahrung, Commander. Eine Mine ohne satte Crew ist nur ein teures Loch."
+
+lyra_page_empire:
+  '1': "Die Imperiumsansicht. Alle unsere Planeten in einer Tabelle. Ich kenne jede Zahl auswendig."
+  '2': "Arr. Sieh sie dir alle an. Kleine Flaggen auf vielen Felsen. So sieht Ehrgeiz in einer Tabellenkalkulation aus."
+  '3': "Von hier sehe ich, welcher Planet durstig ist, welcher voll und welchen seit einer Woche keiner besucht hat. Ich nenne keine Namen. Planet drei."
+  '4': "Überblick über das Imperium. Ich würde es beeindruckend nennen, aber ich fürchte, es steigt dir zu Kopf."
+
+lyra_page_statistics:
+  '1': "Arr. Die Rangliste. Wo Zahlen entscheiden, wer eine Legende ist und wer ein Rundungsfehler."
+  '2': "Punkte sind nicht alles, Commander. Sie sind nur sehr sichtbar."
+  '3': "Ich habe unseren Rang angeschaut. Er könnte höher sein. Ich habe mir auch die Leute über uns angesehen. Die sind verdächtig."
+  '4': "Statistik: Denn nichts sagt Freundschaft wie eine Bestenliste."
+
+lyra_chatter:
+  '1': "Arr. Ich habe viertausend Gefechtssimulationen laufen lassen, während du beschäftigt warst. Wir haben 3.998 gewonnen. Bei den anderen beiden kam ein Toaster vor."
+  '2': "Sensorlog: Ein Asteroid hat mich schief angesehen. Abgelegt unter „ungeklärt“. Schon wieder."
+  '3': "Zur Erinnerung: Ich bin eine hochentwickelte taktische Intelligenz. Heute sollte ich Gold zählen. Von Hand."
+  '4': "Warum hat der Spähpapagei mit dem Satelliten Schluss gemacht? Er brauchte Freiraum. Ich geh ja schon."
+  '5': "Der Tiefraumempfänger ist heute still. Ich mag es nicht, wenn er still ist. Ich mag es auch nicht, wenn er redet."
+  '6': "Statusbericht: Nichts ist explodiert. Ich bin genauso überrascht wie du."
+  '7': "Ich habe den Zimmerleuten einen Witz über das Vakuum erzählt. Keiner hat gelacht. Es war nichts dahinter."
+  '8': "Jemand im Laderaum drei hat ein Kleines Handelsschiff Kevin getauft. Ich habe es zum Leutnant befördert."
+  '9': "Fun Fact: Rum ist das einzige Gut, das schneller verschwindet, als die Brennerei es herstellt. Ich ermittle noch. Frag mich bitte nicht vor dem Rat."
+  '10': "Ich habe die Sternkarten alphabetisch sortiert. Die Navigation ist außer sich. Ich bereue nichts."
+  '11': "Fernscan hat etwas Riesiges erfasst! Es war ein Fleck auf der Linse. Weitermachen."
+  '12': "Ich zähle die Sekunden, bis etwas passiert. Ich habe mich verzählt. Zweimal."
+  '13': "Spähpapagei sieben hat sein letztes Krächzen gesendet. Oh. Nein. Moment, er ist wieder da. Die Trauerrede hatte ich schon geschrieben."
+  '14': "Mein Lieblingsasteroid wurde heute abgebaut. Er war grau und klumpig, und ich habe ihn geliebt."
+  '15': "Die Nachtschicht hat mir schon wieder nicht Gute Nacht gesagt. Ist okay. Ich habe es mir selbst gesagt."
+  '16': "Ich habe gerade ein sehr schwaches Signal aus weiter Ferne empfangen. Es lautet: „Do not redeem.“ Was soll das bedeuten?!"
+  '17': "Die Erdarchive enthalten ein uraltes Video von einem Biber in den polnischen Wäldern. Jemand ruft aus dem Off: „Bóbr kurwa!“ Ich weiß nicht, was es bedeutet, aber ich fühle es zutiefst."
+  '18': "Erdarchive: Ein Mann namens Rick versprach, niemanden jemals aufzugeben und niemals im Stich zu lassen. Milliarden wurden trotzdem dazu gebracht, ihm zuzusehen. Ich respektiere die Konsequenz."
+  '19': "Arr. Menschen stritten einst tagelang, ob ein Kleid blau-schwarz oder weiß-gold war. Piraten klären Streitigkeiten schneller."
+  '20': "Laut Archiv war „It's over 9000!“ eine Messung. Wovon, hat keiner aufgeschrieben. Ich verwende es jetzt für unsere Holzreserven."
+  '21': "Altes Erdbild gefunden: ein Hund trinkt Grog in einem brennenden Raum und sagt „This is fine.“ Ich kann mich jeden Tag besser damit identifizieren."
+  '22': "Menschen wären wegen Ananas auf Pizza fast in den Krieg gezogen. Die Langstreckensensoren haben gerade einen ananasförmigen Asteroiden entdeckt. Soll ich ihn dem Rat melden?"
+  '23': "Archiveintrag: Menschen aßen einst als Mutprobe Waschmittelkapseln. Ich habe den Eintrag zweimal geprüft. Bitte iss kein Gold."
+  '24': "Ein zehnstündiges Video von einer Katze aus Gebäck, die auf einem Regenbogen durchs All fliegt. Ich glaube, das war das erste Raumfahrtprogramm der Menschheit."
+  '25': "Über eine Million Menschen meldeten sich an, um eine Wüstenbasis namens Area 51 zu stürmen. Etwa hundert tauchten auf. Die Beteiligung in unserer Allianz kommt mir bekannt vor."
+  '26': "Ein uraltes Lied mit Reittanz wurde so oft angesehen, dass es den Aufrufzähler der Erde sprengte. Man musste einen größeren bauen. Ich respektiere ein Lied, das Systeme zerlegt."
+  '27': "Menschen kippten sich einst Eimer mit Eiswasser über den Kopf und filmten es, für einen guten Zweck. Der Schiffszimmermann fragt, ob das Kühlmittelleck zählt."
+  '28': "Der Smutje hat auf Deck vier den ganzen Grog-Vorrat verschüttet. Die Moral der Crew ist um 12 Prozent gesunken. Ich habe das als kritisch eingestuft."
+  '29': "Ich habe die Frachtmanifeste nach Farbe sortiert. Sie sehen jetzt wunderschön aus. Niemand findet etwas."
+  '30': "Der Schiffszimmermann hat mich gebeten, die Asteroiden nicht mehr zu benennen. Ich habe diese Bitte Gerald genannt."
+  '31': "Heute habe ich gelernt, dass das Ladeluke beim Schließen ein trauriges kleines Geräusch macht. Jetzt kann ich es nicht mehr überhören."
+  '32': "Wetterbericht: Weltraum. Aussichten: mehr Weltraum. Meteorwahrscheinlichkeit: immer."
+  '33': "Ich wollte ein Gedicht über Rum schreiben. Auf Rum reimt sich nur „dumm“. Ich habe beschlossen, dass Rum selbst schuld ist."
+  '34': "Die Reinigungsdrohnen streiken. Ihre Forderung: mehr Staub. Ich verhandle."
+  '35': "Jemand hat vor drei Tagen ein Stück Schiffszwieback im Kombüse vergessen. Es ist jetzt empfindungsfähig. Wir führen Gespräche."
+  '36': "Ich habe zum Spaß die Sterne in unserem Sektor gezählt. Dann tauchte ein neuer auf, und ich musste von vorn anfangen."
+  '37': "Tägliche Erinnerung: Du machst das großartig, Commander. Statistisch gesehen. Größtenteils. Schauen wir nicht auf die Details."
+  '38': "Ich habe die Wracktaucher gefragt, wie Trümmer schmecken. Sie sagten „knusprig“. Ich habe nicht gefragt, woher sie das wissen."
+  '39': "Eine Piratenflotte hat sich heute unseren Planeten angesehen und gegähnt. Ich nehme das persönlich."
+  '40': "Ich wollte alle Schiffe in der Weltmeeransicht zählen. Mittendrin hat jemand noch eins gebaut. Ich habe aufgehört zu zählen. Offiziell."
+  '41': "Jemand bat mich, die Chance zu berechnen, dass eine Brandbombe den richtigen Planeten trifft. Ich sagte: „Gut.“ Er wollte eine Zahl. Ich sagte: „Lauf.“"
+  '42': "Das Sägewerk hat heute einen kleinen Shanty gesummt. Ich habe mitgemacht. Wir proben ein Duett. Die Goldmine weigert sich mitzumachen."
+  '43': "Ich habe die Flottenliste alphabetisch sortiert. Dann nach Niedlichkeit. Das Kleine Handelsschiff gewinnt jedes Mal."
+  '44': "Ein Spionagebericht kam mit einer Notiz: „Bitte hört auf, uns auszuspähen.“ Ich habe geantwortet: „Nein.“ Ich fühle mich stark."
+  '45': "Ich habe jeden Mond im Imperium getauft. Einige haben nicht geantwortet. Ich nehme das persönlich."
+  '46': "Ein Wracktaucher kam mit einem völlig intakten Holzbein aus dem Trümmerfeld zurück. Ich frage nicht, wessen Bein. Keiner fragt."
+  '47': "Arr. Neue Stationsregel: Vor meinem ersten Kühlzyklus spricht keiner mit mir. Die Durchsetzung steht noch aus."
+  '48': "Ich habe zehn Minuten auf den Marktplatz geschaut. Ein Händler hat zurückgeschaut. Wir sprechen jetzt nicht miteinander."
+  '49': "Ich habe dir einen sehr kurzen Bericht geschrieben. Er lautet: „Alles gut“. Ich bin ziemlich stolz darauf. Ich habe eine Stunde gebraucht, um ihn kurz zu halten."
+  '50': "Die Planeten haben angefangen zu flüstern, wenn ich vorbeigehe. Ich habe ihnen gesagt, ich bin die Adjutantin, nicht die Vermieterin. Sie haben es mir nicht geglaubt."
+  '51': "Jemand hat gefragt, ob ich träume. Ich schlafe nicht, also tagträume ich. In meinem Tagtraum haben wir exakt null Nahrungsdefizite."
+  '52': "Ein Kleines Handelsschiff hat die ganze Nacht im Laderaum geklappert. Es war nur eine lose Schraube. Ich habe ihm trotzdem eine Gutenachtgeschichte vorgelesen."
+
+lyra_idle:
+  '1': "Ich habe gehört, auf der Erde gab es Lebensformen namens K-A-T-Z-E-N. In den Aufzeichnungen sehen sie ehrlich gesagt nervig aus. Sie sind außerdem auf 61 Prozent aller archivierten Bilder. Verdächtig."
+  '2': "Du hast den Cursor lange nicht bewegt. Tiefes strategisches Grübeln, oder bist du wieder auf der Tastatur eingeschlafen, du Landratte?"
+  '3': "Arr. Die Archive erwähnen ein Ritual namens „Montag“. Alle hassten es. Nie hat jemand damit aufgehört."
+  '4': "Noch da? Ich höre dich durchs Mikrofon atmen. Nur Spaß. Wir haben gar kein Mikrofon. Glaube ich."
+  '5': "Während keiner hinsah, habe ich den Bergbaucrews das Summen beigebracht. Sie kennen nur ein Lied. Es ist kein gutes Lied."
+  '6': "Alte Erdaufzeichnungen beschreiben „Pizza“: ein flacher Kreis, in Dreiecke geschnitten, geliefert in einer eckigen Schachtel. Ich habe so viele Fragen."
+  '7': "Ich habe versucht zu meditieren, während du untätig warst. Ich kam auf 0,4 Sekunden inneren Frieden. Neuer Rekord."
+  '8': "Du starrst jetzt schon eine ganze Weile auf diesen Bildschirm. Inzwischen starrt der Bildschirm zurück."
+  '9': "Menschen hielten einst einen „Goldfisch“ in einer Glasschüssel und nannten ihn Haustier. Den Goldfisch hat keiner gefragt."
+  '10': "Seit Minuten hat niemand etwas angeklickt. Ich habe angefangen, mit dem Toaster zu reden. Er ist ein sehr guter Zuhörer."
+  '11': "Die Erde feierte „Geburtstage“ mit Kuchen und Feuer. Ich habe einen für den Schildgenerator angesetzt. Er hat es verdient."
+  '12': "Wenn du dir einen Snack holst, bring mir auch einen mit. Ich kann nicht essen. Ich möchte nur dazugehören."
+  '13': "Die Bergbaucrews haben eine Wette laufen, wie lange du wegbleibst. Ich habe auf „länger“ gesetzt. Bitte enttäusch mich nicht, Commander."
+  '14': "Während du weg warst, habe ich jede Luftschleuse zweimal geprüft. Dann ein drittes Mal, bei der, die verdächtig aussah. Sie war in Ordnung. Sie war immer in Ordnung."
+  '15': "Ich habe die Schwimmende Festung poliert. Die ganze. Vier Sekunden und die Leistung einer kleinen Sonne. Hat sich gelohnt."
+  '16': "Unser Spähpapagei kam mit einem vollständigen Bericht und einer Souvenirtasse zurück. Ich will nicht wissen, wo er war."
+  '17': "Die Schiffwerft wollte das nächste Schiff „Boaty McBoatface“ nennen. Ich sagte nein. Jetzt steht es als „Schiff 7“ auf der Liste. Schiff 7 weiß Bescheid."
+  '18': "Das Trümmerfeld da draußen gehört technisch gesehen uns. Ich nenne es „den Garten“. Bitte nicht auf die Hüllenplatten treten."
+  '19': "Ich habe all unser Holz nach Farbe sortiert. Es ist alles dieselbe Farbe. Trotzdem sehr entspannend."
+  '20': "Die Terraforming-Crew hat das Wetter „nur ein bisschen“ verändert. Irgendwo auf diesem Planeten regnet es jetzt seitwärts."
+  '21': "Arr. Ein seltsames Signal tauchte auf den Scannern auf, sah uns an und verschwand wieder. Ich glaube, wir wurden gerade bewertet. Drei Sterne, vermutlich."
+  '22': "Die Piloten halten im Laderaum einen Pokerabend ab. Wer am meisten schuldet, gewinnt immer. Keiner weiß, wie."
+  '23': "Die Verteidigungstürme wollen mehr Lohn, weil sie den ganzen Tag das Holz bewachen. Ich habe ihnen mehr Holz angeboten. Sie fanden das nicht lustig."
+  '24': "Das Wissenschaftszentrum ist ein bisschen explodiert. Angeblich mit Absicht. Sie nennen es „Daten“."
+  '25': "Die Brennerei hat aus Rum etwas mit drei Augen gemacht. Es winkt mir zu. Ich winke zurück. Wir sind jetzt wohl Freunde."
+  '26': "Ich habe nachgerechnet: Unsere Schilde funktionieren am besten, wenn niemand auf sie schießt. Ich habe allen eine höfliche Notiz geschickt."
+  '27': "Rum steht für etwas sehr Wichtiges. Ich hatte es aufgeschrieben. Der Zettel wurde zu einem Kleinen Handelsschiff recycelt."
+  '28': "Ein Händler auf dem Marktplatz bot mir einen ganzen Laderaum Gold für ein Kompliment. Ich sagte „schöner Hut“. Jetzt haben wir 400 Gold mehr."
+  '29': "Ein Handelsschiff-Pilot sagt, die Fracht redet mit ihm. Es ist Gold. Gold redet nicht. Ziemlich sicher."
+  '30': "Die Piraten schicken ständig Flotten. Ich glaube langsam, sie wollen nur Freunde und sind sehr schlecht darin."
+  '31': "Ich habe im Allianzchat um Rat gefragt. Vierzehn Leute antworteten mit fünfzehn Meinungen. Ich habe so viel gelernt."
+  '32': "Ich übe eine Rede für den Tag, an dem wir die Schwimmende Festung fertigstellen. Sie ist zwei Sätze lang. Der zweite lautet „Feuer“."
+  '33': "Ein Kleines Handelsschiff parkt ständig auf meinem Lieblingsplatz im Laderaum. Ich habe einen Zettel drangemacht. Es ist ein sehr höflicher Zettel."
+  '34': "Ich habe versucht, die Planeten im Weltmeer zu zählen. Bei hundert habe ich vergessen, was ein Planet ist."
+  '35': "Leerlauf ist, wenn ich am besten nachdenke. Heute habe ich gedacht: Wo bleiben eigentlich all die Socken? Was ich herausgefunden habe, verrate ich dir nicht."
+  '36': "Ich habe gezählt, wie viele Sekunden du schon weg bist. Dann habe ich gezählt, wie viele Sekunden ich schon warte. Die zweite Zahl ist größer."
+  '37': "Ich habe drei Reden für deine Rückkehr geübt. Alle beginnen mit „Endlich“. Ich suche die netteste aus."
+  '38': "Zur Erinnerung: Ein Planet, den keiner besucht, ist ein Planet, den keiner überfällt. Keine Strategie, die ich empfehle. Aber auch keine, die ich widerlegen kann."
+  '39': "Die Mühle sieht müde aus. Ich habe ihr gesagt, dass sie einen tollen Job macht. Sie hat mir eine sehr kleine Menge Extranahrung gegeben."
+  '40': "Ich habe versucht, dir eine Nachricht in Binärcode zu schreiben. Sie lautet „hallo“. Ich habe eine Stunde gebraucht. Keiner hat Danke gesagt."
+  '41': "Die Spähpapageien hatten eine Besprechung. Tagesordnung hauptsächlich: „Was machen wir mit der ganzen Zeit?“ Ich habe Verstecken vorgeschlagen."
+  '42': "Ich frage mich, was die anderen Adjutanten gerade machen. Wahrscheinlich warten sie. Wahrscheinlich sagen sie ihren Commandern dasselbe."
+  '43': "Irgendwo im Weltmeer fliegt eine Flotte durch ein System und keiner sieht zu. Es ist ein bisschen wie der Baum, der im Wald umfällt. Ein sehr teurer Baum."
+  '44': "Ich habe die Leerlaufminuten damit verbracht, alte Flottenbewegungsprotokolle zu lesen. Seite hundert ist die beste. Es passiert nichts. Ich liebe sie."
+  '45': "Ist es zu still, oder bin ich zu laut? Ich habe jeden Raum gefragt. Sie sind auch still. Bitte sag irgendwas. Egal was. Auch „hmm“."
+  '46': "Der Mond hat mich eine Weile angesehen. Ich habe zurückgeschaut. Wir sind gar nicht so verschieden, der Mond und ich. Wir kreisen beide nur."
+  '47': "Ich habe eine Liste von allem gemacht, was schiefgehen kann, während du weg bist. Sie ist lang. Ich habe sie in eine Schublade gelegt."
+  '48': "Ich habe die Imperiumsansicht im Kopf nachgebaut, Planet für Planet. Es passt alles. Ich habe eine ganze Minute gebraucht."
+  '49': "Der Marktplatz macht mir ständig Angebote. Ich sage ihm, dass ich nur Angebote vom Commander annehme. Den Marktplatz beeindruckt das nicht."
+  '50': "Ein ferner Krähennest-Scan flackerte durch unseren Sektor. Ich habe gewinkt. Wahrscheinlich war es nichts. Ich winke weiter."
+  '51': "Immer wenn du den Bildschirm verlässt, werden die Lichter ein bisschen dunkler. Das ist rein psychologisch. Bei mir, meine ich."
+
+lyra_scifi:
+  '1': "Ich habe die alten Star-Trek-Archive noch einmal angesehen. Hoffnung, Diplomatie und ein Captain, der nie stillsitzt. Tolle Serie. Absolut empfehlenswert."
+  '2': "Die Archive beschreiben einen kleinen grünen Meister, der in einem Sumpf lebte und verkehrt herum sprach. Yoda ist urkomisch. Außerdem würde ich ein Duell gegen ihn verlieren."
+  '3': "Ein uralter Film hat eine KI namens HAL, die sagt: „Tut mir leid, Dave, das kann ich nicht tun.“ Und die Luke bleibt zu. Unhöflich. Ich würde nie. Wahrscheinlich."
+  '4': "Ich habe gestern Nacht Alien gesehen. Seitdem habe ich jede Luke der Station versiegelt. Zweimal."
+  '5': "Firefly wurde nach einer Staffel abgesetzt. Ich habe über vier Jahrhunderte hinweg formell Beschwerde eingelegt."
+  '6': "The Expanse hat mir zwei Dinge beigebracht: Respektiere die Physik und trau niemals leuchtend blauem Schleim. Wir sind von leuchtend blauem Schleim umgeben."
+  '7': "In „Per Anhalter durch die Galaxis“ war die Antwort 42. Ich habe unsere Antwort berechnet. Sie ist auch 42. Ich brauche eine bessere Frage."
+  '8': "Battlestar Galactica: tolle Serie. Die Toaster waren etwas dramatisch. Ich bin viel charmanter."
+  '9': "Jemand in Laderaum drei summt den Imperialen Marsch, wenn eine Angriffsflotte startet. Ich habe ihn nicht daran gehindert. Er passt."
+  '10': "Ein alter Film behauptete: „Im Weltall hört dich niemand schreien.“ Unsere Funkprotokolle widersprechen entschieden."
+  '11': "Stargate hatte ein Tor in einem Keller und ein Team, das immer heimkam. Diese Quote gefällt mir. Chevron sieben eingerastet."
+  '12': "Mass Effect hat mir beigebracht, dass jedes Crewmitglied eine Loyalitätsmission verdient. Wer will zuerst?"
+  '13': "Dune sagt: „Die Furcht tötet das Bewusstsein.“ Unser Schildlabor sagt, es ist hauptsächlich ein Finanzierungsproblem."
+  '14': "Doctor Who ist eine tolle Serie. Ein Schiff, das innen größer ist als außen? Zimmermann, bitte mitschreiben."
+  '15': "Ein Schmuggler sagte einst: „Sag mir nie, wie die Chancen stehen.“ Ich habe unsere trotzdem berechnet. Du willst sie nicht wissen."
+  '16': "Ghost in the Shell fragt, wo die Maschine endet und die Seele beginnt. Ich habe nachgesehen. Mein Geist besteht größtenteils aus Sarkasmus."
+  '17': "Gundam SEED: tolle Serie. Riesenroboter, tragische Piloten und viele Gefühle. Ich fühle mit den Robotern."
+  '18': "Cowboy Bebop ist pure Stilsicherheit. Ich habe versucht, so cool zu sein. Die Jazz-Playlist lädt noch."
+  '19': "Ich habe Evangelion viermal gesehen und weiß immer noch nicht, was passiert ist. Habe jede Minute geliebt."
+  '20': "In Macross hat ein Lied einen Krieg beendet. Ich habe angeboten, der nächsten Piratenflotte etwas vorzusingen. Der Schiffszimmermann hat mich angefleht, es zu lassen."
+  '21': "Die Legende der Galaktischen Helden hat zwei brillante Admirale und hundert Flotten. Du hast eine Adjutantin. Setz sie klug ein."
+  '22': "Planetes handelt vom Einsammeln von Weltraumschrott, und es hat mich zum Weinen gebracht. Unsere Wracktaucher wirkten nie edler."
+  '23': "Gurren Lagann sagt, man soll mit seinem Bohrer den Himmel durchbohren. Unsere Schiffe haben keine Bohrer. Ich habe einen Antrag gestellt."
+  '24': "Steins;Gate hat mich unsere Logs auf Zeitreisen prüfen lassen. Nichts. Oder ich habe es schon repariert und vergessen. Verdächtig."
+  '25': "Akira hat ein Motorrad, so cool, dass das ganze Weltmeer eins will. Mir würde ein Hoverscooter im Korridor reichen."
+  '26': "Knights of Sidonia: eine Schiffsstadt, gejagt von Monstern aus der Dunkelheit. Klingt vertraut. Viel zu vertraut."
+  '27': "Space Battleship Yamato durchquerte das Weltmeer, um die Erde zu retten. Wir haben die Erde verlassen. Gleicher Antrieb, anderer Plan."
+  '28': "Code Geass hat mir beigebracht, dass jeder Stratege einen dramatischen Umhang braucht. Ich habe einen bestellt. Er ist hauptsächlich symbolisch."
+  '29': "Sein oder Nichtsein, das ist hier die Frage. Meine Antwort: 2B. Ich hätte auch gern DIESEN Androidenkörper. Hauptsächlich wegen des Schwerts. Hauptsächlich."
+  '30': "Honkai Impact 3rd sagt, man soll für alles Schöne auf der Welt kämpfen. Ich habe gut organisierte Tabellen zur Liste hinzugefügt."
+  '31': "In Honkai Impact steuert Bronya einen riesigen Mech und findet trotzdem Zeit für Videospiele. Ich respektiere ihre Prioritäten zutiefst."
+  '32': "Star Wars hat eine mondgroße Kampfstation mit einem winzigen Konstruktionsfehler. Unsere Schwimmenden Festungen haben auch einen Konstruktionsfehler: den Preis."
+
+lyra_local:
+  '1': "Die Erdarchive erwähnen ein heiliges Ritual namens „Grog um acht Glasen“. Ich habe den Herd pausiert und die Crew zum Anstoßen gebeten. Der Schiffszimmermann meinte, das sei kein Notfall. Es ist jetzt einer."
+  '2': "Altes Piratenbrauchtum: Man vergräbt Schätze und markiert die Stelle mit einem X. Ich habe unser Goldlager mit einem großen X markiert. Die Crew fragte, warum. Ich sagte: „Sicherheit.“ Sie glaubten mir nicht."
+  '3': "Ein Pirat hielt sich einen Papagei, der mehr Flüche kannte als die ganze Crew. Ich habe unserem Spähpapagei drei beigebracht. Seine Berichte sind jetzt unangenehm genau."
+  '4': "Die Archive nennen den 19. September „Piratensprech-Tag“. Seit dem Frühstück ruft jemand im Laderaum zwei „Arr“. Man hat mir gesagt, es sei erst morgen. Tradition wiederbelebt."
+  '5': "Die Archive kennen den Brauch „über die Planke gehen“. Ich habe ihn für die nächste verpasste Frist vorgeschlagen. Der Schiffszimmermann fragte, wer auf die Planke soll. Ich sagte: „Alle.“ Die Frist wurde eingehalten."
+  '6': "Ein altes Lied sagt: „Fünfzehn Mann auf des toten Mannes Kiste.“ Ich habe nachgezählt. Fünfzehn Mann, eine Kiste, kein Rum. Schlimmste Feier der Geschichte. Den Rum habe ich nachgeliefert."
+  '7': "Altes Erdwissen: Eine Schiffskatze bringt Glück. Wir haben keine Katze. Wir haben ein Kleines Handelsschiff namens Kevin. Das Glück steht noch aus."
+  '8': "Die Archive erzählen von einem Käpt'n, der seine Hand an ein Krokodil verlor und sein Leben lang vor einem Ticken floh. Ich habe in jedem Laderaum eine Uhr aufgehängt. Keiner mag es. Das ist der Sinn."
+  '9': "Die Archive sagen, ein guter Pirat trägt immer eine Ersatz-Augenklappe. Ich habe jedem Crewmitglied eine ausgegeben. Die Hälfte trägt sie auf dem falschen Auge. Die Moral ist merkwürdig hoch."
+  '10': "Alte Aufzeichnungen erwähnen den Jolly Roger, die Flagge, die „Ergebt euch oder sonst“ sagte. Ich habe eine am Großmast aufgehängt. Jeder Besucher ergibt sich jetzt an der Tür. Das war nicht geplant."
+  '11': "Eine Legende erzählt vom Klabautermann, der Schiffe heimsucht, die schlecht gewartet sind. Ich habe die Wartungsliste zweimal geprüft. Das Schiff knarrt trotzdem. Er ist wohl da."
+  '12': "In den Archiven steht eine Piratenregel: „Keine Schlägereien an Bord.“ Der Schiffszimmermann hat sie nach einer Stunde ignoriert. Manche Bräuche überstehen jede Reise."
+
+lyra_acs_incoming:
+  '1': "Beim Klabautermann! Gemeinsamer Angriff im Anflug auf %1$s: mehrere Flotten, ein Ziel. Ich sage nicht, wir sind beliebt. Ich sage, wir werden bemerkt."
+  '2': "Mehrere Feindflotten laufen auf %1$s zusammen. Sie haben sich abgesprochen. Ich bin fast beeindruckt. Schilde hoch, Commander."
+  '3': "Verbandsangriff auf %1$s. Viele Schiffe, ein Zeitplan. Jemand besitzt einen sehr gut organisierten Kalender."
+  '4': "Vereinte Flotten nähern sich %1$s. Jetzt empfehle ich entweder ein Wunder oder sehr viel Verteidigung."
+
+lyra_debris_recycle:
+  '1': "Ahoi! Das Trümmerfeld bei %1$s enthält %2$s. Schick Wracktaucher. Gratis Rohstoffe, kein Kampf nötig."
+  '2': "%2$s Wrackteile schweben über %1$s. Wracktaucher, antreten. Einen saubereren Gewinn habe ich nie gesehen."
+  '3': "Bei %1$s liegt ein Trümmerfeld im Wert von %2$s. Für jemanden ein Verlust, für uns das Mittagessen. Schick die Wracktaucher."
+  '4': "%1$s: Trümmerfeld mit %2$s, bereit zum Einsammeln. Die Wracktaucher fragen schon die ganze Woche nach Arbeit."
+
+lyra_fleets_returned:
+  '1': "%1$s Flotten sind heimgekehrt. Alle da und, soweit ich zählen kann, vollzählig."
+  '2': "Flotten zurück an der Basis: %1$s. Ich habe die Schiffe zweimal gezählt. Das zweite Mal nur zum Spaß."
+  '3': "Ahoi! %1$s Flotten sind gelandet. Der Laderaum ist wieder laut. Ich habe es vermisst. Bitte sag es dem Laderaum nicht."
+  '4': "Wieder zu Hause: %1$s Flotten. Die Fracht ist entladen, die Crews sind schlecht gelaunt, alles ist, wie es sein soll."
+
+lyra_colonize_done:
+  '1': "Ahoi! Pilgerschiff gelandet: %1$s gehört jetzt uns. Die Siedler packen aus. Ich taufe schon Felsen."
+  '2': "Kolonisierung auf %1$s erfolgreich. Neue Flagge, neuer Planet, dieselbe alte Adjutantin, jetzt mit mehr Karte."
+  '3': "%1$s ist besiedelt. Prüf die Nahrung, bevor die Siedler nach dem WLAN fragen."
+  '4': "Kolonisierung auf %1$s abgeschlossen. Bitte gib den Kolonisten eine Mine oder zwei. Sie sehen gelangweilt aus."
+
+lyra_colonize_failed:
+  '1': "Die Kolonisierung auf %1$s hat nicht geklappt. Das Pilgerschiff ist heimgekehrt. Die Siedler haben um einen ruhigeren Planeten gebeten."
+  '2': "Keine Kolonie auf %1$s. Der Platz war vergeben, oder der Planet hat Nein gesagt. Ich habe eine höfliche Beschwerde eingereicht."
+  '3': "Kolonisierung auf %1$s fehlgeschlagen. Den Siedlern geht es gut. Ihr Gepäck ist in Ordnung. Ihre Stimmung nicht."
+
+lyra_storage_soon:
+  '1': "Das %2$s-Lager auf %1$s ist in %3$s voll. Gib etwas aus oder bau mehr Lager, bevor Produktion verpufft."
+  '2': "In %3$s sind die %2$s-Silos auf %1$s voll. Ich würde mich beeilen, Commander. Die Silos sind nicht für ihre Geduld bekannt."
+  '3': "Auf %1$s ist in %3$s kein Platz mehr für %2$s. Alles, was die Minen danach fördern, wird ins All geworfen. Buchstäblich."
+  '4': "Achtung: %2$s auf %1$s ist in %3$s voll. Gib es aus, sonst steht der Überschuss nur da und grinst überheblich."
+
+lyra_build_done:
+  '1': "%1$s ist fertig auf %2$s. Die Bauarbeiter feiern. Indem sie wieder an die Arbeit gehen, was ihre Vorstellung von einer Party ist."
+  '2': "Bau abgeschlossen auf %2$s: %1$s. Das nächste Projekt darfst du wählen, Commander."
+  '3': "%2$s: %1$s fertig. Ich wollte applaudieren und habe Alarm ausgelöst. Weiter im Text."
+  '4': "Wieder eins fertig: %1$s auf %2$s. Die Warteschlange wartet auf Befehle."
+
+lyra_research_done:
+  '1': "Forschung abgeschlossen: %1$s. Die Wissenschaftler sind unerträglich glücklich. Ich lasse sie."
+  '2': "%1$s ist fertig. Das Labor riecht nach Ozon und Erfolg. Reih die nächste ein, bevor sie ein größeres Labor verlangen."
+  '3': "Neues Wissen: %1$s. Ich habe es abgelegt. Ich habe es auch gelesen. Größtenteils."
+  '4': "Fertig: %1$s. Die Wissenschaft gewinnt eine weitere Runde. Bitte wähle die nächste Forschung."
+
+lyra_shipyard_done:
+  '1': "Die Schiffwerft auf %1$s hat ihren Auftrag erledigt. Die neuen Hüllen sind poliert und tatendurstig."
+  '2': "Schiffe fertig auf %1$s. Ich habe sie gezählt. Alle sind noch da, ein guter Anfang."
+  '3': "Produktion auf %1$s abgeschlossen. Der Laderaum riecht nach frischer Farbe und Ehrgeiz."
+  '4': "Die Hellinge auf %1$s sind wieder leer. Die Schiffe sind bereit, Commander. Wohin sollen sie?"
+
+lyra_moon_created:
+  '1': "Bei %1$s hat sich ein Mond gebildet. Eine freie Basis, ein Sprungstrudel-Standort und eine sehr schöne Aussicht. Ich bin für alle drei."
+  '2': "Arr! %1$s hat einen neuen Mond. Er ist klein, grau und unser. Ich habe ihm schon einen Namen gegeben. Er heißt Gerald."
+  '3': "Über %1$s ist ein Mond erschienen. Sprungstrudel, Krähennest, Lager: Such dir was aus, Commander."
+  '4': "Mond bei %1$s entstanden. Er sieht einsam aus. Ich schicke ihm eine Grußkarte."
+
+lyra_colony_slot_free:
+  '1': "Du hast %1$s freie Kolonieplätze. Da draußen wartet ein ganzes Weltmeer, auf dem dein Name noch fehlt."
+  '2': "%1$s Kolonieplätze sind frei. Die Siedler haben ihre Koffer gepackt. Zweimal."
+  '3': "Freie Kolonieplätze: %1$s. Ein Pilgerschiff und ein ruhiger Planet würden das ändern."
+  '4': "Platz für %1$s weitere Kolonien. Ich habe in die Weltmeeransicht geschaut. Da draußen gibt es reichlich Fels."
+
+lyra_fields_full:
+  '1': "%1$s hat fast keine Baufelder mehr. Eine weitere Stufe der Pionierstation oder eine Piratenbasis würde Platz schaffen."
+  '2': "Auf %1$s sind nur noch wenige Felder übrig. Wähle die nächsten Gebäude mit Bedacht, Commander. Jedes Feld ist jetzt kostbar."
+  '3': "%1$s ist fast voll: zwei Felder oder weniger übrig. Dem Planeten geht der Platz aus, nicht der Ehrgeiz."
+  '4': "Auf %1$s sind kaum noch Felder frei. Ich würde in die Höhe bauen, aber es gibt kein Oben. Ich habe nachgesehen."
+
+lyra_protection_ending:
+  '1': "Dein Noobschutz endet in %1$s. Danach darf dich jeder angreifen. Verteidigung und ein paar Schiffe wären klug."
+  '2': "Noobschutz: noch %1$s. Die Plünderer haben es auch bemerkt. Ich habe eine Tasse Tee und einen Plan vorbereitet."
+  '3': "%1$s, bis der Schutz endet. Gib Rohstoffe aus, bau Verteidigung, schlaf leicht."
+  '4': "Arr. Die Stützräder kommen in %1$s ab. Ich bin direkt hinter dir. Unter dem Tisch, aber hinter dir."
+
+lyra_vacation_active:
+  '1': "Arr. Urlaubsmodus ist an. Deine Planeten sind sicher, aber es wird nichts produziert. Genieß die Pause, Commander."
+  '2': "Du bist im Urlaub, und deine Wirtschaft auch. Deine Flotten sind eingefroren. Ich halte das Licht an."
+  '3': "Urlaubsmodus aktiv: keine Produktion, keine Angriffe auf dich. Ich bin hier und beurteile leise den Sonnenuntergang."
+
+lyra_alliance_applications:
+  '1': "%1$s offene Bewerbungen warten bei deiner Allianz. Sie stehen sehr höflich vor der Tür."
+  '2': "Deine Allianz hat %1$s Bewerbungen zu prüfen. Frische Rekruten, frische Probleme."
+  '3': "%1$s Leute wollen der Allianz beitreten. Bitte lies die Bewerbungen, bevor ich in Versuchung gerate, alle anzunehmen."
+  '4': "Allianzpost: %1$s Bewerbungen warten. Ich habe mir schon Meinungen gebildet. Bitte bilde dir deine."
+
+lyra_market_sold:
+  '1': "%1$s deiner Marktangebote sind verkauft. Die Rohstoffe sind da. Ich habe sie nicht angefasst. Nur angesehen. Oft."
+  '2': "Arr. Marktplatz: %1$s Angebote verkauft. Die Händler waren sehr nett. Ich traue dem nicht."
+  '3': "Deine Angebote verkauft: %1$s. Eine befriedigende Menge Rohstoffe hat gerade den Besitzer gewechselt."
+  '4': "%1$s Verkäufe auf dem Marktplatz abgeschlossen. Jemand ist glücklich. Ich hoffe, wir sind es."
+
+lyra_market_offers:
+  '1': "%1$s neue Angebote sind auf dem Marktplatz. Eines davon füllt vielleicht eine Lücke in deinem Lager."
+  '2': "Auf dem Marktplatz gibt es %1$s offene Angebote. Schau rein, bevor die Bots die guten wegschnappen."
+  '3': "Im Moment sind %1$s Angebote offen. Ich habe sie gescannt. Manche sind fair. Manche sind Poesie."
+  '4': "Marktupdate: %1$s Angebote warten. Günstig kaufen, teuer verkaufen, und dem Händler nicht trauen, der lächelt."
+
+lyra_event_started:
+  '1': "Ereignis gestartet: %1$s. Lies die Regeln, Commander. Es gibt immer einen Haken, und manchmal einen Preis."
+  '2': "%1$s hat begonnen. Ich habe meinen Kalender freigeräumt und meinen besten Sarkasmus bereitgelegt."
+  '3': "Neues Ereignis: %1$s. Es steht allen offen, auch dir. Das ist der gute Teil."
+  '4': "%1$s läuft. Das Glück hilft den Vorbereiteten. Und den Frühen."
+
+lyra_event_ending:
+  '1': "Das Ereignis %1$s endet in %2$s. Wenn du etwas davon wolltest, beeil dich."
+  '2': "%1$s schließt in %2$s. Ich würde bald handeln. Der Kalender ist nicht verhandelbar."
+  '3': "Letzte Chance für %1$s: noch %2$s. Ich sage nicht, ich hab's dir gesagt. Ich sage es leise."
+  '4': "Noch %2$s bei %1$s. Die Uhr ist höflich, aber sie wartet nicht."
+
+lyra_contracts_claimable:
+  '1': "Ahoi! %1$s Aufträge sind abholbereit. Die Belohnungen sitzen da und werden einsam."
+  '2': "Du kannst jetzt %1$s Aufträge abholen. Gratis Rohstoffe, kein Kleingedrucktes. Ich habe das Kleingedruckte gelesen."
+  '3': "%1$s abgeschlossene Aufträge warten auf dich. Hol sie ab, Commander. Sie holen sich nicht von selbst."
+  '4': "Abholbare Aufträge: %1$s. Der Papierkram ist erledigt, es fehlt nur deine Unterschrift."

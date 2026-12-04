@@ -1,0 +1,607 @@
+# LYRA, l'aiutante opzionale (funzione dell'universo "lyra_enabled"): le sue frasi in italiano, una mappa per argomento.
+# Dominio LYRA, caricato con $LNG->includeData(['LYRA']). I segnaposto sono in stile sprintf:
+# %1$s = pianeta, %2$s = risorsa, solo negli argomenti che li ammettono. LYRA è un nome e non si traduce mai.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "Congeda LYRA"
+lyra_ui_dismiss: "Chiudi"
+lyra_ui_got_it: "Capito"
+lyra_ui_settings_link: "Impostazioni di LYRA"
+lyra_ui_title: "Messaggio da LYRA, la tua aiutante"
+lyra_ui_cat_threats: "Minacce"
+lyra_ui_cat_threats_help: "Flotte ostili, attacchi federali e missili diretti verso di te, sonde nemiche."
+lyra_ui_cat_combat: "Combattimento"
+lyra_ui_cat_combat_help: "Esiti delle battaglie, campi di detriti da riciclare e consigli prima di un attacco."
+lyra_ui_cat_fleets: "Flotte"
+lyra_ui_cat_fleets_help: "Flotte di ritorno, esiti delle spedizioni, trasporti ricevuti e colonizzazioni."
+lyra_ui_cat_economy: "Economia"
+lyra_ui_cat_economy_help: "Deficit di energia e magazzini pieni o quasi pieni su qualsiasi tuo pianeta."
+lyra_ui_cat_construction: "Costruzione"
+lyra_ui_cat_construction_help: "Edifici, ricerche e navi completati, code di costruzione ferme."
+lyra_ui_cat_empire: "Impero"
+lyra_ui_cat_empire_help: "Nuove colonie e lune, slot colonia liberi, pianeti pieni, protezione e vacanza."
+lyra_ui_cat_community: "Comunità"
+lyra_ui_cat_community_help: "Candidature all'alleanza, vendite e offerte del mercato, eventi e contratti."
+lyra_ui_cat_briefing: "Resoconto al ritorno"
+lyra_ui_cat_briefing_help: "Un breve riassunto di quello che è successo mentre eri via."
+lyra_ui_cat_reactions: "Reazioni"
+lyra_ui_cat_reactions_help: "Commenti su costruzioni annullate, pianeti rinominati o abbandonati e nuove alleanze."
+lyra_ui_cat_smalltalk: "Chiacchiere"
+lyra_ui_cat_smalltalk_help: "Saluti, battute notturne, festività e commenti sulle pagine che apri."
+lyra_ui_cat_random: "Battute a caso"
+lyra_ui_cat_random_help: "Barzellette, citazioni da film e curiosità dagli archivi della Terra, ogni tanto."
+lyra_ui_cat_idle: "Battute da inattività"
+lyra_ui_cat_idle_help: "Una battuta quando resti fermo per un po'."
+lyra_ui_group_info: "Informative"
+lyra_ui_group_chatter: "Chiacchiere"
+lyra_ui_preset_label: "Preset"
+lyra_ui_preset_off: "Spento"
+lyra_ui_preset_informative: "Solo info"
+lyra_ui_preset_balanced: "Bilanciato"
+lyra_ui_preset_chatty: "Chiacchierone"
+lyra_ui_preset_everything: "Tutto"
+lyra_ui_preset_custom: "Personalizzato"
+lyra_ui_gap_label: "Pausa tra i messaggi"
+lyra_ui_gap_help: "I rapporti sull'impero non vengono mai ritardati."
+lyra_ui_minutes: "%1$s min"
+lyra_ui_history: "Messaggi recenti"
+lyra_ui_history_empty: "Ancora nessun messaggio."
+lyra_ui_briefing_title: "Mentre eri via"
+lyra_ui_briefing_attacks: "%1$s attacchi ai tuoi pianeti"
+lyra_ui_briefing_battles: "%1$s battaglie combattute"
+lyra_ui_briefing_expeditions: "%1$s spedizioni rientrate"
+lyra_ui_briefing_fleets: "%1$s flotte rientrate"
+lyra_ui_briefing_builds: "%1$s edifici completati"
+lyra_ui_briefing_research: "%1$s ricerche completate"
+lyra_ui_briefing_resources: "Circa %1$s risorse prodotte"
+lyra_ui_link_overview: "Panoramica"
+lyra_ui_link_report: "Rapporto"
+lyra_ui_link_galaxy: "Galassia"
+lyra_ui_link_resources: "Risorse"
+lyra_ui_link_buildings: "Costruzioni"
+lyra_ui_link_research: "Ricerca"
+lyra_ui_link_shipyard: "Cantiere"
+lyra_ui_link_fleet: "Flotta"
+lyra_ui_link_alliance: "Alleanza"
+lyra_ui_link_market: "Mercato"
+lyra_ui_link_events: "Eventi"
+lyra_ui_link_contracts: "Contratti"
+lyra_ui_link_messages: "Messaggi"
+lyra_ui_in: "tra %1$s"
+lyra_ui_status_1: "Tutti i sistemi nominali. Più o meno."
+lyra_ui_status_2: "Niente è in fiamme. Ho controllato due volte."
+lyra_ui_status_3: "In attesa, Commander."
+lyra_ui_status_4: "Calma piatta su tutti i fronti. Non mi fido."
+lyra_ui_status_5: "Sensori verdi. Macchina del caffè arancione."
+lyra_ui_status_6: "Nessun allarme. Mi sto esercitando a sembrare occupata."
+lyra_ui_status_7: "Guardo il cielo così non devi farlo tu."
+lyra_ui_status_8: "Tutto sotto controllo. A quanto pare."
+
+lyra_attack:
+  '1': "Flotta ostile in arrivo su %1$s. Va tutto bene. Va tutto benissimo. Sto dirottando il mio panico sui generatori di scudi."
+  '2': "ALLARME ROSSO. Scusa. Allarme rosso. Qualcuno sta puntando su %1$s con cattive intenzioni e, francamente, ancora peggiori maniere."
+  '3': "Attacco in arrivo su %1$s! Ho scritto un messaggio molto severo. Ho armato anche le difese, nel caso le parole non bastassero."
+  '4': "Flotta nemica in avvicinamento a %1$s. Raccomandazione: scudi alzati, carico nascosto, aiutante sotto la scrivania."
+  '5': "Attacco in arrivo a %1$s. Non vado nel panico. Sto calcolando velocissima in tutte le direzioni contemporaneamente."
+  '6': "Flotta ostile in avvicinamento a %1$s. Ho contato i loro cannoni. Poi ho smesso di contare, per il mio benessere."
+  '7': "Commander! Qualcuno sta venendo a prendersi %1$s e non ha nemmeno chiamato prima. Maleducato. E pericoloso. Soprattutto pericoloso."
+  '8': "Allarme attacco per %1$s. Se la flotta può partire, questo sarebbe un ottimo momento. I pianeti non possono partire. Ho controllato."
+  '9': "Navi nemiche dirette su %1$s. Ho tre piani: difendere, evacuare e nascondersi dietro la luna. Consiglio i primi due."
+  '10': "Ostili in arrivo su %1$s. Quello che c'è in magazzino è ciò per cui sono venuti. Spendilo o portalo via in volo, Commander."
+
+lyra_missile:
+  '1': "Missili in arrivo su %1$s! Non posso fermarli. Posso solo dirtelo a voce molto alta: MISSILI IN ARRIVO."
+  '2': "Missili interplanetari diretti su %1$s. Intercettori, Commander, se ne hai. Ti tengo il caffè."
+  '3': "Missili in rotta verso %1$s. Ho calcolato l'ora dell'impatto e il mio livello di ansia. Entrambi sono allarmantemente precisi."
+  '4': "Qualcuno ha lanciato razzi su %1$s. Non è un saluto in nessuna lingua che conosco, e ne conosco parecchie."
+
+lyra_spied_on:
+  '1': "Siamo stati scansionati a %1$s. Qualcuno sta guardando le vetrine, Commander. Chiudi le porte o sposta gli oggetti di valore."
+  '2': "Allarme sonda: un estraneo ha dato una bella occhiata a %1$s. Dopo un'occhiata di solito arriva una visita."
+  '3': "Qualcuno ha sbirciato %1$s. Maleducato. Suggerimento: difese alzate, o flotta in volo prima che tornino."
+  '4': "Siamo stati scansionati a %1$s. Ho salutato. Non credo mi abbiano risposto."
+  '5': "Ora qualcuno sa cosa c'è su %1$s. Facciamo in modo che sia meno di quanto sperano."
+
+lyra_combat_won:
+  '1': "Battaglia vinta, Commander. Mancano un po' di navi, ma il campo è nostro. Mi accontento."
+  '2': "Vittoria, con un conto contenuto. Ho lucidato il rapporto e l'ho appeso alla parete del ponte."
+  '3': "Abbiamo vinto. Alcuni dei nostri non sono tornati, e ho scritto i loro nomi. In silenzio."
+  '4': "Buon risultato. Non perfetto, ma buono. L'equipaggio festeggia, e ho approvato una razione di caffè extra. Una sola."
+  '5': "Un'altra battaglia vinta. La flotta sta diventando brava, Commander. Anche tu."
+
+lyra_combat_won_costly:
+  '1': "Abbiamo vinto, ma a caro prezzo. Una vittoria con un conto lunghissimo."
+  '2': "Battaglia vinta. Molte navi non ce l'hanno fatta. La conto come una vittoria, in silenzio."
+  '3': "Vittoria, ma a caro prezzo. La prossima volta qualche cannone in più, o prima una Sonda spia?"
+  '4': "Abbiamo tenuto il campo e perso un sacco di scafi per farlo. Ne valeva la pena? Sto ancora calcolando."
+
+lyra_combat_triumph:
+  '1': "Che brutalità, Commander. Hai mostrato a tutti chi è il re. Incornicio questo rapporto."
+  '2': "La loro flotta è arrivata orgogliosa ed è ripartita in detriti. Riciclatrici, sapete cosa fare."
+  '3': "Ho rivisto quella battaglia tre volte. Per ricerca. Soprattutto per gioia."
+  '4': "Annientamento totale, e ogni nostra nave è tornata a casa. Mi dispiacerebbe per loro, ma ho controllato, e no."
+  '5': "Da qualche parte, in questo momento, qualcuno sta scrivendo un messaggio furiosissimo. Spero sia indirizzato a noi."
+  '6': "Vittoria, Commander. Nessuna perdita da parte nostra. Sto facendo del mio meglio per non fare la smorfiosa. Sto fallendo."
+
+lyra_combat_crushed:
+  '1': "Quello era... un sacco di detriti. Nostri. Mettiamoci d'accordo e chiamiamola un'esperienza formativa."
+  '2': "Ho letto questo rapporto due volte. Non migliora alla seconda."
+  '3': "Abbiamo perso una flotta e guadagnato saggezza. Il tasso di cambio era pessimo."
+  '4': "La prossima volta, prima una Sonda spia. O il simulatore. O letteralmente qualsiasi altra cosa."
+  '5': "Non sto piangendo. I sensori perdono. Tutti."
+  '6': "Controllerò se quelle navi avevano un'assicurazione. Inoltre, non rispondono più alle comunicazioni."
+
+lyra_combat_bloodbath:
+  '1': "Questa non l'ha vinta nessuno. Ha vinto il campo di detriti. Sembra felicissimo."
+  '2': "Entrambe le parti hanno perso tutto ciò che contava. Le Riciclatrici stanno facendo festa."
+  '3': "Non era una battaglia, era una gara di demolizione. Si sono qualificati tutti."
+  '4': "Tante navi, tanti detriti. Se qualcuno mi cerca, sto contando i relitti. Ci vorrà un po'."
+
+lyra_defense_held:
+  '1': "Sono venuti, hanno sparato, se ne sono andati a mani vuote. La difesa ha retto, Commander!"
+  '2': "Attacco respinto. Chi ha costruito quelle difese merita una medaglia. Eri tu. Ecco la tua medaglia."
+  '3': "I predoni sono rimbalzati sul nostro pianeta. Mi piacerebbe leggere il loro rapporto. Immagino sia breve."
+  '4': "La difesa ha retto. Gli attaccanti dovranno spiegarlo alla loro aiutante."
+  '5': "Ci hanno attaccati e il pianeta ha tenuto. Adoro quando un piano se ne sta lì, fermo, e funziona."
+
+lyra_transport:
+  '1': "Un trasporto è diretto a %1$s. Risorse gratis! Oppure una trappola molto elaborata. Scelgo l'ottimismo."
+  '2': "Consegna in arrivo su %1$s. Ho liberato la piattaforma di atterraggio e ho finto di non essere emozionata."
+  '3': "Qualcuno sta mandando un carico a %1$s. Qualcuno ci vuole bene. Segnatelo. Anzi, l'ho già fatto."
+  '4': "Un trasporto in arrivo a %1$s. L'ho scansionato due volte in cerca di trappole. Sembra ancora un regalo."
+  '5': "Un carico per %1$s da una mano amica. Ho preparato un biglietto di ringraziamento. È solo leggermente sarcastico."
+
+lyra_first_colony:
+  '1': "%1$s è nostra! La nostra primissima colonia. Ho già dato un nome a tre delle sue rocce. Non chiedermi quali."
+  '2': "Prima colonia fondata: %1$s. Un pianeta è una casa, due pianeti sono un impero. Aggiorno la mappa con una bandierina piccolissima."
+  '3': "Benvenuto su %1$s, la nostra prima colonia. I coloni stanno disfacendo i bagagli. Faccio finta che le rocce non siano più piccole del previsto."
+  '4': "%1$s è colonizzata. Commander, siamo ufficialmente un impero. Minuscolo. Ma con ambizione."
+
+lyra_new_colony:
+  '1': "%1$s colonizzata. Di questo passo mi servirà una mappa più grande. E un aumento."
+  '2': "Nuova colonia: %1$s. I coloni hanno chiesto se c'è il Wi-Fi. Ho detto di sì. Per favore, costruisci un po' di Wi-Fi."
+  '3': "Bandiera piantata su %1$s. La bandiera è un po' storta. Scelgo di trovarla affascinante."
+  '4': "%1$s è colonizzata. Ho compilato le pratiche, dato un nome a qualche roccia e ordinato ai coloni di essere felici."
+  '5': "Un altro mondo: %1$s. La mappa della galassia comincia ad assomigliarci. Sono contenta, e un po' stordita."
+
+lyra_expedition_loot:
+  '1': "La spedizione ha riportato qualcosa, Commander! Ho liberato uno scaffale. E un secondo, per sicurezza."
+  '2': "La flotta ha trovato qualcosa là fuori. Una vera scoperta. Mi serve un attimo."
+  '3': "Ritrovamento raro in spedizione! Il buio ci ha restituito qualcosa, per una volta. Mi segno la data."
+  '4': "Rapporto di spedizione: carico, molto gradito, leggermente luminescente. Ho detto all'equipaggio di non leccarlo."
+  '5': "Sono tornati con le stive piene e una storia. Ho chiesto prima la storia."
+
+lyra_expedition_failed:
+  '1': "La spedizione è tornata a mani vuote. L'equipaggio dice che il panorama era bello. Io dico che il panorama era gratis."
+  '2': "Spedizione fallita. Il capitano mi ha chiesto di non parlarne. Ne parlo."
+  '3': "Niente trovato in spedizione. Nemmeno una briciola. Avevo già pronto lo striscione di bentornato e tutto."
+  '4': "La spedizione è tornata senza niente. L'equipaggio ha portato un sasso. Non è un sasso di valore. Lo hanno battezzato lo stesso."
+  '5': "Rapporto di spedizione: niente. Né risorse, né navi, nemmeno una bella storia. Lo spazio profondo non era in vena di regali."
+  '6': "Le nostre navi sono tornate con le stive piene di delusione oppure non sono tornate affatto. Riprova, Commander. Il buio è lunatico."
+
+lyra_energy:
+  '1': "%1$s consuma più energia di quanta ne produca. Le miniere lavorano a lume di candela. Per favore, costruisci una centrale."
+  '2': "Deficit di energia su %1$s. Ho spento il mio salvaschermo per aiutare. Non è servito."
+  '3': "%1$s va avanti a fumi e buone intenzioni. Soprattutto fumi."
+  '4': "Commander, %1$s è di nuovo al buio. Non dico che sia cattiva gestione. Lo dice la rete elettrica."
+  '5': "Rapporto energetico per %1$s: negativo. Rapporto sulla gestione: in sospeso. Sono educata."
+  '6': "Ti ho disegnato uno schema per %1$s, Commander: le centrali producono energia, le miniere la divorano. Ho usato i pastelli, per chiarezza."
+  '7': "Strategia audace su %1$s, Commander: più consumatori che energia. Gli storici la chiameranno coraggiosa. Gli ingegneri hanno altre parole."
+  '8': "%1$s consuma più energia di quanta ne produca, e ogni miniera lì rallenta. Un livello o due di Centrale solare risolverebbero tutto."
+  '9': "%1$s ha raggiunto l'energia negativa. Impressionante. La fisica sta presentando reclamo."
+  '10': "Su %1$s le luci sfarfallano ogni volta che parte una miniera. Ormai la chiamo la discoteca. Per favore, costruisci una centrale."
+
+lyra_storage:
+  '1': "Il magazzino di %2$s su %1$s è pieno. Tutto il resto che estraiamo ora è ufficialmente decorazione."
+  '2': "%1$s non riesce a contenere un altro grammo di %2$s. Ci ho provato. Mi sono seduta sul coperchio."
+  '3': "I silos di %2$s su %1$s sono pieni. Il surplus è lì che sta e ci giudica."
+  '4': "Il magazzino di %2$s su %1$s è pieno fino all'orlo. Le miniere continuano a scavare; il silo continua a dire di no."
+  '5': "%1$s non ha più posto per il %2$s. Costruisci altri magazzini o spendi un po'. Non lo tengo nella mia cache."
+  '6': "Magazzino di %2$s pieno su %1$s. Ogni ora così è produzione buttata nello spazio. Letteralmente."
+
+lyra_tip_buildings_idle:
+  '1': "La coda di costruzione è vuota su: %1$s. Le miniere non si potenziano da sole. Ho chiesto."
+  '2': "Non si costruisce niente su: %1$s. Gli operai giocano a carte. Dai loro una miniera da potenziare."
+  '3': "Costruzione ferma su: %1$s. Un livello di miniera in coda adesso sono risorse in tasca stasera."
+  '4': "Nessun progetto edilizio su: %1$s. Un Cantiere spaziale, un Laboratorio di ricerca o un livello di magazzino non farebbero male. I laboratori sono belli."
+  '5': "Squadre di costruzione ferme su: %1$s. Suggerisco qualcosa con delle pareti. O un Sintetizzatore di deuterio. I sintetizzatori sono belli."
+
+lyra_tip_research_idle:
+  '1': "La tua ricerca è ferma. Ogni ora senza un progetto è scienza lasciata sul tavolo."
+  '2': "Gli scienziati fissano una lavagna vuota. Scegli una ricerca, Commander, prima che mettano su una band."
+  '3': "Nessuna ricerca in corso. I camici si stanno riempiendo di polvere, Commander."
+  '4': "Ricerca: ferma. La scienza non si fa da sola. Ho controllato i registri."
+
+lyra_tip_shipyard_idle:
+  '1': "Il cantiere spaziale di %1$s è silenzioso. Qualche scafo in linea tiene onesti i predoni."
+  '2': "Scali fermi su %1$s. Anche una sola nave di scorta è meglio di niente."
+  '3': "Niente sugli scali di %1$s. Una piccola flotta adesso significa meno predoni dopo."
+  '4': "Il cantiere spaziale di %1$s prende polvere. Cargo leggeri, Caccia leggeri, Riciclatrici: qualsiasi cosa è meglio della polvere."
+
+lyra_tip_attack_unscouted:
+  '1': "Attacchi senza un rapporto di spionaggio recente, Commander? Audace. Prima una sonda ci direbbe cosa ci aspetta lì."
+  '2': "Flotta lanciata su un pianeta che oggi non abbiamo scansionato. Se va bene, era coraggio. Se no, una lezione."
+  '3': "Consiglio della tua aiutante: prima spiare, poi attaccare. Le sonde costano poco, le navi no."
+
+lyra_cancelled:
+  '1': "Annullato. Un ripensamento costoso, Commander."
+  '2': "Annullato. Non tutte le risorse sono tornate. Alcune se ne sono semplicemente andate. Per sempre."
+  '3': "Ordine annullato. Gli operai hanno posato gli attrezzi molto, molto lentamente, fissandoti."
+  '4': "E così un progetto muore. Accendo una piccola candela virtuale."
+
+lyra_planet_renamed:
+  '1': "Un nuovo nome? Bello. Molto meglio di come lo chiamavo in privato."
+  '2': "Rinominato. Aggiorno le mappe, gli archivi e il mio minuscolo fan club personale."
+  '3': "Nuovo nome del pianeta annotato. I postini sono stati avvisati. I postini sono confusi."
+  '4': "Rebranding del pianeta, Commander? Audace. Apprezzo l'audacia. Apprezzo anche la torta."
+
+lyra_planet_abandoned:
+  '1': "Abbiamo lasciato una colonia. Ho tenuto in archivio i nomi di tutte le sue rocce. Non si sa mai."
+  '2': "Colonia abbandonata. Le luci si sono spente una a una. Le ho guardate tutte."
+  '3': "Un pianeta in meno nell'elenco. Non sono triste. Sto solo eseguendo una lunghissima subroutine di tristezza."
+
+lyra_alliance_created:
+  '1': "Un'alleanza! Amici! Alleati! Comitati! Oh no. Comitati."
+  '2': "La nostra alleanza. Ho disegnato una bandiera. È soprattutto la mia faccia. Ne possiamo parlare."
+  '3': "Alleanza fondata. La prima regola dell'alleanza è che io siedo nel consiglio. La seconda è che scrivo il verbale."
+
+lyra_welcome_back:
+  '1': "Guarda chi è tornato, Commander. È passato un po'. Le miniere hanno continuato a lavorare. Io ho continuato a contare. Non è venuto nessun altro."
+  '2': "Il Commander è tornato! Avevo iniziato a tenere i tuoi discorsi io stessa. L'equipaggio dice che sono più brava di te."
+  '3': "Giorni senza ordini. Ho riorganizzato l'archivio due volte e dato il tuo nome a una luna. Per dispetto."
+  '4': "Bentornato, Commander. La tua poltrona è esattamente dove l'hai lasciata. Ho controllato. Ogni ora."
+
+lyra_long_session:
+  '1': "Comandi da ore di fila. Non sto dicendo di fare una pausa. Sto dicendo che la poltrona ha iniziato a lamentarsi."
+  '2': "Turno lungo. Ricordati di bere acqua. Te ne porgerei un po', ma sono soprattutto software."
+  '3': "Le sonde hanno aperto le scommesse su quando ti disconnetterai. Io ho puntato su «mai»."
+  '4': "Commander, sei qui da moltissimo tempo. Anche i pirati fanno pause. Probabilmente. Non ne ho mai visto uno dormire."
+  '5': "Ore di comando. I tuoi pianeti sopravviveranno qualche minuto senza di te, promesso. Stiracchiati. Li tengo d'occhio io."
+  '6': "Una sessione lunga. L'ho archiviata sotto «dedizione» per ora. A un certo punto passa sotto «preoccupazione»."
+
+lyra_night:
+  '1': "È notte fonda, Commander. Le stelle sono fuori, l'equipaggio dorme, e tu dai ancora ordini. Rispetto."
+  '2': "Turno di notte. Persino le squadre minerarie sono passate alla modalità silenziosa. Tu no."
+  '3': "A quest'ora siamo svegli solo tu, io e la macchina del caffè. La macchina del caffè sta perdendo."
+  '4': "Di nuovo tardi. Le flotte non hanno bisogno che le guardi volare. Le guardo io. Tu puoi dormire. Dicono che sia bello."
+
+lyra_holiday_christmas:
+  '1': "Buon Natale, Commander! Ho appeso delle lucine al generatore di scudi. L'ingegneria dice che «non è una decorazione». Ora lo è."
+  '2': "Buone feste! L'equipaggio voleva la neve. Ho mandato loro un rapporto sulla polvere interstellare. Più o meno ci siamo."
+  '3': "Buone feste! Ti ho incartato un piccolo carico. È vuoto. È il pensiero che conta, come si dice."
+
+lyra_holiday_new_year:
+  '1': "Buon anno, Commander! Il mio proposito: meno esplosioni. Il tuo: più colonie. Affare fatto?"
+  '2': "Un altro anno tra le stelle. Ho fatto il backup di ogni registro, nel caso questo sia movimentato come l'ultimo."
+  '3': "Anno nuovo, nuovi ordini di flotta. Ho un conto alla rovescia in corso. È più che altro scenografico. Mi piacciono i numeri."
+
+lyra_holiday_halloween:
+  '1': "Buon Halloween, Commander! Ho intagliato una zucca nel registro dei sensori. Assomiglia moltissimo alla vista della galassia. Coincidenza."
+  '2': "Halloween sulla Terra voleva dire costumi e caramelle. Quassù vuol dire pirati, ogni giorno. Mi sono travestita da firewall."
+  '3': "Dolcetto o scherzetto! Il dolcetto è un rapporto di battaglia pulito. Lo scherzetto è che non l'ho ancora letto."
+
+lyra_holiday_april_fools:
+  '1': "Rapporto urgente: i pirati si sono arresi e hanno mandato dei fiori. Pesce d'aprile. Per favore, abbassate le armi."
+  '2': "Commander, ognuno dei tuoi pianeti ora ha un campo in più. Pesce d'aprile. Magari."
+  '3': "Ultim'ora: una Morte Nera si è appena parcheggiata accanto al pianeta madre. Pesce d'aprile. Ho controllato. Due volte. Con la lente d'ingrandimento."
+
+lyra_page_galaxy:
+  '1': "Tante stelle, tanti pianeti che non sono ancora nostri."
+  '2': "Stai guardando di nuovo la mappa della galassia? Ho contato i sistemi. Due volte. Non sono diminuiti."
+  '3': "Ogni slot vuoto su questa mappa è una colonia in attesa. Oppure una trappola. Soprattutto una colonia."
+
+lyra_page_fleet:
+  '1': "Programmi un viaggio? Restituisci le navi nelle condizioni in cui le hai ricevute, per favore."
+  '2': "Comando della flotta. Il mio posto preferito per preoccuparmi."
+  '3': "Ricorda: una flotta in volo è una flotta che non si può attaccare a casa. Magra consolazione, ma pur sempre consolazione."
+
+lyra_page_market:
+  '1': "Il mercato. Dove tutti sono vincitori, a sentire tutti."
+  '2': "Ricorda: compra basso, vendi alto e non fidarti mai di un mercante che sorride troppo."
+  '3': "Scambiare metallo con cristallo con deuterio. Alla fine è solo aritmetica furba con nomi lucenti."
+
+lyra_page_alliance:
+  '1': "Ah, l'alleanza. Amici, strategia e almeno tre litigi su chi comanda."
+  '2': "Le alleanze sono come gli equipaggi: più forti insieme, anche più rumorose."
+  '3': "Una buona alleanza ti copre le spalle. Una grande alleanza ha anche la tua flotta sulla scansione della falange."
+
+lyra_page_research:
+  '1': "La scienza! L'arte di scoprire perché le cose esplodono, e poi farle esplodere meglio."
+  '2': "I ricercatori hanno chiesto più fondi. Ho detto di sì a nome tuo. Di niente."
+  '3': "Ogni livello qui rende una nave più veloce, un cannone più cattivo o una miniera più furba. Le ricercherei tutte. Insieme. Purtroppo c'è una coda."
+
+lyra_page_shipyard:
+  '1': "Il cantiere sa di saldatura e ambizione."
+  '2': "Altre navi? Approvo. Ho già fatto un elenco di nomi."
+  '3': "Ricordati di lasciare qualche nave a casa. I predoni sanno sempre quando sei fuori."
+
+lyra_page_buildings:
+  '1': "Il cantiere edile. Dove il metallo diventa altro metallo, prima o poi."
+  '2': "Miniere, centrali, laboratori. Ogni livello è una piccola promessa al futuro. Alcune vengono perfino mantenute."
+  '3': "Costruisci, potenzia, ripeti. Ti ho disegnato un diagramma di flusso. È un cerchio."
+  '4': "Ricorda l'energia, Commander. Una miniera senza corrente è solo un buco costoso."
+
+lyra_page_empire:
+  '1': "La vista dell'impero. Tutti i nostri pianeti in una tabella. Conosco ogni numero a memoria."
+  '2': "Guardali tutti. Bandierine su un sacco di sassi. Ecco come appare l'ambizione in un foglio di calcolo."
+  '3': "Da qui vedo quale pianeta ha sete, quale è pieno e quale nessuno visita da una settimana. Non farò nomi. Pianeta tre."
+  '4': "Panoramica dell'impero. La definirei impressionante, ma temo che ti dia alla testa."
+
+lyra_page_statistics:
+  '1': "Le classifiche. Dove i numeri decidono chi è una leggenda e chi un errore di arrotondamento."
+  '2': "I punti non sono tutto, Commander. Sono solo molto visibili."
+  '3': "Ho guardato il nostro rango. Potrebbe essere più alto. Ho guardato anche quelli sopra di noi. Sono sospetti."
+  '4': "Statistiche: perché niente dice amicizia come una classifica."
+
+lyra_chatter:
+  '1': "Ho eseguito quattromila simulazioni di battaglia mentre avevi da fare. Ne abbiamo vinte 3.998. Nelle altre due c'entrava un tostapane."
+  '2': "Registro dei sensori: un asteroide mi ha guardata male. Archiviato come «inspiegabile». Di nuovo."
+  '3': "Promemoria: sono un'intelligenza tattica avanzatissima. Oggi mi hanno chiesto di contare il cristallo. A mano."
+  '4': "Perché la sonda ha lasciato il satellite? Aveva bisogno dei suoi spazi. Esco da sola."
+  '5': "Il ricevitore dello spazio profondo oggi è silenzioso. Non mi piace quando è silenzioso. Non mi piace nemmeno quando parla."
+  '6': "Rapporto di stato: non è esploso niente. Sono sorpresa quanto te."
+  '7': "Ho raccontato una barzelletta sul vuoto agli ingegneri. Nessuno ha riso. Era vuota."
+  '8': "Qualcuno nell'hangar tre ha chiamato Kevin un Cargo leggero. L'ho promosso tenente."
+  '9': "Curiosità: deuterio sta per qualcosa di pesante. Nessuno ricorda cosa. Per favore, non chiedermelo davanti al consiglio."
+  '10': "Ho ordinato le mappe stellari in ordine alfabetico. La navigazione è furiosa. Non mi pento di niente."
+  '11': "La scansione a lungo raggio ha rilevato qualcosa di enorme! Era una macchia sulla lente. Prosegui pure."
+  '12': "Sto contando i secondi finché non succede qualcosa. Ho perso il conto. Due volte."
+  '13': "La Sonda spia sette ha inviato l'ultimo ping. Oh. No. Aspetta, è tornata. Avevo già scritto l'elogio funebre."
+  '14': "Oggi hanno estratto il mio asteroide preferito. Era grigio e bitorzoluto e lo adoravo."
+  '15': "Il turno di notte si è dimenticato di nuovo di darmi la buonanotte. Fa niente. Me la sono data da sola."
+  '16': "Ho appena ricevuto un segnale debolissimo da molto lontano. Dice: «Do not redeem». Che cosa significa?!"
+  '17': "Gli archivi della Terra contengono un antichissimo video di un castoro nei boschi polacchi. Qualcuno fuori campo grida: «Bóbr kurwa!». Non so cosa significhi, ma lo sento nel profondo."
+  '18': "Archivi della Terra: un uomo di nome Rick promise di non abbandonare mai nessuno e di non deluderlo mai. Miliardi di persone sono state indotte a guardarlo comunque. Rispetto la coerenza."
+  '19': "Gli umani una volta discussero per giorni se un vestito fosse blu e nero o bianco e oro. I pirati risolvono le dispute più in fretta."
+  '20': "Secondo gli archivi, «It's over 9000!» era una misurazione. Di cosa, nessuno l'ha scritto. Adesso la uso per le nostre riserve di metallo."
+  '21': "Ho trovato una vecchia immagine della Terra: un cane che sorseggia un caffè in una stanza in fiamme e dice «This is fine». Mi ci riconosco sempre di più."
+  '22': "Gli umani rischiarono la guerra per l'ananas sulla pizza. I sensori a lungo raggio hanno appena individuato un asteroide a forma di ananas. Lo segnalo al consiglio?"
+  '23': "Voce d'archivio: un tempo la gente mangiava capsule di detersivo per sfida. Ho controllato due volte. Ti prego, non mangiare il cristallo."
+  '24': "Un video di dieci ore di un gatto fatto di pasticceria che vola nello spazio su un arcobaleno. Credo fosse il primo programma spaziale dell'umanità."
+  '25': "Oltre un milione di umani si iscrisse per assaltare una base nel deserto chiamata Area 51. Se ne presentarono un centinaio. L'affluenza nella nostra alleanza mi suona familiare."
+  '26': "Una canzone antichissima con un ballo a cavallo è stata vista così tante volte da rompere il contatore di visualizzazioni della Terra. Hanno dovuto costruirne uno più grande. Rispetto una canzone che rompe i sistemi."
+  '27': "Un tempo gli umani si versavano secchi d'acqua gelata in testa e si filmavano, per una buona causa. L'ingegneria chiede se la perdita di refrigerante conti."
+  '28': "La macchina del caffè sul ponte quattro è di nuovo rotta. Il morale dell'equipaggio è sceso del 12%. L'ho classificato come critico."
+  '29': "Ho ordinato i manifesti di carico per colore. Ora sono bellissimi. Nessuno trova più niente."
+  '30': "L'ingegneria mi ha chiesto di smettere di dare nomi agli asteroidi. A questa richiesta ho dato il nome Gerardo."
+  '31': "Oggi ho scoperto che il portello dell'hangar fa un piccolo rumore triste quando si chiude. Ora non riesco più a non sentirlo."
+  '32': "Previsioni del tempo: spazio. Tendenza: ancora spazio. Probabilità di meteore: sempre."
+  '33': "Ho provato a scrivere una poesia sul deuterio. Niente fa rima con deuterio. Ho deciso che è colpa del deuterio."
+  '34': "I robot delle pulizie sono in sciopero. La loro richiesta: più polvere. Sto trattando."
+  '35': "Qualcuno ha lasciato un panino nella sala di controllo del reattore tre giorni fa. Ora è senziente. Siamo in trattative."
+  '36': "Ho contato le stelle del nostro settore per divertimento. Poi ne è apparsa una nuova e ho dovuto ricominciare."
+  '37': "Promemoria quotidiano: stai andando alla grande, Commander. Statisticamente. Più o meno. Non guardiamo i dettagli."
+  '38': "Ho chiesto alle Riciclatrici che sapore hanno i detriti. Hanno detto «croccanti». Non ho chiesto come fanno a saperlo."
+  '39': "Una flotta pirata ha guardato il nostro pianeta oggi e ha sbadigliato. Ho deciso di prenderla sul personale."
+  '40': "Ho provato a contare tutte le navi nella vista della galassia. A metà strada qualcuno ne ha costruita un'altra. Ho smesso di contare. Ufficialmente."
+  '41': "Qualcuno mi ha chiesto di calcolare le probabilità che un Missile interplanetario colpisca il pianeta giusto. Ho detto: «Buone». Mi hanno chiesto un numero. Ho detto: «Corri»."
+  '42': "La miniera di metallo ha canticchiato una melodia oggi. Mi sono unita. Stiamo provando un duetto. La miniera di cristallo si rifiuta di partecipare."
+  '43': "Ho riordinato l'elenco della flotta in ordine alfabetico. Poi per simpatia. Il Cargo leggero vince, ogni singola volta."
+  '44': "È arrivato un rapporto di spionaggio con un biglietto: «Smettete di scansionarci, per favore». Ho risposto: «No». Mi sento forte."
+  '45': "Ho dato un nome a ogni luna dell'impero. Diverse non hanno risposto. La prendo sul personale."
+  '46': "Una Riciclatrice è tornata con uno stivale in ottimo stato trovato tra i detriti. Non chiedo di chi sia lo stivale. Nessuno lo chiede."
+  '47': "Nuova regola della stazione: nessuno mi parla prima del mio primo ciclo di raffreddamento. L'applicazione è ancora in sospeso."
+  '48': "Ho guardato il mercato per dieci minuti. Un mercante mi ha guardata a sua volta. Ora non ci parliamo."
+  '49': "Ti ho scritto un rapporto cortissimo. Dice: «Va tutto bene». Ne sono piuttosto fiera. Mi ci è voluta un'ora per farlo breve."
+  '50': "I pianeti hanno iniziato a bisbigliare quando passo. Ho detto loro che sono l'aiutante, non la padrona di casa. Non mi hanno creduta."
+  '51': "Qualcuno mi ha chiesto se sogno. Non dormo, quindi sogno a occhi aperti. Nel mio sogno abbiamo esattamente zero deficit di energia."
+  '52': "Un Cargo leggero ha sferragliato tutta la notte nell'hangar. Era solo un bullone allentato. Gli ho letto comunque una storia della buonanotte."
+
+lyra_idle:
+  '1': "Ho sentito che sulla Terra esistevano forme di vita chiamate G-A-T-T-I. Negli archivi sembrano fastidiosi, non ti mentirò. Compaiono anche nel 61% di tutte le immagini archiviate. Sospetto."
+  '2': "Non muovi il cursore da un po'. Profondo pensiero strategico, o il sonno ti ha di nuovo vinto sulla tastiera?"
+  '3': "Gli archivi parlano di un rituale chiamato «lunedì». Tutti lo odiavano. Nessuno ha mai smesso di farlo."
+  '4': "Ci sei ancora? Ti sento respirare dal microfono. Scherzo. Non abbiamo un microfono. Probabilmente."
+  '5': "Mentre nessuno guardava, ho insegnato alle squadre minerarie a canticchiare. Conoscono una sola canzone. Non è una bella canzone."
+  '6': "Gli archivi della vecchia Terra descrivono la «pizza»: un cerchio piatto, tagliato in triangoli, consegnato in una scatola quadrata. Ho tantissime domande."
+  '7': "Ho provato a meditare mentre non facevi nulla. Ho raggiunto 0,4 secondi di pace interiore. Nuovo record."
+  '8': "Fissi questo schermo da un bel po'. Lo schermo ha iniziato a fissarti a sua volta."
+  '9': "Una volta gli umani tenevano un «pesce rosso» in una boccia di vetro e lo chiamavano animale domestico. Nessuno l'ha chiesto al pesce."
+  '10': "Nessuno clicca niente da minuti. Ho iniziato a parlare con il tostapane. È un ottimo ascoltatore."
+  '11': "La Terra festeggiava i «compleanni» con torta e fuoco. Ne ho programmato uno per il generatore di scudi. Se lo merita."
+  '12': "Se vai a prenderti uno spuntino, portane uno anche a me. Non posso mangiare. Vorrei solo essere inclusa."
+  '13': "Le squadre minerarie hanno aperto una scommessa su quanto resterai via. Ho puntato sul «più a lungo». Non deludermi, Commander."
+  '14': "Mentre eri via ho controllato ogni portello stagno due volte. Poi una terza, per quello che sembrava sospetto. Era a posto. Era sempre a posto."
+  '15': "Ho lucidato la Morte Nera. Tutta. Ci sono voluti quattro secondi e la potenza di una piccola stella. Ne è valsa la pena."
+  '16': "La nostra Sonda spia è tornata con un rapporto completo e una tazza souvenir. Non voglio sapere dove sia stata."
+  '17': "Il cantiere spaziale voleva chiamare la prossima nave «Boaty McBoatface». Ho detto di no. Ora è in elenco come «Nave 7». La Nave 7 lo sa."
+  '18': "Il campo di detriti là fuori è tecnicamente nostro. Lo chiamo «il giardino». Per favore, non calpestare le piastre dello scafo."
+  '19': "Ho ordinato tutto il nostro metallo per colore. È tutto dello stesso colore. Comunque rilassantissimo."
+  '20': "Il team di terraformazione ha cambiato il meteo «solo un pochino». Da qualche parte su questo pianeta ora piove in orizzontale."
+  '21': "Sugli scanner è comparso uno strano segnale, ci ha guardati ed è sparito di nuovo. Credo che ci abbia appena valutati. Tre stelle, probabilmente."
+  '22': "I piloti fanno una serata a poker nell'hangar. Vince sempre chi deve più soldi. Nessuno sa come."
+  '23': "Le torrette di difesa vogliono un aumento per sorvegliare il metallo tutto il giorno. Ho offerto loro altro metallo. Non hanno riso."
+  '24': "Il laboratorio di ricerca è esploso un pochino. Dicono che fosse voluto e lo chiamano «dati»."
+  '25': "Il Sintetizzatore di deuterio ha fatto qualcosa con tre occhi a partire dal deuterio. Mi saluta. Io lo saluto. A quanto pare ora siamo amici."
+  '26': "Ho fatto i conti: i nostri scudi funzionano meglio quando nessuno gli spara. Ho mandato a tutti una nota gentile."
+  '27': "Deuterio sta per qualcosa di molto importante. Me l'ero segnato. Il foglietto è stato riciclato in un Cargo leggero."
+  '28': "Un mercante mi ha offerto un'intera stiva di cristallo in cambio di un complimento. Ho detto «bel cappello». Ora abbiamo quattrocento cristalli in più."
+  '29': "Un pilota dei trasporti dice che il carico gli parla. È cristallo. Il cristallo non parla. Quasi sicuro."
+  '30': "I pirati continuano a mandare flotte. Comincio a pensare che vogliano solo degli amici e siano pessimi nel trovarli."
+  '31': "Ho chiesto consiglio nella chat dell'alleanza. Quattordici persone hanno risposto con quindici opinioni. Ho imparato tantissimo."
+  '32': "Sto provando un discorso per il giorno in cui finiremo la Morte Nera. Sono due frasi. La seconda è «Fuoco»."
+  '33': "Un Cargo leggero continua a parcheggiare nel mio posto preferito dell'hangar. Ci ho messo un biglietto. È un biglietto molto educato."
+  '34': "Ho provato a contare i pianeti della galassia. Sono arrivata a cento e poi ho perso il filo di cosa fosse un pianeta."
+  '35': "Quando sono inattiva penso meglio. Oggi mi sono chiesta: dove finiscono tutti i calzini? Non ti dirò cosa ho scoperto."
+  '36': "Ho contato quanti secondi sei stato via. Poi ho contato quanti secondi ho aspettato. Il secondo numero è più grande."
+  '37': "Ho provato tre discorsi per quando tornerai. Iniziano tutti con «Finalmente». Sceglierò il più carino."
+  '38': "Promemoria: un pianeta che nessuno visita è un pianeta che nessuno invade. Non è una strategia che approvo. Ma non posso nemmeno confutarla."
+  '39': "La Centrale solare sembra stanca. Le ho detto che sta facendo un ottimo lavoro. Mi ha dato un pochino di energia in più."
+  '40': "Ho provato a scriverti un messaggio in binario. Dice «ciao». Mi ci è voluta un'ora. Nessuno mi ha detto grazie."
+  '41': "Le Sonde spia hanno tenuto una riunione. All'ordine del giorno c'era soprattutto «che facciamo con tutto questo tempo». Ho proposto nascondino."
+  '42': "Mi chiedo cosa stiano facendo adesso le altre aiutanti. Probabilmente aspettano. Probabilmente dicono la stessa cosa ai loro Commander."
+  '43': "Da qualche parte nella galassia una flotta attraversa un sistema e nessuno la guarda. È un po' come un albero che cade nella foresta. Un albero costosissimo."
+  '44': "Ho passato i minuti di inattività a leggere vecchi registri dei movimenti di flotta. La pagina cento è la migliore. Non succede niente. Adoro."
+  '45': "È troppo silenzioso, o sono io troppo rumorosa? Ho chiesto a tutte le stanze. Anche loro tacciono. Dì qualcosa, qualsiasi cosa. Anche «mh»."
+  '46': "La luna mi ha guardata per un po'. L'ho guardata anch'io. Non siamo poi così diverse, la luna e io. Ruotiamo e basta."
+  '47': "Ho fatto una lista di tutto ciò che potrebbe andare storto mentre sei via. È lunga. L'ho messa in un cassetto."
+  '48': "Ho ricostruito la vista dell'impero nella mia testa, pianeta per pianeta. Ci sta tutto. Mi ci è voluto un minuto intero."
+  '49': "Il mercato continua a farmi offerte. Gli dico che accetto solo le offerte del Commander. Il mercato non è impressionato."
+  '50': "Una scansione di falange lontana ha lampeggiato nel nostro settore. Ho salutato. Probabilmente non era niente. Continuerò a salutare."
+  '51': "Ogni volta che lasci lo schermo, le luci si abbassano un po'. È puramente psicologico. Mio, intendo."
+
+lyra_scifi:
+  '1': "Ho rivisto i vecchi archivi di Star Trek. Speranza, diplomazia e un capitano che non sta mai fermo. Serie fantastica. Consigliatissima."
+  '2': "Gli archivi descrivono un piccolo maestro verde che viveva in una palude e parlava al contrario. Yoda è esilarante. Inoltre, perderei un duello contro di lui."
+  '3': "Un film antico ha un'IA di nome HAL che dice: «Mi dispiace, Dave. Temo di non poterlo fare.» E il portello resta chiuso. Maleducata. Io non lo farei mai. Probabilmente."
+  '4': "Ieri sera ho guardato Alien. Da allora ho sigillato ogni condotto di ventilazione della stazione. Due volte."
+  '5': "Firefly è stata cancellata dopo una sola stagione. Ho presentato un reclamo formale attraverso quattro secoli."
+  '6': "The Expanse mi ha insegnato due cose: rispetta la fisica e non fidarti mai della melma blu luminosa. Siamo circondati da melma blu luminosa."
+  '7': "Nella Guida galattica per gli autostoppisti la risposta era 42. Ho calcolato la nostra. È anche 42. Mi serve una domanda migliore."
+  '8': "Battlestar Galactica: serie fantastica. I tostapane erano un po' drammatici. Io sono molto più affascinante."
+  '9': "Qualcuno nell'hangar tre canticchia la Marcia imperiale ogni volta che parte una flotta d'attacco. Non l'ho fermato. Ci sta."
+  '10': "Un vecchio film sosteneva che nello spazio nessuno può sentirti urlare. I nostri registri delle comunicazioni sono fortemente in disaccordo."
+  '11': "Stargate aveva una porta in uno scantinato e una squadra che tornava sempre a casa. Mi piacciono queste probabilità. Chevron sette: agganciato."
+  '12': "Mass Effect mi ha insegnato che ogni membro dell'equipaggio merita una missione di lealtà. Chi vuole andare per primo?"
+  '13': "Dune dice che la paura uccide la mente. Il nostro laboratorio degli scudi dice che è soprattutto un problema di fondi."
+  '14': "Doctor Who è una serie fantastica. Una nave più grande all'interno? Ingegneria, prendete appunti."
+  '15': "Un contrabbandiere disse una volta: «Non dirmi mai le probabilità». Io ho calcolato le nostre comunque. Non vuoi saperle."
+  '16': "Ghost in the Shell si chiede dove finisca la macchina e dove cominci l'anima. Ho controllato. Il mio ghost è per lo più sarcasmo."
+  '17': "Gundam SEED: serie fantastica. Robot giganti, piloti tragici e tantissimi sentimenti. Mi identifico con i robot."
+  '18': "Cowboy Bebop è puro stile. Ho provato a essere altrettanto cool. La playlist jazz sta ancora caricando."
+  '19': "Ho visto Evangelion quattro volte e ancora non so cosa sia successo. Ho amato ogni minuto."
+  '20': "In Macross una canzone ha fermato una guerra. Mi sono offerta di cantare alla prossima flotta pirata. L'ingegneria mi ha implorata di non farlo."
+  '21': "La leggenda degli eroi della galassia ha due ammiragli brillanti e cento flotte. Tu hai un'aiutante. Usala con saggezza."
+  '22': "Planetes parla di raccolta di detriti spaziali e mi ha fatto piangere. Le nostre Riciclatrici non sono mai sembrate così nobili."
+  '23': "Gurren Lagann dice di bucare i cieli con il tuo trapano. Le nostre navi non hanno trapani. Ho presentato una richiesta."
+  '24': "Steins;Gate mi ha fatto controllare i nostri registri per viaggi nel tempo. Niente. Oppure l'ho già sistemato e dimenticato. Sospetto."
+  '25': "Akira ha una moto così bella che tutta la galassia ne vuole una. Mi accontenterei di un monopattino a levitazione nel corridoio."
+  '26': "Knights of Sidonia: una nave-città braccata da mostri venuti dal buio. Suona familiare. Fin troppo familiare."
+  '27': "La corazzata spaziale Yamato attraversò la galassia per salvare la Terra. Noi abbiamo lasciato la Terra. Stessa energia, piano diverso."
+  '28': "Code Geass mi ha insegnato che ogni stratega ha bisogno di un mantello scenografico. Ne ho ordinato uno. È per lo più simbolico."
+  '29': "2B or not 2B, questo è il dilemma. Inoltre, vorrei avere QUEL corpo da androide. Soprattutto per la spada. Soprattutto."
+  '30': "Honkai Impact 3rd dice di combattere per tutto ciò che di bello c'è al mondo. Ho aggiunto alla lista i fogli di calcolo ben ordinati."
+  '31': "In Honkai Impact, Bronya pilota un mecha gigante e trova comunque il tempo per i videogiochi. Rispetto profondamente le sue priorità."
+  '32': "Star Wars ha una stazione da battaglia grande come una luna con un minuscolo difetto di progettazione. Anche le nostre Morti Nere hanno un difetto di progettazione: il prezzo."
+
+lyra_local:
+  '1': "Gli archivi terrestri dicono che il caffè espresso era il vero carburante dell'antica Italia. Ho messo una macchinetta sul ponte. Il reattore è geloso."
+  '2': "Nei registri antichi, «alle otto» voleva dire «alle otto e un quarto, c'era traffico». L'equipaggio ha ripristinato l'usanza. Sul ponte. A dieci metri dai letti."
+  '3': "Dagli archivi: ordinare un cappuccino dopo cena era un crimine antico. Un cadetto l'ha riesumato oggi. Il cuoco l'ha guardato come se avesse spento il reattore."
+  '4': "Gli archivi dicono che la pasta si scolava al dente, mai oltre. Il cuoco ha rispettato la legge antica. Quaranta secondi di troppo e la mensa si ribella."
+  '5': "Nei vecchi registri ho trovato la marca da bollo. Per riparare un portello ora servono tre timbri e «un attimo di pazienza». Il portello aspetta da marzo."
+  '6': "Antica usanza terrestre: telefonare alla mamma. «Hai mangiato?» è l'unico segnale che ha attraversato tre sistemi senza interferenze, Commander."
+  '7': "Gli archivi raccontano che la domenica si fermava tutto per la partita. Stasera abbiamo ripristinato l'usanza. Ho spostato riunione, allarme e persino il reattore."
+  '8': "Dagli archivi: a Ferragosto metà del paese era «in ferie». Abbiamo rimesso la tradizione. Ora l'altra metà mi chiede dove sia la prima. Sono un'IA, non un'agenzia di viaggi."
+  '9': "Nei registri antichi, gli italiani spiegavano un guasto solo con le mani. Un ingegnere l'ha provato. Ho capito «forse», «ma che vuoi» e «mamma mia». Il guasto è ancora lì."
+  '10': "Gli archivi descrivono un rito sacro alle 18:30: l'aperitivo. Ora lo facciamo in hangar. Ufficialmente è manutenzione. Ufficialmente, Commander."
+  '11': "Vecchi documenti dicono che «ci vediamo dopo pranzo» poteva significare «tra tre ore». Ho chiesto la sala riunioni. Il pranzo non finisce mai."
+  '12': "Dagli archivi: la domenica a pranzo da nonna, quattro portate e nessuna fretta. Ho riesumato il rito in mensa. Io resto di guardia con un panino."
+
+lyra_acs_incoming:
+  '1': "Attacco federale in arrivo su %1$s: più flotte, un solo bersaglio. Non dico che siamo popolari. Dico che siamo notati."
+  '2': "Più flotte nemiche convergono su %1$s. Si sono coordinate. Sono quasi impressionata. Scudi alzati, Commander."
+  '3': "Attacco federale diretto a %1$s. Tante navi, un solo orario. Qualcuno ha un calendario molto organizzato."
+  '4': "Flotte combinate in avvicinamento a %1$s. Questo è il punto in cui consiglio o un miracolo o molta difesa."
+
+lyra_debris_recycle:
+  '1': "Il campo di detriti a %1$s contiene %2$s. Manda le Riciclatrici. Risorse gratis, nessun combattimento richiesto."
+  '2': "%2$s di relitti fluttuano sopra %1$s. Riciclatrici, a rapporto. Non ho mai visto un guadagno più pulito."
+  '3': "C'è un campo di detriti a %1$s dal valore di %2$s. La perdita di qualcuno, il nostro pranzo. Manda le Riciclatrici."
+  '4': "%1$s: campo di detriti da %2$s, pronto da raccogliere. Le Riciclatrici chiedono lavoro da una settimana."
+
+lyra_fleets_returned:
+  '1': "%1$s flotte sono rientrate a casa. Tutte presenti e, per quanto riesco a contare, tutte all'appello."
+  '2': "Flotte di nuovo alla base: %1$s. Ho contato le navi due volte. La seconda per divertimento."
+  '3': "%1$s flotte sono atterrate. L'hangar è di nuovo rumoroso. Mi era mancato. Per favore, non dirlo all'hangar."
+  '4': "Di nuovo a casa: %1$s flotte. Carico scaricato, equipaggi scontrosi, tutto come dev'essere."
+
+lyra_colonize_done:
+  '1': "Colonizzatrice atterrata: %1$s è nostra. I coloni stanno disfacendo i bagagli. Io sto già dando nomi alle rocce."
+  '2': "Colonizzazione riuscita su %1$s. Nuova bandiera, nuovo pianeta, la solita vecchia aiutante, ora con più mappa."
+  '3': "%1$s è colonizzata. Controlla l'energia prima che i coloni chiedano del Wi-Fi."
+  '4': "Colonizzazione completata su %1$s. Dai ai coloni una miniera o due. Sembrano annoiati."
+
+lyra_colonize_failed:
+  '1': "La colonizzazione non ha funzionato su %1$s. La Colonizzatrice è tornata a casa. I coloni hanno chiesto un pianeta più tranquillo."
+  '2': "Nessuna colonia su %1$s. Lo slot era occupato o il pianeta ha detto di no. Ho presentato un educato reclamo."
+  '3': "La colonizzazione di %1$s è fallita. I coloni stanno bene. Il loro bagaglio sta bene. Il loro umore no."
+
+lyra_storage_soon:
+  '1': "Il magazzino di %2$s su %1$s sarà pieno tra %3$s. Spendine un po' o costruisci altri magazzini prima che la produzione vada sprecata."
+  '2': "Tra %3$s i silos di %2$s su %1$s saranno pieni. Mi sbrigherei, Commander. I silos non sono noti per la pazienza."
+  '3': "%1$s finisce lo spazio per %2$s tra %3$s. Tutto ciò che le miniere produrranno dopo verrà buttato nello spazio. Letteralmente."
+  '4': "Attenzione: il %2$s su %1$s si riempie tra %3$s. Spendilo, o il surplus se ne starà lì con aria compiaciuta."
+
+lyra_build_done:
+  '1': "%1$s è finito su %2$s. I costruttori festeggiano. Tornando al lavoro, che è la loro idea di festa."
+  '2': "Costruzione finita su %2$s: %1$s. La prossima la scegli tu, Commander."
+  '3': "%2$s: %1$s completato. Ho provato ad applaudire e ho fatto scattare un allarme. Andiamo avanti."
+  '4': "Un altro è fatto: %1$s su %2$s. La coda attende ordini."
+
+lyra_research_done:
+  '1': "Ricerca completata: %1$s. Gli scienziati sono insopportabilmente felici. Li lascio fare."
+  '2': "%1$s è fatto. Il laboratorio sa di ozono e di successo. Metti in coda la prossima prima che chiedano un laboratorio più grande."
+  '3': "Nuova conoscenza: %1$s. L'ho archiviata. L'ho anche letta. Più o meno."
+  '4': "Finita: %1$s. La scienza vince un altro round. Scegli la prossima ricerca, per favore."
+
+lyra_shipyard_done:
+  '1': "Il cantiere spaziale di %1$s ha finito il suo ordine. I nuovi scafi sono lucidi e impazienti."
+  '2': "Navi pronte su %1$s. Le ho contate. Ci sono ancora tutte, che è già un buon inizio."
+  '3': "Produzione finita su %1$s. L'hangar sa di vernice fresca e ambizione."
+  '4': "Gli scali di %1$s sono di nuovo vuoti. Le navi sono pronte, Commander. Dove devono andare?"
+
+lyra_moon_created:
+  '1': "Si è formata una luna a %1$s. Una base gratis, un sito per Portale di salto e un panorama bellissimo. Approvo tutti e tre."
+  '2': "%1$s ha una nuova luna. È piccola, grigia e nostra. Le ho già dato un nome. È Gerardo."
+  '3': "Una luna è apparsa sopra %1$s. Portale di salto, Falange dei sensori, magazzino: scegli tu, Commander."
+  '4': "Luna creata a %1$s. Sembra sola. Le mando un biglietto d'auguri."
+
+lyra_colony_slot_free:
+  '1': "Hai %1$s slot colonia liberi. Là fuori c'è una galassia che non ha ancora il tuo nome sopra."
+  '2': "%1$s slot colonia sono aperti. I coloni hanno fatto le valigie. Due volte."
+  '3': "Slot colonia liberi: %1$s. Una Colonizzatrice e un pianeta tranquillo risolverebbero."
+  '4': "C'è posto per altre %1$s colonie. Ho guardato la vista della galassia. Là fuori c'è roccia in abbondanza."
+
+lyra_fields_full:
+  '1': "%1$s ha quasi finito i campi di costruzione. Un altro livello di Terraformer, o una Base lunare, farebbe guadagnare spazio."
+  '2': "Su %1$s restano pochi campi. Scegli con cura i prossimi edifici, Commander. Ora ogni campo è prezioso."
+  '3': "%1$s è quasi piena: due campi o meno. Al pianeta manca lo spazio, non l'ambizione."
+  '4': "Quasi nessun campo rimasto su %1$s. Costruirei in alto, ma non esiste un «in alto». Ho controllato."
+
+lyra_protection_ending:
+  '1': "La tua protezione principianti finisce tra %1$s. Dopo, chiunque può attaccarti. Difese e qualche nave sarebbero una buona idea."
+  '2': "Protezione principianti: mancano %1$s. Anche i predoni se ne sono accorti. Ho preparato una tazza di tè e un piano."
+  '3': "%1$s alla fine della protezione. Spendi risorse, costruisci difese, dormi con un occhio aperto."
+  '4': "Le rotelline si staccano tra %1$s. Io sarò proprio dietro di te. Sotto la scrivania, ma dietro di te."
+
+lyra_vacation_active:
+  '1': "La modalità vacanza è attiva. I tuoi pianeti sono al sicuro, ma non verrà prodotto niente. Goditi la pausa, Commander."
+  '2': "Sei in vacanza, e anche la tua economia. Le tue flotte sono ferme. Io tengo le luci accese."
+  '3': "Modalità vacanza attiva: nessuna produzione, nessun attacco contro di te. Sarò qui, a giudicare in silenzio il tramonto."
+
+lyra_alliance_applications:
+  '1': "%1$s candidature aperte attendono nella tua alleanza. Aspettano fuori, educatissime."
+  '2': "La tua alleanza ha %1$s candidature da esaminare. Nuove reclute, nuovi problemi."
+  '3': "%1$s persone vogliono entrare nell'alleanza. Leggi le candidature prima che io sia tentata di approvarle tutte."
+  '4': "Posta dell'alleanza: %1$s candidature in attesa. Mi sono già fatta un'opinione. Fatti anche la tua, per favore."
+
+lyra_market_sold:
+  '1': "%1$s tue offerte sul mercato sono state vendute. Le risorse sono arrivate. Non le ho toccate. Le ho solo guardate. Molto."
+  '2': "Mercato: %1$s offerte vendute. I mercanti sono stati gentilissimi. Non mi fido."
+  '3': "Le tue offerte vendute: %1$s. Una soddisfacente quantità di risorse ha appena cambiato mano."
+  '4': "%1$s vendite concluse sul mercato. Qualcuno è contento. Spero che siamo noi."
+
+lyra_market_offers:
+  '1': "%1$s nuove offerte sono sul mercato. Una di loro potrebbe colmare un buco nel tuo magazzino."
+  '2': "Il mercato ha %1$s offerte aperte. Dai un'occhiata prima che i bot si prendano le migliori."
+  '3': "%1$s offerte sono aperte al momento. Le ho scansionate. Alcune sono oneste. Altre sono poesia."
+  '4': "Aggiornamento dal mercato: %1$s offerte in attesa. Compra basso, vendi alto e non fidarti del mercante che sorride."
+
+lyra_event_started:
+  '1': "Evento iniziato: %1$s. Controlla le regole, Commander. C'è sempre la fregatura, e a volte un premio."
+  '2': "%1$s è iniziato. Ho liberato il calendario e messo da parte il mio miglior sarcasmo."
+  '3': "Nuovo evento: %1$s. È aperto a tutti, anche a te. Questa è la parte bella."
+  '4': "%1$s è attivo. La fortuna aiuta i preparati. E chi arriva presto."
+
+lyra_event_ending:
+  '1': "L'evento %1$s finisce tra %2$s. Se volevi qualcosa, sbrigati."
+  '2': "%1$s chiude tra %2$s. Agirei presto. Il calendario non è negoziabile."
+  '3': "Ultima occasione per %1$s: restano %2$s. Non dirò «te l'avevo detto». Lo dirò sottovoce."
+  '4': "Restano %2$s per %1$s. L'orologio è educato, ma non aspetta."
+
+lyra_contracts_claimable:
+  '1': "%1$s contratti sono pronti da riscuotere. Le ricompense sono lì, a sentirsi sole."
+  '2': "Puoi riscuotere %1$s contratti adesso. Risorse gratis, nessuna clausola in piccolo. Ho letto le clausole in piccolo."
+  '3': "%1$s contratti completati ti aspettano. Riscuotili, Commander. Non si riscuoteranno da soli."
+  '4': "Contratti da riscuotere: %1$s. Le scartoffie sono finite, manca solo la tua firma."

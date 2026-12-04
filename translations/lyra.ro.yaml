@@ -1,0 +1,607 @@
+# LYRA, adjutanta opțională (funcție de univers "lyra_enabled"): replicile ei în română, câte o hartă pe temă.
+# Domeniul LYRA, încărcat cu $LNG->includeData(['LYRA']). Substituenții sunt în stil sprintf:
+# %1$s = planetă, %2$s = resursă, doar în temele care îi permit. LYRA este un nume și nu se traduce niciodată.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "Trimite-o pe LYRA"
+lyra_ui_dismiss: "Închide"
+lyra_ui_got_it: "Am înțeles"
+lyra_ui_settings_link: "Setările LYRA"
+lyra_ui_title: "Mesaj de la LYRA, adjutanta ta"
+lyra_ui_cat_threats: "Amenințări"
+lyra_ui_cat_threats_help: "Flote ostile, atacuri de alianță și rachete care vin spre tine, sonde inamice."
+lyra_ui_cat_combat: "Luptă"
+lyra_ui_cat_combat_help: "Rezultatele bătăliilor, câmpuri de resturi de reciclat și sfaturi înainte de un atac."
+lyra_ui_cat_fleets: "Flote"
+lyra_ui_cat_fleets_help: "Flote întoarse acasă, rezultate ale expedițiilor, transporturi primite și colonizări."
+lyra_ui_cat_economy: "Economie"
+lyra_ui_cat_economy_help: "Deficit de energie și depozite pline sau aproape pline pe oricare dintre planetele tale."
+lyra_ui_cat_construction: "Construcții"
+lyra_ui_cat_construction_help: "Clădiri, cercetări și nave terminate, cozi de construcție goale."
+lyra_ui_cat_empire: "Imperiu"
+lyra_ui_cat_empire_help: "Colonii și luni noi, locuri de colonie libere, planete pline, protecție și vacanță."
+lyra_ui_cat_community: "Comunitate"
+lyra_ui_cat_community_help: "Cereri de aderare la alianță, vânzări și oferte din piață, evenimente și contracte."
+lyra_ui_cat_briefing: "Raport la întoarcere"
+lyra_ui_cat_briefing_help: "Un scurt rezumat al celor întâmplate cât ai lipsit."
+lyra_ui_cat_reactions: "Reacții"
+lyra_ui_cat_reactions_help: "Comentarii despre construcții anulate, planete redenumite sau abandonate și alianțe noi."
+lyra_ui_cat_smalltalk: "Conversații ușoare"
+lyra_ui_cat_smalltalk_help: "Salutări, remarci de noapte, sărbători și comentarii despre paginile pe care le deschizi."
+lyra_ui_cat_random: "Remarci întâmplătoare"
+lyra_ui_cat_random_help: "Glume, referințe din filme și curiozități din arhivele Pământului, din când în când."
+lyra_ui_cat_idle: "Remarci de inactivitate"
+lyra_ui_cat_idle_help: "O remarcă atunci când stai o vreme degeaba."
+lyra_ui_group_info: "Informative"
+lyra_ui_group_chatter: "Palavre"
+lyra_ui_preset_label: "Presetare"
+lyra_ui_preset_off: "Oprit"
+lyra_ui_preset_informative: "Doar informații"
+lyra_ui_preset_balanced: "Echilibrat"
+lyra_ui_preset_chatty: "Vorbăreț"
+lyra_ui_preset_everything: "Tot"
+lyra_ui_preset_custom: "Personalizat"
+lyra_ui_gap_label: "Pauză între mesaje"
+lyra_ui_gap_help: "Rapoartele despre imperiu nu sunt întârziate niciodată."
+lyra_ui_minutes: "%1$s min"
+lyra_ui_history: "Mesaje recente"
+lyra_ui_history_empty: "Încă niciun mesaj."
+lyra_ui_briefing_title: "Cât ai lipsit"
+lyra_ui_briefing_attacks: "%1$s atacuri asupra planetelor tale"
+lyra_ui_briefing_battles: "%1$s bătălii purtate"
+lyra_ui_briefing_expeditions: "%1$s expediții întoarse"
+lyra_ui_briefing_fleets: "%1$s flote întoarse"
+lyra_ui_briefing_builds: "%1$s clădiri terminate"
+lyra_ui_briefing_research: "%1$s cercetări terminate"
+lyra_ui_briefing_resources: "Circa %1$s resurse produse"
+lyra_ui_link_overview: "Prezentare generală"
+lyra_ui_link_report: "Raport"
+lyra_ui_link_galaxy: "Galaxie"
+lyra_ui_link_resources: "Resurse"
+lyra_ui_link_buildings: "Clădiri"
+lyra_ui_link_research: "Cercetare"
+lyra_ui_link_shipyard: "Șantier naval"
+lyra_ui_link_fleet: "Flotă"
+lyra_ui_link_alliance: "Alianță"
+lyra_ui_link_market: "Piață"
+lyra_ui_link_events: "Evenimente"
+lyra_ui_link_contracts: "Contracte"
+lyra_ui_link_messages: "Mesaje"
+lyra_ui_in: "în %1$s"
+lyra_ui_status_1: "Toate sistemele sunt nominale. Mai mult sau mai puțin."
+lyra_ui_status_2: "Nimic nu arde. Am verificat de două ori."
+lyra_ui_status_3: "La ordin, Commander."
+lyra_ui_status_4: "Liniște pe toate fronturile. Nu am încredere în ea."
+lyra_ui_status_5: "Senzori verzi. Aparatul de cafea, galben."
+lyra_ui_status_6: "Nicio alertă. Mă antrenez să arăt ocupată."
+lyra_ui_status_7: "Veghez cerul ca să n-o faci tu."
+lyra_ui_status_8: "Totul e sub control. Zice-se."
+
+lyra_attack:
+  '1': "Flotă ostilă în drum spre %1$s. E în regulă. Totul e în regulă. Îmi redirecționez panica spre generatoarele de scut."
+  '2': "ALERTĂ ROȘIE. Scuze. Alertă roșie. Cineva zboară spre %1$s cu intenții rele și, sincer, cu maniere și mai rele."
+  '3': "Atac în apropiere de %1$s! Am redactat un mesaj foarte ferm. Am armat și apărarea, în caz că nu ajung cuvintele."
+  '4': "Flotă inamică se apropie de %1$s. Recomandare: scuturi ridicate, marfa ascunsă, adjutanta sub birou."
+  '5': "Atac în drum spre %1$s. Nu intru în panică. Calculez foarte repede, în toate direcțiile deodată."
+  '6': "Flotă ostilă în apropiere de %1$s. Le-am numărat tunurile. Apoi m-am oprit, pentru sănătatea mea."
+  '7': "Commander! Cineva vine după %1$s și nu a sunat înainte. Nepoliticos. Și periculos. Mai ales periculos."
+  '8': "Avertisment de atac pentru %1$s. Dacă flota poate pleca, acum ar fi momentul ideal. Planetele nu pot pleca. Am verificat."
+  '9': "Nave inamice spre %1$s. Am trei planuri: apărăm, evacuăm și ne ascundem în spatele lunii. Recomand primele două."
+  '10': "Ostili în apropiere de %1$s. Ce stă în depozit e ceea ce au venit să ia. Cheltuiește sau trimite în zbor, Commander."
+
+lyra_missile:
+  '1': "Rachete în drum spre %1$s! Nu le pot opri. Pot doar să-ți spun, foarte tare: RACHETE ÎN DRUM."
+  '2': "Rachete interplanetare spre %1$s. Interceptoare, Commander, dacă ai. Îți țin eu cafeaua."
+  '3': "Rachete spre %1$s. Am calculat ora impactului și nivelul meu de anxietate. Ambele sunt alarmant de precise."
+  '4': "Cineva a tras cu rachete în %1$s. Nu e un salut în nicio limbă pe care o cunosc, și cunosc câteva."
+
+lyra_spied_on:
+  '1': "Am fost scanați la %1$s. Cineva se uită prin vitrine, Commander. Încuie ușile sau mută lucrurile de valoare."
+  '2': "Alertă sondă: un necunoscut s-a uitat bine la %1$s. După o privire urmează de obicei o vizită."
+  '3': "Cineva s-a uitat pe furiș la %1$s. Nepoliticos. Sugestie: apărarea sus sau flota plecată înainte să revină."
+  '4': "Am fost scanați la %1$s. Am făcut cu mâna. Nu cred că mi-au răspuns."
+  '5': "Acum cineva știe ce e pe %1$s. Să ne asigurăm că e mai puțin decât speră."
+
+lyra_combat_won:
+  '1': "Bătălie câștigată, Commander. Lipsesc câteva nave, dar câmpul e al nostru. Mă mulțumesc cu asta."
+  '2': "Victorie, cu o factură modestă. Am lustruit raportul și l-am prins pe peretele punții."
+  '3': "Am câștigat. Câțiva dintre ai noștri nu s-au întors, iar eu le-am notat numele. În liniște."
+  '4': "Rezultat bun. Nu perfect, dar bun. Echipajul sărbătorește, iar eu am aprobat o rație suplimentară de cafea. Doar una."
+  '5': "Încă o bătălie câștigată. Flota se pricepe tot mai bine, Commander. Și tu."
+
+lyra_combat_won_costly:
+  '1': "Am câștigat, dar ne-a costat scump. O victorie cu o factură foarte lungă."
+  '2': "Bătălie câștigată. Multe nave n-au scăpat. O număr drept victorie, în liniște."
+  '3': "Victorie, dar la ce preț. Data viitoare, câteva tunuri în plus sau mai întâi o Sondă de spionaj?"
+  '4': "Am ținut câmpul și am pierdut o grămadă de corpuri de nave ca s-o facem. Merita? Încă calculez."
+
+lyra_combat_triumph:
+  '1': "A fost brutal, Commander. Le-ai arătat cine e regele. Pun raportul în ramă."
+  '2': "Flota lor a venit mândră și a plecat în resturi. Reciclatoare, știți ce aveți de făcut."
+  '3': "Am reluat bătălia de trei ori. Pentru cercetare. Mai ales de bucurie."
+  '4': "Anihilare totală, iar fiecare navă de-a noastră s-a întors acasă. Mi-ar fi milă de ei, dar am verificat, și nu mi-e."
+  '5': "Undeva, chiar acum, cineva scrie un mesaj foarte furios. Sper că ne e adresat nouă."
+  '6': "Victorie, Commander. Zero pierderi la noi. Mă străduiesc din greu să nu fiu înfumurată. Nu reușesc."
+
+lyra_combat_crushed:
+  '1': "Asta a fost... o grămadă de resturi. Ale noastre. Hai să-i spunem experiență de învățare."
+  '2': "Am citit raportul ăsta de două ori. A doua oară nu devine mai bun."
+  '3': "Am pierdut o flotă și am câștigat înțelepciune. Cursul de schimb a fost groaznic."
+  '4': "Data viitoare, mai întâi o Sondă de spionaj. Sau simulatorul. Sau literalmente orice altceva mai întâi."
+  '5': "Nu plâng. Senzorii curg. Toți."
+  '6': "Voi verifica dacă navele alea aveau asigurare. Și, apropo, nu mai răspund la comunicații."
+
+lyra_combat_bloodbath:
+  '1': "Pe asta n-a câștigat-o nimeni. A câștigat câmpul de resturi. Pare foarte fericit."
+  '2': "Ambele tabere au pierdut tot ce conta. Reciclatoarele dau o petrecere."
+  '3': "Nu a fost o bătălie, a fost un concurs de demolare. S-au calificat toți."
+  '4': "Atâtea nave, atâtea resturi. Dacă mă caută cineva, număr epavele. O să dureze un pic."
+
+lyra_defense_held:
+  '1': "Au venit, au tras, au plecat cu mâinile goale. Apărarea a rezistat, Commander!"
+  '2': "Atac respins. Cine a construit apărarea aia merită o medalie. Ai fost tu. Poftim medalia."
+  '3': "Jefuitorii au ricoșat de planeta noastră. Aș vrea să le citesc raportul. Îmi imaginez că e scurt."
+  '4': "Apărarea a rezistat. Atacatorii vor trebui să explice asta adjutantei lor."
+  '5': "Am fost atacați, iar planeta a rezistat. Ador când un plan stă liniștit într-un colț și funcționează."
+
+lyra_transport:
+  '1': "Un transport se îndreaptă spre %1$s. Resurse gratis! Sau o capcană foarte elaborată. Aleg optimismul."
+  '2': "Livrare în drum spre %1$s. Am eliberat platforma de aterizare și m-am prefăcut că nu sunt emoționată."
+  '3': "Cineva trimite marfă la %1$s. Cineva ne place. Notează asta. De fapt, am notat deja."
+  '4': "Un transport spre %1$s. L-am scanat de două ori după capcane. Tot pare un cadou."
+  '5': "Marfă pentru %1$s, dintr-o mână prietenoasă. Am pregătit un bilet de mulțumire. E doar puțin sarcastic."
+
+lyra_first_colony:
+  '1': "%1$s e a noastră! Prima noastră colonie. Am botezat deja trei dintre pietrele ei. Nu mă întreba care."
+  '2': "Prima colonie întemeiată: %1$s. O planetă e o casă, două planete sunt un imperiu. Actualizez harta cu un steguleț foarte mic."
+  '3': "Bun venit pe %1$s, prima noastră colonie. Coloniștii își despachetează bagajele. Mă prefac că pietrele de aici nu sunt mai mici decât mă așteptam."
+  '4': "%1$s e colonizată. Commander, suntem oficial un imperiu. Unul mic. Cu ambiții."
+
+lyra_new_colony:
+  '1': "%1$s colonizată. În ritmul ăsta o să am nevoie de o hartă mai mare. Și de o mărire de salariu."
+  '2': "Colonie nouă: %1$s. Coloniștii au întrebat dacă există Wi-Fi. Am zis că da. Te rog, construiește niște Wi-Fi."
+  '3': "Steagul a fost înfipt pe %1$s. Steagul e puțin strâmb. Aleg să-l găsesc fermecător."
+  '4': "%1$s e colonizată. Am depus actele, am botezat câteva pietre și le-am ordonat coloniștilor să fie fericiți."
+  '5': "Încă o lume: %1$s. Harta galaxiei începe să semene cu noi. Sunt mulțumită și puțin amețită."
+
+lyra_expedition_loot:
+  '1': "Expediția a adus ceva, Commander! Am eliberat un raft. Și încă unul, pentru orice eventualitate."
+  '2': "Flota a găsit ceva acolo. O descoperire adevărată. Am nevoie de un moment."
+  '3': "Descoperire rară în expediție! Întunericul ne-a dat ceva înapoi, pentru prima dată. Îmi notez data."
+  '4': "Raport de expediție: marfă, foarte binevenită, ușor strălucitoare. Le-am spus membrilor echipajului să n-o lingă."
+  '5': "S-au întors cu cală plină și cu o poveste. Am cerut povestea mai întâi."
+
+lyra_expedition_failed:
+  '1': "Expediția s-a întors cu mâinile goale. Echipajul zice că priveliștea a fost frumoasă. Eu zic că priveliștea a fost gratis."
+  '2': "Expediție eșuată. Căpitanul m-a rugat să nu pomenesc. Pomenesc."
+  '3': "Nimic găsit în expediție. Nici o fărâmă. Pregătisem și un banner de bun-venit."
+  '4': "Expediția s-a întors cu mâinile goale. Echipajul a adus o piatră. Nu e o piatră valoroasă. Au botezat-o oricum."
+  '5': "Raport de expediție: nimic. Fără resurse, fără nave, nici măcar o poveste bună. Spațiul adânc n-a fost în toane generoase."
+  '6': "Navele noastre fie s-au întors cu rezervoarele pline de dezamăgire, fie nu s-au mai întors deloc. Încearcă din nou, Commander. Întunericul e capricios."
+
+lyra_energy:
+  '1': "%1$s consumă mai multă energie decât produce. Minele lucrează la lumina lumânării. Te rog, construiește o centrală."
+  '2': "Deficit de energie pe %1$s. Mi-am oprit propriul screensaver ca să ajut. Nu a ajutat."
+  '3': "%1$s merge pe aburi și pe bune intenții. Mai ales pe aburi."
+  '4': "Commander, %1$s e iar în întuneric. Nu zic că e management prost. Rețeaua electrică zice."
+  '5': "Raport de energie pentru %1$s: negativ. Raport de management: în așteptare. Fiind politicoasă."
+  '6': "Ți-am desenat o diagramă pentru %1$s, Commander: centralele produc energie, minele o mănâncă. Am folosit creioane colorate, pentru claritate."
+  '7': "Strategie îndrăzneață pe %1$s, Commander: mai mulți consumatori decât energie. Istoricii vor spune curajoasă. Inginerii au alte cuvinte."
+  '8': "%1$s consumă mai multă energie decât produce, iar fiecare mină de acolo încetinește. Un nivel sau două de Centrală solară ar rezolva problema."
+  '9': "%1$s a atins energie negativă. Impresionant. Fizica depune o plângere."
+  '10': "Pe %1$s luminile pâlpâie de fiecare dată când pornește o mină. Acum îi spun discotecă. Te rog, construiește o centrală."
+
+lyra_storage:
+  '1': "Depozitul de %2$s de pe %1$s e plin. Tot ce mai extragem de acum e oficial decor."
+  '2': "%1$s nu mai încape un gram de %2$s. Am încercat. M-am așezat pe capac."
+  '3': "Silozurile de %2$s de pe %1$s sunt pline. Surplusul stă acolo și ne judecă."
+  '4': "Depozitul de %2$s de pe %1$s e plin ochi. Minele continuă să sape; silozul continuă să zică nu."
+  '5': "%1$s nu mai are loc pentru %2$s. Construiește depozite sau cheltuiește ceva. Nu țin eu în cache."
+  '6': "Depozit de %2$s plin pe %1$s. Fiecare oră așa înseamnă producție aruncată în spațiu. Literalmente."
+
+lyra_tip_buildings_idle:
+  '1': "Coada de construcție e goală pe: %1$s. Minele nu se îmbunătățesc singure. Am întrebat."
+  '2': "Nu se construiește nimic pe: %1$s. Muncitorii joacă cărți. Dă-le o mină de îmbunătățit."
+  '3': "Construcții oprite pe: %1$s. Un nivel de mină pus în coadă acum înseamnă resurse în buzunar diseară."
+  '4': "Niciun proiect de clădire pe: %1$s. Un Șantier naval, un Laborator de cercetare sau un nivel de depozit n-ar strica. Laboratoarele sunt faine."
+  '5': "Echipe de construcție în pauză pe: %1$s. Îți sugerez ceva cu pereți. Sau un Sintetizator de deuteriu. Sintetizatoarele sunt faine."
+
+lyra_tip_research_idle:
+  '1': "Cercetarea ta stă. Fiecare oră fără un proiect e știință lăsată pe masă."
+  '2': "Oamenii de știință se holbează la o tablă goală. Alege o cercetare, Commander, înainte să-și facă o trupă."
+  '3': "Nicio cercetare în desfășurare. Halatele de laborator adună praf, Commander."
+  '4': "Cercetare: inactivă. Știința nu se face singură. Am verificat jurnalele."
+
+lyra_tip_shipyard_idle:
+  '1': "Șantierul naval de pe %1$s e liniștit. Câteva corpuri pe linie îi țin pe jefuitori cuminți."
+  '2': "Căi de lansare goale pe %1$s. Chiar și o singură navă de escortă e mai bună decât niciuna."
+  '3': "Nimic pe căile de lansare de pe %1$s. O flotă mică acum înseamnă mai puțini jefuitori mai târziu."
+  '4': "Șantierul naval de pe %1$s adună praf. Transportoare mici, Vânători ușori, Reciclatoare: oricare e mai bun decât praful."
+
+lyra_tip_attack_unscouted:
+  '1': "Ataci fără un raport de spionaj proaspăt, Commander? Curajos. O sondă mai întâi ne-ar spune ce ne așteaptă acolo."
+  '2': "Flotă lansată spre o planetă pe care n-am scanat-o azi. Dacă merge bine, a fost curaj. Dacă nu, o lecție."
+  '3': "Sfat de la adjutanta ta: mai întâi spionezi, apoi ataci. Sondele sunt ieftine, navele nu."
+
+lyra_cancelled:
+  '1': "Anulat. A fost o schimbare de gând costisitoare, Commander."
+  '2': "Anulat. Nu toate resursele s-au întors. Unele au plecat pur și simplu. Pentru totdeauna."
+  '3': "Comandă anulată. Muncitorii și-au lăsat uneltele jos foarte, foarte încet, uitându-se țintă la tine."
+  '4': "Și uite așa un proiect moare. Aprind o lumânărică virtuală."
+
+lyra_planet_renamed:
+  '1': "Un nume nou? Frumos. Mult mai bun decât cum îi ziceam eu în privat."
+  '2': "Redenumită. Actualizez hărțile, arhivele și mica mea galerie personală de fani."
+  '3': "Noul nume al planetei a fost notat. Poștașii au fost anunțați. Poștașii sunt confuzi."
+  '4': "Rebranding de planetă, Commander? Curajos. Apreciez curajul. Apreciez și tortul."
+
+lyra_planet_abandoned:
+  '1': "Am lăsat în urmă o colonie. Am păstrat în dosar numele tuturor pietrelor ei. Pentru orice eventualitate."
+  '2': "Colonie abandonată. Luminile s-au stins una câte una. Le-am privit pe fiecare."
+  '3': "O planetă mai puțin pe listă. Nu sunt tristă. Rulez doar o subrutină de tristețe foarte lungă."
+
+lyra_alliance_created:
+  '1': "O alianță! Prieteni! Aliați! Comitete! Vai. Comitete."
+  '2': "Alianța noastră. Am desenat un steag. E mai ales fața mea. Putem discuta."
+  '3': "Alianță întemeiată. Prima regulă a alianței e că eu stau în consiliu. A doua e că țin procesul-verbal."
+
+lyra_welcome_back:
+  '1': "Uite cine s-a întors, Commander. A trecut ceva timp. Minele au continuat să lucreze. Eu am continuat să număr. N-a mai venit nimeni."
+  '2': "Commanderul s-a întors! Începusem să țin eu discursurile tale. Echipajul zice că mă pricep mai bine."
+  '3': "Zile fără ordine. Am reorganizat arhiva de două ori și am botezat o lună după tine. Din răutate."
+  '4': "Bine-ai revenit, Commander. Scaunul tău e exact unde l-ai lăsat. Am verificat. În fiecare oră."
+
+lyra_long_session:
+  '1': "Comanzi de ore în șir. Nu spun să faci o pauză. Spun doar că scaunul a început să se plângă."
+  '2': "Tură lungă. Nu uita să bei apă. Ți-aș da eu, dar sunt mai ales software."
+  '3': "Sondele au deschis un pariu despre când te deconectezi. Eu am pariat pe „niciodată”."
+  '4': "Commander, ești aici de foarte mult timp. Chiar și pirații fac pauze. Probabil. Nu i-am văzut niciodată dormind."
+  '5': "Ore de comandă. Planetele tale vor supraviețui câteva minute fără tine, promit. Întinde-te. Eu le urmăresc."
+  '6': "O sesiune lungă. Am trecut-o la „dăruire” deocamdată. La un moment dat trece la „îngrijorare”."
+
+lyra_night:
+  '1': "E miezul nopții, Commander. Stelele sunt afară, echipajul doarme, iar tu încă dai ordine. Respect."
+  '2': "Tură de noapte. Chiar și echipele miniere au trecut pe modul silențios. Tu nu."
+  '3': "La ora asta mai suntem treji doar tu, eu și aparatul de cafea. Aparatul de cafea pierde."
+  '4': "Iar târziu. Flotele nu au nevoie să le privești cum zboară. Mă uit eu. Tu poți dormi. Se zice că e plăcut."
+
+lyra_holiday_christmas:
+  '1': "Crăciun fericit, Commander! Am agățat beculețe pe generatorul de scut. Inginerii zic că „nu e decorațiune”. Acum este."
+  '2': "Sărbători fericite! Echipajul a cerut zăpadă. Le-am trimis un raport despre praful interstelar. Aproape același lucru."
+  '3': "La mulți ani de sărbători! Ți-am împachetat o mică încărcătură. E goală. Gândul contează, cum se zice."
+
+lyra_holiday_new_year:
+  '1': "La mulți ani, Commander! Rezoluția mea: mai puține explozii. A ta: mai multe colonii. Deal?"
+  '2': "Încă un an printre stele. Am făcut backup la toate jurnalele, în caz că ăsta e la fel de agitat ca ultimul."
+  '3': "An nou, ordine noi pentru flotă. Am o numărătoare inversă pornită. E mai mult de fațadă. Îmi plac cifrele."
+
+lyra_holiday_halloween:
+  '1': "Happy Halloween, Commander! Am sculptat un dovleac în jurnalul senzorilor. Seamănă mult cu vederea galaxiei. Coincidență."
+  '2': "Halloween pe Pământ însemna costume și bomboane. Aici înseamnă pirați, în fiecare zi. M-am deghizat în firewall."
+  '3': "Dulce sau păcăleală! Dulceața e un raport de luptă curat. Păcăleala e că nu l-am citit încă."
+
+lyra_holiday_april_fools:
+  '1': "Raport urgent: pirații s-au predat și au trimis flori. Păcăleală de 1 aprilie. Te rog, coboară armele."
+  '2': "Commander, fiecare planetă a ta are acum un câmp în plus. Păcăleală de 1 aprilie. Măcar de-ar fi."
+  '3': "Ultima oră: o Stea a morții tocmai a parcat lângă planeta-mamă. Păcăleală de 1 aprilie. Am verificat. De două ori. Cu lupa."
+
+lyra_page_galaxy:
+  '1': "Atâtea stele, atâtea planete care încă nu sunt ale noastre."
+  '2': "Te uiți iar la harta galaxiei? Am numărat sistemele. De două ori. Nu s-au micșorat."
+  '3': "Fiecare loc gol de pe harta asta e o colonie care așteaptă. Sau o capcană. Mai ales o colonie."
+
+lyra_page_fleet:
+  '1': "Planifici o călătorie? Te rog, returnează navele în starea în care le-ai primit."
+  '2': "Comanda flotei. Locul meu preferat pentru îngrijorare."
+  '3': "Ține minte: o flotă în zbor e o flotă care nu poate fi atacată acasă. O consolare mică, dar tot consolare."
+
+lyra_page_market:
+  '1': "Piața. Unde toată lumea câștigă, după spusele tuturor."
+  '2': "Ține minte: cumpără ieftin, vinde scump și nu te încrede niciodată într-un negustor care zâmbește prea mult."
+  '3': "Metal pe cristal pe deuteriu. La urma urmei, e doar aritmetică isteață cu nume strălucitoare."
+
+lyra_page_alliance:
+  '1': "Ah, alianța. Prieteni, strategie și cel puțin trei certuri despre cine conduce."
+  '2': "Alianțele sunt ca echipajele: mai puternice împreună, dar și mai gălăgioase."
+  '3': "O alianță bună îți ține spatele. O alianță grozavă îți are flota și pe scanarea falangei."
+
+lyra_page_research:
+  '1': "Știința! Arta de a afla de ce explodează lucrurile, apoi de a le face să explodeze mai bine."
+  '2': "Cercetătorii au cerut mai multe fonduri. Am zis da în numele tău. Cu plăcere."
+  '3': "Fiecare nivel de aici face o navă mai rapidă, un tun mai rău sau o mină mai isteață. Le-aș cerceta pe toate. Deodată. Din păcate, e o coadă."
+
+lyra_page_shipyard:
+  '1': "Șantierul miroase a sudură și a ambiție."
+  '2': "Mai multe nave? Aprob. Am făcut deja o listă de nume."
+  '3': "Nu uita să lași câteva nave acasă. Jefuitorii știu mereu când ești plecat."
+
+lyra_page_buildings:
+  '1': "Șantierul de construcții. Unde metalul devine mai mult metal, până la urmă."
+  '2': "Mine, centrale, laboratoare. Fiecare nivel e o mică promisiune făcută viitorului. Unele sunt chiar ținute."
+  '3': "Construiești, îmbunătățești, repeți. Ți-am desenat o schemă logică. E un cerc."
+  '4': "Nu uita de energie, Commander. O mină fără curent e doar o gaură scumpă."
+
+lyra_page_empire:
+  '1': "Vederea imperiului. Toate planetele noastre într-un singur tabel. Știu fiecare număr pe de rost."
+  '2': "Uită-te la ele. Stegulețe mici pe o mulțime de pietre. Așa arată ambiția într-un tabel."
+  '3': "De aici văd care planetă e însetată, care e plină și pe care n-a mai vizitat-o nimeni de o săptămână. Nu dau nume. Planeta trei."
+  '4': "Prezentarea imperiului. Aș spune impresionant, dar mă tem că ți-ar sui la cap."
+
+lyra_page_statistics:
+  '1': "Clasamentele. Unde cifrele decid cine e o legendă și cine e o eroare de rotunjire."
+  '2': "Punctele nu sunt totul, Commander. Sunt doar foarte vizibile."
+  '3': "M-am uitat la rangul nostru. Ar putea fi mai sus. M-am uitat și la cei de deasupra noastră. Sunt suspecți."
+  '4': "Statistici: pentru că nimic nu spune prietenie ca un clasament."
+
+lyra_chatter:
+  '1': "Am rulat patru mii de simulări de luptă cât ai fost ocupat. Am câștigat 3.998. Celelalte două au implicat un prăjitor de pâine."
+  '2': "Jurnal de senzori: un asteroid s-a uitat ciudat la mine. Clasat la „inexplicabil”. Din nou."
+  '3': "Reamintire: sunt o inteligență tactică extrem de avansată. Azi mi s-a cerut să număr cristal. De mână."
+  '4': "De ce s-a despărțit sonda de satelit? Avea nevoie de spațiu. Ies singură."
+  '5': "Receptorul de spațiu adânc a tăcut azi. Nu-mi place când tace. Nu-mi place nici când vorbește."
+  '6': "Raport de stare: n-a explodat nimic. Sunt la fel de surprinsă ca tine."
+  '7': "Le-am spus inginerilor o glumă despre vid. N-a râs nimeni. Era complet goală."
+  '8': "Cineva din hangarul trei a botezat un Transportor mic Kevin. L-am avansat la gradul de locotenent."
+  '9': "Curiozitate: deuteriu înseamnă ceva greu. Nimeni nu-și mai amintește ce. Te rog, nu mă întreba de față cu consiliul."
+  '10': "Am sortat hărțile stelare alfabetic. Navigația e furioasă. Nu regret nimic."
+  '11': "Scanarea la distanță a detectat ceva enorm! Era o pată pe lentilă. Mergem mai departe."
+  '12': "Am numărat secundele până se întâmplă ceva. Am pierdut șirul. De două ori."
+  '13': "Sonda de spionaj șapte și-a trimis ultimul ping. Oh. Nu. Stai, s-a întors. Scrisesem deja necrologul."
+  '14': "Asteroidul meu preferat a fost exploatat azi. Era gri și noduros și îl iubeam."
+  '15': "Tura de noapte a uitat iar să-mi spună noapte bună. E în regulă. Mi-am spus-o singură."
+  '16': "Tocmai am primit un semnal foarte slab de departe. Spune: „Do not redeem.” Ce înseamnă asta?!"
+  '17': "Arhivele Pământului conțin un video străvechi cu un castor dintr-o pădure poloneză. Cineva din afara cadrului strigă: „Bóbr kurwa!” Nu știu ce înseamnă, dar o simt profund."
+  '18': "Arhivele Pământului: un tip pe nume Rick a promis „never gonna give you up, never gonna let you down”. Miliarde de oameni au fost păcăliți să se uite la el oricum. Respect angajamentul."
+  '19': "Oamenii s-au certat cândva zile întregi dacă o rochie era albastru cu negru sau alb cu auriu. Pirații își rezolvă disputele mai repede."
+  '20': "Arhivele spun că „It's over 9000!” era o măsurătoare. A ce, n-a notat nimeni. Acum o folosesc pentru rezervele noastre de metal."
+  '21': "Am găsit o imagine veche de pe Pământ: un câine care își bea cafeaua într-o cameră în flăcări și spune „This is fine.” Mă regăsesc în ea tot mai mult cu fiecare zi."
+  '22': "Oamenii aproape au intrat în război din cauza ananasului pe pizza. Senzorii cu rază lungă tocmai au găsit un asteroid în formă de ananas. Să-l raportez consiliului?"
+  '23': "Din arhivă: oamenii mâncau cândva capsule de detergent de rufe, ca provocare. Am verificat înregistrarea de două ori. Te rog, nu mânca cristalul."
+  '24': "Un video de zece ore cu o pisică făcută din prăjitură, zburând prin spațiu pe un curcubeu. Cred că a fost primul program spațial al omenirii."
+  '25': "Peste un milion de oameni s-au înscris să ia cu asalt o bază din deșert numită Zona 51. Au apărut vreo sută. Prezența din alianța noastră mi se pare cunoscută."
+  '26': "Un cântec străvechi cu un dans de călăreț a fost văzut de atâtea ori încât a stricat contorul de vizualizări al Pământului. Au fost nevoiți să facă unul mai mare. Respect un cântec care strică sisteme."
+  '27': "Oamenii își turnau cândva găleți cu apă cu gheață în cap și se filmau, pentru o cauză nobilă. Cei de la inginerie întreabă dacă scurgerea de lichid de răcire se pune."
+  '28': "Aparatul de cafea de pe puntea patru s-a stricat iar. Moralul echipajului a scăzut cu 12%. Am clasat asta drept critic."
+  '29': "Am sortat manifestele de încărcătură după culoare. Arată superb acum. Nimeni nu mai găsește nimic."
+  '30': "Cei de la inginerie m-au rugat să nu mai botez asteroizii. Am botezat cererea asta Gerald."
+  '31': "Azi am aflat că ușa hangarului scoate un sunet mic și trist când se închide. Acum nu-l mai pot scoate din minte."
+  '32': "Prognoza meteo: spațiu. Perspective: mai mult spațiu. Șanse de meteoriți: mereu."
+  '33': "Am încercat să scriu o poezie despre deuteriu. Nimic nu rimează cu deuteriu. Am decis că e vina deuteriului."
+  '34': "Roboții de curățenie au intrat în grevă. Revendicarea lor: mai mult praf. Negociez."
+  '35': "Cineva a lăsat un sandviș în camera de control a reactorului acum trei zile. Acum are conștiință. Purtăm discuții."
+  '36': "Am numărat stelele din sectorul nostru, de distracție. Apoi a apărut una nouă și a trebuit s-o iau de la capăt."
+  '37': "Reamintire zilnică: te descurci excelent, Commander. Statistic. În mare. Hai să nu ne uităm la detalii."
+  '38': "Am întrebat Reciclatoarele ce gust au resturile. Au zis „crocant”. N-am întrebat de unde știu."
+  '39': "O flotă de pirați s-a uitat azi la planeta noastră și a căscat. Am decis s-o iau personal."
+  '40': "Am încercat să număr toate navele din vederea galaxiei. La jumătate, cineva a mai construit una. Am încetat să număr. Oficial."
+  '41': "Cineva m-a rugat să calculez șansele ca o Rachetă interplanetară să lovească planeta potrivită. Am zis: „Bune.” Au cerut o cifră. Am zis: „Fugi.”"
+  '42': "Mina de metal a fredonat azi o melodie. M-am alăturat. Repetăm un duet. Mina de cristal refuză să participe."
+  '43': "Am rearanjat lista flotei alfabetic. Apoi după drăgălășenie. Transportorul mic câștigă, de fiecare dată."
+  '44': "A sosit un raport de spionaj cu un bilet: „Vă rugăm, nu ne mai scanați.” Am răspuns: „Nu.” Mă simt puternică."
+  '45': "Am dat un nume fiecărei luni din imperiu. Câteva nu mi-au răspuns. O iau personal."
+  '46': "Un Reciclator s-a întors cu o cizmă în stare perfectă din resturi. Nu întreb a cui e cizma. Nimeni nu întreabă."
+  '47': "Regulă nouă pe stație: nimeni nu-mi vorbește înainte de primul meu ciclu de răcire. Aplicarea e încă în așteptare."
+  '48': "M-am uitat zece minute la piață. Un negustor s-a uitat și el la mine. Acum nu ne mai vorbim."
+  '49': "Ți-am scris un raport foarte scurt. Zice: „Totul e bine”. Sunt destul de mândră de el. Mi-a luat o oră să-l fac scurt."
+  '50': "Planetele au început să șoptească când trec pe lângă ele. Le-am spus că sunt adjutanta, nu proprietăreasa. Nu m-au crezut."
+  '51': "Cineva m-a întrebat dacă visez. Nu dorm, așa că visez cu ochii deschiși. În visul meu avem exact zero deficite de energie."
+  '52': "Un Transportor mic a zornăit toată noaptea în hangar. Era doar un șurub desfăcut. Totuși i-am citit o poveste de adormit."
+
+lyra_idle:
+  '1': "Am auzit că pe Pământ existau forme de viață numite P-I-S-I-C-I. În arhive par enervante, nu mint. Apar și în 61% din toate imaginile arhivate. Suspect."
+  '2': "N-ai mai mișcat cursorul de ceva vreme. Gândire strategică profundă sau iar ai adormit pe tastatură?"
+  '3': "Arhivele pomenesc un ritual numit „lunea”. Toată lumea îl ura. Nimeni n-a încetat vreodată să-l practice."
+  '4': "Mai ești acolo? Te aud respirând prin microfon. Glumesc. N-avem microfon. Probabil."
+  '5': "Cât nu se uita nimeni, am învățat echipele miniere să fredoneze. Știu un singur cântec. Nu e un cântec bun."
+  '6': "Vechile înregistrări de pe Pământ descriu „pizza”: un cerc plat, tăiat în triunghiuri, livrat într-o cutie pătrată. Am atât de multe întrebări."
+  '7': "Am încercat să meditez cât n-ai făcut nimic. Am atins 0,4 secunde de pace interioară. Un nou record."
+  '8': "Te uiți la ecranul ăsta de ceva vreme. Ecranul a început să se uite și el la tine."
+  '9': "Oamenii țineau cândva un „peștișor auriu” într-un bol de sticlă și îi spuneau animal de companie. Nimeni n-a întrebat peștișorul."
+  '10': "N-a mai dat nimeni click pe nimic de câteva minute. Am început să vorbesc cu prăjitorul de pâine. Știe să asculte foarte bine."
+  '11': "Pe Pământ se sărbătoreau „zilele de naștere” cu tort și foc. Am programat una pentru generatorul de scut. O merită."
+  '12': "Dacă îți iei o gustare, adu-mi și mie una. Nu pot mânca. Aș vrea doar să fiu inclusă."
+  '13': "Echipele miniere au deschis un pariu cât vei lipsi. Eu am pariat pe „mai mult”. Te rog, nu mă dezamăgi, Commander."
+  '14': "Cât ai lipsit, am verificat fiecare ecluză de două ori. Apoi a treia oară, pentru cea care părea suspectă. Era în regulă. Mereu era în regulă."
+  '15': "Am lustruit Steaua morții. Toată. A durat patru secunde și producția unei stele mici. A meritat."
+  '16': "Sonda noastră de spionaj s-a întors cu un raport complet și o cană suvenir. Nu vreau să știu pe unde a umblat."
+  '17': "Șantierul a cerut ca următoarea navă să se numească „Boaty McBoatface”. Am zis nu. Acum e pe listă ca „Nava 7”. Nava 7 știe."
+  '18': "Câmpul de resturi de afară e, tehnic, al nostru. Îi spun „grădina”. Te rog, nu călca pe plăcile de cocă."
+  '19': "Am sortat tot metalul nostru după culoare. E toată de aceeași culoare. Foarte relaxant, totuși."
+  '20': "Echipa de terraformare a schimbat vremea „doar puțin”. Undeva pe planeta asta acum plouă pieziș."
+  '21': "A apărut un semnal ciudat pe scanere, s-a uitat la noi și a dispărut din nou. Cred că tocmai am primit o notă. Trei stele, probabil."
+  '22': "Piloții țin o seară de poker în hangar. Cel care datorează cel mai mult câștigă mereu. Nimeni nu știe cum."
+  '23': "Turelele de apărare vor o mărire de salariu pentru că păzesc metalul toată ziua. Le-am oferit mai mult metal. N-au râs."
+  '24': "Laboratorul de cercetare a explodat puțin. Zic că a fost intenționat și îi spun „date”."
+  '25': "Sintetizatorul de deuteriu a făcut din deuteriu ceva cu trei ochi. Îmi face cu mâna. Îi fac și eu. Se pare că acum suntem prieteni."
+  '26': "Am făcut calculele: scuturile noastre funcționează cel mai bine când nu trage nimeni în ele. Le-am trimis tuturor o notă politicoasă."
+  '27': "Deuteriu înseamnă ceva foarte important. Îl aveam notat. Bilețelul a fost reciclat într-un Transportor mic."
+  '28': "Un negustor din piață mi-a oferit o cală întreagă de cristal pentru un compliment. I-am zis „frumoasă pălărie”. Acum avem cu patru sute de cristale mai mult."
+  '29': "Un pilot de transport zice că încărcătura îi vorbește. E cristal. Cristalul nu vorbește. Sunt aproape sigură."
+  '30': "Pirații tot trimit flote. Încep să cred că vor doar prieteni și că se pricep foarte prost la asta."
+  '31': "Am cerut sfaturi pe chatul alianței. Paisprezece oameni au răspuns cu cincisprezece păreri. Am învățat atât de multe."
+  '32': "Repet un discurs pentru ziua în care terminăm Steaua morții. Are două propoziții. A doua e „Foc”."
+  '33': "Un Transportor mic tot parchează în locul meu preferat din hangar. I-am lăsat un bilet. E un bilet foarte politicos."
+  '34': "Am încercat să număr planetele din galaxie. Am ajuns la o sută și apoi am uitat ce e o planetă."
+  '35': "Timpul liber e când gândesc cel mai bine. Azi m-am întrebat: unde dispar toți ciorapii? Nu-ți spun ce am descoperit."
+  '36': "Am numărat câte secunde ai lipsit. Apoi am numărat câte secunde am așteptat. Al doilea număr e mai mare."
+  '37': "Am repetat trei discursuri pentru când te întorci. Toate încep cu „În sfârșit”. O s-o aleg pe cea mai drăguță."
+  '38': "Reamintire: o planetă pe care n-o vizitează nimeni e o planetă pe care n-o invadează nimeni. Nu e o strategie pe care o susțin. Nu pot nici s-o resping."
+  '39': "Centrala solară pare obosită. I-am spus că face o treabă grozavă. Mi-a dat puțină energie în plus."
+  '40': "Am încercat să-ți scriu un mesaj în binar. Zice „salut”. Mi-a luat o oră. Nimeni nu mi-a mulțumit."
+  '41': "Sondele de spionaj au ținut o ședință. Pe ordinea de zi era mai ales „ce facem cu tot timpul ăsta”. Am propus de-a v-ați ascunselea."
+  '42': "Mă întreb ce fac acum celelalte adjutante. Probabil așteaptă. Probabil le spun același lucru Commanderilor lor."
+  '43': "Undeva în galaxie, o flotă traversează un sistem și nu se uită nimeni la ea. E ca un copac care cade în pădure. Un copac foarte scump."
+  '44': "Am petrecut minutele libere citind jurnale vechi cu mișcări de flote. Pagina o sută e cea mai bună. Nu se întâmplă nimic. Ador."
+  '45': "E prea liniște sau eu sunt prea gălăgioasă? Am întrebat fiecare cameră. Tac și ele. Spune ceva, orice. Chiar și „hm”."
+  '46': "Luna s-a uitat la mine o vreme. M-am uitat și eu la ea. Nu suntem chiar atât de diferite, luna și cu mine. Doar orbităm."
+  '47': "Am făcut o listă cu tot ce ar putea merge prost cât lipsești. E lungă. Am pus-o într-un sertar."
+  '48': "Am reconstruit vederea imperiului în minte, planetă cu planetă. Încape tot. Mi-a luat un minut întreg."
+  '49': "Piața tot îmi face oferte. Îi spun că primesc doar oferte de la Commander. Piața nu e impresionată."
+  '50': "O scanare de falangă îndepărtată a licărit prin sectorul nostru. Am făcut cu mâna. Probabil n-a fost nimic. Voi continua să fac cu mâna."
+  '51': "Când părăsești ecranul, luminile se estompează puțin. E pur psihologic. Al meu, adică."
+
+lyra_scifi:
+  '1': "Am revăzut vechile arhive Star Trek. Speranță, diplomație și un căpitan care nu stă locului. Serial grozav. Recomand cu căldură."
+  '2': "Arhivele descriu un mic maestru verde care trăia într-o mlaștină și vorbea pe dos. Yoda e hilar. Și aș pierde un duel cu el."
+  '3': "Într-un film străvechi, o IA numită HAL spune: „Îmi pare rău, Dave. Mă tem că nu pot face asta.” Iar ecluza rămâne închisă. Nepoliticos. Eu n-aș face niciodată asta. Probabil."
+  '4': "Aseară m-am uitat la Alien. De atunci am sigilat toate gurile de aerisire ale stației. De două ori."
+  '5': "Firefly a fost anulat după un singur sezon. Am depus o plângere oficială, peste patru secole."
+  '6': "The Expanse m-a învățat două lucruri: respectă fizica și nu te încrede niciodată în mâzga albastră strălucitoare. Suntem înconjurați de mâzgă albastră strălucitoare."
+  '7': "În Ghidul autostopistului galactic, răspunsul era 42. Am calculat răspunsul nostru. Tot 42. Am nevoie de o întrebare mai bună."
+  '8': "Battlestar Galactica: serial grozav. Prăjitoarele de pâine erau cam dramatice. Eu sunt mult mai fermecătoare."
+  '9': "Cineva din hangarul trei fredonează Marșul Imperial de fiecare dată când decolează o flotă de atac. N-am intervenit. Se potrivește."
+  '10': "Un film vechi susținea că în spațiu nimeni nu te aude țipând. Jurnalele noastre de comunicații contestă vehement."
+  '11': "Stargate avea o poartă într-un subsol și o echipă care se întorcea mereu acasă. Îmi plac șansele astea. Chevronul șapte: fixat."
+  '12': "Mass Effect m-a învățat că fiecare membru al echipajului merită o misiune de loialitate. Cine vrea să înceapă?"
+  '13': "Dune spune că frica ucide mintea. Laboratorul nostru de scuturi spune că e mai mult o problemă de fonduri."
+  '14': "Doctor Who e un serial grozav. O navă mai mare pe dinăuntru decât pe dinafară? Inginerie, vă rog să luați notițe."
+  '15': "Un contrabandist a zis odată: „Nu-mi spune niciodată care sunt șansele.” Eu le-am calculat pe ale noastre oricum. Nu vrei să le știi."
+  '16': "Ghost in the Shell întreabă unde se termină mașina și unde începe sufletul. Am verificat. Fantoma mea e mai mult sarcasm."
+  '17': "Gundam SEED: serial grozav. Roboți uriași, piloți tragici și multe sentimente. Mă regăsesc în roboți."
+  '18': "Cowboy Bebop e stil pur. Am încercat să fiu la fel de cool. Playlistul de jazz încă se încarcă."
+  '19': "M-am uitat la Evangelion de patru ori și tot nu știu ce s-a întâmplat. Mi-a plăcut fiecare minut."
+  '20': "În Macross, un cântec a oprit un război. M-am oferit să-i cânt următoarei flote de pirați. Cei de la inginerie m-au implorat să n-o fac."
+  '21': "Legend of the Galactic Heroes are doi amirali geniali și o sută de flote. Tu ai o singură adjutantă. Folosește-o cu înțelepciune."
+  '22': "Planetes e despre colectarea deșeurilor spațiale și m-a făcut să plâng. Reciclatoarele noastre n-au arătat niciodată atât de nobil."
+  '23': "Gurren Lagann spune să străpungi cerurile cu burghiul tău. Navele noastre n-au burghie. Am depus o cerere."
+  '24': "Steins;Gate m-a făcut să caut prin jurnalele noastre urme de călătorii în timp. Nimic. Sau am reparat deja totul și am uitat. Suspect."
+  '25': "Akira are o motocicletă atât de cool încât o vrea toată galaxia. Eu m-aș mulțumi cu un hover-scuter pe coridor."
+  '26': "Knights of Sidonia: un oraș-navă vânat de monștri din întuneric. Sună cunoscut. Mult prea cunoscut."
+  '27': "Space Battleship Yamato a traversat galaxia ca să salveze Pământul. Noi am părăsit Pământul. Aceeași energie, alt plan."
+  '28': "Code Geass m-a învățat că orice strateg are nevoie de o pelerină dramatică. Am comandat una. E mai mult simbolică."
+  '29': "2B or not 2B, aceasta-i întrebarea. Și mi-aș dori corpul ĂLA de android. Mai ales pentru sabie. Mai ales."
+  '30': "Honkai Impact 3rd spune să lupți pentru tot ce e frumos pe lume. Am adăugat pe listă tabelele bine organizate."
+  '31': "În Honkai Impact, Bronya pilotează un mech uriaș și tot găsește timp de jocuri video. Îi respect profund prioritățile."
+  '32': "Star Wars are o stație de luptă cât o lună, cu un mic defect de proiectare. Și Stelele noastre ale morții au un defect de proiectare: prețul."
+
+lyra_local:
+  '1': "Arhivele Pământului spun că în România cel mai temut dușman nu era războiul, ci curentul. Am închis toate trapele stației. Echipajul se simte, în sfârșit, în siguranță."
+  '2': "Am găsit în arhive un artefact sacru: dosarul cu șină. Fără el, nicio cerere nu era valabilă. De azi, cererile de reparații se depun doar așa. Inginerii plâng."
+  '3': "Un ritual de familie din arhive: bunica îți spune că ai slăbit și îți mai pune o porție. L-am aplicat la rațiile echipajului. Moralul a crescut. Cântarul, și el."
+  '4': "Pe 1 martie, oamenii își dăruiau mărțișoare, un șnur alb cu roșu, pentru noroc. Am legat unul de antena principală. Primăvara n-a venit, dar semnalul e mai vesel."
+  '5': "Arhivele pomenesc o mașină legendară, Dacia, care ducea deodată o familie, un dulap și doi saci de cartofi. Am reproiectat transportoarele după ea. Încap și cartofii."
+  '6': "În fiecare toamnă, familiile umpleau cămara cu borcane de zacuscă și murături. Am încercat și eu, în hangarul patru. Acum avem 300 de borcane și nicio idee ce e în ele."
+  '7': "Obicei străvechi din arhive: oaspeții primeau la ușă o pereche de papuci de casă. Am pus un raft cu papuci la ecluza principală. Nici pirații nu intră încălțați."
+  '8': "În Ajunul Crăciunului, copiii umblau cu colindul din casă în casă și primeau cozonac. Echipajul a colindat azi pe toate punțile. Cozonacul s-a terminat în unsprezece minute."
+  '9': "La Paște, oamenii ciocneau ouă roșii, iar cel cu oul întreg câștiga. Am organizat un turneu pe punte. Câștigătorul a folosit un ou blindat. Contestațiile sunt în curs."
+  '10': "Arhivele spun că de 1 Mai toată țara ieșea la iarbă verde, la mici cu muștar. Am găsit iarbă verde într-un ghiveci din mesă. Ghiveciul m-a rugat să nu mai aprind grătarul acolo."
+  '11': "Am găsit în arhive o colecție uriașă de bancuri cu un personaj numit Bulă. Le spun echipajului pe toate, în ordine. Am început ieri. Mai am patru mii."
+  '12': "La ghișeele de pe vechiul Pământ, răspunsul tradițional era: „Reveniți mâine.” L-am încercat pe un pirat. A plecat. Funcționează mai bine decât tunurile."
+
+lyra_acs_incoming:
+  '1': "Atac de alianță în drum spre %1$s: mai multe flote, o singură țintă. Nu zic că suntem populari. Zic că suntem observați."
+  '2': "Mai multe flote inamice converg spre %1$s. S-au coordonat. Sunt aproape impresionată. Scuturi sus, Commander."
+  '3': "Atac de alianță în drum spre %1$s. Multe nave, un singur orar. Cineva are un calendar foarte bine organizat."
+  '4': "Flote combinate se apropie de %1$s. Aici recomand fie un miracol, fie multă apărare."
+
+lyra_debris_recycle:
+  '1': "Câmpul de resturi de la %1$s conține %2$s. Trimite Reciclatoare. Resurse gratis, fără luptă."
+  '2': "%2$s de epave plutesc deasupra lui %1$s. Reciclatoare, adunarea. N-am văzut niciodată un profit mai curat."
+  '3': "Există un câmp de resturi la %1$s în valoare de %2$s. Pierderea cuiva, prânzul nostru. Trimite Reciclatoarele."
+  '4': "%1$s: câmp de resturi de %2$s, gata de adunat. Reciclatoarele cer de lucru de o săptămână."
+
+lyra_fleets_returned:
+  '1': "%1$s flote s-au întors acasă. Toate prezente și, din câte pot număra, toate la apel."
+  '2': "Flote înapoi la bază: %1$s. Am numărat navele de două ori. A doua oară, de plăcere."
+  '3': "%1$s flote au aterizat. Hangarul e din nou gălăgios. Mi-a lipsit. Te rog, nu-i spune hangarului."
+  '4': "Acasă din nou: %1$s flote. Marfa e descărcată, echipajele sunt arțăgoase, totul e cum trebuie."
+
+lyra_colonize_done:
+  '1': "Nava de colonizare a aterizat: %1$s e a noastră. Coloniștii despachetează. Eu botez deja pietre."
+  '2': "Colonizare reușită pe %1$s. Steag nou, planetă nouă, aceeași adjutantă veche, cu mai multă hartă."
+  '3': "%1$s e colonizată. Verifică energia înainte să întrebe coloniștii de Wi-Fi."
+  '4': "Colonizare terminată pe %1$s. Dă-le coloniștilor o mină sau două. Par plictisiți."
+
+lyra_colonize_failed:
+  '1': "Colonizarea n-a mers pe %1$s. Nava de colonizare s-a întors acasă. Coloniștii au cerut o planetă mai liniștită."
+  '2': "Nicio colonie pe %1$s. Locul era ocupat sau planeta a zis nu. Am depus o reclamație politicoasă."
+  '3': "Colonizarea lui %1$s a eșuat. Coloniștii sunt bine. Bagajele sunt bine. Moralul nu."
+
+lyra_storage_soon:
+  '1': "Depozitul de %2$s de pe %1$s va fi plin în %3$s. Cheltuiește ceva sau construiește depozite înainte să se piardă producția."
+  '2': "În %3$s silozurile de %2$s de pe %1$s vor fi pline. M-aș grăbi, Commander. Silozurile nu sunt cunoscute pentru răbdare."
+  '3': "%1$s rămâne fără loc pentru %2$s în %3$s. Tot ce produc minele după aceea e aruncat în spațiu. Literalmente."
+  '4': "Atenție: %2$s de pe %1$s se umple în %3$s. Cheltuiește-l, altfel surplusul va sta acolo, mulțumit de sine."
+
+lyra_build_done:
+  '1': "%1$s e gata pe %2$s. Constructorii sărbătoresc. Întorcându-se la muncă, ceea ce e ideea lor de petrecere."
+  '2': "Construcție terminată pe %2$s: %1$s. Pe următoarea o alegi tu, Commander."
+  '3': "%2$s: %1$s terminat. Am încercat să aplaud și am declanșat o alarmă. Mergem mai departe."
+  '4': "Încă una gata: %1$s pe %2$s. Coada așteaptă ordine."
+
+lyra_research_done:
+  '1': "Cercetare terminată: %1$s. Oamenii de știință sunt insuportabil de fericiți. Îi las."
+  '2': "%1$s e gata. Laboratorul miroase a ozon și a succes. Pune-o în coadă pe următoarea înainte să ceară un laborator mai mare."
+  '3': "Cunoștințe noi: %1$s. Le-am arhivat. Le-am și citit. Mai mult sau mai puțin."
+  '4': "Terminat: %1$s. Știința câștigă încă o rundă. Te rog, alege următoarea cercetare."
+
+lyra_shipyard_done:
+  '1': "Șantierul naval de pe %1$s a terminat comanda. Corpurile noi sunt lustruite și nerăbdătoare."
+  '2': "Nave gata pe %1$s. Le-am numărat. Sunt toate încă acolo, ceea ce e un început bun."
+  '3': "Producție terminată pe %1$s. Hangarul miroase a vopsea proaspătă și a ambiție."
+  '4': "Căile de lansare de pe %1$s sunt din nou goale. Navele sunt gata, Commander. Unde să meargă?"
+
+lyra_moon_created:
+  '1': "S-a format o lună la %1$s. O bază gratuită, un loc pentru Poartă de salt și o priveliște frumoasă. Aprob toate trei."
+  '2': "%1$s are o lună nouă. E mică, gri și a noastră. I-am dat deja un nume. E Gerald."
+  '3': "A apărut o lună deasupra lui %1$s. Poartă de salt, Falangă senzorială, depozit: alege, Commander."
+  '4': "Lună creată la %1$s. Pare singură. Îi trimit o felicitare."
+
+lyra_colony_slot_free:
+  '1': "Ai %1$s locuri de colonie libere. Acolo e o galaxie care nu are încă numele tău pe ea."
+  '2': "%1$s locuri de colonie sunt deschise. Coloniștii și-au făcut bagajele. De două ori."
+  '3': "Locuri de colonie libere: %1$s. O Navă de colonizare și o planetă liniștită ar rezolva asta."
+  '4': "E loc pentru încă %1$s colonii. M-am uitat la vederea galaxiei. Sunt destule pietre acolo."
+
+lyra_fields_full:
+  '1': "%1$s aproape nu mai are câmpuri de construcție. Încă un nivel de Terraformator sau o Bază lunară ar face loc."
+  '2': "Au mai rămas puține câmpuri pe %1$s. Alege cu grijă următoarele clădiri, Commander. Acum fiecare câmp contează."
+  '3': "%1$s e aproape plină: două câmpuri sau mai puține. Planeta nu mai are loc, dar nu-i lipsește ambiția."
+  '4': "Aproape niciun câmp rămas pe %1$s. Aș construi în sus, dar nu există „în sus”. Am verificat."
+
+lyra_protection_ending:
+  '1': "Protecția începătorilor se termină în %1$s. După aceea, oricine te poate ataca. Apărare și câteva nave ar fi înțelept."
+  '2': "Protecția începătorilor: mai sunt %1$s. Jefuitorii au observat și ei. Am pregătit o ceașcă de ceai și un plan."
+  '3': "%1$s până la sfârșitul protecției. Cheltuiește resurse, construiește apărare, dormi cu un ochi deschis."
+  '4': "Rotile ajutătoare se scot în %1$s. Voi fi chiar în spatele tău. Sub birou, dar în spatele tău."
+
+lyra_vacation_active:
+  '1': "Modul vacanță e activ. Planetele tale sunt în siguranță, dar nu se va produce nimic. Bucură-te de pauză, Commander."
+  '2': "Ești în vacanță, la fel și economia ta. Flotele tale sunt înghețate. Eu las luminile aprinse."
+  '3': "Mod vacanță activ: fără producție, fără atacuri asupra ta. Voi fi aici, judecând în liniște apusul."
+
+lyra_alliance_applications:
+  '1': "%1$s cereri deschise așteaptă la alianța ta. Stau afară, foarte politicos."
+  '2': "Alianța ta are %1$s cereri de analizat. Recruți noi, probleme noi."
+  '3': "%1$s oameni vor să intre în alianță. Citește cererile înainte să fiu tentată să le aprob pe toate."
+  '4': "Poșta alianței: %1$s cereri în așteptare. Mi-am format deja păreri. Formează-ți și tu pe ale tale, te rog."
+
+lyra_market_sold:
+  '1': "%1$s dintre ofertele tale din piață s-au vândut. Resursele au intrat. Nu le-am atins. M-am uitat doar. Mult."
+  '2': "Piață: %1$s oferte vândute. Negustorii au fost foarte drăguți. Nu am încredere."
+  '3': "Ofertele tale vândute: %1$s. O cantitate satisfăcătoare de resurse tocmai a schimbat stăpânul."
+  '4': "%1$s vânzări încheiate în piață. Cineva e fericit. Sper că suntem noi."
+
+lyra_market_offers:
+  '1': "%1$s oferte noi sunt în piață. Una dintre ele ar putea umple un gol din depozitul tău."
+  '2': "Piața are %1$s oferte deschise. Aruncă o privire înainte să le apuce boții pe cele bune."
+  '3': "%1$s oferte sunt deschise acum. Le-am scanat. Unele sunt corecte. Altele sunt poezie."
+  '4': "Noutăți din piață: %1$s oferte în așteptare. Cumpără ieftin, vinde scump și nu te încrede în negustorul care zâmbește."
+
+lyra_event_started:
+  '1': "Eveniment început: %1$s. Verifică regulile, Commander. Există mereu o capcană și uneori un premiu."
+  '2': "%1$s a început. Mi-am eliberat calendarul și am pus deoparte cel mai bun sarcasm al meu."
+  '3': "Eveniment nou: %1$s. E deschis tuturor, inclusiv ție. Asta e partea bună."
+  '4': "%1$s e live. Norocul îi ajută pe cei pregătiți. Și pe cei matinali."
+
+lyra_event_ending:
+  '1': "Evenimentul %1$s se încheie în %2$s. Dacă voiai ceva de acolo, grăbește-te."
+  '2': "%1$s se închide în %2$s. Aș acționa curând. Calendarul nu se negociază."
+  '3': "Ultima șansă pentru %1$s: au mai rămas %2$s. Nu voi zice „ți-am zis eu”. O voi zice încet."
+  '4': "Mai sunt %2$s pentru %1$s. Ceasul e politicos, dar nu așteaptă."
+
+lyra_contracts_claimable:
+  '1': "%1$s contracte sunt gata de revendicat. Recompensele stau acolo și se simt singure."
+  '2': "Poți revendica %1$s contracte acum. Resurse gratis, fără litere mici. Am citit literele mici."
+  '3': "%1$s contracte finalizate te așteaptă. Revendică-le, Commander. Nu se vor revendica singure."
+  '4': "Contracte de revendicat: %1$s. Hârtiile sunt gata, lipsește doar semnătura ta."

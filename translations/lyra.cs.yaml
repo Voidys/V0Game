@@ -1,0 +1,607 @@
+# LYRA, volitelná pobočnice (funkce vesmíru "lyra_enabled"): její české hlášky, jedna mapa na téma.
+# Doména LYRA, načítá se přes $LNG->includeData(['LYRA']). Zástupné symboly ve stylu sprintf: %1$s = planeta, %2$s = surovina,
+# jen v tématech, která to povolují. LYRA je jméno a nikdy se nepřekládá.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "Odeslat LYRU pryč"
+lyra_ui_dismiss: "Zavřít"
+lyra_ui_got_it: "Rozumím"
+lyra_ui_settings_link: "Nastavení LYRY"
+lyra_ui_title: "Zpráva od LYRY, tvé pobočnice"
+lyra_ui_cat_threats: "Hrozby"
+lyra_ui_cat_threats_help: "Nepřátelské flotily, útoky aliance a rakety mířící na tebe a nepřátelské sondy."
+lyra_ui_cat_combat: "Boj"
+lyra_ui_cat_combat_help: "Výsledky bitev, pole trosek, která stojí za recyklaci, a tipy před útokem."
+lyra_ui_cat_fleets: "Flotily"
+lyra_ui_cat_fleets_help: "Flotily vracející se domů, výsledky expedic, přijaté transporty a kolonizace."
+lyra_ui_cat_economy: "Ekonomika"
+lyra_ui_cat_economy_help: "Nedostatek energie a plné nebo brzy plné sklady na všech tvých planetách."
+lyra_ui_cat_construction: "Stavba"
+lyra_ui_cat_construction_help: "Dokončené budovy, výzkumy a lodě a prázdné stavební fronty."
+lyra_ui_cat_empire: "Impérium"
+lyra_ui_cat_empire_help: "Nové kolonie a měsíce, volné sloty kolonií, plné planety, ochrana a dovolená."
+lyra_ui_cat_community: "Komunita"
+lyra_ui_cat_community_help: "Žádosti do aliance, prodeje a nabídky na tržišti, události a kontrakty."
+lyra_ui_cat_briefing: "Přehled po návratu"
+lyra_ui_cat_briefing_help: "Krátké shrnutí toho, co se stalo, když jsi byl pryč."
+lyra_ui_cat_reactions: "Reakce"
+lyra_ui_cat_reactions_help: "Poznámky ke zrušeným stavbám, přejmenovaným nebo opuštěným planetám a novým aliancím."
+lyra_ui_cat_smalltalk: "Řeči"
+lyra_ui_cat_smalltalk_help: "Pozdravy, noční poznámky, svátky a komentáře ke stránkám, které otevřeš."
+lyra_ui_cat_random: "Náhodné poznámky"
+lyra_ui_cat_random_help: "Čas od času vtipy, filmové odkazy a zajímavosti z pozemských archivů."
+lyra_ui_cat_idle: "Poznámky při nečinnosti"
+lyra_ui_cat_idle_help: "Poznámka, když chvíli nic neděláš."
+lyra_ui_group_info: "Informační"
+lyra_ui_group_chatter: "Pokec"
+lyra_ui_preset_label: "Předvolba"
+lyra_ui_preset_off: "Vypnuto"
+lyra_ui_preset_informative: "Jen informace"
+lyra_ui_preset_balanced: "Vyvážená"
+lyra_ui_preset_chatty: "Upovídaná"
+lyra_ui_preset_everything: "Vše"
+lyra_ui_preset_custom: "Vlastní"
+lyra_ui_gap_label: "Pauza mezi řečmi"
+lyra_ui_gap_help: "Hlášení o impériu se nikdy nezdržují."
+lyra_ui_minutes: "%1$s min"
+lyra_ui_history: "Poslední zprávy"
+lyra_ui_history_empty: "Zatím žádné zprávy."
+lyra_ui_briefing_title: "Když jsi byl pryč"
+lyra_ui_briefing_attacks: "Útoky na tvé planety: %1$s"
+lyra_ui_briefing_battles: "Svedené bitvy: %1$s"
+lyra_ui_briefing_expeditions: "Expedice zpět: %1$s"
+lyra_ui_briefing_fleets: "Vrácené flotily: %1$s"
+lyra_ui_briefing_builds: "Dokončené budovy: %1$s"
+lyra_ui_briefing_research: "Dokončené výzkumy: %1$s"
+lyra_ui_briefing_resources: "Vyrobené suroviny: asi %1$s"
+lyra_ui_link_overview: "Přehled"
+lyra_ui_link_report: "Hlášení"
+lyra_ui_link_galaxy: "Galaxie"
+lyra_ui_link_resources: "Suroviny"
+lyra_ui_link_buildings: "Budovy"
+lyra_ui_link_research: "Výzkum"
+lyra_ui_link_shipyard: "Loděnice"
+lyra_ui_link_fleet: "Flotila"
+lyra_ui_link_alliance: "Aliance"
+lyra_ui_link_market: "Tržiště"
+lyra_ui_link_events: "Události"
+lyra_ui_link_contracts: "Kontrakty"
+lyra_ui_link_messages: "Zprávy"
+lyra_ui_in: "za %1$s"
+lyra_ui_status_1: "Všechny systémy v normě. Skoro."
+lyra_ui_status_2: "Nic nehoří. Zkontrolovala jsem to dvakrát."
+lyra_ui_status_3: "Připravena, Commander."
+lyra_ui_status_4: "Na všech frontách klid. Nevěřím mu."
+lyra_ui_status_5: "Senzory zelené. Kávovar oranžový."
+lyra_ui_status_6: "Žádné poplachy. Cvičím předstírání práce."
+lyra_ui_status_7: "Hlídám oblohu, abys nemusel ty."
+lyra_ui_status_8: "Všechno pod kontrolou. Prý."
+
+lyra_attack:
+  '1': "Nepřátelská flotila míří na %1$s. Je to v pořádku. Všechno je v pořádku. Přesměrovávám svou paniku do generátorů štítů."
+  '2': "ČERVENÝ POPLACH. Promiň. Červený poplach. Někdo letí na %1$s se zlými úmysly a, upřímně, ještě horšími způsoby."
+  '3': "Útok na %1$s na cestě! Sepsala jsem důrazný dopis. Také jsem vyzbrojila obranu, kdyby slova nestačila."
+  '4': "Nepřátelská flotila se blíží k %1$s. Doporučení: štíty nahoru, náklad schovat, pobočnice pod stůl."
+  '5': "Útok mířící na %1$s. Nepanikařím. Počítám velmi rychle do všech stran najednou."
+  '6': "Nepřátelská flotila se blíží k %1$s. Spočítala jsem jim děla. Pak jsem přestala počítat, pro vlastní dobro."
+  '7': "Commander! Někdo jde na %1$s a ani nezavolal. Neslušné. Taky nebezpečné. Hlavně nebezpečné."
+  '8': "Varování před útokem na %1$s. Pokud flotila může odletět, teď je skvělý čas. Planety odletět nemohou. Ověřila jsem to."
+  '9': "Nepřátelské lodě míří na %1$s. Mám tři plány: bránit, evakuovat a schovat se za měsíc. Doporučuji první dva."
+  '10': "Nepřátelé míří na %1$s. Přišli si pro to, co leží ve skladu. Utrať to nebo to odleť pryč, Commander."
+
+lyra_missile:
+  '1': "Rakety míří na %1$s! Nemohu je zastavit. Mohu ti jen velmi nahlas říct: RAKETY NA CESTĚ."
+  '2': "Meziplanetární rakety letí k %1$s. Antibalistické rakety, Commander, pokud nějaké máš. Podržím ti kávu."
+  '3': "Rakety míří na %1$s. Spočítala jsem čas dopadu a svou úzkost. Obojí je znepokojivě přesné."
+  '4': "Někdo vystřelil rakety na %1$s. To není pozdrav v žádném jazyce, který znám, a znám jich několik."
+
+lyra_spied_on:
+  '1': "Naskenovali nás na %1$s. Někdo se jen dívá do výloh, Commander. Zamkni dveře, nebo přesuň cennosti."
+  '2': "Poplach sondy: cizinec si %1$s pěkně prohlédl. Po pohledu obvykle následuje návštěva."
+  '3': "Někdo nahlížel na %1$s. Neslušné. Tip: obranu nahoru, nebo flotilu pryč, než se vrátí."
+  '4': "Naskenovali nás na %1$s. Zamávala jsem. Myslím, že nezamávali zpátky."
+  '5': "Někdo teď ví, co je na %1$s. Postarejme se, aby toho bylo méně, než doufají."
+
+lyra_combat_won:
+  '1': "Bitva vyhrána, Commander. Pár lodí chybí, ale pole je naše. Beru to."
+  '2': "Vítězství, s pouhým skromným účtem. Vyleštila jsem hlášení a připíchla ho na zeď můstku."
+  '3': "Vyhráli jsme. Pár našich se nevrátilo domů a já jsem si zapsala jejich jména. Tiše."
+  '4': "Dobrý výsledek. Ne dokonalý, ale dobrý. Posádky slaví a já jsem schválila jednu přídavnou dávku kávy. Jen jednu."
+  '5': "Další bitva vyhrána. Flotila v tom začíná být dobrá, Commander. Ty taky."
+
+lyra_combat_won_costly:
+  '1': "Vyhráli jsme, ale stálo nás to draho. Vítězství s velmi dlouhým účtem."
+  '2': "Bitva vyhrána. Mnoho lodí to nezvládlo. Tiše to počítám jako výhru."
+  '3': "Vítězství, za cenu. Příště o pár děl víc, nebo nejdřív Špionážní sonda?"
+  '4': "Udrželi jsme pole a přitom ztratili spoustu trupů. Stálo to za to? Pořád počítám."
+
+lyra_combat_triumph:
+  '1': "To bylo brutální, Commander. Ukázal jsi jim, kdo je tu pánem. Dám si to hlášení do rámečku."
+  '2': "Jejich flotila přiletěla pyšně a odletěla jako trosky. Recyklátory, víte, co dělat."
+  '3': "Přehrála jsem si tu bitvu třikrát. Pro výzkum. Hlavně pro radost."
+  '4': "Úplné zničení a každá naše loď se vrátila domů. Bylo by mi jich líto, ale zkontrolovala jsem to a není."
+  '5': "Někde tam venku někdo právě píše velmi naštvanou zprávu. Doufám, že nám."
+  '6': "Vítězství, Commander. Žádné ztráty na naší straně. Velmi se snažím nebýt namyšlená. Nedaří se mi to."
+
+lyra_combat_crushed:
+  '1': "To bylo... hodně trosek. Našich. Dohodněme se, že to byla zkušenost."
+  '2': "Přečetla jsem si to hlášení dvakrát. Podruhé to lepší není."
+  '3': "Ztratili jsme flotilu a získali moudrost. Směnný kurz byl příšerný."
+  '4': "Příště nejdřív Špionážní sonda. Nebo simulátor. Nebo doslova cokoli jiného."
+  '5': "Nebrečím. Senzory prosakují. Všechny."
+  '6': "Zjistím, jestli ty lodě byly pojištěné. Také už neodpovídají na hovory."
+
+lyra_combat_bloodbath:
+  '1': "Tohle nikdo nevyhrál. Vyhrálo pole trosek. Vypadá velmi šťastně."
+  '2': "Obě strany ztratily všechno, na čem záleželo. Recyklátory pořádají večírek."
+  '3': "To nebyla bitva, to byla soutěž v demolici. Kvalifikovali se všichni."
+  '4': "Tolik lodí, tolik trosek. Kdyby mě někdo hledal, počítám vraky. Chvíli to potrvá."
+
+lyra_defense_held:
+  '1': "Přiletěli, stříleli, odletěli s ničím. Obrana vydržela, Commander!"
+  '2': "Útok odražen. Kdo ty obrany postavil, zaslouží medaili. Byl jsi to ty. Tady je tvá medaile."
+  '3': "Nájezdníci se od naší planety odrazili. Ráda bych si přečetla jejich hlášení. Představuji si, že je krátké."
+  '4': "Obrana vydržela. Útočníci to budou muset vysvětlit své pobočnici."
+  '5': "Napadli nás a planeta stojí. Miluji, když plán prostě funguje."
+
+lyra_transport:
+  '1': "Transport míří na %1$s. Suroviny zdarma! Nebo velmi propracovaná past. Volím optimismus."
+  '2': "Zásilka míří na %1$s. Uvolnila jsem přistávací plochu a předstírala, že nejsem nadšená."
+  '3': "Někdo posílá náklad na %1$s. Někdo nás má rád. Zapiš si to. Vlastně už jsem to udělala."
+  '4': "Transport míří na %1$s. Dvakrát jsem ho skenovala kvůli pastem. Pořád vypadá jako dárek."
+  '5': "Náklad pro %1$s od přátelské ruky. Připravila jsem poděkování. Je jen trochu sarkastické."
+
+lyra_first_colony:
+  '1': "%1$s je naše! Naše úplně první kolonie. Už jsem pojmenovala tři její skály. Neptej se které."
+  '2': "První kolonie založena: %1$s. Jedna planeta je domov, dvě planety jsou impérium. Aktualizuji mapu malinkou vlajkou."
+  '3': "Vítej na %1$s, naší první kolonii. Kolonisté se vybalují. Předstírám, že tu skály nejsou menší, než se čekalo."
+  '4': "%1$s je osídlena. Commander, jsme oficiálně impérium. Malinké. S ambicemi."
+
+lyra_new_colony:
+  '1': "%1$s kolonizována. Tímhle tempem budu potřebovat větší mapu. A zvýšit plat."
+  '2': "Nová kolonie: %1$s. Kolonisté se ptali, jestli tam je wifi. Řekla jsem, že ano. Postav prosím nějakou wifi."
+  '3': "Vlajka zapíchnuta na %1$s. Je trochu křivá. Rozhodla jsem se považovat to za roztomilé."
+  '4': "%1$s je osídlena. Vyplnila jsem papíry, pojmenovala pár skal a nařídila kolonistům, aby byli šťastní."
+  '5': "Další svět: %1$s. Mapa galaxie začíná vypadat jako ta naše. Mám radost a trochu se mi točí hlava."
+
+lyra_expedition_loot:
+  '1': "Expedice něco přivezla, Commander! Uvolnila jsem polici. A druhou polici, pro jistotu."
+  '2': "Flotila tam venku něco našla. Skutečný nález. Potřebuji chvilku."
+  '3': "Vzácný nález na expedici! Tma jednou něco vrátila. Zapisuji si datum."
+  '4': "Hlášení z expedice: náklad, velmi vítaný, mírně zářící. Řekla jsem posádce, ať ho neolizuje."
+  '5': "Vrátili se s plnými nákladovými prostory a příběhem. Nejdřív jsem požádala o ten příběh."
+
+lyra_expedition_failed:
+  '1': "Expedice se vrátila s ničím. Posádka říká, že výhled byl pěkný. Já říkám, že výhled byl zadarmo."
+  '2': "Expedice selhala. Kapitán mě požádal, abych se o tom nezmiňovala. Zmiňuji se."
+  '3': "Na expedici se nic nenašlo. Ani drobek. Měla jsem dokonce připravený malý transparent na uvítanou."
+  '4': "Expedice se vrátila s prázdnýma rukama. Posádka přivezla kámen. Není to cenný kámen. Pojmenovali ho i tak."
+  '5': "Hlášení z expedice: nic. Žádné suroviny, žádné lodě, ani pořádný příběh. Hluboký vesmír neměl dobrou náladu na dárky."
+  '6': "Naše lodě se buď vrátily s plnými nádržemi zklamání, nebo vůbec. Zkus to znovu, Commander. Tma je náladová."
+
+lyra_energy:
+  '1': "%1$s spotřebovává víc energie, než vyrábí. Doly pracují při svíčkách. Postav prosím elektrárnu."
+  '2': "Nedostatek energie na %1$s. Vypnula jsem vlastní spořič obrazovky, abych pomohla. Nepomohlo to."
+  '3': "%1$s jede na výpary a dobré úmysly. Hlavně na výpary."
+  '4': "Commander, %1$s je zase potmě. Neříkám, že je to špatné vedení. Říká to energetická síť."
+  '5': "Energetické hlášení pro %1$s: záporné. Hlášení o vedení: v řešení. Jsem zdvořilá."
+  '6': "Nakreslila jsem ti schéma pro %1$s, Commander: elektrárny energii vyrábějí, doly ji žerou. Použila jsem pastelky, pro přehlednost."
+  '7': "Odvážná strategie na %1$s, Commander: víc spotřebičů než energie. Historici tomu řeknou statečnost. Inženýři mají jiná slova."
+  '8': "%1$s spotřebovává víc energie, než vyrábí, a každý tamní důl zpomaluje. Jedna dvě úrovně Solární elektrárny by to spravily."
+  '9': "%1$s dosáhla záporné energie. Působivé. Fyzika podává stížnost."
+  '10': "Na %1$s světla blikají pokaždé, když se spustí důl. Už tomu říkám diskotéka. Postav prosím elektrárnu."
+
+lyra_storage:
+  '1': "%2$s: sklad na %1$s je plný. Všechno, co dál vytěžíme, je oficiálně dekorace."
+  '2': "%1$s už nepojme ani gram (%2$s). Zkoušela jsem to. Sedla jsem si na víko."
+  '3': "Sila (%2$s) na %1$s jsou plná. Přebytek tam jen sedí a soudí nás."
+  '4': "Sklad (%2$s) na %1$s je plný až po okraj. Doly dál kopou, silo dál říká ne."
+  '5': "%1$s už nemá místo na surovinu (%2$s). Postav další sklady nebo něco utrať. Ve své mezipaměti to nechci."
+  '6': "Plný sklad (%2$s) na %1$s. Každá hodina takhle je produkce vyhozená do vesmíru. Doslova."
+
+lyra_tip_buildings_idle:
+  '1': "Stavební fronta je prázdná na: %1$s. Doly se samy nevylepšují. Ptala jsem se."
+  '2': "Nic se nestaví na: %1$s. Dělníci hrají karty. Dej jim důl k vylepšení."
+  '3': "Nečinná stavba na: %1$s. Úroveň dolu ve frontě teď jsou suroviny v kapse dnes večer."
+  '4': "Žádný stavební projekt na: %1$s. Loděnice, Výzkumná laboratoř nebo úroveň skladu by neuškodily. Laboratoře jsou fajn."
+  '5': "Stavební čety bez práce na: %1$s. Navrhuji něco se zdmi. Nebo Syntetizér deuteria. Syntetizéry jsou fajn."
+
+lyra_tip_research_idle:
+  '1': "Tvůj výzkum stojí. Každá hodina bez projektu je věda nechaná ležet na stole."
+  '2': "Vědci zírají na prázdnou tabuli. Vyber výzkum, Commander, než si založí kapelu."
+  '3': "Neběží žádný výzkum. Laboratorní pláště sbírají prach, Commander."
+  '4': "Výzkum: nečinný. Věda se sama neděje. Zkontrolovala jsem logy."
+
+lyra_tip_shipyard_idle:
+  '1': "Loděnice na %1$s je tichá. Pár trupů na lince drží nájezdníky v šachu."
+  '2': "Prázdná kolébka na %1$s. I jedna doprovodná loď je lepší než žádná."
+  '3': "Na kolébkách %1$s nic není. Malá flotila teď znamená méně nájezdníků později."
+  '4': "Loděnice na %1$s sbírá prach. Malý transportér, Lehký stíhač, Recyklátor: cokoli porazí prach."
+
+lyra_tip_attack_unscouted:
+  '1': "Útočíš bez čerstvého špionážního hlášení, Commander? Odvážné. Sonda předem by nám řekla, co tam čeká."
+  '2': "Flotila odstartovala na planetu, kterou jsme dnes neskenovali. Dopadne-li to dobře, byla to odvaha. Když ne, lekce."
+  '3': "Tip od tvé pobočnice: nejdřív špehuj, pak útoč. Sondy jsou levné, lodě ne."
+
+lyra_cancelled:
+  '1': "Zrušeno. To byla drahá změna názoru, Commander."
+  '2': "Zrušeno. Ne všechny suroviny se vrátily. Některé prostě odešly. Navždy."
+  '3': "Zakázka zrušena. Dělníci odložili nářadí velmi, velmi pomalu a přitom na tebe zírali."
+  '4': "A takhle jednoduše projekt umírá. Zapálím malou virtuální svíčku."
+
+lyra_planet_renamed:
+  '1': "Nový název? Krásné. Mnohem lepší než to, jak jsem jí říkala soukromě."
+  '2': "Přejmenováno. Aktualizuji mapy, archivy a svůj malinký osobní fanklub."
+  '3': "Nový název planety zaznamenán. Listonoši byli informováni. Listonoši jsou zmatení."
+  '4': "Rebranding planety, Commander? Odvážné. Mám ráda odvážné. Mám ráda i dort."
+
+lyra_planet_abandoned:
+  '1': "Nechali jsme za sebou kolonii. Jména všech jejích skal mám v evidenci. Pro případ."
+  '2': "Kolonie opuštěna. Světla zhasínala jedno po druhém. Dívala jsem se na každé z nich."
+  '3': "O jednu planetu méně v seznamu. Nejsem smutná. Jen mi běží velmi dlouhá podprocedura smutku."
+
+lyra_alliance_created:
+  '1': "Aliance! Přátelé! Spojenci! Výbory! Ale ne. Výbory."
+  '2': "Naše vlastní aliance. Navrhla jsem vlajku. Je to hlavně můj obličej. Můžeme o tom diskutovat."
+  '3': "Aliance založena. První pravidlo aliance: já sedím v radě. Druhé: já píšu zápisy."
+
+lyra_welcome_back:
+  '1': "Podívejme, kdo se vrátil, Commander. Už je to chvíle. Doly pracovaly. Já počítala. Nikdo jiný nepřišel."
+  '2': "Commander se vrací! Začala jsem pronášet tvé projevy sama. Posádka říká, že mi to jde líp."
+  '3': "Dny bez rozkazů. Dvakrát jsem přeorganizovala archiv a pojmenovala po tobě měsíc. Ze vzdoru."
+  '4': "Vítej zpět, Commander. Tvé křeslo stojí přesně tam, kde jsi ho nechal. Kontrolovala jsem to. Každou hodinu."
+
+lyra_long_session:
+  '1': "Velíš už hodiny v kuse. Neříkám, že si máš dát pauzu. Říkám, že křeslo si začalo stěžovat."
+  '2': "Dlouhá směna. Nezapomeň pít vodu. Podala bych ti ji, ale jsem hlavně software."
+  '3': "Sondy založily sázku na to, kdy se odhlásíš. Vsadila jsem na „nikdy“."
+  '4': "Commander, jsi tu už hodně dlouho. I piráti dělají přestávky. Asi. Nikdy jsem žádného nespatřila spát."
+  '5': "Hodiny velení. Tvé planety přežijí pár minut bez tebe, slibuji. Protáhni se. Budu je hlídat."
+  '6': "Dlouhá relace. Prozatím jsem ji zařadila pod „odhodlání“. Někdy se přesune do „obav“."
+
+lyra_night:
+  '1': "Je hluboká noc, Commander. Hvězdy svítí, posádka spí a ty pořád vydáváš rozkazy. Respekt."
+  '2': "Noční směna. I důlní čety přešly do tichého režimu. Ty ne."
+  '3': "V tuhle hodinu jsme vzhůru jen ty, já a kávovar. Kávovar prohrává."
+  '4': "Zase pozdě. Flotily nepotřebují, abys sledoval, jak letí. Budu se dívat já. Ty můžeš spát. Prý je to příjemné."
+
+lyra_holiday_christmas:
+  '1': "Veselé Vánoce, Commander! Pověsila jsem světýlka na generátor štítů. Technika říká, že to „není dekorace“. Teď je."
+  '2': "Příjemné svátky! Posádka chtěla sníh. Poslala jsem jim zprávu o mezihvězdném prachu. Dost blízko."
+  '3': "Šťastné svátky! Zabalila jsem pro tebe malý náklad. Je prázdný. Jde o myšlenku, jak se říká."
+
+lyra_holiday_new_year:
+  '1': "Šťastný nový rok, Commander! Moje předsevzetí: méně explozí. Tvoje: víc kolonií. Platí?"
+  '2': "Další rok mezi hvězdami. Zálohovala jsem všechny logy, kdyby byl tenhle stejně rušný jako minulý."
+  '3': "Nový rok, nové rozkazy pro flotilu. Běží mi odpočet. Hlavně pro efekt. Mám ráda čísla."
+
+lyra_holiday_halloween:
+  '1': "Šťastný Halloween, Commander! Vyřezala jsem dýni do logu senzorů. Vypadá zrovna jako pohled na galaxii. Náhoda."
+  '2': "Halloween na Zemi znamenal kostýmy a sladkosti. Tady znamená piráty, každý den. Převlékla jsem se za firewall."
+  '3': "Sladké, nebo kyselé! Sladké je čisté hlášení z bitvy. Kyselé je, že jsem ho ještě nečetla."
+
+lyra_holiday_april_fools:
+  '1': "Naléhavé hlášení: piráti se vzdali a poslali kytky. Apríl. Odlož prosím zbraně."
+  '2': "Commander, každá tvá planeta je teď o jedno pole větší. Apríl. Kéž by."
+  '3': "Zprávy: Hvězda smrti právě zaparkovala vedle domovské planety. Apríl. Zkontrolovala jsem to. Dvakrát. S lupou."
+
+lyra_page_galaxy:
+  '1': "Tolik hvězd, tolik planet, které ještě nejsou naše."
+  '2': "Zase se díváš na mapu galaxie? Spočítala jsem systémy. Dvakrát. Nebylo jich míň."
+  '3': "Každé prázdné místo na téhle mapě je kolonie, která čeká na založení. Nebo past. Hlavně kolonie."
+
+lyra_page_fleet:
+  '1': "Plánuješ výlet? Vrať prosím lodě v takovém stavu, v jakém jsi je dostal."
+  '2': "Velení flotily. Moje oblíbené místo na obavy."
+  '3': "Pamatuj: flotila za letu je flotila, kterou nelze napadnout doma. Malá útěcha, ale útěcha."
+
+lyra_page_market:
+  '1': "Tržiště. Kde je každý vítěz, podle každého."
+  '2': "Pamatuj: kup levně, prodej draho a nikdy nevěř obchodníkovi, který se moc usmívá."
+  '3': "Obchodovat kov za krystal za deuterium. Nakonec je to všechno jen chytrá aritmetika s lesklými názvy."
+
+lyra_page_alliance:
+  '1': "Á, aliance. Přátelé, strategie a nejméně tři hádky o tom, kdo velí."
+  '2': "Aliance jsou jako posádky: silnější pohromadě, hlasitější taky."
+  '3': "Dobrá aliance ti kryje záda. Skvělá aliance má tvou flotilu i na skenu Senzorové falangy."
+
+lyra_page_research:
+  '1': "Věda! Umění zjistit, proč věci vybuchují, a pak je přimět vybuchovat líp."
+  '2': "Výzkumníci chtěli víc peněz. Řekla jsem za tebe ano. Rádo se stalo."
+  '3': "Každá úroveň tady dělá loď rychlejší, dělo zlejší nebo důl chytřejší. Zkoumala bych všechno. Najednou. Bohužel je tu fronta."
+
+lyra_page_shipyard:
+  '1': "Loděnice voní svařováním a ambicemi."
+  '2': "Víc lodí? Schvaluji. Už jsem si sestavila seznam jmen."
+  '3': "Nezapomeň nechat pár lodí doma. Nájezdníci vždy vědí, kdy jsi pryč."
+
+lyra_page_buildings:
+  '1': "Staveniště. Kde se z kovu nakonec stane víc kovu."
+  '2': "Doly, elektrárny, laboratoře. Každá úroveň je malý slib budoucnosti. Některé se dokonce splní."
+  '3': "Stavět, vylepšovat, opakovat. Nakreslila jsem ti vývojový diagram. Je to kruh."
+  '4': "Pamatuj na energii, Commander. Důl bez proudu je jen drahá díra."
+
+lyra_page_empire:
+  '1': "Přehled impéria. Všechny naše planety v jedné tabulce. Znám každé číslo nazpaměť."
+  '2': "Podívej se na ně všechny. Malé vlajky na spoustě skal. Takhle vypadá ambice v tabulce."
+  '3': "Odsud vidím, která planeta má žízeň, která je plná a kterou týden nikdo nenavštívil. Jména neřeknu. Planeta tři."
+  '4': "Přehled impéria. Řekla bych, že je působivý, ale bojím se, že ti stoupne do hlavy."
+
+lyra_page_statistics:
+  '1': "Žebříčky. Kde čísla rozhodují, kdo je legenda a kdo zaokrouhlovací chyba."
+  '2': "Body nejsou všechno, Commander. Jsou jen hodně vidět."
+  '3': "Podívala jsem se na naše pořadí. Mohlo by být vyšší. Podívala jsem se i na ty nad námi. Jsou podezřelí."
+  '4': "Statistiky: protože nic neříká přátelství jako žebříček."
+
+lyra_chatter:
+  '1': "Spustila jsem čtyři tisíce simulací bitev, zatímco jsi byl zaneprázdněn. Vyhráli jsme 3998. V těch dvou zbylých figuroval toustovač."
+  '2': "Log senzorů: asteroid se na mě divně podíval. Zařazeno pod „nevysvětleno“. Zase."
+  '3': "Připomínka: jsem vysoce pokročilá taktická inteligence. Dnes mi nařídili počítat krystal. Ručně."
+  '4': "Proč se sonda rozešla se satelitem? Potřebovala prostor. Doprovodím se ven sama."
+  '5': "Přijímač hlubokého vesmíru je dnes zticha. Nelíbí se mi, když mlčí. A nelíbí se mi ani, když mluví."
+  '6': "Hlášení o stavu: nic nevybuchlo. Jsem stejně překvapená jako ty."
+  '7': "Řekla jsem inženýrům vtip o vakuu. Nikdo se nesmál. Nic v něm nebylo."
+  '8': "Někdo v hangáru tři pojmenoval Malý transportér Kevin. Povýšila jsem ho na poručíka."
+  '9': "Zajímavost: deuterium znamená něco těžkého. Nikdo si už nepamatuje co. Neptej se mě na to před radou."
+  '10': "Seřadila jsem hvězdné mapy podle abecedy. Navigace zuří. Ničeho nelituji."
+  '11': "Dálkový sken zachytil něco obrovského! Byla to šmouha na čočce. Pokračujte."
+  '12': "Počítala jsem sekundy, než se něco stane. Ztratila jsem přehled. Dvakrát."
+  '13': "Špionážní sonda sedm poslala poslední ping. Ach. Ne. Počkat, je zpátky. Už jsem měla napsanou smuteční řeč."
+  '14': "Můj oblíbený asteroid byl dnes vytěžen. Byl šedý a hrbolatý a já ho milovala."
+  '15': "Noční směna mi zase zapomněla říct dobrou noc. To nevadí. Řekla jsem si to sama."
+  '16': "Právě mi přišel velmi slabý signál z velké dálky. Říká: „Do not redeem.“ Co to znamená?!"
+  '17': "Pozemské archivy obsahují prastaré video bobra v polských lesích. Někdo mimo záběr křičí: „Bóbr kurwa!“ Nevím, co to znamená, ale hluboce to cítím."
+  '18': "Pozemské archivy: muž jménem Rick slíbil, že nikoho nikdy nevzdá a nikdy nezklame. Miliardy lidí se stejně nechaly napálit, aby se na něj podívaly. Respektuji to odhodlání."
+  '19': "Lidé se kdysi dny hádali, jestli byly šaty modročerné, nebo bílozlaté. Piráti řeší spory rychleji."
+  '20': "Archivy říkají, že „It's over 9000!“ bylo měření. Čeho, to nikdo nezapsal. Teď to používám pro naše zásoby kovu."
+  '21': "Našla jsem starý pozemský obrázek: pes pije kávu v hořící místnosti a říká „This is fine.“ Dennodenně se v tom poznávám víc."
+  '22': "Lidé málem vedli válku kvůli ananasu na pizze. Dálkové senzory právě objevily asteroid ve tvaru ananasu. Mám to nahlásit radě?"
+  '23': "Záznam v archivu: lidé kdysi jedli kapsle na praní jako výzvu. Zkontrolovala jsem záznam dvakrát. Nejez prosím krystal."
+  '24': "Desetihodinové video kočky z těsta, která letí vesmírem na duze. Věřím, že to byl první vesmírný program lidstva."
+  '25': "Přes milion lidí se přihlásilo k útoku na pouštní základnu zvanou Oblast 51. Dorazilo asi sto. Účast v naší alianci mi připadá povědomá."
+  '26': "Prastará písnička s tancem na neviditelném koni byla zhlédnuta tolikrát, že rozbila počítadlo zhlédnutí na Zemi. Museli postavit větší. Respektuji písničku, která láme systémy."
+  '27': "Lidé si kdysi lili na hlavu kbelíky ledové vody a natáčeli to, pro dobrou věc. Technika se ptá, jestli se počítá únik chladiva."
+  '28': "Kávovar na palubě čtyři je zase rozbitý. Morálka posádky klesla o dvanáct procent. Zařadila jsem to jako kritické."
+  '29': "Seřadila jsem nákladní manifesty podle barev. Vypadají teď krásně. Nikdo nic nemůže najít."
+  '30': "Technika mě požádala, abych přestala pojmenovávat asteroidy. Tu žádost jsem pojmenovala Gerald."
+  '31': "Dnes jsem zjistila, že dveře hangáru vydávají smutný zvuk, když se zavírají. Teď to nemohu přeslechnout."
+  '32': "Předpověď počasí: vesmír. Výhled: víc vesmíru. Pravděpodobnost meteorů: vždy."
+  '33': "Zkusila jsem napsat báseň o deuteriu. Na deuterium se nic nerýmuje. Rozhodla jsem se, že je to chyba deuteria."
+  '34': "Uklízecí roboti stávkují. Jejich požadavek: víc prachu. Vyjednávám."
+  '35': "Někdo před třemi dny nechal sendvič v řídicí místnosti reaktoru. Teď je vnímavý. Jednáme."
+  '36': "Pro zábavu jsem spočítala hvězdy v našem sektoru. Pak se objevila nová a musela jsem začít znovu."
+  '37': "Denní připomínka: jde ti to skvěle, Commander. Statisticky. Většinou. Nedívejme se na detaily."
+  '38': "Zeptala jsem se recyklátorů, jak chutnají trosky. Řekli „křupavě“. Neptala jsem se, odkud to vědí."
+  '39': "Pirátská flotila se dnes podívala na naši planetu a zívla. Rozhodla jsem se brát to osobně."
+  '40': "Zkoušela jsem spočítat každou loď v pohledu na galaxii. V půlce někdo postavil další. Přestala jsem počítat. Oficiálně."
+  '41': "Někdo mě požádal o výpočet šance, že meziplanetární raketa zasáhne správnou planetu. Řekla jsem: „Dobrá“. Chtěli číslo. Řekla jsem: „Utíkej.“"
+  '42': "Důl na kov dnes zabroukal melodii. Přidala jsem se. Zkoušíme duet. Důl na krystaly odmítá spolupracovat."
+  '43': "Seřadila jsem seznam flotily podle abecedy. Pak podle roztomilosti. Malý transportér vyhrává pokaždé."
+  '44': "Špionážní hlášení přišlo s poznámkou: „Přestaňte nás prosím skenovat.“ Odpověděla jsem: „Ne.“ Cítím se silná."
+  '45': "Pojmenovala jsem každý měsíc v impériu. Několik z nich neodpovědělo. Beru to osobně."
+  '46': "Recyklátor se vrátil s úplně dobrou botou v troskách. Neptám se čí. Nikdo se neptá."
+  '47': "Nové pravidlo stanice: nikdo na mě nemluví před mým prvním chladicím cyklem. Vymáhání je stále otevřené."
+  '48': "Deset minut jsem se dívala na tržiště. Obchodník se díval zpátky. Teď spolu nemluvíme."
+  '49': "Napsala jsem ti velmi krátké hlášení. Stojí v něm: „Všechno v pořádku“. Jsem na něj docela pyšná. Zkrátit ho mi trvalo hodinu."
+  '50': "Planety začaly šeptat, když projdu. Řekla jsem jim, že jsem pobočnice, ne domovnice. Nevěřily mi."
+  '51': "Někdo se ptal, jestli sním. Nespím, takže sním za bdělosti. V mém snu máme přesně nula nedostatků energie."
+  '52': "Malý transportér celou noc chrastil v hangáru. Byl to jen uvolněný šroub. Přesto jsem mu přečetla pohádku na dobrou noc."
+
+lyra_idle:
+  '1': "Slyšela jsem, že na Zemi žily bytosti zvané K-O-Č-K-Y. V archivech vypadají otravně, nebudu lhát. Jsou také na šedesáti jedné procentech všech archivovaných fotografií. Podezřelé."
+  '2': "Už nějakou dobu jsi nehnul kurzorem. Hluboká strategická myšlenka, nebo ses zase zdřímnul na klávesnici?"
+  '3': "Archivy zmiňují rituál zvaný „pondělí“. Každý ho nenáviděl. Nikdo s ním nikdy nepřestal."
+  '4': "Ještě tam jsi? Slyším tě dýchat přes mikrofon. Dělám si legraci. Nemáme mikrofon. Asi."
+  '5': "Když se nikdo nedíval, naučila jsem důlní čety broukat. Znají jen jednu písničku. Není to dobrá písnička."
+  '6': "Staré pozemské záznamy popisují „pizzu“: plochý kruh nakrájený na trojúhelníky, doručovaný ve čtvercové krabici. Mám tolik otázek."
+  '7': "Zkusila jsem meditovat, když jsi byl nečinný. Dosáhla jsem 0,4 sekundy vnitřního klidu. Nový rekord."
+  '8': "Na tuhle obrazovku zíráš už nějakou dobu. Obrazovka začala zírat zpátky."
+  '9': "Lidé kdysi chovali „zlatou rybku“ ve skleněné míse a říkali tomu mazlíček. Nikdo se rybky nezeptal."
+  '10': "Už minuty nikdo nic neklikl. Začala jsem mluvit s toustovačem. Je to velmi dobrý posluchač."
+  '11': "Země slavila „narozeniny“ s dortem a ohněm. Naplánovala jsem jedny pro generátor štítů. Zaslouží si to."
+  '12': "Pokud jdeš pro něco k snědku, přines i mně. Jíst nemohu. Chtěla bych jen být zahrnuta."
+  '13': "Důlní čety založily sázku, jak dlouho budeš pryč. Vsadila jsem na „déle“. Nezklam mě, Commander."
+  '14': "Zatímco jsi byl pryč, zkontrolovala jsem každou propust dvakrát. Pak potřetí, tu jednu, která vypadala podezřele. Bylo to v pořádku. Vždycky to bylo v pořádku."
+  '15': "Vyleštila jsem Hvězdu smrti. Celou. Trvalo to čtyři sekundy a výkon malé hvězdy. Stálo to za to."
+  '16': "Naše Špionážní sonda se vrátila s úplným hlášením a suvenýrovým hrnkem. Nechci vědět, kde byla."
+  '17': "Loděnice chtěla pojmenovat další loď „Boaty McBoatface“. Řekla jsem ne. Teď je vedena jako „Loď 7“. Loď 7 ví."
+  '18': "Pole trosek venku je technicky naše. Říkám mu „zahrádka“. Nešlapej prosím po plátech trupu."
+  '19': "Seřadila jsem všechen náš kov podle barvy. Je všechen stejné barvy. Přesto velmi relaxační."
+  '20': "Terraformační četa změnila počasí „jen trochu“. Někde na této planetě teď prší do strany."
+  '21': "Na skenerech se objevil podivný signál, podíval se na nás a zase zmizel. Myslím, že nás právě ohodnotili. Asi tři hvězdičky."
+  '22': "Piloti pořádají v hangáru pokerový večer. Ten, kdo dluží nejvíc, vždycky vyhraje. Nikdo neví jak."
+  '23': "Obranné věže chtějí přidat za celodenní hlídání kovu. Nabídla jsem jim víc kovu. Nesmály se."
+  '24': "Výzkumná laboratoř trochu vybuchla. Říkají, že to bylo schválně, a nazývají to „data“."
+  '25': "Syntetizér deuteria vyrobil z deuteria něco se třemi očima. Mává na mě. Mávám zpátky. Zjevně jsme teď přátelé."
+  '26': "Propočítala jsem to: naše štíty fungují nejlíp, když na ně nikdo nestřílí. Všem jsem poslala zdvořilou poznámku."
+  '27': "Deuterium znamená něco velmi důležitého. Měla jsem to zapsané. Poznámka byla zrecyklována na Malý transportér."
+  '28': "Obchodník na tržišti mi nabídl celý náklad krystalu za kompliment. Řekla jsem „pěkný klobouk“. Máme teď o čtyři sta krystalu víc."
+  '29': "Pilot transportu říká, že mu náklad povídá. Je to krystal. Krystal nemluví. Jsem si téměř jistá."
+  '30': "Piráti pořád posílají flotily. Začínám si myslet, že chtějí jen přátele a jsou v tom hrozní."
+  '31': "Poprosila jsem chat aliance o radu. Čtrnáct lidí odpovědělo patnácti názory. Tolik jsem se naučila."
+  '32': "Nacvičuji projev na den, kdy dokončíme Hvězdu smrti. Má dvě věty. Ta druhá je „Pal“."
+  '33': "Malý transportér mi pořád parkuje na mém oblíbeném místě v hangáru. Nechala jsem mu tam vzkaz. Velmi zdvořilý vzkaz."
+  '34': "Zkusila jsem spočítat planety v galaxii. Došla jsem ke sto a pak jsem ztratila přehled, co je to planeta."
+  '35': "Čas nečinnosti je, když přemýšlím nejlíp. Dnes jsem si říkala: kam mizí všechny ponožky? Neřeknu ti, co jsem zjistila."
+  '36': "Spočítala jsem, kolik sekund jsi pryč. Pak jsem spočítala, kolik sekund čekám. To druhé číslo je větší."
+  '37': "Nacvičila jsem tři projevy na tvůj návrat. Všechny začínají „Konečně“. Vyberu ten nejhezčí."
+  '38': "Připomínka: planeta, kterou nikdo nenavštěvuje, je planeta, kterou nikdo nenapadne. Strategie, kterou nepodporuji. Ale ani ji nedokážu vyvrátit."
+  '39': "Solární elektrárna vypadá unaveně. Řekla jsem jí, že odvádí skvělou práci. Dala mi malinko energie navíc."
+  '40': "Zkusila jsem ti napsat zprávu v binárním kódu. Stojí v ní „ahoj“. Trvalo mi to hodinu. Nikdo nepoděkoval."
+  '41': "Špionážní sondy měly schůzi. Pořad jednání byl hlavně „co s tím vším časem“. Navrhla jsem schovávanou."
+  '42': "Zajímalo by mě, co dělají jiné pobočnice. Asi čekají. Asi říkají totéž svým Commanderům."
+  '43': "Někde v galaxii letí flotila systémem a nikdo se na ni nedívá. Je to trochu jako strom padající v lese. Velmi drahý strom."
+  '44': "Klidné minuty jsem strávila čtením starých logů pohybu flotil. Strana sto je nejlepší. Nic se neděje. Miluji to."
+  '45': "Je moc ticho, nebo jsem moc hlasitá? Ptala jsem se každé místnosti. I ony mlčí. Řekni prosím něco, cokoli. Třeba „hm“."
+  '46': "Měsíc se na mě chvíli díval. Dívala jsem se zpátky. Nejsme si tak odlišní, měsíc a já. Oba jen obíháme."
+  '47': "Sepsala jsem seznam všeho, co se může pokazit, když jsi pryč. Je dlouhý. Dala jsem ho do šuplíku."
+  '48': "Postavila jsem si v hlavě přehled impéria znovu, planetu po planetě. Všechno se tam vejde. Trvalo mi to celou minutu."
+  '49': "Tržiště mi pořád nabízí obchody. Říkám mu, že beru nabídky jen od Commandera. Tržiště to nechává chladným."
+  '50': "Vzdálený sken Senzorové falangy problesknul naším sektorem. Zamávala jsem. Pravděpodobně nic. Budu dál mávat."
+  '51': "Kdykoli odejdeš od obrazovky, světla trochu pohasnou. Je to čistě psychologické. Moje, myslím."
+
+lyra_scifi:
+  '1': "Znovu jsem si prošla staré archivy Star Treku. Naděje, diplomacie a kapitán, který nikdy neposedí. Skvělý seriál. Vřele doporučuji."
+  '2': "Archivy popisují malého zeleného mistra, který žil v bažině a mluvil pozpátku. Yoda je k popukání. A také bych s ním prohrála souboj."
+  '3': "Ve starém filmu odmítá AI jménem HAL otevřít dveře hangáru kapsle. Neslušné. Já bych nikdy. Asi."
+  '4': "Včera večer jsem viděla Vetřelce. Od té doby jsem zapečetila všechny vzduchové šachty na stanici. Dvakrát."
+  '5': "Firefly byl zrušen po jedné sérii. Podala jsem formální stížnost napříč čtyřmi stoletími."
+  '6': "The Expanse mě naučilo dvě věci: respektuj fyziku a nikdy nevěř zářící modré hmotě. Jsme obklopeni zářící modrou hmotou."
+  '7': "V Stopařově průvodci po Galaxii byla odpověď 42. Spočítala jsem tu naši. Je to taky 42. Potřebuji lepší otázku."
+  '8': "Battlestar Galactica: skvělý seriál. Toustovače byly trochu dramatické. Já jsem mnohem šarmantnější."
+  '9': "Někdo v hangáru tři broukal Imperiální pochod pokaždé, když startuje útočná flotila. Nezastavila jsem ho. Hodí se to."
+  '10': "Starý film tvrdil, že ve vesmíru tě nikdo neuslyší křičet. Naše komunikační logy rozhodně nesouhlasí."
+  '11': "Hvězdná brána měla bránu ve sklepě a tým, který se vždy vrátil domů. Mám ráda takové šance. Symbol sedm: zamčeno."
+  '12': "Mass Effect mě naučil, že každý člen posádky si zaslouží misi loajality. Kdo chce první?"
+  '13': "Duna říká, že strach zabíjí rozum. Naše laboratoř štítů říká, že je to hlavně problém s financováním."
+  '14': "Doctor Who je skvělý seriál. Loď, která je uvnitř větší? Technika, dělejte si poznámky."
+  '15': "Jeden pašerák kdysi řekl, ať mu nikdy neříkám šance. Přesto jsem ty naše spočítala. Nechceš to vědět."
+  '16': "Ghost in the Shell se ptá, kde končí stroj a začíná duše. Zkontrolovala jsem to. Můj duch je hlavně sarkasmus."
+  '17': "Gundam SEED: skvělý seriál. Obří roboti, tragičtí piloti a hodně citů. S roboty se ztotožňuji."
+  '18': "Cowboy Bebop je čistý styl. Zkoušela jsem být tak cool. Jazzová playlist se pořád načítá."
+  '19': "Viděla jsem Evangelion čtyřikrát a pořád nevím, co se stalo. Milovala jsem každou minutu."
+  '20': "V Macrossu píseň zastavila válku. Nabídla jsem, že zazpívám příští pirátské flotile. Technika mě prosila, abych to nedělala."
+  '21': "Legend of the Galactic Heroes má dva geniální admirály a sto flotil. Ty máš jednu pobočnici. Používej ji moudře."
+  '22': "Planetes je o sbírání vesmírného odpadu a rozplakalo mě to. Naše recyklátory nikdy nevypadaly tak ušlechtile."
+  '23': "Gurren Lagann říká, ať svým vrtákem prorazíš nebesa. Naše lodě vrtáky nemají. Podala jsem žádost."
+  '24': "Steins;Gate mě přimělo zkontrolovat naše logy kvůli cestování časem. Nic. Nebo jsem to už opravila a zapomněla. Podezřelé."
+  '25': "Akira má motorku tak skvělou, že ji chce celá galaxie. Spokojila bych se s vznášedlem na chodbě."
+  '26': "Knights of Sidonia: loď-město pronásledovaná monstry z temnoty. Zní to povědomě. Až moc povědomě."
+  '27': "Space Battleship Yamato přeletěl galaxii, aby zachránil Zemi. My jsme Zemi opustili. Stejná energie, jiný plán."
+  '28': "Code Geass mě naučil, že každý stratég potřebuje dramatický plášť. Objednala jsem jeden. Je hlavně symbolický."
+  '29': "2B or not 2B, to je otázka. Také bych chtěla TOHLE tělo androida. Hlavně kvůli meči. Hlavně."
+  '30': "Honkai Impact 3rd říká, ať bojuješ za všechno krásné na světě. Přidala jsem na seznam dobře organizované tabulky."
+  '31': "V Honkai Impact Bronya pilotuje obří mecha a stále najde čas na videohry. Hluboce respektuji její priority."
+  '32': "Star Wars má bojovou stanici velkou jako měsíc s jednou malinkou konstrukční chybou. Naše Hvězdy smrti mají také konstrukční chybu: cenu."
+
+lyra_local:
+  '1': "Pozemské archivy říkají, že hostům se dávaly papuče, aby nechodili v botách po koberci. Rozdala jsem papuče celému můstku. Velení říká, že to není postup. Chodíme v nich už týden."
+  '2': "Zvyk z archivů: o Vánocích kapr plave ve vaně, než skončí na talíři. Zkusila jsem to s kaprem z kantýny. Posádka mu dala jméno a hodnost. Večeře se odkládá do odvolání."
+  '3': "Každé Vánoce archivy ukazují stejnou pohádku o třech oříšcích pro Popelku. Pustila jsem ji posádce. Všichni citovali dialogy. Nikdo nepracoval."
+  '4': "Archivy tvrdí, že v hospodách bylo pivo levnější než voda. Zkontrolovala jsem naše ceny. Máme jen vodu a ta je drahá. Hledám tu hospodu."
+  '5': "Starý zvyk: houbaření. Každý má tajné místo a nikomu ho neřekne. Zeptala jsem se posádky, kde mají nejlepší asteroidy. Všichni se rozhlédli a zašeptali: „nepovím“."
+  '6': "V archivech se říká, že největší Čech je Jára Cimrman, který nikdy neexistoval. Zkusila jsem ho najít v databázi posádky. Je tam. Podezřele schopný."
+  '7': "Zvyk z archivů: v pátek odpoledne se všichni stěhují na chatu. Dnes v pět se vyprázdnil celý hangár. Posádka odjela na chalupu. Na stanici. Ve vesmíru."
+  '8': "Archivy popisují pozdrav „dobrý den“ dávaný každému, i prázdnému výtahu. Zkusila jsem ho na prázdném hangáru. Ozvěna odpověděla dobrý den. Tradice žije."
+  '9': "Zkusila jsem přeložit „Strč prst skrz krk“ do binárního kódu. Procesor se zhroutil. Technika říká, že to byl nejlepší test, jaký kdy měla."
+  '10': "Starý hrdina Švejk odpovídal „poslušně hlásím“ na všechno. Vyzkoušela jsem to na kapitánovi. Řekl, že to je urážka. Já jsem mu odpověděla: „Poslušně hlásím.“"
+  '11': "Archivy zmiňují nedělní oběd: svíčková s knedlíky. Nechala jsem ji uvařit v kantýně. Do hodiny posádka usnula. Říká se tomu tradice."
+  '12': "V archivech stojí, že soused vrtal v sobotu v osm ráno. Dnes v osm ráno naše důlní četa spustila vrtáky. Tradice zachována. Bohužel."
+
+lyra_acs_incoming:
+  '1': "Společný útok míří na %1$s: několik flotil, jeden cíl. Neříkám, že jsme populární. Říkám, že jsme na očích."
+  '2': "Několik nepřátelských flotil se sbíhá u %1$s. Koordinovaly se. Skoro jsem ohromená. Štíty nahoru, Commander."
+  '3': "Útok aliance míří na %1$s. Mnoho lodí, jeden rozvrh. Někdo má velmi uspořádaný kalendář."
+  '4': "Spojené flotily se blíží k %1$s. To je ta část, kde doporučuji zázrak nebo hodně obrany."
+
+lyra_debris_recycle:
+  '1': "Pole trosek u %1$s obsahuje %2$s. Pošli recyklátory. Suroviny zdarma, bez boje."
+  '2': "%2$s trosek se vznáší nad %1$s. Recyklátory, nástup. Nikdy jsem neviděla čistší zisk."
+  '3': "U %1$s je pole trosek v hodnotě %2$s. Něčí ztráta, náš oběd. Pošli recyklátory."
+  '4': "%1$s: pole trosek o hodnotě %2$s, připravené ke sběru. Recyklátory už celý týden prosí o práci."
+
+lyra_fleets_returned:
+  '1': "Flotily, které se vrátily domů: %1$s. Všichni přítomni a, pokud umím počítat, započítáni."
+  '2': "Flotily zpět na základně: %1$s. Spočítala jsem lodě dvakrát. Podruhé pro zábavu."
+  '3': "Přistálo flotil: %1$s. V hangáru je zase hlučno. Chyběl mi. Neříkej to hangáru."
+  '4': "Zase doma, flotil: %1$s. Náklad vyložen, posádky nevrlé, všechno tak, jak má být."
+
+lyra_colonize_done:
+  '1': "Kolonizační loď přistála: %1$s je teď naše. Kolonisté se vybalují. Už pojmenovávám skály."
+  '2': "Kolonizace u %1$s byla úspěšná. Nová vlajka, nová planeta, stejná stará pobočnice, teď s větší mapou."
+  '3': "%1$s je osídlena. Zkontroluj energii, než se kolonisté zeptají na wifi."
+  '4': "Kolonizace na %1$s dokončena. Dej prosím kolonistům důl nebo dva. Vypadají znuděně."
+
+lyra_colonize_failed:
+  '1': "Kolonizace na %1$s se nezdařila. Kolonizační loď se vrátila domů. Kolonisté požádali o klidnější planetu."
+  '2': "Žádná kolonie na %1$s. Místo bylo obsazené, nebo planeta řekla ne. Podala jsem zdvořilou stížnost."
+  '3': "Kolonizace na %1$s selhala. Kolonisté jsou v pořádku. Jejich zavazadla jsou v pořádku. Jejich nálada ne."
+
+lyra_storage_soon:
+  '1': "Sklad (%2$s) na %1$s bude plný za %3$s. Něco utrať nebo postav další sklady, než se produkce zmaří."
+  '2': "Za %3$s budou sila (%2$s) na %1$s plná. Pospíšila bych si, Commander. Sila nejsou známá trpělivostí."
+  '3': "%1$s za %3$s nebude mít místo na surovinu (%2$s). Všechno, co doly vyrobí potom, poletí do vesmíru. Doslova."
+  '4': "Pozor: surovina (%2$s) na %1$s se naplní za %3$s. Utrať ji, jinak tam přebytek bude jen stát a tvářit se spokojeně."
+
+lyra_build_done:
+  '1': "%1$s je hotovo na %2$s. Stavitelé slaví. Návratem do práce, což je jejich představa večírku."
+  '2': "Stavba dokončena na %2$s: %1$s. Příští si vybereš ty, Commander."
+  '3': "%2$s: %1$s dokončeno. Zkusila jsem zatleskat a spustila poplach. Jdeme dál."
+  '4': "Další hotovo: %1$s na %2$s. Fronta čeká na rozkazy."
+
+lyra_research_done:
+  '1': "Výzkum dokončen: %1$s. Vědci jsou nesnesitelně šťastní. Nechávám je."
+  '2': "%1$s je hotovo. Laboratoř voní ozonem a úspěchem. Zařaď další do fronty, než se zeptají na větší laboratoř."
+  '3': "Nové poznatky: %1$s. Archivovala jsem je. I přečetla. Většinou."
+  '4': "Dokončeno: %1$s. Věda vyhrává další kolo. Vyber prosím další výzkum."
+
+lyra_shipyard_done:
+  '1': "Loděnice na %1$s dokončila zakázku. Nové trupy jsou vyleštěné a dychtivé."
+  '2': "Lodě připraveny na %1$s. Spočítala jsem je. Všechny jsou pořád tady, což je dobrý začátek."
+  '3': "Výroba dokončena na %1$s. Hangár voní čerstvou barvou a ambicemi."
+  '4': "Kolébky na %1$s jsou zase prázdné. Lodě jsou připraveny, Commander. Kam mají letět?"
+
+lyra_moon_created:
+  '1': "U %1$s vznikl měsíc. Základna zdarma, místo pro Skokovou bránu a velmi pěkný výhled. Schvaluji všechny tři."
+  '2': "%1$s má nový měsíc. Je malý, šedý a náš. Už jsem mu dala jméno. Je to Gerald."
+  '3': "Nad %1$s se objevil měsíc. Skoková brána, Senzorová falanga, sklad: vybírej, Commander."
+  '4': "U %1$s vznikl měsíc. Vypadá osaměle. Pošlu mu pohlednici."
+
+lyra_colony_slot_free:
+  '1': "Máš volných slotů kolonií: %1$s. Někde tam je galaxie, na které ještě není tvé jméno."
+  '2': "Otevřených slotů kolonií: %1$s. Kolonisté si sbalili kufry. Dvakrát."
+  '3': "Volné sloty kolonií: %1$s. Kolonizační loď a klidná planeta by to spravily."
+  '4': "Místo pro další kolonie: %1$s. Podívala jsem se na galaxii. Skal je tam dost."
+
+lyra_fields_full:
+  '1': "%1$s má skoro vyčerpaná stavební pole. Další úroveň Terraformeru nebo Měsíční základna by uvolnily místo."
+  '2': "Na %1$s zbývá jen pár polí. Vyber další budovy moudře, Commander. Každé pole je teď vzácné."
+  '3': "%1$s je skoro plná: dvě pole nebo méně. Planetě došlo místo, ne ambice."
+  '4': "Skoro žádná pole na %1$s. Stavěla bych nahoru, ale žádné nahoře není. Zkontrolovala jsem to."
+
+lyra_protection_ending:
+  '1': "Tvá ochrana nováčků končí za %1$s. Pak tě může napadnout kdokoli. Obrana a pár lodí by byly moudré."
+  '2': "Ochrana nováčků: zbývá %1$s. Nájezdníci si toho také všimli. Připravila jsem šálek čaje a plán."
+  '3': "Do konce ochrany: %1$s. Utrať suroviny, postav obranu, spi lehce."
+  '4': "Pomocná kolečka se sundávají za %1$s. Budu hned za tebou. Pod stolem, ale za tebou."
+
+lyra_vacation_active:
+  '1': "Režim dovolené je zapnutý. Tvé planety jsou v bezpečí, ale nic se nevyrábí. Užij si pauzu, Commander."
+  '2': "Jsi na dovolené a tvá ekonomika také. Flotily jsou zamrzlé. Já nechám rozsvíceno."
+  '3': "Režim dovolené aktivní: žádná výroba, žádné útoky na tebe. Budu tady a tiše posuzovat západ slunce."
+
+lyra_alliance_applications:
+  '1': "Otevřených žádostí u tvé aliance: %1$s. Stojí venku velmi zdvořile."
+  '2': "Tvá aliance má %1$s žádostí k posouzení. Čerství rekruti, čerstvé problémy."
+  '3': "Do aliance se chce přidat %1$s lidí. Přečti prosím žádosti, než propadnu pokušení schválit je všechny."
+  '4': "Pošta aliance: čeká %1$s žádostí. Už jsem si udělala názor. Udělej si svůj."
+
+lyra_market_sold:
+  '1': "Prodáno %1$s tvých nabídek na tržišti. Suroviny jsou doma. Nedotkla jsem se jich. Jen jsem se dívala. Hodně."
+  '2': "Tržiště: prodáno nabídek: %1$s. Obchodníci byli velmi milí. Nevěřím tomu."
+  '3': "Tvé nabídky prodány: %1$s. Uspokojivé množství surovin právě změnilo majitele."
+  '4': "Dokončené prodeje na tržišti: %1$s. Někdo je šťastný. Doufám, že my."
+
+lyra_market_offers:
+  '1': "Nových nabídek na tržišti: %1$s. Některá z nich může zaplnit mezeru ve tvém skladu."
+  '2': "Tržiště má %1$s otevřených nabídek. Mrkni na ně, než boti seberou ty dobré."
+  '3': "Právě je otevřeno nabídek: %1$s. Prohlédla jsem je. Některé jsou férové. Některé jsou poezie."
+  '4': "Aktualizace tržiště: čeká %1$s nabídek. Kup levně, prodej draho a nevěř obchodníkovi, který se usmívá."
+
+lyra_event_started:
+  '1': "Událost začala: %1$s. Přečti si pravidla, Commander. Vždycky v tom je nějaký háček a někdy i cena."
+  '2': "%1$s začalo. Vyčistila jsem si kalendář a odložila svůj nejlepší sarkasmus."
+  '3': "Nová událost: %1$s. Je otevřená všem, i tobě. To je ta dobrá část."
+  '4': "%1$s běží. Štěstí přeje připraveným. A také časným."
+
+lyra_event_ending:
+  '1': "Událost %1$s končí za %2$s. Pokud jsi od ní něco chtěl, pospěš si."
+  '2': "%1$s se zavírá za %2$s. Jednala bych brzy. Kalendář není předmětem vyjednávání."
+  '3': "Poslední šance na %1$s: zbývá %2$s. Neřeknu, že jsem to říkala. Řeknu to potichu."
+  '4': "Zbývá %2$s do konce: %1$s. Hodiny jsou zdvořilé, ale nečekají."
+
+lyra_contracts_claimable:
+  '1': "Kontraktů připravených k vyzvednutí: %1$s. Odměny tam sedí a stávají se osamělými."
+  '2': "Teď můžeš vyzvednout kontrakty: %1$s. Suroviny zdarma, žádné drobné písmo. Drobné písmo jsem přečetla."
+  '3': "Dokončených kontraktů na tebe čeká: %1$s. Vyzvedni je, Commander. Samy se nevyzvednou."
+  '4': "Kontrakty k vyzvednutí: %1$s. Papírování je hotové, chybí jen tvůj podpis."

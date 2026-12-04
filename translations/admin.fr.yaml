@@ -2307,3 +2307,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Délai du Battle Hall"
 se_battlehall_delay_info: "Heures pendant lesquelles un combat reste masqué après sa fin avant d'apparaître dans le Battle Hall (6 par défaut)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA activée"
+se_lyra_enabled_info: "Une adjudante en texte seul qui commente l'empire : attaques, scans, batailles, conseils et remarques en passant. Les joueurs peuvent la mettre en sourdine ou la désactiver dans leurs réglages. Désactivée : elle est masquée."

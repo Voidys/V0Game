@@ -2300,3 +2300,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Opóźnienie Sali Bitew"
 se_battlehall_delay_info: "Liczba godzin, przez które bitwa pozostaje ukryta po zakończeniu, zanim pojawi się w Sali Bitew (domyślnie 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA włączona"
+se_lyra_enabled_info: "Adiutantka tylko tekstowa, która komentuje imperium: ataki, skany, bitwy, wskazówki i od czasu do czasu uwagę. Gracze mogą ją ściszyć lub wyłączyć w swoich ustawieniach. Wyłączona: jest ukryta."

@@ -2409,3 +2409,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Zpoždění Battle Hall"
 se_battlehall_delay_info: "Počet hodin, po které je bitva po skončení skrytá, než se objeví v Battle Hall (výchozí 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA zapnuta"
+se_lyra_enabled_info: "Pobočnice jen s textem, která komentuje impérium: útoky, skeny, bitvy, tipy a občasnou poznámku. Hráči ji mohou v nastavení ztišit nebo vypnout. Vypnuto: je skrytá."

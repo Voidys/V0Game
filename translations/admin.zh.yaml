@@ -2300,3 +2300,8 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "战斗大厅延迟"
 se_battlehall_delay_info: "战斗结束后，经过多少小时才会显示在战斗大厅（默认 6）"
+
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "启用 LYRA"
+se_lyra_enabled_info: "纯文字副官，评论帝国动态：攻击、扫描、战斗、提示和偶尔的随口一说。玩家可在自己的设置里调低或关闭她。关闭后：她会被隐藏。"

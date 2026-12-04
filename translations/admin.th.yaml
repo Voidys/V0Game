@@ -2307,3 +2307,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "หน่วงเวลาหอรบ"
 se_battlehall_delay_info: "จำนวนชั่วโมงที่การรบถูกซ่อนหลังจบ ก่อนจะปรากฏในหอรบ (ค่าเริ่มต้น 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "เปิดใช้ LYRA"
+se_lyra_enabled_info: "ผู้ช่วยแบบข้อความล้วนที่คอมเมนต์เรื่องจักรวรรดิ: การโจมตี การสแกน การรบ เคล็ดลับ และคำพูดสัพเพเหระ ผู้เล่นปรับให้เงียบลงหรือปิดได้ในการตั้งค่า ปิด: เธอจะถูกซ่อน"

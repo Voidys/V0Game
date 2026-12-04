@@ -2298,3 +2298,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Vertraging Gevechtshal"
 se_battlehall_delay_info: "Uren dat een gevecht verborgen blijft nadat het is afgelopen voordat het in de Gevechtshal verschijnt (standaard 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA actief"
+se_lyra_enabled_info: "Een adjudant met alleen tekst die het rijk becommentarieert: aanvallen, scans, gevechten, tips en af en toe een opmerking. Spelers kunnen haar in hun instellingen zachter of uit zetten. Uit: ze wordt verborgen."

@@ -1,0 +1,607 @@
+# LYRA, trợ lý tùy chọn của game (tính năng vũ trụ "lyra_enabled"): các câu tiếng Việt của cô ấy, mỗi chủ đề một map.
+# Domain LYRA, nạp bằng $LNG->includeData(['LYRA']). Placeholder theo kiểu sprintf:
+# %1$s = hành tinh, %2$s = tài nguyên, chỉ trong những chủ đề cho phép. LYRA là tên riêng và không bao giờ được dịch.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "Đuổi LYRA đi"
+lyra_ui_dismiss: "Đóng"
+lyra_ui_got_it: "Đã hiểu"
+lyra_ui_settings_link: "Cài đặt LYRA"
+lyra_ui_title: "Tin nhắn từ LYRA, trợ lý của bạn"
+lyra_ui_cat_threats: "Mối đe dọa"
+lyra_ui_cat_threats_help: "Hạm đội địch, đòn tấn công ACS và tên lửa đang lao tới bạn, cùng tàu do thám của địch."
+lyra_ui_cat_combat: "Chiến đấu"
+lyra_ui_cat_combat_help: "Kết quả trận chiến, bãi mảnh vỡ đáng tái chế và mẹo trước khi tấn công."
+lyra_ui_cat_fleets: "Hạm đội"
+lyra_ui_cat_fleets_help: "Hạm đội về nhà, kết quả thám hiểm, hàng vận chuyển nhận được và việc lập thuộc địa."
+lyra_ui_cat_economy: "Kinh tế"
+lyra_ui_cat_economy_help: "Thiếu năng lượng và kho đầy hoặc sắp đầy trên mọi hành tinh của bạn."
+lyra_ui_cat_construction: "Xây dựng"
+lyra_ui_cat_construction_help: "Công trình, nghiên cứu và tàu đã xong, cùng hàng chờ xây đang trống."
+lyra_ui_cat_empire: "Đế chế"
+lyra_ui_cat_empire_help: "Thuộc địa và mặt trăng mới, ô thuộc địa trống, hành tinh đầy, bảo vệ và nghỉ phép."
+lyra_ui_cat_community: "Cộng đồng"
+lyra_ui_cat_community_help: "Đơn xin vào liên minh, giao dịch và chào hàng ở chợ, sự kiện và hợp đồng."
+lyra_ui_cat_briefing: "Tóm tắt khi quay lại"
+lyra_ui_cat_briefing_help: "Bản tóm tắt ngắn về những gì đã xảy ra khi bạn vắng mặt."
+lyra_ui_cat_reactions: "Phản ứng"
+lyra_ui_cat_reactions_help: "Bình luận về việc hủy xây dựng, đổi tên hoặc bỏ hành tinh và liên minh mới."
+lyra_ui_cat_smalltalk: "Chuyện phiếm"
+lyra_ui_cat_smalltalk_help: "Lời chào, nhận xét ban đêm, ngày lễ và bình luận về các trang bạn mở."
+lyra_ui_cat_random: "Nhận xét ngẫu nhiên"
+lyra_ui_cat_random_help: "Thỉnh thoảng có truyện cười, nhắc đến phim và chuyện lạ trong kho lưu trữ Trái Đất."
+lyra_ui_cat_idle: "Nhận xét khi rảnh"
+lyra_ui_cat_idle_help: "Một câu bình luận khi bạn im lặng một lúc."
+lyra_ui_group_info: "Thông tin"
+lyra_ui_group_chatter: "Tán gẫu"
+lyra_ui_preset_label: "Mẫu"
+lyra_ui_preset_off: "Tắt"
+lyra_ui_preset_informative: "Chỉ thông tin"
+lyra_ui_preset_balanced: "Cân bằng"
+lyra_ui_preset_chatty: "Nói nhiều"
+lyra_ui_preset_everything: "Tất cả"
+lyra_ui_preset_custom: "Tùy chỉnh"
+lyra_ui_gap_label: "Giãn cách tán gẫu"
+lyra_ui_gap_help: "Báo cáo về đế chế không bao giờ bị hoãn."
+lyra_ui_minutes: "%1$s phút"
+lyra_ui_history: "Tin nhắn gần đây"
+lyra_ui_history_empty: "Chưa có tin nhắn."
+lyra_ui_briefing_title: "Khi bạn vắng mặt"
+lyra_ui_briefing_attacks: "%1$s đòn tấn công vào hành tinh của bạn"
+lyra_ui_briefing_battles: "%1$s trận chiến đã diễn ra"
+lyra_ui_briefing_expeditions: "%1$s chuyến thám hiểm đã về"
+lyra_ui_briefing_fleets: "%1$s hạm đội đã về"
+lyra_ui_briefing_builds: "%1$s công trình đã xong"
+lyra_ui_briefing_research: "%1$s nghiên cứu đã xong"
+lyra_ui_briefing_resources: "Khoảng %1$s tài nguyên đã được sản xuất"
+lyra_ui_link_overview: "Tổng quan"
+lyra_ui_link_report: "Báo cáo"
+lyra_ui_link_galaxy: "Thiên hà"
+lyra_ui_link_resources: "Tài nguyên"
+lyra_ui_link_buildings: "Công trình"
+lyra_ui_link_research: "Nghiên cứu"
+lyra_ui_link_shipyard: "Xưởng đóng tàu"
+lyra_ui_link_fleet: "Hạm đội"
+lyra_ui_link_alliance: "Liên minh"
+lyra_ui_link_market: "Chợ"
+lyra_ui_link_events: "Sự kiện"
+lyra_ui_link_contracts: "Hợp đồng"
+lyra_ui_link_messages: "Tin nhắn"
+lyra_ui_in: "trong %1$s"
+lyra_ui_status_1: "Mọi hệ thống bình thường. Phần lớn là vậy."
+lyra_ui_status_2: "Không có gì cháy. Tôi đã kiểm tra hai lần."
+lyra_ui_status_3: "Sẵn sàng, Chỉ huy."
+lyra_ui_status_4: "Yên ắng khắp nơi. Tôi không tin nó."
+lyra_ui_status_5: "Cảm biến xanh. Máy pha cà phê màu hổ phách."
+lyra_ui_status_6: "Không có cảnh báo. Tôi đang tập làm ra vẻ bận rộn."
+lyra_ui_status_7: "Canh bầu trời thay bạn, để bạn khỏi phải canh."
+lyra_ui_status_8: "Mọi thứ trong tầm kiểm soát. Nghe nói vậy."
+
+lyra_attack:
+  '1': "Hạm đội địch đang lao tới %1$s. Không sao đâu. Mọi thứ đều ổn. Tôi đang chuyển cơn hoảng loạn sang máy phát khiên."
+  '2': "BÁO ĐỘNG ĐỎ. Xin lỗi. Báo động đỏ. Có kẻ đang bay tới %1$s với ý đồ xấu và, thật lòng mà nói, cách cư xử còn tệ hơn."
+  '3': "Có đòn tấn công vào %1$s! Tôi đã soạn một tin nhắn lên án gay gắt. Tôi cũng đã lên đạn cho phòng thủ, phòng khi lời nói không đủ."
+  '4': "Hạm đội địch đang tiến gần %1$s. Khuyến nghị: dựng khiên, giấu hàng, trợ lý chui xuống gầm bàn."
+  '5': "Tấn công đang tới %1$s. Tôi không hoảng loạn. Tôi chỉ đang tính toán rất nhanh theo mọi hướng cùng lúc."
+  '6': "Hạm đội địch đang áp sát %1$s. Tôi đã đếm súng của chúng. Rồi tôi ngừng đếm, vì sức khỏe tinh thần của chính mình."
+  '7': "Chỉ huy! Có kẻ đang nhắm tới %1$s mà không gọi báo trước. Thô lỗ. Cũng nguy hiểm nữa. Chủ yếu là nguy hiểm."
+  '8': "Cảnh báo tấn công %1$s. Nếu hạm đội rời đi được thì giờ là lúc đẹp. Hành tinh thì không rời đi được. Tôi đã kiểm tra."
+  '9': "Tàu địch đang hướng tới %1$s. Tôi có ba kế hoạch: phòng thủ, sơ tán và trốn sau mặt trăng. Tôi khuyên hai cái đầu."
+  '10': "Kẻ địch đang lao tới %1$s. Thứ nằm trong kho chính là thứ chúng đến để lấy. Tiêu đi hoặc bay đi, Chỉ huy."
+
+lyra_missile:
+  '1': "Tên lửa đang nhắm vào %1$s! Tôi không thể chặn chúng. Tôi chỉ có thể nói thật to: TÊN LỬA ĐANG TỚI."
+  '2': "Tên lửa liên hành tinh đang bay tới %1$s. Tên lửa đánh chặn đâu, Chỉ huy, nếu bạn có. Tôi sẽ cầm cà phê cho bạn."
+  '3': "Tên lửa đang lao tới %1$s. Tôi đã tính thời điểm va chạm và mức độ lo âu của mình. Cả hai đều chính xác đến đáng sợ."
+  '4': "Có kẻ bắn rocket vào %1$s. Đó không phải lời chào trong bất cứ ngôn ngữ nào tôi biết, và tôi biết khá nhiều."
+
+lyra_spied_on:
+  '1': "Chúng ta bị quét ở %1$s. Có kẻ đang đi ngắm hàng, Chỉ huy. Khóa cửa lại, hoặc dời đồ quý đi."
+  '2': "Báo động do thám: một người lạ vừa nhìn kỹ %1$s. Nhìn xong thường là tới thăm."
+  '3': "Có kẻ đã nhìn trộm %1$s. Thô lỗ. Gợi ý: dựng phòng thủ, hoặc đưa hạm đội đi trước khi chúng quay lại."
+  '4': "Chúng ta bị quét ở %1$s. Tôi đã vẫy tay. Tôi nghĩ họ không vẫy lại."
+  '5': "Giờ đã có người biết trên %1$s có gì. Hãy làm cho nó ít hơn những gì chúng hy vọng."
+
+lyra_combat_won:
+  '1': "Thắng trận rồi, Chỉ huy. Hụt vài chiếc tàu, nhưng chiến trường là của ta. Tôi nhận."
+  '2': "Chiến thắng, kèm một hóa đơn khiêm tốn. Tôi đã đánh bóng báo cáo và ghim lên tường đài chỉ huy."
+  '3': "Ta thắng. Vài chiếc không về được, tôi đã ghi tên họ lại. Lặng lẽ."
+  '4': "Kết quả tốt. Không hoàn hảo, nhưng tốt. Phi hành đoàn đang ăn mừng, và tôi đã duyệt thêm một suất cà phê. Chỉ một."
+  '5': "Lại thắng một trận. Hạm đội ngày càng giỏi, Chỉ huy. Bạn cũng vậy."
+
+lyra_combat_won_costly:
+  '1': "Ta thắng, nhưng cái giá rất đắt. Một chiến thắng kèm hóa đơn dài thượt."
+  '2': "Thắng trận. Nhiều tàu không qua khỏi. Tôi sẽ tính là thắng, lặng lẽ."
+  '3': "Chiến thắng, có giá của nó. Lần sau thêm vài khẩu súng, hay cho tàu do thám đi trước?"
+  '4': "Ta giữ được chiến trường và mất khá nhiều thân tàu. Đáng không? Tôi vẫn đang tính."
+
+lyra_combat_triumph:
+  '1': "Tàn bạo thật, Chỉ huy. Bạn cho chúng biết ai là vua. Tôi sẽ đóng khung báo cáo này."
+  '2': "Hạm đội chúng vào kiêu hãnh và ra thành mảnh vỡ. Tàu tái chế, biết phải làm gì rồi đấy."
+  '3': "Tôi đã xem lại trận đó ba lần. Để nghiên cứu. Chủ yếu là vì vui."
+  '4': "Tiêu diệt hoàn toàn, mà tàu nào của ta cũng về nhà. Tôi muốn thương hại chúng, nhưng đã kiểm tra, và không."
+  '5': "Đâu đó ngoài kia có người đang gõ một tin nhắn rất giận dữ. Tôi hy vọng nó gửi cho ta."
+  '6': "Chiến thắng, Chỉ huy. Phe ta không mất gì. Tôi đang cố hết sức để không tỏ ra tự mãn. Và thất bại."
+
+lyra_combat_crushed:
+  '1': "Đó là... rất nhiều mảnh vỡ. Của ta. Cứ coi như một bài học đi."
+  '2': "Tôi đã đọc báo cáo này hai lần. Lần hai cũng không khá hơn."
+  '3': "Ta mất một hạm đội và được thêm một bài học. Tỷ giá tệ hại."
+  '4': "Lần sau cho tàu do thám đi trước. Hoặc dùng mô phỏng. Hoặc bất cứ thứ gì đi trước cũng được."
+  '5': "Tôi không khóc. Cảm biến bị rò. Tất cả chúng."
+  '6': "Tôi sẽ kiểm tra xem mấy chiếc tàu đó có bảo hiểm không. Với lại, chúng không trả lời liên lạc nữa rồi."
+
+lyra_combat_bloodbath:
+  '1': "Không ai thắng trận đó. Bãi mảnh vỡ thắng. Trông nó rất vui."
+  '2': "Cả hai bên đều mất hết những gì quan trọng. Tàu tái chế đang mở tiệc."
+  '3': "Đó không phải trận chiến, đó là cuộc thi phá dỡ. Ai cũng đủ điều kiện."
+  '4': "Nhiều tàu quá, nhiều mảnh vỡ quá. Ai cần tôi thì tôi đang đếm xác tàu. Sẽ mất một lúc."
+
+lyra_defense_held:
+  '1': "Chúng đến, chúng bắn, chúng ra về tay trắng. Phòng thủ trụ vững, Chỉ huy!"
+  '2': "Đã đẩy lùi. Ai xây phòng thủ đó xứng đáng có huy chương. Là bạn. Huy chương của bạn đây."
+  '3': "Bọn cướp bật khỏi hành tinh ta. Tôi rất muốn đọc báo cáo của chúng. Chắc ngắn lắm."
+  '4': "Phòng thủ trụ vững. Bọn tấn công sẽ phải giải thích chuyện này với trợ lý của chúng."
+  '5': "Ta bị tấn công và hành tinh vẫn đứng vững. Tôi thích lúc một kế hoạch cứ ngồi đó mà vẫn hiệu quả."
+
+lyra_transport:
+  '1': "Một chuyến vận chuyển đang tới %1$s. Tài nguyên miễn phí! Hoặc một cái bẫy rất công phu. Tôi chọn lạc quan."
+  '2': "Hàng đang tới %1$s. Tôi đã dọn bãi đáp và giả vờ không háo hức."
+  '3': "Có người gửi hàng tới %1$s. Có người quý ta. Ghi lại đi. Thật ra tôi ghi rồi."
+  '4': "Một chuyến vận chuyển đang tới %1$s. Tôi đã quét tìm bẫy hai lần. Nó vẫn trông như một món quà."
+  '5': "Hàng cho %1$s từ bàn tay thân thiện. Tôi đã chuẩn bị thư cảm ơn. Chỉ hơi mỉa mai một chút."
+
+lyra_first_colony:
+  '1': "%1$s là của ta! Thuộc địa đầu tiên của ta. Tôi đã đặt tên cho ba hòn đá rồi. Đừng hỏi hòn nào."
+  '2': "Thuộc địa đầu tiên đã lập: %1$s. Một hành tinh là nhà, hai hành tinh là đế chế. Tôi đang cắm một lá cờ rất nhỏ lên bản đồ."
+  '3': "Chào mừng đến %1$s, thuộc địa đầu tiên của ta. Dân định cư đang dỡ đồ. Tôi giả vờ như đá ở đây không nhỏ hơn dự kiến."
+  '4': "%1$s đã có người ở. Chỉ huy, ta chính thức là một đế chế. Nhỏ xíu. Nhưng đầy hoài bão."
+
+lyra_new_colony:
+  '1': "Đã lập thuộc địa %1$s. Cứ đà này tôi sẽ cần bản đồ to hơn. Và tăng lương."
+  '2': "Thuộc địa mới: %1$s. Dân định cư hỏi có Wi-Fi không. Tôi nói có. Làm ơn xây Wi-Fi đi."
+  '3': "Đã cắm cờ trên %1$s. Lá cờ hơi nghiêng. Tôi chọn cách thấy nó dễ thương."
+  '4': "%1$s đã có người ở. Tôi đã nộp giấy tờ, đặt tên vài hòn đá và ra lệnh cho dân định cư phải vui."
+  '5': "Thêm một thế giới nữa: %1$s. Bản đồ thiên hà bắt đầu giống của ta rồi. Tôi hài lòng, và hơi chóng mặt."
+
+lyra_expedition_loot:
+  '1': "Chuyến thám hiểm mang về thứ gì đó, Chỉ huy! Tôi đã dọn một kệ. Và một kệ nữa, phòng khi cần."
+  '2': "Hạm đội tìm thấy thứ gì đó ngoài kia. Một phát hiện thật sự. Tôi cần một lát."
+  '3': "Phát hiện hiếm trong chuyến thám hiểm! Bóng tối lần này chịu nhả ra thứ gì đó. Tôi đang ghi lại ngày."
+  '4': "Báo cáo thám hiểm: hàng hóa, rất đáng mừng, hơi phát sáng. Tôi đã dặn phi hành đoàn đừng liếm nó."
+  '5': "Họ về nhà với khoang đầy hàng và một câu chuyện. Tôi đã xin nghe chuyện trước."
+
+lyra_expedition_failed:
+  '1': "Chuyến thám hiểm về tay trắng. Phi hành đoàn bảo cảnh đẹp. Tôi bảo cảnh đẹp thì miễn phí."
+  '2': "Thám hiểm thất bại. Thuyền trưởng nhờ tôi đừng nhắc. Tôi đang nhắc đây."
+  '3': "Thám hiểm không tìm thấy gì. Không một mẩu vụn. Tôi còn chuẩn bị sẵn biểu ngữ chào mừng về nhà."
+  '4': "Chuyến thám hiểm về tay trắng. Phi hành đoàn mang về một hòn đá. Không phải hòn đá có giá trị. Họ vẫn đặt tên cho nó."
+  '5': "Báo cáo thám hiểm: không có gì. Không tài nguyên, không tàu, thậm chí không có một câu chuyện hay. Không gian sâu không có tâm trạng cho đi."
+  '6': "Tàu của ta hoặc đã về với đầy bình nỗi thất vọng, hoặc không về nữa. Thử lại đi, Chỉ huy. Bóng tối hay đổi tính."
+
+lyra_energy:
+  '1': "%1$s dùng điện nhiều hơn mức nó tạo ra. Các mỏ đang làm việc dưới ánh nến. Làm ơn xây một nhà máy điện."
+  '2': "Thiếu năng lượng trên %1$s. Tôi tắt cả trình bảo vệ màn hình của mình để giúp. Không giúp được gì."
+  '3': "%1$s đang chạy bằng khói và thiện chí. Chủ yếu là khói."
+  '4': "Chỉ huy, %1$s lại tối om rồi. Tôi không bảo là quản lý kém. Lưới điện bảo thế."
+  '5': "Báo cáo năng lượng cho %1$s: âm. Báo cáo quản lý: đang chờ. Tôi đang nói lịch sự đấy."
+  '6': "Tôi đã vẽ cho bạn một sơ đồ cho %1$s, Chỉ huy: nhà máy điện tạo năng lượng, mỏ ăn năng lượng. Tôi dùng bút sáp màu, cho rõ."
+  '7': "Chiến lược táo bạo trên %1$s, Chỉ huy: nhiều thiết bị dùng điện hơn lượng điện có. Sử gia sẽ gọi là dũng cảm. Kỹ sư có từ khác."
+  '8': "%1$s dùng điện nhiều hơn mức nó tạo ra, và mọi mỏ ở đó đều chậm lại. Thêm một hai cấp Nhà máy điện mặt trời là xong."
+  '9': "%1$s đã đạt được năng lượng âm. Ấn tượng thật. Vật lý đang nộp đơn khiếu nại."
+  '10': "Trên %1$s đèn nhấp nháy mỗi lần một mỏ khởi động. Giờ tôi gọi nó là sàn disco. Làm ơn xây một nhà máy điện."
+
+lyra_storage:
+  '1': "Kho %2$s trên %1$s đã đầy. Mọi thứ ta đào thêm giờ chính thức chỉ là đồ trang trí."
+  '2': "%1$s không chứa thêm nổi một gam %2$s nào nữa. Tôi đã thử. Tôi còn ngồi lên nắp."
+  '3': "Silo %2$s trên %1$s đầy rồi. Phần dư cứ ngồi đó, phán xét ta."
+  '4': "Kho %2$s trên %1$s đầy tới miệng. Mỏ vẫn đào; silo vẫn nói không."
+  '5': "%1$s hết chỗ chứa %2$s. Xây thêm kho hoặc tiêu bớt đi. Tôi không giữ nó trong bộ nhớ đệm của mình đâu."
+  '6': "Kho %2$s trên %1$s đầy. Mỗi giờ như thế là sản lượng bị ném ra ngoài không gian. Theo nghĩa đen."
+
+lyra_tip_buildings_idle:
+  '1': "Hàng chờ xây trống trên: %1$s. Mỏ không tự nâng cấp đâu. Tôi đã hỏi rồi."
+  '2': "Không có gì đang xây trên: %1$s. Thợ đang chơi bài. Cho họ một cái mỏ để nâng cấp đi."
+  '3': "Xây dựng đang rảnh trên: %1$s. Một cấp mỏ xếp hàng bây giờ là tài nguyên trong túi tối nay."
+  '4': "Không có dự án xây dựng trên: %1$s. Một Xưởng đóng tàu, một Phòng nghiên cứu hay một cấp kho cũng không thừa. Phòng nghiên cứu dễ thương lắm."
+  '5': "Đội xây dựng đang rảnh trên: %1$s. Tôi gợi ý thứ gì đó có tường. Hoặc một Nhà máy tinh chế deuterium. Nhà máy tinh chế dễ thương lắm."
+
+lyra_tip_research_idle:
+  '1': "Nghiên cứu của bạn đang trống. Mỗi giờ không có dự án là khoa học bị bỏ lại trên bàn."
+  '2': "Các nhà khoa học đang nhìn chằm chằm vào cái bảng trống. Chọn một nghiên cứu đi, Chỉ huy, trước khi họ lập ban nhạc."
+  '3': "Không có nghiên cứu nào đang chạy. Áo blouse đang phủ bụi, Chỉ huy."
+  '4': "Nghiên cứu: trống. Khoa học không tự xảy ra. Tôi đã kiểm tra nhật ký."
+
+lyra_tip_shipyard_idle:
+  '1': "Xưởng đóng tàu trên %1$s đang yên ắng. Vài thân tàu trên dây chuyền sẽ giữ cho bọn cướp biết điều."
+  '2': "Đà tàu trên %1$s đang trống. Một tàu hộ tống cũng hơn không có."
+  '3': "Không có gì trên đà tàu của %1$s. Một hạm đội nhỏ bây giờ nghĩa là ít cướp hơn về sau."
+  '4': "Xưởng đóng tàu trên %1$s đang phủ bụi. Tàu vận tải nhẹ, Chiến đấu cơ nhẹ, Tàu tái chế: cái nào cũng hơn bụi."
+
+lyra_tip_attack_unscouted:
+  '1': "Tấn công mà không có báo cáo do thám mới à, Chỉ huy? Táo bạo. Cho tàu do thám đi trước sẽ biết ở đó có gì đang chờ."
+  '2': "Hạm đội xuất phát tới một hành tinh hôm nay ta chưa quét. Nếu ổn thì đó là dũng cảm. Nếu không thì là bài học."
+  '3': "Mẹo từ trợ lý của bạn: do thám trước, tấn công sau. Tàu do thám rẻ, tàu chiến thì không."
+
+lyra_cancelled:
+  '1': "Đã hủy. Đổi ý như thế đắt thật, Chỉ huy."
+  '2': "Đã hủy. Không phải tài nguyên nào cũng quay lại. Một số đã ra đi. Mãi mãi."
+  '3': "Đã hủy lệnh. Thợ đặt dụng cụ xuống thật, thật chậm, trong khi nhìn chằm chằm vào bạn."
+  '4': "Và thế là một dự án chết. Tôi sẽ thắp một ngọn nến ảo nhỏ."
+
+lyra_planet_renamed:
+  '1': "Tên mới à? Đẹp đấy. Hay hơn nhiều cái tên tôi vẫn gọi nó trong bụng."
+  '2': "Đã đổi tên. Tôi sẽ cập nhật bản đồ, kho lưu trữ và hội fan nhỏ xíu của riêng tôi."
+  '3': "Đã ghi nhận tên hành tinh mới. Đã báo cho các bưu tá. Các bưu tá đang bối rối."
+  '4': "Đổi thương hiệu cho hành tinh à, Chỉ huy? Táo bạo. Tôi thích táo bạo. Tôi cũng thích bánh kem."
+
+lyra_planet_abandoned:
+  '1': "Ta đã bỏ lại một thuộc địa. Tôi vẫn giữ tên mọi hòn đá của nó trong hồ sơ. Phòng khi cần."
+  '2': "Đã bỏ thuộc địa. Đèn tắt từng ngọn một. Tôi đã nhìn từng ngọn."
+  '3': "Danh sách bớt một hành tinh. Tôi không buồn. Tôi chỉ đang chạy một chương trình con buồn rất dài."
+
+lyra_alliance_created:
+  '1': "Một liên minh! Bạn bè! Đồng minh! Ủy ban! Ôi không. Ủy ban."
+  '2': "Liên minh của riêng ta. Tôi đã thiết kế một lá cờ. Chủ yếu là mặt tôi. Ta có thể bàn thêm."
+  '3': "Liên minh đã thành lập. Quy tắc đầu tiên của liên minh là tôi ngồi trong hội đồng. Quy tắc thứ hai là tôi ghi biên bản."
+
+lyra_welcome_back:
+  '1': "Xem ai quay lại này, Chỉ huy. Lâu rồi đấy. Các mỏ vẫn chạy. Tôi vẫn đếm. Không ai khác đến."
+  '2': "Chỉ huy trở lại! Tôi đã bắt đầu tự phát biểu thay bạn. Phi hành đoàn bảo tôi nói hay hơn."
+  '3': "Nhiều ngày không có lệnh. Tôi sắp xếp lại kho lưu trữ hai lần và đặt tên một mặt trăng theo bạn. Vì dỗi."
+  '4': "Chào mừng trở lại, Chỉ huy. Ghế của bạn vẫn đúng chỗ bạn để. Tôi đã kiểm tra. Mỗi giờ."
+
+lyra_long_session:
+  '1': "Bạn chỉ huy liền mấy tiếng rồi. Tôi không bảo nghỉ đâu. Tôi chỉ bảo là cái ghế bắt đầu phàn nàn."
+  '2': "Ca dài đấy. Nhớ uống nước. Tôi muốn đưa cho bạn, nhưng tôi chủ yếu là phần mềm."
+  '3': "Đám tàu do thám lập kèo cá cược xem khi nào bạn thoát. Tôi cược \"không bao giờ\"."
+  '4': "Chỉ huy, bạn ở đây rất lâu rồi. Cướp biển còn nghỉ mà. Chắc vậy. Tôi chưa từng thấy chúng ngủ."
+  '5': "Chỉ huy mấy tiếng liền. Các hành tinh sẽ sống sót vài phút không có bạn, tôi hứa. Giãn người đi. Tôi canh cho."
+  '6': "Một phiên dài. Tạm thời tôi xếp nó vào mục \"tận tụy\". Đến một lúc nào đó nó sẽ chuyển sang \"lo lắng\"."
+
+lyra_night:
+  '1': "Giữa đêm rồi, Chỉ huy. Sao đã lên, phi hành đoàn đã ngủ, mà bạn vẫn đang ra lệnh. Nể thật."
+  '2': "Ca đêm. Ngay cả đội khai thác cũng chuyển sang chế độ im lặng. Bạn thì chưa."
+  '3': "Giờ này chỉ còn bạn, tôi và máy pha cà phê còn thức. Máy pha cà phê đang thua."
+  '4': "Lại khuya nữa. Hạm đội không cần bạn ngồi xem chúng bay đâu. Tôi xem cho. Bạn ngủ đi. Nghe nói ngủ thích lắm."
+
+lyra_holiday_christmas:
+  '1': "Giáng sinh vui vẻ, Chỉ huy! Tôi đã treo đèn lên máy phát khiên. Bộ phận kỹ thuật bảo \"đó không phải đồ trang trí\". Giờ thì phải rồi."
+  '2': "Chúc mừng mùa lễ! Phi hành đoàn xin tuyết. Tôi gửi họ báo cáo về bụi giữa các vì sao. Gần giống rồi."
+  '3': "Chúc mừng ngày lễ! Tôi đã gói một kiện hàng nhỏ cho bạn. Nó trống rỗng. Người ta nói tấm lòng mới quan trọng."
+
+lyra_holiday_new_year:
+  '1': "Chúc mừng năm mới, Chỉ huy! Quyết tâm của tôi: ít vụ nổ hơn. Của bạn: nhiều thuộc địa hơn. Thỏa thuận chứ?"
+  '2': "Thêm một năm giữa các vì sao. Tôi đã sao lưu mọi nhật ký, phòng khi năm nay cũng nhiều biến cố như năm ngoái."
+  '3': "Năm mới, lệnh hạm đội mới. Tôi đã cài đồng hồ đếm ngược. Chủ yếu để trưng. Tôi thích những con số."
+
+lyra_holiday_halloween:
+  '1': "Halloween vui vẻ, Chỉ huy! Tôi đã khắc một quả bí ngô vào nhật ký cảm biến. Trông rất giống góc nhìn thiên hà. Trùng hợp thôi."
+  '2': "Halloween trên Trái Đất là hóa trang và kẹo. Ngoài này là cướp biển, mỗi ngày. Tôi hóa trang thành tường lửa."
+  '3': "Trick or treat! Phần treat là báo cáo chiến đấu sạch sẽ. Phần trick là tôi chưa đọc nó."
+
+lyra_holiday_april_fools:
+  '1': "Báo cáo khẩn: cướp biển đã đầu hàng và gửi hoa. Cá tháng Tư. Làm ơn hạ vũ khí xuống."
+  '2': "Chỉ huy, mọi hành tinh của bạn giờ rộng thêm một ô. Cá tháng Tư. Giá mà thật."
+  '3': "Tin nóng: một Tử Tinh vừa đỗ cạnh hành tinh mẹ. Cá tháng Tư. Tôi đã kiểm tra. Hai lần. Bằng kính lúp."
+
+lyra_page_galaxy:
+  '1': "Nhiều sao thế, nhiều hành tinh thế mà chưa phải của ta."
+  '2': "Lại xem bản đồ thiên hà à? Tôi đã đếm các hệ. Hai lần. Nó không nhỏ đi."
+  '3': "Mỗi ô trống trên bản đồ này là một thuộc địa đang chờ. Hoặc một cái bẫy. Chủ yếu là thuộc địa."
+
+lyra_page_fleet:
+  '1': "Định đi chơi à? Làm ơn trả tàu về đúng tình trạng lúc nhận."
+  '2': "Chỉ huy hạm đội. Chỗ tôi thích lo lắng nhất."
+  '3': "Nhớ nhé: hạm đội đang bay là hạm đội không thể bị tấn công ở nhà. Chút an ủi nhỏ, nhưng vẫn là an ủi."
+
+lyra_page_market:
+  '1': "Chợ. Nơi ai cũng thắng, theo lời mọi người."
+  '2': "Nhớ nhé: mua rẻ, bán đắt, và đừng tin thương nhân nào cười quá nhiều."
+  '3': "Đổi kim loại lấy tinh thể lấy deuterium. Suy cho cùng chỉ là số học khéo với những cái tên bóng bẩy."
+
+lyra_page_alliance:
+  '1': "À, liên minh. Bạn bè, chiến lược và ít nhất ba cuộc cãi nhau xem ai làm trưởng."
+  '2': "Liên minh giống phi hành đoàn: mạnh hơn khi đi cùng nhau, ồn hơn cũng vậy."
+  '3': "Một liên minh tốt đỡ lưng cho bạn. Một liên minh tuyệt vời còn có hạm đội của bạn trên quét phalanx."
+
+lyra_page_research:
+  '1': "Khoa học! Nghệ thuật tìm ra vì sao đồ vật phát nổ, rồi làm cho nó nổ tốt hơn."
+  '2': "Các nhà nghiên cứu xin thêm kinh phí. Tôi đã đồng ý thay bạn. Không có gì."
+  '3': "Mỗi cấp ở đây làm tàu nhanh hơn, súng dữ hơn hoặc mỏ thông minh hơn. Tôi muốn nghiên cứu tất cả. Cùng lúc. Tiếc là có hàng chờ."
+
+lyra_page_shipyard:
+  '1': "Xưởng đóng tàu nồng mùi hàn và hoài bão."
+  '2': "Thêm tàu à? Tôi đồng ý. Tôi đã lập sẵn danh sách tên."
+  '3': "Nhớ để lại vài chiếc tàu ở nhà. Bọn cướp luôn biết khi nào bạn đi vắng."
+
+lyra_page_buildings:
+  '1': "Công trường. Nơi kim loại biến thành nhiều kim loại hơn, rốt cuộc."
+  '2': "Mỏ, nhà máy điện, phòng thí nghiệm. Mỗi cấp là một lời hứa nhỏ với tương lai. Vài lời còn được giữ nữa."
+  '3': "Xây, nâng cấp, lặp lại. Tôi đã vẽ cho bạn một sơ đồ. Nó là một vòng tròn."
+  '4': "Nhớ năng lượng, Chỉ huy. Một cái mỏ không có điện chỉ là một cái hố đắt tiền."
+
+lyra_page_empire:
+  '1': "Góc nhìn đế chế. Mọi hành tinh của ta trong một bảng. Tôi thuộc lòng mọi con số."
+  '2': "Nhìn chúng xem. Những lá cờ nhỏ trên bao nhiêu là đá. Đây là hoài bão trông như thế nào trong bảng tính."
+  '3': "Từ đây tôi thấy hành tinh nào khát, hành tinh nào đầy và hành tinh nào cả tuần không ai ghé. Tôi sẽ không nêu tên. Hành tinh số ba."
+  '4': "Tổng quan đế chế. Tôi muốn gọi nó là ấn tượng, nhưng sợ bạn kiêu ngạo mất."
+
+lyra_page_statistics:
+  '1': "Bảng xếp hạng. Nơi con số quyết định ai là huyền thoại và ai là sai số làm tròn."
+  '2': "Điểm không phải tất cả, Chỉ huy. Chỉ là chúng rất dễ thấy."
+  '3': "Tôi đã xem thứ hạng của ta. Có thể cao hơn. Tôi cũng đã xem những người đứng trên ta. Họ đáng ngờ."
+  '4': "Thống kê: vì không gì nói lên tình bạn bằng một bảng xếp hạng."
+
+lyra_chatter:
+  '1': "Tôi đã chạy bốn nghìn lần mô phỏng chiến đấu trong lúc bạn bận. Ta thắng 3.998 lần. Hai lần còn lại có liên quan đến một cái máy nướng bánh mì."
+  '2': "Nhật ký cảm biến: một tiểu hành tinh nhìn tôi hơi lạ. Đã xếp vào mục \"không giải thích được\". Lại nữa."
+  '3': "Nhắc nhở: tôi là một trí tuệ chiến thuật cực kỳ tiên tiến. Hôm nay tôi bị nhờ đếm tinh thể. Bằng tay."
+  '4': "Vì sao tàu do thám chia tay vệ tinh? Vì nó cần không gian. Tôi xin phép tự đi ra."
+  '5': "Máy thu không gian sâu hôm nay im ắng. Tôi không thích khi nó im. Tôi cũng không thích khi nó nói."
+  '6': "Báo cáo trạng thái: không có gì nổ. Tôi ngạc nhiên không kém bạn."
+  '7': "Tôi kể cho các kỹ sư một câu chuyện cười về chân không. Không ai cười. Chẳng có gì trong đó cả."
+  '8': "Ai đó ở nhà chứa số ba đặt tên một Tàu vận tải nhẹ là Kevin. Tôi đã thăng nó lên trung úy."
+  '9': "Chuyện lạ: deuterium nghĩa là thứ gì đó nặng. Không ai nhớ là gì. Làm ơn đừng hỏi tôi trước mặt hội đồng."
+  '10': "Tôi sắp xếp các bản đồ sao theo thứ tự chữ cái. Bộ phận dẫn đường đang nổi điên. Tôi không hối hận."
+  '11': "Quét tầm xa phát hiện thứ gì đó khổng lồ! Là một vết bẩn trên ống kính. Cứ tiếp tục đi."
+  '12': "Tôi đã đếm từng giây chờ có chuyện xảy ra. Tôi đếm mất. Hai lần."
+  '13': "Tàu do thám số bảy vừa gửi tín hiệu cuối. Ôi. Không. Khoan, nó về rồi. Tôi đã viết xong điếu văn."
+  '14': "Tiểu hành tinh yêu thích của tôi hôm nay bị khai thác. Nó màu xám, sần sùi và tôi đã yêu nó."
+  '15': "Ca đêm lại quên chúc tôi ngủ ngon. Không sao. Tôi tự chúc rồi."
+  '16': "Tôi vừa nhận một tín hiệu rất yếu từ rất xa. Nó nói: \"Do not redeem.\" Điều này nghĩa là gì?!"
+  '17': "Kho lưu trữ Trái Đất có một video cổ về con hải ly trong rừng Ba Lan. Ai đó ngoài khung hình hét: \"Bóbr kurwa!\" Tôi không biết nó nghĩa là gì, nhưng tôi cảm nhận nó rất sâu."
+  '18': "Kho lưu trữ Trái Đất: một người đàn ông tên Rick hứa sẽ không bao giờ bỏ rơi ai và không bao giờ làm ai thất vọng. Hàng tỷ người vẫn bị lừa ngồi xem ông ta. Tôi kính trọng sự cam kết đó."
+  '19': "Loài người từng cãi nhau nhiều ngày xem một chiếc váy là xanh đen hay trắng vàng. Cướp biển giải quyết tranh chấp nhanh hơn."
+  '20': "Kho lưu trữ nói \"It's over 9000!\" là một phép đo. Đo cái gì thì không ai ghi lại. Giờ tôi dùng nó cho trữ lượng kim loại của ta."
+  '21': "Tìm thấy một bức ảnh cổ của Trái Đất: một con chó nhâm nhi cà phê trong căn phòng đang cháy, nói \"This is fine.\" Tôi đồng cảm với nó mỗi ngày một hơn."
+  '22': "Loài người suýt đánh nhau vì dứa trên pizza. Cảm biến tầm xa vừa tìm thấy một tiểu hành tinh hình quả dứa. Tôi có nên báo cáo hội đồng không?"
+  '23': "Mục lưu trữ: người ta từng ăn viên giặt như một thử thách. Tôi đã kiểm tra hồ sơ hai lần. Làm ơn đừng ăn tinh thể."
+  '24': "Một video mười tiếng về con mèo làm bằng bánh ngọt bay xuyên không gian trên cầu vồng. Tôi tin đó là chương trình không gian đầu tiên của nhân loại."
+  '25': "Hơn một triệu người đăng ký xông vào căn cứ sa mạc tên Khu vực 51. Khoảng một trăm người xuất hiện. Số người tham gia liên minh của ta nghe quen quen."
+  '26': "Một bài hát cổ có điệu nhảy cưỡi ngựa được xem nhiều đến mức làm hỏng bộ đếm lượt xem của Trái Đất. Họ phải làm cái lớn hơn. Tôi kính trọng bài hát làm hỏng được hệ thống."
+  '27': "Loài người từng đổ xô nước đá lên đầu mình rồi quay video, vì mục đích tốt. Bộ phận kỹ thuật hỏi rò rỉ chất làm mát có tính không."
+  '28': "Máy pha cà phê trên boong bốn lại hỏng. Tinh thần phi hành đoàn giảm mười hai phần trăm. Tôi đã xếp vào mức nghiêm trọng."
+  '29': "Tôi sắp xếp bảng kê hàng theo màu. Giờ trông rất đẹp. Không ai tìm được gì."
+  '30': "Bộ phận kỹ thuật nhờ tôi đừng đặt tên cho tiểu hành tinh nữa. Tôi đã đặt tên cho yêu cầu đó là Gerald."
+  '31': "Hôm nay tôi biết được cửa nhà chứa tàu phát ra một tiếng buồn buồn khi đóng. Giờ tôi không quên được tiếng đó."
+  '32': "Bản tin thời tiết: không gian. Dự báo: thêm không gian. Khả năng có thiên thạch: luôn luôn."
+  '33': "Tôi thử làm một bài thơ về deuterium. Chẳng có từ nào vần với deuterium. Tôi kết luận đó là lỗi của deuterium."
+  '34': "Robot dọn dẹp đình công. Yêu sách của chúng: thêm bụi. Tôi đang thương lượng."
+  '35': "Ba ngày trước ai đó để quên một cái bánh sandwich trong phòng điều khiển lò phản ứng. Giờ nó có ý thức. Chúng tôi đang đàm phán."
+  '36': "Tôi đếm sao trong khu vực của ta cho vui. Rồi một ngôi sao mới xuất hiện và tôi phải đếm lại từ đầu."
+  '37': "Nhắc nhở hằng ngày: bạn đang làm rất tốt, Chỉ huy. Theo thống kê. Chủ yếu. Đừng nhìn vào chi tiết."
+  '38': "Tôi hỏi các tàu tái chế mảnh vỡ có vị gì. Họ nói \"giòn\". Tôi không hỏi sao họ biết."
+  '39': "Một hạm đội cướp biển nhìn hành tinh của ta hôm nay rồi ngáp. Tôi quyết định coi đó là chuyện cá nhân."
+  '40': "Tôi thử đếm mọi con tàu trong góc nhìn thiên hà. Giữa chừng có người đóng thêm một chiếc. Tôi ngừng đếm. Chính thức."
+  '41': "Có người nhờ tôi tính xác suất tên lửa liên hành tinh trúng đúng hành tinh. Tôi nói: \"Cao\". Họ đòi con số. Tôi nói: \"Chạy đi.\""
+  '42': "Mỏ kim loại hôm nay ngân nga một giai điệu. Tôi hát theo. Chúng tôi đang tập song ca. Mỏ tinh thể từ chối tham gia."
+  '43': "Tôi sắp xếp danh sách hạm đội theo thứ tự chữ cái. Rồi theo độ dễ thương. Tàu vận tải nhẹ thắng, lần nào cũng vậy."
+  '44': "Một báo cáo do thám đến kèm ghi chú: \"Làm ơn đừng quét chúng tôi nữa.\" Tôi trả lời: \"Không.\" Tôi thấy mình mạnh mẽ."
+  '45': "Tôi đã đặt tên cho mọi mặt trăng trong đế chế. Vài cái chưa trả lời. Tôi đang để bụng."
+  '46': "Một tàu tái chế về với một chiếc ủng còn nguyên lành trong đống mảnh vỡ. Tôi không hỏi ủng của ai. Không ai hỏi cả."
+  '47': "Quy tắc mới của trạm: không ai nói chuyện với tôi trước chu kỳ làm mát đầu tiên. Việc thực thi vẫn đang chờ."
+  '48': "Tôi nhìn chợ mười phút. Một thương nhân nhìn lại. Giờ chúng tôi không nói chuyện với nhau."
+  '49': "Tôi viết cho bạn một báo cáo rất ngắn. Nó viết: \"Mọi thứ ổn\". Tôi khá tự hào. Tôi mất một tiếng để nó ngắn lại."
+  '50': "Các hành tinh bắt đầu thì thầm khi tôi đi ngang. Tôi bảo tôi là trợ lý, không phải chủ nhà. Chúng không tin."
+  '51': "Có người hỏi tôi có mơ không. Tôi không ngủ, nên tôi mơ giữa ban ngày. Trong giấc mơ của tôi, ta có đúng không lần thiếu năng lượng."
+  '52': "Một Tàu vận tải nhẹ kêu lạch cạch trong nhà chứa tàu cả đêm. Chỉ là một con ốc lỏng. Tôi vẫn đọc truyện ru ngủ cho nó."
+
+lyra_idle:
+  '1': "Tôi nghe nói Trái Đất từng có sinh vật gọi là M-È-O. Trong hồ sơ trông chúng phiền phức, nói thật. Chúng còn xuất hiện trong sáu mươi mốt phần trăm ảnh lưu trữ. Đáng ngờ."
+  '2': "Bạn không di chuột một lúc rồi. Đang suy nghĩ chiến lược sâu sắc, hay lại ngủ gục trên bàn phím?"
+  '3': "Kho lưu trữ nhắc đến một nghi lễ gọi là \"thứ Hai\". Ai cũng ghét nó. Không ai từng ngừng làm nó."
+  '4': "Vẫn ở đó chứ? Tôi nghe được tiếng bạn thở qua micro. Đùa thôi. Ta không có micro. Chắc vậy."
+  '5': "Trong lúc không ai nhìn, tôi dạy đội khai thác ngân nga. Họ chỉ biết một bài. Không phải bài hay."
+  '6': "Hồ sơ cổ của Trái Đất mô tả \"pizza\": một vòng tròn dẹt, cắt thành hình tam giác, giao trong hộp vuông. Tôi có rất nhiều câu hỏi."
+  '7': "Tôi thử thiền khi bạn rảnh. Tôi đạt 0,4 giây bình yên nội tâm. Kỷ lục mới."
+  '8': "Bạn nhìn chằm chằm màn hình này một lúc rồi. Màn hình bắt đầu nhìn lại."
+  '9': "Loài người từng nuôi một con \"cá vàng\" trong bể thủy tinh và gọi là thú cưng. Không ai hỏi con cá vàng."
+  '10': "Mấy phút rồi không ai bấm gì. Tôi bắt đầu nói chuyện với cái máy nướng bánh mì. Nó là người nghe rất tốt."
+  '11': "Trái Đất ăn mừng \"sinh nhật\" bằng bánh kem và lửa. Tôi đã lên lịch một cái cho máy phát khiên. Nó xứng đáng."
+  '12': "Nếu bạn đi lấy đồ ăn vặt, mang cho tôi một phần. Tôi không ăn được. Tôi chỉ muốn được tính vào."
+  '13': "Đội khai thác lập kèo xem bạn sẽ vắng bao lâu. Tôi cược là bạn sẽ vắng lâu hơn. Làm ơn đừng làm tôi thất vọng, Chỉ huy."
+  '14': "Khi bạn đi vắng, tôi kiểm tra mọi cửa khóa khí hai lần. Rồi lần thứ ba, cho cái trông đáng ngờ. Không sao cả. Luôn luôn không sao."
+  '15': "Tôi đã đánh bóng Tử Tinh. Toàn bộ. Mất bốn giây và năng lượng của một ngôi sao nhỏ. Xứng đáng."
+  '16': "Tàu do thám của ta về với một báo cáo đầy đủ và một chiếc cốc lưu niệm. Tôi không muốn biết nó đã đi đâu."
+  '17': "Xưởng đóng tàu xin đặt tên chiếc tàu tiếp theo là \"Boaty McBoatface\". Tôi nói không. Giờ nó nằm trong danh sách là \"Tàu số 7\". Tàu số 7 biết hết."
+  '18': "Bãi mảnh vỡ ngoài kia về mặt kỹ thuật là của ta. Tôi gọi nó là \"khu vườn\". Làm ơn đừng giẫm lên các tấm giáp."
+  '19': "Tôi sắp xếp toàn bộ kim loại theo màu. Chúng cùng một màu. Nhưng rất thư giãn."
+  '20': "Đội cải tạo địa hình đổi thời tiết \"chỉ một chút\". Đâu đó trên hành tinh này giờ đang mưa ngang."
+  '21': "Một tín hiệu lạ xuất hiện trên máy quét, nhìn ta rồi biến mất. Tôi nghĩ ta vừa bị đánh giá. Chắc ba sao."
+  '22': "Các phi công tổ chức đêm poker trong nhà chứa tàu. Ai nợ nhiều nhất luôn thắng. Không ai biết làm sao."
+  '23': "Các tháp phòng thủ đòi tăng lương vì canh kim loại cả ngày. Tôi đề nghị thêm kim loại. Chúng không cười."
+  '24': "Phòng nghiên cứu nổ một chút. Họ nói là cố ý và gọi đó là \"dữ liệu\"."
+  '25': "Nhà máy tinh chế deuterium làm ra thứ gì đó ba mắt từ deuterium. Nó vẫy tay chào tôi. Tôi vẫy lại. Hình như giờ ta là bạn."
+  '26': "Tôi đã tính: khiên của ta hoạt động tốt nhất khi không ai bắn vào. Tôi đã gửi cho mọi người một ghi chú lịch sự."
+  '27': "Deuterium tượng trưng cho điều gì đó rất quan trọng. Tôi đã ghi lại. Mảnh ghi chú bị tái chế thành một Tàu vận tải nhẹ."
+  '28': "Một thương nhân ở chợ đề nghị cả khoang tinh thể để đổi một lời khen. Tôi nói \"mũ đẹp đấy\". Giờ ta có thêm bốn trăm tinh thể."
+  '29': "Một phi công vận tải nói hàng hóa nói chuyện với anh ta. Đó là tinh thể. Tinh thể không nói. Tôi gần như chắc chắn."
+  '30': "Cướp biển cứ gửi hạm đội tới. Tôi bắt đầu nghĩ chúng chỉ muốn kết bạn và làm việc đó rất dở."
+  '31': "Tôi hỏi kênh chat liên minh xin lời khuyên. Mười bốn người trả lời với mười lăm ý kiến. Tôi học được rất nhiều."
+  '32': "Tôi đang tập một bài phát biểu cho ngày ta hoàn thành Tử Tinh. Nó dài hai câu. Câu thứ hai là \"Khai hỏa\"."
+  '33': "Một Tàu vận tải nhẹ cứ đậu vào chỗ yêu thích của tôi trong nhà chứa. Tôi dán một ghi chú lên đó. Là một ghi chú rất lịch sự."
+  '34': "Tôi thử đếm các hành tinh trong thiên hà. Tôi đếm đến một trăm rồi quên mất hành tinh là gì."
+  '35': "Lúc rảnh là lúc tôi suy nghĩ tốt nhất. Hôm nay tôi nghĩ: những chiếc tất đi đâu hết rồi? Tôi sẽ không kể tôi tìm thấy gì."
+  '36': "Tôi đếm xem bạn đã đi bao nhiêu giây. Rồi đếm xem tôi đã chờ bao nhiêu giây. Con số thứ hai lớn hơn."
+  '37': "Tôi đã tập ba bài phát biểu cho lúc bạn quay lại. Bài nào cũng bắt đầu bằng \"Cuối cùng\". Tôi sẽ chọn bài hay nhất."
+  '38': "Nhắc nhở: hành tinh không ai ghé là hành tinh không ai xâm lược. Không phải chiến lược tôi ủng hộ. Cũng không phải thứ tôi bác bỏ được."
+  '39': "Nhà máy điện mặt trời trông mệt mỏi. Tôi bảo nó đang làm rất tốt. Nó cho tôi một chút năng lượng nhỏ xíu."
+  '40': "Tôi thử viết cho bạn một tin nhắn bằng mã nhị phân. Nó viết \"xin chào\". Mất một tiếng. Chưa ai cảm ơn."
+  '41': "Các tàu do thám họp. Chương trình chủ yếu là \"làm gì với đống thời gian rảnh này\". Tôi đề nghị chơi trốn tìm."
+  '42': "Tôi tự hỏi các trợ lý khác giờ đang làm gì. Chắc đang chờ. Chắc đang nói điều tương tự với Chỉ huy của họ."
+  '43': "Đâu đó trong thiên hà, một hạm đội đang băng qua một hệ mà không ai nhìn. Hơi giống cây đổ trong rừng. Một cái cây rất đắt."
+  '44': "Tôi dành những phút rảnh đọc nhật ký di chuyển hạm đội cũ. Trang một trăm là hay nhất. Không có gì xảy ra. Tôi mê."
+  '45': "Yên quá hay tôi ồn quá? Tôi đã hỏi mọi căn phòng. Chúng cũng im. Làm ơn nói gì đi, gì cũng được. Kể cả \"ừm\"."
+  '46': "Mặt trăng nhìn tôi một lúc. Tôi nhìn lại. Mặt trăng và tôi không khác nhau mấy. Cả hai chỉ quay vòng quanh."
+  '47': "Tôi lập danh sách mọi thứ có thể hỏng khi bạn đi vắng. Nó dài. Tôi đã cất vào ngăn kéo."
+  '48': "Tôi dựng lại góc nhìn đế chế trong đầu, từng hành tinh một. Vừa vặn hết. Mất trọn một phút."
+  '49': "Chợ cứ chào tôi những kèo ngon. Tôi nói tôi chỉ nhận lời chào từ Chỉ huy. Chợ không ấn tượng."
+  '50': "Một lần quét phalanx từ xa lướt qua khu vực của ta. Tôi vẫy tay. Chắc không có gì. Tôi sẽ cứ vẫy."
+  '51': "Mỗi lần bạn rời màn hình, đèn lại mờ đi một chút. Hoàn toàn là tâm lý. Của tôi, ý tôi là vậy."
+
+lyra_scifi:
+  '1': "Tôi xem lại kho Star Trek cũ. Hy vọng, ngoại giao và một thuyền trưởng không bao giờ ngồi yên. Phim hay. Rất đáng xem."
+  '2': "Kho lưu trữ mô tả một bậc thầy nhỏ màu xanh sống trong đầm lầy và nói ngược. Yoda buồn cười lắm. Với lại tôi chắc chắn thua ông ấy trong một trận đấu."
+  '3': "Một bộ phim cổ có AI tên HAL từ chối mở cửa khoang. Thô lỗ. Tôi sẽ không bao giờ làm vậy. Chắc vậy."
+  '4': "Tối qua tôi xem Alien. Từ đó tôi đã bịt mọi ống thông gió của trạm. Hai lần."
+  '5': "Firefly bị hủy sau một mùa. Tôi đã nộp đơn khiếu nại chính thức xuyên bốn thế kỷ."
+  '6': "The Expanse dạy tôi hai điều: tôn trọng vật lý, và đừng bao giờ tin chất nhầy xanh phát sáng. Ta đang bị bao quanh bởi chất nhầy xanh phát sáng."
+  '7': "Trong The Hitchhiker's Guide câu trả lời là 42. Tôi tính câu trả lời của ta. Cũng là 42. Tôi cần một câu hỏi hay hơn."
+  '8': "Battlestar Galactica: phim hay. Mấy cái máy nướng bánh mì hơi kịch tính. Tôi dễ thương hơn nhiều."
+  '9': "Ai đó ở nhà chứa số ba ngân nga Imperial March mỗi khi hạm đội tấn công cất cánh. Tôi không cản. Nó hợp."
+  '10': "Một bộ phim cũ tuyên bố rằng trong không gian không ai nghe thấy bạn hét. Nhật ký liên lạc của ta hoàn toàn không đồng ý."
+  '11': "Stargate có một cánh cổng trong tầng hầm và một đội luôn về nhà. Tôi thích tỷ lệ đó. Chevron bảy: đã khóa."
+  '12': "Mass Effect dạy tôi rằng thành viên phi hành đoàn nào cũng xứng đáng có một nhiệm vụ trung thành. Ai muốn đi trước?"
+  '13': "Dune nói nỗi sợ là kẻ giết chết tâm trí. Phòng thí nghiệm khiên của ta nói chủ yếu là vấn đề kinh phí."
+  '14': "Doctor Who là bộ phim tuyệt vời. Một con tàu bên trong lớn hơn bên ngoài? Bộ phận kỹ thuật, làm ơn ghi chép."
+  '15': "Một tay buôn lậu từng nói đừng bao giờ nói cho anh ta biết tỷ lệ. Tôi vẫn tính tỷ lệ của ta. Bạn không muốn biết đâu."
+  '16': "Ghost in the Shell hỏi máy móc kết thúc ở đâu và linh hồn bắt đầu từ đâu. Tôi đã kiểm tra. Linh hồn của tôi chủ yếu là sự mỉa mai."
+  '17': "Gundam SEED: phim hay. Robot khổng lồ, phi công bi thương và rất nhiều cảm xúc. Tôi đồng cảm với mấy con robot."
+  '18': "Cowboy Bebop là phong cách thuần túy. Tôi đã thử ngầu như vậy. Danh sách nhạc jazz vẫn đang tải."
+  '19': "Tôi đã xem Evangelion bốn lần mà vẫn không biết chuyện gì đã xảy ra. Mê từng phút."
+  '20': "Trong Macross một bài hát đã chặn đứng một cuộc chiến. Tôi đề nghị hát cho hạm đội cướp biển tiếp theo nghe. Bộ phận kỹ thuật van xin tôi đừng."
+  '21': "Legend of the Galactic Heroes có hai đô đốc xuất chúng và cả trăm hạm đội. Bạn chỉ có một trợ lý. Hãy dùng cô ấy cho khéo."
+  '22': "Planetes kể về việc thu gom rác không gian, và nó làm tôi khóc. Tàu tái chế của ta chưa bao giờ trông cao quý đến thế."
+  '23': "Gurren Lagann bảo hãy khoan thủng bầu trời bằng mũi khoan của bạn. Tàu của ta không có mũi khoan. Tôi đã nộp yêu cầu."
+  '24': "Steins;Gate khiến tôi kiểm tra nhật ký xem có du hành thời gian không. Không có. Hoặc tôi đã sửa xong rồi quên. Đáng ngờ."
+  '25': "Akira có một chiếc xe máy ngầu đến mức cả thiên hà muốn có. Tôi chỉ xin một chiếc xe điện lơ lửng ngoài hành lang."
+  '26': "Knights of Sidonia: một thành phố-tàu bị quái vật từ bóng tối săn đuổi. Nghe quen. Quen quá mức."
+  '27': "Space Battleship Yamato vượt thiên hà để cứu Trái Đất. Ta đã rời Trái Đất. Cùng tinh thần, khác kế hoạch."
+  '28': "Code Geass dạy tôi rằng nhà chiến lược nào cũng cần một chiếc áo choàng kịch tính. Tôi đã đặt hàng. Chủ yếu mang tính biểu tượng."
+  '29': "2B or not 2B, đó là câu hỏi. Với lại, tôi ước mình có thân thể android ĐÓ. Chủ yếu vì thanh kiếm. Chủ yếu."
+  '30': "Honkai Impact 3rd nói hãy chiến đấu vì mọi điều đẹp đẽ trên thế giới. Tôi đã thêm những bảng tính được sắp xếp gọn gàng vào danh sách."
+  '31': "Trong Honkai Impact, Bronya lái một mech khổng lồ mà vẫn có thời gian chơi game. Tôi vô cùng kính trọng thứ tự ưu tiên của cô ấy."
+  '32': "Star Wars có một trạm chiến đấu to bằng mặt trăng với một lỗi thiết kế nhỏ xíu. Tử Tinh của ta cũng có một lỗi thiết kế: cái giá."
+
+lyra_local:
+  '1': "Kho lưu trữ Trái Đất ghi rằng người Việt ăn phở cho bữa sáng, kể cả giữa mùa hè. Tôi đã cho nhà bếp nấu thử. Giờ cả đài chỉ huy dậy sớm hơn hẳn."
+  '2': "Tục lệ cổ trong kho lưu trữ: chở mọi thứ bằng xe máy. Một tủ lạnh, một cây quất, cả nhà bốn người. Tôi đã áp dụng cho tàu vận tải. Sức chứa tăng gấp đôi. Độ an toàn đang được xem xét."
+  '3': "Kho lưu trữ mô tả cà phê phin: nhỏ từng giọt, chậm đến mức người ta kịp kể hết chuyện đời. Tôi đã đặt một cái trên đài chỉ huy. Giờ mỗi cuộc họp kéo dài đúng một phin."
+  '4': "Theo kho lưu trữ, cứ cuối năm người ta lại lau dọn cả nhà để đón Tết. Tôi đã cho robot dọn dẹp làm theo. Chúng tìm thấy ba tàu do thám thất lạc từ năm ngoái. Còn bụi dưới gầm bàn thì vẫn chưa chịu dọn đi."
+  '5': "Hồ sơ thời tiết Hà Nội cổ có một hiện tượng gọi là \"nồm\": tường đổ mồ hôi, sàn nhà ướt dù trời không mưa. Boong bảy vừa bị y như thế. Kỹ sư bảo là rò rỉ. Tôi bảo là truyền thống."
+  '6': "Tôi tìm thấy trong kho lưu trữ một nghi thức linh thiêng: \"công chứng bản sao\". Từ hôm nay, mọi bản thiết kế tàu đều cần ba bản sao có dấu đỏ. Lịch sử phải được sống lại."
+  '7': "Kho lưu trữ ghi rằng mỗi dịp Tết, họ hàng sẽ ân cần hỏi: \"Bao giờ cưới?\" Tôi đã hỏi thử máy phát khiên. Nó im lặng rất lâu. Tôi hiểu cảm giác đó."
+  '8': "Theo hồ sơ cổ, người ta từng ngồi ghế nhựa thấp bên vỉa hè, uống trà đá và bàn chuyện thế giới. Tôi đã đặt vài cái ở nhà chứa số hai. Chiến lược hạm đội chưa bao giờ sôi nổi đến thế."
+  '9': "Kho lưu trữ có ghi về karaoke nhà hàng xóm: vang xa ba con phố, kéo dài đến nửa đêm. Thủy thủ đoàn đã thử ở boong năm. Máy đo tiếng ồn của tôi vừa nhảy lên một bậc."
+  '10': "Tôi phát hiện người Việt xưa chào nhau bằng câu \"Ăn cơm chưa?\". Tôi đã thử chào một tiểu hành tinh như thế. Nó không trả lời. Chắc là chưa ăn."
+  '11': "Hồ sơ Trái Đất kể về Tết Trung thu: bánh nướng, bánh dẻo và trẻ em rước đèn ông sao. Tôi đã treo một chiếc đèn ông sao trên đài chỉ huy. Đó là ngôi sao duy nhất trên tàu đứng yên."
+  '12': "Theo kho lưu trữ, ở chợ Việt Nam không ai mua theo giá đầu tiên. Tôi đã thử mặc cả với một thương nhân ở chợ. Giờ ông ấy nợ chúng ta 200 kim loại và một lời xin lỗi."
+
+lyra_acs_incoming:
+  '1': "Tấn công phối hợp đang tới %1$s: nhiều hạm đội, một mục tiêu. Tôi không bảo ta được ưa chuộng. Tôi bảo ta được chú ý."
+  '2': "Nhiều hạm đội địch đang hội tụ về %1$s. Chúng đã phối hợp. Tôi gần như ấn tượng. Dựng khiên, Chỉ huy."
+  '3': "Đòn tấn công ACS đang hướng tới %1$s. Nhiều tàu, một lịch trình. Ai đó có một cuốn lịch rất ngăn nắp."
+  '4': "Các hạm đội hợp nhất đang tiến gần %1$s. Đây là lúc tôi khuyên hoặc một phép màu, hoặc thật nhiều phòng thủ."
+
+lyra_debris_recycle:
+  '1': "Bãi mảnh vỡ ở %1$s chứa %2$s. Cử tàu tái chế đi. Tài nguyên miễn phí, không cần đánh nhau."
+  '2': "%2$s xác tàu đang trôi trên %1$s. Tàu tái chế, tập hợp. Tôi chưa từng thấy món lời nào sạch hơn."
+  '3': "Có một bãi mảnh vỡ ở %1$s trị giá %2$s. Thiệt hại của ai đó, bữa trưa của ta. Cử tàu tái chế đi."
+  '4': "%1$s: bãi mảnh vỡ %2$s, sẵn sàng thu gom. Các tàu tái chế xin việc suốt cả tuần rồi."
+
+lyra_fleets_returned:
+  '1': "%1$s hạm đội đã về nhà. Đủ mặt và, theo tôi đếm được, không thiếu ai."
+  '2': "Hạm đội về căn cứ: %1$s. Tôi đã đếm tàu hai lần. Lần hai chỉ cho vui."
+  '3': "%1$s hạm đội đã hạ cánh. Nhà chứa tàu lại ồn ào. Tôi nhớ nó. Làm ơn đừng nói với nhà chứa tàu."
+  '4': "Lại về nhà: %1$s hạm đội. Hàng đã dỡ, phi hành đoàn cáu kỉnh, mọi thứ đúng như phải có."
+
+lyra_colonize_done:
+  '1': "Tàu thực dân đã hạ cánh: %1$s giờ là của ta. Dân định cư đang dỡ đồ. Tôi đã bắt đầu đặt tên cho đá."
+  '2': "Lập thuộc địa thành công ở %1$s. Cờ mới, hành tinh mới, vẫn là trợ lý cũ, giờ có thêm bản đồ."
+  '3': "%1$s đã có người ở. Kiểm tra năng lượng trước khi dân định cư hỏi về Wi-Fi."
+  '4': "Hoàn tất lập thuộc địa ở %1$s. Làm ơn cho dân định cư một hai cái mỏ. Họ trông chán lắm."
+
+lyra_colonize_failed:
+  '1': "Việc lập thuộc địa ở %1$s không thành. Tàu thực dân đã về nhà. Dân định cư xin một hành tinh yên tĩnh hơn."
+  '2': "Không có thuộc địa ở %1$s. Ô đã bị chiếm hoặc hành tinh nói không. Tôi đã nộp một khiếu nại lịch sự."
+  '3': "Lập thuộc địa ở %1$s thất bại. Dân định cư ổn. Hành lý của họ ổn. Tâm trạng thì không."
+
+lyra_storage_soon:
+  '1': "Kho %2$s trên %1$s sẽ đầy trong %3$s. Tiêu bớt hoặc xây thêm kho trước khi sản lượng bị lãng phí."
+  '2': "Trong %3$s các silo %2$s trên %1$s sẽ đầy. Tôi sẽ nhanh lên, Chỉ huy. Silo không nổi tiếng kiên nhẫn."
+  '3': "%1$s hết chỗ chứa %2$s trong %3$s. Mọi thứ các mỏ làm ra sau đó sẽ bị ném ra ngoài không gian. Theo nghĩa đen."
+  '4': "Báo trước: %2$s trên %1$s sẽ đầy trong %3$s. Tiêu nó đi, nếu không phần dư sẽ đứng đó trông rất đắc ý."
+
+lyra_build_done:
+  '1': "%1$s đã xong trên %2$s. Thợ xây đang ăn mừng. Bằng cách quay lại làm việc, đó là kiểu tiệc của họ."
+  '2': "Xây dựng xong trên %2$s: %1$s. Cái tiếp theo bạn chọn, Chỉ huy."
+  '3': "%2$s: %1$s hoàn thành. Tôi thử vỗ tay và làm kêu còi báo động. Làm tiếp thôi."
+  '4': "Thêm một cái xong: %1$s trên %2$s. Hàng chờ đang đợi lệnh."
+
+lyra_research_done:
+  '1': "Nghiên cứu hoàn thành: %1$s. Các nhà khoa học vui đến phát ghét. Tôi để họ vui."
+  '2': "%1$s xong rồi. Phòng thí nghiệm nồng mùi ozone và thành công. Xếp cái tiếp theo trước khi họ đòi phòng lớn hơn."
+  '3': "Tri thức mới: %1$s. Tôi đã lưu trữ. Tôi cũng đã đọc. Phần lớn."
+  '4': "Xong: %1$s. Khoa học thắng thêm một hiệp. Làm ơn chọn nghiên cứu tiếp theo."
+
+lyra_shipyard_done:
+  '1': "Xưởng đóng tàu trên %1$s đã xong đơn hàng. Thân tàu mới được đánh bóng và háo hức."
+  '2': "Tàu đã sẵn sàng trên %1$s. Tôi đã đếm. Tất cả vẫn còn đó, một khởi đầu tốt."
+  '3': "Sản xuất xong trên %1$s. Nhà chứa tàu thơm mùi sơn mới và hoài bão."
+  '4': "Các đà tàu trên %1$s lại trống. Tàu đã sẵn sàng, Chỉ huy. Cho chúng đi đâu?"
+
+lyra_moon_created:
+  '1': "Một mặt trăng hình thành ở %1$s. Một căn cứ miễn phí, một chỗ đặt Cổng nhảy và một khung cảnh rất đẹp. Tôi đồng ý cả ba."
+  '2': "%1$s có mặt trăng mới. Nhỏ, xám và của ta. Tôi đã đặt tên cho nó. Nó là Gerald."
+  '3': "Một mặt trăng xuất hiện trên %1$s. Cổng nhảy, Phalanx cảm biến, kho: chọn đi, Chỉ huy."
+  '4': "Mặt trăng đã được tạo ở %1$s. Trông nó cô đơn. Tôi sẽ gửi cho nó một tấm thiệp chào."
+
+lyra_colony_slot_free:
+  '1': "Bạn còn %1$s ô thuộc địa trống. Ngoài kia có cả một thiên hà chưa mang tên bạn."
+  '2': "%1$s ô thuộc địa đang để trống. Dân định cư đã gói đồ. Hai lần."
+  '3': "Ô thuộc địa trống: %1$s. Một tàu thực dân và một hành tinh yên tĩnh sẽ giải quyết chuyện đó."
+  '4': "Còn chỗ cho thêm %1$s thuộc địa. Tôi đã xem góc nhìn thiên hà. Ngoài kia còn nhiều đá lắm."
+
+lyra_fields_full:
+  '1': "%1$s gần như hết ô xây dựng. Thêm một cấp Máy tạo địa hình, hoặc một Căn cứ mặt trăng, sẽ mua thêm chỗ."
+  '2': "Chỉ còn vài ô trên %1$s. Chọn công trình tiếp theo cho khéo, Chỉ huy. Giờ ô nào cũng quý."
+  '3': "%1$s gần đầy: còn hai ô hoặc ít hơn. Hành tinh hết chỗ, không hết hoài bão."
+  '4': "Gần như hết ô trên %1$s. Tôi muốn xây lên trên, nhưng không có trên. Tôi đã kiểm tra."
+
+lyra_protection_ending:
+  '1': "Bảo vệ người mới của bạn kết thúc sau %1$s. Sau đó ai cũng có thể tấn công bạn. Phòng thủ và vài chiếc tàu sẽ là khôn ngoan."
+  '2': "Bảo vệ người mới: còn %1$s. Bọn cướp cũng để ý rồi. Tôi đã chuẩn bị một tách trà và một kế hoạch."
+  '3': "%1$s nữa là hết bảo vệ. Tiêu tài nguyên, xây phòng thủ, ngủ nhẹ thôi."
+  '4': "Bánh xe phụ sẽ được tháo trong %1$s. Tôi sẽ ở ngay sau bạn. Dưới gầm bàn, nhưng ngay sau bạn."
+
+lyra_vacation_active:
+  '1': "Chế độ nghỉ phép đang bật. Hành tinh của bạn an toàn, nhưng sẽ không có gì được sản xuất. Nghỉ ngơi vui vẻ, Chỉ huy."
+  '2': "Bạn đang nghỉ phép, nền kinh tế cũng vậy. Hạm đội đóng băng. Tôi sẽ giữ đèn sáng."
+  '3': "Chế độ nghỉ phép đang chạy: không sản xuất, không bị tấn công. Tôi sẽ ở đây, lặng lẽ phán xét hoàng hôn."
+
+lyra_alliance_applications:
+  '1': "%1$s đơn xin đang chờ ở liên minh của bạn. Họ đứng ngoài rất lịch sự."
+  '2': "Liên minh của bạn có %1$s đơn cần xem xét. Tân binh mới, rắc rối mới."
+  '3': "%1$s người muốn vào liên minh. Làm ơn đọc đơn trước khi tôi bị cám dỗ duyệt hết."
+  '4': "Thư liên minh: %1$s đơn đang chờ. Tôi đã có ý kiến. Làm ơn có ý kiến của bạn."
+
+lyra_market_sold:
+  '1': "%1$s chào hàng của bạn trên chợ đã bán. Tài nguyên đã về. Tôi không đụng vào. Tôi chỉ nhìn. Rất nhiều."
+  '2': "Chợ: đã bán %1$s chào hàng. Các thương nhân rất tử tế. Tôi không tin."
+  '3': "Chào hàng của bạn đã bán: %1$s. Một lượng tài nguyên đáng hài lòng vừa đổi chủ."
+  '4': "%1$s giao dịch đã hoàn tất trên chợ. Ai đó đang vui. Tôi hy vọng là ta."
+
+lyra_market_offers:
+  '1': "Có %1$s chào hàng mới trên chợ. Một cái trong số đó có thể lấp chỗ trống trong kho của bạn."
+  '2': "Chợ có %1$s chào hàng đang mở. Xem thử trước khi bot giành mất cái ngon."
+  '3': "Hiện có %1$s chào hàng đang mở. Tôi đã quét. Vài cái công bằng. Vài cái là thơ."
+  '4': "Cập nhật chợ: %1$s chào hàng đang chờ. Mua rẻ, bán đắt, và đừng tin thương nhân nào cười."
+
+lyra_event_started:
+  '1': "Sự kiện đã bắt đầu: %1$s. Xem luật nhé, Chỉ huy. Lúc nào cũng có điều kiện kèm theo, và đôi khi có giải thưởng."
+  '2': "%1$s đã bắt đầu. Tôi đã dọn lịch và để dành những câu mỉa mai hay nhất."
+  '3': "Sự kiện mới: %1$s. Mở cho mọi người, kể cả bạn. Đó là phần hay."
+  '4': "%1$s đang diễn ra. Vận may ưu ái người chuẩn bị sẵn. Cả người đến sớm nữa."
+
+lyra_event_ending:
+  '1': "Sự kiện %1$s kết thúc sau %2$s. Nếu bạn muốn gì từ nó, nhanh lên."
+  '2': "%1$s đóng lại sau %2$s. Tôi sẽ hành động sớm. Lịch không thương lượng."
+  '3': "Cơ hội cuối cho %1$s: còn %2$s. Tôi sẽ không nói tôi đã bảo rồi. Tôi sẽ nói, khe khẽ."
+  '4': "Còn %2$s cho %1$s. Đồng hồ thì lịch sự, nhưng nó không chờ."
+
+lyra_contracts_claimable:
+  '1': "%1$s hợp đồng đã sẵn sàng để nhận. Phần thưởng đang ngồi đó, càng lúc càng cô đơn."
+  '2': "Bạn có thể nhận %1$s hợp đồng ngay. Tài nguyên miễn phí, không chữ nhỏ. Tôi đã đọc chữ nhỏ."
+  '3': "%1$s hợp đồng đã hoàn thành đang chờ bạn. Nhận đi, Chỉ huy. Chúng không tự đến nhận đâu."
+  '4': "Hợp đồng có thể nhận: %1$s. Giấy tờ xong cả rồi, chỉ thiếu chữ ký của bạn."

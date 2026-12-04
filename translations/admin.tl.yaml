@@ -2307,3 +2307,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Delay ng Battle Hall"
 se_battlehall_delay_info: "Oras na nakatago ang isang laban pagkatapos matapos bago ito lumabas sa Battle Hall (default 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA naka-enable"
+se_lyra_enabled_info: "Text-only na adjutant na nagkokomento sa imperyo: mga atake, scan, laban, tips at paminsan-minsang komento. Pwede itong hinaan o patayin ng mga manlalaro sa settings nila. Kapag off: nakatago siya."

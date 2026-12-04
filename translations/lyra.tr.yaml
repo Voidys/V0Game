@@ -1,0 +1,607 @@
+# LYRA, isteğe bağlı yaver (evren özelliği "lyra_enabled"): Türkçe satırları, her konu için bir harita.
+# Domain LYRA, $LNG->includeData(['LYRA']) ile yüklenir. Yer tutucular sprintf biçimindedir:
+# %1$s = gezegen, %2$s = kaynak, yalnızca izin verilen konularda. LYRA bir addır ve asla çevrilmez.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "LYRA'yı gönder"
+lyra_ui_dismiss: "Kapat"
+lyra_ui_got_it: "Anladım"
+lyra_ui_settings_link: "LYRA ayarları"
+lyra_ui_title: "LYRA'dan mesaj, yaverin"
+lyra_ui_cat_threats: "Tehditler"
+lyra_ui_cat_threats_help: "Sana yönelen düşman filoları, ittifak saldırıları ve roketler, bir de düşman sondaları."
+lyra_ui_cat_combat: "Savaş"
+lyra_ui_cat_combat_help: "Savaş sonuçları, toplamaya değer enkaz alanları ve saldırı öncesi ipuçları."
+lyra_ui_cat_fleets: "Filolar"
+lyra_ui_cat_fleets_help: "Eve dönen filolar, keşif sonuçları, gelen nakliyeler ve kolonileştirmeler."
+lyra_ui_cat_economy: "Ekonomi"
+lyra_ui_cat_economy_help: "Enerji açıkları ve gezegenlerinde dolu ya da yakında dolacak depolar."
+lyra_ui_cat_construction: "İnşaat"
+lyra_ui_cat_construction_help: "Biten binalar, araştırmalar ve gemiler, bir de boşta kalan kuyruklar."
+lyra_ui_cat_empire: "İmparatorluk"
+lyra_ui_cat_empire_help: "Yeni koloniler ve aylar, boş koloni yuvaları, dolu gezegenler, koruma ve tatil."
+lyra_ui_cat_community: "Topluluk"
+lyra_ui_cat_community_help: "İttifak başvuruları, pazar satışları ve teklifleri, etkinlikler ve sözleşmeler."
+lyra_ui_cat_briefing: "Dönüş özeti"
+lyra_ui_cat_briefing_help: "Sen yokken olanların kısa özeti."
+lyra_ui_cat_reactions: "Tepkiler"
+lyra_ui_cat_reactions_help: "İptal edilen inşaatlara, adı değişen ya da terk edilen gezegenlere ve yeni ittifaklara yorumlar."
+lyra_ui_cat_smalltalk: "Sohbet"
+lyra_ui_cat_smalltalk_help: "Selamlamalar, gece notları, bayramlar ve açtığın sayfalara yorumlar."
+lyra_ui_cat_random: "Rastgele sözler"
+lyra_ui_cat_random_help: "Ara sıra fıkralar, film göndermeleri ve Dünya arşivinden bilgiler."
+lyra_ui_cat_idle: "Boşta sözleri"
+lyra_ui_cat_idle_help: "Bir süre boşta kalınca söylenen bir söz."
+lyra_ui_group_info: "Bilgilendirici"
+lyra_ui_group_chatter: "Gevezelik"
+lyra_ui_preset_label: "Hazır ayar"
+lyra_ui_preset_off: "Kapalı"
+lyra_ui_preset_informative: "Yalnızca bilgi"
+lyra_ui_preset_balanced: "Dengeli"
+lyra_ui_preset_chatty: "Konuşkan"
+lyra_ui_preset_everything: "Hepsi"
+lyra_ui_preset_custom: "Özel"
+lyra_ui_gap_label: "Gevezelik arası"
+lyra_ui_gap_help: "İmparatorluk raporları asla ertelenmez."
+lyra_ui_minutes: "%1$s dk"
+lyra_ui_history: "Son mesajlar"
+lyra_ui_history_empty: "Henüz mesaj yok."
+lyra_ui_briefing_title: "Sen yokken"
+lyra_ui_briefing_attacks: "Gezegenlerine %1$s saldırı"
+lyra_ui_briefing_battles: "%1$s savaş yapıldı"
+lyra_ui_briefing_expeditions: "%1$s keşif seferi döndü"
+lyra_ui_briefing_fleets: "%1$s filo döndü"
+lyra_ui_briefing_builds: "%1$s bina bitti"
+lyra_ui_briefing_research: "%1$s araştırma bitti"
+lyra_ui_briefing_resources: "Yaklaşık %1$s kaynak üretildi"
+lyra_ui_link_overview: "Genel Bakış"
+lyra_ui_link_report: "Rapor"
+lyra_ui_link_galaxy: "Galaksi"
+lyra_ui_link_resources: "Kaynaklar"
+lyra_ui_link_buildings: "Binalar"
+lyra_ui_link_research: "Araştırma"
+lyra_ui_link_shipyard: "Tersane"
+lyra_ui_link_fleet: "Filo"
+lyra_ui_link_alliance: "İttifak"
+lyra_ui_link_market: "Pazar yeri"
+lyra_ui_link_events: "Etkinlikler"
+lyra_ui_link_contracts: "Sözleşmeler"
+lyra_ui_link_messages: "Mesajlar"
+lyra_ui_in: "%1$s sonra"
+lyra_ui_status_1: "Tüm sistemler normal. Çoğunlukla."
+lyra_ui_status_2: "Hiçbir şey yanmıyor. İki kez baktım."
+lyra_ui_status_3: "Hazır bekliyorum, Komutan."
+lyra_ui_status_4: "Her cephe sessiz. Güvenmiyorum."
+lyra_ui_status_5: "Sensörler yeşil. Kahve makinesi sarı."
+lyra_ui_status_6: "Alarm yok. Meşgul görünmeyi çalışıyorum."
+lyra_ui_status_7: "Sen bakmak zorunda kalma diye gökyüzünü izliyorum."
+lyra_ui_status_8: "Her şey kontrol altında. Güya."
+
+lyra_attack:
+  '1': "Düşman filosu %1$s yönünde yaklaşıyor. Sorun yok. Her şey yolunda. Panik halimi kalkan jeneratörlerine yönlendiriyorum."
+  '2': "KIRMIZI ALARM. Pardon. Kırmızı alarm. Biri kötü niyetle ve açıkçası daha da kötü bir görgüyle %1$s üzerine uçuyor."
+  '3': "%1$s üzerine saldırı geliyor! Sert bir uyarı mesajı hazırladım. Sözler işe yaramazsa diye savunmayı da silahlandırdım."
+  '4': "Düşman filosu %1$s gezegenine yaklaşıyor. Öneri: kalkanlar yukarı, kargo saklansın, yaver masanın altına."
+  '5': "%1$s üzerine saldırı yaklaşıyor. Paniklemiyorum. Sadece her yöne aynı anda çok hızlı hesap yapıyorum."
+  '6': "%1$s üzerine düşman filosu geliyor. Toplarını saydım. Sonra kendi iyiliğim için saymayı bıraktım."
+  '7': "Komutan! Biri %1$s için geliyor ve önceden aramadı. Kaba. Ve tehlikeli. Çoğunlukla tehlikeli."
+  '8': "%1$s için saldırı uyarısı. Filo ayrılabiliyorsa tam zamanı. Gezegenler ayrılamıyor. Kontrol ettim."
+  '9': "Düşman gemileri %1$s yolunda. Üç planım var: savunmak, tahliye etmek ve ayın arkasına saklanmak. İlk ikisini öneririm."
+  '10': "Düşmanlar %1$s üzerine geliyor. Depoda ne varsa onun peşindeler. Harca ya da uçurup kurtar, Komutan."
+
+lyra_missile:
+  '1': "%1$s üzerine roketler geliyor! Onları durduramam. Sadece çok yüksek sesle söyleyebilirim: ROKETLER GELİYOR."
+  '2': "Gezegenler Arası Roketler %1$s yolunda. Yakalayıcı Roketler lazım, Komutan, varsa. Kahveni ben tutarım."
+  '3': "%1$s üzerine roketler geliyor. Çarpma zamanını ve kaygı seviyemi hesapladım. İkisi de ürkütücü derecede kesin."
+  '4': "Biri %1$s üzerine roket attı. Bildiğim hiçbir dilde bu bir selamlama değil, ve birkaç dil biliyorum."
+
+lyra_spied_on:
+  '1': "%1$s üzerinde taranmışız. Biri vitrine bakıyor, Komutan. Kapıları kilitle ya da değerli şeyleri taşı."
+  '2': "Sonda alarmı: biri %1$s üzerine uzun uzun baktı. Bakmayı genelde ziyaret takip eder."
+  '3': "Biri %1$s üzerine göz atmış. Kaba. İpucu: savunmayı güçlendir ya da filoyu onlar dönmeden uçur."
+  '4': "%1$s üzerinde taranmışız. El salladım. Sanırım karşılık vermediler."
+  '5': "Biri artık %1$s üzerinde ne olduğunu biliyor. Umdukları kadar olmadığından emin olalım."
+
+lyra_combat_won:
+  '1': "Savaşı kazandık, Komutan. Birkaç gemi eksik ama saha bizim. Bununla yetinirim."
+  '2': "Zafer, yalnızca mütevazı bir faturayla. Raporu parlattım ve köprü duvarına astım."
+  '3': "Kazandık. Bizimkilerden birkaçı eve dönmedi, adlarını not ettim. Sessizce."
+  '4': "İyi sonuç. Mükemmel değil ama iyi. Mürettebat kutluyor, ben de bir fazladan kahve payını onayladım. Sadece bir tane."
+  '5': "Bir savaş daha kazanıldı. Filo bu işte iyice ustalaşıyor, Komutan. Sen de."
+
+lyra_combat_won_costly:
+  '1': "Kazandık ama bize çok pahalıya patladı. Çok uzun bir faturayla gelen bir zafer."
+  '2': "Savaş kazanıldı. Birçok gemi dönemedi. Sessizce zafer sayıyorum."
+  '3': "Bedeli olan bir zafer. Bir dahaki sefere birkaç top daha mı, yoksa önce bir Casus Sondası mı?"
+  '4': "Sahayı tuttuk ve bunu yaparken bir sürü gövde kaybettik. Değer miydi? Hâlâ hesaplıyorum."
+
+lyra_combat_triumph:
+  '1': "Çok sertti, Komutan. Onlara kimin kral olduğunu gösterdin. Bu raporu çerçeveletiyorum."
+  '2': "Filoları gururla geldi, enkaz olarak gitti. Geri Dönüşümcüler, ne yapacağınızı biliyorsunuz."
+  '3': "O savaşı üç kez yeniden izledim. Araştırma için. Çoğunlukla keyif için."
+  '4': "Tam bir yok oluş ve her gemimiz eve döndü. Onlara üzülürdüm ama kontrol ettim, üzülmüyorum."
+  '5': "Dışarıda bir yerde biri şu an çok öfkeli bir mesaj yazıyor. Umarım bize yazıyordur."
+  '6': "Zafer, Komutan. Kaybımız yok. Kibirlenmemek için çok uğraşıyorum. Başaramıyorum."
+
+lyra_combat_crushed:
+  '1': "Bu... çok enkazdı. Bizim enkazımız. Buna öğretici bir deneyim diyelim."
+  '2': "Raporu iki kez okudum. İkinci seferde daha iyi olmuyor."
+  '3': "Bir filo kaybettik, bilgelik kazandık. Kur berbattı."
+  '4': "Bir dahaki sefere önce bir Casus Sondası. Ya da simülatör. Ya da kelimenin tam anlamıyla herhangi bir şey."
+  '5': "Ağlamıyorum. Sensörler sızdırıyor. Hepsi."
+  '6': "O gemilerin sigortası var mıydı diye bakacağım. Ayrıca telsize cevap vermiyorlar."
+
+lyra_combat_bloodbath:
+  '1': "Orada kimse kazanmadı. Enkaz alanı kazandı. Çok mutlu görünüyor."
+  '2': "İki taraf da önemli ne varsa kaybetti. Geri Dönüşümcüler parti veriyor."
+  '3': "Bu bir savaş değildi, yıkım yarışmasıydı. Herkes finale kaldı."
+  '4': "Çok gemi, çok enkaz. Biri bana ihtiyaç duyarsa, enkazı sayıyor olacağım. Biraz sürer."
+
+lyra_defense_held:
+  '1': "Geldiler, ateş ettiler, eli boş gittiler. Savunma tuttu, Komutan!"
+  '2': "Saldırı püskürtüldü. O savunmayı kim kurduysa madalyayı hak ediyor. Sendin. İşte madalyan."
+  '3': "Akıncılar gezegenimizden sekti. Raporlarını okumak isterdim. Sanırım kısadır."
+  '4': "Savunma tuttu. Saldırganlar bunu yaverlerine açıklamak zorunda kalacak."
+  '5': "Saldırıya uğradık ve gezegen ayakta kaldı. Bir planın öylece durup işe yaramasına bayılıyorum."
+
+lyra_transport:
+  '1': "%1$s için bir nakliye geliyor. Bedava kaynak! Ya da çok ayrıntılı bir tuzak. Ben iyimserliği seçiyorum."
+  '2': "%1$s için bir teslimat geliyor. İniş pistini temizledim ve heyecanlı değilmişim gibi davrandım."
+  '3': "Biri %1$s için kargo gönderiyor. Biri bizi seviyor. Not al. Aslında ben çoktan aldım."
+  '4': "%1$s için bir nakliye geliyor. İki kez tuzak taraması yaptım. Hâlâ hediye gibi görünüyor."
+  '5': "%1$s için dost elden kargo. Bir teşekkür notu hazırladım. Sadece biraz alaycı."
+
+lyra_first_colony:
+  '1': "%1$s bizim! İlk kolonimiz. Kayalarından üçüne şimdiden isim verdim. Hangileri olduğunu sorma."
+  '2': "İlk koloni kuruldu: %1$s. Bir gezegen ev, iki gezegen imparatorluk. Haritayı çok küçük bir bayrakla güncelliyorum."
+  '3': "İlk kolonimiz %1$s'e hoş geldin. Yerleşimciler eşyalarını açıyor. Buradaki kayaların beklenenden küçük olmadığını varsayıyorum."
+  '4': "%1$s yerleşime açıldı. Komutan, resmen bir imparatorluğuz. Minicik bir tanesi. Hırslı."
+
+lyra_new_colony:
+  '1': "%1$s kolonileştirildi. Bu gidişle daha büyük bir haritaya ve bir zama ihtiyacım olacak."
+  '2': "Yeni koloni: %1$s. Yerleşimciler Wi-Fi var mı diye sordu. Var dedim. Lütfen biraz Wi-Fi kur."
+  '3': "%1$s üzerine bayrak dikildi. Bayrak biraz eğri. Bunu sevimli bulmayı seçiyorum."
+  '4': "%1$s yerleşime açıldı. Evrakı hallettim, birkaç kayaya isim verdim ve yerleşimcilere mutlu olmalarını emrettim."
+  '5': "Bir dünya daha: %1$s. Galaksi haritası bize benzemeye başladı. Memnunum ve biraz başım dönüyor."
+
+lyra_expedition_loot:
+  '1': "Keşif seferi bir şeyler getirdi, Komutan! Bir raf boşalttım. Bir de ikincisini, her ihtimale karşı."
+  '2': "Filo orada bir şey buldu. Gerçek bir buluntu. Bir dakikaya ihtiyacım olabilir."
+  '3': "Keşifte nadir buluntu! Karanlık bu kez bir şey geri verdi. Tarihi not alıyorum."
+  '4': "Keşif raporu: kargo, çok makbul, hafif parlıyor. Mürettebata yalamamasını söyledim."
+  '5': "Dolu ambarlar ve bir hikâyeyle döndüler. Önce hikâyeyi istedim."
+
+lyra_expedition_failed:
+  '1': "Keşif seferi eli boş döndü. Mürettebat manzaranın güzel olduğunu söylüyor. Ben manzaranın bedava olduğunu söylüyorum."
+  '2': "Keşif başarısız. Kaptanı bundan söz etmememi istedi. Söz ediyorum."
+  '3': "Keşifte hiçbir şey bulunamadı. Tek bir kırıntı bile. Hoş geldin pankartını bile hazırlamıştım."
+  '4': "Keşif seferi eli boş döndü. Mürettebat bir taş getirdi. Değerli bir taş değil. Yine de ona isim verdiler."
+  '5': "Keşif raporu: hiçbir şey. Ne kaynak, ne gemi, düzgün bir hikâye bile yok. Derin uzay vermeye niyetli değildi."
+  '6': "Gemilerimiz ya depoları hayal kırıklığıyla dolu döndü ya da hiç dönmedi. Tekrar dene, Komutan. Karanlığın keyfi yok."
+
+lyra_energy:
+  '1': "%1$s ürettiğinden fazla enerji harcıyor. Madenler mum ışığında çalışıyor. Lütfen bir santral kur."
+  '2': "%1$s üzerinde enerji açığı var. Yardım olsun diye kendi ekran koruyucumu kapattım. Yaramadı."
+  '3': "%1$s son damlalarla ve iyi niyetle çalışıyor. Çoğunlukla son damlalarla."
+  '4': "Komutan, %1$s yine karanlıkta. Kötü yönetim demiyorum. Elektrik şebekesi diyor."
+  '5': "%1$s için enerji raporu: negatif. Yönetim raporu: beklemede. Nazik davranıyorum."
+  '6': "%1$s için sana bir şema çizdim, Komutan: santraller enerji üretir, madenler enerji yer. Netlik olsun diye pastel boya kullandım."
+  '7': "%1$s üzerinde cesur bir strateji, Komutan: üretimden fazla tüketici. Tarihçiler buna cesaret diyecek. Mühendislerin başka kelimeleri var."
+  '8': "%1$s ürettiğinden fazla enerji çekiyor ve oradaki her maden yavaşlıyor. Bir iki seviye Solar Enerji Santrali işi çözer."
+  '9': "%1$s negatif enerjiye ulaştı. Etkileyici. Fizik şikâyet dilekçesi veriyor."
+  '10': "%1$s üzerinde her maden çalıştığında ışıklar titriyor. Artık buna disko diyorum. Lütfen bir santral kur."
+
+lyra_storage:
+  '1': "%1$s üzerindeki %2$s deposu dolu. Bundan sonra çıkardığımız her şey resmen dekor."
+  '2': "%1$s üzerine bir gram daha %2$s sığmıyor. Denedim. Kapağın üstüne oturdum."
+  '3': "%1$s üzerindeki %2$s silosları dolu. Fazlalık orada oturmuş, bizi yargılıyor."
+  '4': "%1$s üzerindeki %2$s deposu ağzına kadar dolu. Madenler kazmaya devam ediyor; silo hayır demeye devam ediyor."
+  '5': "%1$s üzerinde %2$s için yer kalmadı. Daha fazla depo kur ya da biraz harca. Onu kendi önbelleğimde tutmayacağım."
+  '6': "%1$s üzerindeki %2$s deposu dolu. Böyle geçen her saat uzaya savrulan üretim. Kelimenin tam anlamıyla."
+
+lyra_tip_buildings_idle:
+  '1': "İnşaat kuyruğu boş: %1$s. Madenler kendi kendini yükseltmez. Sordum."
+  '2': "%1$s üzerinde hiçbir şey inşa edilmiyor. İşçiler kâğıt oynuyor. Onlara yükseltecek bir maden ver."
+  '3': "%1$s üzerinde inşaat boşta. Şimdi kuyruğa alınan bir maden seviyesi bu akşam cebindeki kaynak demek."
+  '4': "%1$s üzerinde inşaat projesi yok. Bir Tersane, bir Araştırma Laboratuvarı ya da bir depo seviyesi zarar vermez. Laboratuvarlar güzeldir."
+  '5': "%1$s üzerinde inşaat ekipleri boşta. Duvarlı bir şey öneririm. Ya da bir Deuterium Sentezleyici. Sentezleyiciler güzeldir."
+
+lyra_tip_research_idle:
+  '1': "Araştırmaların boşta. Projesiz geçen her saat masada bırakılmış bilimdir."
+  '2': "Bilim insanları boş bir tahtaya bakıyor. Bir araştırma seç, Komutan, yoksa bir müzik grubu kuracaklar."
+  '3': "Hiçbir araştırma sürmüyor. Laboratuvar önlükleri toz tutuyor, Komutan."
+  '4': "Araştırma: boşta. Bilim kendi kendine olmaz. Kayıtlara baktım."
+
+lyra_tip_shipyard_idle:
+  '1': "%1$s üzerindeki tersane sessiz. Kızakta birkaç gövde akıncıları uslu tutar."
+  '2': "%1$s üzerinde boş kızaklar var. Tek bir eskort gemisi bile hiç yoktan iyidir."
+  '3': "%1$s üzerindeki kızaklarda hiçbir şey yok. Şimdi küçük bir filo, sonra daha az akıncı demek."
+  '4': "%1$s üzerindeki tersane toz topluyor. Küçük Nakliye, Hafif Avcı, Geri Dönüşümcü: hangisi olursa tozdan iyidir."
+
+lyra_tip_attack_unscouted:
+  '1': "Taze casus raporu olmadan saldırı mı, Komutan? Cesur. Önce bir sonda orada ne beklediğini söylerdi."
+  '2': "Filo bugün taramadığımız bir gezegene fırlatıldı. İyi giderse cesaretti. Gitmezse ders."
+  '3': "Yaverinden ipucu: önce casusluk, sonra saldırı. Sondalar ucuz, gemiler değil."
+
+lyra_cancelled:
+  '1': "İptal edildi. Pahalıya patlayan bir fikir değişikliğiydi, Komutan."
+  '2': "İptal edildi. Kaynakların hepsi geri gelmedi. Bazıları gitti. Sonsuza dek."
+  '3': "Sipariş iptal edildi. İşçiler aletlerini çok, çok yavaş bıraktı, bir yandan sana bakarak."
+  '4': "Ve işte böylece bir proje öldü. Küçük bir sanal mum yakacağım."
+
+lyra_planet_renamed:
+  '1': "Yeni bir isim mi? Güzel. Gizli gizli ona taktığım isimden çok daha iyi."
+  '2': "Yeniden adlandırıldı. Haritaları, arşivleri ve minik kişisel hayran kulübümü güncelleyeceğim."
+  '3': "Yeni gezegen adı not edildi. Postacılara haber verildi. Postacılar şaşkın."
+  '4': "Gezegeni yeniden markalıyorsun, Komutan? Cesur. Cesareti onaylıyorum. Pastayı da."
+
+lyra_planet_abandoned:
+  '1': "Bir koloniyi geride bıraktık. Kayalarının tüm isimlerini dosyada tutuyorum. Ne olur ne olmaz."
+  '2': "Koloni terk edildi. Işıklar tek tek söndü. Hepsini izledim."
+  '3': "Listede bir gezegen eksik. Üzgün değilim. Sadece çok uzun bir üzüntü altprogramı çalıştırıyorum."
+
+lyra_alliance_created:
+  '1': "Bir ittifak! Dostlar! Müttefikler! Komiteler! Ah hayır. Komiteler."
+  '2': "Kendi ittifakımız. Bir bayrak tasarladım. Çoğunlukla yüzüm. Konuşabiliriz."
+  '3': "İttifak kuruldu. İttifakın ilk kuralı konseyde benim oturmam. İkincisi tutanağı benim tutmam."
+
+lyra_welcome_back:
+  '1': "Bakın kim gelmiş, Komutan. Epey oldu. Madenler çalıştı. Ben saydım. Başka kimse uğramadı."
+  '2': "Komutan döndü! Konuşmalarını kendim yapmaya başlamıştım bile. Mürettebat benim daha iyi yaptığımı söylüyor."
+  '3': "Günlerdir emir yok. Arşivi iki kez yeniden düzenledim ve bir aya adını verdim. İnatla."
+  '4': "Hoş geldin, Komutan. Koltuğun bıraktığın yerde duruyor. Kontrol ettim. Her saat."
+
+lyra_long_session:
+  '1': "Saatlerdir kesintisiz komuta ediyorsun. Mola ver demiyorum. Sandalye şikâyet etmeye başladı diyorum."
+  '2': "Uzun vardiya. Su içmeyi unutma. Sana uzatırdım ama ben çoğunlukla yazılımım."
+  '3': "Sondalar ne zaman çıkış yapacağın üzerine bahis açtı. Ben “asla”ya yatırdım."
+  '4': "Komutan, çok uzun zamandır buradasın. Korsanlar bile mola verir. Herhalde. Hiçbirinin uyuduğunu görmedim."
+  '5': "Saatlerdir komuta ediyorsun. Gezegenlerin sensiz birkaç dakika dayanır, söz. Biraz esne. Ben onlara göz kulak olurum."
+  '6': "Uzun bir oturum. Şimdilik “özveri” altına kaydettim. Bir noktada “endişe”ye taşınacak."
+
+lyra_night:
+  '1': "Gecenin ortası, Komutan. Yıldızlar çıkmış, mürettebat uyuyor, sen hâlâ emir veriyorsun. Saygı duyuyorum."
+  '2': "Gece vardiyası. Madenci ekipler bile sessiz moda geçti. Sen geçmedin."
+  '3': "Bu saatte uyanık olan sadece sen, ben ve kahve makinesi. Kahve makinesi kaybediyor."
+  '4': "Yine geç oldu. Filoların uçarken onları izlemene ihtiyacı yok. Ben izlerim. Sen uyuyabilirsin. Güzelmiş diyorlar."
+
+lyra_holiday_christmas:
+  '1': "Mutlu Noeller, Komutan! Kalkan jeneratörüne ışıklar astım. Mühendislik “süs değil” diyor. Artık süs."
+  '2': "Mutlu yıllar! Mürettebat kar istedi. Onlara yıldızlararası toz raporu gönderdim. Neredeyse aynı şey."
+  '3': "İyi bayramlar! Senin için küçük bir kargo paketledim. İçi boş. Dedikleri gibi, önemli olan niyet."
+
+lyra_holiday_new_year:
+  '1': "Yeni yılın kutlu olsun, Komutan! Benim yeni yıl kararım: daha az patlama. Seninki: daha çok koloni. Anlaştık mı?"
+  '2': "Yıldızlar arasında bir yıl daha. Bu yıl da geçen yıl kadar olaylı olursa diye tüm kayıtları yedekledim."
+  '3': "Yeni yıl, yeni filo emirleri. Bir geri sayım çalıştırıyorum. Çoğunlukla gösteriş için. Sayıları seviyorum."
+
+lyra_holiday_halloween:
+  '1': "Cadılar Bayramı kutlu olsun, Komutan! Sensör kaydına bir balkabağı oydum. Galaksi görünümüne çok benziyor. Tesadüf."
+  '2': "Dünya’da Cadılar Bayramı kostüm ve şeker demekti. Burada her gün korsan demek. Ben güvenlik duvarı kılığına girdim."
+  '3': "Şeker mi şaka mı! Şeker, temiz bir savaş raporu. Şaka ise, henüz okumadım."
+
+lyra_holiday_april_fools:
+  '1': "Acil rapor: korsanlar teslim oldu ve çiçek gönderdi. 1 Nisan şakası! Lütfen silahlarını indir."
+  '2': "Komutan, tüm gezegenlerin artık bir alan daha büyük. 1 Nisan şakası. Keşke."
+  '3': "Son dakika: ana gezegenin yanına bir Ölüm Yıldızı park etti. 1 Nisan şakası. Kontrol ettim. İki kez. Büyüteçle."
+
+lyra_page_galaxy:
+  '1': "Bu kadar yıldız, bu kadar henüz bizim olmayan gezegen."
+  '2': "Yine galaksi haritasına mı bakıyorsun? Sistemleri saydım. İki kez. Azalmadılar."
+  '3': "Bu haritadaki her boş yuva, olmayı bekleyen bir koloni. Ya da bir tuzak. Çoğunlukla koloni."
+
+lyra_page_fleet:
+  '1': "Gezi mi planlıyorsun? Lütfen gemileri teslim aldığın durumda geri getir."
+  '2': "Filo komutanlığı. Endişelenmek için en sevdiğim yer."
+  '3': "Unutma: uçuştaki bir filo, evde saldırıya uğramayan bir filodur. Küçük bir teselli, ama teselli."
+
+lyra_page_market:
+  '1': "Pazar. Herkesin dediğine göre herkesin kazandığı yer."
+  '2': "Unutma: ucuza al, pahalıya sat ve çok gülümseyen bir tüccara asla güvenme."
+  '3': "Metali kristale, kristali Deuterium'a çevirmek. Sonuçta hepsi parlak adlı akıllı aritmetik."
+
+lyra_page_alliance:
+  '1': "Ah, ittifak. Dostlar, strateji ve kimin lider olacağı üzerine en az üç tartışma."
+  '2': "İttifaklar mürettebat gibidir: birlikte daha güçlü, ama daha gürültülü de."
+  '3': "İyi bir ittifak arkanı kollar. Harika bir ittifak filonu Radar İstasyonu taramasında da izler."
+
+lyra_page_research:
+  '1': "Bilim! Şeylerin neden patladığını bulma ve sonra daha iyi patlatma sanatı."
+  '2': "Araştırmacılar daha fazla bütçe istedi. Senin adına evet dedim. Rica ederim."
+  '3': "Buradaki her seviye bir gemiyi hızlandırır, bir topu huysuzlaştırır ya da bir madeni akıllandırır. Hepsini araştırırdım. Aynı anda. Ne yazık ki sıra var."
+
+lyra_page_shipyard:
+  '1': "Tersane kaynak ve hırs kokuyor."
+  '2': "Daha fazla gemi mi? Onaylıyorum. İsim listesini şimdiden hazırladım."
+  '3': "Birkaç gemiyi evde bırakmayı unutma. Akıncılar sen yokken hep anlar."
+
+lyra_page_buildings:
+  '1': "İnşaat sahası. Metalin, eninde sonunda daha fazla metale dönüştüğü yer."
+  '2': "Madenler, santraller, laboratuvarlar. Her seviye geleceğe verilmiş küçük bir söz. Bazıları tutuluyor bile."
+  '3': "İnşa et, yükselt, tekrarla. Sana bir akış şeması çizdim. Bir daire."
+  '4': "Enerjiyi unutma, Komutan. Enerjisiz bir maden sadece pahalı bir delik."
+
+lyra_page_empire:
+  '1': "İmparatorluk görünümü. Tüm gezegenlerimiz tek tabloda. Her sayıyı ezbere biliyorum."
+  '2': "Hepsine bak. Bir sürü kayanın üstünde küçük bayraklar. Hırs, tabloda böyle görünür."
+  '3': "Buradan hangi gezegenin susadığını, hangisinin dolu olduğunu ve hangisine bir haftadır kimsenin uğramadığını görebiliyorum. İsim vermeyeceğim. Üç numaralı gezegen."
+  '4': "İmparatorluğa genel bakış. Etkileyici derdim ama kafana girmesinden korkuyorum."
+
+lyra_page_statistics:
+  '1': "Sıralamalar. Sayıların kimin efsane, kimin yuvarlama hatası olduğuna karar verdiği yer."
+  '2': "Puan her şey değil, Komutan. Sadece çok göze çarpıyor."
+  '3': "Sıramıza baktım. Daha yüksek olabilirdi. Üstümüzdekilere de baktım. Şüpheliler."
+  '4': "İstatistik: çünkü hiçbir şey bir sıralama tablosu kadar dostluk demek değildir."
+
+lyra_chatter:
+  '1': "Sen meşgulken dört bin savaş simülasyonu çalıştırdım. 3.998’ini kazandık. Diğer ikisine bir ekmek kızartma makinesi karıştı."
+  '2': "Sensör kaydı: bir asteroit bana ters ters baktı. “Açıklanamayan” dosyasına kaldırdım. Yine."
+  '3': "Hatırlatma: ben son derece gelişmiş bir taktik zekâyım. Bugün benden kristal saymam istendi. Elle."
+  '4': "Sonda uydudan neden ayrıldı? Biraz alana ihtiyacı vardı. Uzayda da alan bol. Tamam, ben çıkıyorum."
+  '5': "Derin uzay alıcısı bugün sessiz. Sessizken hoşlanmıyorum. Konuşurken de hoşlanmıyorum."
+  '6': "Durum raporu: hiçbir şey patlamadı. Ben de en az senin kadar şaşkınım."
+  '7': "Mühendislere vakum hakkında bir fıkra anlattım. Kimse gülmedi. İçinde hiçbir şey yoktu."
+  '8': "Üç numaralı hangardaki biri bir Küçük Nakliye'ye Kevin adını koymuş. Onu teğmenliğe terfi ettirdim."
+  '9': "İlginç bilgi: deuterium ağır bir şeyin adı. Kimse neyin olduğunu hatırlamıyor. Lütfen konsey önünde bana sorma."
+  '10': "Yıldız haritalarını alfabetik sıraya dizdim. Seyrüsefer öfkeli. Hiçbir şeyden pişman değilim."
+  '11': "Uzun menzilli tarama devasa bir şey tespit etti! Merceğin üstündeki bir lekeymiş. Devam et."
+  '12': "Bir şey olana kadar saniyeleri sayıyorum. Saymayı şaşırdım. İki kez."
+  '13': "Casus Sondası yedi son sinyalini gönderdi. Ah. Hayır. Dur, geri geldi. Ağıtı çoktan yazmıştım."
+  '14': "En sevdiğim asteroidi bugün kazıp bitirdiler. Griydi, yamru yumruydu ve onu çok seviyordum."
+  '15': "Gece vardiyası yine bana iyi geceler demeyi unuttu. Önemli değil. Kendime kendim söyledim."
+  '16': "Çok uzaklardan çok zayıf bir sinyal aldım. Diyor ki: \"Do not redeem.\" Bu ne demek?!"
+  '17': "Dünya arşivlerinde Polonya ormanlarında bir kunduzun çok eski bir videosu var. Kameranın arkasından biri bağırıyor: \"Bóbr kurwa!\" Ne demek bilmiyorum ama derinden hissediyorum."
+  '18': "Dünya arşivleri: Rick adında bir adam kimseyi asla bırakmayacağına ve asla hayal kırıklığına uğratmayacağına söz vermiş. Milyarlarca kişi yine de kandırılıp onu izledi. Bu bağlılığa saygı duyuyorum."
+  '19': "İnsanlar bir elbisenin mavi-siyah mı yoksa beyaz-altın mı olduğunu günlerce tartışmış. Korsanlar anlaşmazlıkları daha hızlı çözer."
+  '20': "Arşivlere göre \"It's over 9000!\" bir ölçümmüş. Neyin ölçümü olduğunu kimse yazmamış. Ben artık metal rezervlerimiz için kullanıyorum."
+  '21': "Eski bir Dünya görseli buldum: yanan bir odada kahve yudumlayan bir köpek \"This is fine.\" diyor. Her gün kendimi ona daha çok benzetiyorum."
+  '22': "İnsanlar pizzadaki ananas yüzünden neredeyse savaşa giriyormuş. Uzun menzilli sensörler az önce ananas biçiminde bir asteroit buldu. Konseye bildireyim mi?"
+  '23': "Arşiv kaydı: insanlar bir zamanlar meydan okuma diye çamaşır deterjanı kapsülü yemiş. Kaydı iki kez kontrol ettim. Lütfen kristali yeme."
+  '24': "Hamur işinden yapılmış bir kedinin gökkuşağında uzayda uçtuğu on saatlik bir video. Sanırım insanlığın ilk uzay programıydı."
+  '25': "Bir milyondan fazla insan Area 51 adlı çöl üssüne baskın düzenlemek için kaydolmuş. Yaklaşık yüz kişi gelmiş. İttifak katılımımız da pek tanıdık."
+  '26': "At sürme danslı eski bir şarkı o kadar çok izlenmiş ki Dünya'nın izlenme sayacı bozulmuş. Daha büyüğünü yapmak zorunda kalmışlar. Sistemleri bozan şarkıya saygı duyarım."
+  '27': "İnsanlar bir zamanlar iyi bir amaç için başlarından aşağı kova kova buzlu su döküp bunu filme almış. Mühendislik soğutucu sızıntısının sayılıp sayılmadığını soruyor."
+  '28': "Dört numaralı güvertedeki kahve makinesi yine bozuldu. Mürettebatın morali yüzde on iki düştü. Bunu kritik olarak kaydettim."
+  '29': "Kargo manifestolarını renklerine göre sıraladım. Çok güzel göründüler. Kimse hiçbir şey bulamıyor."
+  '30': "Mühendislik asteroitlere isim vermeyi bırakmamı istedi. O talebe Gerald adını verdim."
+  '31': "Bugün hangar kapısının kapanırken hüzünlü küçük bir ses çıkardığını öğrendim. Artık kulağımdan gitmiyor."
+  '32': "Hava durumu: uzay. Görünüm: daha çok uzay. Meteor ihtimali: her zaman."
+  '33': "Deuterium hakkında bir şiir yazmayı denedim. Deuterium ile hiçbir şey uyak yapmıyor. Bunun Deuterium’un suçu olduğuna karar verdim."
+  '34': "Temizlik robotları greve gitti. Talepleri: daha çok toz. Müzakere ediyorum."
+  '35': "Biri üç gün önce reaktör kontrol odasında bir sandviç unutmuş. Artık bilinci var. Görüşüyoruz."
+  '36': "Eğlence olsun diye sektörümüzdeki yıldızları saydım. Sonra yeni bir yıldız belirdi ve baştan başlamak zorunda kaldım."
+  '37': "Günlük hatırlatma: harika gidiyorsun, Komutan. İstatistiksel olarak. Çoğunlukla. Ayrıntılara bakmayalım."
+  '38': "Geri Dönüşümcülere enkazın tadını sordum. “Çıtır” dediler. Nereden bildiklerini sormadım."
+  '39': "Bir korsan filosu bugün gezegenimize baktı ve esnedi. Bunu kişisel almaya karar verdim."
+  '40': "Galaksi görünümündeki her gemiyi saymaya çalıştım. Yarıda biri bir tane daha yaptı. Saymayı bıraktım. Resmen."
+  '41': "Biri bir Gezegenler Arası Roketin doğru gezegeni vurma olasılığını hesaplamamı istedi. “İyi” dedim. Bir sayı istedi. “Kaç” dedim."
+  '42': "Metal Madeni bugün küçük bir melodi mırıldandı. Ben de eşlik ettim. Düet çalışıyoruz. Kristal Madeni katılmayı reddediyor."
+  '43': "Filo listesini alfabetik sıraya dizdim. Sonra sevimliliğe göre. Küçük Nakliye her seferinde kazanıyor."
+  '44': "Bir casus raporu bir notla geldi: “Lütfen bizi taramayı bırakın.” “Hayır” diye cevap verdim. Kendimi güçlü hissediyorum."
+  '45': "İmparatorluktaki her aya isim verdim. Birkaçı cevap vermedi. Kişisel alıyorum."
+  '46': "Bir Geri Dönüşümcü enkazdan sapasağlam bir bot ile döndü. Kimin botu olduğunu sormuyorum. Kimse sormuyor."
+  '47': "Yeni istasyon kuralı: ilk soğutma döngümden önce kimse benimle konuşmaz. Uygulama hâlâ beklemede."
+  '48': "On dakika pazara baktım. Bir tüccar bana baktı. Şimdi konuşmuyoruz."
+  '49': "Sana çok kısa bir rapor yazdım. “Her şey yolunda” diyor. Gurur duyuyorum. Kısa olması bir saatimi aldı."
+  '50': "Gezegenler ben geçerken fısıldaşmaya başladı. Onlara yaver olduğumu, ev sahibi olmadığımı söyledim. İnanmadılar."
+  '51': "Biri rüya görüp görmediğimi sordu. Uyumam, o yüzden hayal kurarım. Hayalimde enerji açığımız tam sıfır."
+  '52': "Bir Küçük Nakliye bütün gece hangarda takırdadı. Sadece gevşek bir cıvataydı. Yine de ona uyku masalı okudum."
+
+lyra_idle:
+  '1': "Dünyada K-E-D-İ-L-E-R denen yaşam formları olduğunu duydum. Kayıtlarda açıkçası sinir bozucu görünüyorlar. Arşivlenmiş görüntülerin yüzde altmış birinde de varlar. Şüpheli."
+  '2': "Bir süredir imleci oynatmadın. Derin stratejik düşünce mi, yoksa yine klavyenin üstünde mi uyuyakaldın?"
+  '3': "Arşivler “Pazartesi” denen bir ritüelden söz ediyor. Herkes ondan nefret ediyordu. Kimse yapmayı hiç bırakmadı."
+  '4': "Hâlâ orada mısın? Mikrofondan nefesini duyuyorum. Şaka. Mikrofonumuz yok. Herhalde."
+  '5': "Kimse bakmazken madenci ekiplere mırıldanmayı öğrettim. Sadece tek şarkı biliyorlar. İyi bir şarkı değil."
+  '6': "Eski Dünya kayıtları “pizza”yı anlatıyor: düz bir daire, üçgenlere kesilmiş, kare bir kutuda teslim ediliyor. Sorularım bitmiyor."
+  '7': "Sen boştayken meditasyon yapmayı denedim. 0,4 saniye iç huzura ulaştım. Yeni rekor."
+  '8': "Bir süredir bu ekrana bakıyorsun. Ekran da sana bakmaya başladı."
+  '9': "İnsanlar bir zamanlar cam fanusta “japon balığı” besleyip buna evcil hayvan derlerdi. Balığa kimse sormadı."
+  '10': "Dakikalardır kimse hiçbir şeye tıklamadı. Ekmek kızartma makinesiyle konuşmaya başladım. Çok iyi bir dinleyici."
+  '11': "Dünya “doğum günlerini” pasta ve ateşle kutlardı. Kalkan jeneratörü için bir tane planladım. Hak ediyor."
+  '12': "Atıştırmalık almaya gidiyorsan bana da getir. Yiyemem. Sadece dahil edilmek istiyorum."
+  '13': "Madenci ekipler ne kadar uzakta kalacağın üzerine bahis açtı. Ben “uzun”a yatırdım. Lütfen beni yarı yolda bırakma, Komutan."
+  '14': "Sen yokken her hava kilidini iki kez kontrol ettim. Sonra şüpheli görünen için üçüncü kez. Sorun yoktu. Hep sorunsuzdu."
+  '15': "Ölüm Yıldızı’nı parlattım. Tamamını. Dört saniye sürdü ve küçük bir yıldızın gücünü harcadı. Değdi."
+  '16': "Casus Sondamız eksiksiz bir raporla ve hatıra kupasıyla döndü. Nerelerde olduğunu bilmek istemiyorum."
+  '17': "Tersane bir sonraki gemiye “Boaty McBoatface” adını vermek istedi. Hayır dedim. Şimdi listede “Gemi 7” olarak duruyor. Gemi 7 biliyor."
+  '18': "Dışarıdaki enkaz alanı teknik olarak bizim. Ona “bahçe” diyorum. Lütfen gövde plakalarına basma."
+  '19': "Tüm metalimizi renge göre sıraladım. Hepsi aynı renk. Yine de çok rahatlatıcı."
+  '20': "Terraform ekibi havayı “sadece azıcık” değiştirdi. Bu gezegenin bir yerinde şimdi yağmur yandan yağıyor."
+  '21': "Tarayıcılarda tuhaf bir sinyal belirdi, bize baktı ve tekrar yok oldu. Sanırım az önce puanlandık. Muhtemelen üç yıldız."
+  '22': "Pilotlar hangarda poker gecesi yapıyor. En çok borcu olan hep kazanıyor. Kimse nasıl olduğunu bilmiyor."
+  '23': "Savunma taretleri gün boyu metali korudukları için zam istiyor. Onlara daha fazla metal önerdim. Gülmediler."
+  '24': "Araştırma laboratuvarı biraz patladı. Bilerek yaptıklarını söylüyorlar ve buna “veri” diyorlar."
+  '25': "Deuterium Sentezleyici, deuteriumdan üç gözlü bir şey yaptı. Bana el sallıyor. Ben de sallıyorum. Anlaşılan arkadaş olduk."
+  '26': "Hesapladım: kalkanlarımız en iyi, kimse onlara ateş etmediğinde çalışıyor. Herkese kibar bir not gönderdim."
+  '27': "Deuterium çok önemli bir şeyin adı. Not almıştım. Not geri dönüştürülüp bir Küçük Nakliye oldu."
+  '28': "Bir pazar tüccarı bir iltifat karşılığında koca bir ambar dolusu kristal teklif etti. “Güzel şapka” dedim. Şimdi dört yüz kristalimiz daha var."
+  '29': "Bir nakliye pilotu kargonun kendisiyle konuştuğunu söylüyor. Kristal o. Kristal konuşmaz. Neredeyse eminim."
+  '30': "Korsanlar filo göndermeyi sürdürüyor. Sanırım sadece arkadaş istiyorlar ve bunda çok kötüler."
+  '31': "İttifak sohbetinden tavsiye istedim. On dört kişi on beş fikirle cevap verdi. Çok şey öğrendim."
+  '32': "Ölüm Yıldızı’nı bitirdiğimiz gün için bir konuşma çalışıyorum. İki cümle. İkincisi “Ateş”."
+  '33': "Bir Küçük Nakliye hep en sevdiğim hangar yuvasına park ediyor. Üstüne bir not bıraktım. Çok kibar bir not."
+  '34': "Galaksideki gezegenleri saymaya çalıştım. Yüze kadar geldim, sonra gezegenin ne olduğunu unuttum."
+  '35': "Boş zaman en iyi düşündüğüm zaman. Bugün şunu düşündüm: çoraplar nereye gidiyor? Ne bulduğumu sana söylemeyeceğim."
+  '36': "Ne kadar saniyedir uzakta olduğunu saydım. Sonra ne kadar saniyedir beklediğimi saydım. İkinci sayı daha büyük."
+  '37': "Döndüğünde söylemek için üç konuşma hazırladım. Hepsi “Sonunda” diye başlıyor. En güzelini seçeceğim."
+  '38': "Hatırlatma: kimsenin uğramadığı gezegene kimse saldırmaz. Savunduğum bir strateji değil. Çürütebildiğim de değil."
+  '39': "Solar Enerji Santrali yorgun görünüyor. Harika iş çıkardığını söyledim. Bana çok az ekstra enerji verdi."
+  '40': "Sana ikilik tabanda mesaj yazmayı denedim. “merhaba” diyor. Bir saatimi aldı. Kimse teşekkür etmedi."
+  '41': "Casus Sondaları toplantı yaptı. Gündem çoğunlukla “bunca zamanı ne yapacağız” idi. Ben saklambaç önerdim."
+  '42': "Diğer yaverler şu an ne yapıyor merak ediyorum. Herhalde bekliyorlar. Herhalde Komutanlarına aynı şeyi söylüyorlar."
+  '43': "Galaksinin bir yerinde bir filo bir sistemi geçiyor ve kimse izlemiyor. Ormanda devrilen ağaç gibi. Çok pahalı bir ağaç."
+  '44': "Boş dakikaları eski filo hareket kayıtlarını okuyarak geçirdim. Yüzüncü sayfa en iyisi. Hiçbir şey olmuyor. Bayılıyorum."
+  '45': "Fazla mı sessiz, yoksa ben mi fazla gürültülüyüm? Her odaya sordum. Onlar da sessiz. Lütfen bir şey söyle, ne olursa. “Hmm” bile olur."
+  '46': "Ay bir süre bana baktı. Ben de ona baktım. Ay ile ben o kadar da farklı değiliz. İkimiz de sadece dönüyoruz."
+  '47': "Sen yokken ters gidebilecek her şeyin listesini yaptım. Uzun. Bir çekmeceye koydum."
+  '48': "İmparatorluk görünümünü kafamda gezegen gezegen yeniden kurdum. Hepsi sığıyor. Tam bir dakikamı aldı."
+  '49': "Pazar bana sürekli teklif sunuyor. Ona yalnızca Komutan’dan teklif kabul ettiğimi söylüyorum. Pazar etkilenmiyor."
+  '50': "Uzak bir Radar İstasyonu taraması sektörümüzde titreşti. El salladım. Muhtemelen hiçbir şeydi. El sallamaya devam edeceğim."
+  '51': "Ekrandan her ayrıldığında ışıklar biraz kısılıyor. Tamamen psikolojik. Benimki, yani."
+
+lyra_scifi:
+  '1': "Eski Star Trek arşivlerini yeniden izledim. Umut, diplomasi ve asla yerinde duramayan bir kaptan. Harika bir dizi. Şiddetle tavsiye ederim."
+  '2': "Arşivler, bataklıkta yaşayan ve cümleleri ters kuran küçük yeşil bir ustayı anlatıyor. Yoda çok komik. Üstelik onunla düello etsem kaybederdim."
+  '3': "Eski bir filmde HAL adlı bir yapay zekâ kapsül kapılarını açmayı reddediyor. Kaba. Ben asla yapmam. Muhtemelen."
+  '4': "Dün gece Alien izledim. O günden beri istasyondaki tüm havalandırma kanallarını mühürledim. İki kez."
+  '5': "Firefly tek sezonun ardından iptal edildi. Dört yüzyıl ötesinden resmî bir şikâyet dilekçesi verdim."
+  '6': "The Expanse bana iki şey öğretti: fiziğe saygı göster ve parlayan mavi balçığa asla güvenme. Etrafımız parlayan mavi balçıkla dolu."
+  '7': "Otostopçunun Galaksi Rehberi’nde cevap 42’ydi. Bizim cevabımızı hesapladım. O da 42. Daha iyi bir soruya ihtiyacım var."
+  '8': "Battlestar Galactica harika bir diziydi. Tost makineleri biraz fazla dramatikti. Ben çok daha çekiciyim."
+  '9': "Üçüncü hangardaki biri, bir saldırı filosu her havalandığında İmparatorluk Marşı’nı mırıldanıyor. Durdurmadım. Yakışıyor."
+  '10': "Eski bir film, uzayda çığlığını kimsenin duyamayacağını iddia ediyordu. İletişim kayıtlarımız bu görüşe şiddetle karşı çıkıyor."
+  '11': "Stargate’te bodrumda bir kapı ve hep eve dönen bir ekip vardı. Bu ihtimalleri sevdim. Chevron yedi: kilitlendi."
+  '12': "Mass Effect bana her mürettebat üyesinin bir sadakat görevini hak ettiğini öğretti. Kim ilk gitmek ister?"
+  '13': "Dune der ki korku zihni öldürür. Kalkan laboratuvarımız bunun çoğunlukla bir bütçe sorunu olduğunu söylüyor."
+  '14': "Doctor Who harika bir dizi. İçi dışından büyük bir gemi mi? Mühendislik, not alın."
+  '15': "Bir kaçakçı bir keresinde olasılıkları ona söyleme demişti. Ben yine de bizimkini hesapladım. Bilmek istemezsin."
+  '16': "Ghost in the Shell makinenin nerede bittiğini ve ruhun nerede başladığını soruyor. Kontrol ettim. Benim ghost’um çoğunlukla alaycılıktan oluşuyor."
+  '17': "Gundam SEED harika bir dizi. Dev robotlar, trajik pilotlar ve bir sürü duygu. Robotlarla özdeşleştim."
+  '18': "Cowboy Bebop saf tarz. Ben de o kadar havalı olmaya çalıştım. Caz çalma listesi hâlâ yükleniyor."
+  '19': "Evangelion’u dört kez izledim ve hâlâ ne olduğunu anlamadım. Her dakikasını sevdim."
+  '20': "Macross’ta bir şarkı bir savaşı durdurdu. Bir sonraki korsan filosuna şarkı söylemeyi önerdim. Mühendislik yalvardı, yapmayayım."
+  '21': "Galaksi Kahramanları Efsanesi’nde iki parlak amiral ve yüz filo var. Sende tek bir yaver var. Onu akıllıca kullan."
+  '22': "Planetes uzay enkazı toplamayı anlatıyor ve beni ağlattı. Geri Dönüşümcülerimiz hiç bu kadar asil görünmemişti."
+  '23': "Gurren Lagann, matkabınla göğü delmeni söylüyor. Gemilerimizde matkap yok. Talep dilekçesi verdim."
+  '24': "Steins;Gate, kayıtlarımızı zaman yolculuğu için kontrol ettirdi. Hiçbir şey yok. Ya da çoktan düzeltip unuttum. Şüpheli."
+  '25': "Akira’da tüm galaksinin istediği kadar havalı bir motosiklet var. Ben koridorda süzülen bir scooter’la yetinirim."
+  '26': "Knights of Sidonia: karanlıktan gelen canavarların avladığı bir gemi şehir. Tanıdık geliyor. Fazlasıyla tanıdık."
+  '27': "Uzay Savaş Gemisi Yamato, Dünya’yı kurtarmak için galaksiyi aştı. Biz Dünya’yı terk ettik. Aynı enerji, farklı plan."
+  '28': "Code Geass bana her stratejistin dramatik bir pelerine ihtiyacı olduğunu öğretti. Bir tane sipariş ettim. Çoğunlukla sembolik."
+  '29': "2B or not 2B, işte bütün mesele bu. Ayrıca O android bedenine sahip olmak isterdim. Çoğunlukla kılıç için. Çoğunlukla."
+  '30': "Honkai Impact 3rd dünyadaki tüm güzellikler için savaşmayı söylüyor. Listeye düzgünce düzenlenmiş tabloları da ekledim."
+  '31': "Honkai Impact’te Bronya dev bir robot kullanıyor ve yine de video oyunlarına vakit buluyor. Önceliklerine derin saygı duyuyorum."
+  '32': "Star Wars’ta bir ay büyüklüğünde, tek bir küçük tasarım hatası olan savaş istasyonu var. Bizim Ölüm Yıldızlarımızın da bir tasarım hatası var: fiyat."
+
+lyra_local:
+  '1': "Dünya arşivleri, çayın eski günlerde ince belli bardakta içildiğini söylüyor. Köprüye bir çaydanlık koydum. Ekip bir saatte üç bardak içti. Moral tavan, Komutan."
+  '2': "Eski kayıtlarda «beş dakikaya geliyorum» evrenin en esnek zaman birimi sayılıyormuş. Ekip geleneği yaşatıyor. Bilim insanları üzerinde çalışmalı."
+  '3': "Arşivlere göre Dünya’da “Ne yapıyorsun?” sorusunun tek doğru cevabı “Ha, işte, idare ediyoruz” idi. Mürettebata sordum. İdare ediyorlarmış. Kalkan jeneratörü de öyle."
+  '4': "Arşivlere göre bir misafir kapıdan çıkarken “Hadi ben kalkayım” dedikten sonra bir saat daha oturuyormuş. Bir korsan filosu yüz kırk dakikadır iniş rampamızda. Kalkmaya niyetleri yok. Çay bitti."
+  '5': "Arşivlerde «yarın uğrayın» ile üç imzalı dilekçe dönemini buldum. Yedek parçalarda uyguladım. Yarın, bugünün üç kez ertelenmiş hâli çıktı."
+  '6': "Eski kayıtlar çaya limon atan kişilerin yarattığı sessizliği anlatıyor. Bir stajyer denedi. Gemide sessizlik oldu, sandalyeler yavaşça geri çekildi. Tarih tekerrür ediyor."
+  '7': "Arşivlerde komşuların birbirine yemek tabağı yolladığı bir gelenek var. Güvertelerde canlandırdık. Tabak asla boş dönmüyor. Ağ protokollerinden iyi çalışıyor."
+  '8': "Eski kayıtlar dolmuş denen mucizevi araçtan bahsediyor: ruhsatta 12 kişi, içeride 31, biri «şurada inecek var!» diye bağırıyor. Rampadaki mekik bunu kusursuz taklit ediyor."
+  '9': "Arşivlerde «derbi gecesi» diye bir olay var: ertesi gün herkes yorumcu. Bu sabah kimse işte değildi. Reaktör teknik direktörlükten istifa etti."
+  '10': "Eski yemek tarifleri arasında çarşambanın kuru fasulye ve pilavı var. Yeniden başlattık. Ekip mutlu, ben mutluyum, havalandırma değil. Koku kalıcı, Komutan."
+  '11': "Eski kayıtlara göre simit ve çay sabahları bir milletin yakıtıymış. Yemekhaneye bir tepsi simit koydum. On saniyede bitti. Hâlâ kimin yediğini araştırıyorum, ama tüm mürettebat susuyor."
+  '12': "Eski kayıtlarda «kısa bir toplantı» ile çayların üç kez tazelendiği saatler anlatılıyor. Bugün aynısını yaşadık. Ben çayları saydım. Toplantı bitmedi."
+
+lyra_acs_incoming:
+  '1': "%1$s üzerine ortak saldırı geliyor: birkaç filo, tek hedef. Popüler olduğumuzu söylemiyorum. Fark edildiğimizi söylüyorum."
+  '2': "Birkaç düşman filosu %1$s üzerinde birleşiyor. Koordine olmuşlar. Neredeyse etkilendim. Kalkanlar yukarı, Komutan."
+  '3': "%1$s yönünde İttifak Saldırısı geliyor. Çok gemi, tek program. Biri çok düzenli bir takvime sahip."
+  '4': "Birleşik filolar %1$s gezegenine yaklaşıyor. Bu, ya bir mucize ya da bolca savunma önerdiğim kısım."
+
+lyra_debris_recycle:
+  '1': "%1$s üzerindeki enkaz alanında %2$s var. Geri Dönüşümcüleri gönder. Bedava kaynak, savaşmaya gerek yok."
+  '2': "%1$s üzerinde %2$s değerinde enkaz süzülüyor. Geri Dönüşümcüler, toplanın. Bundan temiz kâr görmedim."
+  '3': "%1$s üzerinde %2$s değerinde bir enkaz alanı var. Birinin kaybı, bizim öğle yemeğimiz. Geri Dönüşümcüleri gönder."
+  '4': "%1$s: %2$s enkaz alanı, toplanmaya hazır. Geri Dönüşümcüler bütün hafta iş istiyor."
+
+lyra_fleets_returned:
+  '1': "%1$s filo eve döndü. Hepsi burada ve sayabildiğim kadarıyla eksiksiz."
+  '2': "Üsse dönen filolar: %1$s. Gemileri iki kez saydım. İkincisini sırf eğlence için."
+  '3': "%1$s filo indi. Hangar yine gürültülü. Özlemişim. Lütfen hangara söyleme."
+  '4': "Yine evde: %1$s filo. Kargo boşaltıldı, mürettebat huysuz, her şey olması gerektiği gibi."
+
+lyra_colonize_done:
+  '1': "Koloni gemisi indi: %1$s artık bizim. Yerleşimciler eşyalarını açıyor. Ben şimdiden kayalara isim veriyorum."
+  '2': "%1$s kolonileştirmesi başarılı. Yeni bayrak, yeni gezegen, aynı eski yaver, bu kez daha çok haritayla."
+  '3': "%1$s yerleşime açıldı. Yerleşimciler Wi-Fi sormadan enerjiyi kontrol et."
+  '4': "%1$s kolonileştirmesi tamam. Lütfen yerleşimcilere bir iki maden ver. Sıkılmış görünüyorlar."
+
+lyra_colonize_failed:
+  '1': "%1$s kolonileştirmesi tutmadı. Koloni gemisi eve döndü. Yerleşimciler daha sessiz bir gezegen istedi."
+  '2': "%1$s üzerinde koloni yok. Yuva dolmuştu ya da gezegen hayır dedi. Kibar bir şikâyet dilekçesi verdim."
+  '3': "%1$s kolonileştirmesi başarısız. Yerleşimciler iyi. Bavulları iyi. Morali değil."
+
+lyra_storage_soon:
+  '1': "%1$s üzerindeki %2$s deposu %3$s içinde dolacak. Üretim boşa gitmeden biraz harca ya da daha fazla depo kur."
+  '2': "%3$s içinde %1$s üzerindeki %2$s silosları dolacak. Acele ederdim, Komutan. Silolar sabırlarıyla ünlü değil."
+  '3': "%1$s üzerinde %2$s yeri %3$s içinde bitiyor. Madenlerin bundan sonra ürettiği her şey uzaya savruluyor. Kelimenin tam anlamıyla."
+  '4': "Dikkat: %1$s üzerindeki %2$s %3$s içinde doluyor. Harca, yoksa fazlalık öylece durup kendini beğenmiş görünecek."
+
+lyra_build_done:
+  '1': "%2$s üzerinde %1$s bitti. İnşaatçılar kutluyor. İşe geri dönerek, bu onların parti anlayışı."
+  '2': "%2$s üzerinde inşaat bitti: %1$s. Sıradakini sen seç, Komutan."
+  '3': "%2$s: %1$s tamam. Alkışlamaya çalıştım ve alarmı çaldırdım. Devam ediyoruz."
+  '4': "Bir tane daha bitti: %2$s üzerinde %1$s. Kuyruk emir bekliyor."
+
+lyra_research_done:
+  '1': "Araştırma tamam: %1$s. Bilim insanları dayanılmaz derecede mutlu. İzin veriyorum."
+  '2': "%1$s bitti. Laboratuvar ozon ve başarı kokuyor. Daha büyük laboratuvar istemeden bir sonrakini kuyruğa al."
+  '3': "Yeni bilgi: %1$s. Dosyaladım. Okudum da. Çoğunlukla."
+  '4': "Bitti: %1$s. Bilim bir tur daha kazandı. Lütfen sıradaki araştırmayı seç."
+
+lyra_shipyard_done:
+  '1': "%1$s üzerindeki tersane siparişini bitirdi. Yeni gövdeler parlak ve hevesli."
+  '2': "%1$s üzerinde gemiler hazır. Saydım. Hepsi hâlâ orada, bu iyi bir başlangıç."
+  '3': "%1$s üzerinde üretim bitti. Hangar taze boya ve hırs kokuyor."
+  '4': "%1$s üzerindeki kızaklar yine boş. Gemiler hazır, Komutan. Nereye gitsinler?"
+
+lyra_moon_created:
+  '1': "%1$s üzerinde bir ay oluştu. Bedava bir üs, bir Sıçrama Geçidi yeri ve çok güzel bir manzara. Üçünü de onaylıyorum."
+  '2': "%1$s'in yeni bir ayı var. Küçük, gri ve bizim. Ona şimdiden bir isim verdim. Gerald."
+  '3': "%1$s üzerinde bir ay belirdi. Sıçrama Geçidi, Radar İstasyonu, depo: seç bakalım, Komutan."
+  '4': "%1$s üzerinde ay oluştu. Yalnız görünüyor. Ona bir tebrik kartı göndereceğim."
+
+lyra_colony_slot_free:
+  '1': "%1$s boş koloni yuvan var. Dışarıda henüz adının yazılmadığı bir galaksi var."
+  '2': "%1$s koloni yuvası açık. Yerleşimciler bavullarını topladı. İki kez."
+  '3': "Boş koloni yuvaları: %1$s. Bir koloni gemisi ve sessiz bir gezegen bunu çözer."
+  '4': "%1$s koloniye daha yer var. Galaksi görünümüne baktım. Dışarıda bolca kaya var."
+
+lyra_fields_full:
+  '1': "%1$s üzerinde neredeyse hiç inşaat alanı kalmadı. Bir Terraformer seviyesi ya da bir Ay Merkez İstasyonu yer açar."
+  '2': "%1$s üzerinde yalnızca birkaç alan kaldı. Sıradaki binaları akıllıca seç, Komutan. Artık her alan kıymetli."
+  '3': "%1$s neredeyse dolu: iki alan ya da daha azı kaldı. Gezegenin yeri bitti, hırsı değil."
+  '4': "%1$s üzerinde neredeyse hiç alan kalmadı. Yukarı doğru inşa ederdim ama yukarı yok. Kontrol ettim."
+
+lyra_protection_ending:
+  '1': "Çaylak korumanın bitmesine %1$s var. Sonrasında herkes sana saldırabilir. Savunma ve birkaç gemi akıllıca olur."
+  '2': "Çaylak koruması: %1$s kaldı. Akıncılar da fark etti. Bir fincan çay ve bir plan hazırladım."
+  '3': "Korumanın bitmesine %1$s var. Kaynak harca, savunma kur, hafif uyu."
+  '4': "Yan tekerlekler %1$s sonra çıkıyor. Hemen arkanda olacağım. Masanın altında, ama arkanda."
+
+lyra_vacation_active:
+  '1': "Tatil modu açık. Gezegenlerin güvende ama hiçbir şey üretilmeyecek. İyi dinlenmeler, Komutan."
+  '2': "Tatildesin, ekonomin de öyle. Filoların donduruldu. Işıkları ben açık tutacağım."
+  '3': "Tatil modu aktif: üretim yok, sana saldırı yok. Burada olacağım, sessizce gün batımını yargılayarak."
+
+lyra_alliance_applications:
+  '1': "İttifakında %1$s açık başvuru bekliyor. Çok kibarca dışarıda bekliyorlar."
+  '2': "İttifakının incelemen gereken %1$s başvurusu var. Taze askerler, taze dertler."
+  '3': "%1$s kişi ittifaka katılmak istiyor. Lütfen hepsini onaylama cazibesine kapılmadan başvuruları oku."
+  '4': "İttifak postası: %1$s başvuru bekliyor. Şimdiden fikirlerim oluştu. Sen de kendininkini oluştur."
+
+lyra_market_sold:
+  '1': "Pazardaki tekliflerinden %1$s tanesi satıldı. Kaynaklar geldi. Dokunmadım. Sadece baktım. Çok baktım."
+  '2': "Pazar: %1$s teklif satıldı. Tüccarlar çok iyiydi. Güvenmiyorum."
+  '3': "Satılan tekliflerin: %1$s. Tatmin edici miktarda kaynak el değiştirdi."
+  '4': "Pazarda %1$s satış tamamlandı. Biri mutlu. Umarım biziz."
+
+lyra_market_offers:
+  '1': "Pazarda %1$s yeni teklif var. Biri deponuzdaki boşluğu doldurabilir."
+  '2': "Pazarda %1$s açık teklif var. Botlar iyilerini kapmadan bir göz at."
+  '3': "Şu an %1$s teklif açık. Taradım. Bazıları adil. Bazıları şiir."
+  '4': "Pazar güncellemesi: %1$s teklif bekliyor. Ucuza al, pahalıya sat ve gülümseyen tüccara güvenme."
+
+lyra_event_started:
+  '1': "Etkinlik başladı: %1$s. Kuralları kontrol et, Komutan. Her zaman bir tuzak, bazen de bir ödül var."
+  '2': "%1$s başladı. Takvimimi boşalttım ve en iyi alaycılığımı kenara koydum."
+  '3': "Yeni etkinlik: %1$s. Herkese açık, sana da. İyi tarafı bu."
+  '4': "%1$s yayında. Şans hazırlıklı olandan yana. Erken kalkandan da."
+
+lyra_event_ending:
+  '1': "%1$s etkinliği %2$s içinde bitiyor. Ondan bir şey istiyorsan acele et."
+  '2': "%1$s, %2$s içinde kapanıyor. Ben yakında harekete geçerdim. Takvim pazarlığa açık değil."
+  '3': "%1$s için son şans: %2$s kaldı. Ben demiştim demeyeceğim. Sessizce diyeceğim."
+  '4': "%1$s için %2$s kaldı. Saat kibardır ama beklemez."
+
+lyra_contracts_claimable:
+  '1': "%1$s sözleşme teslim almaya hazır. Ödüller orada oturup yalnızlaşıyor."
+  '2': "Artık %1$s sözleşme teslim alabilirsin. Bedava kaynak, ince yazı yok. İnce yazıyı okudum."
+  '3': "%1$s tamamlanmış sözleşme seni bekliyor. Teslim al, Komutan. Kendi kendine gelmezler."
+  '4': "Teslim alınabilir sözleşmeler: %1$s. Evrak bitti, yalnızca imzan eksik."

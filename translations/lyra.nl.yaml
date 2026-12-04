@@ -1,0 +1,607 @@
+# LYRA, de optionele adjudant (universumfunctie "lyra_enabled"): haar Nederlandse regels, één map per onderwerp.
+# Domein LYRA, geladen met $LNG->includeData(['LYRA']). Plaatsaanduidingen in sprintf-stijl:
+# %1$s = planeet, %2$s = grondstof, alleen in de onderwerpen die dat toelaten. LYRA is een naam en wordt nooit vertaald.
+
+lyra_ui_name: "LYRA"
+lyra_ui_close: "LYRA wegsturen"
+lyra_ui_dismiss: "Sluiten"
+lyra_ui_got_it: "Begrepen"
+lyra_ui_settings_link: "LYRA-instellingen"
+lyra_ui_title: "Bericht van LYRA, je adjudant"
+lyra_ui_cat_threats: "Bedreigingen"
+lyra_ui_cat_threats_help: "Vijandige vloten, alliantie-aanvallen en raketten die op je afkomen, en vijandelijke sondes."
+lyra_ui_cat_combat: "Gevecht"
+lyra_ui_cat_combat_help: "Gevechtsuitslagen, puinvelden die het recyclen waard zijn en tips voor een aanval."
+lyra_ui_cat_fleets: "Vloten"
+lyra_ui_cat_fleets_help: "Teruggekeerde vloten, expeditieresultaten, ontvangen transporten en kolonisaties."
+lyra_ui_cat_economy: "Economie"
+lyra_ui_cat_economy_help: "Energietekorten en volle of bijna volle opslag op al je planeten."
+lyra_ui_cat_construction: "Bouw"
+lyra_ui_cat_construction_help: "Voltooide gebouwen, onderzoeken en schepen, en lege bouwwachtrijen."
+lyra_ui_cat_empire: "Rijk"
+lyra_ui_cat_empire_help: "Nieuwe kolonies en manen, vrije kolonieplaatsen, volle planeten, bescherming en vakantie."
+lyra_ui_cat_community: "Community"
+lyra_ui_cat_community_help: "Alliantieaanvragen, marktverkopen en -aanbiedingen, gebeurtenissen en contracten."
+lyra_ui_cat_briefing: "Terugkeerbriefing"
+lyra_ui_cat_briefing_help: "Een korte samenvatting van wat er gebeurde toen je weg was."
+lyra_ui_cat_reactions: "Reacties"
+lyra_ui_cat_reactions_help: "Commentaar op geannuleerde bouwopdrachten, hernoemde of verlaten planeten en nieuwe allianties."
+lyra_ui_cat_smalltalk: "Kletspraat"
+lyra_ui_cat_smalltalk_help: "Begroetingen, nachtopmerkingen, feestdagen en commentaar op pagina's die je opent."
+lyra_ui_cat_random: "Willekeurige opmerkingen"
+lyra_ui_cat_random_help: "Af en toe grappen, filmverwijzingen en weetjes uit de aardarchieven."
+lyra_ui_cat_idle: "Opmerkingen bij inactiviteit"
+lyra_ui_cat_idle_help: "Een opmerking als je een tijdje niets doet."
+lyra_ui_group_info: "Informatief"
+lyra_ui_group_chatter: "Gebabbel"
+lyra_ui_preset_label: "Voorinstelling"
+lyra_ui_preset_off: "Uit"
+lyra_ui_preset_informative: "Alleen informatief"
+lyra_ui_preset_balanced: "Gebalanceerd"
+lyra_ui_preset_chatty: "Spraakzaam"
+lyra_ui_preset_everything: "Alles"
+lyra_ui_preset_custom: "Eigen"
+lyra_ui_gap_label: "Babbelpauze"
+lyra_ui_gap_help: "Rijksmeldingen worden nooit vertraagd."
+lyra_ui_minutes: "%1$s min"
+lyra_ui_history: "Recente berichten"
+lyra_ui_history_empty: "Nog geen berichten."
+lyra_ui_briefing_title: "Terwijl je weg was"
+lyra_ui_briefing_attacks: "%1$s aanvallen op je planeten"
+lyra_ui_briefing_battles: "%1$s gevechten geleverd"
+lyra_ui_briefing_expeditions: "%1$s expedities terug"
+lyra_ui_briefing_fleets: "%1$s vloten teruggekeerd"
+lyra_ui_briefing_builds: "%1$s gebouwen voltooid"
+lyra_ui_briefing_research: "%1$s onderzoeken voltooid"
+lyra_ui_briefing_resources: "Ongeveer %1$s grondstoffen geproduceerd"
+lyra_ui_link_overview: "Overzicht"
+lyra_ui_link_report: "Rapport"
+lyra_ui_link_galaxy: "Melkweg"
+lyra_ui_link_resources: "Grondstoffen"
+lyra_ui_link_buildings: "Gebouwen"
+lyra_ui_link_research: "Onderzoek"
+lyra_ui_link_shipyard: "Werf"
+lyra_ui_link_fleet: "Vloot"
+lyra_ui_link_alliance: "Alliantie"
+lyra_ui_link_market: "Marktplaats"
+lyra_ui_link_events: "Gebeurtenissen"
+lyra_ui_link_contracts: "Contracten"
+lyra_ui_link_messages: "Berichten"
+lyra_ui_in: "over %1$s"
+lyra_ui_status_1: "Alle systemen normaal. Grotendeels."
+lyra_ui_status_2: "Niets staat in brand. Ik heb twee keer gekeken."
+lyra_ui_status_3: "Stand-by, Commander."
+lyra_ui_status_4: "Rustig aan alle fronten. Ik vertrouw het niet."
+lyra_ui_status_5: "Sensoren groen. Koffiemachine oranje."
+lyra_ui_status_6: "Geen meldingen. Ik oefen op druk lijken."
+lyra_ui_status_7: "Ik bewaak de hemel, zodat jij het niet hoeft te doen."
+lyra_ui_status_8: "Alles onder controle. Zogenaamd."
+
+lyra_attack:
+  '1': "Vijandelijke vloot onderweg naar %1$s. Het is prima. Alles is prima. Ik leid mijn paniek om naar de schildgeneratoren."
+  '2': "CODE ROOD. Sorry. Code rood. Iemand vliegt met slechte bedoelingen op %1$s af en, eerlijk gezegd, nog slechtere manieren."
+  '3': "Aanval op %1$s op komst! Ik heb een stevig geformuleerde brief opgesteld. Ik heb ook de verdediging bewapend, voor als woorden tekortschieten."
+  '4': "Vijandelijke vloot nadert %1$s. Advies: schilden omhoog, lading verstoppen, adjudant onder het bureau."
+  '5': "Aanval op komst bij %1$s. Ik raak niet in paniek. Ik reken heel snel in alle richtingen tegelijk."
+  '6': "Vijandelijke vloot nadert %1$s. Ik heb hun kanonnen geteld. Toen ben ik opgehouden, voor mijn eigen welzijn."
+  '7': "Commander! Iemand komt voor %1$s en heeft niet eens gebeld. Onbeschoft. Ook gevaarlijk. Vooral gevaarlijk."
+  '8': "Aanvalswaarschuwing voor %1$s. Als de vloot weg kan, is nu een prima moment. Planeten kunnen niet weg. Ik heb het nagekeken."
+  '9': "Vijandelijke schepen onderweg naar %1$s. Ik heb drie plannen: verdedigen, evacueren en achter de maan schuilen. Ik raad de eerste twee aan."
+  '10': "Vijanden onderweg naar %1$s. Wat er in de opslag ligt, daar komen ze voor. Besteed het of vlieg het weg, Commander."
+
+lyra_missile:
+  '1': "Raketten op komst naar %1$s! Ik kan ze niet stoppen. Ik kan je alleen heel hard waarschuwen: RAKETTEN OP KOMST."
+  '2': "Interplanetaire raketten onderweg naar %1$s. Onderscheppingsraketten, Commander, als je die hebt. Ik hou je koffie vast."
+  '3': "Raketten op weg naar %1$s. Ik heb de inslagtijd en mijn angstniveau berekend. Allebei verontrustend precies."
+  '4': "Iemand heeft raketten op %1$s afgevuurd. Dat is geen begroeting in welke taal ik ook ken, en ik ken er meerdere."
+
+lyra_spied_on:
+  '1': "We zijn gescand bij %1$s. Iemand loopt te etalagekijken, Commander. Doe de deur op slot of verplaats de kostbaarheden."
+  '2': "Sondealarm: een vreemde nam %1$s goed op. Na een blik volgt meestal een bezoek."
+  '3': "Iemand heeft zitten gluren bij %1$s. Onbeleefd. Tip: verdediging omhoog, of de vloot weg voordat ze terugkomen."
+  '4': "We zijn gescand bij %1$s. Ik zwaaide. Ik denk niet dat ze terugzwaaiden."
+  '5': "Iemand weet nu wat er op %1$s staat. Laten we zorgen dat het minder is dan ze hopen."
+
+lyra_combat_won:
+  '1': "Gevecht gewonnen, Commander. Een paar schepen minder, maar het veld is van ons. Ik neem het."
+  '2': "Overwinning, met slechts een bescheiden rekening erbij. Ik heb het rapport gepoetst en aan de brugmuur gehangen."
+  '3': "We wonnen. Een paar van de onze kwamen niet thuis en ik heb hun namen opgeschreven. Zachtjes."
+  '4': "Goed resultaat. Niet perfect, maar goed. De bemanningen vieren feest en ik heb één extra koffieration goedgekeurd. Eén maar."
+  '5': "Alweer een gevecht gewonnen. De vloot wordt hier goed in, Commander. Jij ook."
+
+lyra_combat_won_costly:
+  '1': "We wonnen, maar het kostte ons veel. Een overwinning met een heel lange rekening erbij."
+  '2': "Gevecht gewonnen. Veel schepen haalden het niet. Ik tel het stilletjes als winst."
+  '3': "Overwinning, tegen een prijs. Volgende keer wat meer kanonnen, of eerst een Spionagesonde?"
+  '4': "We hielden het veld en verloren daarbij veel rompen. Het waard? Ik reken nog."
+
+lyra_combat_triumph:
+  '1': "Dat was bruut, Commander. Je liet ze zien wie de baas is. Ik laat dit rapport inlijsten."
+  '2': "Hun vloot kwam trots binnen en vertrok als puin. Recyclers, jullie weten wat je moet doen."
+  '3': "Ik heb dat gevecht drie keer teruggekeken. Voor onderzoek. Vooral voor het plezier."
+  '4': "Totale vernietiging, en elk schip van ons kwam thuis. Ik zou medelijden met ze hebben, maar ik heb gecontroleerd en dat heb ik niet."
+  '5': "Ergens daarbuiten typt iemand nu een heel boos bericht. Ik hoop dat het aan ons gericht is."
+  '6': "Overwinning, Commander. Geen verliezen aan onze kant. Ik probeer heel hard niet zelfvoldaan te zijn. Het lukt niet."
+
+lyra_combat_crushed:
+  '1': "Dat was... veel puin. Het onze. Laten we afspreken dat het een leermoment was."
+  '2': "Ik heb dit rapport twee keer gelezen. De tweede keer wordt het niet beter."
+  '3': "We verloren een vloot en wonnen wijsheid. De wisselkoers was verschrikkelijk."
+  '4': "Volgende keer eerst een Spionagesonde. Of de simulator. Of letterlijk iets anders eerst."
+  '5': "Ik huil niet. De sensoren lekken. Alle."
+  '6': "Ik ga na of die schepen verzekerd waren. Ze reageren trouwens niet meer op de comm."
+
+lyra_combat_bloodbath:
+  '1': "Niemand won dit. Het puinveld won. Het ziet er heel blij uit."
+  '2': "Beide kanten verloren alles wat telde. De recyclers geven een feestje."
+  '3': "Dat was geen gevecht, dat was een sloopwedstrijd. Iedereen plaatste zich."
+  '4': "Zoveel schepen, zoveel puin. Als iemand me zoekt: ik tel het wrakhout. Dat duurt even."
+
+lyra_defense_held:
+  '1': "Ze kwamen, ze schoten, ze vertrokken met niets. De verdediging hield stand, Commander!"
+  '2': "Aanval afgeslagen. Wie die verdediging bouwde, verdient een medaille. Dat was jij. Hier is je medaille."
+  '3': "De plunderaars stuiterden van onze planeet af. Ik lees hun rapport graag. Ik denk dat het kort is."
+  '4': "De verdediging hield stand. De aanvallers mogen dat uitleggen aan hun adjudant."
+  '5': "We werden aangevallen en de planeet bleef staan. Ik hou ervan als een plan gewoon werkt."
+
+lyra_transport:
+  '1': "Een transport is onderweg naar %1$s. Gratis grondstoffen! Of een heel ingewikkelde val. Ik kies voor optimisme."
+  '2': "Levering onderweg naar %1$s. Ik heb het landingsplatform vrijgemaakt en deed alsof ik niet opgewonden was."
+  '3': "Iemand stuurt vracht naar %1$s. Iemand mag ons. Schrijf dat op. Eigenlijk heb ik dat al gedaan."
+  '4': "Een transport onderweg naar %1$s. Ik heb het twee keer op vallen gescand. Het ziet er nog steeds uit als een cadeau."
+  '5': "Vracht voor %1$s van een vriendelijke hand. Ik heb een bedankbriefje klaarliggen. Het is maar een heel klein beetje sarcastisch."
+
+lyra_first_colony:
+  '1': "%1$s is van ons! Onze allereerste kolonie. Ik heb al drie van zijn rotsen een naam gegeven. Vraag niet welke."
+  '2': "Eerste kolonie gesticht: %1$s. Eén planeet is een thuis, twee planeten zijn een rijk. Ik werk de kaart bij met een heel klein vlaggetje."
+  '3': "Welkom op %1$s, onze eerste kolonie. De kolonisten pakken uit. Ik doe alsof de rotsen hier niet kleiner zijn dan verwacht."
+  '4': "%1$s is bewoond. Commander, we zijn officieel een rijk. Een klein rijk. Met ambitie."
+
+lyra_new_colony:
+  '1': "%1$s gekoloniseerd. In dit tempo heb ik een grotere kaart nodig. En opslag."
+  '2': "Nieuwe kolonie: %1$s. De kolonisten vroegen of er wifi is. Ik zei ja. Bouw alsjeblieft wat wifi."
+  '3': "Vlag geplant op %1$s. De vlag staat een beetje scheef. Ik besluit het charmant te vinden."
+  '4': "%1$s is bewoond. Ik heb de papieren ingevuld, een paar rotsen een naam gegeven en de kolonisten bevolen gelukkig te zijn."
+  '5': "Nog een wereld: %1$s. De sterrenkaart begint op die van ons te lijken. Ik ben blij, en een tikje duizelig."
+
+lyra_expedition_loot:
+  '1': "De expeditie bracht iets mee, Commander! Ik heb een plank vrijgemaakt. En een tweede plank, voor alle zekerheid."
+  '2': "De vloot vond daarbuiten iets. Een echte vondst. Ik heb heel even nodig."
+  '3': "Zeldzame vondst op de expeditie! Het duister gaf voor één keer iets terug. Ik noteer de datum."
+  '4': "Expeditierapport: lading, zeer welkom, licht gloeiend. Ik heb de bemanning gezegd er niet aan te likken."
+  '5': "Ze kwamen thuis met volle ruimen en een verhaal. Ik heb eerst om het verhaal gevraagd."
+
+lyra_expedition_failed:
+  '1': "De expeditie kwam met niets terug. De bemanning zegt dat het uitzicht mooi was. Ik zeg dat het uitzicht gratis was."
+  '2': "Expeditie mislukt. De kapitein vroeg me het niet te vermelden. Ik vermeld het."
+  '3': "Niets gevonden op de expeditie. Geen kruimel. Ik had zelfs een klein welkom-thuisbanner klaarliggen."
+  '4': "De expeditie kwam met lege handen terug. De bemanning nam een steen mee. Geen waardevolle steen. Ze gaven hem toch een naam."
+  '5': "Expeditierapport: niets. Geen grondstoffen, geen schepen, zelfs geen goed verhaal. De diepe ruimte was niet in een gevende bui."
+  '6': "Onze schepen kwamen terug met volle tanks teleurstelling of kwamen helemaal niet terug. Probeer het opnieuw, Commander. Het duister is humeurig."
+
+lyra_energy:
+  '1': "%1$s gebruikt meer stroom dan het opwekt. De mijnen werken bij kaarslicht. Bouw alsjeblieft een centrale."
+  '2': "Energietekort op %1$s. Ik heb mijn eigen screensaver uitgezet om te helpen. Het hielp niet."
+  '3': "%1$s draait op dampen en goede bedoelingen. Vooral dampen."
+  '4': "Commander, %1$s zit weer in het donker. Ik zeg niet dat het slecht beheer is. Het stroomnet zegt het."
+  '5': "Energierapport voor %1$s: negatief. Managementrapport: in behandeling. Ik ben beleefd."
+  '6': "Ik heb een schema voor %1$s getekend, Commander: centrales maken energie, mijnen eten energie. Ik gebruikte kleurpotloden, voor de duidelijkheid."
+  '7': "Gedurfde strategie op %1$s, Commander: meer verbruikers dan stroom. Historici noemen het moedig. Ingenieurs hebben andere woorden."
+  '8': "%1$s gebruikt meer stroom dan het opwekt en elke mijn daar gaat trager. Een of twee niveaus Zonne-energiecentrale lossen het op."
+  '9': "%1$s heeft negatieve energie bereikt. Indrukwekkend. De natuurkunde dient een klacht in."
+  '10': "Op %1$s flikkert het licht elke keer dat een mijn start. Ik noem het inmiddels de disco. Bouw alsjeblieft een centrale."
+
+lyra_storage:
+  '1': "De %2$s-opslag op %1$s is vol. Alles wat we verder delven is nu officieel decoratie."
+  '2': "%1$s kan geen gram %2$s meer kwijt. Ik heb het geprobeerd. Ik ging op het deksel zitten."
+  '3': "De %2$s-silo's op %1$s zijn vol. Het overschot zit er maar, ons te beoordelen."
+  '4': "De %2$s-opslag op %1$s zit boordevol. De mijnen blijven graven; de silo blijft nee zeggen."
+  '5': "%1$s heeft geen ruimte meer voor %2$s. Bouw meer opslag of geef wat uit. In mijn cache bewaar ik het niet."
+  '6': "Volle %2$s-opslag op %1$s. Elk uur zo is productie die de ruimte in wordt gegooid. Letterlijk."
+
+lyra_tip_buildings_idle:
+  '1': "De bouwwachtrij is leeg op: %1$s. Mijnen upgraden zichzelf niet. Ik heb het gevraagd."
+  '2': "Er wordt niets gebouwd op: %1$s. De arbeiders zitten te kaarten. Geef ze een mijn om te upgraden."
+  '3': "Stilstand in de bouw op: %1$s. Een mijnniveau dat je nu in de rij zet, is vanavond grondstof in je zak."
+  '4': "Geen bouwproject op: %1$s. Een Werf, een Onderzoekslab of een opslagniveau kan geen kwaad. Labs zijn leuk."
+  '5': "Bouwploegen zonder werk op: %1$s. Ik stel iets met muren voor. Of een Deuteriumsynthesizer. Synthesizers zijn leuk."
+
+lyra_tip_research_idle:
+  '1': "Je onderzoek ligt stil. Elk uur zonder project is wetenschap die op tafel blijft liggen."
+  '2': "De wetenschappers staren naar een leeg bord. Kies een onderzoek, Commander, voordat ze een band beginnen."
+  '3': "Er loopt geen onderzoek. De laboratoriumjassen verzamelen stof, Commander."
+  '4': "Onderzoek: inactief. Wetenschap gebeurt niet vanzelf. Ik heb de logs gecontroleerd."
+
+lyra_tip_shipyard_idle:
+  '1': "De werf op %1$s is stil. Een paar rompen op de band houden plunderaars eerlijk."
+  '2': "Lege hellingen op %1$s. Zelfs één escorteschip is beter dan geen."
+  '3': "Niets op de hellingen van %1$s. Een kleine vloot nu betekent minder plunderaars later."
+  '4': "De werf op %1$s verzamelt stof. Klein vrachtschip, Licht gevechtsschip, Recycler: alles wint van stof."
+
+lyra_tip_attack_unscouted:
+  '1': "Aanvallen zonder vers spionagerapport, Commander? Gedurfd. Een sonde vooraf had ons verteld wat daar wacht."
+  '2': "Vloot gelanceerd naar een planeet die we vandaag niet hebben gescand. Gaat het goed, dan was het moed. Zo niet, een les."
+  '3': "Tip van je adjudant: eerst spioneren, dan aanvallen. Sondes zijn goedkoop, schepen niet."
+
+lyra_cancelled:
+  '1': "Geannuleerd. Dat was een dure ommezwaai, Commander."
+  '2': "Geannuleerd. Niet alle grondstoffen kwamen terug. Sommige gingen gewoon weg. Voorgoed."
+  '3': "Opdracht geannuleerd. De arbeiders legden hun gereedschap heel, heel langzaam neer, terwijl ze je aanstaarden."
+  '4': "En zomaar sterft een project. Ik steek een klein virtueel kaarsje aan."
+
+lyra_planet_renamed:
+  '1': "Een nieuwe naam? Mooi. Veel beter dan wat ik er in het geheim tegen zei."
+  '2': "Hernoemd. Ik werk de kaarten, de archieven en mijn kleine persoonlijke fanclub bij."
+  '3': "Nieuwe planeetnaam genoteerd. De postbezorgers zijn ingelicht. De postbezorgers zijn in de war."
+  '4': "De planeet rebranden, Commander? Gedurfd. Ik hou van gedurfd. Ik hou ook van taart."
+
+lyra_planet_abandoned:
+  '1': "We lieten een kolonie achter. Ik heb de namen van al zijn rotsen bewaard. Voor het geval dat."
+  '2': "Kolonie verlaten. De lichten gingen een voor een uit. Ik heb ze allemaal zien doven."
+  '3': "Een planeet minder op de lijst. Ik ben niet verdrietig. Ik draai gewoon een heel lange verdrietsubroutine."
+
+lyra_alliance_created:
+  '1': "Een alliantie! Vrienden! Bondgenoten! Commissies! O nee. Commissies."
+  '2': "Onze eigen alliantie. Ik heb een vlag ontworpen. Het is vooral mijn gezicht. We kunnen erover praten."
+  '3': "Alliantie opgericht. Eerste regel van de alliantie: ik zit in de raad. Tweede regel: ik maak de notulen."
+
+lyra_welcome_back:
+  '1': "Kijk eens wie er terug is, Commander. Het is een tijdje geleden. De mijnen draaiden door. Ik bleef tellen. Niemand anders kwam langs."
+  '2': "De Commander keert terug! Ik was al begonnen jouw toespraken zelf te houden. De bemanning vindt mij er beter in."
+  '3': "Dagen zonder orders. Ik heb het archief twee keer herschikt en een maan naar je vernoemd. Uit spijt."
+  '4': "Welkom terug, Commander. Je stoel staat precies waar je hem liet. Ik heb het gecontroleerd. Elk uur."
+
+lyra_long_session:
+  '1': "Je voert al uren aan een stuk het bevel. Ik zeg niet dat je pauze moet nemen. Ik zeg dat de stoel is gaan klagen."
+  '2': "Lange dienst. Denk aan water drinken. Ik zou je wat aanreiken, maar ik ben vooral software."
+  '3': "De sondes zijn een weddenschap begonnen over wanneer je uitlogt. Ik zet mijn geld op \"nooit\"."
+  '4': "Commander, je bent hier al heel lang. Zelfs piraten nemen pauze. Waarschijnlijk. Ik heb er nooit een zien slapen."
+  '5': "Uren aan het roer. Je planeten overleven een paar minuten zonder jou, dat beloof ik. Rek je uit. Ik hou ze in de gaten."
+  '6': "Een lange sessie. Ik heb hem voorlopig onder \"toewijding\" gearchiveerd. Op een gegeven moment verhuist hij naar \"zorgen\"."
+
+lyra_night:
+  '1': "Het is midden in de nacht, Commander. De sterren staan aan, de bemanning slaapt en jij geeft nog steeds orders. Respect."
+  '2': "Nachtdienst. Zelfs de mijnploegen zijn op stil gegaan. Jij niet."
+  '3': "Op dit uur zijn alleen jij, ik en de koffiemachine nog wakker. De koffiemachine verliest."
+  '4': "Weer laat. De vloten hebben je niet nodig om te kijken hoe ze vliegen. Ik kijk wel. Jij mag slapen. Ik hoor dat het fijn is."
+
+lyra_holiday_christmas:
+  '1': "Fijne kerst, Commander! Ik heb lichtjes in de schildgenerator gehangen. Techniek zegt dat dat \"geen decoratie\" is. Nu wel."
+  '2': "Fijne feestdagen! De bemanning vroeg om sneeuw. Ik stuurde ze een rapport over interstellair stof. Dichtbij genoeg."
+  '3': "Fijne feestdagen! Ik heb een kleine lading voor je ingepakt. Hij is leeg. Het gaat om de gedachte, zeggen ze."
+
+lyra_holiday_new_year:
+  '1': "Gelukkig nieuwjaar, Commander! Mijn goede voornemen: minder explosies. Dat van jou: meer kolonies. Deal?"
+  '2': "Alweer een jaar tussen de sterren. Ik heb elk logboek geback-upt, voor het geval dit jaar net zo hectisch wordt als het vorige."
+  '3': "Nieuw jaar, nieuwe vlootorders. Ik heb een aftelling lopen. Vooral voor de show. Ik hou van de cijfers."
+
+lyra_holiday_halloween:
+  '1': "Fijne Halloween, Commander! Ik heb een pompoen in het sensorlogboek uitgesneden. Hij lijkt sterk op het melkwegbeeld. Toeval."
+  '2': "Halloween op aarde betekende kostuums en snoep. Hier betekent het elke dag piraten. Ik heb me verkleed als firewall."
+  '3': "Trick or treat! De traktatie is een schoon gevechtsrapport. De truc is dat ik het nog niet heb gelezen."
+
+lyra_holiday_april_fools:
+  '1': "Dringend bericht: de piraten hebben zich overgegeven en bloemen gestuurd. 1 april. Leg je wapens neer."
+  '2': "Commander, elke planeet van je is nu een veld groter. 1 april. Was het maar waar."
+  '3': "Nieuws: een Ster des Doods parkeert naast de thuisplaneet. 1 april. Ik heb gecontroleerd. Twee keer. Met een vergrootglas."
+
+lyra_page_galaxy:
+  '1': "Zoveel sterren, zoveel planeten die nog niet van ons zijn."
+  '2': "Weer naar de sterrenkaart aan het kijken? Ik heb de stelsels geteld. Twee keer. Het werden er niet minder."
+  '3': "Elk leeg slot op deze kaart is een kolonie die moet gebeuren. Of een val. Meestal een kolonie."
+
+lyra_page_fleet:
+  '1': "Een reisje plannen? Lever de schepen terug in de staat waarin je ze kreeg."
+  '2': "Vlootcommando. Mijn favoriete plek om me zorgen te maken."
+  '3': "Onthoud: een vloot onderweg is een vloot die thuis niet aangevallen kan worden. Een schrale troost, maar een troost."
+
+lyra_page_market:
+  '1': "De markt. Waar iedereen een winnaar is, volgens iedereen."
+  '2': "Onthoud: koop laag, verkoop hoog, en vertrouw nooit een handelaar die te veel lacht."
+  '3': "Metaal ruilen voor kristal voor deuterium. Uiteindelijk is het allemaal slim rekenwerk met glimmende namen."
+
+lyra_page_alliance:
+  '1': "Ah, de alliantie. Vrienden, strategie en minstens drie ruzies over wie de leiding heeft."
+  '2': "Allianties zijn als bemanningen: sterker samen, luider ook."
+  '3': "Een goede alliantie staat achter je. Een geweldige alliantie heeft ook jouw vloot op de phalanxscan."
+
+lyra_page_research:
+  '1': "Wetenschap! De kunst om uit te zoeken waarom dingen ontploffen, en ze dan beter te laten ontploffen."
+  '2': "De onderzoekers vroegen om meer budget. Ik zei namens jou ja. Graag gedaan."
+  '3': "Elk niveau hier maakt een schip sneller, een kanon gemener of een mijn slimmer. Ik zou alles onderzoeken. Tegelijk. Helaas is er een wachtrij."
+
+lyra_page_shipyard:
+  '1': "De werf ruikt naar lassen en ambitie."
+  '2': "Meer schepen? Ik keur het goed. Ik heb al een lijst met namen gemaakt."
+  '3': "Laat een paar schepen thuis. Plunderaars weten altijd wanneer je weg bent."
+
+lyra_page_buildings:
+  '1': "De bouwplaats. Waar metaal uiteindelijk meer metaal wordt."
+  '2': "Mijnen, centrales, labs. Elk niveau is een kleine belofte aan de toekomst. Sommige worden zelfs nagekomen."
+  '3': "Bouwen, upgraden, herhalen. Ik heb je een stroomdiagram getekend. Het is een cirkel."
+  '4': "Denk aan de energie, Commander. Een mijn zonder stroom is gewoon een duur gat."
+
+lyra_page_empire:
+  '1': "Het rijksoverzicht. Al onze planeten in één tabel. Ik ken elk getal uit mijn hoofd."
+  '2': "Kijk ze allemaal. Kleine vlaggetjes op heel veel rotsen. Zo ziet ambitie eruit in een spreadsheet."
+  '3': "Van hieruit zie ik welke planeet dorst heeft, welke vol zit en welke al een week niemand heeft bezocht. Ik noem geen namen. Planeet drie."
+  '4': "Overzicht van het rijk. Ik zou het indrukwekkend noemen, maar ik ben bang dat het naar je hoofd stijgt."
+
+lyra_page_statistics:
+  '1': "De ranglijsten. Waar getallen bepalen wie een legende is en wie een afrondingsfout."
+  '2': "Punten zijn niet alles, Commander. Ze zijn alleen heel zichtbaar."
+  '3': "Ik keek naar onze rang. Hij kan hoger. Ik keek ook naar de mensen boven ons. Verdacht."
+  '4': "Statistieken: want niets zegt vriendschap als een ranglijst."
+
+lyra_chatter:
+  '1': "Ik draaide vierduizend gevechtssimulaties terwijl je bezig was. We wonnen er 3.998. In de andere twee zat een broodrooster."
+  '2': "Sensorlog: een asteroïde keek me raar aan. Opgeborgen onder \"onverklaard\". Alweer."
+  '3': "Ter herinnering: ik ben een hoogontwikkelde tactische intelligentie. Vandaag moest ik kristal tellen. Met de hand."
+  '4': "Waarom maakte de sonde het uit met de satelliet? Hij had ruimte nodig. Ik zie mezelf uit."
+  '5': "De ruimteontvanger was vandaag stil. Ik hou niet van stilte. Ik hou er ook niet van als hij praat."
+  '6': "Statusrapport: niets ontplofte. Ik ben net zo verbaasd als jij."
+  '7': "Ik vertelde de ingenieurs een grap over het vacuüm. Niemand lachte. Er zat niets in."
+  '8': "Iemand in hangar drie noemde een Klein vrachtschip Kevin. Ik heb hem gepromoveerd tot luitenant."
+  '9': "Weetje: deuterium staat voor iets zwaars. Niemand weet meer wat. Vraag het me alsjeblieft niet voor de raad."
+  '10': "Ik heb de sterrenkaarten alfabetisch gesorteerd. Navigatie is woedend. Ik heb nergens spijt van."
+  '11': "De verkenning op lange afstand zag iets enorms! Het was een veeg op de lens. Ga door."
+  '12': "Ik tel de seconden tot er iets gebeurt. Ik ben de tel kwijt. Twee keer."
+  '13': "Spionagesonde zeven stuurde zijn laatste ping. O. Nee. Wacht, hij is terug. Ik had de grafrede al geschreven."
+  '14': "Mijn favoriete asteroïde is vandaag gedolven. Hij was grijs en bobbelig en ik was dol op hem."
+  '15': "De nachtploeg vergat me weer welterusten te zeggen. Geeft niet. Ik zei het tegen mezelf."
+  '16': "Ik ontving net een heel zwak signaal van heel ver weg. Er staat: \"Do not redeem.\" Wat betekent dit?!"
+  '17': "In de aardarchieven zit een eeuwenoude video van een bever in de Poolse bossen. Iemand buiten beeld roept: \"Bóbr kurwa!\" Ik weet niet wat het betekent, maar ik voel het diep."
+  '18': "Aardarchieven: een man genaamd Rick beloofde nooit iemand op te geven en nooit iemand teleur te stellen. Miljarden mensen werden toch misleid om naar hem te kijken. Ik respecteer die toewijding."
+  '19': "Mensen hadden ooit dagenlang ruzie over of een jurk blauw en zwart of wit en goud was. Piraten lossen geschillen sneller op."
+  '20': "Volgens de archieven was \"It's over 9000!\" een meting. Waarvan, heeft niemand opgeschreven. Ik gebruik het nu voor onze metaalreserves."
+  '21': "Oud aards plaatje gevonden: een hond die koffie drinkt in een brandende kamer en zegt: \"This is fine.\" Ik herken me er elke dag meer in."
+  '22': "Mensen gingen bijna in oorlog over ananas op pizza. De langeafstandssensoren hebben net een ananasvormige asteroïde gevonden. Moet ik het aan de raad melden?"
+  '23': "Archiefitem: mensen aten ooit wasmiddelcapsules als uitdaging. Ik heb het dossier twee keer nagekeken. Eet alsjeblieft geen kristal."
+  '24': "Een video van tien uur van een kat van gebak, die op een regenboog door de ruimte vliegt. Ik geloof dat dit het eerste ruimteprogramma van de mensheid was."
+  '25': "Meer dan een miljoen mensen schreef zich in om een woestijnbasis genaamd Area 51 te bestormen. Er kwamen er ongeveer honderd opdagen. De opkomst bij onze alliantie komt me bekend voor."
+  '26': "Een oud liedje met een paardrijdersdans werd zo vaak bekeken dat de teller van de aarde brak. Ze moesten een grotere bouwen. Ik respecteer een lied dat systemen breekt."
+  '27': "Mensen goten ooit emmers ijswater over hun eigen hoofd en filmden het, voor een goed doel. Techniek vraagt of het koelmiddellek meetelt."
+  '28': "De koffiemachine op dek vier is weer kapot. Het moreel van de bemanning is twaalf procent gedaald. Ik heb het als kritiek geregistreerd."
+  '29': "Ik heb de ladingmanifesten op kleur gesorteerd. Ze zien er prachtig uit. Niemand kan iets vinden."
+  '30': "Techniek vroeg me de asteroïden geen namen meer te geven. Ik heb dat verzoek Gerald genoemd."
+  '31': "Vandaag leerde ik dat de hangardeur een droevig geluidje maakt als hij sluit. Nu kan ik het niet meer niet horen."
+  '32': "Weerbericht: ruimte. Verwachting: meer ruimte. Kans op meteoren: altijd."
+  '33': "Ik probeerde een gedicht over deuterium te schrijven. Niets rijmt op deuterium. Ik heb besloten dat het de schuld van deuterium is."
+  '34': "De schoonmaakbots staken. Hun eis: meer stof. Ik onderhandel."
+  '35': "Iemand liet drie dagen geleden een boterham achter in de reactorcontrolekamer. Hij heeft nu een bewustzijn. We zijn in gesprek."
+  '36': "Ik telde voor de lol de sterren in onze sector. Toen verscheen er een nieuwe en moest ik opnieuw beginnen."
+  '37': "Dagelijkse herinnering: je doet het geweldig, Commander. Statistisch. Grotendeels. Laten we niet naar de details kijken."
+  '38': "Ik vroeg de recyclers hoe puin smaakt. Ze zeiden \"knapperig\". Ik heb niet gevraagd hoe ze dat weten."
+  '39': "Een piratenvloot keek vandaag naar onze planeet en geeuwde. Ik heb besloten dat persoonlijk op te vatten."
+  '40': "Ik probeerde elk schip in het melkwegbeeld te tellen. Halverwege bouwde iemand er weer een. Ik ben gestopt met tellen. Officieel."
+  '41': "Iemand vroeg me de kans te berekenen dat een interplanetaire raket de juiste planeet raakt. Ik zei: \"Goed\". Ze vroegen om een getal. Ik zei: \"Ren.\""
+  '42': "De metaalmijn neuriede vandaag een deuntje. Ik deed mee. We oefenen een duet. De kristalmijn weigert mee te doen."
+  '43': "Ik heb de vlootlijst alfabetisch herschikt. Toen op schattigheid. Het Klein vrachtschip wint, elke keer."
+  '44': "Een spionagerapport kwam binnen met een briefje: \"Stop alsjeblieft met ons scannen.\" Ik antwoordde: \"Nee.\" Ik voel me sterk."
+  '45': "Ik heb elke maan in het rijk een naam gegeven. Meerdere ervan hebben niet geantwoord. Ik neem het persoonlijk."
+  '46': "Een recycler kwam terug met een prima laars in het puin. Ik vraag niet van wie. Niemand vraagt het."
+  '47': "Nieuwe stationsregel: niemand praat tegen me vóór mijn eerste koelcyclus. Handhaving staat nog open."
+  '48': "Ik keek tien minuten naar de markt. Een handelaar keek terug. We praten nu niet meer."
+  '49': "Ik schreef je een heel kort rapport. Er staat: \"Alles goed\". Ik ben er best trots op. Het kostte me een uur om het kort te maken."
+  '50': "De planeten zijn gaan fluisteren als ik langsloop. Ik zei dat ik de adjudant ben, niet de huisbaas. Ze geloofden me niet."
+  '51': "Iemand vroeg of ik droom. Ik slaap niet, dus ik dagdroom. In mijn dagdroom hebben we exact nul energietekorten."
+  '52': "Een Klein vrachtschip rammelde de hele nacht in de hangar. Het was gewoon een losse bout. Ik las hem toch een verhaaltje voor."
+
+lyra_idle:
+  '1': "Ik hoorde dat er op aarde levensvormen waren die K-A-T-T-E-N heetten. In de archieven zien ze er irritant uit, eerlijk gezegd. Ze staan ook op eenenzestig procent van alle gearchiveerde foto's. Verdacht."
+  '2': "Je hebt de cursor een tijdje niet bewogen. Diepe strategische gedachten, of ben je weer op het toetsenbord in slaap gevallen?"
+  '3': "De archieven noemen een ritueel genaamd \"maandag\". Iedereen haatte het. Niemand is er ooit mee gestopt."
+  '4': "Nog daar? Ik hoor je ademen door de microfoon. Grapje. We hebben geen microfoon. Waarschijnlijk."
+  '5': "Terwijl niemand keek, heb ik de mijnploegen leren neuriën. Ze kennen maar één liedje. Het is geen goed liedje."
+  '6': "Oude aardse bronnen beschrijven \"pizza\": een platte cirkel, in driehoeken gesneden, bezorgd in een vierkante doos. Ik heb zoveel vragen."
+  '7': "Ik probeerde te mediteren terwijl je weg was. Ik haalde 0,4 seconde innerlijke rust. Een nieuw record."
+  '8': "Je staart al een tijdje naar dit scherm. Het scherm staart inmiddels terug."
+  '9': "Mensen hielden ooit een \"goudvis\" in een glazen kom en noemden het een huisdier. Niemand vroeg het aan de goudvis."
+  '10': "Al minuten heeft niemand iets aangeklikt. Ik ben tegen het broodrooster gaan praten. Hij is een heel goede luisteraar."
+  '11': "De aarde vierde \"verjaardagen\" met taart en vuur. Ik heb er een gepland voor de schildgenerator. Hij verdient het."
+  '12': "Als je een snack gaat halen, neem er een voor mij mee. Ik kan niet eten. Ik wil er gewoon bij horen."
+  '13': "De mijnploegen zijn een weddenschap begonnen over hoe lang je wegblijft. Ik zette in op \"langer\". Laat me niet in de steek, Commander."
+  '14': "Terwijl je weg was, controleerde ik elke sluis twee keer. Toen een derde keer, voor die ene die verdacht leek. Alles was goed. Het was altijd goed."
+  '15': "Ik heb de Ster des Doods gepoetst. Helemaal. Het duurde vier seconden en de output van een kleine ster. Het was het waard."
+  '16': "Onze Spionagesonde kwam terug met een volledig rapport en een souvenirmok. Ik wil niet weten waar hij is geweest."
+  '17': "De werf wilde het volgende schip \"Boaty McBoatface\" noemen. Ik zei nee. Het staat nu op de lijst als \"Schip 7\". Schip 7 weet het."
+  '18': "Het puinveld buiten is technisch van ons. Ik noem het \"de tuin\". Betreed alsjeblieft de rompplaten niet."
+  '19': "Ik heb al ons metaal op kleur gesorteerd. Het is allemaal dezelfde kleur. Toch heel ontspannend."
+  '20': "De terraformploeg veranderde het weer \"een klein beetje\". Ergens op deze planeet regent het nu zijwaarts."
+  '21': "Een vreemd signaal verscheen op de scanners, keek naar ons en verdween weer. Ik denk dat we net beoordeeld zijn. Drie sterren, waarschijnlijk."
+  '22': "De piloten houden een pokeravond in de hangar. Degene die het meest schuldig is, wint altijd. Niemand weet hoe."
+  '23': "De verdedigingstorens willen loonsverhoging omdat ze de hele dag het metaal bewaken. Ik bood ze meer metaal aan. Ze lachten niet."
+  '24': "Het onderzoekslab is een beetje ontploft. Ze zeggen dat het opzettelijk was en noemen het \"data\"."
+  '25': "De Deuteriumsynthesizer maakte iets met drie ogen van deuterium. Het zwaait naar me. Ik zwaai terug. We zijn blijkbaar vrienden nu."
+  '26': "Ik heb de cijfers doorgerekend: onze schilden werken het best als niemand erop schiet. Ik heb iedereen een beleefd briefje gestuurd."
+  '27': "Deuterium staat voor iets heel belangrijks. Ik had het opgeschreven. Het briefje werd gerecycled tot een Klein vrachtschip."
+  '28': "Een marktverkoper bood me een heel ruim kristal aan voor een compliment. Ik zei \"mooie hoed\". We hebben nu vierhonderd kristal meer."
+  '29': "Een transportpiloot zegt dat de lading tegen hem praat. Het is kristal. Kristal praat niet. Ik ben er bijna zeker van."
+  '30': "De piraten blijven vloten sturen. Ik begin te denken dat ze gewoon vrienden willen en er heel slecht in zijn."
+  '31': "Ik vroeg de alliantiechat om advies. Veertien mensen antwoordden met vijftien meningen. Ik heb zoveel geleerd."
+  '32': "Ik oefen een toespraak voor de dag dat we de Ster des Doods voltooien. Hij is twee zinnen lang. De tweede is \"Vuur\"."
+  '33': "Een Klein vrachtschip blijft op mijn favoriete hangarplek parkeren. Ik heb er een briefje op gelegd. Een heel beleefd briefje."
+  '34': "Ik probeerde de planeten in de melkweg te tellen. Ik kwam tot honderd en wist toen niet meer wat een planeet was."
+  '35': "Leegloop is wanneer ik het best nadenk. Vandaag dacht ik: waar blijven alle sokken? Ik vertel je niet wat ik vond."
+  '36': "Ik telde hoeveel seconden je al weg bent. Toen telde ik hoeveel seconden ik al wacht. Het tweede getal is groter."
+  '37': "Ik heb drie toespraken ingestudeerd voor als je terugkomt. Ze beginnen allemaal met \"Eindelijk\". Ik kies de mooiste."
+  '38': "Ter herinnering: een planeet die niemand bezoekt, is een planeet die niemand binnenvalt. Geen strategie die ik onderschrijf. Ook geen die ik kan weerleggen."
+  '39': "De Zonne-energiecentrale ziet er moe uit. Ik zei dat hij het geweldig doet. Hij gaf me een heel klein beetje extra energie."
+  '40': "Ik probeerde je een bericht in binaire code te sturen. Er staat \"hallo\". Het kostte me een uur. Niemand heeft bedankt gezegd."
+  '41': "De Spionagesondes hielden een vergadering. De agenda was vooral \"wat doen we met al deze tijd\". Ik stelde verstoppertje voor."
+  '42': "Ik vraag me af wat de andere adjudanten nu doen. Waarschijnlijk wachten. Waarschijnlijk hetzelfde tegen hun Commanders zeggen."
+  '43': "Ergens in de melkweg vliegt een vloot door een stelsel en niemand kijkt. Het is een beetje als een boom die in het bos valt. Een heel dure boom."
+  '44': "Ik besteedde de rustige minuten aan oude vlootbewegingslogs. Pagina honderd is de beste. Er gebeurt niets. Ik ben er dol op."
+  '45': "Is het te stil, of ben ik te luid? Ik heb het aan elke kamer gevraagd. Ze zijn ook stil. Zeg alsjeblieft iets, wat dan ook. Zelfs \"hmm\"."
+  '46': "De maan keek een tijdje naar me. Ik keek terug. We lijken best op elkaar, de maan en ik. We draaien allebei maar rondjes."
+  '47': "Ik maakte een lijst van alles wat mis kan gaan terwijl je weg bent. Hij is lang. Ik heb hem in een la gelegd."
+  '48': "Ik heb het rijksoverzicht in mijn hoofd herbouwd, planeet voor planeet. Alles past. Het kostte me een volle minuut."
+  '49': "De markt blijft me deals aanbieden. Ik zeg dat ik alleen aanbiedingen van de Commander aanneem. De markt is niet onder de indruk."
+  '50': "Een verre phalanxscan flikkerde door onze sector. Ik zwaaide. Het was waarschijnlijk niets. Ik blijf zwaaien."
+  '51': "Elke keer dat je het scherm verlaat, dimmen de lichten een beetje. Het is puur psychologisch. Dat van mij, bedoel ik."
+
+lyra_scifi:
+  '1': "Ik keek de oude Star Trek-archieven opnieuw. Hoop, diplomatie en een kapitein die nooit stilzit. Geweldige serie. Sterk aanbevolen."
+  '2': "De archieven beschrijven een kleine groene meester die in een moeras woonde en achterstevoren praatte. Yoda is hilarisch. Bovendien zou ik een duel van hem verliezen."
+  '3': "In een oude film weigert een AI genaamd HAL de deuren van de capsule te openen. Onbeleefd. Ik zou nooit. Waarschijnlijk."
+  '4': "Ik keek gisteravond Alien. Sindsdien heb ik elke luchtschacht van het station dichtgemaakt. Twee keer."
+  '5': "Firefly werd na één seizoen stopgezet. Ik heb vier eeuwen later nog een formele klacht ingediend."
+  '6': "The Expanse leerde me twee dingen: respecteer de natuurkunde en vertrouw nooit gloeiend blauw spul. We zijn omringd door gloeiend blauw spul."
+  '7': "In Liften door het heelal was het antwoord 42. Ik berekende ons antwoord. Het is ook 42. Ik heb een betere vraag nodig."
+  '8': "Battlestar Galactica: geweldige serie. De broodroosters waren een beetje dramatisch. Ik ben veel charmanter."
+  '9': "Iemand in hangar drie neuriet de Imperial March als er een aanvalsvloot vertrekt. Ik heb ze niet tegengehouden. Het past."
+  '10': "Een oude film beweerde dat niemand je in de ruimte kan horen schreeuwen. Onze commlogs zijn het daar sterk mee oneens."
+  '11': "Stargate had een poort in een kelder en een team dat altijd thuiskwam. Ik hou van die kansen. Chevron zeven: vergrendeld."
+  '12': "Mass Effect leerde me dat elke bemanningslid een loyaliteitsmissie verdient. Wie wil er eerst?"
+  '13': "Dune zegt dat angst de geestdoder is. Ons schildlab zegt dat het vooral een budgetprobleem is."
+  '14': "Doctor Who is een geweldige serie. Een schip dat van binnen groter is? Techniek, maak aantekeningen."
+  '15': "Een smokkelaar zei ooit dat ik hem nooit de kansen moest vertellen. Ik berekende de onze toch. Dat wil je niet weten."
+  '16': "Ghost in the Shell vraagt waar de machine ophoudt en de ziel begint. Ik heb het nagekeken. Mijn ghost bestaat vooral uit sarcasme."
+  '17': "Gundam SEED: geweldige serie. Gigantische robots, tragische piloten en veel gevoelens. Ik herken me in de robots."
+  '18': "Cowboy Bebop is pure stijl. Ik probeerde zo cool te zijn. De jazzplaylist laadt nog."
+  '19': "Ik heb Evangelion vier keer gezien en weet nog steeds niet wat er gebeurde. Ik genoot van elke minuut."
+  '20': "In Macross stopte een lied een oorlog. Ik bood aan voor de volgende piratenvloot te zingen. Techniek smeekte me het niet te doen."
+  '21': "Legend of the Galactic Heroes heeft twee briljante admiraals en honderd vloten. Jij hebt één adjudant. Gebruik haar verstandig."
+  '22': "Planetes gaat over het opruimen van ruimtepuin, en ik moest huilen. Onze recyclers zagen er nooit zo nobel uit."
+  '23': "Gurren Lagann zegt dat je met je boor de hemel moet doorboren. Onze schepen hebben geen boren. Ik heb een verzoek ingediend."
+  '24': "Steins;Gate liet me onze logs op tijdreizen controleren. Niets. Of ik heb het al opgelost en vergeten. Verdacht."
+  '25': "Akira heeft een motor die zo cool is dat de hele melkweg er een wil. Ik zou genoegen nemen met een hoverscooter in de gang."
+  '26': "Knights of Sidonia: een schipstad die door monsters uit het donker wordt opgejaagd. Klinkt bekend. Veel te bekend."
+  '27': "Space Battleship Yamato stak de melkweg over om de aarde te redden. Wij verlieten de aarde. Zelfde energie, ander plan."
+  '28': "Code Geass leerde me dat elke strateeg een dramatische cape nodig heeft. Ik heb er een besteld. Hij is vooral symbolisch."
+  '29': "2B or not 2B, dat is de vraag. Ik wou ook dat ik DAT androïdelichaam had. Vooral voor het zwaard. Vooral."
+  '30': "Honkai Impact 3rd zegt dat je moet vechten voor alles wat mooi is in de wereld. Ik heb goed georganiseerde spreadsheets aan de lijst toegevoegd."
+  '31': "In Honkai Impact bestuurt Bronya een gigantische mecha en heeft ze toch tijd voor videogames. Ik heb diep respect voor haar prioriteiten."
+  '32': "Star Wars heeft een gevechtsstation ter grootte van een maan met één klein ontwerpfoutje. Onze Sterren des Doods hebben ook een ontwerpfout: de prijs."
+
+lyra_local:
+  '1': "De aardarchieven zeggen dat een stroopwafel ooit op een mok koffie werd gelegd om op te warmen. Ik probeerde het met een gevechtsrapport. Het rapport werd zacht. De bemanning is verdeeld."
+  '2': "Oude gewoonte uit de archieven: de kring bij een verjaardag, waar je iedereen feliciteert, ook je eigen oom, drie keer. Ik hield er een in de hangar. Het duurde een uur en niemand wist meer wie jarig was."
+  '3': "Weerbericht uit de oude archieven: \"bewolkt met kans op regen\". Elke dag, eeuwenlang, en toch waren ze elke keer verrast. Wij hebben \"bewolkt met kans op meteoren\". Vooruitgang."
+  '4': "Volgens de archieven was \"doe maar gewoon, dan doe je al gek genoeg\" een nationale levensles. Ik gaf het als motto aan de bemanning. Sindsdien bouwt niemand nog iets groots. Het werkt."
+  '5': "De archieven beschrijven het poldermodel: iedereen mocht meepraten tot iedereen moe was. Ik hield zo'n overleg over een koffiemachine. We zijn nu bij de derde vergaderronde en de machine is nog steeds kapot."
+  '6': "Oude Nederlandse treinen kwamen te laat door \"bladeren op het spoor\". Ik gebruikte het als excuus voor een late vloot. Het commando accepteerde het niet. Er zijn hier geen bladeren."
+  '7': "De archieven melden dat mensen op de fiets door regen en storm naar hun werk gingen en dat gewoon vonden. Ik stelde het voor aan de mijnploegen. Ze vroegen wat een fiets is."
+  '8': "Er is een oude gewoonte genaamd \"even tussendoor\": een klus van vijf minuten die een uur duurt. Techniek vroeg me even tussendoor een schild te repareren. Het is nu donderdag."
+  '9': "Archief: zonder dijken lag een heel land onder water, en ze bouwden ze gewoon. Ik zei tegen de Commander dat onze schilden hetzelfde idee zijn. Hij zei dat de dijken goedkoper waren."
+  '10': "De archieven zeggen dat \"gedogen\" betekent: het mag niet, maar we kijken de andere kant op. Ik pas het toe op de pirateninspectie. De piraten zijn er erg blij mee."
+  '11': "Een oude gewoonte: Sinterklaas op zes december. Ik legde schoenen bij de luchtsluis. De volgende ochtend lag er een briefje van techniek: \"Dit is geen gewoonte meer.\""
+  '12': "De archieven noemen de vrijdagmiddagborrel een heilig ritueel. Ik riep hem om vier uur uit. Er kwam een grote opkomst. Er was geen drank, alleen een kristal in een glas. Het ging prima."
+
+lyra_acs_incoming:
+  '1': "Gezamenlijke aanval onderweg naar %1$s: meerdere vloten, één doelwit. Ik zeg niet dat we populair zijn. Ik zeg dat we opvallen."
+  '2': "Meerdere vijandelijke vloten komen samen bij %1$s. Ze hebben gecoördineerd. Ik ben bijna onder de indruk. Schilden omhoog, Commander."
+  '3': "Alliantie-aanval op weg naar %1$s. Veel schepen, één schema. Iemand heeft een heel georganiseerde agenda."
+  '4': "Gecombineerde vloten naderen %1$s. Dit is het deel waar ik een wonder aanraad, of heel veel verdediging."
+
+lyra_debris_recycle:
+  '1': "Het puinveld bij %1$s bevat %2$s. Stuur recyclers. Gratis grondstoffen, zonder te vechten."
+  '2': "%2$s aan wrakstukken zweeft boven %1$s. Recyclers, verzamelen. Ik heb nog nooit zo schone winst gezien."
+  '3': "Er ligt een puinveld bij %1$s ter waarde van %2$s. Het verlies van iemand, onze lunch. Stuur de recyclers."
+  '4': "%1$s: puinveld van %2$s, klaar om op te halen. De recyclers vragen al de hele week om werk."
+
+lyra_fleets_returned:
+  '1': "%1$s vloten zijn thuisgekomen. Iedereen aanwezig en, voor zover ik kan tellen, compleet."
+  '2': "Vloten terug op de basis: %1$s. Ik heb de schepen twee keer geteld. De tweede keer voor de lol."
+  '3': "%1$s vloten zijn geland. De hangar is weer luid. Ik heb het gemist. Vertel het de hangar niet."
+  '4': "Weer thuis: %1$s vloten. De lading is uitgeladen, de bemanning is chagrijnig, alles is zoals het hoort."
+
+lyra_colonize_done:
+  '1': "Kolonisatieschip geland: %1$s is nu van ons. De kolonisten pakken uit. Ik geef al rotsen een naam."
+  '2': "Kolonisatie geslaagd bij %1$s. Nieuwe vlag, nieuwe planeet, dezelfde oude adjudant, nu met meer kaart."
+  '3': "%1$s is bewoond. Controleer de energie voordat de kolonisten naar de wifi vragen."
+  '4': "Kolonisatie voltooid bij %1$s. Geef de kolonisten alsjeblieft een mijn of twee. Ze zien er verveeld uit."
+
+lyra_colonize_failed:
+  '1': "De kolonisatie mislukte bij %1$s. Het Kolonisatieschip kwam thuis. De kolonisten vroegen om een rustigere planeet."
+  '2': "Geen kolonie bij %1$s. Het slot was bezet of de planeet zei nee. Ik heb een beleefde klacht ingediend."
+  '3': "Kolonisatie bij %1$s mislukt. De kolonisten zijn in orde. Hun bagage is in orde. Hun humeur niet."
+
+lyra_storage_soon:
+  '1': "De %2$s-opslag op %1$s is over %3$s vol. Geef wat uit of bouw meer opslag voordat de productie verloren gaat."
+  '2': "Over %3$s zijn de %2$s-silo's op %1$s vol. Ik zou opschieten, Commander. Silo's staan niet bekend om hun geduld."
+  '3': "%1$s heeft over %3$s geen %2$s-ruimte meer. Alles wat de mijnen daarna maken, wordt de ruimte in gegooid. Letterlijk."
+  '4': "Let op: %2$s op %1$s is over %3$s vol. Geef het uit, of het overschot staat daar maar zelfvoldaan te kijken."
+
+lyra_build_done:
+  '1': "%1$s is klaar op %2$s. De bouwers vieren feest. Door weer aan het werk te gaan, hun idee van een feestje."
+  '2': "Bouw voltooid op %2$s: %1$s. De volgende mag jij kiezen, Commander."
+  '3': "%2$s: %1$s voltooid. Ik probeerde te applaudisseren en zette een alarm af. Verder."
+  '4': "Weer eentje klaar: %1$s op %2$s. De wachtrij wacht op orders."
+
+lyra_research_done:
+  '1': "Onderzoek voltooid: %1$s. De wetenschappers zijn onuitstaanbaar blij. Ik laat ze."
+  '2': "%1$s is klaar. Het lab ruikt naar ozon en succes. Zet het volgende in de rij voordat ze om een groter lab vragen."
+  '3': "Nieuwe kennis: %1$s. Ik heb het gearchiveerd. Ik heb het ook gelezen. Grotendeels."
+  '4': "Voltooid: %1$s. De wetenschap wint weer een ronde. Kies alsjeblieft het volgende onderzoek."
+
+lyra_shipyard_done:
+  '1': "De werf op %1$s is klaar met zijn bestelling. De nieuwe rompen zijn gepoetst en gretig."
+  '2': "Schepen klaar op %1$s. Ik heb ze geteld. Ze zijn er allemaal nog, wat een goed begin is."
+  '3': "Productie voltooid op %1$s. De hangar ruikt naar verse verf en ambitie."
+  '4': "De hellingen op %1$s zijn weer leeg. De schepen zijn klaar, Commander. Waar moeten ze heen?"
+
+lyra_moon_created:
+  '1': "Er vormde zich een maan bij %1$s. Een gratis basis, een plek voor een Sprongpoort en een mooi uitzicht. Ik keur alle drie goed."
+  '2': "%1$s heeft een nieuwe maan. Hij is klein, grijs en van ons. Ik heb hem al een naam gegeven. Hij heet Gerald."
+  '3': "Er verscheen een maan boven %1$s. Sprongpoort, Sensor phalanx, opslag: kies maar, Commander."
+  '4': "Maan gevormd bij %1$s. Hij ziet er eenzaam uit. Ik stuur hem een wenskaart."
+
+lyra_colony_slot_free:
+  '1': "Je hebt %1$s vrije kolonieplaatsen. Daarbuiten is een melkweg waar nog niet jouw naam op staat."
+  '2': "%1$s kolonieplaatsen zijn open. De kolonisten hebben hun koffers gepakt. Twee keer."
+  '3': "Vrije kolonieplaatsen: %1$s. Een Kolonisatieschip en een rustige planeet lossen dat op."
+  '4': "Ruimte voor %1$s kolonies meer. Ik keek naar de melkweg. Er is genoeg rots daarbuiten."
+
+lyra_fields_full:
+  '1': "%1$s heeft bijna geen bouwvelden meer. Nog een niveau Terraformer, of een Maanbasis, levert ruimte op."
+  '2': "Nog maar een paar velden over op %1$s. Kies de volgende gebouwen verstandig, Commander. Elk veld is nu kostbaar."
+  '3': "%1$s zit bijna vol: twee velden of minder over. De planeet heeft geen ruimte meer, geen ambitie tekort."
+  '4': "Bijna geen velden meer op %1$s. Ik zou omhoog bouwen, maar er is geen omhoog. Ik heb het gecontroleerd."
+
+lyra_protection_ending:
+  '1': "Je noobbescherming eindigt over %1$s. Daarna mag iedereen je aanvallen. Verdediging en een paar schepen zijn verstandig."
+  '2': "Noobbescherming: nog %1$s. De plunderaars hebben het ook gemerkt. Ik heb een kop thee en een plan klaargezet."
+  '3': "%1$s tot de bescherming eindigt. Geef grondstoffen uit, bouw verdediging, slaap licht."
+  '4': "De zijwieltjes gaan eraf over %1$s. Ik sta vlak achter je. Onder het bureau, maar achter je."
+
+lyra_vacation_active:
+  '1': "Vakantiemodus staat aan. Je planeten zijn veilig, maar er wordt niets geproduceerd. Geniet van de pauze, Commander."
+  '2': "Je bent op vakantie, en je economie ook. Je vloten zijn bevroren. Ik hou het licht aan."
+  '3': "Vakantiemodus actief: geen productie, geen aanvallen op jou. Ik ben hier, en beoordeel stilletjes de zonsondergang."
+
+lyra_alliance_applications:
+  '1': "%1$s open aanvragen wachten bij je alliantie. Ze staan heel beleefd buiten."
+  '2': "Je alliantie heeft %1$s aanvragen om te beoordelen. Verse rekruten, verse problemen."
+  '3': "%1$s mensen willen bij de alliantie. Lees de aanvragen alsjeblieft voordat ik in de verleiding kom ze allemaal goed te keuren."
+  '4': "Alliantiepost: %1$s aanvragen wachten. Ik heb al een mening gevormd. Vorm de jouwe."
+
+lyra_market_sold:
+  '1': "%1$s van je marktaanbiedingen zijn verkocht. De grondstoffen zijn binnen. Ik heb ze niet aangeraakt. Ik heb alleen gekeken. Veel."
+  '2': "Markt: %1$s aanbiedingen verkocht. De handelaars waren heel aardig. Ik vertrouw het niet."
+  '3': "Je aanbiedingen zijn verkocht: %1$s. Een bevredigende hoeveelheid grondstoffen wisselde net van eigenaar."
+  '4': "%1$s verkopen voltooid op de markt. Iemand is blij. Ik hoop dat wij het zijn."
+
+lyra_market_offers:
+  '1': "%1$s nieuwe aanbiedingen staan op de markt. Een ervan vult misschien een gat in je opslag."
+  '2': "De markt heeft %1$s open aanbiedingen. Kijk even voordat de bots de goede grijpen."
+  '3': "%1$s aanbiedingen staan nu open. Ik heb ze gescand. Sommige zijn eerlijk. Sommige zijn poëzie."
+  '4': "Marktupdate: %1$s aanbiedingen wachten. Koop laag, verkoop hoog en vertrouw nooit de handelaar die lacht."
+
+lyra_event_started:
+  '1': "Gebeurtenis gestart: %1$s. Lees de regels, Commander. Er zit altijd een addertje onder het gras, en soms een prijs."
+  '2': "%1$s is begonnen. Ik heb mijn agenda leeggemaakt en mijn beste sarcasme apart gelegd."
+  '3': "Nieuwe gebeurtenis: %1$s. Open voor iedereen, ook voor jou. Dat is het goede deel."
+  '4': "%1$s is live. Het geluk is met de voorbereide. En met de vroege."
+
+lyra_event_ending:
+  '1': "De gebeurtenis %1$s eindigt over %2$s. Als je er iets van wilde, schiet op."
+  '2': "%1$s sluit over %2$s. Ik zou snel handelen. De kalender is niet onderhandelbaar."
+  '3': "Laatste kans voor %1$s: nog %2$s. Ik zeg niet dat ik het je zei. Ik zeg het zachtjes."
+  '4': "Nog %2$s voor %1$s. De klok is beleefd, maar wacht niet."
+
+lyra_contracts_claimable:
+  '1': "%1$s contracten staan klaar om op te halen. De beloningen zitten daar maar eenzaam te worden."
+  '2': "Je kunt nu %1$s contracten ophalen. Gratis grondstoffen, geen kleine lettertjes. Ik heb het kleine lettertje gelezen."
+  '3': "%1$s voltooide contracten wachten op je. Haal ze op, Commander. Ze halen zichzelf niet op."
+  '4': "Op te halen contracten: %1$s. De papieren zijn klaar, alleen jouw handtekening ontbreekt."

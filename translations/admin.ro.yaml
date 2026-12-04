@@ -2419,3 +2419,7 @@ adm_rank_save: "Save rank"
 rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
 se_battlehall_delay: "Întârzierea Sălii bătăliilor"
 se_battlehall_delay_info: "Ore în care o luptă rămâne ascunsă după încheiere, înainte să apară în Sala bătăliilor (implicit 6)"
+# lyra
+se_lyra: "LYRA"
+se_lyra_enabled: "LYRA activă"
+se_lyra_enabled_info: "O adjutantă doar text, care comentează imperiul: atacuri, scanări, bătălii, sfaturi și câte o remarcă. Jucătorii o pot da mai încet sau o pot opri din setările lor. Oprită: este ascunsă."
