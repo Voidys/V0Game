@@ -1,0 +1,520 @@
+/* ------------------------------------------------------------------------------------ responsive */
+
+@media (max-width: 90rem) {
+  :root { --res-w: 9.5rem; }
+  .resource__name, .clock { display: none; }
+  .resource__body { grid-template-columns: minmax(0, max-content); }
+}
+@media (max-width: 75rem) {
+  :root { --planet-switch-w: 10rem; }
+  .shell { grid-template-columns: var(--nav-w) minmax(0, 1fr); }
+  .rail { grid-column: 2; position: static; max-block-size: none; padding: 0 var(--space-5) var(--space-5); }
+  .shell > .rail { grid-row: 2; }
+  .shell > .footer { grid-row: 3; }
+  .planet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .planet-list li + li { border-block-start: 0; }
+  .planet-list li { border-block-end: 1px solid var(--theme-line); }
+  .search-btn kbd { display: none; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 60rem) {
+  :root { --topbar-h: 5.275rem; --topbar-px-l: max(var(--space-3), env(safe-area-inset-left, 0px)); --topbar-px-r: max(var(--space-3), env(safe-area-inset-right, 0px)); }
+  .topbar { flex-wrap: wrap; gap: var(--space-2); block-size: auto; padding-block-start: calc(var(--space-2) + env(safe-area-inset-top, 0px)); row-gap: 0; }
+  .menu-btn { display: inline-grid; }
+  .planet-switch { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
+  .planet-switch-text { flex: 1 1 auto; min-inline-size: 0; }
+  .planet-switch-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-tools { gap: var(--space-1); }
+  .search-btn { inline-size: 2.25rem; padding: 0; justify-content: center; border-color: transparent; background: none; }
+  .resources {
+    order: 9;
+    flex-basis: calc(100% + 2rem);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin-inline: calc(var(--space-4) * -1);
+    border: 0;
+    border-block-start: 1px solid var(--theme-line);
+  }
+  .resource { inline-size: auto; min-inline-size: 0; justify-content: center; padding: 0.45rem 0.5rem; gap: 0.35rem; }
+  .resource__bar { inset-inline: 0.45rem; }
+  .resource__icon img { inline-size: 1.25rem; block-size: 1.25rem; }
+  .resource__rate { display: none; }
+  .avatar-btn { display: none; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell > .footer { grid-column: 1 / -1; border-inline-start: 0; }
+  .content { grid-column: 1; padding: var(--space-4); }
+  .rail { grid-column: 1; padding-inline: var(--space-4); } /* phones: the planet switcher is in the top bar; the rail only carries the LYRA box, and only while she has items or a briefing */
+  .rail > .panel:not(.lyra), .rail:not(:has(.lyra--active)) { display: none; }
+  .shell > .rail { grid-row: 1; padding-block: var(--space-3) 0; } /* LYRA first, above the page; the page moves down one row */
+  .shell:has(> .rail .lyra--active) > .content { grid-row: 2; }
+  .shell > .footer { grid-row: 3; }
+  .nav-account { display: grid; }
+  .sidenav {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 38;
+    block-size: 100dvh;
+    inline-size: min(17rem, 85vw);
+    background: var(--theme-bg-2);
+    translate: -100% 0;
+    visibility: hidden;
+    transition: translate var(--t-med) var(--ease), visibility 0s linear var(--t-med);
+  }
+  body.sidebar-open .sidenav { translate: 0 0; visibility: visible; transition-delay: 0s; }
+  body.sidebar-open .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 36;
+    touch-action: none;
+    background: color-mix(in oklab, var(--theme-bg) 60%, transparent);
+  }
+  .alert__body { flex-wrap: wrap; }
+  .alert p { flex-basis: calc(100% - 2.5rem); }
+  .footer-links { grid-template-columns: 1fr 1fr; }
+}
+/* ------------------------------------------------------------------------------------ phones: thumb first
+   Main destinations sit in a bottom tab bar (main.tabbar), the menu, the planet switcher and the account menu open
+   as bottom sheets above it, everything fixed at the bottom clears the bar, touch targets are ≥ 44 px. */
+.tabbar { display: none; }
+@media (max-width: 60rem) {
+  :root { --tabbar-h: 3.75rem; --safe-b: env(safe-area-inset-bottom, 0px); }
+  .menu-btn { display: none; }
+  .topbar { padding-inline: var(--topbar-px-l) var(--topbar-px-r); }
+  .resources { flex-basis: calc(100% + var(--topbar-px-l) + var(--topbar-px-r)); margin-inline: calc(var(--topbar-px-l) * -1) calc(var(--topbar-px-r) * -1); }
+
+  .tabbar {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    block-size: calc(var(--tabbar-h) + var(--safe-b));
+    padding-block-end: var(--safe-b);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    background: color-mix(in oklab, var(--theme-bg-2) 94%, transparent);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-block-start: 1px solid var(--theme-line);
+    transition: translate var(--t-fast) var(--ease);
+  }
+  body.kb-open .tabbar,
+  body.kb-open .page-fab { translate: 0 120%; pointer-events: none; }
+  .tabbar__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-inline-size: 0;
+    padding: 0 var(--space-1);
+    background: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    block-size: auto;
+    min-block-size: 0;
+    box-shadow: none;
+    color: var(--theme-muted);
+    font: 500 0.6875rem / 1.1 var(--font);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .tabbar__item span { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabbar__item .icon { inline-size: 1.375rem; block-size: 1.375rem; transition: color var(--t-fast) var(--ease); }
+  .tabbar__item:active { background: var(--theme-raised); }
+  .tabbar__item[aria-current="page"], body.sidebar-open .tabbar__item[data-sidebar-toggle] { color: var(--theme-text); }
+  .tabbar__item[aria-current="page"] .icon, body.sidebar-open .tabbar__item[data-sidebar-toggle] .icon { color: var(--theme-accent); }
+  .tabbar__item[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 28%;
+    block-size: 2px;
+    background: var(--theme-accent);
+  }
+  .tabbar__badge {
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: calc(50% + 0.3rem);
+    min-inline-size: 1.1rem;
+    padding: 0 0.25rem;
+    background: var(--theme-accent);
+    color: var(--theme-accent-ink);
+    font: 700 0.625rem / 1.1rem var(--font-mono);
+    text-align: center;
+    border-radius: var(--r);
+  }
+
+  /* the page end and everything fixed or sticky at the bottom clear the bar */
+  .shell { padding-block-end: calc(var(--tabbar-h) + var(--safe-b)); }
+  .settings-bar,
+  .tt-detail { inset-block-end: calc(var(--tabbar-h) + var(--safe-b) + var(--space-2)); }
+  /* docked action bars sit flush on the tab bar: no strip of rows peeking out below them */
+  .fleet-dock,
+  .sim-actions { inset-block-end: calc(var(--tabbar-h) + var(--safe-b)); border-end-start-radius: 0; border-end-end-radius: 0; }
+  .content :is(form:has(#cargospace), form#form) td.form-actions { inset-block-end: calc(var(--tabbar-h) + var(--safe-b)); }
+  body.kb-open :is(.fleet-dock, .settings-bar, .sim-actions, .tt-detail) { inset-block-end: 0; }
+  body.kb-open .content :is(form:has(#cargospace), form#form) td.form-actions { inset-block-end: 0; }
+  .cookie-notice { inset-block-end: calc(var(--tabbar-h) + var(--safe-b) + var(--space-2)) !important; }
+  .notify:not(.notify--top) { inset-block-end: calc(var(--tabbar-h) + var(--safe-b) + var(--space-2)) !important; }
+
+  /* menu: bottom sheet above the tab bar */
+  .sidenav {
+    inset-block: auto calc(var(--tabbar-h) + var(--safe-b));
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: auto;
+    max-block-size: calc(100dvh - var(--tabbar-h) - var(--safe-b) - var(--topbar-h, 6.5rem) - var(--space-2));
+    padding: var(--space-5) max(var(--space-3), env(safe-area-inset-right, 0px)) var(--space-5) max(var(--space-3), env(safe-area-inset-left, 0px));
+    scroll-padding-block-end: var(--space-5);
+    gap: var(--space-3);
+    border-block-start: 1px solid var(--theme-line-strong);
+    border-inline-end: 0;
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--theme-bg-2);
+    box-shadow: 0 -1rem 2.5rem rgb(0 0 0 / 0.45);
+    overscroll-behavior: contain;
+    translate: 0 calc(100% + var(--tabbar-h) + 2rem);
+    transition: translate var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
+  }
+  .sidenav::before {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: calc(50% - 1.25rem);
+    inline-size: 2.5rem;
+    block-size: 4px;
+    background: var(--theme-line-strong);
+    border-radius: 2px;
+  }
+  body.sidebar-open .sidenav { translate: 0 0; }
+  body.sidebar-open { overflow: hidden; }
+  body.sidebar-open .sidebar-backdrop { inset-block-end: calc(var(--tabbar-h) + var(--safe-b)); }
+  .sidenav .nav-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
+  .sidenav .nav-heading { grid-column: 1 / -1; padding-block-end: var(--space-1); }
+  .sidenav .nav-group > a { min-block-size: 2.75rem; }
+
+  /* planet switcher and account menu: bottom sheets too */
+  .pop {
+    inset: auto 0 calc(var(--tabbar-h) + var(--safe-b)) 0 !important;
+    inline-size: auto !important;
+    max-inline-size: none !important;
+    max-block-size: min(70dvh, calc(100dvh - var(--tabbar-h) - var(--safe-b) - 4rem)) !important;
+    margin: 0 !important;
+    border-radius: var(--r) var(--r) 0 0;
+    border-inline: 0;
+    border-block-end: 0;
+    overscroll-behavior: contain;
+    translate: 0 1.5rem;
+    scale: 1;
+  }
+  .pop:popover-open { translate: 0 0; }
+  @starting-style { .pop:popover-open { translate: 0 1.5rem; } }
+  .pop::backdrop { inset-block-end: calc(var(--tabbar-h) + var(--safe-b)); background: color-mix(in oklab, var(--theme-bg) 60%, transparent); }
+  .pop { padding-block-start: var(--space-4); }
+  .pop::before {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--space-1);
+    inset-inline-start: calc(50% - 1.25rem);
+    inline-size: 2.5rem;
+    block-size: 4px;
+    background: var(--theme-line-strong);
+    border-radius: 2px;
+  }
+  .planet-menu button, .pop-menu > a, .pop-menu > button { min-block-size: 3.25rem; }
+  .planet-menu img { inline-size: 2.25rem; block-size: 2.25rem; }
+  .galaxy-toolbar__group { flex-wrap: wrap; min-inline-size: 0; }
+
+  /* a page's main action (.page-fab, e.g. "write message") floats bottom right, in thumb reach above the bar */
+  .page-fab {
+    position: fixed;
+    inset-inline-end: max(var(--space-4), env(safe-area-inset-right, 0px));
+    /* --fab-lift (ui.js): how far the page footer reaches into the viewport, the button stays above it */
+    inset-block-end: max(calc(var(--tabbar-h) + var(--safe-b) + var(--space-3)), calc(var(--fab-lift, 0px) + var(--space-3)));
+    z-index: 35;
+    min-block-size: 3rem;
+    padding-inline: var(--space-4);
+    box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 0.45);
+  }
+  body.sidebar-open .page-fab,
+  body.sidebar-open .cookie-notice { visibility: hidden; }
+  .shell:has(.page-fab) { padding-block-end: calc(var(--tabbar-h) + var(--safe-b) + 4.5rem); }
+  .content:has(.page-fab) { padding-block-end: calc(var(--space-4) + 4rem); }
+}
+
+/* coarse pointers (touch): bigger targets, 16 px inputs (no iOS focus zoom), no hover-only reveals */
+@media (pointer: coarse) {
+  :root { --control-h: 2.75rem; --control-h-sm: 2.25rem; --row-h: 3rem; }
+  .row-action, .galaxy-action, .galaxy-step, .icon-btn, .search-btn, .login-notice .login-notice__close { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  .alert__body { padding-inline-end: 3.75rem; }
+  .galaxy-mark { padding: 0.65rem; margin: -0.65rem; }
+  .queue-strip .build-queue__action button { inline-size: 2.5rem; block-size: 2.5rem; }
+  .pl-moon { position: relative; }
+  .pl-moon::after { content: ""; position: absolute; inset: -0.7rem; }
+  :where(.content, .modal) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"], [type="reset"]), select, textarea) { font-size: max(1rem, 16px); }
+  :where(.content, .modal) :where(input[type="checkbox"], input[type="radio"]) { inline-size: 1.5rem; block-size: 1.5rem; }
+  /* labels around checkboxes are the real tap target: 44 px high */
+  :where(.content, .modal) label:has(> input[type="checkbox"], > input[type="radio"]) { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem; }
+  :where(.content, .modal) label[for] { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.75rem; }
+  .mail__selhit { min-inline-size: 2.75rem; margin-inline: -0.625rem; }
+  /* small links and text buttons in rows, cards and toolbars: a taller hit area (padding) that does not move the
+     layout (matching negative margin) */
+  :where(.content) :where(td, th, .card__head, .card__mid, .card__tools, .card__foot, .card__art, .mail, .kv, .toolbar, .legend, li, dd, p, .info-head, .panel__head, .empty, .hint, .stat__value) :where(a, button.link):not(.btn, .button, .tag, .row-action, .galaxy-action, .segmented > *) {
+    padding-block: 0.7rem;
+    margin-block: -0.7rem;
+    padding-inline: 0.375rem;
+    margin-inline: -0.375rem;
+    background-origin: content-box;
+  }
+  .card__watch { padding: 0.75rem; margin: -0.75rem; }
+  /* message tools, simulator clear/toolbar buttons, cargo "max" */
+  .content .mail__tools .msg-act, .sim .sim-clear.sim-clear { inline-size: 2.5rem; block-size: 2.5rem; min-block-size: 2.5rem; }
+  .sim .sim-toolbar :is(button, a, input) { min-block-size: 2.5rem; }
+  .content .sim-dock :is(button, a) { min-block-size: 2.5rem; }
+  .content .notes-table td.ctr { padding-block: 0.5rem; }
+  .content .sim .sim-table input[type="number"], .content .sim .tabs__tab, .content .sim [role="tab"] { min-block-size: 2.5rem; }
+  .content .fleet-select .control-group > button.link { min-inline-size: 2.5rem; }
+}
+
+@media (max-width: 30rem) {
+  .topbar .brand { display: none; }
+  .resource { padding: 0.4rem 0.25rem; gap: 0.25rem; }
+  .resource__icon img { inline-size: 0.95rem; block-size: 0.95rem; }
+  .resource__value { font-size: var(--fs-xs); }
+  .resource__value .resource__max { display: none; }
+  .resource__value--full { display: none; }
+  .resource__value--short { display: inline; }
+  .resource__bar { inset-inline: 0.25rem; }
+  .resource__bar, .resource__body { min-inline-size: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content, .alert, .alert__body > .icon, .sidenav, .resource__bar::after, .skip-link, .sidebar-backdrop, .tabbar__item, .tabbar__item .icon { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* "x new messages" after login (layout.full, once per login) */
+.login-notice {
+  position: fixed;
+  inset-block-start: calc(var(--topbar-h) + var(--space-3));
+  inset-inline-end: var(--shell-gutter);
+  z-index: 28;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: min(24rem, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: 1px solid var(--modal-border);
+  border-radius: var(--r);
+  background: var(--modal-bg);
+  color: var(--modal-fg);
+  box-shadow: var(--shadow);
+  animation: login-notice-in var(--t-med) var(--ease-out);
+}
+.login-notice > .icon { flex: none; inline-size: 1.1rem; block-size: 1.1rem; color: var(--theme-accent); }
+.login-notice .login-notice__link { color: inherit; font-weight: 600; text-decoration: none; }
+.login-notice .login-notice__link:is(:hover, :focus-visible) { color: var(--theme-accent); }
+.login-notice .login-notice__close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  min-block-size: 0;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.login-notice .login-notice__close:hover { background: var(--theme-raised); }
+.login-notice .login-notice__close .icon { inline-size: 1rem; block-size: 1rem; }
+.login-notice.is-leaving { opacity: 0; translate: 0 -0.375rem; transition: opacity var(--t-fast) var(--ease), translate var(--t-fast) var(--ease); }
+@keyframes login-notice-in { from { opacity: 0; translate: 0 -0.375rem; } }
+@media (width <= 60rem) {
+  .login-notice { inset-inline: var(--space-2); max-inline-size: none; }
+}
+@media (prefers-reduced-motion: reduce) { .login-notice { animation: none; } .login-notice.is-leaving { transition: none; } }
+
+/*
+ * battle simulator (page.battleSimulator.default.html.twig): toolbar, one grid per ACS slot (ships | technology,
+ * defense, defender resources), sticky action bar. Layout only: tables, inputs and buttons keep the theme's look.
+ */
+.sim { display: grid; gap: var(--space-3); --cell-pad-y: 0.25rem; --control-h: 1.75rem; }
+@media (pointer: coarse) { .sim { --control-h: 2.5rem; } }
+.sim table { margin: 0; }
+.sim .sim-toolbar td { vertical-align: middle; }
+.sim-toolbar__group,
+.sim-toolbar__share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.sim-toolbar__share { justify-content: flex-end; }
+.sim-toolbar__share .share-input { flex: 1 1 10rem; min-width: 8rem; width: auto; }
+.sim button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); }
+.sim button .icon { width: 1rem; height: 1rem; }
+.sim .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--space-3); align-items: stretch; }
+.sim .sim-grid[hidden] { display: none; }
+.sim-side { display: grid; gap: var(--space-3); }
+.sim .sim-table input[type="number"] { width: 6.5rem; }
+.sim .sim-table input.sim-level { width: 3.75rem; }
+.sim-col { display: inline-flex; align-items: center; gap: 0.375rem; }
+.sim .sim-clear { width: 1.5rem; height: 1.5rem; min-height: 0; padding: 0; border-radius: var(--radius-sm); }
+.sim .sim-clear .icon { width: 0.85rem; height: 0.85rem; }
+.sim-unit { display: inline-flex; align-items: center; gap: var(--space-2); }
+.sim-unit img { flex: none; width: 1.5rem; height: 1.5rem; border-radius: var(--radius-xs); object-fit: cover; }
+.sim-actions {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 0.0625rem solid var(--modal-border);
+  border-radius: var(--radius);
+  background: var(--modal-bg);
+  box-shadow: 0 -0.5rem 1.5rem rgb(0 0 0 / 0.35);
+}
+.sim .sim-actions__primary { min-width: 11rem; font-weight: 700; }
+.sim .sim-actions__primary.is-busy { opacity: 0.75; cursor: progress; }
+@media (width <= 40rem) {
+  .sim-dock .panel__foot { flex-wrap: nowrap; justify-content: stretch; padding: var(--space-2) var(--space-3); }
+  .sim-dock .sim-actions__primary { flex: 1 1 auto; min-inline-size: 0; min-width: 0; }
+  .sim .sim-table input[type="number"] { inline-size: 4rem; }
+  .sim .sim-table input.sim-level { inline-size: 3.25rem; }
+  .sim-unit img { width: 1.25rem; height: 1.25rem; }
+  .sim-toolbar__share { justify-content: flex-start; }
+  .sim .sim-toolbar, .sim .sim-toolbar tbody, .sim .sim-toolbar tr, .sim .sim-toolbar td { display: block; inline-size: 100%; }
+  .sim .sim-toolbar th { display: block; }
+  .sim, .sim > *, .sim .sim-grid > *, .sim-side > * { min-inline-size: 0; }
+  .sim .sim-grid { grid-template-columns: minmax(0, 1fr); }
+  .sim .sim-table { inline-size: 100%; }
+  .sim .sim-table :is(th, td) { padding-inline: 0.25rem; }
+  .sim .sim-table th.num { font-size: 0.6875rem; letter-spacing: 0; }
+  .sim-col { flex-wrap: wrap; justify-content: flex-end; gap: 0.125rem; }
+}
+
+@media print {
+  .topbar, .sidenav, .rail, .footer { display: none; }
+  .shell { display: block; }
+}
+
+/* filled signal buttons: the head's unlayered .colorPositive (text colour) must not paint the label in the same
+   colour as the accent background (base.css fills button.colorPositive with the accent) */
+:is(button, input[type="submit"], input[type="button"], a.btn, .btn).colorPositive { color: var(--c-accent-ink); }
+
+/* inactive states stay readable: they are dimmed with the theme's muted text colour (≥ 4.5:1 on every theme),
+   never with transparency, which pushed text below the contrast minimum (disabled buttons, locked tech, empty rows) */
+:is(button, input[type="submit"], input[type="button"], a.btn, .btn):is(:disabled, [aria-disabled="true"]) {
+  opacity: 1;
+  color: var(--c-muted);
+  background: var(--c-panel);
+  border-color: var(--c-border-strong);
+  box-shadow: none;
+  filter: none;
+}
+.card__foot .build_submit--locked,
+.prod-zero,
+.is-gone > *,
+.flyingFleets .fl-res__item.is-zero,
+.mail-cat.is-empty:not(.is-active) { opacity: 1; color: var(--c-muted); }
+input.fleet-amount::placeholder { opacity: 1; }
+.card__watch, .tt-info { opacity: 1; color: var(--c-muted); }
+.card__watch:hover, .tt-info:is(:hover, :focus-visible) { color: var(--c-text); }
+.card__watch.is-on { color: var(--c-warning); }
+
+/* phones: nothing under 12 px */
+@media (max-width: 40rem) {
+  .mono { font-size: max(0.92em, 0.75rem); }
+  .content .prod-pct { font-size: 0.75rem; }
+  .content .tt-node .tt-name, .content .sim-col, .content .sim .sim-table th.num { font-size: 0.75rem; }
+  .content .empire-table thead th { font-size: 0.75rem; }
+}
+
+/* touch: narrow icon links and the notes checkbox get a 40 px hit area without moving the layout */
+@media (pointer: coarse) {
+  .content td :is(a.tooltip, a:has(> svg:only-child)):not(.btn, .button, .tag, .row-action, .galaxy-action), .content .stat__value a { padding-inline: 1rem; margin-inline: -1rem; }
+  .content .check-hit { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; margin-block: -0.5rem; }
+  .hero-orbit a.orbit-moon::after { content: ""; position: absolute; inset: -0.625rem; }
+}
+
+/* ------------------------------------------------------------------------------------ back to top
+   Bottom right; stacks above the chat button (desktop) or above the tab bar / page action (phones), steps aside
+   while the chat panel or the menu is open. Chamfered frame, an accent line along the bottom edge shows the scroll progress (--scroll from ui.js). */
+.scroll-top {
+  --size: 2.5rem;
+  contain: layout paint;
+  position: fixed;
+  inset-inline-end: max(var(--space-4), env(safe-area-inset-right, 0px));
+  inset-block-end: var(--space-4);
+  z-index: 44;
+  display: grid;
+  place-items: center;
+  inline-size: var(--size);
+  block-size: var(--size);
+  padding: 0;
+  --cut: 0.55rem;
+  color: var(--theme-muted);
+  /* the ground is the frame colour, ::before paints the face 1px inside: a chamfered outline */
+  background: var(--theme-line-strong);
+  border: 0;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), translate var(--t-fast) var(--ease);
+}
+.scroll-top[hidden] { display: none; }
+.scroll-top::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--theme-raised);
+  clip-path: polygon(calc(var(--cut) - 0.4px) 0, 100% 0, 100% calc(100% - var(--cut) + 0.4px), calc(100% - var(--cut) + 0.4px) 100%, 0 100%, 0 calc(var(--cut) - 0.4px));
+  transition: background-color var(--t-fast) var(--ease);
+}
+.scroll-top .icon { position: relative; }
+.scroll-top::after {
+  /* accent trace of the scroll progress on top of the outline */
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 0;
+  inline-size: 100%;
+  block-size: 2px;
+  background: var(--theme-accent);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--theme-accent) 60%, transparent);
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left center;
+}
+/* where supported the progress line follows the page scroll on its own (no script, no restyle per frame) */
+@supports (animation-timeline: scroll()) {
+  .scroll-top::after { animation: scroll-top-progress linear both; animation-timeline: scroll(root block); }
+  @keyframes scroll-top-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+.scroll-top:focus-visible { color: var(--theme-accent); background: color-mix(in oklab, var(--theme-accent) 55%, var(--theme-line-strong)); translate: 0 -2px; }
+.scroll-top:focus-visible::before { background: var(--theme-hover); }
+@media (hover: hover) {
+  .scroll-top:hover { color: var(--theme-accent); background: color-mix(in oklab, var(--theme-accent) 55%, var(--theme-line-strong)); translate: 0 -2px; }
+  .scroll-top:hover::before { background: var(--theme-hover); }
+}
+.chat-fab ~ .scroll-top { inset-block-end: calc(var(--space-4) + var(--control-h) + var(--space-2)); }
+#chat-panel:not([hidden]) ~ .scroll-top { visibility: hidden; }
+@media (max-width: 60rem) {
+  .scroll-top {
+    --size: 2.75rem;
+    inset-block-end: max(calc(var(--tabbar-h) + var(--safe-b) + var(--space-3)), calc(var(--fab-lift, 0px) + var(--space-3)));
+  }
+  /* the chat button is hidden on phones; a page action (.page-fab) keeps its place, the arrow sits above it */
+  .chat-fab ~ .scroll-top { inset-block-end: max(calc(var(--tabbar-h) + var(--safe-b) + var(--space-3)), calc(var(--fab-lift, 0px) + var(--space-3))); }
+  .scroll-top.is-above-fab { inset-block-end: max(calc(var(--tabbar-h) + var(--safe-b) + var(--space-3) + 3rem + var(--space-2)), calc(var(--fab-lift, 0px) + var(--space-3) + 3rem + var(--space-2))); }
+  body.sidebar-open .scroll-top, body.kb-open .scroll-top { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top { transition: none; }
+  .scroll-top:hover, .scroll-top:focus-visible { translate: none; }
+}

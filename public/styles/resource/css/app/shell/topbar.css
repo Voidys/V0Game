@@ -1,0 +1,277 @@
+/*
+ * Game shell (UI 2026): sticky top bar (planet switcher, resources, tools), side nav, Empire rail, footer, attack alert,
+ * notices, login notice. Unlayered on purpose; colours, radius, spacing and motion only from the tokens of
+ * theme-contract.css. Popovers, tooltip bubble, palette and shortcut sheet live in overlays.css.
+ */
+
+:root {
+  --res-w: 12rem; /* one resource box in the top bar (fixed, see .resource); 4 boxes + brand, planet switch and tools fit the 98rem bar of the 100rem shell */
+  --planet-switch-w: 12rem;
+  --topbar-h: 3.75rem; /* ui.js keeps it equal to the measured bar height */
+  --nav-w: 13.5rem;
+  --rail-w: 17rem;
+  --tap-min: 2.75rem; /* touch target minimum on phones */
+}
+
+/* ------------------------------------------------------------------------------------ base */
+
+html:has(> body.layout--full) { scrollbar-gutter: stable; }
+body.layout--full { min-block-size: 100dvh; }
+/* page ground in a low layer, so a theme can add its background image (body rule in its own file: url() then
+   resolves against the theme folder, which it would not inside a custom property) */
+@layer base {
+  body.layout--full {
+    background-color: var(--theme-bg);
+    background-position: center;
+    background-size: var(--theme-bg-size);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+  @media (max-width: 60rem), (pointer: coarse) {
+    body.layout--full { background-attachment: scroll; }
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-2);
+  inset-block-start: -3rem;
+  z-index: 200;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r);
+  background: var(--theme-accent);
+  color: var(--theme-accent-ink);
+  transition: inset-block-start var(--t-fast) var(--ease);
+}
+.skip-link:focus { inset-block-start: var(--space-2); }
+
+kbd {
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--theme-line-strong);
+  border-block-end-width: 2px;
+  border-radius: var(--r);
+  color: var(--theme-muted);
+  font: 500 var(--fs-xs) / 1 var(--theme-font-mono);
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  color: var(--theme-muted);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.icon-btn:hover { color: var(--theme-text); background: var(--theme-raised); border-color: var(--theme-line); }
+.menu-btn { display: none; }
+.dot-badge {
+  position: absolute;
+  inset-block-start: 0.2rem;
+  inset-inline-end: 0.15rem;
+  min-inline-size: 1rem;
+  padding-inline: 0.2rem;
+  background: var(--theme-accent);
+  color: var(--theme-accent-ink);
+  border-radius: var(--r);
+  font: 700 0.625rem / 1rem var(--theme-font-mono);
+  text-align: center;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--theme-raised);
+  border: 1px solid var(--theme-line-strong);
+  color: var(--theme-text);
+  font: 600 var(--fs-xs) / 1 var(--theme-font-mono);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.avatar-btn { padding: 0; background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.avatar-btn:hover .avatar, .avatar-btn:focus-visible .avatar { border-color: var(--theme-accent); box-shadow: 0 0 0 3px var(--tint); }
+
+.link { min-block-size: 0; margin: 0; padding: 0; background: none; border: 0; color: var(--theme-muted); cursor: pointer; font: inherit; text-align: start; }
+.link:hover { color: var(--theme-text); }
+
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--theme-text); text-decoration: none; }
+.brand .wordmark { color: var(--theme-text); }
+
+/* ------------------------------------------------------------------------------------ top bar */
+
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  block-size: 3.75rem;
+  padding-inline: var(--shell-gutter); /* full-bleed bar, contents on the shell width */
+  background: var(--shell-bar-bg);
+  backdrop-filter: blur(10px) saturate(1.2);
+  border-block-end: 1px solid var(--shell-line);
+  box-shadow: var(--shell-bar-shadow);
+  white-space: nowrap;
+}
+
+.planet-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem var(--space-2) 0.3rem 0.3rem;
+  background: var(--theme-panel);
+  border: 1px solid var(--theme-line);
+  border-radius: var(--r);
+  color: var(--theme-text);
+  cursor: pointer;
+  text-align: start;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.planet-switch:hover { border-color: var(--theme-line-strong); background: var(--theme-raised); }
+.planet-switch img { inline-size: 2rem; block-size: 2rem; border-radius: 50%; object-fit: cover; }
+.planet-switch-text { display: grid; line-height: 1.2; }
+/* fixed width (long names get an ellipsis): the bar must not shift when switching between planets */
+.planet-switch { flex: none; inline-size: var(--planet-switch-w); }
+.planet-switch-text { flex: 1 1 auto; min-inline-size: 0; }
+.planet-switch-text strong { overflow: hidden; text-overflow: ellipsis; }
+.planet-switch-text .mono { font-size: var(--fs-xs); }
+
+/* resources: icon, label, value, rate; the storage meter is the 2px line at the bottom. Every box has the same fixed
+   width (--res-w per breakpoint, sized for the largest values), so the bar keeps one even layout on every planet;
+   a value that is still too long is cut with an ellipsis (the full numbers are in the tooltip). The boxes may only
+   shrink (never grow), so the bar can never get wider than the shell below it */
+.resources {
+  display: flex;
+  min-inline-size: 0;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  border-inline: 1px solid var(--theme-line);
+}
+.resource {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 1 var(--res-w);
+  inline-size: var(--res-w); /* the bar's intrinsic width counts this, not flex-basis */
+  min-inline-size: 0;
+  padding: 0.35rem var(--space-3);
+  cursor: default;
+  outline-offset: -2px;
+  transition: background var(--t-fast) var(--ease);
+}
+.resource + .resource { border-inline-start: 1px solid var(--theme-line); }
+.resource:hover, .resource:focus-visible { background: var(--theme-raised); }
+.resource__icon { flex: none; display: flex; }
+.resource__icon img { inline-size: 1.75rem; block-size: 1.75rem; object-fit: contain; }
+.resource__body {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  align-items: baseline;
+  column-gap: var(--space-2);
+  line-height: 1.25;
+}
+.resource__name {
+  grid-column: 1 / -1;
+  color: var(--theme-muted);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.resource__value { font: 600 var(--fs-md) / 1.25 var(--theme-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resource__value--short, .resource__max--short { display: none; }
+.resource__rate { color: var(--theme-muted); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resource__rate.neg { color: var(--theme-neg); }
+.resource__body > .resource__max { display: none; } /* capacity: tooltip; the node stays for ticker.js */
+.resource__value .resource__max { color: var(--theme-muted); font-size: var(--fs-xs); font-weight: 400; }
+.resource .res_current_warn { color: var(--theme-warn); }
+.resource__bar {
+  position: absolute;
+  inset-inline: var(--space-4);
+  inset-block-end: 0;
+  block-size: 2px;
+  background: var(--theme-line);
+}
+.resource__bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--fill, 0%);
+  background: var(--theme-accent);
+  transition: inline-size var(--t-slow) var(--ease-out);
+}
+.resource__bar.is-warn::after { background: var(--theme-warn); }
+.resource__bar.is-full::after { background: var(--theme-neg); }
+
+.topbar-tools { display: flex; align-items: center; gap: var(--space-2); }
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  block-size: 2.25rem;
+  padding-inline: 0.65rem;
+  background: var(--theme-panel);
+  border: 1px solid var(--theme-line);
+  border-radius: var(--r);
+  color: var(--theme-muted);
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.search-btn:hover { border-color: var(--theme-line-strong); color: var(--theme-text); }
+.clock { padding-inline-start: var(--space-2); color: var(--theme-muted); font-size: var(--fs-sm); }
+
+/* account popover list (the popover itself: overlays.css) */
+.pop-menu .is-danger:hover .icon { color: var(--theme-neg); }
+.planet-menu { inline-size: 18rem; max-block-size: 70dvh; overflow-y: auto; }
+.planet-menu ul { margin: 0; padding: 0; list-style: none; }
+.planet-menu li + li { border-block-start: 1px solid var(--theme-line); }
+.planet-menu button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: 0;
+  color: var(--theme-text);
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--t-fast) var(--ease);
+}
+.planet-menu button:hover { background: var(--theme-raised); }
+.planet-menu button[aria-selected="true"] { background: var(--tint); }
+.planet-menu img { inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; object-fit: cover; }
+.planet-menu .mono { font-size: var(--fs-xs); }
+
+/* ------------------------------------------------------------------------------------ notices */
+
+.notices { display: grid; }
+.globalWarning, .infobox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--shell-gutter);
+  background: color-mix(in oklab, var(--theme-warn) 9%, var(--theme-bg-2));
+  border-block-end: 1px solid color-mix(in oklab, var(--theme-warn) 30%, var(--theme-line));
+  color: var(--theme-text);
+}
+.globalWarning > .icon, .infobox > .icon { flex: none; margin-block-start: 0.15em; color: var(--theme-warn); }
+.globalWarning a { color: var(--theme-warn); font-weight: 600; cursor: pointer; }
+.globalWarning--info, .infobox--info {
+  background: color-mix(in oklab, var(--theme-info) 9%, var(--theme-bg-2));
+  border-block-end-color: color-mix(in oklab, var(--theme-info) 30%, var(--theme-line));
+}
+.globalWarning--info > .icon, .infobox--info > .icon { color: var(--theme-info); }

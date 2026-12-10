@@ -1660,3 +1660,13 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 
 ## 209. Release 1.26.17
 - `install/VERSION` 1.26.17 (tag `v1.26.17`): steps 205–208, migrations 1796380900–1796395000.
+
+## 210. PER-CS, multi-line arrays, and vertical parameter alignment
+- Added custom PHP-CS-Fixer rules `V0Game/parameter_alignment` (vertical column alignment across regular parameters and PHP 8 constructor-promoted properties) and `V0Game/multiline_array_formatting` in `tools/cs/` with unit tests in `tests/Unit/CodeStyle/`.
+- Updated `.php-cs-fixer.dist.php` with `@PER-CS`, short multi-line array formatting, `=>` minimal column alignment, trailing commas, and parameter alignment; reformatted the PHP codebase and trimmed 31 expanded methods back under the 50-line CI limit.
+- Added `tools/cs` to `phpstan.dist.neon` `scanDirectories` and pruned 6 baseline entries (PHPStan level 6 clean).
+
+## 211. Modular atomic CSS and ES module JS
+- Extracted and expanded the `@layer utilities` atomic CSS layer into `public/styles/resource/css/app/utilities.css` and linked it across all 7 area layouts; deduplicated utility classes out of `base.css` and the game shell.
+- Split monolithic `app/game.css` (1,129 lines) into `app/shell/{topbar,layout,mobile}.css` and `admin/admin.css` (1,104 lines) into `admin/{shell,components,responsive,pages}.css`.
+- Decomposed `scripts/app/ui.js` (598 → 23 lines) into `scripts/app/ui/{tabs,sortable,autocomplete,shell,behaviors}.js`, `scripts/game/flotten.js` (1,103 → 583 lines) into `scripts/game/fleet/{math,summary,trade}.js`, and `scripts/game/message.js` (757 → 62 lines) into `scripts/game/messages/{list,compose,spyReport}.js` (all auto-versioned via `import_map()`).

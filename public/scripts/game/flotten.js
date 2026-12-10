@@ -1,9 +1,12 @@
-import { zoneOffset, qsa, on, getJSON, post, serialize, pretty_number, dezInt, pad, getFormatedDate, setVisibleInterval, clearVisibleInterval, NotifyBox, now, show, hide, pageData } from '../app/core.js';
+import { qsa, on, getJSON, post, serialize, pretty_number, setVisibleInterval, clearVisibleInterval, NotifyBox, now, show, hide, pageData } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
 import { env } from '../app/env.js';
 import { getRessource } from '../app/ticker.js';
 import { onPage, visit, reload } from '../app/page.js';
+import { calculateDistance, calculateDuration, calculateConsumption, calculateStorage, formatFlightTime, formatClock } from './fleet/math.js';
+import { setSignal, refreshFormData, updateFleetTime, showMissionInSummary, updateArrival, validateTarget, updateSendGate } from './fleet/summary.js';
+import { createTradeController } from './fleet/trade.js';
 
 /**
  * Fleet dispatch, steps 1 and 2 (target and speed, then mission and cargo) and the ship selection of the
@@ -29,26 +32,28 @@ const updateVars = (resetAcs = true) => {
   if (resetAcs) {
     field('group').value = 0;
   }
-  dataFlyDistance = getDistance();
-  dataFlyTime = getDuration();
-  dataFlyConsumption = getConsumption();
-  dataFlyCargoSpace = storage();
-  validateTarget();
+  const target = { galaxy: field('galaxy').value, system: field('system').value, planet: field('planet').value };
+  dataFlyDistance = calculateDistance(data.planet, target, config);
+  dataFlyTime = calculateDuration(dataFlyDistance, field('speed').value, data);
+  dataFlyConsumption = calculateConsumption(data.ships, dataFlyDistance, dataFlyTime, data.gamespeed, honorboost);
+  dataFlyCargoSpace = calculateStorage(data.fleetroom, dataFlyConsumption);
+  validateTarget({ config, texts, field });
   if (config.max_planet < field('planet').value) {
     field('type').value = 1;
     field('type').disabled = true;
   } else {
     field('type').disabled = false;
   }
-  refreshFormData();
+  refreshFormData({
+    step: fleetPage.step,
+    field,
+    flyTime: dataFlyTime,
+    flyDistance: dataFlyDistance,
+    maxspeed: data.maxspeed,
+    flyConsumption: dataFlyConsumption,
+    flyCargoSpace: dataFlyCargoSpace,
+  });
   showTargetTimes();
-};
-
-/** Flight time as h:mm:ss. */
-const formatFlightTime = (seconds) => {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds - hours * 3600) / 60);
-  return `${hours}:${dezInt(minutes, 2)}:${dezInt(seconds - hours * 3600 - minutes * 60, 2)}`;
 };
 
 /** Step 1: shows the one-way flight time at the selected speed behind every own-planet, shortcut and special-place target link. */
@@ -56,6 +61,7 @@ const showTargetTimes = () => {
   if (fleetPage.step !== 1) {
     return;
   }
+  const speed = field('speed').value;
   for (const link of qsa('a[data-action="set-target"]')) {
     let label = link.nextElementSibling;
     if (!label?.classList.contains('fleet-eta')) {
@@ -64,158 +70,9 @@ const showTargetTimes = () => {
       label.title = document.getElementById('duration')?.closest('tr')?.firstElementChild?.textContent ?? '';
       link.after(label);
     }
-    const [galaxy, system, planet] = [link.dataset.galaxy, link.dataset.system, link.dataset.planet];
-    label.textContent = formatFlightTime(Math.floor(getRawDuration(getDistance(galaxy, system, planet))));
+    const distance = calculateDistance(data.planet, { galaxy: link.dataset.galaxy, system: link.dataset.system, planet: link.dataset.planet }, config);
+    label.textContent = formatFlightTime(calculateDuration(distance, speed, data));
   }
-};
-
-/** Distance along a ring (linear distance below half of `max`, else the way around), in steps. */
-const ringSteps = (from, to, max) => {
-  const diff = Math.abs(from - to);
-  return diff < Math.ceil(max / 2) ? diff : Math.floor(max / 2) - (diff - Math.ceil(max / 2));
-};
-
-/**
- * Calculates the distance to the target
- *
- * Changes needs to be done in src/Game/Core/FleetMath.php getTargetDistance() as well (and the preview in admin/pages/configUni.js)
- *
- * @returns int
- */
-const getDistance = (galaxy = field('galaxy').value, system = field('system').value, planet = field('planet').value) => {
-  const thisGalaxy = Number(data.planet.galaxy);
-  const thisSystem = Number(data.planet.system);
-  const thisPlanet = Number(data.planet.planet);
-  const targetGalaxy = Number(galaxy);
-  const targetSystem = Number(system);
-  const targetPlanet = Number(planet);
-
-  if (thisGalaxy !== targetGalaxy) {
-    if (config.uni_type == 2) {
-      return config.galaxy_distance_factor;
-    }
-    if (config.uni_type == 1) {
-      return ringSteps(thisGalaxy, targetGalaxy, Number(config.max_galaxy)) * config.galaxy_distance_factor;
-    }
-    return Math.abs(thisGalaxy - targetGalaxy) * config.galaxy_distance_factor;
-  }
-  if (thisSystem !== targetSystem) {
-    if (config.galaxy_type == 2) {
-      return config.system_distance_factor + config.system_distance;
-    }
-    if (config.galaxy_type == 1) {
-      return ringSteps(thisSystem, targetSystem, Number(config.max_system)) * config.system_distance_factor + config.system_distance;
-    }
-    return Math.abs(thisSystem - targetSystem) * config.system_distance_factor + config.system_distance;
-  }
-  if (thisPlanet !== targetPlanet) {
-    return Math.abs(thisPlanet - targetPlanet) * config.planet_distance_factor + config.planet_distance;
-  }
-  return 5;
-};
-
-/**
- * Unrounded travel time, including fleetSpeedFactor.
- * Floored by getDuration(); the floored seconds feed the deuterium preview, like FleetMath::missionDurationFor().
- * Keep in sync with FleetMath::getMissionDuration().
- */
-const getRawDuration = (distance = dataFlyDistance) => {
-  const sp = Number(field('speed').value);
-  const duration = ((3500 / (sp * 0.1) * Math.pow(distance * 10 / data.maxspeed, 0.5) + 10) / data.gamespeed) * data.fleetspeedfactor;
-  return Math.max(duration, data.fleetMinDuration);
-};
-
-/**
- * Whole seconds shown in the UI and stored at send.
- * Floor after the speed factor matches FleetDispatch: floor($duration) + request time.
- * Keep in sync with FleetMath::getMissionDuration() and admin/pages/configUni.js (durationFor()).
- */
-const getDuration = () => Math.floor(getRawDuration());
-
-/** Deuterium needed for the whole fleet (sum per ship type from base consumption, distance and flight speed, times the honor boost, +1), same formula as the server. */
-const getConsumption = () => {
-  let consumption = 0;
-  for (const ship of Object.values(data.ships)) {
-    const spd = 35000 / Math.max(dataFlyTime * data.gamespeed - 10, 1) * Math.sqrt(dataFlyDistance * 10 / ship.speed);
-    const basicConsumption = ship.consumption * ship.amount;
-    consumption += basicConsumption * dataFlyDistance / 35000 * (spd / 10 + 1) * (spd / 10 + 1);
-  }
-  return Math.round(consumption * honorboost) + 1;
-};
-
-/** Free cargo space after the fuel is loaded (negative when the fleet cannot carry its own fuel). */
-const storage = () => data.fleetroom - dataFlyConsumption;
-
-/** Writes duration (h:mm:ss), distance, max speed, fuel and free cargo into the step 1 form; fuel and cargo are red when the cargo space is negative. */
-const refreshFormData = () => {
-  const hours = Math.floor(dataFlyTime / 3600);
-  const minutes = Math.floor((dataFlyTime - hours * 3600) / 60);
-  const seconds = dataFlyTime - hours * 3600 - minutes * 60;
-  document.getElementById('duration').textContent = `${hours}:${dezInt(minutes, 2)}:${dezInt(seconds, 2)}`;
-  document.getElementById('distance').textContent = pretty_number(dataFlyDistance);
-  document.getElementById('maxspeed').textContent = pretty_number(data.maxspeed);
-  const signal = dataFlyCargoSpace >= 0 ? 'colorPositive' : 'colorNegative';
-  setSignal(document.getElementById('consumption'), pretty_number(dataFlyConsumption), signal);
-  setSignal(document.getElementById('storage'), pretty_number(dataFlyCargoSpace), signal);
-  refreshSummary();
-};
-
-/** Puts `text` into the element as a span with the theme's positive / negative signal colour (colorPositive / colorNegative). */
-const setSignal = (element, text, signal) => {
-  const span = document.createElement('span');
-  span.className = signal;
-  span.textContent = text;
-  element.replaceChildren(span);
-};
-
-const summary = (id) => document.getElementById(`sum-${id}`);
-
-/** Keeps the summary bar (target, fuel, duration) in step with the form of the destination step. */
-const refreshSummary = () => {
-  if (!summary('target') || fleetPage.step !== 1) {
-    return;
-  }
-  const type = field('type');
-  summary('target').textContent = `[${field('galaxy').value}:${field('system').value}:${field('planet').value}] ${type.selectedOptions[0]?.textContent ?? ''}`;
-  summary('fuel').textContent = pretty_number(dataFlyConsumption);
-  summary('duration').textContent = document.getElementById('duration').textContent;
-};
-
-/** Return time (round trip, without a stay time) in the summary bar. */
-const setSummaryReturn = (text) => {
-  if (summary('return')) {
-    summary('return').textContent = text;
-  }
-};
-
-/** Arrival time in the summary bar. */
-const setSummaryArrival = (text) => {
-  if (summary('eta')) {
-    summary('eta').textContent = text;
-  }
-};
-
-/**
- * Marks coordinates outside the universe (red field, message under the row) before the player submits; true when the target is valid.
- * Positions beyond the last planet slot are the expedition and marketplace slots (and the pirate base when its link is offered).
- */
-const validateTarget = () => {
-  const error = document.getElementById('target-error');
-  if (!error) {
-    return true;
-  }
-  const maxPosition = Number(config.max_planets) + (document.querySelector(`[data-action="set-target"][data-planet="${Number(config.max_planets) + 3}"]`) ? 3 : 2);
-  const limits = { galaxy: Number(config.max_galaxy), system: Number(config.max_system), planet: maxPosition };
-  let valid = true;
-  for (const [name, max] of Object.entries(limits)) {
-    const value = Number(field(name).value);
-    const bad = !Number.isInteger(value) || value < 1 || value > max;
-    field(name).setAttribute('aria-invalid', bad ? 'true' : 'false');
-    valid = valid && !bad;
-  }
-  error.hidden = valid;
-  error.textContent = valid ? '' : String(texts.coordRange ?? '').replace('%d', limits.galaxy).replace('%d', limits.system).replace('%d', limits.planet);
-  return valid;
 };
 
 /** Writes target coordinates and planet type (1 planet, 2 debris field, 3 moon) into the form. */
@@ -234,13 +91,10 @@ const setACSTarget = (galaxy, solarsystem, planet, type, tacs) => {
 };
 
 /** Shows arrival and return time of the planned flight (now + duration, return = twice the duration without a stay). */
-const fleetTime = () => {
-  const endtime = dataFlyTime + dataFlyTime;
-  document.getElementById('arrival').innerHTML = getFormatedDate(now().getTime() + 1000 * dataFlyTime, env.tdformat);
-  document.getElementById('return').innerHTML = getFormatedDate(now().getTime() + 1000 * endtime, env.tdformat);
-  setSummaryArrival(document.getElementById('arrival').textContent);
-  setSummaryReturn(document.getElementById('return').textContent);
-};
+const fleetTime = () => updateFleetTime(dataFlyTime);
+
+/** Refreshes the step 2 send gate with the current page state. */
+const refreshSendGate = () => updateSendGate({ step: fleetPage.step, protection: fleetPage.protection, texts, field });
 
 /** Integer of a cargo field (NaN when empty). */
 const cargoAmount = (name) => parseInt(field(name).value);
@@ -277,293 +131,25 @@ const selectedResources = () => {
   field('crystal').value = Number.isNaN(wanted(1)) ? 0 : Math.min(wanted(1), stock('crystal'));
   field('deuterium').value = Number.isNaN(wanted(2)) ? 0 : Math.min(wanted(2), stock('deuterium'), stock('deuterium') - wanted(3));
   calculateTransportCapacity();
-  applySelectedResourcesToTrade();
+  trade.applySelectedResourcesToTrade();
 };
 
 /** Shows the cargo space left after fuel and the typed resources (red when overloaded), updates the trade ratio and returns the value. */
-/** Missions the dispatch checks against the noob protection rules (attack, ACS, hold, spy, destruction). */
-const PROTECTED_MISSIONS = [1, 2, 5, 6, 9];
-
-/** Step 2: disables Send with an inline notice when the dispatch would be refused anyway (protected target for a hostile mission, a transport without cargo). */
-const updateSendGate = () => {
-  const radio = document.querySelector('input[name="mission"]:checked');
-  const button = document.querySelector('.btn-send');
-  const notice = document.getElementById('send-notice');
-  if (fleetPage.step !== 2 || !radio || !button || !notice) return;
-  const mission = Number(radio.value);
-  let message = '';
-  if (fleetPage.protection && PROTECTED_MISSIONS.includes(mission)) {
-    message = fleetPage.protection;
-  } else if (mission === 3 && ['metal', 'crystal', 'deuterium'].every((name) => !(Number(field(name)?.value) > 0))) {
-    message = texts.noCargo;
-  }
-  button.disabled = message !== '';
-  notice.textContent = message;
-  notice.hidden = message === '';
-};
-
 const calculateTransportCapacity = () => {
-  updateSendGate();
+  refreshSendGate();
   const loaded = ['metal', 'crystal', 'deuterium'].reduce((sum, name) => sum + Math.abs(field(name).value), 0);
   const transportCapacity = data.fleetroom - data.consumption - loaded;
   setSignal(document.getElementById('remainingresources'), pretty_number(transportCapacity), transportCapacity < 0 ? 'colorNegative' : 'colorPositive');
-  updateTradeRatio();
+  trade.updateTradeRatio();
   return transportCapacity;
 };
 
-// ---------------------------------------------------------------------------------------- trade mission
-
-const TRADE_KEYS = { 1: 'metal', 2: 'crystal', 3: 'deuterium' };
-
-/** Positive whole number from an input value, else 0. */
-const parseTradeAmount = (value) => {
-  const amount = parseInt(value, 10);
-  return Number.isFinite(amount) && amount > 0 ? amount : 0;
-};
-
-const tradeResourceKey = (resourceId) => TRADE_KEYS[resourceId];
-
-const tradeReferenceDecimals = () => tradeMarket?.decimals ? tradeMarket.decimals : 2;
-
-/** Value of an amount in deuterium with the market `rates` (metal/crystal rate = amount per deuterium), rounded up; 0 when invalid. */
-const convertTradeAmountToDeut = (amount, resourceId, rates) => {
-  const key = tradeResourceKey(resourceId);
-  if (!key || amount <= 0 || !rates) {
-    return 0;
-  }
-  if (key === 'deuterium') {
-    return Math.ceil(amount);
-  }
-  const rate = parseFloat(rates[key]);
-  if (!Number.isFinite(rate) || rate <= 0) {
-    return 0;
-  }
-  return Math.ceil(amount / rate);
-};
-
-const setTradeRatioDisplay = (ratio) => {
-  const ratioEl = document.getElementById('tradeRelativeRatio');
-  if (!ratioEl) {
-    return;
-  }
-  if (!Number.isFinite(ratio) || ratio <= 0) {
-    ratioEl.textContent = '-';
-    ratioEl.className = '';
-    return;
-  }
-  ratioEl.textContent = pretty_number(ratio, tradeReferenceDecimals());
-  ratioEl.className = ratio < 1 ? 'colorNegative' : 'colorPositive';
-};
-
-/** The resources with an amount above 0 in the cargo fields, as [{id: 1 metal | 2 crystal | 3 deuterium, amount}]. */
-const getLoadedTradeResources = () => [
-  { id: 1, amount: parseTradeAmount(field('metal')?.value) },
-  { id: 2, amount: parseTradeAmount(field('crystal')?.value) },
-  { id: 3, amount: parseTradeAmount(field('deuterium')?.value) },
-].filter((res) => res.amount > 0);
-
-const getTradeElement = (name) => field(name) || null;
-
-const getTradeResourceId = (name) => {
-  const el = getTradeElement(name);
-  return el ? parseInt(el.value, 10) : 0;
-};
-
-const isFleetMarket = () => getTradeResourceId('markettype') === 1;
-
-const otherTradeResource = (resourceId) => (resourceId === 1 ? 2 : 1);
-
-const setTradeOptionsDisabled = (selectEl, disabledId) => {
-  if (!selectEl) {
-    return;
-  }
-  for (const option of selectEl.options) {
-    option.disabled = parseInt(option.value, 10) === disabledId;
-  }
-};
-
-const setTradeCargo = (metal, crystal, deuterium) => {
-  for (const [name, value] of [['metal', metal], ['crystal', crystal], ['deuterium', deuterium]]) {
-    const el = getTradeElement(name);
-    if (el) {
-      el.value = value;
-    }
-  }
-};
-
-/** Trade mission: offered and requested resource must differ (the requested one is switched and the offered one disabled in the other list); fleet market offers may not be "nothing". */
-const ensureTradePairExclusive = () => {
-  const offerEl = getTradeElement('resOffer');
-  const askEl = getTradeElement('resEx');
-  if (!offerEl || !askEl) {
-    return;
-  }
-  setTradeOptionsDisabled(offerEl, 0);
-  if (isFleetMarket()) {
-    setTradeOptionsDisabled(askEl, 0);
-    return;
-  }
-  const offerId = parseInt(offerEl.value, 10);
-  if (offerId === parseInt(askEl.value, 10)) {
-    askEl.value = String(otherTradeResource(offerId));
-  }
-  setTradeOptionsDisabled(askEl, offerId);
-};
-
-/** Trade mission: puts the offered amount into the cargo field of the offered resource and zeroes the others (no cargo for the fleet market type). */
-const syncTradeOfferToCargo = () => {
-  if (isFleetMarket()) {
-    setTradeCargo(0, 0, 0);
-    return;
-  }
-  const amountEl = document.getElementById('tradeOfferAmount');
-  if (!amountEl) {
-    return;
-  }
-  const offerId = getTradeResourceId('resOffer');
-  const amount = parseTradeAmount(amountEl.value);
-  setTradeCargo(offerId === 1 ? amount : 0, offerId === 2 ? amount : 0, offerId === 3 ? amount : 0);
-};
-
-/** Switches the form between resource market and fleet market offer (hides the offer rows for fleets) and syncs cargo and capacity. */
-const applyTradeMarketType = () => {
-  const isFleet = isFleetMarket();
-  const offerRow = document.getElementById('tradeOfferRow');
-  const selectedResRow = document.getElementById('selectedResRow');
-  if (offerRow) {
-    offerRow.style.display = isFleet ? 'none' : '';
-  }
-  if (selectedResRow && getTradeElement('resOffer')) {
-    selectedResRow.style.display = isFleet ? 'none' : '';
-  }
-  if (isFleet) {
-    const amountEl = document.getElementById('tradeOfferAmount');
-    if (amountEl) {
-      amountEl.value = '';
-    }
-  }
-  ensureTradePairExclusive();
-  syncTradeOfferToCargo();
-  calculateTransportCapacity();
-};
-
-/** "Max" for the offered amount: the largest amount of the offered resource that fits into the cargo space. */
-const maxTradeOffer = () => {
-  if (isFleetMarket()) {
-    return;
-  }
-  const key = tradeResourceKey(getTradeResourceId('resOffer'));
-  if (!key || !getTradeElement(key)) {
-    return;
-  }
-  for (const name of ['metal', 'crystal', 'deuterium']) {
-    if (name !== key && getTradeElement(name)) {
-      getTradeElement(name).value = 0;
-    }
-  }
-  maxResource(key);
-  const amountEl = document.getElementById('tradeOfferAmount');
-  if (amountEl) {
-    amountEl.value = getTradeElement(key).value;
-  }
-};
-
-const onTradeOfferChanged = () => {
-  ensureTradePairExclusive();
-  syncTradeOfferToCargo();
-  calculateTransportCapacity();
-};
-
-const onTradeAskChanged = () => {
-  ensureTradePairExclusive();
-  updateTradeRatio();
-};
-
-/** Takes a preselected single resource as the trade offer (first loaded resource), otherwise clears the offer. */
-const applySelectedResourcesToTrade = () => {
-  if (!getTradeElement('resOffer')) {
-    return;
-  }
-  if (isFleetMarket()) {
-    syncTradeOfferToCargo();
-    calculateTransportCapacity();
-    return;
-  }
-  const amountEl = document.getElementById('tradeOfferAmount');
-  const loaded = getLoadedTradeResources();
-  if (!amountEl || loaded.length === 0) {
-    if (amountEl) {
-      amountEl.value = '';
-    }
-    syncTradeOfferToCargo();
-    calculateTransportCapacity();
-    return;
-  }
-  getTradeElement('resOffer').value = String(loaded[0].id);
-  amountEl.value = loaded[0].amount;
-  ensureTradePairExclusive();
-  syncTradeOfferToCargo();
-  calculateTransportCapacity();
-};
-
-/** Shows the offered/requested value ratio (both converted to deuterium with the market rates), red below 1; for fleet offers the fleet's deuterium value is used. */
-const updateTradeRatio = () => {
-  if (!tradeMarket) {
-    return;
-  }
-  const markettypeEl = field('markettype');
-  const resExEl = field('resEx');
-  const exchangeEl = field('exchange');
-  if (!markettypeEl || !resExEl || !exchangeEl) {
-    return;
-  }
-
-  const markettype = parseInt(markettypeEl.value, 10) || 0;
-  const askId = parseInt(resExEl.value, 10);
-  const askAmount = parseTradeAmount(exchangeEl.value);
-  const rates = tradeMarket.rates;
-
-  if (markettype === 1) {
-    const fleetAskDeut = convertTradeAmountToDeut(askAmount, askId, rates);
-    setTradeRatioDisplay(fleetAskDeut > 0 ? tradeMarket.fleetDeut / fleetAskDeut : 0);
-    return;
-  }
-
-  const loaded = getLoadedTradeResources();
-  if (loaded.length !== 1 || loaded[0].id === askId) {
-    setTradeRatioDisplay(0);
-    return;
-  }
-
-  const [offer] = loaded;
-  const offerDeut = convertTradeAmountToDeut(offer.amount, offer.id, rates);
-  const askDeut = convertTradeAmountToDeut(askAmount, askId, rates);
-  setTradeRatioDisplay(askDeut > 0 ? offerDeut / askDeut : 0);
-};
-
-/** Hooks the trade fields (market type, offered and requested resource, amounts) to their update handlers and applies the current state. */
-const initTradeMarket = () => {
-  if (!tradeMarket) {
-    return;
-  }
-  const handler = (event) => {
-    const control = event.currentTarget;
-    if (control.name === 'markettype') {
-      applyTradeMarketType();
-    } else if (control.name === 'resOffer' || control.id === 'tradeOfferAmount') {
-      onTradeOfferChanged();
-    } else if (control.name === 'resEx') {
-      onTradeAskChanged();
-    } else {
-      updateTradeRatio();
-    }
-  };
-  for (const control of qsa('#tradeOfferAmount, input[name=exchange], select[name=resOffer], select[name=resEx], select[name=markettype]')) {
-    control.addEventListener('input', handler);
-    control.addEventListener('change', handler);
-  }
-  applyTradeMarketType();
-};
+const trade = createTradeController({
+  field,
+  getTradeMarket: () => tradeMarket,
+  calculateTransportCapacity,
+  maxResource,
+});
 
 // ---------------------------------------------------------------------------------------- ships
 
@@ -654,6 +240,9 @@ const setCargoPreset = (type, galaxy, system, planet, planetType, metal, crystal
 /** Replaces the children of `list` with entries built by `build` (text only, never markup). */
 const fillList = (list, items, build) => list.replaceChildren(...items.map(build));
 
+/** `%s` placeholders of a translated text filled in order. */
+const fill = (text, ...values) => values.reduce((out, value) => out.replace('%s', value), String(text ?? ''));
+
 /** Draws the stored templates: name (applies it: step 1 reloads with `ships=` and the current target) and a delete button. */
 const renderTemplates = (templates) => {
   const list = document.getElementById('tpl-list');
@@ -731,7 +320,7 @@ const findFleetSave = () => {
       link.href = '#';
       link.dataset.action = 'fleet-save-use';
       Object.assign(link.dataset, { galaxy: choice.galaxy, system: choice.system, planet: choice.planet, type: choice.type, mission: choice.mission, speed: choice.speed });
-      link.textContent = fill(texts.saveChoice, choice.name, `[${choice.galaxy}:${choice.system}:${choice.planet}]`, clock(choice.duration), pretty_number(choice.fuel));
+      link.textContent = fill(texts.saveChoice, choice.name, `[${choice.galaxy}:${choice.system}:${choice.planet}]`, formatClock(choice.duration), pretty_number(choice.fuel));
       item.append(link);
       return item;
     });
@@ -747,12 +336,6 @@ const useFleetSave = (link) => {
 };
 
 // ---------------------------------------------------------------------------------------- arrival time picker (step 2)
-
-/** Seconds as h:mm:ss. */
-const clock = (seconds) => `${Math.floor(seconds / 3600)}:${dezInt(Math.floor(seconds % 3600 / 60), 2)}:${dezInt(Math.floor(seconds % 60), 2)}`;
-
-/** `%s` placeholders of a translated text filled in order. */
-const fill = (text, ...values) => values.reduce((out, value) => out.replace('%s', value), String(text ?? ''));
 
 /** Speed step (1 = 10 % ... 10 = 100 %) picked for the wanted arrival, null without a usable input. */
 let arriveStep = null;
@@ -790,7 +373,7 @@ const updateArriveAt = () => {
   const plan = fleetPage.speedPlan[arriveStep];
   const arrival = new Date(now().getTime() + plan.duration * 1000);
   const diff = Math.round(plan.duration - wait);
-  const diffText = diff === 0 ? texts.arriveExact : fill(diff > 0 ? texts.arriveLater : texts.arriveEarlier, clock(Math.abs(diff)));
+  const diffText = diff === 0 ? texts.arriveExact : fill(diff > 0 ? texts.arriveLater : texts.arriveEarlier, formatClock(Math.abs(diff)));
   document.getElementById('arrive-result').textContent = [fill(texts.arriveSpeed, arriveStep * 10, arrival.toLocaleString(), diffText), ...notes].join(' ');
   if (arriveStep !== Number(fleetPage.speedStep)) {
     apply.hidden = false;
@@ -836,7 +419,7 @@ const submitForm = (enableDisabled = false) => {
 
 /** Step 1 submit: validates the target on the server (`checkTarget`); "OK" submits the form, otherwise the message is shown. Returns false (the real submit happens afterwards). */
 const checkTarget = () => {
-  if (!validateTarget()) {
+  if (!validateTarget({ config, texts, field })) {
     field('galaxy').closest('form').querySelector('[aria-invalid="true"]')?.focus();
     return false;
   }
@@ -992,37 +575,6 @@ const rememberFleet = (mission) => {
   }
 };
 
-/** Shows the chosen mission in the summary bar. */
-const showMissionInSummary = (radio) => {
-  const label = document.querySelector(`label[for="${radio.id}"]`);
-  if (summary('mission') && label) {
-    summary('mission').textContent = label.textContent.trim();
-    document.getElementById('sum-mission-item').hidden = false;
-    const returnItem = document.getElementById('sum-return-item');
-    if (returnItem) {
-      returnItem.hidden = Number(radio.dataset.mission) === 4;
-    }
-  }
-};
-
-/** Live arrival time of the flight in the player's timezone (page element #arr_time, `duration` attribute in seconds), with a day prefix "nT" for more than a day. */
-const updateArrival = () => {
-  const arrival = document.getElementById('arr_time');
-  const timeOffset = zoneOffset(env.serverTimezone, env.localTimezone);
-  const formatAt = (seconds) => {
-    const nd = new Date(now().getTime() + timeOffset + seconds * 1000);
-    const days = Math.floor((nd - now()) / (1000 * 60 * 60 * 24));
-    const prefix = days > 0 ? `${days}T ` : '';
-    return `${prefix}${nd.getHours()}:${pad(nd.getMinutes(), 2)}:${pad(nd.getSeconds(), 2)}`;
-  };
-  const duration = parseInt(arrival.getAttribute('duration'));
-  arrival.innerText = formatAt(duration);
-  setSummaryArrival(arrival.innerText);
-  const back = formatAt(duration * 2);
-  document.getElementById('ret_time').innerText = back;
-  setSummaryReturn(back);
-};
-
 const coords = (link) => [link.dataset.galaxy, link.dataset.system, link.dataset.planet, link.dataset.type];
 
 registerActions({
@@ -1042,9 +594,9 @@ registerActions({
   'fleet-save-use': (link) => useFleetSave(link),
   'arrive-at': () => updateArriveAt(),
   'arrive-apply': () => applyArriveSpeed(),
-  'check-hold': (radio) => { checkHold(Number(radio.dataset.mission)); showMissionInSummary(radio); updateSendGate(); },
+  'check-hold': (radio) => { checkHold(Number(radio.dataset.mission)); showMissionInSummary(radio); refreshSendGate(); },
   'calc-capacity': () => { calculateTransportCapacity(); },
-  'max-trade-offer': () => maxTradeOffer(),
+  'max-trade-offer': () => trade.maxTradeOffer(),
   'max-resource': (link) => maxResource(link.dataset.resource),
   'max-resources': () => maxResources(),
   'selected-resources': () => selectedResources(),
@@ -1072,9 +624,9 @@ onPage(import.meta.url, () => {
   arriveStep = null;
   const intervals = [];
 
-  updateSendGate();
+  refreshSendGate();
   for (const name of ['metal', 'crystal', 'deuterium']) {
-    field(name)?.addEventListener('input', updateSendGate);
+    field(name)?.addEventListener('input', refreshSendGate);
   }
   if (document.getElementById('arr_time')) {
     updateArrival();
@@ -1091,7 +643,7 @@ onPage(import.meta.url, () => {
     addBeforeUnload();
     calculateTransportCapacity();
     checkHold(Number(fleetPage.targetMission));
-    initTradeMarket();
+    trade.initTradeMarket();
   }
 
   return () => {

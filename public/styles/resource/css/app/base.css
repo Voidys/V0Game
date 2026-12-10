@@ -598,27 +598,3 @@
     .cookie-notice__actions .btn { flex: 1 1 0; }
   }
 }
-
-@layer utilities {
-  .text-left { text-align: left; }
-  .text-center { text-align: center; }
-  .text-right { text-align: right; }
-  .nowrap { white-space: nowrap; }
-  .bold { font-weight: 700; }
-  .clickable { cursor: pointer; }
-  .block { display: block; }
-  .table-fixed { table-layout: fixed; }
-  .w-100 { width: 100%; }
-  .m-0 { margin: 0; }
-}
-
-/* bot check (scripts/app/pow.js): honeypot field out of sight for humans and screen readers */
-@layer utilities {
-  .pow-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-}
-
-/* guard: a primary button rendered as a link keeps its accent text. The button rules use :where() (zero specificity),
-   so any "links in X are muted" rule (panel heads, toolbars, dialogs) would otherwise grey out the label on the accent. */
-@layer utilities {
-  a:is(.btn--primary, .primary):is(.btn, .button), a.btn--primary { color: var(--c-accent-ink, #fff); }
-}

@@ -30,8 +30,9 @@
   <link rel="preload" href="{{ icon_sprite_url() }}" as="image" type="image/svg+xml">
 
   {# cascade layers (declared in base.css): reset, base, contract, theme, legacy.content, components, pages,
-     theme-extras, utilities; game.css (shell) stays unlayered. A theme only sets --theme-* tokens. #}
+     theme-extras, utilities; shell/*.css stays unlayered. A theme only sets --theme-* tokens. #}
   <link rel="stylesheet" href="./styles/resource/css/app/base.css?v={{ asset_version }}" data-turbo-track="reload">
+  <link rel="stylesheet" href="./styles/resource/css/app/utilities.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="./styles/resource/css/app/theme-contract.css?v={{ asset_version }}">
   <link rel="stylesheet" href="{{ themeCssPath }}?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="./styles/resource/css/app/rte.css?v={{ asset_version }}">
@@ -47,7 +48,9 @@
   {% for pageCss in ['overview', 'build', 'galaxy-fleet', 'messages-alliance', 'misc'] %}
   <link rel="stylesheet" href="./styles/resource/css/app/pages/{{ pageCss }}.css?v={{ asset_version }}">
   {% endfor %}
-  <link rel="stylesheet" href="./styles/resource/css/app/game.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="./styles/resource/css/app/shell/topbar.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="./styles/resource/css/app/shell/layout.css?v={{ asset_version }}">
+  <link rel="stylesheet" href="./styles/resource/css/app/shell/mobile.css?v={{ asset_version }}">
   {% if chatEnabled|default(false) %}<link rel="stylesheet" href="./styles/resource/css/app/chat.css?v={{ asset_version }}">{% endif %}
   {# the player's signal colours win over theme and base styles. A colour still at its factory default is not
      emitted as a custom property: the theme may set --signal-* itself (fallbacks = the factory values) #}

@@ -1,0 +1,363 @@
+/*
+ * Admin area, in the design language of the game frontend (DESIGN.md): the same tokens
+ * (theme-contract.css, V0Game defaults: the admin has no player theme), top bar, side menu, panels, tables and
+ * controls. Layout (top bar, filterable side navigation, content) and the building blocks the admin pages are
+ * made of. Built on the tokens and layered components of app/base.css (buttons, inputs, tooltips, dialog,
+ * progress); unlayered, so it refines them. No theme, no framework.
+ *
+ * Page building blocks
+ *   .page-actions               buttons/links next to the page title (inside .admin-page-head)
+ *   .stack / .grid / .cols      vertical rhythm, auto-fit card grid, two columns from 64rem
+ *   .card (__head __title __body __foot, --flush, --danger)   = the game's .panel
+ *   .notice (--info --success --warning --danger)   message with leading icon
+ *   .stats > .stat (__label __value __meta)          key figures
+ *   .table-wrap > table.data (.num .actions .nowrap, --compact, --wrap-head)   lists
+ *   .form-grid > .field-row (> label + .field-control + .field-help), .form-actions (sticky save bar)
+ *     compact rows, controls sized by type; .form-grid--cols = two rows side by side when the card is wide
+ *     (.field-row--wide and rows with a textarea span both)
+ *   .field (label over control, fills its column) / .fields (auto-fit row of .field)
+ *   .settings (> .settings__nav + .settings__panes)   section list + one section at a time + search (admin/settings.js)
+ *   details.fold                directly in a .card: foldable card; elsewhere a small disclosure line
+ *   .toolbar                    filter/search row above a list
+ *   .tabs > a[aria-current]     sub pages (segmented strip)
+ *   .badge (--ok --warn --danger --muted)           status
+ *   .kv                         definition list (dt/dd pairs)
+ *   .empty                      empty state
+ *   .btn--primary               main action (base.css: .btn--danger, .btn--small)
+ */
+
+:root {
+  --adm-topbar-h: 3.75rem;
+  --adm-side-w: 13.5rem;
+}
+
+/* ------------------------------------------------------------------------------------ page */
+
+body.admin {
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: 1.45;
+}
+.admin a { color: var(--c-link); text-decoration: none; }
+.admin h1, .admin h2, .admin h3 { margin: 0; line-height: 1.25; }
+.admin ::selection { background: color-mix(in oklab, var(--c-accent) 35%, transparent); color: var(--c-text); }
+
+/* text links: no underline; on hover/focus a 1px line grows from the start edge (ui.css "links"). Zero
+   specificity, so components with their own link look keep it; links with an icon highlight by background. */
+:where(.admin-main, .modal) :where(a:not([class], :has(img, svg), :where(.tabs, .page-tabs, .pager, .jumplist, .quick-links) *)),
+:where(.admin-main, .modal) :where(a.link) {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size var(--t-med) var(--ease-out), color var(--t-fast) var(--ease);
+}
+:where(.admin-main, .modal) :where(a:not([class], :has(img, svg), :where(.tabs, .page-tabs, .pager, .jumplist, .quick-links) *)):is(:hover, :focus-visible),
+:where(.admin-main, .modal) :where(a.link):is(:hover, :focus-visible) { background-size: 100% 1px; }
+
+.admin .skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -3rem;
+  z-index: 200;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--r);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+}
+.admin .skip-link:focus { top: var(--space-2); }
+.visually-hidden {
+  position: absolute !important;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------------------------ shell
+   Top bar full-bleed, everything else on the shell width (--shell-max): outer columns take the rest. */
+
+.admin--shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--adm-side-w) minmax(0, calc(var(--shell-max) - var(--adm-side-w))) minmax(0, 1fr);
+  grid-template-rows: var(--adm-topbar-h) 1fr;
+  grid-template-areas:
+    "top  top  top  top"
+    ".    side main .";
+}
+
+.admin-topbar {
+  grid-area: top;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline: var(--shell-gutter); /* full-bleed bar, contents on the shell width */
+  background: var(--shell-bar-bg);
+  backdrop-filter: blur(10px) saturate(1.2);
+  border-bottom: 1px solid var(--shell-line);
+  white-space: nowrap;
+}
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  flex: none;
+  min-block-size: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.icon-button .icon { width: 1.25rem; height: 1.25rem; }
+.admin-topbar__menu { display: none; }
+
+.admin .admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--c-text);
+  white-space: nowrap;
+}
+.admin .admin-brand .wordmark { color: var(--c-text); }
+.admin .admin-brand:hover .wordmark { color: var(--c-text); }
+/* the "Admin" tag after the wordmark */
+.admin-brand > span:not(.wordmark) {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 1px solid var(--c-border-strong);
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-universe {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--c-muted);
+}
+.admin-universe select { min-width: 12rem; }
+
+.admin-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+.admin-topbar__user,
+.admin .admin-topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--r);
+  color: var(--c-text);
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.admin-topbar__user { color: var(--c-muted); }
+.admin-topbar__user > span { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; color: var(--c-text); }
+.admin a.admin-topbar__item:hover { background: var(--c-panel-2); border-color: var(--c-border-strong); color: var(--c-text); }
+.admin-topbar .icon { width: 1rem; height: 1rem; color: var(--c-muted); transition: color var(--t-fast) var(--ease); }
+.admin a.admin-topbar__item:hover .icon { color: var(--c-accent); }
+.admin a.admin-topbar__item--danger:hover .icon { color: var(--c-negative); }
+
+/* side navigation (the game's .sidenav) */
+.admin-sidebar {
+  grid-area: side;
+  position: sticky;
+  top: var(--adm-topbar-h);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--adm-topbar-h));
+  background: var(--shell-side-bg);
+  border-right: 1px solid var(--c-border);
+}
+.admin-filter {
+  position: relative;
+  flex: none;
+  padding: var(--space-5) var(--space-3) var(--space-3);
+}
+.admin-filter > .icon {
+  position: absolute;
+  left: calc(var(--space-3) + 0.6rem);
+  bottom: calc(var(--space-3) + (var(--control-h) - 1rem) / 2);
+  width: 1rem;
+  height: 1rem;
+  color: var(--c-muted);
+  pointer-events: none;
+}
+.admin-filter input {
+  width: 100%;
+  padding-left: 2rem;
+  padding-right: 1.75rem;
+}
+.admin-filter kbd {
+  position: absolute;
+  right: calc(var(--space-3) + 0.5rem);
+  bottom: calc(var(--space-3) + (var(--control-h) - 1.4rem) / 2);
+  padding: 0 0.35rem;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r);
+  color: var(--c-muted);
+  font: 600 var(--fs-xs) / 1.4 var(--font-mono);
+}
+.admin-filter input:focus + kbd,
+.admin-filter input:not(:placeholder-shown) + kbd { display: none; }
+
+.admin-nav {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2) var(--space-3) var(--space-5);
+  scrollbar-width: thin;
+}
+/* collapsible groups (<details>, open state kept in the adm_nav cookie, see AdminShell::groupOpen()); a collapsed group
+   shows the sum of its badges (open tickets) on its heading */
+.admin-nav__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) 0.6rem;
+  border-radius: var(--r);
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--t-fast) var(--ease);
+}
+.admin-nav__heading::-webkit-details-marker { display: none; }
+.admin-nav__heading > span:first-child { flex: 1; }
+.admin-nav__heading > .icon { flex: none; width: 0.9rem; height: 0.9rem; transition: rotate var(--t-fast) var(--ease); }
+.admin-nav__group:not([open]) > .admin-nav__heading > .icon { rotate: -90deg; }
+.admin-nav__group[open] > .admin-nav__heading > .admin-nav__badge { display: none; }
+@media (pointer: coarse) { .admin-nav__link { block-size: 2.75rem; } .admin-nav__heading { min-block-size: 2.75rem; } }
+.admin-nav__heading:hover { color: var(--c-text); }
+.admin-nav__heading:focus-visible { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.admin-nav ul { display: grid; gap: 1px; margin: 0 0 var(--space-2); padding: 0; list-style: none; }
+.admin-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  block-size: 2rem;
+  padding-inline: 0.6rem;
+  border-radius: var(--r);
+  line-height: 1.35;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.admin .admin-nav__link { color: color-mix(in oklab, var(--c-text) 82%, var(--c-muted)); }
+.admin .admin-nav__link:hover { background: var(--c-panel-2); color: var(--c-text); }
+.admin-nav__link .icon { flex: none; width: 1rem; height: 1rem; color: var(--c-muted); transition: color var(--t-fast) var(--ease); }
+.admin .admin-nav__link[aria-current="page"] { background: var(--tint); color: var(--c-text); }
+.admin-nav__link[aria-current="page"] .icon { color: var(--c-accent); }
+.admin-nav__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-nav__badge {
+  min-width: 1.25rem;
+  margin-inline-start: auto;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--c-accent);
+  border-radius: var(--r);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font: 600 var(--fs-xs) / 1.2 var(--font-mono);
+  text-align: center;
+}
+.admin-nav__empty { margin: var(--space-3) 0.6rem; color: var(--c-muted); font-size: var(--fs-sm); }
+.admin-nav mark { background: none; color: var(--c-accent); font-weight: 700; }
+
+.sidebar-backdrop { display: none; }
+
+/* content: a vertical stack (--gap) */
+.admin-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+  width: 100%;
+  padding: var(--space-5) var(--space-5) var(--space-7);
+}
+.admin-main > * { margin-block: 0; }
+.admin-main > :empty { display: none; }
+.admin-main--bare { max-width: none; padding: var(--space-4); }
+
+/* page head: title (24px), tabs of a grouped entry, actions on the right */
+.admin-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+.admin-page-head h1 {
+  font: 600 var(--fs-2xl) / 1.15 var(--theme-font-display);
+  letter-spacing: -0.015em;
+  color: var(--c-text);
+}
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-left: auto; }
+
+/* tabs of a grouped menu entry (related pages), below the page title: a segmented strip */
+.page-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: auto;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r);
+}
+.admin .page-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--control-h);
+  padding: 0 var(--space-3);
+  color: var(--c-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.admin .page-tabs a + a { border-inline-start: 1px solid var(--c-border-strong); }
+.admin .page-tabs a:hover { background: var(--c-panel-2); color: var(--c-text); }
+.admin .page-tabs a[aria-current="page"] { background: var(--tint); color: var(--c-text); box-shadow: inset 0 -2px 0 var(--c-accent); }
+
+/* ------------------------------------------------------------------------------------ layout helpers */
+
+.stack { display: grid; gap: var(--gap); align-content: start; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--gap); align-items: start; }
+/* even-height cards (e.g. maintenance): every card as tall as the tallest in its row, footers aligned at the bottom */
+.grid--even { align-items: stretch; }
+.grid--even > .card { display: flex; flex-direction: column; }
+.grid--even > .card > .card__body { flex: 1; }
+.cols { display: grid; gap: var(--gap); align-items: start; }
+@media (width >= 64rem) {
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols--wide-left { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+.muted { color: var(--c-muted); }
+.small { font-size: var(--fs-sm); }
+.nowrap { white-space: nowrap; }
+.num { text-align: end; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mono { font-family: var(--font-mono); font-size: var(--fs-sm); }
+.break { overflow-wrap: anywhere; min-width: 10rem; } /* long URLs/ids in cells */
+.text-center { text-align: center; }

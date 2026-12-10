@@ -1,0 +1,105 @@
+/* ------------------------------------------------------------------------------------ responsive */
+
+@media (width <= 60rem) {
+  .admin--shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "main";
+  }
+  .admin-topbar { gap: var(--space-2); padding-inline: var(--space-3); }
+  .admin-topbar__menu { display: inline-grid; }
+  .admin-brand > span:not(.wordmark),
+  .admin-topbar__item span,
+  .admin-topbar__user { display: none; }
+  .admin-universe { flex: 1 1 0; min-width: 0; }
+  .admin-universe > .icon { display: none; }
+  .admin-universe select { min-width: 0; width: 100%; }
+  .admin-topbar__actions { flex: none; }
+  /* the menu is a bottom sheet (as in the game); the filter stays on top, the groups scroll */
+  .admin-sidebar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 90;
+    width: auto;
+    height: auto;
+    max-height: calc(100dvh - 4rem);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-right: 0;
+    border-top: 1px solid var(--c-border-strong);
+    border-radius: var(--r) var(--r) 0 0;
+    background: var(--c-bg-2);
+    box-shadow: 0 -1rem 2.5rem rgb(0 0 0 / 0.45);
+    overscroll-behavior: contain;
+    translate: 0 100%;
+    visibility: hidden;
+    transition: translate var(--t-med) var(--ease-out), visibility 0s linear var(--t-med);
+  }
+  .admin-sidebar::before {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--space-2);
+    inset-inline-start: calc(50% - 1.25rem);
+    inline-size: 2.5rem;
+    block-size: 4px;
+    background: var(--c-border-strong);
+    border-radius: 2px;
+  }
+  .admin-filter { padding-top: var(--space-5); }
+  .admin-filter > .icon { left: calc(var(--space-3) + 0.6rem); }
+  .admin-nav { gap: var(--space-4); }
+  .admin-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
+  .sidebar-open { overflow: hidden; }
+  .sidebar-open .admin-sidebar { translate: 0 0; visibility: visible; transition-delay: 0s; }
+  .sidebar-open .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 80; background: color-mix(in oklab, var(--c-bg) 60%, transparent); }
+  .admin-main { padding: var(--space-4) var(--space-4) var(--space-6); }
+  .admin-page-head h1 { font-size: var(--fs-xl); }
+  .field-row { grid-template-columns: minmax(0, 1fr); }
+  .field-help { grid-column: 1; }
+}
+
+/* phones: tab strips and jump links are one swipeable row (as in the game): no wrapping, snap, hidden scrollbar, fade at the end edge */
+@media (width <= 40rem) {
+  .tabs, .page-tabs, .jumplist {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    position: relative;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, rgb(0 0 0) calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, rgb(0 0 0) calc(100% - 2rem), transparent);
+  }
+  .tabs::-webkit-scrollbar, .page-tabs::-webkit-scrollbar, .jumplist::-webkit-scrollbar { display: none; }
+  .admin .tabs a, .admin .page-tabs a, .admin .jumplist a, .jumplist__label { flex: none; scroll-snap-align: center; }
+  .page-tabs { flex-basis: 100%; }
+  /* last item clears the fade */
+  .tabs > :last-child, .page-tabs > :last-child, .jumplist > :last-child { margin-inline-end: 2rem; }
+}
+
+/* touch: 44px targets, 16px inputs (no iOS focus zoom) */
+@media (pointer: coarse) {
+  .admin {
+    --control-h: 2.75rem;
+    --control-h-sm: 2.5rem;
+  }
+  .admin :is(input, select, textarea):not([type="checkbox"], [type="radio"]) { font-size: 1rem; }
+  .admin-nav__link { block-size: 2.75rem; }
+  .admin input[type="checkbox"],
+  .admin input[type="radio"] { width: 1.35rem; height: 1.35rem; }
+  .admin input.switch { width: 2.75rem; height: 1.5rem; }
+  .admin input.switch::after { top: 0.25rem; left: 0.25rem; width: 0.875rem; height: 0.875rem; }
+  .admin input.switch:checked::after { translate: 1.25rem 0; }
+  .admin table.data a:not(.btn, .button, .badge),
+  .admin .pager > a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin *, .admin *::before, .admin *::after { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .admin-topbar, .admin-sidebar { display: none; }
+  .admin--shell { display: block; }
+}
