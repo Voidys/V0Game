@@ -66,7 +66,6 @@ class RepairdockController extends AbstractGameController
     {
         $USER = $this->state->USER;
         $PLANET = $this->state->PLANET;
-        $LNG = $this->state->LNG;
         $e = $this->elements();
         $db = $this->db;
 
@@ -77,14 +76,12 @@ class RepairdockController extends AbstractGameController
 
         $sql = "SELECT * FROM %%PLANET_WRECKFIELD%% WHERE `planetID` = :planetID;";
         $wreckfield = $db->selectSingle($sql, [':planetID' => $PLANET['id']]);
-
         if (empty($wreckfield) || (empty($wreckfield['ships']) && empty($wreckfield['repair_order']))) {
-            return $this->messageResponse($LNG['bd_repairdock_empty']);
+            return $this->emptyWreckfieldResponse();
         }
 
         $ships = $this->fleetFunctions()->unserialize($wreckfield['ships']);
         $buildTodo = $command === 'start' ? $this->input()->bigNumberMap('fmenge') : [];
-
         $ElementQueue = $this->loadElementQueue($wreckfield);
         $buildList = [];
         if ($command === 'deploy' && $wreckfield['repair_order_end'] <= $this->state->runtime->timestamp) {
@@ -93,11 +90,11 @@ class RepairdockController extends AbstractGameController
             return $this->startRepairOrder($buildTodo);
         } elseif (!empty($ElementQueue)) {
             $buildList = $this->orderView($wreckfield, $ElementQueue);
-
             $ships = $this->remainingWrecks($ships, $ElementQueue, $this->orderRate($wreckfield, $PLANET));
         }
 
         $elementList = $this->repairableShips($ships);
+        [$civil, $military] = $this->filterSelectors($elementList);
         $SolarEnergy = round((($PLANET['temp_max'] + 160) / 6) * $this->configs->get()->energy_multiplier * $this->eventModifiers()->factor($this->player()->universe, \App\Game\Engagement\Events\EventModifiers::SOLAR), 1);
 
         $this->addScript('repairdock.js');
@@ -108,10 +105,58 @@ class RepairdockController extends AbstractGameController
             'wftime'        => $wreckfield['created'] + TIME_72_HOURS - $this->state->runtime->timestamp,
             'busy'          => !empty($ElementQueue),
             'elementList'   => $elementList,
+            'civil'         => $civil,
+            'military'      => $military,
             'List'          => $buildList,
             'SolarEnergy'   => $SolarEnergy,
             'repairRate'    => $this->getRepairRate($PLANET[$e->column(REPAIR_DOCK)]) * 100,
         ]);
+    }
+
+    /**
+     * Empty-dock response for a planet without a wreck field: also lists clickable links (?cp=<planetId>) to any
+     * other planet of the player in this universe that still has a wreck field or a repair order (ready or running).
+     */
+    private function emptyWreckfieldResponse(): Response
+    {
+        $LNG = $this->state->LNG;
+        $now = $this->state->runtime->timestamp;
+        $sql = "SELECT p.`id`, p.`name`, p.`galaxy`, p.`system`, p.`planet`,
+                w.`created`, w.`ships`, w.`repair_order`, w.`repair_order_end`
+            FROM %%PLANET_WRECKFIELD%% w
+            INNER JOIN %%PLANETS%% p ON p.`id` = w.`planetID`
+            WHERE p.`id_owner` = :userId
+              AND p.`universe` = :universe
+              AND p.`destruyed` = 0
+              AND p.`id` != :planetId
+              AND (w.`ships` != '' OR w.`repair_order` != '')
+            ORDER BY p.`galaxy`, p.`system`, p.`planet`;";
+        $rows = $this->db->select($sql, [
+            ':userId'   => $this->state->USER['id'],
+            ':universe' => $this->player()->universe,
+            ':planetId' => $this->state->PLANET['id'],
+        ]);
+
+        $buttons = [];
+        foreach ($rows as $row) {
+            $hasOrder = !empty($row['repair_order']) && !empty(StoredData::decode((string) $row['repair_order']));
+            $hasShips = !empty($row['ships'])
+                && $row['created'] > $now - TIME_72_HOURS
+                && !empty($this->fleetFunctions()->unserialize((string) $row['ships']));
+            if (!$hasOrder && !$hasShips) {
+                continue;
+            }
+            $label = sprintf('%s [%d:%d:%d]', $row['name'], $row['galaxy'], $row['system'], $row['planet']);
+            if ($hasOrder && (int) $row['repair_order_end'] <= $now) {
+                $label .= ' (' . $LNG['bd_deploy'] . ')';
+            }
+            $buttons[] = [
+                'label' => $label,
+                'url'   => $this->router->generate('game_repairdock_show', ['cp' => (int) $row['id']]),
+            ];
+        }
+
+        return $this->messageResponse($LNG['bd_repairdock_empty'], $buttons !== [] ? $buttons : null);
     }
 
     /**
@@ -185,10 +230,32 @@ class RepairdockController extends AbstractGameController
                 'elementTime'  => $elementTime,
                 'maxBuildable' => floatToString($maxBuildable),
                 'wrecks'       => $ships[$elementID],
+                'type'         => $this->buildFunctions()->getType($elementID),
             ];
         }
 
         return $elementList;
+    }
+
+    /**
+     * CSS selector lists ("#s202, #s203") of the civil and military ships in $elementList, used by the filter buttons.
+     *
+     * @param array<int, array<string, mixed>> $elementList rows from repairableShips() with their 'type'
+     * @return array{0: string, 1: string} civil and military selectors
+     */
+    private function filterSelectors(array $elementList): array
+    {
+        $civil = [];
+        $military = [];
+        foreach ($elementList as $elementID => $elementData) {
+            if ($elementData['type'] === 'military') {
+                $military[] = '#s' . $elementID;
+            } else {
+                $civil[] = '#s' . $elementID;
+            }
+        }
+
+        return [implode(', ', $civil), implode(', ', $military)];
     }
 
     /**

@@ -74,38 +74,31 @@ const showValues = () => {
 };
 document.addEventListener('fleet:amounts', showValues);
 
-/** Number of large (25000 capacity) and small (5000 capacity) cargos needed for the typed resources; rounds up and adds one more when the remainder is above 80 % / 50 % of a ship. Base capacities, techs are not applied. */
+/** Number of large and small cargos needed for the typed resources, using each ship's effective capacity from #fleet-table-data (falling back to 25000 / 5000). */
 const updateButtons = () => {
   const names = ['met_storage', 'krist_storage', 'deut_storage'];
   const typed = names.map((name) => parseInt(field(name).value.replace(/\D/g, ''), 10));
   // nothing typed: the buttons size the fleet for the whole stock (the placeholders); the form itself then sends 0
   const amounts = typed.every(Number.isNaN) ? names.map((name) => Number(field(name).dataset.stock) || 0) : typed;
   const total = amounts.reduce((sum, amount) => sum + (Number.isNaN(amount) ? 0 : amount), 0);
-  let gts = Math.ceil(total / 25000);
-  let kts = Math.ceil(total / 5000);
-  if (total / 25000 - gts > 0.8) {
-    gts += 1;
-  }
-  if (total / 5000 - kts > 0.5) {
-    kts += 1;
-  }
+  const gtCap = Number(shipStorage[203]) || 25000;
+  const ktCap = Number(shipStorage[202]) || 5000;
+  const gts = Math.ceil(total / gtCap);
+  const kts = Math.ceil(total / ktCap);
   byId('kt_amt').innerText = ` ( ${pretty_number(kts)} ) `;
   byId('gt_amt').innerText = ` ( ${pretty_number(gts)} ) `;
 };
 
-/** Click on the large or small cargo button: clears all ships and enters the computed number of that cargo type. */
+/** Click on the large or small cargo button: clears all ships and enters the computed number of that cargo type, capped to available stock. */
 const setAmount = (button) => {
   noShips();
-  if (button.id === 'gt_select') {
-    const input = shipInput(203);
-    if (input !== null) {
-      input.value = byId('gt_amt').innerText.replace(/\D/g, '');
-    }
-  } else {
-    const input = shipInput(202);
-    if (input) {
-      input.value = byId('kt_amt').innerText.replace(/\D/g, '');
-    }
+  const isLarge = button.id === 'gt_select';
+  const shipId = isLarge ? 203 : 202;
+  const input = shipInput(shipId);
+  if (input !== null) {
+    const needed = parseInt(byId(isLarge ? 'gt_amt' : 'kt_amt').innerText.replace(/\D/g, ''), 10) || 0;
+    const available = Number(byId(`ship${shipId}_value`)?.dataset.count ?? 0);
+    input.value = Math.min(needed, available);
   }
   showValues();
 };

@@ -109,6 +109,7 @@ export function initShortcuts() {
       return;
     }
     if (event.key === '/') {
+      if (event.defaultPrevented || document.querySelector('[data-faq-input]')) return;
       event.preventDefault();
       if (!paletteIsOpen()) togglePalette();
     } else if (event.key === '?') {

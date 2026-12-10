@@ -238,7 +238,8 @@
 			{% if FlyingFleetRow.possible_to_buy == true %}
 			<form class="market_form" action="{{ path('game_market_place_buy') }}" method="post">
 				<input name="fleetID" value="{{ FlyingFleetRow.id }}" type="hidden">
-				<input value="{{ LNG.market_p_submit }}" type="submit">
+				<input value="{{ LNG.market_p_submit }}" type="button" class="market_buy_button">
+				<input type="submit" hidden>
 			</form>
 			{% else %}
 				{{ FlyingFleetRow.reason }}

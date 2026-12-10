@@ -53,7 +53,7 @@
           {{ icon('triangle-alert') }}
           <p><strong>{{ LNG.shell_attack_title }} {{ hostileAlert.name }}</strong> <span class="mono">[{{ hostileAlert.galaxy }}:{{ hostileAlert.system }}:{{ hostileAlert.planet }}]</span> · {{ LNG.shell_attack_arrives }} <span class="countdown mono" data-time="{{ hostileAlert.remaining }}"></span></p>
           <div class="alert__actions">
-            <a class="alert__btn alert__btn--solid" href="{{ path('game_fleet_table_show') }}">{{ icon('send') }}{{ LNG.shell_attack_fleet }}</a>
+            <a class="alert__btn alert__btn--solid" href="{{ path('game_fleet_table_show', {cp: hostileAlert.planetId}) }}">{{ icon('send') }}{{ LNG.shell_attack_fleet }}</a>
             <a class="alert__btn" href="{{ path('game_overview_show') }}">{{ LNG.shell_attack_details }}</a>
           </div>
         </div>

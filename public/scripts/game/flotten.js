@@ -636,7 +636,7 @@ onPage(import.meta.url, () => {
   if (fleetPage.step === 1) {
     renderTemplates(fleetPage.templates ?? []);
     addBeforeUnload();
-    updateVars();
+    updateVars(false);
     fleetTime();
     intervals.push(setVisibleInterval(fleetTime, 1000));
   } else if (fleetPage.step === 2) {
@@ -644,6 +644,11 @@ onPage(import.meta.url, () => {
     calculateTransportCapacity();
     checkHold(Number(fleetPage.targetMission));
     trade.initTradeMarket();
+    const selectedMission = Number(document.querySelector('input[name="mission"]:checked')?.value ?? fleetPage.targetMission);
+    const resRow = document.getElementById('selectedResRow');
+    if (resRow && !resRow.hidden && [3, 4, 5].includes(selectedMission)) {
+      selectedResources();
+    }
   }
 
   return () => {

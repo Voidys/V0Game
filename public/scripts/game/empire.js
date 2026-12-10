@@ -1,7 +1,7 @@
 // Empire page: collapsible row groups and the two score charts (points history on a log scale; score change
 // per interval as bars + line on two aligned axes). Data: <script id="empire-chart-data"> (EmpireController).
 import { on, cookie } from '../app/core.js';
-import { onPage } from '../app/page.js';
+import { onPage, visit } from '../app/page.js';
 
 // Chart.js (app/charts.js) is imported only when a chart is about to be shown, see loadCharts()
 let Chart, applyPageTheme, hexWithAlpha, formatPoints, timeAgoTicks, tooltip;
@@ -55,7 +55,10 @@ on(document, 'click', '[data-toggle-rows]', (event, el) => {
     showCharts();
   }
 });
-on(document, 'input', 'input[data-cookie]', (event, input) => cookie.set(input.dataset.cookie, input.checked));
+on(document, 'input', 'input[data-cookie]', (event, input) => {
+  cookie.set(input.dataset.cookie, input.checked);
+  visit(window.location.href, { action: 'replace' });
+});
 
 /** Marks the table wrapper `.is-fit` while the table fits its width (then the page scrolls, header row sticks to the top bar); re-checked on resize and when row groups fold. Returns the cleanup. */
 function fitWatch() {

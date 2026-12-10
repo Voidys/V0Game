@@ -51,7 +51,7 @@
     {% endif %}
 
     <div class="toolbar">
-      <span class="segmented" role="group"><button id="ship1">{{ LNG.fm_civil }}</button><button id="ship2">{{ LNG.fm_military }}</button><button id="ship3">{{ LNG.fm_all }}</button></span>
+      <span class="segmented" role="group"><button type="button" id="ship1" data-action="filter-rows" data-filter-group="ship" data-hide=".infos" data-show="{{ civil }}">{{ LNG.fm_civil }}</button><button type="button" id="ship2" data-action="filter-rows" data-filter-group="ship" data-hide=".infos" data-show="{{ military }}">{{ LNG.fm_military }}</button><button type="button" id="ship3" class="selected" data-action="filter-rows" data-filter-group="ship" data-hide=".infos">{{ LNG.fm_all }}</button></span>
     </div>
     <form action="{{ path('game_repairdock_start') }}" method="post" class="stack">
       {% if not busy %}

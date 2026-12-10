@@ -4,7 +4,7 @@
 {% block title %}{{ LNG.lm_fleet }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.lm_fleet, 'send', '[' ~ galaxy ~ ':' ~ system ~ ':' ~ planet ~ '] ' ~ LNG["type_planet_#{type}"]) }}{% endblock %}
 {% block content %}
-{% set backQuery = {galaxy: galaxy, system: system, planet: planet, type: type, target_mission: mission} %}
+{% set backQuery = {galaxy: galaxy, system: system, planet: planet, type: type, target_mission: mission, group: groupId} %}
 {% for shipId, shipCount in FleetList %}{% set backQuery = backQuery|merge({('ship' ~ shipId): shipCount}) %}{% endfor %}
 {% include 'game/shared.fleetSummary.html.twig' with {changeTargetUrl: path('game_fleet_step1_show', backQuery)} %}
 <form action="{{ path('game_fleet_step3_show') }}" method="post" data-on-submit="check-resources" id="form" class="form-page stack">

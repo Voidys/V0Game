@@ -1,6 +1,7 @@
 {# Empire rail: the player's planets (moons on their planet's picture), one status line each. Switching = same page with cp=<id>. #}
 {% import 'game/_shell.macros.html.twig' as shell -%}
 {% set railBase = app.request.baseUrl ~ app.request.pathInfo %}
+{% set railQuery = app.request.query.all %}
 <section class="panel">
   <header class="panel__head">
     <h2>{{ LNG.ui_nav_empire|default('Empire') }}</h2>
@@ -9,9 +10,11 @@
   </header>
   <ol class="planet-list">
     {% for p in planetList %}
-      {% set hostile = hostileAlert and p.galaxy == hostileAlert.galaxy and p.system == hostileAlert.system and p.planet == hostileAlert.planet %}
+      {% set hostileCoords = hostileAlert and p.galaxy == hostileAlert.galaxy and p.system == hostileAlert.system and p.planet == hostileAlert.planet %}
+      {% set hostile = hostileCoords and (p.isMoon ? hostileAlert.type == 3 : hostileAlert.type == 1) %}
+      {% set moonHostile = p.moon and hostileCoords and hostileAlert.type == 3 %}
       <li{% if p.current or hostile %} class="{{ p.current ? 'is-current' : '' }}{{ hostile ? ' is-hostile' : '' }}"{% endif %}{% if p.current %} aria-current="true"{% endif %}>
-        <a href="{{ railBase }}?cp={{ p.id }}" data-tip="{{ LNG.shell_switch_to|replace({'%s': p.name}) }}">
+        <a href="{{ railBase }}?{{ railQuery|merge({cp: p.id})|url_encode }}" data-planet-goto="{{ p.id }}" data-tip="{{ LNG.shell_switch_to|replace({'%s': p.name}) }}">
           {{ shell.planet_img(p.image, p.style, 44) }}
           <span class="pl-text">
             <strong>{{ p.name }}{% if p.isMoon %} <span class="muted">({{ LNG.fcm_moon }})</span>{% endif %}</strong>
@@ -27,7 +30,7 @@
           </span>
         </a>
         {% if p.moon %}
-          <a class="pl-moon{% if p.moon.current %} is-current{% endif %}" href="{{ railBase }}?cp={{ p.moon.id }}" aria-label="{{ LNG.shell_moon_of|replace({'%s': p.name}) }}" data-tip="{{ LNG.shell_moon_of|replace({'%s': p.name}) }}">{{ shell.planet_img(p.moon.image, p.moon.style, 22) }}</a>
+          <a class="pl-moon{% if p.moon.current %} is-current{% endif %}{% if moonHostile %} is-hostile{% endif %}" href="{{ railBase }}?{{ railQuery|merge({cp: p.moon.id})|url_encode }}" data-planet-goto="{{ p.moon.id }}" aria-label="{{ LNG.shell_moon_of|replace({'%s': p.name}) }}" data-tip="{{ LNG.shell_moon_of|replace({'%s': p.name}) }}">{{ shell.planet_img(p.moon.image, p.moon.style, 22) }}</a>
         {% endif %}
       </li>
     {% endfor %}

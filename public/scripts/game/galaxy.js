@@ -82,6 +82,15 @@ const handleDoIt = (data) => {
   NotifyBox(element.innerHTML, { kind: data.code === 600 ? 'success' : 'error', top: true, ms: 3500 });
 };
 
+/** Formats a duration in seconds as `h:mm:ss` (e.g. `0:03:05`). */
+const formatDuration = (seconds) => {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
+  const hours = Math.floor(total / 3600);
+  const minutes = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+  const secs = String(total % 60).padStart(2, '0');
+  return `${hours}:${minutes}:${secs}`;
+};
+
 /** Fills the interplanetary missile form with the target (galaxy, system, position, planet/moon type) and flight time (seconds), shows it and focuses the amount field. Returns false (cancels the link). */
 const showMissileForm = (galaxy, system, planetPos, duration, type) => {
   const form = document.getElementById('missileForm')?.closest('form');
@@ -91,8 +100,10 @@ const showMissileForm = (galaxy, system, planetPos, duration, type) => {
   form.querySelector('input[name="planet"]').value = planetPos;
   form.querySelector('input[name="type"]').value = type;
   form.querySelector('input[name="duration"]').value = duration;
+  const coords = document.getElementById('irakCoords');
+  if (coords) coords.textContent = `[${galaxy}:${system}:${planetPos}]`;
   const flyTime = document.getElementById('irakFlyTime');
-  if (flyTime) flyTime.textContent = duration;
+  if (flyTime) flyTime.textContent = formatDuration(duration);
   const table = document.getElementById('missileForm');
   if (table) {
     table.hidden = false;
@@ -100,6 +111,24 @@ const showMissileForm = (galaxy, system, planetPos, duration, type) => {
   }
   form.querySelector('input[name="SendMI"]')?.focus();
   return false;
+};
+
+/** Asks for confirmation (target coordinates, missile count and flight time) before submitting the irreversible missile launch. */
+const onMissileSubmit = async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const table = document.getElementById('missileForm');
+  const galaxy = form.querySelector('input[name="galaxy"]')?.value ?? '';
+  const system = form.querySelector('input[name="system"]')?.value ?? '';
+  const planet = form.querySelector('input[name="planet"]')?.value ?? '';
+  const count = parseInt(form.querySelector('input[name="SendMI"]')?.value ?? '0', 10) || 0;
+  const flyTime = formatDuration(form.querySelector('input[name="duration"]')?.value ?? 0);
+  const launchLabel = table?.dataset.launchLabel ?? '';
+  const flyTimeLabel = table?.dataset.flytimeLabel ?? '';
+  const message = `${launchLabel} [${galaxy}:${system}:${planet}] (${pretty_number(count)}, ${flyTimeLabel}: ${flyTime})?`.trim();
+  if (await Dialog.confirm(message, { danger: true })) {
+    form.submit();
+  }
 };
 
 /** Answer of the missile pre-check (`mission=10`): code 600 opens the form, anything else is shown as an alert. */
@@ -443,6 +472,7 @@ const bindView = () => {
   document.getElementById('gala_exportjson').addEventListener('click', exportJson);
   document.getElementById('gala_exportcsv').addEventListener('click', exportCsv);
   document.getElementById('gala_reset').addEventListener('click', resetStore);
+  document.getElementById('missileForm')?.closest('form')?.addEventListener('submit', onMissileSubmit);
 
   // adds the known planet locations to the tooltip of every player name on the page
   for (const username of qsa('.galaxy-username')) {

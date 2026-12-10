@@ -674,12 +674,12 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
      * The next hostile fleet (attack, ACS attack, destroy, missile of another player) still flying towards one of the player's
      * planets or moons, one query; null when none.
      *
-     * @return array{name: string, galaxy: int, system: int, planet: int, type: int, remaining: int}|null
+     * @return array{planetId: int, name: string, galaxy: int, system: int, planet: int, type: int, remaining: int}|null
      */
     private function hostileAlert(): ?array
     {
         $now = $this->state->runtime->timestamp;
-        $sql = "SELECT f.arrival_time, f.end_galaxy, f.end_system, f.end_planet, f.end_type, p.name
+        $sql = "SELECT f.end_id, f.arrival_time, f.end_galaxy, f.end_system, f.end_planet, f.end_type, p.name
             FROM %%FLEETS%% f LEFT JOIN %%PLANETS%% p ON p.id = f.end_id
             WHERE f.target_owner = :userId AND f.owner != :userId AND f.status = :outward
                 AND f.mission IN (1, 2, 9, 10) AND f.arrival_time > :now
@@ -694,6 +694,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         }
 
         return [
+            'planetId'  => (int) $row['end_id'],
             'name'      => (string) $row['name'],
             'galaxy'    => (int) $row['end_galaxy'],
             'system'    => (int) $row['end_system'],

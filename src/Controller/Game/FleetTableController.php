@@ -448,6 +448,7 @@ class FleetTableController extends AbstractGameController
         $maxFleetSlots = $this->fleetFunctions()->getMaxFleetSlots($USER);
 
         $targetMission = $this->input()->int('target_mission', -1);
+        $targetGroup = $this->input()->string('group');
 
         [$FlyingFleetList, $activeFleetSlots] = $this->flyingFleets();
         [$FleetsOnPlanet, $shipinfos] = $this->shipsOnPlanet();
@@ -465,6 +466,7 @@ class FleetTableController extends AbstractGameController
             'maxFleetSlots'      => $maxFleetSlots,
             ...$this->presetTarget(),
             'targetMission' => $targetMission,
+            'targetGroup'   => $targetGroup,
             // target and mission came with the link (galaxy, spy report, message): the dispatch skips the target step
             'directTarget' => $targetMission > 0 && $this->input()->int('galaxy') > 0,
             'acsData'      => $acsData,

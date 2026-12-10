@@ -41,13 +41,13 @@ class AcsService
      * Running ACS groups (arrival still ahead) led by a member of the alliance (the owner of the group's oldest fleet)
      * or in which the viewer is invited himself, with the target coordinates and the participants (invited players and whether they already committed a fleet).
      *
-     * @return list<array<string, mixed>> id, name, ankunft, galaxy, system, planet, planet_type, participants
+     * @return list<array<string, mixed>> id, public_id, name, ankunft, galaxy, system, planet, planet_type, participants
      *         (list of username, ally_id, fleet: 1 = fleet in the group)
      */
     public function groupsForAlliance(int $allianceId, int $viewerId): array
     {
         $groups = $this->db->select(
-            'SELECT DISTINCT acs.`id`, acs.`name`, acs.`ankunft`, planet.`galaxy`, planet.`system`, planet.`planet`, planet.`planet_type`
+            'SELECT DISTINCT acs.`id`, acs.`public_id`, acs.`name`, acs.`ankunft`, planet.`galaxy`, planet.`system`, planet.`planet`, planet.`planet_type`
             FROM %%AKS%% acs
             LEFT JOIN %%PLANETS%% planet ON planet.`id` = acs.`target`
             WHERE acs.`ankunft` >= :now

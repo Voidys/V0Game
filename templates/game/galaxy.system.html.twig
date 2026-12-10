@@ -9,9 +9,9 @@
     <input type="hidden" name="type" value="1">
     <input type="hidden" name="duration" value="{{ duration }}">
 
-    <table id="missileForm" class="form-table" hidden>
+    <table id="missileForm" class="form-table" hidden data-launch-label="{{ LNG.gl_missil_launch|e('html_attr') }}" data-flytime-label="{{ LNG.gl_missil_flytime|e('html_attr') }}">
       <tr>
-        <th colspan="2">{{ LNG.gl_missil_launch }} [{{ galaxy }}:{{ system }}:{{ planet }}] {{ LNG.gl_missil_flytime }}: <span id="irakFlyTime">{{ duration }}</span></th>
+        <th colspan="2">{{ LNG.gl_missil_launch }} <span id="irakCoords">[{{ galaxy }}:{{ system }}:{{ planet }}]</span> {{ LNG.gl_missil_flytime }}: <span id="irakFlyTime">{{ duration }}</span></th>
       </tr>
       <tr>
         <td>{{ LNG.format('gl_missil_to_launch', currentmip) }} <span class="control-group"><input type="number" inputmode="numeric" name="SendMI" maxlength="7"> <a href="#" data-action="missiles-max">{{ LNG.fl_max }}</a></span></td>

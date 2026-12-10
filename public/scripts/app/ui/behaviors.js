@@ -47,7 +47,11 @@ function planetSelector(signal) {
     if (options.length < 2 || index < 0) return;
     gotoPlanet(options[(index + delta + options.length) % options.length].value);
   };
-  on(document, 'click', '[data-planet-goto]', (event, button) => gotoPlanet(button.dataset.planetGoto), { signal });
+  on(document, 'click', '[data-planet-goto]', (event, el) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    gotoPlanet(el.dataset.planetGoto);
+  }, { signal });
   on(document, 'click', '[data-planet-step]', (event, button) => step(Number(button.dataset.planetStep)), { signal });
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || (event.key !== '[' && event.key !== ']')) return;

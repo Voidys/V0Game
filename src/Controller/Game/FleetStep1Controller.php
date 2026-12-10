@@ -56,6 +56,7 @@ class FleetStep1Controller extends AbstractGameController
         [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $this->presetTarget();
 
         $mission = $this->input()->int('target_mission', -1);
+        $group = $this->input()->string('group');
 
         [$Fleet, $FleetRoom] = $this->selectedShips();
 
@@ -70,7 +71,7 @@ class FleetStep1Controller extends AbstractGameController
         if (($this->state->requestServer['REQUEST_METHOD'] ?? '') === 'POST') {
             return $this->redirectToRoute('game_fleet_step1_show', $this->selectionQuery($Fleet, [
                 'galaxy'         => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'type' => $targetType,
-                'target_mission' => $mission, 'direct' => $this->input()->int('direct'),
+                'target_mission' => $mission, 'direct' => $this->input()->int('direct'), 'group' => $group,
             ]));
         }
         // validate before anything is stored: a refused fleet must not occupy a token
@@ -83,11 +84,11 @@ class FleetStep1Controller extends AbstractGameController
         if ($mission > 0 && $this->input()->int('direct') === 1) {
             return $this->redirectToRoute('game_fleet_step2_show', [
                 'token'          => $token, 'galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'type' => $targetType,
-                'target_mission' => $mission, 'speed' => 10, 'group' => 0,
+                'target_mission' => $mission, 'speed' => 10, 'group' => $group !== '' ? $group : 0,
             ]);
         }
 
-        return $this->targetForm($token, $mission, $Fleet, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $FleetData);
+        return $this->targetForm($token, $mission, $Fleet, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $FleetData, $group);
     }
 
     /**
@@ -124,7 +125,7 @@ class FleetStep1Controller extends AbstractGameController
      * @param array{0: mixed, 1: mixed, 2: mixed, 3: mixed} $target galaxy, system, planet, type
      * @param array<string, mixed> $FleetData
      */
-    private function targetForm(string $token, int $mission, array $Fleet, array $target, array $FleetData): Response
+    private function targetForm(string $token, int $mission, array $Fleet, array $target, array $FleetData, string $group = ''): Response
     {
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
@@ -141,6 +142,7 @@ class FleetStep1Controller extends AbstractGameController
         return $this->render('game/page.fleetStep1.default.html.twig', [
             'token'        => $token,
             'mission'      => $mission,
+            'group'        => $group !== '' ? $group : 0,
             'FleetList'    => $Fleet,
             'shortcutList' => $shortcutList,
             'colonyList'   => $colonyList,
@@ -169,7 +171,7 @@ class FleetStep1Controller extends AbstractGameController
      * GET parameters of the step-1 url for a posted selection: the target fields, the preset cargo and ship<id> = count per chosen ship.
      *
      * @param array<int, int|string> $fleet ship id => count
-     * @param array<string, int> $target galaxy, system, planet, type, target_mission, direct
+     * @param array<string, int|string> $target galaxy, system, planet, type, target_mission, direct, group
      * @return array<string, int|string>
      */
     private function selectionQuery(array $fleet, array $target): array

@@ -9,7 +9,7 @@
 {% set backHash %}{% for shipId, shipCount in FleetList %}{% if not loop.first %}&{% endif %}ship_input[{{ shipId }}]={{ shipCount }}{% endfor %}{% endset %}
 <form action="{{ path('game_fleet_step2_show') }}" method="post" data-on-submit="check-target" id="form" class="form-page stack">
 	<input type="hidden" name="token" value="{{ token }}">
-	<input type="hidden" name="group" value="0">
+	<input type="hidden" name="group" value="{{ group|default(0) }}">
 	<input type="hidden" name="target_mission" value="{{ mission }}">
 	<section class="panel panel--flush">
 	{{ ui.panel_head(LNG.fl_destiny) }}

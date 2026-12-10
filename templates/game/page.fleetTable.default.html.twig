@@ -121,6 +121,7 @@
     <input type="hidden" name="planet" value="{{ targetPlanet }}">
     <input type="hidden" name="type" value="{{ targetType }}">
     <input type="hidden" name="target_mission" value="{{ targetMission }}">
+    {% if targetGroup %}<input type="hidden" name="group" value="{{ targetGroup }}">{% endif %}
     {% if directTarget %}<input type="hidden" name="direct" value="1">{% endif %}
     {% set selectTitle %}{{ LNG.fl_new_mission_title }}{% if targetMission > 0 %}: {{ LNG["type_mission_#{targetMission}"] }} [{{ targetGalaxy }}:{{ targetSystem }}:{{ targetPlanet }}]{% endif %}{% endset %}
     <div class="stack">
