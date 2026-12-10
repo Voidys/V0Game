@@ -23,7 +23,8 @@ import { initUi } from './ui.js';
 import { initPopovers } from './popovers.js';
 import { initPalette } from './palette.js';
 import { initShortcuts } from './shortcuts.js';
+import { initLiveStatus } from './liveStatus.js';
 
 // page widgets run on every page: first load and after every Turbo visit (see ./page.js); each init sets up the page on
 // screen (listeners on document/window, timers, observers) and returns the cleanup that tears it down before the swap
-[initTooltips, initTimers, initUi, initPopovers, initPalette, initShortcuts, initResourceTickers].forEach((init) => onRender(init));
+[initTooltips, initTimers, initUi, initPopovers, initPalette, initShortcuts, initResourceTickers, initLiveStatus].forEach((init) => onRender(init));

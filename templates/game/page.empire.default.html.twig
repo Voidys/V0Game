@@ -230,6 +230,12 @@
             {% if empireList.currentBuilding[planetID]==elementID %}
               <span class="colorNeutral"> ⬆ {{ empireList.currentBuildinglvl[planetID] }}</span>
             {% endif %}
+            {% if empireList.buildable[elementID][planetID] and umode == 0 %}
+              <form action="{{ path('game_empire_build', {cp: planetID}) }}" method="post" class="inline-form" data-keep-scroll>
+                <input type="hidden" name="building" value="{{ elementID }}">
+                <button type="submit" class="btn--small colorPositive" title="{{ LNG.bd_build_next_level ~ (build + 1) }}" aria-label="{{ LNG.tech[elementID] }} +1">+1</button>
+              </form>
+            {% endif %}
           </td>
         {% endfor %}
       </tr>

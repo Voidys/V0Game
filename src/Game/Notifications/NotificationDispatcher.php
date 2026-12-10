@@ -23,6 +23,9 @@ class NotificationDispatcher
     public const TYPE_QUEUE_RESEARCH = 'queue_research';
     public const TYPE_QUEUE_SHIPYARD = 'queue_shipyard';
     public const TYPE_FARM_AWAKE = 'farm_awake';
+    public const TYPE_PM = 'pm';
+    public const TYPE_CIRCULAR = 'circular';
+    public const TYPE_ACS_INVITE = 'acs_invite';
     /** the settings page's test button: ignores the preferences */
     public const TYPE_TEST = 'test';
 
@@ -35,6 +38,9 @@ class NotificationDispatcher
         self::TYPE_QUEUE_RESEARCH => 'notify_queue_research',
         self::TYPE_QUEUE_SHIPYARD => 'notify_queue_shipyard',
         self::TYPE_FARM_AWAKE     => 'notify_farm_awake',
+        self::TYPE_PM             => 'notify_pm',
+        self::TYPE_CIRCULAR       => 'notify_circular',
+        self::TYPE_ACS_INVITE     => 'notify_acs_invite',
     ];
 
     private readonly NotificationTransport $transport;

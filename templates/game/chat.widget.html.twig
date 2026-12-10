@@ -16,7 +16,10 @@
     </div>
     <button type="button" class="icon-btn" data-chat-close aria-label="{{ LNG.chat_close }}">{{ icon('x') }}</button>
   </header>
-  <ol class="chat__list" data-chat-list role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></ol>
+  <div class="chat__body">
+    <ol class="chat__list" data-chat-list role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></ol>
+    <button type="button" class="chat__jump" data-chat-jump hidden>{{ icon('chevron-down') }}<span data-chat-jump-label>{{ LNG.chat_jump_latest }}</span></button>
+  </div>
   <p class="chat__status" data-chat-status role="status"></p>
   <p class="chat__hint muted" data-chat-slow hidden></p>
   <form class="chat__form" data-chat-form autocomplete="off">
@@ -26,6 +29,8 @@
 </section>
 
 <div class="pop pop-menu chat-menu" popover id="chat-menu" data-turbo-permanent role="menu" data-chat-menu>
+  <button type="button" role="menuitem" data-chat-menu-action="playercard">{{ icon('user') }}<span>{{ LNG.chat_playercard }}</span></button>
+  <button type="button" role="menuitem" data-chat-menu-action="pm">{{ icon('mail') }}<span>{{ LNG.chat_send_pm }}</span></button>
   <button type="button" role="menuitem" data-chat-menu-action="block">{{ icon('ban') }}<span>{{ LNG.chat_block }}</span></button>
   <button type="button" role="menuitem" data-chat-menu-action="report">{{ icon('flag') }}<span>{{ LNG.chat_report }}</span></button>
   <button type="button" role="menuitem" data-chat-menu-action="delete" data-chat-mod>{{ icon('trash-2') }}<span>{{ LNG.chat_delete }}</span></button>
@@ -60,6 +65,8 @@
   report: path('game_chat_report'),
   block: path('game_chat_block'),
   battle: path('game_raport_show', {raport: 'RID'}),
+  galaxy: path('game_galaxy_show', {galaxy: 11111, system: 22222}),
+  fleet: path('game_fleet_table_show'),
   texts: {
     empty: LNG.chat_empty,
     errEmpty: LNG.chat_err_empty,
@@ -88,6 +95,8 @@
     errSession: LNG.chat_err_session,
     errSlow: LNG.chat_err_slow,
     slowHint: LNG.chat_slow_hint,
-    report: LNG.bf_report
+    report: LNG.bf_report,
+    jumpLatest: LNG.chat_jump_latest,
+    fleetLink: LNG.chat_coord_fleet
   }
 }) }}

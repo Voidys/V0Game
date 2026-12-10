@@ -28,6 +28,12 @@
 {% block content %}
 <form id="form" name="battlesim" class="sim form-page stack">
   <input type="hidden" name="slots" id="slots" value="{{ Slots }}">
+  {% if target %}
+  <input type="hidden" name="galaxy" id="sim-galaxy" value="{{ target.galaxy }}">
+  <input type="hidden" name="system" id="sim-system" value="{{ target.system }}">
+  <input type="hidden" name="planet" id="sim-planet" value="{{ target.planet }}">
+  <input type="hidden" name="planettype" id="sim-planettype" value="{{ target.planettype }}">
+  {% endif %}
 
   <div class="panel">
     <div class="panel__body toolbar sim-toolbar">
@@ -51,10 +57,12 @@
     shareCopyPrompt: LNG.bs_share_copy_prompt,
     shareLoadNoInput: LNG.bs_load_no_input,
     shareLoadInvalid: LNG.bs_load_invalid,
+    fleetList: fleetList,
     urls: {
       moreSlots: path('game_battle_simulator_more_slots'),
       switchSides: path('game_battle_simulator_switch'),
-      simulate: path('game_battle_simulator_send')
+      simulate: path('game_battle_simulator_send'),
+      fleetTable: path('game_fleet_table_show')
     }
   }) }}
 
@@ -122,6 +130,7 @@
 
   <div class="panel fleet-dock sim-dock"><footer class="panel__foot">
     <button type="button" id="sim-submit" class="sim-actions__primary" data-action="sim-send" data-busy-label="{{ LNG.bs_wait }}">{{ icon('swords') }}<span>{{ LNG.bs_send }}</span></button>
+    <button type="button" data-action="sim-send-fleet">{{ icon('send') }}<span>{{ LNG.fl_send_fleet }}</span></button>
     <button type="reset">{{ icon('refresh-cw') }}{{ LNG.bs_cancel }}</button>
   </footer></div>
 </form>

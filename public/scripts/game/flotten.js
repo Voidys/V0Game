@@ -44,6 +44,8 @@ const updateVars = (resetAcs = true) => {
   } else {
     field('type').disabled = false;
   }
+  const liveDeut = parseInt(document.getElementById('current_deuterium')?.getAttribute('data-real'), 10);
+  const planetDeut = Number.isNaN(liveDeut) ? Number(data.planet?.deuterium) : liveDeut;
   refreshFormData({
     step: fleetPage.step,
     field,
@@ -52,6 +54,7 @@ const updateVars = (resetAcs = true) => {
     maxspeed: data.maxspeed,
     flyConsumption: dataFlyConsumption,
     flyCargoSpace: dataFlyCargoSpace,
+    planetDeut,
   });
   showTargetTimes();
 };
@@ -119,6 +122,16 @@ const maxResources = () => {
   maxResource('metal');
   maxResource('crystal');
   maxResource('deuterium');
+};
+
+/** Sets all three step-2 cargo fields to 0 and refreshes the remaining capacity. */
+const clearStep2Resources = () => {
+  for (const name of ['metal', 'crystal', 'deuterium']) {
+    if (field(name)) {
+      field(name).value = 0;
+    }
+  }
+  calculateTransportCapacity();
 };
 
 /** Applies the resources preselected by the previous page (`#selectedres` data: metal, crystal, deuterium, reserve), capped by the planet's stock. */
@@ -380,16 +393,76 @@ const updateArriveAt = () => {
   }
 };
 
-/** Reloads step 2 with the picked speed (same token, target and mission; the server recomputes everything). */
-const applyArriveSpeed = () => {
-  if (arriveStep === null) {
+const cargoStorageKey = (tok) => `fleet_step2_cargo:${tok}`;
+
+/** Saves the typed step-2 cargo (and trade) inputs in sessionStorage so a speed reload preserves them. */
+const saveStep2Cargo = () => {
+  try {
+    sessionStorage.setItem(cargoStorageKey(token), JSON.stringify({
+      metal: field('metal')?.value ?? '',
+      crystal: field('crystal')?.value ?? '',
+      deuterium: field('deuterium')?.value ?? '',
+      tradeOfferAmount: document.getElementById('tradeOfferAmount')?.value ?? '',
+      resOffer: field('resOffer')?.value ?? '',
+      exchange: field('exchange')?.value ?? '',
+      resEx: field('resEx')?.value ?? '',
+    }));
+  } catch (error) {
+    // storage disabled or full
+  }
+};
+
+/** Restores step-2 cargo inputs saved before a speed change; returns true when values were restored. */
+const restoreStep2Cargo = () => {
+  try {
+    const raw = sessionStorage.getItem(cargoStorageKey(token));
+    if (!raw) {
+      return false;
+    }
+    sessionStorage.removeItem(cargoStorageKey(token));
+    const saved = JSON.parse(raw);
+    for (const name of ['metal', 'crystal', 'deuterium', 'resOffer', 'exchange', 'resEx']) {
+      if (field(name) && saved[name] !== undefined && saved[name] !== '') {
+        field(name).value = saved[name];
+      }
+    }
+    const offer = document.getElementById('tradeOfferAmount');
+    if (offer && saved.tradeOfferAmount !== undefined && saved.tradeOfferAmount !== '') {
+      offer.value = saved.tradeOfferAmount;
+    }
+    return true;
+  } catch (error) {
+    return false;
+  }
+};
+
+/** Reloads step 2 with the chosen speed step (preserving typed cargo inputs; the server updates the session fleetSpeed). */
+const applyStep2Speed = (speedStep) => {
+  const step = Number(speedStep);
+  if (!step || step === Number(fleetPage.speedStep)) {
     return;
   }
+  saveStep2Cargo();
   removeBeforeUnload();
   const url = new URL(urls.step2, document.location.href);
-  const query = new URLSearchParams({ token, galaxy: fleetPage.target[0], system: fleetPage.target[1], planet: fleetPage.target[2], type: fleetPage.target[3],
-    target_mission: document.querySelector('input[name="mission"]:checked')?.value ?? fleetPage.targetMission, speed: arriveStep, group: fleetPage.group ?? 0 });
+  const query = new URLSearchParams({
+    token,
+    galaxy: fleetPage.target[0],
+    system: fleetPage.target[1],
+    planet: fleetPage.target[2],
+    type: fleetPage.target[3],
+    target_mission: document.querySelector('input[name="mission"]:checked')?.value ?? fleetPage.targetMission,
+    speed: step,
+    group: fleetPage.group ?? 0,
+  });
   visit(`${url.pathname}?${query}`);
+};
+
+/** Reloads step 2 with the picked arrival speed (same token, target, mission and preserved cargo). */
+const applyArriveSpeed = () => {
+  if (arriveStep !== null) {
+    applyStep2Speed(arriveStep);
+  }
 };
 
 // ---------------------------------------------------------------------------------------- steps
@@ -594,11 +667,13 @@ registerActions({
   'fleet-save-use': (link) => useFleetSave(link),
   'arrive-at': () => updateArriveAt(),
   'arrive-apply': () => applyArriveSpeed(),
+  'step2-speed': (select) => applyStep2Speed(select.value),
   'check-hold': (radio) => { checkHold(Number(radio.dataset.mission)); showMissionInSummary(radio); refreshSendGate(); },
   'calc-capacity': () => { calculateTransportCapacity(); },
   'max-trade-offer': () => trade.maxTradeOffer(),
   'max-resource': (link) => maxResource(link.dataset.resource),
   'max-resources': () => maxResources(),
+  'clear-step2-resources': () => clearStep2Resources(),
   'selected-resources': () => selectedResources(),
   'send-fleet': (button) => sendFleet(button),
   'max-ship': (link) => maxShip(link.dataset.ship),
@@ -641,12 +716,13 @@ onPage(import.meta.url, () => {
     intervals.push(setVisibleInterval(fleetTime, 1000));
   } else if (fleetPage.step === 2) {
     addBeforeUnload();
+    const restoredCargo = restoreStep2Cargo();
     calculateTransportCapacity();
     checkHold(Number(fleetPage.targetMission));
     trade.initTradeMarket();
     const selectedMission = Number(document.querySelector('input[name="mission"]:checked')?.value ?? fleetPage.targetMission);
     const resRow = document.getElementById('selectedResRow');
-    if (resRow && !resRow.hidden && [3, 4, 5].includes(selectedMission)) {
+    if (!restoredCargo && resRow && !resRow.hidden && [3, 4, 5].includes(selectedMission)) {
       selectedResources();
     }
   }

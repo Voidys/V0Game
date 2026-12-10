@@ -699,4 +699,134 @@ class EmpireController extends AbstractGameController
 
         return 'ok';
     }
+
+    /**
+     * Inline +1 building upgrade from the Empire matrix (POST, cp=planetID, building=elementID): queues the next
+     * level on the target planet under a row lock and redirects straight back to the Empire overview.
+     */
+    #[GameRoute('game', 'game/empire/build', 'empire', 'build', ['POST'])]
+    public function build(): Response
+    {
+        $element = $this->input()->int('building');
+        if ($element <= 0 || (int) $this->state->USER['urlaubs_modus'] !== 0) {
+            return $this->redirectToRoute('game_empire_show');
+        }
+
+        $db = $this->db;
+        $db->startTransaction();
+        $locked = $db->selectSingle(
+            'SELECT b_tech_planet FROM %%USERS%% WHERE id = :userId FOR UPDATE;',
+            [':userId' => $this->state->USER['id']],
+        );
+        if (!empty($locked)) {
+            $this->state->USER['b_tech_planet'] = $locked['b_tech_planet'];
+        }
+        $this->state->PLANET = $db->selectSingle(
+            'SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;',
+            [':planetId' => $this->state->PLANET['id']],
+        );
+
+        if ($this->queueQuickBuild($element)) {
+            $this->ecoObj->saveBuilingQueue($this->state->PLANET);
+        }
+        $db->commit();
+
+        return $this->redirectToRoute('game_empire_show');
+    }
+
+    /**
+     * Checks static eligibility and busy locks for an inline +1 building upgrade on the current locked planet.
+     */
+    private function canQuickBuild(int $element): bool
+    {
+        $user = $this->state->USER;
+        $planet = $this->state->PLANET;
+        if (
+            !in_array($element, $this->elements()->allowedOn($planet['planet_type']))
+            || !$this->buildFunctions()->isEnabled($element)
+            || !$this->buildFunctions()->isTechnologieAccessible($user, $planet, $element)
+        ) {
+            return false;
+        }
+        if (
+            (($element === RESEARCH_LABORATORY || $element === university) && (int) $user['b_tech_planet'] !== 0)
+            || (($element === NANITE_FACTORY || $element === SHIPYARD) && !empty($planet['b_hangar_id']))
+        ) {
+            return false;
+        }
+        if ($element === REPAIR_DOCK) {
+            $wf = $this->db->selectSingle(
+                'SELECT repair_order FROM %%PLANET_WRECKFIELD%% WHERE planetID = :planetID;',
+                [':planetID' => $planet['id']],
+            );
+            if (!empty($wf['repair_order'])) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Starts or appends a +1 building entry on the current locked planet; returns true when the queue changed.
+     */
+    private function queueQuickBuild(int $element): bool
+    {
+        if (!$this->canQuickBuild($element)) {
+            return false;
+        }
+
+        $queue = !empty($this->state->PLANET['b_building_id']) ? StoredData::decode($this->state->PLANET['b_building_id']) : [];
+        $count = count($queue);
+        $config = $this->configs->get();
+        if (
+            ($config->max_elements_build != 0 && $count >= $config->max_elements_build)
+            || !$this->buildFunctions()->canQueueBuildingOnFields($this->state->PLANET, $queue, true)
+        ) {
+            return false;
+        }
+
+        $level = (int) $this->state->PLANET[$this->elements()->column($element)] + 1;
+        foreach ($queue as $entry) {
+            if ((int) $entry[0] === $element) {
+                $level += ($entry[4] ?? 'build') === 'build' ? 1 : -1;
+            }
+        }
+        if ($this->elements()->get($element)->maxLevel < $level) {
+            return false;
+        }
+
+        if ((int) ($this->state->PLANET['watch_id'] ?? 0) === $element) {
+            $this->state->PLANET['watch_id'] = 0;
+        }
+
+        if ($count === 0) {
+            return $this->startQuickBuild($element, $level);
+        }
+
+        $time = $this->buildFunctions()->getBuildingTime($this->state->USER, $this->state->PLANET, $element, null, false, $level);
+        $end = $queue[$count - 1][3] + $time;
+        $queue[] = [$element, $level, $time, $end, 'build'];
+        $this->state->PLANET['b_building_id'] = StoredData::encode($queue);
+
+        return true;
+    }
+
+    /**
+     * Deducts resources and starts an immediate +1 building entry on an empty queue.
+     */
+    private function startQuickBuild(int $element, int $level): bool
+    {
+        $cost = $this->buildFunctions()->getElementPrice($this->state->USER, $this->state->PLANET, $element, false, $level);
+        if (!$this->buildFunctions()->isElementBuyable($this->state->USER, $this->state->PLANET, $element, $cost)) {
+            return false;
+        }
+        $this->ecoObj->removeResources($this->state->PLANET['id'], $cost, $this->state->PLANET);
+        $time = $this->buildFunctions()->getBuildingTime($this->state->USER, $this->state->PLANET, $element, $cost, false);
+        $end = $this->state->runtime->timestamp + $time;
+        $this->state->PLANET['b_building_id'] = StoredData::encode([[$element, $level, $time, $end, 'build', $cost]]);
+        $this->state->PLANET['b_building'] = $end;
+
+        return true;
+    }
 }

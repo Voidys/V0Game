@@ -35,6 +35,8 @@ function start(panel, config) {
   const RETRY_MS = [15000, 60000];
   const KEEP = 200;
   const list = qs('[data-chat-list]', panel);
+  const jumpBtn = qs('[data-chat-jump]', panel);
+  const jumpLabel = qs('[data-chat-jump-label]', panel);
   const input = qs('[data-chat-input]', panel);
   const status = qs('[data-chat-status]', panel);
   const form = qs('[data-chat-form]', panel);
@@ -66,6 +68,7 @@ function start(panel, config) {
   let stopped = false;
   let throttled = 0;
   let opener = null;
+  let unseenBelow = 0;
 
   const persist = () => {
     try {
@@ -90,22 +93,69 @@ function start(panel, config) {
     return svg;
   };
 
-  /** the "more" button of a message: opens the shared menu (block, report, and for moderators delete / mute) */
+  /** the "more" button of a message: opens the shared menu (player card, PM, block, report, and for moderators delete / mute) */
   const kebab = (message) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'chat__more';
     button.dataset.chatMore = String(message.id);
     button.dataset.own = message.own ? '1' : '0';
+    button.dataset.uid = String(message.uid ?? 0);
     button.setAttribute('aria-label', config.texts.more);
     button.setAttribute('aria-haspopup', 'menu');
     button.append(icon('ellipsis-vertical'));
     return button;
   };
 
+  const COORD_RE = /\b(\d{1,2}):(\d{1,3}):(\d{1,2})\b/g;
+
+  /**
+   * Appends plain text to `container`, turning valid coordinate patterns (G:S:P) into safe DOM links
+   * to the Galaxy view plus a compact Fleet quick-link icon. Uses only createTextNode and createElement.
+   */
+  const appendLinkedText = (container, rawText) => {
+    const source = String(rawText ?? '');
+    if (!config.galaxy || !config.fleet) {
+      container.append(document.createTextNode(source));
+      return;
+    }
+    COORD_RE.lastIndex = 0;
+    let lastIndex = 0;
+    let match;
+    while ((match = COORD_RE.exec(source)) !== null) {
+      const [full, g, s, p] = match;
+      const gn = Number(g);
+      const sn = Number(s);
+      const pn = Number(p);
+      if (gn < 1 || sn < 1 || pn < 1 || pn > 20) continue;
+      if (match.index > lastIndex) {
+        container.append(document.createTextNode(source.slice(lastIndex, match.index)));
+      }
+      const wrap = document.createElement('span');
+      wrap.className = 'chat__coord-wrap';
+      const galaxyLink = document.createElement('a');
+      galaxyLink.className = 'chat__coord mono';
+      galaxyLink.href = config.galaxy.replace('11111', g).replace('22222', s);
+      galaxyLink.textContent = full;
+      const fleetLink = document.createElement('a');
+      fleetLink.className = 'chat__coord-fleet';
+      fleetLink.href = `${config.fleet}?galaxy=${encodeURIComponent(g)}&system=${encodeURIComponent(s)}&planet=${encodeURIComponent(p)}`;
+      const fleetTitle = config.texts.fleetLink ? `${config.texts.fleetLink} ${full}` : full;
+      fleetLink.title = fleetTitle;
+      fleetLink.setAttribute('aria-label', fleetTitle);
+      fleetLink.append(icon('rocket'));
+      wrap.append(galaxyLink, fleetLink);
+      container.append(wrap);
+      lastIndex = match.index + full.length;
+    }
+    if (lastIndex < source.length) {
+      container.append(document.createTextNode(source.slice(lastIndex)));
+    }
+  };
+
   const timeText = (seconds) => new Date(seconds * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-  /** one message as a list item; every user-supplied string goes in through textContent */
+  /** one message as a list item; every user-supplied string goes in through textContent / createTextNode */
   const item = (message) => {
     const li = document.createElement('li');
     li.className = `chat__msg${message.own ? ' is-own' : ''}`;
@@ -114,16 +164,27 @@ function start(panel, config) {
     time.className = 'chat__time mono';
     time.dateTime = new Date(message.time * 1000).toISOString();
     time.textContent = timeText(message.time);
-    const user = document.createElement('b');
-    user.className = message.cls ? `chat__user ${message.cls}` : 'chat__user'; // cls: whitelisted name colour class from the server
-    user.textContent = message.ally ? `[${message.ally}] ${message.user}` : message.user;
+    const userLabel = message.ally ? `[${message.ally}] ${message.user}` : message.user;
+    let user;
+    if (message.uid > 0) {
+      user = document.createElement('a');
+      user.href = '#';
+      user.dataset.action = 'dialog-playercard';
+      user.dataset.id = String(message.uid);
+      user.className = message.cls ? `chat__user chat__user--link ${message.cls}` : 'chat__user chat__user--link';
+      user.textContent = userLabel;
+    } else {
+      user = document.createElement('b');
+      user.className = message.cls ? `chat__user ${message.cls}` : 'chat__user'; // cls: whitelisted name colour class from the server
+      user.textContent = userLabel;
+    }
     const text = document.createElement('span');
     text.className = 'chat__text';
-    text.textContent = message.text;
     if (message.uid === 0) {
       // system line (battle feed): the report link is built from the whitelisted id and the route template of the island
       li.classList.add('is-system');
       user.textContent = '\u2694';
+      appendLinkedText(text, message.text);
       if (message.report && config.battle) {
         const link = document.createElement('a');
         link.href = config.battle.replace('RID', encodeURIComponent(message.report));
@@ -132,6 +193,8 @@ function start(panel, config) {
         link.textContent = config.texts.report;
         text.append(' ', link);
       }
+    } else {
+      appendLinkedText(text, message.text);
     }
     li.append(time, user, text);
     if (message.uid !== 0 ? !message.own || state.mod : state.mod) li.append(kebab(message));
@@ -140,6 +203,20 @@ function start(panel, config) {
 
   const nearBottom = () => list.scrollHeight - list.scrollTop - list.clientHeight < 48;
   const toBottom = () => { list.scrollTop = list.scrollHeight; };
+
+  const hideJump = () => {
+    unseenBelow = 0;
+    if (jumpBtn) jumpBtn.hidden = true;
+  };
+
+  const showJump = (added) => {
+    if (!jumpBtn) return;
+    unseenBelow += added;
+    if (jumpLabel) {
+      jumpLabel.textContent = unseenBelow > 1 ? `${config.texts.jumpLatest} (${unseenBelow})` : config.texts.jumpLatest;
+    }
+    jumpBtn.hidden = false;
+  };
 
   /** whole list of the active channel (tab switch, first load) */
   const renderAll = () => {
@@ -151,6 +228,7 @@ function start(panel, config) {
       empty.textContent = config.texts.empty;
       list.append(empty);
     }
+    hideJump();
     toBottom();
     requestAnimationFrame(() => list.setAttribute('aria-live', 'polite'));
   };
@@ -286,7 +364,12 @@ function start(panel, config) {
         } else {
           list.append(...fresh.map(item));
           qsa('.chat__msg', list).slice(0, -KEEP).forEach((li) => li.remove());
-          if (stick) toBottom();
+          if (stick) {
+            toBottom();
+            hideJump();
+          } else {
+            showJump(fresh.length);
+          }
         }
       } else if (messages[channel].length === 0 && !qs('.chat__empty', list)) {
         renderAll();
@@ -372,6 +455,13 @@ function start(panel, config) {
   });
   on(panel, 'click', '[data-chat-close]', () => setOpen(false));
   on(panel, 'click', '[data-chat-tab]', (event, tab) => selectTab(tab.dataset.chatTab));
+  list.addEventListener('scroll', () => {
+    if (unseenBelow > 0 && nearBottom()) hideJump();
+  }, { passive: true });
+  jumpBtn?.addEventListener('click', () => {
+    list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+    hideJump();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && state.open && !document.querySelector('dialog[open], :popover-open')) setOpen(false);
   });
@@ -444,14 +534,21 @@ function start(panel, config) {
   let target = null;
 
   const openMenu = (button) => {
-    target = { id: button.dataset.chatMore, own: button.dataset.own === '1', button };
+    target = { id: button.dataset.chatMore, own: button.dataset.own === '1', uid: Number(button.dataset.uid ?? 0), button };
     qsa('[data-chat-menu-action]', menu).forEach((item) => {
       const action = item.dataset.chatMenuAction;
-      item.hidden = target.own ? action !== 'delete' : (item.hasAttribute('data-chat-mod') && !state.mod);
+      if (target.uid === 0) {
+        item.hidden = action !== 'delete' || !state.mod;
+      } else if (target.own) {
+        item.hidden = action !== 'delete' && action !== 'playercard';
+        if (action === 'delete' && !state.mod) item.hidden = true;
+      } else {
+        item.hidden = item.hasAttribute('data-chat-mod') && !state.mod;
+      }
     });
     const rect = button.getBoundingClientRect();
     const width = 272;
-    menu.style.top = `${Math.round(Math.min(rect.bottom + 4, window.innerHeight - 180))}px`;
+    menu.style.top = `${Math.round(Math.min(rect.bottom + 4, window.innerHeight - 240))}px`;
     menu.style.left = `${Math.round(Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8)))}px`;
     menu.style.right = 'auto';
     menu.style.bottom = 'auto';
@@ -476,6 +573,14 @@ function start(panel, config) {
     const current = target;
     menu.hidePopover();
     if (!current) return;
+    if (action === 'playercard') {
+      if (current.uid > 0) window.Dialog?.Playercard(current.uid);
+      return;
+    }
+    if (action === 'pm') {
+      if (current.uid > 0) window.Dialog?.PM(current.uid);
+      return;
+    }
     if (action === 'report') {
       dialog.dataset.id = current.id;
       qs('[data-chat-report-status]', dialog).textContent = '';

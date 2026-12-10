@@ -2074,6 +2074,15 @@ notif_build_body: '%s (Stufe %d) ist auf %s fertig.'
 notif_research_title: 'Forschung fertig'
 notif_research_body: '%s ist erforscht.'
 notif_pref_farm_awake: 'Inaktives Farmziel ist aufgewacht'
+notif_pref_pm: 'Neuer privater Nachricht'
+notif_pref_circular: 'Allianz-Rundmail'
+notif_pref_acs_invite: 'AKS-Einladung'
+notif_pm_title: 'Neue private Nachricht'
+notif_pm_body: '%s: %s'
+notif_circular_title: 'Allianz-Rundmail'
+notif_circular_body: '%s: %s'
+notif_acs_invite_title: 'AKS-Einladung'
+notif_acs_invite_body: '%s hat dich zu einem AKS-Angriff eingeladen.'
 notif_farm_awake_title: 'Farmziel aufgewacht'
 notif_farm_awake_body: '%s, als inaktiv ausspioniert, ist wieder aktiv.'
 notif_shipyard_title: 'Werft-Warteschlange fertig'
@@ -2106,6 +2115,10 @@ chat_mute_confirm: 'Diesen Spieler 24 Stunden im Chat stummschalten?'
 chat_unread: 'ungelesene Nachrichten'
 chat_new: 'Neue Nachricht von %s'
 chat_more: "Mehr"
+chat_playercard: "Spielerkarte"
+chat_send_pm: "PN senden"
+chat_jump_latest: "Zu neuesten springen"
+chat_coord_fleet: "Flotte senden nach"
 chat_block: "Spieler blockieren"
 chat_report: "Melden"
 chat_report_title: "Nachricht melden"

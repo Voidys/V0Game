@@ -72,7 +72,13 @@
 		{% endif %}
 	{% endif %}
 
-	{% set kindUrl = path('game_shipyard_order', {kind: mode == 'defense' ? 'defense' : 'shipyard'}) %}
+	{% set hangarKind = mode == 'defense' ? 'defense' : 'shipyard' %}
+	<div class="toolbar" id="hangar-presets" data-presets-kind="{{ hangarKind }}">
+		<button type="button" class="btn--small" id="hangar-preset-save" disabled title="Save current quantities as preset">{{ icon('plus') }} Save preset</button>
+		<span id="hangar-preset-list" class="segmented" role="group" hidden></span>
+	</div>
+
+	{% set kindUrl = path('game_shipyard_order', {kind: hangarKind}) %}
 	<form id="hangar-order-form" action="{{ kindUrl }}" method="post" data-keep-scroll>
 	<div class="build-grid" data-locked-label="{{ LNG.bd_locked_group }}">
 	{% for ID, Element in elementList %}
@@ -141,6 +147,7 @@
   {{ tooltip_templates() }}
 	{# data islands in the body: Turbo replaces the body, the head only merges #}
 	{{ data_island('hangar-order-data', {
+		kind: hangarKind,
 		queueTime: queueTimeLeft,
 		umode: umode,
 		names: {901: LNG.tech[901], 902: LNG.tech[902], 903: LNG.tech[903]},

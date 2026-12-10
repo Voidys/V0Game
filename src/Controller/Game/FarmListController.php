@@ -128,7 +128,7 @@ class FarmListController extends AbstractGameController
             'woke'       => $woke,
             'reportTime' => (int) $data['time'],
             'now'        => $now,
-            'simUrl'     => $simEnabled ? $this->simulatorUrl($data['spyData'] ?? []) : null,
+            'simUrl'     => $simEnabled ? $this->simulatorUrl($data['spyData'] ?? [], $target) : null,
             'enRoute'    => $outbound[$coordKey] ?? null,
             'sort'       => [
                 'coords'   => $coords,
@@ -189,11 +189,12 @@ class FarmListController extends AbstractGameController
     }
 
     /**
-     * Builds the Battle Simulator URL pre-filled with the defender's spied resources, ships, defenses and techs.
+     * Builds the Battle Simulator URL pre-filled with the defender's spied resources, ships, defenses, techs and target coordinates.
      *
      * @param mixed $spyData decoded spyData map (class => [elementId => amount])
+     * @param array<string, mixed> $target target planet row with galaxy, system, planet, planet_type
      */
-    private function simulatorUrl(mixed $spyData): ?string
+    private function simulatorUrl(mixed $spyData, array $target = []): ?string
     {
         if (!is_array($spyData) || $spyData === []) {
             return null;
@@ -208,7 +209,19 @@ class FarmListController extends AbstractGameController
             }
         }
 
-        return $im === [] ? null : $this->router->generate('game_battle_simulator_show', ['im' => $im]);
+        if ($im === []) {
+            return null;
+        }
+
+        $params = ['im' => $im];
+        if (isset($target['galaxy'], $target['system'], $target['planet'])) {
+            $params['galaxy'] = (int) $target['galaxy'];
+            $params['system'] = (int) $target['system'];
+            $params['planet'] = (int) $target['planet'];
+            $params['planettype'] = (int) ($target['planet_type'] ?? 1);
+        }
+
+        return $this->router->generate('game_battle_simulator_show', $params);
     }
 
     /**

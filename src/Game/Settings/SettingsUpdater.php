@@ -111,6 +111,9 @@ class SettingsUpdater
         'notify_queue_research'        => ['notifyQueueResearch', 0],
         'notify_queue_shipyard'        => ['notifyQueueShipyard', 0],
         'notify_farm_awake'            => ['notifyFarmAwake', 0],
+        'notify_pm'                    => ['notifyPM', 0],
+        'notify_circular'              => ['notifyCircular', 0],
+        'notify_acs_invite'            => ['notifyAcsInvite', 0],
         'number_format'                => ['numberFormat', 0],
     ];
 

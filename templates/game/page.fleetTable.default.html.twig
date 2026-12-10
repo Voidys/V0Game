@@ -15,7 +15,20 @@
   {% for elementID, fleetArray in shiptypes %}
     {% set ships = ships|merge([{id: fleetArray.id, expo: fleetArray.expo, capacity: fleetArray.capacity}]) %}
   {% endfor %}
-  {{ data_island('fleet-table-data', {ships: ships}) }}
+  {{ data_island('fleet-table-data', {
+    ships: ships,
+    templates: fleetTemplates,
+    urls: {
+      tplSave: path('game_fleet_table_template_save'),
+      tplDelete: path('game_fleet_step_ajax_template_delete')
+    },
+    texts: {
+      tplSaved: LNG.al_saved,
+      tplDelete: LNG.fl_tpl_delete,
+      tplDelConfirm: LNG.custom_fleet_confirm,
+      tplInvalid: LNG.fl_tpl_invalid
+    }
+  }) }}
   <section class="panel panel--flush">
   {{ ui.panel_head(LNG.fl_fleets, activeFleetSlots) }}
   <div class="flyingFleets-scroll">
@@ -167,7 +180,18 @@
           {% endif %}
         </div></td>
       </tr>
-      <tr><td colspan="5" class="quick-fleets"><span class="quick-fleets__label">{{ LNG.fl_quick_fleets }}</span> <span id="customfleets" class="quick-fleets__list"></span><span id="customfleets-hint" class="hint" hidden>{{ LNG.fl_quick_fleets_hint }}</span></td></tr>
+      <tr><td colspan="5" class="quick-fleets">
+        <span class="quick-fleets__label">{{ LNG.fl_quick_fleets }}</span>
+        <span id="customfleets" class="quick-fleets__list"></span>
+        <span id="customfleets-hint" class="hint" hidden>{{ LNG.fl_quick_fleets_hint }}</span>
+        {% if FleetsOnPlanet|length > 0 %}
+        <span class="control-group quick-fleets__save">
+          <input type="text" id="fleet-tpl-name" maxlength="40" placeholder="{{ LNG.fl_tpl_name }}" aria-label="{{ LNG.fl_tpl_save_current }}">
+          <button type="button" class="link" data-action="save-fleet-template">{{ LNG.fl_tpl_save }}</button>
+        </span>
+        <span class="reason reason--bad" id="fleet-tpl-error" role="alert" hidden></span>
+        {% endif %}
+      </td></tr>
     </table>
     </section>
     <section class="panel panel--flush">

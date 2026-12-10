@@ -23,6 +23,25 @@
       {% if research %}
         <a class="queue-entry" href="{{ path('game_research_show', {cp: research.planet}) }}"><strong>{{ LNG.tech[research.id] }} <span class="lvl">{{ research.level }}</span></strong></a>
         <span class="queue-time">{{ _self.left(research.left, umode) }}</span>
+        {% if umode == 0 %}
+          <form action="{{ path('game_research_command', {cp: research.planet}) }}" method="post" class="inline-form">
+            <input type="hidden" name="cmd" value="cancel">
+            <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
+          </form>
+        {% endif %}
+        {% if researchQueue is defined and researchQueue|length > 0 %}
+          {% for qItem in researchQueue %}
+            <span class="queue-more muted">{{ LNG.tech[qItem.id] }} <span class="lvl">{{ qItem.level }}</span>
+              {% if umode == 0 %}
+                <form action="{{ path('game_research_command', {cp: qItem.planet ?: research.planet}) }}" method="post" class="inline-form">
+                  <input type="hidden" name="cmd" value="remove">
+                  <input type="hidden" name="listid" value="{{ qItem.index }}">
+                  <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
+                </form>
+              {% endif %}
+            </span>
+          {% endfor %}
+        {% endif %}
       {% else %}
         <a class="queue-idle" href="{{ path('game_research_show') }}">{{ LNG.queues_idle }}</a>
       {% endif %}
@@ -39,11 +58,32 @@
             <span class="pl-text">
               <strong>{{ r.name }}{% if r.isMoon %} <span class="muted">({{ LNG.fcm_moon }})</span>{% endif %}</strong>
               <span class="mono muted">[{{ r.galaxy }}:{{ r.system }}:{{ r.planet }}]</span>
+              {% if r.energyDeficit or r.hasWreckfield %}
+                <span class="pl-status">
+                  {% if r.energyDeficit %}<span class="pl-flag is-full" title="{{ LNG.lv_energy_efficiency|default('Energy deficit') }}">{{ icon('triangle-alert', LNG.lv_energy_efficiency|default('Energy deficit')) }}</span>{% endif %}
+                  {% if r.hasWreckfield %}<span class="pl-flag is-idle" title="{{ LNG.lm_space_dock|default('Wreckfield') }}">{{ icon('wrench', LNG.lm_space_dock|default('Wreckfield')) }}</span>{% endif %}
+                </span>
+              {% endif %}
             </span>
           </a>
           <div class="queue-cell">
             <span class="queue-label muted">{{ icon('hammer') }}{{ LNG.lm_buildings }}</span>
             {{ _self.entry(r.building, path('game_buildings_show', {cp: r.id}), r.building ? r.building.level : 0, umode) }}
+            {% if r.building and umode == 0 %}
+              <form action="{{ path('game_buildings_command', {cp: r.id}) }}" method="post" class="inline-form">
+                <input type="hidden" name="cmd" value="cancel">
+                <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
+              </form>
+              {% for qItem in r.buildingQueue|default([]) %}
+                <span class="queue-more muted">{{ LNG.tech[qItem.id] }} <span class="lvl">{{ qItem.level }}</span>
+                  <form action="{{ path('game_buildings_command', {cp: r.id}) }}" method="post" class="inline-form">
+                    <input type="hidden" name="cmd" value="remove">
+                    <input type="hidden" name="listid" value="{{ qItem.index }}">
+                    <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
+                  </form>
+                </span>
+              {% endfor %}
+            {% endif %}
           </div>
           <div class="queue-cell">
             <span class="queue-label muted">{{ icon('rocket') }}{{ LNG.lm_shipshard }}</span>

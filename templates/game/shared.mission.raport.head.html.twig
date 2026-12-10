@@ -126,13 +126,22 @@
 	</p>
 
 	{% if actions %}
+	{% set hasTarget = actions.hasTarget ?? true %}
 	{% set recNeeded = (actions.debris > 0 and recCapacity > 0) ? ceil(actions.debris / recCapacity)|intval : 0 %}
+	{% if hasTarget %}
 	<nav class="cr-actions" aria-label="{{ LNG.cr_actions|e('html_attr') }}">
 		{% if actions.debris > 0 %}<a class="button" href="{{ path('game_fleet_table_show', {galaxy: actions.galaxy, system: actions.system, planet: actions.planet, planettype: 2, target_mission: 8}) }}{% if recNeeded > 0 %}#ship_input[{{ constant('SHIP_RECYCLER') }}]={{ recNeeded }}{% endif %}">{{ icon('refresh-cw') }}{{ LNG.type_mission_8 }}</a>{% endif %}
 		{% if not actions.moon %}<a class="button" href="{{ path('game_fleet_table_show', {galaxy: actions.galaxy, system: actions.system, planet: actions.planet, planettype: actions.type, target_mission: 1}) }}">{{ icon('swords') }}{{ LNG.cr_attack_again }}</a>{% endif %}
 		<a class="button" href="{{ path('game_galaxy_show', {galaxy: actions.galaxy, system: actions.system}) }}">{{ icon('galaxy') }}{{ LNG.pl_galaxy_view }}</a>
 	</nav>
+	{% endif %}
 	<form class="cr-simagain" method="get" action="{{ path('game_battle_simulator_show') }}">
+		{% if hasTarget %}
+		<input type="hidden" name="galaxy" value="{{ actions.galaxy }}">
+		<input type="hidden" name="system" value="{{ actions.system }}">
+		<input type="hidden" name="planet" value="{{ actions.planet }}">
+		<input type="hidden" name="planettype" value="{{ actions.type }}">
+		{% endif %}
 		{% for name, amount in actions.sim.fields %}<input type="hidden" name="{{ name }}" value="{{ amount }}">{% endfor %}
 		<input type="hidden" name="slots" value="{{ actions.sim.slots }}">
 		<label for="cr-boost">{{ LNG.cr_boost }}</label>

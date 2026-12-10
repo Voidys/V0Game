@@ -83,11 +83,36 @@ class BattleSimulatorController extends AbstractGameController
             return $this->jsonResponse(0); // return
         }
 
-        [$stealResource, $capacityNeeded] = $this->plunder($battleHandler, $combatResult, $fleetAttack, $this->defenderResources($BattleArray));
+        return $this->finishSimulation($battleHandler, $combatResult, $fleetAttack, $fleetDefend, $BattleArray, $simMarker);
+    }
 
+    /**
+     * Computes plunder, debris, builds and stores the simulated battle report.
+     *
+     * @param array<int, BattleFleet>      $fleetAttack
+     * @param array<int, BattleFleet>      $fleetDefend
+     * @param array<int, array<int, mixed>> $battleArray
+     */
+    private function finishSimulation(
+        BattleHandler $battleHandler,
+        object        $combatResult,
+        array         $fleetAttack,
+        array         $fleetDefend,
+        array         $battleArray,
+        string        $simMarker,
+    ): Response {
+        [$stealResource, $capacityNeeded] = $this->plunder($battleHandler, $combatResult, $fleetAttack, $this->defenderResources($battleArray));
         $debris = $this->debrisTotals($combatResult);
-
-        $reportData = $this->simulationReport($battleHandler, $combatResult, $debris, $stealResource, $capacityNeeded, $fleetAttack, $fleetDefend);
+        $reportData = $this->simulationReport(
+            $battleHandler,
+            $combatResult,
+            $debris,
+            $stealResource,
+            $capacityNeeded,
+            $fleetAttack,
+            $fleetDefend,
+            $this->targetCoords(),
+        );
 
         return $this->jsonResponse($this->storeReport($reportData, $battleHandler->engine->getName(), $simMarker));
     }
@@ -113,16 +138,29 @@ class BattleSimulatorController extends AbstractGameController
      * @param array<int, mixed> $debris debris per element id
      * @param array<int, BattleFleet> $fleetAttack
      * @param array<int, BattleFleet> $fleetDefend
+     * @param array{galaxy: int, system: int, planet: int, planettype: int}|null $target real target coordinates when supplied
      * @return array<string, mixed>
      */
-    private function simulationReport(BattleHandler $battleHandler, mixed $combatResult, array $debris, mixed $stealResource, float|int $capacityNeeded, array $fleetAttack, array $fleetDefend): array
-    {
+    private function simulationReport(
+        BattleHandler $battleHandler,
+        mixed         $combatResult,
+        array         $debris,
+        mixed         $stealResource,
+        float|int     $capacityNeeded,
+        array         $fleetAttack,
+        array         $fleetDefend,
+        ?array        $target = null,
+    ): array {
         $stealResourceInformation = $this->stealInformation($capacityNeeded);
 
-        $reportInfo = $this->simulationReportInfo($debris, $stealResource, $this->moonChance($debris), $stealResourceInformation);
+        $reportInfo = $this->simulationReportInfo($debris, $stealResource, $this->moonChance($debris), $stealResourceInformation, $target);
 
         $reportData = $battleHandler->GenerateReport($combatResult, $reportInfo, SIM_FIGHT, $fleetAttack, $fleetDefend, $battleHandler->engine->getName());
         unset($reportData['repaired']);
+        $reportData['extraInfo'] = [
+            'simulated'  => true,
+            'realTarget' => $target !== null,
+        ];
 
         return $reportData;
     }
@@ -231,25 +269,31 @@ class BattleSimulatorController extends AbstractGameController
     }
 
     /**
-     * Report info block of a simulated fight: the virtual start/end position 1:33:7, debris, plunder, moon chance and the cargo hint;
-     * all moon/fleet destruction fields stay empty (nothing is destroyed by a simulation).
+     * Report info block of a simulated fight: the real target coordinates when supplied (else the virtual position 1:33:7),
+     * debris, plunder, moon chance and the cargo hint; all moon/fleet destruction fields stay empty.
      *
      * @param array<int, int|float> $debris
      * @param array<int|string, int|float> $stealResource
+     * @param array{galaxy: int, system: int, planet: int, planettype: int}|null $target
      * @return array<string, mixed>
      */
-    private function simulationReportInfo(array $debris, array $stealResource, int|float $chanceCreateMoon, string $stealResourceInformation): array
-    {
+    private function simulationReportInfo(
+        array     $debris,
+        array     $stealResource,
+        int|float $chanceCreateMoon,
+        string    $stealResourceInformation,
+        ?array    $target = null,
+    ): array {
         return [
             'thisFleet' => [
                 'start_galaxy' => 1,
                 'start_system' => 33,
                 'start_planet' => 7,
                 'start_type'   => 1,
-                'end_galaxy'   => 1,
-                'end_system'   => 33,
-                'end_planet'   => 7,
-                'end_type'     => 1,
+                'end_galaxy'   => $target['galaxy'] ?? 1,
+                'end_system'   => $target['system'] ?? 33,
+                'end_planet'   => $target['planet'] ?? 7,
+                'end_type'     => $target['planettype'] ?? 1,
                 'arrival_time' => $this->state->runtime->timestamp,
             ],
             'debris'              => $debris,
@@ -554,6 +598,7 @@ class BattleSimulatorController extends AbstractGameController
             }
         }
 
+        $this->state->LNG->includeData(['FLEET']);
         $this->addScript('battlesim.js');
 
         return $this->render('game/page.battleSimulator.default.html.twig', [
@@ -561,6 +606,35 @@ class BattleSimulatorController extends AbstractGameController
             'battleinput'   => $BattleArray,
             'fleetList'     => $e->ids('fleet'),
             'defensiveList' => $e->ids('defense'),
+            'target'        => $this->targetCoords(),
         ]);
+    }
+
+    /**
+     * Optional target coordinates from the request (query or POST), validated against universe bounds.
+     *
+     * @return array{galaxy: int, system: int, planet: int, planettype: int}|null
+     */
+    private function targetCoords(): ?array
+    {
+        $input = $this->input();
+        $galaxy = $input->int('galaxy');
+        $system = $input->int('system');
+        $planet = $input->int('planet');
+        if ($galaxy < 1 || $system < 1 || $planet < 1) {
+            return null;
+        }
+        $config = $this->configs->get();
+        if ($galaxy > $config->max_galaxy || $system > $config->max_system || $planet > $config->max_planets + 3) {
+            return null;
+        }
+        $type = $input->int('planettype', 1);
+
+        return [
+            'galaxy'     => $galaxy,
+            'system'     => $system,
+            'planet'     => $planet,
+            'planettype' => in_array($type, [1, 2, 3], true) ? $type : 1,
+        ];
     }
 }

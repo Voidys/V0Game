@@ -2069,6 +2069,15 @@ notif_pref_queue_build: 'Building finished'
 notif_pref_queue_research: 'Research finished'
 notif_pref_queue_shipyard: 'Shipyard queue finished'
 notif_pref_farm_awake: 'Inactive farm target woke up'
+notif_pref_pm: 'New private message'
+notif_pref_circular: 'Alliance circular message'
+notif_pref_acs_invite: 'ACS attack invitation'
+notif_pm_title: 'New private message'
+notif_pm_body: '%s: %s'
+notif_circular_title: 'Alliance circular'
+notif_circular_body: '%s: %s'
+notif_acs_invite_title: 'ACS invitation'
+notif_acs_invite_body: '%s invited you to an ACS attack.'
 notif_farm_awake_title: 'Farm target woke up'
 notif_farm_awake_body: '%s, spied as inactive, is active again.'
 notif_attack_title: 'Hostile fleet incoming'
@@ -2111,6 +2120,10 @@ chat_mute_confirm: 'Mute this player in the chat for 24 hours?'
 chat_unread: 'unread messages'
 chat_new: 'New message from %s'
 chat_more: "More"
+chat_playercard: "Player card"
+chat_send_pm: "Send PM"
+chat_jump_latest: "Jump to latest"
+chat_coord_fleet: "Send fleet to"
 chat_block: "Block player"
 chat_report: "Report"
 chat_report_title: "Report message"

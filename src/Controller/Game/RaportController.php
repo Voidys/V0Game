@@ -77,6 +77,7 @@ class RaportController extends AbstractGameController
 
         [$showDetails, $isDefender] = $this->detailAccess($reportData);
         $isParticipant = $this->isParticipant($reportData);
+        $isSimulated = str_starts_with((string) $reportData['attacker'], 'sim:');
         $hasDefendingPlayer = $this->hasDefendingPlayer($reportData);
 
         $Info = null;
@@ -97,7 +98,7 @@ class RaportController extends AbstractGameController
         }
 
         $combatReport = $this->prepareReport($combatReport, $isDefender, $reportData['battleengine'] === 'rust');
-        $context = $this->reportContext($combatReport, $Info, $RID, $showDetails, $isParticipant, $reportData['battleengine'] === 'rust');
+        $context = $this->reportContext($combatReport, $Info, $RID, $showDetails, $isParticipant, $reportData['battleengine'] === 'rust', $isSimulated);
 
         return $this->render($reportData['battleengine'] === 'rust' ? 'game/shared.mission.raport.rust.html.twig' : 'game/shared.mission.raport.html.twig', $context);
     }
@@ -145,8 +146,15 @@ class RaportController extends AbstractGameController
      * @param array<int, mixed>|null $Info attacker and defender of a reduced report
      * @return array<string, mixed>
      */
-    private function reportContext(array $combatReport, ?array $Info, string $RID, bool $showDetails, bool $isParticipant, bool $rust): array
-    {
+    private function reportContext(
+        array  $combatReport,
+        ?array $Info,
+        string $RID,
+        bool   $showDetails,
+        bool   $isParticipant,
+        bool   $rust,
+        bool   $isSimulated = false,
+    ): array {
         $LNG = $this->state->LNG;
         $e = $this->elements();
 
@@ -157,7 +165,7 @@ class RaportController extends AbstractGameController
             'recCapacity'  => $e->capacity(SHIP_RECYCLER),
             'valueSummary' => $showDetails ? $this->valueSummary($combatReport, $rust) : null,
             'shareUrl'     => $this->routeUrl('game_raport_show', ['raport' => $RID]),
-            'actions'      => $isParticipant ? $this->participantActions($combatReport, $rust) : null,
+            'actions'      => $isParticipant ? $this->participantActions($combatReport, $rust, $isSimulated) : null,
         ];
     }
 
@@ -219,26 +227,29 @@ class RaportController extends AbstractGameController
 
     /**
      * Data for the action row of a participant: the target coordinates of the report, the debris total, and a simulator
-     * prefill query (battleinput of the simulator, one slot per fleet pair) built from the first round.
+     * prefill query (battleinput of the simulator, one slot per fleet pair) built from the first round. Simulated reports
+     * without real target coordinates set `hasTarget` to false so target buttons are suppressed.
      *
      * @param array<string, mixed> $report decoded report
      * @return array<string, mixed>|null null when the report carries no target coordinates
      */
-    private function participantActions(array $report, bool $rust): ?array
+    private function participantActions(array $report, bool $rust, bool $isSimulated = false): ?array
     {
         $target = $report['koords'] ?? null;
         if (!is_array($target) || count($target) < 3) {
             return null;
         }
+        $hasTarget = !$isSimulated || !empty($report['extraInfo']['realTarget']);
 
         return [
-            'galaxy' => (int) $target[0],
-            'system' => (int) $target[1],
-            'planet' => (int) $target[2],
-            'type'   => (int) ($target[3] ?? PlanetType::Planet->value),
-            'debris' => array_sum($report['debris'] ?? []),
-            'moon'   => ($report['mode'] ?? 0) == 1,
-            'sim'    => $this->simulatorPrefill($report, $rust),
+            'hasTarget' => $hasTarget,
+            'galaxy'    => (int) $target[0],
+            'system'    => (int) $target[1],
+            'planet'    => (int) $target[2],
+            'type'      => (int) ($target[3] ?? PlanetType::Planet->value),
+            'debris'    => array_sum($report['debris'] ?? []),
+            'moon'      => ($report['mode'] ?? 0) == 1,
+            'sim'       => $this->simulatorPrefill($report, $rust),
         ];
     }
 

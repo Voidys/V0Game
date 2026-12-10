@@ -507,7 +507,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             $extra = [];
             $sql = "SELECT id, id_luna, field_current, field_max, `" . $terraformer . "` AS terraformer, `" . $moonBase . "` AS moonbase,
                 `" . $shipyard . "` AS shipyard, b_hangar_id, last_update, metal, crystal, deuterium, metal_max, crystal_max, deuterium_max,
-                metal_perhour, crystal_perhour, deuterium_perhour
+                metal_perhour, crystal_perhour, deuterium_perhour, energy, energy_used
                 FROM %%PLANETS%% WHERE id_owner = :userId AND destruyed = 0;";
             foreach ($this->db->select($sql, [':userId' => $this->state->USER['id']]) as $row) {
                 $extra[$row['id']] = $row;
@@ -516,7 +516,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
 
         $this->overlayCurrentPlanet($rows, $extra);
 
-        $entries = $this->planetEntries($rows, $extra);
+        $entries = $this->planetEntries($rows, $extra, $this->wreckfieldPlanetIds());
 
         $list = [];
         foreach ($entries as $id => $entry) {
@@ -552,7 +552,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         }
         $cur = $this->state->PLANET;
         $elements = $this->elements();
-        foreach (['field_current', 'field_max', 'b_building', 'b_building_id', 'b_hangar_id', 'last_update', 'metal', 'crystal', 'deuterium', 'metal_max', 'crystal_max', 'deuterium_max', 'metal_perhour', 'crystal_perhour', 'deuterium_perhour', 'id_luna'] as $col) {
+        foreach (['field_current', 'field_max', 'b_building', 'b_building_id', 'b_hangar_id', 'last_update', 'metal', 'crystal', 'deuterium', 'metal_max', 'crystal_max', 'deuterium_max', 'metal_perhour', 'crystal_perhour', 'deuterium_perhour', 'energy', 'energy_used', 'id_luna'] as $col) {
             if (array_key_exists($col, $cur)) {
                 $extra[$currentId][$col] = $cur[$col];
                 if (isset($rows[$currentId])) {
@@ -566,13 +566,39 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
     }
 
     /**
+     * Planet IDs of the current player that have an active, unstarted wreckfield with ships to repair.
+     * Single lightweight query shared by the Empire rail and the queues overview.
+     *
+     * @return array<int, true>
+     */
+    protected function wreckfieldPlanetIds(): array
+    {
+        $rows = $this->db->select(
+            "SELECT wf.`planetID`
+             FROM %%PLANET_WRECKFIELD%% wf
+             INNER JOIN %%PLANETS%% p ON p.`id` = wf.`planetID`
+             WHERE p.`id_owner` = :userId AND p.`destruyed` = 0
+               AND (wf.`repair_order` IS NULL OR wf.`repair_order` = '')
+               AND wf.`ships` IS NOT NULL AND wf.`ships` != '';",
+            [':userId' => $this->state->USER['id']],
+        );
+        $ids = [];
+        foreach ($rows as $row) {
+            $ids[(int) $row['planetID']] = true;
+        }
+
+        return $ids;
+    }
+
+    /**
      * Builds the planet list entries keyed by planet id (moons included, not yet nested).
      *
      * @param array<int, array<string, mixed>> $rows  the user's planets
      * @param array<int|string, array<string, mixed>> $extra field counters per planet id
+     * @param array<int, true> $wreckfieldIds planet ids with an active unstarted wreckfield
      * @return array<int|string, array<string, mixed>>
      */
-    private function planetEntries(array $rows, array $extra): array
+    private function planetEntries(array $rows, array $extra, array $wreckfieldIds): array
     {
         $currentId = (int) $this->state->PLANET['id'];
         $now = $this->state->runtime->timestamp;
@@ -593,7 +619,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
                 'fields'    => (int) ($more['field_current'] ?? 0),
                 'fieldsMax' => (int) (($more['field_max'] ?? 0) + floor(($more['terraformer'] ?? 0) * FIELDS_BY_TERRAFORMER) + ($more['moonbase'] ?? 0) * FIELDS_BY_MOONBASIS_LEVEL),
                 'build'     => $build,
-                'status'    => $this->planetStatus($row, $more, $now),
+                'status'    => $this->planetStatus($row, $more, $now, isset($wreckfieldIds[(int) $row['id']])),
                 'moon'      => null,
                 'lunaId'    => (int) ($more['id_luna'] ?? 0),
             ];
@@ -626,14 +652,15 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
 
     /**
      * Status markers of one planet for the planet lists: building queue idle, shipyard idle (null without a shipyard),
-     * resources whose storage is full (stock projected from the last update) and the seconds until the building finishes.
+     * resources whose storage is full (stock projected from the last update), seconds until the building finishes,
+     * energy deficit on non-moon planets, and unstarted wreckfield presence.
      *
      * @param array<string, mixed> $row reduced planet row of the user's planet list
      * @param array<string, mixed> $more extra columns of the same planet (planetList query)
      *
-     * @return array{buildIdle: bool, shipIdle: bool|null, full: list<string>, buildLeft: int|null}
+     * @return array{buildIdle: bool, shipIdle: bool|null, full: list<string>, buildLeft: int|null, energyDeficit: bool, hasWreckfield: bool}
      */
-    private function planetStatus(array $row, array $more, int $now): array
+    private function planetStatus(array $row, array $more, int $now, bool $hasWreckfield = false): array
     {
         $buildLeft = !empty($row['b_building']) && !empty($row['b_building_id']) && $row['b_building'] > $now
             ? (int) $row['b_building'] - $now : null;
@@ -646,12 +673,16 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
                 $full[] = $res;
             }
         }
+        $isMoon = (int) ($row['planet_type'] ?? PlanetType::Planet->value) === PlanetType::Moon->value;
+        $energyFree = (float) ($more['energy'] ?? 0) + (float) ($more['energy_used'] ?? 0);
 
         return [
-            'buildIdle' => $buildLeft === null,
-            'shipIdle'  => (int) ($more['shipyard'] ?? 0) > 0 ? empty($more['b_hangar_id']) : null,
-            'full'      => $full,
-            'buildLeft' => $buildLeft,
+            'buildIdle'     => $buildLeft === null,
+            'shipIdle'      => (int) ($more['shipyard'] ?? 0) > 0 ? empty($more['b_hangar_id']) : null,
+            'full'          => $full,
+            'buildLeft'     => $buildLeft,
+            'energyDeficit' => !$isMoon && $energyFree < 0,
+            'hasWreckfield' => $hasWreckfield,
         ];
     }
 

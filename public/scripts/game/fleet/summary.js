@@ -16,13 +16,14 @@ export const setSignal = (element, text, signal) => {
 };
 
 /** Keeps the summary bar (target, fuel, duration) in step with the form of the destination step. */
-export const refreshSummary = ({ step, field, consumption }) => {
+export const refreshSummary = ({ step, field, consumption, fuelOk = true }) => {
   if (!summary('target') || step !== 1) {
     return;
   }
   const type = field('type');
   summary('target').textContent = `[${field('galaxy').value}:${field('system').value}:${field('planet').value}] ${type.selectedOptions[0]?.textContent ?? ''}`;
   summary('fuel').textContent = pretty_number(consumption);
+  summary('fuel').classList.toggle('colorNegative', !fuelOk);
   summary('duration').textContent = document.getElementById('duration').textContent;
 };
 
@@ -40,15 +41,16 @@ export const setSummaryArrival = (text) => {
   }
 };
 
-/** Writes duration (h:mm:ss), distance, max speed, fuel and free cargo into the step 1 form; fuel and cargo are red when the cargo space is negative. */
-export const refreshFormData = ({ step, field, flyTime, flyDistance, maxspeed, flyConsumption, flyCargoSpace }) => {
+/** Writes duration (h:mm:ss), distance, max speed, fuel and free cargo into the step 1 form; cargo is red when negative, fuel is red when cargo space is negative or consumption exceeds planet deuterium. */
+export const refreshFormData = ({ step, field, flyTime, flyDistance, maxspeed, flyConsumption, flyCargoSpace, planetDeut }) => {
   document.getElementById('duration').textContent = formatFlightTime(flyTime);
   document.getElementById('distance').textContent = pretty_number(flyDistance);
   document.getElementById('maxspeed').textContent = pretty_number(maxspeed);
-  const signal = flyCargoSpace >= 0 ? 'colorPositive' : 'colorNegative';
-  setSignal(document.getElementById('consumption'), pretty_number(flyConsumption), signal);
-  setSignal(document.getElementById('storage'), pretty_number(flyCargoSpace), signal);
-  refreshSummary({ step, field, consumption: flyConsumption });
+  const cargoSignal = flyCargoSpace >= 0 ? 'colorPositive' : 'colorNegative';
+  const fuelOk = flyCargoSpace >= 0 && (planetDeut === undefined || Number.isNaN(planetDeut) || flyConsumption <= planetDeut);
+  setSignal(document.getElementById('consumption'), pretty_number(flyConsumption), fuelOk ? 'colorPositive' : 'colorNegative');
+  setSignal(document.getElementById('storage'), pretty_number(flyCargoSpace), cargoSignal);
+  refreshSummary({ step, field, consumption: flyConsumption, fuelOk });
 };
 
 /** Shows arrival and return time of the planned flight (now + duration, return = twice the duration without a stay). */

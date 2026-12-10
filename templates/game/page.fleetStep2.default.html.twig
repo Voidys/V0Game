@@ -70,11 +70,21 @@
         </tr>
         {% if not Exchange %}
         <tr>
-          <td colspan="2"><a href="#" data-action="max-resources">{{ LNG.fl_all_resources }}</a></td>
+          <td colspan="2"><span class="control-group"><a href="#" data-action="max-resources">{{ LNG.fl_all_resources }}</a> · <a href="#" data-action="clear-step2-resources">{{ LNG.fl_load_clear }}</a></span></td>
         </tr>
         {% endif %}
         <tr id="selectedResRow"{% if not (predefinedRes['met'] ~ predefinedRes['krist'] ~ predefinedRes['deut'] matches '/[1-9]/') %} hidden{% endif %}>
           <td colspan="2"><a id="selectedres" href="#" data-action="selected-resources" data="{{ predefinedRes['met'] }},{{ predefinedRes['krist'] }},{{ predefinedRes['deut'] }},{{ consumption }}">{{ LNG.fl_selected_resources }}</a></td>
+        </tr>
+        <tr>
+          <td><label for="step2-speed">{{ LNG.fl_fleet_speed }}</label></td>
+          <td class="num">
+            <select id="step2-speed" data-on-change="step2-speed">
+              {% for step, plan in speedPlan|reverse(true) %}
+              <option value="{{ step }}"{% if step == speedStep %} selected{% endif %}{% if not plan.affordable %} disabled{% endif %}>{{ step * 10 }} %</option>
+              {% endfor %}
+            </select>
+          </td>
         </tr>
         <tr>
           <td>{{ LNG.fl_fuel_consumption }}</td>

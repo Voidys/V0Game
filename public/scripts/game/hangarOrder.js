@@ -4,12 +4,38 @@ import { env } from '../app/env.js';
 
 /**
  * Shipyard / defense unified order form: "max" button, "build up to" mode, per-card live preview,
- * combined multi-unit total bar (M/C/D cost, total build time and finish time), and URL prefill (?prefill_212=N).
+ * combined multi-unit total bar (M/C/D cost, total build time and finish time), URL prefill (?prefill_212=N),
+ * and client-saved presets in localStorage per kind (shipyard / defense).
  * The server recomputes everything on submit (fields fmenge[<id>] and orderModeUpto[]).
- * Data island #hangar-order-data: {queueTime, umode, names, preview, current}.
+ * Data island #hangar-order-data: {kind, queueTime, umode, names, preview, current}.
  */
+const MAX_PRESETS = 12;
+
 /** the island's values, read on every page init (set before any form event can fire) */
-let queueTime, umode, names, preview, current;
+let kind, queueTime, umode, names, preview, current;
+
+/** localStorage key for the current page kind (shipyard or defense). */
+const presetStorageKey = () => `v0game_hangar_presets_${kind || 'shipyard'}`;
+
+/** Reads saved presets from localStorage (returns [] on missing/invalid data). */
+function loadPresets() {
+    try {
+        const raw = window.localStorage.getItem(presetStorageKey());
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.filter((p) => p && typeof p.name === 'string' && Array.isArray(p.items)) : [];
+    } catch {
+        return [];
+    }
+}
+
+/** Persists presets to localStorage (silently ignored if storage is unavailable). */
+function savePresets(presets) {
+    try {
+        window.localStorage.setItem(presetStorageKey(), JSON.stringify(presets.slice(0, MAX_PRESETS)));
+    } catch {
+        // storage quota or privacy mode
+    }
+}
 
 /** Seconds of the running queue still left now (it was rendered at page load). */
 function queueLeft() {
@@ -59,8 +85,30 @@ function update(card) {
     line.hidden = false;
 }
 
-/** Updates the sticky combined order summary bar whenever 1+ quantities are entered across all cards. */
+/** Collects all non-zero typed quantities and their "up to" flags across cards. */
+function collectCurrentItems() {
+    const items = [];
+    qsa('[data-hangar-order]').forEach((card) => {
+        const input = card.querySelector('input[type="number"]');
+        const qty = Math.max(Math.floor(Number(input.value) || 0), 0);
+        if (qty > 0) {
+            items.push({
+                id: String(card.dataset.elementId),
+                qty,
+                upto: Boolean(card.querySelector('[data-hangar-upto]')?.checked),
+            });
+        }
+    });
+    return items;
+}
+
+/** Updates the sticky combined order summary bar and the "Save preset" button enabled state. */
 function updateSummary() {
+    const saveBtn = document.getElementById('hangar-preset-save');
+    if (saveBtn) {
+        saveBtn.disabled = collectCurrentItems().length === 0;
+    }
+
     const bar = document.getElementById('hangar-order-bar');
     const summary = document.getElementById('hangar-order-summary');
     if (!bar || !summary) {
@@ -104,6 +152,57 @@ function updateSummary() {
     bar.hidden = false;
 }
 
+/** Applies a saved preset to the order form (supports both "Build N" and "Build up to N"). */
+function applyPreset(preset) {
+    const byId = new Map(preset.items.map((item) => [String(item.id), item]));
+    qsa('[data-hangar-order]').forEach((card) => {
+        const input = card.querySelector('input[type="number"]');
+        const upto = card.querySelector('[data-hangar-upto]');
+        const match = byId.get(String(card.dataset.elementId));
+        input.value = match ? String(match.qty) : '0';
+        if (upto) {
+            upto.checked = match ? Boolean(match.upto) : false;
+        }
+        update(card);
+    });
+    updateSummary();
+}
+
+/** Renders the saved preset chips with apply click and × delete action. */
+function renderPresets() {
+    const list = document.getElementById('hangar-preset-list');
+    if (!list) {
+        return;
+    }
+    const presets = loadPresets();
+    list.replaceChildren();
+    list.hidden = presets.length === 0;
+
+    presets.forEach((preset, index) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'hangar-ship-filter';
+        chip.title = preset.items.map((it) => `${it.upto ? '≤' : ''}${pretty_number(it.qty)}`).join(', ');
+        chip.append(document.createTextNode(preset.name + ' '));
+
+        const del = document.createElement('span');
+        del.className = 'hangar-filter-remove';
+        del.setAttribute('role', 'button');
+        del.setAttribute('aria-label', `Delete ${preset.name}`);
+        del.textContent = '×';
+        del.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const next = loadPresets().filter((_, i) => i !== index);
+            savePresets(next);
+            renderPresets();
+        });
+
+        chip.addEventListener('click', () => applyPreset(preset));
+        chip.append(del);
+        list.append(chip);
+    });
+}
+
 /** Prefills Solar Satellites (#input_212) when ?prefill_212=N is present in the URL query. */
 function applyQueryPrefill() {
     const prefill = Math.floor(Number(new URLSearchParams(window.location.search).get('prefill_212')) || 0);
@@ -121,7 +220,7 @@ function applyQueryPrefill() {
 }
 
 onPage(import.meta.url, () => {
-    ({ queueTime, umode, names, preview, current } = pageData('hangar-order-data'));
+    ({ kind, queueTime, umode, names, preview, current } = pageData('hangar-order-data'));
     qsa('[data-hangar-order]').forEach((card) => {
         const input = card.querySelector('input[type="number"]');
         const upto = card.querySelector('[data-hangar-upto]');
@@ -140,5 +239,28 @@ onPage(import.meta.url, () => {
             updateSummary();
         });
     });
+
+    const saveBtn = document.getElementById('hangar-preset-save');
+    if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+            const items = collectCurrentItems();
+            if (items.length === 0) {
+                return;
+            }
+            const existing = loadPresets();
+            const rawName = window.prompt('Preset name:', `Preset ${existing.length + 1}`);
+            const name = rawName ? rawName.trim().slice(0, 32) : '';
+            if (!name) {
+                return;
+            }
+            const filtered = existing.filter((p) => p.name.toLowerCase() !== name.toLowerCase());
+            filtered.push({ name, items });
+            savePresets(filtered);
+            renderPresets();
+        });
+    }
+
+    renderPresets();
     applyQueryPrefill();
+    updateSummary();
 });

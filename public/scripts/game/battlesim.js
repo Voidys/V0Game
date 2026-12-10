@@ -202,6 +202,37 @@ const loadShareString = () => {
   }
 };
 
+/** Navigates to the fleet table with Slot 0 Attacker's non-zero ships (and the simulated target coordinates, when present). */
+const sendFleet = () => {
+  const hash = [];
+  for (const id of BS_LNG.fleetList ?? []) {
+    if (Number(id) === 212) {
+      continue;
+    }
+    const input = qs(`input[name="battleinput[0][0][${id}]"]`);
+    const amount = Math.floor(Number(input?.value ?? 0));
+    if (amount > 0) {
+      hash.push(`ship_input[${id}]=${amount}`);
+    }
+  }
+  const params = new URLSearchParams();
+  const galaxy = Number(byId('sim-galaxy')?.value ?? 0);
+  const system = Number(byId('sim-system')?.value ?? 0);
+  const planet = Number(byId('sim-planet')?.value ?? 0);
+  const planettype = Number(byId('sim-planettype')?.value ?? 1) || 1;
+  if (galaxy > 0 && system > 0 && planet > 0) {
+    params.set('galaxy', galaxy);
+    params.set('system', system);
+    params.set('planet', planet);
+    params.set('planettype', planettype);
+    params.set('target_mission', 1);
+  }
+  const base = BS_LNG.urls?.fleetTable || 'game/fleet';
+  const query = params.toString();
+  const fragment = hash.length > 0 ? `#${hash.join('&')}` : '';
+  window.location.assign(`${base}${query ? `?${query}` : ''}${fragment}`);
+};
+
 /** the texts and URLs are page data: read again for every visit of the page */
 onPage(import.meta.url, () => {
   BS_LNG = pageData('sim-data');
@@ -211,6 +242,7 @@ registerActions({
   'sim-add-slot': () => add(),
   'sim-switch-sides': () => switchSides(),
   'sim-send': () => check(),
+  'sim-send-fleet': () => sendFleet(),
   'sim-load-share': () => loadShareString(),
   'sim-generate-share': () => generateShareString(),
 });

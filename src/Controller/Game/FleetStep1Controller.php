@@ -111,6 +111,7 @@ class FleetStep1Controller extends AbstractGameController
                 'system'      => $PLANET['system'],
                 'planet'      => $PLANET['planet'],
                 'planet_type' => $PLANET['planet_type'],
+                'deuterium'   => (int) floor($PLANET['deuterium']),
             ],
             'maxspeed'         => $this->fleetFunctions()->getFleetMaxSpeed($Fleet, $USER),
             'ships'            => $this->fleetFunctions()->getFleetShipInfo($Fleet, $USER),

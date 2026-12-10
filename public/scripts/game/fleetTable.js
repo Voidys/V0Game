@@ -1,4 +1,4 @@
-import { zoneOffset, qs, qsa, now, pad, pretty_number, shortly_number, getRestTimeFormat, setVisibleInterval, clearVisibleInterval, NotifyBox, pageData } from '../app/core.js';
+import { zoneOffset, qs, qsa, post, now, pad, pretty_number, shortly_number, getRestTimeFormat, setVisibleInterval, clearVisibleInterval, NotifyBox, pageData } from '../app/core.js';
 import { Dialog } from '../app/dialog.js';
 import { registerActions } from '../app/actions.js';
 import { env } from '../app/env.js';
@@ -13,6 +13,9 @@ import { noShips } from './flotten.js';
 // refilled by the page init for every visit
 let expValues = {};
 let shipStorage = {};
+let dbTemplates = [];
+let tableUrls = {};
+let tableTexts = {};
 
 const byId = (id) => document.getElementById(id);
 const field = (name) => document.getElementsByName(name)[0];
@@ -190,7 +193,7 @@ const chip = (label, action, data = {}) => {
   return button;
 };
 
-/** Rebuilds the quick fleets: the last mission and one chip per stored custom fleet; the hint shows while there are none. */
+/** Rebuilds the quick fleets: the last mission, DB-backed fleet templates and any legacy localStorage custom fleets; the hint shows while there are none. */
 const showFleetLinks = () => {
   const list = byId('customfleets');
   list.replaceChildren();
@@ -202,10 +205,96 @@ const showFleetLinks = () => {
     button.classList.add('chip--last');
     list.append(button);
   }
+  for (const tpl of dbTemplates) {
+    const group = document.createElement('span');
+    group.className = 'control-group';
+    group.append(chip(tpl.name, 'db-template', { ships: tpl.ships }));
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'link';
+    del.textContent = '×';
+    del.title = tableTexts.tplDelete || 'Delete';
+    del.setAttribute('aria-label', `${tableTexts.tplDelete || 'Delete'}: ${tpl.name}`);
+    del.dataset.action = 'delete-fleet-template';
+    del.dataset.id = tpl.id;
+    del.dataset.name = tpl.name;
+    group.append(del);
+    list.append(group);
+  }
   for (const name of Object.keys(storedFleets())) {
     list.append(chip(name, 'custom-fleet', { name }));
   }
   byId('customfleets-hint').hidden = list.childElementCount > 0;
+};
+
+/** Applies a DB-backed fleet template (`202:50,210:2`), capping each ship to available stock on the planet. */
+const applyDbTemplate = (shipsStr) => {
+  noShips();
+  for (const part of String(shipsStr ?? '').split(',')) {
+    const [id, count] = part.split(':').map((val) => Number(val));
+    if (!id || !count || count < 1) {
+      continue;
+    }
+    const input = shipInput(id);
+    if (input) {
+      const available = Number(byId(`ship${id}_value`)?.dataset.count ?? 0);
+      input.value = Math.min(count, available);
+    }
+  }
+  showValues();
+};
+
+/** Saves the currently selected ships on the fleet table as a DB-backed fleet template. */
+const saveDbTemplate = () => {
+  const nameInput = byId('fleet-tpl-name');
+  const errorEl = byId('fleet-tpl-error');
+  const form = byId('fleet-form');
+  if (!nameInput || !form || !tableUrls.tplSave) {
+    return;
+  }
+  const parts = [];
+  for (const input of qsa('input[name^="ship"]', form)) {
+    const match = input.name.match(/^ship(\d+)$/);
+    const amount = Math.floor(Number(input.value));
+    if (match && Number(match[1]) !== 212 && amount > 0) {
+      parts.push(`${match[1]}:${amount}`);
+    }
+  }
+  const showError = (msg) => {
+    if (errorEl) {
+      errorEl.hidden = !msg;
+      errorEl.textContent = msg ?? '';
+    }
+  };
+  if (parts.length === 0 || nameInput.value.trim() === '') {
+    showError(tableTexts.tplInvalid || '');
+    return;
+  }
+  post(tableUrls.tplSave, { name: nameInput.value, ships: parts.join(',') }, 'json').then((answer) => {
+    showError(answer.ok ? '' : answer.error);
+    if (answer.ok) {
+      nameInput.value = '';
+      dbTemplates = answer.templates ?? [];
+      showFleetLinks();
+      NotifyBox(tableTexts.tplSaved || 'OK');
+    }
+  });
+};
+
+/** Deletes a DB-backed fleet template after confirmation. */
+const deleteDbTemplate = async (button) => {
+  if (!tableUrls.tplDelete) {
+    return;
+  }
+  const promptText = (tableTexts.tplDelConfirm || '%s').replace('%s', button.dataset.name ?? '');
+  const confirmed = await Dialog.confirm(promptText, { danger: true });
+  if (confirmed === false) {
+    return;
+  }
+  post(tableUrls.tplDelete, { id: button.dataset.id }, 'json').then((answer) => {
+    dbTemplates = answer.templates ?? [];
+    showFleetLinks();
+  });
 };
 
 /** Saves the current ship amounts under the typed name as a custom fleet in localStorage (`custom_fleets`); an empty name is refused. */
@@ -364,9 +453,13 @@ const fillShips = () => {
 };
 
 onPage(import.meta.url, () => {
+  const page = pageData('fleet-table-data');
   expValues = {};
   shipStorage = {};
-  for (const ship of pageData('fleet-table-data').ships ?? []) {
+  dbTemplates = page.templates ?? [];
+  tableUrls = page.urls ?? {};
+  tableTexts = page.texts ?? {};
+  for (const ship of page.ships ?? []) {
     expValues[ship.id] = ship.expo;
     shipStorage[ship.id] = ship.capacity;
   }
@@ -387,6 +480,9 @@ onPage(import.meta.url, () => {
 registerActions({
   'toggle-custom-fleet': () => toggleCustomFleet(),
   'custom-fleet': (link) => applyCustomFleet(link.dataset.name),
+  'db-template': (button) => applyDbTemplate(button.dataset.ships),
+  'save-fleet-template': () => saveDbTemplate(),
+  'delete-fleet-template': (button) => deleteDbTemplate(button),
   'last-fleet': () => applyLastFleet(),
   'fleet-validate': () => validateFleet(),
   'sort-ships': (button) => sortShips(button),

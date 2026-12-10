@@ -21,6 +21,7 @@ use App\Game\Enum\PlanetType;
 use App\Game\Enum\MessageType;
 use App\Game\Enum\Mission;
 use App\Game\Engagement\MapContent\NpcTargets;
+use App\Fleet\FleetTemplateStore;
 use App\Fleet\ShipPreset;
 use Doctrine\DBAL\ArrayParameterType;
 use Symfony\Component\HttpFoundation\Response;
@@ -428,6 +429,32 @@ class FleetTableController extends AbstractGameController
     }
 
     /**
+     * Saves the ship selection posted from the fleet table as a DB-backed fleet template (request: name, ships).
+     * Answers JSON `{ok, templates}` or `{ok: false, error}`.
+     */
+    #[GameRoute('game', 'game/fleet/template-save', 'fleetTable', 'templateSave', ['POST'])]
+    public function templateSave(): Response
+    {
+        $LNG = $this->state->LNG;
+        $LNG->includeData(['FLEET']);
+        $store = new FleetTemplateStore($this->db);
+        $userId = (int) $this->state->USER['id'];
+        $name = FleetTemplateStore::cleanName($this->input()->rawString('name'));
+        $ships = ShipPreset::parse($this->input()->rawString('ships'), ShipPreset::flyable($this->elements()->ids('fleet')));
+        if ($name === null || $ships === null) {
+            return $this->jsonResponse(['ok' => false, 'error' => $LNG['fl_tpl_invalid']]);
+        }
+        if ($store->create($userId, $name, ShipPreset::format($ships), $this->state->runtime->timestamp) === 0) {
+            return $this->jsonResponse([
+                'ok'    => false,
+                'error' => $LNG->format('fl_tpl_limit', FleetTemplateStore::MAX_PER_USER),
+            ]);
+        }
+
+        return $this->jsonResponse(['ok' => true, 'templates' => $store->all($userId)]);
+    }
+
+    /**
      * The fleet page, with the combat group dialog data when $acsData is set.
      *
      * @param array<string, mixed> $acsData
@@ -474,9 +501,10 @@ class FleetTableController extends AbstractGameController
             'notice'     => $this->dispatchNotice(),
             'isVacation' => IsVacationMode($USER),
             ...$this->techBonuses(),
-            'maxExpo'   => $this->fleetFunctions()->calculateMaxFactorRes($this->universe()->current()),
-            'shiptypes' => $shipinfos,
-            'watchList' => $watchList,
+            'maxExpo'        => $this->fleetFunctions()->calculateMaxFactorRes($this->universe()->current()),
+            'shiptypes'      => $shipinfos,
+            'watchList'      => $watchList,
+            'fleetTemplates' => (new FleetTemplateStore($this->db))->all((int) $USER['id']),
         ]);
     }
 
