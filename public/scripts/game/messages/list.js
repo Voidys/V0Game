@@ -1,4 +1,5 @@
 import { qs, qsa, show, hide, post, cookie, NotifyBox } from '../../app/core.js';
+import { registerActions } from '../../app/actions.js';
 import { Dialog } from '../../app/dialog.js';
 import { visit } from '../../app/page.js';
 
@@ -96,6 +97,15 @@ export const initBulkActions = () => {
       }
     });
   }
+  for (const title of qsa('[data-action="msg-toggle-spy"][role="button"]')) {
+    title.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleSpyReport(title.dataset.id, '', '');
+      }
+    });
+  }
+  syncToggleAllButtons();
 };
 
 /** Layout touches of the message list (phones: collapsible tools, active category scroll, edge fades) and duplicate checkbox sync. */
@@ -159,15 +169,37 @@ export const toggleFavourite = async (id, url, favUrl, nofavUrl) => {
   }
 };
 
-/** Collapses/expands a spy report message (content and details versus the title line); `collapseUrl`/`expandUrl` are image URLs for the old image-based toggle. */
-export const toggleSpyReport = (messageId, collapseUrl, expandUrl) => {
+/** Updates "Expand all / Collapse all" toolbar buttons to reflect whether any spy report on the page is collapsed. */
+const syncToggleAllButtons = () => {
+  const titles = qsa('[id^="spytitle_"]');
+  if (titles.length === 0) return;
+  const anyCollapsed = titles.some((el) => {
+    const id = el.id.slice('spytitle_'.length);
+    return document.getElementById(`msgcontent_${id}`)?.style.display === 'none';
+  });
+  for (const button of qsa('[data-action="msg-toggle-all-spy"]')) {
+    const label = button.querySelector('span');
+    if (label) {
+      label.textContent = anyCollapsed ? button.dataset.expandLabel : button.dataset.collapseLabel;
+    }
+    const use = button.querySelector('use');
+    if (use) {
+      const href = use.getAttribute('href') || '';
+      use.setAttribute('href', href.replace(/#i-chevron-(up|down)$/, anyCollapsed ? '#i-chevron-down' : '#i-chevron-up'));
+    }
+  }
+};
+
+/** Sets a single spy report message to expanded or collapsed. */
+const setSpyReportState = (messageId, collapse, collapseUrl = '', expandUrl = '') => {
   const content = document.getElementById(`msgcontent_${messageId}`);
   const details = document.getElementById(`msgdetails_${messageId}`);
   const title = document.getElementById(`spytitle_${messageId}`);
   const icon = document.getElementById(`imgtoggle_${messageId}`);
+  if (!content || !details || !title || !icon) return;
 
   const isIcon = icon.classList.contains('msg-toggle'); // icon: the state is a class, else swap the image
-  if (content.style.display === 'none') {
+  if (!collapse) {
     content.style.display = '';
     details.style.display = '';
     title.style.display = 'none';
@@ -180,6 +212,29 @@ export const toggleSpyReport = (messageId, collapseUrl, expandUrl) => {
   }
 };
 
+/** Collapses/expands a spy report message (content and details versus the title line); `collapseUrl`/`expandUrl` are image URLs for the old image-based toggle. */
+export const toggleSpyReport = (messageId, collapseUrl, expandUrl) => {
+  const content = document.getElementById(`msgcontent_${messageId}`);
+  if (!content) return;
+  setSpyReportState(messageId, content.style.display !== 'none', collapseUrl, expandUrl);
+  syncToggleAllButtons();
+};
+
+/** Expands all spy reports on the page when any is collapsed, or collapses all when every report is expanded. */
+export const toggleAllSpyReports = () => {
+  const ids = qsa('[id^="spytitle_"]').map((el) => el.id.slice('spytitle_'.length));
+  if (ids.length === 0) return;
+  const anyCollapsed = ids.some((id) => document.getElementById(`msgcontent_${id}`)?.style.display === 'none');
+  for (const id of ids) {
+    setSpyReportState(id, !anyCollapsed);
+  }
+  syncToggleAllButtons();
+};
+
+registerActions({
+  'msg-toggle-all-spy': () => toggleAllSpyReports(),
+});
+
 /** Flips the conversation grouping setting (cookie `msgGrouping` 0/1) and reloads the category. */
 export const toggleGrouping = (category, fav, url) => {
   const grouped = parseInt(cookie.get('msgGrouping') || 0);
@@ -187,10 +242,10 @@ export const toggleGrouping = (category, fav, url) => {
   visit(`${url}?category=${category}&fav=${fav}`);
 };
 
-/** Sends the player's spy probes to the target of a spy report (the galaxy spy action: `fleetAjax`, mission 6); code 602 asks for confirmation first. The answer comes as a toast. */
-export const spyAgain = async (url, planetID) => {
+/** Sends the player's spy probes to the target of a spy report (the galaxy spy action: `fleetAjax`, mission 6 or 21); code 602 asks for confirmation first. The answer comes as a toast. */
+export const spyAgain = async (url, planetID, mission = 6) => {
   const send = (confirmed) => {
-    const query = new URLSearchParams({ ajax: 1, mission: 6, planetID });
+    const query = new URLSearchParams({ ajax: 1, mission, planetID });
     if (confirmed) query.set('confirm', 1);
     return post(`${url}?${query}`, {}, 'json');
   };

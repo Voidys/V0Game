@@ -126,8 +126,9 @@
 	</p>
 
 	{% if actions %}
+	{% set recNeeded = (actions.debris > 0 and recCapacity > 0) ? ceil(actions.debris / recCapacity)|intval : 0 %}
 	<nav class="cr-actions" aria-label="{{ LNG.cr_actions|e('html_attr') }}">
-		{% if actions.debris > 0 %}<a class="button" href="{{ path('game_fleet_table_show', {galaxy: actions.galaxy, system: actions.system, planet: actions.planet, planettype: 2, target_mission: 8}) }}">{{ icon('refresh-cw') }}{{ LNG.type_mission_8 }}</a>{% endif %}
+		{% if actions.debris > 0 %}<a class="button" href="{{ path('game_fleet_table_show', {galaxy: actions.galaxy, system: actions.system, planet: actions.planet, planettype: 2, target_mission: 8}) }}{% if recNeeded > 0 %}#ship_input[{{ constant('SHIP_RECYCLER') }}]={{ recNeeded }}{% endif %}">{{ icon('refresh-cw') }}{{ LNG.type_mission_8 }}</a>{% endif %}
 		{% if not actions.moon %}<a class="button" href="{{ path('game_fleet_table_show', {galaxy: actions.galaxy, system: actions.system, planet: actions.planet, planettype: actions.type, target_mission: 1}) }}">{{ icon('swords') }}{{ LNG.cr_attack_again }}</a>{% endif %}
 		<a class="button" href="{{ path('game_galaxy_show', {galaxy: actions.galaxy, system: actions.system}) }}">{{ icon('galaxy') }}{{ LNG.pl_galaxy_view }}</a>
 	</nav>

@@ -31,58 +31,117 @@ use App\Game\Core\Universe;
 class ResourcesController extends AbstractGameController
 {
     /**
-     * Saves the production levels (POST prod[<resource id>] = 0..10 in steps of 10%). Not in vacation mode. Locks the planet row, only
-     * accepts columns `<resource>_porcent` that exist on the planet, locks the user row first, updates them and clears `eco_hash` so the production is recalculated.
-     * Redirects back.
+     * Saves the production levels (POST prod[<resource id>] = 0..10 in steps of 10%, or action=all_up / all_down to
+     * set all non-moon planets to 100% / 0%). Not in vacation mode. Locks the user row first, then the planet row(s),
+     * updates them and clears `eco_hash` so production is recalculated. Redirects back.
      */
     #[GameRoute('game', 'game/resources', 'resources', 'send', ['POST'])]
     public function send(): Response
     {
-        $e = $this->elements();
         if ($this->state->USER['urlaubs_modus'] == 0) {
-            $productionValues = [];
-            if (!isset($this->state->requestPost['prod'])) {
-                $this->state->requestPost['prod'] = [];
+            $action = $this->input()->string('action');
+            if ($action === 'all_up' || $action === 'all_down') {
+                $this->setAllPlanetsProduction($action === 'all_up' ? 10 : 0);
+            } else {
+                $this->saveCurrentPlanetProduction();
             }
-
-            $db = $this->db;
-            $db->startTransaction();
-
-            // User row first, then the planet (the order everywhere else). The page-start copy of the user is stale under concurrent
-            // requests and the recalculation below writes its research queue back.
-            $locked = $db->selectSingle('SELECT * FROM %%USERS%% WHERE id = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
-            if (!empty($locked)) {
-                $this->state->USER = array_merge($this->state->USER, $locked);
-            }
-
-            $param = [':planetId' => $this->state->PLANET['id']];
-            $sql = "SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;";
-            $this->state->PLANET = $db->selectSingle($sql, $param);
-
-            foreach ($this->state->requestPost['prod'] as $resourceId => $Value) {
-                if ($e->find((int) $resourceId) === null) {
-                    continue;
-                }
-                $FieldName = $e->column($resourceId) . '_porcent';
-                if (!isset($this->state->PLANET[$FieldName]) || !in_array($Value, range(0, 10))) {
-                    continue;
-                }
-
-                $productionValues[$FieldName] = (int) $Value;
-                $this->state->PLANET[$FieldName] = (int) $Value;
-            }
-
-            if (!empty($productionValues)) {
-                $db->updateRows('PLANETS', $productionValues, ['id' => $this->state->PLANET['id']], ['eco_hash' => "''"]);
-                $this->state->PLANET['eco_hash'] = '';
-
-                [$this->state->USER, $this->state->PLANET] = $this->ecoObj->CalcResource($this->state->USER, $this->state->PLANET, true, $this->state->runtime->timestamp + 1);
-            }
-
-            $db->commit();
         }
 
         return $this->redirectToRoute('game_resources_show');
+    }
+
+    /**
+     * Applies POST prod[<resource id>] percentages (0..10) to the current planet inside a transaction.
+     */
+    private function saveCurrentPlanetProduction(): void
+    {
+        $e = $this->elements();
+        $productionValues = [];
+        if (!isset($this->state->requestPost['prod'])) {
+            $this->state->requestPost['prod'] = [];
+        }
+
+        $db = $this->db;
+        $db->startTransaction();
+
+        // User row first, then the planet (the order everywhere else). The page-start copy of the user is stale under concurrent
+        // requests and the recalculation below writes its research queue back.
+        $locked = $db->selectSingle('SELECT * FROM %%USERS%% WHERE id = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
+        if (!empty($locked)) {
+            $this->state->USER = array_merge($this->state->USER, $locked);
+        }
+
+        $this->state->PLANET = $db->selectSingle('SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;', [':planetId' => $this->state->PLANET['id']]);
+
+        foreach ($this->state->requestPost['prod'] as $resourceId => $Value) {
+            if ($e->find((int) $resourceId) === null) {
+                continue;
+            }
+            $FieldName = $e->column($resourceId) . '_porcent';
+            if (!isset($this->state->PLANET[$FieldName]) || !in_array($Value, range(0, 10))) {
+                continue;
+            }
+
+            $productionValues[$FieldName] = (int) $Value;
+            $this->state->PLANET[$FieldName] = (int) $Value;
+        }
+
+        if (!empty($productionValues)) {
+            $db->updateRows('PLANETS', $productionValues, ['id' => $this->state->PLANET['id']], ['eco_hash' => "''"]);
+            $this->state->PLANET['eco_hash'] = '';
+            [$this->state->USER, $this->state->PLANET] = $this->ecoObj->CalcResource($this->state->USER, $this->state->PLANET, true, $this->state->runtime->timestamp + 1);
+        }
+
+        $db->commit();
+    }
+
+    /**
+     * Sets every mine/energy production percentage to $level (0 or 10) across all of the player's non-moon planets
+     * in a single transaction and recalculates each planet's production.
+     */
+    private function setAllPlanetsProduction(int $level): void
+    {
+        $e = $this->elements();
+        $db = $this->db;
+        $db->startTransaction();
+
+        $locked = $db->selectSingle('SELECT * FROM %%USERS%% WHERE id = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
+        if (!empty($locked)) {
+            $this->state->USER = array_merge($this->state->USER, $locked);
+        }
+
+        $planets = $db->select(
+            'SELECT * FROM %%PLANETS%% WHERE id_owner = :userId AND planet_type = :planetType AND destruyed = 0 FOR UPDATE;',
+            [
+                ':userId'     => $this->state->USER['id'],
+                ':planetType' => PlanetType::Planet->value,
+            ],
+        );
+
+        foreach ($planets as $planet) {
+            $productionValues = [];
+            foreach ($e->ids('prod') as $prodId) {
+                $fieldName = $e->column($prodId) . '_porcent';
+                if (!array_key_exists($fieldName, $planet)) {
+                    continue;
+                }
+                $productionValues[$fieldName] = $level;
+                $planet[$fieldName] = $level;
+            }
+
+            if (empty($productionValues)) {
+                continue;
+            }
+
+            $db->updateRows('PLANETS', $productionValues, ['id' => $planet['id']], ['eco_hash' => "''"]);
+            $planet['eco_hash'] = '';
+            [$this->state->USER, $planet] = $this->ecoObj->CalcResource($this->state->USER, $planet, true, $this->state->runtime->timestamp + 1);
+            if ((int) $planet['id'] === (int) $this->state->PLANET['id']) {
+                $this->state->PLANET = $planet;
+            }
+        }
+
+        $db->commit();
     }
 
     /**
@@ -115,6 +174,7 @@ class ResourcesController extends AbstractGameController
         $productionList = $this->withoutBonusFusionEnergy($productionList, $bonusProduction);
 
         return $this->render('game/page.resources.default.html.twig', [
+            'currentPlanetId'              => (int) $this->state->PLANET['id'],
             'header'                       => $LNG->format('rs_production_on_planet', $this->state->PLANET['name']),
             'prodSelector'                 => $prodSelector,
             'productionList'               => $productionList,

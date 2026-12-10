@@ -204,7 +204,7 @@
         <td>{{ LNG.lv_satellites_needed }}</td>
         <td class="num"><span class="colorNegative">{{ pretty_number(array_sum(empireList.satellites)) }}</span></td>
         {% for planetID, amount in empireList.satellites %}
-          <td class="num">{% if amount > 0 %}<span class="colorNegative">{{ pretty_number(amount) }}</span>{% else %}-{% endif %}</td>
+          <td class="num">{% if amount > 0 %}<a class="colorNegative" href="{{ path('game_shipyard_show', {kind: 'shipyard', cp: planetID, prefill_212: amount}) }}">{{ pretty_number(amount) }}</a>{% else %}-{% endif %}</td>
         {% endfor %}
       </tr>
     {% endif %}

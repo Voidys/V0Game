@@ -6,6 +6,7 @@ namespace App\Controller\Game;
 
 use App\Game\Core\SpyReportAnalysis;
 use App\Game\Core\SpyReportTools;
+use App\Game\Enum\Mission;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -50,6 +51,8 @@ class FarmListController extends AbstractGameController
         $page = min($pages, max(1, $input->int('page', 1)));
         $rows = array_slice($rows, ($page - 1) * self::PAGE_SIZE, self::PAGE_SIZE);
 
+        $this->addScript('farms.js');
+
         return $this->render('game/page.farms.default.html.twig', [
             'rows'     => $rows,
             'sort'     => $sort,
@@ -74,6 +77,8 @@ class FarmListController extends AbstractGameController
         $USER = $this->state->USER;
         $now = $this->state->runtime->timestamp;
         $tools = new SpyReportTools($this->db, $this->configs, $this->state);
+        $outbound = $this->activeOutboundFleets((int) $USER['id'], $now);
+        $simEnabled = $this->viewHelpers()->isModuleAvailable(MODULE_SIMULATOR);
 
         $reports = $tools->latestReports((int) $USER['id'], $this->universe()->current(), self::MAX_REPORTS);
 
@@ -89,20 +94,21 @@ class FarmListController extends AbstractGameController
             if ($filter['inactive'] && ($report['onlinetime'] === null || SpyReportAnalysis::inactiveState((int) $report['onlinetime'], $now, INACTIVE, INACTIVE_LONG) === '')) {
                 continue;
             }
-            $rows[$report['planet_id']] = $this->buildRow($tools, $data, $report, $now);
+            $rows[$report['planet_id']] = $this->buildRow($tools, $data, $report, $now, $outbound, $simEnabled);
         }
 
         return array_values($rows);
     }
 
     /**
-     * Builds one farm list row from a spy report: analysis values, target, player state and sort keys.
+     * Builds one farm list row from a spy report: analysis values, target, player state, outbound fleet status, simulator URL and sort keys.
      *
      * @param array<string, mixed> $data decoded report
      * @param array<string, mixed> $report message/planet/user row
+     * @param array<string, array{mission: int, arrival: int, remaining: int, count: int}> $outbound active outbound fleets keyed by "g:s:p:type"
      * @return array<string, mixed>
      */
-    private function buildRow(SpyReportTools $tools, array $data, array $report, int $now): array
+    private function buildRow(SpyReportTools $tools, array $data, array $report, int $now, array $outbound, bool $simEnabled): array
     {
         $a = $tools->analyse($data, $now);
         $target = $data['targetPlanet'];
@@ -111,8 +117,10 @@ class FarmListController extends AbstractGameController
         $woke = $online !== null && SpyReportAnalysis::wokeUp($data['targetInactive'] ?? null, (int) $data['time'], $online, $now, INACTIVE);
         $player = $report['username'] ?? $data['targetUserName'];
         $coords = sprintf('%03d:%03d:%03d', $target['galaxy'], $target['system'], $target['planet']) . (int) $target['planet_type'];
+        $coordKey = (int) $target['galaxy'] . ':' . (int) $target['system'] . ':' . (int) $target['planet'] . ':' . (int) $target['planet_type'];
 
         return $a + [
+            'planetId'   => (int) $report['planet_id'],
             'target'     => $target,
             'player'     => $player,
             'playerId'   => (int) $report['id_owner'],
@@ -120,6 +128,8 @@ class FarmListController extends AbstractGameController
             'woke'       => $woke,
             'reportTime' => (int) $data['time'],
             'now'        => $now,
+            'simUrl'     => $simEnabled ? $this->simulatorUrl($data['spyData'] ?? []) : null,
+            'enRoute'    => $outbound[$coordKey] ?? null,
             'sort'       => [
                 'coords'   => $coords,
                 'player'   => mb_strtolower((string) $player),
@@ -132,6 +142,73 @@ class FarmListController extends AbstractGameController
                 'distance' => $a['distance'],
             ],
         ];
+    }
+
+    /**
+     * Outbound attack/spy fleets of the player keyed by target coordinates ("g:s:p:type"), keeping the earliest arrival
+     * and prioritizing attack missions over spy missions when both are in flight.
+     *
+     * @return array<string, array{mission: int, arrival: int, remaining: int, count: int}>
+     */
+    private function activeOutboundFleets(int $userId, int $now): array
+    {
+        $attackMissions = [Mission::Attack->value, Mission::Acs->value, Mission::PiratebaseAttack->value];
+        $allMissions = [...$attackMissions, Mission::Spy->value, Mission::PiratebaseSpy->value];
+        $rows = $this->db->select(
+            'SELECT `end_galaxy`, `end_system`, `end_planet`, `end_type`, `mission`, `arrival_time`
+             FROM %%FLEETS%%
+             WHERE `owner` = :userId AND `status` = :outward AND `arrival_time` > :now
+               AND `mission` IN (' . implode(',', $allMissions) . ')
+             ORDER BY `arrival_time` ASC;',
+            [':userId' => $userId, ':outward' => FLEET_OUTWARD, ':now' => $now],
+        );
+
+        $byTarget = [];
+        foreach ($rows as $row) {
+            $key = (int) $row['end_galaxy'] . ':' . (int) $row['end_system'] . ':' . (int) $row['end_planet'] . ':' . (int) $row['end_type'];
+            $mission = (int) $row['mission'];
+            $arrival = (int) $row['arrival_time'];
+            if (!isset($byTarget[$key])) {
+                $byTarget[$key] = [
+                    'mission'   => $mission,
+                    'arrival'   => $arrival,
+                    'remaining' => max(0, $arrival - $now),
+                    'count'     => 1,
+                ];
+            } else {
+                ++$byTarget[$key]['count'];
+                if (in_array($mission, $attackMissions, true) && !in_array($byTarget[$key]['mission'], $attackMissions, true)) {
+                    $byTarget[$key]['mission'] = $mission;
+                    $byTarget[$key]['arrival'] = $arrival;
+                    $byTarget[$key]['remaining'] = max(0, $arrival - $now);
+                }
+            }
+        }
+
+        return $byTarget;
+    }
+
+    /**
+     * Builds the Battle Simulator URL pre-filled with the defender's spied resources, ships, defenses and techs.
+     *
+     * @param mixed $spyData decoded spyData map (class => [elementId => amount])
+     */
+    private function simulatorUrl(mixed $spyData): ?string
+    {
+        if (!is_array($spyData) || $spyData === []) {
+            return null;
+        }
+        $im = [];
+        foreach ($spyData as $elements) {
+            if (!is_array($elements)) {
+                continue;
+            }
+            foreach ($elements as $elementId => $amount) {
+                $im[(int) $elementId] = (int) $amount;
+            }
+        }
+
+        return $im === [] ? null : $this->router->generate('game_battle_simulator_show', ['im' => $im]);
     }
 
     /**

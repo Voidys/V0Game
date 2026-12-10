@@ -73,6 +73,7 @@
 	{% endif %}
 
 	{% set kindUrl = path('game_shipyard_order', {kind: mode == 'defense' ? 'defense' : 'shipyard'}) %}
+	<form id="hangar-order-form" action="{{ kindUrl }}" method="post" data-keep-scroll>
 	<div class="build-grid" data-locked-label="{{ LNG.bd_locked_group }}">
 	{% for ID, Element in elementList %}
 		{% set sub %}<span id="val_{{ ID }}" class="card__owned">{% if Element.available != 0 %} ({{ LNG.bd_available }} {{ pretty_number(Element.available) }}){% endif %}</span>{% endset %}
@@ -102,15 +103,15 @@
 
 		{% set action %}
 			{% if canBuild %}
-				<form action="{{ kindUrl }}" method="post" data-keep-scroll class="card__order" data-hangar-order data-owned="{{ Element.available }}" data-queued="{{ Element.queued }}" data-max="{{ Element.maxBuildable }}" data-unit-time="{{ Element.elementTime }}" data-cost="{{ Element.costResources|json_encode }}">
+				<div class="card__order" data-hangar-order data-element-id="{{ ID }}" data-owned="{{ Element.available }}" data-queued="{{ Element.queued }}" data-max="{{ Element.maxBuildable }}" data-unit-time="{{ Element.elementTime }}" data-cost="{{ Element.costResources|json_encode }}">
 					<span class="control-group">
 						<input type="number" inputmode="numeric" name="fmenge[{{ ID }}]" id="input_{{ ID }}" maxlength="{{ maxlength }}" value="0" min="0" tabindex="{{ null }}" aria-label="{{ LNG.tech[ID] }}">
 						<input type="button" value="{{ LNG.bd_max_ships }}" data-hangar-max title="{{ LNG.bd_max_ships_long }}: {{ pretty_number(Element.maxBuildable) }}">
 					</span>
 					<input class="b colorPositive" type="submit" value="{{ LNG.bd_build_ships }}">
-					<label class="hint hangar-upto"><input type="checkbox" name="orderMode" value="upto" data-hangar-upto> {{ LNG.hq_upto }}</label>
+					<label class="hint hangar-upto"><input type="checkbox" name="orderModeUpto[]" value="{{ ID }}" data-hangar-upto> {{ LNG.hq_upto }}</label>
 					<p class="hint hangar-preview" data-hangar-preview hidden></p>
-				</form>
+				</div>
 			{% else %}
 				{{ b.locked(LNG.bd_build_ships) }}
 			{% endif %}
@@ -130,6 +131,13 @@
 		}) }}
 	{% endfor %}
 	</div>
+	<div class="panel fleet-dock hangar-order-bar" id="hangar-order-bar" hidden>
+		<footer class="panel__foot">
+			<span id="hangar-order-summary" class="hint"></span>
+			<input type="submit" class="btn--primary colorPositive" value="{{ LNG.bd_build_ships }}">
+		</footer>
+	</div>
+	</form>
   {{ tooltip_templates() }}
 	{# data islands in the body: Turbo replaces the body, the head only merges #}
 	{{ data_island('hangar-order-data', {

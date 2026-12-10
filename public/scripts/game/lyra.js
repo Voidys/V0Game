@@ -10,6 +10,50 @@ import { qs, qsa, pageData, post } from '../app/core.js';
 import { onRender } from '../app/page.js';
 
 const ACTIVITY = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'];
+const DISMISS_KEY = 'lyra.dismissed';
+const DISMISS_MAX = 50;
+
+/** Reads dismissed item and briefing keys from sessionStorage (safe when storage is blocked). */
+function readDismissed() {
+  try {
+    const raw = sessionStorage.getItem(DISMISS_KEY);
+    if (!raw) return { items: [], briefings: [] };
+    const parsed = JSON.parse(raw);
+    return {
+      items: Array.isArray(parsed?.items) ? parsed.items : [],
+      briefings: Array.isArray(parsed?.briefings) ? parsed.briefings : [],
+    };
+  } catch {
+    return { items: [], briefings: [] };
+  }
+}
+
+/** Saves dismissed item and briefing keys to sessionStorage (capped at DISMISS_MAX per list). */
+function saveDismissed(state) {
+  try {
+    sessionStorage.setItem(DISMISS_KEY, JSON.stringify({
+      items: state.items.slice(-DISMISS_MAX),
+      briefings: state.briefings.slice(-DISMISS_MAX),
+    }));
+  } catch {
+    // storage unavailable
+  }
+}
+
+/** Stable key for a LYRA item (topic + static text without live countdown). */
+function itemKey(el) {
+  const textEl = qs('.lyra-text', el);
+  let text = '';
+  if (textEl) {
+    const clone = textEl.cloneNode(true);
+    qsa('.lyra-count', clone).forEach((node) => node.remove());
+    text = clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+  return `${el.dataset.topic || ''}|${text}`;
+}
+
+/** Stable key for a LYRA return briefing. */
+const briefingKey = (el) => el.textContent.replace(/\s+/g, ' ').trim();
 
 /** Compact relative time from a unix timestamp: 5m, 2h, 3d (language neutral). */
 function ago(at) {
@@ -49,15 +93,44 @@ onRender(() => {
     if (!active) setFace(config.face || 'o_o');
   };
 
+  // Hide items and briefings already dismissed earlier in this browser session.
+  const dismissed = readDismissed();
+  let removedAny = false;
+  qsa('[data-lyra-item]', list).forEach((el) => {
+    if (dismissed.items.includes(itemKey(el))) {
+      el.remove();
+      removedAny = true;
+    }
+  });
+  const briefingEl = qs('[data-lyra-briefing]', box);
+  if (briefingEl && dismissed.briefings.includes(briefingKey(briefingEl))) {
+    briefingEl.remove();
+    removedAny = true;
+  }
+  if (removedAny) refresh();
+
   const onClick = (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     const item = target.closest('[data-lyra-dismiss]')?.closest('[data-lyra-item]');
     if (item) {
+      const key = itemKey(item);
+      if (key !== '|' && !dismissed.items.includes(key)) {
+        dismissed.items.push(key);
+        saveDismissed(dismissed);
+      }
       item.remove();
       refresh();
     } else if (target.closest('[data-lyra-briefing-dismiss]')) {
-      qs('[data-lyra-briefing]', box)?.remove();
+      const briefing = qs('[data-lyra-briefing]', box);
+      if (briefing) {
+        const key = briefingKey(briefing);
+        if (key && !dismissed.briefings.includes(key)) {
+          dismissed.briefings.push(key);
+          saveDismissed(dismissed);
+        }
+        briefing.remove();
+      }
       refresh();
     } else if (toggle && target.closest('[data-lyra-history-toggle]')) {
       const open = history.hidden;

@@ -70,9 +70,10 @@ trait CargoShortfall
         $best = null;
         $bestKey = null;
         foreach ($rows as $row) {
+            $hasCargo = ($row['s202'] > 0 || $row['s203'] > 0) ? 0 : 1;
             $covered = min($row['metal'], $metal) + min($row['crystal'], $crystal) + min($row['deuterium'], $deuterium);
             $distance = $row['galaxy'] == $current['galaxy'] ? abs($row['system'] - $current['system']) : 100000 + abs($row['galaxy'] - $current['galaxy']);
-            $key = [-$covered, $distance];
+            $key = [$hasCargo, -$covered, $distance];
             if ($bestKey === null || $key < $bestKey) {
                 $best = $row;
                 $bestKey = $key;

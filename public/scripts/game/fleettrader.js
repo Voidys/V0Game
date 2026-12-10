@@ -3,13 +3,16 @@ import { registerActions } from '../app/actions.js';
 import { onPage } from '../app/page.js';
 
 /**
- * Fleet dealer: shows the price of the chosen ship type (with the dealer's discount) and the sum for the
- * typed amount. costInfo (per ship: [max amount, name, {resource: price}]), charge (discount in percent)
- * and shipImg (resolved image URLs) come from the data island #fleet-dealer-data.
+ * Fleet dealer: shows the price of the chosen ship type (with the dealer's discount), the sum for the
+ * typed amount, and an inline storage-overflow warning when proceeds exceed remaining storage capacity.
+ * costInfo (per ship: [max amount, name, {resource: price}]), charge (discount in percent), shipImg,
+ * storageFree ({901, 902, 903}) and resNames come from the data island #fleet-dealer-data.
  */
 let CostInfo = {};
 let Charge = 0;
 let ShipImg = {};
+let StorageFree = {};
+let ResNames = {};
 const el = (id) => document.getElementById(id);
 
 /** Shows image, name and discounted per-ship price of the selected ship type (price * (1 - charge/100)) and resets the amount. */
@@ -32,6 +35,30 @@ function MaxShips()
 	Total();
 }
 
+/** Shows or hides the inline storage-overflow warning when expected proceeds exceed remaining capacity. */
+function updateStorageWarning(proceeds)
+{
+	const warning = el('trader-storage-warning');
+	if (!warning) {
+		return;
+	}
+	const overflowing = [];
+	for (const id of [901, 902, 903]) {
+		const free = Number(StorageFree[id]);
+		if (Number.isFinite(free) && proceeds[id] > free) {
+			const excess = Math.ceil(proceeds[id] - free);
+			overflowing.push(`${ResNames[id] ?? id} (+${pretty_number(excess)})`);
+		}
+	}
+	if (overflowing.length > 0) {
+		warning.textContent = `Storage overflow warning: proceeds exceed free capacity for ${overflowing.join(', ')}.`;
+		warning.hidden = false;
+	} else {
+		warning.textContent = '';
+		warning.hidden = true;
+	}
+}
+
 /** Total payout for the typed amount (invalid or negative input becomes 0), discount applied; Send stays disabled at 0. */
 function Total()
 {
@@ -43,10 +70,17 @@ function Total()
 	}
 
 	let shipID 	= el('shipID').value;
-	el('total_metal').textContent = pretty_number(CostInfo[shipID][2][901] * Count * (1 - Charge / 100));
-	el('total_crystal').textContent = pretty_number(CostInfo[shipID][2][902] * Count * (1 - Charge / 100));
-	el('total_deuterium').textContent = pretty_number(CostInfo[shipID][2][903] * Count * (1 - Charge / 100));
+	const factor = 1 - Charge / 100;
+	const proceeds = {
+		901: CostInfo[shipID][2][901] * Count * factor,
+		902: CostInfo[shipID][2][902] * Count * factor,
+		903: CostInfo[shipID][2][903] * Count * factor,
+	};
+	el('total_metal').textContent = pretty_number(proceeds[901]);
+	el('total_crystal').textContent = pretty_number(proceeds[902]);
+	el('total_deuterium').textContent = pretty_number(proceeds[903]);
 	el('trader-submit').disabled = !(Count > 0);
+	updateStorageWarning(proceeds);
 }
 
 /** Clears amount and totals. */
@@ -57,6 +91,11 @@ function Reset()
 	el('total_crystal').textContent = 0;
 	el('total_deuterium').textContent = 0;
 	el('trader-submit').disabled = true;
+	const warning = el('trader-storage-warning');
+	if (warning) {
+		warning.textContent = '';
+		warning.hidden = true;
+	}
 }
 
 registerActions({
@@ -66,6 +105,6 @@ registerActions({
 });
 
 onPage(import.meta.url, () => {
-	({ costInfo: CostInfo, charge: Charge, shipImg: ShipImg } = pageData('fleet-dealer-data'));
+	({ costInfo: CostInfo, charge: Charge, shipImg: ShipImg, storageFree: StorageFree = {}, resNames: ResNames = {} } = pageData('fleet-dealer-data'));
 	updateVars();
 });

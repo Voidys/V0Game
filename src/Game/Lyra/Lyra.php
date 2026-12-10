@@ -142,7 +142,7 @@ final class Lyra
             'history'     => $s->history,
             'idleUrl'     => $url('game_lyra_idle'),
             'idleAfter'   => self::IDLE_AFTER,
-            'settingsUrl' => $url('game_settings_show'),
+            'settingsUrl' => $url('game_settings_show') . '#tab-general',
         ];
     }
 
@@ -558,16 +558,11 @@ final class Lyra
         $s->dirty = true;
         $watch = new LyraWatch($this->db);
         $userId = (int) $this->state->USER['id'];
-        $overview = [
-            'route'  => 'game_overview_show',
-            'params' => [],
-            'label'  => 'overview',
-        ];
         foreach ($watch->hostileFleets($userId, $now) as $fleet) {
             if ($s->remember($fleet['key'])) {
                 $s->tally('attacks');
                 if (LyraTopics::allows($mask, $fleet['topic'])) {
-                    $s->enqueue($fleet['topic'], [$fleet['planet']], $now, $fleet['until'], $overview);
+                    $s->enqueue($fleet['topic'], [$fleet['planet']], $now, $fleet['until'], $this->planetLink('game_overview_show', (int) ($fleet['planetId'] ?? 0), 'overview'));
                 }
             }
         }
@@ -625,11 +620,7 @@ final class Lyra
             default                              => null,
         };
         if ($type === MessageType::SpyDefence->value) {
-            $link = [
-                'route'  => 'game_overview_show',
-                'params' => [],
-                'label'  => 'overview',
-            ];
+            $link = $this->planetLink('game_overview_show', $message['planetId'], 'overview');
         }
         if ($type === MessageType::BattleReport->value) {
             $rid = LyraWatch::reportId($message['text']);

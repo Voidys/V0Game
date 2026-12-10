@@ -14,9 +14,11 @@
 			</tr>
 		</thead>
 		<tbody>
+		{% set statusLabels = {vacation: LNG.gl_short_vacation, banned: LNG.gl_short_ban, inactive: LNG.gl_short_inactive, longinactive: LNG.gl_short_long_inactive} %}
+		{% set statusTitles = {vacation: LNG.gl_vacation, banned: LNG.gl_banned, inactive: LNG.gl_inactive_seven, longinactive: LNG.gl_inactive_twentyeight} %}
 		{% for searchRow in searchList %}
 			<tr>
-				<td><a href="#" data-action="dialog-playercard" data-id="{{ searchRow.userid }}">{{ searchRow.username }}</a></td>
+				<td><a href="#" data-action="dialog-playercard" data-id="{{ searchRow.userid }}">{{ searchRow.username }}</a>{% if searchRow.status|default([]) %}{% for flag in searchRow.status %} <span class="tag {{ {banned: 'tag--neg', vacation: 'tag--info'}[flag]|default('tag--muted') }} galaxy-short-{{ flag }}" title="{{ statusTitles[flag]|default(flag) }}">{{ statusLabels[flag]|default(flag) }}</span>{% endfor %}{% endif %}</td>
 				<td class="act"><span class="row-actions"><a class="row-action" href="#" data-action="dialog-pm" data-id="{{ searchRow.userid }}" aria-label="{{ LNG.sh_write_message }}" data-tip="{{ LNG.sh_write_message }}">{{ icon('mail') }}</a><a class="row-action" href="#" data-action="dialog-buddy" data-id="{{ searchRow.userid }}" aria-label="{{ LNG.sh_buddy_request }}" data-tip="{{ LNG.sh_buddy_request }}">{{ icon('user-plus') }}</a></span></td>
 				<td>{% if searchRow.allyname %}<a href="{{ path('game_alliance_info', {id: searchRow.allyid}) }}">{{ searchRow.allyname }}</a>{% else %}-{% endif %}</td>
 				<td>{{ searchRow.planetname }}</td>

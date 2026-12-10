@@ -32,7 +32,12 @@
 			{% set mission = target.planet_type < 4 ? 1 : 20 %}
 			{% set coordsQuery = {galaxy: target.galaxy, system: target.system, planet: target.planet, planettype: target.planet_type} %}
 			<tr>
-				<td><a href="{{ path('game_galaxy_show', {galaxy: target.galaxy, system: target.system}) }}">[{{ target.galaxy }}:{{ target.system }}:{{ target.planet }}]</a>{% if target.planet_type == 3 %} ({{ LNG.fcm_moon }}){% endif %}</td>
+				<td>
+					<a href="{{ path('game_galaxy_show', {galaxy: target.galaxy, system: target.system}) }}">[{{ target.galaxy }}:{{ target.system }}:{{ target.planet }}]</a>{% if target.planet_type == 3 %} ({{ LNG.fcm_moon }}){% endif %}
+					{% if row.enRoute %}
+					<span class="tag tag--info" title="{{ LNG['type_mission_' ~ row.enRoute.mission] }}{% if row.enRoute.count > 1 %} (&times;{{ row.enRoute.count }}){% endif %}">{{ icon(row.enRoute.mission in [6, 21] ? 'scan-eye' : 'swords') }} <span class="farm-eta" data-eta="{{ row.enRoute.remaining }}">{{ '%02d:%02d:%02d'|format(row.enRoute.remaining // 3600, (row.enRoute.remaining % 3600) // 60, row.enRoute.remaining % 60) }}</span></span>
+					{% endif %}
+				</td>
 				<td>{{ row.player }}{% if row.woke %} <span class="tag tag--neg" title="{{ LNG.farm_woke_title }}">{{ LNG.farm_woke }}</span>{% endif %}</td>
 				<td>{% if row.state == 'i' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_seven }}">{{ LNG.gl_short_inactive }}</span>{% elseif row.state == 'I' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_twentyeight }}">{{ LNG.gl_short_long_inactive }}</span>{% endif %}</td>
 				<td class="num">{% if row.age >= 86400 %}{{ row.age // 86400 }}d {% endif %}{{ (row.age % 86400) // 3600 }}h {{ (row.age % 3600) // 60 }}m</td>
@@ -42,9 +47,11 @@
 				<td class="num" title="{{ pretty_number(row.small) }} {{ LNG.spy_small_transporter }}">{{ pretty_number(row.large) }}</td>
 				<td class="num">{{ pretty_number(row.distance) }}</td>
 				<td class="act">
-					<a class="button" href="{{ path('game_fleet_step1_show') }}?galaxy={{ target.galaxy }}&amp;system={{ target.system }}&amp;planet={{ target.planet }}&amp;planettype={{ target.planet_type }}&amp;target_mission={{ mission }}&amp;ships=203:{{ row.large }}">{{ icon('crosshair') }} {{ LNG.spy_tools_attack }}</a>
+					<a class="button" href="{{ path('game_fleet_step1_show') }}?galaxy={{ target.galaxy }}&amp;system={{ target.system }}&amp;planet={{ target.planet }}&amp;planettype={{ target.planet_type }}&amp;target_mission={{ mission }}&amp;ships=203:{{ row.large }}&amp;direct=1" title="{{ LNG.spy_tools_attack }} — {{ pretty_number(row.large) }} {{ LNG.spy_large_transporter }}">{{ icon('swords') }} {{ LNG.spy_large_transporter }}</a>
+					<a class="button" href="{{ path('game_fleet_step1_show') }}?galaxy={{ target.galaxy }}&amp;system={{ target.system }}&amp;planet={{ target.planet }}&amp;planettype={{ target.planet_type }}&amp;target_mission={{ mission }}&amp;ships=202:{{ row.small }}&amp;direct=1" title="{{ LNG.spy_tools_attack }} — {{ pretty_number(row.small) }} {{ LNG.spy_small_transporter }}">{{ icon('swords') }} {{ LNG.spy_small_transporter }}</a>
+					{% if row.simUrl %}<a class="button" target="_blank" href="{{ row.simUrl }}" title="{{ LNG.fl_simulate }}">{{ icon('crosshair') }} {{ LNG.fl_simulate }}</a>{% endif %}
 					<a class="button" href="#" data-action="popup" data-url="{{ path('game_spy_report_popup_show', coordsQuery) }}" data-width="900">{{ icon('file-search') }} {{ LNG.farm_open_report }}</a>
-					<a class="button" href="{{ path('game_fleet_step1_show') }}?galaxy={{ target.galaxy }}&amp;system={{ target.system }}&amp;planet={{ target.planet }}&amp;planettype={{ target.planet_type }}&amp;target_mission={{ target.planet_type < 4 ? 6 : 21 }}&amp;ships=210:{{ row.spyShips }}">{{ LNG.spy_tools_respy }}</a>
+					<a class="button" href="#" data-action="msg-spy-again" data-url="{{ path('game_fleet_ajax_show') }}" data-planet="{{ row.planetId }}" data-mission="{{ target.planet_type < 4 ? 6 : 21 }}" title="{{ LNG.spy_tools_respy }}">{{ icon('scan-eye') }} {{ LNG.spy_tools_respy }}</a>
 				</td>
 			</tr>
 		{% endfor %}

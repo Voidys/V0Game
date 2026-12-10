@@ -1,7 +1,7 @@
 {% extends layout_template %}
 {% import '_macros/ui.html.twig' as ui %}
-{% macro person(row) %}
-	<td><a href="#" data-action="dialog-pm" data-id="{{ row.id }}">{{ row.username }}</a></td>
+{% macro person(row, playercardLabel) %}
+	<td><a href="#" data-action="dialog-pm" data-id="{{ row.id }}">{{ row.username }}</a> <a class="row-action" href="#" data-action="dialog-playercard" data-id="{{ row.id }}" aria-label="{{ playercardLabel }}" data-tip="{{ playercardLabel }}">{{ icon('user') }}</a></td>
 	<td>{% if row.ally_name %}<a href="{{ path('game_alliance_info', {id: row.ally_id}) }}">{{ row.ally_name }}</a>{% else %}-{% endif %}</td>
 	<td class="ctr"><a class="mono" href="{{ path('game_galaxy_show', {galaxy: row.galaxy, system: row.system}) }}">[{{ row.galaxy }}:{{ row.system }}:{{ row.planet }}]</a></td>
 {% endmacro %}
@@ -22,7 +22,7 @@
 		<tbody>
 		{% for otherRequestID, otherRequestRow in otherRequestList %}
 		<tr>
-			{{ _self.person(otherRequestRow) }}
+			{{ _self.person(otherRequestRow, LNG.gl_playercard|default('Player profile')) }}
 			<td>{{ otherRequestRow.text }}</td>
 			<td class="act"><a class="btn btn-sm" data-method="post" href="{{ path('game_buddy_list_accept', {id: otherRequestID}) }}" title="{{ LNG.bu_accept }}">{{ icon('check', LNG.bu_accept) }}</a> <a class="btn btn-sm" data-method="post" href="{{ path('game_buddy_list_delete', {id: otherRequestID}) }}" title="{{ LNG.bu_decline }}">{{ icon('x', LNG.bu_decline) }}</a></td>
 		</tr>
@@ -45,7 +45,7 @@
 		<tbody>
 		{% for myRequestID, myRequestRow in myRequestList %}
 		<tr>
-			{{ _self.person(myRequestRow) }}
+			{{ _self.person(myRequestRow, LNG.gl_playercard|default('Player profile')) }}
 			<td>{{ myRequestRow.text }}</td>
 			<td class="act"><a class="btn btn-sm" data-method="post" href="{{ path('game_buddy_list_delete', {id: myRequestID}) }}" title="{{ LNG.bu_cancel_request }}">{{ icon('x', LNG.bu_cancel_request) }}</a></td>
 		</tr>
@@ -68,7 +68,7 @@
 		<tbody>
 		{% for myBuddyID, myBuddyRow in myBuddyList %}
 		<tr>
-			{{ _self.person(myBuddyRow) }}
+			{{ _self.person(myBuddyRow, LNG.gl_playercard|default('Player profile')) }}
 			<td class="ctr">
 			{% if myBuddyRow.onlinetime < 4 %}
 			<span class="tag tag--pos">{{ LNG.bu_connected }}</span>
@@ -78,7 +78,7 @@
 			<span class="tag tag--neg">{{ LNG.bu_disconnected }}</span>
 			{% endif %}
 			</td>
-			<td class="act"><a class="btn btn-sm" data-method="post" href="{{ path('game_buddy_list_delete', {id: myBuddyID}) }}" title="{{ LNG.bu_delete }}">{{ icon('trash-2', LNG.bu_delete) }}</a></td>
+			<td class="act"><a class="btn btn-sm" data-method="post" data-confirm="{{ LNG.bu_confirm_delete|default('Remove buddy?')|e('html_attr') }}" href="{{ path('game_buddy_list_delete', {id: myBuddyID}) }}" title="{{ LNG.bu_delete }}">{{ icon('trash-2', LNG.bu_delete) }}</a></td>
 		</tr>
 		{% endfor %}
 		</tbody>

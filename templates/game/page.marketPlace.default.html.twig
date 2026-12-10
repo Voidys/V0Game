@@ -5,7 +5,11 @@
 {% block content %}
 
 <section class="panel">
-	{{ ui.panel_head(LNG.market_info_header) }}
+	<header class="panel__head">
+		<h2>{{ LNG.market_info_header }}</h2>
+		{% set createMission = isModuleAvailable(constant('MODULE_MARKET_TRADE')) ? 16 : 17 %}
+		<a class="button btn--primary btn-sm" href="{{ path('game_fleet_table_show', {target_mission: createMission}) }}">{{ icon('plus') }} Create offer</a>
+	</header>
 	<div class="panel__body stack">
 		<div class="segmented market-tabs">
 		{% if isModuleAvailable(constant('MODULE_MARKET_TRADE')) and isModuleAvailable(constant('MODULE_MARKET_TRANSFER')) %}
@@ -60,6 +64,29 @@
 	<div class="panel__body">{{ message }}</div>
 </section>
 {% endif %}
+
+<div id="marketFilters" class="toolbar">
+	<label data-market-filter-offered>
+		{{ LNG.market_p_offer_type }}:
+		<select id="marketFilterOffered">
+			<option value="">All</option>
+			<option value="1">{{ LNG.tech[901] }}</option>
+			<option value="2">{{ LNG.tech[902] }}</option>
+			<option value="3">{{ LNG.tech[903] }}</option>
+		</select>
+	</label>
+	<label>
+		{{ LNG.market_p_cost_type }}:
+		<select id="marketFilterWanted">
+			<option value="">All</option>
+			<option value="1">{{ LNG.tech[901] }}</option>
+			<option value="2">{{ LNG.tech[902] }}</option>
+			<option value="3">{{ LNG.tech[903] }}</option>
+		</select>
+	</label>
+	<label><input type="checkbox" id="marketFilterAffordable"> Affordable only</label>
+	<label><input type="checkbox" id="marketFilterAllies"> Allies only</label>
+</div>
 
 <div id="resourceMarketBox" class="stack" hidden>
 <section class="panel panel--flush">{{ ui.panel_head(LNG.market_tab_resources) }}

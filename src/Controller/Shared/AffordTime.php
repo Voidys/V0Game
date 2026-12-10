@@ -29,29 +29,61 @@ trait AffordTime
     }
 
     /**
-     * Seconds until the production covers the missing resources of $costOverflow (the slowest resource counts); 0 on
-     * moons, which have no production, and when a missing resource is not produced or the price exceeds the storage capacity.
+     * Seconds until the production covers the missing resources of $costOverflow (the slowest resource counts);
+     * negative bitmask (-1 metal, -2 crystal, -4 deuterium, combined) when a missing resource exceeds the planet's
+     * storage capacity; 0 on moons (no production) or when a missing resource is not produced.
      *
      * @param array<int, int|float> $costOverflow resources still missing
-     * @param array<int, int|float> $costResources the price per resource
      * @param array<int, int|float> $production hourly production per resource
+     * @param array<int, int|float> $costResources the price per resource
      */
     private function timeToAfford(array $costOverflow, array $production, array $costResources): int|float
     {
-        $timetobuild = 0;
-        if ($this->state->PLANET['planet_type'] != PlanetType::Moon->value) {
-            foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $resourceId) {
-                if (array_key_exists($resourceId, $costOverflow) && $costOverflow[$resourceId] != 0) {
-                    // never reachable: nothing is produced, or the price is above the storage capacity
-                    if ($production[$resourceId] <= 0 || ($costResources[$resourceId] ?? 0) > $this->state->PLANET[$this->elements()->column($resourceId) . '_max']) {
-                        return 0;
-                    }
-                    $timetobuild = max($timetobuild, $costOverflow[$resourceId] / $production[$resourceId]);
-                }
-            }
-            $timetobuild = floor($timetobuild * 3600);
+        if ($this->state->PLANET['planet_type'] == PlanetType::Moon->value) {
+            return 0;
         }
 
-        return $timetobuild;
+        $overflowMask = $this->storageOverflowMask($costOverflow, $costResources);
+        if ($overflowMask > 0) {
+            return -$overflowMask;
+        }
+
+        $timetobuild = 0;
+        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $resourceId) {
+            if (array_key_exists($resourceId, $costOverflow) && $costOverflow[$resourceId] != 0) {
+                if ($production[$resourceId] <= 0) {
+                    return 0;
+                }
+                $timetobuild = max($timetobuild, $costOverflow[$resourceId] / $production[$resourceId]);
+            }
+        }
+
+        return floor($timetobuild * 3600);
+    }
+
+    /**
+     * Bitmask of missing resources whose cost exceeds the planet's storage capacity (1 = metal, 2 = crystal,
+     * 4 = deuterium); 0 when all missing resources fit in storage.
+     *
+     * @param array<int, int|float> $costOverflow resources still missing
+     * @param array<int, int|float> $costResources the price per resource
+     */
+    private function storageOverflowMask(array $costOverflow, array $costResources): int
+    {
+        $bits = [
+            RESOURCE_METAL   => 1,
+            RESOURCE_CRYSTAL => 2,
+            RESOURCE_DEUT    => 4,
+        ];
+        $mask = 0;
+        foreach ($bits as $resourceId => $bit) {
+            if (array_key_exists($resourceId, $costOverflow) && $costOverflow[$resourceId] != 0) {
+                if (($costResources[$resourceId] ?? 0) > $this->state->PLANET[$this->elements()->column($resourceId) . '_max']) {
+                    $mask |= $bit;
+                }
+            }
+        }
+
+        return $mask;
     }
 }

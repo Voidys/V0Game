@@ -139,6 +139,38 @@
   buddyRequest: path('game_buddy_list_request'),
   clientReport: path('game_report_show')
 }) }}
+{# Accessible grouped sub-pages plus FAQ, Notes and Chat toggle for the command palette (app/palette.js) #}
+{% set palettePages = [] %}
+{% for member in section_groups_all(noobInterface|default(false), tutorial|default(false)) %}
+  {% set palettePages = palettePages|merge([{
+    label: LNG[member.label]|default(member.label),
+    url: path(member.route, member.params),
+    icon: member.icon
+  }]) %}
+{% endfor %}
+{% set palettePages = palettePages|merge([{
+  label: LNG.lm_faq_wiki|default('FAQ'),
+  url: path('game_questions_show'),
+  icon: 'circle-help'
+}]) %}
+{% if isModuleAvailable(constant('MODULE_NOTICE')) and (not noobInterface|default(false) or not tutorial|default(false)) %}
+  {% set palettePages = palettePages|merge([{
+    label: LNG.lm_notes|default('Notes'),
+    url: path('game_notes_show'),
+    icon: 'sticky-note',
+    action: 'popup',
+    width: 720
+  }]) %}
+{% endif %}
+{% if chatEnabled|default(false) %}
+  {% set palettePages = palettePages|merge([{
+    label: LNG.chat_title|default('Chat'),
+    url: '#chat-toggle',
+    icon: 'messages-square',
+    action: 'chat-toggle'
+  }]) %}
+{% endif %}
+{{ data_island('palette-pages', palettePages) }}
 {% block body %}{% endblock %}
 {# page scripts of a template: in the body (Turbo replaces the body; page.js counts body modules as page scripts) #}
 {% block script %}{% endblock %}

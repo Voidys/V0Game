@@ -77,8 +77,9 @@ class ShipyardController extends AbstractGameController
      *
      * @param array<mixed> $fmenge
      * @param bool $upTo the counts are target totals (owned + queued + ordered), not amounts to add
+     * @param list<int> $upToIds element ids that individually use target-total ("up to") mode
      */
-    private function buildAuftr(array $fmenge, bool $upTo = false): void
+    private function buildAuftr(array $fmenge, bool $upTo = false, array $upToIds = []): void
     {
         $USER = $this->state->USER;
         // Working copy: resources already committed to earlier entries of this order are not available again
@@ -102,7 +103,8 @@ class ShipyardController extends AbstractGameController
                 break;
             }
 
-            $Count = $this->limitOrderCount($Element, $Count, $BuildArray, $availablePlanet, $upTo);
+            $elementUpTo = $upTo || in_array($Element, $upToIds, true);
+            $Count = $this->limitOrderCount($Element, $Count, $BuildArray, $availablePlanet, $elementUpTo);
             if (empty($Count)) {
                 continue;
             }
@@ -416,7 +418,11 @@ class ShipyardController extends AbstractGameController
 
                 return $this->redirectToHangar($mode);
             }
-            $this->buildAuftr($buildTodo, $this->input()->string('orderMode') === 'upto');
+            $this->buildAuftr(
+                $buildTodo,
+                $this->input()->string('orderMode') === 'upto',
+                $this->input()->intList('orderModeUpto'),
+            );
             $db->commit();
 
             return $this->redirectToHangar($mode);

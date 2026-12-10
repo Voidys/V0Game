@@ -23,12 +23,12 @@ final class LyraWatch
     /**
      * Hostile fleets (attack, ACS, destroy) and missiles of other players still flying to the player's planets, as plain rows.
      *
-     * @return list<array{key: string, topic: string, planet: string, until: int, galaxy: int, system: int}>
+     * @return list<array{key: string, topic: string, planet: string, planetId: int, until: int, galaxy: int, system: int}>
      */
     public function hostileFleets(int $userId, int $now): array
     {
         $rows = $this->db->select(
-            'SELECT f.id, f.`group`, f.mission, f.arrival_time, p.name, f.end_galaxy, f.end_system, f.end_planet
+            'SELECT f.id, f.`group`, f.mission, f.arrival_time, f.end_id, p.name, f.end_galaxy, f.end_system, f.end_planet
             FROM %%FLEETS%% f LEFT JOIN %%PLANETS%% p ON p.id = f.end_id
             WHERE f.target_owner = :userId AND f.owner != :userId AND f.status = :outward
                 AND f.mission IN (:attack, :acs, :destroy, :missile) AND f.arrival_time > :now
@@ -50,10 +50,11 @@ final class LyraWatch
                     Mission::Acs->value     => 'acs_incoming',
                     default                 => 'attack',
                 },
-                'planet' => self::planetLabel((string) $row['name'], (int) $row['end_galaxy'], (int) $row['end_system'], (int) $row['end_planet']),
-                'until'  => (int) $row['arrival_time'],
-                'galaxy' => (int) $row['end_galaxy'],
-                'system' => (int) $row['end_system'],
+                'planet'   => self::planetLabel((string) $row['name'], (int) $row['end_galaxy'], (int) $row['end_system'], (int) $row['end_planet']),
+                'planetId' => (int) $row['end_id'],
+                'until'    => (int) $row['arrival_time'],
+                'galaxy'   => (int) $row['end_galaxy'],
+                'system'   => (int) $row['end_system'],
             ];
         }
 

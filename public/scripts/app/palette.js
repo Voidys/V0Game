@@ -5,7 +5,7 @@
  * UI strings come from the `ui` object of the game-env island (palette_placeholder, palette_empty, palette_pages,
  * palette_planets, palette_go, palette_galaxy); English fallbacks otherwise.
  */
-import { pageData } from './core.js';
+import { pageData, OpenPopup } from './core.js';
 import { visit } from './page.js';
 
 const FALLBACK = {
@@ -15,6 +15,7 @@ const FALLBACK = {
   palette_planets: 'Planets',
   palette_go: 'Go to',
   palette_galaxy: 'Galaxy',
+  palette_fleet: 'Send Fleet to',
 };
 
 /** UI string `key` of the page language, English fallback */
@@ -54,8 +55,18 @@ function galaxyUrl(galaxy, system) {
   return url.href;
 }
 
-function iconFor(link) {
-  const href = link.querySelector('svg use')?.getAttribute('href');
+/** Fleet dispatch URL prefilled with target coordinates, built from the sidebar's fleet link; null when unavailable. */
+function fleetUrl(galaxy, system, planet) {
+  const link = navLinkFor('fleet');
+  if (!link) return null;
+  const url = new URL(link.getAttribute('href'), document.baseURI);
+  url.searchParams.set('galaxy', galaxy);
+  url.searchParams.set('system', system);
+  url.searchParams.set('planet', planet);
+  return url.href;
+}
+
+function iconByHref(href) {
   if (!href) return null;
   const svg = document.createElementNS(SVG, 'svg');
   svg.setAttribute('class', 'icon');
@@ -64,6 +75,16 @@ function iconFor(link) {
   use.setAttribute('href', href);
   svg.append(use);
   return svg;
+}
+
+function iconFor(link) {
+  return iconByHref(link.querySelector('svg use')?.getAttribute('href'));
+}
+
+function iconByName(name) {
+  if (!name) return null;
+  const spriteHref = document.querySelector('svg.icon use')?.getAttribute('href');
+  return spriteHref ? iconByHref(spriteHref.replace(/#.*$/, `#i-${name}`)) : null;
 }
 
 const clean = (text) => text.replace(/\s+/g, ' ').replace(/\s*!$/, '').trim();
@@ -79,6 +100,38 @@ function collect() {
     seen.add(a.href);
     items.push({ group: uiText('palette_pages'), label, icon: iconFor(a), run: () => visit(a.href) });
   });
+  const extraPages = pageData('palette-pages');
+  if (Array.isArray(extraPages)) {
+    extraPages.forEach((entry) => {
+      const label = clean(String(entry?.label ?? ''));
+      if (!label) return;
+      if (entry.action === 'chat-toggle') {
+        const key = 'action:chat-toggle';
+        if (seen.has(key)) return;
+        seen.add(key);
+        items.push({
+          group: uiText('palette_pages'),
+          label,
+          icon: iconByName(entry.icon),
+          run: () => document.querySelector('[data-chat-toggle]')?.click(),
+        });
+        return;
+      }
+      if (!entry.url) return;
+      let href;
+      try {
+        href = new URL(entry.url, document.baseURI).href;
+      } catch {
+        return;
+      }
+      if (seen.has(href)) return;
+      seen.add(href);
+      const run = entry.action === 'popup'
+        ? () => OpenPopup(entry.url, '', entry.width || 720)
+        : () => visit(href);
+      items.push({ group: uiText('palette_pages'), label, icon: iconByName(entry.icon), run });
+    });
+  }
   const planets = new Set();
   document.querySelectorAll('[data-planet-goto]').forEach((el) => {
     const id = el.dataset.planetGoto;
@@ -100,10 +153,16 @@ function filter(query) {
   const items = [];
   const coords = /^(\d{1,2})\s*:\s*(\d{1,3})(?:\s*:\s*(\d{1,2}))?$/.exec(q);
   if (coords) {
+    const text = `${coords[1]}:${coords[2]}${coords[3] ? `:${coords[3]}` : ''}`;
     const url = galaxyUrl(coords[1], coords[2]);
     if (url) {
-      const text = `${coords[1]}:${coords[2]}${coords[3] ? `:${coords[3]}` : ''}`;
-      items.push({ group: uiText('palette_go'), label: `${uiText('palette_galaxy')} ${text}`, hint: text, icon: null, run: () => visit(url) });
+      items.push({ group: uiText('palette_go'), label: `${uiText('palette_galaxy')} ${text}`, hint: text, icon: iconByName('galaxy'), run: () => visit(url) });
+    }
+    if (coords[3]) {
+      const fUrl = fleetUrl(coords[1], coords[2], coords[3]);
+      if (fUrl) {
+        items.push({ group: uiText('palette_go'), label: `${uiText('palette_fleet')} ${text}`, hint: text, icon: iconByName('send'), run: () => visit(fUrl) });
+      }
     }
   }
   const words = q.split(/\s+/).filter(Boolean);

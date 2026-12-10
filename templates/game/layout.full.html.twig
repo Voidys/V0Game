@@ -20,7 +20,7 @@
   {% if noobInterface and tutorial %}
     <div class="globalWarning globalWarning--info">
       {{ icon('info') }}
-      <span>{{ LNG.noob_interface }}</span>
+      <span>{{ LNG.noob_interface }} <a href="{{ path('game_settings_show') }}#tab-general">{{ LNG.lm_options }}</a></span>
     </div>
   {% endif %}
   {% if hasRebuildProtection %}

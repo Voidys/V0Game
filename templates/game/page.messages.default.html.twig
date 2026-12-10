@@ -3,7 +3,7 @@
 {% block title %}{{ LNG.lm_messages }}{{ parent() }}{% endblock %}
 
 {# bulk actions + page links, printed above and below the list #}
-{% macro bulkbar(MessID, page, maxPage, fav, MessageList) %}
+{% macro bulkbar(MessID, page, maxPage, fav, MessageList, hasSpyReports, spyReportsCollapsed) %}
   <div class="toolbar mail-bulk">
     <label class="mail-selectall"><input type="checkbox" data-message-select-all> {{ LNG.mg_select_all }}</label>
     <form class="toolbar msg-bulk-form" action="{{ path('game_messages_action') }}" method="post" data-confirm-delete="{{ LNG.mg_confirm_delete_bulk }}">
@@ -28,6 +28,9 @@
       </select>
       <input value="{{ LNG.mg_confirm }}" type="submit">
     </form>
+    {% if hasSpyReports %}
+      <button type="button" class="button" data-action="msg-toggle-all-spy" data-expand-label="Expand all" data-collapse-label="Collapse all">{{ icon(spyReportsCollapsed == 1 ? 'chevron-down' : 'chevron-up') }} <span>{{ spyReportsCollapsed == 1 ? 'Expand all' : 'Collapse all' }}</span></button>
+    {% endif %}
     {% if maxPage > 1 %}
       {% set url = path('game_messages_show', {category: MessID, fav: fav, site: ''}) %}
       <span class="toolbar__spacer"></span>
@@ -130,8 +133,14 @@
 }
 '></div>
 
+  {% set hasSpyReports = false %}
+  {% for Message in MessageList %}
+    {% if Message.type == constant('App\\Game\\Enum\\MessageType::SpyReport').value %}
+      {% set hasSpyReports = true %}
+    {% endif %}
+  {% endfor %}
   <section class="panel">
-    {% if MessageList is not empty %}<div class="panel__head">{{ _self.bulkbar(MessID, page, maxPage, fav, MessageList) }}</div>{% endif %}
+    {% if MessageList is not empty %}<div class="panel__head">{{ _self.bulkbar(MessID, page, maxPage, fav, MessageList, hasSpyReports, spyReportsCollapsed) }}</div>{% endif %}
     <div class="mail-list">
     {% if MessageList is empty %}
       <div class="empty">{{ icon('mail') }}<p>{{ MessID == -1 ? LNG.mg_pick_category : LNG.mg_no_messages }}</p></div>
@@ -159,7 +168,7 @@
               <strong class="mail__subject"{% if subjectIsType %} hidden{% endif %}>{% if Message.forwarded %}<span class="mail__fw">FW:</span> {% endif %}{# raw: subjects are stored encoded; system and admin subjects carry markup #}{{ Message.subject|raw|link_coords(0, LNG.mg_send_fleet) }}</strong>
             </span>
             {% if Message.type == constant('App\\Game\\Enum\\MessageType::SpyReport').value %}
-              <span id="spytitle_{{ Message.id }}" class="mail__subject spy-report-collapsed-title"{% if not spyCollapsed %} style="display: none;"{% endif %}>{{ Message.spyTitle }}</span>
+              <span id="spytitle_{{ Message.id }}" class="mail__subject spy-report-collapsed-title clickable" data-action="msg-toggle-spy" data-id="{{ Message.id }}" role="button" tabindex="0"{% if not spyCollapsed %} style="display: none;"{% endif %}>{{ Message.spyTitle }}</span>
             {% endif %}
             {% if Message.unread == 1 %}<span class="mail__new" role="img" aria-label="{{ LNG.mg_new }}" title="{{ LNG.mg_new }}"></span>{% endif %}
             {% if Message.type == constant('App\\Game\\Enum\\MessageType::User').value and Message.receiver is not empty %}
@@ -192,6 +201,6 @@
     {% endfor %}
     {% if currentGroup != null %}</div>{% endif %}
     </div>
-    {% if MessageList|length > 2 %}<div class="panel__foot">{{ _self.bulkbar(MessID, page, maxPage, fav, MessageList) }}</div>{% endif %}
+    {% if MessageList|length > 2 %}<div class="panel__foot">{{ _self.bulkbar(MessID, page, maxPage, fav, MessageList, hasSpyReports, spyReportsCollapsed) }}</div>{% endif %}
   </section>
 {% endblock %}

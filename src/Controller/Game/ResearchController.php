@@ -477,6 +477,37 @@ class ResearchController extends AbstractGameController
     }
 
     /**
+     * The player's planet with the highest research lab level (preferring the current planet on ties),
+     * or null when no planet has a research lab.
+     *
+     * @return array{id: int, name: string, level: int}|null
+     */
+    private function bestLabPlanet(): ?array
+    {
+        $labCol = $this->elements()->column(RESEARCH_LABORATORY);
+        $row = $this->db->selectSingle(
+            'SELECT id, name, `' . $labCol . '` AS lab_level FROM %%PLANETS%%
+             WHERE id_owner = :userId AND destruyed = 0 AND `' . $labCol . '` > 0
+             ORDER BY `' . $labCol . '` DESC, (id = :currentId) DESC, id ASC
+             LIMIT 1;',
+            [
+                ':userId'    => $this->state->USER['id'],
+                ':currentId' => $this->state->PLANET['id'],
+            ],
+        );
+
+        if (empty($row)) {
+            return null;
+        }
+
+        return [
+            'id'    => (int) $row['id'],
+            'name'  => (string) $row['name'],
+            'level' => (int) $row['lab_level'],
+        ];
+    }
+
+    /**
      * Queue command (POST, with a research lab on the current planet; request: cmd = cancel, remove or insert with tech = element id and
      * listid = queue position): runs it and redirects back to the page. Without a command, or in vacation mode, the page is shown as it is.
      */
@@ -524,11 +555,13 @@ class ResearchController extends AbstractGameController
         $ResearchList = $this->researchList($queueData, $QueueCount, $catchupFactor, $config);
 
         return $this->render('game/page.research.default.html.twig', [
-            'umode'        => $this->state->USER['urlaubs_modus'],
-            'ResearchList' => $ResearchList,
-            'IsLabinBuild' => !$bContinue,
-            'hasLab'       => $hasLab,
-            'IsFullQueue'  => $this->configs->get()->max_elements_tech != 0
+            'umode'           => $this->state->USER['urlaubs_modus'],
+            'ResearchList'    => $ResearchList,
+            'IsLabinBuild'    => !$bContinue,
+            'hasLab'          => $hasLab,
+            'currentLabLevel' => (int) $this->state->PLANET[$this->elements()->column(RESEARCH_LABORATORY)],
+            'bestLabPlanet'   => $this->bestLabPlanet(),
+            'IsFullQueue'     => $this->configs->get()->max_elements_tech != 0
                 && count($TechQueue) >= $this->configs->get()->max_elements_tech,
             'Queue'        => $TechQueue,
             'queueSlots'   => max((int) $this->configs->get()->max_elements_tech, count($TechQueue)),

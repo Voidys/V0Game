@@ -82,7 +82,7 @@ class SearchController extends AbstractGameController
         $db = $this->db;
         $searchResult = $db->fetchAll($this->matchOrder(
             $db->qb()
-                ->select('a.id', 'a.username', 'a.ally_id', 'a.galaxy', 'a.`system`', 'a.planet', 'b.name', 'c.total_rank', 'd.ally_name')
+                ->select('a.id', 'a.username', 'a.ally_id', 'a.galaxy', 'a.`system`', 'a.planet', 'a.urlaubs_modus', 'a.banaday', 'a.onlinetime', 'b.name', 'c.total_rank', 'd.ally_name')
                 ->from($db->table('USERS'), 'a')
                 ->innerJoin('a', $db->table('PLANETS'), 'b', 'b.id = a.id_planet')
                 ->leftJoin('a', $db->table('STATPOINTS'), 'c', 'c.id_owner = a.id AND c.stat_type = 1')
@@ -107,7 +107,7 @@ class SearchController extends AbstractGameController
         $db = $this->db;
         $searchResult = $db->fetchAll($this->matchOrder(
             $db->qb()
-                ->select('a.name', 'a.galaxy', 'a.planet', 'a.`system`', 'b.id', 'b.ally_id', 'b.username', 'c.total_rank', 'd.ally_name')
+                ->select('a.name', 'a.galaxy', 'a.planet', 'a.`system`', 'b.id', 'b.ally_id', 'b.username', 'b.urlaubs_modus', 'b.banaday', 'b.onlinetime', 'c.total_rank', 'd.ally_name')
                 ->from($db->table('PLANETS'), 'a')
                 ->innerJoin('a', $db->table('USERS'), 'b', 'b.id = a.id_owner')
                 ->leftJoin('b', $db->table('STATPOINTS'), 'c', 'c.id_owner = b.id AND c.stat_type = 1')
@@ -143,6 +143,7 @@ class SearchController extends AbstractGameController
                 'system'     => $searchRow['system'],
                 'planet'     => $searchRow['planet'],
                 'rank'       => $searchRow['total_rank'],
+                'status'     => $this->protectionRules()->userStatus($searchRow),
             ];
         }
 

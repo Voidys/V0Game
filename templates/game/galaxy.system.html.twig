@@ -111,8 +111,10 @@
                 {% endif %}
               </td>
               <td class="act galaxy-actions">
-                {% if currentPlanet.action %}
+                {% set canRecycle = currentPlanet.debris and (currentPlanet.debris.metal + currentPlanet.debris.crystal) > hiddenDebris and currentPlanet.missions[8] and recyclers > 0 %}
+                {% if currentPlanet.action or canRecycle %}
                   <span class="galaxy-actions__list">
+                  {% if currentPlanet.action %}
                   {% if currentPlanet.action.esp %}
                     <a href="#" class="galaxy-action" data-action="galaxy-mission" data-mission="6" data-planet="{{ currentPlanet.planet.id }}" aria-label="{{ LNG.gl_spy }}" data-tip="{{ LNG.gl_spy }}">{{ icon('scan-eye') }}</a>
                   {% endif %}
@@ -136,6 +138,10 @@
                   {% endif %}
                   {% if currentPlanet.action.phalanx %}
                     <a href="#" class="galaxy-action" aria-label="{{ LNG.gl_phalanx }}" data-tip="{{ LNG.gl_phalanx }}" data-action="popup" data-url="{{ path('game_phalanx_show', {galaxy: galaxy, system: system, planet: planet.planet_position, planettype: 1, _csrf: csrf_token()}) }}" data-width="640">{{ icon('radar') }}</a>
+                  {% endif %}
+                  {% endif %}
+                  {% if canRecycle %}
+                    <a href="#" class="galaxy-action galaxy-action--recycle" data-action="galaxy-mission" data-mission="8" data-planet="{{ currentPlanet.planet.id }}" aria-label="{{ LNG.type_mission_8 }}" data-tip="{{ LNG.type_mission_8 }}">{{ icon('refresh-cw') }}</a>
                   {% endif %}
                   </span>
                 {% else %}

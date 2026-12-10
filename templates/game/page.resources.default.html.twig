@@ -15,6 +15,8 @@
 			<span class="prod-actions toolbar">
 				<button type="button" class="btn-sm" data-prod-all="10" data-confirm="{{ LNG.rs_ramp_up_confirm|e('html_attr') }}">{{ LNG.rs_ramp_up }}</button>
 				<button type="button" class="btn-sm" data-prod-all="0" data-confirm="{{ LNG.rs_shut_down_confirm|e('html_attr') }}" data-confirm-danger>{{ LNG.rs_shut_down }}</button>
+				<button type="submit" name="action" value="all_up" class="btn-sm" data-confirm="{{ (LNG.rs_ramp_up_confirm ~ ' (All planets)')|e('html_attr') }}">All 100%</button>
+				<button type="submit" name="action" value="all_down" class="btn-sm" data-confirm="{{ (LNG.rs_shut_down_confirm ~ ' (All planets)')|e('html_attr') }}" data-confirm-danger>All 0%</button>
 				<input value="{{ LNG.rs_calculate }}" type="submit" id="prod-save" class="btn--primary btn-sm">
 			</span>
 		</header>
@@ -159,7 +161,7 @@
 						<tr class="prod-total">
 							<td>{{ LNG.rs_satellites_needed }}</td>
 							<td class="num" colspan="3"></td>
-							<td class="num res-energy"><span class="colorNegative">{{ pretty_number(energyShortage.satellites) }}</span></td>
+							<td class="num res-energy"><a class="colorNegative" href="{{ path('game_shipyard_show', {kind: 'shipyard', cp: currentPlanetId, prefill_212: energyShortage.satellites}) }}">{{ pretty_number(energyShortage.satellites) }}</a></td>
 							<td class="act"></td>
 						</tr>
 					{% endif %}

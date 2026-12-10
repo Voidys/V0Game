@@ -27,10 +27,14 @@
 		</div>
 		<div class="spyRaportContainerRow clearfix">
 			<div class="spyRaportContainerCell spy-cell-half">
-				<a class="button" href="{{ path('game_fleet_step1_show') }}?{{ targetQuery }}&amp;system={{ targetPlanet.system }}&amp;target_mission={{ mission }}&amp;ships=203:{{ tools.large }}">{{ icon('crosshair') }} {{ LNG.spy_tools_attack }}</a>
+				<a class="button" href="{{ path('game_fleet_step1_show') }}?{{ targetQuery }}&amp;system={{ targetPlanet.system }}&amp;target_mission={{ mission }}&amp;ships=203:{{ tools.large }}&amp;direct=1">{{ icon('crosshair') }} {{ LNG.spy_tools_attack }}</a>
 			</div>
 			<div class="spyRaportContainerCell spy-cell-half">
+				{% if targetPlanetId is defined and targetPlanetId > 0 %}
+				<a class="button" href="#" data-action="msg-spy-again" data-url="{{ path('game_fleet_ajax_show') }}" data-planet="{{ targetPlanetId }}">{{ icon('scan-eye') }} {{ LNG.spy_tools_respy }}</a>
+				{% else %}
 				<a class="button" href="{{ path('game_fleet_step1_show') }}?{{ targetQuery }}&amp;system={{ targetPlanet.system }}&amp;target_mission={{ targetPlanet.planet_type < 4 ? 6 : 21 }}&amp;ships=210:{{ tools.spyShips }}">{{ LNG.spy_tools_respy }}</a>
+				{% endif %}
 			</div>
 		</div>
 		<div>{{ LNG.spy_tools_note }}</div>

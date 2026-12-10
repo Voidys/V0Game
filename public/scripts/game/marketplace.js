@@ -284,9 +284,39 @@ const reloadMarketBox = () => {
   const fleetBtn = document.getElementById('fleetMBtn');
   const resSelected = resBtn?.classList.contains('selected');
   const fleetSelected = fleetBtn?.classList.contains('selected');
+  const showResources = Boolean(resBtn && (resSelected || !fleetBtn));
 
-  document.getElementById('resourceMarketBox').hidden = !(resBtn && (resSelected || !fleetBtn));
+  document.getElementById('resourceMarketBox').hidden = !showResources;
   document.getElementById('fleetMarketBox').hidden = !(fleetBtn && (fleetSelected || !resBtn));
+  const offeredFilter = qs('[data-market-filter-offered]');
+  if (offeredFilter) offeredFilter.hidden = !showResources;
+};
+
+/** Applies the client-side filter bar (Offered, Wanted, Affordable only, Allies only) to #tradeList and #tradeFleetList. */
+const applyMarketFilters = () => {
+  const offered = document.getElementById('marketFilterOffered')?.value ?? '';
+  const wanted = document.getElementById('marketFilterWanted')?.value ?? '';
+  const affordableOnly = Boolean(document.getElementById('marketFilterAffordable')?.checked);
+  const alliesOnly = Boolean(document.getElementById('marketFilterAllies')?.checked);
+
+  const filterRows = (tableSelector, checkOffered) => {
+    qsa(`${tableSelector} tbody tr`).forEach((row) => {
+      if (qs('.empty-state', row)) return;
+      const offerId = qs('[class*="offered-resource-"][data-resource-id]', row)?.dataset.resourceId ?? '';
+      const wantId = qs('[class*="wanted-resource-"][data-resource-id]', row)?.dataset.resourceId ?? '';
+      const isAffordable = !row.classList.contains('trade-unaffordable') && !row.classList.contains('trade-disallowed');
+      const isAlly = row.classList.contains('trade-ally');
+
+      const visible = (!checkOffered || !offered || offerId === offered)
+        && (!wanted || wantId === wanted)
+        && (!affordableOnly || isAffordable)
+        && (!alliesOnly || isAlly);
+      row.hidden = !visible;
+    });
+  };
+
+  filterRows('table#tradeList', true);
+  filterRows('table#tradeFleetList', false);
 };
 
 /** fleet market: the light / heavy cargo selector decides which flight column is shown */
@@ -336,6 +366,7 @@ onPage(import.meta.url, () => {
   }
   calculateRatios();
   markUnaffordable();
+  applyMarketFilters();
   prepareSorting();
   initMarketBoxes();
 
@@ -349,6 +380,7 @@ on(document, 'click', '#resourceMBtn, #fleetMBtn', (event, button) => {
 });
 
 on(document, 'change', '#shipT', toggleFlightColumns);
+on(document, 'change', '#marketFilterOffered, #marketFilterWanted, #marketFilterAffordable, #marketFilterAllies', applyMarketFilters);
 
 /** buy button: asks, then submits its form with the chosen ship type (#shipT) as hidden field */
 on(document, 'click', '.market_buy_button', async (event, button) => {

@@ -3,6 +3,12 @@
 {% block title %}{{ LNG.lm_fleettrader }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.lm_fleettrader, 'arrow-left-right') }}{% endblock %}
 {% block content %}
+{% if flashNotice %}
+	<div class="infobox">
+		{{ icon(flashNotice.type == 'success' ? 'circle-check' : 'triangle-alert') }}
+		<span class="{{ flashNotice.type == 'success' ? 'colorPositive' : 'colorNegative' }}">{{ flashNotice.text }}</span>
+	</div>
+{% endif %}
 <form action="{{ path('game_fleet_dealer_send') }}" method="post">
 	<input type="hidden" name="mode" value="send">
 	<section class="panel">
@@ -15,7 +21,7 @@
 						<p class="fleet-dealer-pick">
 							<select name="shipID" id="shipID" data-on-change="trader-update" aria-label="{{ LNG.ft_head }}">
 								{% for shipID in shipIDs %}
-								<option value="{{ shipID }}">{{ LNG.tech[shipID] }}</option>
+								<option value="{{ shipID }}">{{ LNG.tech[shipID] }} ({{ pretty_number(CostInfos[shipID][0]) }})</option>
 								{% endfor %}
 							</select>
 						</p>
@@ -38,6 +44,7 @@
 							{{ LNG.tech[902] }}: <span id="total_crystal" class="bold colorPositive"></span> &bull;
 							{{ LNG.tech[903] }}: <span id="total_deuterium" class="bold colorPositive"></span>
 						</p>
+						<p id="trader-storage-warning" class="reason reason--bad colorNegative" hidden></p>
 						<p><input type="submit" id="trader-submit" value="{{ LNG.ft_absenden }}" disabled></p>
 					</div>
 				</div>
@@ -46,6 +53,12 @@
 </form>
 {% endblock %}
 {% block script %}{{ parent() }}
-{{ data_island('fleet-dealer-data', {costInfo: CostInfos, charge: Charge, shipImg: shipImg}) }}
+{{ data_island('fleet-dealer-data', {
+	costInfo: CostInfos,
+	charge: Charge,
+	shipImg: shipImg,
+	storageFree: storageFree,
+	resNames: {901: LNG.tech[901], 902: LNG.tech[902], 903: LNG.tech[903]}
+}) }}
 <script type="module" src="./scripts/game/fleettrader.js?v={{ asset_version }}"></script>
 {% endblock %}

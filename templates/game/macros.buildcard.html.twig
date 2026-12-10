@@ -74,10 +74,17 @@
   </span>
 {% endmacro %}
 
-{# Not affordable: the "buildable in" countdown when it can be computed, otherwise the "missing resources" line. #}
+{# Not affordable: the "buildable in" countdown when it can be computed, storage overflow warning when cost > storage, otherwise "missing resources". #}
 {% macro missing(Element) %}
-  {% if Element.timetobuild is defined and Element.timetobuild != 0 %}
+  {% if Element.timetobuild is defined and Element.timetobuild > 0 %}
     <span class="hint">{{ LNG.whenbuildable }}: <span class="buildcountdown bold" timestamp="{{ Element.timetobuild }}"></span></span>
+  {% elseif Element.timetobuild is defined and Element.timetobuild < 0 %}
+    {% set mask = -Element.timetobuild %}
+    {% set over = [] %}
+    {% if (mask % 2) >= 1 %}{% set over = over|merge([LNG.tech[901]]) %}{% endif %}
+    {% if ((mask // 2) % 2) >= 1 %}{% set over = over|merge([LNG.tech[902]]) %}{% endif %}
+    {% if ((mask // 4) % 2) >= 1 %}{% set over = over|merge([LNG.tech[903]]) %}{% endif %}
+    <span class="reason reason--bad">{{ icon('triangle-alert') }} Exceeds storage capacity ({{ over|join(', ') }})</span>
   {% else %}
     <span class="reason reason--bad">{{ LNG.bd_remaining }}</span>
   {% endif %}

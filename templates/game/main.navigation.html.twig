@@ -14,7 +14,7 @@
 
 <div class="nav-group">
   <h2 class="nav-heading">{{ LNG.ui_nav_empire|default('Empire') }}</h2>
-  {{ nav.link(path('game_overview_show'), 'layout-dashboard', LNG.lm_overview, currentPage in ['overview', 'tutorial']) }}
+  {{ nav.link(path('game_overview_show'), 'layout-dashboard', LNG.lm_overview, currentPage in ['overview', 'tutorial'], tutorial and tutorial.fullfilled|default(false) ? '!' : null, '', 'is-warn') }}
   {{ nav.grouplink(section_group('empire', noobInterface, tutorial), curKey, null, null, false) }}
   {% if isModuleAvailable(constant('MODULE_BUILDING')) %}
     {{ nav.link(path('game_buildings_show'), 'building-2', LNG.lm_buildings, currentPage == 'buildings') }}
