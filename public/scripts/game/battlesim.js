@@ -14,20 +14,55 @@ let BS_LNG = {};
 
 const byId = (id) => document.getElementById(id);
 
-/** Submits the simulator form (POST) to another action URL; returns true. */
-const submitTo = (action) => {
-  const form = byId('form');
-  form.setAttribute('action', action);
-  form.setAttribute('method', 'POST');
-  form.submit();
+const MAX_SLOTS = 16;
+
+/** Clones slot 0 into a fresh zeroed slot tab at `slotIndex` (stripping first-slot-only sections). */
+const appendSlot = (container, list, slotIndex, baseLabel) => {
+  const slot = byId('tabs-0').cloneNode(true);
+  slot.id = `tabs-${slotIndex}`;
+  qsa('[name]', slot).forEach((control) => {
+    control.setAttribute('name', control.getAttribute('name').replace(/battleinput\[0\]/g, `battleinput[${slotIndex}]`));
+    if (control.tagName === 'INPUT') {
+      control.value = 0;
+    }
+  });
+  // defense, defender resources, and the slot-0 fleet loader exist in the first slot only
+  qsa('[data-first-slot-only]', slot).forEach((part) => part.remove());
+  container.append(slot);
+  list.insertAdjacentHTML('beforeend', `<li><a href="#tabs-${slotIndex}">${baseLabel} ${slotIndex + 1}</a></li>`);
+};
+
+/** Appends one new ACS slot client-side and switches to its tab (up to MAX_SLOTS). */
+const add = () => {
+  const container = byId('tabs');
+  const list = qs(':scope > ul', container);
+  if (!container || !list) return false;
+  const currentSlots = qsa(':scope > div', container).length;
+  if (currentSlots >= MAX_SLOTS) return false;
+  const baseLabel = qs('li a', list)?.textContent.replace(/\s*\d+\s*$/, '') || 'ACS Slot';
+  appendSlot(container, list, currentSlots, baseLabel);
+  byId('slots').value = currentSlots + 1;
+  rebuildTabs();
+  qs(`a[href="#tabs-${currentSlots}"]`, list)?.click();
   return true;
 };
 
-/** Reloads the form with one more attacker slot (route `game_battle_simulator_more_slots`). */
-const add = () => submitTo(BS_LNG.urls.moreSlots);
-
-/** Swaps attackers and defenders (route `game_battle_simulator_switch`). */
-const switchSides = () => submitTo(BS_LNG.urls.switchSides);
+/** Swaps attacker (side 0) and defender (side 1) input values across every slot in place. */
+const switchSides = () => {
+  const slots = parseInt(byId('slots')?.value, 10) || qsa(':scope > div', byId('tabs')).length || 1;
+  for (let slot = 0; slot < slots; slot++) {
+    qsa(`input[name^="battleinput[${slot}][0]["]`).forEach((attacker) => {
+      const match = attacker.getAttribute('name').match(/^battleinput\[\d+\]\[0\]\[(\d+)\]$/);
+      if (!match) return;
+      const defender = qs(`input[name="battleinput[${slot}][1][${match[1]}]"]`);
+      if (!defender) return;
+      const tmp = attacker.value;
+      attacker.value = defender.value;
+      defender.value = tmp;
+    });
+  }
+  return true;
+};
 
 /**
  * Runs the simulation: posts the form to the `send` route, opens the returned report id in the modal (report/<id>) or
@@ -173,18 +208,7 @@ const loadShareString = () => {
   // clone template (tabs-0) to create needed slots
   const baseLabel = qs('li a', list).textContent.replace(/\s*\d+\s*$/, '') || 'ACS Slot';
   for (let i = 1; i < slotsNeeded; i++) {
-    const slot = byId('tabs-0').cloneNode(true);
-    slot.id = `tabs-${i}`;
-    qsa('[name]', slot).forEach((control) => {
-      control.setAttribute('name', control.getAttribute('name').replace(/battleinput\[0\]/g, `battleinput[${i}]`));
-      if (control.tagName === 'INPUT') {
-        control.value = 0;
-      }
-    });
-    // defense and defender resources exist in the first slot only
-    qsa('[data-first-slot-only]', slot).forEach((part) => part.remove());
-    container.append(slot);
-    list.insertAdjacentHTML('beforeend', `<li><a href="#tabs-${i}">${baseLabel} ${i + 1}</a></li>`);
+    appendSlot(container, list, i, baseLabel);
   }
   rebuildTabs();
 
@@ -232,6 +256,25 @@ const sendFleet = () => {
   const fragment = hash.length > 0 ? `#${hash.join('&')}` : '';
   window.location.assign(`${base}${query ? `?${query}` : ''}${fragment}`);
 };
+
+/** Populates Slot 0 Attacker ships from a chosen player planet or saved fleet template. */
+on(document, 'change', '[data-sim-load-fleet]', (event, select) => {
+  const id = select.value;
+  if (!id) return;
+  const all = [
+    ...(BS_LNG.fleetSources?.planets ?? []),
+    ...(BS_LNG.fleetSources?.templates ?? []),
+  ];
+  const source = all.find((item) => item.id === id);
+  if (!source) return;
+  for (const shipId of BS_LNG.fleetList ?? []) {
+    if (Number(shipId) === 212) continue;
+    const input = qs(`input[name="battleinput[0][0][${shipId}]"]`);
+    if (input) {
+      input.value = source.ships?.[shipId] ?? source.ships?.[String(shipId)] ?? 0;
+    }
+  }
+});
 
 /** the texts and URLs are page data: read again for every visit of the page */
 onPage(import.meta.url, () => {

@@ -133,6 +133,41 @@ class BuildingsController extends AbstractGameController
     }
 
     /**
+     * Moves a waiting build queue entry at 1-based position $QueueID up (-1) or down (+1) by swapping it with its
+     * neighbor. Never touches slot 0 (actively building), skips the swap when both entries are the same building
+     * element so levels stay ascending, and recalculates end timestamps for all waiting entries.
+     */
+    private function moveBuildingInQueue(int $QueueID, int $direction): bool
+    {
+        if (empty($this->state->PLANET['b_building_id'])) {
+            return false;
+        }
+
+        $queue = StoredData::decode($this->state->PLANET['b_building_id']);
+        $index = $QueueID - 1;
+        $target = $index + $direction;
+        if (!is_array($queue) || $index < 1 || $target < 1 || !isset($queue[$index], $queue[$target])) {
+            return false;
+        }
+
+        if ((int) $queue[$index][self::QUEUE_ELEMENT_ID] === (int) $queue[$target][self::QUEUE_ELEMENT_ID]) {
+            return false;
+        }
+
+        [$queue[$index], $queue[$target]] = [$queue[$target], $queue[$index]];
+
+        $endTime = $queue[0][self::QUEUE_BUILD_END_TIME];
+        for ($i = 1, $max = count($queue); $i < $max; $i++) {
+            $endTime += $queue[$i][self::QUEUE_ELEMENT_TIME];
+            $queue[$i][self::QUEUE_BUILD_END_TIME] = $endTime;
+        }
+
+        $this->state->PLANET['b_building_id'] = StoredData::encode($queue);
+
+        return true;
+    }
+
+    /**
      * Adds an upgrade ($AddMode) or a demolition (false) of building $Element to the planet's build queue after checking: allowed on this
      * planet type, module enabled, requirements met, not blocked by running research (research lab) or shipyard work (shipyard, nanite factory), and
      * that no missiles are stored or queued when demolishing the silo. Deducts resources and starts the entry when the queue was empty.
@@ -463,9 +498,9 @@ class BuildingsController extends AbstractGameController
     }
 
     /**
-     * Executes a queue command (cancel, remove, insert, destroy with the `building` / `listid` request values) in a
-     * transaction on the locked planet row, saves the queue unless the command is unknown, and redirects back to
-     * the page.
+     * Executes a queue command (cancel, remove, move_up, move_down, insert, destroy with the `building` / `listid`
+     * request values) in a transaction on the locked planet row, saves the queue unless the command is unknown, and
+     * redirects back to the page.
      */
     private function runQueueCommand(string $TheCommand): Response
     {
@@ -479,27 +514,7 @@ class BuildingsController extends AbstractGameController
             $this->state->USER['b_tech_planet'] = $locked['b_tech_planet'];
         }
         $this->state->PLANET = $db->selectSingle("SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;", [':planetId' => $this->state->PLANET['id']]);
-        $validCommand = true;
-        switch ($TheCommand) {
-            case 'cancel':
-                if ($this->cancelBuildingFromQueue()) {
-                    $this->lyra()->react('cancelled');
-                }
-                break;
-            case 'remove':
-                $this->removeBuildingFromQueue($ListID);
-                break;
-            case 'insert':
-                $this->addBuildingToQueue($Element, true);
-                break;
-            case 'destroy':
-                $this->addBuildingToQueue($Element, false);
-                break;
-            default:
-                error_log($TheCommand);
-                $validCommand = false;
-                break;
-        }
+        $validCommand = $this->dispatchQueueCommand($TheCommand, $Element, $ListID);
 
         if ($validCommand) {
             $this->ecoObj->saveBuilingQueue($this->state->PLANET);
@@ -515,6 +530,45 @@ class BuildingsController extends AbstractGameController
         }
 
         return $this->redirectToRoute('game_buildings_show');
+    }
+
+    /**
+     * Dispatches a single build queue command on the locked planet row; returns false for unknown commands.
+     */
+    private function dispatchQueueCommand(string $command, int $element, int $listId): bool
+    {
+        switch ($command) {
+            case 'cancel':
+                if ($this->cancelBuildingFromQueue()) {
+                    $this->lyra()->react('cancelled');
+                }
+
+                return true;
+            case 'remove':
+                $this->removeBuildingFromQueue($listId);
+
+                return true;
+            case 'move_up':
+                $this->moveBuildingInQueue($listId, -1);
+
+                return true;
+            case 'move_down':
+                $this->moveBuildingInQueue($listId, 1);
+
+                return true;
+            case 'insert':
+                $this->addBuildingToQueue($element, true);
+
+                return true;
+            case 'destroy':
+                $this->addBuildingToQueue($element, false);
+
+                return true;
+            default:
+                error_log($command);
+
+                return false;
+        }
     }
 
     /**
@@ -595,12 +649,7 @@ class BuildingsController extends AbstractGameController
      */
     private function currentBuildQueue(): array
     {
-        $CurrentQueue = !empty($this->state->PLANET['b_building_id']) ? StoredData::decode($this->state->PLANET['b_building_id']) : [];
-        if (!is_array($CurrentQueue)) {
-            $CurrentQueue = [];
-        }
-
-        return $CurrentQueue;
+        return !empty($this->state->PLANET['b_building_id']) ? StoredData::decode($this->state->PLANET['b_building_id']) : [];
     }
 
     /**

@@ -1,13 +1,14 @@
 /**
  * Global keyboard shortcuts and the shortcut sheet (a <dialog> built here, opened by "?" and
- * [data-action="shortcuts"]): Ctrl/Cmd+K and "/" open the command palette, "g" then "o" / "e" / "b" / "r" / "s" / "g" / "f" /
- * "m" follows the overview / empire / buildings / research / shipyard / galaxy / fleet / messages link of the side navigation. "[" and "]" (previous/next planet) live in ui.js.
- * Descriptions come from the `ui` object of the game-env island (shortcuts_title, shortcuts_palette, shortcuts_go_overview,
- * shortcuts_go_empire, shortcuts_go_buildings, shortcuts_go_research, shortcuts_go_shipyard, shortcuts_go_galaxy, shortcuts_go_fleet,
- * shortcuts_go_messages, shortcuts_planets, shortcuts_help), English fallbacks otherwise.
+ * [data-action="shortcuts"]): Ctrl/Cmd+K and "/" open the command palette, "g" then "o" / "e" / "b" / "r" / "s" / "d" / "g" / "f" /
+ * "m" / "a" / "," follows the overview / empire / buildings / research / shipyard / defense / galaxy / fleet / messages / alliance / settings
+ * link of the side navigation or palette pages, and "\" flips between the active planet and its paired moon. "[" and "]" (previous/next planet) live in ui.js.
+ * Descriptions come from the `ui` object of the game-env island, English fallbacks otherwise.
  */
 import { pageData } from './core.js';
+import { visit } from './page.js';
 import { togglePalette, paletteIsOpen, navLinkFor } from './palette.js';
+import { gotoPlanet } from './ui/behaviors.js';
 
 const FALLBACK = {
   shortcuts_title: 'Keyboard shortcuts',
@@ -17,16 +18,32 @@ const FALLBACK = {
   shortcuts_go_buildings: 'Go to buildings',
   shortcuts_go_research: 'Go to research',
   shortcuts_go_shipyard: 'Go to shipyard',
+  shortcuts_go_defense: 'Go to defense',
   shortcuts_go_galaxy: 'Go to galaxy',
   shortcuts_go_fleet: 'Go to fleet',
   shortcuts_go_messages: 'Go to messages',
+  shortcuts_go_alliance: 'Go to alliance',
+  shortcuts_go_settings: 'Go to settings',
   shortcuts_planets: 'Previous / next planet',
+  shortcuts_planet_moon: 'Toggle planet / moon',
   shortcuts_help: 'This sheet',
 };
 const text = (key) => pageData('game-env').ui?.[key] ?? FALLBACK[key];
 
-// last path segment of the nav link; the overview lives at /game
-const GO = { o: 'game', e: 'empire', b: 'buildings', r: 'research', s: 'shipyard', g: 'galaxy', f: 'fleet', m: 'messages' };
+// last path segment of the nav link (or palette-pages entry); the overview lives at /game
+const GO = {
+  o: 'game',
+  e: 'empire',
+  b: 'buildings',
+  r: 'research',
+  s: 'shipyard',
+  d: 'defense',
+  g: 'galaxy',
+  f: 'fleet',
+  m: 'messages',
+  a: 'alliance',
+  ',': 'settings',
+};
 const ROWS = [
   ['shortcuts_palette', [['Ctrl', 'K'], ['/']]],
   ['shortcuts_go_overview', [['G', 'O']]],
@@ -34,10 +51,14 @@ const ROWS = [
   ['shortcuts_go_buildings', [['G', 'B']]],
   ['shortcuts_go_research', [['G', 'R']]],
   ['shortcuts_go_shipyard', [['G', 'S']]],
+  ['shortcuts_go_defense', [['G', 'D']]],
   ['shortcuts_go_galaxy', [['G', 'G']]],
   ['shortcuts_go_fleet', [['G', 'F']]],
   ['shortcuts_go_messages', [['G', 'M']]],
+  ['shortcuts_go_alliance', [['G', 'A']]],
+  ['shortcuts_go_settings', [['G', ',']]],
   ['shortcuts_planets', [['['], [']']]],
+  ['shortcuts_planet_moon', [['\\']]],
   ['shortcuts_help', [['?']]],
 ];
 let sheet = null;
@@ -88,6 +109,46 @@ export function toggleShortcuts() {
   if (sheet.open) sheet.close(); else sheet.showModal();
 }
 
+/** Flips between the active planet and its paired moon (or moon back to its parent planet) using the Empire Rail links. */
+function togglePlanetMoon() {
+  const curMoon = document.querySelector('.planet-list a.pl-moon.is-current[data-planet-goto]');
+  if (curMoon) {
+    const parentLink = curMoon.closest('li')?.querySelector('a[data-planet-goto]:not(.pl-moon)');
+    if (parentLink?.dataset.planetGoto) {
+      gotoPlanet(parentLink.dataset.planetGoto);
+      return true;
+    }
+  }
+  const moonLink = document.querySelector('.planet-list li.is-current a.pl-moon[data-planet-goto]');
+  if (moonLink?.dataset.planetGoto) {
+    gotoPlanet(moonLink.dataset.planetGoto);
+    return true;
+  }
+  return false;
+}
+
+/** Navigates to a page segment from the side navigation or the palette-pages data island (e.g. defense). */
+function goToSegment(segment) {
+  const link = navLinkFor(segment);
+  if (link) {
+    link.click();
+    return true;
+  }
+  const extraPages = pageData('palette-pages');
+  if (!Array.isArray(extraPages)) return false;
+  const entry = extraPages.find((item) => {
+    if (!item?.url) return false;
+    try {
+      return new URL(item.url, document.baseURI).pathname.replace(/\/+$/, '').split('/').pop() === segment;
+    } catch {
+      return false;
+    }
+  });
+  if (!entry) return false;
+  visit(new URL(entry.url, document.baseURI).href);
+  return true;
+}
+
 /** Registers the global key handling and the [data-action="shortcuts"] buttons for the page on screen; the returned cleanup removes them (the sheet lives in the body and goes with it). */
 export function initShortcuts() {
   sheet = null;
@@ -115,15 +176,14 @@ export function initShortcuts() {
     } else if (event.key === '?') {
       event.preventDefault();
       toggleShortcuts();
+    } else if (event.key === '\\') {
+      goUntil = 0;
+      if (togglePlanetMoon()) event.preventDefault();
     } else if (key === 'g' && !event.shiftKey) {
       goUntil = performance.now() + 1200;
     } else if (GO[key] && performance.now() < goUntil) {
       goUntil = 0;
-      const link = navLinkFor(GO[key]);
-      if (link) {
-        event.preventDefault();
-        link.click();
-      }
+      if (goToSegment(GO[key])) event.preventDefault();
     } else {
       goUntil = 0;
     }

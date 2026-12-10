@@ -96,17 +96,35 @@
 					<option value="">{{ LNG.rl_ui_all_rarities }}</option>
 					{% for f in relics.filters.rarities %}<option value="{{ f.key }}">{{ f.label }}</option>{% endfor %}
 				</select>
+				<select data-rl-filter="status" aria-label="Status">
+					<option value="">{{ LNG.fm_all|default('All') }}</option>
+					<option value="unequipped">Unequipped</option>
+					<option value="here">{{ LNG.rl_ui_here|default('Equipped here') }}</option>
+					<option value="elsewhere">Equipped elsewhere</option>
+				</select>
 				<select data-rl-sort aria-label="{{ LNG.rl_ui_sort|e('html_attr') }}">
 					<option value="rarity">{{ LNG.rl_ui_sort_rarity }}</option>
 					<option value="newest">{{ LNG.rl_ui_sort_newest }}</option>
 				</select>
+				{% if relics.storage %}
+				<form method="post" action="{{ path('game_relics_dismantle_bulk') }}" class="control-group rl-bulk" data-rl-bulk>
+					<select name="rarity" data-rl-bulk-rarity aria-label="{{ LNG.rl_ui_filter_rarity|e('html_attr') }}">
+						{% for f in relics.filters.rarities %}
+							{% if f.key in ['common', 'uncommon', 'rare'] %}
+								<option value="{{ f.key }}">{{ f.label }}</option>
+							{% endif %}
+						{% endfor %}
+					</select>
+					<button type="submit" class="btn--danger btn-sm" data-rl-bulk-btn data-base-label="{{ LNG.rl_ui_dismantle|e('html_attr') }}">{{ LNG.rl_ui_dismantle }}</button>
+				</form>
+				{% endif %}
 			</div>
 
 			{% if relics.storage %}
 				<div class="rl-split">
 					<ul class="rl-grid" data-rl-grid>
 						{% for r in relics.storage %}
-							<li class="rl-tile rl-r-{{ r.rarityKey }}{% if r.equippedHere %} is-here{% endif %}" data-relic="{{ r.id }}" data-slot="{{ r.slotCode }}" data-slotno="{{ r.slot }}" data-set="{{ r.set }}" data-rarity="{{ r.rarityKey }}" data-rank="{{ r.rarity }}" data-here="{{ r.equippedHere ? 1 : 0 }}">
+							<li class="rl-tile rl-r-{{ r.rarityKey }}{% if r.equippedHere %} is-here{% endif %}" data-relic="{{ r.id }}" data-slot="{{ r.slotCode }}" data-slotno="{{ r.slot }}" data-set="{{ r.set }}" data-rarity="{{ r.rarityKey }}" data-rank="{{ r.rarity }}" data-here="{{ r.equippedHere ? 1 : 0 }}" data-status="{{ r.equippedHere ? 'here' : (r.planetId ? 'elsewhere' : 'unequipped') }}" data-locked="{{ r.locked ? 1 : 0 }}">
 								<button type="button" class="rl-tile__pick" aria-label="{{ LNG.rl_ui_select|e('html_attr') }}: {{ r.slotLabel }} {{ r.setLabel }}" hidden></button>
 								<div class="rl-tile__head">
 									<span class="rl-frame rl-frame--sm">{{ rl.ico('slot', r.slotCode) }}<span class="rl-frame__set">{{ rl.ico('set', r.set) }}</span></span>

@@ -18,7 +18,10 @@
 namespace App\Controller\Game;
 
 use Symfony\Component\HttpFoundation\Response;
+use App\Fleet\FleetTemplateStore;
+use App\Fleet\ShipPreset;
 use App\Game\Core\CombatReportValue;
+use App\Game\Core\Player\PlanetQueries;
 use App\Routing\GameRoute;
 use App\Game\Core\BattleReportStore;
 use App\Game\BattleEngine\BattleFleet;
@@ -601,13 +604,86 @@ class BattleSimulatorController extends AbstractGameController
         $this->state->LNG->includeData(['FLEET']);
         $this->addScript('battlesim.js');
 
+        $fleetList = $e->ids('fleet');
+
         return $this->render('game/page.battleSimulator.default.html.twig', [
             'Slots'         => $Slots,
             'battleinput'   => $BattleArray,
-            'fleetList'     => $e->ids('fleet'),
+            'fleetList'     => $fleetList,
             'defensiveList' => $e->ids('defense'),
             'target'        => $this->targetCoords(),
+            'fleetSources'  => $this->fleetLoadSources($fleetList),
         ]);
+    }
+
+    /**
+     * Loads the player's planets' ships and saved DB fleet templates for the simulator's "Load fleet from..." selector.
+     *
+     * @param list<int> $fleetIds
+     * @return array{planets: list<array{id: string, label: string, ships: array<int, int>}>, templates: list<array{id: string, label: string, ships: array<int, int>}>}
+     */
+    private function fleetLoadSources(array $fleetIds): array
+    {
+        $flyableIds = ShipPreset::flyable($fleetIds);
+        $templates = [];
+        foreach ((new FleetTemplateStore($this->db))->all((int) $this->state->USER['id']) as $tpl) {
+            $parsed = ShipPreset::parse($tpl['ships'], $flyableIds);
+            if ($parsed !== null) {
+                $templates[] = [
+                    'id'    => 'tpl:' . $tpl['id'],
+                    'label' => $tpl['name'],
+                    'ships' => $parsed,
+                ];
+            }
+        }
+
+        return [
+            'planets'   => $this->planetFleetSources($flyableIds),
+            'templates' => $templates,
+        ];
+    }
+
+    /**
+     * Non-destroyed planets and moons of the current player with their flyable ship counts.
+     *
+     * @param list<int> $flyableIds
+     * @return list<array{id: string, label: string, ships: array<int, int>}>
+     */
+    private function planetFleetSources(array $flyableIds): array
+    {
+        $user = $this->state->USER;
+        $e = $this->elements();
+        $columns = ['id', 'name', 'galaxy', '`system`', 'planet', 'planet_type'];
+        foreach ($flyableIds as $shipId) {
+            $columns[] = '`' . $e->column($shipId) . '`';
+        }
+        $qb = $this->db->qb()
+            ->select(...$columns)
+            ->from($this->db->table('PLANETS'))
+            ->where('id_owner = :userId')
+            ->andWhere('destruyed = 0')
+            ->setParameter('userId', (int) $user['id']);
+        PlanetQueries::orderBySetting($qb, $user['planet_sort'], $user['planet_sort_order'] == 1 ? 'DESC' : 'ASC');
+
+        $moonSuffix = ' (' . $this->state->LNG['fcm_moon'] . ')';
+        $sources = [];
+        foreach ($this->db->fetchAll($qb) as $row) {
+            $ships = [];
+            foreach ($flyableIds as $shipId) {
+                $count = (int) ($row[$e->column($shipId)] ?? 0);
+                if ($count > 0) {
+                    $ships[$shipId] = $count;
+                }
+            }
+            $label = sprintf('%s [%d:%d:%d]%s', $row['name'], (int) $row['galaxy'], (int) $row['system'], (int) $row['planet'], (int) $row['planet_type'] === 3 ? $moonSuffix : '');
+            $sources[] = [
+                'id'    => 'planet:' . (int) $row['id'],
+                'label' => $label,
+                'ships' => $ships,
+            ];
+        }
+
+        return $sources;
     }
 
     /**

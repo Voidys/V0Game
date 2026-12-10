@@ -258,6 +258,40 @@ function topbarHeight(signal) {
   signal.addEventListener('abort', () => observer.disconnect());
 }
 
+/** Persists the hostile-attack alert's collapsed state in sessionStorage for the current wave, re-opening on a new wave. */
+function hostileAlertCollapse(signal) {
+  const alert = qs('details.alert[data-alert-key]');
+  if (!alert) return;
+  const KEY = 'hostile-alert-collapsed';
+  const fingerprint = alert.dataset.alertKey;
+  const remaining = Number(qs('.countdown[data-time]', alert)?.dataset.time);
+  const eta = Number.isFinite(remaining) ? Math.round(Date.now() / 1000 + remaining) : null;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(KEY) ?? 'null');
+    const sameWave = saved
+      && saved.key === fingerprint
+      && (saved.eta === null || eta === null || Math.abs(saved.eta - eta) <= 5);
+    if (sameWave) {
+      alert.open = false;
+    } else if (saved) {
+      sessionStorage.removeItem(KEY);
+    }
+  } catch {
+    /* storage blocked or corrupt */
+  }
+  alert.addEventListener('toggle', () => {
+    try {
+      if (alert.open) {
+        sessionStorage.removeItem(KEY);
+      } else {
+        sessionStorage.setItem(KEY, JSON.stringify({ key: fingerprint, eta }));
+      }
+    } catch {
+      /* storage blocked */
+    }
+  }, { signal });
+}
+
 /** Starts all shell chrome behaviours and returns a cleanup function removing their listeners and observers. */
 export function initShellUi() {
   const controller = new AbortController();
@@ -270,5 +304,6 @@ export function initShellUi() {
   scrollTopButton(signal);
   scrollActiveSectionTab();
   topbarHeight(signal);
+  hostileAlertCollapse(signal);
   return () => controller.abort();
 }

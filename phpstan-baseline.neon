@@ -445,12 +445,6 @@ parameters:
 			path: src/Controller/Game/FleetTableController.php
 
 		-
-			message: '#^Parameter &\$invitedUsers by\-ref type of method App\\Controller\\Game\\FleetTableController\:\:inviteToAcs\(\) expects array\<int, string\>, array\<string\> given\.$#'
-			identifier: parameterByRef.type
-			count: 1
-			path: src/Controller/Game/FleetTableController.php
-
-		-
 			message: '#^Method App\\Controller\\Game\\InformationController\:\:getNextJumpWaitTime\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1

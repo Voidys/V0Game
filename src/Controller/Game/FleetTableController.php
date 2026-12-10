@@ -324,6 +324,74 @@ class FleetTableController extends AbstractGameController
     }
 
     /**
+     * Loads the ACS public id, arrival time and leading fleet target coordinates for invitation messages.
+     *
+     * @return array{public_id: string, ankunft: int, end_galaxy: int, end_system: int, end_planet: int, end_type: int}|null
+     */
+    private function loadAcsInviteContext(int|string $acsID): ?array
+    {
+        $row = $this->db->selectSingle(
+            'SELECT a.`public_id`, a.`ankunft`, f.`end_galaxy`, f.`end_system`, f.`end_planet`, f.`end_type`
+                FROM %%AKS%% a
+                INNER JOIN %%FLEETS%% f ON f.`group` = a.`id`
+                WHERE a.`id` = :acsID
+                ORDER BY f.`id` ASC
+                LIMIT 1;',
+            [':acsID' => $acsID],
+        );
+
+        if (empty($row)) {
+            return null;
+        }
+
+        return [
+            'public_id'  => (string) $row['public_id'],
+            'ankunft'    => (int) $row['ankunft'],
+            'end_galaxy' => (int) $row['end_galaxy'],
+            'end_system' => (int) $row['end_system'],
+            'end_planet' => (int) $row['end_planet'],
+            'end_type'   => (int) $row['end_type'],
+        ];
+    }
+
+    /**
+     * Builds the ACS invitation PM body in the invitee's language with target coordinates, arrival time and Join ACS link.
+     *
+     * @param array{public_id: string, ankunft: int, end_galaxy: int, end_system: int, end_planet: int, end_type: int}|null $context
+     */
+    private function buildAcsInviteMessage(
+        object $targetLang,
+        string $senderName,
+        string $targetTimezone,
+        ?array $context,
+    ): string {
+        $message = $targetLang['fl_player'] . $senderName . $targetLang['fl_acs_invitation_message'];
+        if ($context === null) {
+            return $message;
+        }
+
+        $coords = sprintf('[%d:%d:%d]', $context['end_galaxy'], $context['end_system'], $context['end_planet']);
+        $arrival = $this->viewHelpers()->formatDate($targetLang['php_tdformat'], $context['ankunft'], $targetTimezone);
+        $joinParams = [
+            'galaxy'         => $context['end_galaxy'],
+            'system'         => $context['end_system'],
+            'planet'         => $context['end_planet'],
+            'planettype'     => $context['end_type'],
+            'target_mission' => Mission::Acs->value,
+            'group'          => $context['public_id'],
+        ];
+        $joinUrl = isset($this->router)
+            ? $this->routeUrl('game_fleet_table_show', $joinParams)
+            : './game/fleet?' . http_build_query($joinParams);
+        $joinLabel = $targetLang['type_mission_2'] ?? 'Join ACS';
+
+        return $message
+            . '<br>' . $coords . ' · ' . $arrival
+            . '<br><a href="' . htmlspecialchars($joinUrl, ENT_QUOTES, 'UTF-8') . '">'
+            . htmlspecialchars((string) $joinLabel, ENT_QUOTES, 'UTF-8') . '</a>';
+    }
+
+    /**
      * Invites the player named $newUser to the combat group: refused when unknown, already invited or when either side
      * blocks direct messages; otherwise inserts the participant (USERS_TO_ACS), adds him to $invitedUsers and sends the
      * invitation message in his language.
@@ -338,11 +406,11 @@ class FleetTableController extends AbstractGameController
         $db = $this->db;
 
         $sql = "SELECT `id` FROM %%USERS%% WHERE `universe` = :universe AND `username` = :username;";
-        $newUserID = $db->selectSingle($sql, [
+        $newUserID = (int) $db->selectSingle($sql, [
             ':universe' => $this->universe()->current(),
             ':username' => $newUser,
         ], 'id');
-        $refusal = $this->inviteRefusal((int) $newUserID, $newUser, $invitedUsers);
+        $refusal = $this->inviteRefusal($newUserID, $newUser, $invitedUsers);
         if ($refusal !== null) {
             return $refusal;
         }
@@ -359,9 +427,14 @@ class FleetTableController extends AbstractGameController
 
         // get target player language while sending ACS invite instead of attack owner.
         $GetTargetLang = $this->playerLookup()->getLanguage(null, $newUserID);
+        $targetTimezone = (string) ($USER['timezone'] ?? $this->configs->get()->timezone);
         $inviteTitle = $GetTargetLang['fl_acs_invitation_title'];
-        $inviteMessage = $GetTargetLang['fl_player'] . $USER['username']
-            . $GetTargetLang['fl_acs_invitation_message'];
+        $inviteMessage = $this->buildAcsInviteMessage(
+            $GetTargetLang,
+            $USER['username'],
+            $targetTimezone,
+            $this->loadAcsInviteContext($acsID),
+        );
         $this->playerMessenger()->sendMessage(
             $newUserID,
             $USER['id'],

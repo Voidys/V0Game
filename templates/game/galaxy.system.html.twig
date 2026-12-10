@@ -137,7 +137,8 @@
                     <a href="#" class="galaxy-action" aria-label="{{ LNG.gl_missile_attack }}" data-tip="{{ LNG.gl_missile_attack }}" data-action="missile-form" data-planet="{{ currentPlanet.planet.id }}" data-galaxy="{{ galaxy }}" data-system="{{ system }}" data-position="{{ planet.planet_position }}" data-duration="{{ duration }}" data-type="1">{{ icon('crosshair') }}</a>
                   {% endif %}
                   {% if currentPlanet.action.phalanx %}
-                    <a href="#" class="galaxy-action" aria-label="{{ LNG.gl_phalanx }}" data-tip="{{ LNG.gl_phalanx }}" data-action="popup" data-url="{{ path('game_phalanx_show', {galaxy: galaxy, system: system, planet: planet.planet_position, planettype: 1, _csrf: csrf_token()}) }}" data-width="640">{{ icon('radar') }}</a>
+                    {% set phalanxTip = LNG.gl_phalanx ~ ' (-' ~ pretty_number(constant('PHALANX_DEUTERIUM')) ~ ' ' ~ LNG.tech[903] ~ ')' %}
+                    <a href="#" class="galaxy-action" aria-label="{{ phalanxTip }}" title="{{ phalanxTip }}" data-tip="{{ phalanxTip }}" data-action="popup" data-url="{{ path('game_phalanx_show', {galaxy: galaxy, system: system, planet: planet.planet_position, planettype: 1, _csrf: csrf_token()}) }}" data-width="640">{{ icon('radar') }}</a>
                   {% endif %}
                   {% endif %}
                   {% if canRecycle %}

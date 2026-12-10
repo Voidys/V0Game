@@ -98,17 +98,34 @@
 	}
 </style>
 <section class="panel panel--flush">
-	{{ ui.panel_head(LNG.px_scan_position ~ ' [' ~ galaxy ~ ':' ~ system ~ ':' ~ planet ~ '] (' ~ name ~ ')') }}
+	{% set costLabel = phalanxCost is divisible by(1000) ? (phalanxCost // 1000) ~ 'k' : pretty_number(phalanxCost) %}
+	{% set rescanUrl = path('game_phalanx_show', {galaxy: galaxy, system: system, planet: planet, planettype: 1, _csrf: csrf_token()}) %}
+	{% set headerActions %}
+		<a class="btn btn--sm" href="{{ rescanUrl }}" data-phalanx-rescan data-url="{{ rescanUrl }}">{{ icon('refresh-cw') }}<span>Rescan (-{{ costLabel }} Deut)</span></a>
+	{% endset %}
+	{{ ui.panel_head(LNG.px_scan_position ~ ' [' ~ galaxy ~ ':' ~ system ~ ':' ~ planet ~ '] (' ~ name ~ ')', headerActions) }}
 	<div class="panel__head"><h2>{{ LNG.px_fleet_movement }}</h2><span>{{ LNG.ov_server_time }}: <span class="servertime">{{ servertime }}</span></span></div>
 	<table class="data">
 	{% for index, fleet in fleetTable %}
+	{% set dest = fleet.returning|default(false) ? fleet.origin|default({}) : fleet.target|default({}) %}
+	{% set interceptUrl = path('game_fleet_table_show', {
+		galaxy: dest.galaxy|default(galaxy),
+		system: dest.system|default(system),
+		planet: dest.planet|default(planet),
+		planettype: dest.type|default(1),
+		target_mission: 1
+	}) %}
 	<tr>
 		<td data-time="{{ fleet.returntime }}" class="statictimer ctr"></td>
 		<td id="fleettime_{{ index }}" class="fleets ctr" data-fleet-end-time="{{ fleet.returntime }}" data-fleet-time="{{ fleet.resttime }}">00:00:00</td>
 		<td>{{ fleet.text }}</td>
+		<td class="num nowrap">
+			<button type="button" class="btn btn--sm" data-copy-ts="{{ fleet.arrivalHms }}" data-copy-iso="{{ fleet.arrivalIso }}" title="Copy {{ fleet.arrivalIso }}" aria-label="Copy timestamp {{ fleet.arrivalHms }}">{{ icon('copy') }}<span>{{ fleet.arrivalHms }}</span></button>
+			<a class="btn btn--sm" href="{{ interceptUrl }}" target="_top" title="{{ LNG.type_mission_1|default('Attack') }}">{{ icon('crosshair') }}<span>Intercept</span></a>
+		</td>
 	</tr>
 	{% else %}
-		<tr><td colspan="3" class="empty">{{ icon('radar') }} {{ LNG.px_no_fleet }}</td></tr>
+		<tr><td colspan="4" class="empty">{{ icon('radar') }} {{ LNG.px_no_fleet }}</td></tr>
 	{% endfor %}
 	</table>
 </section>

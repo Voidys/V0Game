@@ -29,15 +29,33 @@
             </span>
           </div>
           {% if umode == 0 %}
-            <form action="{{ path('game_' ~ queuePage ~ '_command') }}" method="post" class="build_form build-queue__action">
-              {% if loop.first %}
-                <input type="hidden" name="cmd" value="cancel">
-              {% else %}
-                <input type="hidden" name="cmd" value="remove">
-                <input type="hidden" name="listid" value="{{ loop.index }}">
+            <div class="build-queue__action control-group">
+              {% if not loop.first and queueLength >= 3 %}
+                {% if loop.index > 2 %}
+                  <form action="{{ path('game_' ~ queuePage ~ '_command') }}" method="post" class="build_form">
+                    <input type="hidden" name="cmd" value="move_up">
+                    <input type="hidden" name="listid" value="{{ loop.index }}">
+                    <button type="submit" class="btn--small" title="↑" aria-label="Move up">↑</button>
+                  </form>
+                {% endif %}
+                {% if not loop.last %}
+                  <form action="{{ path('game_' ~ queuePage ~ '_command') }}" method="post" class="build_form">
+                    <input type="hidden" name="cmd" value="move_down">
+                    <input type="hidden" name="listid" value="{{ loop.index }}">
+                    <button type="submit" class="btn--small" title="↓" aria-label="Move down">↓</button>
+                  </form>
+                {% endif %}
               {% endif %}
-              <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
-            </form>
+              <form action="{{ path('game_' ~ queuePage ~ '_command') }}" method="post" class="build_form">
+                {% if loop.first %}
+                  <input type="hidden" name="cmd" value="cancel">
+                {% else %}
+                  <input type="hidden" name="cmd" value="remove">
+                  <input type="hidden" name="listid" value="{{ loop.index }}">
+                {% endif %}
+                <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
+              </form>
+            </div>
           {% endif %}
           {% if loop.first %}
             <progress id="progressbar" class="build-queue__progress" data-time="{{ List.resttime }}" max="100" value="0"></progress>

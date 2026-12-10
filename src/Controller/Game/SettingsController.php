@@ -32,45 +32,66 @@ use App\Game\Core\Theme;
  */
 class SettingsController extends AbstractGameController
 {
+    /** Session key of the one-time notice shown after saving settings. */
+    private const FLASH_KEY = 'settings_notice';
+
     /**
-     * Settings page of the player: while in vacation mode only the vacation view is rendered, otherwise the options form (display, fleet, notification
-     * settings and the buttons for vacation mode and account deletion).
+     * Settings page of the player: renders the options form (display, fleet, notification settings and the danger zone),
+     * showing a vacation banner with the exit form when vacation mode is active so safe preferences remain editable.
      */
     #[GameRoute('game', 'game/settings', 'settings')]
     public function show(): Response
     {
         $USER = $this->state->USER;
-        $LNG = $this->state->LNG;
-        if ($USER['urlaubs_modus'] == 1) {
-            return $this->render('game/page.settings.vacation.html.twig', [
-                'vacationUntil'       => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $USER['urlaubs_until'], $USER['timezone']),
-                'delete'              => $USER['db_deaktjava'],
-                'canVacationDisbaled' => $USER['urlaubs_until'] < $this->state->runtime->timestamp,
-                'vacationRemaining'   => $this->viewHelpers()->prettyTime(max(0, $USER['urlaubs_until'] - $this->state->runtime->timestamp)),
-                'vacationMinTime'     => $this->viewHelpers()->prettyTime($this->configs->get()->vmode_min_time),
-            ]);
-        } else {
-            $db = $this->db;
-            $sql = "SELECT prioMission1 as 'type_mission_1', prioMission2 as 'type_mission_2', 
+        $session = $this->sessions()->symfonySession();
+        $settingsNotice = $session->get(self::FLASH_KEY);
+        if ($settingsNotice !== null) {
+            $session->remove(self::FLASH_KEY);
+        }
+
+        $sql = "SELECT prioMission1 as 'type_mission_1', prioMission2 as 'type_mission_2', 
             prioMission3 as 'type_mission_3',prioMission4 as 'type_mission_4', 
             prioMission5 as 'type_mission_5',prioMission6 as 'type_mission_6',
             prioMission7 as 'type_mission_7',prioMission8 as 'type_mission_8', 
             prioMission9 as 'type_mission_9', prioMission17 as 'type_mission_17'
             FROM %%USERS_SETTINGS%% WHERE user_id = :userID ;";
-            $missionprios = $db->selectSingle($sql, [
-                ':userID' => $USER['id'],
-            ]);
+        $missionprios = $this->db->selectSingle($sql, [
+            ':userID' => $USER['id'],
+        ]);
 
-            return $this->render('game/page.settings.default.html.twig', [
-                ...$this->selectorOptions(),
-                ...$this->accountSettings($USER),
-                ...$this->galaxyAndSpySettings($USER),
-                ...$this->interfaceSettings($USER),
-                'missionPrios' => $missionprios,
-                ...$this->hangarSettings($USER),
-                ...$this->notificationSettings($USER),
-            ]);
+        return $this->render('game/page.settings.default.html.twig', [
+            'settingsNotice' => $settingsNotice,
+            ...$this->vacationSettings($USER),
+            ...$this->selectorOptions(),
+            ...$this->accountSettings($USER),
+            ...$this->galaxyAndSpySettings($USER),
+            ...$this->interfaceSettings($USER),
+            'missionPrios' => $missionprios,
+            ...$this->hangarSettings($USER),
+            ...$this->notificationSettings($USER),
+        ]);
+    }
+
+    /**
+     * Vacation mode banner data for the settings page when vacation mode is active.
+     *
+     * @param array<string, mixed> $USER
+     * @return array<string, mixed>
+     */
+    private function vacationSettings(array $USER): array
+    {
+        if ((int) $USER['urlaubs_modus'] !== 1) {
+            return ['inVacation' => false];
         }
+
+        $LNG = $this->state->LNG;
+
+        return [
+            'inVacation'          => true,
+            'vacationUntil'       => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $USER['urlaubs_until'], $USER['timezone']),
+            'canVacationDisbaled' => $USER['urlaubs_until'] < $this->state->runtime->timestamp,
+            'vacationRemaining'   => $this->viewHelpers()->prettyTime(max(0, $USER['urlaubs_until'] - $this->state->runtime->timestamp)),
+        ];
     }
 
     /**
@@ -449,7 +470,7 @@ class SettingsController extends AbstractGameController
     }
 
     /**
-     * Saves the settings form (delegates to the settings saving code) and ends with a message.
+     * Saves the settings form (delegates to the settings saving code), stores a flash notice and redirects back to settings.
      */
     #[GameRoute('game', 'game/settings', 'settings', 'send', ['POST'])]
     public function send(): Response
@@ -461,7 +482,9 @@ class SettingsController extends AbstractGameController
             return $this->messageResponse($refused->getMessage(), $this->settingsButton($LNG['sys_back']));
         }
 
-        return $this->messageResponse($LNG['op_options_changed'], $this->settingsButton($LNG['sys_forward']));
+        $this->sessions()->symfonySession()->set(self::FLASH_KEY, (string) $LNG['op_options_changed']);
+
+        return $this->redirectToRoute('game_settings_show');
     }
 
     /**

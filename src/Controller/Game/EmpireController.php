@@ -526,10 +526,12 @@ class EmpireController extends AbstractGameController
             return $this->redirectToRoute('game_empire_show');
         }
         $rows = $this->collectRows($planets, $request);
+        $this->addScript('empire.js');
 
         return $this->render('game/page.empire.collect.html.twig', [
             'request'  => $request,
             'rows'     => $rows,
+            'totals'   => $this->collectTotals($rows),
             'sendable' => count(array_filter($rows, static fn(array $row): bool => $row['status'] === 'ok')),
             'umode'    => (int) $this->state->USER['urlaubs_modus'],
             'result'   => null,
@@ -558,7 +560,7 @@ class EmpireController extends AbstractGameController
                 continue;
             }
             $outcome = $row['status'] === 'ok'
-                ? $dispatcher->send($row['planetRow'], $target, $row['plan'])
+                ? $dispatcher->send($row['planetRow'], $target, $row['plan'], $request['mission'], $request['speed'])
                 : ['ok' => false, 'message' => '', 'arrival' => ''];
             $results[] = ['id' => $row['id'], 'name' => $row['name'], 'coords' => $row['coords'], 'status' => $outcome['ok'] ? 'sent' : ($row['status'] === 'ok' ? 'refused' : $row['status']),
                 'message'      => $outcome['message'], 'arrival' => $outcome['arrival'], 'cargo' => $row['plan']['cargo'] ?? [], 'ships' => $row['plan']['ships'] ?? []];
@@ -590,10 +592,10 @@ class EmpireController extends AbstractGameController
 
     /**
      * Reads the collection form: the destination (one of the player's planets or moons, default the main planet), the
-     * resources to take and the deuterium to keep on every source.
+     * resources to take, mission (Transport or Deploy), flight speed (10..100%) and per-resource keep reserves.
      *
      * @param list<array<string, mixed>> $planets
-     * @return array{target: array<string, mixed>, include: array<int, bool>, keep: int}|null null when the destination is not the player's
+     * @return array{target: array<string, mixed>, include: array<int, bool>, keep: int, keepMap: array<int, int>, mission: int, speed: int}|null
      */
     private function collectRequest(array $planets): ?array
     {
@@ -615,12 +617,55 @@ class EmpireController extends AbstractGameController
         if (!in_array(true, $include, true)) {
             $include = [901 => true, 902 => true, 903 => true];
         }
+        $missionInput = $this->input()->int('mission', Mission::Transport->value);
+        $mission = $missionInput === Mission::Station->value ? Mission::Station->value : Mission::Transport->value;
+        $speedInput = $this->input()->int('speed', 100);
+        $speed = in_array($speedInput, [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], true) ? $speedInput : 100;
+        $keepDeutFallback = max(0, (int) $this->input()->bigNumber('keep'));
+        $keepDeut = isset($this->state->requestInput['keep_deuterium']) && $this->state->requestInput['keep_deuterium'] !== ''
+            ? max(0, (int) $this->input()->bigNumber('keep_deuterium'))
+            : $keepDeutFallback;
+        $keepMap = [
+            901 => max(0, (int) $this->input()->bigNumber('keep_metal')),
+            902 => max(0, (int) $this->input()->bigNumber('keep_crystal')),
+            903 => $keepDeut,
+        ];
 
         return [
             'target'  => $target,
             'include' => $include,
-            'keep'    => max(0, (int) $this->input()->bigNumber('keep')),
+            'keep'    => $keepDeut,
+            'keepMap' => $keepMap,
+            'mission' => $mission,
+            'speed'   => $speed,
         ];
+    }
+
+    /**
+     * Sums planned metal, crystal, deuterium and fuel across all sendable collection rows.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return array{901: int, 902: int, 903: int, fuel: int}
+     */
+    private function collectTotals(array $rows): array
+    {
+        $totals = [
+            901    => 0,
+            902    => 0,
+            903    => 0,
+            'fuel' => 0,
+        ];
+        foreach ($rows as $row) {
+            if ($row['status'] !== 'ok' || !is_array($row['plan'])) {
+                continue;
+            }
+            $totals[901] += (int) ($row['plan']['cargo'][901] ?? 0);
+            $totals[902] += (int) ($row['plan']['cargo'][902] ?? 0);
+            $totals[903] += (int) ($row['plan']['cargo'][903] ?? 0);
+            $totals['fuel'] += (int) ceil((float) ($row['plan']['fuel'] ?? 0));
+        }
+
+        return $totals;
     }
 
     /**
@@ -681,17 +726,26 @@ class EmpireController extends AbstractGameController
         ];
         $distance = $this->fleetFunctions()->getTargetDistance([$planet['galaxy'], $planet['system'], $planet['planet']], [$target['galaxy'], $target['system'], $target['planet']]);
         $speedFactor = $this->fleetFunctions()->getGameSpeedFactor();
-        $duration = function (array $fleet) use ($distance, $speedFactor, $userModel): int {
-            return $this->fleetFunctions()->missionDurationFor(100, $this->fleetFunctions()->fleetMaxSpeedFor($fleet, $userModel), $distance, $speedFactor, $userModel);
+        $speed = (int) ($request['speed'] ?? 100);
+        $duration = function (array $fleet) use ($distance, $speedFactor, $speed, $userModel): int {
+            return $this->fleetFunctions()->missionDurationFor($speed, $this->fleetFunctions()->fleetMaxSpeedFor($fleet, $userModel), $distance, $speedFactor, $userModel);
         };
         $fuelFor = fn(array $fleet): float => $this->fleetFunctions()->fleetConsumptionFor($fleet, $duration($fleet), $distance, $userModel, $speedFactor, startPlanetId: (int) $planet['id']);
 
         if (array_sum($ships) < 1) {
             return 'no_ships';
         }
-        $plan = ResourceCollector::plan($stock, $ships, $capacity, $request['include'], $request['keep'], $fuelFor);
+        $keepMap = $request['keepMap'] ?? [901 => 0, 902 => 0, 903 => (int) ($request['keep'] ?? 0)];
+        $plan = ResourceCollector::plan($stock, $ships, $capacity, $request['include'], $keepMap, $fuelFor);
         if ($plan === null) {
-            return array_sum(array_intersect_key($stock, array_filter($request['include']))) < 1 ? 'no_resources' : 'no_fuel';
+            $available = 0;
+            foreach ([901, 902, 903] as $resId) {
+                if (!empty($request['include'][$resId])) {
+                    $available += max(0, (int) floor($stock[$resId]) - (int) ($keepMap[$resId] ?? 0));
+                }
+            }
+
+            return $available < 1 ? 'no_resources' : 'no_fuel';
         }
         $row['plan'] = $plan;
         $row['duration'] = $duration($plan['ships']);

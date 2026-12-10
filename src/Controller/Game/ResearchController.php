@@ -237,6 +237,41 @@ class ResearchController extends AbstractGameController
     }
 
     /**
+     * Moves a waiting research queue entry at 1-based position $QueueID up (-1) or down (+1) by swapping it with its
+     * neighbor. Never touches slot 0 (actively researching), skips the swap when both entries are the same technology
+     * element so levels stay ascending, and recalculates end timestamps for all waiting entries.
+     */
+    private function moveResearchInQueue(int $QueueID, int $direction): bool
+    {
+        if (empty($this->state->USER['b_tech_queue'])) {
+            return false;
+        }
+
+        $queue = StoredData::decode($this->state->USER['b_tech_queue']);
+        $index = $QueueID - 1;
+        $target = $index + $direction;
+        if ($index < 1 || $target < 1 || !isset($queue[$index], $queue[$target])) {
+            return false;
+        }
+
+        if ((int) $queue[$index][self::QUEUE_ELEMENT_ID] === (int) $queue[$target][self::QUEUE_ELEMENT_ID]) {
+            return false;
+        }
+
+        [$queue[$index], $queue[$target]] = [$queue[$target], $queue[$index]];
+
+        $endTime = $queue[0][self::QUEUE_BUILD_END_TIME];
+        for ($i = 1, $max = count($queue); $i < $max; $i++) {
+            $endTime += $queue[$i][self::QUEUE_ELEMENT_TIME];
+            $queue[$i][self::QUEUE_BUILD_END_TIME] = $endTime;
+        }
+
+        $this->state->USER['b_tech_queue'] = StoredData::encode($queue);
+
+        return true;
+    }
+
+    /**
      * The planet a queued research runs on, with the research network level of its lab (the current planet is taken from the game state).
      *
      * @param int|string $planetId planet id
@@ -599,6 +634,12 @@ class ResearchController extends AbstractGameController
                 break;
             case 'remove':
                 $this->removeResearchFromQueue($ListID);
+                break;
+            case 'move_up':
+                $this->moveResearchInQueue($ListID, -1);
+                break;
+            case 'move_down':
+                $this->moveResearchInQueue($ListID, 1);
                 break;
             case 'insert':
                 $this->addResearchToQueue($elementId);

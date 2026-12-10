@@ -8,6 +8,6 @@
   <a class="tabbar__item" href="{{ path('game_fleet_table_show') }}"{% if tbPage starts with 'fleet' and tbPage != 'fleetdealer' %} aria-current="page"{% endif %}>{{ icon('send') }}<span>{{ LNG.lm_fleet }}</span></a>
   <button type="button" class="tabbar__item" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false">
     {{ icon('menu') }}<span>{{ LNG.ui_menu }}</span>
-    {% if tbAlerts > 0 %}<b class="tabbar__badge">{{ tbAlerts > 99 ? '99+' : tbAlerts }}</b>{% endif %}
+    <b class="tabbar__badge" data-base-alerts="{{ tbAlerts }}"{% if tbAlerts == 0 %} hidden{% endif %}>{{ tbAlerts > 99 ? '99+' : tbAlerts }}</b>
   </button>
 </nav>

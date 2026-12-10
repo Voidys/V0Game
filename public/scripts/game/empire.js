@@ -60,6 +60,26 @@ on(document, 'input', 'input[data-cookie]', (event, input) => {
   visit(window.location.href, { action: 'replace' });
 });
 
+// ------------------------------------------------------------------ resource collector preview select-all
+
+on(document, 'change', 'input[data-collect-toggle-all]', (event, master) => {
+  const table = master.closest('table');
+  if (!table) return;
+  table.querySelectorAll('input[name="sources[]"]').forEach((box) => {
+    box.checked = master.checked;
+  });
+});
+
+on(document, 'change', 'input[name="sources[]"]', (event, box) => {
+  const table = box.closest('table');
+  const master = table?.querySelector('input[data-collect-toggle-all]');
+  if (!master) return;
+  const boxes = Array.from(table.querySelectorAll('input[name="sources[]"]'));
+  const checked = boxes.filter((el) => el.checked).length;
+  master.checked = checked > 0 && checked === boxes.length;
+  master.indeterminate = checked > 0 && checked < boxes.length;
+});
+
 /** Marks the table wrapper `.is-fit` while the table fits its width (then the page scrolls, header row sticks to the top bar); re-checked on resize and when row groups fold. Returns the cleanup. */
 function fitWatch() {
   const wrap = document.querySelector('.table-scroll:has(> .empire-table)');

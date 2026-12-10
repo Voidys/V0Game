@@ -63,17 +63,36 @@ class PhalanxController extends AbstractGameController
         $fleetTableObj->setPhalanxMode();
         $fleetTableObj->setUser($TargetInfo['id_owner']);
         $fleetTableObj->setPlanet($TargetInfo['id']);
-        $fleetTable = $fleetTableObj->renderTable(true);
+        $fleetTable = $this->withArrivalTimestamps($fleetTableObj->renderTable(true), (string) $USER['timezone']);
 
         return $this->render('game/page.phalanx.default.html.twig', [
-            'galaxy'     => $Galaxy,
-            'system'     => $System,
-            'planet'     => $Planet,
-            'name'       => $TargetInfo['name'],
-            'fleetTable' => $fleetTable,
-            'colors'     => $USER['colors'],
-            'servertime' => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
+            'galaxy'      => $Galaxy,
+            'system'      => $System,
+            'planet'      => $Planet,
+            'name'        => $TargetInfo['name'],
+            'fleetTable'  => $fleetTable,
+            'colors'      => $USER['colors'],
+            'phalanxCost' => PHALANX_DEUTERIUM,
+            'servertime'  => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
         ]);
+    }
+
+    /**
+     * Adds formatted player-timezone arrival timestamps (HH:MM:SS and ISO-8601) to each phalanx fleet row for copy-to-clipboard ergonomics.
+     *
+     * @param array<int|string, array<string, mixed>> $fleetTable
+     * @return array<int|string, array<string, mixed>>
+     */
+    private function withArrivalTimestamps(array $fleetTable, string $timezone): array
+    {
+        foreach ($fleetTable as &$row) {
+            $ts = (int) ($row['returntime'] ?? 0);
+            $row['arrivalHms'] = $ts > 0 ? $this->viewHelpers()->formatDate('H:i:s', $ts, $timezone) : '';
+            $row['arrivalIso'] = $ts > 0 ? $this->viewHelpers()->formatDate('Y-m-d\TH:i:s', $ts, $timezone) : '';
+        }
+        unset($row);
+
+        return $fleetTable;
     }
 
     /**

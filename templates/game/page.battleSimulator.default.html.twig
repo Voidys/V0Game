@@ -58,6 +58,7 @@
     shareLoadNoInput: LNG.bs_load_no_input,
     shareLoadInvalid: LNG.bs_load_invalid,
     fleetList: fleetList,
+    fleetSources: fleetSources|default({planets: [], templates: []}),
     urls: {
       moreSlots: path('game_battle_simulator_more_slots'),
       switchSides: path('game_battle_simulator_switch'),
@@ -72,7 +73,30 @@
     </ul>
     {% if slotCount > 0 %}{% for slot in 0..(slotCount - 1) %}
     <div id="tabs-{{ slot }}" class="sim-grid">
-      <section class="panel panel--flush"><table class="sim-table data">
+      <section class="panel panel--flush">
+        {% if slot == 0 and (fleetSources.planets is not empty or fleetSources.templates is not empty) %}
+        <div class="panel__head sim-fleet-loader" data-first-slot-only>
+          <label for="sim-load-fleet">Load fleet from...</label>
+          <select id="sim-load-fleet" data-sim-load-fleet>
+            <option value="">-- Select --</option>
+            {% if fleetSources.planets is not empty %}
+              <optgroup label="{{ LNG.lv_planet|default('Planets') }}">
+                {% for src in fleetSources.planets %}
+                  <option value="{{ src.id }}">{{ src.label }}</option>
+                {% endfor %}
+              </optgroup>
+            {% endif %}
+            {% if fleetSources.templates is not empty %}
+              <optgroup label="{{ LNG.fl_tpl_title|default('Templates') }}">
+                {% for src in fleetSources.templates %}
+                  <option value="{{ src.id }}">{{ src.label }}</option>
+                {% endfor %}
+              </optgroup>
+            {% endif %}
+          </select>
+        </div>
+        {% endif %}
+        <table class="sim-table data">
         {{ _self.sectionHead(LNG.tech[200], slot) }}
         {% for id in fleetList %}
           <tr>

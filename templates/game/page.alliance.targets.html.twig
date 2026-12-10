@@ -10,8 +10,8 @@
 	{{ ui.panel_head(LNG.alt_target_add) }}
 	<form class="panel__body" action="{{ path('game_alliance_target_add') }}" method="post">
 		<div class="row">
-			<label>{{ LNG.alt_galaxy }} <input type="number" inputmode="numeric" name="galaxy" min="1" max="{{ maxGalaxy }}" value="1" required></label>
-			<label>{{ LNG.alt_system }} <input type="number" inputmode="numeric" name="system" min="1" max="{{ maxSystem }}" value="1" required></label>
+			<label>{{ LNG.alt_galaxy }} <input type="text" class="num" inputmode="numeric" pattern="[0-9]+" name="galaxy" value="1" required data-coord-split></label>
+			<label>{{ LNG.alt_system }} <input type="text" class="num" inputmode="numeric" pattern="[0-9]+" name="system" value="1" required data-coord-next="planet"></label>
 			<label>{{ LNG.alt_planet }} <input type="number" inputmode="numeric" name="planet" min="1" max="{{ maxPlanets }}" value="1" required></label>
 			<label>{{ LNG.alt_type }}
 				<select name="planet_type">
@@ -60,6 +60,7 @@
 				{% endif %}
 			</td>
 			<td class="act">
+				<a class="btn btn-sm" href="{{ path('game_fleet_table_show', {galaxy: t.galaxy, system: t.system, planet: t.planet, planettype: 1, target_mission: 6}) }}" title="{{ LNG.type_mission_6|default('Spy')|e('html_attr') }}">{{ icon('scan-eye', LNG.type_mission_6|default('Spy')) }}</a>
 				<a class="btn btn-sm" href="{{ path('game_fleet_table_show', {galaxy: t.galaxy, system: t.system, planet: t.planet, planettype: t.planet_type, target_mission: 1}) }}" title="{{ LNG.alt_attack|e('html_attr') }}">{{ icon('swords', LNG.alt_attack) }}</a>
 				{% if t.claimed_by and (t.claimed_by == selfId or canManage) %}
 				<a class="btn btn-sm" data-method="post" href="{{ path('game_alliance_target_unclaim', {id: t.id}) }}" title="{{ LNG.alt_unclaim|e('html_attr') }}">{{ icon('ban', LNG.alt_unclaim) }}</a>
@@ -76,4 +77,7 @@
 	<p class="empty">{{ LNG.alt_targets_empty }}</p>
 	{% endif %}
 </section>
+{% endblock %}
+{% block script %}
+<script type="module" src="./scripts/game/alliance.js?v={{ asset_version }}"></script>
 {% endblock %}

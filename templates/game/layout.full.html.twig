@@ -47,7 +47,7 @@
 
   <main class="content" id="content" tabindex="-1">
     {% if hostileAlert %}
-      <details class="alert" open role="alert">
+      <details class="alert" open role="alert" data-alert-key="{{ hostileAlert.planetId }}-{{ hostileAlert.arrival|default(hostileAlert.type) }}-{{ hostileAlert.count|default(1) }}">
         <summary class="icon-btn alert__close" aria-label="{{ LNG.shell_attack_hide }}" data-tip="{{ LNG.shell_attack_hide }}">{{ icon('x') }}</summary>
         <div class="alert__body">
           {{ icon('triangle-alert') }}

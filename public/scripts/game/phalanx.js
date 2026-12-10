@@ -1,11 +1,10 @@
-import { qsa, now, getRestTimeFormat, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
+import { qsa, on, now, getRestTimeFormat, setVisibleInterval, clearVisibleInterval, OpenPopup } from '../app/core.js';
 import { env } from '../app/env.js';
 import { onPage } from '../app/page.js';
 
 /**
- * Phalanx scan (page or modal): counts the remaining flight time of every listed fleet down. The page starts the
- * interval in its init (stopped when the page is left); the modal's content is new each time (modal:load), the
- * interval stops by itself once no `.fleets` cell is left in the document.
+ * Phalanx scan (page or modal): counts the remaining flight time of every listed fleet down, handles rescanning
+ * in-place inside a modal or popup window, and copies exact arrival timestamps to the clipboard.
  */
 let timer = 0;
 
@@ -32,6 +31,59 @@ function start() {
   if (!timer) timer = setVisibleInterval(FleetTime, 1000);
   FleetTime();
 }
+
+/** Copies text to clipboard (falling back to a temporary textarea) and flashes brief button feedback. */
+function copyTimestamp(button) {
+  const text = button.dataset.copyTs || button.dataset.copyIso || '';
+  if (!text) return;
+  const flash = () => {
+    const label = button.querySelector('span');
+    if (!label) return;
+    const prev = button.dataset.copyPrev || label.textContent;
+    button.dataset.copyPrev = prev;
+    label.textContent = 'Copied!';
+    clearTimeout(Number(button.dataset.copyTimer || 0));
+    button.dataset.copyTimer = String(setTimeout(() => {
+      label.textContent = prev;
+    }, 1500));
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(flash, () => {
+      fallbackCopyText(text);
+      flash();
+    });
+  } else {
+    fallbackCopyText(text);
+    flash();
+  }
+}
+
+function fallbackCopyText(text) {
+  const el = document.createElement('textarea');
+  el.value = text;
+  el.setAttribute('readonly', '');
+  el.style.position = 'absolute';
+  el.style.left = '-9999px';
+  document.body.appendChild(el);
+  el.select();
+  try {
+    document.execCommand('copy');
+  } finally {
+    document.body.removeChild(el);
+  }
+}
+
+on(document, 'click', '[data-copy-ts]', (event, button) => {
+  event.preventDefault();
+  copyTimestamp(button);
+});
+
+on(document, 'click', '[data-phalanx-rescan]', (event, link) => {
+  if (link.closest('dialog, .modal')) {
+    event.preventDefault();
+    OpenPopup(link.dataset.url || link.href, '', 640);
+  }
+});
 
 onPage(import.meta.url, () => {
   start();

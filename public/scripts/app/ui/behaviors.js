@@ -20,7 +20,7 @@ function warningBanners(signal) {
 }
 
 /** Visits the current page (Turbo; path and query string kept) with `cp=<planet id>`. */
-function gotoPlanet(id) {
+export function gotoPlanet(id) {
   const url = new URL(window.location.href);
   url.searchParams.set('cp', id);
   visit(url.href);

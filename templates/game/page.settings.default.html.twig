@@ -5,8 +5,25 @@
 {% block title %}{{ LNG.lm_options }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.lm_options, 'settings') }}{% endblock %}
 {% block content %}
+	{% if settingsNotice|default(null) %}
+	<div class="panel panel__body" role="status">{{ icon('check') }} {{ settingsNotice }}</div>
+	{% endif %}
+	{% if inVacation|default(false) %}
+	<section class="panel" role="status">
+		{{ ui.panel_head(LNG.op_vacation_mode_active_message, vacationUntil) }}
+		<div class="panel__body"><p class="hint">{% if canVacationDisbaled %}{{ LNG.notif_vac_ended }}{% else %}{{ LNG.notif_vac_remaining|format(vacationRemaining)|raw }}{% endif %} {{ LNG.notif_vac_min|format(vacationMinTime)|raw }}</p></div>
+		<div class="panel__body toolbar">
+			<form action="{{ path('game_settings_toggle_vacation') }}" method="post" class="control-group">
+				<input name="vacation" type="submit" value="{{ LNG.op_end_vacation_mode }}" {% if not canVacationDisbaled %}disabled{% endif %}> <img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="tooltip" data-tooltip-content="{{ LNG.op_activate_vacation_mode_descrip }}">
+			</form>
+		</div>
+	</section>
+	{% endif %}
 	{% if lyraOn and lyraSettings is defined %}{% set lyraBits = {} %}{% for group in lyraSettings.groups %}{% for cat in group %}{% set lyraBits = lyraBits|merge({(cat.key): cat.bit}) %}{% endfor %}{% endfor %}<script type="application/json" id="lyra-presets">{{ {presets: lyraSettings.presets, bits: lyraBits}|json_script }}</script><script type="module" src="./scripts/game/lyra-settings.js?v={{ asset_version }}"></script>{% endif %}
 	<div class="tabs settings-tabs stack" data-tabs="settings">
+	<div class="toolbar settings-search">
+		<input type="search" id="settings-filter" class="settings-filter" placeholder="{{ LNG.sh_search|default('Search') }}…" aria-label="{{ LNG.sh_search|default('Search') }}">
+	</div>
 	<div class="tabs__list segmented" role="tablist" aria-label="{{ LNG.lm_options|e('html_attr') }}">
 		<button type="button" class="tabs__tab" role="tab" id="settings-tab-account" data-tab="account" aria-controls="settings-panel-account" aria-selected="true" tabindex="0">{{ LNG.op_user_data }}</button>
 		<button type="button" class="tabs__tab" role="tab" id="settings-tab-general" data-tab="general" aria-controls="settings-panel-general" aria-selected="false" tabindex="-1">{{ LNG.op_general_settings }}</button>
@@ -271,6 +288,9 @@
 	</section>
 	<section class="panel panel--flush tabs__panel" role="tabpanel" id="settings-panel-colors" aria-labelledby="settings-tab-colors" data-tab="colors" tabindex="0" hidden>
 	{{ ui.panel_head(LNG.own_colors) }}
+	<div class="panel__body toolbar">
+		<button type="button" class="btn-sm" data-action="reset-all-colors">{{ LNG['nt_reset'] }} ({{ LNG.own_colors }})</button>
+	</div>
 	<table class="form-table">
 		<tbody>
 				<tr class="custom-colors-options-1">
@@ -701,10 +721,17 @@
 	<section class="panel tabs__panel" role="tabpanel" id="settings-panel-danger" aria-labelledby="settings-tab-danger" data-tab="danger" tabindex="0" hidden>
 	{{ ui.panel_head(LNG.op_vacation_delete_mode) }}
 	<div class="panel__body toolbar danger-zone" id="danger">
+		{% if inVacation|default(false) %}
+		<p class="hint">{% if canVacationDisbaled %}{{ LNG.notif_vac_ended }}{% else %}{{ LNG.notif_vac_remaining|format(vacationRemaining)|raw }}{% endif %} {{ LNG.notif_vac_min|format(vacationMinTime)|raw }}</p>
+		<form action="{{ path('game_settings_toggle_vacation') }}" method="post" class="control-group">
+			<input name="vacation" type="submit" value="{{ LNG.op_end_vacation_mode }}" {% if not canVacationDisbaled %}disabled{% endif %}> <img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="inline tooltip" data-tooltip-content="{{ LNG.op_activate_vacation_mode_descrip }}">
+		</form>
+		{% else %}
 		<p class="hint">{{ LNG.notif_vac_min|format(vacationMinTime)|raw }} {{ LNG.notif_vac_earliest|format(vacationEarliestEnd)|raw }}</p>
 		<form action="{{ path('game_settings_toggle_vacation') }}" method="post" class="control-group">
 			<input name="vacation" type="submit" class="btn--danger" value="{{ LNG.op_activate_vacation_mode }}" data-confirm="{{ LNG.op_activate_vacation_mode_confirm|e('html_attr') }}"> <img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="inline tooltip" data-tooltip-content="{{ LNG.op_activate_vacation_mode_descrip }}">
 		</form>
+		{% endif %}
 		<form action="{{ path('game_settings_toggle_delete') }}" method="post" class="control-group">
 			<input name="delete" type="submit" class="btn--danger" value="{% if delete %}{{ LNG.op_stop_dlte_account }}{% else %}{{ LNG.op_dlte_account }}{% endif %}"{% if not delete %} data-confirm-danger data-confirm="{{ LNG.op_dlte_account_confirm|e('html_attr') }}"{% endif %} > <img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="inline tooltip" data-tooltip-content="{{ LNG.op_dlte_account_descrip }}">
 		</form>

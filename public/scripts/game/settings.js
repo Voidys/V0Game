@@ -9,7 +9,22 @@ import { onPage } from '../app/page.js';
 registerActions({
   'reset-color': (button) => {
     const input = button.parentNode.querySelector('input');
-    input.value = input.getAttribute('basecolor');
+    const def = input?.dataset.default ?? input?.getAttribute('basecolor');
+    if (input && def) {
+      input.value = def;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  },
+  'reset-all-colors': () => {
+    const panel = document.getElementById('settings-panel-colors');
+    if (!panel) return;
+    panel.querySelectorAll('input[type="color"]').forEach((input) => {
+      const def = input.dataset.default ?? input.getAttribute('basecolor');
+      if (def) {
+        input.value = def;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
   },
 });
 
@@ -93,10 +108,74 @@ function initInvalidTab() {
   }, true);
 }
 
-/** Page init: all three behaviours of the settings page (one onPage per module: a second registration would replace the first). */
+/** Client-side search filter across all settings tabs: reveals matching panels/rows and restores normal tab visibility when cleared. */
+function initSettingsFilter() {
+  const input = document.getElementById('settings-filter');
+  const root = document.querySelector('.settings-tabs');
+  if (!input || !root) return;
+  const panels = [...root.querySelectorAll('.tabs__panel')];
+
+  const restoreTabs = () => {
+    const activeTab = root.querySelector('.tabs__tab[aria-selected="true"]') ?? root.querySelector('.tabs__tab');
+    const activeKey = activeTab?.dataset.tab ?? '';
+    for (const panel of panels) {
+      panel.querySelectorAll('tbody > tr').forEach((row) => { row.hidden = false; });
+      panel.hidden = panel.dataset.tab !== activeKey;
+    }
+  };
+
+  const applyFilter = () => {
+    const query = input.value.trim().toLowerCase();
+    if (!query) {
+      restoreTabs();
+      return;
+    }
+    for (const panel of panels) {
+      const rows = [...panel.querySelectorAll('table.form-table > tbody > tr')];
+      if (!rows.length) {
+        panel.hidden = !panel.textContent.toLowerCase().includes(query);
+        continue;
+      }
+      let visibleCount = 0;
+      let currentHeader = null;
+      let headerHasVisible = false;
+      const flushHeader = () => {
+        if (currentHeader) currentHeader.hidden = !headerHasVisible;
+      };
+      for (const row of rows) {
+        const isHeader = !row.querySelector('td');
+        if (isHeader) {
+          flushHeader();
+          currentHeader = row;
+          headerHasVisible = row.textContent.toLowerCase().includes(query);
+        } else {
+          const match = row.textContent.toLowerCase().includes(query);
+          row.hidden = !match;
+          if (match) {
+            visibleCount++;
+            headerHasVisible = true;
+          }
+        }
+      }
+      flushHeader();
+      panel.hidden = visibleCount === 0;
+    }
+  };
+
+  input.addEventListener('input', applyFilter);
+  root.addEventListener('click', (event) => {
+    if (input.value && event.target instanceof Element && event.target.closest('.tabs__tab')) {
+      input.value = '';
+      root.querySelectorAll('tbody > tr').forEach((row) => { row.hidden = false; });
+    }
+  });
+}
+
+/** Page init: all behaviours of the settings page (one onPage per module: a second registration would replace the first). */
 onPage(import.meta.url, () => {
   initThemePreview();
   const stopDirtyBar = initDirtyBar();
   initInvalidTab();
+  initSettingsFilter();
   return stopDirtyBar;
 });

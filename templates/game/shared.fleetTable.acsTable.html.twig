@@ -16,7 +16,7 @@
 		</div>
 		<div class="panel__body">
 			<h3>{{ LNG.fl_invite_members }}</h3>
-			<input name="username" type="text" class="control-wide">
+			<input name="username" type="text" class="control-wide" data-acs-users="{{ path('game_messages_load_user') }}">
 		</div>
 	</div>
 	<footer class="panel__foot"><input type="submit" value="{{ LNG.fl_continue }}"></footer>

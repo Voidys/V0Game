@@ -160,7 +160,7 @@ final class LyraTest extends GameTestCase
         $shell = $this->visit($this->lyra(LyraCategories::everything()));
         $this->assertSame(['face', 'items', 'briefing', 'history', 'idleUrl', 'idleAfter', 'settingsUrl'], array_keys($shell));
         $this->assertSame('/game_lyra_idle', $shell['idleUrl']);
-        $this->assertSame('/game_settings_show', $shell['settingsUrl']);
+        $this->assertSame('/game_settings_show#tab-general', $shell['settingsUrl']);
         $this->assertSame(Lyra::IDLE_AFTER, $shell['idleAfter']);
         $this->assertSame([], $shell['history']);
         $this->assertLessThanOrEqual(Lyra::MAX_ITEMS, count($shell['items']));
@@ -195,7 +195,7 @@ final class LyraTest extends GameTestCase
         $this->assertSame(['acs_incoming', 'attack'], $this->topics($shell), 'one ACS group is one warning; threats by arrival order of priority then age');
         $acs = array_values(array_filter($shell['items'], static fn(array $item): bool => $item['topic'] === 'acs_incoming'))[0];
         $this->assertContains($acs['countdown'], range(1795, 1800));
-        $this->assertSame('/game_overview_show', $acs['link']['url']);
+        $this->assertSame('/game_overview_show?cp=' . $this->state->PLANET['id'], $acs['link']['url']);
         $this->assertStringContainsString('[' . $this->state->PLANET['galaxy'] . ':', $acs['text']);
         $this->assertSame('threats', $acs['category']);
         $attack = array_values(array_filter($shell['items'], static fn(array $item): bool => $item['topic'] === 'attack'))[0];

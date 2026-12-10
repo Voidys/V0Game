@@ -290,6 +290,12 @@ function start(panel, config) {
       badge.hidden = n === 0;
       badge.textContent = n > 99 ? '99+' : String(n);
     });
+    qsa('.tabbar__badge').forEach((badge) => {
+      const base = Number(badge.dataset.baseAlerts ?? 0) || 0;
+      const sum = base + total;
+      badge.hidden = sum === 0;
+      badge.textContent = sum > 99 ? '99+' : String(sum);
+    });
   };
 
   // ------------------------------------------------------------------------------------ polling

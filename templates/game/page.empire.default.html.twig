@@ -21,10 +21,23 @@
           {% for t in collectTargets %}<option value="{{ t.id }}"{% if t.id == collectDefaultTarget %} selected{% endif %}>{{ t.name }} [{{ t.galaxy }}:{{ t.system }}:{{ t.planet }}]{% if t.type == 3 %} ({{ LNG.fcm_moon }}){% endif %}</option>{% endfor %}
         </select>
       </label>
+      <label>{{ LNG.fl_mission|default('Mission') }}
+        <select name="mission">
+          <option value="3" selected>{{ LNG.type_mission_3|default('Transport') }}</option>
+          <option value="4">{{ LNG.type_mission_4|default('Deploy') }}</option>
+        </select>
+      </label>
+      <label>{{ LNG.fl_speed_title|default('Speed') }}
+        <select name="speed">
+          {% for s in [100, 90, 80, 70, 60, 50, 40, 30, 20, 10] %}<option value="{{ s }}"{% if s == 100 %} selected{% endif %}>{{ s }}%</option>{% endfor %}
+        </select>
+      </label>
       <label><input type="checkbox" name="metal" value="1" checked> {{ LNG.tech[901] }}</label>
       <label><input type="checkbox" name="crystal" value="1" checked> {{ LNG.tech[902] }}</label>
       <label><input type="checkbox" name="deuterium" value="1" checked> {{ LNG.tech[903] }}</label>
-      <label>{{ LNG.emp_collect_keep }} <input type="number" inputmode="numeric" name="keep" value="0" min="0" step="1000" class="num"></label>
+      <label>{{ LNG.emp_collect_keep }} {{ LNG.tech[901] }} <input type="number" inputmode="numeric" name="keep_metal" value="0" min="0" step="1000" class="num"></label>
+      <label>{{ LNG.emp_collect_keep }} {{ LNG.tech[902] }} <input type="number" inputmode="numeric" name="keep_crystal" value="0" min="0" step="1000" class="num"></label>
+      <label>{{ LNG.emp_collect_keep }} {{ LNG.tech[903] }} <input type="number" inputmode="numeric" name="keep_deuterium" value="0" min="0" step="1000" class="num"></label>
       <button type="submit" class="btn--primary">{{ icon('truck') }}<span>{{ LNG.emp_collect_preview }}</span></button>
     </form>
   </section>

@@ -4,6 +4,7 @@
  * tile keep working. All nodes come from clones of the server markup or textContent (no innerHTML).
  */
 import { onPage } from '../app/page.js';
+import { Dialog } from '../app/dialog.js';
 
 const STAT = '.rl-main, .rl-subs li';
 
@@ -125,6 +126,36 @@ function init() {
 			pick.addEventListener('click', () => select(tile));
 		});
 		applyFilter();
+	}
+
+	const bulkForm = root.querySelector('[data-rl-bulk]');
+	const bulkRarity = bulkForm?.querySelector('[data-rl-bulk-rarity]');
+	const bulkBtn = bulkForm?.querySelector('[data-rl-bulk-btn]');
+	if (bulkForm && bulkRarity && bulkBtn) {
+		const bulkMatches = (rarity) => tiles.filter((t) => t.dataset.rarity === rarity && t.dataset.status === 'unequipped' && t.dataset.locked !== '1');
+		const updateBulk = () => {
+			const count = bulkMatches(bulkRarity.value).length;
+			bulkBtn.textContent = `${bulkBtn.dataset.baseLabel} (${count})`;
+			bulkBtn.disabled = count === 0;
+		};
+		bulkRarity.addEventListener('change', updateBulk);
+		updateBulk();
+		let bulkConfirmed = false;
+		bulkForm.addEventListener('submit', (event) => {
+			if (bulkConfirmed) {
+				bulkConfirmed = false;
+				return;
+			}
+			event.preventDefault();
+			const matches = bulkMatches(bulkRarity.value);
+			if (matches.length === 0) return;
+			const label = bulkRarity.options[bulkRarity.selectedIndex]?.textContent ?? bulkRarity.value;
+			Dialog.confirm(`Dismantle ${matches.length} unlocked, unequipped ${label} relic(s)?`, { danger: true }).then((ok) => {
+				if (!ok) return;
+				bulkConfirmed = true;
+				bulkForm.requestSubmit();
+			});
+		});
 	}
 
 	const dialog = root.querySelector('[data-rl-picker]');

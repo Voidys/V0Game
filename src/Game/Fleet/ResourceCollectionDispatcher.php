@@ -26,18 +26,25 @@ class ResourceCollectionDispatcher
     ) {}
 
     /**
-     * Sends the transport from $source to $target.
+     * Sends the collection fleet (Transport or Deploy) from $source to $target at the chosen speed percentage.
      *
      * @param array<string, mixed> $source planet row of the start planet
      * @param array<string, mixed> $target planet row of the destination
      * @param array{ships: array<int, int>, cargo: array<int, int>, capacity: int} $plan from ResourceCollector::plan()
+     * @param int $mission Mission::Transport->value (3) or Mission::Station->value (4)
+     * @param int $speed flight speed percentage (10..100 in steps of 10)
      * @return array{ok: bool, message: string, arrival: string} outcome; arrival = formatted arrival time when sent
      */
-    public function send(array $source, array $target, array $plan): array
-    {
+    public function send(
+        array $source,
+        array $target,
+        array $plan,
+        int   $mission = Mission::Transport->value,
+        int   $speed   = 100,
+    ): array {
         $saved = [$this->state->PLANET, $this->state->requestInput, $this->state->requestPost];
         try {
-            $this->prepare($source, $target, $plan);
+            $this->prepare($source, $target, $plan, $mission, $speed);
             $variables = (new FleetDispatch($this->db, $this->configs, $this->state, $this->dailyCaps))->dispatch();
 
             return [
@@ -62,8 +69,15 @@ class ResourceCollectionDispatcher
      * @param array<string, mixed> $target
      * @param array<string, mixed> $plan
      */
-    private function prepare(array $source, array $target, array $plan): void
-    {
+    private function prepare(
+        array $source,
+        array $target,
+        array $plan,
+        int   $mission = Mission::Transport->value,
+        int   $speed   = 100,
+    ): void {
+        $mission = $mission === Mission::Station->value ? Mission::Station->value : Mission::Transport->value;
+        $speed = in_array($speed, [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], true) ? $speed : 100;
         $token = getRandomString();
         $session = $this->sessions()->load();
         $fleet = is_array($session->fleet) ? $session->fleet : [];
@@ -82,7 +96,7 @@ class ResourceCollectionDispatcher
             'targetPlanet' => (int) $target['planet'],
             'targetType'   => (int) $target['planet_type'],
             'fleetGroup'   => 0,
-            'fleetSpeed'   => 100,
+            'fleetSpeed'   => $speed,
         ];
         $session->fleet = $fleet;
         $session->save();
@@ -90,7 +104,7 @@ class ResourceCollectionDispatcher
         $this->state->PLANET = $source;
         $this->state->requestPost = $this->state->requestInput = [
             'token'     => $token,
-            'mission'   => Mission::Transport->value,
+            'mission'   => $mission,
             'metal'     => $plan['cargo'][901],
             'crystal'   => $plan['cargo'][902],
             'deuterium' => $plan['cargo'][903],

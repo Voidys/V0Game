@@ -13,22 +13,24 @@ final class ResourceCollector
     public const LARGE_CARGO = 203;
 
     /**
-     * Plans one source. The deuterium cargo leaves $keepDeuterium on the planet after the fuel is paid; the cargo has to
-     * fit into the ships' capacity minus the fuel (the dispatch checks exactly that).
+     * Plans one source. Each resource leaves its configured keep reserve on the planet (deuterium after fuel is paid);
+     * the cargo has to fit into the ships' capacity minus the fuel (the dispatch checks exactly that).
      *
      * @param array<int, int|float> $stock resources on the source [901 => metal, 902 => crystal, 903 => deuterium]
      * @param array<int, int|float> $ships cargo ships on the source [203 => large, 202 => small]
      * @param array<int, int|float> $capacity cargo capacity per ship [203 => .., 202 => ..]
      * @param array<int, bool> $include which resources to collect [901 => bool, ...]
+     * @param int|array<int, int> $keep deuterium reserve (int) or per-resource reserves [901 => .., 902 => .., 903 => ..]
      * @param callable(array<int, int>): float $fuelFor deuterium needed to fly the given ships
      * @return array{ships: array<int, int>, cargo: array<int, int>, capacity: int, fuel: float}|null null when there is nothing to send
      */
-    public static function plan(array $stock, array $ships, array $capacity, array $include, int $keepDeuterium, callable $fuelFor): ?array
+    public static function plan(array $stock, array $ships, array $capacity, array $include, int|array $keep, callable $fuelFor): ?array
     {
+        $keepMap = self::normalizeKeep($keep);
         $fuel = 0.0;
         $picked = [];
         for ($round = 0; $round < 5; $round++) {
-            $wanted = self::wanted($stock, $include, $keepDeuterium, $fuel);
+            $wanted = self::wanted($stock, $include, $keepMap, $fuel);
             $picked = self::pickShips(array_sum($wanted) + (int) ceil($fuel), $ships, $capacity);
             if ($picked === []) {
                 return null;
@@ -45,7 +47,7 @@ final class ResourceCollector
         }
 
         $room = self::room($picked, $capacity);
-        $cargo = self::fit(self::wanted($stock, $include, $keepDeuterium, $fuel), (int) floor($room - $fuel));
+        $cargo = self::fit(self::wanted($stock, $include, $keepMap, $fuel), (int) floor($room - $fuel));
 
         return array_sum($cargo) < 1 ? null : [
             'ships'    => $picked,
@@ -56,18 +58,38 @@ final class ResourceCollector
     }
 
     /**
-     * What to take of each resource: everything chosen, deuterium minus the fuel and the reserve.
+     * Normalizes either a legacy deuterium-only integer reserve or a per-resource map into [901, 902, 903].
+     *
+     * @param int|array<int, int> $keep
+     * @return array<int, int>
+     */
+    private static function normalizeKeep(int|array $keep): array
+    {
+        if (is_int($keep)) {
+            return [901 => 0, 902 => 0, 903 => max(0, $keep)];
+        }
+
+        return [
+            901 => max(0, (int) ($keep[901] ?? 0)),
+            902 => max(0, (int) ($keep[902] ?? 0)),
+            903 => max(0, (int) ($keep[903] ?? 0)),
+        ];
+    }
+
+    /**
+     * What to take of each resource: everything chosen minus its keep reserve (and fuel for deuterium).
      *
      * @param array<int, int|float> $stock
      * @param array<int, bool> $include
+     * @param array<int, int> $keep
      * @return array<int, int> [901 => .., 902 => .., 903 => ..]
      */
-    private static function wanted(array $stock, array $include, int $keepDeuterium, float $fuel): array
+    private static function wanted(array $stock, array $include, array $keep, float $fuel): array
     {
         return [
-            901 => empty($include[901]) ? 0 : max(0, (int) floor($stock[901] ?? 0)),
-            902 => empty($include[902]) ? 0 : max(0, (int) floor($stock[902] ?? 0)),
-            903 => empty($include[903]) ? 0 : max(0, (int) floor(($stock[903] ?? 0) - $fuel) - max(0, $keepDeuterium)),
+            901 => empty($include[901]) ? 0 : max(0, (int) floor($stock[901] ?? 0) - $keep[901]),
+            902 => empty($include[902]) ? 0 : max(0, (int) floor($stock[902] ?? 0) - $keep[902]),
+            903 => empty($include[903]) ? 0 : max(0, (int) floor(($stock[903] ?? 0) - $fuel) - $keep[903]),
         ];
     }
 
