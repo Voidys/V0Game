@@ -27,7 +27,13 @@ final class RaidMemory
     {
         $mem = is_array($personality['_raid'] ?? null) ? $personality['_raid'] : [];
 
-        return $mem + ['targets' => [], 'spies' => [], 'attacks' => [], 'cand' => [], 'scouted_at' => 0];
+        return $mem + [
+            'targets'    => [],
+            'spies'      => [],
+            'attacks'    => [],
+            'cand'       => [],
+            'scouted_at' => 0,
+        ];
     }
 
     /**
@@ -98,7 +104,13 @@ final class RaidMemory
     public static function farm(array &$personality, int $planetId, int $userId, string $name, float $loot, int $now): void
     {
         $list = array_values(array_filter((array) ($personality['farm'] ?? []), static fn(array $e): bool => (int) $e['p'] !== $planetId));
-        array_unshift($list, ['p' => $planetId, 'u' => $userId, 'name' => $name, 'loot' => round($loot), 'at' => $now]);
+        array_unshift($list, [
+            'p'    => $planetId,
+            'u'    => $userId,
+            'name' => $name,
+            'loot' => round($loot),
+            'at'   => $now,
+        ]);
         $personality['farm'] = array_slice($list, 0, self::FARM_MAX);
     }
 

@@ -27,7 +27,15 @@ final class LyraBriefingTest extends TestCase
 
     public function testRowsKeepTheOrderAndTheIcons(): void
     {
-        $rows = $this->rows(['resources' => 1234567, 'builds' => 2, 'attacks' => 1, 'expeditions' => 3, 'research' => 1, 'fleets' => 4, 'battles' => 5]);
+        $rows = $this->rows([
+            'resources'   => 1234567,
+            'builds'      => 2,
+            'attacks'     => 1,
+            'expeditions' => 3,
+            'research'    => 1,
+            'fleets'      => 4,
+            'battles'     => 5,
+        ]);
         $this->assertSame(
             ['shield-alert', 'swords', 'compass', 'rocket', 'hammer', 'flask-conical', 'package'],
             array_column($rows, 'icon'),

@@ -191,7 +191,12 @@ class BotsController extends AbstractAdminController
     {
         $LNG = $this->state->LNG;
         $fail = static fn(string $message, int $status = 200): JsonResponse => new JsonResponse(
-            ['ok' => false, 'message' => $message, 'response' => '', 'latency_ms' => 0],
+            [
+                'ok'         => false,
+                'message'    => $message,
+                'response'   => '',
+                'latency_ms' => 0,
+            ],
             $status,
         );
 
@@ -269,10 +274,10 @@ class BotsController extends AbstractAdminController
             return $this->tabUrl('profiles', $id > 0 ? ['edit' => $id] : ['new' => 1]);
         }
         $this->profiles->save([
-            'id' => $id,
-            'name' => $name,
+            'id'          => $id,
+            'name'        => $name,
             'description' => (string) ($post['description'] ?? ''),
-            'settings' => $this->settingsFromPost($post),
+            'settings'    => $this->settingsFromPost($post),
         ]);
         $this->flash($LNG['bot_saved']);
 
@@ -406,39 +411,39 @@ class BotsController extends AbstractAdminController
         }
 
         return [
-            'activity' => array_map('trim', explode(',', (string) ($p['activity'] ?? ''))),
-            'pattern_shift_hours' => $p['pattern_shift_hours'] ?? 0,
-            'pattern_shift_days' => $p['pattern_shift_days'] ?? 0,
-            'check_interval' => [$p['check_interval_min'] ?? 1, $p['check_interval_max'] ?? 1],
-            'session_minutes' => [$p['session_minutes_min'] ?? 1, $p['session_minutes_max'] ?? 1],
-            'actions_per_session' => [$p['actions_per_session_min'] ?? 1, $p['actions_per_session_max'] ?? 1],
-            'weights' => $weights,
-            'expedition_chance' => $p['expedition_chance'] ?? 0,
-            'colonize_chance' => $p['colonize_chance'] ?? 0,
-            'skill_start' => $p['skill_start'] ?? 0,
-            'skill_max' => $p['skill_max'] ?? 0,
-            'skill_gain_per_day' => $p['skill_gain_per_day'] ?? 0,
-            'mistake_chance' => $p['mistake_chance'] ?? 0,
-            'randomness' => $p['randomness'] ?? 0,
-            'llm_advice' => !empty($p['llm_advice']),
-            'reply_chance' => $p['reply_chance'] ?? 0,
-            'alliance_chance' => $p['alliance_chance'] ?? 0,
-            'alliance_join_chance' => $p['alliance_join_chance'] ?? 0,
-            'fleetsave_chance' => $p['fleetsave_chance'] ?? 0,
-            'saving_discipline' => $p['saving_discipline'] ?? 0,
-            'expedition_slots' => $p['expedition_slots'] ?? 0,
-            'buddy_accept_chance' => $p['buddy_accept_chance'] ?? 0,
-            'chat_style' => (string) ($p['chat_style'] ?? ''),
-            'raid_enabled' => !empty($p['raid_enabled']),
-            'raid_chance' => $p['raid_chance'] ?? 0,
-            'scout_range' => $p['scout_range'] ?? 1,
-            'min_profit_ratio' => $p['min_profit_ratio'] ?? 1,
-            'relentless_minutes' => [$p['relentless_min'] ?? 0, $p['relentless_max'] ?? 0],
-            'recall_check_chance' => $p['recall_check_chance'] ?? 0,
+            'activity'                       => array_map('trim', explode(',', (string) ($p['activity'] ?? ''))),
+            'pattern_shift_hours'            => $p['pattern_shift_hours'] ?? 0,
+            'pattern_shift_days'             => $p['pattern_shift_days'] ?? 0,
+            'check_interval'                 => [$p['check_interval_min'] ?? 1, $p['check_interval_max'] ?? 1],
+            'session_minutes'                => [$p['session_minutes_min'] ?? 1, $p['session_minutes_max'] ?? 1],
+            'actions_per_session'            => [$p['actions_per_session_min'] ?? 1, $p['actions_per_session_max'] ?? 1],
+            'weights'                        => $weights,
+            'expedition_chance'              => $p['expedition_chance'] ?? 0,
+            'colonize_chance'                => $p['colonize_chance'] ?? 0,
+            'skill_start'                    => $p['skill_start'] ?? 0,
+            'skill_max'                      => $p['skill_max'] ?? 0,
+            'skill_gain_per_day'             => $p['skill_gain_per_day'] ?? 0,
+            'mistake_chance'                 => $p['mistake_chance'] ?? 0,
+            'randomness'                     => $p['randomness'] ?? 0,
+            'llm_advice'                     => !empty($p['llm_advice']),
+            'reply_chance'                   => $p['reply_chance'] ?? 0,
+            'alliance_chance'                => $p['alliance_chance'] ?? 0,
+            'alliance_join_chance'           => $p['alliance_join_chance'] ?? 0,
+            'fleetsave_chance'               => $p['fleetsave_chance'] ?? 0,
+            'saving_discipline'              => $p['saving_discipline'] ?? 0,
+            'expedition_slots'               => $p['expedition_slots'] ?? 0,
+            'buddy_accept_chance'            => $p['buddy_accept_chance'] ?? 0,
+            'chat_style'                     => (string) ($p['chat_style'] ?? ''),
+            'raid_enabled'                   => !empty($p['raid_enabled']),
+            'raid_chance'                    => $p['raid_chance'] ?? 0,
+            'scout_range'                    => $p['scout_range'] ?? 1,
+            'min_profit_ratio'               => $p['min_profit_ratio'] ?? 1,
+            'relentless_minutes'             => [$p['relentless_min'] ?? 0, $p['relentless_max'] ?? 0],
+            'recall_check_chance'            => $p['recall_check_chance'] ?? 0,
             'max_attacks_per_target_per_day' => $p['max_attacks_per_target_per_day'] ?? 1,
-            'attack_bots' => !empty($p['attack_bots']),
-            'attack_humans' => !empty($p['attack_humans']),
-            'prefer_inactive' => $p['prefer_inactive'] ?? 0,
+            'attack_bots'                    => !empty($p['attack_bots']),
+            'attack_humans'                  => !empty($p['attack_humans']),
+            'prefer_inactive'                => $p['prefer_inactive'] ?? 0,
         ];
     }
 
@@ -458,11 +463,11 @@ class BotsController extends AbstractAdminController
         $session->remove('bots_flash');
 
         $vars = [
-            'tab' => $tab,
-            'csrf' => $this->csrfToken(),
-            'message' => is_array($flash) ? (string) $flash['message'] : '',
+            'tab'       => $tab,
+            'csrf'      => $this->csrfToken(),
+            'message'   => is_array($flash) ? (string) $flash['message'] : '',
             'messageOk' => !is_array($flash) || !empty($flash['ok']),
-            'universe' => $universe,
+            'universe'  => $universe,
         ];
 
         if ($tab === 'providers') {
@@ -490,17 +495,17 @@ class BotsController extends AbstractAdminController
             $name = (string) $row['provider'];
             $hint = (string) ($row['key_hint'] ?? '');
             $providers[$name] = [
-                'provider' => $name,
-                'has_key' => $hint !== '',
-                'key_hint' => $hint,
-                'model' => (string) ($row['model'] ?? ''),
-                'base_url' => (string) ($row['base_url'] ?? ''),
-                'default_url' => (string) ($row['default_url'] ?? ''),
-                'timeout' => (int) ($row['timeout'] ?? LlmClient::TIMEOUT_DEFAULT),
-                'is_active' => !empty($row['is_active']),
-                'model_hint' => (string) ($row['model_hint'] ?? (self::MODEL_HINTS[$name] ?? '')),
-                'last_test_at' => (string) ($row['last_test_at_text'] ?? ''),
-                'last_test_ok' => !empty($row['last_test_ok']),
+                'provider'          => $name,
+                'has_key'           => $hint !== '',
+                'key_hint'          => $hint,
+                'model'             => (string) ($row['model'] ?? ''),
+                'base_url'          => (string) ($row['base_url'] ?? ''),
+                'default_url'       => (string) ($row['default_url'] ?? ''),
+                'timeout'           => (int) ($row['timeout'] ?? LlmClient::TIMEOUT_DEFAULT),
+                'is_active'         => !empty($row['is_active']),
+                'model_hint'        => (string) ($row['model_hint'] ?? (self::MODEL_HINTS[$name] ?? '')),
+                'last_test_at'      => (string) ($row['last_test_at_text'] ?? ''),
+                'last_test_ok'      => !empty($row['last_test_ok']),
                 'last_test_message' => (string) ($row['last_test_message'] ?? ''),
             ];
         }
@@ -515,8 +520,8 @@ class BotsController extends AbstractAdminController
         $vars['capacity'] = $this->capacityVars();
         $vars['jsStrings'] = [
             'testing' => $LNG['bot_testing'],
-            'failed' => $LNG['bot_failed'],
-            'ok' => 'OK',
+            'failed'  => $LNG['bot_failed'],
+            'ok'      => 'OK',
         ];
 
         return $vars;
@@ -537,9 +542,9 @@ class BotsController extends AbstractAdminController
         $need = LlmCapacity::need($bots, $limit, true);
 
         return $need + [
-            'enabled' => $enabled,
+            'enabled'         => $enabled,
             'tokens_per_call' => LlmCapacity::TOKENS_PER_CALL,
-            'tiers' => LlmCapacity::tiers($need['calls_day']),
+            'tiers'           => LlmCapacity::tiers($need['calls_day']),
         ];
     }
 
@@ -579,11 +584,11 @@ class BotsController extends AbstractAdminController
             $settings = $base['settings'] ?? $this->profiles->defaults()['office_worker']['settings'];
             $settings['activity_csv'] = implode(', ', $settings['activity']);
             $editForm = [
-                'id' => (int) ($base['id'] ?? 0),
-                'name' => (string) ($base['name'] ?? ''),
+                'id'          => (int) ($base['id'] ?? 0),
+                'name'        => (string) ($base['name'] ?? ''),
                 'description' => (string) ($base['description'] ?? ''),
-                'is_default' => !empty($base['is_default']),
-                's' => $settings,
+                'is_default'  => !empty($base['is_default']),
+                's'           => $settings,
             ];
         }
         $vars['editForm'] = $editForm;
@@ -609,10 +614,10 @@ class BotsController extends AbstractAdminController
         $log = $this->registry->recentLog($universe, 50);
         $vars += [
             'botsEnabled' => (bool) $this->configs->get($universe)->bots_enabled,
-            'botPresets' => array_values(array_filter(BotPresets::NAMES, static fn(string $n): bool => BotPresets::isPreset($n))),
-            'profiles' => $profiles,
-            'bots' => $bots,
-            'botLog' => $log,
+            'botPresets'  => array_values(array_filter(BotPresets::NAMES, static fn(string $n): bool => BotPresets::isPreset($n))),
+            'profiles'    => $profiles,
+            'bots'        => $bots,
+            'botLog'      => $log,
         ];
 
         return $vars;

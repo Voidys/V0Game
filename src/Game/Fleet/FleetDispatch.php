@@ -60,9 +60,9 @@ class FleetDispatch
     private mixed $config;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database        $db,
+        protected        ConfigRegistry  $configs,
+        protected        Singleton       $state,
         private readonly ?FleetDailyCaps $dailyCaps = null,
     ) {}
 
@@ -311,9 +311,9 @@ class FleetDispatch
                 AND `userID` = :userID
                 AND :maxFleets > (SELECT COUNT(*) FROM %%FLEETS%% WHERE `group` = :acsID);";
             $this->ACSTime = $db->selectSingle($sql, [
-                ':acsID'        => $this->fleetGroup,
-                ':userID'       => $USER['id'],
-                ':maxFleets'    => $this->config->max_fleets_per_acs,
+                ':acsID'     => $this->fleetGroup,
+                ':userID'    => $USER['id'],
+                ':maxFleets' => $this->config->max_fleets_per_acs,
             ], 'ankunft');
 
             if (!empty($this->ACSTime)) {
@@ -325,8 +325,8 @@ class FleetDispatch
                       AND ( :maxParticipants > (SELECT COUNT(DISTINCT `owner`) FROM %%FLEETS%% WHERE `group` = :acsID)
                        OR 1 = (SELECT COUNT(DISTINCT `owner`) FROM %%FLEETS%% WHERE `group` = :acsID AND `owner` = :userID) );";
                 $this->ACSTime = $db->selectSingle($sql, [
-                    ':acsID'        => $this->fleetGroup,
-                    ':userID' => $USER['id'],
+                    ':acsID'           => $this->fleetGroup,
+                    ':userID'          => $USER['id'],
                     ':maxParticipants' => $this->config->max_participants_per_acs,
                 ], 'ankunft');
             }
@@ -406,10 +406,10 @@ class FleetDispatch
                 FROM %%PIRATE_BASES%% 
                 WHERE `universe` = :universe AND `galaxy` = :targetGalaxy AND `system` = :targetSystem AND `id_owner` = :userId;";
             return $db->selectSingle($sql, [
-                ':universe' => $this->universe()->current(),
+                ':universe'     => $this->universe()->current(),
                 ':targetGalaxy' => $this->targetGalaxy,
                 ':targetSystem' => $this->targetSystem,
-                ':userId' => $USER['id'],
+                ':userId'       => $USER['id'],
             ]);
         } else {
             $sql = "SELECT `id`, `id_owner`, `der_metal`, `der_crystal`, `tf_active`, `destruyed`, `ally_deposit`
@@ -417,11 +417,11 @@ class FleetDispatch
                 WHERE `universe` = :universe AND `galaxy` = :targetGalaxy
                   AND `system` = :targetSystem AND `planet` = :targetPlanet AND `planet_type` = :targetType;";
             $row = $db->selectSingle($sql, [
-                ':universe' => $this->universe()->current(),
+                ':universe'     => $this->universe()->current(),
                 ':targetGalaxy' => $this->targetGalaxy,
                 ':targetSystem' => $this->targetSystem,
                 ':targetPlanet' => $this->targetPlanet,
-                ':targetType' => ($this->targetType == 2 ? 1 : $this->targetType),
+                ':targetType'   => ($this->targetType == 2 ? 1 : $this->targetType),
             ]);
             if (empty($row) && $this->targetPlanet <= $this->config->max_planets) {
                 // derelict field or pirate mothership (map content features) on an otherwise empty slot
@@ -465,24 +465,24 @@ class FleetDispatch
 
         if ($this->targetMission == Mission::Colonisation->value || $this->targetMission == Mission::Expedition->value || $this->targetMission == Mission::Trade->value) {
             $this->targetPlayerData = [
-                'id'                    => 0,
-                'onlinetime'            => $this->state->runtime->timestamp,
-                'ally_id'               => 0,
-                'urlaubs_modus'         => 0,
-                'authattack'            => 0,
-                'total_points'          => 0,
-                'rebuild_protection'    => 0,
+                'id'                 => 0,
+                'onlinetime'         => $this->state->runtime->timestamp,
+                'ally_id'            => 0,
+                'urlaubs_modus'      => 0,
+                'authattack'         => 0,
+                'total_points'       => 0,
+                'rebuild_protection' => 0,
             ];
         } elseif (!empty($this->targetPlanetData['npc_kind'])) {
             // derelict field / pirate mothership: no owner, nothing to protect (not a player)
             $this->targetPlayerData = [
-                'id'                    => 0,
-                'onlinetime'            => $this->state->runtime->timestamp,
-                'ally_id'               => 0,
-                'urlaubs_modus'         => 0,
-                'authattack'            => 0,
-                'total_points'          => 0,
-                'rebuild_protection'    => 0,
+                'id'                 => 0,
+                'onlinetime'         => $this->state->runtime->timestamp,
+                'ally_id'            => 0,
+                'urlaubs_modus'      => 0,
+                'authattack'         => 0,
+                'total_points'       => 0,
+                'rebuild_protection' => 0,
             ];
         } elseif ($myPlanet) {
             $this->targetPlayerData = $USER;
@@ -492,7 +492,7 @@ class FleetDispatch
                 LEFT JOIN %%STATPOINTS%% as stat ON stat.`id_owner` = user.`id` AND stat.`stat_type` = '1'
                 WHERE user.`id` = :ownerID;";
 
-            $this->targetPlayerData = $db->selectSingle($sql, [':ownerID'  => $this->targetPlanetData['id_owner']]);
+            $this->targetPlayerData = $db->selectSingle($sql, [':ownerID' => $this->targetPlanetData['id_owner']]);
         }
 
         if (empty($this->targetPlayerData)) {
@@ -680,16 +680,16 @@ class FleetDispatch
                 `marketplace_system`    = :system;';
 
             $db->insert($sql, [
-                ':transaction'          => $this->markettype,
-                ':sellerFleet'          => $id,
-                ':exResType'            => $this->WantedResourceType,
-                ':exResAmount'          => $this->WantedResourceAmount,
-                ':flightTime'           => $this->maxFlightTime * 3600,
-                ':visibility'           => $this->visibility,
-                ':resType'              => $resourceType,
-                ':resAmount'            => $resourceAmount,
-                ':galaxy'               => $this->targetGalaxy,
-                ':system'               => $this->targetSystem,
+                ':transaction' => $this->markettype,
+                ':sellerFleet' => $id,
+                ':exResType'   => $this->WantedResourceType,
+                ':exResAmount' => $this->WantedResourceAmount,
+                ':flightTime'  => $this->maxFlightTime * 3600,
+                ':visibility'  => $this->visibility,
+                ':resType'     => $resourceType,
+                ':resAmount'   => $resourceAmount,
+                ':galaxy'      => $this->targetGalaxy,
+                ':system'      => $this->targetSystem,
             ]);
         }
     }
@@ -716,17 +716,17 @@ class FleetDispatch
         $keyTarget = 'type_planet_short_' . $this->targetType;
         $targetTypeLetter = ' (' . $LNG[$keyTarget] . ')';
         return [
-            'goto'              => 'game_fleet_table_show',
-            'gotoinsec'         => 3,
-            'targetMission'     => $this->targetMission,
-            'distance'          => $this->distance,
-            'consumption'       => $this->consumption,
-            'from'              => $PLANET['galaxy'] . ":" . $PLANET['system'] . ":" . $PLANET['planet'] . $startTypeLetter,
-            'destination'       => $this->targetGalaxy . ":" . $this->targetSystem . ":" . $this->targetPlanet . $targetTypeLetter,
-            'fleetStartTime'    => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->fleetStartTime, $USER['timezone']),
-            'fleetEndTime'      => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->fleetEndTime, $USER['timezone']),
-            'MaxFleetSpeed'     => $this->fleetMaxSpeed,
-            'FleetList'         => $this->fleetArray,
+            'goto'           => 'game_fleet_table_show',
+            'gotoinsec'      => 3,
+            'targetMission'  => $this->targetMission,
+            'distance'       => $this->distance,
+            'consumption'    => $this->consumption,
+            'from'           => $PLANET['galaxy'] . ":" . $PLANET['system'] . ":" . $PLANET['planet'] . $startTypeLetter,
+            'destination'    => $this->targetGalaxy . ":" . $this->targetSystem . ":" . $this->targetPlanet . $targetTypeLetter,
+            'fleetStartTime' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->fleetStartTime, $USER['timezone']),
+            'fleetEndTime'   => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->fleetEndTime, $USER['timezone']),
+            'MaxFleetSpeed'  => $this->fleetMaxSpeed,
+            'FleetList'      => $this->fleetArray,
         ];
     }
 }

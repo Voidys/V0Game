@@ -32,8 +32,8 @@ class Universe
      * before a config exists; the session (emulated universe, admin only) is resolved on demand.
      */
     public function __construct(
-        protected Singleton $state,
-        private ?SessionManager $sessions = null,
+        protected Singleton       $state,
+        private   ?SessionManager $sessions = null,
     ) {}
 
     private function sessionManager(): SessionManager
@@ -92,7 +92,7 @@ class Universe
                 return $this->current();
             }
 
-            $session	= $this->sessionManager()->load();
+            $session = $this->sessionManager()->load();
             if (isset($session->emulatedUniverse)) {
                 $this->setEmulated($session->emulatedUniverse);
             } else {
@@ -112,11 +112,11 @@ class Universe
             throw new Exception('Unknown universe ID: ' . $universeId);
         }
 
-        $session	= $this->sessionManager()->load();
-        $session->emulatedUniverse	= $universeId;
+        $session = $this->sessionManager()->load();
+        $session->emulatedUniverse = $universeId;
         $session->save();
 
-        $this->state->universeEmulated	= $universeId;
+        $this->state->universeEmulated = $universeId;
 
         return true;
     }

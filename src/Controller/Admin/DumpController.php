@@ -57,7 +57,7 @@ class DumpController extends AbstractAdminController
         }
 
         return $this->render('admin/DumpPage.html.twig', [
-            'dumpData'     => $dumpData,
+            'dumpData' => $dumpData,
         ]);
     }
 

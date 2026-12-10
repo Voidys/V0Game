@@ -25,9 +25,9 @@ use Symfony\Component\Routing\Attribute\Route;
 final class GameEntryController
 {
     public function __construct(
-        private readonly GameKernel $kernel,
+        private readonly GameKernel          $kernel,
         private readonly GameResponseFactory $responses,
-        private readonly Installer $installer,
+        private readonly Installer           $installer,
     ) {}
 
     /**

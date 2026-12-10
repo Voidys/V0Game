@@ -78,11 +78,15 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         $this->printMessage($this->state->LNG->format('rl_too_many_requests', $retryAfter));
     }
 
+    /** Shows a game error message page with a link back to the overview (e.g. for an inactive module). */
     protected function printPageError(string $message): never
     {
         // e.g. an inactive module: say what happened and offer the way back
         $this->printMessage($message, [
-            ['url' => $this->router->generate('game_overview_show'), 'label' => $this->state->LNG['lm_overview']],
+            [
+                'url'   => $this->router->generate('game_overview_show'),
+                'label' => $this->state->LNG['lm_overview'],
+            ],
         ]);
     }
 
@@ -112,11 +116,11 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
                     $db->startTransaction();
                     // User row first, then planets: the same order as the
                     // research, Empire, vacation and fleet mission paths.
-                    $sql    = "SELECT * FROM %%USERS%% WHERE id = :userId FOR UPDATE;";
-                    $u   = $db->selectSingle($sql, [
-                        ':userId'   => $this->state->USER['id'],
+                    $sql = "SELECT * FROM %%USERS%% WHERE id = :userId FOR UPDATE;";
+                    $u = $db->selectSingle($sql, [
+                        ':userId' => $this->state->USER['id'],
                     ]);
-                    $sql    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;";
+                    $sql = "SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;";
                     $p = $db->selectSingle($sql, [
                         ':planetId' => $this->state->PLANET['id'],
                     ]);
@@ -241,25 +245,25 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         $tutorialDetails = $this->tutorialDetails();
 
         return [
-            'PlanetSelect' => $PlanetSelect,
-            'planetList' => $this->planetList(),
-            'planetSlots' => $this->planetSlots(),
-            'hostileAlert' => $this->hostileAlert(),
-            'wreckfield' => $badges['wreckfield'],
-            'new_message' => $this->state->USER['messages'],
-            'loginNotice' => $this->newMessagesNotice((int) $this->state->USER['messages']),
-            'userRank' => (int) ($this->state->USER['total_rank'] ?? 0),
-            'userPoints' => (float) ($this->state->USER['total_points'] ?? 0),
-            'new_allyrequests' => $badges['allyRequests'],
+            'PlanetSelect'      => $PlanetSelect,
+            'planetList'        => $this->planetList(),
+            'planetSlots'       => $this->planetSlots(),
+            'hostileAlert'      => $this->hostileAlert(),
+            'wreckfield'        => $badges['wreckfield'],
+            'new_message'       => $this->state->USER['messages'],
+            'loginNotice'       => $this->newMessagesNotice((int) $this->state->USER['messages']),
+            'userRank'          => (int) ($this->state->USER['total_rank'] ?? 0),
+            'userPoints'        => (float) ($this->state->USER['total_points'] ?? 0),
+            'new_allyrequests'  => $badges['allyRequests'],
             'new_buddyrequests' => $badges['buddyRequests'],
-            'open_trades' => $badges['openTrades'],
-            'commit' => $commit,
-            'commitShort' => $commitShort,
-            'vacation' => $vacation === false ? false : new \Twig\Markup((string) $vacation, 'UTF-8'),
-            'delete' => $deletion === false ? false : new \Twig\Markup((string) $deletion, 'UTF-8'),
+            'open_trades'       => $badges['openTrades'],
+            'commit'            => $commit,
+            'commitShort'       => $commitShort,
+            'vacation'          => $vacation === false ? false : new \Twig\Markup((string) $vacation, 'UTF-8'),
+            'delete'            => $deletion === false ? false : new \Twig\Markup((string) $deletion, 'UTF-8'),
             ...$this->planetNavigation($config, $themeSettings, $resourceTable, $avatar),
-            'communityNav' => $this->communityNav(!empty($tutorialDetails['id'] ?? null)),
-            'tutorial' => !$tutorialDetails || empty($tutorialDetails) ? false : $tutorialDetails,
+            'communityNav'  => $this->communityNav(!empty($tutorialDetails['id'] ?? null)),
+            'tutorial'      => !$tutorialDetails || empty($tutorialDetails) ? false : $tutorialDetails,
             'noobInterface' => $this->state->USER['noob_interface'],
             ...$this->chatNavigation($config),
             'voteNav' => $badges['voteNav'],
@@ -365,11 +369,11 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             : !empty($row['wreckfield']);
 
         return [
-            'allyRequests' => $allyId > 0 ? (int) ($row['applies'] ?? 0) + (int) ($row['diplos'] ?? 0) : 0,
+            'allyRequests'  => $allyId > 0 ? (int) ($row['applies'] ?? 0) + (int) ($row['diplos'] ?? 0) : 0,
             'buddyRequests' => (int) ($row['buddies'] ?? 0),
-            'wreckfield' => $wreck,
-            'openTrades' => $hasTrade ? (int) ($row['offers'] ?? 0) : 0,
-            'voteNav' => $hasVote && !empty($row['has_vote']),
+            'wreckfield'    => $wreck,
+            'openTrades'    => $hasTrade ? (int) ($row['offers'] ?? 0) : 0,
+            'voteNav'       => $hasVote && !empty($row['has_vote']),
         ];
     }
 
@@ -401,19 +405,19 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         $PLANET = $this->state->PLANET;
 
         return [
-            'current_pid' => $PLANET['id'],
-            'image' => $PLANET['image'],
-            'planet_style' => $PLANET['planet_style'],
-            'username' => $this->state->USER['username'],
-            'avatar' => $avatar,
-            'resourceTable' => $resourceTable,
-            'shortlyNumber' => $themeSettings['TOPNAV_SHORTLY_NUMBER'] || $this->viewHelpers()->abbreviatedNumbers(),
-            'uni_status' => $config->uni_status,
-            'hasBoard' => true,
-            'hasAdminAccess' => !empty($this->sessions()->load()->adminAccess),
-            'hasRebuildProtection' => $config->rebuild_protection == 1 && $this->state->USER['rebuild_protection'] > 0,
+            'current_pid'            => $PLANET['id'],
+            'image'                  => $PLANET['image'],
+            'planet_style'           => $PLANET['planet_style'],
+            'username'               => $this->state->USER['username'],
+            'avatar'                 => $avatar,
+            'resourceTable'          => $resourceTable,
+            'shortlyNumber'          => $themeSettings['TOPNAV_SHORTLY_NUMBER'] || $this->viewHelpers()->abbreviatedNumbers(),
+            'uni_status'             => $config->uni_status,
+            'hasBoard'               => true,
+            'hasAdminAccess'         => !empty($this->sessions()->load()->adminAccess),
+            'hasRebuildProtection'   => $config->rebuild_protection == 1 && $this->state->USER['rebuild_protection'] > 0,
             'rebuildProtectionUntil' => $this->state->USER['rebuild_protection'] + TIME_24_HOURS * 2 - $this->state->runtime->timestamp,
-            'hasGate' => $PLANET[$this->elements()->column(43)] > 0,
+            'hasGate'                => $PLANET[$this->elements()->column(43)] > 0,
         ];
     }
 
@@ -426,8 +430,8 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
     {
         return [
             'contractsNav' => (bool) ($config->contracts_enabled ?? false),
-            'seasonNav' => (bool) ($config->seasons_enabled ?? false),
-            'bountyNav' => (bool) ($config->bounties_enabled ?? false),
+            'seasonNav'    => (bool) ($config->seasons_enabled ?? false),
+            'bountyNav'    => (bool) ($config->bounties_enabled ?? false),
             'cosmeticsNav' => (bool) ($config->cosmetics_enabled ?? false),
         ];
     }
@@ -445,10 +449,10 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         $alliance = (int) ($this->state->USER['ally_id'] ?? 0) > 0;
 
         return [
-            'chatGlobal' => $global,
-            'chatEnabled' => $this->viewHelpers()->isModuleAvailable(MODULE_CHAT) && ($global || $alliance),
-            'chatAlliance' => $alliance,
-            'chatUserId' => (int) $this->state->USER['id'],
+            'chatGlobal'    => $global,
+            'chatEnabled'   => $this->viewHelpers()->isModuleAvailable(MODULE_CHAT) && ($global || $alliance),
+            'chatAlliance'  => $alliance,
+            'chatUserId'    => (int) $this->state->USER['id'],
             'chatMaxLength' => \App\Community\Chat::MAX_LENGTH,
         ];
     }
@@ -577,21 +581,21 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             $more = $extra[$row['id']] ?? [];
             $build = $this->planetBuildEntry($row, $now);
             $entries[$row['id']] = [
-                'id' => (int) $row['id'],
-                'name' => $row['name'],
-                'galaxy' => (int) $row['galaxy'],
-                'system' => (int) $row['system'],
-                'planet' => (int) $row['planet'],
-                'image' => $row['image'],
-                'style' => (int) $row['planet_style'],
-                'isMoon' => $row['planet_type'] == PlanetType::Moon->value,
-                'current' => (int) $row['id'] === $currentId,
-                'fields' => (int) ($more['field_current'] ?? 0),
+                'id'        => (int) $row['id'],
+                'name'      => $row['name'],
+                'galaxy'    => (int) $row['galaxy'],
+                'system'    => (int) $row['system'],
+                'planet'    => (int) $row['planet'],
+                'image'     => $row['image'],
+                'style'     => (int) $row['planet_style'],
+                'isMoon'    => $row['planet_type'] == PlanetType::Moon->value,
+                'current'   => (int) $row['id'] === $currentId,
+                'fields'    => (int) ($more['field_current'] ?? 0),
                 'fieldsMax' => (int) (($more['field_max'] ?? 0) + floor(($more['terraformer'] ?? 0) * FIELDS_BY_TERRAFORMER) + ($more['moonbase'] ?? 0) * FIELDS_BY_MOONBASIS_LEVEL),
-                'build' => $build,
-                'status' => $this->planetStatus($row, $more, $now),
-                'moon' => null,
-                'lunaId' => (int) ($more['id_luna'] ?? 0),
+                'build'     => $build,
+                'status'    => $this->planetStatus($row, $more, $now),
+                'moon'      => null,
+                'lunaId'    => (int) ($more['id_luna'] ?? 0),
             ];
         }
 
@@ -609,7 +613,11 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         if (!empty($row['b_building']) && !empty($row['b_building_id']) && $row['b_building'] > $now) {
             $queue = \App\Game\Core\StoredData::decode($row['b_building_id']);
             if (!empty($queue[0])) {
-                return ['id' => (int) $queue[0][0], 'level' => (int) $queue[0][1], 'mode' => (string) ($queue[0][4] ?? 'build')];
+                return [
+                    'id'    => (int) $queue[0][0],
+                    'level' => (int) $queue[0][1],
+                    'mode'  => (string) ($queue[0][4] ?? 'build'),
+                ];
             }
         }
 
@@ -641,8 +649,8 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
 
         return [
             'buildIdle' => $buildLeft === null,
-            'shipIdle' => (int) ($more['shipyard'] ?? 0) > 0 ? empty($more['b_hangar_id']) : null,
-            'full' => $full,
+            'shipIdle'  => (int) ($more['shipyard'] ?? 0) > 0 ? empty($more['b_hangar_id']) : null,
+            'full'      => $full,
             'buildLeft' => $buildLeft,
         ];
     }
@@ -658,7 +666,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
 
         return [
             'used' => (int) $positions->currentPlanetCount($this->state->USER),
-            'max' => (int) $positions->maxPlanetCount($this->state->USER),
+            'max'  => (int) $positions->maxPlanetCount($this->state->USER),
         ];
     }
 
@@ -677,20 +685,20 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
                 AND f.mission IN (1, 2, 9, 10) AND f.arrival_time > :now
             ORDER BY f.arrival_time ASC LIMIT 1;";
         $row = $this->db->selectSingle($sql, [
-            ':userId' => $this->state->USER['id'],
+            ':userId'  => $this->state->USER['id'],
             ':outward' => FLEET_OUTWARD,
-            ':now' => $now,
+            ':now'     => $now,
         ]);
         if (empty($row)) {
             return null;
         }
 
         return [
-            'name' => (string) $row['name'],
-            'galaxy' => (int) $row['end_galaxy'],
-            'system' => (int) $row['end_system'],
-            'planet' => (int) $row['end_planet'],
-            'type' => (int) $row['end_type'],
+            'name'      => (string) $row['name'],
+            'galaxy'    => (int) $row['end_galaxy'],
+            'system'    => (int) $row['end_system'],
+            'planet'    => (int) $row['end_planet'],
+            'type'      => (int) $row['end_type'],
             'remaining' => (int) $row['arrival_time'] - $now,
         ];
     }
@@ -855,23 +863,23 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         $config = $this->configs->get();
 
         return [
-            'vmode' => $USER['urlaubs_modus'],
-            'authlevel' => $USER['authlevel'],
+            'vmode'      => $USER['urlaubs_modus'],
+            'authlevel'  => $USER['authlevel'],
             'account_id' => $accountId,
-            'userID' => $USER['id'],
-            'bodyclass' => $this->getWindow(),
-            'game_name' => $config->game_name,
-            'uni_name' => $config->uni_name,
-            'debug' => $config->debug,
-            'version' => $config->version,
-            'date' => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', (int) $now)),
-            'dateMs' => (int) (($now - floor($now)) * 1000),
+            'userID'     => $USER['id'],
+            'bodyclass'  => $this->getWindow(),
+            'game_name'  => $config->game_name,
+            'uni_name'   => $config->uni_name,
+            'debug'      => $config->debug,
+            'version'    => $config->version,
+            'date'       => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', (int) $now)),
+            'dateMs'     => (int) (($now - floor($now)) * 1000),
             // first clock text, so the top bar does not change width when scripts/app/timers.js takes over
-            'serverClock' => $this->clockText((clone $dateTimeUser)->setTimestamp((int) $now)),
+            'serverClock'        => $this->clockText((clone $dateTimeUser)->setTimestamp((int) $now)),
             'isPlayerCardActive' => $this->viewHelpers()->isModuleAvailable(MODULE_PLAYERCARD),
-            'REV' => substr($config->version, -4),
-            'Offset' => $dateTimeUser->getOffset() - $dateTimeServer->getOffset(),
-            'themeSettings' => $THEME->getStyleSettings(),
+            'REV'                => substr($config->version, -4),
+            'Offset'             => $dateTimeUser->getOffset() - $dateTimeServer->getOffset(),
+            'themeSettings'      => $THEME->getStyleSettings(),
         ];
     }
 
@@ -887,7 +895,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
     {
         \App\Routing\PublicCache::withdraw($this->state->request);
         $context = [
-            'message' => $message,
+            'message'         => $message,
             'redirectButtons' => $redirectButtons,
         ];
 
@@ -943,7 +951,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         $sql = "UPDATE %%PLANETS%% SET last_update = :lastUpdateTime WHERE id = :planetId";
         $db->update($sql, [
             ':lastUpdateTime' => $this->state->runtime->timestamp,
-            ':planetId' => $PLANET['id'],
+            ':planetId'       => $PLANET['id'],
         ]);
     }
 
@@ -969,16 +977,16 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         }
 
         return array_replace($data, [
-            'lang'              => $LNG->getLanguage(),
-            'dpath'             => $THEME->getTheme(),
-            'themeCssPath'      => $THEME->getThemeCssPath(),
+            'lang'         => $LNG->getLanguage(),
+            'dpath'        => $THEME->getTheme(),
+            'themeCssPath' => $THEME->getThemeCssPath(),
             // also in fragments (ajax window): page templates read the row counts of the theme
-            'themeSettings'     => $THEME->getStyleSettings(),
-            'basepath'          => $this->state->runtime->protocol . $this->state->runtime->httpHost . $this->state->runtime->httpBase,
-            'TIMEZONESTRING'    => $this->state->USER['timezone'],
-            'signalColors'      => $this->state->USER['signalColors'],
-            'decimalSeparator'  => $this->state->USER['decimal_separator'],
-            'numberSuffixes'    => (new NumberAbbreviation())->suffixesForLang($LNG->getLanguage()),
+            'themeSettings'    => $THEME->getStyleSettings(),
+            'basepath'         => $this->state->runtime->protocol . $this->state->runtime->httpHost . $this->state->runtime->httpBase,
+            'TIMEZONESTRING'   => $this->state->USER['timezone'],
+            'signalColors'     => $this->state->USER['signalColors'],
+            'decimalSeparator' => $this->state->USER['decimal_separator'],
+            'numberSuffixes'   => (new NumberAbbreviation())->suffixesForLang($LNG->getLanguage()),
         ]);
     }
 

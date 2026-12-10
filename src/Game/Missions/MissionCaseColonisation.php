@@ -49,7 +49,7 @@ class MissionCaseColonisation extends MissionFunctions implements MissionInterfa
             WHERE u.`id` = :userId;';
 
         $senderUser = $db->selectSingle($sql, [
-            ':userId'   => $this->_fleet['owner'],
+            ':userId' => $this->_fleet['owner'],
         ]);
 
         $LNG = $this->getLanguage($senderUser['lang']);

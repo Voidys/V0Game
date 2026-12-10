@@ -21,9 +21,9 @@ class AdvancedStatsHandler
     private array $universeOfUser = [];
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -47,10 +47,10 @@ class AdvancedStatsHandler
                 ON DUPLICATE KEY UPDATE statvalue = statvalue + :statvalue";
 
         $this->db->insert($sql, [
-            ':userId'       => $userId,
-            ':universe'     => $universe,
-            ':statkey'      => $statKey->name,
-            ':statvalue'    => $value,
+            ':userId'    => $userId,
+            ':universe'  => $universe,
+            ':statkey'   => $statKey->name,
+            ':statvalue' => $value,
         ]);
         $this->checkAchievements($userId, $statKey);
         $this->engagement ??= new \App\Game\Engagement\EngagementHooks($this->db, $this->configs, $this->state);
@@ -72,10 +72,10 @@ class AdvancedStatsHandler
                 ON DUPLICATE KEY UPDATE statvalue = :statvalue";
 
         $this->db->insert($sql, [
-            ':userId'       => $userId,
-            ':universe'     => $this->playerLookup()->getUniverse($userId),
-            ':statkey'      => $statKey->name,
-            ':statvalue'    => $value,
+            ':userId'    => $userId,
+            ':universe'  => $this->playerLookup()->getUniverse($userId),
+            ':statkey'   => $statKey->name,
+            ':statvalue' => $value,
         ]);
     }
 
@@ -97,10 +97,10 @@ class AdvancedStatsHandler
                 (userId, universe, statkey, statvalue) 
                 VALUES (:userId, :universe, :statkey, :statvalue)";
         $this->db->insert($sql, [
-            ':userId'       => $userId,
-            ':universe'     => $universe,
-            ':statkey'      => $statKey->name,
-            ':statvalue'    => $timestamp,
+            ':userId'    => $userId,
+            ':universe'  => $universe,
+            ':statkey'   => $statKey->name,
+            ':statvalue' => $timestamp,
         ]);
 
         $sql = "SELECT username FROM %%USERS%% WHERE id = :userId";
@@ -110,11 +110,11 @@ class AdvancedStatsHandler
                 (universe, statkey, userId, username, statvalue) 
                 VALUES (:universe, :statkey, :userId, :username, :statvalue)";
         $this->db->insert($sql, [
-            ':universe'     => $universe,
-            ':statkey'      => $statKey->name,
-            ':userId'       => $userId,
-            ':username'     => $username,
-            ':statvalue'    => $timestamp,
+            ':universe'  => $universe,
+            ':statkey'   => $statKey->name,
+            ':userId'    => $userId,
+            ':username'  => $username,
+            ':statvalue' => $timestamp,
         ]);
         $this->checkAchievements($userId, $statKey);
     }
@@ -143,8 +143,8 @@ class AdvancedStatsHandler
                 WHERE userId = :userId AND statkey = :statkey";
 
         return (float) ($this->db->selectSingle($sql, [
-            ':userId'       => $userId,
-            ':statkey'      => $statKey->name,
+            ':userId'  => $userId,
+            ':statkey' => $statKey->name,
         ])['statvalue'] ?? 0);
     }
 
@@ -206,7 +206,7 @@ class AdvancedStatsHandler
                 WHERE userId = :userId";
 
         $result = $this->db->select($sql, [
-            ':userId'       => $userId,
+            ':userId' => $userId,
         ]);
 
         $stats = [];
@@ -408,7 +408,7 @@ class AdvancedStatsHandler
         $unitsMetal = ($elements->find((int) $Element)?->cost->metal ?? 0.0) * $amount;
         $unitsCrystal = ($elements->find((int) $Element)?->cost->crystal ?? 0.0) * $amount;
         $debrisMetal = $unitsMetal * $debrisFactor / 100;
-        $debrisCrystal =  $unitsCrystal * $debrisFactor / 100;
+        $debrisCrystal = $unitsCrystal * $debrisFactor / 100;
 
         $this->increment($user, AdvancedStatsEnum::KBMETAL_REAL, $debrisMetal);
         $this->increment($user, AdvancedStatsEnum::KBCRYSTAL_REAL, $debrisCrystal);

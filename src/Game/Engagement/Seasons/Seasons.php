@@ -100,7 +100,10 @@ final class Seasons extends EngagementFeature
         $attacking = $this->holdingShare($outcome, $this->creditedWithOpponents($attackers, $defenders));
         $defending = $this->holdingShare($outcome, $this->creditedWithOpponents($defenders, $attackers));
         $sides = [
-            [$attacking, ['raider' => $loot, 'warrior' => (float) $outcome->losses->value(BattleSide::Defender)]],
+            [$attacking, [
+                'raider'  => $loot,
+                'warrior' => (float) $outcome->losses->value(BattleSide::Defender),
+            ]],
             [$defending, ['defender' => (float) $outcome->losses->value(BattleSide::Attacker)]],
         ];
         foreach ($sides as [$credited, $values]) {
@@ -182,7 +185,12 @@ final class Seasons extends EngagementFeature
         );
         $result = [];
         foreach ($rows as $index => $row) {
-            $result[] = ['user_id' => (int) $row['user_id'], 'username' => (string) $row['username'], 'score' => (float) $row['score'], 'rank' => $index + 1];
+            $result[] = [
+                'user_id'  => (int) $row['user_id'],
+                'username' => (string) $row['username'],
+                'score'    => (float) $row['score'],
+                'rank'     => $index + 1,
+            ];
         }
 
         return $result;
@@ -198,7 +206,12 @@ final class Seasons extends EngagementFeature
         $own = $this->db->selectSingle(
             'SELECT s.`score` FROM %%ENG_SEASON_SCORES%% s INNER JOIN %%USERS%% u ON u.`id` = s.`user_id`
             WHERE s.`season_id` = :season AND s.`category` = :category AND s.`user_id` = :user AND s.`score` > 0 AND ' . $this->eligibleUserSql() . ';',
-            [':season' => $seasonId, ':category' => $category, ':user' => $userId, ':universe' => $universe],
+            [
+                ':season'   => $seasonId,
+                ':category' => $category,
+                ':user'     => $userId,
+                ':universe' => $universe,
+            ],
             'score',
         );
         if ($own === false || $own === null) {
@@ -208,7 +221,13 @@ final class Seasons extends EngagementFeature
             'SELECT COUNT(*) AS anz FROM %%ENG_SEASON_SCORES%% s INNER JOIN %%USERS%% u ON u.`id` = s.`user_id`
             WHERE s.`season_id` = :season AND s.`category` = :category AND ' . $this->eligibleUserSql() . '
             AND (s.`score` > :score OR (s.`score` = :score AND s.`user_id` < :user));',
-            [':season' => $seasonId, ':category' => $category, ':user' => $userId, ':score' => $own, ':universe' => $universe],
+            [
+                ':season'   => $seasonId,
+                ':category' => $category,
+                ':user'     => $userId,
+                ':score'    => $own,
+                ':universe' => $universe,
+            ],
             'anz',
         );
 
@@ -233,7 +252,11 @@ final class Seasons extends EngagementFeature
             if (!is_array($tops)) {
                 $tops = $this->archiveSeason($universe, (int) $season['id']);
             }
-            $result[] = ['number' => (int) $season['number'], 'ends_at' => (int) $season['ends_at'], 'tops' => $tops];
+            $result[] = [
+                'number'  => (int) $season['number'],
+                'ends_at' => (int) $season['ends_at'],
+                'tops'    => $tops,
+            ];
         }
 
         return $result;
@@ -253,7 +276,10 @@ final class Seasons extends EngagementFeature
                 $tops[$category] = $top;
             }
         }
-        $this->db->update('UPDATE %%ENG_SEASONS%% SET `archive` = :archive WHERE `id` = :id;', [':archive' => json_encode($tops), ':id' => $seasonId]);
+        $this->db->update('UPDATE %%ENG_SEASONS%% SET `archive` = :archive WHERE `id` = :id;', [
+            ':archive' => json_encode($tops),
+            ':id'      => $seasonId,
+        ]);
 
         return $tops;
     }
@@ -421,7 +447,13 @@ final class Seasons extends EngagementFeature
             'INSERT INTO %%ENG_SEASON_SCORES%% (`season_id`, `user_id`, `category`, `score`)
             SELECT `id`, :user, :category, :score FROM %%ENG_SEASONS%% WHERE `id` = :season AND `closed_at` IS NULL
             ON DUPLICATE KEY UPDATE `score` = `score` + :add;',
-            [':season' => $seasonId, ':user' => $userId, ':category' => $category, ':score' => $score, ':add' => $score],
+            [
+                ':season'   => $seasonId,
+                ':user'     => $userId,
+                ':category' => $category,
+                ':score'    => $score,
+                ':add'      => $score,
+            ],
         );
     }
 
@@ -433,7 +465,12 @@ final class Seasons extends EngagementFeature
         try {
             $this->db->insert(
                 'INSERT INTO %%ENG_SEASONS%% (`universe`, `number`, `starts_at`, `ends_at`) VALUES (:universe, :number, :start, :end);',
-                [':universe' => $universe, ':number' => $number, ':start' => $now, ':end' => $now + $days * 86400],
+                [
+                    ':universe' => $universe,
+                    ':number'   => $number,
+                    ':start'    => $now,
+                    ':end'      => $now + $days * 86400,
+                ],
             );
         } catch (\Throwable $e) {
             if (\App\Game\Core\Database::errorNumber($e) !== 1062) {

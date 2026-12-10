@@ -28,7 +28,7 @@ class MissionCaseACS extends MissionFunctions implements MissionInterface
     public function __construct($Fleet, \App\Game\Core\Database $db, \App\Game\Core\ConfigRegistry $configs, \App\Game\Core\Singleton $state)
     {
         parent::__construct($db, $configs, $state);
-        $this->_fleet	= $Fleet;
+        $this->_fleet = $Fleet;
     }
 
     /**

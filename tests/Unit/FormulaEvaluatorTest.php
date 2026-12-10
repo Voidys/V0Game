@@ -57,7 +57,12 @@ final class FormulaEvaluatorTest extends TestCase
     #[DataProvider('expressions')]
     public function testEvaluates(string $formula, mixed $expected): void
     {
-        $variables = ['BuildLevel' => 7, 'BuildTemp' => 50, 'BuildEnergy' => 3, 'BuildLevelFactor' => 10];
+        $variables = [
+            'BuildLevel'       => 7,
+            'BuildTemp'        => 50,
+            'BuildEnergy'      => 3,
+            'BuildLevelFactor' => 10,
+        ];
 
         $result = FormulaEvaluator::evaluate($formula, $variables);
 
@@ -80,11 +85,19 @@ final class FormulaEvaluatorTest extends TestCase
 
         $this->assertSame(
             floor(10 * $level * pow(1.1, $level) * (1.44 - 0.004 * $temp)) * (0.1 * $factor),
-            FormulaEvaluator::evaluate('(floor(10 * $BuildLevel * pow(1.1, $BuildLevel) * (1.44 -0.004 * $BuildTemp)) * (0.1 * $BuildLevelFactor))', ['BuildLevel' => $level, 'BuildTemp' => $temp, 'BuildLevelFactor' => $factor]),
+            FormulaEvaluator::evaluate('(floor(10 * $BuildLevel * pow(1.1, $BuildLevel) * (1.44 -0.004 * $BuildTemp)) * (0.1 * $BuildLevelFactor))', [
+                'BuildLevel'       => $level,
+                'BuildTemp'        => $temp,
+                'BuildLevelFactor' => $factor,
+            ]),
         );
         $this->assertSame(
             30 * $level * pow(1.05 + ($energy * 0.01), $level) * (0.1 * $factor),
-            FormulaEvaluator::evaluate('30 * $BuildLevel * pow(1.05 + ($BuildEnergy * 0.01), $BuildLevel) * (0.1 * $BuildLevelFactor)', ['BuildLevel' => $level, 'BuildEnergy' => $energy, 'BuildLevelFactor' => $factor]),
+            FormulaEvaluator::evaluate('30 * $BuildLevel * pow(1.05 + ($BuildEnergy * 0.01), $BuildLevel) * (0.1 * $BuildLevelFactor)', [
+                'BuildLevel'       => $level,
+                'BuildEnergy'      => $energy,
+                'BuildLevelFactor' => $factor,
+            ]),
         );
     }
 

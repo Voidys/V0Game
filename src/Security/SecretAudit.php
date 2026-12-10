@@ -32,7 +32,7 @@ final class SecretAudit
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
         #[Autowire('%kernel.debug%')]
-        private readonly bool $debug,
+        private readonly bool   $debug,
     ) {}
 
     /** True when the secret is a known public value or too short. */

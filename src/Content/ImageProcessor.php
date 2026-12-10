@@ -21,7 +21,12 @@ final class ImageProcessor
 {
     public const QUALITY = 85;
     public const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
-    private const MIME = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
+    private const MIME = [
+        'image/jpeg' => 'jpg',
+        'image/png'  => 'png',
+        'image/gif'  => 'gif',
+        'image/webp' => 'webp',
+    ];
 
     /**
      * Validates an uploaded image, saves it in $dir (as WebP unless animated) and returns the file name.
@@ -199,7 +204,12 @@ final class ImageProcessor
      */
     public function webpTree(string $root, bool $force = false): array
     {
-        $stats = ['converted' => 0, 'skipped' => 0, 'before' => 0, 'after' => 0];
+        $stats = [
+            'converted' => 0,
+            'skipped'   => 0,
+            'before'    => 0,
+            'after'     => 0,
+        ];
         $files = new \RegexIterator(
             new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS | \FilesystemIterator::FOLLOW_SYMLINKS)),
             '/\.(png|jpe?g|gif)$/i',
@@ -231,10 +241,10 @@ final class ImageProcessor
 
         return match ($mime) {
             // more than one frame (graphic control extension + image descriptor)
-            'image/gif' => preg_match_all('#\x00\x21\xF9\x04.{4}\x00[\x2C\x21]#s', $data) > 1,
+            'image/gif'  => preg_match_all('#\x00\x21\xF9\x04.{4}\x00[\x2C\x21]#s', $data) > 1,
             'image/webp' => str_contains(substr($data, 0, 64), 'ANIM') || str_contains($data, 'ANMF'),
-            'image/png' => str_contains(substr($data, 0, 256), 'acTL'),
-            default => false,
+            'image/png'  => str_contains(substr($data, 0, 256), 'acTL'),
+            default      => false,
         };
     }
 

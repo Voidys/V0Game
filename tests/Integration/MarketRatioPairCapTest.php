@@ -30,13 +30,23 @@ final class MarketRatioPairCapTest extends GameTestCase
             $id = mt_rand(1000000, 99999999);
             $this->db->insert(
                 'INSERT INTO %%LOG_FLEETS%% SET id = :id, `group` = 0, universe = 1, mission = :m, owner = :o, target_owner = 0, start_id = 0, end_id = 0, ships = \'203,1\', arrival_time = 0, hasCanceled = 0, resource_metal = :metal, resource_crystal = 0, resource_deuterium = 0;',
-                [':id' => $id, ':m' => Mission::Trade->value, ':o' => $owner, ':metal' => $cargo],
+                [
+                    ':id'    => $id,
+                    ':m'     => Mission::Trade->value,
+                    ':o'     => $owner,
+                    ':metal' => $cargo,
+                ],
             );
             $fleetIds[] = $id;
         }
         $this->db->insert(
             'INSERT INTO %%TRADES%% SET seller_fleet_id = :s, buyer_fleet_id = :b, buy_time = NOW(), transaction_type = 0, filter_visibility = 0, filter_flighttime = 0, ex_resource_type = 3, ex_resource_amount = :d, resource_type = 1, resource_amount = :m, marketplace_galaxy = 1, marketplace_system = 1;',
-            [':s' => $fleetIds[0], ':b' => $fleetIds[1], ':d' => $deuterium, ':m' => $metal],
+            [
+                ':s' => $fleetIds[0],
+                ':b' => $fleetIds[1],
+                ':d' => $deuterium,
+                ':m' => $metal,
+            ],
         );
     }
 

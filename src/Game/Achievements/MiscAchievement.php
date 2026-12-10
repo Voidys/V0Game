@@ -30,9 +30,9 @@ class MiscAchievement
     private static ?array $repairedKeys = null;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -151,15 +151,15 @@ class MiscAchievement
     {
         $name = $key->name;
         return match (true) {
-            str_starts_with($name, 'RAIDED_') => [74, [AdvancedStatsEnum::RAIDED_METAL, AdvancedStatsEnum::RAIDED_CRYSTAL, AdvancedStatsEnum::RAIDED_DEUTERIUM], 1000000000],
-            str_starts_with($name, 'RECYCLED_') => [75, [AdvancedStatsEnum::RECYCLED_METAL, AdvancedStatsEnum::RECYCLED_CRYSTAL], 1000000000],
-            str_starts_with($name, 'REPAIRED_2') => [76, self::repairedKeys(), 1000],
-            $key === AdvancedStatsEnum::HONORPOINTS => [77, [AdvancedStatsEnum::HONORPOINTS], 1000],
+            str_starts_with($name, 'RAIDED_')              => [74, [AdvancedStatsEnum::RAIDED_METAL, AdvancedStatsEnum::RAIDED_CRYSTAL, AdvancedStatsEnum::RAIDED_DEUTERIUM], 1000000000],
+            str_starts_with($name, 'RECYCLED_')            => [75, [AdvancedStatsEnum::RECYCLED_METAL, AdvancedStatsEnum::RECYCLED_CRYSTAL], 1000000000],
+            str_starts_with($name, 'REPAIRED_2')           => [76, self::repairedKeys(), 1000],
+            $key === AdvancedStatsEnum::HONORPOINTS        => [77, [AdvancedStatsEnum::HONORPOINTS], 1000],
             $key === AdvancedStatsEnum::OUTLAW_ACTIVATIONS => [78, [AdvancedStatsEnum::OUTLAW_ACTIVATIONS], 1],
-            str_starts_with($name, 'FIRST_EXPO_') => [80, self::firstExpoKeys(), count(self::firstExpoKeys())],
-            $key === AdvancedStatsEnum::EXPO_COUNT => [81, [AdvancedStatsEnum::EXPO_COUNT], 1000],
-            $key === AdvancedStatsEnum::EXPO_RES_LARGE => [83, [AdvancedStatsEnum::EXPO_RES_LARGE], 50],
-            default => null,
+            str_starts_with($name, 'FIRST_EXPO_')          => [80, self::firstExpoKeys(), count(self::firstExpoKeys())],
+            $key === AdvancedStatsEnum::EXPO_COUNT         => [81, [AdvancedStatsEnum::EXPO_COUNT], 1000],
+            $key === AdvancedStatsEnum::EXPO_RES_LARGE     => [83, [AdvancedStatsEnum::EXPO_RES_LARGE], 50],
+            default                                        => null,
         };
     }
 
@@ -296,9 +296,9 @@ class MiscAchievement
                 AND (SELECT COUNT(*) FROM %%USERS%% m WHERE m.ally_id = IF(d.owner_1 = :alliance, d.owner_2, d.owner_1)) >= 5;',
             [
                 ':alliance' => $allianceId,
-                ':war' => \App\Game\Enum\DiploType::War->value,
-                ':peace' => \App\Game\Enum\DiploType::Peace->value,
-                ':now' => $this->state->runtime->timestamp,
+                ':war'      => \App\Game\Enum\DiploType::War->value,
+                ':peace'    => \App\Game\Enum\DiploType::Peace->value,
+                ':now'      => $this->state->runtime->timestamp,
             ],
             'c',
         );

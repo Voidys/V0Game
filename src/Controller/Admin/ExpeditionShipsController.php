@@ -66,18 +66,18 @@ class ExpeditionShipsController extends AbstractAdminController
             $config['finders'] = [];
             foreach ($this->elements()->ids('fleet') as $finderShip) {
                 $config['finders'][] = [
-                    'id' => $finderShip,
-                    'label' => $LNG['tech'][$finderShip] ?? $finderShip,
+                    'id'       => $finderShip,
+                    'label'    => $LNG['tech'][$finderShip] ?? $finderShip,
                     'selected' => isset($finderIds[$finderShip]),
                 ];
             }
         }
 
         return $this->render('admin/ExpeditionShips.html.twig', [
-            'universe' => $universe,
+            'universe'      => $universe,
             'findableShips' => $shipConfig,
-            'message' => $message,
-            'messageType' => $messageType,
+            'message'       => $message,
+            'messageType'   => $messageType,
         ]);
     }
 

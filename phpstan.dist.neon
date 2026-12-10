@@ -9,6 +9,8 @@ parameters:
     paths:
         - src
         - tests
+    scanDirectories:
+        - tools/cs
     # constants and global helpers of the game (also loaded by composer "autoload.files")
     bootstrapFiles:
         - src/Game/Support/game_constants.php

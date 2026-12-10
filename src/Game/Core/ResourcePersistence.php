@@ -18,9 +18,9 @@ class ResourcePersistence
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -81,27 +81,27 @@ class ResourcePersistence
         }
 
         return [
-            ':userId'               => $USER['id'],
-            ':planetId'             => $PLANET['id'],
-            ':ecoHash'              => $PLANET['eco_hash'],
-            ':lastUpdateTime'       => $PLANET['last_update'],
-            ':b_building'           => $PLANET['b_building'],
-            ':b_building_id'        => $PLANET['b_building_id'],
-            ':field_current'        => $currentBuildings > 0 ? $currentBuildings : $PLANET['field_current'],
-            ':b_hangar_id'          => $PLANET['b_hangar_id'],
-            ':metal_perhour'        => $PLANET['metal_perhour'],
-            ':crystal_perhour'      => $PLANET['crystal_perhour'],
-            ':deuterium_perhour'    => $PLANET['deuterium_perhour'],
-            ':metal_max'            => $PLANET['metal_max'],
-            ':crystal_max'          => $PLANET['crystal_max'],
-            ':deuterium_max'        => $PLANET['deuterium_max'],
-            ':energy_used'          => $PLANET['energy_used'],
-            ':energy'               => $PLANET['energy'],
-            ':b_hangar'             => $PLANET['b_hangar'],
-            ':b_tech'               => $USER['b_tech'],
-            ':b_tech_id'            => $USER['b_tech_id'],
-            ':b_tech_planet'        => $USER['b_tech_planet'],
-            ':b_tech_queue'         => $USER['b_tech_queue'],
+            ':userId'            => $USER['id'],
+            ':planetId'          => $PLANET['id'],
+            ':ecoHash'           => $PLANET['eco_hash'],
+            ':lastUpdateTime'    => $PLANET['last_update'],
+            ':b_building'        => $PLANET['b_building'],
+            ':b_building_id'     => $PLANET['b_building_id'],
+            ':field_current'     => $currentBuildings > 0 ? $currentBuildings : $PLANET['field_current'],
+            ':b_hangar_id'       => $PLANET['b_hangar_id'],
+            ':metal_perhour'     => $PLANET['metal_perhour'],
+            ':crystal_perhour'   => $PLANET['crystal_perhour'],
+            ':deuterium_perhour' => $PLANET['deuterium_perhour'],
+            ':metal_max'         => $PLANET['metal_max'],
+            ':crystal_max'       => $PLANET['crystal_max'],
+            ':deuterium_max'     => $PLANET['deuterium_max'],
+            ':energy_used'       => $PLANET['energy_used'],
+            ':energy'            => $PLANET['energy'],
+            ':b_hangar'          => $PLANET['b_hangar'],
+            ':b_tech'            => $USER['b_tech'],
+            ':b_tech_id'         => $USER['b_tech_id'],
+            ':b_tech_planet'     => $USER['b_tech_planet'],
+            ':b_tech_queue'      => $USER['b_tech_queue'],
         ];
     }
 
@@ -120,7 +120,12 @@ class ResourcePersistence
     {
         $elements = $this->elements();
 
-        $out = ['columns' => [], 'statsBuild' => [], 'statsRepaired' => [], 'statsFirst' => []];
+        $out = [
+            'columns'       => [],
+            'statsBuild'    => [],
+            'statsRepaired' => [],
+            'statsFirst'    => [],
+        ];
 
         if (!empty($builded)) {
             foreach ($builded as $Element => $Count) {
@@ -259,7 +264,7 @@ class ResourcePersistence
     public function saveLowEnergySince(int $planetId, int $since): void
     {
         $this->db->update('UPDATE %%PLANETS%% SET low_energy_since = :since WHERE id = :planetId;', [
-            ':since' => $since,
+            ':since'    => $since,
             ':planetId' => $planetId,
         ]);
     }
@@ -336,10 +341,10 @@ class ResourcePersistence
     public function saveResources(array $PLANET)
     {
         $params = [
-            ':planetId'             => $PLANET['id'],
-            ':metal'                => $PLANET['metal'],
-            ':crystal'              => $PLANET['crystal'],
-            ':deuterium'            => $PLANET['deuterium'],
+            ':planetId'  => $PLANET['id'],
+            ':metal'     => $PLANET['metal'],
+            ':crystal'   => $PLANET['crystal'],
+            ':deuterium' => $PLANET['deuterium'],
         ];
         $sql = 'UPDATE %%PLANETS%% SET
 		metal = :metal,
@@ -383,10 +388,10 @@ class ResourcePersistence
     public function saveBuilingQueue(array $PLANET)
     {
         $params = [
-            ':planetId'             => $PLANET['id'],
-            ':b_building'           => $PLANET['b_building'],
-            ':b_building_id'        => $PLANET['b_building_id'],
-            ':watch_id'             => $PLANET['watch_id'],
+            ':planetId'      => $PLANET['id'],
+            ':b_building'    => $PLANET['b_building'],
+            ':b_building_id' => $PLANET['b_building_id'],
+            ':watch_id'      => $PLANET['watch_id'],
         ];
         $sql = 'UPDATE %%PLANETS%% SET
         b_building = :b_building,
@@ -405,9 +410,9 @@ class ResourcePersistence
     public function saveShipyardQueue(array $PLANET)
     {
         $params = [
-            ':planetId'             => $PLANET['id'],
-            ':b_hangar_id'          => $PLANET['b_hangar_id'],
-            ':b_hangar'             => $PLANET['b_hangar'],
+            ':planetId'    => $PLANET['id'],
+            ':b_hangar_id' => $PLANET['b_hangar_id'],
+            ':b_hangar'    => $PLANET['b_hangar'],
         ];
         $sql = 'UPDATE %%PLANETS%% SET
         b_hangar_id = :b_hangar_id,

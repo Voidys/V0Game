@@ -13,9 +13,9 @@ use App\Game\Engagement\Events\EventModifiers;
 class PirateSpawnerCronjob extends AbstractCronjobTask
 {
     public function __construct(
-        \App\Game\Core\Database $db,
+        \App\Game\Core\Database       $db,
         \App\Game\Core\ConfigRegistry $configs,
-        \App\Game\Core\Singleton $state,
+        \App\Game\Core\Singleton      $state,
     ) {
         parent::__construct($db, $configs, $state);
         require_once $state->runtime->rootPath . 'config/game.php';
@@ -142,16 +142,16 @@ class PirateSpawnerCronjob extends AbstractCronjobTask
             `der_metal`     = :derMetal,
             `der_crystal`   = :derCrystal;";
         $this->db->insert($sql, [
-            ':idOwner'      => $user['id'],
-            ':universe'     => $targetPlanet['universe'],
-            ':galaxy'       => $targetPlanet['galaxy'],
-            ':system'       => $targetPlanet['system'],
-            ':metal'        => $ress[RESOURCE_METAL],
-            ':crystal'      => $ress[RESOURCE_CRYSTAL],
-            ':deuterium'    => $ress[RESOURCE_DEUT],
-            ':fleetArray'   => $this->fleetFunctions()->serialize($pirateFleet),
-            ':derMetal'     => 0,
-            ':derCrystal'   => 0,
+            ':idOwner'    => $user['id'],
+            ':universe'   => $targetPlanet['universe'],
+            ':galaxy'     => $targetPlanet['galaxy'],
+            ':system'     => $targetPlanet['system'],
+            ':metal'      => $ress[RESOURCE_METAL],
+            ':crystal'    => $ress[RESOURCE_CRYSTAL],
+            ':deuterium'  => $ress[RESOURCE_DEUT],
+            ':fleetArray' => $this->fleetFunctions()->serialize($pirateFleet),
+            ':derMetal'   => 0,
+            ':derCrystal' => 0,
         ]);
     }
 
@@ -163,9 +163,9 @@ class PirateSpawnerCronjob extends AbstractCronjobTask
     private function getPirateRess(array $planets, int $mainPlanetId, bool $mainPlanetOnly, int $hours): array
     {
         $ress = [
-            RESOURCE_METAL => 0,
+            RESOURCE_METAL   => 0,
             RESOURCE_CRYSTAL => 0,
-            RESOURCE_DEUT => 0,
+            RESOURCE_DEUT    => 0,
         ];
         foreach ($planets as $planet) {
             if ($mainPlanetOnly && $planet['id'] != $mainPlanetId) {

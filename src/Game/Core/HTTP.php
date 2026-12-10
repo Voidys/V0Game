@@ -73,13 +73,13 @@ class HTTP
 
     /** same defaults as PHP's setcookie(): no HttpOnly, no SameSite */
     public function sendCookie(
-        string $name,
-        string $value = "",
-        ?int $toTime = null,
-        string $path = '/',
-        ?string $domain = null,
-        bool $secure = false,
-        bool $httpOnly = false,
+        string  $name,
+        string  $value    = "",
+        ?int    $toTime   = null,
+        string  $path     = '/',
+        ?string $domain   = null,
+        bool    $secure   = false,
+        bool    $httpOnly = false,
         ?string $sameSite = null,
     ): void {
         $this->responseHeaders()->setCookie(Cookie::create($name, $value, $toTime ?? 0, $path, $domain, $secure, $httpOnly, false, $sameSite));

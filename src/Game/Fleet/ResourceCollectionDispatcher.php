@@ -19,9 +19,9 @@ class ResourceCollectionDispatcher
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database        $db,
+        protected        ConfigRegistry  $configs,
+        protected        Singleton       $state,
         private readonly ?FleetDailyCaps $dailyCaps = null,
     ) {}
 
@@ -40,7 +40,11 @@ class ResourceCollectionDispatcher
             $this->prepare($source, $target, $plan);
             $variables = (new FleetDispatch($this->db, $this->configs, $this->state, $this->dailyCaps))->dispatch();
 
-            return ['ok' => true, 'message' => '', 'arrival' => (string) $variables['fleetStartTime']];
+            return [
+                'ok'      => true,
+                'message' => '',
+                'arrival' => (string) $variables['fleetStartTime'],
+            ];
         } catch (FleetDispatchRefused $refused) {
             $message = $refused->getMessage() !== '' ? $refused->getMessage() : $this->state->LNG['fl_invalid_mission'];
 
@@ -64,31 +68,31 @@ class ResourceCollectionDispatcher
         $session = $this->sessions()->load();
         $fleet = is_array($session->fleet) ? $session->fleet : [];
         $fleet[$token] = [
-            'ownPlanet' => $source['id'],
-            'time' => $this->state->runtime->timestamp,
-            'fleet' => $plan['ships'],
-            'fleetRoom' => $plan['capacity'],
+            'ownPlanet'           => $source['id'],
+            'time'                => $this->state->runtime->timestamp,
+            'fleet'               => $plan['ships'],
+            'fleetRoom'           => $plan['capacity'],
             'predefinedResources' => ['met' => '', 'krist' => '', 'deut' => ''],
-            'distance' => $this->fleetFunctions()->getTargetDistance(
+            'distance'            => $this->fleetFunctions()->getTargetDistance(
                 [$source['galaxy'], $source['system'], $source['planet']],
                 [$target['galaxy'], $target['system'], $target['planet']],
             ),
             'targetGalaxy' => (int) $target['galaxy'],
             'targetSystem' => (int) $target['system'],
             'targetPlanet' => (int) $target['planet'],
-            'targetType' => (int) $target['planet_type'],
-            'fleetGroup' => 0,
-            'fleetSpeed' => 100,
+            'targetType'   => (int) $target['planet_type'],
+            'fleetGroup'   => 0,
+            'fleetSpeed'   => 100,
         ];
         $session->fleet = $fleet;
         $session->save();
 
         $this->state->PLANET = $source;
         $this->state->requestPost = $this->state->requestInput = [
-            'token' => $token,
-            'mission' => Mission::Transport->value,
-            'metal' => $plan['cargo'][901],
-            'crystal' => $plan['cargo'][902],
+            'token'     => $token,
+            'mission'   => Mission::Transport->value,
+            'metal'     => $plan['cargo'][901],
+            'crystal'   => $plan['cargo'][902],
             'deuterium' => $plan['cargo'][903],
         ];
     }

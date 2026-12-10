@@ -18,7 +18,7 @@ class DeviceLinks
 
     public function __construct(
         protected \App\Game\Core\Database $db,
-        protected string $secret,
+        protected string                  $secret,
     ) {}
 
     /** A new random device id (64 hex characters). */
@@ -44,7 +44,13 @@ class DeviceLinks
         $this->db->insert(
             'INSERT INTO %%USER_DEVICES%% SET `user_id` = :userId, `device_hash` = :hash, `first_seen` = :now, `last_seen` = :now2
             ON DUPLICATE KEY UPDATE `last_seen` = :now3;',
-            [':userId' => $userId, ':hash' => $this->hash($deviceId), ':now' => $now, ':now2' => $now, ':now3' => $now],
+            [
+                ':userId' => $userId,
+                ':hash'   => $this->hash($deviceId),
+                ':now'    => $now,
+                ':now2'   => $now,
+                ':now3'   => $now,
+            ],
         );
     }
 

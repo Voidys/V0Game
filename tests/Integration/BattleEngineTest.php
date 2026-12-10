@@ -28,22 +28,224 @@ final class BattleEngineTest extends GameTestCase
 {
     // GOLDEN-BEGIN
     private const GOLDEN = [
-        'decided core [{"202":10},[0,0,0],{"202":10},[0,0,0]]' => ['won' => 'w', 'rounds' => 7, 'debris' => ['attacker' => [901 => 0.0, 902 => 0.0], 'defender' => [901 => 0.0, 902 => 0.0]], 'unitLost' => ['attacker' => 0, 'defender' => 0], 'wreckfield' => [], 'attackersLeft' => [[202 => 10]], 'defendersLeft' => [[202 => 10]]],
-        'decided per-user books [{"202":10},[0,0,0],{"202":10},[0,0,0]]' => [['attacker' => [1001 => 0], 'defender' => [2001 => 0]], ['attacker' => [1001 => 0], 'defender' => [2001 => 0]]],
-        'decided core [{"207":1000},[0,0,0],{"204":1},[0,0,0]]' => ['won' => 'a', 'rounds' => 2, 'debris' => ['attacker' => [901 => 0.0, 902 => 0.0], 'defender' => [901 => 900.0, 902 => 300.0]], 'unitLost' => ['attacker' => 0, 'defender' => 4000], 'wreckfield' => [], 'attackersLeft' => [[207 => 1000]], 'defendersLeft' => [[]]],
-        'decided per-user books [{"207":1000},[0,0,0],{"204":1},[0,0,0]]' => [['attacker' => [1001 => 0], 'defender' => [2001 => 4000]], ['attacker' => [1001 => 0], 'defender' => [2001 => 50]]],
-        'decided core [{"213":600},[2,2,2],{"203":10,"208":2},[0,0,0]]' => ['won' => 'a', 'rounds' => 2, 'debris' => ['attacker' => [901 => 0.0, 902 => 0.0], 'defender' => [901 => 24000.0, 902 => 30000.0]], 'unitLost' => ['attacker' => 0, 'defender' => 180000], 'wreckfield' => [], 'attackersLeft' => [[213 => 600]], 'defendersLeft' => [[]]],
-        'decided per-user books [{"213":600},[2,2,2],{"203":10,"208":2},[0,0,0]]' => [['attacker' => [1001 => 0], 'defender' => [2001 => 180000]], ['attacker' => [1001 => 0], 'defender' => [2001 => 265000]]],
-        'php seed 42: fleet A' => ['won' => 'a', 'rounds' => 7, 'debris' => ['attacker' => [901 => 66600.0, 902 => 24600.0], 'defender' => [901 => 57000.0, 902 => 27000.0]], 'unitLost' => ['attacker' => 304000, 'defender' => 500000], 'unitLostPerSideAndUser' => ['attacker' => [1001 => 304000], 'defender' => [2001 => 280000]], 'capacityLostPerSideAndUser' => ['attacker' => [1001 => 3700], 'defender' => [2001 => 102500]], 'repaired' => [401 => ['units' => 56.0, 'percent' => 70.0], 402 => ['units' => 22.0, 'percent' => 73.33333333333333]], 'wreckfield' => [], 'attackersLeft' => [[204 => 34, 205 => 36, 207 => 10]], 'defendersLeft' => [[401 => 56.0, 402 => 22.0]]],
-        'php seed 7: fleet A' => ['won' => 'a', 'rounds' => 6, 'debris' => ['attacker' => [901 => 54000.0, 902 => 19800.0], 'defender' => [901 => 57000.0, 902 => 27000.0]], 'unitLost' => ['attacker' => 246000, 'defender' => 500000], 'unitLostPerSideAndUser' => ['attacker' => [1001 => 246000], 'defender' => [2001 => 280000]], 'capacityLostPerSideAndUser' => ['attacker' => [1001 => 3000], 'defender' => [2001 => 102500]], 'repaired' => [401 => ['units' => 51.0, 'percent' => 63.74999999999999], 402 => ['units' => 24.0, 'percent' => 80.0]], 'wreckfield' => [], 'attackersLeft' => [[204 => 46, 205 => 37, 207 => 10]], 'defendersLeft' => [[401 => 51.0, 402 => 24.0]]],
-        'php seed 42: fleet D' => ['won' => 'r', 'rounds' => 7, 'debris' => ['attacker' => [901 => 525000.0, 902 => 190500.0], 'defender' => [901 => 69000.0, 902 => 38400.0]], 'unitLost' => ['attacker' => 2385000, 'defender' => 950000], 'unitLostPerSideAndUser' => ['attacker' => [1001 => 2385000], 'defender' => [2001 => 358000]], 'capacityLostPerSideAndUser' => ['attacker' => [1001 => 56500], 'defender' => [2001 => 5700]], 'repaired' => [401 => ['units' => 116.0, 'percent' => 69.04761904761905], 403 => ['units' => 20.0, 'percent' => 62.5]], 'wreckfield' => [], 'attackersLeft' => [[]], 'defendersLeft' => [[205 => 15, 206 => 6, 401 => 148.0, 403 => 38.0, 404 => 5, 407 => 1]]],
-        'php seed 99: fleet D' => ['won' => 'r', 'rounds' => 6, 'debris' => ['attacker' => [901 => 525000.0, 902 => 190500.0], 'defender' => [901 => 61200.0, 902 => 35100.0]], 'unitLost' => ['attacker' => 2385000, 'defender' => 809000], 'unitLostPerSideAndUser' => ['attacker' => [1001 => 2385000], 'defender' => [2001 => 321000]], 'capacityLostPerSideAndUser' => ['attacker' => [1001 => 56500], 'defender' => [2001 => 4800]], 'repaired' => [401 => ['units' => 98.0, 'percent' => 66.21621621621621], 403 => ['units' => 18.0, 'percent' => 75.0]], 'wreckfield' => [], 'attackersLeft' => [[]], 'defendersLeft' => [[205 => 16, 206 => 7, 401 => 150.0, 403 => 44.0, 404 => 5, 407 => 1]]],
-        'php seed 5: two attacking fleets' => ['won' => 'w', 'rounds' => 7, 'debris' => ['attacker' => [901 => 259500.0, 902 => 89700.0], 'defender' => [901 => 132000.0, 902 => 69000.0]], 'unitLost' => ['attacker' => 1164000, 'defender' => 1610000], 'unitLostPerSideAndUser' => ['attacker' => [1001 => 600000, 1002 => 564000], 'defender' => [2001 => 670000]], 'capacityLostPerSideAndUser' => ['attacker' => [1001 => 17500, 1002 => 12600], 'defender' => [2001 => 12000]], 'repaired' => [401 => ['units' => 160.0, 'percent' => 80.0], 403 => ['units' => 32.0, 'percent' => 64.0], 404 => ['units' => 4, 'percent' => 100]], 'wreckfield' => [], 'attackersLeft' => [[206 => 10, 207 => 19, 211 => 5], [206 => 3]], 'defendersLeft' => [[401 => 160.0, 403 => 32.0, 404 => 5, 407 => 1]]],
+        'decided core [{"202":10},[0,0,0],{"202":10},[0,0,0]]' => ['won' => 'w', 'rounds' => 7, 'debris' => ['attacker' => [
+            901 => 0.0,
+            902 => 0.0,
+        ], 'defender' => [
+            901 => 0.0,
+            902 => 0.0,
+        ]], 'unitLost' => [
+            'attacker' => 0,
+            'defender' => 0,
+        ], 'wreckfield' => [], 'attackersLeft' => [[202 => 10]], 'defendersLeft' => [[202 => 10]]],
+        'decided per-user books [{"202":10},[0,0,0],{"202":10},[0,0,0]]' => [[
+            'attacker' => [1001 => 0],
+            'defender' => [2001 => 0],
+        ], [
+            'attacker' => [1001 => 0],
+            'defender' => [2001 => 0],
+        ]],
+        'decided core [{"207":1000},[0,0,0],{"204":1},[0,0,0]]' => ['won' => 'a', 'rounds' => 2, 'debris' => ['attacker' => [
+            901 => 0.0,
+            902 => 0.0,
+        ], 'defender' => [
+            901 => 900.0,
+            902 => 300.0,
+        ]], 'unitLost' => [
+            'attacker' => 0,
+            'defender' => 4000,
+        ], 'wreckfield' => [], 'attackersLeft' => [[207 => 1000]], 'defendersLeft' => [[]]],
+        'decided per-user books [{"207":1000},[0,0,0],{"204":1},[0,0,0]]' => [[
+            'attacker' => [1001 => 0],
+            'defender' => [2001 => 4000],
+        ], [
+            'attacker' => [1001 => 0],
+            'defender' => [2001 => 50],
+        ]],
+        'decided core [{"213":600},[2,2,2],{"203":10,"208":2},[0,0,0]]' => ['won' => 'a', 'rounds' => 2, 'debris' => ['attacker' => [
+            901 => 0.0,
+            902 => 0.0,
+        ], 'defender' => [
+            901 => 24000.0,
+            902 => 30000.0,
+        ]], 'unitLost' => [
+            'attacker' => 0,
+            'defender' => 180000,
+        ], 'wreckfield' => [], 'attackersLeft' => [[213 => 600]], 'defendersLeft' => [[]]],
+        'decided per-user books [{"213":600},[2,2,2],{"203":10,"208":2},[0,0,0]]' => [[
+            'attacker' => [1001 => 0],
+            'defender' => [2001 => 180000],
+        ], [
+            'attacker' => [1001 => 0],
+            'defender' => [2001 => 265000],
+        ]],
+        'php seed 42: fleet A' => ['won' => 'a', 'rounds' => 7, 'debris' => ['attacker' => [
+            901 => 66600.0,
+            902 => 24600.0,
+        ], 'defender' => [
+            901 => 57000.0,
+            902 => 27000.0,
+        ]], 'unitLost' => [
+            'attacker' => 304000,
+            'defender' => 500000,
+        ], 'unitLostPerSideAndUser' => [
+            'attacker' => [1001 => 304000],
+            'defender' => [2001 => 280000],
+        ], 'capacityLostPerSideAndUser' => [
+            'attacker' => [1001 => 3700],
+            'defender' => [2001 => 102500],
+        ], 'repaired' => [401 => [
+            'units'   => 56.0,
+            'percent' => 70.0,
+        ], 402 => [
+            'units'   => 22.0,
+            'percent' => 73.33333333333333,
+        ]], 'wreckfield' => [], 'attackersLeft' => [[
+            204 => 34,
+            205 => 36,
+            207 => 10,
+        ]], 'defendersLeft' => [[
+            401 => 56.0,
+            402 => 22.0,
+        ]]],
+        'php seed 7: fleet A' => ['won' => 'a', 'rounds' => 6, 'debris' => ['attacker' => [
+            901 => 54000.0,
+            902 => 19800.0,
+        ], 'defender' => [
+            901 => 57000.0,
+            902 => 27000.0,
+        ]], 'unitLost' => [
+            'attacker' => 246000,
+            'defender' => 500000,
+        ], 'unitLostPerSideAndUser' => [
+            'attacker' => [1001 => 246000],
+            'defender' => [2001 => 280000],
+        ], 'capacityLostPerSideAndUser' => [
+            'attacker' => [1001 => 3000],
+            'defender' => [2001 => 102500],
+        ], 'repaired' => [401 => [
+            'units'   => 51.0,
+            'percent' => 63.74999999999999,
+        ], 402 => [
+            'units'   => 24.0,
+            'percent' => 80.0,
+        ]], 'wreckfield' => [], 'attackersLeft' => [[
+            204 => 46,
+            205 => 37,
+            207 => 10,
+        ]], 'defendersLeft' => [[
+            401 => 51.0,
+            402 => 24.0,
+        ]]],
+        'php seed 42: fleet D' => ['won' => 'r', 'rounds' => 7, 'debris' => ['attacker' => [
+            901 => 525000.0,
+            902 => 190500.0,
+        ], 'defender' => [
+            901 => 69000.0,
+            902 => 38400.0,
+        ]], 'unitLost' => [
+            'attacker' => 2385000,
+            'defender' => 950000,
+        ], 'unitLostPerSideAndUser' => [
+            'attacker' => [1001 => 2385000],
+            'defender' => [2001 => 358000],
+        ], 'capacityLostPerSideAndUser' => [
+            'attacker' => [1001 => 56500],
+            'defender' => [2001 => 5700],
+        ], 'repaired' => [401 => [
+            'units'   => 116.0,
+            'percent' => 69.04761904761905,
+        ], 403 => [
+            'units'   => 20.0,
+            'percent' => 62.5,
+        ]], 'wreckfield' => [], 'attackersLeft' => [[]], 'defendersLeft' => [[
+            205 => 15,
+            206 => 6,
+            401 => 148.0,
+            403 => 38.0,
+            404 => 5,
+            407 => 1,
+        ]]],
+        'php seed 99: fleet D' => ['won' => 'r', 'rounds' => 6, 'debris' => ['attacker' => [
+            901 => 525000.0,
+            902 => 190500.0,
+        ], 'defender' => [
+            901 => 61200.0,
+            902 => 35100.0,
+        ]], 'unitLost' => [
+            'attacker' => 2385000,
+            'defender' => 809000,
+        ], 'unitLostPerSideAndUser' => [
+            'attacker' => [1001 => 2385000],
+            'defender' => [2001 => 321000],
+        ], 'capacityLostPerSideAndUser' => [
+            'attacker' => [1001 => 56500],
+            'defender' => [2001 => 4800],
+        ], 'repaired' => [401 => [
+            'units'   => 98.0,
+            'percent' => 66.21621621621621,
+        ], 403 => [
+            'units'   => 18.0,
+            'percent' => 75.0,
+        ]], 'wreckfield' => [], 'attackersLeft' => [[]], 'defendersLeft' => [[
+            205 => 16,
+            206 => 7,
+            401 => 150.0,
+            403 => 44.0,
+            404 => 5,
+            407 => 1,
+        ]]],
+        'php seed 5: two attacking fleets' => ['won' => 'w', 'rounds' => 7, 'debris' => ['attacker' => [
+            901 => 259500.0,
+            902 => 89700.0,
+        ], 'defender' => [
+            901 => 132000.0,
+            902 => 69000.0,
+        ]], 'unitLost' => [
+            'attacker' => 1164000,
+            'defender' => 1610000,
+        ], 'unitLostPerSideAndUser' => ['attacker' => [
+            1001 => 600000,
+            1002 => 564000,
+        ], 'defender' => [2001 => 670000]], 'capacityLostPerSideAndUser' => ['attacker' => [
+            1001 => 17500,
+            1002 => 12600,
+        ], 'defender' => [2001 => 12000]], 'repaired' => [401 => [
+            'units'   => 160.0,
+            'percent' => 80.0,
+        ], 403 => [
+            'units'   => 32.0,
+            'percent' => 64.0,
+        ], 404 => [
+            'units'   => 4,
+            'percent' => 100,
+        ]], 'wreckfield' => [], 'attackersLeft' => [[
+            206 => 10,
+            207 => 19,
+            211 => 5,
+        ], [206 => 3]], 'defendersLeft' => [[
+            401 => 160.0,
+            403 => 32.0,
+            404 => 5,
+            407 => 1,
+        ]]],
     ];
     // GOLDEN-END
 
-    private const FLEET_A = [[204 => 100, 205 => 40, 207 => 10], [5, 3, 4], [202 => 20, 204 => 50, 401 => 80, 402 => 30], [3, 2, 2]];
-    private const FLEET_D = [[206 => 30, 207 => 20, 211 => 5], [8, 6, 7], [205 => 40, 206 => 10, 401 => 200, 403 => 50, 404 => 5, 407 => 1], [7, 7, 8]];
+    private const FLEET_A = [[204 => 100, 205 => 40, 207 => 10], [5, 3, 4], [
+        202 => 20,
+        204 => 50,
+        401 => 80,
+        402 => 30,
+    ], [3, 2, 2]];
+    private const FLEET_D = [[206 => 30, 207 => 20, 211 => 5], [8, 6, 7], [
+        205 => 40,
+        206 => 10,
+        401 => 200,
+        403 => 50,
+        404 => 5,
+        407 => 1,
+    ], [7, 7, 8]];
 
     /**
      * @param array<int, int> $units @param array{0: int, 1: int, 2: int} $tech weapons, shields, armour
@@ -53,8 +255,26 @@ final class BattleEngineTest extends GameTestCase
     private function fleet(int $userId, array $units, array $tech = [0, 0, 0]): array
     {
         return [
-            'fleetDetail' => ['start_galaxy' => 1, 'start_system' => 1, 'start_planet' => 1, 'start_type' => 1, 'end_galaxy' => 1, 'end_system' => 1, 'end_planet' => 1, 'end_type' => 1, 'resource_metal' => 0, 'resource_crystal' => 0, 'resource_deuterium' => 0],
-            'player' => ['id' => $userId, 'username' => 'p' . $userId, 'military_tech' => $tech[0], 'shield_tech' => $tech[1], 'defence_tech' => $tech[2]],
+            'fleetDetail' => [
+                'start_galaxy'       => 1,
+                'start_system'       => 1,
+                'start_planet'       => 1,
+                'start_type'         => 1,
+                'end_galaxy'         => 1,
+                'end_system'         => 1,
+                'end_planet'         => 1,
+                'end_type'           => 1,
+                'resource_metal'     => 0,
+                'resource_crystal'   => 0,
+                'resource_deuterium' => 0,
+            ],
+            'player' => [
+                'id'            => $userId,
+                'username'      => 'p' . $userId,
+                'military_tech' => $tech[0],
+                'shield_tech'   => $tech[1],
+                'defence_tech'  => $tech[2],
+            ],
             'unit' => $units,
         ];
     }
@@ -111,16 +331,16 @@ final class BattleEngineTest extends GameTestCase
         $remaining = static fn(array $fleets): array => array_map(static fn(array $fleet): array => array_filter($fleet['unit']), $fleets);
 
         return [
-            'won' => $result['won'],
-            'rounds' => count($result['rw']),
-            'debris' => $result['debris'],
-            'unitLost' => $result['unitLost'],
-            'unitLostPerSideAndUser' => $result['unitLostPerSideAndUser'],
+            'won'                        => $result['won'],
+            'rounds'                     => count($result['rw']),
+            'debris'                     => $result['debris'],
+            'unitLost'                   => $result['unitLost'],
+            'unitLostPerSideAndUser'     => $result['unitLostPerSideAndUser'],
             'capacityLostPerSideAndUser' => $result['transportCapacityLostPerSideAndUser'],
-            'repaired' => $result['repaired'],
-            'wreckfield' => $result['wreckfield'],
-            'attackersLeft' => $remaining($attackers),
-            'defendersLeft' => $remaining($defenders),
+            'repaired'                   => $result['repaired'],
+            'wreckfield'                 => $result['wreckfield'],
+            'attackersLeft'              => $remaining($attackers),
+            'defendersLeft'              => $remaining($defenders),
         ];
     }
 
@@ -139,7 +359,10 @@ final class BattleEngineTest extends GameTestCase
         // one battleship wall against a single light fighter: it dies in round 1, no losses for the attacker
         yield 'overwhelming: 1000 battleships vs 1 light fighter' => [[[207 => 1000], [0, 0, 0], [204 => 1], [0, 0, 0]]];
         // a harmless transport convoy against a big warfleet: every defender dies, the attacker loses nothing
-        yield 'one-sided: 600 destroyers vs 10 large cargo + 2 colony ships' => [[[213 => 600], [2, 2, 2], [203 => 10, 208 => 2], [0, 0, 0]]];
+        yield 'one-sided: 600 destroyers vs 10 large cargo + 2 colony ships' => [[[213 => 600], [2, 2, 2], [
+            203 => 10,
+            208 => 2,
+        ], [0, 0, 0]]];
     }
 
     /**
@@ -153,7 +376,11 @@ final class BattleEngineTest extends GameTestCase
 
         $this->assertEqualsWithDelta($php, $rust, 1e-6, 'the engines decided the fight differently');
         $name = json_encode($setup);
-        $core = array_diff_key($php, ['repaired' => 1, 'unitLostPerSideAndUser' => 1, 'capacityLostPerSideAndUser' => 1]);
+        $core = array_diff_key($php, [
+            'repaired'                   => 1,
+            'unitLostPerSideAndUser'     => 1,
+            'capacityLostPerSideAndUser' => 1,
+        ]);
         $this->goldenAssert('decided core ' . $name, $core);
         $this->goldenAssert('decided per-user books ' . $name, [$php['unitLostPerSideAndUser'], $php['capacityLostPerSideAndUser']]);
     }

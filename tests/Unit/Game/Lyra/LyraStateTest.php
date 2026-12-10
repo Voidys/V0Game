@@ -19,7 +19,12 @@ final class LyraStateTest extends TestCase
         $state->pages = ['page_galaxy'];
         $state->remember('f7');
         $state->enqueue('transport', ['Home [1:1:1]'], 1000);
-        $state->last = ['items' => [['text' => 'x', 'category' => 'economy']], 'briefing' => null, 'path' => '/game', 'at' => 5];
+        $state->last = [
+            'items'    => [['text' => 'x', 'category' => 'economy']],
+            'briefing' => null,
+            'path'     => '/game',
+            'at'       => 5,
+        ];
         $state->history = [['text' => 'y', 'category' => 'combat', 'at' => 3]];
         $state->tracked = ['b1' => ['end' => 9, 'label' => 'Mine 3']];
         $state->away = ['battles' => 2];
@@ -84,7 +89,11 @@ final class LyraStateTest extends TestCase
         $state->archiveLast();
         $this->assertSame([], $state->history);
         for ($i = 1; $i <= 8; ++$i) {
-            $state->last = ['items' => [['text' => 'a' . $i, 'category' => 'combat', 'at' => $i], ['text' => 'b' . $i, 'category' => 'economy', 'at' => $i]], 'briefing' => null, 'path' => '/game', 'at' => $i];
+            $state->last = ['items' => [['text' => 'a' . $i, 'category' => 'combat', 'at' => $i], [
+                'text'     => 'b' . $i,
+                'category' => 'economy',
+                'at'       => $i,
+            ]], 'briefing' => null, 'path' => '/game', 'at' => $i];
             $state->archiveLast();
         }
         $this->assertCount(LyraState::HISTORY_MAX, $state->history);

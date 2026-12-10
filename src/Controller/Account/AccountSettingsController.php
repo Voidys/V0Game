@@ -22,10 +22,10 @@ class AccountSettingsController extends AbstractAccountController
 {
     /** result codes of the social login steps (query `social`) -> [message key, notice kind] */
     private const SOCIAL_NOTICES = [
-        'linked' => ['socialLinked', 'success'],
+        'linked'   => ['socialLinked', 'success'],
         'unlinked' => ['socialUnlinked', 'success'],
-        'taken' => ['socialErrorTaken', 'danger'],
-        'last' => ['socialLastMethod', 'danger'],
+        'taken'    => ['socialErrorTaken', 'danger'],
+        'last'     => ['socialLastMethod', 'danger'],
     ];
 
     private SocialSettings $socialSettings;
@@ -61,21 +61,21 @@ class AccountSettingsController extends AbstractAccountController
         $ACCOUNT = $this->state->ACCOUNT;
 
         return [
-            'Selectors'         => [
+            'Selectors' => [
                 'timezones' => get_timezone_selector(),
-                'Skins' => Theme::getAvailableCssThemes(),
-                'lang' => $LNG->getLanguageOptions(),
+                'Skins'     => Theme::getAvailableCssThemes(),
+                'lang'      => $LNG->getLanguageOptions(),
             ],
-            'id'            => $ACCOUNT['id'],
-            'delete'        => $ACCOUNT['db_deaktjava'],
-            'accountname'   => $ACCOUNT['accountname'],
-            'userLang'      => $ACCOUNT['lang'],
-            'theme'         => $ACCOUNT['dpath'],
-            'timezone'      => $ACCOUNT['timezone'],
-            'toplink'       => $this->router->generate('account_account_show'),
-            'topname'       => $LNG->format('Back'),
-            'social'        => $this->socialConnections((int) $ACCOUNT['id']),
-            'socialNotice'  => self::SOCIAL_NOTICES[$this->input()->string('social')] ?? null,
+            'id'           => $ACCOUNT['id'],
+            'delete'       => $ACCOUNT['db_deaktjava'],
+            'accountname'  => $ACCOUNT['accountname'],
+            'userLang'     => $ACCOUNT['lang'],
+            'theme'        => $ACCOUNT['dpath'],
+            'timezone'     => $ACCOUNT['timezone'],
+            'toplink'      => $this->router->generate('account_account_show'),
+            'topname'      => $LNG->format('Back'),
+            'social'       => $this->socialConnections((int) $ACCOUNT['id']),
+            'socialNotice' => self::SOCIAL_NOTICES[$this->input()->string('social')] ?? null,
         ];
     }
 
@@ -97,12 +97,15 @@ class AccountSettingsController extends AbstractAccountController
                 continue;
             }
             $rows[] = [
-                'id' => $provider->id,
-                'label' => $provider->label,
-                'icon' => $provider->icon,
-                'connected' => isset($links[$provider->id]),
-                'email' => $links[$provider->id]['email'] ?? null,
-                'connectUrl' => $enabled ? $this->router->generate('login_social_start', ['provider' => $provider->id, 'intent' => 'link']) : null,
+                'id'         => $provider->id,
+                'label'      => $provider->label,
+                'icon'       => $provider->icon,
+                'connected'  => isset($links[$provider->id]),
+                'email'      => $links[$provider->id]['email'] ?? null,
+                'connectUrl' => $enabled ? $this->router->generate('login_social_start', [
+                    'provider' => $provider->id,
+                    'intent'   => 'link',
+                ]) : null,
                 'disconnectUrl' => $this->router->generate('account_social_disconnect', ['provider' => $provider->id]),
                 'canDisconnect' => $canRemove,
             ];
@@ -126,13 +129,13 @@ class AccountSettingsController extends AbstractAccountController
         $LNG->includeData(['PUBLIC', 'INGAME', 'ACCOUNT']);
         $THEME = $this->state->THEME;
         // passwords are used exactly as typed (no HTML encoding, trimming or "?" for non-ASCII)
-        $password           = $this->input()->rawString('password');
-        $newpassword        = $this->input()->rawString('newpassword');
-        $newpassword2       = $this->input()->rawString('newpassword2');
-        $email              = $this->input()->string('email', $this->state->ACCOUNT['email']);
-        $language           = $this->input()->string('language');
-        $theme              = $this->input()->string('theme', $THEME->getThemeName());
-        $timezone           = $this->input()->string('timezone');
+        $password = $this->input()->rawString('password');
+        $newpassword = $this->input()->rawString('newpassword');
+        $newpassword2 = $this->input()->rawString('newpassword2');
+        $email = $this->input()->string('email', $this->state->ACCOUNT['email']);
+        $language = $this->input()->string('language');
+        $theme = $this->input()->string('theme', $THEME->getThemeName());
+        $timezone = $this->input()->string('timezone');
         $timezone = in_array($timezone, \DateTimeZone::listIdentifiers(), true) ? $timezone : (string) $this->state->ACCOUNT['timezone'];
 
         $language = array_key_exists($language, $LNG->getAllowedLangs(false)) ? $language : $LNG->getLanguage();
@@ -170,18 +173,18 @@ class AccountSettingsController extends AbstractAccountController
     private function saveDisplaySettings(string $language, string $theme, string $timezone): void
     {
         $db = $this->db;
-        $sql =  "UPDATE %%ACCOUNTS%% SET
+        $sql = "UPDATE %%ACCOUNTS%% SET
 		lang				        = :lang,
 		dpath				        = :theme,
         css_dpath                   = :cssTheme,
 		timezone				    = :timezone
 		WHERE id = :userID;";
         $db->update($sql, [
-            ':lang'              => $language,
-            ':theme'             => $theme,
-            ':cssTheme'          => $theme,
-            ':timezone'          => $timezone,
-            ':userID'            => $this->state->ACCOUNT['id'],
+            ':lang'     => $language,
+            ':theme'    => $theme,
+            ':cssTheme' => $theme,
+            ':timezone' => $timezone,
+            ':userID'   => $this->state->ACCOUNT['id'],
         ]);
         $this->state->ACCOUNT['dpath'] = $theme;
         $this->state->ACCOUNT['css_dpath'] = $theme;
@@ -227,11 +230,11 @@ class AccountSettingsController extends AbstractAccountController
                 ]]);
             }
 
-            $newpass     = $this->accountUtil()->cryptPassword($newpassword);
+            $newpass = $this->accountUtil()->cryptPassword($newpassword);
             $sql = "UPDATE %%ACCOUNTS%% SET password = :newpass WHERE id = :accountID;";
             $db->update($sql, [
-                ':newpass'  => $newpass,
-                ':accountID'   => $this->state->ACCOUNT['id'],
+                ':newpass'   => $newpass,
+                ':accountID' => $this->state->ACCOUNT['id'],
             ]);
             // open reset links of the account do not survive a password change
             $db->update('UPDATE %%LOSTPASSWORD%% SET hasChanged = 1 WHERE accountID = :accountID AND hasChanged = 0;', [':accountID' => $this->state->ACCOUNT['id']]);
@@ -279,8 +282,8 @@ class AccountSettingsController extends AbstractAccountController
                     . " (SELECT COUNT(*) FROM %%ACCOUNTS%% WHERE id != :accountID AND (email ="
                     . " :email OR email_2 = :email)) + (SELECT COUNT(*) FROM %%ACCOUNTS_VALID%% WHERE email = :email) as count";
                 $Count = $db->selectSingle($sql, [
-                    ':accountID'   => $this->state->ACCOUNT['id'],
-                    ':email'    => $email,
+                    ':accountID' => $this->state->ACCOUNT['id'],
+                    ':email'     => $email,
                 ], 'count');
 
                 if (!empty($Count)) {
@@ -307,9 +310,9 @@ class AccountSettingsController extends AbstractAccountController
 
         $sql = "UPDATE %%ACCOUNTS%% SET email = :email, setmail = :time WHERE id = :userID;";
         $db->update($sql, [
-            ':email'    => $email,
-            ':time'     => ($this->state->runtime->timestamp + 604800),
-            ':userID'   => $this->state->ACCOUNT['id'],
+            ':email'  => $email,
+            ':time'   => ($this->state->runtime->timestamp + 604800),
+            ':userID' => $this->state->ACCOUNT['id'],
         ]);
 
         $config = $this->configs->get();
@@ -344,17 +347,17 @@ class AccountSettingsController extends AbstractAccountController
 
         $sql = "SELECT id FROM %%ACCOUNTS%% WHERE id = :accountID FOR UPDATE;";
         $db->selectSingle($sql, [
-            ':accountID'   => $ACCOUNT['id'],
+            ':accountID' => $ACCOUNT['id'],
         ]);
         $this->assign([
-            'toplink'       => $this->router->generate('account_account_show'),
-            'topname'       => $LNG->format('Back'),
+            'toplink' => $this->router->generate('account_account_show'),
+            'topname' => $LNG->format('Back'),
         ]);
         if ($ACCOUNT['db_deaktjava'] === 0) {
             $sql = "UPDATE %%ACCOUNTS%% SET db_deaktjava = :timestamp WHERE id = :accountID;";
             $db->update($sql, [
-                ':accountID'       => $ACCOUNT['id'],
-                ':timestamp'    => $this->state->runtime->timestamp,
+                ':accountID' => $ACCOUNT['id'],
+                ':timestamp' => $this->state->runtime->timestamp,
             ]);
             $db->commit();
 
@@ -370,7 +373,7 @@ class AccountSettingsController extends AbstractAccountController
             ]);
         } else {
             $sql = "UPDATE %%ACCOUNTS%% SET db_deaktjava = 0 WHERE id = :accountID;";
-            $db->update($sql, [':accountID'   => $ACCOUNT['id']]);
+            $db->update($sql, [':accountID' => $ACCOUNT['id']]);
             $db->commit();
 
             $text = new \Twig\Markup(

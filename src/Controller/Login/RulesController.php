@@ -25,9 +25,9 @@ final class RulesController extends AbstractController
         $page = $pages->find('rules', $request->getLocale());
 
         return $this->render('login/rules.html.twig', [
-            'page_title' => $page['title'],
-            'rules' => new \Twig\Markup($page['content'], 'UTF-8'), // sanitized by ContentPages
-            'rules_empty' => $html->isEmpty($page['content']),
+            'page_title'       => $page['title'],
+            'rules'            => new \Twig\Markup($page['content'], 'UTF-8'), // sanitized by ContentPages
+            'rules_empty'      => $html->isEmpty($page['content']),
             'rules_empty_text' => $translator->trans('rulesEmpty', [], 'public', $request->getLocale()),
         ]);
     }

@@ -126,7 +126,10 @@ final class Derelicts extends EngagementFeature
     /** Deletes the rows of expired fields and of fields that were collected completely. */
     public function cleanup(int $universe, int $now): void
     {
-        $this->db->delete('DELETE FROM %%ENG_DERELICTS%% WHERE `universe` = :universe AND `removed_at` IS NOT NULL AND `removed_at` < :old;', [':universe' => $universe, ':old' => $now - 7 * 86400]);
+        $this->db->delete('DELETE FROM %%ENG_DERELICTS%% WHERE `universe` = :universe AND `removed_at` IS NOT NULL AND `removed_at` < :old;', [
+            ':universe' => $universe,
+            ':old'      => $now - 7 * 86400,
+        ]);
         $this->db->delete('DELETE FROM %%ENG_DERELICT_COLLECT%% WHERE `day` < :day;', [':day' => date('Y-m-d', $now - 3 * 86400)]);
         $gone = $this->db->select(
             'SELECT d.`id`, d.`base_id` FROM %%ENG_DERELICTS%% d
@@ -144,7 +147,10 @@ final class Derelicts extends EngagementFeature
                 $this->db->delete('DELETE FROM %%PIRATE_BASES%% WHERE `id` = :id AND `kind` = :kind;', [
                     ':id' => $row['base_id'], ':kind' => NpcTargets::KIND_DERELICT,
                 ]);
-                $this->db->update('UPDATE %%ENG_DERELICTS%% SET `removed_at` = :now WHERE `id` = :id;', [':now' => $now, ':id' => $row['id']]);
+                $this->db->update('UPDATE %%ENG_DERELICTS%% SET `removed_at` = :now WHERE `id` = :id;', [
+                    ':now' => $now,
+                    ':id'  => $row['id'],
+                ]);
             });
         }
     }
@@ -162,7 +168,7 @@ final class Derelicts extends EngagementFeature
                     `planet` = :planet, `planet_type` = 2, `ships` = \'\', `der_metal` = :metal, `der_crystal` = :crystal;',
                 [
                     ':universe' => $universe, ':kind' => NpcTargets::KIND_DERELICT, ':galaxy' => $galaxy, ':system' => $slot['system'],
-                    ':planet' => $slot['planet'], ':metal' => $metal, ':crystal' => $crystal,
+                    ':planet'   => $slot['planet'], ':metal' => $metal, ':crystal' => $crystal,
                 ],
             );
             $baseId = $this->db->lastInsertId();
@@ -171,7 +177,7 @@ final class Derelicts extends EngagementFeature
                     `metal` = :metal, `crystal` = :crystal, `created_at` = :now, `expires_at` = :expires;',
                 [
                     ':universe' => $universe, ':base' => $baseId, ':galaxy' => $galaxy, ':system' => $slot['system'], ':planet' => $slot['planet'],
-                    ':metal' => $metal, ':crystal' => $crystal, ':now' => $now, ':expires' => $expires,
+                    ':metal'    => $metal, ':crystal' => $crystal, ':now' => $now, ':expires' => $expires,
                 ],
             );
         });

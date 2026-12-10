@@ -150,7 +150,7 @@ class SocialLoginController extends AbstractLoginController
 
         return $this->render('login/page.socialLink.default.html.twig', [
             'provider' => SocialProvider::find($identity->provider)->label,
-            'email' => $identity->email,
+            'email'    => $identity->email,
         ]);
     }
 
@@ -197,11 +197,11 @@ class SocialLoginController extends AbstractLoginController
         $lang = $this->state->requestCookies['lang'] ?? 'de';
 
         return $this->render('login/page.socialComplete.default.html.twig', [
-            'provider' => SocialProvider::find($identity->provider)->label,
-            'email' => $identity->email,
+            'provider'    => SocialProvider::find($identity->provider)->label,
+            'email'       => $identity->email,
             'accountName' => $identity->suggestedName(),
-            'rulesUrl' => $this->router->generate('login_rules', ['lang' => $lang]),
-            'privacyUrl' => $this->router->generate('login_data_privacy_show', ['lang' => $lang]),
+            'rulesUrl'    => $this->router->generate('login_rules', ['lang' => $lang]),
+            'privacyUrl'  => $this->router->generate('login_data_privacy_show', ['lang' => $lang]),
         ]);
     }
 
@@ -240,7 +240,7 @@ class SocialLoginController extends AbstractLoginController
         if ($errors !== []) {
             return $this->messageResponse(new \Twig\Markup(implode("<br>\r\n", array_map(static fn($e) => htmlspecialchars((string) $e, ENT_QUOTES, 'UTF-8', false), $errors)), 'UTF-8'), [[
                 'label' => $LNG['registerBack'],
-                'url' => $this->router->generate('login_social_complete_show'),
+                'url'   => $this->router->generate('login_social_complete_show'),
             ]]);
         }
         $this->flow->clearPending($this->session());
@@ -384,7 +384,7 @@ class SocialLoginController extends AbstractLoginController
     {
         return $this->messageResponse($message, [[
             'label' => $this->state->LNG['registerBack'],
-            'url' => $backUrl ?? $this->router->generate('login_index_show'),
+            'url'   => $backUrl ?? $this->router->generate('login_index_show'),
         ]]);
     }
 }

@@ -61,11 +61,11 @@ class CommentsController extends AbstractAdminController
 
         return $this->render('admin/Comments.html.twig', [
             'comments' => $comments,
-            'total' => $total,
-            'query' => $query,
-            'page' => $page,
-            'pages' => $pages,
-            'pageUrl' => $this->router->generate('admin_comments_show', $query !== '' ? ['q' => $query] : []) . ($query !== '' ? '&' : '?') . 'side=',
+            'total'    => $total,
+            'query'    => $query,
+            'page'     => $page,
+            'pages'    => $pages,
+            'pageUrl'  => $this->router->generate('admin_comments_show', $query !== '' ? ['q' => $query] : []) . ($query !== '' ? '&' : '?') . 'side=',
         ]);
     }
 }

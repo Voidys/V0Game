@@ -45,7 +45,13 @@ final class QuickEditorSaveTest extends GameTestCase
     public function testPartialPlanetPostLeavesOtherFieldsUnchanged(): void
     {
         [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
-        [, $planet] = $this->createPlayer([], ['metal_mine' => 7, 'light_hunter' => 50, 'metal' => 1000, 'crystal' => 500, 'name' => 'Keep']);
+        [, $planet] = $this->createPlayer([], [
+            'metal_mine'   => 7,
+            'light_hunter' => 50,
+            'metal'        => 1000,
+            'crystal'      => 500,
+            'name'         => 'Keep',
+        ]);
 
         $this->save('planet', (int) $planet['id'], ['crystal' => '1234.4'], $admin);
 
@@ -64,7 +70,14 @@ final class QuickEditorSaveTest extends GameTestCase
         [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
         [, $planet] = $this->createPlayer([], ['metal_mine' => 7]);
 
-        $this->save('planet', (int) $planet['id'], ['metal_mine' => '9', 'solar_plant' => '999', 'light_hunter' => '-5', 'metal' => '-3', 'field_max' => '200', 'name' => 'New'], $admin);
+        $this->save('planet', (int) $planet['id'], [
+            'metal_mine'   => '9',
+            'solar_plant'  => '999',
+            'light_hunter' => '-5',
+            'metal'        => '-3',
+            'field_max'    => '200',
+            'name'         => 'New',
+        ], $admin);
 
         $after = $this->loadPlanetRow((int) $planet['id']);
         $this->assertSame(9, (int) $after['metal_mine']);
@@ -81,7 +94,11 @@ final class QuickEditorSaveTest extends GameTestCase
         [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
         [, $planet] = $this->createPlayer([], ['metal' => 10]);
 
-        $this->save('planet', (int) $planet['id'], ['metal` = 999999, `crystal' => '5', 'id_owner' => '1', 'metal' => '11'], $admin);
+        $this->save('planet', (int) $planet['id'], [
+            'metal` = 999999, `crystal' => '5',
+            'id_owner'                  => '1',
+            'metal'                     => '11',
+        ], $admin);
 
         $after = $this->loadPlanetRow((int) $planet['id']);
         $this->assertSame(11, (int) $after['metal']);
@@ -114,7 +131,11 @@ final class QuickEditorSaveTest extends GameTestCase
         [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
         [$user] = $this->createPlayer(['computer_tech' => 4]);
 
-        $this->save('player', (int) $user['id'], ['name' => 'Renamed', 'computer_tech' => '8', 'spy_tech' => '1'], $admin);
+        $this->save('player', (int) $user['id'], [
+            'name'          => 'Renamed',
+            'computer_tech' => '8',
+            'spy_tech'      => '1',
+        ], $admin);
 
         $after = $this->loadUser((int) $user['id']);
         $this->assertSame('Renamed', $after['username']);

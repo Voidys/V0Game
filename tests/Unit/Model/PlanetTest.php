@@ -13,35 +13,41 @@ use PHPUnit\Framework\TestCase;
  */
 final class PlanetTest extends TestCase
 {
-    private const RESOURCE = [1 => 'metal_mine', 31 => 'laboratory', 202 => 'small_ship_cargo', 901 => 'metal', 911 => 'energy'];
+    private const RESOURCE = [
+        1   => 'metal_mine',
+        31  => 'laboratory',
+        202 => 'small_ship_cargo',
+        901 => 'metal',
+        911 => 'energy',
+    ];
 
     public function testMapsAndCastsTheStateArray(): void
     {
         $planet = Planet::fromState([
-            'id' => '5',
-            'id_owner' => '7',
-            'name' => 'Home',
-            'universe' => '1',
-            'galaxy' => '1',
-            'system' => '2',
-            'planet' => '3',
-            'planet_type' => '1',
-            'field_current' => '10',
-            'field_max' => '163',
-            'temp_min' => '-10',
-            'temp_max' => '30',
-            'metal' => '1500.5',
-            'metal_perhour' => '60.25',
-            'metal_max' => '10000',
+            'id'                  => '5',
+            'id_owner'            => '7',
+            'name'                => 'Home',
+            'universe'            => '1',
+            'galaxy'              => '1',
+            'system'              => '2',
+            'planet'              => '3',
+            'planet_type'         => '1',
+            'field_current'       => '10',
+            'field_max'           => '163',
+            'temp_min'            => '-10',
+            'temp_max'            => '30',
+            'metal'               => '1500.5',
+            'metal_perhour'       => '60.25',
+            'metal_max'           => '10000',
             'metal_bonus_percent' => '12.5',
-            'energy' => '40',
-            'energy_used' => '-10',
-            'b_building' => '99',
-            'b_building_id' => '[[1,2]]',
-            'b_hangar_id' => null,
-            'metal_mine' => '12',
-            'metal_mine_porcent' => '10',
-            'small_ship_cargo' => '9000000000',
+            'energy'              => '40',
+            'energy_used'         => '-10',
+            'b_building'          => '99',
+            'b_building_id'       => '[[1,2]]',
+            'b_hangar_id'         => null,
+            'metal_mine'          => '12',
+            'metal_mine_porcent'  => '10',
+            'small_ship_cargo'    => '9000000000',
         ], self::RESOURCE);
 
         $this->assertSame(5, $planet->id);
@@ -81,7 +87,11 @@ final class PlanetTest extends TestCase
 
     public function testMoonTypeAndResearchNetwork(): void
     {
-        $moon = Planet::fromState(['planet_type' => 3, 'laboratory' => 4, 'laboratory_inter' => ['4', 7, 2]], self::RESOURCE);
+        $moon = Planet::fromState([
+            'planet_type'      => 3,
+            'laboratory'       => 4,
+            'laboratory_inter' => ['4', 7, 2],
+        ], self::RESOURCE);
 
         $this->assertTrue($moon->isMoon());
         $this->assertSame([4, 7, 2], $moon->labNetwork);

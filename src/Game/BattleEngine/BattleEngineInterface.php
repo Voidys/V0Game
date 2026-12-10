@@ -21,9 +21,9 @@ interface BattleEngineInterface
     public function fight(
         array $attackers,
         array $defenders,
-        int $universe,
-        bool $sim = false,
-        int $simTries = 1,
+        int   $universe,
+        bool  $sim      = false,
+        int   $simTries = 1,
     ): BattleResult|false;
 
     /**
@@ -38,9 +38,9 @@ interface BattleEngineInterface
     public function calculateAttack(
         array &$attackers,
         array &$defenders,
-        int $universe,
-        bool $sim = false,
-        int $simTries = 1,
+        int   $universe,
+        bool  $sim      = false,
+        int   $simTries = 1,
     ): array|false;
 
     public function getName(): string;

@@ -38,19 +38,19 @@ class BotRaids
     private const STREAK_IDLE = 3;
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Database         $db,
+        private readonly ConfigRegistry   $configs,
+        private readonly Singleton        $state,
         private readonly RaidTargetFinder $finder,
-        private readonly RaidSpyReports $reports,
-        private readonly RaidPlanner $planner,
-        private readonly RaidDispatcher $dispatcher,
-        private readonly RaidFollowUp $followUp,
-        private readonly BotEnvelope $envelope,
-        private readonly BotLog $botLog,
-        private readonly BotAcs $acs,
-        private readonly BotMissiles $missiles,
-        private readonly BotRelations $relations,
+        private readonly RaidSpyReports   $reports,
+        private readonly RaidPlanner      $planner,
+        private readonly RaidDispatcher   $dispatcher,
+        private readonly RaidFollowUp     $followUp,
+        private readonly BotEnvelope      $envelope,
+        private readonly BotLog           $botLog,
+        private readonly BotAcs           $acs,
+        private readonly BotMissiles      $missiles,
+        private readonly BotRelations     $relations,
     ) {}
 
     /** Whether raids are on in the universe (`bots_raids_enabled`). */
@@ -313,6 +313,22 @@ class BotRaids
         if ($this->attackBlocked($ctx, $s, $mem, $target, $botId, $uni, $label, $now)) {
             return 0;
         }
+
+        return $this->dispatchAttack($ctx, $s, $mem, $target, $plan, $probes, $botId, $uni, $label, $now);
+    }
+
+    /**
+     * Dispatches a planned attack, opens an ACS group when joint, schedules follow-up and logs the launch.
+     *
+     * @param array<string, mixed> $s
+     * @param array<mixed> $mem changed in place
+     * @param array<string, mixed> $target
+     * @param array<string, mixed> $plan
+     * @return int 1 when an attack was sent
+     */
+    private function dispatchAttack(BotActions $ctx, array $s, array &$mem, array $target, array $plan, int $probes, int $botId, int $uni, string $label, int $now): int
+    {
+        $pid = (int) $target['planet_id'];
         $plan['min_ratio'] = (float) $s['min_profit_ratio'];
         $plan['min_loot'] = $ctx->bot->minLoot;
         $plan['recall_loot'] = $ctx->bot->minLoot * $ctx->bot->recallLootPercent / 100;
@@ -327,9 +343,13 @@ class BotRaids
             return 0;
         }
         $attack = [
-            'id' => $sent['id'], 'planet' => $pid, 'user' => (int) $target['user_id'], 'name' => $target['name'], 'coords' => $target['coords'],
+            'id'     => $sent['id'], 'planet' => $pid, 'user' => (int) $target['user_id'], 'name' => $target['name'], 'coords' => $target['coords'],
             'is_bot' => (bool) $target['is_bot'], 'impact' => $sent['arrival'], 'origin' => $origin, 'plan' => $plan,
-            'target' => ['galaxy' => $target['galaxy'], 'system' => $target['system'], 'planet' => $target['planet']],
+            'target' => [
+                'galaxy' => $target['galaxy'],
+                'system' => $target['system'],
+                'planet' => $target['planet'],
+            ],
         ];
         if (!empty($plan['joint'])) {
             $attack['acs'] = $this->acs->open($ctx, (int) $sent['id'], $pid, (int) $sent['arrival'], $plan['helpers']);
@@ -532,7 +552,12 @@ class BotRaids
         $count = (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS c FROM %%FLEETS%% f INNER JOIN %%BOT_PLAYERS%% bp ON bp.user_id = f.owner
             WHERE bp.universe = :uni AND f.mission IN (:att, :acs, :spy);',
-            [':uni' => $ctx->universe, ':att' => Mission::Attack->value, ':acs' => Mission::Acs->value, ':spy' => Mission::Spy->value],
+            [
+                ':uni' => $ctx->universe,
+                ':att' => Mission::Attack->value,
+                ':acs' => Mission::Acs->value,
+                ':spy' => Mission::Spy->value,
+            ],
             'c',
         );
 
@@ -598,7 +623,13 @@ class BotRaids
         $times = array_values(array_filter((array) ($mem['targets'][$pid]['spy_times'] ?? []), static fn($t): bool => (int) $t > $now - 86400));
         $times[] = $now;
         $mem['targets'][$pid]['spy_times'] = $times;
-        $mem['spies'][$sent['id']] = ['planet' => $pid, 'sent' => $now, 'arrive' => $sent['arrival'], 'target' => $target, 'n' => $n];
+        $mem['spies'][$sent['id']] = [
+            'planet' => $pid,
+            'sent'   => $now,
+            'arrive' => $sent['arrival'],
+            'target' => $target,
+            'n'      => $n,
+        ];
         $this->botLog->log($botId, $uni, 'raid_spy', $n . ' probes to ' . $target['name'] . ' [' . $target['coords'] . '], report at ' . date('H:i:s', $sent['arrival']));
 
         return true;

@@ -15,9 +15,9 @@ use App\Game\Core\Singleton;
 class BotCronjob extends AbstractCronjobTask
 {
     public function __construct(
-        Database $db,
-        ConfigRegistry $configs,
-        Singleton $state,
+        Database                   $db,
+        ConfigRegistry             $configs,
+        Singleton                  $state,
         private readonly BotEngine $engine,
     ) {
         parent::__construct($db, $configs, $state);

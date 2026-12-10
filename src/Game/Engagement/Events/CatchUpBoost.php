@@ -26,9 +26,9 @@ final class CatchUpBoost
     private array $memo = [];
 
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
     ) {}
 
     /** Whether the admin switched the boost on for the universe. */
@@ -126,7 +126,12 @@ final class CatchUpBoost
         $this->db->insert(
             'INSERT INTO %%ENG_CATCHUP%% (user_id, universe, blocked, check_until) VALUES (:id, :uni, :b, :until)
             ON DUPLICATE KEY UPDATE blocked = VALUES(blocked), check_until = VALUES(check_until);',
-            [':id' => $userId, ':uni' => $universe, ':b' => (int) $blocked, ':until' => $now + 3600],
+            [
+                ':id'    => $userId,
+                ':uni'   => $universe,
+                ':b'     => (int) $blocked,
+                ':until' => $now + 3600,
+            ],
         );
 
         return $blocked;

@@ -25,13 +25,17 @@ final class PowRisk
     public const KIND_SUCCESS = 'success';
 
     /** seconds each event kind is counted */
-    private const WINDOWS = [self::KIND_CHALLENGE => 600, self::KIND_FAILURE => 3600, self::KIND_SUCCESS => 86400];
+    private const WINDOWS = [
+        self::KIND_CHALLENGE => 600,
+        self::KIND_FAILURE   => 3600,
+        self::KIND_SUCCESS   => 86400,
+    ];
 
     /** per kind: counts that make an IP elevated / high (prefixes need PREFIX_FACTOR times as many) */
     private const THRESHOLDS = [
         self::KIND_CHALLENGE => [self::TIER_ELEVATED => 5, self::TIER_HIGH => 20],
-        self::KIND_FAILURE => [self::TIER_ELEVATED => 3, self::TIER_HIGH => 10],
-        self::KIND_SUCCESS => [self::TIER_ELEVATED => 2, self::TIER_HIGH => 5],
+        self::KIND_FAILURE   => [self::TIER_ELEVATED => 3, self::TIER_HIGH => 10],
+        self::KIND_SUCCESS   => [self::TIER_ELEVATED => 2, self::TIER_HIGH => 5],
     ];
 
     private const PREFIX_FACTOR = 3;

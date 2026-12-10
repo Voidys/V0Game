@@ -34,9 +34,9 @@ class AllianceTargetService
     public const NOTE_LENGTH = 255;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -61,7 +61,7 @@ class AllianceTargetService
             WHERE t.alliance_id = :allianceId
             ORDER BY t.galaxy, t.`system`, t.planet, t.planet_type;';
         $rows = $this->db->select($sql, [
-            ':universe' => $this->universe()->current(),
+            ':universe'   => $this->universe()->current(),
             ':allianceId' => $allianceId,
         ]);
 
@@ -73,10 +73,10 @@ class AllianceTargetService
                 $row['claimed_until'] = null;
             }
             $row['inactive'] = match (true) {
-                $row['owner_online'] === null => 0,
+                $row['owner_online'] === null                     => 0,
                 $now - (int) $row['owner_online'] > INACTIVE_LONG => 2,
-                $now - (int) $row['owner_online'] > INACTIVE => 1,
-                default => 0,
+                $now - (int) $row['owner_online'] > INACTIVE      => 1,
+                default                                           => 0,
             };
         }
         unset($row);
@@ -112,7 +112,13 @@ class AllianceTargetService
 
         $exists = $this->db->selectSingle(
             'SELECT id FROM %%ALLIANCE_TARGETS%% WHERE alliance_id = :id AND galaxy = :g AND `system` = :s AND planet = :p AND planet_type = :t;',
-            [':id' => $allianceId, ':g' => $galaxy, ':s' => $system, ':p' => $planet, ':t' => $type],
+            [
+                ':id' => $allianceId,
+                ':g'  => $galaxy,
+                ':s'  => $system,
+                ':p'  => $planet,
+                ':t'  => $type,
+            ],
             'id',
         );
         if ($exists) {
@@ -123,9 +129,9 @@ class AllianceTargetService
             'INSERT INTO %%ALLIANCE_TARGETS%% SET alliance_id = :id, galaxy = :g, `system` = :s, planet = :p, planet_type = :t,
                 note = :note, added_by = :user, created_at = :now;',
             [
-                ':id' => $allianceId, ':g' => $galaxy, ':s' => $system, ':p' => $planet, ':t' => $type,
+                ':id'   => $allianceId, ':g' => $galaxy, ':s' => $system, ':p' => $planet, ':t' => $type,
                 ':note' => mb_substr($note, 0, self::NOTE_LENGTH), ':user' => $userId,
-                ':now' => $this->state->runtime->timestamp,
+                ':now'  => $this->state->runtime->timestamp,
             ],
         );
 
@@ -152,7 +158,12 @@ class AllianceTargetService
         $hours = max(1, min(self::MAX_CLAIM_HOURS, $hours));
         $this->db->update(
             'UPDATE %%ALLIANCE_TARGETS%% SET claimed_by = :user, claimed_until = :until WHERE id = :id AND alliance_id = :alliance;',
-            [':user' => $userId, ':until' => $now + $hours * 3600, ':id' => $targetId, ':alliance' => $allianceId],
+            [
+                ':user'     => $userId,
+                ':until'    => $now + $hours * 3600,
+                ':id'       => $targetId,
+                ':alliance' => $allianceId,
+            ],
         );
 
         return self::OK;

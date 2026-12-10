@@ -99,7 +99,13 @@ final class ColonisationTest extends GameTestCase
         try {
             $this->db->insert(
                 'INSERT INTO %%PLANETS%% SET id_owner = :o, universe = 1, galaxy = :g, `system` = :s, planet = :p, planet_type = 1, name = :n;',
-                [':o' => $planet['id_owner'], ':g' => $planet['galaxy'], ':s' => $planet['system'], ':p' => $planet['planet'], ':n' => 'dup'],
+                [
+                    ':o' => $planet['id_owner'],
+                    ':g' => $planet['galaxy'],
+                    ':s' => $planet['system'],
+                    ':p' => $planet['planet'],
+                    ':n' => 'dup',
+                ],
             );
             $this->fail('a second planet at the same position was accepted');
         } catch (\Throwable $exception) {

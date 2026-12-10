@@ -107,7 +107,10 @@ final class AdminActionLogTest extends GameTestCase
         [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
         [$member] = $this->createPlayer();
         $this->state->USER = $admin;
-        $this->db->insert("INSERT INTO %%ALLIANCE%% (ally_name, ally_tag, ally_owner, ally_register_time, ally_universe, ally_events, ally_members) VALUES ('LogAl', 'LGA', :o, :t, 1, '', 1);", [':o' => $member['id'], ':t' => time()]);
+        $this->db->insert("INSERT INTO %%ALLIANCE%% (ally_name, ally_tag, ally_owner, ally_register_time, ally_universe, ally_events, ally_members) VALUES ('LogAl', 'LGA', :o, :t, 1, '', 1);", [
+            ':o' => $member['id'],
+            ':t' => time(),
+        ]);
         $allyId = (int) $this->db->lastInsertId();
 
         $row = $this->assertOneLog(AlliancesTab::class, ['id' => $allyId, 'name' => 'LogAl2'], 6, $allyId);
@@ -137,15 +140,25 @@ final class AdminActionLogTest extends GameTestCase
         };
 
         $before = $this->logCount();
-        $run(['id_1' => $uid, 'authlevel' => AuthLevel::Moderator->value], ['page' => 'rights', 'mode' => 'users'], 'users');
+        $run(['id_1' => $uid, 'authlevel' => AuthLevel::Moderator->value], [
+            'page' => 'rights',
+            'mode' => 'users',
+        ], 'users');
         $this->assertSame($before + 1, $this->logCount());
         $this->assertSame(AuthLevel::Moderator->value, (int) $this->loadUser($uid)['authlevel']);
         $row = $this->lastLog();
-        $this->assertSame([[ 'authlevel' => AuthLevel::User->value], ['authlevel' => AuthLevel::Moderator->value]], StoredData::tryDecode($row['data']));
+        $this->assertSame([['authlevel' => AuthLevel::User->value], ['authlevel' => AuthLevel::Moderator->value]], StoredData::tryDecode($row['data']));
         $this->assertSame($uid, (int) $row['target']);
 
         $before = $this->logCount();
-        $run(['id_1' => $uid, 'action' => 'send', 'rights' => ['ShowLogPage.php' => 1]], ['page' => 'rights', 'mode' => 'rights'], 'show');
+        $run([
+            'id_1'   => $uid,
+            'action' => 'send',
+            'rights' => ['ShowLogPage.php' => 1],
+        ], [
+            'page' => 'rights',
+            'mode' => 'rights',
+        ], 'show');
         $this->assertSame($before + 1, $this->logCount());
         $this->assertSame(['ShowLogPage.php' => 1], StoredData::tryDecode($this->lastLog()['data'])[1]);
     }

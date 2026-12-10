@@ -11,9 +11,9 @@ use App\Game\Core\Database;
 class AchievementGuard
 {
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**

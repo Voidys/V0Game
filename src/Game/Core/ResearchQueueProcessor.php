@@ -15,9 +15,9 @@ class ResearchQueueProcessor
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -48,7 +48,7 @@ class ResearchQueueProcessor
         if (in_array($Element, $hashTechs)) {
             $sql = 'SELECT * FROM %%PLANETS%% WHERE id_owner = :userId AND id <> :planetId FOR UPDATE;';
             $PLANETS = $this->db->select($sql, [
-                ':userId' => $st->user['id'],
+                ':userId'   => $st->user['id'],
                 ':planetId' => $st->planet['id'],
             ]);
             foreach ($PLANETS as $planetId => $cplanet) {

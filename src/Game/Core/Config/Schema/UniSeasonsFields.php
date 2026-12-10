@@ -18,12 +18,12 @@ final class UniSeasonsFields
     public function fields(Language $LNG): array
     {
         return [
-            'seasons' => $this->seasons(),
+            'seasons'   => $this->seasons(),
             'cosmetics' => [
                 'cosmetics_enabled' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => false,
+                    'default'   => false,
                 ],
             ],
         ];
@@ -38,23 +38,23 @@ final class UniSeasonsFields
     {
         $seasons = [
             'seasons_enabled' => [
-                'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                 'transform' => 'bool',
-                'default' => false,
+                'default'   => false,
             ],
             'season_length_days' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 7,
-                'max' => 90,
-                'default' => 30,
+                'min'       => 7,
+                'max'       => 90,
+                'default'   => 30,
             ],
         ];
         foreach (['raider', 'warrior', 'defender', 'explorer', 'recycler'] as $category) {
             $seasons['season_cat_' . $category] = [
-                'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                 'transform' => 'bool',
-                'default' => true,
+                'default'   => true,
             ];
         }
         return $seasons + $this->seasonLimits();
@@ -69,38 +69,38 @@ final class UniSeasonsFields
     {
         $seasons = [];
         $seasons['season_badges_top'] = [
-            'type' => ConfigFieldSchema::TYPE_NUMBER,
+            'type'      => ConfigFieldSchema::TYPE_NUMBER,
             'transform' => 'int',
-            'min' => 1,
-            'max' => 10,
-            'default' => 3,
+            'min'       => 1,
+            'max'       => 10,
+            'default'   => 3,
         ];
         $seasons['season_pair_full_fights'] = [
-            'type' => ConfigFieldSchema::TYPE_NUMBER,
+            'type'      => ConfigFieldSchema::TYPE_NUMBER,
             'transform' => 'int',
-            'min' => 1,
-            'max' => 50,
-            'default' => 5,
+            'min'       => 1,
+            'max'       => 50,
+            'default'   => 5,
         ];
         $seasons['season_daily_full_fights'] = [
-            'type' => ConfigFieldSchema::TYPE_NUMBER,
+            'type'      => ConfigFieldSchema::TYPE_NUMBER,
             'transform' => 'int',
-            'min' => 0,
-            'max' => 500,
-            'default' => 15,
+            'min'       => 0,
+            'max'       => 500,
+            'default'   => 15,
         ];
         $seasons['season_bot_factor_percent'] = [
-            'type' => ConfigFieldSchema::TYPE_NUMBER,
+            'type'      => ConfigFieldSchema::TYPE_NUMBER,
             'transform' => 'int',
-            'min' => 0,
-            'max' => 100,
-            'default' => 50,
+            'min'       => 0,
+            'max'       => 100,
+            'default'   => 50,
         ];
         $seasons['season_min_fight_value'] = [
-            'type' => ConfigFieldSchema::TYPE_NUMBER,
+            'type'      => ConfigFieldSchema::TYPE_NUMBER,
             'transform' => 'int',
-            'min' => 0,
-            'default' => 50000,
+            'min'       => 0,
+            'default'   => 50000,
         ];
 
         return $seasons;

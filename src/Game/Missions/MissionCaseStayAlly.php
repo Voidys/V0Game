@@ -29,7 +29,7 @@ class MissionCaseStayAlly extends MissionFunctions implements MissionInterface
     public function __construct($Fleet, \App\Game\Core\Database $db, \App\Game\Core\ConfigRegistry $configs, \App\Game\Core\Singleton $state)
     {
         parent::__construct($db, $configs, $state);
-        $this->_fleet	= $Fleet;
+        $this->_fleet = $Fleet;
     }
 
     /**
@@ -69,13 +69,13 @@ class MissionCaseStayAlly extends MissionFunctions implements MissionInterface
      */
     public function ReturnEvent()
     {
-        $LNG		= $this->getLanguage(null, $this->_fleet['owner']);
-        $sql		= 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
-        $planetName	= $this->db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['start_id'],
+        $LNG = $this->getLanguage(null, $this->_fleet['owner']);
+        $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
+        $planetName = $this->db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['start_id'],
         ], 'name');
 
-        $Message	= $LNG->format('sys_tran_mess_back', $planetName, GetStartAddressLink($this->_fleet, ''));
+        $Message = $LNG->format('sys_tran_mess_back', $planetName, GetStartAddressLink($this->_fleet, ''));
         $this->playerMessenger()->sendMessage(
             $this->_fleet['owner'],
             0,

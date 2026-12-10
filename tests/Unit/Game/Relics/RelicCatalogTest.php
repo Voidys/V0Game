@@ -65,7 +65,10 @@ final class RelicCatalogTest extends TestCase
 
     public function testUnknownStatsAndSlotsAreDropped(): void
     {
-        $raw = ['slots' => [1 => ['metal' => 3, 'bogus' => 5]], 'subs' => ['metal' => ['max' => 1, 'slots' => [1, 9, 'x']]]];
+        $raw = ['slots' => [1 => ['metal' => 3, 'bogus' => 5]], 'subs' => ['metal' => [
+            'max'   => 1,
+            'slots' => [1, 9, 'x'],
+        ]]];
         [$config] = RelicCatalog::sanitize($raw);
         $this->assertSame(['metal' => 3.0], $config['slots'][1]);
         $this->assertSame([1], $config['subs']['metal']['slots']);
@@ -103,16 +106,32 @@ final class RelicCatalogTest extends TestCase
         $this->assertContains('rl_err_sets', RelicCatalog::sanitize($raw)[1]);
 
         $raw = RelicCatalog::defaults();
-        $raw['slots'] = [1 => [], 2 => [], 3 => [], 4 => []];
+        $raw['slots'] = [
+            1 => [],
+            2 => [],
+            3 => [],
+            4 => [],
+        ];
         $this->assertContains('rl_err_slots', RelicCatalog::sanitize($raw)[1]);
     }
 
     public function testSetCodesAndBonusLinesAreValidated(): void
     {
         $raw = RelicCatalog::defaults();
-        $raw['sets']['Bad Code!'] = ['enabled' => true, 'name' => 'x', 'b2' => [], 'b4' => []];
+        $raw['sets']['Bad Code!'] = [
+            'enabled' => true,
+            'name'    => 'x',
+            'b2'      => [],
+            'b4'      => [],
+        ];
         $raw['sets']['custom'] = [
-            'enabled' => '1', 'name' => 'Not a key', 'b2' => [['stat' => 'metal', 'value' => 1.5], ['stat' => 'nope', 'value' => 2], ['stat' => 'fuel', 'value' => 0]], 'b4' => 'junk',
+            'enabled' => '1', 'name' => 'Not a key', 'b2' => [['stat' => 'metal', 'value' => 1.5], [
+                'stat'  => 'nope',
+                'value' => 2,
+            ], [
+                'stat'  => 'fuel',
+                'value' => 0,
+            ]], 'b4' => 'junk',
         ];
         [$config, $errors] = RelicCatalog::sanitize($raw);
         $this->assertContains('rl_err_code', $errors);

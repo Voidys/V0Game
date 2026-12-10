@@ -20,14 +20,14 @@ class ErrorController extends AbstractAccountController
     public function initialize(): void
     {
         parent::initialize();
-        $LNG		= $this->state->LNG;
-        $ACCOUNT	= $this->state->ACCOUNT;
+        $LNG = $this->state->LNG;
+        $ACCOUNT = $this->state->ACCOUNT;
         $this->assign([
-            'id'                => $ACCOUNT['id'],
-            'username'          => $ACCOUNT['accountname'],
-            'authlevel'         => $ACCOUNT['authlevel'],
-            'toplink'           => $this->router->generate('account_account_show'),
-            'topname'           => $LNG->format('Back'),
+            'id'        => $ACCOUNT['id'],
+            'username'  => $ACCOUNT['accountname'],
+            'authlevel' => $ACCOUNT['authlevel'],
+            'toplink'   => $this->router->generate('account_account_show'),
+            'topname'   => $LNG->format('Back'),
         ]);
     }
 }

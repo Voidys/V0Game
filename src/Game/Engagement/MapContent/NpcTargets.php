@@ -20,9 +20,9 @@ final class NpcTargets
     public const ACS_OFFSET = 1_000_000_000;
 
     public function __construct(
-        private \App\Game\Core\Database $db,
+        private \App\Game\Core\Database       $db,
         private \App\Game\Core\ConfigRegistry $configs,
-        private \App\Game\Core\Singleton $state,
+        private \App\Game\Core\Singleton      $state,
     ) {}
 
     /** Whether the universe shows NPC targets of this kind (feature switched on). */
@@ -31,9 +31,9 @@ final class NpcTargets
         $config = $this->configs->get($universe);
 
         return match ($kind) {
-            self::KIND_DERELICT => !empty($config->derelicts_enabled),
+            self::KIND_DERELICT   => !empty($config->derelicts_enabled),
             self::KIND_MOTHERSHIP => !empty($config->mothership_enabled),
-            default => false,
+            default               => false,
         };
     }
 
@@ -50,7 +50,12 @@ final class NpcTargets
         }
         $row = $this->db->selectSingle(
             'SELECT * FROM %%PIRATE_BASES%% WHERE `universe` = :universe AND `kind` > 0 AND `galaxy` = :galaxy AND `system` = :system AND `planet` = :planet LIMIT 1;',
-            [':universe' => $universe, ':galaxy' => $galaxy, ':system' => $system, ':planet' => $planet],
+            [
+                ':universe' => $universe,
+                ':galaxy'   => $galaxy,
+                ':system'   => $system,
+                ':planet'   => $planet,
+            ],
         );
 
         return $this->asTarget($row ?: null, $universe);
@@ -138,7 +143,12 @@ final class NpcTargets
                 "SELECT (SELECT COUNT(*) FROM %%PLANETS%% WHERE `universe` = :universe AND `galaxy` = :galaxy AND `system` = :system AND `planet` = :planet)
                       + (SELECT COUNT(*) FROM %%PIRATE_BASES%% WHERE `universe` = :universe AND `kind` > 0 AND `galaxy` = :galaxy AND `system` = :system AND `planet` = :planet)
                       + (SELECT COUNT(*) FROM %%FLEETS%% WHERE `universe` = :universe AND `mission` = " . \App\Game\Enum\Mission::Colonisation->value . " AND `end_galaxy` = :galaxy AND `end_system` = :system AND `end_planet` = :planet) AS n;",
-                [':universe' => $universe, ':galaxy' => $galaxy, ':system' => $system, ':planet' => $planet],
+                [
+                    ':universe' => $universe,
+                    ':galaxy'   => $galaxy,
+                    ':system'   => $system,
+                    ':planet'   => $planet,
+                ],
                 'n',
             );
             if ((int) $taken === 0) {
@@ -193,21 +203,21 @@ final class NpcTargets
         }
 
         return [
-            'id' => (int) $row['id'],
-            'id_owner' => 0,
-            'der_metal' => (float) $row['der_metal'],
-            'der_crystal' => (float) $row['der_crystal'],
-            'tf_active' => 0,
-            'destruyed' => 0,
+            'id'           => (int) $row['id'],
+            'id_owner'     => 0,
+            'der_metal'    => (float) $row['der_metal'],
+            'der_crystal'  => (float) $row['der_crystal'],
+            'tf_active'    => 0,
+            'destruyed'    => 0,
             'ally_deposit' => 0,
-            'name' => '',
-            'owner_name' => '',
-            'npc_kind' => (int) $row['kind'],
-            'acs_target' => self::ACS_OFFSET + (int) $row['id'],
-            'galaxy' => (int) $row['galaxy'],
-            'system' => (int) $row['system'],
-            'planet' => (int) $row['planet'],
-            'planet_type' => (int) $row['planet_type'],
+            'name'         => '',
+            'owner_name'   => '',
+            'npc_kind'     => (int) $row['kind'],
+            'acs_target'   => self::ACS_OFFSET + (int) $row['id'],
+            'galaxy'       => (int) $row['galaxy'],
+            'system'       => (int) $row['system'],
+            'planet'       => (int) $row['planet'],
+            'planet_type'  => (int) $row['planet_type'],
         ];
     }
 }

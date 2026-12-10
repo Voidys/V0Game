@@ -13,9 +13,9 @@ class FleetStatistics
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -27,7 +27,7 @@ class FleetStatistics
             WHERE `stat_type` = :type AND `universe` = :universe;";
 
         $topPoints = $this->db->selectSingle($sql, [
-            ':type' => 1,
+            ':type'     => 1,
             ':universe' => $universeId,
         ], 'total');
 

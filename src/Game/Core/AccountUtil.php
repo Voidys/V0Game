@@ -21,9 +21,9 @@ class AccountUtil
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -71,13 +71,13 @@ class AccountUtil
      * @return int
      */
     public function createAccount(
-        string $accountname,
-        string $userPassword,
-        string $userMail,
-        ?string $userLanguage = null,
-        int $authlevel = 0,
+        string  $accountname,
+        string  $userPassword,
+        string  $userMail,
+        ?string $userLanguage  = null,
+        int     $authlevel     = 0,
         ?string $userIpAddress = null,
-        string $timezone = "Europe/Berlin",
+        string  $timezone      = "Europe/Berlin",
     ): int {
         $db = $this->db;
 
@@ -135,7 +135,7 @@ class AccountUtil
         $db = $this->db;
         $sql = 'SELECT `id` FROM %%ACCOUNTS%% WHERE `id` = :accountId;';
         $userData = $db->selectSingle($sql, [
-            ':accountId'   => $accountId,
+            ':accountId' => $accountId,
         ]);
 
         if (empty($userData)) {
@@ -144,29 +144,29 @@ class AccountUtil
 
         $sql = 'DELETE FROM %%ACCOUNTS%% WHERE `id` = :accountId;';
         $db->delete($sql, [
-            ':accountId'   => $accountId,
+            ':accountId' => $accountId,
         ]);
 
         $sql = 'DELETE FROM %%ACCOUNTS_TO_USERS%% WHERE `account_id` = :accountId;';
         $db->delete($sql, [
-            ':accountId'   => $accountId,
+            ':accountId' => $accountId,
         ]);
 
         $sql = 'DELETE FROM %%ACCOUNTS_BANNED%% WHERE `account_id` = :accountId;';
         $db->delete($sql, [
-            ':accountId'   => $accountId,
+            ':accountId' => $accountId,
         ]);
 
         // links to social login providers
         $sql = 'DELETE FROM %%ACCOUNTS_SOCIAL%% WHERE `account_id` = :accountId;';
         $db->delete($sql, [
-            ':accountId'   => $accountId,
+            ':accountId' => $accountId,
         ]);
 
         // account-level leftovers (board posts are kept as public content)
         foreach (['LOSTPASSWORD' => 'accountID', 'SESSION' => 'accountID'] as $table => $column) {
             $db->delete('DELETE FROM %%' . $table . '%% WHERE `' . $column . '` = :accountId;', [
-                ':accountId'   => $accountId,
+                ':accountId' => $accountId,
             ]);
         }
 
@@ -224,7 +224,7 @@ class AccountUtil
                 WHERE a.id = :id AND u.id IS NOT NULL
                 ORDER BY u.universe ASC;';
         $playerUniverses = $db->select($sql, [
-            ':id'       => $accountId,
+            ':id' => $accountId,
         ]);
 
         foreach ($playerUniverses as $key => $universe) {
@@ -283,7 +283,7 @@ class AccountUtil
 
         $sql = 'SELECT `authlevel` FROM %%ACCOUNTS%% WHERE `id` = :accountID;';
         $authlevel = $db->selectSingle($sql, [
-            ':accountID'       => $accountId,
+            ':accountID' => $accountId,
         ], 'authlevel');
 
         return $authlevel;
@@ -300,7 +300,7 @@ class AccountUtil
 
         $sql = 'SELECT * FROM %%ACCOUNTS%% WHERE `id` = :accountID;';
         $account = $db->selectSingle($sql, [
-            ':accountID'       => $accountId,
+            ':accountID' => $accountId,
         ]);
 
         // unknown account (guest, deleted account): empty row instead of a type error
@@ -342,7 +342,7 @@ class AccountUtil
 
         $sql = 'SELECT `accountname` FROM %%ACCOUNTS%% WHERE `id` = :accountId;';
         $accName = $db->selectSingle($sql, [
-            ':accountId'   => $accountId,
+            ':accountId' => $accountId,
         ], 'accountname');
 
         $sql = 'INSERT INTO %%ACCOUNTS_BANNED%% SET
@@ -355,20 +355,20 @@ class AccountUtil
             `email`         = :mail;';
 
         $db->insert($sql, [
-            ':accountId'    => $accountId,
-            ':name'         => $accName,
-            ':banReason'    => $banReason,
-            ':time'         => $this->state->runtime->timestamp,
-            ':banTime'      => $banTime,
-            ':author'       => $admin,
-            ':mail'         => $mail,
+            ':accountId' => $accountId,
+            ':name'      => $accName,
+            ':banReason' => $banReason,
+            ':time'      => $this->state->runtime->timestamp,
+            ':banTime'   => $banTime,
+            ':author'    => $admin,
+            ':mail'      => $mail,
         ]);
 
         $sql = "UPDATE %%ACCOUNTS%% SET `bana` = 1, `banaday` = :bannedUntil 
             WHERE `id` = :account_id;";
         $db->update($sql, [
-            ':bannedUntil'  => $banTime,
-            ':account_id'   => $accountId,
+            ':bannedUntil' => $banTime,
+            ':account_id'  => $accountId,
         ]);
     }
 
@@ -384,7 +384,7 @@ class AccountUtil
             `longer` = :longer, `author` = :author, `universe` = :universe, `email` = :mail;";
         $db->insert($sql, [
             ':user_id'  => $user['id'],
-            ':name'  	=> $user['username'],
+            ':name'     => $user['username'],
             ':reas'     => $banReason,
             ':time'     => $this->state->runtime->timestamp,
             ':longer'   => $banTime,
@@ -396,9 +396,9 @@ class AccountUtil
         $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
             WHERE `id` = :user_id AND `universe` = :universe;";
         $db->update($sql, [
-            ':bannedUntil'  => $banTime,
-            ':user_id'      => $user['id'],
-            ':universe'    	=> $user['universe'],
+            ':bannedUntil' => $banTime,
+            ':user_id'     => $user['id'],
+            ':universe'    => $user['universe'],
         ]);
     }
 }

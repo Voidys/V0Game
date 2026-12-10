@@ -92,7 +92,10 @@ final class FaqServiceTest extends GameTestCase
 
     public function testChecklistReflectsMainPlanetAccountAndAlliance(): void
     {
-        [$user, $planet] = $this->createPlayer(['combustion_tech' => 2], ['solar_plant' => 4, 'metal_mine' => 3]);
+        [$user, $planet] = $this->createPlayer(['combustion_tech' => 2], [
+            'solar_plant' => 4,
+            'metal_mine'  => 3,
+        ]);
         $this->state->USER = $user;
         $rows = array_column($this->service()->checklist(), null, 'key');
         $this->assertCount(15, $rows);

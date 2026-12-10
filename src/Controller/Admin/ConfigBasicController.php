@@ -88,7 +88,7 @@ class ConfigBasicController extends AbstractAdminController
         return $this->render('admin/ConfigBasic.html.twig', [
             'configValues' => $configValues,
             'configSchema' => $schema->getSchema(),
-            'smtpTest' => $smtpTest,
+            'smtpTest'     => $smtpTest,
         ]);
     }
 }

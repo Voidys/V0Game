@@ -34,16 +34,16 @@ class RaidFollowUp
     private const SLACK = 2 * self::CRON_GAP + 10;
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly RaidSpyReports $reports,
-        private readonly RaidPlanner $planner,
-        private readonly RaidDispatcher $dispatcher,
-        private readonly BotLog $botLog,
+        private readonly Database           $db,
+        private readonly ConfigRegistry     $configs,
+        private readonly Singleton          $state,
+        private readonly RaidSpyReports     $reports,
+        private readonly RaidPlanner        $planner,
+        private readonly RaidDispatcher     $dispatcher,
+        private readonly BotLog             $botLog,
         private readonly BotSocialMessaging $messaging,
-        private readonly BotRelations $relations,
-        private readonly BotAcs $acs,
+        private readonly BotRelations       $relations,
+        private readonly BotAcs             $acs,
     ) {}
 
     /**
@@ -330,7 +330,11 @@ class RaidFollowUp
     {
         $botId = (int) $bot['user_id'];
         $uni = (int) $bot['universe'];
-        $gained = [RESOURCE_METAL => (float) $log['gained_metal'], RESOURCE_CRYSTAL => (float) $log['gained_crystal'], RESOURCE_DEUT => (float) $log['gained_deuterium']];
+        $gained = [
+            RESOURCE_METAL   => (float) $log['gained_metal'],
+            RESOURCE_CRYSTAL => (float) $log['gained_crystal'],
+            RESOURCE_DEUT    => (float) $log['gained_deuterium'],
+        ];
         $value = 0.0;
         foreach ($gained as $id => $amount) {
             $value += $amount * RaidPlanner::VALUE[$id];
@@ -401,7 +405,12 @@ class RaidFollowUp
             return;
         }
         $minutes = random_int((int) $min, (int) $max);
-        $mem['streak'] = ['start' => $now, 'until' => $now + $minutes * 60, 'hits' => 1, 'idle' => 0];
+        $mem['streak'] = [
+            'start' => $now,
+            'until' => $now + $minutes * 60,
+            'hits'  => 1,
+            'idle'  => 0,
+        ];
         $this->botLog->log($botId, $uni, 'raid_streak', 'start: ' . $minutes . ' min of raiding after hitting ' . $label);
     }
 
@@ -420,7 +429,13 @@ class RaidFollowUp
         if (empty($me)) {
             return;
         }
-        $ctx = ['bot' => $botId, 'uni' => $uni, 'me' => $me, 'persona' => BotPersona::decode($bot['persona'] ?? null), 'profile' => $s];
+        $ctx = [
+            'bot'     => $botId,
+            'uni'     => $uni,
+            'me'      => $me,
+            'persona' => BotPersona::decode($bot['persona'] ?? null),
+            'profile' => $s,
+        ];
         $sent = $this->messaging->taunt($ctx, (int) $attack['user'], $lang, $gained);
         $this->botLog->log($botId, $uni, 'raid_taunt', ($sent ? 'taunted ' : 'no taunt for ') . $attack['name']);
     }

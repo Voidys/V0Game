@@ -28,12 +28,12 @@ final class ExpeditionContext
      * @param \Closure(): void                   $kill
      */
     public function __construct(
-        public readonly Language $LNG,
-        public readonly AdvancedStatsHandler $stats,
-        private readonly \Closure $readFleet,
-        private readonly \Closure $writeFleet,
-        private readonly \Closure $writeFleetLog,
-        private readonly \Closure $kill,
+        public readonly  Language             $LNG,
+        public readonly  AdvancedStatsHandler $stats,
+        private readonly \Closure             $readFleet,
+        private readonly \Closure             $writeFleet,
+        private readonly \Closure             $writeFleetLog,
+        private readonly \Closure             $kill,
     ) {}
 
     /** @return array<string, mixed> the current fleet row of the mission */

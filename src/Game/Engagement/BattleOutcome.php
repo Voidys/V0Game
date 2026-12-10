@@ -23,22 +23,22 @@ final class BattleOutcome
      * @param array<int, int|float> $startValuePerUser user id => metal+crystal+deuterium value of the units the user brought into the fight (empty = unknown)
      */
     public function __construct(
-        public readonly int $universe,
-        public readonly string $reportId,
-        public readonly int $time,
-        public readonly array $attackers,
-        public readonly array $defenders,
+        public readonly int          $universe,
+        public readonly string       $reportId,
+        public readonly int          $time,
+        public readonly array        $attackers,
+        public readonly array        $defenders,
         public readonly BattleLosses $losses,
-        public readonly string $won,
-        public readonly array $loot,
-        public readonly array $debris,
-        public readonly int $galaxy,
-        public readonly int $system,
-        public readonly int $planet,
-        public readonly int $planetType,
-        public readonly int $targetPlanetId,
-        public readonly string $kind = 'attack',
-        public readonly array $startValuePerUser = [],
+        public readonly string       $won,
+        public readonly array        $loot,
+        public readonly array        $debris,
+        public readonly int          $galaxy,
+        public readonly int          $system,
+        public readonly int          $planet,
+        public readonly int          $planetType,
+        public readonly int          $targetPlanetId,
+        public readonly string       $kind              = 'attack',
+        public readonly array        $startValuePerUser = [],
     ) {}
 
     /** Metal+crystal+deuterium the attackers carried off. */

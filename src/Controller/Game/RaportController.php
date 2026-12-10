@@ -60,7 +60,7 @@ class RaportController extends AbstractGameController
 
         $db = $this->db;
 
-        $RID		= $this->input()->string('raport');
+        $RID = $this->input()->string('raport');
 
         if ($RID == 0) {
             return $this->messageResponse($LNG['sys_raport_amount_error']);
@@ -68,7 +68,7 @@ class RaportController extends AbstractGameController
 
         $sql = "SELECT raport,attacker,defender,battleengine FROM %%RW%% WHERE rid = :reportID;";
         $reportData = $db->selectSingle($sql, [
-            ':reportID'	=> $RID,
+            ':reportID' => $RID,
         ]);
 
         if (empty($reportData)) {
@@ -82,7 +82,7 @@ class RaportController extends AbstractGameController
         $Info = null;
         if (!$showDetails) {
             $reportData = $this->reducedReport($RID);
-            $Info		= [$reportData["attacker"], $reportData["defender"]];
+            $Info = [$reportData["attacker"], $reportData["defender"]];
         }
 
         if (empty($reportData)) {
@@ -128,8 +128,8 @@ class RaportController extends AbstractGameController
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
 
-        $combatReport['time']	= $this->viewHelpers()->formatDate($LNG['php_tdformat'], $combatReport['time'], $USER['timezone']);
-        $combatReport			= $this->applyViewerPerspective($combatReport, $isDefender);
+        $combatReport['time'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $combatReport['time'], $USER['timezone']);
+        $combatReport = $this->applyViewerPerspective($combatReport, $isDefender);
 
         if ($rust) {
             $combatReport = $this->sortRustRounds($combatReport);
@@ -151,13 +151,13 @@ class RaportController extends AbstractGameController
         $e = $this->elements();
 
         return [
-            'Raport'        => $combatReport,
-            'Info'          => $Info,
-            'pageTitle'     => $LNG['sys_mess_attack_report'],
-            'recCapacity'   => $e->capacity(SHIP_RECYCLER),
-            'valueSummary'  => $showDetails ? $this->valueSummary($combatReport, $rust) : null,
-            'shareUrl'      => $this->routeUrl('game_raport_show', ['raport' => $RID]),
-            'actions'       => $isParticipant ? $this->participantActions($combatReport, $rust) : null,
+            'Raport'       => $combatReport,
+            'Info'         => $Info,
+            'pageTitle'    => $LNG['sys_mess_attack_report'],
+            'recCapacity'  => $e->capacity(SHIP_RECYCLER),
+            'valueSummary' => $showDetails ? $this->valueSummary($combatReport, $rust) : null,
+            'shareUrl'     => $this->routeUrl('game_raport_show', ['raport' => $RID]),
+            'actions'      => $isParticipant ? $this->participantActions($combatReport, $rust) : null,
         ];
     }
 
@@ -232,13 +232,13 @@ class RaportController extends AbstractGameController
         }
 
         return [
-            'galaxy'  => (int) $target[0],
-            'system'  => (int) $target[1],
-            'planet'  => (int) $target[2],
-            'type'    => (int) ($target[3] ?? PlanetType::Planet->value),
-            'debris'  => array_sum($report['debris'] ?? []),
-            'moon'    => ($report['mode'] ?? 0) == 1,
-            'sim'     => $this->simulatorPrefill($report, $rust),
+            'galaxy' => (int) $target[0],
+            'system' => (int) $target[1],
+            'planet' => (int) $target[2],
+            'type'   => (int) ($target[3] ?? PlanetType::Planet->value),
+            'debris' => array_sum($report['debris'] ?? []),
+            'moon'   => ($report['mode'] ?? 0) == 1,
+            'sim'    => $this->simulatorPrefill($report, $rust),
         ];
     }
 
@@ -352,12 +352,12 @@ class RaportController extends AbstractGameController
         $showDetails = $isAttacker || $isDefender;
         $sql = "SELECT ally_id FROM %%USERS%% WHERE id = :pID;";
         $allyID = $db->selectSingle($sql, [
-            ':pID'	=> $USER['id'],
+            ':pID' => $USER['id'],
         ], 'ally_id');
         if (!$showDetails && $allyID > 0) {
             foreach ($attackers as $atterID) {
                 $aID = $db->selectSingle($sql, [
-                    ':pID'	=> $atterID,
+                    ':pID' => $atterID,
                 ], 'ally_id');
                 if ($allyID == $aID) {
                     $showDetails = true;
@@ -367,7 +367,7 @@ class RaportController extends AbstractGameController
             if (!$showDetails) {
                 foreach ($defenders as $defferID) {
                     $aID = $db->selectSingle($sql, [
-                        ':pID'	=> $defferID,
+                        ':pID' => $defferID,
                     ], 'ally_id');
                     if ($allyID == $aID) {
                         $showDetails = true;
@@ -406,7 +406,7 @@ class RaportController extends AbstractGameController
 		WHERE rid = :reportID;";
 
         return $this->db->selectSingle($sql, [
-            ':reportID'	=> $RID,
+            ':reportID' => $RID,
         ]);
     }
 

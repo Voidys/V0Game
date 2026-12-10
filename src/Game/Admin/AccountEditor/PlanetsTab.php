@@ -49,7 +49,7 @@ class PlanetsTab extends AccountEditorTab
         // update plan: 'values' (column => bound value) / 'expr' (column => fixed SQL expression) / 'afterPlanet' for the planet itself, the suffix 2 and 3 for the second and
         // third planet touched (with their 'beforePlanet2/3')
         $plan = [
-            'values' => [], 'expr' => [], 'afterPlanet' => $beforePlanet,
+            'values'  => [], 'expr' => [], 'afterPlanet' => $beforePlanet,
             'values2' => [], 'expr2' => [], 'beforePlanet2' => [], 'afterPlanet2' => [],
             'values3' => [], 'expr3' => [], 'beforePlanet3' => [], 'afterPlanet3' => [],
         ];
@@ -209,7 +209,7 @@ class PlanetsTab extends AccountEditorTab
             $sql = "SELECT * FROM %%PLANETS%%
                 WHERE `id` = :id_luna AND `planet_type` = :type_moon;";
             $plan['beforePlanet2'] = $db->selectSingle($sql, [
-                ':id_luna' => $beforePlanet['id_luna'],
+                ':id_luna'   => $beforePlanet['id_luna'],
                 ':type_moon' => PlanetType::Moon->value,
             ]);
             $plan['afterPlanet2'] = $plan['beforePlanet2'];
@@ -239,10 +239,10 @@ class PlanetsTab extends AccountEditorTab
             AND `planet` = :planet AND `planet_type` = :type_planet
             AND `universe` = :universe;";
         $plan['beforePlanet2'] = $db->selectSingle($sql, [
-            ':galaxy'   => $galaxy,
-            ':system'   => $system,
-            ':planet'   => $planet,
-            ':universe' => $this->universe()->getEmulated(),
+            ':galaxy'      => $galaxy,
+            ':system'      => $system,
+            ':planet'      => $planet,
+            ':universe'    => $this->universe()->getEmulated(),
             ':type_planet' => PlanetType::Planet->value,
         ]);
         $plan['afterPlanet2'] = $plan['beforePlanet2'];
@@ -272,7 +272,7 @@ class PlanetsTab extends AccountEditorTab
         $sql = "SELECT * FROM %%PLANETS%%
             WHERE `id_luna` = :id AND `planet_type` = :type_planet;";
         $plan['beforePlanet3'] = $db->selectSingle($sql, [
-            ':id' => $beforePlanet['id'],
+            ':id'          => $beforePlanet['id'],
             ':type_planet' => PlanetType::Planet->value,
         ]);
         $plan['afterPlanet3'] = $plan['beforePlanet3'];
@@ -291,7 +291,10 @@ class PlanetsTab extends AccountEditorTab
     {
         $db = $this->db;
         if (!empty($plan['values']) || !empty($plan['expr'])) {
-            $db->updateRows('PLANETS', $plan['values'], ['id' => $id, 'universe' => $this->universe()->getEmulated()], $plan['expr']);
+            $db->updateRows('PLANETS', $plan['values'], [
+                'id'       => $id,
+                'universe' => $this->universe()->getEmulated(),
+            ], $plan['expr']);
 
             $LOG = new Log($this->db, $this->configs, $this->state, 2);
             $LOG->target = $id;
@@ -301,7 +304,10 @@ class PlanetsTab extends AccountEditorTab
             $LOG->save();
         }
         if (!empty($plan['beforePlanet2']) && (!empty($plan['values2']) || !empty($plan['expr2']))) {
-            $db->updateRows('PLANETS', $plan['values2'], ['id' => $plan['beforePlanet2']['id'], 'universe' => $this->universe()->getEmulated()], $plan['expr2']);
+            $db->updateRows('PLANETS', $plan['values2'], [
+                'id'       => $plan['beforePlanet2']['id'],
+                'universe' => $this->universe()->getEmulated(),
+            ], $plan['expr2']);
 
             $LOG = new Log($this->db, $this->configs, $this->state, 2);
             $LOG->target = $plan['beforePlanet2']['id'];
@@ -311,7 +317,10 @@ class PlanetsTab extends AccountEditorTab
             $LOG->save();
         }
         if (!empty($plan['beforePlanet3']) && (!empty($plan['values3']) || !empty($plan['expr3']))) {
-            $db->updateRows('PLANETS', $plan['values3'], ['id' => $plan['beforePlanet3']['id'], 'universe' => $this->universe()->getEmulated()], $plan['expr3']);
+            $db->updateRows('PLANETS', $plan['values3'], [
+                'id'       => $plan['beforePlanet3']['id'],
+                'universe' => $this->universe()->getEmulated(),
+            ], $plan['expr3']);
 
             $LOG = new Log($this->db, $this->configs, $this->state, 2);
             $LOG->target = $plan['beforePlanet3']['id'];

@@ -36,10 +36,10 @@ final class SocialFlowState
         $verifier = self::base64Url(random_bytes(48));
         $session->set(self::REQUEST_KEY, [
             'provider' => $provider,
-            'state' => $state,
+            'state'    => $state,
             'verifier' => $verifier,
-            'intent' => $intent === 'link' ? 'link' : 'login',
-            'created' => $now,
+            'intent'   => $intent === 'link' ? 'link' : 'login',
+            'created'  => $now,
         ]);
 
         return ['state' => $state, 'challenge' => self::base64Url(hash('sha256', $verifier, true))];
@@ -63,7 +63,10 @@ final class SocialFlowState
             return null;
         }
 
-        return ['verifier' => $stored['verifier'], 'intent' => ($stored['intent'] ?? '') === 'link' ? 'link' : 'login'];
+        return [
+            'verifier' => $stored['verifier'],
+            'intent'   => ($stored['intent'] ?? '') === 'link' ? 'link' : 'login',
+        ];
     }
 
     /** Keeps the identity for the next step (replaces an earlier pending one). */

@@ -18,8 +18,18 @@ use App\Game\Core\Singleton;
  */
 final class RelicCatalog
 {
-    public const SLOTS = [1 => 'core', 2 => 'lattice', 3 => 'assembler', 4 => 'vault'];
-    public const RARITIES = [0 => 'common', 1 => 'uncommon', 2 => 'rare', 3 => 'epic'];
+    public const SLOTS = [
+        1 => 'core',
+        2 => 'lattice',
+        3 => 'assembler',
+        4 => 'vault',
+    ];
+    public const RARITIES = [
+        0 => 'common',
+        1 => 'uncommon',
+        2 => 'rare',
+        3 => 'epic',
+    ];
 
     public const METAL = 'metal';
     public const CRYSTAL = 'crystal';
@@ -51,9 +61,9 @@ final class RelicCatalog
     private static array $effective = [];
 
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
     ) {}
 
     /** Whether the admin switched the relics on for the universe (no query). */
@@ -75,50 +85,90 @@ final class RelicCatalog
      */
     public static function defaults(): array
     {
-        $rarity = static fn(int $weight, int $subs, int $min, int $max, int $dust, int $reforgeDust, float $factor): array => [
-            'weight' => $weight, 'subs' => $subs, 'min' => $min, 'max' => $max,
-            'dust' => $dust, 'reforge_dust' => $reforgeDust, 'reforge_factor' => $factor,
+        $sub = static fn(float $max): array => [
+            'max'   => $max,
+            'slots' => [1, 2, 3, 4],
         ];
-        $set = static fn(string $code, array $b2, array $b4): array => [
-            'enabled' => true, 'name' => 'rl_set_' . $code,
-            'b2' => array_map(static fn(array $row): array => ['stat' => $row[0], 'value' => $row[1]], $b2),
-            'b4' => array_map(static fn(array $row): array => ['stat' => $row[0], 'value' => $row[1]], $b4),
-        ];
-        $sub = static fn(float $max): array => ['max' => $max, 'slots' => [1, 2, 3, 4]];
 
         return [
             'slots' => [
-                1 => [self::METAL => 4.0, self::CRYSTAL => 4.0, self::DEUTERIUM => 4.0, self::ALL => 2.0],
+                1 => [
+                    self::METAL     => 4.0,
+                    self::CRYSTAL   => 4.0,
+                    self::DEUTERIUM => 4.0,
+                    self::ALL       => 2.0,
+                ],
                 2 => [self::ENERGY => 6.0, self::FUSION => 8.0, self::ALL => 1.5],
-                3 => [self::BUILD_TIME => 2.0, self::SHIPYARD_TIME => 2.0, self::RESEARCH_TIME => 2.0],
+                3 => [
+                    self::BUILD_TIME    => 2.0,
+                    self::SHIPYARD_TIME => 2.0,
+                    self::RESEARCH_TIME => 2.0,
+                ],
                 4 => [self::STORAGE => 10.0, self::FUEL => 3.0, self::EXPEDITION => 3.0],
             ],
             'subs' => [
-                self::METAL => $sub(1.0), self::CRYSTAL => $sub(1.0), self::DEUTERIUM => $sub(1.0), self::ALL => $sub(0.5),
-                self::ENERGY => $sub(1.5), self::FUSION => $sub(0.0),
+                self::METAL      => $sub(1.0), self::CRYSTAL => $sub(1.0), self::DEUTERIUM => $sub(1.0), self::ALL => $sub(0.5),
+                self::ENERGY     => $sub(1.5), self::FUSION => $sub(0.0),
                 self::BUILD_TIME => $sub(1.0), self::SHIPYARD_TIME => $sub(1.0), self::RESEARCH_TIME => $sub(1.0),
-                self::STORAGE => $sub(3.0), self::FUEL => $sub(1.0), self::EXPEDITION => $sub(1.0),
+                self::STORAGE    => $sub(3.0), self::FUEL => $sub(1.0), self::EXPEDITION => $sub(1.0),
             ],
-            'rarities' => [
-                0 => $rarity(62, 1, 25, 40, 1, 5, 1.0),
-                1 => $rarity(27, 2, 40, 60, 3, 10, 2.0),
-                2 => $rarity(9, 3, 60, 80, 9, 20, 4.0),
-                3 => $rarity(2, 4, 80, 100, 27, 40, 8.0),
-            ],
+            'rarities'     => self::defaultRarities(),
             'reforge_base' => ['metal' => 5000, 'crystal' => 2500, 'deuterium' => 1000],
-            'sets' => [
-                'deepcore' => $set('deepcore', [[self::METAL, 1.5]], [[self::METAL, 3.0], [self::CRYSTAL, 1.0]]),
-                'prism' => $set('prism', [[self::CRYSTAL, 1.5]], [[self::CRYSTAL, 3.0], [self::DEUTERIUM, 1.0]]),
-                'leviathan' => $set('leviathan', [[self::DEUTERIUM, 1.5]], [[self::DEUTERIUM, 3.0], [self::FUSION, 5.0]]),
-                'harmonic' => $set('harmonic', [[self::ENERGY, 3.0]], [[self::ALL, 1.5]]),
-                'architect' => $set('architect', [[self::BUILD_TIME, 1.0]], [[self::BUILD_TIME, 2.5], [self::SHIPYARD_TIME, 2.5]]),
-                'wanderer' => $set('wanderer', [[self::FUEL, 2.0]], [[self::EXPEDITION, 3.0]]),
-            ],
-            'caps' => [
-                self::METAL => 12.0, self::CRYSTAL => 12.0, self::DEUTERIUM => 12.0, self::ALL => 5.0, self::ENERGY => 10.0,
-                self::FUSION => 10.0, self::BUILD_TIME => 5.0, self::SHIPYARD_TIME => 5.0, self::RESEARCH_TIME => 5.0,
+            'sets'         => self::defaultSets(),
+            'caps'         => [
+                self::METAL   => 12.0, self::CRYSTAL => 12.0, self::DEUTERIUM => 12.0, self::ALL => 5.0, self::ENERGY => 10.0,
+                self::FUSION  => 10.0, self::BUILD_TIME => 5.0, self::SHIPYARD_TIME => 5.0, self::RESEARCH_TIME => 5.0,
                 self::STORAGE => 15.0, self::FUEL => 5.0, self::EXPEDITION => 5.0,
             ],
+        ];
+    }
+
+    /**
+     * Default rarity table (weights, substat counts, roll bands, dust values and reforge costs).
+     *
+     * @return array<int, array<string, int|float>>
+     */
+    private static function defaultRarities(): array
+    {
+        $rarity = static fn(int $weight, int $subs, int $min, int $max, int $dust, int $reforgeDust, float $factor): array => [
+            'weight' => $weight, 'subs' => $subs, 'min' => $min, 'max' => $max,
+            'dust'   => $dust, 'reforge_dust' => $reforgeDust, 'reforge_factor' => $factor,
+        ];
+
+        return [
+            0 => $rarity(62, 1, 25, 40, 1, 5, 1.0),
+            1 => $rarity(27, 2, 40, 60, 3, 10, 2.0),
+            2 => $rarity(9, 3, 60, 80, 9, 20, 4.0),
+            3 => $rarity(2, 4, 80, 100, 27, 40, 8.0),
+        ];
+    }
+
+    /**
+     * Default relic set definitions with 2- and 4-piece bonuses.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    private static function defaultSets(): array
+    {
+        $set = static fn(string $code, array $b2, array $b4): array => [
+            'enabled' => true, 'name' => 'rl_set_' . $code,
+            'b2'      => array_map(static fn(array $row): array => [
+                'stat'  => $row[0],
+                'value' => $row[1],
+            ], $b2),
+            'b4' => array_map(static fn(array $row): array => [
+                'stat'  => $row[0],
+                'value' => $row[1],
+            ], $b4),
+        ];
+
+        return [
+            'deepcore'  => $set('deepcore', [[self::METAL, 1.5]], [[self::METAL, 3.0], [self::CRYSTAL, 1.0]]),
+            'prism'     => $set('prism', [[self::CRYSTAL, 1.5]], [[self::CRYSTAL, 3.0], [self::DEUTERIUM, 1.0]]),
+            'leviathan' => $set('leviathan', [[self::DEUTERIUM, 1.5]], [[self::DEUTERIUM, 3.0], [self::FUSION, 5.0]]),
+            'harmonic'  => $set('harmonic', [[self::ENERGY, 3.0]], [[self::ALL, 1.5]]),
+            'architect' => $set('architect', [[self::BUILD_TIME, 1.0]], [[self::BUILD_TIME, 2.5], [self::SHIPYARD_TIME, 2.5]]),
+            'wanderer'  => $set('wanderer', [[self::FUEL, 2.0]], [[self::EXPEDITION, 3.0]]),
         ];
     }
 
@@ -135,12 +185,12 @@ final class RelicCatalog
         $defaults = self::defaults();
         $errors = [];
         $config = [
-            'slots' => self::sanitizeSlots($raw['slots'] ?? null, $defaults['slots']),
-            'subs' => self::sanitizeSubs($raw['subs'] ?? null, $defaults['subs']),
-            'rarities' => self::sanitizeRarities($raw['rarities'] ?? null, $defaults['rarities'], $errors),
+            'slots'        => self::sanitizeSlots($raw['slots'] ?? null, $defaults['slots']),
+            'subs'         => self::sanitizeSubs($raw['subs'] ?? null, $defaults['subs']),
+            'rarities'     => self::sanitizeRarities($raw['rarities'] ?? null, $defaults['rarities'], $errors),
             'reforge_base' => [],
-            'sets' => self::sanitizeSets($raw['sets'] ?? null, $defaults['sets'], $errors),
-            'caps' => [],
+            'sets'         => self::sanitizeSets($raw['sets'] ?? null, $defaults['sets'], $errors),
+            'caps'         => [],
         ];
         foreach (['metal', 'crystal', 'deuterium'] as $key) {
             $config['reforge_base'][$key] = (int) self::num($raw['reforge_base'][$key] ?? null, 0, 1_000_000_000, $defaults['reforge_base'][$key]);
@@ -204,7 +254,10 @@ final class RelicCatalog
                     $slots[(int) $slot] = (int) $slot;
                 }
             }
-            $out[$stat] = ['max' => self::num($src['max'] ?? null, 0, self::MAX_VALUE, 0), 'slots' => array_values($slots)];
+            $out[$stat] = [
+                'max'   => self::num($src['max'] ?? null, 0, self::MAX_VALUE, 0),
+                'slots' => array_values($slots),
+            ];
         }
 
         return $out;
@@ -231,12 +284,12 @@ final class RelicCatalog
                 $errors[] = 'rl_err_band';
             }
             $out[$rarity] = [
-                'weight' => (int) self::num($src['weight'] ?? null, 0, 10000, $d['weight']),
-                'subs' => (int) self::num($src['subs'] ?? null, 0, 6, $d['subs']),
-                'min' => $min,
-                'max' => $max,
-                'dust' => (int) self::num($src['dust'] ?? null, 0, 100000, $d['dust']),
-                'reforge_dust' => (int) self::num($src['reforge_dust'] ?? null, 0, 100000, $d['reforge_dust']),
+                'weight'         => (int) self::num($src['weight'] ?? null, 0, 10000, $d['weight']),
+                'subs'           => (int) self::num($src['subs'] ?? null, 0, 6, $d['subs']),
+                'min'            => $min,
+                'max'            => $max,
+                'dust'           => (int) self::num($src['dust'] ?? null, 0, 100000, $d['dust']),
+                'reforge_dust'   => (int) self::num($src['reforge_dust'] ?? null, 0, 100000, $d['reforge_dust']),
                 'reforge_factor' => self::num($src['reforge_factor'] ?? null, 0, 1000, $d['reforge_factor']),
             ];
         }
@@ -272,9 +325,9 @@ final class RelicCatalog
             $name = (string) ($src['name'] ?? '');
             $out[$code] = [
                 'enabled' => self::flag($src['enabled'] ?? false),
-                'name' => preg_match('/^[a-z0-9_]{1,48}$/', $name) ? $name : 'rl_set_' . $code,
-                'b2' => self::sanitizeBonus($src['b2'] ?? []),
-                'b4' => self::sanitizeBonus($src['b4'] ?? []),
+                'name'    => preg_match('/^[a-z0-9_]{1,48}$/', $name) ? $name : 'rl_set_' . $code,
+                'b2'      => self::sanitizeBonus($src['b2'] ?? []),
+                'b4'      => self::sanitizeBonus($src['b4'] ?? []),
             ];
         }
         $enabled = array_filter($out, static fn(array $set): bool => $set['enabled']);
@@ -363,7 +416,11 @@ final class RelicCatalog
         }
         $this->db->replace(
             'REPLACE INTO %%ENG_RELIC_CONFIG%% SET `universe` = :uni, `json` = :json, `updated_at` = :now;',
-            [':uni' => $universe, ':json' => json_encode($config, JSON_THROW_ON_ERROR), ':now' => $now],
+            [
+                ':uni'  => $universe,
+                ':json' => json_encode($config, JSON_THROW_ON_ERROR),
+                ':now'  => $now,
+            ],
         );
         self::flush();
 

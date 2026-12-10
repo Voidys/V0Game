@@ -39,7 +39,7 @@ class BattleHallController extends AbstractLoginController
 
         $hallList = $this->loadHallList($universe, $memorial);
 
-        $universeSelect    = $this->getUniverseSelector();
+        $universeSelect = $this->getUniverseSelector();
 
         $memorialSelect = [
             0 => $LNG['tkb_memorial'] . ' ' . $LNG['tkb_exclude'],
@@ -48,11 +48,11 @@ class BattleHallController extends AbstractLoginController
 
 
         return $this->render('login/page.battleHall.default.html.twig', [
-            'universeSelect'    => $universeSelect,
-            'memorialSelect'    => $memorialSelect,
-            'hallList'          => $hallList,
-            'universe'          => $universe,
-            'memorial'          => $memorial,
+            'universeSelect' => $universeSelect,
+            'memorialSelect' => $memorialSelect,
+            'hallList'       => $hallList,
+            'universe'       => $universe,
+            'memorial'       => $memorial,
         ]);
     }
 
@@ -84,18 +84,18 @@ class BattleHallController extends AbstractLoginController
         $hallRaw = $db->select($sql, [
             ':universe' => $universe,
             ':memorial' => $memorial,
-            ':delay' => (int) $this->configs->get($universe)->battlehall_delay,
+            ':delay'    => (int) $this->configs->get($universe)->battlehall_delay,
         ]);
 
-        $hallList    = [];
+        $hallList = [];
         foreach ($hallRaw as $hallRow) {
-            $hallList[]    = [
-                'result'    => $hallRow['result'],
-                'time'      => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $hallRow['time']),
-                'units'     => $hallRow['units'],
-                'rid'       => $hallRow['rid'],
-                'attacker'  => $hallRow['attacker'],
-                'defender'  => $hallRow['defender'],
+            $hallList[] = [
+                'result'   => $hallRow['result'],
+                'time'     => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $hallRow['time']),
+                'units'    => $hallRow['units'],
+                'rid'      => $hallRow['rid'],
+                'attacker' => $hallRow['attacker'],
+                'defender' => $hallRow['defender'],
             ];
         }
 

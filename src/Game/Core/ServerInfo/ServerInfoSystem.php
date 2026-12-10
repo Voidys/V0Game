@@ -43,25 +43,25 @@ class ServerInfoSystem
         $iniRealpath = (string) ini_get('realpath_cache_size');
 
         return [
-            'os' => php_uname('s') . ' ' . php_uname('r') . ' (' . php_uname('m') . ')',
-            'hostname' => gethostname() ?: null,
+            'os'        => php_uname('s') . ' ' . php_uname('r') . ' (' . php_uname('m') . ')',
+            'hostname'  => gethostname() ?: null,
             'webserver' => (string) ($this->state->requestServer['SERVER_SOFTWARE'] ?? ''),
-            'sapi' => PHP_SAPI,
-            'php' => PHP_VERSION,
-            'ini' => [
-                'memory_limit' => (string) ini_get('memory_limit'),
-                'max_execution_time' => (string) ini_get('max_execution_time'),
+            'sapi'      => PHP_SAPI,
+            'php'       => PHP_VERSION,
+            'ini'       => [
+                'memory_limit'        => (string) ini_get('memory_limit'),
+                'max_execution_time'  => (string) ini_get('max_execution_time'),
                 'upload_max_filesize' => (string) ini_get('upload_max_filesize'),
-                'post_max_size' => (string) ini_get('post_max_size'),
+                'post_max_size'       => (string) ini_get('post_max_size'),
                 'realpath_cache_size' => $iniRealpath . ' / ' . ServerInfoFormat::bytes((int) realpath_cache_size()) . ' used',
             ],
-            'cpuCores' => $cpuCores,
-            'cpuModel' => $cpuModel,
-            'load' => is_array($load) ? array_map(static fn(float $v): string => number_format($v, 2), $load) : null,
-            'uptime' => $uptime,
-            'memory' => $memory,
-            'disk' => $disk,
-            'peak' => ServerInfoFormat::bytes(memory_get_peak_usage(true)),
+            'cpuCores'   => $cpuCores,
+            'cpuModel'   => $cpuModel,
+            'load'       => is_array($load) ? array_map(static fn(float $v): string => number_format($v, 2), $load) : null,
+            'uptime'     => $uptime,
+            'memory'     => $memory,
+            'disk'       => $disk,
+            'peak'       => ServerInfoFormat::bytes(memory_get_peak_usage(true)),
             'extensions' => $this->extensions(),
         ];
     }
@@ -98,7 +98,11 @@ class ServerInfoSystem
         if (is_string($meminfo) && preg_match('/^MemTotal:\s+(\d+) kB/m', $meminfo, $t) && preg_match('/^MemAvailable:\s+(\d+) kB/m', $meminfo, $a)) {
             $total = (int) $t[1] * 1024;
             $avail = (int) $a[1] * 1024;
-            $memory = ['total' => ServerInfoFormat::bytes($total), 'free' => ServerInfoFormat::bytes($avail), 'usedPct' => $total > 0 ? (int) round(($total - $avail) / $total * 100) : 0];
+            $memory = [
+                'total'   => ServerInfoFormat::bytes($total),
+                'free'    => ServerInfoFormat::bytes($avail),
+                'usedPct' => $total > 0 ? (int) round(($total - $avail) / $total * 100) : 0,
+            ];
         }
 
         return $memory;
@@ -115,7 +119,11 @@ class ServerInfoSystem
         $diskFree = is_dir($root) ? disk_free_space($root) : false;
         $disk = null;
         if ($diskTotal !== false && $diskFree !== false && $diskTotal > 0) {
-            $disk = ['total' => ServerInfoFormat::bytes($diskTotal), 'free' => ServerInfoFormat::bytes($diskFree), 'usedPct' => (int) round(($diskTotal - $diskFree) / $diskTotal * 100)];
+            $disk = [
+                'total'   => ServerInfoFormat::bytes($diskTotal),
+                'free'    => ServerInfoFormat::bytes($diskFree),
+                'usedPct' => (int) round(($diskTotal - $diskFree) / $diskTotal * 100),
+            ];
         }
 
         return $disk;
@@ -133,7 +141,11 @@ class ServerInfoSystem
             $list[] = ['name' => $name, 'loaded' => extension_loaded($name), 'required' => true];
         }
         foreach (self::OPTIONAL_EXTENSIONS as $name) {
-            $list[] = ['name' => $name, 'loaded' => ServerInfoFormat::extensionLoaded($name), 'required' => false];
+            $list[] = [
+                'name'     => $name,
+                'loaded'   => ServerInfoFormat::extensionLoaded($name),
+                'required' => false,
+            ];
         }
 
         return $list;
@@ -159,13 +171,13 @@ class ServerInfoSystem
         $total = $used + $free + $wasted;
 
         return [
-            'used' => ServerInfoFormat::bytes($used),
-            'free' => ServerInfoFormat::bytes($free),
-            'total' => ServerInfoFormat::bytes($total),
+            'used'    => ServerInfoFormat::bytes($used),
+            'free'    => ServerInfoFormat::bytes($free),
+            'total'   => ServerInfoFormat::bytes($total),
             'usedPct' => $total > 0 ? (int) round(($used + $wasted) / $total * 100) : 0,
             'hitRate' => number_format((float) ($status['opcache_statistics']['opcache_hit_rate'] ?? 0), 1),
             'scripts' => (string) (int) ($status['opcache_statistics']['num_cached_scripts'] ?? 0),
-            'wasted' => number_format((float) ($status['memory_usage']['current_wasted_percentage'] ?? 0), 1),
+            'wasted'  => number_format((float) ($status['memory_usage']['current_wasted_percentage'] ?? 0), 1),
         ];
     }
 

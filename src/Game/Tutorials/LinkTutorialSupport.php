@@ -18,11 +18,11 @@ class LinkTutorialSupport extends AbstractTutorialSupport
      * @param array<mixed> $tutorialStep
      */
     public function __construct(
-        \App\Game\Core\Database $db,
+        \App\Game\Core\Database       $db,
         \App\Game\Core\ConfigRegistry $configs,
-        \App\Game\Core\Singleton $state,
-        array $tutorialStep,
-        array $USER,
+        \App\Game\Core\Singleton      $state,
+        array                         $tutorialStep,
+        array                         $USER,
     ) {
         parent::__construct($db, $configs, $state, $tutorialStep, $USER);
     }
@@ -93,7 +93,7 @@ class LinkTutorialSupport extends AbstractTutorialSupport
                 $sql = "UPDATE %%USERS_TUTORIAL_GOAL%% SET `fullfilled` = 1 
                     WHERE `userID` = :userID AND `tutorialGoalID` = :tutorialGoalID";
                 $this->db->update($sql, [
-                    ':userID' => $this->user['id'],
+                    ':userID'         => $this->user['id'],
                     ':tutorialGoalID' => $goalRow['id'],
                 ]);
                 return;
@@ -129,11 +129,11 @@ class LinkTutorialSupport extends AbstractTutorialSupport
             }
 
             $goals[$elementID] = [
-                'name'          => $this->getGoalName($elementID),
-                'ammount'       => $goalRow['ammount'],
-                'owned'         => $owned,
-                'fullfilled'    => $goalRow['ammount'] <= $owned,
-                'skippable'     => $goalRow['skippable'] == 1,
+                'name'       => $this->getGoalName($elementID),
+                'ammount'    => $goalRow['ammount'],
+                'owned'      => $owned,
+                'fullfilled' => $goalRow['ammount'] <= $owned,
+                'skippable'  => $goalRow['skippable'] == 1,
             ];
         }
         return $goals;

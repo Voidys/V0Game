@@ -19,7 +19,7 @@ use App\Game\Enum\Mission;
 class BotEnvelope
 {
     public function __construct(
-        private readonly Database $db,
+        private readonly Database  $db,
         private readonly Singleton $state,
     ) {}
 
@@ -63,7 +63,15 @@ class BotEnvelope
         $inFlight = (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS c FROM %%FLEETS%% f INNER JOIN %%BOT_PLAYERS%% bp ON bp.user_id = f.owner
             WHERE f.target_owner = :t AND f.mission IN (:a, :b, :c) AND f.status = :s AND (:g = 0 OR f.`group` <> :g2);',
-            [':t' => $targetUserId, ':a' => $attacks[0], ':b' => $attacks[1], ':c' => $attacks[2], ':s' => FLEET_OUTWARD, ':g' => $joinGroup, ':g2' => $joinGroup],
+            [
+                ':t'  => $targetUserId,
+                ':a'  => $attacks[0],
+                ':b'  => $attacks[1],
+                ':c'  => $attacks[2],
+                ':s'  => FLEET_OUTWARD,
+                ':g'  => $joinGroup,
+                ':g2' => $joinGroup,
+            ],
             'c',
         );
         if ($inFlight > 0) {
@@ -86,7 +94,12 @@ class BotEnvelope
             'SELECT COUNT(DISTINCT IF(l.`group` IN (\'0\', \'\'), CONCAT(\'f\', l.id), l.`group`)) AS c FROM %%LOG_FLEETS%% l INNER JOIN %%BOT_PLAYERS%% bp ON bp.user_id = l.owner
             WHERE l.target_owner = :t AND l.mission IN (' . implode(',', array_map('intval', $missions)) . ') AND l.arrival_time > :since AND l.hasCanceled = 0
               AND (:g = 0 OR l.`group` <> :g2);',
-            [':t' => $targetUserId, ':since' => $since, ':g' => $exceptGroup, ':g2' => (string) $exceptGroup],
+            [
+                ':t'     => $targetUserId,
+                ':since' => $since,
+                ':g'     => $exceptGroup,
+                ':g2'    => (string) $exceptGroup,
+            ],
             'c',
         );
     }

@@ -133,16 +133,16 @@ class SearchController extends AbstractGameController
     {
         $searchList = [];
         foreach ($searchResult as $searchRow) {
-            $searchList[]	= [
-                'planetname'	=> $searchRow['name'],
-                'username' 		=> $searchRow['username'],
-                'userid' 		=> $searchRow['id'],
-                'allyname'	 	=> $searchRow['ally_name'],
-                'allyid'		=> $searchRow['ally_id'],
-                'galaxy' 		=> $searchRow['galaxy'],
-                'system'		=> $searchRow['system'],
-                'planet'		=> $searchRow['planet'],
-                'rank'			=> $searchRow['total_rank'],
+            $searchList[] = [
+                'planetname' => $searchRow['name'],
+                'username'   => $searchRow['username'],
+                'userid'     => $searchRow['id'],
+                'allyname'   => $searchRow['ally_name'],
+                'allyid'     => $searchRow['ally_id'],
+                'galaxy'     => $searchRow['galaxy'],
+                'system'     => $searchRow['system'],
+                'planet'     => $searchRow['planet'],
+                'rank'       => $searchRow['total_rank'],
             ];
         }
 
@@ -173,12 +173,12 @@ class SearchController extends AbstractGameController
 
         $searchList = [];
         foreach ($searchResult as $searchRow) {
-            $searchList[]	= [
-                'allypoints'	=> $this->viewHelpers()->prettyNumber($searchRow['total_points']),
-                'allytag'		=> $searchRow['ally_tag'],
-                'allymembers'	=> $searchRow['ally_members'],
-                'allyname'		=> $searchRow['ally_name'],
-                'allyid'		=> $searchRow['id'],
+            $searchList[] = [
+                'allypoints'  => $this->viewHelpers()->prettyNumber($searchRow['total_points']),
+                'allytag'     => $searchRow['ally_tag'],
+                'allymembers' => $searchRow['ally_members'],
+                'allyname'    => $searchRow['ally_name'],
+                'allyid'      => $searchRow['id'],
             ];
         }
 
@@ -195,20 +195,20 @@ class SearchController extends AbstractGameController
 
         $this->setWindow('ajax');
 
-        $seachMode 	= $this->input()->string('type', 'playername');
-        $searchText	= $this->input()->string('search', '', UTF8_SUPPORT);
+        $seachMode = $this->input()->string('type', 'playername');
+        $searchText = $this->input()->string('search', '', UTF8_SUPPORT);
 
-        $searchList	= [];
+        $searchList = [];
 
         if (!empty($searchText)) {
-            $searchList	= $this->_getSearchList($seachMode, $searchText, SEARCH_LIMIT);
+            $searchList = $this->_getSearchList($seachMode, $searchText, SEARCH_LIMIT);
         }
 
-        $templateSuffix	= ($seachMode === "allyname" || $seachMode === "allytag") ? "ally" : "default";
+        $templateSuffix = ($seachMode === "allyname" || $seachMode === "allytag") ? "ally" : "default";
 
         return $this->render('game/page.search.result.' . $templateSuffix . '.html.twig', [
-            'searchList'	=> $searchList,
-            'dpath'			=> $THEME->getTheme(),
+            'searchList'   => $searchList,
+            'dpath'        => $THEME->getTheme(),
             'themeCssPath' => $THEME->getThemeCssPath(),
         ]);
     }
@@ -220,11 +220,16 @@ class SearchController extends AbstractGameController
     public function show(): Response
     {
         $LNG = $this->state->LNG;
-        $modeSelector	= ['playername' => $LNG['sh_player_name'], 'planetname' => $LNG['sh_planet_name'], 'allytag' => $LNG['sh_alliance_tag'], 'allyname' => $LNG['sh_alliance_name']];
+        $modeSelector = [
+            'playername' => $LNG['sh_player_name'],
+            'planetname' => $LNG['sh_planet_name'],
+            'allytag'    => $LNG['sh_alliance_tag'],
+            'allyname'   => $LNG['sh_alliance_name'],
+        ];
         $this->addScript('search.js');
 
         return $this->render('game/page.search.default.html.twig', [
-            'modeSelector'	=> $modeSelector,
+            'modeSelector' => $modeSelector,
         ]);
     }
 }

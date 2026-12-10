@@ -168,8 +168,8 @@ class BattleSimulatorController extends AbstractGameController
     private function defenderResources(array $BattleArray): array
     {
         return [
-            'metal' => getNumber($BattleArray[0][1][RESOURCE_METAL]),
-            'crystal' => getNumber($BattleArray[0][1][RESOURCE_CRYSTAL]),
+            'metal'     => getNumber($BattleArray[0][1][RESOURCE_METAL]),
+            'crystal'   => getNumber($BattleArray[0][1][RESOURCE_CRYSTAL]),
             'deuterium' => getNumber($BattleArray[0][1][RESOURCE_DEUT]),
         ];
     }
@@ -203,9 +203,9 @@ class BattleSimulatorController extends AbstractGameController
             $stealResource = $battleHandler->calculateSteal($fleetAttack, $defenderResources, $this->state->USER['universe'], true);
         } else {
             $stealResource = [
-                RESOURCE_METAL => 0,
+                RESOURCE_METAL   => 0,
                 RESOURCE_CRYSTAL => 0,
-                RESOURCE_DEUT => 0,
+                RESOURCE_DEUT    => 0,
             ];
         }
 
@@ -241,28 +241,28 @@ class BattleSimulatorController extends AbstractGameController
     private function simulationReportInfo(array $debris, array $stealResource, int|float $chanceCreateMoon, string $stealResourceInformation): array
     {
         return [
-            'thisFleet'             => [
-                'start_galaxy'    => 1,
-                'start_system'    => 33,
-                'start_planet'    => 7,
-                'start_type'      => 1,
-                'end_galaxy'      => 1,
-                'end_system'      => 33,
-                'end_planet'      => 7,
-                'end_type'        => 1,
-                'arrival_time'      => $this->state->runtime->timestamp,
+            'thisFleet' => [
+                'start_galaxy' => 1,
+                'start_system' => 33,
+                'start_planet' => 7,
+                'start_type'   => 1,
+                'end_galaxy'   => 1,
+                'end_system'   => 33,
+                'end_planet'   => 7,
+                'end_type'     => 1,
+                'arrival_time' => $this->state->runtime->timestamp,
             ],
-            'debris'                => $debris,
-            'stealResource'         => $stealResource,
-            'moonChance'            => $chanceCreateMoon,
-            'additionalChance'      => 0,
-            'moonDestroy'           => false,
-            'moonName'              => null,
-            'moonDestroyChance'     => null,
-            'moonDestroySuccess'    => null,
-            'fleetDestroyChance'    => null,
-            'fleetDestroySuccess'   => null,
-            'additionalInfo'        => $stealResourceInformation,
+            'debris'              => $debris,
+            'stealResource'       => $stealResource,
+            'moonChance'          => $chanceCreateMoon,
+            'additionalChance'    => 0,
+            'moonDestroy'         => false,
+            'moonName'            => null,
+            'moonDestroyChance'   => null,
+            'moonDestroySuccess'  => null,
+            'fleetDestroyChance'  => null,
+            'fleetDestroySuccess' => null,
+            'additionalInfo'      => $stealResourceInformation,
         ];
     }
 
@@ -322,11 +322,11 @@ class BattleSimulatorController extends AbstractGameController
     private function simulatedPlayer(int $idOffset, string $nameLabel, int|string $slotId, array $side): array
     {
         return [
-            'id' => ($idOffset + $slotId + 1),
-            'username'  => $nameLabel . ' Nr.' . ($slotId + 1),
+            'id'            => ($idOffset + $slotId + 1),
+            'username'      => $nameLabel . ' Nr.' . ($slotId + 1),
             'military_tech' => getNumber($side[MILITARY_TECH]),
-            'shield_tech' => getNumber($side[SHIELD_TECH]),
-            'defence_tech' => getNumber($side[DEFENCE_TECH]),
+            'shield_tech'   => getNumber($side[SHIELD_TECH]),
+            'defence_tech'  => getNumber($side[DEFENCE_TECH]),
         ];
     }
 
@@ -392,16 +392,16 @@ class BattleSimulatorController extends AbstractGameController
     private function simulatedFleetDetail(): array
     {
         return [
-            'start_galaxy' => 1,
-            'start_system' => 33,
-            'start_planet' => 7,
-            'start_type' => 1,
-            'end_galaxy' => 1,
-            'end_system' => 33,
-            'end_planet' => 7,
-            'end_type' => 1,
-            'resource_metal' => 0,
-            'resource_crystal' => 0,
+            'start_galaxy'       => 1,
+            'start_system'       => 33,
+            'start_planet'       => 7,
+            'start_type'         => 1,
+            'end_galaxy'         => 1,
+            'end_system'         => 33,
+            'end_planet'         => 7,
+            'end_type'           => 1,
+            'resource_metal'     => 0,
+            'resource_crystal'   => 0,
             'resource_deuterium' => 0,
         ];
     }

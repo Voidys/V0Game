@@ -22,24 +22,29 @@ trait BanListPage
 
         $banResult = $this->db->select('SELECT * FROM %%USERS_BANNED%% WHERE universe = :universe ORDER BY time DESC LIMIT :offset, :limit;', [
             ':universe' => $universe,
-            ':offset' => ($page - 1) * BANNED_USERS_PER_PAGE,
-            ':limit' => BANNED_USERS_PER_PAGE,
+            ':offset'   => ($page - 1) * BANNED_USERS_PER_PAGE,
+            ':limit'    => BANNED_USERS_PER_PAGE,
         ]);
 
         $banList = [];
         foreach ($banResult as $banRow) {
             $banList[] = [
-                'player' => $banRow['who'],
+                'player'   => $banRow['who'],
                 'playerId' => (int) $banRow['user_id'],
-                'theme' => $banRow['theme'],
-                'from' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $banRow['time'], $timezone),
-                'to' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $banRow['longer'], $timezone),
-                'admin' => $banRow['author'],
-                'mail' => $banRow['email'],
-                'info' => $LNG->format('bn_writemail', $banRow['author']),
+                'theme'    => $banRow['theme'],
+                'from'     => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $banRow['time'], $timezone),
+                'to'       => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $banRow['longer'], $timezone),
+                'admin'    => $banRow['author'],
+                'mail'     => $banRow['email'],
+                'info'     => $LNG->format('bn_writemail', $banRow['author']),
             ];
         }
 
-        return ['banList' => $banList, 'banCount' => $banCount, 'page' => $page, 'maxPage' => $maxPage];
+        return [
+            'banList'  => $banList,
+            'banCount' => $banCount,
+            'page'     => $page,
+            'maxPage'  => $maxPage,
+        ];
     }
 }

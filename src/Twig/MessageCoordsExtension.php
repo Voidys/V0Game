@@ -18,7 +18,7 @@ final class MessageCoordsExtension extends AbstractExtension
 {
     public function __construct(
         private readonly UrlGeneratorInterface $router,
-        private readonly TemplateExtension $template,
+        private readonly TemplateExtension     $template,
     ) {}
 
     /** @return list<TwigFilter> */
@@ -42,7 +42,10 @@ final class MessageCoordsExtension extends AbstractExtension
             return '<a class="mail-coord-fleet" href="' . htmlspecialchars($this->router->generate('game_fleet_table_show', $fleet), ENT_QUOTES) . '" title="' . htmlspecialchars($label, ENT_QUOTES) . '" aria-label="' . htmlspecialchars($label, ENT_QUOTES) . '">'
                 . $this->template->icon('send') . '</a>';
         };
-        $plain = fn(int $g, int $s, int $p): string => '<a class="mail-coord" href="' . htmlspecialchars($this->router->generate('game_galaxy_show', ['galaxy' => $g, 'system' => $s]), ENT_QUOTES) . '">[' . $g . ':' . $s . ':' . $p . ']</a>' . $icon($g, $s, $p);
+        $plain = fn(int $g, int $s, int $p): string => '<a class="mail-coord" href="' . htmlspecialchars($this->router->generate('game_galaxy_show', [
+            'galaxy' => $g,
+            'system' => $s,
+        ]), ENT_QUOTES) . '">[' . $g . ':' . $s . ':' . $p . ']</a>' . $icon($g, $s, $p);
 
         $out = CoordinateLinker::link((string) $html, $plain, $icon);
 

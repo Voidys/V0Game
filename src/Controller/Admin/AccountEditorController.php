@@ -62,17 +62,17 @@ class AccountEditorController extends AbstractAdminController
             fn(string $template): Response => $this->render($template),
         );
         $tab = match ($name) {
-            'resources' => ResourcesTab::class,
-            'ships' => ShipsTab::class,
-            'defenses' => DefensesTab::class,
-            'buildings' => BuildingsTab::class,
-            'researchs' => ResearchTab::class,
-            'personal' => PersonalTab::class,
-            'planets' => PlanetsTab::class,
-            'alliances' => AlliancesTab::class,
+            'resources'    => ResourcesTab::class,
+            'ships'        => ShipsTab::class,
+            'defenses'     => DefensesTab::class,
+            'buildings'    => BuildingsTab::class,
+            'researchs'    => ResearchTab::class,
+            'personal'     => PersonalTab::class,
+            'planets'      => PlanetsTab::class,
+            'alliances'    => AlliancesTab::class,
             'achievements' => AchievementsTab::class,
-            'relics' => RelicsTab::class,
-            default => throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException(),
+            'relics'       => RelicsTab::class,
+            default        => throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException(),
         };
 
         $this->guardTarget($name);

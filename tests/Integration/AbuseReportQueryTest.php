@@ -28,8 +28,8 @@ final class AbuseReportQueryTest extends GameTestCase
     {
         $id = ++self::$fleetId;
         $row = $values + [
-            'id' => $id, 'universe' => 1, 'mission' => Mission::Transport->value, 'owner' => 0, 'target_owner' => 0, 'start_id' => 1, 'end_id' => 2,
-            'start_time' => self::NOW - 3600, 'arrival_time' => self::NOW - 1800, 'stay_time' => 0, 'hasCanceled' => 0,
+            'id'             => $id, 'universe' => 1, 'mission' => Mission::Transport->value, 'owner' => 0, 'target_owner' => 0, 'start_id' => 1, 'end_id' => 2,
+            'start_time'     => self::NOW - 3600, 'arrival_time' => self::NOW - 1800, 'stay_time' => 0, 'hasCanceled' => 0,
             'resource_metal' => 0, 'resource_crystal' => 0, 'resource_deuterium' => 0,
         ];
         $columns = implode(', ', array_map(static fn(string $c): string => "`$c`", array_keys($row)));
@@ -72,9 +72,19 @@ final class AbuseReportQueryTest extends GameTestCase
         // c <-> a: balanced, and a recalled transport (not counted)
         $this->logFleet(['owner' => $c, 'target_owner' => $a, 'resource_metal' => 5000]);
         $this->logFleet(['owner' => $a, 'target_owner' => $c, 'resource_metal' => 5000]);
-        $this->logFleet(['owner' => $c, 'target_owner' => $b, 'resource_metal' => 90000, 'hasCanceled' => 1]);
+        $this->logFleet([
+            'owner'          => $c,
+            'target_owner'   => $b,
+            'resource_metal' => 90000,
+            'hasCanceled'    => 1,
+        ]);
         // too old for the window
-        $this->logFleet(['owner' => $c, 'target_owner' => $b, 'resource_metal' => 90000, 'start_time' => self::NOW - 20 * 86400]);
+        $this->logFleet([
+            'owner'          => $c,
+            'target_owner'   => $b,
+            'resource_metal' => 90000,
+            'start_time'     => self::NOW - 20 * 86400,
+        ]);
 
         $transfers = $this->query()['transfers'];
 
@@ -100,9 +110,17 @@ final class AbuseReportQueryTest extends GameTestCase
         $this->db->insert('INSERT INTO %%MULTI%% SET `universe` = 1, `lastActivity` = 1, `allowed` = 0;', []);
         $multiId = (int) $this->db->lastInsertId();
         foreach ([$a, $b] as $id) {
-            $this->db->insert('INSERT INTO %%MULTI_TO_USERS%% SET `multiID` = :m, `userID` = :u, `lastActivity` = 1, `allowed` = 1;', [':m' => $multiId, ':u' => $id]);
+            $this->db->insert('INSERT INTO %%MULTI_TO_USERS%% SET `multiID` = :m, `userID` = :u, `lastActivity` = 1, `allowed` = 1;', [
+                ':m' => $multiId,
+                ':u' => $id,
+            ]);
         }
-        $this->logFleet(['owner' => $a, 'target_owner' => $b, 'resource_deuterium' => 2000, 'mission' => Mission::Hold->value]);
+        $this->logFleet([
+            'owner'              => $a,
+            'target_owner'       => $b,
+            'resource_deuterium' => 2000,
+            'mission'            => Mission::Hold->value,
+        ]);
 
         $transfers = $this->query()['transfers'];
 
@@ -124,9 +142,21 @@ final class AbuseReportQueryTest extends GameTestCase
         $each = $cost->metal + $cost->crystal * $weights['crystal'] + $cost->deuterium * $weights['deuterium'];
         $this->assertGreaterThan(0.0, $each);
 
-        $this->logFleet(['owner' => $a, 'target_owner' => $b, 'mission' => Mission::Transfer->value, 'ships' => '202,10', 'resource_metal' => 100]);
+        $this->logFleet([
+            'owner'          => $a,
+            'target_owner'   => $b,
+            'mission'        => Mission::Transfer->value,
+            'ships'          => '202,10',
+            'resource_metal' => 100,
+        ]);
         // a recalled transfer is ignored
-        $this->logFleet(['owner' => $a, 'target_owner' => $b, 'mission' => Mission::Transfer->value, 'ships' => '202,10', 'hasCanceled' => 1]);
+        $this->logFleet([
+            'owner'        => $a,
+            'target_owner' => $b,
+            'mission'      => Mission::Transfer->value,
+            'ships'        => '202,10',
+            'hasCanceled'  => 1,
+        ]);
 
         $transfers = $this->query()['transfers'];
 
@@ -143,8 +173,16 @@ final class AbuseReportQueryTest extends GameTestCase
         [$a] = $this->createPlayer(['user_lastip' => '2001:db8:1:2:aaaa::1']);
         [$b] = $this->createPlayer(['user_lastip' => '2001:db8:1:2:bbbb::9']);
         [$c] = $this->createPlayer(['user_lastip' => '2001:db8:1:3::1']);
-        $this->logFleet(['owner' => (int) $a['id'], 'target_owner' => (int) $b['id'], 'resource_metal' => 5000]);
-        $this->logFleet(['owner' => (int) $a['id'], 'target_owner' => (int) $c['id'], 'resource_metal' => 4000]);
+        $this->logFleet([
+            'owner'          => (int) $a['id'],
+            'target_owner'   => (int) $b['id'],
+            'resource_metal' => 5000,
+        ]);
+        $this->logFleet([
+            'owner'          => (int) $a['id'],
+            'target_owner'   => (int) $c['id'],
+            'resource_metal' => 4000,
+        ]);
 
         $byTarget = [];
         foreach ($this->query()['transfers'] as $row) {
@@ -198,7 +236,14 @@ final class AbuseReportQueryTest extends GameTestCase
             "INSERT INTO %%RW%% SET `rid` = 'abuse-test-report', `raport` = '', `time` = :time, `attacker` = :a, `defender` = :d;",
             [':time' => $fight, ':a' => (string) $raider, ':d' => (string) $victim],
         );
-        $this->logFleet(['owner' => $raider, 'target_owner' => $victim, 'mission' => Mission::Attack->value, 'report_id' => 'abuse-test-report', 'gained_metal' => 4000, 'gained_deuterium' => 100]);
+        $this->logFleet([
+            'owner'            => $raider,
+            'target_owner'     => $victim,
+            'mission'          => Mission::Attack->value,
+            'report_id'        => 'abuse-test-report',
+            'gained_metal'     => 4000,
+            'gained_deuterium' => 100,
+        ]);
 
         $report = $this->query();
         $protections = $report['protections'];
@@ -219,8 +264,22 @@ final class AbuseReportQueryTest extends GameTestCase
         $a = (int) $a['id'];
         $b = (int) $b['id'];
         // recalled 30 s after the arrival time, and a normal recall before arrival
-        $this->logFleet(['owner' => $a, 'target_owner' => $b, 'mission' => Mission::Attack->value, 'hasCanceled' => 1, 'arrival_time' => self::NOW - 600, 'stay_time' => self::NOW - 570]);
-        $this->logFleet(['owner' => $a, 'target_owner' => $b, 'mission' => Mission::Attack->value, 'hasCanceled' => 1, 'arrival_time' => self::NOW - 600, 'stay_time' => self::NOW - 900]);
+        $this->logFleet([
+            'owner'        => $a,
+            'target_owner' => $b,
+            'mission'      => Mission::Attack->value,
+            'hasCanceled'  => 1,
+            'arrival_time' => self::NOW - 600,
+            'stay_time'    => self::NOW - 570,
+        ]);
+        $this->logFleet([
+            'owner'        => $a,
+            'target_owner' => $b,
+            'mission'      => Mission::Attack->value,
+            'hasCanceled'  => 1,
+            'arrival_time' => self::NOW - 600,
+            'stay_time'    => self::NOW - 900,
+        ]);
 
         $recalls = $this->query()['recalls'];
 
@@ -235,7 +294,12 @@ final class AbuseReportQueryTest extends GameTestCase
         // a -> b -> c chain: 3 flows of 2 000 each (6 000 >= 5 x MIN_TRANSFER_VALUE is 5 000)
         for ($i = 0; $i < 3; ++$i) {
             $this->logFleet(['owner' => $a, 'target_owner' => $b, 'resource_metal' => 2000]);
-            $this->logFleet(['owner' => $b, 'target_owner' => $c, 'resource_metal' => 1000, 'resource_crystal' => 1000]);
+            $this->logFleet([
+                'owner'            => $b,
+                'target_owner'     => $c,
+                'resource_metal'   => 1000,
+                'resource_crystal' => 1000,
+            ]);
         }
         // d -> e: plenty of value but only two flows; c -> d: three flows of tiny value
         $this->logFleet(['owner' => $d, 'target_owner' => $e, 'resource_metal' => 50000]);
@@ -265,9 +329,19 @@ final class AbuseReportQueryTest extends GameTestCase
                 'INSERT INTO %%TRADES%% SET `seller_fleet_id` = :s, `buyer_fleet_id` = :b, `buy_time` = :t, `transaction_type` = 0, `resource_type` = 1, `resource_amount` = 2000, `ex_resource_type` = 1, `ex_resource_amount` = 1000;',
                 [':s' => $seller, ':b' => $buyer, ':t' => $time],
             );
-            $this->logFleet(['owner' => $c, 'target_owner' => $b, 'mission' => Mission::Attack->value, 'gained_metal' => 2000]);
+            $this->logFleet([
+                'owner'        => $c,
+                'target_owner' => $b,
+                'mission'      => Mission::Attack->value,
+                'gained_metal' => 2000,
+            ]);
             // too old for the 30 day window
-            $this->logFleet(['owner' => $c, 'target_owner' => $a, 'resource_metal' => 90000, 'start_time' => self::NOW - 40 * 86400]);
+            $this->logFleet([
+                'owner'          => $c,
+                'target_owner'   => $a,
+                'resource_metal' => 90000,
+                'start_time'     => self::NOW - 40 * 86400,
+            ]);
         }
 
         $graph = $this->query()['graph'];

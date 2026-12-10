@@ -135,26 +135,26 @@ class QuickEditorController extends AbstractAdminController
         $defense = $this->elementRows($e->ids('defense'), $PlanetData);
 
         return $this->render('admin/QuickEditorPlanet.html.twig', [
-            'build'        => $build,
-            'fleet'        => $fleet,
-            'defense'      => $defense,
-            'id'           => $id,
-            'ownerid'      => $PlanetData['id_owner'],
-            'ownername'    => $UserInfo['username'],
-            'name'         => $PlanetData['name'],
-            'galaxy'       => $PlanetData['galaxy'],
-            'system'       => $PlanetData['system'],
-            'planet'       => $PlanetData['planet'],
-            'field_min'    => $PlanetData['field_current'],
-            'field_max'    => $PlanetData['field_max'],
-            'temp_min'     => $PlanetData['temp_min'],
-            'temp_max'     => $PlanetData['temp_max'],
-            'metal'        => floatToString($PlanetData['metal']),
-            'crystal'      => floatToString($PlanetData['crystal']),
-            'deuterium'    => floatToString($PlanetData['deuterium']),
-            'metal_c'      => $this->viewHelpers()->prettyNumber($PlanetData['metal']),
-            'crystal_c'    => $this->viewHelpers()->prettyNumber($PlanetData['crystal']),
-            'deuterium_c'  => $this->viewHelpers()->prettyNumber($PlanetData['deuterium']),
+            'build'       => $build,
+            'fleet'       => $fleet,
+            'defense'     => $defense,
+            'id'          => $id,
+            'ownerid'     => $PlanetData['id_owner'],
+            'ownername'   => $UserInfo['username'],
+            'name'        => $PlanetData['name'],
+            'galaxy'      => $PlanetData['galaxy'],
+            'system'      => $PlanetData['system'],
+            'planet'      => $PlanetData['planet'],
+            'field_min'   => $PlanetData['field_current'],
+            'field_max'   => $PlanetData['field_max'],
+            'temp_min'    => $PlanetData['temp_min'],
+            'temp_max'    => $PlanetData['temp_max'],
+            'metal'       => floatToString($PlanetData['metal']),
+            'crystal'     => floatToString($PlanetData['crystal']),
+            'deuterium'   => floatToString($PlanetData['deuterium']),
+            'metal_c'     => $this->viewHelpers()->prettyNumber($PlanetData['metal']),
+            'crystal_c'   => $this->viewHelpers()->prettyNumber($PlanetData['crystal']),
+            'deuterium_c' => $this->viewHelpers()->prettyNumber($PlanetData['deuterium']),
         ]);
     }
 
@@ -235,19 +235,19 @@ class QuickEditorController extends AbstractAdminController
         $tech = $this->elementRows($e->ids('tech'), $UserData);
 
         return $this->render('admin/QuickEditorUser.html.twig', [
-            'tech'         => $tech,
-            'id'           => $id,
-            'planetid'     => $UserData['id_planet'],
-            'planetname'   => $PlanetInfo['name'],
-            'name'         => $UserData['username'],
-            'galaxy'       => $UserData['galaxy'],
-            'system'       => $UserData['system'],
-            'planet'       => $UserData['planet'],
-            'authlevel'    => $UserData['authlevel'],
-            'qe_change'    => '',
-            'authattack'   => $UserData['authattack'],
-            'ChangePW'     => $ChangePW,
-            'yesorno'      => [1 => $LNG['one_is_yes_1'], 0 => $LNG['one_is_yes_0']],
+            'tech'       => $tech,
+            'id'         => $id,
+            'planetid'   => $UserData['id_planet'],
+            'planetname' => $PlanetInfo['name'],
+            'name'       => $UserData['username'],
+            'galaxy'     => $UserData['galaxy'],
+            'system'     => $UserData['system'],
+            'planet'     => $UserData['planet'],
+            'authlevel'  => $UserData['authlevel'],
+            'qe_change'  => '',
+            'authattack' => $UserData['authattack'],
+            'ChangePW'   => $ChangePW,
+            'yesorno'    => [1 => $LNG['one_is_yes_1'], 0 => $LNG['one_is_yes_0']],
         ]);
     }
 
@@ -309,7 +309,10 @@ class QuickEditorController extends AbstractAdminController
 
         $values['field_current'] = (int) $fields;
         // eco_hash is cleared so the economy is recalculated
-        $this->db->updateRows('PLANETS', $values, ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"]);
+        $this->db->updateRows('PLANETS', $values, [
+            'id'       => $id,
+            'universe' => $this->universe()->getEmulated(),
+        ], ['eco_hash' => "''"]);
 
         $this->writeEditLog(2, $id, $old, $new);
 
@@ -414,7 +417,11 @@ class QuickEditorController extends AbstractAdminController
     {
         $this->db->update(
             'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% au ON au.account_id = a.id INNER JOIN %%USERS%% u ON u.id = au.user_id SET a.`password` = :password WHERE au.user_id = :userID AND u.`universe` = :universe;',
-            [':password' => $newPasswordHash, ':userID' => $id, ':universe' => $this->universe()->getEmulated()],
+            [
+                ':password' => $newPasswordHash,
+                ':userID'   => $id,
+                ':universe' => $this->universe()->getEmulated(),
+            ],
         );
     }
 
@@ -433,21 +440,8 @@ class QuickEditorController extends AbstractAdminController
     private function savePlayer(int $id, array $UserData, array $DataIDs, bool $ChangePW): Response
     {
         $LNG = $this->state->LNG;
-        $e = $this->elements();
-
-        $values = [];
-        $old = [];
-        $new = [];
+        [$values, $old, $new] = $this->playerTechChanges($UserData, $DataIDs);
         $newPasswordHash = null;
-
-        foreach ($DataIDs as $ID) {
-            $column = $e->column($ID);
-            $old[$ID] = $UserData[$column];
-            $new[$ID] = $UserData[$column];
-            if ($this->has($column)) {
-                $values[$column] = $new[$ID] = min(abs($this->input()->int($column)), 255);
-            }
-        }
 
         if (!empty($this->state->requestPost['password']) && $ChangePW) {
             $newPasswordHash = $this->accountUtil()->cryptPassword($this->input()->rawString('password'));
@@ -473,7 +467,10 @@ class QuickEditorController extends AbstractAdminController
         }
 
         if ($values !== []) {
-            $this->db->updateRows('USERS', $values, ['id' => $id, 'universe' => $this->universe()->getEmulated()]);
+            $this->db->updateRows('USERS', $values, [
+                'id'       => $id,
+                'universe' => $this->universe()->getEmulated(),
+            ]);
         }
 
         if ($values !== [] || $newPasswordHash !== null) {
@@ -481,5 +478,31 @@ class QuickEditorController extends AbstractAdminController
         }
 
         return new Response($LNG->format('qe_edit_player_sucess', $UserData['username'], $id));
+    }
+
+    /**
+     * Reads the posted research levels (clamped to 0..255) for the player form.
+     *
+     * @param array<string, mixed> $UserData
+     * @param int[] $DataIDs
+     * @return array{0: array<string, mixed>, 1: array<mixed>, 2: array<mixed>} values, old values, new values
+     */
+    private function playerTechChanges(array $UserData, array $DataIDs): array
+    {
+        $e = $this->elements();
+        $values = [];
+        $old = [];
+        $new = [];
+
+        foreach ($DataIDs as $ID) {
+            $column = $e->column($ID);
+            $old[$ID] = $UserData[$column];
+            $new[$ID] = $UserData[$column];
+            if ($this->has($column)) {
+                $values[$column] = $new[$ID] = min(abs($this->input()->int($column)), 255);
+            }
+        }
+
+        return [$values, $old, $new];
     }
 }

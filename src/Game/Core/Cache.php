@@ -34,7 +34,7 @@ class Cache
 
     /** cache keys and their builders (formerly registered at runtime via add()) */
     private const BUILDERS = [
-        'vars' => 'VarsBuildCache',
+        'vars'     => 'VarsBuildCache',
         'language' => 'LanguageBuildCache',
     ];
 
@@ -43,7 +43,7 @@ class Cache
      *                           needs none, so Language works before a database config exists
      */
     public function __construct(
-        private ?Database $db = null,
+        private ?Database  $db    = null,
         private ?Singleton $state = null,
     ) {
         $this->cacheResource = new CacheFile();
@@ -55,7 +55,7 @@ class Cache
      */
     public function add(string $Key, string $ClassName): void
     {
-        $this->cacheBuilder[$Key]	= $ClassName;
+        $this->cacheBuilder[$Key] = $ClassName;
     }
 
     /**
@@ -93,7 +93,7 @@ class Cache
      */
     public function load(string $Key): bool
     {
-        $cacheData	= $this->cacheResource->open($Key);
+        $cacheData = $this->cacheResource->open($Key);
 
         if (empty($cacheData)) {
             return false;
@@ -111,9 +111,9 @@ class Cache
         $className = 'App\\Game\\Cache\\Builder\\' . $this->cacheBuilder[$Key];
 
         /** @var BuildCacheInterface $cacheBuilder */
-        $cacheBuilder	= new $className($this->db, $this->state);
-        $cacheData		= $cacheBuilder->buildCache();
-        $cacheData		= (array) $cacheData;
+        $cacheBuilder = new $className($this->db, $this->state);
+        $cacheData = $cacheBuilder->buildCache();
+        $cacheData = (array) $cacheData;
         $this->cacheObj[$Key] = $cacheData;
         $this->cacheResource->store($Key, $cacheData);
         return true;

@@ -61,8 +61,8 @@ class AccountDataController extends AbstractAdminController
         // like the picker: players of the emulated universe up to the acting admin's own level
         $sql = "SELECT `id`, `authlevel` FROM %%USERS%% WHERE `id` = :userID AND `universe` = :universe AND `authlevel` <= :userLevel;";
         $OnlyQueryLogin = $db->selectSingle($sql, [
-            ':userID' => $id_u,
-            ':universe' => $this->universe()->getEmulated(),
+            ':userID'    => $id_u,
+            ':universe'  => $this->universe()->getEmulated(),
             ':userLevel' => $this->state->USER['authlevel'],
         ]);
         if (empty($OnlyQueryLogin)) {
@@ -426,7 +426,7 @@ class AccountDataController extends AbstractAdminController
                 . $this->viewHelpers()->prettyNumber($this->planetQueries()->calculateMaxPlanetFields($planetData)),
             'fieldsDb' => $this->viewHelpers()->prettyNumber($planetData['field_current']) . ' / '
                 . $this->viewHelpers()->prettyNumber($planetData['field_max']),
-            'temp'     => $this->viewHelpers()->prettyNumber($planetData['temp_min']) . ' / '
+            'temp' => $this->viewHelpers()->prettyNumber($planetData['temp_min']) . ' / '
                 . $this->viewHelpers()->prettyNumber($planetData['temp_max']),
         ];
     }
@@ -444,11 +444,27 @@ class AccountDataController extends AbstractAdminController
         $SumOfEnergy = ($planetData['energy'] + $planetData['energy_used']);
 
         return $planetLabel + [
-            'metal'     => ['short' => $this->viewHelpers()->shortlyNumber($planetData['metal']), 'full' => $this->viewHelpers()->prettyNumber($planetData['metal'])],
-            'crystal'   => ['short' => $this->viewHelpers()->shortlyNumber($planetData['crystal']), 'full' => $this->viewHelpers()->prettyNumber($planetData['crystal'])],
-            'deuterium' => ['short' => $this->viewHelpers()->shortlyNumber($planetData['deuterium']), 'full' => $this->viewHelpers()->prettyNumber($planetData['deuterium'])],
-            'energySum' => ['short' => $this->viewHelpers()->shortlyNumber($SumOfEnergy), 'full' => $this->viewHelpers()->prettyNumber($SumOfEnergy), 'sign' => $SumOfEnergy <=> 0],
-            'energy'    => ['short' => $this->viewHelpers()->shortlyNumber($planetData['energy']), 'full' => $this->viewHelpers()->prettyNumber($planetData['energy'])],
+            'metal' => [
+                'short' => $this->viewHelpers()->shortlyNumber($planetData['metal']),
+                'full'  => $this->viewHelpers()->prettyNumber($planetData['metal']),
+            ],
+            'crystal' => [
+                'short' => $this->viewHelpers()->shortlyNumber($planetData['crystal']),
+                'full'  => $this->viewHelpers()->prettyNumber($planetData['crystal']),
+            ],
+            'deuterium' => [
+                'short' => $this->viewHelpers()->shortlyNumber($planetData['deuterium']),
+                'full'  => $this->viewHelpers()->prettyNumber($planetData['deuterium']),
+            ],
+            'energySum' => [
+                'short' => $this->viewHelpers()->shortlyNumber($SumOfEnergy),
+                'full'  => $this->viewHelpers()->prettyNumber($SumOfEnergy),
+                'sign'  => $SumOfEnergy <=> 0,
+            ],
+            'energy' => [
+                'short' => $this->viewHelpers()->shortlyNumber($planetData['energy']),
+                'full'  => $this->viewHelpers()->prettyNumber($planetData['energy']),
+            ],
         ];
     }
 

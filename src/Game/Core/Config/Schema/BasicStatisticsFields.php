@@ -20,17 +20,17 @@ final class BasicStatisticsFields
         return [
             'statistics' => [
                 'stat_settings' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 7,
-                    'size' => 7,
+                    'size'      => 7,
                     'transform' => 'int',
-                    'min' => 1,
-                    'default' => 1000,
+                    'min'       => 1,
+                    'default'   => 1000,
                 ],
                 'stat' => [
-                    'type' => ConfigFieldSchema::TYPE_SELECT,
+                    'type'      => ConfigFieldSchema::TYPE_SELECT,
                     'transform' => 'int',
-                    'options' => [
+                    'options'   => [
                         1 => $LNG['se_stat_sel'][1], //Yes
                         2 => $LNG['se_stat_sel'][2], //Hide admins
                         0 => $LNG['se_stat_sel'][0], //No
@@ -38,9 +38,9 @@ final class BasicStatisticsFields
                     'default' => 0,
                 ],
                 'stat_level' => [
-                    'type' => ConfigFieldSchema::TYPE_SELECT,
+                    'type'      => ConfigFieldSchema::TYPE_SELECT,
                     'transform' => 'int',
-                    'options' => [
+                    'options'   => [
                         1 => $LNG['se_rank'][1], //Moderator
                         2 => $LNG['se_rank'][2], //Operator
                         3 => $LNG['se_rank'][3], //Administrator

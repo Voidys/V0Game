@@ -56,7 +56,7 @@ class AnalyticsController extends AbstractAdminController
         if (isset($this->state->requestPost['user_name'])) {
             $userId = (int) $this->state->requestPost['user_name'];
             $target = $db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :userID AND `universe` = :universe;', [
-                ':userID' => $userId,
+                ':userID'   => $userId,
                 ':universe' => $this->universe()->getEmulated(),
             ], 'id');
             if (empty($target) || !$this->mayActOn($userId)) {

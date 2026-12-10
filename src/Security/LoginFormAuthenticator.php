@@ -39,9 +39,9 @@ final class LoginFormAuthenticator extends AbstractAuthenticator implements Auth
 
     public function __construct(
         private readonly AccountProvider $accounts,
-        private readonly Connection $connection,
-        private readonly TableNames $tables,
-        private readonly GameConfig $config,
+        private readonly Connection      $connection,
+        private readonly TableNames      $tables,
+        private readonly GameConfig      $config,
     ) {}
 
     /** Handles only POSTs to the login routes of the start page (also the per-universe variant). */

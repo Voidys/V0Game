@@ -18,9 +18,9 @@ abstract class CreatorTab
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Database           $db,
+        protected ConfigRegistry     $configs,
+        protected Singleton          $state,
         protected AdminPageResponder $responder,
     ) {}
 

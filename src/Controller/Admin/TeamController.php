@@ -52,11 +52,11 @@ class TeamController extends AbstractAdminController
                 continue;
             }
             $values = [
-                ':name' => $name,
-                ':position' => mb_substr(trim((string) ($post['position'][$i] ?? '')), 0, 128),
+                ':name'        => $name,
+                ':position'    => mb_substr(trim((string) ($post['position'][$i] ?? '')), 0, 128),
                 ':description' => trim((string) ($post['description'][$i] ?? '')),
-                ':contact' => mb_substr(trim((string) ($post['contact'][$i] ?? '')), 0, 128),
-                ':sort' => ++$sort,
+                ':contact'     => mb_substr(trim((string) ($post['contact'][$i] ?? '')), 0, 128),
+                ':sort'        => ++$sort,
             ];
             $id = (int) ($post['id'][$i] ?? 0);
             if ($id > 0 && in_array($id, $existing, true)) {

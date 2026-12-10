@@ -11,8 +11,8 @@ use App\Game\Core\Singleton;
 class ServerInfoGame
 {
     public function __construct(
-        private readonly Database $db,
-        private readonly Singleton $state,
+        private readonly Database           $db,
+        private readonly Singleton          $state,
         private readonly ServerInfoDatabase $database,
     ) {}
 
@@ -39,8 +39,8 @@ class ServerInfoGame
         $lastTs = (new \App\Game\Cronjob\CronjobLog($this->db))->lastRun();
 
         return [
-            'jobs' => $jobs,
-            'stuck' => $stuck,
+            'jobs'    => $jobs,
+            'stuck'   => $stuck,
             'overdue' => $overdue,
             'lastAge' => $lastTs !== false ? max(0, $now - $lastTs) : null,
             'lastRun' => $lastTs !== false ? (string) $formatDate($lastTs) : null,
@@ -69,55 +69,69 @@ class ServerInfoGame
 
         [$fleetsTotal, $fleetsByMission, $acs] = $this->fleetStats($universe);
 
-        $market = (int) $db->selectSingle(
+        $lastStatsTs = $this->lastStatisticRunTimestamp();
+
+        return [
+            'universe'        => $universe,
+            'users'           => array_map('intval', $users),
+            'bots'            => $this->botCount($universe, $tables, $prefix),
+            'accounts'        => array_map('intval', $accounts),
+            'planets'         => array_map('intval', $planets),
+            'alliances'       => $alliances,
+            'fleetsTotal'     => $fleetsTotal,
+            'fleetsByMission' => $fleetsByMission,
+            'acs'             => $acs,
+            'market'          => $this->marketOfferCount($universe),
+            'messages'        => $this->messageStats($universe, $tables[$prefix . 'messages']['rows'] ?? null),
+            'reports'         => $tables[$prefix . 'raports']['rows'] ?? null,
+            'points'          => $this->rankedPointStats($universe),
+            'lastStats'       => $lastStatsTs !== false ? (string) $formatDate($lastStatsTs) : null,
+            'registrations'   => $this->registrationsPerDay($universe, $timezone),
+            'universes'       => $this->perUniverse(),
+        ];
+    }
+
+    /** Number of open trade offers in a universe. */
+    private function marketOfferCount(int $universe): int
+    {
+        return (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS c FROM %%TRADES%% t INNER JOIN %%FLEETS%% f ON f.id = t.seller_fleet_id WHERE f.universe = :uni AND t.buyer_fleet_id IS NULL;',
             [':uni' => $universe],
             'c',
         );
+    }
 
-        $points = $this->rankedPointStats($universe);
-
-        $messages = $this->messageStats($universe, $tables[$prefix . 'messages']['rows'] ?? null);
-        $reports = $tables[$prefix . 'raports']['rows'] ?? null;
-
-        $bots = null;
-        if (isset($tables[$prefix . 'bot_players'])) {
-            $bots = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%BOT_PLAYERS%% WHERE universe = :uni;', [':uni' => $universe], 'c');
+    /**
+     * Number of bot players in a universe, or null when the bot_players table is not installed.
+     *
+     * @param array<string, mixed> $tables table stats keyed by full table name
+     */
+    private function botCount(int $universe, array $tables, string $prefix): ?int
+    {
+        if (!isset($tables[$prefix . 'bot_players'])) {
+            return null;
         }
 
-        $lastStatsTs = $this->lastStatisticRunTimestamp();
-
-        return [
-            'universe' => $universe,
-            'users' => array_map('intval', $users),
-            'bots' => $bots,
-            'accounts' => array_map('intval', $accounts),
-            'planets' => array_map('intval', $planets),
-            'alliances' => $alliances,
-            'fleetsTotal' => $fleetsTotal,
-            'fleetsByMission' => $fleetsByMission,
-            'acs' => $acs,
-            'market' => $market,
-            'messages' => $messages,
-            'reports' => $reports,
-            'points' => ['ranked' => (int) ($points['c'] ?? 0), 'avg' => (int) round((float) ($points['avg'] ?? 0)), 'top' => (int) ($points['top'] ?? 0)],
-            'lastStats' => $lastStatsTs !== false ? (string) $formatDate($lastStatsTs) : null,
-            'registrations' => $this->registrationsPerDay($universe, $timezone),
-            'universes' => $this->perUniverse(),
-        ];
+        return (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%BOT_PLAYERS%% WHERE universe = :uni;', [':uni' => $universe], 'c');
     }
 
     /**
      * Ranked player count, average and top total points of a universe.
      *
-     * @return array<string, mixed> c, avg, top (empty without data)
+     * @return array{ranked: int, avg: int, top: int}
      */
     private function rankedPointStats(int $universe): array
     {
-        return $this->db->selectSingle(
+        $points = $this->db->selectSingle(
             'SELECT COUNT(*) AS c, AVG(total_points) AS avg, MAX(total_points) AS top FROM %%STATPOINTS%% WHERE universe = :uni AND stat_type = 1;',
             [':uni' => $universe],
         ) ?: [];
+
+        return [
+            'ranked' => (int) ($points['c'] ?? 0),
+            'avg'    => (int) round((float) ($points['avg'] ?? 0)),
+            'top'    => (int) ($points['top'] ?? 0),
+        ];
     }
 
     /** Timestamp of the last statistics cronjob run, false when it never ran. */
@@ -151,7 +165,7 @@ class ServerInfoGame
                 COALESCE(SUM(urlaubs_modus = 1), 0) AS vacation
              FROM %%USERS%% WHERE universe = :uni;',
             [
-                ':on15' => $now - 900, ':on24' => $now - $day, ':on7' => $now - 7 * $day, ':on30' => $now - 30 * $day,
+                ':on15'  => $now - 900, ':on24' => $now - $day, ':on7' => $now - 7 * $day, ':on30' => $now - 30 * $day,
                 ':reg24' => $now - $day, ':reg7' => $now - 7 * $day, ':reg30' => $now - 30 * $day, ':uni' => $universe,
             ],
         ) ?: [];
@@ -213,7 +227,11 @@ class ServerInfoGame
                 'SELECT COUNT(*) AS total, COALESCE(SUM(message_unread = 1), 0) AS unread FROM %%MESSAGES%% WHERE message_universe = :uni;',
                 [':uni' => $universe],
             ) ?: [];
-            $messages = ['total' => (int) ($row['total'] ?? 0), 'unread' => (int) ($row['unread'] ?? 0), 'exact' => true];
+            $messages = [
+                'total'  => (int) ($row['total'] ?? 0),
+                'unread' => (int) ($row['unread'] ?? 0),
+                'exact'  => true,
+            ];
         }
 
         return $messages;
@@ -253,7 +271,7 @@ class ServerInfoGame
             $days[] = [
                 'label' => $start->modify('+' . $i . ' days')->format('d.m.'),
                 'count' => $count,
-                'pct' => $max > 0 ? max($count > 0 ? 4 : 0, (int) round($count / $max * 100)) : 0,
+                'pct'   => $max > 0 ? max($count > 0 ? 4 : 0, (int) round($count / $max * 100)) : 0,
             ];
         }
 
@@ -270,14 +288,20 @@ class ServerInfoGame
         $db = $this->db;
         $result = [];
         $touch = static function (array &$result, int $id): void {
-            $result[$id] ??= ['id' => $id, 'players' => 0, 'planets' => 0, 'alliances' => 0, 'fleets' => 0];
+            $result[$id] ??= [
+                'id'        => $id,
+                'players'   => 0,
+                'planets'   => 0,
+                'alliances' => 0,
+                'fleets'    => 0,
+            ];
         };
         foreach (
             [
-                'players' => 'SELECT universe AS u, COUNT(*) AS c FROM %%USERS%% GROUP BY universe;',
-                'planets' => 'SELECT universe AS u, COUNT(*) AS c FROM %%PLANETS%% WHERE destruyed = 0 GROUP BY universe;',
+                'players'   => 'SELECT universe AS u, COUNT(*) AS c FROM %%USERS%% GROUP BY universe;',
+                'planets'   => 'SELECT universe AS u, COUNT(*) AS c FROM %%PLANETS%% WHERE destruyed = 0 GROUP BY universe;',
                 'alliances' => 'SELECT ally_universe AS u, COUNT(*) AS c FROM %%ALLIANCE%% GROUP BY ally_universe;',
-                'fleets' => 'SELECT universe AS u, COUNT(*) AS c FROM %%FLEETS%% GROUP BY universe;',
+                'fleets'    => 'SELECT universe AS u, COUNT(*) AS c FROM %%FLEETS%% GROUP BY universe;',
             ] as $key => $sql
         ) {
             foreach ($db->select($sql) as $row) {

@@ -31,9 +31,9 @@ class RaidTargetFinder
     public const COOLDOWN = 7200;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /**
@@ -74,9 +74,9 @@ class RaidTargetFinder
 
         return [
             'candidates' => $candidates,
-            'skipped' => $skipped,
-            'seen' => count($rows),
-            'systems' => $range * 2 + 1,
+            'skipped'    => $skipped,
+            'seen'       => count($rows),
+            'systems'    => $range * 2 + 1,
         ];
     }
 
@@ -116,7 +116,13 @@ class RaidTargetFinder
             'SELECT target_owner, COUNT(*) AS c FROM %%LOG_FLEETS%%
             WHERE owner = :bot AND mission IN (:att, :acs, :dest) AND arrival_time > :since AND hasCanceled = 0
             GROUP BY target_owner;',
-            [':bot' => $botId, ':att' => Mission::Attack->value, ':acs' => Mission::Acs->value, ':dest' => Mission::Destruction->value, ':since' => $this->state->runtime->timestamp - BASH_TIME],
+            [
+                ':bot'   => $botId,
+                ':att'   => Mission::Attack->value,
+                ':acs'   => Mission::Acs->value,
+                ':dest'  => Mission::Destruction->value,
+                ':since' => $this->state->runtime->timestamp - BASH_TIME,
+            ],
         );
         foreach ($rows as $row) {
             $out[(int) $row['target_owner']] = (int) $row['c'];
@@ -135,12 +141,12 @@ class RaidTargetFinder
     {
         $conditions = [];
         $params = [
-            ':uni' => $this->universe()->current(),
-            ':me' => (int) $ctx->user['id'],
-            ':ally' => (int) $ctx->user['ally_id'],
+            ':uni'    => $this->universe()->current(),
+            ':me'     => (int) $ctx->user['id'],
+            ':ally'   => (int) $ctx->user['ally_id'],
             ':accept' => 1,
-            ':stat' => 1,
-            ':plain' => 1,
+            ':stat'   => 1,
+            ':plain'  => 1,
         ];
         $i = 0;
         foreach ($ctx->planets as $planet) {
@@ -187,15 +193,15 @@ class RaidTargetFinder
         $now = $this->state->runtime->timestamp;
         $me = $ctx->user;
         $reason = match (true) {
-            (int) $row['authlevel'] > AuthLevel::User->value => 'staff',
-            (int) $row['urlaubs_modus'] === 1 => 'vacation',
-            (int) $row['banaday'] > $now => 'banned',
+            (int) $row['authlevel'] > AuthLevel::User->value                           => 'staff',
+            (int) $row['urlaubs_modus'] === 1                                          => 'vacation',
+            (int) $row['banaday'] > $now                                               => 'banned',
             (int) $me['ally_id'] > 0 && (int) $row['ally_id'] === (int) $me['ally_id'] => 'own alliance',
-            (int) $row['is_buddy'] === 1 => 'buddy',
-            $row['diplo_level'] !== null && (int) $row['diplo_level'] !== 5 => 'pact partner',
-            (bool) $row['is_bot'] && empty($settings['attack_bots']) => 'bot (not wanted)',
-            !(bool) $row['is_bot'] && empty($settings['attack_humans']) => 'human (not wanted)',
-            default => $this->sizeReason($ctx, $row, $grudge),
+            (int) $row['is_buddy'] === 1                                               => 'buddy',
+            $row['diplo_level'] !== null && (int) $row['diplo_level'] !== 5            => 'pact partner',
+            (bool) $row['is_bot'] && empty($settings['attack_bots'])                   => 'bot (not wanted)',
+            !(bool) $row['is_bot'] && empty($settings['attack_humans'])                => 'human (not wanted)',
+            default                                                                    => $this->sizeReason($ctx, $row, $grudge),
         };
         if ($reason !== null) {
             return $reason;
@@ -270,22 +276,22 @@ class RaidTargetFinder
         $score += mt_rand(-150, 150) / 10; // players differ in taste: several bots do not all pick the same victim
 
         return [
-            'planet_id' => (int) $row['planet_id'],
-            'user_id' => (int) $row['id'],
-            'name' => (string) $row['username'],
-            'planet_name' => (string) $row['p_name'],
-            'galaxy' => (int) $row['p_galaxy'],
-            'system' => (int) $row['p_system'],
-            'planet' => (int) $row['p_planet'],
-            'coords' => $row['p_galaxy'] . ':' . $row['p_system'] . ':' . $row['p_planet'],
-            'points' => $points,
-            'ally_tag' => (string) ($row['ally_tag'] ?? ''),
-            'is_bot' => (bool) $row['is_bot'],
+            'planet_id'        => (int) $row['planet_id'],
+            'user_id'          => (int) $row['id'],
+            'name'             => (string) $row['username'],
+            'planet_name'      => (string) $row['p_name'],
+            'galaxy'           => (int) $row['p_galaxy'],
+            'system'           => (int) $row['p_system'],
+            'planet'           => (int) $row['p_planet'],
+            'coords'           => $row['p_galaxy'] . ':' . $row['p_system'] . ':' . $row['p_planet'],
+            'points'           => $points,
+            'ally_tag'         => (string) ($row['ally_tag'] ?? ''),
+            'is_bot'           => (bool) $row['is_bot'],
             'activity_minutes' => $minutes < 60 ? $minutes : null,
-            'status' => $status,
-            'revenge' => $grudge > 0,
-            'distance' => $distance,
-            'score' => round($score, 2),
+            'status'           => $status,
+            'revenge'          => $grudge > 0,
+            'distance'         => $distance,
+            'score'            => round($score, 2),
         ];
     }
 

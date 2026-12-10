@@ -21,7 +21,7 @@ final class PublicCache
     public const ATTRIBUTE = '_public_cache';
 
     public function __construct(
-        public readonly int $maxAge = 300,
+        public readonly int  $maxAge       = 300,
         public readonly ?int $sharedMaxAge = null,
     ) {}
 

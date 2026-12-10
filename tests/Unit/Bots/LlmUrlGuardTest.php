@@ -46,7 +46,10 @@ final class LlmUrlGuardTest extends TestCase
         $guard = new LlmUrlGuard(static fn(string $host): array => ['93.184.216.34', '2606:2800:220:1:248:1893:25c8:1946']);
 
         self::assertSame(
-            ['host' => 'api.example.com', 'ips' => ['93.184.216.34', '2606:2800:220:1:248:1893:25c8:1946']],
+            [
+                'host' => 'api.example.com',
+                'ips'  => ['93.184.216.34', '2606:2800:220:1:248:1893:25c8:1946'],
+            ],
             $guard->check('https://API.example.com/v1'),
         );
     }

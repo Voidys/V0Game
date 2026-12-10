@@ -17,9 +17,9 @@ use App\Game\Enum\PlanetType;
 final class RelicPageData
 {
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
     ) {}
 
     /**
@@ -57,17 +57,17 @@ final class RelicPageData
         $bonus = RelicBonus::compute($here, $config, $power);
 
         return [
-            'planetId' => $planetId,
+            'planetId'   => $planetId,
             'planetName' => (string) $planet['name'],
-            'slots' => $this->slots($storage, $LNG),
-            'sets' => $this->sets($bonus['sets'], $config, $LNG, $power),
-            'totals' => $this->totals($bonus, $LNG),
-            'storage' => $storage,
-            'dust' => $inventory->dustOf((int) $user['id']),
-            'count' => count($rows),
-            'capacity' => max(1, (int) ($this->configs->get($universe)->relics_inventory_max ?? 60)),
-            'filters' => $this->filters($config, $LNG),
-            'notice' => $notice,
+            'slots'      => $this->slots($storage, $LNG),
+            'sets'       => $this->sets($bonus['sets'], $config, $LNG, $power),
+            'totals'     => $this->totals($bonus, $LNG),
+            'storage'    => $storage,
+            'dust'       => $inventory->dustOf((int) $user['id']),
+            'count'      => count($rows),
+            'capacity'   => max(1, (int) ($this->configs->get($universe)->relics_inventory_max ?? 60)),
+            'filters'    => $this->filters($config, $LNG),
+            'notice'     => $notice,
         ];
     }
 
@@ -91,24 +91,24 @@ final class RelicPageData
         $onPlanet = $row['planet_id'] !== null;
 
         return [
-            'id' => (int) $row['id'],
-            'slot' => $slot,
-            'slotCode' => RelicCatalog::SLOTS[$slot],
-            'slotLabel' => (string) $LNG['rl_slot_' . RelicCatalog::SLOTS[$slot]],
-            'set' => (string) $row['set_code'],
-            'setLabel' => RelicCatalog::setLabel($LNG, $config, (string) $row['set_code']),
-            'rarity' => $rarity,
-            'rarityKey' => RelicCatalog::RARITIES[$rarity],
-            'rarityLabel' => (string) $LNG['rl_rarity_' . RelicCatalog::RARITIES[$rarity]],
-            'main' => $this->statLine($eff['main']['stat'], $eff['main']['value'], $LNG, !$eff['main']['active'] || !$eff['usable']),
-            'subs' => $subs,
-            'planetId' => $onPlanet ? (int) $row['planet_id'] : null,
-            'planetName' => $onPlanet ? (string) $row['planet_name'] : null,
-            'planetCoords' => $onPlanet ? $row['planet_galaxy'] . ':' . $row['planet_system'] . ':' . $row['planet_pos'] : null,
-            'equippedHere' => $onPlanet && (int) $row['planet_id'] === $planetId,
-            'locked' => (int) $row['locked'] === 1,
-            'movableIn' => max(0, (int) $row['moved_at'] + $cooldown - $now),
-            'reforgeCost' => $inventory->reforgeCost($config, $rarity, $universe),
+            'id'            => (int) $row['id'],
+            'slot'          => $slot,
+            'slotCode'      => RelicCatalog::SLOTS[$slot],
+            'slotLabel'     => (string) $LNG['rl_slot_' . RelicCatalog::SLOTS[$slot]],
+            'set'           => (string) $row['set_code'],
+            'setLabel'      => RelicCatalog::setLabel($LNG, $config, (string) $row['set_code']),
+            'rarity'        => $rarity,
+            'rarityKey'     => RelicCatalog::RARITIES[$rarity],
+            'rarityLabel'   => (string) $LNG['rl_rarity_' . RelicCatalog::RARITIES[$rarity]],
+            'main'          => $this->statLine($eff['main']['stat'], $eff['main']['value'], $LNG, !$eff['main']['active'] || !$eff['usable']),
+            'subs'          => $subs,
+            'planetId'      => $onPlanet ? (int) $row['planet_id'] : null,
+            'planetName'    => $onPlanet ? (string) $row['planet_name'] : null,
+            'planetCoords'  => $onPlanet ? $row['planet_galaxy'] . ':' . $row['planet_system'] . ':' . $row['planet_pos'] : null,
+            'equippedHere'  => $onPlanet && (int) $row['planet_id'] === $planetId,
+            'locked'        => (int) $row['locked'] === 1,
+            'movableIn'     => max(0, (int) $row['moved_at'] + $cooldown - $now),
+            'reforgeCost'   => $inventory->reforgeCost($config, $rarity, $universe),
             'dismantleDust' => (int) $config['rarities'][$rarity]['dust'],
         ];
     }
@@ -120,7 +120,13 @@ final class RelicPageData
      */
     private function statLine(string $stat, float $value, \ArrayAccess $LNG, bool $inactive = false): array
     {
-        return ['stat' => $stat, 'label' => (string) $LNG['rl_stat_' . $stat], 'value' => $value, 'text' => RelicCatalog::formatValue($stat, $value), 'inactive' => $inactive];
+        return [
+            'stat'     => $stat,
+            'label'    => (string) $LNG['rl_stat_' . $stat],
+            'value'    => $value,
+            'text'     => RelicCatalog::formatValue($stat, $value),
+            'inactive' => $inactive,
+        ];
     }
 
     /**
@@ -141,7 +147,12 @@ final class RelicPageData
                     break;
                 }
             }
-            $slots[] = ['slot' => $slot, 'code' => $code, 'label' => (string) $LNG['rl_slot_' . $code], 'relic' => $relic];
+            $slots[] = [
+                'slot'  => $slot,
+                'code'  => $code,
+                'label' => (string) $LNG['rl_slot_' . $code],
+                'relic' => $relic,
+            ];
         }
 
         return $slots;
@@ -164,11 +175,17 @@ final class RelicPageData
                 continue;
             }
             $sets[] = [
-                'code' => $code,
-                'label' => RelicCatalog::setLabel($LNG, $config, $code),
+                'code'   => $code,
+                'label'  => RelicCatalog::setLabel($LNG, $config, $code),
                 'pieces' => $count,
-                'bonus2' => ['text' => $this->bonusText($set['b2'], $LNG, $power), 'active' => $set['enabled'] && $count >= 2],
-                'bonus4' => ['text' => $this->bonusText($set['b4'], $LNG, $power), 'active' => $set['enabled'] && $count >= 4],
+                'bonus2' => [
+                    'text'   => $this->bonusText($set['b2'], $LNG, $power),
+                    'active' => $set['enabled'] && $count >= 2,
+                ],
+                'bonus4' => [
+                    'text'   => $this->bonusText($set['b4'], $LNG, $power),
+                    'active' => $set['enabled'] && $count >= 4,
+                ],
             ];
         }
 
@@ -202,9 +219,9 @@ final class RelicPageData
         foreach (RelicCatalog::STATS as $stat) {
             if (isset($bonus['values'][$stat])) {
                 $totals[] = [
-                    'stat' => $stat,
-                    'label' => (string) $LNG['rl_stat_' . $stat],
-                    'text' => RelicCatalog::formatValue($stat, $bonus['values'][$stat]),
+                    'stat'   => $stat,
+                    'label'  => (string) $LNG['rl_stat_' . $stat],
+                    'text'   => RelicCatalog::formatValue($stat, $bonus['values'][$stat]),
                     'capped' => $bonus['capped'][$stat] ?? false,
                 ];
             }

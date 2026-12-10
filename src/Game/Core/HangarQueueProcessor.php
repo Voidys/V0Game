@@ -15,9 +15,9 @@ class HangarQueueProcessor
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /** most checkpoints one shipyard entry adds per update (more finished units are grouped into this many steps) */
@@ -96,7 +96,7 @@ class HangarQueueProcessor
             return false;
         }
 
-        $st->planet['b_hangar']   += $this->creditedSeconds($st, $since ?? $st->planet['last_update']);
+        $st->planet['b_hangar'] += $this->creditedSeconds($st, $since ?? $st->planet['last_update']);
         $BuildArray = [];
         $userModel = $this->models()->user($st->user);
         $planetModel = $this->models()->planet($st->planet);
@@ -142,8 +142,8 @@ class HangarQueueProcessor
                         $st->builded[$Element] = 0;
                     }
 
-                    $st->builded[$Element]            += $Count;
-                    $st->planet[$elements->column($Element)]  += $Count;
+                    $st->builded[$Element] += $Count;
+                    $st->planet[$elements->column($Element)] += $Count;
                     continue;
                 }
 
@@ -159,10 +159,10 @@ class HangarQueueProcessor
                     $st->builded[$Element] = 0;
                 }
 
-                $st->builded[$Element]            += $Build;
-                $st->planet['b_hangar']           -= $Build * $BuildTime;
-                $st->planet[$elements->column($Element)]  += $Build;
-                $Count                              -= $Build;
+                $st->builded[$Element] += $Build;
+                $st->planet['b_hangar'] -= $Build * $BuildTime;
+                $st->planet[$elements->column($Element)] += $Build;
+                $Count -= $Build;
 
                 if ($Count == 0) {
                     continue;

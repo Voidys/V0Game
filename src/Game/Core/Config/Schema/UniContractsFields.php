@@ -17,7 +17,11 @@ final class UniContractsFields
      */
     public function fields(Language $LNG): array
     {
-        return ['contracts' => $this->contracts($LNG), 'alliance_goals' => $this->allianceGoals(), 'returning' => $this->returning($LNG)];
+        return [
+            'contracts'      => $this->contracts($LNG),
+            'alliance_goals' => $this->allianceGoals(),
+            'returning'      => $this->returning($LNG),
+        ];
     }
 
     /**
@@ -29,45 +33,45 @@ final class UniContractsFields
     {
         return [
             'contracts_enabled' => [
-                'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                 'transform' => 'bool',
-                'default' => false,
+                'default'   => false,
             ],
             'contracts_count' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 1,
-                'max' => 5,
-                'default' => 3,
+                'min'       => 1,
+                'max'       => 5,
+                'default'   => 3,
             ],
             'contracts_reward_mode' => [
-                'type' => ConfigFieldSchema::TYPE_SELECT,
+                'type'      => ConfigFieldSchema::TYPE_SELECT,
                 'transform' => 'int',
-                'options' => [
+                'options'   => [
                     0 => $LNG['se_contracts_reward_mode_0'],
                     1 => $LNG['se_contracts_reward_mode_1'],
                 ],
                 'default' => 0,
             ],
             'contracts_reward_hours' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 1,
-                'max' => 24,
-                'default' => 2,
+                'min'       => 1,
+                'max'       => 24,
+                'default'   => 2,
             ],
             'contracts_resource_cap' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 0,
-                'default' => 0,
+                'min'       => 0,
+                'default'   => 0,
             ],
             'contracts_rerolls' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 0,
-                'max' => 3,
-                'default' => 1,
+                'min'       => 0,
+                'max'       => 3,
+                'default'   => 1,
             ],
         ];
     }
@@ -81,23 +85,23 @@ final class UniContractsFields
     {
         return [
             'alliance_goals_enabled' => [
-                'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                 'transform' => 'bool',
-                'default' => false,
+                'default'   => false,
             ],
             'alliance_goals_min_members' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 1,
-                'max' => 100,
-                'default' => 3,
+                'min'       => 1,
+                'max'       => 100,
+                'default'   => 3,
             ],
             'alliance_goals_min_per_member' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 1,
-                'max' => 1000,
-                'default' => 2,
+                'min'       => 1,
+                'max'       => 1000,
+                'default'   => 2,
             ],
         ];
     }
@@ -111,31 +115,31 @@ final class UniContractsFields
     {
         return [
             'returning_enabled' => [
-                'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                 'transform' => 'bool',
-                'default' => false,
+                'default'   => false,
             ],
             'returning_days' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 3,
-                'max' => 365,
-                'default' => 14,
+                'min'       => 3,
+                'max'       => 365,
+                'default'   => 14,
             ],
             'returning_protection_hours' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 0,
-                'max' => 48,
-                'unit' => $LNG['se_per_hour'],
-                'default' => 12,
+                'min'       => 0,
+                'max'       => 48,
+                'unit'      => $LNG['se_per_hour'],
+                'default'   => 12,
             ],
             'returning_cooldown_days' => [
-                'type' => ConfigFieldSchema::TYPE_NUMBER,
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
                 'transform' => 'int',
-                'min' => 1,
-                'max' => 365,
-                'default' => 60,
+                'min'       => 1,
+                'max'       => 365,
+                'default'   => 60,
             ],
         ];
     }

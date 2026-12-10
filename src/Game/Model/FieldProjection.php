@@ -17,8 +17,8 @@ final readonly class FieldProjection
      * @param bool $valid   false when an entry had no free field at its turn (the replay stops there)
      */
     public function __construct(
-        public int $current,
-        public int $max,
+        public int  $current,
+        public int  $max,
         public bool $valid,
     ) {}
 

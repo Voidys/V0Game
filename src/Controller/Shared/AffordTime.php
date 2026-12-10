@@ -22,9 +22,9 @@ trait AffordTime
         $planet = $this->state->PLANET;
 
         return [
-            RESOURCE_METAL => $planet['metal_perhour'] + $config->metal_basic_income * ($config->resource_multiplier / 2500),
+            RESOURCE_METAL   => $planet['metal_perhour'] + $config->metal_basic_income * ($config->resource_multiplier / 2500),
             RESOURCE_CRYSTAL => $planet['crystal_perhour'] + $config->crystal_basic_income * ($config->resource_multiplier / 2500),
-            RESOURCE_DEUT => $planet['deuterium_perhour'] + $config->deuterium_basic_income * ($config->resource_multiplier / 2500),
+            RESOURCE_DEUT    => $planet['deuterium_perhour'] + $config->deuterium_basic_income * ($config->resource_multiplier / 2500),
         ];
     }
 

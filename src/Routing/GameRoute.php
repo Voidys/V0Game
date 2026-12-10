@@ -25,13 +25,23 @@ use Symfony\Component\Routing\Attribute\Route;
 final class GameRoute extends Route
 {
     /** Game mode per area (route default `_area` -> boot mode, see GameControllerListener). */
-    public const MODES = ['index' => 'LOGIN', 'game' => 'INGAME', 'admin' => 'ADMIN', 'account' => 'ACCOUNT'];
+    public const MODES = [
+        'index'   => 'LOGIN',
+        'game'    => 'INGAME',
+        'admin'   => 'ADMIN',
+        'account' => 'ACCOUNT',
+    ];
 
     /** Optional universe prefix of the path (`uni5/`), route attribute `uni`; see GameControllerListener. */
     public const UNI_REQUIREMENT = '(?:uni\d+/)?';
 
     /** @var array<string, string> area -> route name prefix */
-    private const NAME_PREFIX = ['index' => 'login', 'game' => 'game', 'account' => 'account', 'admin' => 'admin'];
+    private const NAME_PREFIX = [
+        'index'   => 'login',
+        'game'    => 'game',
+        'account' => 'account',
+        'admin'   => 'admin',
+    ];
 
     /**
      * Declares a controller route: area, path, page and mode, plus allowed HTTP methods and placeholder rules.
@@ -49,17 +59,22 @@ final class GameRoute extends Route
         string $area,
         string $path,
         string $page,
-        string $mode = 'show',
-        array $methods = ['GET'],
-        array $requirements = [],
-        array $defaults = [],
-        int $priority = 10,
+        string $mode         = 'show',
+        array  $methods      = ['GET'],
+        array  $requirements = [],
+        array  $defaults     = [],
+        int    $priority     = 10,
     ) {
         parent::__construct(
             path: '/{uni}' . $path,
             name: sprintf('%s_%s_%s', self::NAME_PREFIX[$area], self::snake($page), self::snake($mode)),
             requirements: ['uni' => self::UNI_REQUIREMENT] + $requirements,
-            defaults: $defaults + ['uni' => '', '_area' => $area, '_page' => strtolower($page), '_mode' => strtolower($mode)],
+            defaults: $defaults + [
+                'uni'   => '',
+                '_area' => $area,
+                '_page' => strtolower($page),
+                '_mode' => strtolower($mode),
+            ],
             methods: $methods,
             priority: $priority,
         );

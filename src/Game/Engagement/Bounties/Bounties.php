@@ -38,15 +38,15 @@ final class Bounties extends EngagementFeature
     public function option(int $universe, string $key): int|float|string
     {
         return $this->setting($universe, $key, match ($key) {
-            'bounty_fee_percent' => 15,
-            'bounty_min_total' => 100000,
-            'bounty_max_open' => 3,
-            'bounty_cooldown_hours' => 24,
-            'bounty_duration_days' => 7,
+            'bounty_fee_percent'       => 15,
+            'bounty_min_total'         => 100000,
+            'bounty_max_open'          => 3,
+            'bounty_cooldown_hours'    => 24,
+            'bounty_duration_days'     => 7,
             'bounty_threshold_percent' => 10,
-            'bounty_value_ratio' => 1.0,
+            'bounty_value_ratio'       => 1.0,
             'bounty_min_target_points' => 5000,
-            default => 0,
+            default                    => 0,
         });
     }
 
@@ -119,13 +119,13 @@ final class Bounties extends EngagementFeature
         $this->db->insert('INSERT INTO %%ENG_BOUNTIES%% (`universe`, `placer_id`, `target_id`, `metal`, `crystal`, `deuterium`, `fee`, `required_value`, `created_at`, `expires_at`, `status`)
             VALUES (:universe, :placer, :target, :m, :c, :d, :fee, :required, :now, :expires, \'open\');', [
             ':universe' => $universe,
-            ':placer' => (int) $placer['id'],
-            ':target' => (int) $target['id'],
-            ':m' => $net['metal'], ':c' => $net['crystal'], ':d' => $net['deuterium'],
-            ':fee' => $total - array_sum($net),
+            ':placer'   => (int) $placer['id'],
+            ':target'   => (int) $target['id'],
+            ':m'        => $net['metal'], ':c' => $net['crystal'], ':d' => $net['deuterium'],
+            ':fee'      => $total - array_sum($net),
             ':required' => $required,
-            ':now' => $now,
-            ':expires' => $now + (int) $this->option($universe, 'bounty_duration_days') * 86400,
+            ':now'      => $now,
+            ':expires'  => $now + (int) $this->option($universe, 'bounty_duration_days') * 86400,
         ]);
 
         return ['ok' => true, 'id' => $this->db->lastInsertId()];
@@ -142,7 +142,11 @@ final class Bounties extends EngagementFeature
             INNER JOIN %%USERS%% t ON t.`id` = b.`target_id`
             LEFT JOIN %%ENG_BOUNTY_PROGRESS%% pr ON pr.`bounty_id` = b.`id` AND pr.`hunter_id` = :viewer
             WHERE b.`universe` = :universe AND b.`status` = \'open\' AND b.`expires_at` > :now
-            ORDER BY (b.`metal` + b.`crystal` + b.`deuterium`) DESC LIMIT 100;', [':universe' => $universe, ':now' => $now, ':viewer' => $viewerId]);
+            ORDER BY (b.`metal` + b.`crystal` + b.`deuterium`) DESC LIMIT 100;', [
+            ':universe' => $universe,
+            ':now'      => $now,
+            ':viewer'   => $viewerId,
+        ]);
     }
 
     /**
@@ -167,7 +171,10 @@ final class Bounties extends EngagementFeature
             return;
         }
         $bounties = $this->db->select('SELECT * FROM %%ENG_BOUNTIES%% WHERE `universe` = :universe AND `status` = \'open\' AND `expires_at` > :now AND `created_at` <= :now
-            AND `target_id` IN (' . implode(',', array_map('intval', $ids)) . ');', [':universe' => $outcome->universe, ':now' => $outcome->time]);
+            AND `target_id` IN (' . implode(',', array_map('intval', $ids)) . ');', [
+            ':universe' => $outcome->universe,
+            ':now'      => $outcome->time,
+        ]);
         foreach ($bounties as $bounty) {
             $target = (int) $bounty['target_id'];
             $side = $outcome->isAttacker($target) ? BattleSide::Attacker : BattleSide::Defender;
@@ -197,8 +204,16 @@ final class Bounties extends EngagementFeature
                 continue;
             }
             $this->db->insert('INSERT INTO %%ENG_BOUNTY_PROGRESS%% (`bounty_id`, `hunter_id`, `credit`, `updated_at`) VALUES (:b, :h, :c, :now)
-                ON DUPLICATE KEY UPDATE `credit` = `credit` + :c, `updated_at` = :now;', [':b' => (int) $bounty['id'], ':h' => $hunter, ':c' => $share, ':now' => $now]);
-            $credit = (float) $this->db->selectSingle('SELECT `credit` FROM %%ENG_BOUNTY_PROGRESS%% WHERE `bounty_id` = :b AND `hunter_id` = :h;', [':b' => (int) $bounty['id'], ':h' => $hunter], 'credit');
+                ON DUPLICATE KEY UPDATE `credit` = `credit` + :c, `updated_at` = :now;', [
+                ':b'   => (int) $bounty['id'],
+                ':h'   => $hunter,
+                ':c'   => $share,
+                ':now' => $now,
+            ]);
+            $credit = (float) $this->db->selectSingle('SELECT `credit` FROM %%ENG_BOUNTY_PROGRESS%% WHERE `bounty_id` = :b AND `hunter_id` = :h;', [
+                ':b' => (int) $bounty['id'],
+                ':h' => $hunter,
+            ], 'credit');
             if ($credit >= (float) $bounty['required_value'] && $this->pay($bounty, $hunter, $now)) {
                 return;
             }
@@ -279,7 +294,12 @@ final class Bounties extends EngagementFeature
      */
     private function claimAndCredit(array $bounty, string $status, int $receiver, ?int $hunter, int $now): bool
     {
-        $this->db->update('UPDATE %%ENG_BOUNTIES%% SET `status` = :s, `hunter_id` = :h, `closed_at` = :now WHERE `id` = :id AND `status` = \'open\';', [':s' => $status, ':h' => $hunter, ':now' => $now, ':id' => (int) $bounty['id']]);
+        $this->db->update('UPDATE %%ENG_BOUNTIES%% SET `status` = :s, `hunter_id` = :h, `closed_at` = :now WHERE `id` = :id AND `status` = \'open\';', [
+            ':s'   => $status,
+            ':h'   => $hunter,
+            ':now' => $now,
+            ':id'  => (int) $bounty['id'],
+        ]);
 
         return $this->db->rowCount() === 1 && (new BountyPayout($this->db, $this->configs, $this->state))->credit($receiver, $bounty);
     }
@@ -316,12 +336,18 @@ final class Bounties extends EngagementFeature
     /** The cronjob step that runs even while the feature is off: returns the expired bounties (after the fee) to the placers, once each. */
     public function refundExpired(int $universe, int $now): void
     {
-        $due = $this->db->select('SELECT * FROM %%ENG_BOUNTIES%% WHERE `universe` = :universe AND `status` = \'open\' AND `expires_at` <= :now ORDER BY `id` LIMIT 100;', [':universe' => $universe, ':now' => $now]);
+        $due = $this->db->select('SELECT * FROM %%ENG_BOUNTIES%% WHERE `universe` = :universe AND `status` = \'open\' AND `expires_at` <= :now ORDER BY `id` LIMIT 100;', [
+            ':universe' => $universe,
+            ':now'      => $now,
+        ]);
         $payout = new BountyPayout($this->db, $this->configs, $this->state);
         foreach ($due as $bounty) {
             if (!(int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE `id` = :id;', [':id' => (int) $bounty['placer_id']], 'c')) {
                 // the placer is gone: nobody to refund, close the row so it does not clog the queue
-                $this->db->update('UPDATE %%ENG_BOUNTIES%% SET `status` = \'void\', `closed_at` = :now WHERE `id` = :id AND `status` = \'open\';', [':now' => $now, ':id' => (int) $bounty['id']]);
+                $this->db->update('UPDATE %%ENG_BOUNTIES%% SET `status` = \'void\', `closed_at` = :now WHERE `id` = :id AND `status` = \'open\';', [
+                    ':now' => $now,
+                    ':id'  => (int) $bounty['id'],
+                ]);
                 error_log('bounty ' . $bounty['id'] . ' closed without refund: placer ' . $bounty['placer_id'] . ' no longer exists');
                 continue;
             }
@@ -329,7 +355,10 @@ final class Bounties extends EngagementFeature
                 $payout->notifyExpired($bounty, $now);
             } elseif ((int) $bounty['expires_at'] <= $now - 86400) {
                 // still not refundable a day after the end (no valid main planet): give up so it cannot clog the queue
-                $this->db->update('UPDATE %%ENG_BOUNTIES%% SET `status` = \'void\', `closed_at` = :now WHERE `id` = :id AND `status` = \'open\';', [':now' => $now, ':id' => (int) $bounty['id']]);
+                $this->db->update('UPDATE %%ENG_BOUNTIES%% SET `status` = \'void\', `closed_at` = :now WHERE `id` = :id AND `status` = \'open\';', [
+                    ':now' => $now,
+                    ':id'  => (int) $bounty['id'],
+                ]);
                 error_log('bounty ' . $bounty['id'] . ' closed without refund: placer ' . $bounty['placer_id'] . ' has no valid main planet');
             }
         }
@@ -358,7 +387,10 @@ final class Bounties extends EngagementFeature
     public function cancel(int $userId, int $bountyId, int $now): string
     {
         return $this->db->transactional(function () use ($userId, $bountyId, $now): string {
-            $bounty = $this->db->selectSingle('SELECT * FROM %%ENG_BOUNTIES%% WHERE `id` = :id AND `placer_id` = :p AND `status` = \'open\' FOR UPDATE;', [':id' => $bountyId, ':p' => $userId]);
+            $bounty = $this->db->selectSingle('SELECT * FROM %%ENG_BOUNTIES%% WHERE `id` = :id AND `placer_id` = :p AND `status` = \'open\' FOR UPDATE;', [
+                ':id' => $bountyId,
+                ':p'  => $userId,
+            ]);
             if (!$bounty) {
                 return 'gone';
             }

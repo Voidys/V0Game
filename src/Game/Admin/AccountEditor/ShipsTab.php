@@ -48,7 +48,10 @@ class ShipsTab extends AccountEditorTab
         }
 
         if (!empty($QryUpdate)) {
-            $db->updateRows('PLANETS', [], ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"], $QryUpdate);
+            $db->updateRows('PLANETS', [], [
+                'id'       => $id,
+                'universe' => $this->universe()->getEmulated(),
+            ], ['eco_hash' => "''"], $QryUpdate);
 
             $LOG = new Log($this->db, $this->configs, $this->state, 2);
             $LOG->target = $id;

@@ -18,7 +18,7 @@ final class WikiSsoCodeStore
     /** @param \Redis|\Predis\ClientInterface|null $redis connection of the redis backend, null = filesystem */
     private function __construct(
         private readonly ?object $redis,
-        private readonly string $directory,
+        private readonly string  $directory,
     ) {}
 
     /**
@@ -55,7 +55,10 @@ final class WikiSsoCodeStore
             throw new \RuntimeException('Cannot create ' . $this->directory);
         }
         $this->purgeExpired();
-        file_put_contents($this->file($code), json_encode(['expires' => time() + self::TTL, 'payload' => $payload], JSON_THROW_ON_ERROR), LOCK_EX);
+        file_put_contents($this->file($code), json_encode([
+            'expires' => time() + self::TTL,
+            'payload' => $payload,
+        ], JSON_THROW_ON_ERROR), LOCK_EX);
     }
 
     /**

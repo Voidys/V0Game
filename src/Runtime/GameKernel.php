@@ -16,11 +16,11 @@ use App\Game\Core\Singleton;
 final class GameKernel
 {
     public function __construct(
-        private readonly Environment $twig,
-        private readonly GameBootstrap $bootstrap,
-        private readonly \App\Game\Core\Database $db,
-        private readonly \App\Game\Core\ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Environment                                    $twig,
+        private readonly GameBootstrap                                  $bootstrap,
+        private readonly \App\Game\Core\Database                        $db,
+        private readonly \App\Game\Core\ConfigRegistry                  $configs,
+        private readonly Singleton                                      $state,
         private readonly \Symfony\Component\HttpFoundation\RequestStack $requests,
     ) {
         // game templates render with Symfony's Twig environment (App\View\GameView)

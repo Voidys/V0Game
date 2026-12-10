@@ -38,9 +38,9 @@ class FarmListController extends AbstractGameController
         $sort = in_array($sort, self::SORTS, true) ? $sort : 'loot';
         $dir = $input->string('dir', 'desc') === 'asc' ? 'asc' : 'desc';
         $filter = [
-            'inactive' => $input->bool('inactive'),
+            'inactive'    => $input->bool('inactive'),
             'max_defense' => max(0, $input->int('max_defense')),
-            'max_age' => max(0, $input->int('max_age')),
+            'max_age'     => max(0, $input->int('max_age')),
         ];
 
         $rows = array_values(array_filter($this->farmRows($filter), fn(array $row): bool => $this->passes($row, $filter)));
@@ -51,14 +51,14 @@ class FarmListController extends AbstractGameController
         $rows = array_slice($rows, ($page - 1) * self::PAGE_SIZE, self::PAGE_SIZE);
 
         return $this->render('game/page.farms.default.html.twig', [
-            'rows' => $rows,
-            'sort' => $sort,
-            'dir' => $dir,
-            'filter' => $filter,
+            'rows'     => $rows,
+            'sort'     => $sort,
+            'dir'      => $dir,
+            'filter'   => $filter,
             'sortKeys' => self::SORTS,
-            'page' => $page,
-            'pages' => $pages,
-            'total' => $total,
+            'page'     => $page,
+            'pages'    => $pages,
+            'total'    => $total,
         ]);
     }
 
@@ -113,22 +113,22 @@ class FarmListController extends AbstractGameController
         $coords = sprintf('%03d:%03d:%03d', $target['galaxy'], $target['system'], $target['planet']) . (int) $target['planet_type'];
 
         return $a + [
-            'target' => $target,
-            'player' => $player,
-            'playerId' => (int) $report['id_owner'],
-            'state' => $state,
-            'woke' => $woke,
+            'target'     => $target,
+            'player'     => $player,
+            'playerId'   => (int) $report['id_owner'],
+            'state'      => $state,
+            'woke'       => $woke,
             'reportTime' => (int) $data['time'],
-            'now' => $now,
-            'sort' => [
-                'coords' => $coords,
-                'player' => mb_strtolower((string) $player),
-                'state' => $state === 'I' ? 2 : ($state === 'i' ? 1 : 0),
-                'age' => $a['age'],
-                'loot' => $a['lootTotal'],
-                'defense' => $a['defenseValue'],
-                'fleet' => $a['fleetValue'],
-                'cargos' => $a['large'],
+            'now'        => $now,
+            'sort'       => [
+                'coords'   => $coords,
+                'player'   => mb_strtolower((string) $player),
+                'state'    => $state === 'I' ? 2 : ($state === 'i' ? 1 : 0),
+                'age'      => $a['age'],
+                'loot'     => $a['lootTotal'],
+                'defense'  => $a['defenseValue'],
+                'fleet'    => $a['fleetValue'],
+                'cargos'   => $a['large'],
                 'distance' => $a['distance'],
             ],
         ];

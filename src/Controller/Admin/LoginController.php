@@ -59,8 +59,8 @@ class LoginController extends AbstractAdminController
         }
 
         return $this->render('admin/LoginPage.html.twig', [
-            'bodyclass'    => 'standalone',
-            'email'        => $account['email'],
+            'bodyclass' => 'standalone',
+            'email'     => $account['email'],
         ]);
     }
 

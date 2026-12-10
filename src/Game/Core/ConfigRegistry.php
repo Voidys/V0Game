@@ -31,10 +31,10 @@ class ConfigRegistry
      * @param string|null $cacheDir directory of the cache files with trailing slash, default var/game/
      */
     public function __construct(
-        private Database $db,
+        private Database  $db,
         private Singleton $state,
-        private bool $cacheEnabled = true,
-        private ?string $cacheDir = null,
+        private bool      $cacheEnabled = true,
+        private ?string   $cacheDir     = null,
     ) {}
 
     /**
@@ -186,11 +186,11 @@ class ConfigRegistry
                 $moduls[$uni] = $this->loadModules($uni);
             }
             $data = [
-                'global' => $globalConfig,
-                'rawGlobal' => $rawGlobal,
-                'universes' => $universeConfigs,
+                'global'      => $globalConfig,
+                'rawGlobal'   => $rawGlobal,
+                'universes'   => $universeConfigs,
                 'rawUniverse' => $rawUniverse,
-                'moduls' => $moduls,
+                'moduls'      => $moduls,
             ];
             $cache->store($stamp, $fingerprint, $data, $this->baseFingerprint());
         }
@@ -244,7 +244,7 @@ class ConfigRegistry
         foreach ($keysMissing as $missingKey) {
             $fieldConfig = $this->globalSchema()->getField($missingKey);
             $db->insert($sql, [
-                ':key' => $missingKey,
+                ':key'   => $missingKey,
                 ':value' => $fieldConfig['default'] ?? '',
             ]);
             $globalConfig[$missingKey] = $fieldConfig['default'] ?? '';
@@ -296,8 +296,8 @@ class ConfigRegistry
             foreach ($keysMissing as $missingKey) {
                 $fieldConfig = $this->universeSchema()->getField($missingKey);
                 $db->insert($sql, [
-                    ':uni' => $uni,
-                    ':key' => $missingKey,
+                    ':uni'   => $uni,
+                    ':key'   => $missingKey,
                     ':value' => $fieldConfig['default'] ?? '',
                 ]);
                 $universeConfigs[$uni][$missingKey] = $fieldConfig['default'] ?? '';
@@ -331,10 +331,10 @@ class ConfigRegistry
                 $sql = 'INSERT INTO %%CONFIG_UNIVERSE_MODULES%% (`uni`, `module`, `module_name`, `state`)
                     VALUES (:uni, :module, :module_name, :state)';
                 $db->insert($sql, [
-                    ':uni' => $uni,
-                    ':module' => $moduleKey,
+                    ':uni'         => $uni,
+                    ':module'      => $moduleKey,
                     ':module_name' => $moduleName,
-                    ':state' => 0,
+                    ':state'       => 0,
                 ]);
                 $moduls[$moduleKey] = 0;
             }

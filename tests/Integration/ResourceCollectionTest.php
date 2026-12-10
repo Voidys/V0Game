@@ -28,7 +28,11 @@ final class ResourceCollectionTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     protected function tearDown(): void
@@ -53,11 +57,21 @@ final class ResourceCollectionTest extends GameTestCase
     {
         $this->db->insert(
             'INSERT INTO %%PLANETS%% SET `name` = :n, `id_owner` = :o, `universe` = 1, `galaxy` = :g, `system` = :s, `planet` = :p, `planet_type` = 1, `last_update` = :t, `field_max` = 200;',
-            [':n' => 'Colony', ':o' => $user['id'], ':g' => $first['galaxy'], ':s' => $first['system'], ':p' => $first['planet'] % 15 + 1, ':t' => time()],
+            [
+                ':n' => 'Colony',
+                ':o' => $user['id'],
+                ':g' => $first['galaxy'],
+                ':s' => $first['system'],
+                ':p' => $first['planet'] % 15 + 1,
+                ':t' => time(),
+            ],
         );
         $id = (int) $this->db->lastInsertId();
         foreach ($values as $column => $value) {
-            $this->db->update("UPDATE %%PLANETS%% SET `$column` = :v WHERE id = :id;", [':v' => $value, ':id' => $id]);
+            $this->db->update("UPDATE %%PLANETS%% SET `$column` = :v WHERE id = :id;", [
+                ':v'  => $value,
+                ':id' => $id,
+            ]);
         }
 
         return $this->loadPlanet($id);
@@ -66,11 +80,24 @@ final class ResourceCollectionTest extends GameTestCase
     public function testTwoSourcesEachSendOneTransportToTheTarget(): void
     {
         [$user, $target] = $this->createPlayer(['computer_tech' => 5], ['metal' => 0]);
-        $a = $this->secondPlanet($user, $target, ['big_ship_cargo' => 4, 'small_ship_cargo' => 5, 'metal' => 60000, 'crystal' => 20000, 'deuterium' => 5000]);
+        $a = $this->secondPlanet($user, $target, [
+            'big_ship_cargo'   => 4,
+            'small_ship_cargo' => 5,
+            'metal'            => 60000,
+            'crystal'          => 20000,
+            'deuterium'        => 5000,
+        ]);
         // a second colony at another position
         $this->db->insert(
             'INSERT INTO %%PLANETS%% SET `name` = :n, `id_owner` = :o, `universe` = 1, `galaxy` = :g, `system` = :s, `planet` = :p, `planet_type` = 1, `last_update` = :t, `field_max` = 200, `small_ship_cargo` = 10, `metal` = 30000, `deuterium` = 3000;',
-            [':n' => 'Colony2', ':o' => $user['id'], ':g' => $target['galaxy'], ':s' => $target['system'], ':p' => ($target['planet'] + 1) % 15 + 1, ':t' => time()],
+            [
+                ':n' => 'Colony2',
+                ':o' => $user['id'],
+                ':g' => $target['galaxy'],
+                ':s' => $target['system'],
+                ':p' => ($target['planet'] + 1) % 15 + 1,
+                ':t' => time(),
+            ],
         );
         $b = $this->loadPlanet((int) $this->db->lastInsertId());
         $this->state->USER = $user;

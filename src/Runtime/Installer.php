@@ -24,20 +24,20 @@ final class Installer
      *                                              (DB_HOST, DB_USER, ..., ADMIN_MAIL from the environment)
      */
     public function __construct(
-        private Database $db,
+        private Database                      $db,
         private \App\Game\Core\ConfigRegistry $configs,
-        private Singleton $state,
-        private InstallService $installer,
+        private Singleton                     $state,
+        private InstallService                $installer,
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire([
-            'DB_HOST' => '%env(default::DB_HOST)%',
-            'DB_USER' => '%env(default::DB_USER)%',
-            'DB_PASSWORD' => '%env(default::DB_PASSWORD)%',
-            'DB_NAME' => '%env(default::DB_NAME)%',
-            'ADMIN_NAME' => '%env(default::ADMIN_NAME)%',
+            'DB_HOST'        => '%env(default::DB_HOST)%',
+            'DB_USER'        => '%env(default::DB_USER)%',
+            'DB_PASSWORD'    => '%env(default::DB_PASSWORD)%',
+            'DB_NAME'        => '%env(default::DB_NAME)%',
+            'ADMIN_NAME'     => '%env(default::ADMIN_NAME)%',
             'ADMIN_PASSWORD' => '%env(default::ADMIN_PASSWORD)%',
-            'ADMIN_MAIL' => '%env(default::ADMIN_MAIL)%',
+            'ADMIN_MAIL'     => '%env(default::ADMIN_MAIL)%',
         ])]
-        private array $defaults = [],
+        private array                         $defaults = [],
     ) {}
 
     /** @var array<string, mixed> template variables collected by assign() */
@@ -127,7 +127,7 @@ final class Installer
     private function guardInstallTool(string $mode, bool $configAvailable): string
     {
         $enableInstallToolFile = 'var/ENABLE_INSTALL_TOOL';
-        $quickStartFile        = 'var/FIRST_INSTALL';
+        $quickStartFile = 'var/FIRST_INSTALL';
         // If include/FIRST_INSTALL is present and can be deleted, automatically create include/ENABLE_INSTALL_TOOL
         if (is_file($quickStartFile) && is_writeable($quickStartFile) && unlink($quickStartFile)) {
             SafeFile::touch($enableInstallToolFile);
@@ -139,7 +139,7 @@ final class Installer
         }
         // Only allow Install Tool access if the file "include/ENABLE_INSTALL_TOOL" is found
         if (is_file($enableInstallToolFile) && (time() - filemtime($enableInstallToolFile) > 3600)) {
-            $content      = file_get_contents($enableInstallToolFile);
+            $content = file_get_contents($enableInstallToolFile);
             $verifyString = 'KEEP_FILE';
             if (trim($content) !== $verifyString) {
                 // Delete the file if it is older than 3600s (1 hour)
@@ -193,10 +193,10 @@ final class Installer
     private function showUpgrade(Language $LNG): void
     {
         try {
-            $sql    = "SELECT max(dbVersion) as dbVersion FROM %%SYSTEM%%;";
-            $dbVersion  = $this->db->selectSingle($sql, [], 'dbVersion');
+            $sql = "SELECT max(dbVersion) as dbVersion FROM %%SYSTEM%%;";
+            $dbVersion = $this->db->selectSingle($sql, [], 'dbVersion');
         } catch (Exception $e) {
-            $dbVersion  = 0;
+            $dbVersion = 0;
         }
 
         $updates = [];
@@ -236,9 +236,9 @@ final class Installer
     {
         // TODO:Need a rewrite!
         // Create a Backup
-        $sqlTableRaw  = $this->db->nativeQuery("SHOW TABLE STATUS FROM `" . $this->db->getDatabaseName() . "`;");
+        $sqlTableRaw = $this->db->nativeQuery("SHOW TABLE STATUS FROM `" . $this->db->getDatabaseName() . "`;");
         $prefixCounts = strlen($this->db->getTablePrefix());
-        $dbTables     = [];
+        $dbTables = [];
         foreach ($sqlTableRaw as $table) {
             if ($this->db->getTablePrefix() == substr($table['Name'], 0, $prefixCounts)) {
                 $dbTables[] = $table['Name'];
@@ -289,7 +289,7 @@ final class Installer
     private function show(string $name): never
     {
         $context = $this->viewData + [
-            'step' => $this->state->requestQuery['step'] ?? null,
+            'step'    => $this->state->requestQuery['step'] ?? null,
             'scripts' => [],
         ];
 
@@ -318,17 +318,23 @@ final class Installer
         }
         $this->assign(['currentStep' => self::STAGE[$step] ?? 0]);
         match ($step) {
-            1 => $this->stepCheck($LNG),
-            2 => $this->stepDatabase($LNG),
-            3 => $this->stepBuild($LNG),
-            4 => $this->stepSetup($LNG),
-            5 => $this->stepOptions($LNG),
+            1       => $this->stepCheck($LNG),
+            2       => $this->stepDatabase($LNG),
+            3       => $this->stepBuild($LNG),
+            4       => $this->stepSetup($LNG),
+            5       => $this->stepOptions($LNG),
             default => $this->http()->redirectTo('./'),
         };
     }
 
     /** progress stage (1-5) of every install step */
-    private const STAGE = [1 => 1, 2 => 2, 3 => 2, 4 => 3, 5 => 4];
+    private const STAGE = [
+        1 => 1,
+        2 => 2,
+        3 => 2,
+        4 => 3,
+        5 => 4,
+    ];
 
     /**
      * Step 1: requirements (a one-line "all good" with the list folded away, the full list when something fails) and
@@ -362,12 +368,12 @@ final class Installer
         $post = $this->state->requestPost;
         $posted = isset($post['post']);
         $form = [
-            'host' => $posted ? trim((string) $this->input()->string('host')) : (($this->defaults['DB_HOST'] ?? null) ?: 'localhost'),
-            'port' => $posted ? (string) (int) $this->input()->int('port', 3306) : '3306',
-            'user' => $posted ? (string) $this->input()->string('user', '', true) : ($this->defaults['DB_USER'] ?? ''),
-            'dbname' => $posted ? trim((string) $this->input()->string('dbname', '', true)) : ($this->defaults['DB_NAME'] ?? ''),
-            'prefix' => $posted ? trim((string) $this->input()->typed('prefix', 'uni1_')) : 'uni1_',
-            'createdb' => $posted ? (!empty($post['createdb']) ? '1' : '') : '1',
+            'host'        => $posted ? trim((string) $this->input()->string('host')) : (($this->defaults['DB_HOST'] ?? null) ?: 'localhost'),
+            'port'        => $posted ? (string) (int) $this->input()->int('port', 3306) : '3306',
+            'user'        => $posted ? (string) $this->input()->string('user', '', true) : ($this->defaults['DB_USER'] ?? ''),
+            'dbname'      => $posted ? trim((string) $this->input()->string('dbname', '', true)) : ($this->defaults['DB_NAME'] ?? ''),
+            'prefix'      => $posted ? trim((string) $this->input()->typed('prefix', 'uni1_')) : 'uni1_',
+            'createdb'    => $posted ? (!empty($post['createdb']) ? '1' : '') : '1',
             'migrationpw' => $posted ? (string) $this->input()->string('migrationpw', '', true) : '',
         ];
         $checks = [];
@@ -388,10 +394,10 @@ final class Installer
             }
         }
         $this->assign([
-            'form' => $form + ['password' => $posted ? '' : ($this->defaults['DB_PASSWORD'] ?? '')],
-            'checks' => $checks,
+            'form'        => $form + ['password' => $posted ? '' : ($this->defaults['DB_PASSWORD'] ?? '')],
+            'checks'      => $checks,
             'fieldErrors' => $fieldErrors,
-            'retype' => $posted,
+            'retype'      => $posted,
         ]);
         $this->show('ins_database');
     }
@@ -407,7 +413,10 @@ final class Installer
         $tasks = $this->installer->buildTasks($locale);
         $task = (string) $this->input()->string('task');
         if ($task === '') {
-            $this->assign(['tasks' => $tasks, 'connected' => !empty($this->state->requestQuery['connected'])]);
+            $this->assign([
+                'tasks'     => $tasks,
+                'connected' => !empty($this->state->requestQuery['connected']),
+            ]);
             $this->show('ins_build');
         }
 
@@ -423,10 +432,16 @@ final class Installer
             error_log('installer task ' . $task . ': ' . $e->getMessage());
             SafeFile::remove($this->state->runtime->rootPath . 'config/game.php');
             if ($task === 'all') {
-                $this->assign(['tasks' => $tasks, 'error' => $LNG['step3_db_error'] . ' ' . $e->getMessage()]);
+                $this->assign([
+                    'tasks' => $tasks,
+                    'error' => $LNG['step3_db_error'] . ' ' . $e->getMessage(),
+                ]);
                 $this->show('ins_build');
             }
-            $this->sendJson(['ok' => false, 'message' => $LNG['step3_db_error'] . ' ' . $e->getMessage()]);
+            $this->sendJson([
+                'ok'      => false,
+                'message' => $LNG['step3_db_error'] . ' ' . $e->getMessage(),
+            ]);
         }
 
         if ($task === 'all') {
@@ -459,21 +474,21 @@ final class Installer
         $post = $this->state->requestPost;
         $posted = isset($post['post']);
         $values = [
-            'game_name' => $post['game_name'] ?? 'V0Game',
+            'game_name'     => $post['game_name'] ?? 'V0Game',
             'default_theme' => $post['default_theme'] ?? DEFAULT_THEME,
-            'uni_name' => $post['uni_name'] ?? '',
-            'language' => $post['language'] ?? $locale,
-            'timezone' => $post['timezone'] ?? $this->installer->defaultTimezone(),
-            'speed' => $post['speed'] ?? 'classic',
-            'registration' => $post['registration'] ?? 'open',
-            'mail' => false,
-            'bots' => 0,
-            'update_check' => $posted ? !empty($post['update_check']) : true,
-            'discord_url' => $this->input()->string('discord_url'),
+            'uni_name'      => $post['uni_name'] ?? '',
+            'language'      => $post['language'] ?? $locale,
+            'timezone'      => $post['timezone'] ?? $this->installer->defaultTimezone(),
+            'speed'         => $post['speed'] ?? 'classic',
+            'registration'  => $post['registration'] ?? 'open',
+            'mail'          => false,
+            'bots'          => 0,
+            'update_check'  => $posted ? !empty($post['update_check']) : true,
+            'discord_url'   => $this->input()->string('discord_url'),
         ];
         $admin = [
             'username' => $posted ? (string) $this->input()->string('username', '', UTF8_SUPPORT) : ($this->defaults['ADMIN_NAME'] ?? ''),
-            'email' => $posted ? (string) $this->input()->string('email') : ($this->defaults['ADMIN_MAIL'] ?? ''),
+            'email'    => $posted ? (string) $this->input()->string('email') : ($this->defaults['ADMIN_MAIL'] ?? ''),
         ];
 
         $fieldErrors = [];
@@ -492,16 +507,16 @@ final class Installer
         }
 
         $this->assign([
-            'values' => $values,
-            'admin' => $admin + ['password' => $posted ? '' : ($this->defaults['ADMIN_PASSWORD'] ?? '')],
+            'values'      => $values,
+            'admin'       => $admin + ['password' => $posted ? '' : ($this->defaults['ADMIN_PASSWORD'] ?? '')],
             'fieldErrors' => $fieldErrors,
-            'minLength' => InstallService::MIN_PASSWORD_LENGTH,
-            'themes' => Theme::getAvailableCssThemes(),
-            'languages' => $this->installer->allowedLanguages(),
-            'timezones' => $this->installer->timezones(),
-            'speeds' => array_keys($this->installer->speedPresets()),
-            'presets' => $this->installer->speedPresets(),
-            'moreOpen' => array_intersect_key($fieldErrors, array_flip(['default_theme', 'timezone', 'speed', 'registration', 'discord_url'])) !== [],
+            'minLength'   => InstallService::MIN_PASSWORD_LENGTH,
+            'themes'      => Theme::getAvailableCssThemes(),
+            'languages'   => $this->installer->allowedLanguages(),
+            'timezones'   => $this->installer->timezones(),
+            'speeds'      => array_keys($this->installer->speedPresets()),
+            'presets'     => $this->installer->speedPresets(),
+            'moreOpen'    => array_intersect_key($fieldErrors, array_flip(['default_theme', 'timezone', 'speed', 'registration', 'discord_url'])) !== [],
         ]);
         $this->show('ins_setup');
     }
@@ -550,8 +565,8 @@ final class Installer
             $testOk = $result['testOk'] ?? null;
         } elseif ($posted) {
             $errors = array_filter([
-                'bots' => $options['bots'] < 0 || $options['bots'] > 50 ? $LNG['ins_bots_invalid'] : null,
-                'mail' => $mail['error'],
+                'bots'  => $options['bots'] < 0 || $options['bots'] > 50 ? $LNG['ins_bots_invalid'] : null,
+                'mail'  => $mail['error'],
                 'legal' => $legal['error'],
             ]);
             if ($errors === []) {
@@ -562,11 +577,11 @@ final class Installer
         $mail['values']['password'] = '';
         $this->assign([
             'options' => $options,
-            'mail' => $mail['values'],
-            'legal' => $legal['values'],
-            'testTo' => $testTo,
-            'testOk' => $testOk,
-            'errors' => array_filter($errors),
+            'mail'    => $mail['values'],
+            'legal'   => $legal['values'],
+            'testTo'  => $testTo,
+            'testOk'  => $testOk,
+            'errors'  => array_filter($errors),
         ]);
         $this->show('ins_options');
     }
@@ -581,11 +596,11 @@ final class Installer
     {
         $flag = static fn(string $key, bool $default): bool => $posted ? !empty($post[$key]) : $default;
         $options = [
-            'chat' => $flag('chat', InstallService::CHAT_DEFAULTS['chat']),
-            'chat_global' => $flag('chat_global', InstallService::CHAT_DEFAULTS['chat_global']),
+            'chat'             => $flag('chat', InstallService::CHAT_DEFAULTS['chat']),
+            'chat_global'      => $flag('chat_global', InstallService::CHAT_DEFAULTS['chat_global']),
             'chat_block_links' => $flag('chat_block_links', InstallService::CHAT_DEFAULTS['chat_block_links']),
-            'bots' => (int) ($post['bots'] ?? 0),
-            'features' => array_map(static fn(string $key): bool => false, InstallService::ENGAGEMENT_FEATURES),
+            'bots'             => (int) ($post['bots'] ?? 0),
+            'features'         => array_map(static fn(string $key): bool => false, InstallService::ENGAGEMENT_FEATURES),
         ];
         foreach (array_keys($options['features']) as $code) {
             $options['features'][$code] = $flag('feature_' . $code, false);
@@ -604,14 +619,14 @@ final class Installer
     {
         $flag = static fn(string $key, bool $default): bool => $posted ? !empty($post[$key]) : $default;
         return $this->installer->validateMailSettings([
-            'active' => $flag('active', false),
-            'method' => $post['method'] ?? 2,
-            'from' => $post['from'] ?? '',
-            'host' => $post['host'] ?? '',
-            'port' => $post['port'] ?? '587',
+            'active'     => $flag('active', false),
+            'method'     => $post['method'] ?? 2,
+            'from'       => $post['from'] ?? '',
+            'host'       => $post['host'] ?? '',
+            'port'       => $post['port'] ?? '587',
             'encryption' => $post['encryption'] ?? 'tls',
-            'user' => $post['user'] ?? '',
-            'password' => $post['password'] ?? '',
+            'user'       => $post['user'] ?? '',
+            'password'   => $post['password'] ?? '',
             'user_valid' => !empty($post['user_valid']),
         ], $locale);
     }
@@ -626,10 +641,10 @@ final class Installer
     {
         return $this->installer->validateLegalSettings([
             'privacy_region' => $post['privacy_region'] ?? 'eu',
-            'rules_default' => $post['rules_default'] ?? 'default',
+            'rules_default'  => $post['rules_default'] ?? 'default',
             'cookie_consent' => !empty($post['cookie_consent']),
             // stored HTML-encoded like the admin form does; the administrator's address (set up in step 4) is the default
-            'disclamer_mail' => $this->input()->string('disclamer_mail', $posted ? '' : (string) $this->db->selectSingle('SELECT `value` FROM %%CONFIG%% WHERE `key` = \'disclamer_mail\'', [], 'value')),
+            'disclamer_mail'    => $this->input()->string('disclamer_mail', $posted ? '' : (string) $this->db->selectSingle('SELECT `value` FROM %%CONFIG%% WHERE `key` = \'disclamer_mail\'', [], 'value')),
             'disclamer_address' => $this->input()->string('disclamer_address', '', true),
         ], $locale);
     }
@@ -663,18 +678,18 @@ final class Installer
         $this->installer->lock();
         $this->assign([
             'currentStep' => 5,
-            'gameName' => (string) $this->db->selectSingle('SELECT `value` FROM %%CONFIG%% WHERE `key` = \'game_name\'', [], 'value'),
-            'adminName' => (string) $this->db->selectSingle('SELECT `username` FROM %%USERS%% WHERE `authlevel` = ' . \App\Game\Enum\AuthLevel::Admin->value . ' LIMIT 1', [], 'username'),
-            'adminUrl' => $this->state->runtime->protocol . $this->state->runtime->httpHost . preg_replace('#install/?$#', '', $this->state->runtime->httpRoot) . 'admin',
-            'cronLine' => $this->installer->cronLine(),
+            'gameName'    => (string) $this->db->selectSingle('SELECT `value` FROM %%CONFIG%% WHERE `key` = \'game_name\'', [], 'value'),
+            'adminName'   => (string) $this->db->selectSingle('SELECT `username` FROM %%USERS%% WHERE `authlevel` = ' . \App\Game\Enum\AuthLevel::Admin->value . ' LIMIT 1', [], 'username'),
+            'adminUrl'    => $this->state->runtime->protocol . $this->state->runtime->httpHost . preg_replace('#install/?$#', '', $this->state->runtime->httpRoot) . 'admin',
+            'cronLine'    => $this->installer->cronLine(),
             'migrationPw' => $this->installer->takeGeneratedSecret(),
-            'options' => $options,
-            'mailOn' => !empty($mail['active']),
+            'options'     => $options,
+            'mailOn'      => !empty($mail['active']),
             'botsCreated' => $botsCreated,
-            'botError' => $botError,
-            'docsUrl' => InstallService::DOCS_URL,
+            'botError'    => $botError,
+            'docsUrl'     => InstallService::DOCS_URL,
             'cronDocsUrl' => InstallService::CRON_DOCS_URL,
-            'https' => $this->state->runtime->https,
+            'https'       => $this->state->runtime->https,
         ]);
         $this->show('ins_done');
     }

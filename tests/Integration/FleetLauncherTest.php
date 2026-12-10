@@ -38,7 +38,12 @@ final class FleetLauncherTest extends GameTestCase
      */
     private function launch(int $mission = Mission::Transport->value, int $group = 0): array
     {
-        [$user, $planet] = $this->createPlayer([], ['small_ship_cargo' => 20, 'metal' => 10000, 'crystal' => 10000, 'deuterium' => 10000]);
+        [$user, $planet] = $this->createPlayer([], [
+            'small_ship_cargo' => 20,
+            'metal'            => 10000,
+            'crystal'          => 10000,
+            'deuterium'        => 10000,
+        ]);
         [$targetUser, $target] = $this->createPlayer();
         $now = $this->state->runtime->timestamp;
 
@@ -115,7 +120,10 @@ final class FleetLauncherTest extends GameTestCase
     {
         [$user, , , $fleetId] = $this->launch();
         $now = $this->state->runtime->timestamp;
-        $this->db->update('UPDATE %%FLEETS%% SET start_time = :t WHERE id = :id;', [':t' => $now - 100, ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS%% SET start_time = :t WHERE id = :id;', [
+            ':t'  => $now - 100,
+            ':id' => $fleetId,
+        ]);
 
         $this->assertTrue($this->launcher()->sendFleetBack($user, $fleetId));
 
@@ -135,7 +143,10 @@ final class FleetLauncherTest extends GameTestCase
     public function testRecallIsRefusedWhileTheEventHandlerHasClaimedTheFleet(): void
     {
         [$user, , , $fleetId] = $this->launch();
-        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = :l WHERE fleetID = :id;', [':l' => 'claimed', ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = :l WHERE fleetID = :id;', [
+            ':l'  => 'claimed',
+            ':id' => $fleetId,
+        ]);
 
         $this->assertFalse($this->launcher()->sendFleetBack($user, $fleetId));
         $this->assertSame(FLEET_OUTWARD, (int) $this->db->selectSingle('SELECT status FROM %%FLEETS%% WHERE id = :id;', [':id' => $fleetId], 'status'));
@@ -149,8 +160,8 @@ final class FleetLauncherTest extends GameTestCase
         [$user, , , $fleetId] = $this->launch(Mission::Hold->value);
         $now = $this->state->runtime->timestamp;
         $this->db->update('UPDATE %%FLEETS%% SET start_time = :s, arrival_time = :a, status = :st WHERE id = :id;', [
-            ':s' => $now - 1000,
-            ':a' => $now - 400,
+            ':s'  => $now - 1000,
+            ':a'  => $now - 400,
             ':st' => FLEET_HOLD,
             ':id' => $fleetId,
         ]);
@@ -171,7 +182,10 @@ final class FleetLauncherTest extends GameTestCase
         $this->db->update('UPDATE %%FLEETS%% SET cannotCancel = 1 WHERE id = :id;', [':id' => $fleetId]);
         $this->assertFalse($this->launcher()->sendFleetBack($user, $fleetId));
 
-        $this->db->update('UPDATE %%FLEETS%% SET cannotCancel = 0, mission = :m WHERE id = :id;', [':m' => Mission::Missile->value, ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS%% SET cannotCancel = 0, mission = :m WHERE id = :id;', [
+            ':m'  => Mission::Missile->value,
+            ':id' => $fleetId,
+        ]);
         $this->assertFalse($this->launcher()->sendFleetBack($user, $fleetId), 'missiles cannot be recalled');
 
         $this->assertFalse($this->launcher()->sendFleetBack($user, 999999), 'unknown flight');
@@ -180,17 +194,33 @@ final class FleetLauncherTest extends GameTestCase
     public function testRecallOfAnAcsGroupMemberRecallsTheWholeGroupWithItsOwnTimes(): void
     {
         $now = $this->state->runtime->timestamp;
-        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = 1, ankunft = :a;', [':p' => 'abcdefabcdefabcdefabcdefabcdef12', ':n' => 'test', ':a' => $now + 500]);
+        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = 1, ankunft = :a;', [
+            ':p' => 'abcdefabcdefabcdefabcdefabcdef12',
+            ':n' => 'test',
+            ':a' => $now + 500,
+        ]);
         $acsId = (int) $this->db->lastInsertId();
         [$user, , , $first] = $this->launch(Mission::Attack->value, $acsId);
         [, , , $second] = $this->launch(Mission::Acs->value, $acsId);
-        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [':u' => $user['id'], ':a' => $acsId]);
-        $this->db->update('UPDATE %%FLEETS%% SET start_time = :t WHERE id = :id;', [':t' => $now - 100, ':id' => $first]);
-        $this->db->update('UPDATE %%FLEETS%% SET start_time = :t WHERE id = :id;', [':t' => $now - 300, ':id' => $second]);
+        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [
+            ':u' => $user['id'],
+            ':a' => $acsId,
+        ]);
+        $this->db->update('UPDATE %%FLEETS%% SET start_time = :t WHERE id = :id;', [
+            ':t'  => $now - 100,
+            ':id' => $first,
+        ]);
+        $this->db->update('UPDATE %%FLEETS%% SET start_time = :t WHERE id = :id;', [
+            ':t'  => $now - 300,
+            ':id' => $second,
+        ]);
 
         $this->assertTrue($this->launcher()->sendFleetBack($user, $first));
 
-        $rows = $this->db->select('SELECT id, return_time, `group`, status FROM %%FLEETS%% WHERE id IN (:a, :b);', [':a' => $first, ':b' => $second]);
+        $rows = $this->db->select('SELECT id, return_time, `group`, status FROM %%FLEETS%% WHERE id IN (:a, :b);', [
+            ':a' => $first,
+            ':b' => $second,
+        ]);
         $byId = array_column($rows, null, 'id');
         $this->assertSame($now + 100, (int) $byId[$first]['return_time']);
         $this->assertSame($now + 300, (int) $byId[$second]['return_time']);
@@ -202,15 +232,25 @@ final class FleetLauncherTest extends GameTestCase
     public function testRecallOfAnAcsJoinerTurnsOnlyTheJoinersOwnFleetAndKeepsTheGroup(): void
     {
         $now = $this->state->runtime->timestamp;
-        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = 1, ankunft = :a;', [':p' => 'abcdefabcdefabcdefabcdefabcdef34', ':n' => 'test', ':a' => $now + 500]);
+        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = 1, ankunft = :a;', [
+            ':p' => 'abcdefabcdefabcdefabcdefabcdef34',
+            ':n' => 'test',
+            ':a' => $now + 500,
+        ]);
         $acsId = (int) $this->db->lastInsertId();
         [, , , $lead] = $this->launch(Mission::Attack->value, $acsId);
         [$joiner, , , $joined] = $this->launch(Mission::Acs->value, $acsId);
-        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [':u' => $joiner['id'], ':a' => $acsId]);
+        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [
+            ':u' => $joiner['id'],
+            ':a' => $acsId,
+        ]);
 
         $this->assertTrue($this->launcher()->sendFleetBack($joiner, $joined));
 
-        $rows = array_column($this->db->select('SELECT id, status, `group` FROM %%FLEETS%% WHERE id IN (:a, :b);', [':a' => $lead, ':b' => $joined]), null, 'id');
+        $rows = array_column($this->db->select('SELECT id, status, `group` FROM %%FLEETS%% WHERE id IN (:a, :b);', [
+            ':a' => $lead,
+            ':b' => $joined,
+        ]), null, 'id');
         $this->assertSame(FLEET_RETURN, (int) $rows[$joined]['status']);
         $this->assertSame(FLEET_OUTWARD, (int) $rows[$lead]['status'], 'the lead fleet keeps flying');
         $this->assertSame($acsId, (int) $rows[$lead]['group']);
@@ -220,7 +260,11 @@ final class FleetLauncherTest extends GameTestCase
     public function testAcsGroupTimeIsShiftedForTheGroupFlightsOnly(): void
     {
         $now = $this->state->runtime->timestamp;
-        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = 1, ankunft = :a;', [':p' => '12345678123456781234567812345678', ':n' => 'shift', ':a' => $now + 500]);
+        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = 1, ankunft = :a;', [
+            ':p' => '12345678123456781234567812345678',
+            ':n' => 'shift',
+            ':a' => $now + 500,
+        ]);
         $acsId = (int) $this->db->lastInsertId();
         [, , , $grouped] = $this->launch(Mission::Acs->value, $acsId);
         [, , , $solo] = $this->launch();
@@ -266,8 +310,8 @@ final class FleetLauncherTest extends GameTestCase
         $builded = [RESOURCE_METAL => 0.0, RESOURCE_CRYSTAL => 0.0, RESOURCE_DEUT => 0.0];
 
         $planet = array_merge($planet, [
-            'metal' => 900, 'metal_max' => 1000, 'metal_perhour' => 3600,
-            'crystal' => 50, 'crystal_max' => 1000, 'crystal_perhour' => 0,
+            'metal'     => 900, 'metal_max' => 1000, 'metal_perhour' => 3600,
+            'crystal'   => 50, 'crystal_max' => 1000, 'crystal_perhour' => 0,
             'deuterium' => 10, 'deuterium_max' => 1000, 'deuterium_perhour' => -3600 * 100,
         ]);
         $config->metal_basic_income = 0;
@@ -349,7 +393,12 @@ final class FleetLauncherTest extends GameTestCase
     /** @return array{0: array<string, mixed>, 1: array<string, mixed>} user with a research ending at start + 100, planet */
     private function researchingUser(): array
     {
-        [$user, $planet] = $this->createPlayer([], ['metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6, 'laboratory' => 6]);
+        [$user, $planet] = $this->createPlayer([], [
+            'metal'      => 1e6,
+            'crystal'    => 1e6,
+            'deuterium'  => 1e6,
+            'laboratory' => 6,
+        ]);
         $start = (int) $planet['last_update'];
         $user['b_tech'] = $start + 100;
         $user['b_tech_id'] = 106;

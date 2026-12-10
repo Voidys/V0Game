@@ -28,12 +28,12 @@ final class BattleReportStore
             `battleengine` = :battleengine;';
 
         $params = [
-            ':reportId' => $reportId,
+            ':reportId'   => $reportId,
             ':reportData' => $engineName === 'rust'
                 ? compressToBase64(json_encode($reportData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES))
                 : StoredData::encode($reportData),
-            ':time' => $time,
-            ':attacker' => $attacker,
+            ':time'         => $time,
+            ':attacker'     => $attacker,
             ':battleengine' => $engineName,
         ];
         if ($defender !== null) {

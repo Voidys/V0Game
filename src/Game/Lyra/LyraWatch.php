@@ -34,8 +34,8 @@ final class LyraWatch
                 AND f.mission IN (:attack, :acs, :destroy, :missile) AND f.arrival_time > :now
             ORDER BY f.arrival_time ASC LIMIT 20;',
             [
-                ':userId' => $userId, ':outward' => FLEET_OUTWARD, ':now' => $now,
-                ':attack' => Mission::Attack->value, ':acs' => Mission::Acs->value,
+                ':userId'  => $userId, ':outward' => FLEET_OUTWARD, ':now' => $now,
+                ':attack'  => Mission::Attack->value, ':acs' => Mission::Acs->value,
                 ':destroy' => Mission::Destruction->value, ':missile' => Mission::Missile->value,
             ],
         );
@@ -44,14 +44,14 @@ final class LyraWatch
             $mission = (int) $row['mission'];
             $fleets[] = [
                 // fleets of one ACS group count as one attack
-                'key' => $mission === Mission::Acs->value && (int) $row['group'] > 0 ? 'g' . $row['group'] : 'f' . $row['id'],
+                'key'   => $mission === Mission::Acs->value && (int) $row['group'] > 0 ? 'g' . $row['group'] : 'f' . $row['id'],
                 'topic' => match ($mission) {
                     Mission::Missile->value => 'missile',
-                    Mission::Acs->value => 'acs_incoming',
-                    default => 'attack',
+                    Mission::Acs->value     => 'acs_incoming',
+                    default                 => 'attack',
                 },
                 'planet' => self::planetLabel((string) $row['name'], (int) $row['end_galaxy'], (int) $row['end_system'], (int) $row['end_planet']),
-                'until' => (int) $row['arrival_time'],
+                'until'  => (int) $row['arrival_time'],
                 'galaxy' => (int) $row['end_galaxy'],
                 'system' => (int) $row['end_system'],
             ];
@@ -72,7 +72,7 @@ final class LyraWatch
         $params = [
             ':userId' => $userId, ':since' => $sinceId,
             ':battle' => MessageType::BattleReport->value, ':foreign' => MessageType::ForeignTransport->value,
-            ':spy' => MessageType::SpyDefence->value, ':expedition' => MessageType::Expedition->value, ':system' => MessageType::System->value,
+            ':spy'    => MessageType::SpyDefence->value, ':expedition' => MessageType::Expedition->value, ':system' => MessageType::System->value,
         ];
         $subjects = [];
         foreach (array_values($systemSubjects) as $index => $subject) {
@@ -91,15 +91,15 @@ final class LyraWatch
         );
 
         return array_map(static fn(array $row): array => [
-            'id' => (int) $row['message_id'],
-            'type' => (int) $row['message_type'],
-            'time' => (int) $row['message_time'],
-            'text' => (string) $row['message_text'],
-            'subject' => (string) $row['message_subject'],
-            'planet' => $row['name'] === null ? '?' : self::planetLabel((string) $row['name'], (int) $row['galaxy'], (int) $row['system'], (int) $row['planet']),
-            'planetId' => (int) $row['planet_id'],
-            'galaxy' => (int) $row['galaxy'],
-            'system' => (int) $row['system'],
+            'id'         => (int) $row['message_id'],
+            'type'       => (int) $row['message_type'],
+            'time'       => (int) $row['message_time'],
+            'text'       => (string) $row['message_text'],
+            'subject'    => (string) $row['message_subject'],
+            'planet'     => $row['name'] === null ? '?' : self::planetLabel((string) $row['name'], (int) $row['galaxy'], (int) $row['system'], (int) $row['planet']),
+            'planetId'   => (int) $row['planet_id'],
+            'galaxy'     => (int) $row['galaxy'],
+            'system'     => (int) $row['system'],
             'ownsPlanet' => (int) $row['id_owner'] === $userId,
         ], $rows);
     }
@@ -126,7 +126,13 @@ final class LyraWatch
         return (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS n FROM %%TRADES%% t JOIN %%FLEETS%% f ON f.`id` = t.`seller_fleet_id`
             WHERE t.`buyer_fleet_id` IS NULL AND f.`mission` = :trade AND f.`universe` = :universe AND f.`status` = :hold AND f.`stay_time` > :now AND f.`owner` != :userId;',
-            [':trade' => Mission::Trade->value, ':universe' => $universe, ':hold' => FLEET_HOLD, ':now' => $now, ':userId' => $userId],
+            [
+                ':trade'    => Mission::Trade->value,
+                ':universe' => $universe,
+                ':hold'     => FLEET_HOLD,
+                ':now'      => $now,
+                ':userId'   => $userId,
+            ],
             'n',
         );
     }
@@ -148,7 +154,12 @@ final class LyraWatch
             'SELECT COUNT(*) AS found FROM %%MESSAGES%% m
             INNER JOIN %%USERS_TO_MESSAGES%% um ON um.message_id = m.message_id AND um.user_id = :userId AND um.deleted_at IS NULL
             WHERE m.message_type = :type AND m.message_group = :group AND m.message_time >= :since;',
-            [':userId' => $userId, ':type' => MessageType::SpyReport->value, ':group' => 'm_' . $planetId, ':since' => $since],
+            [
+                ':userId' => $userId,
+                ':type'   => MessageType::SpyReport->value,
+                ':group'  => 'm_' . $planetId,
+                ':since'  => $since,
+            ],
             'found',
         ) > 0;
     }
@@ -172,12 +183,12 @@ final class LyraWatch
 
         return match (true) {
             $own >= $massive && $theirs >= $massive && $own < $theirs * self::ONE_SIDED && $theirs < $own * self::ONE_SIDED => 'combat_bloodbath',
-            str_contains($side[1], 'raportLose') => 'combat_crushed',
-            !str_contains($side[1], 'raportWin') => null,
-            $defender => 'defense_held',
-            $own <= 0 => 'combat_triumph',
-            $own >= $massive => 'combat_won_costly',
-            default => 'combat_won',
+            str_contains($side[1], 'raportLose')                                                                            => 'combat_crushed',
+            !str_contains($side[1], 'raportWin')                                                                            => null,
+            $defender                                                                                                       => 'defense_held',
+            $own <= 0                                                                                                       => 'combat_triumph',
+            $own >= $massive                                                                                                => 'combat_won_costly',
+            default                                                                                                         => 'combat_won',
         };
     }
 
@@ -190,8 +201,8 @@ final class LyraWatch
 
         return match ($color[1]) {
             'red', 'white' => 'expedition_failed',
-            'yellow' => null,
-            default => 'expedition_loot',
+            'yellow'       => null,
+            default        => 'expedition_loot',
         };
     }
 

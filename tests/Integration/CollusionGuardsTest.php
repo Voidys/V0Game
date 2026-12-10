@@ -33,7 +33,10 @@ final class CollusionGuardsTest extends GameTestCase
         $this->assertFalse($this->links()->linked($a['id'], $b['id'], true));
         $this->assertFalse($this->links()->linked($a['id'], $a['id'], true));
 
-        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :a, owner = :b, universe = 1;', [':a' => $b['id'], ':b' => $a['id']]);
+        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :a, owner = :b, universe = 1;', [
+            ':a' => $b['id'],
+            ':b' => $a['id'],
+        ]);
         $this->assertTrue($this->links()->linked($a['id'], $b['id'], true));
         $this->assertFalse($this->links()->linked($a['id'], $b['id'], false));
 
@@ -44,7 +47,10 @@ final class CollusionGuardsTest extends GameTestCase
         $this->db->insert('INSERT INTO %%MULTI%% SET multi_ip = \'\', universe = 1;');
         $multi = (int) $this->db->lastInsertId();
         foreach ([$a, $d] as $user) {
-            $this->db->insert('INSERT INTO %%MULTI_TO_USERS%% SET multiID = :m, userID = :u;', [':m' => $multi, ':u' => $user['id']]);
+            $this->db->insert('INSERT INTO %%MULTI_TO_USERS%% SET multiID = :m, userID = :u;', [
+                ':m' => $multi,
+                ':u' => $user['id'],
+            ]);
         }
         $this->assertTrue($this->links()->linked($a['id'], $d['id'], false));
 
@@ -63,10 +69,19 @@ final class CollusionGuardsTest extends GameTestCase
     private function rebuildProtected(array $defender, array $attacker): bool
     {
         $lost = 10000000;
-        $losses = new BattleLosses(0, $lost, ['attacker' => [$attacker['id'] => 0], 'defender' => [$defender['id'] => $lost]], ['attacker' => [$attacker['id'] => 0], 'defender' => [$defender['id'] => 0]]);
+        $losses = new BattleLosses(0, $lost, [
+            'attacker' => [$attacker['id'] => 0],
+            'defender' => [$defender['id'] => $lost],
+        ], [
+            'attacker' => [$attacker['id'] => 0],
+            'defender' => [$defender['id'] => 0],
+        ]);
         $result = new BattleResult('a', new BattleDebris(0, 0, 0, 0), [], $losses, [], [], 0.0);
         $handler = new BattleHandler(true, $this->db, $this->configs, $this->state);
-        $handler->CheckRebuildProtection([$defender['id'] => ['totalUnits' => $lost, 'totalCapacity' => 1]], $result, 5000, 1);
+        $handler->CheckRebuildProtection([$defender['id'] => [
+            'totalUnits'    => $lost,
+            'totalCapacity' => 1,
+        ]], $result, 5000, 1);
 
         return (int) $this->db->selectSingle('SELECT rebuild_protection FROM %%USERS%% WHERE id = :id;', [':id' => $defender['id']], 'rebuild_protection') === 5000;
     }
@@ -90,7 +105,10 @@ final class CollusionGuardsTest extends GameTestCase
     {
         [$defender] = $this->createPlayer(['user_lastip' => '10.6.6.6']);
         [$attacker] = $this->createPlayer(['user_lastip' => '10.7.7.7']);
-        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :a, owner = :b, universe = 1;', [':a' => $attacker['id'], ':b' => $defender['id']]);
+        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :a, owner = :b, universe = 1;', [
+            ':a' => $attacker['id'],
+            ':b' => $defender['id'],
+        ]);
         $this->assertFalse($this->rebuildProtected($defender, $attacker));
     }
 
@@ -101,15 +119,33 @@ final class CollusionGuardsTest extends GameTestCase
         $now = $this->state->runtime->timestamp;
         $allies = [];
         foreach ([1, 2] as $i) {
-            $this->db->insert('INSERT INTO %%ALLIANCE%% SET ally_name = :n, ally_tag = :t, ally_owner = 0, ally_register_time = 0, ally_universe = 1;', [':n' => 'cg' . $i . mt_rand(), ':t' => 'C' . $i]);
+            $this->db->insert('INSERT INTO %%ALLIANCE%% SET ally_name = :n, ally_tag = :t, ally_owner = 0, ally_register_time = 0, ally_universe = 1;', [
+                ':n' => 'cg' . $i . mt_rand(),
+                ':t' => 'C' . $i,
+            ]);
             $allies[$i] = (int) $this->db->lastInsertId();
         }
         [$attacker] = $this->createPlayer(['ally_id' => $allies[1], 'user_lastip' => $attackerIp]);
-        [$victim, $planet] = $this->createPlayer(['ally_id' => $allies[2], 'onlinetime' => $now, 'user_lastip' => $victimIp]);
-        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 5, accept = 1, accept_text = \'\', request_time = :t, universe = 1;', [':a' => $allies[1], ':b' => $allies[2], ':t' => $now - 2 * ONE_DAY]);
+        [$victim, $planet] = $this->createPlayer([
+            'ally_id'     => $allies[2],
+            'onlinetime'  => $now,
+            'user_lastip' => $victimIp,
+        ]);
+        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 5, accept = 1, accept_text = \'\', request_time = :t, universe = 1;', [
+            ':a' => $allies[1],
+            ':b' => $allies[2],
+            ':t' => $now - 2 * ONE_DAY,
+        ]);
         $this->db->insert(
             'INSERT INTO %%LOG_FLEETS%% SET id = :id, `group` = 0, universe = 1, mission = :m, owner = :o, target_owner = :t, start_id = 0, end_id = :e, ships = \'204,5\', arrival_time = :at, hasCanceled = 0;',
-            [':id' => mt_rand(1000000, 99999999), ':m' => Mission::Attack->value, ':o' => $attacker['id'], ':t' => $victim['id'], ':e' => $planet['id'], ':at' => $now - 100],
+            [
+                ':id' => mt_rand(1000000, 99999999),
+                ':m'  => Mission::Attack->value,
+                ':o'  => $attacker['id'],
+                ':t'  => $victim['id'],
+                ':e'  => $planet['id'],
+                ':at' => $now - 100,
+            ],
         );
         $this->state->USER = $attacker;
 
@@ -137,12 +173,28 @@ final class CollusionGuardsTest extends GameTestCase
      */
     private function fightAndReadProtection(array $userOverrides, bool $buddies): int
     {
-        $this->setUniverseConfig(['noob_protection' => 1, 'rebuild_protection' => 1, 'noob_protection_time' => 1]);
+        $this->setUniverseConfig([
+            'noob_protection'      => 1,
+            'rebuild_protection'   => 1,
+            'noob_protection_time' => 1,
+        ]);
         $resource = $this->elements()->columnMap();
-        [$attacker, $attackerPlanet] = $this->createPlayer($userOverrides + ['computer_tech' => 5, 'user_lastip' => '10.1.0.1'], [$resource[207] => 1000, 'deuterium' => 1e7]);
-        [$defender, $defenderPlanet] = $this->createPlayer(['user_lastip' => '10.2.0.1', 'onlinetime' => time()], [$resource[202] => 2000]);
+        [$attacker, $attackerPlanet] = $this->createPlayer($userOverrides + [
+            'computer_tech' => 5,
+            'user_lastip'   => '10.1.0.1',
+        ], [
+            $resource[207] => 1000,
+            'deuterium'    => 1e7,
+        ]);
+        [$defender, $defenderPlanet] = $this->createPlayer([
+            'user_lastip' => '10.2.0.1',
+            'onlinetime'  => time(),
+        ], [$resource[202] => 2000]);
         if ($buddies) {
-            $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :a, owner = :b, universe = 1;', [':a' => $attacker['id'], ':b' => $defender['id']]);
+            $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :a, owner = :b, universe = 1;', [
+                ':a' => $attacker['id'],
+                ':b' => $defender['id'],
+            ]);
         }
         $now = time();
         $this->state->USER = $attacker;

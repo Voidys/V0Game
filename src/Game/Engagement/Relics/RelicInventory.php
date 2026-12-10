@@ -28,9 +28,9 @@ final class RelicInventory
     public ?\Closure $rand = null;
 
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
     ) {}
 
     private function catalog(): RelicCatalog
@@ -102,7 +102,12 @@ final class RelicInventory
         $scale = max(0.0, (float) ($this->configs->get($universe)->resource_multiplier ?? 2500)) / 2500;
         $price = static fn(string $key): int => (int) round($config['reforge_base'][$key] * $row['reforge_factor'] * $scale);
 
-        return ['dust' => (int) $row['reforge_dust'], 'metal' => $price('metal'), 'crystal' => $price('crystal'), 'deuterium' => $price('deuterium')];
+        return [
+            'dust'      => (int) $row['reforge_dust'],
+            'metal'     => $price('metal'),
+            'crystal'   => $price('crystal'),
+            'deuterium' => $price('deuterium'),
+        ];
     }
 
     // --- player actions ----------------------------------------------------------------------------------------------
@@ -123,25 +128,9 @@ final class RelicInventory
             if ($relic === null) {
                 return 'gone';
             }
-            $planet = $this->db->selectSingle(
-                'SELECT `id`, `planet_type` FROM %%PLANETS%% WHERE `id` = :id AND `id_owner` = :user AND `destruyed` = 0;',
-                [':id' => $planetId, ':user' => $userId],
-            );
-            if (empty($planet)) {
-                return 'planet';
-            }
-            if ((int) $planet['planet_type'] !== PlanetType::Planet->value) {
-                return 'moon';
-            }
-            if ((int) $relic['planet_id'] === $planetId) {
-                return 'same';
-            }
-            if (($this->catalog()->config($universe)['slots'][(int) $relic['slot']] ?? []) === []) {
-                return 'slot';
-            }
-            $cooldown = $this->setting($universe, 'relics_move_cooldown_hours', 6) * 3600;
-            if ($now < (int) $relic['moved_at'] + $cooldown) {
-                return 'cooldown';
+            $error = $this->validateEquipTarget($userId, $universe, $relic, $planetId, $now);
+            if ($error !== null) {
+                return $error;
             }
 
             $occupant = $this->db->selectSingle(
@@ -150,7 +139,10 @@ final class RelicInventory
                 'id',
             );
             if (!empty($occupant)) {
-                $this->db->update('UPDATE %%ENG_RELICS%% SET `planet_id` = NULL, `moved_at` = :now WHERE `id` = :id;', [':now' => $now, ':id' => $occupant]);
+                $this->db->update('UPDATE %%ENG_RELICS%% SET `planet_id` = NULL, `moved_at` = :now WHERE `id` = :id;', [
+                    ':now' => $now,
+                    ':id'  => $occupant,
+                ]);
             }
             $this->db->update(
                 'UPDATE %%ENG_RELICS%% SET `planet_id` = :planet, `moved_at` = :now WHERE `id` = :id;',
@@ -161,6 +153,38 @@ final class RelicInventory
 
             return 'ok';
         });
+    }
+
+    /**
+     * Checks that the target planet belongs to the player, is not a moon, differs from the relic's current planet,
+     * has an enabled slot, and the relic is off move cooldown.
+     *
+     * @param array<string, mixed> $relic locked relic row
+     */
+    private function validateEquipTarget(int $userId, int $universe, array $relic, int $planetId, int $now): ?string
+    {
+        $planet = $this->db->selectSingle(
+            'SELECT `id`, `planet_type` FROM %%PLANETS%% WHERE `id` = :id AND `id_owner` = :user AND `destruyed` = 0;',
+            [':id' => $planetId, ':user' => $userId],
+        );
+        if (empty($planet)) {
+            return 'planet';
+        }
+        if ((int) $planet['planet_type'] !== PlanetType::Planet->value) {
+            return 'moon';
+        }
+        if ((int) $relic['planet_id'] === $planetId) {
+            return 'same';
+        }
+        if (($this->catalog()->config($universe)['slots'][(int) $relic['slot']] ?? []) === []) {
+            return 'slot';
+        }
+        $cooldown = $this->setting($universe, 'relics_move_cooldown_hours', 6) * 3600;
+        if ($now < (int) $relic['moved_at'] + $cooldown) {
+            return 'cooldown';
+        }
+
+        return null;
     }
 
     /** Takes a relic off its planet back to storage (the move cooldown starts; unequipping itself is always allowed). */
@@ -176,7 +200,10 @@ final class RelicInventory
             if ($relic === null || $relic['planet_id'] === null) {
                 return 'gone';
             }
-            $this->db->update('UPDATE %%ENG_RELICS%% SET `planet_id` = NULL, `moved_at` = :now WHERE `id` = :id;', [':now' => $now, ':id' => $relicId]);
+            $this->db->update('UPDATE %%ENG_RELICS%% SET `planet_id` = NULL, `moved_at` = :now WHERE `id` = :id;', [
+                ':now' => $now,
+                ':id'  => $relicId,
+            ]);
             $this->resetHash([(int) $relic['planet_id']]);
             $this->log($universe, $userId, $relicId, 'unequip', 'planet ' . $relic['planet_id'], $now);
 
@@ -188,11 +215,17 @@ final class RelicInventory
     public function toggleLock(int $userId, int $relicId): string
     {
         return $this->atomically(function () use ($userId, $relicId): string {
-            $relic = $this->db->selectSingle('SELECT * FROM %%ENG_RELICS%% WHERE `id` = :id AND `user_id` = :user FOR UPDATE;', [':id' => $relicId, ':user' => $userId]);
+            $relic = $this->db->selectSingle('SELECT * FROM %%ENG_RELICS%% WHERE `id` = :id AND `user_id` = :user FOR UPDATE;', [
+                ':id'   => $relicId,
+                ':user' => $userId,
+            ]);
             if (empty($relic)) {
                 return 'gone';
             }
-            $this->db->update('UPDATE %%ENG_RELICS%% SET `locked` = :locked WHERE `id` = :id;', [':locked' => (int) $relic['locked'] === 1 ? 0 : 1, ':id' => $relicId]);
+            $this->db->update('UPDATE %%ENG_RELICS%% SET `locked` = :locked WHERE `id` = :id;', [
+                ':locked' => (int) $relic['locked'] === 1 ? 0 : 1,
+                ':id'     => $relicId,
+            ]);
 
             return 'ok';
         });
@@ -260,7 +293,10 @@ final class RelicInventory
                 $new = $roller->rerollSub((string) $subs[$subIndex]['stat'], (int) $relic['rarity']);
             }
             $subs[$subIndex]['value'] = $new;
-            $this->db->update('UPDATE %%ENG_RELICS%% SET `subs` = :subs WHERE `id` = :id;', [':subs' => json_encode($subs), ':id' => $relicId]);
+            $this->db->update('UPDATE %%ENG_RELICS%% SET `subs` = :subs WHERE `id` = :id;', [
+                ':subs' => json_encode($subs),
+                ':id'   => $relicId,
+            ]);
             $this->resetHash([(int) $relic['planet_id']]);
             $this->log($universe, $userId, $relicId, 'reforge', $subs[$subIndex]['stat'] . ' ' . $old . ' -> ' . $new, $now);
 
@@ -292,13 +328,21 @@ final class RelicInventory
             $this->db->update(
                 'UPDATE %%PLANETS%% SET `metal` = `metal` - :m, `crystal` = `crystal` - :c, `deuterium` = `deuterium` - :d
                 WHERE `id` = :id AND `metal` >= :m AND `crystal` >= :c AND `deuterium` >= :d;',
-                [':m' => $cost['metal'], ':c' => $cost['crystal'], ':d' => $cost['deuterium'], ':id' => $planetId],
+                [
+                    ':m'  => $cost['metal'],
+                    ':c'  => $cost['crystal'],
+                    ':d'  => $cost['deuterium'],
+                    ':id' => $planetId,
+                ],
             );
             if ($this->db->rowCount() !== 1) {
                 return 'resources';
             }
         }
-        $this->db->update('UPDATE %%ENG_RELIC_WALLET%% SET `dust` = `dust` - :dust WHERE `user_id` = :user AND `dust` >= :dust;', [':dust' => $cost['dust'], ':user' => $userId]);
+        $this->db->update('UPDATE %%ENG_RELIC_WALLET%% SET `dust` = `dust` - :dust WHERE `user_id` = :user AND `dust` >= :dust;', [
+            ':dust' => $cost['dust'],
+            ':user' => $userId,
+        ]);
         if ($cost['dust'] > 0 && $this->db->rowCount() !== 1) {
             return 'dust';
         }
@@ -317,7 +361,12 @@ final class RelicInventory
      */
     public function award(int $userId, int $universe, string $source, int $now, int $minRarity = 0, ?int $rarity = null): array
     {
-        $none = ['status' => 'none', 'rarity' => 0, 'dust' => 0, 'relic' => null];
+        $none = [
+            'status' => 'none',
+            'rarity' => 0,
+            'dust'   => 0,
+            'relic'  => null,
+        ];
         if ($this->isBot($userId)) {
             return $none;
         }
@@ -345,11 +394,21 @@ final class RelicInventory
                 $this->addDust($userId, $dust);
                 $this->log($universe, $userId, 0, 'full', 'rarity ' . $rarity . ' -> +' . $dust . ' dust (' . $source . ')', $now);
 
-                return ['status' => 'dust', 'rarity' => $rarity, 'dust' => $dust, 'relic' => null];
+                return [
+                    'status' => 'dust',
+                    'rarity' => $rarity,
+                    'dust'   => $dust,
+                    'relic'  => null,
+                ];
             }
             $relic = $this->insert($userId, $universe, $roll, $source, $now);
 
-            return ['status' => 'relic', 'rarity' => $rarity, 'dust' => 0, 'relic' => $relic];
+            return [
+                'status' => 'relic',
+                'rarity' => $rarity,
+                'dust'   => 0,
+                'relic'  => $relic,
+            ];
         });
     }
 
@@ -403,7 +462,7 @@ final class RelicInventory
         $id = $this->db->lastInsertId();
         $this->log($universe, $userId, $id, 'found', $source, $now);
 
-        return ['id' => $id, 'user_id' => $userId, 'set_code' => $roll['set'], 'slot' => $roll['slot'], 'rarity' => $roll['rarity'], 'main_stat' => $roll['main_stat'],
+        return ['id'     => $id, 'user_id' => $userId, 'set_code' => $roll['set'], 'slot' => $roll['slot'], 'rarity' => $roll['rarity'], 'main_stat' => $roll['main_stat'],
             'main_value' => $roll['main_value'], 'subs' => json_encode($roll['subs']), 'planet_id' => null, 'locked' => 0, 'moved_at' => 0, 'found_at' => $now, 'source' => $source];
     }
 
@@ -436,7 +495,10 @@ final class RelicInventory
         $this->atomically(function () use ($userId, $universe, $dust, $now): void {
             $this->ensureWallet($userId);
             $dust = max(0, min(self::MAX_DUST, $dust));
-            $this->db->update('UPDATE %%ENG_RELIC_WALLET%% SET `dust` = :dust WHERE `user_id` = :user;', [':dust' => $dust, ':user' => $userId]);
+            $this->db->update('UPDATE %%ENG_RELIC_WALLET%% SET `dust` = :dust WHERE `user_id` = :user;', [
+                ':dust' => $dust,
+                ':user' => $userId,
+            ]);
             $this->log($universe, $userId, 0, 'dust', 'admin set ' . $dust, $now);
         });
     }
@@ -475,7 +537,10 @@ final class RelicInventory
         }
         $factor = (new RelicBonus($this->db, $this->configs, $this->state))->gainFactor($userId, $universe, $planetId, RelicCatalog::EXPEDITION);
         if ($factor !== 1.0) {
-            $this->db->replace('REPLACE INTO %%ENG_RELIC_FLEET%% SET `fleet_id` = :fleet, `factor` = :factor;', [':fleet' => $fleetId, ':factor' => $factor]);
+            $this->db->replace('REPLACE INTO %%ENG_RELIC_FLEET%% SET `fleet_id` = :fleet, `factor` = :factor;', [
+                ':fleet'  => $fleetId,
+                ':factor' => $factor,
+            ]);
         }
     }
 
@@ -494,7 +559,10 @@ final class RelicInventory
     public function cleanup(int $universe, int $now): void
     {
         $days = max(1, $this->setting($universe, 'relics_log_days', 90));
-        $this->db->delete('DELETE FROM %%ENG_RELIC_LOG%% WHERE `universe` = :uni AND `created_at` < :before;', [':uni' => $universe, ':before' => $now - $days * 86400]);
+        $this->db->delete('DELETE FROM %%ENG_RELIC_LOG%% WHERE `universe` = :uni AND `created_at` < :before;', [
+            ':uni'    => $universe,
+            ':before' => $now - $days * 86400,
+        ]);
         $this->db->delete('DELETE r FROM %%ENG_RELIC_FLEET%% r LEFT JOIN %%FLEETS%% f ON f.`id` = r.`fleet_id` WHERE f.`id` IS NULL;');
     }
 
@@ -520,7 +588,10 @@ final class RelicInventory
      */
     private function lockRelic(int $relicId, int $userId, array $peek): ?array
     {
-        $row = $this->db->selectSingle('SELECT * FROM %%ENG_RELICS%% WHERE `id` = :id AND `user_id` = :user FOR UPDATE;', [':id' => $relicId, ':user' => $userId]);
+        $row = $this->db->selectSingle('SELECT * FROM %%ENG_RELICS%% WHERE `id` = :id AND `user_id` = :user FOR UPDATE;', [
+            ':id'   => $relicId,
+            ':user' => $userId,
+        ]);
         if (empty($row) || (string) ($row['planet_id'] ?? '') !== (string) ($peek['planet_id'] ?? '')) {
             return null;
         }
@@ -578,14 +649,24 @@ final class RelicInventory
     private function addDust(int $userId, int $dust): void
     {
         $this->ensureWallet($userId);
-        $this->db->update('UPDATE %%ENG_RELIC_WALLET%% SET `dust` = LEAST(`dust` + :dust, ' . self::MAX_DUST . ') WHERE `user_id` = :user;', [':dust' => $dust, ':user' => $userId]);
+        $this->db->update('UPDATE %%ENG_RELIC_WALLET%% SET `dust` = LEAST(`dust` + :dust, ' . self::MAX_DUST . ') WHERE `user_id` = :user;', [
+            ':dust' => $dust,
+            ':user' => $userId,
+        ]);
     }
 
     private function log(int $universe, int $userId, int $relicId, string $action, string $detail, int $now): void
     {
         $this->db->insert(
             'INSERT INTO %%ENG_RELIC_LOG%% SET `universe` = :uni, `user_id` = :user, `relic_id` = :relic, `action` = :action, `detail` = :detail, `created_at` = :now;',
-            [':uni' => $universe, ':user' => $userId, ':relic' => $relicId, ':action' => $action, ':detail' => mb_substr($detail, 0, 255), ':now' => $now],
+            [
+                ':uni'    => $universe,
+                ':user'   => $userId,
+                ':relic'  => $relicId,
+                ':action' => $action,
+                ':detail' => mb_substr($detail, 0, 255),
+                ':now'    => $now,
+            ],
         );
     }
 

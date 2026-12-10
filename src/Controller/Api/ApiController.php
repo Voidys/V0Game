@@ -28,10 +28,10 @@ final class ApiController
     private const COMBAT_MAX_AGE = 2592000;
 
     public function __construct(
-        private readonly ApiTokens $tokens,
-        private readonly PlayerApi $api,
-        private readonly GameKernel $kernel,
-        private readonly Singleton $state,
+        private readonly ApiTokens                   $tokens,
+        private readonly PlayerApi                   $api,
+        private readonly GameKernel                  $kernel,
+        private readonly Singleton                   $state,
         #[Autowire(service: 'limiter.api_token')]
         private readonly RateLimiterFactoryInterface $limiter,
         #[Autowire(service: 'limiter.api_combat')]

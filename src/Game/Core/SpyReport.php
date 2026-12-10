@@ -23,10 +23,10 @@ class SpyReport
     private ?string $renderStamp = null;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
-        protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
-        private readonly ?CacheInterface $cache = null,
+        protected        \App\Game\Core\Database       $db,
+        protected        \App\Game\Core\ConfigRegistry $configs,
+        protected        \App\Game\Core\Singleton      $state,
+        private readonly ?CacheInterface               $cache = null,
     ) {}
 
     /**
@@ -38,13 +38,19 @@ class SpyReport
     public function titleAndHtml(string $MessageText): array
     {
         if ($this->cache === null || !json_validate($MessageText)) {
-            return ['title' => $this->getSpyReportTitle($MessageText), 'html' => $this->getSpyReport($MessageText)];
+            return [
+                'title' => $this->getSpyReportTitle($MessageText),
+                'html'  => $this->getSpyReport($MessageText),
+            ];
         }
 
         return $this->cache->get($this->cacheKey($MessageText), function (ItemInterface $item) use ($MessageText): array {
             $item->expiresAfter(self::CACHE_TTL);
 
-            return ['title' => $this->getSpyReportTitle($MessageText), 'html' => $this->getSpyReport($MessageText)];
+            return [
+                'title' => $this->getSpyReportTitle($MessageText),
+                'html'  => $this->getSpyReport($MessageText),
+            ];
         });
     }
 

@@ -29,7 +29,10 @@ final class ChatRetention
     {
         // reports do not pin messages forever: old open ones are dismissed (nobody handled them), handled ones are deleted
         $reportCutoff = $now - self::REPORT_DAYS * 86400;
-        $this->db->update('UPDATE %%CHAT_REPORTS%% SET `status` = \'dismissed\', `handled_by` = NULL, `handled_at` = :now WHERE `status` = \'open\' AND `created_at` < :time;', [':now' => $now, ':time' => $reportCutoff]);
+        $this->db->update('UPDATE %%CHAT_REPORTS%% SET `status` = \'dismissed\', `handled_by` = NULL, `handled_at` = :now WHERE `status` = \'open\' AND `created_at` < :time;', [
+            ':now'  => $now,
+            ':time' => $reportCutoff,
+        ]);
         $this->db->delete('DELETE FROM %%CHAT_REPORTS%% WHERE `status` != \'open\' AND COALESCE(`handled_at`, `created_at`) < :time;', [':time' => $reportCutoff]);
 
         // a message with an open report stays until an admin handled the report
@@ -39,7 +42,10 @@ final class ChatRetention
         $channels = $this->db->select('SELECT `universe`, `channel` FROM %%CHAT_MESSAGES%% GROUP BY `universe`, `channel` HAVING COUNT(*) > ' . self::CHANNEL_CAP . ';');
         foreach ($channels as $row) {
             $limitId = $this->db->selectSingle('SELECT `id` FROM %%CHAT_MESSAGES%% WHERE `universe` = :universe AND `channel` = :channel
-                ORDER BY `id` DESC LIMIT 1 OFFSET ' . self::CHANNEL_CAP . ';', [':universe' => $row['universe'], ':channel' => $row['channel']], 'id');
+                ORDER BY `id` DESC LIMIT 1 OFFSET ' . self::CHANNEL_CAP . ';', [
+                ':universe' => $row['universe'],
+                ':channel'  => $row['channel'],
+            ], 'id');
             if ($limitId) {
                 $this->db->delete('DELETE FROM %%CHAT_MESSAGES%% WHERE `universe` = :universe AND `channel` = :channel AND `id` <= :id
                     AND `id` NOT IN (SELECT `message_id` FROM %%CHAT_REPORTS%% WHERE `status` = \'open\');', [

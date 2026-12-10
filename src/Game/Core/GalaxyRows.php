@@ -45,20 +45,20 @@ class GalaxyRows
     public const PLANET_DESTROYED = true;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     public function setGalaxy(int $Galaxy): self
     {
-        $this->Galaxy   = $Galaxy;
+        $this->Galaxy = $Galaxy;
         return $this;
     }
 
     public function setSystem(int $System): self
     {
-        $this->System   = $System;
+        $this->System = $System;
         return $this;
     }
 
@@ -146,7 +146,7 @@ class GalaxyRows
         if ($this->galaxyRow['destruyed'] != 0) {
             $this->galaxyData[$this->galaxyRow['planet']]['destroyed'] = self::PLANET_DESTROYED;
             $this->galaxyData[$this->galaxyRow['planet']]['planet'] = [
-                'id'      => $this->galaxyRow['planet_id'],
+                'id' => $this->galaxyRow['planet_id'],
             ];
             $this->getDebrisData();
             return;
@@ -185,7 +185,7 @@ class GalaxyRows
                 $lastActivity,
             );
         } else {
-            $this->galaxyData[$this->galaxyRow['planet']]['lastActivity']   = '';
+            $this->galaxyData[$this->galaxyRow['planet']]['lastActivity'] = '';
         }
     }
 
@@ -193,7 +193,7 @@ class GalaxyRows
     {
         $USER = $this->state->USER;
 
-        $this->galaxyData[$this->galaxyRow['planet']]['ownPlanet']  = $this->galaxyRow['id_owner'] == $USER['id'];
+        $this->galaxyData[$this->galaxyRow['planet']]['ownPlanet'] = $this->galaxyRow['id_owner'] == $USER['id'];
     }
 
     /**
@@ -251,16 +251,16 @@ class GalaxyRows
             $this->galaxyData[$this->galaxyRow['planet']]['action'] = false;
         } else {
             $this->galaxyData[$this->galaxyRow['planet']]['action'] = [
-                'esp'     => $USER['settings_esp'] == 1
+                'esp' => $USER['settings_esp'] == 1
                     && $this->galaxyData[$this->galaxyRow['planet']]['missions'][Mission::Spy->value],
                 'message' => $USER['settings_wri'] == 1
                     && $this->module(MODULE_MESSAGES),
-                'buddy'   => $USER['settings_bud'] == 1
+                'buddy' => $USER['settings_bud'] == 1
                     && $this->module(MODULE_BUDDYLIST) && $this->galaxyRow['buddy'] == 0,
-                'missle'  => $USER['settings_mis'] == 1
+                'missle' => $USER['settings_mis'] == 1
                     && $this->galaxyData[$this->galaxyRow['planet']]['missions'][Mission::Missile->value],
                 'spyReport' => $USER['settings_rep'] == 1,
-                'phalanx' => $this->phalanxAvailable(),
+                'phalanx'   => $this->phalanxAvailable(),
             ];
         }
     }
@@ -277,19 +277,19 @@ class GalaxyRows
         $Class = $this->protectionRules()->userStatus($this->galaxyRow, $IsNoobProtec);
 
         $this->galaxyData[$this->galaxyRow['planet']]['user'] = [
-            'id'            => $this->galaxyRow['id'],
-            'username'      => htmlspecialchars($this->galaxyRow['username'], ENT_QUOTES, "UTF-8"),
-            'rank'          => $this->galaxyRow['total_rank'],
-            'points'        => $this->viewHelpers()->prettyNumber($this->galaxyRow['total_points']),
-            'playerrank'    => $this->module(MODULE_STATISTICS) ? $LNG->format(
+            'id'         => $this->galaxyRow['id'],
+            'username'   => htmlspecialchars($this->galaxyRow['username'], ENT_QUOTES, "UTF-8"),
+            'rank'       => $this->galaxyRow['total_rank'],
+            'points'     => $this->viewHelpers()->prettyNumber($this->galaxyRow['total_points']),
+            'playerrank' => $this->module(MODULE_STATISTICS) ? $LNG->format(
                 'gl_in_the_rank',
                 htmlspecialchars($this->galaxyRow['username'], ENT_QUOTES, "UTF-8"),
                 $this->galaxyRow['total_rank'],
             ) : htmlspecialchars($this->galaxyRow['username'], ENT_QUOTES, "UTF-8"),
-            'class'         => $Class,
-            'isBuddy'       => $this->galaxyRow['buddy'] == 1,
-            'is_leader'     => $this->galaxyRow['is_leader'],
-            'is_diplo'      => $this->galaxyRow['is_diplo'],
+            'class'            => $Class,
+            'isBuddy'          => $this->galaxyRow['buddy'] == 1,
+            'is_leader'        => $this->galaxyRow['is_leader'],
+            'is_diplo'         => $this->galaxyRow['is_diplo'],
             'ally_owner_range' => $this->galaxyRow['ally_owner_range'],
         ];
     }
@@ -303,9 +303,9 @@ class GalaxyRows
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
         if (empty($this->galaxyRow['allyid'])) {
-            $this->galaxyData[$this->galaxyRow['planet']]['alliance']   = false;
+            $this->galaxyData[$this->galaxyRow['planet']]['alliance'] = false;
         } else {
-            $Class  = [];
+            $Class = [];
             switch ($this->galaxyRow['diploLevel']) {
                 case 1:
                 case 2:
@@ -336,10 +336,10 @@ class GalaxyRows
                     ($this->galaxyRow['ally_members'] == 1) ? 'gl_member_add' : 'gl_member',
                     $this->galaxyRow['ally_members'],
                 ),
-                'web'    => \App\Game\Alliance\AllianceText::httpUrlOrEmpty((string) $this->galaxyRow['ally_web']),
-                'tag'    => $this->galaxyRow['ally_tag'],
-                'rank'   => $this->galaxyRow['ally_rank'],
-                'class'  => $Class,
+                'web'   => \App\Game\Alliance\AllianceText::httpUrlOrEmpty((string) $this->galaxyRow['ally_web']),
+                'tag'   => $this->galaxyRow['ally_tag'],
+                'rank'  => $this->galaxyRow['ally_rank'],
+                'class' => $Class,
             ];
         }
     }
@@ -435,11 +435,11 @@ class GalaxyRows
         }
 
         $this->galaxyData[$this->galaxyRow['planet']]['planet'] = [
-            'id'            => $this->galaxyRow['planet_id'],
-            'name'          => htmlspecialchars($this->galaxyRow['name'], ENT_QUOTES, "UTF-8"),
-            'image'         => $image,
-            'phalanx'       => $this->phalanxAvailable(),
-            'type'     => 1,
+            'id'      => $this->galaxyRow['planet_id'],
+            'name'    => htmlspecialchars($this->galaxyRow['name'], ENT_QUOTES, "UTF-8"),
+            'image'   => $image,
+            'phalanx' => $this->phalanxAvailable(),
+            'type'    => 1,
         ];
     }
 
@@ -500,15 +500,15 @@ class GalaxyRows
         }
 
         $USER = $this->state->USER;
-        $LNG  = $this->state->LNG;
+        $LNG = $this->state->LNG;
 
-        $freshHours  = (int) ($USER['spy_report_fresh_hours']  ?? 24);
+        $freshHours = (int) ($USER['spy_report_fresh_hours'] ?? 24);
         $recentHours = (int) ($USER['spy_report_recent_hours'] ?? 168);
 
         $planetId = $this->galaxyRow['planet_id'];
 
         if (!isset($this->spyReportAges[$planetId])) {
-            $this->galaxyData[$this->galaxyRow['planet']]['spyReport']      = 'none';
+            $this->galaxyData[$this->galaxyRow['planet']]['spyReport'] = 'none';
             $this->galaxyData[$this->galaxyRow['planet']]['spyReportTitle'] = $LNG['gl_spy_report_none'];
             return;
         }
@@ -516,13 +516,13 @@ class GalaxyRows
         $age = $this->state->runtime->timestamp - $this->spyReportAges[$planetId];
 
         if ($age < $freshHours * 3600) {
-            $this->galaxyData[$this->galaxyRow['planet']]['spyReport']      = 'fresh';
+            $this->galaxyData[$this->galaxyRow['planet']]['spyReport'] = 'fresh';
             $this->galaxyData[$this->galaxyRow['planet']]['spyReportTitle'] = $LNG->format('gl_spy_report_fresh', $freshHours);
         } elseif ($age < $recentHours * 3600) {
-            $this->galaxyData[$this->galaxyRow['planet']]['spyReport']      = 'recent';
+            $this->galaxyData[$this->galaxyRow['planet']]['spyReport'] = 'recent';
             $this->galaxyData[$this->galaxyRow['planet']]['spyReportTitle'] = $LNG->format('gl_spy_report_recent', $recentHours);
         } else {
-            $this->galaxyData[$this->galaxyRow['planet']]['spyReport']      = 'old';
+            $this->galaxyData[$this->galaxyRow['planet']]['spyReport'] = 'old';
             $this->galaxyData[$this->galaxyRow['planet']]['spyReportTitle'] = $LNG->format('gl_spy_report_old', $recentHours);
         }
     }

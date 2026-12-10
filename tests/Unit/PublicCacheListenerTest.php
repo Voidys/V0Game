@@ -65,10 +65,10 @@ final class PublicCacheListenerTest extends TestCase
     {
         $cases = [
             'session cookie' => Request::create('/news', cookies: ['2Moons' => 'abc']),
-            'remember me' => Request::create('/news', cookies: ['REMEMBERME' => 'abc']),
+            'remember me'    => Request::create('/news', cookies: ['REMEMBERME' => 'abc']),
             'lang parameter' => Request::create('/news?lang=en'),
-            'fragment' => Request::create('/news', server: ['HTTP_X_GAME_FRAGMENT' => '1']),
-            'post' => Request::create('/news', 'POST'),
+            'fragment'       => Request::create('/news', server: ['HTTP_X_GAME_FRAGMENT' => '1']),
+            'post'           => Request::create('/news', 'POST'),
         ];
         foreach ($cases as $label => $request) {
             $response = $this->handle($request);

@@ -44,25 +44,25 @@ class RegisterController extends AbstractAccountController
         $config = $this->configs->get();
 
         return $this->render('account/page.register.default.html.twig', [
-            'Selectors'         => [
-                'timezones' => get_timezone_selector(),
+            'Selectors' => [
+                'timezones'  => get_timezone_selector(),
                 'ImageSkins' => Theme::getAvailableImageThemes(),
-                'CssSkins' => Theme::getAvailableCssThemes(),
-                'lang' => $LNG->getLanguageOptions(),
+                'CssSkins'   => Theme::getAvailableCssThemes(),
+                'lang'       => $LNG->getLanguageOptions(),
             ],
-            'accountName' => $accountName,
-            'universe' => $config->uni_name,
-            'uniId' => $uniId,
-            'status' => $status,
+            'accountName'          => $accountName,
+            'universe'             => $config->uni_name,
+            'uniId'                => $uniId,
+            'status'               => $status,
             'registerPasswordDesc' => $LNG->format('registerPasswordDesc', 6),
-            'toplink'       => $this->router->generate('account_account_show'),
-            'topname'       => $LNG->format('Back'),
-            'userLang' => $ACCOUNT['lang'],
-            'timezone' => $ACCOUNT['timezone'],
-            'imageTheme' => Theme::resolveDefaultTheme($config->default_theme ?? null),
-            'cssTheme' => Theme::resolveDefaultTheme($config->default_theme ?? null),
-            'defaultUnis' => $defaultUnis,
-            'default' => $defaultUnis['default'],
+            'toplink'              => $this->router->generate('account_account_show'),
+            'topname'              => $LNG->format('Back'),
+            'userLang'             => $ACCOUNT['lang'],
+            'timezone'             => $ACCOUNT['timezone'],
+            'imageTheme'           => Theme::resolveDefaultTheme($config->default_theme ?? null),
+            'cssTheme'             => Theme::resolveDefaultTheme($config->default_theme ?? null),
+            'defaultUnis'          => $defaultUnis,
+            'default'              => $defaultUnis['default'],
         ]);
     }
 
@@ -133,9 +133,9 @@ class RegisterController extends AbstractAccountController
         $config = $this->configs->get($universe);
         $this->assign([
             'accountName' => $ACCOUNT['accountname'],
-            'universe' => $config->uni_name,
-            'toplink'       => $this->router->generate('account_account_show'),
-            'topname'       => $LNG->format('Back'),
+            'universe'    => $config->uni_name,
+            'toplink'     => $this->router->generate('account_account_show'),
+            'topname'     => $LNG->format('Back'),
         ]);
         if ($config->uni_status == STATUS_CLOSED || $config->uni_status == STATUS_LOGIN_ONLY || $universe == 0) {
             return $this->universeClosedResponse();
@@ -178,8 +178,8 @@ class RegisterController extends AbstractAccountController
     {
         $LNG = $this->state->LNG;
         return $this->messageResponse($LNG['registerErrorUniClosed'], [[
-            'label' => $LNG['registerBack'],
-            'url' => '#',
+            'label'  => $LNG['registerBack'],
+            'url'    => '#',
             'action' => 'history-back',
         ]]);
     }
@@ -213,11 +213,11 @@ class RegisterController extends AbstractAccountController
     /** Starts a game session for the new player. */
     private function loginAsPlayer(int $userID, int $universe): void
     {
-        $session	= $this->sessions()->create();
-        $session->userId		= $userID;
-        $session->universe      = $universe;
-        $session->planetId      = 0;
-        $session->adminAccess	= 0;
+        $session = $this->sessions()->create();
+        $session->userId = $userID;
+        $session->universe = $universe;
+        $session->planetId = 0;
+        $session->adminAccess = 0;
         $session->save();
     }
 
@@ -239,13 +239,13 @@ class RegisterController extends AbstractAccountController
 
         $this->assign([
             'accountName' => $ACCOUNT['accountname'],
-            'toplink'       => $this->router->generate('account_account_show'),
-            'topname'       => $LNG->format('Back'),
+            'toplink'     => $this->router->generate('account_account_show'),
+            'topname'     => $LNG->format('Back'),
         ]);
 
         return $this->messageResponse(new \Twig\Markup(implode("<br>\r\n", array_map(static fn($e) => htmlspecialchars((string) $e, ENT_QUOTES, 'UTF-8', false), $errors)), 'UTF-8'), [[
-            'label' => $LNG['registerBack'],
-            'url' => '#',
+            'label'  => $LNG['registerBack'],
+            'url'    => '#',
             'action' => 'history-back',
         ]]);
     }
@@ -292,7 +292,7 @@ class RegisterController extends AbstractAccountController
 				WHERE u.universe = :universe AND au.account_id = :accountId AND au.end_time = 0";
 
         $countUsers = $db->selectSingle($sqlUser, [
-            ':universe' => $universe,
+            ':universe'  => $universe,
             ':accountId' => $ACCOUNT['id'],
         ], 'count');
 
@@ -344,7 +344,7 @@ class RegisterController extends AbstractAccountController
             $sql = "SELECT COUNT(*) as state FROM %%USERS%% WHERE id = :referralID AND universe = :universe;";
             $Count = $db->selectSingle($sql, [
                 ':referralID' => $referralID,
-                ':universe' => $universe,
+                ':universe'   => $universe,
             ], 'state');
 
             if ($Count == 0) {
@@ -378,7 +378,7 @@ class RegisterController extends AbstractAccountController
             // the recruiter is rewarded by ReferralCronjob once this player reaches ref_minpoints
             $db->update('UPDATE %%USERS%% SET `ref_id` = :referralId, `ref_bonus` = 1 WHERE `id` = :userID;', [
                 ':referralId' => $referralID,
-                ':userID' => $userID,
+                ':userID'     => $userID,
             ]);
             $db->update('UPDATE %%ACCOUNTS%% SET `referralID` = 0 WHERE `id` = :accountID;', [':accountID' => $ACCOUNT['id']]);
         }
@@ -394,8 +394,8 @@ class RegisterController extends AbstractAccountController
 
         $LNG->includeData(['PUBLIC']);
         $senderName = $LNG['registerWelcomePMSenderName'];
-        $subject 	= $LNG['registerWelcomePMSubject'];
-        $message 	= $LNG->format('registerWelcomePMText', $config->game_name);
+        $subject = $LNG['registerWelcomePMSubject'];
+        $message = $LNG->format('registerWelcomePMText', $config->game_name);
 
         $this->playerMessenger()->sendMessage($userID, 1, $senderName, MessageType::Game->value, $subject, $message, $this->state->runtime->timestamp, 1, $universe);
     }

@@ -20,9 +20,9 @@ final class ReturningPlayers
     ];
 
     public function __construct(
-        private \App\Game\Core\Database $db,
+        private \App\Game\Core\Database       $db,
         private \App\Game\Core\ConfigRegistry $configs,
-        private \App\Game\Core\Singleton $state,
+        private \App\Game\Core\Singleton      $state,
     ) {}
 
     public function enabled(int $universe): bool
@@ -60,7 +60,13 @@ final class ReturningPlayers
         $this->db->insert(
             'INSERT IGNORE INTO %%ENG_RETURNS%% (`user_id`, `universe`, `away_since`, `returned_at`, `protected_until`, `seen`)
             VALUES (:user, :universe, :away, :now, :until, 0);',
-            [':user' => $userId, ':universe' => $universe, ':away' => $awaySince, ':now' => $now, ':until' => $this->protectionEnd($universe, $userId, $now)],
+            [
+                ':user'     => $userId,
+                ':universe' => $universe,
+                ':away'     => $awaySince,
+                ':now'      => $now,
+                ':until'    => $this->protectionEnd($universe, $userId, $now),
+            ],
         );
     }
 
@@ -131,7 +137,13 @@ final class ReturningPlayers
         $fights = $this->db->selectSingle(
             'SELECT COUNT(*) AS anz, COALESCE(SUM(`message_text` LIKE :lost), 0) AS lost FROM %%MESSAGES%%
             WHERE `message_owner` = :user AND `message_type` = :type AND `message_time` >= :since AND `message_time` <= :until;',
-            [':lost' => '%raportLose%', ':user' => $userId, ':type' => \App\Game\Enum\MessageType::BattleReport->value, ':since' => $row['away_since'], ':until' => $row['returned_at']],
+            [
+                ':lost'  => '%raportLose%',
+                ':user'  => $userId,
+                ':type'  => \App\Game\Enum\MessageType::BattleReport->value,
+                ':since' => $row['away_since'],
+                ':until' => $row['returned_at'],
+            ],
         );
         $rankBefore = $this->db->selectSingle(
             'SELECT `total_rank` FROM %%STATPOINTS_HISTORY%% WHERE `id_owner` = :user AND `stat_type` = 1 AND `timestamp` <= :since ORDER BY `timestamp` DESC LIMIT 1;',
@@ -141,15 +153,15 @@ final class ReturningPlayers
         $rankNow = $this->db->selectSingle('SELECT `total_rank` FROM %%STATPOINTS%% WHERE `id_owner` = :user AND `stat_type` = 1;', [':user' => $userId], 'total_rank');
 
         return [
-            'id' => (int) $row['id'],
-            'days' => (int) floor(((int) $row['returned_at'] - (int) $row['away_since']) / 86400),
-            'fights' => (int) ($fights['anz'] ?? 0),
-            'lost' => (int) ($fights['lost'] ?? 0),
-            'rankBefore' => empty($rankBefore) ? null : (int) $rankBefore,
-            'rankNow' => empty($rankNow) ? null : (int) $rankNow,
+            'id'             => (int) $row['id'],
+            'days'           => (int) floor(((int) $row['returned_at'] - (int) $row['away_since']) / 86400),
+            'fights'         => (int) ($fights['anz'] ?? 0),
+            'lost'           => (int) ($fights['lost'] ?? 0),
+            'rankBefore'     => empty($rankBefore) ? null : (int) $rankBefore,
+            'rankNow'        => empty($rankNow) ? null : (int) $rankNow,
             'protectedUntil' => max(0, (int) $row['protected_until']),
             'protectedHours' => max(0, (int) ceil(((int) $row['protected_until'] - $this->state->runtime->timestamp) / 3600)),
-            'events' => $this->runningEvents($universe, $LNG),
+            'events'         => $this->runningEvents($universe, $LNG),
         ];
     }
 

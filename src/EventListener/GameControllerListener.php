@@ -22,9 +22,9 @@ use Symfony\Component\Routing\RouterInterface;
 final class GameControllerListener
 {
     public function __construct(
-        private readonly GameKernel $kernel,
+        private readonly GameKernel          $kernel,
         private readonly GameResponseFactory $responses,
-        private readonly RouterInterface $router,
+        private readonly RouterInterface     $router,
     ) {}
 
     /**

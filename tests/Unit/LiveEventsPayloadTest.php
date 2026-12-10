@@ -15,11 +15,23 @@ final class LiveEventsPayloadTest extends TestCase
     {
         return [
             '1700000100' . '0000000007' => [
-                'text' => new \Twig\Markup('<span class="colorMission1Foreign">A <a href="#">fleet</a> &amp; co<br><br>second</span>', 'UTF-8'),
+                'text'       => new \Twig\Markup('<span class="colorMission1Foreign">A <a href="#">fleet</a> &amp; co<br><br>second</span>', 'UTF-8'),
                 'returntime' => 1700000100, 'resttime' => $rest, 'hostile' => true,
-                'id' => 7, 'mission' => 1, 'returning' => false, 'own' => false, 'cssClass' => 'colorMission1Foreign',
-                'origin' => ['galaxy' => 1, 'system' => 2, 'planet' => 3, 'type' => 1, 'name' => 'X'],
-                'target' => ['galaxy' => 1, 'system' => 2, 'planet' => 4, 'type' => 1, 'name' => 'Y'],
+                'id'         => 7, 'mission' => 1, 'returning' => false, 'own' => false, 'cssClass' => 'colorMission1Foreign',
+                'origin'     => [
+                    'galaxy' => 1,
+                    'system' => 2,
+                    'planet' => 3,
+                    'type'   => 1,
+                    'name'   => 'X',
+                ],
+                'target' => [
+                    'galaxy' => 1,
+                    'system' => 2,
+                    'planet' => 4,
+                    'type'   => 1,
+                    'name'   => 'Y',
+                ],
             ],
             '1700000200' . '0000000008' => [
                 'text' => 'own', 'returntime' => 1700000200, 'resttime' => $rest + 100, 'hostile' => false,

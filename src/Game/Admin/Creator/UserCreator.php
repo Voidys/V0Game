@@ -71,12 +71,7 @@ class UserCreator extends CreatorTab
     private function validationErrors(string $UserName, $accountID, $Galaxy, $System, $Planet, $config): string
     {
         $LNG = $this->state->LNG;
-        $db = $this->db;
-        $sql = "SELECT COUNT(*) as count FROM %%USERS%% WHERE universe = :universe AND username = :username;";
-        $ExistsUser = $db->selectSingle($sql, [':universe' => $this->universe()->getEmulated(), ':username' => $UserName], 'count');
-
-        $sql = "SELECT COUNT(*) as count FROM %%USERS%% u INNER JOIN %%ACCOUNTS_TO_USERS%% atu on atu.user_id = u.id WHERE u.universe = :universe AND atu.account_id = :accountId;";
-        $AccountHasUser = $db->selectSingle($sql, [':universe' => $this->universe()->getEmulated(), ':accountId' => $accountID], 'count');
+        [$existsUser, $accountHasUser] = $this->existingUserChecks($UserName, $accountID);
 
         $errors = "";
 
@@ -95,12 +90,12 @@ class UserCreator extends CreatorTab
             $errors .= "<br>";
         }
 
-        if ($ExistsUser != 0) {
+        if ($existsUser) {
             $errors .= $LNG['registerErrorUsernameExist'];
             $errors .= "<br>";
         }
 
-        if ($AccountHasUser != 0) {
+        if ($accountHasUser) {
             $errors .= $LNG['account_already_has_user'];
             $errors .= "<br>";
         }
@@ -116,6 +111,35 @@ class UserCreator extends CreatorTab
         }
 
         return $errors;
+    }
+
+    /**
+     * Checks whether the username is already taken or the account already has a player in the emulated universe.
+     *
+     * @param int|string $accountID
+     * @return array{0: bool, 1: bool}
+     */
+    private function existingUserChecks(string $UserName, $accountID): array
+    {
+        $universe = $this->universe()->getEmulated();
+        $existsUser = $this->db->selectSingle(
+            'SELECT COUNT(*) as count FROM %%USERS%% WHERE universe = :universe AND username = :username;',
+            [
+                ':universe' => $universe,
+                ':username' => $UserName,
+            ],
+            'count',
+        );
+        $accountHasUser = $this->db->selectSingle(
+            'SELECT COUNT(*) as count FROM %%USERS%% u INNER JOIN %%ACCOUNTS_TO_USERS%% atu on atu.user_id = u.id WHERE u.universe = :universe AND atu.account_id = :accountId;',
+            [
+                ':universe'  => $universe,
+                ':accountId' => $accountID,
+            ],
+            'count',
+        );
+
+        return [$existsUser != 0, $accountHasUser != 0];
     }
 
     /** Renders the creation form with the auth level choices the acting admin may hand out. */

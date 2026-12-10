@@ -11,7 +11,7 @@ use App\Game\Core\Singleton;
 class BotRegistry
 {
     public function __construct(
-        private readonly Database $db,
+        private readonly Database  $db,
         private readonly Singleton $state,
     ) {}
 
@@ -40,19 +40,19 @@ class BotRegistry
             $persona = json_decode((string) $b['persona'], true);
             $cfg = (array) (json_decode((string) $b['personality'], true)['_cfg'] ?? []);
             $bots[] = [
-                'preset' => (string) ($cfg['preset'] ?? ''),
-                'aggression' => isset($cfg['aggression']) && $cfg['aggression'] !== '' ? (int) $cfg['aggression'] : null,
-                'user_id' => (int) $b['user_id'],
-                'username' => (string) $b['username'],
-                'profile_id' => (int) $b['profile_id'],
-                'profile_name' => (string) $b['profile_name'],
-                'skill' => round($b['skill'] * 100),
-                'points' => $b['points'] === null ? '-' : number_format((float) $b['points'], 0, ',', '.'),
-                'last_action' => $b['last_action_at'] ? date('d.m. H:i', (int) $b['last_action_at']) : '-',
-                'next_tick' => $b['next_tick'] ? date('d.m. H:i', (int) $b['next_tick']) : '-',
-                'online' => (int) $b['session_until'] > $now,
+                'preset'        => (string) ($cfg['preset'] ?? ''),
+                'aggression'    => isset($cfg['aggression']) && $cfg['aggression'] !== '' ? (int) $cfg['aggression'] : null,
+                'user_id'       => (int) $b['user_id'],
+                'username'      => (string) $b['username'],
+                'profile_id'    => (int) $b['profile_id'],
+                'profile_name'  => (string) $b['profile_name'],
+                'skill'         => round($b['skill'] * 100),
+                'points'        => $b['points'] === null ? '-' : number_format((float) $b['points'], 0, ',', '.'),
+                'last_action'   => $b['last_action_at'] ? date('d.m. H:i', (int) $b['last_action_at']) : '-',
+                'next_tick'     => $b['next_tick'] ? date('d.m. H:i', (int) $b['next_tick']) : '-',
+                'online'        => (int) $b['session_until'] > $now,
                 'actions_total' => (int) $b['actions_total'],
-                'bio' => is_array($persona) && isset($persona['bio']) && is_string($persona['bio'])
+                'bio'           => is_array($persona) && isset($persona['bio']) && is_string($persona['bio'])
                     ? mb_substr($persona['bio'], 0, 160) : '',
             ];
         }
@@ -89,7 +89,10 @@ class BotRegistry
         } else {
             $personality['_cfg'] = $cfg;
         }
-        $this->db->update('UPDATE %%BOT_PLAYERS%% SET personality = :p WHERE user_id = :u;', [':p' => json_encode($personality), ':u' => $userId]);
+        $this->db->update('UPDATE %%BOT_PLAYERS%% SET personality = :p WHERE user_id = :u;', [
+            ':p' => json_encode($personality),
+            ':u' => $userId,
+        ]);
         $this->db->commit();
 
         return true;
@@ -112,10 +115,10 @@ class BotRegistry
         );
         foreach ($rows as $l) {
             $log[] = [
-                'time' => date('d.m. H:i:s', (int) $l['time']),
+                'time'     => date('d.m. H:i:s', (int) $l['time']),
                 'username' => (string) ($l['username'] ?? ''),
-                'action' => (string) $l['action'],
-                'detail' => (string) $l['detail'],
+                'action'   => (string) $l['action'],
+                'detail'   => (string) $l['detail'],
             ];
         }
 

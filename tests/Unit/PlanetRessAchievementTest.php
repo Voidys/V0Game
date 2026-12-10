@@ -11,10 +11,26 @@ class PlanetRessAchievementTest extends TestCase
 {
     public function testEnergyDeficitNeedsConsumersAndNoMoon(): void
     {
-        self::assertTrue(PlanetRessAchievement::hasEnergyDeficit(['planet_type' => 1, 'energy' => 50, 'energy_used' => -100]));
-        self::assertFalse(PlanetRessAchievement::hasEnergyDeficit(['planet_type' => 1, 'energy' => 100, 'energy_used' => -100]));
-        self::assertFalse(PlanetRessAchievement::hasEnergyDeficit(['planet_type' => 1, 'energy' => 0, 'energy_used' => 0]));
-        self::assertFalse(PlanetRessAchievement::hasEnergyDeficit(['planet_type' => 3, 'energy' => 0, 'energy_used' => -10]));
+        self::assertTrue(PlanetRessAchievement::hasEnergyDeficit([
+            'planet_type' => 1,
+            'energy'      => 50,
+            'energy_used' => -100,
+        ]));
+        self::assertFalse(PlanetRessAchievement::hasEnergyDeficit([
+            'planet_type' => 1,
+            'energy'      => 100,
+            'energy_used' => -100,
+        ]));
+        self::assertFalse(PlanetRessAchievement::hasEnergyDeficit([
+            'planet_type' => 1,
+            'energy'      => 0,
+            'energy_used' => 0,
+        ]));
+        self::assertFalse(PlanetRessAchievement::hasEnergyDeficit([
+            'planet_type' => 3,
+            'energy'      => 0,
+            'energy_used' => -10,
+        ]));
     }
 
     public function testLowEnergySinceFlipsOnlyOnStateChange(): void

@@ -28,19 +28,19 @@ class BotEngine
     private const TICK_BUDGET = 45;
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly BotProfiles $profiles,
-        private readonly BotBrain $brain,
-        private readonly BotSocial $social,
-        private readonly BotPersona $persona,
-        private readonly BotLog $botLog,
+        private readonly Database           $db,
+        private readonly ConfigRegistry     $configs,
+        private readonly Singleton          $state,
+        private readonly BotProfiles        $profiles,
+        private readonly BotBrain           $brain,
+        private readonly BotSocial          $social,
+        private readonly BotPersona         $persona,
+        private readonly BotLog             $botLog,
         private readonly FlyingFleetHandler $fleetHandler,
-        private readonly BotRaids $raids,
-        private readonly BotLogistics $logistics,
-        private readonly BotExpeditions $expeditions,
-        private readonly BotRecycling $recycling,
+        private readonly BotRaids           $raids,
+        private readonly BotLogistics       $logistics,
+        private readonly BotExpeditions     $expeditions,
+        private readonly BotRecycling       $recycling,
     ) {}
 
     /** Writes an entry to the bot activity log (see BotLog). */
@@ -185,7 +185,12 @@ class BotEngine
             $db->update(
                 'UPDATE %%FLEETS_EVENT%% SET `lock` = :token, `lock_time` = :now
                 WHERE `lock` IS NULL AND `time` <= :time AND `universe` = :universe;',
-                [':token' => $token, ':now' => time(), ':time' => time(), ':universe' => $universe],
+                [
+                    ':token'    => $token,
+                    ':now'      => time(),
+                    ':time'     => time(),
+                    ':universe' => $universe,
+                ],
             );
 
             return $db->rowCount();
@@ -217,7 +222,6 @@ class BotEngine
      */
     private function processBot(array $bot, array $profile, int $now): void
     {
-        $db = $this->db;
         $universe = (int) $bot['universe'];
         $userId = (int) $bot['user_id'];
         $s = $profile['settings'];
@@ -229,11 +233,35 @@ class BotEngine
         $tz = $this->timezone($knobs, $personality, $userId);
 
         $skill = min((float) $s['skill_max'], (float) $s['skill_start'] + max(0, ($now - (int) $bot['created_at']) / 86400) * (float) $s['skill_gain_per_day']);
-
-        $session = $personality['_s'] ?? ['left' => 0];
-        $sessionUntil = (int) $bot['session_until'];
-        $inSession = $sessionUntil > $now;
         $raidsOn = $this->raids->enabled($universe);
+
+        $resolved = $this->resolveSession($bot, $s, $personality, $skill, (int) $bot['session_until'], $tz, $raidsOn, $now);
+        if ($resolved === null) {
+            return;
+        }
+        [$session, $sessionUntil] = $resolved;
+
+        $user = $this->playSession($bot, $s, $personality, $skill, $session, $userId, $universe, $raidsOn);
+        $sessionUntil = $this->applyRaidSession($session, $personality, $sessionUntil, $now);
+
+        $this->runSocial($bot, $user, $profile, $userId, $universe);
+
+        $this->finishTick($bot, $s, $personality, $skill, $session, $sessionUntil, $now, $tz, $raidsOn);
+    }
+
+    /**
+     * Resolves the bot's active session for this tick: wakes for a raid task, starts a new session, or bumps onlinetime
+     * for an ongoing session. Returns null when the bot stays offline (already saved).
+     *
+     * @param array<string, mixed> $bot
+     * @param array<string, mixed> $s settings
+     * @param array<string, mixed> $personality changed in place
+     * @return array{0: array<string, mixed>, 1: int}|null [session, sessionUntil]
+     */
+    private function resolveSession(array $bot, array $s, array &$personality, float $skill, int $sessionUntil, int $tz, bool $raidsOn, int $now): ?array
+    {
+        $session = $personality['_s'] ?? ['left' => 0];
+        $inSession = $sessionUntil > $now;
 
         // a raid task (re-spy, hit to settle) woke the bot before its regular next check: do only that, unless it starts a raid streak
         $regular = (int) ($personality['_reg'] ?? 0);
@@ -243,28 +271,22 @@ class BotEngine
         if ($raidsOn && !$inSession && $regular > $now) {
             $woken = $this->wakeForRaid($bot, $s, $personality, $skill, $sessionUntil, $regular, $now);
             if ($woken === null) {
-                return;
+                return null;
             }
             $inSession = true;
             [$session, $sessionUntil] = $woken;
         }
 
         if (!$inSession) {
-            $started = $this->startSession($bot, $s, $personality, $skill, $sessionUntil, $tz, $raidsOn, $now);
-            if ($started === null) {
-                return;
-            }
-            [$session, $sessionUntil] = $started;
-        } else {
-            $db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => $now, ':id' => $userId]);
+            return $this->startSession($bot, $s, $personality, $skill, $sessionUntil, $tz, $raidsOn, $now);
         }
 
-        $user = $this->playSession($bot, $s, $personality, $skill, $session, $userId, $universe, $raidsOn);
-        $sessionUntil = $this->applyRaidSession($session, $personality, $sessionUntil, $now);
+        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [
+            ':t'  => $now,
+            ':id' => (int) $bot['user_id'],
+        ]);
 
-        $this->runSocial($bot, $user, $profile, $userId, $universe);
-
-        $this->finishTick($bot, $s, $personality, $skill, $session, $sessionUntil, $now, $tz, $raidsOn);
+        return [$session, $sessionUntil];
     }
 
     /**
@@ -300,7 +322,13 @@ class BotEngine
             return null;
         }
         $sessionUntil = (int) RaidMemory::of($personality)['streak']['until'];
-        $session = ['left' => 1, 'expo' => false, 'colo' => false, 'social' => true, 'raid' => true];
+        $session = [
+            'left'   => 1,
+            'expo'   => false,
+            'colo'   => false,
+            'social' => true,
+            'raid'   => true,
+        ];
         unset($personality['_reg']);
         $this->log((int) $bot['user_id'], (int) $bot['universe'], 'login', 'raid streak, online until ' . date('H:i', $sessionUntil));
 
@@ -326,7 +354,10 @@ class BotEngine
 
         $sessionUntil = $now + $this->roll($s['session_minutes']) * 60;
         $session = $this->newSession($s, $personality, $raidsOn);
-        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => $now, ':id' => $userId]);
+        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [
+            ':t'  => $now,
+            ':id' => $userId,
+        ]);
         $this->log($userId, (int) $bot['universe'], 'login', 'session ' . round(($sessionUntil - $now) / 60) . ' min, ' . $session['left'] . ' actions planned' . (!empty($session['raid']) ? ', going raiding' : ''));
 
         return [$session, $sessionUntil];
@@ -416,11 +447,11 @@ class BotEngine
         $mult = (float) ($personality['expo_mult'] ?? 1.0);
 
         return [
-            'left' => max(1, $this->roll($s['actions_per_session'])),
-            'expo' => mt_rand(1, 10000) <= (float) $s['expedition_chance'] * $mult * 100,
-            'colo' => mt_rand(1, 10000) <= (float) $s['colonize_chance'] * 100,
+            'left'   => max(1, $this->roll($s['actions_per_session'])),
+            'expo'   => mt_rand(1, 10000) <= (float) $s['expedition_chance'] * $mult * 100,
+            'colo'   => mt_rand(1, 10000) <= (float) $s['colonize_chance'] * 100,
             'social' => true,
-            'raid' => $raidsOn && $this->raids->rollSession($s),
+            'raid'   => $raidsOn && $this->raids->rollSession($s),
         ];
     }
 
@@ -513,7 +544,10 @@ class BotEngine
     {
         $db = $this->db;
         $userId = (int) $bot['user_id'];
-        $db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => $now, ':id' => $userId]);
+        $db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [
+            ':t'  => $now,
+            ':id' => $userId,
+        ]);
         $db->startTransaction();
         try {
             $ctx = $this->context((int) $bot['universe'], $personality);
@@ -643,10 +677,10 @@ class BotEngine
         }
 
         $detail = match ($decision['type']) {
-            'build' => $ctx->build($decision['planet'], $decision['element']),
-            'research' => $ctx->research($decision['planet'], $decision['element']),
+            'build'           => $ctx->build($decision['planet'], $decision['element']),
+            'research'        => $ctx->research($decision['planet'], $decision['element']),
             'ship', 'defense' => $ctx->units($decision['planet'], $decision['element'], $decision['count']),
-            default => null,
+            default           => null,
         };
 
         if ($detail === null) {
@@ -708,11 +742,11 @@ class BotEngine
         $this->db->update(
             'UPDATE %%BOT_PLAYERS%% SET skill = :skill, personality = :personality, next_tick = :next, session_until = :until WHERE user_id = :id;',
             [
-                ':skill' => $skill,
+                ':skill'       => $skill,
                 ':personality' => json_encode($personality),
-                ':next' => $nextTick,
-                ':until' => $sessionUntil,
-                ':id' => $bot['user_id'],
+                ':next'        => $nextTick,
+                ':until'       => $sessionUntil,
+                ':id'          => $bot['user_id'],
             ],
         );
     }

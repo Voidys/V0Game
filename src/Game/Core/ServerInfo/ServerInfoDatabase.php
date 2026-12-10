@@ -14,7 +14,7 @@ class ServerInfoDatabase
     private ?array $tables = null;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database  $db,
         private readonly Singleton $state,
     ) {}
 
@@ -33,7 +33,13 @@ class ServerInfoDatabase
         uasort($tables, static fn(array $a, array $b): int => ($b['data'] + $b['index']) <=> ($a['data'] + $a['index']));
         $top = [];
         foreach (array_slice($tables, 0, 10, true) as $name => $t) {
-            $top[] = ['name' => $name, 'rows' => $t['rows'], 'data' => ServerInfoFormat::bytes($t['data']), 'index' => ServerInfoFormat::bytes($t['index']), 'total' => ServerInfoFormat::bytes($t['data'] + $t['index'])];
+            $top[] = [
+                'name'  => $name,
+                'rows'  => $t['rows'],
+                'data'  => ServerInfoFormat::bytes($t['data']),
+                'index' => ServerInfoFormat::bytes($t['index']),
+                'total' => ServerInfoFormat::bytes($t['data'] + $t['index']),
+            ];
         }
 
         $status = $this->show("SHOW GLOBAL STATUS WHERE Variable_name IN ('Uptime','Threads_connected','Questions','Slow_queries')");
@@ -42,21 +48,21 @@ class ServerInfoDatabase
         $migrations = $this->migrations();
 
         return [
-            'server' => (string) $this->db->selectSingle('SELECT VERSION() AS v', [], 'v'),
-            'client' => (string) $this->db->getClientVersion(),
-            'schema' => $this->db->getDatabaseName(),
-            'size' => $tables === [] ? null : ServerInfoFormat::bytes($size),
-            'tableCount' => $tables === [] ? null : count($tables),
-            'top' => $top,
-            'dbVersion' => $migrations['latest'],
-            'pending' => $migrations['pending'],
-            'uptime' => $uptime !== null ? ServerInfoFormat::duration($uptime) : null,
-            'threads' => isset($status['Threads_connected']) ? (int) $status['Threads_connected'] : null,
-            'qps' => $uptime !== null && $uptime > 0 && isset($status['Questions']) ? number_format((int) $status['Questions'] / $uptime, 1) : null,
-            'questions' => isset($status['Questions']) ? (int) $status['Questions'] : null,
-            'slow' => isset($status['Slow_queries']) ? (int) $status['Slow_queries'] : null,
+            'server'         => (string) $this->db->selectSingle('SELECT VERSION() AS v', [], 'v'),
+            'client'         => (string) $this->db->getClientVersion(),
+            'schema'         => $this->db->getDatabaseName(),
+            'size'           => $tables === [] ? null : ServerInfoFormat::bytes($size),
+            'tableCount'     => $tables === [] ? null : count($tables),
+            'top'            => $top,
+            'dbVersion'      => $migrations['latest'],
+            'pending'        => $migrations['pending'],
+            'uptime'         => $uptime !== null ? ServerInfoFormat::duration($uptime) : null,
+            'threads'        => isset($status['Threads_connected']) ? (int) $status['Threads_connected'] : null,
+            'qps'            => $uptime !== null && $uptime > 0 && isset($status['Questions']) ? number_format((int) $status['Questions'] / $uptime, 1) : null,
+            'questions'      => isset($status['Questions']) ? (int) $status['Questions'] : null,
+            'slow'           => isset($status['Slow_queries']) ? (int) $status['Slow_queries'] : null,
             'maxConnections' => isset($vars['max_connections']) ? (int) $vars['max_connections'] : null,
-            'bufferPool' => isset($vars['innodb_buffer_pool_size']) ? ServerInfoFormat::bytes((int) $vars['innodb_buffer_pool_size']) : null,
+            'bufferPool'     => isset($vars['innodb_buffer_pool_size']) ? ServerInfoFormat::bytes((int) $vars['innodb_buffer_pool_size']) : null,
         ];
     }
 
@@ -106,7 +112,11 @@ class ServerInfoDatabase
                 [':schema' => $this->db->getDatabaseName()],
             );
             foreach ($rows as $row) {
-                $this->tables[(string) $row['n']] = ['rows' => (int) $row['r'], 'data' => (int) $row['d'], 'index' => (int) $row['i']];
+                $this->tables[(string) $row['n']] = [
+                    'rows'  => (int) $row['r'],
+                    'data'  => (int) $row['d'],
+                    'index' => (int) $row['i'],
+                ];
             }
         } catch (\Throwable) {
             // no privileges: leave empty

@@ -18,7 +18,11 @@ class PersonalTab extends AccountEditorTab
         }
 
         $this->responder->assign([
-            'Selector' => ['' => $LNG['select_option'], 'yes' => $LNG['one_is_yes_1'], 'no' => $LNG['one_is_yes_0']],
+            'Selector' => [
+                ''    => $LNG['select_option'],
+                'yes' => $LNG['one_is_yes_1'],
+                'no'  => $LNG['one_is_yes_0'],
+            ],
         ]);
 
         return $this->responder->render('admin/AccountEditorPagePersonal.html.twig');
@@ -66,15 +70,31 @@ class PersonalTab extends AccountEditorTab
         }
 
         if (!empty($QryUpdate)) {
-            $db->updateRows('USERS', $QryUpdate, ['id' => $id, 'universe' => $this->universe()->getEmulated()]);
-
-            $LOG = new Log($this->db, $this->configs, $this->state, 1);
-            $LOG->target = $id;
-            $LOG->universe = $this->universe()->getEmulated();
-            $LOG->old = $beforePersonal;
-            $LOG->new = $afterPersonal;
-            $LOG->save();
+            $this->persistPersonalChanges($id, $QryUpdate, $beforePersonal, $afterPersonal);
         }
         $this->responder->message($LNG['ad_personal_succes'], 'admin/accounts/edit/personal');
+    }
+
+    /**
+     * Persists the updated user columns and records the before/after change in the admin log.
+     *
+     * @param array<string, mixed> $updates
+     * @param array<string, mixed> $before
+     * @param array<string, mixed> $after
+     */
+    private function persistPersonalChanges(int $id, array $updates, array $before, array $after): void
+    {
+        $universe = $this->universe()->getEmulated();
+        $this->db->updateRows('USERS', $updates, [
+            'id'       => $id,
+            'universe' => $universe,
+        ]);
+
+        $LOG = new Log($this->db, $this->configs, $this->state, 1);
+        $LOG->target = $id;
+        $LOG->universe = $universe;
+        $LOG->old = $before;
+        $LOG->new = $after;
+        $LOG->save();
     }
 }

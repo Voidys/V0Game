@@ -17,9 +17,9 @@ class FleetAchievement
     private const MOTION_SECONDS = 90 * 86400;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -86,7 +86,7 @@ class FleetAchievement
         }
 
         $other = $this->db->selectSingle('SELECT 1 AS x FROM %%FLEETS%% WHERE `owner` = :owner AND `mission` != :missile LIMIT 1;', [
-            ':owner' => $ownerId,
+            ':owner'   => $ownerId,
             ':missile' => Mission::Missile->value,
         ], 'x');
         if ($other === false) {
@@ -107,7 +107,7 @@ class FleetAchievement
     private function checkInMotion(int $ownerId): void
     {
         $due = $this->db->selectSingle('SELECT 1 AS x FROM %%USERS%% WHERE `id` = :id AND `fleets_moving_since` BETWEEN 1 AND :limit;', [
-            ':id' => $ownerId,
+            ':id'    => $ownerId,
             ':limit' => $this->state->runtime->timestamp - self::MOTION_SECONDS,
         ], 'x');
         if ($due !== false) {
@@ -124,17 +124,20 @@ class FleetAchievement
     {
         // the new fleet is already inserted: it is alone when at most one row (itself) exists
         $fleets = $this->db->select('SELECT 1 AS x FROM %%FLEETS%% WHERE `owner` = :owner AND `mission` != :missile LIMIT 2;', [
-            ':owner' => $ownerId,
+            ':owner'   => $ownerId,
             ':missile' => Mission::Missile->value,
         ]);
         if (count($fleets) <= 1) {
-            $this->db->update('UPDATE %%USERS%% SET `fleets_moving_since` = :now WHERE `id` = :id;', [':now' => $now, ':id' => $ownerId]);
+            $this->db->update('UPDATE %%USERS%% SET `fleets_moving_since` = :now WHERE `id` = :id;', [
+                ':now' => $now,
+                ':id'  => $ownerId,
+            ]);
 
             return;
         }
         $this->db->update('UPDATE %%USERS%% SET `fleets_moving_since` = :now WHERE `id` = :id AND `fleets_moving_since` = 0;', [
             ':now' => $now,
-            ':id' => $ownerId,
+            ':id'  => $ownerId,
         ]);
         if ($missing && $this->db->rowCount() === 0) {
             $this->checkInMotion($ownerId);
@@ -152,14 +155,14 @@ class FleetAchievement
                 AND `owner` != :owner AND `end_id` = :planet AND `status` = :outward
                 AND `arrival_time` BETWEEN :from AND :to LIMIT 1;',
             [
-                ':owner' => $ownerId,
-                ':attack' => Mission::Attack->value,
-                ':acs' => Mission::Acs->value,
+                ':owner'       => $ownerId,
+                ':attack'      => Mission::Attack->value,
+                ':acs'         => Mission::Acs->value,
                 ':destruction' => Mission::Destruction->value,
-                ':planet' => $planetId,
-                ':outward' => FLEET_OUTWARD,
-                ':from' => $now,
-                ':to' => $now + 5,
+                ':planet'      => $planetId,
+                ':outward'     => FLEET_OUTWARD,
+                ':from'        => $now,
+                ':to'          => $now + 5,
             ],
             'x',
         );
@@ -179,7 +182,11 @@ class FleetAchievement
         }
         $count = $this->db->selectSingle(
             'SELECT COUNT(DISTINCT `end_galaxy`) AS c FROM %%FLEETS%% WHERE `owner` = :owner AND `mission` != :missile AND `status` = :outward;',
-            [':owner' => $ownerId, ':missile' => Mission::Missile->value, ':outward' => FLEET_OUTWARD],
+            [
+                ':owner'   => $ownerId,
+                ':missile' => Mission::Missile->value,
+                ':outward' => FLEET_OUTWARD,
+            ],
             'c',
         );
         if ((int) $count >= $galaxies) {
@@ -198,7 +205,7 @@ class FleetAchievement
         $this->db->insert('INSERT INTO %%FUEL_LOG%% (`planet_id`, `hour`, `amount`) VALUES (:planet, :hour, :amount)
             ON DUPLICATE KEY UPDATE `amount` = `amount` + :amount;', [
             ':planet' => $planetId,
-            ':hour' => $hour,
+            ':hour'   => $hour,
             ':amount' => (int) round($consumption),
         ]);
         $row = $this->db->selectSingle(
@@ -206,7 +213,10 @@ class FleetAchievement
             [':from' => $hour - 24, ':planet' => $planetId],
         );
         if ((int) $row['buckets'] > 25) {
-            $this->db->delete('DELETE FROM %%FUEL_LOG%% WHERE `planet_id` = :planet AND `hour` <= :from;', [':planet' => $planetId, ':from' => $hour - 24]);
+            $this->db->delete('DELETE FROM %%FUEL_LOG%% WHERE `planet_id` = :planet AND `hour` <= :from;', [
+                ':planet' => $planetId,
+                ':from'   => $hour - 24,
+            ]);
         }
         if ((float) $row['burnt'] >= 5000000) {
             $this->grant($ownerId, 18);

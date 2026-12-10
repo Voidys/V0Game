@@ -39,17 +39,17 @@ class ServerInfoLogs
         }
 
         return [
-            'game' => $gameLog,
-            'symfonyFile' => 'var/log/' . $environment . '.log',
-            'symfonySize' => is_file($symfonyLog) ? ServerInfoFormat::bytes((int) filesize($symfonyLog)) : null,
-            'phpLogPath' => $phpLog !== '' ? $this->relativePath($phpLog) : null,
+            'game'          => $gameLog,
+            'symfonyFile'   => 'var/log/' . $environment . '.log',
+            'symfonySize'   => is_file($symfonyLog) ? ServerInfoFormat::bytes((int) filesize($symfonyLog)) : null,
+            'phpLogPath'    => $phpLog !== '' ? $this->relativePath($phpLog) : null,
             'phpLogEnabled' => (bool) ini_get('log_errors'),
-            'phpLogSize' => $phpSize !== null ? ServerInfoFormat::bytes($phpSize) : null,
-            'phpLogLines' => $phpLines,
-            'dirs' => [
+            'phpLogSize'    => $phpSize !== null ? ServerInfoFormat::bytes($phpSize) : null,
+            'phpLogLines'   => $phpLines,
+            'dirs'          => [
                 'var/cache' => $this->dirSize($root . 'var/cache'),
-                'var/game' => $this->dirSize($root . 'var/game'),
-                'var/log' => $this->dirSize($root . 'var/log'),
+                'var/game'  => $this->dirSize($root . 'var/game'),
+                'var/log'   => $this->dirSize($root . 'var/log'),
             ],
         ];
     }
@@ -63,7 +63,15 @@ class ServerInfoLogs
      */
     public function scanLog(string $file, int $now): array
     {
-        $out = ['path' => $this->relativePath($file), 'size' => null, 'scanned' => null, 'errors24' => null, 'warnings24' => null, 'last' => [], 'lines' => null];
+        $out = [
+            'path'       => $this->relativePath($file),
+            'size'       => null,
+            'scanned'    => null,
+            'errors24'   => null,
+            'warnings24' => null,
+            'last'       => [],
+            'lines'      => null,
+        ];
         if (!is_file($file) || !is_readable($file)) {
             return $out;
         }

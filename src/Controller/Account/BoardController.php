@@ -85,17 +85,17 @@ class BoardController extends AbstractAccountController
         return $this->render('account/page.board.default.html.twig', [
             'toplink' => $this->router->generate('account_account_show'),
             'topname' => $this->state->LNG['Back'],
-            'posts' => $posts,
-            'tabs' => $tabs,
+            'posts'   => $posts,
+            'tabs'    => $tabs,
             'periods' => $periods,
-            'chips' => $chips,
-            'total' => $total,
-            'pageNo' => $page,
-            'pages' => $pages,
+            'chips'   => $chips,
+            'total'   => $total,
+            'pageNo'  => $page,
+            'pages'   => $pages,
             'prevUrl' => $page > 1 ? $this->listUrl($state, ['p' => $page - 1]) : '',
             'nextUrl' => $page < $pages ? $this->listUrl($state, ['p' => $page + 1]) : '',
-            'csrf' => $this->csrf(),
-            'isMod' => $this->isMod(),
+            'csrf'    => $this->csrf(),
+            'isMod'   => $this->isMod(),
             'isGuest' => $this->isGuest(),
         ]);
     }
@@ -131,8 +131,8 @@ class BoardController extends AbstractAccountController
     private function postOrder(string $sort): string
     {
         return match ($sort) {
-            'new' => 'p.pinned DESC, p.created_at DESC',
-            'top' => 'p.score DESC, p.created_at DESC',
+            'new'   => 'p.pinned DESC, p.created_at DESC',
+            'top'   => 'p.score DESC, p.created_at DESC',
             default => 'p.pinned DESC, (SIGN(p.score) * LOG10(GREATEST(ABS(p.score), 1)) + p.created_at / 45000) DESC',
         };
     }
@@ -172,18 +172,18 @@ class BoardController extends AbstractAccountController
         $posts = [];
         foreach ($rows as $row) {
             $posts[] = [
-                'id' => (int) $row['id'],
-                'url' => $this->postUrl((int) $row['id']),
-                'title' => $row['title'],
-                'flair' => $row['flair'],
-                'score' => (int) $row['score'],
+                'id'       => (int) $row['id'],
+                'url'      => $this->postUrl((int) $row['id']),
+                'title'    => $row['title'],
+                'flair'    => $row['flair'],
+                'score'    => (int) $row['score'],
                 'comments' => (int) $row['comment_count'],
-                'pinned' => (bool) $row['pinned'],
-                'locked' => (bool) $row['locked'],
-                'author' => $this->authorName($row['accountname']),
-                'ago' => $this->ago((int) $row['created_at']),
-                'date' => $this->fullDate((int) $row['created_at']),
-                'myvote' => (int) ($row['myvote'] ?? 0),
+                'pinned'   => (bool) $row['pinned'],
+                'locked'   => (bool) $row['locked'],
+                'author'   => $this->authorName($row['accountname']),
+                'ago'      => $this->ago((int) $row['created_at']),
+                'date'     => $this->fullDate((int) $row['created_at']),
+                'myvote'   => (int) ($row['myvote'] ?? 0),
             ];
         }
 
@@ -200,17 +200,33 @@ class BoardController extends AbstractAccountController
         $state = ['sort' => $sort, 't' => $period, 'flair' => $flair];
         $tabs = [];
         foreach (['hot', 'new', 'top'] as $key) {
-            $tabs[] = ['key' => $key, 'url' => $this->listUrl($state, ['sort' => $key]), 'active' => $sort === $key];
+            $tabs[] = [
+                'key'    => $key,
+                'url'    => $this->listUrl($state, ['sort' => $key]),
+                'active' => $sort === $key,
+            ];
         }
         $periods = [];
         if ($sort === 'top') {
             foreach (['all', 'week'] as $key) {
-                $periods[] = ['key' => $key, 'url' => $this->listUrl($state, ['t' => $key]), 'active' => $period === $key];
+                $periods[] = [
+                    'key'    => $key,
+                    'url'    => $this->listUrl($state, ['t' => $key]),
+                    'active' => $period === $key,
+                ];
             }
         }
-        $chips = [['key' => '', 'url' => $this->listUrl($state, ['flair' => '']), 'active' => $flair === '']];
+        $chips = [[
+            'key'    => '',
+            'url'    => $this->listUrl($state, ['flair' => '']),
+            'active' => $flair === '',
+        ]];
         foreach (self::FLAIRS as $key) {
-            $chips[] = ['key' => $key, 'url' => $this->listUrl($state, ['flair' => $key]), 'active' => $flair === $key];
+            $chips[] = [
+                'key'    => $key,
+                'url'    => $this->listUrl($state, ['flair' => $key]),
+                'active' => $flair === $key,
+            ];
         }
 
         return [$tabs, $periods, $chips];
@@ -237,17 +253,17 @@ class BoardController extends AbstractAccountController
         $postView = $this->buildPostView($post, $id, $me, $isMod);
 
         return $this->render('account/page.board.post.html.twig', [
-            'toplink' => $this->boardUrl(),
-            'topname' => $this->state->LNG['Back'],
-            'post' => $postView,
-            'comments' => $this->loadComments($id, $csort, $me, $isMod),
-            'csort' => $csort,
-            'csortBest' => $this->postUrl($id, ['csort' => 'best']),
-            'csortNew' => $this->postUrl($id, ['csort' => 'new']),
+            'toplink'    => $this->boardUrl(),
+            'topname'    => $this->state->LNG['Back'],
+            'post'       => $postView,
+            'comments'   => $this->loadComments($id, $csort, $me, $isMod),
+            'csort'      => $csort,
+            'csortBest'  => $this->postUrl($id, ['csort' => 'best']),
+            'csortNew'   => $this->postUrl($id, ['csort' => 'new']),
             'canComment' => !$deleted && !$post['locked'] && !$this->isGuest(),
-            'csrf' => $this->csrf(),
-            'isMod' => $isMod,
-            'isGuest' => $this->isGuest(),
+            'csrf'       => $this->csrf(),
+            'isMod'      => $isMod,
+            'isGuest'    => $this->isGuest(),
         ]);
     }
 
@@ -269,21 +285,21 @@ class BoardController extends AbstractAccountController
         ) ?: 0);
 
         return [
-            'id' => $id,
-            'title' => $deleted ? '' : $post['title'],
-            'flair' => $post['flair'],
-            'body' => $deleted ? '' : new \Twig\Markup($this->content()->basic($post['body']), 'UTF-8'),
-            'score' => (int) $post['score'],
-            'comments' => (int) $post['comment_count'],
-            'pinned' => (bool) $post['pinned'],
-            'locked' => (bool) $post['locked'],
-            'deleted' => $deleted,
-            'author' => $this->authorName($post['accountname']),
-            'ago' => $this->ago((int) $post['created_at']),
-            'date' => $this->fullDate((int) $post['created_at']),
-            'edited' => (int) $post['edited_at'] > 0 ? $this->fullDate((int) $post['edited_at']) : '',
-            'myvote' => $vote,
-            'canEdit' => $own && !$deleted,
+            'id'        => $id,
+            'title'     => $deleted ? '' : $post['title'],
+            'flair'     => $post['flair'],
+            'body'      => $deleted ? '' : new \Twig\Markup($this->content()->basic($post['body']), 'UTF-8'),
+            'score'     => (int) $post['score'],
+            'comments'  => (int) $post['comment_count'],
+            'pinned'    => (bool) $post['pinned'],
+            'locked'    => (bool) $post['locked'],
+            'deleted'   => $deleted,
+            'author'    => $this->authorName($post['accountname']),
+            'ago'       => $this->ago((int) $post['created_at']),
+            'date'      => $this->fullDate((int) $post['created_at']),
+            'edited'    => (int) $post['edited_at'] > 0 ? $this->fullDate((int) $post['edited_at']) : '',
+            'myvote'    => $vote,
+            'canEdit'   => $own && !$deleted,
             'canDelete' => ($own || $isMod) && !$deleted,
         ];
     }
@@ -297,9 +313,14 @@ class BoardController extends AbstractAccountController
         return $this->render('account/page.board.submit.html.twig', [
             'toplink' => $this->boardUrl(),
             'topname' => $this->state->LNG['Back'],
-            'flairs' => self::FLAIRS,
+            'flairs'  => self::FLAIRS,
             'editing' => false,
-            'form' => ['id' => 0, 'title' => '', 'flair' => '', 'body' => ''],
+            'form'    => [
+                'id'    => 0,
+                'title' => '',
+                'flair' => '',
+                'body'  => '',
+            ],
             'csrf' => $this->csrf(),
         ]);
     }
@@ -318,13 +339,13 @@ class BoardController extends AbstractAccountController
         return $this->render('account/page.board.submit.html.twig', [
             'toplink' => $this->postUrl((int) $post['id']),
             'topname' => $this->state->LNG['Back'],
-            'flairs' => self::FLAIRS,
+            'flairs'  => self::FLAIRS,
             'editing' => true,
-            'form' => [
-                'id' => (int) $post['id'],
+            'form'    => [
+                'id'    => (int) $post['id'],
                 'title' => $post['title'],
                 'flair' => $post['flair'],
-                'body' => $this->content()->basic($post['body']),
+                'body'  => $this->content()->basic($post['body']),
             ],
             'csrf' => $this->csrf(),
         ]);
@@ -365,7 +386,14 @@ class BoardController extends AbstractAccountController
         $this->db->insert(
             'INSERT INTO %%BOARD_POSTS%% SET account_id = :me, flair = :flair, title = :title, body = :body,
              created_at = :now, last_activity = :now2;',
-            [':me' => $me, ':flair' => $data['flair'], ':title' => $data['title'], ':body' => $data['body'], ':now' => $now, ':now2' => $now],
+            [
+                ':me'    => $me,
+                ':flair' => $data['flair'],
+                ':title' => $data['title'],
+                ':body'  => $data['body'],
+                ':now'   => $now,
+                ':now2'  => $now,
+            ],
         );
         return $this->redirectToRoute('account_board_post', ['id' => $this->db->lastInsertId()]);
     }
@@ -391,7 +419,13 @@ class BoardController extends AbstractAccountController
 
         $this->db->update(
             'UPDATE %%BOARD_POSTS%% SET flair = :flair, title = :title, body = :body, edited_at = :now WHERE id = :id;',
-            [':flair' => $data['flair'], ':title' => $data['title'], ':body' => $data['body'], ':now' => $this->now(), ':id' => $id],
+            [
+                ':flair' => $data['flair'],
+                ':title' => $data['title'],
+                ':body'  => $data['body'],
+                ':now'   => $this->now(),
+                ':id'    => $id,
+            ],
         );
         return $this->redirectToRoute('account_board_post', ['id' => $id]);
     }
@@ -447,7 +481,10 @@ class BoardController extends AbstractAccountController
         }
 
         $commentId = $this->insertComment($postId, $parentId, $me, $body, $now);
-        return $this->redirectToRoute('account_board_post', ['id' => $postId, '_fragment' => 'c' . $commentId]);
+        return $this->redirectToRoute('account_board_post', [
+            'id'        => $postId,
+            '_fragment' => 'c' . $commentId,
+        ]);
     }
 
     /** Inserts a comment, bumps the post's counter and last activity, and returns the new comment id. */
@@ -455,7 +492,13 @@ class BoardController extends AbstractAccountController
     {
         $this->db->insert(
             'INSERT INTO %%BOARD_COMMENTS%% SET post_id = :post, parent_id = :parent, account_id = :me, body = :body, created_at = :now;',
-            [':post' => $postId, ':parent' => $parentId, ':me' => $me, ':body' => $body, ':now' => $now],
+            [
+                ':post'   => $postId,
+                ':parent' => $parentId,
+                ':me'     => $me,
+                ':body'   => $body,
+                ':now'    => $now,
+            ],
         );
         $commentId = $this->db->lastInsertId();
         $this->db->update(
@@ -496,7 +539,10 @@ class BoardController extends AbstractAccountController
             'UPDATE %%BOARD_COMMENTS%% SET body = :body, edited_at = :now WHERE id = :id;',
             [':body' => $body, ':now' => $this->now(), ':id' => $id],
         );
-        return $this->redirectToRoute('account_board_post', ['id' => (int) $comment['post_id'], '_fragment' => 'c' . $id]);
+        return $this->redirectToRoute('account_board_post', [
+            'id'        => (int) $comment['post_id'],
+            '_fragment' => 'c' . $id,
+        ]);
     }
 
     /**
@@ -525,7 +571,10 @@ class BoardController extends AbstractAccountController
                     [':id' => (int) $comment['post_id']],
                 );
             }
-            return $this->redirectToRoute('account_board_post', ['id' => (int) $comment['post_id'], '_fragment' => 'c' . $id]);
+            return $this->redirectToRoute('account_board_post', [
+                'id'        => (int) $comment['post_id'],
+                '_fragment' => 'c' . $id,
+            ]);
         }
 
         $post = $this->loadPost($id);
@@ -550,11 +599,11 @@ class BoardController extends AbstractAccountController
         }
         $id = $this->input()->int('id');
         $column = match ($this->input()->string('action')) {
-            'pin' => ['pinned', 1],
-            'unpin' => ['pinned', 0],
-            'lock' => ['locked', 1],
+            'pin'    => ['pinned', 1],
+            'unpin'  => ['pinned', 0],
+            'lock'   => ['locked', 1],
             'unlock' => ['locked', 0],
-            default => null,
+            default  => null,
         };
         if ($column === null || $this->loadPost($id) === null) {
             return $this->fail($this->state->LNG['board_not_found']);
@@ -572,7 +621,10 @@ class BoardController extends AbstractAccountController
     public function vote(): Response
     {
         if (!$this->checkCsrf()) {
-            return $this->jsonResponse(['ok' => false, 'error' => $this->state->LNG['board_err_csrf']]);
+            return $this->jsonResponse([
+                'ok'    => false,
+                'error' => $this->state->LNG['board_err_csrf'],
+            ]);
         }
         $type = $this->input()->string('type', 'post') === 'comment' ? 2 : 1;
         $id = $this->input()->int('id');
@@ -585,16 +637,25 @@ class BoardController extends AbstractAccountController
             $target = $this->db->selectSingle("SELECT id, deleted, account_id FROM $table WHERE id = :id FOR UPDATE;", [':id' => $id]);
             if (!$target || $target['deleted']) {
                 $this->db->rollback();
-                return $this->jsonResponse(['ok' => false, 'error' => $this->state->LNG['board_not_found']]);
+                return $this->jsonResponse([
+                    'ok'    => false,
+                    'error' => $this->state->LNG['board_not_found'],
+                ]);
             }
             // no votes on one's own post or comment; votes per account and day are capped
             if ((int) $target['account_id'] === $me) {
                 $this->db->rollback();
-                return $this->jsonResponse(['ok' => false, 'error' => $this->state->LNG['rl_board_err_self_vote']]);
+                return $this->jsonResponse([
+                    'ok'    => false,
+                    'error' => $this->state->LNG['rl_board_err_self_vote'],
+                ]);
             }
             if (!$this->rateLimits->allowBoardVote($me)) {
                 $this->db->rollback();
-                return $this->jsonResponse(['ok' => false, 'error' => $this->state->LNG['rl_board_err_vote_cap']]);
+                return $this->jsonResponse([
+                    'ok'    => false,
+                    'error' => $this->state->LNG['rl_board_err_vote_cap'],
+                ]);
             }
 
             $score = $this->applyVote($table, $type, $id, $value, $me);
@@ -625,12 +686,20 @@ class BoardController extends AbstractAccountController
             $this->db->insert(
                 'INSERT INTO %%BOARD_VOTES%% SET account_id = :me, target_type = :t, target_id = :id, value = :v
                  ON DUPLICATE KEY UPDATE value = VALUES(value);',
-                [':me' => $me, ':t' => $type, ':id' => $id, ':v' => $value],
+                [
+                    ':me' => $me,
+                    ':t'  => $type,
+                    ':id' => $id,
+                    ':v'  => $value,
+                ],
             );
         }
         $delta = $value - $old;
         if ($delta !== 0) {
-            $this->db->update("UPDATE $table SET score = score + :d WHERE id = :id;", [':d' => $delta, ':id' => $id]);
+            $this->db->update("UPDATE $table SET score = score + :d WHERE id = :id;", [
+                ':d'  => $delta,
+                ':id' => $id,
+            ]);
         }
         return (int) $this->db->selectSingle("SELECT score FROM $table WHERE id = :id;", [':id' => $id], 'score');
     }
@@ -701,7 +770,10 @@ class BoardController extends AbstractAccountController
     /** message page with a way back (the board list unless $back is given) */
     private function fail(string $message, ?string $back = null): Response
     {
-        return $this->messageResponse($message, [['label' => $this->state->LNG['sys_back'], 'url' => $back ?? $this->boardUrl()]]);
+        return $this->messageResponse($message, [[
+            'label' => $this->state->LNG['sys_back'],
+            'url'   => $back ?? $this->boardUrl(),
+        ]]);
     }
 
     private function boardUrl(): string
@@ -753,7 +825,12 @@ class BoardController extends AbstractAccountController
             $error = $this->state->LNG['board_err_body'];
         }
 
-        return ['title' => $title, 'flair' => $flair, 'body' => (string) $body, 'error' => $error];
+        return [
+            'title' => $title,
+            'flair' => $flair,
+            'body'  => (string) $body,
+            'error' => $error,
+        ];
     }
 
     /**
@@ -829,17 +906,17 @@ class BoardController extends AbstractAccountController
         $deleted = (bool) $row['deleted'];
         $own = (int) $row['account_id'] === $me;
         return [
-            'id' => $id,
-            'depth' => $depth,
-            'body' => $deleted ? '' : new \Twig\Markup($this->content()->basic($row['body']), 'UTF-8'),
-            'score' => (int) $row['score'],
-            'deleted' => $deleted,
-            'author' => $deleted ? '' : $this->authorName($row['accountname']),
-            'ago' => $this->ago((int) $row['created_at']),
-            'date' => $this->fullDate((int) $row['created_at']),
-            'edited' => (int) $row['edited_at'] > 0,
-            'myvote' => (int) ($row['myvote'] ?? 0),
-            'canEdit' => $own && !$deleted,
+            'id'        => $id,
+            'depth'     => $depth,
+            'body'      => $deleted ? '' : new \Twig\Markup($this->content()->basic($row['body']), 'UTF-8'),
+            'score'     => (int) $row['score'],
+            'deleted'   => $deleted,
+            'author'    => $deleted ? '' : $this->authorName($row['accountname']),
+            'ago'       => $this->ago((int) $row['created_at']),
+            'date'      => $this->fullDate((int) $row['created_at']),
+            'edited'    => (int) $row['edited_at'] > 0,
+            'myvote'    => (int) ($row['myvote'] ?? 0),
+            'canEdit'   => $own && !$deleted,
             'canDelete' => ($own || $isMod) && !$deleted,
         ];
     }
@@ -884,11 +961,11 @@ class BoardController extends AbstractAccountController
         $diff = max(0, $this->now() - $ts);
 
         return match (true) {
-            $diff < 60 => $LNG['board_ago_now'],
-            $diff < 3600 => $LNG->format('board_ago_min', intdiv($diff, 60)),
-            $diff < 86400 => $LNG->format('board_ago_hours', intdiv($diff, 3600)),
+            $diff < 60         => $LNG['board_ago_now'],
+            $diff < 3600       => $LNG->format('board_ago_min', intdiv($diff, 60)),
+            $diff < 86400      => $LNG->format('board_ago_hours', intdiv($diff, 3600)),
             $diff < 86400 * 30 => $LNG->format('board_ago_days', intdiv($diff, 86400)),
-            default => $this->fullDate($ts),
+            default            => $this->fullDate($ts),
         };
     }
 }

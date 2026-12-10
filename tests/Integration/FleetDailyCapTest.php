@@ -35,7 +35,11 @@ final class FleetDailyCapTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     protected function tearDown(): void
@@ -52,7 +56,12 @@ final class FleetDailyCapTest extends GameTestCase
     private function caps(int $launches, int $attacks): FleetDailyCaps
     {
         $window = static fn(string $id, int $limit): RateLimiterFactory => new RateLimiterFactory(
-            ['id' => $id, 'policy' => 'fixed_window', 'limit' => max(1, $limit), 'interval' => '1 day'],
+            [
+                'id'       => $id,
+                'policy'   => 'fixed_window',
+                'limit'    => max(1, $limit),
+                'interval' => '1 day',
+            ],
             new InMemoryStorage(),
         );
 
@@ -65,12 +74,22 @@ final class FleetDailyCapTest extends GameTestCase
         $session = (new SessionManager($this->db, $this->configs, $this->state))->load();
         $planet = $this->state->PLANET;
         $session->fleet = ($session->fleet ?? []) + [$token => [
-            'time' => time(), 'distance' => 1000, 'targetGalaxy' => $planet['galaxy'], 'targetSystem' => $planet['system'],
+            'time'         => time(), 'distance' => 1000, 'targetGalaxy' => $planet['galaxy'], 'targetSystem' => $planet['system'],
             'targetPlanet' => $this->configs->get(1)->max_planets + 2, 'targetType' => 1, 'fleetGroup' => 0, 'fleet' => [202 => 1], 'fleetRoom' => 50000,
-            'fleetSpeed' => 10, 'ownPlanet' => $planet['id'],
+            'fleetSpeed'   => 10, 'ownPlanet' => $planet['id'],
         ]];
         $session->save();
-        $this->state->requestInput = ['token' => $token, 'mission' => Mission::Trade->value, 'markettype' => 0, 'resEx' => 3, 'exchange' => 100, 'staytime' => 1, 'visibility' => 0, 'maxFlightTime' => 0, 'metal' => 100];
+        $this->state->requestInput = [
+            'token'         => $token,
+            'mission'       => Mission::Trade->value,
+            'markettype'    => 0,
+            'resEx'         => 3,
+            'exchange'      => 100,
+            'staytime'      => 1,
+            'visibility'    => 0,
+            'maxFlightTime' => 0,
+            'metal'         => 100,
+        ];
         try {
             (new FleetDispatch($this->db, $this->configs, $this->state, $caps))->dispatch();
         } finally {
@@ -83,7 +102,12 @@ final class FleetDailyCapTest extends GameTestCase
     private function preparePlayer(): void
     {
         $resource = $this->elements()->columnMap();
-        [$user, $planet] = $this->createPlayer([$resource[108] => 10], [$resource[202] => 10, 'metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6]);
+        [$user, $planet] = $this->createPlayer([$resource[108] => 10], [
+            $resource[202] => 10,
+            'metal'        => 1e6,
+            'crystal'      => 1e6,
+            'deuterium'    => 1e6,
+        ]);
         $this->state->USER = $user;
         $this->state->PLANET = $planet;
     }

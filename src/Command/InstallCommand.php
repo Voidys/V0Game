@@ -166,7 +166,14 @@ final class InstallCommand extends Command
         ['host' => $host, 'port' => $port, 'user' => $user, 'password' => $password, 'dbName' => $dbName, 'prefix' => $prefix] = $database;
         $io->section('Database');
         $result = $this->installer->prepareDatabase(
-            ['host' => $host, 'port' => $port, 'user' => $user, 'dbname' => $dbName, 'prefix' => $prefix, 'createdb' => true],
+            [
+                'host'     => $host,
+                'port'     => $port,
+                'user'     => $user,
+                'dbname'   => $dbName,
+                'prefix'   => $prefix,
+                'createdb' => true,
+            ],
             (string) $password,
             $language,
             (string) ($input->getOption('base-url') ?? ''),
@@ -204,7 +211,14 @@ final class InstallCommand extends Command
             return Command::INVALID;
         }
 
-        return ['host' => $host, 'port' => $port, 'user' => $user, 'password' => $password, 'dbName' => $dbName, 'prefix' => $prefix];
+        return [
+            'host'     => $host,
+            'port'     => $port,
+            'user'     => $user,
+            'password' => $password,
+            'dbName'   => $dbName,
+            'prefix'   => $prefix,
+        ];
     }
 
     /**
@@ -223,14 +237,14 @@ final class InstallCommand extends Command
             ?? ($interactive ? $io->choice('Registration', ['open', 'closed'], 'open') : 'open'));
         $bots = (int) ($input->getOption('bots') ?? $ask('Number of bots (0-50, 0 = none)', '0'));
         $checked = $this->installer->validateGameSettings([
-            'game_name' => $gameName,
+            'game_name'     => $gameName,
             'default_theme' => DEFAULT_THEME,
-            'language' => $language,
-            'timezone' => $timezone,
-            'speed' => $speed,
-            'registration' => $registration,
-            'mail' => false,
-            'bots' => $bots,
+            'language'      => $language,
+            'timezone'      => $timezone,
+            'speed'         => $speed,
+            'registration'  => $registration,
+            'mail'          => false,
+            'bots'          => $bots,
         ], $language);
         if ($checked['error'] !== null) {
             $io->error($checked['error']);
@@ -259,8 +273,8 @@ final class InstallCommand extends Command
         }
 
         return [
-            'enabled' => (bool) $enabled,
-            'global' => $global ?? InstallService::CHAT_DEFAULTS['chat_global'],
+            'enabled'     => (bool) $enabled,
+            'global'      => $global ?? InstallService::CHAT_DEFAULTS['chat_global'],
             'block_links' => $input->getOption('chat-block-links') ?? InstallService::CHAT_DEFAULTS['chat_block_links'],
         ];
     }
@@ -311,9 +325,13 @@ final class InstallCommand extends Command
         $payload = json_encode([
             'language' => $language,
             'settings' => $checked['values'],
-            'chat' => $checked['chat'],
-            'admin' => ['name' => $adminName, 'mail' => $adminMail, 'password' => $adminPassword],
-            'baseUrl' => rtrim((string) ($input->getOption('base-url') ?? ''), '/'),
+            'chat'     => $checked['chat'],
+            'admin'    => [
+                'name'     => $adminName,
+                'mail'     => $adminMail,
+                'password' => $adminPassword,
+            ],
+            'baseUrl'            => rtrim((string) ($input->getOption('base-url') ?? ''), '/'),
             'migrationGenerated' => $migrationGenerated,
         ], JSON_THROW_ON_ERROR);
         $process = new Process(

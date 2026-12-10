@@ -38,16 +38,16 @@ class SpyReportPopupController extends AbstractGameController
 
         $this->addScript('message.js');
         $context = [
-            'spyReports'            => $spyReports,
-            'galaxy'                => $galaxy,
-            'system'                => $system,
-            'planet'                => $planet,
-            'servertime'            => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
+            'spyReports' => $spyReports,
+            'galaxy'     => $galaxy,
+            'system'     => $system,
+            'planet'     => $planet,
+            'servertime' => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
             ...$this->displaySettings(),
-            'refratesMetal'         => $refrates['metal'],
-            'refratesCrystal'       => $refrates['crystal'],
-            'refratesDeuterium'     => $refrates['deuterium'],
-            'PlanetSelect'          => $this->planetSelect(),
+            'refratesMetal'     => $refrates['metal'],
+            'refratesCrystal'   => $refrates['crystal'],
+            'refratesDeuterium' => $refrates['deuterium'],
+            'PlanetSelect'      => $this->planetSelect(),
         ];
 
         return $this->render('game/page.spyReportPopup.default.html.twig', $context);
@@ -111,18 +111,18 @@ class SpyReportPopupController extends AbstractGameController
         $stbSettings2 = $this->playerLookup()->player_stb_settings($USER);
 
         return [
-            'stb_big_time'          => $stbSettings2['stb_big_time'],
-            'stb_med_time'          => $stbSettings2['stb_med_time'],
-            'stb_small_time'        => $stbSettings2['stb_small_time'],
-            'stb_big_ress'          => $stbSettings2['stb_big_ress'],
-            'stb_med_ress'          => $stbSettings2['stb_med_ress'],
-            'stb_small_ress'        => $stbSettings2['stb_small_ress'],
-            'impulse_motor_tech'    => $USER["impulse_motor_tech"],
-            'combustion_tech'       => $USER["combustion_tech"],
-            'fleetIntoDebris'       => $config->fleet_debris_percentage,
-            'defIntoDebris'         => $config->def_debris_percentage,
-            'uniType'               => $config->uni_type,
-            'maxGalaxy'             => $config->max_galaxy,
+            'stb_big_time'       => $stbSettings2['stb_big_time'],
+            'stb_med_time'       => $stbSettings2['stb_med_time'],
+            'stb_small_time'     => $stbSettings2['stb_small_time'],
+            'stb_big_ress'       => $stbSettings2['stb_big_ress'],
+            'stb_med_ress'       => $stbSettings2['stb_med_ress'],
+            'stb_small_ress'     => $stbSettings2['stb_small_ress'],
+            'impulse_motor_tech' => $USER["impulse_motor_tech"],
+            'combustion_tech'    => $USER["combustion_tech"],
+            'fleetIntoDebris'    => $config->fleet_debris_percentage,
+            'defIntoDebris'      => $config->def_debris_percentage,
+            'uniType'            => $config->uni_type,
+            'maxGalaxy'          => $config->max_galaxy,
         ];
     }
 

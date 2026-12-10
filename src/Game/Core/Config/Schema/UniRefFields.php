@@ -20,30 +20,30 @@ final class UniRefFields
         return [
             'ref' => [
                 'ref_active' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => false,
+                    'default'   => false,
                 ],
                 'ref_bonus' => [
-                    'type' => ConfigFieldSchema::TYPE_FLOAT,
+                    'type'      => ConfigFieldSchema::TYPE_FLOAT,
                     'maxlength' => 6,
-                    'size' => 8,
+                    'size'      => 8,
                     'transform' => 'float',
-                    'default' => 1000,
+                    'default'   => 1000,
                 ],
                 'ref_minpoints' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 20,
-                    'size' => 25,
+                    'size'      => 25,
                     'transform' => 'int',
-                    'default' => 2000,
+                    'default'   => 2000,
                 ],
                 'ref_max_referals' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 6,
-                    'size' => 8,
+                    'size'      => 8,
                     'transform' => 'int',
-                    'default' => 5,
+                    'default'   => 5,
                 ],
             ],
         ];

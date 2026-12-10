@@ -49,7 +49,10 @@ final class LanguageFormatTest extends TestCase
 
     public function testFormatFillsPlaceholders(): void
     {
-        $lng = $this->language(['hello' => 'Hello %s, you have %d points (%.1f%%)', 'order' => '%2$s before %1$s']);
+        $lng = $this->language([
+            'hello' => 'Hello %s, you have %d points (%.1f%%)',
+            'order' => '%2$s before %1$s',
+        ]);
 
         self::assertSame('Hello Bob, you have 5 points (12.5%)', $lng->format('hello', 'Bob', 5, 12.5));
         self::assertSame('b before a', $lng->format('order', 'a', 'b'));

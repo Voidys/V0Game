@@ -18,9 +18,9 @@ final class SecurityHeadersListener
 {
     private const HEADERS = [
         'X-Content-Type-Options' => 'nosniff',
-        'Referrer-Policy' => 'same-origin',
-        'X-Frame-Options' => 'SAMEORIGIN',
-        'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+        'Referrer-Policy'        => 'same-origin',
+        'X-Frame-Options'        => 'SAMEORIGIN',
+        'Permissions-Policy'     => 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
     ];
 
     /** Adds the HEADERS to the main response unless a controller set them already. */

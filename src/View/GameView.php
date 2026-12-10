@@ -28,9 +28,9 @@ use Twig\Markup;
 final class GameView
 {
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /** @param array<string, mixed> $context */
@@ -55,11 +55,11 @@ final class GameView
     {
         $LNG = $this->state->LNG;
         $context = [
-            'mes' => $message,
-            'Fatal' => $fatal,
-            'goto' => $redirect,
+            'mes'       => $message,
+            'Fatal'     => $fatal,
+            'goto'      => $redirect,
             'gotoinsec' => $delay,
-            'fcm_info' => $LNG['fcm_info'],
+            'fcm_info'  => $LNG['fcm_info'],
         ];
 
         $mode = $this->state->runtime->mode;

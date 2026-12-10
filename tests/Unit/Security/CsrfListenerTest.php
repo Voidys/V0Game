@@ -105,7 +105,10 @@ final class CsrfListenerTest extends TestCase
 
     public function testPostWithValidFieldPassesAndTokenIsRemoved(): void
     {
-        $request = $this->request('POST', 'game_game_settings', post: [CsrfPolicy::FIELD => $this->token(), 'name' => 'x']);
+        $request = $this->request('POST', 'game_game_settings', post: [
+            CsrfPolicy::FIELD => $this->token(),
+            'name'            => 'x',
+        ]);
         $event = $this->dispatch($request);
 
         self::assertFalse($event->hasResponse());
@@ -155,14 +158,22 @@ final class CsrfListenerTest extends TestCase
 
     public function testRoutedStateChangingGetActionNeedsTheToken(): void
     {
-        $event = $this->dispatch($this->request('GET', 'account_logout_show', attributes: ['_area' => 'account', '_page' => 'logout', '_mode' => 'show']));
+        $event = $this->dispatch($this->request('GET', 'account_logout_show', attributes: [
+            '_area' => 'account',
+            '_page' => 'logout',
+            '_mode' => 'show',
+        ]));
 
         self::assertSame(403, $event->getResponse()?->getStatusCode());
     }
 
     public function testRoutedPostActionNeedsTheToken(): void
     {
-        $event = $this->dispatch($this->request('POST', 'account_account_send', attributes: ['_area' => 'account', '_page' => 'account', '_mode' => 'send']));
+        $event = $this->dispatch($this->request('POST', 'account_account_send', attributes: [
+            '_area' => 'account',
+            '_page' => 'account',
+            '_mode' => 'send',
+        ]));
 
         self::assertSame(403, $event->getResponse()?->getStatusCode());
     }
@@ -204,7 +215,11 @@ final class CsrfListenerTest extends TestCase
         self::assertSame(403, $this->dispatch($this->request('POST', 'game_buddy_list_delete', attributes: $attributes))->getResponse()?->getStatusCode());
         self::assertFalse($this->dispatch($this->request('POST', 'game_buddy_list_delete', [CsrfPolicy::FIELD => $this->token()], attributes: $attributes))->hasResponse());
         // the read-only view of the same page needs none
-        self::assertFalse($this->dispatch($this->request('GET', 'game_buddy_list_show', attributes: ['_area' => 'game', '_page' => 'buddylist', '_mode' => 'show']))->hasResponse());
+        self::assertFalse($this->dispatch($this->request('GET', 'game_buddy_list_show', attributes: [
+            '_area' => 'game',
+            '_page' => 'buddylist',
+            '_mode' => 'show',
+        ]))->hasResponse());
     }
 
     public function testAdminActionsArePostRoutesAndViewsAreNotChecked(): void
@@ -213,8 +228,16 @@ final class CsrfListenerTest extends TestCase
         $module = ['_area' => 'admin', '_page' => 'module', '_mode' => 'activate'];
         self::assertSame(403, $this->dispatch($this->request('POST', 'admin_module_activate', attributes: $module))->getResponse()?->getStatusCode());
         self::assertFalse($this->dispatch($this->request('POST', 'admin_module_activate', [CsrfPolicy::FIELD => $this->token()], attributes: $module))->hasResponse());
-        self::assertFalse($this->dispatch($this->request('GET', 'admin_cronjob_detail', ['id' => '1'], attributes: ['_area' => 'admin', '_page' => 'cronjob', '_mode' => 'detail']))->hasResponse());
-        self::assertFalse($this->dispatch($this->request('GET', 'admin_overview_show', attributes: ['_area' => 'admin', '_page' => 'overview', '_mode' => 'show']))->hasResponse());
+        self::assertFalse($this->dispatch($this->request('GET', 'admin_cronjob_detail', ['id' => '1'], attributes: [
+            '_area' => 'admin',
+            '_page' => 'cronjob',
+            '_mode' => 'detail',
+        ]))->hasResponse());
+        self::assertFalse($this->dispatch($this->request('GET', 'admin_overview_show', attributes: [
+            '_area' => 'admin',
+            '_page' => 'overview',
+            '_mode' => 'show',
+        ]))->hasResponse());
     }
 
     public function testPhalanxScanByGetNeedsTheToken(): void
@@ -246,11 +269,25 @@ final class CsrfListenerTest extends TestCase
         self::assertSame('/game', $response->getTargetUrl());
 
         // public pages and ordinary same-origin/typed-in navigation are left alone
-        self::assertFalse($this->dispatch($this->request('GET', 'game_raport_show', headers: $headers, attributes: ['_area' => 'game', '_page' => 'raport', '_mode' => 'show']))->hasResponse());
-        self::assertFalse($this->dispatch($this->request('GET', 'game_alliance_apply', headers: ['Sec-Fetch-Site' => 'same-origin', 'Sec-Fetch-Mode' => 'navigate'], attributes: $alliance))->hasResponse());
-        self::assertFalse($this->dispatch($this->request('GET', 'game_alliance_apply', headers: ['Sec-Fetch-Site' => 'none', 'Sec-Fetch-Mode' => 'navigate'], attributes: $alliance))->hasResponse());
+        self::assertFalse($this->dispatch($this->request('GET', 'game_raport_show', headers: $headers, attributes: [
+            '_area' => 'game',
+            '_page' => 'raport',
+            '_mode' => 'show',
+        ]))->hasResponse());
+        self::assertFalse($this->dispatch($this->request('GET', 'game_alliance_apply', headers: [
+            'Sec-Fetch-Site' => 'same-origin',
+            'Sec-Fetch-Mode' => 'navigate',
+        ], attributes: $alliance))->hasResponse());
+        self::assertFalse($this->dispatch($this->request('GET', 'game_alliance_apply', headers: [
+            'Sec-Fetch-Site' => 'none',
+            'Sec-Fetch-Mode' => 'navigate',
+        ], attributes: $alliance))->hasResponse());
         // the login area (index) can be linked from anywhere (e-mail links)
-        self::assertFalse($this->dispatch($this->request('GET', 'login_lost_password_new_password', headers: $headers, attributes: ['_area' => 'index', '_page' => 'lostpassword', '_mode' => 'newpassword']))->hasResponse());
+        self::assertFalse($this->dispatch($this->request('GET', 'login_lost_password_new_password', headers: $headers, attributes: [
+            '_area' => 'index',
+            '_page' => 'lostpassword',
+            '_mode' => 'newpassword',
+        ]))->hasResponse());
     }
 }
 

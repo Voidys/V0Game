@@ -86,7 +86,7 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
             WHERE u.`id` = :userId;"
             : "SELECT * FROM %%USERS%% WHERE `id` = :userId;";
         $targetUser = $db->selectSingle($sql, [
-            ':userId'   => $targetPlanet['id_owner'],
+            ':userId' => $targetPlanet['id_owner'],
         ]);
 
         $planetUpdater = new ResourceUpdate($this->db, $this->configs, $this->state);
@@ -165,7 +165,7 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
             // Use planet debris, if attack on moons
             $sql = "SELECT `der_metal`, `der_crystal` FROM %%PLANETS%% WHERE `id_luna` = :moonId FOR UPDATE;";
             $targetDebris = $db->selectSingle($sql, [
-                ':moonId'   => $this->_fleet['end_id'],
+                ':moonId' => $this->_fleet['end_id'],
             ]);
             $targetPlanet['der_metal'] += $targetDebris['der_metal'];
             $targetPlanet['der_crystal'] += $targetDebris['der_crystal'];
@@ -279,10 +279,10 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
             WHERE $debrisType = :planetId;";
 
         $db->update($sql, [
-            ':metal'    => $planetDebris[901],
-            ':crystal'  => $planetDebris[902],
+            ':metal'      => $planetDebris[901],
+            ':crystal'    => $planetDebris[902],
             ':new_debris' => 1,
-            ':planetId' => $this->_fleet['end_id'],
+            ':planetId'   => $this->_fleet['end_id'],
         ]);
     }
 
@@ -301,10 +301,10 @@ abstract class AbstractBattleMission extends MissionFunctions implements Mission
             WHERE `id` = :planetId;';
 
         $db->update($sql, [
-            ':metal'        => $stealResource[901],
-            ':crystal'      => $stealResource[902],
-            ':deuterium'    => $stealResource[903],
-            ':planetId'     => $this->_fleet['end_id'],
+            ':metal'     => $stealResource[901],
+            ':crystal'   => $stealResource[902],
+            ':deuterium' => $stealResource[903],
+            ':planetId'  => $this->_fleet['end_id'],
         ]);
     }
 

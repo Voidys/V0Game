@@ -32,9 +32,9 @@ final class BotRaidTest extends GameTestCase
     {
         parent::setUp();
         $this->setUniverseConfig([
-            'noob_protection' => 1, 'noob_protection_time' => 5000, 'noob_protection_multi' => 5, 'noob_inactives' => 0,
+            'noob_protection'        => 1, 'noob_protection_time' => 5000, 'noob_protection_multi' => 5, 'noob_inactives' => 0,
             'noob_protection_outlaw' => 0, 'rebuild_protection' => 0, 'adm_attack' => 0, 'bash_per_user' => 0, 'bash_per_planet' => 0,
-            'bots_raids_enabled' => 1,
+            'bots_raids_enabled'     => 1,
         ]);
     }
 
@@ -46,8 +46,15 @@ final class BotRaidTest extends GameTestCase
     private function player(array $user = [], array $planet = [], int $points = 100000): array
     {
         $this->slot++;
-        [$u, $p] = $this->createPlayer($user + ['onlinetime' => time() - 10 * 86400], $planet + ['galaxy' => self::GALAXY, 'system' => 100 + $this->slot, 'planet' => 8]);
-        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [':p' => $points, ':id' => $u['id']]);
+        [$u, $p] = $this->createPlayer($user + ['onlinetime' => time() - 10 * 86400], $planet + [
+            'galaxy' => self::GALAXY,
+            'system' => 100 + $this->slot,
+            'planet' => 8,
+        ]);
+        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [
+            ':p'  => $points,
+            ':id' => $u['id'],
+        ]);
 
         return [$u, $p];
     }
@@ -63,8 +70,23 @@ final class BotRaidTest extends GameTestCase
     {
         $r = $this->elements()->columnMap();
         [$u, $p] = $this->player(
-            $user + ['spy_tech' => 8, 'computer_tech' => 10, 'military_tech' => 3, 'shield_tech' => 3, 'defence_tech' => 3, 'onlinetime' => time()],
-            $planet + [$r[203] => 60, $r[202] => 100, $r[206] => 30, $r[210] => 6, 'metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6],
+            $user + [
+                'spy_tech'      => 8,
+                'computer_tech' => 10,
+                'military_tech' => 3,
+                'shield_tech'   => 3,
+                'defence_tech'  => 3,
+                'onlinetime'    => time(),
+            ],
+            $planet + [
+                $r[203]     => 60,
+                $r[202]     => 100,
+                $r[206]     => 30,
+                $r[210]     => 6,
+                'metal'     => 1e6,
+                'crystal'   => 1e6,
+                'deuterium' => 1e6,
+            ],
         );
         $this->makeBot((int) $u['id']);
 
@@ -108,7 +130,11 @@ final class BotRaidTest extends GameTestCase
      */
     private function report(array $resources, ?array $fleet, ?array $defense, ?array $techs = null): array
     {
-        return ['planet_id' => 1, 'time' => time(), 'resources' => [901 => $resources[0], 902 => $resources[1], 903 => $resources[2]], 'fleet' => $fleet, 'defense' => $defense, 'buildings' => null, 'techs' => $techs, 'name' => 'x', 'coords' => '7:1:8'];
+        return ['planet_id' => 1, 'time' => time(), 'resources' => [
+            901 => $resources[0],
+            902 => $resources[1],
+            903 => $resources[2],
+        ], 'fleet' => $fleet, 'defense' => $defense, 'buildings' => null, 'techs' => $techs, 'name' => 'x', 'coords' => '7:1:8'];
     }
 
     /**
@@ -118,7 +144,17 @@ final class BotRaidTest extends GameTestCase
      */
     private function targetOf(array $planet, array $extra = []): array
     {
-        return $extra + ['planet_id' => (int) $planet['id'], 'user_id' => (int) $planet['id_owner'], 'name' => 'target', 'galaxy' => (int) $planet['galaxy'], 'system' => (int) $planet['system'], 'planet' => (int) $planet['planet'], 'coords' => $planet['galaxy'] . ':' . $planet['system'] . ':' . $planet['planet'], 'activity_minutes' => null, 'is_bot' => false];
+        return $extra + [
+            'planet_id'        => (int) $planet['id'],
+            'user_id'          => (int) $planet['id_owner'],
+            'name'             => 'target',
+            'galaxy'           => (int) $planet['galaxy'],
+            'system'           => (int) $planet['system'],
+            'planet'           => (int) $planet['planet'],
+            'coords'           => $planet['galaxy'] . ':' . $planet['system'] . ':' . $planet['planet'],
+            'activity_minutes' => null,
+            'is_bot'           => false,
+        ];
     }
 
     /**
@@ -155,25 +191,52 @@ final class BotRaidTest extends GameTestCase
         [$partner] = $this->player();
         [$war] = $this->player();
         [$mate] = $this->player();
-        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :s, owner = :o, universe = 1;', [':s' => $bot['id'], ':o' => $buddy['id']]);
+        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :s, owner = :o, universe = 1;', [
+            ':s' => $bot['id'],
+            ':o' => $buddy['id'],
+        ]);
         $this->db->insert("INSERT INTO %%ALLIANCE%% SET ally_name = 'A', ally_tag = 'A', ally_owner = :o, ally_universe = 1, ally_members = 2;", [':o' => $bot['id']]);
         $a = $this->db->lastInsertId();
         $this->db->insert("INSERT INTO %%ALLIANCE%% SET ally_name = 'B', ally_tag = 'B', ally_owner = :o, ally_universe = 1, ally_members = 1;", [':o' => $partner['id']]);
         $b = $this->db->lastInsertId();
         $this->db->insert("INSERT INTO %%ALLIANCE%% SET ally_name = 'C', ally_tag = 'C', ally_owner = :o, ally_universe = 1, ally_members = 1;", [':o' => $war['id']]);
         $c = $this->db->lastInsertId();
-        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id IN (:b, :m);', [':a' => $a, ':b' => $bot['id'], ':m' => $mate['id']]);
-        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id = :p;', [':a' => $b, ':p' => $partner['id']]);
-        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id = :p;', [':a' => $c, ':p' => $war['id']]);
-        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 3, accept = 1, universe = 1;', [':a' => $a, ':b' => $b]);
-        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 5, accept = 1, universe = 1;', [':a' => $a, ':b' => $c]);
+        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id IN (:b, :m);', [
+            ':a' => $a,
+            ':b' => $bot['id'],
+            ':m' => $mate['id'],
+        ]);
+        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id = :p;', [
+            ':a' => $b,
+            ':p' => $partner['id'],
+        ]);
+        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id = :p;', [
+            ':a' => $c,
+            ':p' => $war['id'],
+        ]);
+        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 3, accept = 1, universe = 1;', [
+            ':a' => $a,
+            ':b' => $b,
+        ]);
+        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 5, accept = 1, universe = 1;', [
+            ':a' => $a,
+            ':b' => $c,
+        ]);
 
         $found = $this->scout($bot);
         $users = $this->candidateUsers($found);
 
         $this->assertContains((int) $open['id'], $users, 'an ordinary player is a target');
         $this->assertContains((int) $war['id'], $users, 'an alliance at war is a target');
-        foreach (['noob' => $noob, 'vacation' => $vacation, 'admin' => $admin, 'banned' => $banned, 'buddy' => $buddy, 'pact partner' => $partner, 'own alliance' => $mate] as $why => $user) {
+        foreach ([
+            'noob'         => $noob,
+            'vacation'     => $vacation,
+            'admin'        => $admin,
+            'banned'       => $banned,
+            'buddy'        => $buddy,
+            'pact partner' => $partner,
+            'own alliance' => $mate,
+        ] as $why => $user) {
             $this->assertNotContains((int) $user['id'], $users, $why . ' is no target');
         }
         $this->assertArrayHasKey('noob protection', $found['skipped']);
@@ -210,7 +273,10 @@ final class BotRaidTest extends GameTestCase
         [$bot] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
         [$active, $activePlanet] = $this->player(['onlinetime' => time() - 60]);
-        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [':t' => $this->state->runtime->timestamp - 120, ':id' => $activePlanet['id']]);
+        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [
+            ':t'  => $this->state->runtime->timestamp - 120,
+            ':id' => $activePlanet['id'],
+        ]);
         [$inactive] = $this->player(['onlinetime' => time() - 9 * 86400]);
 
         $found = $this->scout($bot, ['prefer_inactive' => 80]);
@@ -232,7 +298,10 @@ final class BotRaidTest extends GameTestCase
         $resource = $this->elements()->columnMap();
         $results = [];
         for ($i = 0; $i < 3; $i++) {
-            $results[] = $dispatcher->send($ctx, $ctx->planets[$botPlanet['id']], [206 => 2, 203 => 2], Mission::Attack->value, (int) $targetPlanet['id'], (int) $target['id']);
+            $results[] = $dispatcher->send($ctx, $ctx->planets[$botPlanet['id']], [
+                206 => 2,
+                203 => 2,
+            ], Mission::Attack->value, (int) $targetPlanet['id'], (int) $target['id']);
         }
         $this->assertTrue($results[0]['ok'], $results[0]['reason']);
         $this->assertTrue($results[1]['ok'], $results[1]['reason']);
@@ -252,7 +321,7 @@ final class BotRaidTest extends GameTestCase
     {
         [$bot, $botPlanet] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
-        [$noob, $noobPlanet] = $this->player(['onlinetime' => time() - 60], [], 500);
+        [$noob, $noobPlanet] = $this->player(['onlinetime'  => time() - 60], [], 500);
         [$vac, $vacPlanet] = $this->player(['urlaubs_modus' => 1]);
         [$admin, $adminPlanet] = $this->player(['authlevel' => 3]);
         [$ok, $okPlanet] = $this->player([], [], 90000);
@@ -295,8 +364,19 @@ final class BotRaidTest extends GameTestCase
     public function testSpyReportIsReducedToWhatItShows(): void
     {
         $reports = self::container()->get(RaidSpyReports::class);
-        $json = json_encode(['targetUserName' => 'x', 'time' => 1000, 'targetPlanet' => ['name' => 'P', 'galaxy' => 1, 'system' => 2, 'planet' => 3],
-            'spyData' => [900 => [901 => 5000, 902 => 3000, 903 => 1000], 200 => [202 => 3, 206 => 0], 400 => [401 => 10, 502 => 4]]]);
+        $json = json_encode(['targetUserName' => 'x', 'time' => 1000, 'targetPlanet' => [
+            'name'   => 'P',
+            'galaxy' => 1,
+            'system' => 2,
+            'planet' => 3,
+        ],
+            'spyData' => [900 => [901 => 5000, 902 => 3000, 903 => 1000], 200 => [
+                202 => 3,
+                206 => 0,
+            ], 400 => [
+                401 => 10,
+                502 => 4,
+            ]]]);
         $parsed = $reports->parse($json, 77);
 
         $this->assertSame([901 => 5000.0, 902 => 3000.0, 903 => 1000.0], $parsed['resources']);
@@ -315,7 +395,11 @@ final class BotRaidTest extends GameTestCase
     {
         [$bot] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
-        [$target, $targetPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => 120, 'planet' => 8]);
+        [$target, $targetPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => 120,
+            'planet' => 8,
+        ]);
         $ctx = $this->ctx($bot);
         $planner = self::container()->get(RaidPlanner::class);
         $t = $this->targetOf($targetPlanet);
@@ -350,7 +434,11 @@ final class BotRaidTest extends GameTestCase
     {
         [$bot] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
-        [$target, $targetPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => 121, 'planet' => 8]);
+        [$target, $targetPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => 121,
+            'planet' => 8,
+        ]);
         $ctx = $this->ctx($bot);
         $planner = self::container()->get(RaidPlanner::class);
         $t = $this->targetOf($targetPlanet);
@@ -366,7 +454,12 @@ final class BotRaidTest extends GameTestCase
     {
         $followUp = self::container()->get(RaidFollowUp::class);
         $plan = ['loot' => 20000, 'min_ratio' => 2.0, 'fuel' => 500];
-        $good = ['win' => true, 'loot' => 18000.0, 'losses' => 100.0, 'ratio' => 12.0];
+        $good = [
+            'win'    => true,
+            'loot'   => 18000.0,
+            'losses' => 100.0,
+            'ratio'  => 12.0,
+        ];
 
         $this->assertNull($followUp->recallReason($good, $plan), 'still good: keep');
         $this->assertStringContainsString('hides its defense', (string) $followUp->recallReason(null, $plan));
@@ -395,7 +488,11 @@ final class BotRaidTest extends GameTestCase
     public function testRespyIsScheduledBeforeTheImpactWithTimeToSpare(): void
     {
         [$bot, $botPlanet] = $this->bot();
-        [$target, $targetPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => 130, 'planet' => 8]);
+        [$target, $targetPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => 130,
+            'planet' => 8,
+        ]);
         $ctx = $this->ctx($bot);
         $followUp = self::container()->get(RaidFollowUp::class);
         $planner = self::container()->get(RaidPlanner::class);
@@ -403,7 +500,11 @@ final class BotRaidTest extends GameTestCase
         $flight = $planner->flight($ctx, $ctx->planets[$botPlanet['id']], [SHIP_PROBE => 3], self::GALAXY, 130, 8);
 
         for ($i = 0; $i < 40; $i++) {
-            $attack = ['impact' => $now + 3600, 'origin' => (int) $botPlanet['id'], 'target' => ['galaxy' => self::GALAXY, 'system' => 130, 'planet' => 8]];
+            $attack = ['impact' => $now + 3600, 'origin' => (int) $botPlanet['id'], 'target' => [
+                'galaxy' => self::GALAXY,
+                'system' => 130,
+                'planet' => 8,
+            ]];
             $text = $followUp->schedule($ctx, $attack, $this->settings(['recall_check_chance' => 100]), 3, $now);
             $this->assertSame('scheduled', $attack['state'], $text);
             $reportAt = $attack['recheck_at'] + $flight['duration'];
@@ -412,18 +513,30 @@ final class BotRaidTest extends GameTestCase
             $this->assertSame($attack['impact'] + 15, $attack['settle_at']);
         }
 
-        $never = ['impact' => $now + 3600, 'origin' => (int) $botPlanet['id'], 'target' => ['galaxy' => self::GALAXY, 'system' => 130, 'planet' => 8]];
+        $never = ['impact' => $now + 3600, 'origin' => (int) $botPlanet['id'], 'target' => [
+            'galaxy' => self::GALAXY,
+            'system' => 130,
+            'planet' => 8,
+        ]];
         $this->assertSame('no re-spy', $followUp->schedule($ctx, $never, $this->settings(['recall_check_chance' => 0]), 3, $now));
         $this->assertSame('none', $never['state']);
 
-        $short = ['impact' => $now + 100, 'origin' => (int) $botPlanet['id'], 'target' => ['galaxy' => self::GALAXY, 'system' => 130, 'planet' => 8]];
+        $short = ['impact' => $now + 100, 'origin' => (int) $botPlanet['id'], 'target' => [
+            'galaxy' => self::GALAXY,
+            'system' => 130,
+            'planet' => 8,
+        ]];
         $this->assertSame('flight too short to re-spy', $followUp->schedule($ctx, $short, $this->settings(['recall_check_chance' => 100]), 3, $now));
     }
 
     /** Runs the spy mission of a probe fleet the way the fleet handler would, arriving now. */
     private function arrive(int $fleetId): void
     {
-        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :t, start_time = :s WHERE id = :id;', [':t' => time(), ':s' => time() - 60, ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :t, start_time = :s WHERE id = :id;', [
+            ':t'  => time(),
+            ':s'  => time() - 60,
+            ':id' => $fleetId,
+        ]);
         $fleet = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE id = :id;', [':id' => $fleetId]);
         (new MissionCaseSpy($fleet, $this->db, $this->configs, $this->state))->TargetEvent();
     }
@@ -441,17 +554,30 @@ final class BotRaidTest extends GameTestCase
         $resource = $this->elements()->columnMap();
         [$bot, $botPlanet] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
-        [$target, $targetPlanet] = $this->player(['spy_tech' => 1], [$resource[1] => 5, 'metal' => 400000, 'crystal' => 200000, 'deuterium' => 100000], 90000);
+        [$target, $targetPlanet] = $this->player(['spy_tech' => 1], [
+            $resource[1] => 5,
+            'metal'      => 400000,
+            'crystal'    => 200000,
+            'deuterium'  => 100000,
+        ], 90000);
         $raids = self::container()->get(BotRaids::class);
         $botRow = $this->db->selectSingle('SELECT * FROM %%BOT_PLAYERS%% WHERE user_id = :u;', [':u' => $bot['id']]);
-        $settings = $this->settings(['recall_check_chance' => 100, 'min_profit_ratio' => 1.5, 'relentless_minutes' => [30, 30], 'scout_range' => 50]);
+        $settings = $this->settings([
+            'recall_check_chance' => 100,
+            'min_profit_ratio'    => 1.5,
+            'relentless_minutes'  => [30, 30],
+            'scout_range'         => 50,
+        ]);
         $personality = [];
         $session = ['left' => 5, 'raid' => true];
 
         // tick 1: scouts the galaxy and sends probes
         $ctx = $this->ctx($bot);
         $raids->play($ctx, $botRow, $settings, $personality, $session, time());
-        $spies = $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Spy->value]);
+        $spies = $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Spy->value,
+        ]);
         $this->assertCount(1, $spies, 'one probe flight to the only possible target');
         $this->assertSame((int) $targetPlanet['id'], (int) $spies[0]['end_id']);
         $this->assertSame((int) $target['id'], (int) $spies[0]['target_owner']);
@@ -460,7 +586,10 @@ final class BotRaidTest extends GameTestCase
         $this->arrive((int) $spies[0]['id']);
         $ctx = $this->ctx($bot);
         $raids->play($ctx, $botRow, $settings, $personality, $session, max(array_column($personality['_raid']['spies'], 'arrive')) + 10);
-        $attacks = $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Attack->value]);
+        $attacks = $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Attack->value,
+        ]);
         $this->assertCount(1, $attacks, json_encode($this->actionLog((int) $bot['id'])));
         $this->assertSame((int) $targetPlanet['id'], (int) $attacks[0]['end_id']);
         $log = $this->actionLog((int) $bot['id']);
@@ -477,7 +606,10 @@ final class BotRaidTest extends GameTestCase
         $personality['_raid']['attacks'][$attackId]['state'] = 'scheduled';
         $personality['_raid']['attacks'][$attackId]['recheck_at'] = time() - 1;
         $personality['_raid']['attacks'][$attackId]['impact'] = time() + 4000;
-        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :t WHERE id = :id;', [':t' => time() + 4000, ':id' => $attackId]);
+        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :t WHERE id = :id;', [
+            ':t'  => time() + 4000,
+            ':id' => $attackId,
+        ]);
         $ctx = $this->ctx($bot);
         $raids->maintain($ctx, $botRow, $settings, $personality, time());
         $this->assertSame('probing', $personality['_raid']['attacks'][$attackId]['state']);
@@ -501,18 +633,32 @@ final class BotRaidTest extends GameTestCase
         $resource = $this->elements()->columnMap();
         [$bot, $botPlanet] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
-        [$target, $targetPlanet] = $this->player(['spy_tech' => 1], ['metal' => 400000, 'crystal' => 200000, 'deuterium' => 100000], 90000);
+        [$target, $targetPlanet] = $this->player(['spy_tech' => 1], [
+            'metal'     => 400000,
+            'crystal'   => 200000,
+            'deuterium' => 100000,
+        ], 90000);
         $raids = self::container()->get(BotRaids::class);
         $botRow = $this->db->selectSingle('SELECT * FROM %%BOT_PLAYERS%% WHERE user_id = :u;', [':u' => $bot['id']]);
-        $settings = $this->settings(['recall_check_chance' => 100, 'min_profit_ratio' => 1.5, 'scout_range' => 50]);
+        $settings = $this->settings([
+            'recall_check_chance' => 100,
+            'min_profit_ratio'    => 1.5,
+            'scout_range'         => 50,
+        ]);
         $personality = [];
         $session = ['left' => 5, 'raid' => true];
         $ctx = $this->ctx($bot);
         $raids->play($ctx, $botRow, $settings, $personality, $session, time());
-        $spy = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Spy->value]);
+        $spy = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Spy->value,
+        ]);
         $this->arrive((int) $spy['id']);
         $raids->play($this->ctx($bot), $botRow, $settings, $personality, $session, max(array_column($personality['_raid']['spies'], 'arrive')) + 10);
-        $attack = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Attack->value]);
+        $attack = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Attack->value,
+        ]);
         $attackId = (int) $attack['id'];
 
         $personality['_raid']['attacks'][$attackId]['state'] = 'scheduled';
@@ -542,10 +688,15 @@ final class BotRaidTest extends GameTestCase
         $now = time();
         $this->db->insert(
             'INSERT INTO %%LOG_FLEETS%% SET id = 987654, universe = 1, owner = :o, target_owner = :t, start_id = :s, end_id = :e, gained_metal = 30000, gained_crystal = 10000, gained_deuterium = 2000;',
-            [':o' => $bot['id'], ':t' => $target['id'], ':s' => $botPlanet['id'], ':e' => $targetPlanet['id']],
+            [
+                ':o' => $bot['id'],
+                ':t' => $target['id'],
+                ':s' => $botPlanet['id'],
+                ':e' => $targetPlanet['id'],
+            ],
         );
         $personality = ['_raid' => ['attacks' => [987654 => [
-            'id' => 987654, 'planet' => (int) $targetPlanet['id'], 'user' => (int) $target['id'], 'name' => 'victim', 'coords' => '7:1:8', 'is_bot' => true,
+            'id'     => 987654, 'planet' => (int) $targetPlanet['id'], 'user' => (int) $target['id'], 'name' => 'victim', 'coords' => '7:1:8', 'is_bot' => true,
             'impact' => $now - 30, 'settle_at' => $now - 15, 'state' => 'none', 'plan' => ['loot' => 25000.0],
         ]]]];
 
@@ -580,7 +731,12 @@ final class BotRaidTest extends GameTestCase
         $raids = self::container()->get(BotRaids::class);
         $botRow = $this->db->selectSingle('SELECT * FROM %%BOT_PLAYERS%% WHERE user_id = :u;', [':u' => $bot['id']]);
         $now = time();
-        $personality = ['_raid' => ['streak' => ['start' => $now - 600, 'until' => $now + 3600, 'hits' => 2, 'idle' => 0]]];
+        $personality = ['_raid' => ['streak' => [
+            'start' => $now - 600,
+            'until' => $now + 3600,
+            'hits'  => 2,
+            'idle'  => 0,
+        ]]];
         $session = ['left' => 3, 'raid' => false];
         $settings = $this->settings();
 
@@ -613,7 +769,7 @@ final class BotRaidTest extends GameTestCase
         $this->assertGreaterThan($defaults['shift_worker']['settings']['raid_chance'], $defaults['jobless']['settings']['raid_chance']);
 
         $n = $profiles->normalizeSettings([
-            'raid_enabled' => false, 'raid_chance' => 500, 'scout_range' => 0, 'min_profit_ratio' => -3, 'relentless_minutes' => [900, 20],
+            'raid_enabled'        => false, 'raid_chance' => 500, 'scout_range' => 0, 'min_profit_ratio' => -3, 'relentless_minutes' => [900, 20],
             'recall_check_chance' => -5, 'max_attacks_per_target_per_day' => 999, 'attack_bots' => 0, 'attack_humans' => 1, 'prefer_inactive' => 200,
         ]);
         $this->assertFalse($n['raid_enabled']);

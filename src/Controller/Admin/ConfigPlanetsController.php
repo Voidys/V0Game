@@ -192,7 +192,7 @@ class ConfigPlanetsController extends AbstractAdminController
         $mergedArray = $this->planetManager()->getPlanetDataPlanetConfig();
 
         return $this->render('admin/ConfigBodyPlanets.html.twig', [
-            'planet_data'  => $mergedArray,
+            'planet_data' => $mergedArray,
         ]);
     }
 }

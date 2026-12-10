@@ -55,7 +55,14 @@ final class MessagesAndCreatorTest extends GameTestCase
         $now = time();
         $this->db->insert(
             "INSERT INTO %%FLEETS%% (universe, mission, owner, target_owner, ship_amount, ships, start_ships, start_time, arrival_time, stay_time, return_time, start_id, end_id, end_galaxy, end_system, end_planet, end_type, status) VALUES (1, :m, :o, 0, 10, '202,10', '202,10', :t, :t, :t, :r, :p, 0, 1, 1, 16, 1, :s);",
-            [':m' => Mission::Expedition->value, ':o' => $user['id'], ':t' => $now - 100, ':r' => $now + 100, ':p' => $planet['id'], ':s' => FLEET_HOLD],
+            [
+                ':m' => Mission::Expedition->value,
+                ':o' => $user['id'],
+                ':t' => $now - 100,
+                ':r' => $now + 100,
+                ':p' => $planet['id'],
+                ':s' => FLEET_HOLD,
+            ],
         );
         $fleetId = $this->db->lastInsertId();
         $fleet = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE id = :id;', [':id' => $fleetId]);
@@ -64,7 +71,11 @@ final class MessagesAndCreatorTest extends GameTestCase
 
         $reports = (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS c FROM %%USERS_TO_MESSAGES%% um JOIN %%MESSAGES%% m ON m.message_id = um.message_id WHERE um.user_id = :u AND m.message_type IN (:e, :b);',
-            [':u' => $user['id'], ':e' => MessageType::Expedition->value, ':b' => MessageType::BattleReport->value],
+            [
+                ':u' => $user['id'],
+                ':e' => MessageType::Expedition->value,
+                ':b' => MessageType::BattleReport->value,
+            ],
             'c',
         );
         $this->assertGreaterThanOrEqual(1, $reports);

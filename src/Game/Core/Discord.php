@@ -23,8 +23,8 @@ class Discord
      */
     public function __construct(
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
-        ?HttpClientInterface $httpClient = null,
+        protected \App\Game\Core\Singleton      $state,
+        ?HttpClientInterface                    $httpClient = null,
     ) {
         $this->httpClient = $httpClient ?? HttpClient::create();
     }
@@ -132,11 +132,11 @@ class Discord
     public function buildPayload(string $message): string
     {
         return json_encode([
-            'content' => $message,
-            'username' => (string) $this->configs->get()->game_name,
-            'tts' => false,
+            'content'          => $message,
+            'username'         => (string) $this->configs->get()->game_name,
+            'tts'              => false,
             'allowed_mentions' => ['parse' => []],
-            'embeds' => [],
+            'embeds'           => [],
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 
@@ -152,9 +152,9 @@ class Discord
         try {
             $this->httpClient->request('POST', $webHookUrl, [
                 'max_redirects' => 0,
-                'timeout' => 5,
-                'headers' => ['Content-type' => 'application/json'],
-                'body' => $this->buildPayload($message),
+                'timeout'       => 5,
+                'headers'       => ['Content-type' => 'application/json'],
+                'body'          => $this->buildPayload($message),
             ])->getStatusCode();
         } catch (Throwable) {
             // webhook unreachable or invalid: nothing sensible left to report to

@@ -31,7 +31,11 @@ final class ChatModeration
         if (!$this->exists($universe, $id)) {
             return false;
         }
-        $this->db->update('UPDATE %%CHAT_MESSAGES%% SET `deleted` = 1, `deleted_by` = :by, `deleted_at` = :now WHERE `id` = :id;', [':by' => $moderatorId, ':now' => $now, ':id' => $id]);
+        $this->db->update('UPDATE %%CHAT_MESSAGES%% SET `deleted` = 1, `deleted_by` = :by, `deleted_at` = :now WHERE `id` = :id;', [
+            ':by'  => $moderatorId,
+            ':now' => $now,
+            ':id'  => $id,
+        ]);
         $this->closeReports($id, 'resolved', $moderatorId, $now);
 
         return true;
@@ -125,16 +129,33 @@ final class ChatModeration
         $heads = $this->db->select('SELECT r.`message_id`, MIN(r.`id`) AS first, COUNT(*) AS cnt FROM %%CHAT_REPORTS%% r
             INNER JOIN %%CHAT_MESSAGES%% m ON m.`id` = r.`message_id`
             WHERE r.`status` = \'open\' AND m.`universe` = :universe
-            GROUP BY r.`message_id` HAVING MIN(r.`id`) > :after ORDER BY first ASC LIMIT ' . (self::MAX_REPORTED + 1) . ';', [':universe' => $universe, ':after' => $after]);
+            GROUP BY r.`message_id` HAVING MIN(r.`id`) > :after ORDER BY first ASC LIMIT ' . (self::MAX_REPORTED + 1) . ';', [
+            ':universe' => $universe,
+            ':after'    => $after,
+        ]);
         $next = null;
         if (count($heads) > self::MAX_REPORTED) {
             $heads = array_slice($heads, 0, self::MAX_REPORTED);
             $next = (int) $heads[self::MAX_REPORTED - 1]['first'];
         }
         if ($heads === []) {
-            return ['items' => [], 'next' => null];
+            return [
+                'items' => [],
+                'next'  => null,
+            ];
         }
 
+        return ['items' => $this->loadReportedItems($heads), 'next' => $next];
+    }
+
+    /**
+     * Loads the open reports, message rows and neighbour context for one page of reported message heads.
+     *
+     * @param list<array<string, mixed>> $heads
+     * @return list<array{first: int, count: int, message: array<string, mixed>, reports: list<array<string, mixed>>, before: list<array<string, mixed>>, after: list<array<string, mixed>>}>
+     */
+    private function loadReportedItems(array $heads): array
+    {
         $ids = array_map(static fn(array $head): int => (int) $head['message_id'], $heads);
         $reports = $this->db->select('SELECT r.*, u.`username` AS reporter FROM %%CHAT_REPORTS%% r LEFT JOIN %%USERS%% u ON u.`id` = r.`reporter_id`
             WHERE r.`status` = \'open\' AND r.`message_id` IN (' . implode(', ', $ids) . ') ORDER BY r.`id` ASC;');
@@ -157,22 +178,25 @@ final class ChatModeration
                 continue;
             }
             $items[] = [
-                'first' => (int) $head['first'],
-                'count' => (int) $head['cnt'],
+                'first'   => (int) $head['first'],
+                'count'   => (int) $head['cnt'],
                 'message' => $messages[$id],
                 'reports' => $byMessage[$id] ?? [],
-                'before' => array_reverse($context[$id]['before'] ?? []),
-                'after' => $context[$id]['after'] ?? [],
+                'before'  => array_reverse($context[$id]['before'] ?? []),
+                'after'   => $context[$id]['after'] ?? [],
             ];
         }
 
-        return ['items' => $items, 'next' => $next];
+        return $items;
     }
 
     /** @return bool true when the message exists in the universe */
     private function exists(int $universe, int $id): bool
     {
-        return (bool) $this->db->selectSingle('SELECT `id` FROM %%CHAT_MESSAGES%% WHERE `id` = :id AND `universe` = :universe;', [':id' => $id, ':universe' => $universe], 'id');
+        return (bool) $this->db->selectSingle('SELECT `id` FROM %%CHAT_MESSAGES%% WHERE `id` = :id AND `universe` = :universe;', [
+            ':id'       => $id,
+            ':universe' => $universe,
+        ], 'id');
     }
 
     private function closeReports(int $messageId, string $status, int $moderatorId, int $now): void
@@ -195,7 +219,10 @@ final class ChatModeration
         $params = [];
         $n = 0;
         foreach ($messages as $id => $message) {
-            foreach (['before' => ['<', 'DESC'], 'after' => ['>', 'ASC']] as $side => [$operator, $order]) {
+            foreach ([
+                'before' => ['<', 'DESC'],
+                'after'  => ['>', 'ASC'],
+            ] as $side => [$operator, $order]) {
                 $parts[] = '(SELECT ' . $id . ' AS `ctx_id`, \'' . $side . '\' AS `ctx_side`, `id`, `username`, `ally_tag`, `message`, `created_at`, `deleted` FROM %%CHAT_MESSAGES%%
                     WHERE `universe` = :u' . $n . ' AND `channel` = :c' . $n . ' AND `id` ' . $operator . ' ' . $id . ' ORDER BY `id` ' . $order . ' LIMIT ' . self::CONTEXT . ')';
                 $params[':u' . $n] = (int) $message['universe'];

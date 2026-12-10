@@ -35,9 +35,30 @@ final class InstallService
 
     /** Speed presets: multipliers of the universe settings (stored x 2500 for the "int_multiply_2500" fields). */
     public const SPEED_PRESETS = [
-        'classic' => ['building_speed' => 1, 'shipyard_speed' => 1, 'research_speed' => 1, 'fleet_speed' => 1, 'resource_multiplier' => 1, 'storage_multiplier' => 1],
-        'fast' => ['building_speed' => 3, 'shipyard_speed' => 3, 'research_speed' => 3, 'fleet_speed' => 2, 'resource_multiplier' => 3, 'storage_multiplier' => 2],
-        'blitz' => ['building_speed' => 10, 'shipyard_speed' => 10, 'research_speed' => 10, 'fleet_speed' => 5, 'resource_multiplier' => 10, 'storage_multiplier' => 5],
+        'classic' => [
+            'building_speed'      => 1,
+            'shipyard_speed'      => 1,
+            'research_speed'      => 1,
+            'fleet_speed'         => 1,
+            'resource_multiplier' => 1,
+            'storage_multiplier'  => 1,
+        ],
+        'fast' => [
+            'building_speed'      => 3,
+            'shipyard_speed'      => 3,
+            'research_speed'      => 3,
+            'fleet_speed'         => 2,
+            'resource_multiplier' => 3,
+            'storage_multiplier'  => 2,
+        ],
+        'blitz' => [
+            'building_speed'      => 10,
+            'shipyard_speed'      => 10,
+            'research_speed'      => 10,
+            'fleet_speed'         => 5,
+            'resource_multiplier' => 10,
+            'storage_multiplier'  => 5,
+        ],
     ];
 
     public const MIN_PASSWORD_LENGTH = 8;
@@ -61,13 +82,13 @@ final class InstallService
     private readonly string $root;
 
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
         #[Autowire(lazy: true)]
-        private BotSpawner $botSpawner,
+        private BotSpawner     $botSpawner,
         #[Autowire(param: 'kernel.project_dir')]
-        string $projectDir,
+        string                 $projectDir,
     ) {
         $this->root = rtrim($projectDir, '/') . '/';
     }
@@ -158,7 +179,12 @@ final class InstallService
         $LNG = $this->lng($locale);
         $checks = [];
         $add = static function (string $label, bool $ok, string $detail = '', bool $required = true) use (&$checks): void {
-            $checks[] = ['label' => $label, 'ok' => $ok, 'detail' => $detail, 'required' => $required];
+            $checks[] = [
+                'label'    => $label,
+                'ok'       => $ok,
+                'detail'   => $detail,
+                'required' => $required,
+            ];
         };
 
         $add('PHP ≥ 8.2', version_compare(PHP_VERSION, '8.2.0', '>='), 'v' . PHP_VERSION);
@@ -201,12 +227,12 @@ final class InstallService
         $code = (int) ($e->errorInfo[1] ?? $e->getCode());
         $message = $e->getMessage();
         $hint = match (true) {
-            $code === 1045 || str_contains($message, 'Access denied') => $LNG['ins_err_access_denied'],
-            $code === 1049 || str_contains($message, 'Unknown database') => $LNG['ins_err_unknown_db'],
-            $code === 1044 => $LNG['ins_err_no_privilege'],
-            $code === 2002 && str_contains($message, 'No such file') => $LNG['ins_err_socket'],
+            $code === 1045 || str_contains($message, 'Access denied')                                                                                                                       => $LNG['ins_err_access_denied'],
+            $code === 1049 || str_contains($message, 'Unknown database')                                                                                                                    => $LNG['ins_err_unknown_db'],
+            $code === 1044                                                                                                                                                                  => $LNG['ins_err_no_privilege'],
+            $code === 2002 && str_contains($message, 'No such file')                                                                                                                        => $LNG['ins_err_socket'],
             in_array($code, [2002, 2003, 2005, 2006], true) || str_contains($message, 'getaddrinfo') || str_contains($message, 'Connection refused') || str_contains($message, 'timed out') => $LNG->format('ins_err_unreachable', $host),
-            default => $LNG['step2_db_con_fail'],
+            default                                                                                                                                                                         => $LNG['step2_db_con_fail'],
         };
 
         return $hint . ' (' . $LNG['ins_err_technical'] . ': ' . $message . ')';
@@ -231,40 +257,59 @@ final class InstallService
 
         $checks = [];
         $result = static function (bool $passed) use (&$checks, &$migrationpw, &$generated): array {
-            return ['checks' => $checks, 'passed' => $passed, 'migrationpw' => $migrationpw, 'generated' => $generated];
+            return [
+                'checks'      => $checks,
+                'passed'      => $passed,
+                'migrationpw' => $migrationpw,
+                'generated'   => $generated,
+            ];
         };
         $fail = static function (string $label, string $detail, string $field = '') use (&$checks, $result): array {
-            $checks[] = ['label' => $label, 'ok' => false, 'detail' => $detail, 'field' => $field];
+            $checks[] = [
+                'label'  => $label,
+                'ok'     => false,
+                'detail' => $detail,
+                'field'  => $field,
+            ];
 
             return $result(false);
         };
-        if ($failed = $this->checkDatabaseInput($form, $migrationpw, $locale, $checks, $fail)) {
-            return $failed;
-        }
-
-        if ($failed = $this->checkServerConnection($form, $password, $locale, $checks, $fail, $pdo, $version)) {
-            return $failed;
-        }
-
-        if ($failed = $this->checkDatabaseExists($pdo, $form, $locale, $checks, $fail)) {
-            return $failed;
-        }
-
-        if ($failed = $this->checkNoGameTables($pdo, $form, $locale, $checks, $fail)) {
-            return $failed;
-        }
-
-        if ($failed = $this->writeGameConfig($form, $password, $migrationpw, $locale, $checks, $fail)) {
-            return $failed;
-        }
-
-        if ($failed = $this->writeEnvLocalFile($form, $password, $version, $baseUrl, $locale, $checks, $fail)) {
+        if ($failed = $this->runDatabaseChecks($form, $password, $migrationpw, $locale, $baseUrl, $checks, $fail)) {
             return $failed;
         }
 
         $this->finishDatabaseStep($generated, $migrationpw);
 
         return $result(true);
+    }
+
+    /**
+     * Runs the ordered database validation, connection, creation and config-file steps; returns the first failure or null.
+     *
+     * @param array<string, mixed> $form
+     * @param list<array{label: string, ok: bool, detail: string, field?: string}> $checks
+     * @param \Closure(string, string, string=): array<string, mixed> $fail
+     * @return array<string, mixed>|null
+     */
+    private function runDatabaseChecks(array $form, string $password, string $migrationpw, string $locale, string $baseUrl, array &$checks, \Closure $fail): ?array
+    {
+        if ($failed = $this->checkDatabaseInput($form, $migrationpw, $locale, $checks, $fail)) {
+            return $failed;
+        }
+        if ($failed = $this->checkServerConnection($form, $password, $locale, $checks, $fail, $pdo, $version)) {
+            return $failed;
+        }
+        if ($failed = $this->checkDatabaseExists($pdo, $form, $locale, $checks, $fail)) {
+            return $failed;
+        }
+        if ($failed = $this->checkNoGameTables($pdo, $form, $locale, $checks, $fail)) {
+            return $failed;
+        }
+        if ($failed = $this->writeGameConfig($form, $password, $migrationpw, $locale, $checks, $fail)) {
+            return $failed;
+        }
+
+        return $this->writeEnvLocalFile($form, $password, $version, $baseUrl, $locale, $checks, $fail);
     }
 
     /**
@@ -300,7 +345,7 @@ final class InstallService
      * not already installed). On success appends the OK check.
      *
      * @param list<array{label: string, ok: bool, detail: string}> $checks collected checks (appended to)
-     * @param \Closure(string, string, string=): array $fail records a failed check and builds the failure result
+     * @param \Closure(string, string, string=): array<string, mixed> $fail records a failed check and builds the failure result
      * @param array<string, mixed> $fail
      * @param array<string, mixed> $form
      * @return array<mixed>|null the failure result, null when the step passed
@@ -310,14 +355,14 @@ final class InstallService
         $LNG = $this->lng($locale);
 
         [$field, $invalid] = match (true) {
-            $form['host'] === '' => ['host', $LNG['ins_db_no_host']],
-            $form['dbname'] === '' => ['dbname', $LNG['step2_db_no_dbname']],
-            !preg_match('/^[A-Za-z0-9_\-]{1,64}$/', $form['dbname']) => ['dbname', $LNG['ins_db_name_invalid']],
-            strlen($form['prefix']) > 36 => ['prefix', $LNG['step2_db_too_long']],
+            $form['host'] === ''                                       => ['host', $LNG['ins_db_no_host']],
+            $form['dbname'] === ''                                     => ['dbname', $LNG['step2_db_no_dbname']],
+            !preg_match('/^[A-Za-z0-9_\-]{1,64}$/', $form['dbname'])   => ['dbname', $LNG['ins_db_name_invalid']],
+            strlen($form['prefix']) > 36                               => ['prefix', $LNG['step2_db_too_long']],
             !preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $form['prefix']) => ['prefix', $LNG['step2_prefix_invalid']],
-            preg_match('/[\r\n\'"\\\\$]/', $migrationpw) === 1 => ['migrationpw', $LNG['ins_migrationpw_invalid']],
-            $this->isInstalled() => ['', $LNG['step2_config_exists']],
-            default => ['', null],
+            preg_match('/[\r\n\'"\\\\$]/', $migrationpw) === 1         => ['migrationpw', $LNG['ins_migrationpw_invalid']],
+            $this->isInstalled()                                       => ['', $LNG['step2_config_exists']],
+            default                                                    => ['', null],
         };
         if ($invalid !== null) {
             return $fail($LNG['ins_check_input'], $invalid, $field);
@@ -331,7 +376,7 @@ final class InstallService
      * Install step "server": connects with the form values and reads the server version.
      *
      * @param list<array{label: string, ok: bool, detail: string}> $checks collected checks (appended to)
-     * @param \Closure(string, string, string=): array $fail records a failed check and builds the failure result
+     * @param \Closure(string, string, string=): array<string, mixed> $fail records a failed check and builds the failure result
      * @param PDO|null $pdo set to the connection on success (out parameter)
      * @param string|null $version set to the server version on success (out parameter)
      * @param array<string, mixed> $fail
@@ -360,7 +405,7 @@ final class InstallService
      * Install step "database": the database must exist or is created when `createdb` is set.
      *
      * @param list<array{label: string, ok: bool, detail: string}> $checks collected checks (appended to)
-     * @param \Closure(string, string, string=): array $fail records a failed check and builds the failure result
+     * @param \Closure(string, string, string=): array<string, mixed> $fail records a failed check and builds the failure result
      * @param array<string, mixed> $fail
      * @param array<string, mixed> $form
      * @return array<mixed>|null the failure result, null when the step passed
@@ -393,7 +438,7 @@ final class InstallService
      * Install step "free of game tables": no table with the prefix may exist in the database yet.
      *
      * @param list<array{label: string, ok: bool, detail: string}> $checks collected checks (appended to)
-     * @param \Closure(string, string, string=): array $fail records a failed check and builds the failure result
+     * @param \Closure(string, string, string=): array<string, mixed> $fail records a failed check and builds the failure result
      * @param array<string, mixed> $fail
      * @param array<string, mixed> $form
      * @return array<mixed>|null the failure result, null when the step passed
@@ -419,7 +464,7 @@ final class InstallService
      * salt; mode 0640 because it holds secrets).
      *
      * @param list<array{label: string, ok: bool, detail: string}> $checks collected checks (appended to)
-     * @param \Closure(string, string, string=): array $fail records a failed check and builds the failure result
+     * @param \Closure(string, string, string=): array<string, mixed> $fail records a failed check and builds the failure result
      * @param array<string, mixed> $fail
      * @param array<string, mixed> $form
      * @return array<mixed>|null the failure result, null when the step passed
@@ -455,7 +500,7 @@ final class InstallService
      * environment defaults and, when given, DEFAULT_URI. A failed write removes config/game.php again.
      *
      * @param list<array{label: string, ok: bool, detail: string}> $checks collected checks (appended to)
-     * @param \Closure(string, string, string=): array $fail records a failed check and builds the failure result
+     * @param \Closure(string, string, string=): array<string, mixed> $fail records a failed check and builds the failure result
      * @param array<string, mixed> $fail
      * @param array<string, mixed> $form
      * @return array<mixed>|null the failure result, null when the step passed
@@ -563,11 +608,11 @@ final class InstallService
         $LNG = $this->lng($locale);
 
         return [
-            'tables' => $LNG['ins_task_tables'],
+            'tables'     => $LNG['ins_task_tables'],
             'migrations' => $LNG['ins_task_migrations'],
-            'config' => $LNG['ins_task_config'],
-            'universe' => $LNG['ins_task_universe'],
-            'images' => $LNG['ins_task_images'],
+            'config'     => $LNG['ins_task_config'],
+            'universe'   => $LNG['ins_task_universe'],
+            'images'     => $LNG['ins_task_images'],
         ];
     }
 
@@ -614,7 +659,7 @@ final class InstallService
         $schemaGlobal = new ConfigFieldSchema(ConfigFieldSchema::CONFIG_TYPE_BASIC, $this->state, $this->configs);
         foreach ($schemaGlobal->getAllFields() as $fieldName => $fieldConfig) {
             $db->insert('INSERT INTO %%CONFIG%% (`key`, `value`) VALUES (:key, :value);', [
-                ':key' => $fieldName,
+                ':key'   => $fieldName,
                 ':value' => $fieldName === 'version' ? $installVersion : ($fieldConfig['default'] ?? ''),
             ]);
         }
@@ -627,15 +672,15 @@ final class InstallService
         $schemaUni = new ConfigFieldSchema(ConfigFieldSchema::CONFIG_TYPE_UNI, $this->state, $this->configs);
         foreach ($schemaUni->getAllFields() as $fieldName => $fieldConfig) {
             $db->insert('INSERT INTO %%CONFIG_UNIVERSE%% (`uni`, `key`, `value`) VALUES (:uni, :key, :value);', [
-                ':uni' => 1,
-                ':key' => $fieldName,
+                ':uni'   => 1,
+                ':key'   => $fieldName,
                 ':value' => $fieldName === 'uni_name' ? $LNG['fcm_universe'] . ' 1' : ($fieldConfig['default'] ?? ''),
             ]);
         }
         foreach ($this->state->modules as $moduleKey => $moduleName) {
             $db->insert('INSERT INTO %%CONFIG_UNIVERSE_MODULES%% (`uni`, `module`, `module_name`, `state`) VALUES (:uni, :module, :module_name, :state)', [
-                ':uni' => 1,
-                ':module' => $moduleKey,
+                ':uni'         => 1,
+                ':module'      => $moduleKey,
                 ':module_name' => $moduleName,
                 // the chat is opt-in (see applyChatSettings())
                 ':state' => $moduleKey === MODULE_CHAT ? 0 : 1,
@@ -655,33 +700,33 @@ final class InstallService
     {
         $LNG = $this->lng($locale);
         $values = [
-            'game_name' => trim((string) ($input['game_name'] ?? 'V0Game')),
+            'game_name'     => trim((string) ($input['game_name'] ?? 'V0Game')),
             'default_theme' => (string) ($input['default_theme'] ?? DEFAULT_THEME),
-            'uni_name' => trim((string) ($input['uni_name'] ?? '')),
-            'language' => (string) ($input['language'] ?? $locale),
-            'timezone' => (string) ($input['timezone'] ?? $this->defaultTimezone()),
-            'speed' => (string) ($input['speed'] ?? 'classic'),
-            'registration' => (string) ($input['registration'] ?? 'open'),
-            'mail' => !empty($input['mail']),
-            'bots' => (int) ($input['bots'] ?? 0),
-            'update_check' => array_key_exists('update_check', $input) ? !empty($input['update_check']) : true,
-            'discord_url' => trim((string) ($input['discord_url'] ?? '')),
+            'uni_name'      => trim((string) ($input['uni_name'] ?? '')),
+            'language'      => (string) ($input['language'] ?? $locale),
+            'timezone'      => (string) ($input['timezone'] ?? $this->defaultTimezone()),
+            'speed'         => (string) ($input['speed'] ?? 'classic'),
+            'registration'  => (string) ($input['registration'] ?? 'open'),
+            'mail'          => !empty($input['mail']),
+            'bots'          => (int) ($input['bots'] ?? 0),
+            'update_check'  => array_key_exists('update_check', $input) ? !empty($input['update_check']) : true,
+            'discord_url'   => trim((string) ($input['discord_url'] ?? '')),
         ];
         if ($values['uni_name'] === '') {
             $values['uni_name'] = $LNG['fcm_universe'] . ' 1';
         }
 
         [$field, $error] = match (true) {
-            $values['game_name'] === '' || mb_strlen($values['game_name']) > 64 => ['game_name', $LNG['ins_game_name_invalid']],
-            !isset(Theme::getAvailableCssThemes()[$values['default_theme']]) => ['default_theme', $LNG['ins_theme_invalid']],
-            mb_strlen($values['uni_name']) > 60 => ['uni_name', $LNG['ins_uni_name_invalid']],
-            !array_key_exists($values['language'], $this->allowedLanguages()) => ['language', $LNG['ins_language_invalid']],
-            !in_array($values['timezone'], $this->timezones(), true) => ['timezone', $LNG['ins_timezone_invalid']],
-            !isset(self::SPEED_PRESETS[$values['speed']]) => ['speed', $LNG['ins_speed_invalid']],
-            !in_array($values['registration'], ['open', 'closed'], true) => ['registration', $LNG['ins_registration_invalid']],
-            $values['bots'] < 0 || $values['bots'] > 50 => ['bots', $LNG['ins_bots_invalid']],
+            $values['game_name'] === '' || mb_strlen($values['game_name']) > 64                                             => ['game_name', $LNG['ins_game_name_invalid']],
+            !isset(Theme::getAvailableCssThemes()[$values['default_theme']])                                                => ['default_theme', $LNG['ins_theme_invalid']],
+            mb_strlen($values['uni_name']) > 60                                                                             => ['uni_name', $LNG['ins_uni_name_invalid']],
+            !array_key_exists($values['language'], $this->allowedLanguages())                                               => ['language', $LNG['ins_language_invalid']],
+            !in_array($values['timezone'], $this->timezones(), true)                                                        => ['timezone', $LNG['ins_timezone_invalid']],
+            !isset(self::SPEED_PRESETS[$values['speed']])                                                                   => ['speed', $LNG['ins_speed_invalid']],
+            !in_array($values['registration'], ['open', 'closed'], true)                                                    => ['registration', $LNG['ins_registration_invalid']],
+            $values['bots'] < 0 || $values['bots'] > 50                                                                     => ['bots', $LNG['ins_bots_invalid']],
             $values['discord_url'] !== '' && \App\Game\Alliance\AllianceText::httpUrlOrEmpty($values['discord_url']) === '' => ['discord_url', $LNG['ins_discord_url_invalid']],
-            default => ['', null],
+            default                                                                                                         => ['', null],
         };
 
         return ['error' => $error, 'field' => $field, 'values' => $values];
@@ -698,15 +743,24 @@ final class InstallService
         $this->db->insert($global, [':key' => 'game_name', ':value' => $values['game_name']]);
         $this->db->insert($global, [':key' => 'default_theme', ':value' => $values['default_theme']]);
         $this->db->insert($global, [':key' => 'timezone', ':value' => $values['timezone']]);
-        $this->db->insert($global, [':key' => 'mail_active', ':value' => $values['mail'] ? '1' : '0']);
-        $this->db->insert($global, [':key' => 'update_check', ':value' => ($values['update_check'] ?? true) ? '1' : '0']);
-        $this->db->insert($global, [':key' => 'discord_url', ':value' => \App\Game\Alliance\AllianceText::httpUrlOrEmpty((string) ($values['discord_url'] ?? ''))]);
+        $this->db->insert($global, [
+            ':key'   => 'mail_active',
+            ':value' => $values['mail'] ? '1' : '0',
+        ]);
+        $this->db->insert($global, [
+            ':key'   => 'update_check',
+            ':value' => ($values['update_check'] ?? true) ? '1' : '0',
+        ]);
+        $this->db->insert($global, [
+            ':key'   => 'discord_url',
+            ':value' => \App\Game\Alliance\AllianceText::httpUrlOrEmpty((string) ($values['discord_url'] ?? '')),
+        ]);
 
         $universe = [
             'uni_name' => $values['uni_name'],
-            'lang' => $values['language'],
+            'lang'     => $values['language'],
             // 0 = registration open + game open, 3 = registration closed + game open
-            'uni_status' => $values['registration'] === 'open' ? '0' : '3',
+            'uni_status'   => $values['registration'] === 'open' ? '0' : '3',
             'bots_enabled' => $values['bots'] > 0 ? '1' : '0',
         ];
         foreach (self::SPEED_PRESETS[$values['speed']] as $key => $multiplier) {
@@ -723,7 +777,11 @@ final class InstallService
     }
 
     /** Chat filter keys (universe config) the installer offers; the rest keeps the schema defaults. */
-    public const CHAT_DEFAULTS = ['chat' => false, 'chat_global' => true, 'chat_block_links' => true];
+    public const CHAT_DEFAULTS = [
+        'chat'             => false,
+        'chat_global'      => true,
+        'chat_block_links' => true,
+    ];
 
     /**
      * Writes the chat choice to universe 1: module MODULE_CHAT on/off, `chat_global_enabled` and `chat_block_links`
@@ -754,21 +812,21 @@ final class InstallService
      * for the form field (`feature_<code>`) and the label keys `ins_feat_<code>` / `ins_feat_<code>_info`.
      */
     public const ENGAGEMENT_FEATURES = [
-        'events' => 'events_enabled',
-        'catchup' => 'catchup_enabled',
-        'contracts' => 'contracts_enabled',
-        'alliance_goals' => 'alliance_goals_enabled',
-        'returning' => 'returning_enabled',
-        'seasons' => 'seasons_enabled',
-        'cosmetics' => 'cosmetics_enabled',
-        'bounties' => 'bounties_enabled',
-        'alliance_wars' => 'alliance_wars_enabled',
-        'battle_feed' => 'battle_feed_enabled',
-        'derelicts' => 'derelicts_enabled',
-        'mothership' => 'mothership_enabled',
+        'events'             => 'events_enabled',
+        'catchup'            => 'catchup_enabled',
+        'contracts'          => 'contracts_enabled',
+        'alliance_goals'     => 'alliance_goals_enabled',
+        'returning'          => 'returning_enabled',
+        'seasons'            => 'seasons_enabled',
+        'cosmetics'          => 'cosmetics_enabled',
+        'bounties'           => 'bounties_enabled',
+        'alliance_wars'      => 'alliance_wars_enabled',
+        'battle_feed'        => 'battle_feed_enabled',
+        'derelicts'          => 'derelicts_enabled',
+        'mothership'         => 'mothership_enabled',
         'expedition_stories' => 'expedition_stories_enabled',
-        'relics' => 'relics_enabled',
-        'lyra' => 'lyra_enabled',
+        'relics'             => 'relics_enabled',
+        'lyra'               => 'lyra_enabled',
     ];
 
     /**
@@ -781,7 +839,10 @@ final class InstallService
     {
         $sql = 'INSERT INTO %%CONFIG_UNIVERSE%% (`uni`, `key`, `value`) VALUES (1, :key, :value) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);';
         foreach (self::ENGAGEMENT_FEATURES as $code => $key) {
-            $this->db->insert($sql, [':key' => $key, ':value' => !empty($features[$code]) ? '1' : '0']);
+            $this->db->insert($sql, [
+                ':key'   => $key,
+                ':value' => !empty($features[$code]) ? '1' : '0',
+            ]);
         }
         $this->configs->invalidateCache();
         if ($this->configs->isLoaded()) {
@@ -814,14 +875,14 @@ final class InstallService
     {
         $LNG = $this->lng($locale);
         $values = [
-            'active' => !empty($input['active']),
-            'method' => (int) ($input['method'] ?? 0) === 2 ? 2 : 0,
-            'from' => trim((string) ($input['from'] ?? '')),
-            'host' => trim((string) ($input['host'] ?? '')),
-            'port' => trim((string) ($input['port'] ?? '')),
+            'active'     => !empty($input['active']),
+            'method'     => (int) ($input['method'] ?? 0) === 2 ? 2 : 0,
+            'from'       => trim((string) ($input['from'] ?? '')),
+            'host'       => trim((string) ($input['host'] ?? '')),
+            'port'       => trim((string) ($input['port'] ?? '')),
             'encryption' => (string) ($input['encryption'] ?? ''),
-            'user' => trim((string) ($input['user'] ?? '')),
-            'password' => (string) ($input['password'] ?? ''),
+            'user'       => trim((string) ($input['user'] ?? '')),
+            'password'   => (string) ($input['password'] ?? ''),
             'user_valid' => !empty($input['active']) && !empty($input['user_valid']),
         ];
         if (!in_array($values['encryption'], ['', 'ssl', 'tls'], true)) {
@@ -831,10 +892,10 @@ final class InstallService
 
         $error = match (true) {
             $values['active'] && !filter_var($values['from'], FILTER_VALIDATE_EMAIL) => $LNG['ins_mail_from_invalid'],
-            $smtp && $values['host'] === '' => $LNG['ins_mail_host_required'],
-            $smtp && !$this->isPort($values['port']) => $LNG['ins_mail_port_invalid'],
-            $values['port'] !== '' && !$this->isPort($values['port']) => $LNG['ins_mail_port_invalid'],
-            default => null,
+            $smtp && $values['host'] === ''                                          => $LNG['ins_mail_host_required'],
+            $smtp && !$this->isPort($values['port'])                                 => $LNG['ins_mail_port_invalid'],
+            $values['port'] !== '' && !$this->isPort($values['port'])                => $LNG['ins_mail_port_invalid'],
+            default                                                                  => null,
         };
 
         return ['error' => $error, 'values' => $values];
@@ -854,15 +915,27 @@ final class InstallService
     public function applyMailSettings(array $values): void
     {
         $global = 'INSERT INTO %%CONFIG%% (`key`, `value`) VALUES (:key, :value) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);';
-        $this->db->insert($global, [':key' => 'mail_active', ':value' => !empty($values['active']) ? '1' : '0']);
+        $this->db->insert($global, [
+            ':key'   => 'mail_active',
+            ':value' => !empty($values['active']) ? '1' : '0',
+        ]);
         // e-mail activation needs working mail: off with mail off or skipped
-        $this->db->insert($global, [':key' => 'user_valid', ':value' => !empty($values['active']) && !empty($values['user_valid']) ? '1' : '0']);
+        $this->db->insert($global, [
+            ':key'   => 'user_valid',
+            ':value' => !empty($values['active']) && !empty($values['user_valid']) ? '1' : '0',
+        ]);
         if (!empty($values['active'])) {
-            $this->db->insert($global, [':key' => 'mail_use', ':value' => (string) $values['method']]);
+            $this->db->insert($global, [
+                ':key'   => 'mail_use',
+                ':value' => (string) $values['method'],
+            ]);
             $this->db->insert($global, [':key' => 'smtp_sendmail', ':value' => $values['from']]);
             $this->db->insert($global, [':key' => 'smtp_ssl', ':value' => $values['encryption']]);
             $this->db->insert($global, [':key' => 'smtp_host', ':value' => $values['host']]);
-            $this->db->insert($global, [':key' => 'smtp_port', ':value' => (string) (int) $values['port']]);
+            $this->db->insert($global, [
+                ':key'   => 'smtp_port',
+                ':value' => (string) (int) $values['port'],
+            ]);
             $this->db->insert($global, [':key' => 'smtp_user', ':value' => $values['user']]);
             $this->db->insert($global, [':key' => 'smtp_pass', ':value' => $values['password']]);
         }
@@ -929,18 +1002,18 @@ final class InstallService
     {
         $LNG = $this->lng($locale);
         $values = [
-            'privacy_region' => (string) ($input['privacy_region'] ?? 'eu'),
-            'rules_default' => (string) ($input['rules_default'] ?? 'default'),
-            'cookie_consent' => !empty($input['cookie_consent']),
-            'disclamer_mail' => trim((string) ($input['disclamer_mail'] ?? '')),
+            'privacy_region'    => (string) ($input['privacy_region'] ?? 'eu'),
+            'rules_default'     => (string) ($input['rules_default'] ?? 'default'),
+            'cookie_consent'    => !empty($input['cookie_consent']),
+            'disclamer_mail'    => trim((string) ($input['disclamer_mail'] ?? '')),
             'disclamer_address' => trim((string) ($input['disclamer_address'] ?? '')),
         ];
 
         $error = match (true) {
-            !in_array($values['privacy_region'], ['eu', 'other'], true) => $LNG['ins_legal_region_invalid'],
-            !in_array($values['rules_default'], ['default', 'blank'], true) => $LNG['ins_legal_rules_invalid'],
+            !in_array($values['privacy_region'], ['eu', 'other'], true)                                                           => $LNG['ins_legal_region_invalid'],
+            !in_array($values['rules_default'], ['default', 'blank'], true)                                                       => $LNG['ins_legal_rules_invalid'],
             $values['disclamer_mail'] !== '' && !filter_var(html_entity_decode($values['disclamer_mail']), FILTER_VALIDATE_EMAIL) => $LNG['ins_imprint_mail_invalid'],
-            default => null,
+            default                                                                                                               => null,
         };
 
         return ['error' => $error, 'values' => $values];
@@ -954,11 +1027,26 @@ final class InstallService
     public function applyLegalSettings(array $values): void
     {
         $global = 'INSERT INTO %%CONFIG%% (`key`, `value`) VALUES (:key, :value) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`);';
-        $this->db->insert($global, [':key' => 'privacy_region', ':value' => $values['privacy_region']]);
-        $this->db->insert($global, [':key' => 'rules_default', ':value' => $values['rules_default'] === 'default' ? '1' : '0']);
-        $this->db->insert($global, [':key' => 'cookie_consent', ':value' => !empty($values['cookie_consent']) ? '1' : '0']);
-        $this->db->insert($global, [':key' => 'disclamer_mail', ':value' => (string) ($values['disclamer_mail'] ?? '')]);
-        $this->db->insert($global, [':key' => 'disclamer_address', ':value' => (string) ($values['disclamer_address'] ?? '')]);
+        $this->db->insert($global, [
+            ':key'   => 'privacy_region',
+            ':value' => $values['privacy_region'],
+        ]);
+        $this->db->insert($global, [
+            ':key'   => 'rules_default',
+            ':value' => $values['rules_default'] === 'default' ? '1' : '0',
+        ]);
+        $this->db->insert($global, [
+            ':key'   => 'cookie_consent',
+            ':value' => !empty($values['cookie_consent']) ? '1' : '0',
+        ]);
+        $this->db->insert($global, [
+            ':key'   => 'disclamer_mail',
+            ':value' => (string) ($values['disclamer_mail'] ?? ''),
+        ]);
+        $this->db->insert($global, [
+            ':key'   => 'disclamer_address',
+            ':value' => (string) ($values['disclamer_address'] ?? ''),
+        ]);
         $this->configs->invalidateCache();
         if ($this->configs->isLoaded()) {
             $this->configs->reload();

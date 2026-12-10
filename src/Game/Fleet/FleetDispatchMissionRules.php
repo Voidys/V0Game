@@ -59,8 +59,8 @@ trait FleetDispatchMissionRules
                     WHERE `id` NOT IN (SELECT `id` FROM %%BUDDY_REQUEST%% WHERE %%BUDDY_REQUEST%%.`id` = %%BUDDY%%.`id`) 
                       AND ((`owner` = :ownerID AND `sender` = :userID) OR (`owner` = :userID AND `sender` = :ownerID));";
                 $buddy = $db->selectSingle($sql, [
-                    ':ownerID'  => $this->targetPlayerData['id'],
-                    ':userID'   => $this->state->USER['id'],
+                    ':ownerID' => $this->targetPlayerData['id'],
+                    ':userID'  => $this->state->USER['id'],
                 ], 'state');
 
                 if ($buddy == 0) {
@@ -74,21 +74,21 @@ trait FleetDispatchMissionRules
                 FROM %%FLEETS%%
                 WHERE `end_id` = :planetID AND `mission` = :mission AND `status` IN (:stateOutward, :stateHold);";
             $fleetCount = $db->selectSingle($sql, [
-                ':planetID' => $this->targetPlanetData['id'],
-                ':mission'  => Mission::Hold->value,
+                ':planetID'     => $this->targetPlanetData['id'],
+                ':mission'      => Mission::Hold->value,
                 ':stateOutward' => FLEET_OUTWARD,
-                ':stateHold' => FLEET_HOLD,
+                ':stateHold'    => FLEET_HOLD,
             ], "anz");
 
             $sql = "SELECT COUNT(DISTINCT `owner`) AS anz FROM %%FLEETS%%
                 WHERE `end_id` = :planetID AND `mission` = :mission AND `status` IN (:stateOutward, :stateHold)
                   AND `owner` != :userID;";
             $playerCount = $db->selectSingle($sql, [
-                ':planetID' => $this->targetPlanetData['id'],
-                ':mission'  => Mission::Hold->value,
+                ':planetID'     => $this->targetPlanetData['id'],
+                ':mission'      => Mission::Hold->value,
                 ':stateOutward' => FLEET_OUTWARD,
-                ':stateHold' => FLEET_HOLD,
-                ':userID' => $this->state->USER['id'],
+                ':stateHold'    => FLEET_HOLD,
+                ':userID'       => $this->state->USER['id'],
             ], "anz");
 
             if (($fleetCount + 1) >= $this->config->max_fleets_per_acs) {
@@ -143,11 +143,11 @@ trait FleetDispatchMissionRules
             WHERE `owner` = :from AND `target_owner` = :to AND `mission` IN (:transport, :transfer)
               AND `start_time` > :since AND `hasCanceled` = 0;',
             [
-                ':from' => $from,
-                ':to' => $to,
+                ':from'      => $from,
+                ':to'        => $to,
                 ':transport' => Mission::Transport->value,
-                ':transfer' => Mission::Transfer->value,
-                ':since' => $this->state->runtime->timestamp - 7 * ONE_DAY,
+                ':transfer'  => Mission::Transfer->value,
+                ':since'     => $this->state->runtime->timestamp - 7 * ONE_DAY,
             ],
         );
         $value = 0.0;
@@ -188,7 +188,7 @@ trait FleetDispatchMissionRules
 
             try {
                 $this->state->USER += $this->db->selectSingle($sql, [
-                    ':userId' => $this->state->USER['id'],
+                    ':userId'   => $this->state->USER['id'],
                     ':statType' => 1,
                 ]) ?: ['total_points' => 0];
             } catch (Exception $exception) {

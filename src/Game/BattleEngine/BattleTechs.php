@@ -24,7 +24,7 @@ final class BattleTechs
         public readonly int|float $weapons,
         public readonly int|float $shields,
         public readonly int|float $armor,
-        public readonly array $factor = [],
+        public readonly array     $factor = [],
     ) {}
 
     /**

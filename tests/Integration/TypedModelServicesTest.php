@@ -36,8 +36,32 @@ final class TypedModelServicesTest extends GameTestCase
     private function player(): array
     {
         [$user, $planet] = $this->createPlayer(
-            ['computer_tech' => 4, 'energy_tech' => 3, 'combustion_tech' => 6, 'impulse_motor_tech' => 4, 'hyperspace_motor_tech' => 2, 'fuel_efficiency_tech' => 3, 'expedition_tech' => 9, 'intergalactic_tech' => 1, 'spy_tech' => 5],
-            ['metal' => 5000.7, 'crystal' => 3000, 'deuterium' => 900, 'robot_factory' => 4, 'nano_factory' => 1, 'hangar' => 6, 'laboratory' => 7, 'silo' => 3, 'metal_mine' => 10, 'solar_plant' => 8, 'light_hunter' => 12, 'small_ship_cargo' => 40, 'interceptor_misil' => 2],
+            [
+                'computer_tech'         => 4,
+                'energy_tech'           => 3,
+                'combustion_tech'       => 6,
+                'impulse_motor_tech'    => 4,
+                'hyperspace_motor_tech' => 2,
+                'fuel_efficiency_tech'  => 3,
+                'expedition_tech'       => 9,
+                'intergalactic_tech'    => 1,
+                'spy_tech'              => 5,
+            ],
+            [
+                'metal'             => 5000.7,
+                'crystal'           => 3000,
+                'deuterium'         => 900,
+                'robot_factory'     => 4,
+                'nano_factory'      => 1,
+                'hangar'            => 6,
+                'laboratory'        => 7,
+                'silo'              => 3,
+                'metal_mine'        => 10,
+                'solar_plant'       => 8,
+                'light_hunter'      => 12,
+                'small_ship_cargo'  => 40,
+                'interceptor_misil' => 2,
+            ],
         );
 
         return [$user, $planet, $this->models->user($user), $this->models->planet($planet)];
@@ -119,9 +143,9 @@ final class TypedModelServicesTest extends GameTestCase
         $config->deuterium_basic_income = 0;
         $planet = array_merge($planet, [
             'planet_type' => 1,
-            'metal' => 900.5, 'metal_max' => 1000, 'metal_perhour' => 3600,
-            'crystal' => 50.25, 'crystal_max' => 100000, 'crystal_perhour' => 1800,
-            'deuterium' => 10.0, 'deuterium_max' => 1000, 'deuterium_perhour' => -3600 * 100,
+            'metal'       => 900.5, 'metal_max' => 1000, 'metal_perhour' => 3600,
+            'crystal'     => 50.25, 'crystal_max' => 100000, 'crystal_perhour' => 1800,
+            'deuterium'   => 10.0, 'deuterium_max' => 1000, 'deuterium_perhour' => -3600 * 100,
         ]);
         $before = $planet;
 
@@ -183,7 +207,11 @@ final class TypedModelServicesTest extends GameTestCase
 
         $user['total_points'] = 100000;
         $other['total_points'] = 50;
-        $this->setUniverseConfig(['noob_protection' => 1, 'noob_protection_time' => 5000, 'noob_protection_multi' => 5]);
+        $this->setUniverseConfig([
+            'noob_protection'       => 1,
+            'noob_protection_time'  => 5000,
+            'noob_protection_multi' => 5,
+        ]);
         $this->assertSame(
             $players->checkNoobProtection($user, $other),
             $players->checkNoobProtectionFor($this->models->user($user), $this->models->user($other)),

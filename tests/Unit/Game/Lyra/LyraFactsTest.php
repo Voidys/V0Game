@@ -20,17 +20,21 @@ final class LyraFactsTest extends TestCase
     private function row(int $id, array $override = []): array
     {
         return $override + [
-            'id' => $id, 'name' => 'P' . $id, 'galaxy' => 1, 'system' => $id, 'planet' => 4, 'planet_type' => '1',
-            'b_building' => 0, 'b_building_id' => '', 'b_hangar_id' => '', 'shipyard' => 0, 'field_current' => 10, 'field_max' => 100,
-            'last_update' => self::NOW, 'metal' => 0, 'crystal' => 0, 'deuterium' => 0,
-            'metal_max' => 100000, 'crystal_max' => 100000, 'deuterium_max' => 100000,
+            'id'            => $id, 'name' => 'P' . $id, 'galaxy' => 1, 'system' => $id, 'planet' => 4, 'planet_type' => '1',
+            'b_building'    => 0, 'b_building_id' => '', 'b_hangar_id' => '', 'shipyard' => 0, 'field_current' => 10, 'field_max' => 100,
+            'last_update'   => self::NOW, 'metal' => 0, 'crystal' => 0, 'deuterium' => 0,
+            'metal_max'     => 100000, 'crystal_max' => 100000, 'deuterium_max' => 100000,
             'metal_perhour' => 0, 'crystal_perhour' => 0, 'deuterium_perhour' => 0, 'low_energy_since' => 0, 'id_luna' => 0,
         ];
     }
 
     public function testEstimateAddsTheProductionSinceTheLastUpdateUpToTheCapacity(): void
     {
-        $row = $this->row(1, ['metal' => 1000, 'metal_perhour' => 600, 'last_update' => self::NOW - 1800]);
+        $row = $this->row(1, [
+            'metal'         => 1000,
+            'metal_perhour' => 600,
+            'last_update'   => self::NOW - 1800,
+        ]);
         $this->assertSame(1300.0, LyraFacts::estimate($row, 'metal', self::NOW));
         $row['metal'] = 99900;
         $this->assertSame(100000.0, LyraFacts::estimate($row, 'metal', self::NOW));
@@ -77,7 +81,13 @@ final class LyraFactsTest extends TestCase
 
     public function testLabelsCutLongLists(): void
     {
-        $list = [['id' => 1, 'label' => 'A'], ['id' => 2, 'label' => 'B'], ['id' => 3, 'label' => 'C'], ['id' => 4, 'label' => 'D']];
+        $list = [['id' => 1, 'label' => 'A'], ['id' => 2, 'label' => 'B'], [
+            'id'    => 3,
+            'label' => 'C',
+        ], [
+            'id'    => 4,
+            'label' => 'D',
+        ]];
         $this->assertSame('A, B, C +1', LyraFacts::labels($list));
         $this->assertSame('A, B', LyraFacts::labels(array_slice($list, 0, 2)));
     }

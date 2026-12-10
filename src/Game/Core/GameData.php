@@ -11,9 +11,9 @@ use App\Game\Model\ElementCatalog;
 class GameData
 {
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**

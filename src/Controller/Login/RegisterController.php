@@ -40,7 +40,7 @@ class RegisterController extends AbstractLoginController
             $sql = "SELECT username FROM %%USERS%% WHERE id = :referralID AND universe = :universe;";
             $referralAccountName = $db->selectSingle($sql, [
                 ':referralID' => $referralID,
-                ':universe' => $this->universe()->current(),
+                ':universe'   => $this->universe()->current(),
             ], 'username');
 
             if (!empty($referralAccountName)) {
@@ -52,10 +52,10 @@ class RegisterController extends AbstractLoginController
 
         return $this->render('login/page.register.default.html.twig', [
             'referralData' => $referralData,
-            'accountName' => $accountName,
-            'timezones' => get_timezone_selector(),
-            'rulesUrl' => $this->router->generate('login_rules', ['lang' => $lang]),
-            'privacyUrl' => $this->router->generate('login_data_privacy_show', ['lang' => $lang]),
+            'accountName'  => $accountName,
+            'timezones'    => get_timezone_selector(),
+            'rulesUrl'     => $this->router->generate('login_rules', ['lang' => $lang]),
+            'privacyUrl'   => $this->router->generate('login_data_privacy_show', ['lang' => $lang]),
         ]);
     }
 
@@ -77,17 +77,17 @@ class RegisterController extends AbstractLoginController
             return $failure;
         }
 
-        $userName       = $this->input()->string('username', '', UTF8_SUPPORT);
-        $password       = $this->input()->rawString('password');
-        $password2      = $this->input()->rawString('passwordReplay');
-        $mailAddress    = $this->input()->string('email');
-        $mailAddress2   = $this->input()->string('emailReplay');
-        $rulesChecked   = $this->input()->int('rules');
+        $userName = $this->input()->string('username', '', UTF8_SUPPORT);
+        $password = $this->input()->rawString('password');
+        $password2 = $this->input()->rawString('passwordReplay');
+        $mailAddress = $this->input()->string('email');
+        $mailAddress2 = $this->input()->string('emailReplay');
+        $rulesChecked = $this->input()->int('rules');
         $privacyChecked = $this->input()->int('privacy');
-        $language       = $this->input()->string('lang');
-        $language       = array_key_exists($language, $LNG->getAllowedLangs(false)) ? $language : $LNG->getLanguage();
-        $timezone       = $this->input()->string('time');
-        $timezone       = in_array($timezone, \DateTimeZone::listIdentifiers(), true) ? $timezone : (string) $config->timezone;
+        $language = $this->input()->string('lang');
+        $language = array_key_exists($language, $LNG->getAllowedLangs(false)) ? $language : $LNG->getLanguage();
+        $timezone = $this->input()->string('time');
+        $timezone = in_array($timezone, \DateTimeZone::listIdentifiers(), true) ? $timezone : (string) $config->timezone;
 
         $referralID = $this->input()->int('referralID');
 
@@ -104,8 +104,8 @@ class RegisterController extends AbstractLoginController
 
         if (!empty($errors)) {
             return $this->messageResponse(new \Twig\Markup(implode("<br>\r\n", array_map(static fn($e) => htmlspecialchars((string) $e, ENT_QUOTES, 'UTF-8', false), $errors)), 'UTF-8'), [[
-                'label' => $LNG['registerBack'],
-                'url' => '#',
+                'label'  => $LNG['registerBack'],
+                'url'    => '#',
                 'action' => 'history-back',
             ]]);
         }
@@ -132,7 +132,7 @@ class RegisterController extends AbstractLoginController
         if (!$this->rateLimits->allowRegistration($this->sessions()->getClientIp())) {
             return $this->messageResponse($LNG['login_error_4'], [[
                 'label' => $LNG['registerBack'],
-                'url' => $formUrl,
+                'url'   => $formUrl,
             ]]);
         }
 
@@ -305,15 +305,15 @@ class RegisterController extends AbstractLoginController
 
 
         $db->insert($sql, [
-            ':userName' => $userName,
+            ':userName'      => $userName,
             ':validationKey' => $validationKey,
-            ':password' => $this->accountUtil()->cryptPassword($password),
-            ':mailAddress' => $mailAddress,
-            ':timestamp' => $this->state->runtime->timestamp,
-            ':remoteAddr' => $this->sessions()->getClientIp(),
-            ':language' => $language,
-            ':referralID' => $referralID,
-            ':timezone' => $timezone,
+            ':password'      => $this->accountUtil()->cryptPassword($password),
+            ':mailAddress'   => $mailAddress,
+            ':timestamp'     => $this->state->runtime->timestamp,
+            ':remoteAddr'    => $this->sessions()->getClientIp(),
+            ':language'      => $language,
+            ':referralID'    => $referralID,
+            ':timezone'      => $timezone,
         ]);
 
         $sql = "SELECT validationID AS id FROM %%ACCOUNTS_VALID%% WHERE validationKey = :validationKey;";

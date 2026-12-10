@@ -74,9 +74,21 @@ final class LyraFacts
                 $stock = self::estimate($row, $column, $now);
                 $perHour = (float) ($row[$column . '_perhour'] ?? 0);
                 if ($stock >= $max * self::FULL_SHARE) {
-                    $found[] = ['id' => (int) $row['id'], 'label' => self::label($row), 'resource' => $resource, 'full' => true, 'minutes' => 0];
+                    $found[] = [
+                        'id'       => (int) $row['id'],
+                        'label'    => self::label($row),
+                        'resource' => $resource,
+                        'full'     => true,
+                        'minutes'  => 0,
+                    ];
                 } elseif ($perHour > 0 && ($max - $stock) / $perHour * 60 <= self::SOON_MINUTES) {
-                    $found[] = ['id' => (int) $row['id'], 'label' => self::label($row), 'resource' => $resource, 'full' => false, 'minutes' => max(1, (int) ceil(($max - $stock) / $perHour * 60))];
+                    $found[] = [
+                        'id'       => (int) $row['id'],
+                        'label'    => self::label($row),
+                        'resource' => $resource,
+                        'full'     => false,
+                        'minutes'  => max(1, (int) ceil(($max - $stock) / $perHour * 60)),
+                    ];
                 }
             }
         }
@@ -226,11 +238,21 @@ final class LyraFacts
             if ($isShipyard) {
                 $empty = empty($rows[$planetId]['b_hangar_id']) && isset($rows[$planetId]);
                 if ($empty) {
-                    $finished[] = ['kind' => 'shipyard', 'label' => '', 'planet' => (string) $entry['planet'], 'planetId' => $planetId];
+                    $finished[] = [
+                        'kind'     => 'shipyard',
+                        'label'    => '',
+                        'planet'   => (string) $entry['planet'],
+                        'planetId' => $planetId,
+                    ];
                     continue;
                 }
             } elseif ($end > 0 && $end <= $now) {
-                $finished[] = ['kind' => $key === 'r' ? 'research' : 'build', 'label' => (string) $entry['label'], 'planet' => (string) ($entry['planet'] ?? ''), 'planetId' => $planetId];
+                $finished[] = [
+                    'kind'     => $key === 'r' ? 'research' : 'build',
+                    'label'    => (string) $entry['label'],
+                    'planet'   => (string) ($entry['planet'] ?? ''),
+                    'planetId' => $planetId,
+                ];
                 continue;
             }
             $next[$key] = $entry;
@@ -258,11 +280,21 @@ final class LyraFacts
             $queue = StoredData::tryDecode($row['b_building_id'] ?? null);
             $first = $queue[0] ?? null;
             if (is_array($first) && isset($first[0], $first[1])) {
-                $next['b' . $id] = ['end' => $end, 'label' => $name((int) $first[0]) . ' ' . (int) $first[1], 'planet' => self::label($row), 'planetId' => $id];
+                $next['b' . $id] = [
+                    'end'      => $end,
+                    'label'    => $name((int) $first[0]) . ' ' . (int) $first[1],
+                    'planet'   => self::label($row),
+                    'planetId' => $id,
+                ];
             }
         }
         if (!empty($row['b_hangar_id']) && !isset($next['s' . $id])) {
-            $next['s' . $id] = ['end' => 0, 'label' => '', 'planet' => self::label($row), 'planetId' => $id];
+            $next['s' . $id] = [
+                'end'      => 0,
+                'label'    => '',
+                'planet'   => self::label($row),
+                'planetId' => $id,
+            ];
         }
     }
 
@@ -281,7 +313,12 @@ final class LyraFacts
         $id = (int) ($user['b_tech_id'] ?? 0);
         if ($end > $now && $id > 0 && ($next['r']['end'] ?? 0) !== $end) {
             $planet = $rows[(int) ($user['b_tech_planet'] ?? 0)] ?? null;
-            $next['r'] = ['end' => $end, 'label' => $name($id) . ' ' . ($level($id) + 1), 'planet' => $planet === null ? '' : self::label($planet), 'planetId' => (int) ($user['b_tech_planet'] ?? 0)];
+            $next['r'] = [
+                'end'      => $end,
+                'label'    => $name($id) . ' ' . ($level($id) + 1),
+                'planet'   => $planet === null ? '' : self::label($planet),
+                'planetId' => (int) ($user['b_tech_planet'] ?? 0),
+            ];
         }
     }
 

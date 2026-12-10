@@ -100,7 +100,10 @@ final class ApiTokenTest extends GameTestCase
         $this->assertSame('missing_scope', $body['error']);
         $this->assertSame(200, $this->call('spyReports', $reportsOnly)[0]);
 
-        $this->db->update('UPDATE %%USERS%% SET bana = 1, banaday = :until WHERE id = :id;', [':until' => time() + 3600, ':id' => $id]);
+        $this->db->update('UPDATE %%USERS%% SET bana = 1, banaday = :until WHERE id = :id;', [
+            ':until' => time() + 3600,
+            ':id'    => $id,
+        ]);
         [$status, $body] = $this->call('me', $reportsOnly);
         $this->assertSame(403, $status);
         $this->assertSame('banned', $body['error']);
@@ -143,8 +146,11 @@ final class ApiTokenTest extends GameTestCase
         $start = time() - 3600;
         [$user, $planet] = $this->createPlayer([], ['metal_mine' => 3, 'last_update' => $start]);
         $this->db->update('UPDATE %%PLANETS%% SET b_building = :end, b_building_id = :queue WHERE id = :id;', [
-            ':end' => $start + 100,
-            ':queue' => \App\Game\Core\StoredData::encode([[1, 4, 100.0, (float) ($start + 100), 'build', [901 => 100.0, 902 => 25.0]]]),
+            ':end'   => $start + 100,
+            ':queue' => \App\Game\Core\StoredData::encode([[1, 4, 100.0, (float) ($start + 100), 'build', [
+                901 => 100.0,
+                902 => 25.0,
+            ]]]),
             ':id' => $planet['id'],
         ]);
         $api = self::container()->get(PlayerApi::class);
@@ -161,7 +167,11 @@ final class ApiTokenTest extends GameTestCase
 
     public function testEmpireAndReportsPayload(): void
     {
-        [$user, $planet] = $this->createPlayer([], ['metal' => 1234, 'metal_mine' => 7, 'solar_plant' => 10]);
+        [$user, $planet] = $this->createPlayer([], [
+            'metal'       => 1234,
+            'metal_mine'  => 7,
+            'solar_plant' => 10,
+        ]);
         $id = (int) $user['id'];
         $api = self::container()->get(PlayerApi::class);
 
@@ -177,10 +187,19 @@ final class ApiTokenTest extends GameTestCase
         $this->assertArrayHasKey('spy_tech', $empire['research']);
 
         $this->db->insert('INSERT INTO %%MESSAGES%% SET message_owner = :u, message_time = :t, message_type = 0, message_universe = 1, message_text = :text;', [
-            ':u' => $id, ':t' => 1_800_000_000, ':text' => json_encode(['targetUserName' => 'foe', 'targetPlanet' => ['name' => 'P', 'planet_type' => 1, 'galaxy' => 2, 'system' => 3, 'planet' => 4], 'spyData' => [900 => [901 => 55]], 'time' => 1_800_000_000]),
+            ':u' => $id, ':t' => 1_800_000_000, ':text' => json_encode(['targetUserName' => 'foe', 'targetPlanet' => [
+                'name'        => 'P',
+                'planet_type' => 1,
+                'galaxy'      => 2,
+                'system'      => 3,
+                'planet'      => 4,
+            ], 'spyData' => [900 => [901 => 55]], 'time' => 1_800_000_000]),
         ]);
         $messageId = (int) $this->db->lastInsertId();
-        $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% SET message_id = :m, user_id = :u;', [':m' => $messageId, ':u' => $id]);
+        $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% SET message_id = :m, user_id = :u;', [
+            ':m' => $messageId,
+            ':u' => $id,
+        ]);
 
         $reports = $api->spyReports($id, 1, 0, 10);
         $this->assertCount(1, $reports);

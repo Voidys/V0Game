@@ -27,10 +27,10 @@ class BotExpeditions
     private const CAUTION = 21600;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly BotLog $botLog,
+        private readonly Singleton      $state,
+        private readonly BotLog         $botLog,
     ) {}
 
     /**

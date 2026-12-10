@@ -55,10 +55,10 @@ class BattleHallFilter
      * @param array{memorial?:int, diplomacy?:int, timeframe?:int, galaxy?:int}|null $filterArray selected filters, null = no filter.
      */
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
-        ?array $filterArray = null,
+        protected \App\Game\Core\Singleton      $state,
+        ?array                                  $filterArray = null,
     ) {
         if ($filterArray != null) {
             $this->_memorial = $filterArray['memorial'] ?: 0;

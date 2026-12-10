@@ -26,9 +26,9 @@ use Symfony\Component\Yaml\Yaml;
 final class CommunityLinksTest extends TestCase
 {
     private const SET = [
-        'discord_url' => 'https://chat.example.org/invite',
-        'wiki_url' => 'https://wiki.example.org/',
-        'donate_url' => 'https://pay.example.org',
+        'discord_url'     => 'https://chat.example.org/invite',
+        'wiki_url'        => 'https://wiki.example.org/',
+        'donate_url'      => 'https://pay.example.org',
         'userscripts_url' => 'https://scripts.example.org',
     ];
 
@@ -54,7 +54,12 @@ final class CommunityLinksTest extends TestCase
         $state->requestInput = array_fill_keys(CommunityLinks::KEYS, $input);
         $schema = [];
         foreach (CommunityLinks::KEYS as $key) {
-            $schema[$key] = ['type' => ConfigFieldSchema::TYPE_TEXT, 'transform' => 'string', 'validate' => 'http_url', 'default' => ''];
+            $schema[$key] = [
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
+                'transform' => 'string',
+                'validate'  => 'http_url',
+                'default'   => '',
+            ];
         }
 
         $processed = ConfigFieldProcessor::processPostData($schema, new RequestInput($state));

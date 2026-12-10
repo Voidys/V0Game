@@ -19,31 +19,31 @@ final class UniRivalryFields
     {
         return [
             'bounties' => [
-                'bounties_enabled' => self::flag(),
-                'bounty_fee_percent' => self::number(15, 0, 50),
-                'bounty_min_total' => self::number(100000, 1),
-                'bounty_max_open' => self::number(3, 1, 50),
-                'bounty_cooldown_hours' => self::number(24, 0, 720),
-                'bounty_duration_days' => self::number(7, 1, 14),
+                'bounties_enabled'         => self::flag(),
+                'bounty_fee_percent'       => self::number(15, 0, 50),
+                'bounty_min_total'         => self::number(100000, 1),
+                'bounty_max_open'          => self::number(3, 1, 50),
+                'bounty_cooldown_hours'    => self::number(24, 0, 720),
+                'bounty_duration_days'     => self::number(7, 1, 14),
                 'bounty_threshold_percent' => self::number(10, 0, 100),
-                'bounty_value_ratio' => [
-                    'type' => ConfigFieldSchema::TYPE_FLOAT,
+                'bounty_value_ratio'       => [
+                    'type'      => ConfigFieldSchema::TYPE_FLOAT,
                     'transform' => 'float',
-                    'min' => 1,
-                    'max' => 5,
-                    'default' => 1.0,
+                    'min'       => 1,
+                    'max'       => 5,
+                    'default'   => 1.0,
                 ],
                 'bounty_min_target_points' => self::number(5000, 0),
             ],
             'alliance_wars' => [
                 'alliance_wars_enabled' => self::flag(),
-                'war_max_days' => self::number(0, 0, 365),
-                'war_min_fight_value' => self::number(20000, 0),
+                'war_max_days'          => self::number(0, 0, 365),
+                'war_min_fight_value'   => self::number(20000, 0),
             ],
             'battle_feed' => [
-                'battle_feed_enabled' => self::flag(),
-                'battle_feed_min_units' => self::number(1000000, 1),
-                'battle_feed_show_coords' => self::flag(),
+                'battle_feed_enabled'      => self::flag(),
+                'battle_feed_min_units'    => self::number(1000000, 1),
+                'battle_feed_show_coords'  => self::flag(),
                 'battle_feed_max_per_hour' => self::number(6, 1, 60),
             ],
         ];
@@ -53,9 +53,9 @@ final class UniRivalryFields
     private static function flag(): array
     {
         return [
-            'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+            'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
             'transform' => 'bool',
-            'default' => false,
+            'default'   => false,
         ];
     }
 
@@ -63,11 +63,11 @@ final class UniRivalryFields
     private static function number(int $default, int $min, ?int $max = null): array
     {
         return array_filter([
-            'type' => ConfigFieldSchema::TYPE_NUMBER,
+            'type'      => ConfigFieldSchema::TYPE_NUMBER,
             'transform' => 'int',
-            'min' => $min,
-            'max' => $max,
-            'default' => $default,
+            'min'       => $min,
+            'max'       => $max,
+            'default'   => $default,
         ], static fn($value) => $value !== null);
     }
 }

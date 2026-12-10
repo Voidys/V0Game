@@ -47,15 +47,15 @@ class ChangelogController extends AbstractGameController
                 [, $title, $commit] = $match;
             }
             $entries[] = [
-                'title' => new \Twig\Markup($parsedown->line($title), 'UTF-8'),
+                'title'  => new \Twig\Markup($parsedown->line($title), 'UTF-8'),
                 'commit' => $commit,
-                'body' => new \Twig\Markup($parsedown->text(trim($body)), 'UTF-8'),
+                'body'   => new \Twig\Markup($parsedown->text(trim($body)), 'UTF-8'),
             ];
         }
 
         return $this->render('game/page.changelog.default.html.twig', [
             // CHANGES.md is part of the code base: its Markdown rendering is trusted HTML
-            'ChangelogIntro' => new \Twig\Markup($parsedown->text(trim((string) $intro)), 'UTF-8'),
+            'ChangelogIntro'   => new \Twig\Markup($parsedown->text(trim((string) $intro)), 'UTF-8'),
             'ChangelogEntries' => array_reverse($entries),
         ]);
     }

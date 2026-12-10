@@ -32,7 +32,7 @@ class GiveawayController extends AbstractAdminController
     public function show(): Response
     {
         return $this->render('admin/giveaway.html.twig', [
-            'reslist'      => $this->elements()->groupMap() + ['resstype' => $this->elements()->resourceTypes()],
+            'reslist' => $this->elements()->groupMap() + ['resstype' => $this->elements()->resourceTypes()],
         ]);
     }
 

@@ -49,13 +49,13 @@ class RelicsTab extends AccountEditorTab
         }
 
         $this->responder->assign([
-            'playerId' => $id,
-            'relicDust' => $dust,
-            'relicRows' => $relics,
-            'relicSetOptions' => $sets,
-            'relicSlotOptions' => $slots,
+            'playerId'           => $id,
+            'relicDust'          => $dust,
+            'relicRows'          => $relics,
+            'relicSetOptions'    => $sets,
+            'relicSlotOptions'   => $slots,
             'relicRarityOptions' => $rarities,
-            'relicsOn' => (new RelicCatalog($this->db, $this->configs, $this->state))->enabled($universe),
+            'relicsOn'           => (new RelicCatalog($this->db, $this->configs, $this->state))->enabled($universe),
         ]);
 
         return $this->responder->render('admin/AccountEditorPageRelics.html.twig');
@@ -68,7 +68,10 @@ class RelicsTab extends AccountEditorTab
 
     private function playerExists(int $id): bool
     {
-        return !empty($this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :id AND `universe` = :uni;', [':id' => $id, ':uni' => $this->universe()->getEmulated()], 'id'));
+        return !empty($this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :id AND `universe` = :uni;', [
+            ':id'  => $id,
+            ':uni' => $this->universe()->getEmulated(),
+        ], 'id'));
     }
 
     /**
@@ -87,16 +90,16 @@ class RelicsTab extends AccountEditorTab
         }
 
         return [
-            'id' => (int) $row['id'],
-            'slot' => $LNG['rl_slot_' . RelicCatalog::SLOTS[(int) $row['slot']]],
-            'set' => RelicCatalog::setLabel($LNG, $config, (string) $row['set_code']),
-            'rarity' => (int) $row['rarity'],
+            'id'          => (int) $row['id'],
+            'slot'        => $LNG['rl_slot_' . RelicCatalog::SLOTS[(int) $row['slot']]],
+            'set'         => RelicCatalog::setLabel($LNG, $config, (string) $row['set_code']),
+            'rarity'      => (int) $row['rarity'],
             'rarityLabel' => $LNG['rl_rarity_' . RelicCatalog::RARITIES[(int) $row['rarity']]],
-            'main' => $LNG['rl_stat_' . $row['main_stat']] . ' ' . RelicCatalog::formatValue((string) $row['main_stat'], (float) $row['main_value']),
-            'subs' => $subs,
-            'planet' => $row['planet_id'] === null ? '' : $row['planet_name'] . ' [' . $row['planet_galaxy'] . ':' . $row['planet_system'] . ':' . $row['planet_pos'] . ']',
-            'locked' => (int) $row['locked'] === 1,
-            'source' => (string) $row['source'],
+            'main'        => $LNG['rl_stat_' . $row['main_stat']] . ' ' . RelicCatalog::formatValue((string) $row['main_stat'], (float) $row['main_value']),
+            'subs'        => $subs,
+            'planet'      => $row['planet_id'] === null ? '' : $row['planet_name'] . ' [' . $row['planet_galaxy'] . ':' . $row['planet_system'] . ':' . $row['planet_pos'] . ']',
+            'locked'      => (int) $row['locked'] === 1,
+            'source'      => (string) $row['source'],
         ];
     }
 

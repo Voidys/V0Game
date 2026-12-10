@@ -31,9 +31,9 @@ final class EngagementHooks
     private array $features = [];
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /** Universe setting keys of the features in FEATURES (the cheap "is anything on" check before any work). */

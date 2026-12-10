@@ -26,9 +26,9 @@ final class ExpeditionStories
     private const LIFETIME = 48 * 3600;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /** Whether the universe has switched stories on. */
@@ -65,17 +65,7 @@ final class ExpeditionStories
         }
         $label = $ctx->LNG['st_label'] ?? 'Story';
         if ((int) $story['step'] < 2) {
-            $target = $this->pickTarget($universe, (int) $story['galaxy'], (int) $story['system']);
-            if ($target === null) {
-                $this->db->delete('DELETE FROM %%ENG_STORIES%% WHERE `id` = :id;', [':id' => $story['id']]);
-
-                return null;
-            }
-            $this->db->update('UPDATE %%ENG_STORIES%% SET `step` = 2, `system` = :system, `planet` = :planet, `expires_at` = :expires WHERE `id` = :id;', [
-                ':system' => $target['system'], ':planet' => $target['planet'], ':expires' => $now + self::LIFETIME, ':id' => $story['id'],
-            ]);
-
-            return ['message' => $ctx->LNG->format('st_signal_next', $story['galaxy'] . ':' . $target['system'] . ':' . $target['planet']), 'color' => 'teal', 'label' => $label, 'factor' => 0];
+            return $this->advanceToStepTwo($ctx, $story, $universe, $now, $label);
         }
         $this->db->delete('DELETE FROM %%ENG_STORIES%% WHERE `id` = :id;', [':id' => $story['id']]);
 
@@ -85,7 +75,41 @@ final class ExpeditionStories
             $message .= (new \App\Game\Engagement\Relics\RelicDrops($this->db, $this->configs, $this->state))->fromSource('story', $userId, $universe, $ctx->LNG, $now);
         });
 
-        return ['message' => $message, 'color' => 'teal', 'label' => $label, 'factor' => 0];
+        return [
+            'message' => $message,
+            'color'   => 'teal',
+            'label'   => $label,
+            'factor'  => 0,
+        ];
+    }
+
+    /**
+     * Moves a step-1 story to step 2 with a new target system, or removes it if no target exists.
+     *
+     * @param array<string, mixed> $story active story row
+     * @return array{message: string, color: string, label: string, factor: int}|null
+     */
+    private function advanceToStepTwo(ExpeditionContext $ctx, array $story, int $universe, int $now, string $label): ?array
+    {
+        $target = $this->pickTarget($universe, (int) $story['galaxy'], (int) $story['system']);
+        if ($target === null) {
+            $this->db->delete('DELETE FROM %%ENG_STORIES%% WHERE `id` = :id;', [':id' => $story['id']]);
+
+            return null;
+        }
+        $this->db->update('UPDATE %%ENG_STORIES%% SET `step` = 2, `system` = :system, `planet` = :planet, `expires_at` = :expires WHERE `id` = :id;', [
+            ':system'  => $target['system'],
+            ':planet'  => $target['planet'],
+            ':expires' => $now + self::LIFETIME,
+            ':id'      => $story['id'],
+        ]);
+
+        return [
+            'message' => $ctx->LNG->format('st_signal_next', $story['galaxy'] . ':' . $target['system'] . ':' . $target['planet']),
+            'color'   => 'teal',
+            'label'   => $label,
+            'factor'  => 0,
+        ];
     }
 
     /**
@@ -102,7 +126,10 @@ final class ExpeditionStories
             return '';
         }
         $now = (int) $fleet['stay_time'];
-        $this->db->delete('DELETE FROM %%ENG_STORIES%% WHERE `user_id` = :user AND `expires_at` <= :now;', [':user' => $userId, ':now' => $now]);
+        $this->db->delete('DELETE FROM %%ENG_STORIES%% WHERE `user_id` = :user AND `expires_at` <= :now;', [
+            ':user' => $userId,
+            ':now'  => $now,
+        ]);
         $target = $this->pickTarget($universe, (int) $fleet['end_galaxy'], (int) $fleet['end_system']);
         if ($target === null) {
             return '';
@@ -113,7 +140,7 @@ final class ExpeditionStories
                 `created_at` = :now, `expires_at` = :expires;',
             [
                 ':user' => $userId, ':universe' => $universe, ':galaxy' => $fleet['end_galaxy'], ':system' => $target['system'], ':planet' => $target['planet'],
-                ':now' => $now, ':expires' => $now + self::LIFETIME,
+                ':now'  => $now, ':expires' => $now + self::LIFETIME,
             ],
         );
         if ($this->db->rowCount() !== 1) {

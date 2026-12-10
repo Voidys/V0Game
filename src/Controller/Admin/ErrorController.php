@@ -32,7 +32,7 @@ class ErrorController extends AbstractAdminController
         return $this->render('admin/ShowErrorPage.html.twig', [
             'game_name'    => $this->configs->get()->game_name,
             'adm_cp_title' => $LNG['adm_cp_title'],
-            'message' => $this->message,
+            'message'      => $this->message,
         ]);
     }
 

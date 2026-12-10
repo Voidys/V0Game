@@ -18,7 +18,7 @@ final readonly class CombatStats
         public int|float $shield,
         public int|float $bigShield,
         public int|float $stun,
-        public array $rapidFire,
+        public array     $rapidFire,
     ) {}
 
     /** Rapidfire shots against a target element (`$CombatCaps[$id]['sd'][$target] ?? 0`). */

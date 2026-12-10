@@ -25,11 +25,11 @@ final class UpdateCheck
     public function __construct(
         private readonly HttpClientInterface $httpClient,
         #[Autowire(service: 'cache.app')]
-        private readonly CacheInterface $cache,
-        private readonly LoggerInterface $logger,
-        private readonly RuntimeContext $runtime,
+        private readonly CacheInterface      $cache,
+        private readonly LoggerInterface     $logger,
+        private readonly RuntimeContext      $runtime,
         #[Autowire('%env(default:app.update_check_url:UPDATE_CHECK_URL)%')]
-        private readonly string $apiUrl = self::RELEASE_URL,
+        private readonly string              $apiUrl = self::RELEASE_URL,
     ) {}
 
     /** Version of this installation (install/VERSION), '' when unknown. */
@@ -84,9 +84,12 @@ final class UpdateCheck
         $failed = ['ok' => false, 'checkedAt' => time()];
         try {
             $response = $this->httpClient->request('GET', $this->apiUrl, [
-                'timeout' => self::TIMEOUT,
+                'timeout'      => self::TIMEOUT,
                 'max_duration' => self::TIMEOUT,
-                'headers' => ['User-Agent' => 'V0Game-update-check', 'Accept' => 'application/vnd.github+json'],
+                'headers'      => [
+                    'User-Agent' => 'V0Game-update-check',
+                    'Accept'     => 'application/vnd.github+json',
+                ],
             ]);
             $json = $response->toArray();
             $tag = (string) ($json['tag_name'] ?? '');
@@ -97,13 +100,13 @@ final class UpdateCheck
             $notes = trim((string) preg_replace(['/^\s*(#+|[-*])\s*/m', '/\s+/'], ['', ' '], strip_tags((string) ($json['body'] ?? ''))));
 
             return [
-                'ok' => true,
+                'ok'        => true,
                 'checkedAt' => time(),
-                'latest' => ltrim($tag, 'vV'),
-                'name' => (string) ($json['name'] ?? $tag),
-                'url' => str_starts_with($url, 'https://') ? $url : 'https://github.com/Voidys/V0Game/releases',
+                'latest'    => ltrim($tag, 'vV'),
+                'name'      => (string) ($json['name'] ?? $tag),
+                'url'       => str_starts_with($url, 'https://') ? $url : 'https://github.com/Voidys/V0Game/releases',
                 'published' => (int) strtotime((string) ($json['published_at'] ?? '')),
-                'notes' => mb_strimwidth($notes, 0, 300, '…'),
+                'notes'     => mb_strimwidth($notes, 0, 300, '…'),
             ];
         } catch (\Throwable $e) {
             $this->logger->warning('update check failed: ' . $e->getMessage());

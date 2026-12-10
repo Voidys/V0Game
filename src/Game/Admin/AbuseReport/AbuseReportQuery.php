@@ -88,15 +88,15 @@ final class AbuseReportQuery
         $weights = $this->weights($universe);
 
         return [
-            'days' => $days,
-            'since' => $since,
-            'weights' => $weights,
-            'transfers' => $this->transfers($universe, $since, $weights),
-            'trades' => $this->trades($universe, $since, $weights),
+            'days'        => $days,
+            'since'       => $since,
+            'weights'     => $weights,
+            'transfers'   => $this->transfers($universe, $since, $weights),
+            'trades'      => $this->trades($universe, $since, $weights),
             'protections' => $this->protections($universe, $since, $weights),
-            'recalls' => $this->recalls($universe, $since),
-            'graph' => $this->tradeGraph($universe, $now - self::GRAPH_DAYS * 86400, $weights),
-            'activity' => $this->activity($universe, $now),
+            'recalls'     => $this->recalls($universe, $since),
+            'graph'       => $this->tradeGraph($universe, $now - self::GRAPH_DAYS * 86400, $weights),
+            'activity'    => $this->activity($universe, $now),
         ];
     }
 
@@ -180,7 +180,12 @@ final class AbuseReportQuery
             WHERE `universe` = :universe AND `mission` IN (:transport, :hold) AND `owner` <> `target_owner` AND `target_owner` > 0
                 AND `hasCanceled` = 0 AND `start_time` >= :since
             GROUP BY `owner`, `target_owner` ORDER BY v DESC LIMIT " . $limit . ';',
-            [':universe' => $universe, ':transport' => Mission::Transport->value, ':hold' => Mission::Hold->value, ':since' => $since],
+            [
+                ':universe'  => $universe,
+                ':transport' => Mission::Transport->value,
+                ':hold'      => Mission::Hold->value,
+                ':since'     => $since,
+            ],
         );
         foreach ($pairs as $row) {
             $add((int) $row['a'], (int) $row['b'], (int) $row['n'], (float) $row['v'], (int) $row['last']);
@@ -257,8 +262,8 @@ final class AbuseReportQuery
             LIMIT " . self::LIMIT . ';';
 
         $rows = $this->db->select($sql, [
-            ':since' => $this->db->formatDate($since),
-            ':universe' => $universe,
+            ':since'     => $this->db->formatDate($since),
+            ':universe'  => $universe,
             ':minTrades' => self::MIN_REPEATED_TRADES,
         ]);
 
@@ -298,45 +303,61 @@ final class AbuseReportQuery
 
         $out = [];
         foreach ($users as $user) {
-            $userId = (int) $user['id'];
-            $reports = $this->db->select(
-                'SELECT `rid`, `attacker`, `defender` FROM %%RW%% WHERE `time` = :time AND (FIND_IN_SET(:asDefender, `defender`) OR FIND_IN_SET(:asAttacker, `attacker`)) LIMIT 1;',
-                [':time' => (int) $user['granted'], ':asDefender' => $userId, ':asAttacker' => $userId],
-            );
-            $entry = [
-                'user' => $userId,
-                'name' => (string) $user['username'],
-                'granted' => (int) $user['granted'],
-                'report' => '',
-                'opponents' => [],
-                'loot' => 0.0,
-                'linked' => false,
-                'linkedKnown' => false,
-            ];
-
-            if ($reports !== []) {
-                $report = $reports[0];
-                $inDefenders = in_array((string) $userId, explode(',', (string) $report['defender']), true);
-                $entry['report'] = (string) $report['rid'];
-                $opponentIds = $this->ids((string) ($inDefenders ? $report['attacker'] : $report['defender']));
-                $entry['opponents'] = $this->opponents($opponentIds, $entry['report'], $weights, $userId, $universe);
-                foreach ($entry['opponents'] as $opponent) {
-                    $entry['loot'] += $opponent['loot'];
-                    if ($opponent['ip'] || $opponent['multi']) {
-                        $entry['linked'] = true;
-                    }
-                }
-                $entry['linkedKnown'] = $entry['linked'] && array_reduce(
-                    $entry['opponents'],
-                    static fn(bool $all, array $o): bool => $all && (!($o['ip'] || $o['multi']) || $o['multiKnown']),
-                    true,
-                );
-            }
-
-            $out[] = $entry;
+            $out[] = $this->protectionEntry($user, $universe, $weights);
         }
 
         return $out;
+    }
+
+    /**
+     * Builds one rebuild-protection row with its matching battle report, opponents, loot and link flags.
+     *
+     * @param array<string, mixed> $user
+     * @param array{metal: float, crystal: float, deuterium: float} $weights
+     * @return array<string, mixed>
+     */
+    private function protectionEntry(array $user, int $universe, array $weights): array
+    {
+        $userId = (int) $user['id'];
+        $reports = $this->db->select(
+            'SELECT `rid`, `attacker`, `defender` FROM %%RW%% WHERE `time` = :time AND (FIND_IN_SET(:asDefender, `defender`) OR FIND_IN_SET(:asAttacker, `attacker`)) LIMIT 1;',
+            [
+                ':time'       => (int) $user['granted'],
+                ':asDefender' => $userId,
+                ':asAttacker' => $userId,
+            ],
+        );
+        $entry = [
+            'user'        => $userId,
+            'name'        => (string) $user['username'],
+            'granted'     => (int) $user['granted'],
+            'report'      => '',
+            'opponents'   => [],
+            'loot'        => 0.0,
+            'linked'      => false,
+            'linkedKnown' => false,
+        ];
+
+        if ($reports !== []) {
+            $report = $reports[0];
+            $inDefenders = in_array((string) $userId, explode(',', (string) $report['defender']), true);
+            $entry['report'] = (string) $report['rid'];
+            $opponentIds = $this->ids((string) ($inDefenders ? $report['attacker'] : $report['defender']));
+            $entry['opponents'] = $this->opponents($opponentIds, $entry['report'], $weights, $userId, $universe);
+            foreach ($entry['opponents'] as $opponent) {
+                $entry['loot'] += $opponent['loot'];
+                if ($opponent['ip'] || $opponent['multi']) {
+                    $entry['linked'] = true;
+                }
+            }
+            $entry['linkedKnown'] = $entry['linked'] && array_reduce(
+                $entry['opponents'],
+                static fn(bool $all, array $o): bool => $all && (!($o['ip'] || $o['multi']) || $o['multiKnown']),
+                true,
+            );
+        }
+
+        return $entry;
     }
 
     /**
@@ -356,10 +377,10 @@ final class AbuseReportQuery
             ORDER BY `stay_time` DESC LIMIT ' . self::LIMIT . ';',
             [
                 ':universe' => $universe,
-                ':attack' => Mission::Attack->value,
-                ':acs' => Mission::Acs->value,
-                ':destroy' => Mission::Destruction->value,
-                ':since' => $since,
+                ':attack'   => Mission::Attack->value,
+                ':acs'      => Mission::Acs->value,
+                ':destroy'  => Mission::Destruction->value,
+                ':since'    => $since,
             ],
         );
 
@@ -390,7 +411,11 @@ final class AbuseReportQuery
         $rows = $this->db->select(
             "SELECT `owner`, SUM(`gained_metal` + `gained_crystal` * :crystal + `gained_deuterium` * :deuterium) AS loot
             FROM %%LOG_FLEETS%% WHERE `owner` IN ($in) AND `report_id` = :report GROUP BY `owner`;",
-            [':crystal' => $weights['crystal'], ':deuterium' => $weights['deuterium'], ':report' => $reportId],
+            [
+                ':crystal'   => $weights['crystal'],
+                ':deuterium' => $weights['deuterium'],
+                ':report'    => $reportId,
+            ],
         );
         foreach ($rows as $row) {
             $loot[(int) $row['owner']] = (float) $row['loot'];
@@ -401,7 +426,7 @@ final class AbuseReportQuery
         foreach ($opponentIds as $id) {
             $link = $this->compare($links, $userId, $id);
             $out[] = [
-                'id' => $id,
+                'id'   => $id,
                 'name' => $links['names'][$id] ?? ('#' . $id),
                 'loot' => $loot[$id] ?? 0.0,
             ] + $link;
@@ -446,7 +471,12 @@ final class AbuseReportQuery
     private function linkData(array $ids, int $universe): array
     {
         $ids = array_values(array_unique(array_filter($ids, static fn(int $id): bool => $id > 0)));
-        $data = ['names' => [], 'ips' => [], 'groups' => [], 'devices' => []];
+        $data = [
+            'names'   => [],
+            'ips'     => [],
+            'groups'  => [],
+            'devices' => [],
+        ];
         if ($ids === []) {
             return $data;
         }
@@ -494,7 +524,13 @@ final class AbuseReportQuery
 
         $device = array_intersect_key($links['devices'][$a] ?? [], $links['devices'][$b] ?? []) !== [];
 
-        return ['ip' => $ip, 'subnet' => $subnet, 'multi' => $shared !== [], 'multiKnown' => $known, 'device' => $device];
+        return [
+            'ip'         => $ip,
+            'subnet'     => $subnet,
+            'multi'      => $shared !== [],
+            'multiKnown' => $known,
+            'device'     => $device,
+        ];
     }
 
     /** Prefixed name of the device table (USER_DEVICES), null while it does not exist (then there is no device data). */
@@ -625,7 +661,13 @@ final class AbuseReportQuery
             WHERE `universe` = :universe AND `mission` IN (:attack, :acs, :destroy) AND `owner` <> `target_owner` AND `target_owner` > 0
                 AND `start_time` >= :since AND `gained_metal` + `gained_crystal` + `gained_deuterium` > 0
             GROUP BY `owner`, `target_owner` LIMIT $limit;",
-            [':universe' => $universe, ':attack' => Mission::Attack->value, ':acs' => Mission::Acs->value, ':destroy' => Mission::Destruction->value, ':since' => $since],
+            [
+                ':universe' => $universe,
+                ':attack'   => Mission::Attack->value,
+                ':acs'      => Mission::Acs->value,
+                ':destroy'  => Mission::Destruction->value,
+                ':since'    => $since,
+            ],
         );
     }
 
@@ -662,12 +704,33 @@ final class AbuseReportQuery
             }
         }
 
+        $clusters = $this->groupStrongClusters($strong, $find);
+        usort($clusters, static fn(array $x, array $y): int => $y['value'] <=> $x['value']);
+        $clusters = array_slice($clusters, 0, self::GRAPH_MAX_CLUSTERS);
+
+        return $clusters;
+    }
+
+    /**
+     * Aggregates strong edges into connected-component cluster summaries keyed by union-find root.
+     *
+     * @param list<array{0: int, 1: int, 2: int, 3: float, 4: float}> $strong
+     * @param \Closure(int): int $find
+     * @return array<int, array{ids: array<int, true>, value: float, flows: int, top: array{from: int, to: int, net: float, value: float, share: float}|null}>
+     */
+    private function groupStrongClusters(array $strong, \Closure $find): array
+    {
         /** @var array<int, array{ids: array<int, true>, value: float, flows: int, top: array{from: int, to: int, net: float, value: float, share: float}|null}> $clusters */
         $clusters = [];
         foreach ($strong as [$lo, $hi, $flows, $forward, $backward]) {
             $root = $find($lo);
             $cluster = &$clusters[$root];
-            $cluster ??= ['ids' => [], 'value' => 0.0, 'flows' => 0, 'top' => null];
+            $cluster ??= [
+                'ids'   => [],
+                'value' => 0.0,
+                'flows' => 0,
+                'top'   => null,
+            ];
             $cluster['ids'][$lo] = $cluster['ids'][$hi] = true;
             $cluster['value'] += $forward + $backward;
             $cluster['flows'] += $flows;
@@ -675,13 +738,11 @@ final class AbuseReportQuery
             if ($cluster['top'] === null || $net > $cluster['top']['net']) {
                 $cluster['top'] = [
                     'from' => $forward >= $backward ? $lo : $hi, 'to' => $forward >= $backward ? $hi : $lo,
-                    'net' => $net, 'value' => $forward + $backward, 'share' => $forward + $backward > 0.0 ? $net / ($forward + $backward) : 0.0,
+                    'net'  => $net, 'value' => $forward + $backward, 'share' => $forward + $backward > 0.0 ? $net / ($forward + $backward) : 0.0,
                 ];
             }
             unset($cluster);
         }
-        usort($clusters, static fn(array $x, array $y): int => $y['value'] <=> $x['value']);
-        $clusters = array_slice($clusters, 0, self::GRAPH_MAX_CLUSTERS);
 
         return $clusters;
     }
@@ -707,7 +768,15 @@ final class AbuseReportQuery
             $ids = array_keys($cluster['ids']);
             $members = [];
             foreach ($ids as $id) {
-                $member = ['id' => $id, 'name' => $links['names'][$id] ?? ('#' . $id), 'ip' => false, 'subnet' => false, 'multi' => false, 'multiKnown' => true, 'device' => false];
+                $member = [
+                    'id'         => $id,
+                    'name'       => $links['names'][$id] ?? ('#' . $id),
+                    'ip'         => false,
+                    'subnet'     => false,
+                    'multi'      => false,
+                    'multiKnown' => true,
+                    'device'     => false,
+                ];
                 foreach ($ids as $other) {
                     if ($other === $id) {
                         continue;
@@ -726,7 +795,12 @@ final class AbuseReportQuery
             $top = $cluster['top'];
             $top['fromName'] = $links['names'][$top['from']] ?? ('#' . $top['from']);
             $top['toName'] = $links['names'][$top['to']] ?? ('#' . $top['to']);
-            $out[] = ['members' => $members, 'value' => $cluster['value'], 'flows' => $cluster['flows'], 'top' => $top];
+            $out[] = [
+                'members' => $members,
+                'value'   => $cluster['value'],
+                'flows'   => $cluster['flows'],
+                'top'     => $top,
+            ];
         }
 
         return $out;
@@ -763,10 +837,10 @@ final class AbuseReportQuery
         }
 
         return array_map(static fn(array $row): array => [
-            'id' => (int) $row['owner'],
-            'name' => (string) $row['name'],
+            'id'       => (int) $row['owner'],
+            'name'     => (string) $row['name'],
             'launches' => (int) $row['n'],
-            'peak' => $peak[(int) $row['owner']] ?? 0,
+            'peak'     => $peak[(int) $row['owner']] ?? 0,
         ], $rows);
     }
 

@@ -78,7 +78,7 @@ class DailyCronjob extends AbstractCronjobTask
      */
     public function clearEcoCache(): void
     {
-        $sql	= "UPDATE %%PLANETS%% SET eco_hash = '';";
+        $sql = "UPDATE %%PLANETS%% SET eco_hash = '';";
         $this->db->update($sql);
     }
 
@@ -183,7 +183,7 @@ class DailyCronjob extends AbstractCronjobTask
 				AND (p.`metal_mine_porcent` != '10' OR p.`crystal_mine_porcent` != '10' OR p.`deuterium_sintetizer_porcent` != '10'
 				OR p.`solar_plant_porcent` != '10' OR p.`fusion_plant_porcent` != '10' OR p.`solar_satelit_porcent` != '10');";
         $planets = $db->select($sql, [
-            ':planet'	=> 1,
+            ':planet'   => 1,
             ':inactive' => $this->state->runtime->timestamp - INACTIVE,
             ':universe' => $universe,
         ]);
@@ -197,7 +197,7 @@ class DailyCronjob extends AbstractCronjobTask
                 // the player's own levels are kept in porcent_saved (first reset only) and come back when he returns
                 $db->update("UPDATE %%PLANETS%% SET `porcent_saved` = IF(`porcent_saved` = '', " . VacationMode::percentSnapshotSql() . ", `porcent_saved`), `eco_hash` = '', `metal_mine_porcent` = :full, `crystal_mine_porcent` = :full, `deuterium_sintetizer_porcent` = :full, `solar_plant_porcent` = :full, `fusion_plant_porcent` = :full, `solar_satelit_porcent` = :full WHERE `id` = :id;", [
                     ':full' => 10, // 10 = 100%
-                    ':id' => $row['id'],
+                    ':id'   => $row['id'],
                 ]);
             }
             $db->commit();
@@ -234,13 +234,13 @@ class DailyCronjob extends AbstractCronjobTask
                 }
                 $percents = $untouched ? VacationMode::percentsFromSnapshot($planet['porcent_saved']) : array_intersect_key($planet, array_flip(VacationMode::PERCENT_COLUMNS));
                 $db->update("UPDATE %%PLANETS%% SET `porcent_saved` = '', `eco_hash` = '', `metal_mine_porcent` = :metal, `crystal_mine_porcent` = :crystal, `deuterium_sintetizer_porcent` = :deuterium, `solar_plant_porcent` = :solar, `fusion_plant_porcent` = :fusion, `solar_satelit_porcent` = :satellite WHERE `id` = :id;", [
-                    ':metal' => $percents['metal_mine_porcent'],
-                    ':crystal' => $percents['crystal_mine_porcent'],
+                    ':metal'     => $percents['metal_mine_porcent'],
+                    ':crystal'   => $percents['crystal_mine_porcent'],
                     ':deuterium' => $percents['deuterium_sintetizer_porcent'],
-                    ':solar' => $percents['solar_plant_porcent'],
-                    ':fusion' => $percents['fusion_plant_porcent'],
+                    ':solar'     => $percents['solar_plant_porcent'],
+                    ':fusion'    => $percents['fusion_plant_porcent'],
                     ':satellite' => $percents['solar_satelit_porcent'],
-                    ':id' => $row['id'],
+                    ':id'        => $row['id'],
                 ]);
             }
             $db->commit();
@@ -257,7 +257,7 @@ class DailyCronjob extends AbstractCronjobTask
     {
         $db = $this->db;
 
-        $config	= $this->configs->get(ROOT_UNI);
+        $config = $this->configs->get(ROOT_UNI);
         $del_before = $this->state->runtime->timestamp - ($config->del_oldstuff * 86400); // Global setting: Delete messages/reports after X days
 
         foreach ($universes as $universe) {
@@ -265,7 +265,7 @@ class DailyCronjob extends AbstractCronjobTask
             $sql = "SELECT `units` FROM %%TOPKB%% WHERE `universe` = :universe AND `memorial` = 0 ORDER BY `units` DESC LIMIT 1 OFFSET :offset;";
             $units = $db->selectSingle($sql, [
                 ':universe' => $universe,
-                ':offset'  => TOPKB_LIMIT - 1,
+                ':offset'   => TOPKB_LIMIT - 1,
             ], 'units');
 
             if (!empty($units) && $units > 0) {
@@ -273,7 +273,7 @@ class DailyCronjob extends AbstractCronjobTask
                 $sql = "DELETE FROM %%TOPKB%% WHERE `universe` = :universe AND `units` < :units AND `time` < :oldStuff AND `memorial` = 0;";
                 $db->delete($sql, [
                     ':universe' => $universe,
-                    ':units' => $units,
+                    ':units'    => $units,
                     ':oldStuff' => $del_before,
                 ]);
             }
@@ -288,7 +288,7 @@ class DailyCronjob extends AbstractCronjobTask
             );";
         $db->delete($sql, [
             ':threeDays' => $this->state->runtime->timestamp - TIME_72_HOURS, // Keep only the last 3 days of simulations
-            ':oldStuff' => $del_before,
+            ':oldStuff'  => $del_before,
         ]);
 
         // Delete unused user_to_topkb

@@ -35,8 +35,12 @@ final class VoteSitesTest extends GameTestCase
     private function site(string $verification, int $cooldownHours = 24): array
     {
         [$values] = $this->votes->validate([
-            'name' => 'test-site-' . $verification, 'vote_url' => 'https://vote.example/in?u={userId}&t={token}', 'cooldown_hours' => $cooldownHours,
-            'verification' => $verification, 'active' => 1, 'reward' => [901 => 1000, 902 => 500, 903 => 0],
+            'name'         => 'test-site-' . $verification, 'vote_url' => 'https://vote.example/in?u={userId}&t={token}', 'cooldown_hours' => $cooldownHours,
+            'verification' => $verification, 'active' => 1, 'reward' => [
+                901 => 1000,
+                902 => 500,
+                903 => 0,
+            ],
         ]);
         $id = $this->votes->save(0, 1, $values, self::NOW);
 

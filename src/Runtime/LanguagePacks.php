@@ -23,7 +23,7 @@ final class LanguagePacks
         #[Autowire(param: 'kernel.project_dir')]
         private readonly string $projectDir,
         #[Autowire(param: 'app.locales')]
-        private readonly array $locales,
+        private readonly array  $locales,
         #[Autowire(param: 'kernel.default_locale')]
         private readonly string $defaultLocale,
     ) {}

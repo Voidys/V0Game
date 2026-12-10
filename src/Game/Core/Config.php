@@ -64,7 +64,7 @@ class Config
         if (!isset($this->configData[$key]) && !array_key_exists($key, $this->configData)) {
             throw new UnexpectedValueException(sprintf("Unknown configuration key %s!", $key));
         }
-        $this->updateRecords[]  = $key;
+        $this->updateRecords[] = $key;
         $this->configData[$key] = $value;
     }
 
@@ -96,8 +96,8 @@ class Config
                 $sql = 'INSERT INTO %%CONFIG_UNIVERSE%% (`uni`, `key`, `value`) VALUES (:uni, :key, :value)
                         ON DUPLICATE KEY UPDATE `value` = :value;';
                 $db->insert($sql, [
-                    ':uni' => $universe,
-                    ':key' => $key,
+                    ':uni'   => $universe,
+                    ':key'   => $key,
                     ':value' => $this->configData[$key],
                 ]);
             }
@@ -126,7 +126,7 @@ class Config
                 $sql = 'INSERT INTO %%CONFIG%% (`key`, `value`) VALUES (:key, :value)
                         ON DUPLICATE KEY UPDATE `value` = :value;';
                 $db->insert($sql, [
-                    ':key' => $key,
+                    ':key'   => $key,
                     ':value' => $this->configData[$key],
                 ]);
             }
@@ -147,8 +147,8 @@ class Config
                 WHERE `uni` = :universe AND `module` = :module;';
             $this->registry->database()->update($sql, [
                 ':universe' => $this->configData['uni'],
-                ':module' => $modulKey,
-                ':state' => $modulValue,
+                ':module'   => $modulKey,
+                ':state'    => $modulValue,
             ]);
         }
         $this->registry->invalidateCache();

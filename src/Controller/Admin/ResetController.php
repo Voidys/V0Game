@@ -197,7 +197,10 @@ class ResetController extends AbstractAdminController
         }
 
         if (($this->state->requestPost['edif_l'] ?? '') === 'on') {
-            $db->updateRows('PLANETS', $dbcol['build'] + ['field_current' => '0'], ['universe' => $this->universe()->getEmulated(), 'planet_type' => '3']);
+            $db->updateRows('PLANETS', $dbcol['build'] + ['field_current' => '0'], [
+                'universe'    => $this->universe()->getEmulated(),
+                'planet_type' => '3',
+            ]);
         }
 
         if (($this->state->requestPost['edif'] ?? '') === 'on') {

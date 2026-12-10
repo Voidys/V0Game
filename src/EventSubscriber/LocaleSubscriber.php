@@ -30,18 +30,18 @@ final class LocaleSubscriber implements EventSubscriberInterface
      * @param list<string> $locales
      */
     public function __construct(
-        private readonly Security $security,
+        private readonly Security       $security,
         private readonly LocaleSwitcher $localeSwitcher,
         #[Autowire(param: 'app.locales')]
-        private readonly array $locales,
+        private readonly array          $locales,
         #[Autowire(param: 'kernel.default_locale')]
-        private readonly string $defaultLocale,
+        private readonly string         $defaultLocale,
     ) {}
 
     public static function getSubscribedEvents(): array
     {
         return [
-            KernelEvents::REQUEST => ['onKernelRequest', 7],
+            KernelEvents::REQUEST  => ['onKernelRequest', 7],
             KernelEvents::RESPONSE => 'onKernelResponse',
         ];
     }

@@ -26,7 +26,7 @@ class MissionCaseTrade extends MissionFunctions implements MissionInterface
     public function __construct($fleet, \App\Game\Core\Database $db, \App\Game\Core\ConfigRegistry $configs, \App\Game\Core\Singleton $state)
     {
         parent::__construct($db, $configs, $state);
-        $this->_fleet	= $fleet;
+        $this->_fleet = $fleet;
     }
 
     /**
@@ -183,23 +183,23 @@ class MissionCaseTrade extends MissionFunctions implements MissionInterface
      */
     public function ReturnEvent()
     {
-        $LNG		= $this->getLanguage(null, $this->_fleet['owner']);
+        $LNG = $this->getLanguage(null, $this->_fleet['owner']);
         $db = $this->db;
-        $sql		= 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
-        $planetName	= $db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['start_id'],
+        $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
+        $planetName = $db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['start_id'],
         ], 'name');
         $sql = "SELECT `buyer_fleet_id` FROM %%TRADES%% WHERE `seller_fleet_id` = :id;";
-        $sellerBuy	= $db->selectSingle($sql, [
-            ':id'	=> $this->_fleet['id'],
+        $sellerBuy = $db->selectSingle($sql, [
+            ':id' => $this->_fleet['id'],
         ], 'buyer_fleet_id');
         $sql = "SELECT `buyer_fleet_id` FROM %%TRADES%% WHERE `buyer_fleet_id` = :id;";
-        $buyerBuy	= $db->selectSingle($sql, [
-            ':id'	=> $this->_fleet['id'],
+        $buyerBuy = $db->selectSingle($sql, [
+            ':id' => $this->_fleet['id'],
         ], 'buyer_fleet_id');
 
         if ($sellerBuy || $buyerBuy) {
-            $Message	= $LNG->format(
+            $Message = $LNG->format(
                 'sys_trade_mess_back_success',
                 $this->_fleet['resource_metal'],
                 $this->_fleet['resource_crystal'],
@@ -208,7 +208,7 @@ class MissionCaseTrade extends MissionFunctions implements MissionInterface
                 GetStartAddressLink($this->_fleet, ''),
             );
         } else {
-            $Message	= $LNG->format('sys_trade_mess_back', $planetName, GetStartAddressLink($this->_fleet, ''));
+            $Message = $LNG->format('sys_trade_mess_back', $planetName, GetStartAddressLink($this->_fleet, ''));
         }
 
         $this->playerMessenger()->sendMessage(
@@ -232,17 +232,17 @@ class MissionCaseTrade extends MissionFunctions implements MissionInterface
      */
     private function sendHoldMessage()
     {
-        $LNG		= $this->getLanguage(null, $this->_fleet['owner']);
+        $LNG = $this->getLanguage(null, $this->_fleet['owner']);
         $db = $this->db;
-        $sql		= 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
-        $planetName	= $db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['start_id'],
+        $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
+        $planetName = $db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['start_id'],
         ], 'name');
         // Holding trade recalls fly for arrival_time - start_time
         // (FleetFunctions::sendFleetBack). return_time - stay_time is only
         // the scheduled leg and is too short when both markets share a system.
         $returnFlightTime = max(0, (int) $this->_fleet['arrival_time'] - (int) $this->_fleet['start_time']);
-        $Message	= $LNG->format(
+        $Message = $LNG->format(
             'sys_trade_mess_arr_success',
             $planetName,
             GetStartAddressLink($this->_fleet, ''),

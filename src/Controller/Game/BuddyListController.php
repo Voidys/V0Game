@@ -42,7 +42,7 @@ class BuddyListController extends AbstractGameController
         $LNG = $this->state->LNG;
         $this->setWindow('popup');
 
-        $id	= $this->input()->int('id');
+        $id = $this->input()->int('id');
 
         if ($id == $USER['id']) {
             return $this->messageResponse($LNG['bu_cannot_request_yourself']);
@@ -52,8 +52,8 @@ class BuddyListController extends AbstractGameController
 
         $sql = "SELECT COUNT(*) as count FROM %%BUDDY%% WHERE (sender = :userID AND owner = :friendID) OR (owner = :userID AND sender = :friendID);";
         $exists = $db->selectSingle($sql, [
-            ':userID'	=> $USER['id'],
-            ':friendID'  => $id,
+            ':userID'   => $USER['id'],
+            ':friendID' => $id,
         ], 'count');
 
         if ($exists != 0) {
@@ -62,8 +62,8 @@ class BuddyListController extends AbstractGameController
 
         $sql = "SELECT username, galaxy, system, planet FROM %%USERS%% WHERE id = :friendID AND universe = :universe;";
         $userData = $db->selectSingle($sql, [
-            ':friendID'  => $id,
-            ':universe'  => $this->universe()->current(),
+            ':friendID' => $id,
+            ':universe' => $this->universe()->current(),
         ]);
 
         if (empty($userData)) {
@@ -71,11 +71,11 @@ class BuddyListController extends AbstractGameController
         }
 
         return $this->render('game/page.buddyList.request.html.twig', [
-            'username'	=> $userData['username'],
-            'galaxy'	=> $userData['galaxy'],
-            'system'	=> $userData['system'],
-            'planet'	=> $userData['planet'],
-            'id'		=> $id,
+            'username' => $userData['username'],
+            'galaxy'   => $userData['galaxy'],
+            'system'   => $userData['system'],
+            'planet'   => $userData['planet'],
+            'id'       => $id,
         ]);
     }
 
@@ -121,13 +121,13 @@ class BuddyListController extends AbstractGameController
         // the result message closes its dialog after two seconds (data-auto-close, scripts/app/actions.js)
         $this->assign(['autoCloseMs' => 2000]);
 
-        $id		= $this->input()->int('id');
-        $text	= $this->input()->string('text', '', UTF8_SUPPORT);
+        $id = $this->input()->int('id');
+        $text = $this->input()->string('text', '', UTF8_SUPPORT);
 
         if ($id == $USER['id']) {
             return $this->messageResponse($LNG['bu_cannot_request_yourself']);
         }
-        $blocked    = $this->playerLookup()->get_block_status($USER['id'], $id);
+        $blocked = $this->playerLookup()->get_block_status($USER['id'], $id);
         $blockedInverted = $this->playerLookup()->get_block_status($id, $USER['id']);
         if ($blocked['block_dm'] == 1 || $blockedInverted['block_dm'] == 1) {
             return $this->messageResponse($LNG['mg_blocked']);
@@ -137,8 +137,8 @@ class BuddyListController extends AbstractGameController
         $sql = "SELECT COUNT(*) as count FROM %%USERS%% u INNER JOIN %%USERS_SETTINGS%% us ON us.user_id = u.id
             WHERE u.id = :friendID AND u.universe = :universe AND us.settings_blockPM = 0;";
         $targetExists = $db->selectSingle($sql, [
-            ':friendID'  => $id,
-            ':universe'  => $this->universe()->current(),
+            ':friendID' => $id,
+            ':universe' => $this->universe()->current(),
         ], 'count');
 
         if (!$targetExists) {
@@ -171,8 +171,8 @@ class BuddyListController extends AbstractGameController
 
         $sql = "SELECT COUNT(*) as count FROM %%BUDDY%% WHERE (sender = :userID AND owner = :friendID) OR (owner = :userID AND sender = :friendID);";
         return $db->selectSingle($sql, [
-            ':userID'	=> $USER['id'],
-            ':friendID'  => $id,
+            ':userID'   => $USER['id'],
+            ':friendID' => $id,
         ], 'count');
     }
 
@@ -184,8 +184,8 @@ class BuddyListController extends AbstractGameController
 
         $sql = "INSERT INTO %%BUDDY%% SET sender = :userID,	owner = :friendID, universe = :universe;";
         $db->insert($sql, [
-            ':userID'	=> $USER['id'],
-            ':friendID'  => $id,
+            ':userID'   => $USER['id'],
+            ':friendID' => $id,
             ':universe' => $this->universe()->current(),
         ]);
 
@@ -193,8 +193,8 @@ class BuddyListController extends AbstractGameController
 
         $sql = "INSERT INTO %%BUDDY_REQUEST%% SET id = :buddyID, text = :text;";
         $db->insert($sql, [
-            ':buddyID'  => $buddyID,
-            ':text' => $text,
+            ':buddyID' => $buddyID,
+            ':text'    => $text,
         ]);
     }
 
@@ -207,7 +207,7 @@ class BuddyListController extends AbstractGameController
 
         $sql = "SELECT u.username, us.lang  FROM %%USERS%% u INNER JOIN %%USERS_SETTINGS%% us ON u.id = us.user_id WHERE u.id = :friendID;";
         $row = $db->selectSingle($sql, [
-            ':friendID'  => $id,
+            ':friendID' => $id,
         ]);
 
         $Friend_LNG = $LNG;
@@ -229,19 +229,19 @@ class BuddyListController extends AbstractGameController
     {
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
-        $id	= $this->input()->int('id');
+        $id = $this->input()->int('id');
         $db = $this->db;
 
         $sql = "SELECT COUNT(*) as count FROM %%BUDDY%% WHERE id = :id AND (sender = :userID OR owner = :userID);";
         $isAllowed = $db->selectSingle($sql, [
-            ':id'  => $id,
+            ':id'     => $id,
             ':userID' => $USER['id'],
         ], 'count');
 
         if ($isAllowed) {
             $sql = "SELECT COUNT(*) as count FROM %%BUDDY_REQUEST%% WHERE id = :id;";
             $isRequest = $db->selectSingle($sql, [
-                ':id'  => $id,
+                ':id' => $id,
             ], 'count');
 
             // only the recipient rejecting a request is told; the sender withdrawing his own request sends nothing
@@ -251,8 +251,8 @@ class BuddyListController extends AbstractGameController
             if ($isRequest && $isRecipient) {
                 $sql = "SELECT u.username, u.id, us.lang FROM %%BUDDY%% b INNER JOIN %%USERS%% u ON u.id = IF(b.sender = :userID,b.owner,b.sender) INNER JOIN  %%USERS_SETTINGS%% us ON us.user_id = u.id WHERE b.id = :id;";
                 $requestData = $db->selectSingle($sql, [
-                    ':id'       => $id,
-                    'userID'    => $USER['id'],
+                    ':id'    => $id,
+                    'userID' => $USER['id'],
                 ]);
 
                 $Enemy_LNG = $LNG;
@@ -267,7 +267,7 @@ class BuddyListController extends AbstractGameController
 
             $sql = "DELETE b.*, r.* FROM %%BUDDY%% b LEFT JOIN %%BUDDY_REQUEST%% r USING (id) WHERE b.id = :id;";
             $db->delete($sql, [
-                ':id'       => $id,
+                ':id' => $id,
             ]);
         }
         return $this->redirectToRoute('game_buddy_list_show');
@@ -282,15 +282,15 @@ class BuddyListController extends AbstractGameController
     {
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
-        $id	= $this->input()->int('id');
+        $id = $this->input()->int('id');
         $db = $this->db;
 
         // Only the recipient of a still pending request may accept it
         $sql = "SELECT COUNT(*) as count FROM %%BUDDY%% b INNER JOIN %%BUDDY_REQUEST%% r ON r.id = b.id"
             . " WHERE b.id = :id AND b.owner = :userID;";
         $isAllowed = $db->selectSingle($sql, [
-            ':id'       => $id,
-            ':userID'   => $USER['id'],
+            ':id'     => $id,
+            ':userID' => $USER['id'],
         ], 'count');
 
         if (!$isAllowed) {
@@ -299,12 +299,12 @@ class BuddyListController extends AbstractGameController
 
         $sql = "DELETE FROM %%BUDDY_REQUEST%% WHERE id = :id;";
         $db->delete($sql, [
-            ':id'       => $id,
+            ':id' => $id,
         ]);
 
         $sql = "SELECT sender, u.username, us.lang FROM %%BUDDY%% b INNER JOIN %%USERS%% u ON sender = u.id INNER JOIN  %%USERS_SETTINGS%% us ON us.user_id = u.id WHERE b.id = :id;";
         $sender = $db->selectSingle($sql, [
-            ':id'       => $id,
+            ':id' => $id,
         ]);
 
         $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkBuddyAchievements((int) $USER['id']));
@@ -335,30 +335,30 @@ class BuddyListController extends AbstractGameController
 		FROM (%%BUDDY%% as a, %%USERS%% as b) LEFT JOIN %%ALLIANCE%% as c ON c.id = b.ally_id LEFT JOIN %%BUDDY_REQUEST%% as d ON a.id = d.id
 		WHERE (a.sender = :userID AND a.owner = b.id) OR (a.owner = :userID AND a.sender = b.id);";
         $BuddyListResult = $db->select($sql, [
-            'userID'    => $USER['id'],
+            'userID' => $USER['id'],
         ]);
 
-        $myRequestList		= [];
-        $otherRequestList	= [];
-        $myBuddyList		= [];
+        $myRequestList = [];
+        $otherRequestList = [];
+        $myBuddyList = [];
 
         foreach ($BuddyListResult as $BuddyList) {
             if (isset($BuddyList['text'])) {
                 if ($BuddyList['sender'] == $USER['id']) {
-                    $myRequestList[$BuddyList['buddyid']]		= $BuddyList;
+                    $myRequestList[$BuddyList['buddyid']] = $BuddyList;
                 } else {
-                    $otherRequestList[$BuddyList['buddyid']]	= $BuddyList;
+                    $otherRequestList[$BuddyList['buddyid']] = $BuddyList;
                 }
             } else {
-                $BuddyList['onlinetime']			= floor(($this->state->runtime->timestamp - $BuddyList['onlinetime']) / 60);
-                $myBuddyList[$BuddyList['buddyid']]	= $BuddyList;
+                $BuddyList['onlinetime'] = floor(($this->state->runtime->timestamp - $BuddyList['onlinetime']) / 60);
+                $myBuddyList[$BuddyList['buddyid']] = $BuddyList;
             }
         }
 
         return $this->render('game/page.buddyList.default.html.twig', [
-            'myBuddyList'		=> $myBuddyList,
-            'myRequestList'			=> $myRequestList,
-            'otherRequestList'	=> $otherRequestList,
+            'myBuddyList'      => $myBuddyList,
+            'myRequestList'    => $myRequestList,
+            'otherRequestList' => $otherRequestList,
         ]);
     }
 }

@@ -94,9 +94,16 @@ final class AuditTwoFixesTest extends GameTestCase
         $this->acsIds[] = $acsId;
 
         [, $memberFleet] = $this->attackFleet($target);
-        $this->db->update('UPDATE %%FLEETS%% SET `owner` = :o, `group` = :g WHERE id = :id;', [':o' => $member['id'], ':g' => $acsId, ':id' => $memberFleet]);
+        $this->db->update('UPDATE %%FLEETS%% SET `owner` = :o, `group` = :g WHERE id = :id;', [
+            ':o'  => $member['id'],
+            ':g'  => $acsId,
+            ':id' => $memberFleet,
+        ]);
         // the event handler claimed the member's arrival event in the meantime
-        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = :l WHERE fleetID = :id;', [':l' => 'claimed', ':id' => $memberFleet]);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = :l WHERE fleetID = :id;', [
+            ':l'  => 'claimed',
+            ':id' => $memberFleet,
+        ]);
 
         $launcher = new FleetLauncher($this->db, $this->configs, $this->state);
         $this->assertFalse($launcher->sendFleetBack($creator, $leadFleet), 'the recall is reported as failed');
@@ -115,7 +122,10 @@ final class AuditTwoFixesTest extends GameTestCase
     public function testSequentialMissileVolleysNeverTakeDefenseBelowZero(): void
     {
         $resource = $this->elements()->columnMap();
-        [$sender, $senderPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], [$resource[503] => 40, 'deuterium' => 1e6]);
+        [$sender, $senderPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], [
+            $resource[503] => 40,
+            'deuterium'    => 1e6,
+        ]);
         [$owner, $ownerPlanet] = $this->createPlayer([], [$resource[401] => 3, $resource[502] => 4]);
 
         foreach ([6, 6] as $amount) {

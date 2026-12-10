@@ -110,11 +110,11 @@ class InformationController extends AbstractGameController
 
         $this->moveShips($shipsOut, $TargetPlanet);
 
-        $this->state->PLANET['last_jump_time']   = $this->state->runtime->timestamp;
-        $NextJumpTime   = $this->getNextJumpWaitTime($this->state->PLANET['last_jump_time'], $this->state->PLANET['sprungtor']);
+        $this->state->PLANET['last_jump_time'] = $this->state->runtime->timestamp;
+        $NextJumpTime = $this->getNextJumpWaitTime($this->state->PLANET['last_jump_time'], $this->state->PLANET['sprungtor']);
         return $this->jsonResponse([
             'message' => $LNG->format('in_jump_gate_done', $this->viewHelpers()->prettyTime($NextJumpTime - $this->state->runtime->timestamp)),
-            'error' => false,
+            'error'   => false,
         ]);
     }
 
@@ -123,7 +123,7 @@ class InformationController extends AbstractGameController
     {
         return $this->jsonResponse([
             'message' => $message,
-            'error' => true,
+            'error'   => true,
         ]);
     }
 
@@ -168,7 +168,7 @@ class InformationController extends AbstractGameController
             return $this->jumpError($LNG['in_jump_gate_doesnt_have_one']);
         }
 
-        $NextJumpTime   = $this->getNextJumpWaitTime($TargetGate['last_jump_time'], $TargetGate['sprungtor']);
+        $NextJumpTime = $this->getNextJumpWaitTime($TargetGate['last_jump_time'], $TargetGate['sprungtor']);
 
         if ($this->state->runtime->timestamp < $NextJumpTime) {
             return $this->jumpError($LNG['in_jump_gate_not_ready_target'] . ' ' . $this->viewHelpers()->prettyTime($NextJumpTime - $this->state->runtime->timestamp));
@@ -187,16 +187,16 @@ class InformationController extends AbstractGameController
     {
         $e = $this->elements();
 
-        $ShipArray      = [];
-        $shipsOut       = [];
-        $Ships          = $this->input()->intMap('ship');
+        $ShipArray = [];
+        $shipsOut = [];
+        $Ships = $this->input()->intMap('ship');
 
         foreach ($e->ids('fleet') as $Ship) {
             if (!isset($Ships[$Ship]) || $Ship == 212) {
                 continue;
             }
 
-            $ShipArray[$Ship]   = max(0, min($Ships[$Ship], (int) $this->state->PLANET[$e->column($Ship)]));
+            $ShipArray[$Ship] = max(0, min($Ships[$Ship], (int) $this->state->PLANET[$e->column($Ship)]));
 
             if (empty($ShipArray[$Ship])) {
                 continue;
@@ -250,14 +250,14 @@ class InformationController extends AbstractGameController
     {
         $e = $this->elements();
         $PLANET = $this->state->PLANET;
-        $fleetList  = [];
+        $fleetList = [];
 
         foreach ($e->ids('fleet') as $Ship) {
             if ($Ship == 212 || $PLANET[$e->column($Ship)] <= 0) {
                 continue;
             }
 
-            $fleetList[$Ship]   = $PLANET[$e->column($Ship)];
+            $fleetList[$Ship] = $PLANET[$e->column($Ship)];
         }
 
         return $fleetList;
@@ -294,7 +294,11 @@ class InformationController extends AbstractGameController
             $db->update(
                 'UPDATE %%PLANETS%% SET ' . $columns[0] . ' = GREATEST(0, ' . $columns[0] . ' - :interceptor), '
                 . $columns[1] . ' = GREATEST(0, ' . $columns[1] . ' - :interplanetary) WHERE `id` = :planetID;',
-                [':interceptor' => $interceptor, ':interplanetary' => $interplanetary, ':planetID' => $planetId],
+                [
+                    ':interceptor'    => $interceptor,
+                    ':interplanetary' => $interplanetary,
+                    ':planetID'       => $planetId,
+                ],
             );
 
             return [(int) $locked['interceptor'] - $interceptor, (int) $locked['interplanetary'] - $interplanetary];
@@ -317,7 +321,7 @@ class InformationController extends AbstractGameController
         $db = $this->db;
 
         $order = $USER['planet_sort_order'] == 1 ? "DESC" : "ASC" ;
-        $sort  = $USER['planet_sort'];
+        $sort = $USER['planet_sort'];
 
         $moonQuery = $db->qb()
             ->select('id', 'name', 'galaxy', '`system`', 'planet', 'last_jump_time', 'sprungtor', '`' . $e->column(43) . '`')
@@ -331,11 +335,11 @@ class InformationController extends AbstractGameController
         PlanetQueries::orderBySetting($moonQuery, $sort, $order);
         $moonResult = $db->fetchAll($moonQuery);
 
-        $moonList   = [];
+        $moonList = [];
 
         foreach ($moonResult as $moonRow) {
-            $NextJumpTime               = $this->getNextJumpWaitTime($moonRow['last_jump_time'], $moonRow['sprungtor']);
-            $moonList[$moonRow['id']]   = '[' . $moonRow['galaxy'] . ':' . $moonRow['system'] . ':' . $moonRow['planet']
+            $NextJumpTime = $this->getNextJumpWaitTime($moonRow['last_jump_time'], $moonRow['sprungtor']);
+            $moonList[$moonRow['id']] = '[' . $moonRow['galaxy'] . ':' . $moonRow['system'] . ':' . $moonRow['planet']
                 . '] ' . $moonRow['name']
                 . ($this->state->runtime->timestamp < $NextJumpTime ? ' (' . $this->viewHelpers()->prettyTime($NextJumpTime - $this->state->runtime->timestamp) . ')' : '');
         }
@@ -352,19 +356,19 @@ class InformationController extends AbstractGameController
     public function show(): Response
     {
         $e = $this->elements();
-        $elementID  = $this->input()->int('id');
+        $elementID = $this->input()->int('id');
 
         // fragment for the modal loader, the full shell when the page is opened directly
         $this->setWindow($this->state->runtime->ajax ? 'popup' : 'full');
 
-        $productionTable    = [];
-        $FleetInfo          = [];
-        $MissileList        = [];
-        $gateData           = [];
+        $productionTable = [];
+        $FleetInfo = [];
+        $MissileList = [];
+        $gateData = [];
 
-        $CurrentLevel       = 0;
+        $CurrentLevel = 0;
 
-        $ressIDs            = array_merge([], $e->resourceIds(1), $e->resourceIds(2));
+        $ressIDs = array_merge([], $e->resourceIds(1), $e->resourceIds(2));
 
         [$productionTable, $CurrentLevel] = $this->levelTables($elementID, $ressIDs);
         if (in_array($elementID, $e->ids('fleet'))) {
@@ -377,22 +381,22 @@ class InformationController extends AbstractGameController
         if ($elementID == 43 && $this->state->PLANET[$e->column(43)] > 0) {
             $gateData = $this->jumpGateData();
         } elseif ($elementID == 44 && $this->state->PLANET[$e->column(44)] > 0) {
-            $MissileList    = [
+            $MissileList = [
                 502 => $this->state->PLANET[$e->column(502)],
                 503 => $this->state->PLANET[$e->column(503)],
             ];
         }
 
         return $this->render('game/page.information.default.html.twig', [
-            'elementID'             => $elementID,
-            'productionTable'       => $productionTable,
-            'CurrentLevel'          => $CurrentLevel,
-            'MissileList'           => $MissileList,
-            'FleetInfo'             => $FleetInfo,
-            'gateData'              => $gateData,
-            'spytechStatsEnabled'   => $this->viewHelpers()->isModuleAvailable(MODULE_SPYTECH_DEPENDENT_STATS),
-            'head'                  => $this->headFor($elementID),
-            'rapidfireDisplay'      => (int) ($this->state->USER['rapidfireDisplay'] ?? 1),
+            'elementID'           => $elementID,
+            'productionTable'     => $productionTable,
+            'CurrentLevel'        => $CurrentLevel,
+            'MissileList'         => $MissileList,
+            'FleetInfo'           => $FleetInfo,
+            'gateData'            => $gateData,
+            'spytechStatsEnabled' => $this->viewHelpers()->isModuleAvailable(MODULE_SPYTECH_DEPENDENT_STATS),
+            'head'                => $this->headFor($elementID),
+            'rapidfireDisplay'    => (int) ($this->state->USER['rapidfireDisplay'] ?? 1),
         ]);
     }
 
@@ -410,11 +414,11 @@ class InformationController extends AbstractGameController
         $CurrentLevel = 0;
 
         if (in_array($elementID, $e->ids('prod'))) {
-            $CurrentLevel       = $this->state->PLANET[$e->column($elementID)];
+            $CurrentLevel = $this->state->PLANET[$e->column($elementID)];
             $this->addProductionLevels($productionTable, $elementID, $ressIDs, $CurrentLevel);
         }
         if (in_array($elementID, $e->ids('storage'))) {
-            $CurrentLevel       = $this->state->PLANET[$e->column($elementID)];
+            $CurrentLevel = $this->state->PLANET[$e->column($elementID)];
             $this->addStorageLevels($productionTable, $elementID, $ressIDs, $CurrentLevel);
         }
 
@@ -431,7 +435,7 @@ class InformationController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         $this->addScript('gate.js');
-        $nextTime   = $this->getNextJumpWaitTime($this->state->PLANET['last_jump_time'], $this->state->PLANET['sprungtor']);
+        $nextTime = $this->getNextJumpWaitTime($this->state->PLANET['last_jump_time'], $this->state->PLANET['sprungtor']);
 
         return [
             'nextTime'  => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $nextTime, $this->state->USER['timezone']),
@@ -455,13 +459,7 @@ class InformationController extends AbstractGameController
             return null;
         }
 
-        $group = null;
-        foreach (['build' => 'buildings', 'tech' => 'research', 'fleet' => 'shipyard', 'defense' => 'defense', 'missile' => 'defense'] as $name => $page) {
-            if (in_array($elementID, $e->ids($name))) {
-                $group = ['name' => $name, 'page' => $page];
-                break;
-            }
-        }
+        $group = $this->elementGroup($elementID);
         if ($group === null) {
             return null;
         }
@@ -486,17 +484,40 @@ class InformationController extends AbstractGameController
             $requireColumn = $e->column($requireID);
             $requirements[$requireID] = [
                 'count' => $needed,
-                'own' => $this->state->PLANET[$requireColumn] ?? $this->state->USER[$requireColumn] ?? 0,
+                'own'   => $this->state->PLANET[$requireColumn] ?? $this->state->USER[$requireColumn] ?? 0,
             ];
         }
 
         return [
-            'group' => $group['name'],
-            'page' => $group['page'],
-            'level' => $level,
-            'costs' => array_filter($costs, static fn($amount) => $amount > 0),
+            'group'        => $group['name'],
+            'page'         => $group['page'],
+            'level'        => $level,
+            'costs'        => array_filter($costs, static fn($amount) => $amount > 0),
             'requirements' => $requirements,
         ];
+    }
+
+    /**
+     * Group name and build page for a buildable element id, or null for non-buildable elements.
+     *
+     * @return array{name: string, page: string}|null
+     */
+    private function elementGroup(int $elementID): ?array
+    {
+        $e = $this->elements();
+        foreach ([
+            'build'   => 'buildings',
+            'tech'    => 'research',
+            'fleet'   => 'shipyard',
+            'defense' => 'defense',
+            'missile' => 'defense',
+        ] as $name => $page) {
+            if (in_array($elementID, $e->ids($name))) {
+                return ['name' => $name, 'page' => $page];
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -512,11 +533,11 @@ class InformationController extends AbstractGameController
         $e = $this->elements();
 
         /* Data for eval */
-        $BuildEnergy        = $this->state->USER[$e->column(113)];
-        $BuildTemp          = $this->state->PLANET['temp_max'];
-        $BuildLevelFactor   = $this->state->PLANET[$e->column($elementID) . '_porcent'];
+        $BuildEnergy = $this->state->USER[$e->column(113)];
+        $BuildTemp = $this->state->PLANET['temp_max'];
+        $BuildLevelFactor = $this->state->PLANET[$e->column($elementID) . '_porcent'];
 
-        $BuildStartLvl      = max($CurrentLevel - 2, 0);
+        $BuildStartLvl = max($CurrentLevel - 2, 0);
         for ($BuildLevel = $BuildStartLvl; $BuildLevel < $BuildStartLvl + 15; $BuildLevel++) {
             foreach ($ressIDs as $ID) {
                 $formula = $e->productionFormula((int) $elementID, $ID);
@@ -535,11 +556,11 @@ class InformationController extends AbstractGameController
                     $Production *= ($this->configs->get()->resource_multiplier / 2500);
                 }
 
-                $productionTable['production'][$BuildLevel][$ID]    = $Production;
+                $productionTable['production'][$BuildLevel][$ID] = $Production;
             }
         }
 
-        $productionTable['usedResource']    = array_keys($productionTable['production'][$BuildStartLvl]);
+        $productionTable['usedResource'] = array_keys($productionTable['production'][$BuildStartLvl]);
     }
 
     /**
@@ -552,7 +573,7 @@ class InformationController extends AbstractGameController
     private function addStorageLevels(array &$productionTable, mixed $elementID, array $ressIDs, int|string $CurrentLevel): void
     {
         $e = $this->elements();
-        $BuildStartLvl      = max($CurrentLevel - 2, 0);
+        $BuildStartLvl = max($CurrentLevel - 2, 0);
 
         for ($BuildLevel = $BuildStartLvl; $BuildLevel < $BuildStartLvl + 15; $BuildLevel++) {
             foreach ($ressIDs as $ID) {
@@ -564,11 +585,11 @@ class InformationController extends AbstractGameController
                 $production = round(FormulaEvaluator::evaluate($formula, compact('BuildLevel')));
                 $production *= $this->configs->get()->storage_multiplier;
 
-                $productionTable['storage'][$BuildLevel][$ID]   = $production;
+                $productionTable['storage'][$BuildLevel][$ID] = $production;
             }
         }
 
-        $productionTable['usedResource']    = array_keys($productionTable['storage'][$BuildStartLvl]);
+        $productionTable['usedResource'] = array_keys($productionTable['storage'][$BuildStartLvl]);
     }
 
     /**
@@ -581,21 +602,21 @@ class InformationController extends AbstractGameController
     {
         $e = $this->elements();
         $element = $e->get((int) $elementID);
-        $FleetInfo  = [
-            'structure'     => $e->cost((int) $elementID)->metalCrystal(),
-            'tech1'         => $element->speedTech(1),
-            'tech2'         => $element->speedTech(2),
-            'tech3'         => $element->speedTech(3),
-            'attack'        => $e->combat((int) $elementID)->attack,
-            'shield'        => $e->combat((int) $elementID)->shield,
-            'capacity'      => $e->capacity((int) $elementID),
-            'speed1'        => $element->speed(1),
-            'speed2'        => $element->speed(2),
-            'speed3'        => $element->speed(3),
-            'consumption1'  => $element->consumption(1),
-            'consumption2'  => $element->consumption(2),
-            'consumption3'  => $element->consumption(3),
-            'rapidfire'     => $this->rapidFire($elementID),
+        $FleetInfo = [
+            'structure'    => $e->cost((int) $elementID)->metalCrystal(),
+            'tech1'        => $element->speedTech(1),
+            'tech2'        => $element->speedTech(2),
+            'tech3'        => $element->speedTech(3),
+            'attack'       => $e->combat((int) $elementID)->attack,
+            'shield'       => $e->combat((int) $elementID)->shield,
+            'capacity'     => $e->capacity((int) $elementID),
+            'speed1'       => $element->speed(1),
+            'speed2'       => $element->speed(2),
+            'speed3'       => $element->speed(3),
+            'consumption1' => $element->consumption(1),
+            'consumption2' => $element->consumption(2),
+            'consumption3' => $element->consumption(3),
+            'rapidfire'    => $this->rapidFire($elementID),
         ];
 
         return $FleetInfo;
@@ -611,10 +632,10 @@ class InformationController extends AbstractGameController
         $e = $this->elements();
 
         return [
-            'structure'     => $e->cost((int) $elementID)->metalCrystal(),
-            'attack'        => $e->combat((int) $elementID)->attack,
-            'shield'        => $e->combat((int) $elementID)->shield,
-            'rapidfire'     => $this->rapidFire($elementID),
+            'structure' => $e->cost((int) $elementID)->metalCrystal(),
+            'attack'    => $e->combat((int) $elementID)->attack,
+            'shield'    => $e->combat((int) $elementID)->shield,
+            'rapidfire' => $this->rapidFire($elementID),
         ];
     }
 
@@ -628,21 +649,27 @@ class InformationController extends AbstractGameController
     {
         $e = $this->elements();
         $rapidfire = [
-            'from'  => [],
-            'to'    => [],
+            'from' => [],
+            'to'   => [],
         ];
 
-        $fleetIDs   = array_merge($e->ids('fleet'), $e->ids('defense'));
+        $fleetIDs = array_merge($e->ids('fleet'), $e->ids('defense'));
 
         foreach ($fleetIDs as $fleetID) {
             $shoots = $e->combat((int) $elementID)->rapidFireAgainst($fleetID);
             if ($shoots > 1) {
-                $rapidfire['to'][$fleetID] = ['rf' => $shoots, 'pct' => round(($shoots - 1) / $shoots * 100, 2)];
+                $rapidfire['to'][$fleetID] = [
+                    'rf'  => $shoots,
+                    'pct' => round(($shoots - 1) / $shoots * 100, 2),
+                ];
             }
 
             $shoots = $e->combat($fleetID)->rapidFireAgainst((int) $elementID);
             if ($shoots > 1) {
-                $rapidfire['from'][$fleetID] = ['rf' => $shoots, 'pct' => round(($shoots - 1) / $shoots * 100, 2)];
+                $rapidfire['from'][$fleetID] = [
+                    'rf'  => $shoots,
+                    'pct' => round(($shoots - 1) / $shoots * 100, 2),
+                ];
             }
         }
 

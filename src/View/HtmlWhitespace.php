@@ -30,10 +30,10 @@ final class HtmlWhitespace
         $source = self::protect($source, '#(<script[^>]*>.*?</script[^>]*>)|(<textarea[^>]*>.*?</textarea[^>]*>)|(<pre[^>]*>.*?</pre[^>]*>)#is', $store, $storeIndex);
 
         $expressions = [
-            '#(:SMARTY@!@|>)\s+(?=@!@SMARTY:|<)#s' => '\1 \2',
+            '#(:SMARTY@!@|>)\s+(?=@!@SMARTY:|<)#s'                                    => '\1 \2',
             '#(([a-z0-9]\s*=\s*("[^"]*?")|(\'[^\']*?\'))|<[a-z0-9_]+)\s+([a-z/>])#is' => '\1 \5',
-            '#^\s+<#Ss' => '<',
-            '#>\s+$#Ss' => '>',
+            '#^\s+<#Ss'                                                               => '<',
+            '#>\s+$#Ss'                                                               => '>',
         ];
         $source = preg_replace(array_keys($expressions), array_values($expressions), $source);
 

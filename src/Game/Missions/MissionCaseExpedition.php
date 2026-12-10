@@ -128,12 +128,12 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
                   AND `hasCanceled` = 0";
 
         return $this->db->selectSingle($sql, [
-            'end_galaxy'  => $this->_fleet['end_galaxy'],
-            'end_system'  => $this->_fleet['end_system'],
-            'end_planet'  => $this->_fleet['end_planet'],
-            'universe'    => $this->_fleet['universe'],
-            'stay_time'   => $this->_fleet['stay_time'],
-            'fleet_id'    => $this->_fleet['id'],
+            'end_galaxy' => $this->_fleet['end_galaxy'],
+            'end_system' => $this->_fleet['end_system'],
+            'end_planet' => $this->_fleet['end_planet'],
+            'universe'   => $this->_fleet['universe'],
+            'stay_time'  => $this->_fleet['stay_time'],
+            'fleet_id'   => $this->_fleet['id'],
         ], 'total');
     }
 
@@ -199,9 +199,9 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_NOTHING, $this->_fleet['stay_time']);
         return [
             'message' => ExpeditionTexts::random($LNG, 'sys_expe_nothing_'),
-            'color' => 'white',
-            'label' => $LNG['Advanced_Stats']['expo_nothing'],
-            'factor' => 0,
+            'color'   => 'white',
+            'label'   => $LNG['Advanced_Stats']['expo_nothing'],
+            'factor'  => 0,
         ];
     }
 
@@ -216,7 +216,12 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $LNG = $this->LNG;
         $size = $eventSize === 'Small' ? 'small' : ($eventSize === 'Medium' ? 'medium' : 'large');
 
-        return ['message' => $message, 'color' => $color, 'label' => $LNG['Advanced_Stats']['expo_' . $kind . '_' . $size], 'factor' => 0];
+        return [
+            'message' => $message,
+            'color'   => $color,
+            'label'   => $LNG['Advanced_Stats']['expo_' . $kind . '_' . $size],
+            'factor'  => 0,
+        ];
     }
 
     /**
@@ -236,7 +241,12 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_BLACK_HOLE, $this->_fleet['stay_time']);
         $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkExpoAchievements($this->_fleet['owner']));
 
-        return ['message' => $message, 'color' => 'red', 'label' => $label, 'factor' => 0];
+        return [
+            'message' => $message,
+            'color'   => 'red',
+            'label'   => $label,
+            'factor'  => 0,
+        ];
     }
 
     /**
@@ -273,7 +283,12 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
             $this->statsHandler->setTimestamp($this->_fleet['owner'], AdvancedStatsEnum::FIRST_EXPO_SLOW, $this->_fleet['stay_time']);
         }
 
-        return ['message' => $message, 'color' => 'yellow', 'label' => $label, 'factor' => $factor];
+        return [
+            'message' => $message,
+            'color'   => 'yellow',
+            'label'   => $label,
+            'factor'  => $factor,
+        ];
     }
 
     /**

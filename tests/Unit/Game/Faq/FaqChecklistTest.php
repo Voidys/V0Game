@@ -20,7 +20,15 @@ final class FaqChecklistTest extends TestCase
 
     public function testItemsFollowLevelsPlanetsAndAlliance(): void
     {
-        $rows = array_column(FaqChecklist::evaluate([4 => 5, 1 => 5, 202 => 1, 203 => 1, 401 => 3, 402 => 2, 124 => 1], 3, true), null, 'key');
+        $rows = array_column(FaqChecklist::evaluate([
+            4   => 5,
+            1   => 5,
+            202 => 1,
+            203 => 1,
+            401 => 3,
+            402 => 2,
+            124 => 1,
+        ], 3, true), null, 'key');
         $this->assertTrue($rows['solar_4']['done']);
         $this->assertFalse($rows['metal_6']['done']);
         $this->assertSame(5, $rows['metal_6']['have']);

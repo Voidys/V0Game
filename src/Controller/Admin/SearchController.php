@@ -59,16 +59,16 @@ class SearchController extends AbstractAdminController
         }
         $RESULT ??= null;
         return $this->render('admin/SearchPage.html.twig', $this->searchTexts() + [
-            'Selector'             => $Selector,
-            'limit'                => $limit,
-            'search'               => $SearchKey,
-            'SearchFile'           => $SearchFile,
-            'SearchFor'            => $SearchFor,
-            'SearchMethod'         => $SearchMethod,
-            'Order'                => $Order,
-            'OrderBY'              => $OrderBY,
-            'OrderBYParse'         => $OrderBYParse,
-            'result'               => $RESULT,
+            'Selector'     => $Selector,
+            'limit'        => $limit,
+            'search'       => $SearchKey,
+            'SearchFile'   => $SearchFile,
+            'SearchFor'    => $SearchFor,
+            'SearchMethod' => $SearchMethod,
+            'Order'        => $Order,
+            'OrderBY'      => $OrderBY,
+            'OrderBYParse' => $OrderBYParse,
+            'result'       => $RESULT,
         ]);
     }
 
@@ -121,13 +121,13 @@ class SearchController extends AbstractAdminController
         $LNG = $this->state->LNG;
 
         return [
-            'se_search' => $LNG['se_search'],
-            'se_limit' => $LNG['se_limit'],
-            'se_asc_desc' => $LNG['se_asc_desc'],
+            'se_search'       => $LNG['se_search'],
+            'se_limit'        => $LNG['se_limit'],
+            'se_asc_desc'     => $LNG['se_asc_desc'],
             'se_filter_title' => $LNG['se_filter_title'],
-            'se_search_in' => $LNG['se_search_in'],
-            'se_type_typee' => $LNG['se_type_typee'],
-            'se_intro' => $LNG['se_intro'],
+            'se_search_in'    => $LNG['se_search_in'],
+            'se_type_typee'   => $LNG['se_type_typee'],
+            'se_intro'        => $LNG['se_intro'],
             'se_search_order' => $LNG['se_search_order'],
         ];
     }
@@ -144,7 +144,10 @@ class SearchController extends AbstractAdminController
             return $this->denyResponse();
         }
 
-        $back = $this->router->generate('admin_search_show', ['search' => 'users', 'minimize' => 'on']);
+        $back = $this->router->generate('admin_search_show', [
+            'search'   => 'users',
+            'minimize' => 'on',
+        ]);
         $targetId = $this->input()->int('id');
         $inUniverse = $this->db->selectSingle(
             'SELECT `id` FROM %%USERS%% WHERE `id` = :id AND `universe` = :universe;',
@@ -172,7 +175,10 @@ class SearchController extends AbstractAdminController
             return $this->denyResponse();
         }
 
-        $back = $this->router->generate('admin_search_show', ['search' => 'planet', 'minimize' => 'on']);
+        $back = $this->router->generate('admin_search_show', [
+            'search'   => 'planet',
+            'minimize' => 'on',
+        ]);
         $planetId = $this->input()->int('id');
         $planetUniverse = $this->db->selectSingle('SELECT `universe` FROM %%PLANETS%% WHERE `id` = :id;', [':id' => $planetId], 'universe');
         // the same condition deletePlanet() applies (it throws for unknown planets and main planets)
@@ -198,7 +204,7 @@ class SearchController extends AbstractAdminController
         $LNG = $this->state->LNG;
 
         return [
-            'list'   => [
+            'list' => [
                 'users'     => $LNG['se_users'],
                 'planet'    => $LNG['se_planets'],
                 'moon'      => $LNG['se_moons'],
@@ -220,11 +226,11 @@ class SearchController extends AbstractAdminController
                 'last'   => $LNG['se_type_last'],
                 'first'  => $LNG['se_type_first'],
             ],
-            'order'  => [
+            'order' => [
                 'ASC'  => $LNG['se_input_asc'],
                 'DESC' => $LNG['se_input_desc'],
             ],
-            'limit'  => [
+            'limit' => [
                 '1'   => '1',
                 '5'   => '5',
                 '10'  => '10',
@@ -330,13 +336,13 @@ class SearchController extends AbstractAdminController
             $OrderBYParse[$ArrayOSec[$OrderNum]] = $LNG['se_search_users_' . $OrderNum];
         }
         return [
-            'table' => $Table,
-            'nameLang' => $NameLang,
-            'items' => $SpecifyItems,
-            'name' => $SName,
-            'special' => $SpecialSpecify,
-            'where' => $WhereItem,
-            'sec' => $ArrayOSec,
+            'table'      => $Table,
+            'nameLang'   => $NameLang,
+            'items'      => $SpecifyItems,
+            'name'       => $SName,
+            'special'    => $SpecialSpecify,
+            'where'      => $WhereItem,
+            'sec'        => $ArrayOSec,
             'orderParse' => $OrderBYParse,
         ];
     }
@@ -422,13 +428,13 @@ class SearchController extends AbstractAdminController
             $OrderBYParse[$ArrayOSec[$OrderNum]] = $LNG['se_search_planets_' . $OrderNum];
         }
         return [
-            'table' => $Table,
-            'nameLang' => $NameLang,
-            'items' => $SpecifyItems,
-            'name' => $SName,
-            'special' => $SpecialSpecify,
-            'where' => $WhereItem,
-            'sec' => $ArrayOSec,
+            'table'      => $Table,
+            'nameLang'   => $NameLang,
+            'items'      => $SpecifyItems,
+            'name'       => $SName,
+            'special'    => $SpecialSpecify,
+            'where'      => $WhereItem,
+            'sec'        => $ArrayOSec,
             'orderParse' => $OrderBYParse,
         ];
     }
@@ -464,13 +470,13 @@ class SearchController extends AbstractAdminController
             $OrderBYParse[$ArrayOSec[$OrderNum]] = $LNG['se_search_banned_' . $OrderNum];
         }
         return [
-            'table' => $Table,
-            'nameLang' => $NameLang,
-            'items' => $SpecifyItems,
-            'name' => $SName,
-            'special' => $SpecialSpecify,
-            'where' => $WhereItem,
-            'sec' => $ArrayOSec,
+            'table'      => $Table,
+            'nameLang'   => $NameLang,
+            'items'      => $SpecifyItems,
+            'name'       => $SName,
+            'special'    => $SpecialSpecify,
+            'where'      => $WhereItem,
+            'sec'        => $ArrayOSec,
             'orderParse' => $OrderBYParse,
         ];
     }
@@ -506,13 +512,13 @@ class SearchController extends AbstractAdminController
             $OrderBYParse[$ArrayOSec[$OrderNum]] = $LNG['se_search_alliance_' . $OrderNum];
         }
         return [
-            'table' => $Table,
-            'nameLang' => $NameLang,
-            'items' => $SpecifyItems,
-            'name' => $SName,
-            'special' => $SpecialSpecify,
-            'where' => $WhereItem,
-            'sec' => $ArrayOSec,
+            'table'      => $Table,
+            'nameLang'   => $NameLang,
+            'items'      => $SpecifyItems,
+            'name'       => $SName,
+            'special'    => $SpecialSpecify,
+            'where'      => $WhereItem,
+            'sec'        => $ArrayOSec,
             'orderParse' => $OrderBYParse,
         ];
     }
@@ -529,11 +535,11 @@ class SearchController extends AbstractAdminController
      * @param array<mixed> $SpecifyItems
      */
     public function MyCrazyLittleSearch(
-        array $SpecifyItems,
+        array  $SpecifyItems,
         string $WhereItem,
         string $SpecifyWhere,
         $SpecifySearchKey,
-        array $SpecialSpecify,
+        array  $SpecialSpecify,
         $Order,
         $OrderBY,
         $Limit,
@@ -618,15 +624,15 @@ class SearchController extends AbstractAdminController
         }
 
         return [
-            'empty' => false,
-            'columns' => $columns,
-            'rows' => $rows,
+            'empty'      => false,
+            'columns'    => $columns,
+            'rows'       => $rows,
             'hasActions' => $canInfo || $canEditPlanet || ($isAdmin && in_array($Table, ['USERS', 'PLANETS'], true)),
-            'total' => (int) $CountQuery['total'],
-            'name' => $SName,
-            'page' => (int) $Page,
-            'pages' => $NumberOfPages,
-            'pageUrl' => $UrlForPage . '&side=',
+            'total'      => (int) $CountQuery['total'],
+            'name'       => $SName,
+            'page'       => (int) $Page,
+            'pages'      => $NumberOfPages,
+            'pageUrl'    => $UrlForPage . '&side=',
         ];
     }
 
@@ -666,13 +672,13 @@ class SearchController extends AbstractAdminController
     {
         $input = $this->state->requestInput;
         return $this->router->generate('admin_search_show', [
-            'search' => $SearchFile,
+            'search'    => $SearchFile,
             'search_in' => $input['search_in'] ?? '',
-            'fuki' => $input['fuki'] ?? '',
-            'key_user' => $input['key_user'] ?? '',
+            'fuki'      => $input['fuki'] ?? '',
+            'key_user'  => $input['key_user'] ?? '',
             'key_order' => $input['key_order'] ?? '',
-            'key_acc' => $input['key_acc'] ?? '',
-            'limit' => $Limit,
+            'key_acc'   => $input['key_acc'] ?? '',
+            'limit'     => $Limit,
         ]);
     }
 
@@ -735,25 +741,35 @@ class SearchController extends AbstractAdminController
 
         $actions = [];
         if ($canInfo) {
-            $actions[] = ['type' => 'edit', 'edit' => 'player', 'id' => $WhileResult['id'], 'label' => $LNG['se_search_edit']];
+            $actions[] = [
+                'type'  => 'edit',
+                'edit'  => 'player',
+                'id'    => $WhileResult['id'],
+                'label' => $LNG['se_search_edit'],
+            ];
         }
         if ($Table === 'USERS' && $isAdmin && $WhileResult['id'] != $USER['id'] && $WhileResult['id'] != ROOT_USER) {
             $actions[] = [
-                'type' => 'delete',
-                'href' => $this->router->generate('admin_search_delete_user', ['id' => $WhileResult['id']]),
+                'type'    => 'delete',
+                'href'    => $this->router->generate('admin_search_delete_user', ['id' => $WhileResult['id']]),
                 'confirm' => $LNG['ul_sure_you_want_dlte'] . ' ' . $WhileResult['username'] . '?',
-                'label' => $LNG['button_delete'],
+                'label'   => $LNG['button_delete'],
             ];
         }
         if ($canEditPlanet) {
-            $actions[] = ['type' => 'edit', 'edit' => 'planet', 'id' => $WhileResult['id'], 'label' => $LNG['se_search_edit']];
+            $actions[] = [
+                'type'  => 'edit',
+                'edit'  => 'planet',
+                'id'    => $WhileResult['id'],
+                'label' => $LNG['se_search_edit'],
+            ];
         }
         if ($Table === 'PLANETS' && $isAdmin) {
             $actions[] = [
-                'type' => 'delete',
-                'href' => $this->router->generate('admin_search_delete_planet', ['id' => $WhileResult['id']]),
+                'type'    => 'delete',
+                'href'    => $this->router->generate('admin_search_delete_planet', ['id' => $WhileResult['id']]),
                 'confirm' => $LNG['se_confirm_planet'] . ' ' . $WhileResult['name'],
-                'label' => $LNG['button_delete'],
+                'label'   => $LNG['button_delete'],
             ];
         }
 

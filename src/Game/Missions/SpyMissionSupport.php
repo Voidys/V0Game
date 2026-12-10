@@ -35,8 +35,8 @@ trait SpyMissionSupport
         $battleHandler = new BattleHandler(false, $this->db, $this->configs, $this->state);
 
         $capacityNeeded = $battleHandler->calculateMinCapacity([
-            'metal' => getNumber($target[$e->column(RESOURCE_METAL)]),
-            'crystal' => getNumber($target[$e->column(RESOURCE_CRYSTAL)]),
+            'metal'     => getNumber($target[$e->column(RESOURCE_METAL)]),
+            'crystal'   => getNumber($target[$e->column(RESOURCE_CRYSTAL)]),
             'deuterium' => getNumber($target[$e->column(RESOURCE_DEUT)]),
         ]);
         $smallCargoNeeded = ceil($capacityNeeded / $e->capacity(SHIP_SMALL_CARGO));

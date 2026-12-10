@@ -14,30 +14,30 @@ class ErrorReporter
 
     /** names of the PHP error levels in the log and the debug ticket */
     private const ERROR_TYPES = [
-        E_ERROR => 'ERROR',
-        E_WARNING => 'WARNING',
-        E_PARSE => 'PARSING ERROR',
-        E_NOTICE => 'NOTICE',
-        E_CORE_ERROR => 'CORE ERROR',
-        E_CORE_WARNING => 'CORE WARNING',
-        E_COMPILE_ERROR => 'COMPILE ERROR',
-        E_COMPILE_WARNING => 'COMPILE WARNING',
-        E_USER_ERROR => 'USER ERROR',
-        E_USER_WARNING => 'USER WARNING',
-        E_USER_NOTICE => 'USER NOTICE',
+        E_ERROR             => 'ERROR',
+        E_WARNING           => 'WARNING',
+        E_PARSE             => 'PARSING ERROR',
+        E_NOTICE            => 'NOTICE',
+        E_CORE_ERROR        => 'CORE ERROR',
+        E_CORE_WARNING      => 'CORE WARNING',
+        E_COMPILE_ERROR     => 'COMPILE ERROR',
+        E_COMPILE_WARNING   => 'COMPILE WARNING',
+        E_USER_ERROR        => 'USER ERROR',
+        E_USER_WARNING      => 'USER WARNING',
+        E_USER_NOTICE       => 'USER NOTICE',
         E_RECOVERABLE_ERROR => 'RECOVERABLE ERROR',
-        E_DEPRECATED => 'DEPRECATED',
-        E_USER_DEPRECATED => 'USER DEPRECATED',
-        E_ALL => 'ALL',
+        E_DEPRECATED        => 'DEPRECATED',
+        E_USER_DEPRECATED   => 'USER DEPRECATED',
+        E_ALL               => 'ALL',
     ];
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
         // exception details (message, file, trace) are only written into the error page in debug mode
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire('%kernel.debug%')]
-        protected bool $debug = false,
+        protected bool           $debug = false,
     ) {}
 
     /**

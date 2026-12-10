@@ -23,10 +23,10 @@ final class ProofOfWorkTest extends GameTestCase
         }
 
         return base64_encode((string) json_encode([
-            'salt' => $challenge['salt'],
+            'salt'      => $challenge['salt'],
             'challenge' => $challenge['challenge'],
             'signature' => $challenge['signature'],
-            'number' => $number,
+            'number'    => $number,
         ]));
     }
 

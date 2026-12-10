@@ -23,9 +23,9 @@ class PlayerUtilAchievement
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -62,12 +62,12 @@ class PlayerUtilAchievement
                 }
             } elseif ($uniType == UNIVERSE_CIRCULAR) {
                 $max_distance = $this->fleetFunctions()->getTargetDistance(
-                    [1,1,1],
-                    [1 + $max_gala_distance,1,1],
+                    [1, 1, 1],
+                    [1 + $max_gala_distance, 1, 1],
                 );
                 $distance = $this->fleetFunctions()->getTargetDistance(
-                    [$hpGala,1,1],
-                    [$galaxy,1,1],
+                    [$hpGala, 1, 1],
+                    [$galaxy, 1, 1],
                 );
                 if ($max_distance <= $distance) {
                     $this->achievement()->setAchievement($userId, 40);
@@ -92,7 +92,7 @@ class PlayerUtilAchievement
             $statbuidler = new Statbuilder($this->db, $this->configs, $this->state);
             $sql = "SELECT * FROM %%PLANETS%% WHERE id_owner = :userId and destruyed = 0;";
             $planets = $db->select($sql, [
-                ':userId'   => $planetData['id_owner'],
+                ':userId' => $planetData['id_owner'],
             ]);
             $biggestPlanet = 0;
             $biggestPlanetPoints = 0;
@@ -122,7 +122,7 @@ class PlayerUtilAchievement
         if (!$this->achievement()->checkAchievement($planetData['id_owner'], 49)) {
             $sql = "SELECT creation_time FROM %%PLANETS%% WHERE id = :planetID;";
             $planet_creation_time = $db->selectSingle($sql, [
-                ':planetID'   => $planetId,
+                ':planetID' => $planetId,
             ], 'creation_time');
             if ($this->state->runtime->timestamp - $planet_creation_time <= 60) {
                 $this->achievement()->setAchievement($planetData['id_owner'], 49);
@@ -140,7 +140,7 @@ class PlayerUtilAchievement
     public function checkPlayerUtilAchievements36($userId, $text)
     {
         if (!$this->achievement()->checkAchievement($userId, 36)) {
-            $targets = ['hurensohn', 'gleichstarke ziele','gegen schwächere', 'ehrenlos'];
+            $targets = ['hurensohn', 'gleichstarke ziele', 'gegen schwächere', 'ehrenlos'];
             $find = false;
             foreach ($targets as $t) {
                 if (str_contains(strtolower($text), $t) !== false) {
@@ -181,8 +181,8 @@ class PlayerUtilAchievement
 				OR defender LIKE CONCAT('%,', :user) OR defender = :user)
 			AND `time` > :sixHours;";
         $attacks = $db->select($sql, [
-            ':user'			=> $userID,
-            ':sixHours'		=> $this->state->runtime->timestamp - TIME_6_HOURS,
+            ':user'     => $userID,
+            ':sixHours' => $this->state->runtime->timestamp - TIME_6_HOURS,
         ]);
         if ($attacks) {
             foreach ($attacks as $attack) {
@@ -203,8 +203,8 @@ class PlayerUtilAchievement
 				OR attacker LIKE CONCAT('%,', :user) OR attacker = :user) 
 			AND `time` > :sixHours;";
         $attacks = $db->select($sql, [
-            ':user'			=> $userID,
-            ':sixHours'		=> $this->state->runtime->timestamp - TIME_6_HOURS,
+            ':user'     => $userID,
+            ':sixHours' => $this->state->runtime->timestamp - TIME_6_HOURS,
         ]);
         if ($attacks) {
             foreach ($attacks as $attack) {

@@ -38,9 +38,9 @@ class RaidPlanner
     private array $outcomes = [];
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /**
@@ -54,7 +54,10 @@ class RaidPlanner
     public function plan(BotActions $ctx, array $report, array $target, array $settings): array
     {
         if ($report['fleet'] === null || $report['defense'] === null) {
-            return ['ok' => false, 'reason' => 'unknown defense (report has no ' . ($report['fleet'] === null ? 'fleet' : 'defense') . ' section)'];
+            return [
+                'ok'     => false,
+                'reason' => 'unknown defense (report has no ' . ($report['fleet'] === null ? 'fleet' : 'defense') . ' section)',
+            ];
         }
 
         $best = null;
@@ -120,10 +123,10 @@ class RaidPlanner
         $ok = $outcome['loot'] >= $ctx->bot->minLoot && $ratio >= $minRatio;
 
         return [
-            'ok' => $ok, 'reason' => $ok ? '' : 'joint raid not worth it (ratio ' . round($ratio, 1) . ')',
-            'origin' => (int) $planet['id'], 'fleet' => $fleet, 'loot' => $outcome['loot'], 'loot_res' => $outcome['loot_res'],
-            'fuel' => $fuel, 'losses' => $losses, 'losses_sim' => $outcome['losses'], 'cost' => $cost, 'ratio' => $ratio,
-            'duration' => $flight['duration'], 'consumption' => $flight['consumption'], 'techs_assumed' => $outcome['techs_assumed'],
+            'ok'               => $ok, 'reason' => $ok ? '' : 'joint raid not worth it (ratio ' . round($ratio, 1) . ')',
+            'origin'           => (int) $planet['id'], 'fleet' => $fleet, 'loot' => $outcome['loot'], 'loot_res' => $outcome['loot_res'],
+            'fuel'             => $fuel, 'losses' => $losses, 'losses_sim' => $outcome['losses'], 'cost' => $cost, 'ratio' => $ratio,
+            'duration'         => $flight['duration'], 'consumption' => $flight['consumption'], 'techs_assumed' => $outcome['techs_assumed'],
             'activity_minutes' => $target['activity_minutes'] ?? null, 'joint' => true, 'helper_ships' => $helperShips,
         ];
     }
@@ -145,7 +148,12 @@ class RaidPlanner
         $losses = $outcome['losses'] * $ctx->lossMultiplier;
         $cost = max(1.0, (float) ($plan['fuel'] ?? 0) + $losses);
 
-        return ['win' => $outcome['win'], 'loot' => $outcome['loot'], 'losses' => $losses, 'ratio' => $outcome['loot'] / $cost];
+        return [
+            'win'    => $outcome['win'],
+            'loot'   => $outcome['loot'],
+            'losses' => $losses,
+            'ratio'  => $outcome['loot'] / $cost,
+        ];
     }
 
     /**
@@ -165,8 +173,8 @@ class RaidPlanner
         $duration = $ff->getMissionDuration($speedSetting, $speed, $distance, $factor, $ctx->user);
 
         return [
-            'distance' => $distance,
-            'duration' => (int) $duration,
+            'distance'    => $distance,
+            'duration'    => (int) $duration,
             'consumption' => (float) $ff->getFleetConsumption($fleet, $duration, $distance, $ctx->user, $factor),
         ];
     }
@@ -250,11 +258,11 @@ class RaidPlanner
             $cost = max(1.0, $fuel + $losses);
             $ratio = $outcome['loot'] / $cost;
             $candidate = [
-                'ok' => $outcome['loot'] >= $minLoot && $ratio >= $minRatio,
-                'reason' => $outcome['loot'] < $minLoot ? 'loot too small (' . round($outcome['loot']) . ')' : 'not worth it (ratio ' . round($ratio, 1) . ' < ' . $minRatio . ')',
-                'origin' => (int) $planet['id'], 'fleet' => $fleet, 'loot' => $outcome['loot'], 'loot_res' => $outcome['loot_res'],
-                'fuel' => $fuel, 'losses' => $losses, 'losses_sim' => $outcome['losses'], 'cost' => $cost, 'ratio' => $ratio,
-                'duration' => $flight['duration'], 'consumption' => $flight['consumption'], 'techs_assumed' => $outcome['techs_assumed'],
+                'ok'               => $outcome['loot'] >= $minLoot && $ratio >= $minRatio,
+                'reason'           => $outcome['loot'] < $minLoot ? 'loot too small (' . round($outcome['loot']) . ')' : 'not worth it (ratio ' . round($ratio, 1) . ' < ' . $minRatio . ')',
+                'origin'           => (int) $planet['id'], 'fleet' => $fleet, 'loot' => $outcome['loot'], 'loot_res' => $outcome['loot_res'],
+                'fuel'             => $fuel, 'losses' => $losses, 'losses_sim' => $outcome['losses'], 'cost' => $cost, 'ratio' => $ratio,
+                'duration'         => $flight['duration'], 'consumption' => $flight['consumption'], 'techs_assumed' => $outcome['techs_assumed'],
                 'activity_minutes' => $target['activity_minutes'] ?? null,
             ];
             if ($candidate['ok'] && ($best === null || $candidate['loot'] - $candidate['cost'] > $best['loot'] - $best['cost'])) {
@@ -375,10 +383,10 @@ class RaidPlanner
         unset($amount);
 
         return [
-            'win' => $wins === $runs,
-            'loot' => $loot,
-            'loot_res' => $lootRes,
-            'losses' => $losses / $runs,
+            'win'           => $wins === $runs,
+            'loot'          => $loot,
+            'loot_res'      => $lootRes,
+            'losses'        => $losses / $runs,
             'techs_assumed' => $report['techs'] === null,
         ];
     }
@@ -465,8 +473,8 @@ class RaidPlanner
     private function fleetDetail(): array
     {
         return [
-            'start_galaxy' => 1, 'start_system' => 1, 'start_planet' => 1, 'start_type' => 1,
-            'end_galaxy' => 1, 'end_system' => 1, 'end_planet' => 1, 'end_type' => 1,
+            'start_galaxy'   => 1, 'start_system' => 1, 'start_planet' => 1, 'start_type' => 1,
+            'end_galaxy'     => 1, 'end_system' => 1, 'end_planet' => 1, 'end_type' => 1,
             'resource_metal' => 0, 'resource_crystal' => 0, 'resource_deuterium' => 0,
         ];
     }
@@ -500,9 +508,9 @@ class RaidPlanner
         $e = $this->elements();
 
         return [
-            $e->column(RESOURCE_METAL) => $resources[RESOURCE_METAL],
+            $e->column(RESOURCE_METAL)   => $resources[RESOURCE_METAL],
             $e->column(RESOURCE_CRYSTAL) => $resources[RESOURCE_CRYSTAL],
-            $e->column(RESOURCE_DEUT) => $resources[RESOURCE_DEUT],
+            $e->column(RESOURCE_DEUT)    => $resources[RESOURCE_DEUT],
         ];
     }
 

@@ -53,10 +53,10 @@ class ContractsController extends AbstractGameController
         $notice = $this->input()->string('notice');
 
         return $this->render('game/page.contracts.default.html.twig', $board + [
-            'daysLeft' => intdiv($left, 86400),
-            'hoursLeft' => intdiv($left % 86400, 3600),
+            'daysLeft'     => intdiv($left, 86400),
+            'hoursLeft'    => intdiv($left % 86400, 3600),
             'resourceMode' => (int) ($this->configs->get($universe)->contracts_reward_mode ?? 0) === 1 && (int) ($this->configs->get($universe)->contracts_resource_cap ?? 0) > 0,
-            'notice' => in_array($notice, self::NOTICES, true) ? $LNG['eng_ct_notice_' . $notice] : null,
+            'notice'       => in_array($notice, self::NOTICES, true) ? $LNG['eng_ct_notice_' . $notice] : null,
         ]);
     }
 

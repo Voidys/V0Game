@@ -54,7 +54,12 @@ final class AllianceWars extends EngagementFeature
         $relation = $this->db->selectSingle(
             'SELECT `owner_1`, `owner_2` FROM %%DIPLO%% WHERE `universe` = :u AND `level` = :war AND `accept` = 1
             AND ((`owner_1` = :a AND `owner_2` = :b) OR (`owner_1` = :b AND `owner_2` = :a));',
-            [':u' => $universe, ':war' => DiploType::War->value, ':a' => $allyA, ':b' => $allyB],
+            [
+                ':u'   => $universe,
+                ':war' => DiploType::War->value,
+                ':a'   => $allyA,
+                ':b'   => $allyB,
+            ],
         );
 
         if (!$relation) {
@@ -74,7 +79,10 @@ final class AllianceWars extends EngagementFeature
     private function start(int $universe, int $allyA, int $allyB, string $key, int $now): ?array
     {
         $names = [];
-        foreach ($this->db->select('SELECT `id`, `ally_tag`, `ally_name` FROM %%ALLIANCE%% WHERE `id` IN (:a, :b);', [':a' => $allyA, ':b' => $allyB]) as $row) {
+        foreach ($this->db->select('SELECT `id`, `ally_tag`, `ally_name` FROM %%ALLIANCE%% WHERE `id` IN (:a, :b);', [
+            ':a' => $allyA,
+            ':b' => $allyB,
+        ]) as $row) {
             $names[(int) $row['id']] = '[' . $row['ally_tag'] . '] ' . $row['ally_name'];
         }
         if (count($names) < 2) {
@@ -83,7 +91,7 @@ final class AllianceWars extends EngagementFeature
         $days = $this->maxDays($universe);
         $this->db->insert('INSERT IGNORE INTO %%ENG_WARS%% (`universe`, `ally_a`, `ally_b`, `name_a`, `name_b`, `started_at`, `ends_at`, `open_pair`)
             VALUES (:u, :a, :b, :na, :nb, :now, :ends, :key);', [
-            ':u' => $universe, ':a' => $allyA, ':b' => $allyB, ':na' => mb_substr($names[$allyA], 0, 96), ':nb' => mb_substr($names[$allyB], 0, 96),
+            ':u'   => $universe, ':a' => $allyA, ':b' => $allyB, ':na' => mb_substr($names[$allyA], 0, 96), ':nb' => mb_substr($names[$allyB], 0, 96),
             ':now' => $now, ':ends' => $days > 0 ? $now + $days * 86400 : null, ':key' => $key,
         ]);
 
@@ -93,7 +101,10 @@ final class AllianceWars extends EngagementFeature
     /** Opens rows for new war relations, closes the rows of ended relations and ends the wars that ran out. */
     public function tick(int $universe, int $now): void
     {
-        foreach ($this->db->select('SELECT `owner_1`, `owner_2` FROM %%DIPLO%% WHERE `universe` = :u AND `level` = :war AND `accept` = 1;', [':u' => $universe, ':war' => DiploType::War->value]) as $relation) {
+        foreach ($this->db->select('SELECT `owner_1`, `owner_2` FROM %%DIPLO%% WHERE `universe` = :u AND `level` = :war AND `accept` = 1;', [
+            ':u'   => $universe,
+            ':war' => DiploType::War->value,
+        ]) as $relation) {
             $this->openWar($universe, (int) $relation['owner_1'], (int) $relation['owner_2'], $now);
         }
         foreach ($this->db->select('SELECT * FROM %%ENG_WARS%% WHERE `universe` = :u AND `ended_at` IS NULL;', [':u' => $universe]) as $war) {
@@ -114,7 +125,11 @@ final class AllianceWars extends EngagementFeature
     {
         return (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS c FROM %%DIPLO%% WHERE `level` = :war AND `accept` = 1 AND ((`owner_1` = :a AND `owner_2` = :b) OR (`owner_1` = :b AND `owner_2` = :a));',
-            [':war' => DiploType::War->value, ':a' => (int) $war['ally_a'], ':b' => (int) $war['ally_b']],
+            [
+                ':war' => DiploType::War->value,
+                ':a'   => (int) $war['ally_a'],
+                ':b'   => (int) $war['ally_b'],
+            ],
             'c',
         ) > 0;
     }
@@ -129,7 +144,10 @@ final class AllianceWars extends EngagementFeature
     {
         // the result is computed by the UPDATE itself from the locked row, so a fight scored in between cannot change the winner
         $this->db->update('UPDATE %%ENG_WARS%% SET `ended_at` = :now, `result` = IF(`score_a` > `score_b`, \'a\', IF(`score_b` > `score_a`, \'b\', \'draw\')), `open_pair` = NULL
-            WHERE `id` = :id AND `ended_at` IS NULL;', [':now' => $now, ':id' => (int) $war['id']]);
+            WHERE `id` = :id AND `ended_at` IS NULL;', [
+            ':now' => $now,
+            ':id'  => (int) $war['id'],
+        ]);
         if ($this->db->rowCount() !== 1) {
             return;
         }
@@ -151,8 +169,8 @@ final class AllianceWars extends EngagementFeature
     private function notify(array $war, string $result, int $now): void
     {
         $winner = match ($result) {
-            'a' => $war['name_a'],
-            'b' => $war['name_b'],
+            'a'     => $war['name_a'],
+            'b'     => $war['name_b'],
             default => '',
         };
         $receivers = (new AllianceRepository($this->db, $this->configs, $this->state))->messageReceivers((int) $war['ally_b'], (int) $war['ally_a'], true);
@@ -175,20 +193,26 @@ final class AllianceWars extends EngagementFeature
         }
         $rows = $this->db->select('SELECT * FROM %%ENG_WARS%% WHERE `universe` = :u AND (`ally_a` = :id OR `ally_b` = :id) AND (`ended_at` IS NULL OR `id` IN (
             SELECT `id` FROM (SELECT `id` FROM %%ENG_WARS%% WHERE `universe` = :u AND (`ally_a` = :id OR `ally_b` = :id) AND `ended_at` IS NOT NULL ORDER BY `ended_at` DESC LIMIT 5) recent))
-            ORDER BY `ended_at` IS NULL DESC, `ended_at` DESC, `started_at` DESC;', [':u' => $universe, ':id' => $allianceId]);
-        $summary = ['active' => [], 'past' => []];
+            ORDER BY `ended_at` IS NULL DESC, `ended_at` DESC, `started_at` DESC;', [
+            ':u'  => $universe,
+            ':id' => $allianceId,
+        ]);
+        $summary = [
+            'active' => [],
+            'past'   => [],
+        ];
         foreach ($rows as $war) {
             $own = (int) $war['ally_a'] === $allianceId;
             $summary[$war['ended_at'] === null ? 'active' : 'past'][] = [
-                'enemy' => $own ? $war['name_b'] : $war['name_a'],
-                'own_score' => (int) ($own ? $war['score_a'] : $war['score_b']),
+                'enemy'       => $own ? $war['name_b'] : $war['name_a'],
+                'own_score'   => (int) ($own ? $war['score_a'] : $war['score_b']),
                 'enemy_score' => (int) ($own ? $war['score_b'] : $war['score_a']),
-                'own_loot' => (int) ($own ? $war['loot_a'] : $war['loot_b']),
-                'enemy_loot' => (int) ($own ? $war['loot_b'] : $war['loot_a']),
-                'fights' => (int) $war['fights'],
-                'started' => (int) $war['started_at'],
-                'ended' => $war['ended_at'] === null ? null : (int) $war['ended_at'],
-                'outcome' => $war['result'] === 'draw' || $war['result'] === null ? (string) $war['result'] : (($war['result'] === 'a') === $own ? 'won' : 'lost'),
+                'own_loot'    => (int) ($own ? $war['loot_a'] : $war['loot_b']),
+                'enemy_loot'  => (int) ($own ? $war['loot_b'] : $war['loot_a']),
+                'fights'      => (int) $war['fights'],
+                'started'     => (int) $war['started_at'],
+                'ended'       => $war['ended_at'] === null ? null : (int) $war['ended_at'],
+                'outcome'     => $war['result'] === 'draw' || $war['result'] === null ? (string) $war['result'] : (($war['result'] === 'a') === $own ? 'won' : 'lost'),
             ];
         }
 

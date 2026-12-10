@@ -31,13 +31,13 @@ final class BattleResult
      * @param float $duration seconds the engine needed
      */
     public function __construct(
-        public readonly string $won,
+        public readonly string       $won,
         public readonly BattleDebris $debris,
-        public readonly array $rounds,
+        public readonly array        $rounds,
         public readonly BattleLosses $losses,
-        public readonly array $repaired,
-        public readonly array $wreckfield,
-        public readonly float $duration,
+        public readonly array        $repaired,
+        public readonly array        $wreckfield,
+        public readonly float        $duration,
     ) {}
 
     /**
@@ -69,14 +69,17 @@ final class BattleResult
     public function toArray(): array
     {
         return [
-            'won' => $this->won,
-            'debris' => $this->debris->toArray(),
-            'rw' => $this->rounds,
-            'unitLost' => ['attacker' => $this->losses->attackerValue, 'defender' => $this->losses->defenderValue],
-            'repaired' => $this->repaired,
-            'wreckfield' => $this->wreckfield,
-            'duration' => $this->duration,
-            'unitLostPerSideAndUser' => $this->losses->valuePerUser,
+            'won'      => $this->won,
+            'debris'   => $this->debris->toArray(),
+            'rw'       => $this->rounds,
+            'unitLost' => [
+                'attacker' => $this->losses->attackerValue,
+                'defender' => $this->losses->defenderValue,
+            ],
+            'repaired'                            => $this->repaired,
+            'wreckfield'                          => $this->wreckfield,
+            'duration'                            => $this->duration,
+            'unitLostPerSideAndUser'              => $this->losses->valuePerUser,
             'transportCapacityLostPerSideAndUser' => $this->losses->capacityPerUser,
         ];
     }

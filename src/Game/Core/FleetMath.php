@@ -18,9 +18,9 @@ class FleetMath
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -396,8 +396,8 @@ class FleetMath
         foreach ($FleetArray as $ShipID => $Amount) {
             $FleetInfo[$ShipID] = [
                 'consumption' => $this->getShipConsumption($ShipID, $Player),
-                'speed' => $this->fleetMaxSpeedFor($ShipID, $Player),
-                'amount' => floatToString($Amount),
+                'speed'       => $this->fleetMaxSpeedFor($ShipID, $Player),
+                'amount'      => floatToString($Amount),
             ];
         }
         return $FleetInfo;

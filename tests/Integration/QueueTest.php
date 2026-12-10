@@ -27,34 +27,40 @@ final class QueueTest extends GameTestCase
 {
     // GOLDEN-BEGIN
     private const GOLDEN = [
-        'building first: serialized' => 'a:1:{i:0;a:6:{i:0;i:1;i:1;i:1;i:2;d:54;i:3;d:T+54;i:4;s:5:"build";i:5;a:2:{i:901;d:60;i:902;d:15;}}}',
-        'building first: b_building relative' => 54.0,
-        'building first: resources in memory' => [940.0, 485.0, 0.0],
-        'building several: serialized' => 'a:4:{i:0;a:6:{i:0;i:1;i:1;i:5;i:2;d:182;i:3;d:T+182;i:4;s:5:"build";i:5;a:2:{i:901;d:303.75;i:902;d:75.9375;}}i:1;a:5:{i:0;i:1;i:1;i:6;i:2;d:273;i:3;d:T+455;i:4;s:5:"build";}i:2;a:5:{i:0;i:4;i:PLANET;i:6;i:2;d:69;i:3;d:T+524;i:4;s:7:"destroy";}i:3;a:5:{i:0;i:2;i:1;i:1;i:2;d:34;i:3;d:T+558;i:4;s:5:"build";}}',
-        'building several: count' => 4,
-        'cancel building: serialized' => 'a:2:{i:0;a:6:{i:0;i:2;i:1;i:1;i:2;d:34;i:3;d:T+34;i:4;s:5:"build";i:5;a:2:{i:901;d:48;i:902;d:24;}}i:1;a:5:{i:0;i:3;i:1;i:1;i:2;d:144;i:3;d:T+178;i:4;s:5:"build";}}',
-        'cancel building: refunded resources' => [255.75, 51.9375, 0.0],
-        'remove building #3: serialized' => 'a:3:{i:0;a:6:{i:0;i:1;i:1;i:1;i:2;d:36;i:3;d:T+36;i:4;s:5:"build";i:5;a:2:{i:901;d:60;i:902;d:15;}}i:1;a:5:{i:0;i:2;i:1;i:1;i:2;d:34;i:3;d:T+70;i:4;s:5:"build";}i:2;a:5:{i:0;i:4;i:PLANET;i:1;i:2;d:50;i:3;d:T+120;i:4;s:5:"build";}}',
-        'research first: serialized' => 'a:1:{i:0;a:6:{i:0;i:106;i:1;i:1;i:2;d:617;i:3;d:T+617;i:4;i:PLANET;i:5;a:3:{i:901;d:200;i:902;d:1000;i:903;d:200;}}}',
-        'research first: user fields' => [106, true, 617.0],
+        'building first: serialized'            => 'a:1:{i:0;a:6:{i:0;i:1;i:1;i:1;i:2;d:54;i:3;d:T+54;i:4;s:5:"build";i:5;a:2:{i:901;d:60;i:902;d:15;}}}',
+        'building first: b_building relative'   => 54.0,
+        'building first: resources in memory'   => [940.0, 485.0, 0.0],
+        'building several: serialized'          => 'a:4:{i:0;a:6:{i:0;i:1;i:1;i:5;i:2;d:182;i:3;d:T+182;i:4;s:5:"build";i:5;a:2:{i:901;d:303.75;i:902;d:75.9375;}}i:1;a:5:{i:0;i:1;i:1;i:6;i:2;d:273;i:3;d:T+455;i:4;s:5:"build";}i:2;a:5:{i:0;i:4;i:PLANET;i:6;i:2;d:69;i:3;d:T+524;i:4;s:7:"destroy";}i:3;a:5:{i:0;i:2;i:1;i:1;i:2;d:34;i:3;d:T+558;i:4;s:5:"build";}}',
+        'building several: count'               => 4,
+        'cancel building: serialized'           => 'a:2:{i:0;a:6:{i:0;i:2;i:1;i:1;i:2;d:34;i:3;d:T+34;i:4;s:5:"build";i:5;a:2:{i:901;d:48;i:902;d:24;}}i:1;a:5:{i:0;i:3;i:1;i:1;i:2;d:144;i:3;d:T+178;i:4;s:5:"build";}}',
+        'cancel building: refunded resources'   => [255.75, 51.9375, 0.0],
+        'remove building #3: serialized'        => 'a:3:{i:0;a:6:{i:0;i:1;i:1;i:1;i:2;d:36;i:3;d:T+36;i:4;s:5:"build";i:5;a:2:{i:901;d:60;i:902;d:15;}}i:1;a:5:{i:0;i:2;i:1;i:1;i:2;d:34;i:3;d:T+70;i:4;s:5:"build";}i:2;a:5:{i:0;i:4;i:PLANET;i:1;i:2;d:50;i:3;d:T+120;i:4;s:5:"build";}}',
+        'research first: serialized'            => 'a:1:{i:0;a:6:{i:0;i:106;i:1;i:1;i:2;d:617;i:3;d:T+617;i:4;i:PLANET;i:5;a:3:{i:901;d:200;i:902;d:1000;i:903;d:200;}}}',
+        'research first: user fields'           => [106, true, 617.0],
         'research first: resources in database' => [4999800.0, 4999000.0, 4999800.0],
-        'research several: serialized' => 'a:2:{i:0;a:6:{i:0;i:106;i:1;i:3;i:2;d:2468;i:3;d:T+2468;i:4;i:PLANET;i:5;a:3:{i:901;d:800;i:902;d:4000;i:903;d:800;}}i:1;a:5:{i:0;i:106;i:1;i:4;i:PLANET;d:4937;i:3;d:T+7405;i:4;i:PLANET;}}',
-        'research four: serialized' => 'a:4:{i:0;a:6:{i:0;i:106;i:1;i:1;i:2;d:617;i:3;d:T+617;i:4;i:PLANET;i:5;a:3:{i:901;d:200;i:902;d:1000;i:903;d:200;}}i:1;a:5:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+822;i:4;i:PLANET;}i:2;a:5:{i:0;i:113;i:1;i:1;i:2;d:411;i:3;d:T+1233;i:4;i:PLANET;}i:3;a:5:{i:0;i:106;i:1;i:2;i:2;d:1234;i:3;d:T+2467;i:4;i:PLANET;}}',
-        'research remove #3: serialized' => 'a:3:{i:0;a:6:{i:0;i:106;i:1;i:1;i:2;d:617;i:3;d:T+617;i:4;i:PLANET;i:5;a:3:{i:901;d:200;i:902;d:1000;i:903;d:200;}}i:1;a:5:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+822;i:4;i:PLANET;}i:2;a:5:{i:0;i:106;i:1;i:2;i:2;d:1234;i:3;d:T+2056;i:4;i:PLANET;}}',
-        'research cancel: refund in database' => [200.0, 600.0, -400.0],
-        'research cancel: serialized' => 'a:1:{i:0;a:6:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+205;i:4;i:PLANET;i:5;a:2:{i:902;d:400;i:903;d:600;}}}',
-        'elapsed build: queue' => 'a:2:{i:0;a:6:{i:0;i:2;i:1;i:1;i:2;d:103;i:3;d:T+203;i:4;s:5:"build";i:5;a:2:{i:901;d:48;i:902;d:24;}}i:1;a:5:{i:0;i:3;i:1;i:1;i:2;d:432;i:3;d:T+635;i:4;s:5:"build";}}',
-        'elapsed build: levels and fields' => [4, 0, 0, 1, 203.0],
-        'elapsed build: resources' => [99952.0, 99976.0, 100000.0],
-        'elapsed research: queue' => 'a:1:{i:0;a:6:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+305;i:4;i:PLANET;i:5;a:2:{i:902;d:400;i:903;d:600;}}}',
-        'elapsed research: user' => [2, 0, 108, 305.0, true],
-        'elapsed research: planet resources' => [100000.0, 99600.0, 99400.0],
-        'elapsed shipyard: queue' => ['a:2:{i:0;a:2:{i:0;i:202;i:1;d:8;}i:1;a:2:{i:0;i:204;i:1;i:5;}}', 696.0],
-        'elapsed shipyard: ships' => [7.0, 0],
+        'research several: serialized'          => 'a:2:{i:0;a:6:{i:0;i:106;i:1;i:3;i:2;d:2468;i:3;d:T+2468;i:4;i:PLANET;i:5;a:3:{i:901;d:800;i:902;d:4000;i:903;d:800;}}i:1;a:5:{i:0;i:106;i:1;i:4;i:PLANET;d:4937;i:3;d:T+7405;i:4;i:PLANET;}}',
+        'research four: serialized'             => 'a:4:{i:0;a:6:{i:0;i:106;i:1;i:1;i:2;d:617;i:3;d:T+617;i:4;i:PLANET;i:5;a:3:{i:901;d:200;i:902;d:1000;i:903;d:200;}}i:1;a:5:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+822;i:4;i:PLANET;}i:2;a:5:{i:0;i:113;i:1;i:1;i:2;d:411;i:3;d:T+1233;i:4;i:PLANET;}i:3;a:5:{i:0;i:106;i:1;i:2;i:2;d:1234;i:3;d:T+2467;i:4;i:PLANET;}}',
+        'research remove #3: serialized'        => 'a:3:{i:0;a:6:{i:0;i:106;i:1;i:1;i:2;d:617;i:3;d:T+617;i:4;i:PLANET;i:5;a:3:{i:901;d:200;i:902;d:1000;i:903;d:200;}}i:1;a:5:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+822;i:4;i:PLANET;}i:2;a:5:{i:0;i:106;i:1;i:2;i:2;d:1234;i:3;d:T+2056;i:4;i:PLANET;}}',
+        'research cancel: refund in database'   => [200.0, 600.0, -400.0],
+        'research cancel: serialized'           => 'a:1:{i:0;a:6:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+205;i:4;i:PLANET;i:5;a:2:{i:902;d:400;i:903;d:600;}}}',
+        'elapsed build: queue'                  => 'a:2:{i:0;a:6:{i:0;i:2;i:1;i:1;i:2;d:103;i:3;d:T+203;i:4;s:5:"build";i:5;a:2:{i:901;d:48;i:902;d:24;}}i:1;a:5:{i:0;i:3;i:1;i:1;i:2;d:432;i:3;d:T+635;i:4;s:5:"build";}}',
+        'elapsed build: levels and fields'      => [4, 0, 0, 1, 203.0],
+        'elapsed build: resources'              => [99952.0, 99976.0, 100000.0],
+        'elapsed research: queue'               => 'a:1:{i:0;a:6:{i:0;i:108;i:1;i:1;i:2;d:205;i:3;d:T+305;i:4;i:PLANET;i:5;a:2:{i:902;d:400;i:903;d:600;}}}',
+        'elapsed research: user'                => [2, 0, 108, 305.0, true],
+        'elapsed research: planet resources'    => [100000.0, 99600.0, 99400.0],
+        'elapsed shipyard: queue'               => ['a:2:{i:0;a:2:{i:0;i:202;i:1;d:8;}i:1;a:2:{i:0;i:204;i:1;i:5;}}', 696.0],
+        'elapsed shipyard: ships'               => [7.0, 0],
     ];
     // GOLDEN-END
 
-    private const RICH = ['metal' => 5.0e6, 'crystal' => 5.0e6, 'deuterium' => 5.0e6, 'laboratory' => 6, 'robot_factory' => 2];
+    private const RICH = [
+        'metal'         => 5.0e6,
+        'crystal'       => 5.0e6,
+        'deuterium'     => 5.0e6,
+        'laboratory'    => 6,
+        'robot_factory' => 2,
+    ];
 
     /**
      * @param array<string, mixed> $user
@@ -103,7 +109,12 @@ final class QueueTest extends GameTestCase
 
     public function testBuildingQueueFirstEntryIsPaidAndStoredWithItsCost(): void
     {
-        [$user, $planet] = $this->createPlayer([], ['metal' => 1000, 'crystal' => 500, 'deuterium' => 0, 'robot_factory' => 1]);
+        [$user, $planet] = $this->createPlayer([], [
+            'metal'         => 1000,
+            'crystal'       => 500,
+            'deuterium'     => 0,
+            'robot_factory' => 1,
+        ]);
         $buildings = $this->controller(BuildingsController::class, $user, $planet);
 
         $this->call($buildings, 'addBuildingToQueue', 1, true);
@@ -130,7 +141,10 @@ final class QueueTest extends GameTestCase
 
     public function testBuildingQueueWithSeveralEntries(): void
     {
-        [$user, $planet] = $this->createPlayer([], self::RICH + ['metal_mine' => 4, 'solar_plant' => 6]);
+        [$user, $planet] = $this->createPlayer([], self::RICH + [
+            'metal_mine'  => 4,
+            'solar_plant' => 6,
+        ]);
         $buildings = $this->controller(BuildingsController::class, $user, $planet);
 
         $this->call($buildings, 'addBuildingToQueue', 1, true);   // metal mine 5 (paid)
@@ -157,7 +171,11 @@ final class QueueTest extends GameTestCase
 
     public function testBuildingQueueRejectsLevelsAboveTheMaximum(): void
     {
-        [$user, $planet] = $this->createPlayer([], self::RICH + ['small_ship_cargo' => 0, 'terraformer' => 0, 'mondbasis' => 0]);
+        [$user, $planet] = $this->createPlayer([], self::RICH + [
+            'small_ship_cargo' => 0,
+            'terraformer'      => 0,
+            'mondbasis'        => 0,
+        ]);
         $planet['metal_mine'] = 255;
         $buildings = $this->controller(BuildingsController::class, $user, $planet);
 
@@ -288,7 +306,13 @@ final class QueueTest extends GameTestCase
 
     public function testElapsedBuildQueueFinishesEntriesAndStartsTheNextOne(): void
     {
-        [$user, $planet] = $this->createPlayer([], ['metal' => 100000, 'crystal' => 100000, 'deuterium' => 100000, 'metal_mine' => 3, 'solar_plant' => 5]);
+        [$user, $planet] = $this->createPlayer([], [
+            'metal'       => 100000,
+            'crystal'     => 100000,
+            'deuterium'   => 100000,
+            'metal_mine'  => 3,
+            'solar_plant' => 5,
+        ]);
         $start = $planet['last_update'];
         $planet['b_building'] = $start + 100;
         $planet['b_building_id'] = StoredData::encode([
@@ -307,10 +331,18 @@ final class QueueTest extends GameTestCase
 
     public function testElapsedBuildQueueFinishesCompletely(): void
     {
-        [$user, $planet] = $this->createPlayer([], ['metal' => 100000, 'crystal' => 100000, 'deuterium' => 100000, 'metal_mine' => 3]);
+        [$user, $planet] = $this->createPlayer([], [
+            'metal'      => 100000,
+            'crystal'    => 100000,
+            'deuterium'  => 100000,
+            'metal_mine' => 3,
+        ]);
         $start = $planet['last_update'];
         $planet['b_building'] = $start + 100;
-        $planet['b_building_id'] = StoredData::encode([[1, 4, 100.0, (float) ($start + 100), 'build', [901 => 100.0, 902 => 25.0]]]);
+        $planet['b_building_id'] = StoredData::encode([[1, 4, 100.0, (float) ($start + 100), 'build', [
+            901 => 100.0,
+            902 => 25.0,
+        ]]]);
 
         [, $after] = (new ResourceUpdate($this->db, $this->configs, $this->state))->CalcResource($user, $planet, false, $start + 500) + [1 => null];
 
@@ -321,13 +353,22 @@ final class QueueTest extends GameTestCase
 
     public function testElapsedResearchQueueFinishesAndStartsTheNext(): void
     {
-        [$user, $planet] = $this->createPlayer(['spy_tech' => 1], ['metal' => 100000, 'crystal' => 100000, 'deuterium' => 100000, 'laboratory' => 6]);
+        [$user, $planet] = $this->createPlayer(['spy_tech' => 1], [
+            'metal'      => 100000,
+            'crystal'    => 100000,
+            'deuterium'  => 100000,
+            'laboratory' => 6,
+        ]);
         $start = $planet['last_update'];
         $user['b_tech'] = $start + 100;
         $user['b_tech_id'] = 106;
         $user['b_tech_planet'] = $planet['id'];
         $user['b_tech_queue'] = StoredData::encode([
-            [106, 2, 100.0, (float) ($start + 100), (int) $planet['id'], [901 => 200.0, 902 => 1000.0, 903 => 200.0]],
+            [106, 2, 100.0, (float) ($start + 100), (int) $planet['id'], [
+                901 => 200.0,
+                902 => 1000.0,
+                903 => 200.0,
+            ]],
             [108, 1, 150.0, (float) ($start + 250), (int) $planet['id']],
         ]);
 
@@ -340,7 +381,12 @@ final class QueueTest extends GameTestCase
 
     public function testElapsedShipyardQueueBuildsWholeShipsAndKeepsTheRest(): void
     {
-        [$user, $planet] = $this->createPlayer([], ['metal' => 1000, 'crystal' => 1000, 'hangar' => 4, 'small_ship_cargo' => 5]);
+        [$user, $planet] = $this->createPlayer([], [
+            'metal'            => 1000,
+            'crystal'          => 1000,
+            'hangar'           => 4,
+            'small_ship_cargo' => 5,
+        ]);
         $start = $planet['last_update'];
         $planet['b_hangar'] = 0;
         $planet['b_hangar_id'] = StoredData::encode([[202, 10], [204, 5]]);

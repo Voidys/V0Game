@@ -30,43 +30,43 @@ final class BasicServerParametersFields
     {
         return [
             'game_name' => [
-                'type' => ConfigFieldSchema::TYPE_TEXT,
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
                 'maxlength' => 255,
-                'size' => 60,
+                'size'      => 60,
                 'transform' => 'string',
-                'sanitize' => true,
-                'default' => 'V0Game',
+                'sanitize'  => true,
+                'default'   => 'V0Game',
             ],
             'default_theme' => [
-                'type' => ConfigFieldSchema::TYPE_SELECT,
+                'type'      => ConfigFieldSchema::TYPE_SELECT,
                 'transform' => 'string',
-                'options' => \App\Game\Core\Theme::getAvailableCssThemes(),
-                'default' => 'v0game',
+                'options'   => \App\Game\Core\Theme::getAvailableCssThemes(),
+                'default'   => 'v0game',
             ],
             // AGPL: players of a (modified) server can get its source code here (footer link)
             'source_url' => [
-                'type' => ConfigFieldSchema::TYPE_TEXT,
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
                 'maxlength' => 255,
-                'size' => 60,
+                'size'      => 60,
                 'transform' => 'string',
-                'sanitize' => true,
-                'validate' => 'http_url',
-                'default' => 'https://github.com/Voidys/V0Game',
+                'sanitize'  => true,
+                'validate'  => 'http_url',
+                'default'   => 'https://github.com/Voidys/V0Game',
             ],
             'version' => [
-                'type' => ConfigFieldSchema::TYPE_NONE,
+                'type'    => ConfigFieldSchema::TYPE_NONE,
                 'default' => '',
             ],
             'timezone' => [
-                'type' => ConfigFieldSchema::TYPE_SELECT,
+                'type'      => ConfigFieldSchema::TYPE_SELECT,
                 'transform' => 'string',
-                'options' => get_timezone_selector(),
-                'default' => date_default_timezone_get() ?: 'Europe/London',
+                'options'   => get_timezone_selector(),
+                'default'   => date_default_timezone_get() ?: 'Europe/London',
             ],
             'dst' => [ // Daylight Saving Time
-                'type' => ConfigFieldSchema::TYPE_SELECT,
+                'type'      => ConfigFieldSchema::TYPE_SELECT,
                 'transform' => 'int',
-                'options' => [
+                'options'   => [
                     0 => $LNG['se_dst_sel'][0], //No
                     1 => $LNG['se_dst_sel'][1], //Yes
                     2 => $LNG['se_dst_sel'][2], //Auto
@@ -74,20 +74,20 @@ final class BasicServerParametersFields
                 'default' => 2,
             ],
             'forum_url' => [
-                'type' => ConfigFieldSchema::TYPE_TEXT,
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
                 'maxlength' => 255,
-                'size' => 60,
+                'size'      => 60,
                 'transform' => 'string',
-                'sanitize' => true,
-                'default' => '',
+                'sanitize'  => true,
+                'default'   => '',
             ],
             'git_issues_link' => [
-                'type' => ConfigFieldSchema::TYPE_TEXT,
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
                 'maxlength' => 255,
-                'size' => 60,
+                'size'      => 60,
                 'transform' => 'string',
-                'sanitize' => true,
-                'default' => 'https://github.com/Voidys/V0Game/issues',
+                'sanitize'  => true,
+                'default'   => 'https://github.com/Voidys/V0Game/issues',
             ],
         ];
     }
@@ -102,33 +102,33 @@ final class BasicServerParametersFields
         return [
             // fonts found in public/styles/resource/fonts/; read through App\Game\Core\Fonts::resolveTtf() (safe fallback)
             'ttf_file' => [
-                'type' => ConfigFieldSchema::TYPE_SELECT,
+                'type'      => ConfigFieldSchema::TYPE_SELECT,
                 'transform' => 'string',
-                'options' => \App\Game\Core\Fonts::ttfOptions() ?: [\App\Game\Core\Fonts::DEFAULT_TTF => basename(\App\Game\Core\Fonts::DEFAULT_TTF)],
-                'default' => \App\Game\Core\Fonts::DEFAULT_TTF,
+                'options'   => \App\Game\Core\Fonts::ttfOptions() ?: [\App\Game\Core\Fonts::DEFAULT_TTF => basename(\App\Game\Core\Fonts::DEFAULT_TTF)],
+                'default'   => \App\Game\Core\Fonts::DEFAULT_TTF,
             ],
             // admin dashboard asks GitHub for the latest release (outbound request, see App\Runtime\UpdateCheck)
             'update_check' => [
-                'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                 'transform' => 'bool',
-                'default' => true,
+                'default'   => true,
             ],
             'session_handler' => [
-                'type' => ConfigFieldSchema::TYPE_SELECT,
+                'type'      => ConfigFieldSchema::TYPE_SELECT,
                 'transform' => 'string',
-                'options' => [
-                    'file' => 'File',
+                'options'   => [
+                    'file'  => 'File',
                     'redis' => 'Redis',
                 ],
                 'default' => 'file',
             ],
             'redis_connection_url' => [
-                'type' => ConfigFieldSchema::TYPE_TEXT,
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
                 'maxlength' => 255,
-                'size' => 60,
+                'size'      => 60,
                 'transform' => 'string',
-                'sanitize' => true,
-                'default' => '',
+                'sanitize'  => true,
+                'default'   => '',
             ],
         ];
     }

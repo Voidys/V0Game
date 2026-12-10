@@ -35,11 +35,11 @@ class BotSocialAlliance
     ];
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly BotPersona $persona,
-        private readonly BotLog $botLog,
+        private readonly Database           $db,
+        private readonly ConfigRegistry     $configs,
+        private readonly Singleton          $state,
+        private readonly BotPersona         $persona,
+        private readonly BotLog             $botLog,
         private readonly BotSocialMessaging $messaging,
     ) {}
 
@@ -115,7 +115,10 @@ class BotSocialAlliance
      */
     private function stepMemberAlliance(array $ctx, int $allyId, bool $alliancesOn, bool $joinHumans): void
     {
-        $owner = $this->db->selectSingle('SELECT * FROM %%ALLIANCE%% WHERE id = :id AND ally_owner = :bot;', [':id' => $allyId, ':bot' => $ctx['bot']]);
+        $owner = $this->db->selectSingle('SELECT * FROM %%ALLIANCE%% WHERE id = :id AND ally_owner = :bot;', [
+            ':id'  => $allyId,
+            ':bot' => $ctx['bot'],
+        ]);
         if (!empty($owner)) {
             $this->processApplications($ctx, $owner);
         } elseif (!$alliancesOn) {
@@ -141,7 +144,13 @@ class BotSocialAlliance
              WHERE a.ally_universe = :uni AND a.ally_request_notallow = 0 AND a.ally_members < a.ally_max_members
                AND a.ally_request_min_points <= :points
                AND (:humans = 1 OR a.ally_owner IN (SELECT b.user_id FROM %%BOT_PLAYERS%% b WHERE b.universe = :uni2));',
-            [':uni' => $uni, ':uni2' => $uni, ':gal' => $galaxy, ':points' => $points, ':humans' => $joinHumans ? 1 : 0],
+            [
+                ':uni'    => $uni,
+                ':uni2'   => $uni,
+                ':gal'    => $galaxy,
+                ':points' => $points,
+                ':humans' => $joinHumans ? 1 : 0,
+            ],
         );
     }
 
@@ -189,7 +198,10 @@ class BotSocialAlliance
         $db->update('UPDATE %%USERS%% SET ally_id = 0, ally_register_time = 0, ally_rank_id = 0 WHERE id = :bot;', [':bot' => $bot]);
         $db->update('UPDATE %%STATPOINTS%% SET id_ally = 0 WHERE id_owner = :bot AND stat_type = 1;', [':bot' => $bot]);
         // member counter recomputed like AllianceRepository::recountMembers()
-        $db->update('UPDATE %%ALLIANCE%% SET ally_members = (SELECT COUNT(*) FROM %%USERS%% WHERE ally_id = :id) WHERE id = :id2;', [':id' => $allianceId, ':id2' => $allianceId]);
+        $db->update('UPDATE %%ALLIANCE%% SET ally_members = (SELECT COUNT(*) FROM %%USERS%% WHERE ally_id = :id) WHERE id = :id2;', [
+            ':id'  => $allianceId,
+            ':id2' => $allianceId,
+        ]);
         $this->botLog->log($bot, $ctx['uni'], 'alliance_leave', 'left [' . $tag . '] #' . $allianceId . ' (' . $reason . ')');
     }
 
@@ -229,7 +241,12 @@ class BotSocialAlliance
 
         $db->insert(
             'INSERT INTO %%ALLIANCE_REQUEST%% SET allianceId = :a, text = :t, time = :time, userId = :u;',
-            [':a' => $alliance['id'], ':t' => $text, ':time' => time(), ':u' => $bot],
+            [
+                ':a'    => $alliance['id'],
+                ':t'    => $text,
+                ':time' => time(),
+                ':u'    => $bot,
+            ],
         );
 
         $this->notifyManagers($ctx, $alliance);
@@ -327,9 +344,19 @@ class BotSocialAlliance
             $db->rollback();
             $accept = false;
         } else {
-            $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id AND allianceId = :a;', [':id' => $applyId, ':a' => $alliance['id']]);
-            $db->update('UPDATE %%USERS%% SET ally_id = :a, ally_register_time = :time, ally_rank_id = 0 WHERE id = :u;', [':a' => $alliance['id'], ':time' => time(), ':u' => $userId]);
-            $db->update('UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :u AND stat_type = 1;', [':a' => $alliance['id'], ':u' => $userId]);
+            $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id AND allianceId = :a;', [
+                ':id' => $applyId,
+                ':a'  => $alliance['id'],
+            ]);
+            $db->update('UPDATE %%USERS%% SET ally_id = :a, ally_register_time = :time, ally_rank_id = 0 WHERE id = :u;', [
+                ':a'    => $alliance['id'],
+                ':time' => time(),
+                ':u'    => $userId,
+            ]);
+            $db->update('UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :u AND stat_type = 1;', [
+                ':a' => $alliance['id'],
+                ':u' => $userId,
+            ]);
             $db->update('UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :a;', [':a' => $alliance['id']]);
             $db->commit();
         }
@@ -398,7 +425,10 @@ class BotSocialAlliance
             return;
         }
         $total = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%STATPOINTS%% WHERE universe = :uni AND stat_type = 1;', [':uni' => $uni], 'c');
-        $better = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%STATPOINTS%% WHERE universe = :uni AND stat_type = 1 AND total_points > :p;', [':uni' => $uni, ':p' => $points], 'c');
+        $better = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%STATPOINTS%% WHERE universe = :uni AND stat_type = 1 AND total_points > :p;', [
+            ':uni' => $uni,
+            ':p'   => $points,
+        ], 'c');
         if ($total < 1 || $better / $total > 0.3) {
             return;
         }
@@ -420,19 +450,42 @@ class BotSocialAlliance
                 continue;
             }
 
-            $lang = $this->playerLookup()->getLanguage(null, $bot);
-            $db->insert(
-                'INSERT INTO %%ALLIANCE%% SET ally_name = :name, ally_tag = :tag, ally_owner = :bot, ally_owner_range = :range,
-                 ally_members = 1, ally_register_time = :time, ally_universe = :uni;',
-                [':name' => $name, ':tag' => $tag, ':bot' => $bot, ':range' => $lang['al_default_leader_name'], ':time' => time(), ':uni' => $uni],
-            );
-            $allianceId = $db->lastInsertId();
-            $db->update('UPDATE %%USERS%% SET ally_id = :a, ally_rank_id = 0, ally_register_time = :time WHERE id = :bot;', [':a' => $allianceId, ':time' => time(), ':bot' => $bot]);
-            $db->update('UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :bot;', [':a' => $allianceId, ':bot' => $bot]);
-            $this->botLog->log($bot, $uni, 'alliance_found', $name . ' [' . $tag . '] #' . $allianceId);
+            $this->createAlliance($bot, $uni, $name, $tag);
 
             return;
         }
+    }
+
+    /**
+     * Inserts a new alliance owned by the bot and assigns the bot's user and statpoints rows to it.
+     */
+    private function createAlliance(int|string $bot, int $uni, string $name, string $tag): void
+    {
+        $db = $this->db;
+        $lang = $this->playerLookup()->getLanguage(null, $bot);
+        $db->insert(
+            'INSERT INTO %%ALLIANCE%% SET ally_name = :name, ally_tag = :tag, ally_owner = :bot, ally_owner_range = :range,
+             ally_members = 1, ally_register_time = :time, ally_universe = :uni;',
+            [
+                ':name'  => $name,
+                ':tag'   => $tag,
+                ':bot'   => $bot,
+                ':range' => $lang['al_default_leader_name'],
+                ':time'  => time(),
+                ':uni'   => $uni,
+            ],
+        );
+        $allianceId = $db->lastInsertId();
+        $db->update('UPDATE %%USERS%% SET ally_id = :a, ally_rank_id = 0, ally_register_time = :time WHERE id = :bot;', [
+            ':a'    => $allianceId,
+            ':time' => time(),
+            ':bot'  => $bot,
+        ]);
+        $db->update('UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :bot;', [
+            ':a'   => $allianceId,
+            ':bot' => $bot,
+        ]);
+        $this->botLog->log($bot, $uni, 'alliance_found', $name . ' [' . $tag . '] #' . $allianceId);
     }
 
     /**
@@ -471,7 +524,10 @@ class BotSocialAlliance
             }
         }
         if (!$accept) {
-            $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id AND allianceId = :a;', [':id' => $applyId, ':a' => $alliance['id']]);
+            $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :id AND allianceId = :a;', [
+                ':id' => $applyId,
+                ':a'  => $alliance['id'],
+            ]);
         }
 
         $this->sendApplicationDecision($ctx, $alliance, $l, $userId, $accept, $welcome);

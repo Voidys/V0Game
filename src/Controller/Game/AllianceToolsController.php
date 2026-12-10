@@ -64,13 +64,19 @@ class AllianceToolsController extends AbstractGameController
     /** @return array<string, bool> which tool the player may use, for the tool navigation of every page */
     private function nav(): array
     {
-        return ['activity' => (bool) $this->rights['ACTIVITY'], 'wikiEdit' => (bool) $this->rights['WIKI']];
+        return [
+            'activity' => (bool) $this->rights['ACTIVITY'],
+            'wikiEdit' => (bool) $this->rights['WIKI'],
+        ];
     }
 
     /** message page for a refused action with a button back to `$route` */
     private function refused(string $key, string $route): Response
     {
-        return $this->messageResponse($this->state->LNG[$key], [['url' => $this->router->generate($route), 'label' => $this->state->LNG['al_back']]]);
+        return $this->messageResponse($this->state->LNG[$key], [[
+            'url'   => $this->router->generate($route),
+            'label' => $this->state->LNG['al_back'],
+        ]]);
     }
 
     // ----- targets ---------------------------------------------------------------------------------------------
@@ -80,15 +86,15 @@ class AllianceToolsController extends AbstractGameController
     public function targets(): Response
     {
         return $this->render('game/page.alliance.targets.html.twig', [
-            'targets' => $this->alliance()->targets()->list($this->allianceId()),
-            'canManage' => (bool) $this->rights['TARGETS'],
-            'selfId' => $this->userId(),
-            'nav' => $this->nav(),
+            'targets'    => $this->alliance()->targets()->list($this->allianceId()),
+            'canManage'  => (bool) $this->rights['TARGETS'],
+            'selfId'     => $this->userId(),
+            'nav'        => $this->nav(),
             'noteLength' => AllianceTargetService::NOTE_LENGTH,
             'claimHours' => [1, 2, 4, 8, 12, 24, 48, AllianceTargetService::MAX_CLAIM_HOURS],
-            'now' => $this->state->runtime->timestamp,
-            'maxGalaxy' => $this->configs->get()->max_galaxy,
-            'maxSystem' => $this->configs->get()->max_system,
+            'now'        => $this->state->runtime->timestamp,
+            'maxGalaxy'  => $this->configs->get()->max_galaxy,
+            'maxSystem'  => $this->configs->get()->max_system,
             'maxPlanets' => $this->configs->get()->max_planets + 3,
         ]);
     }
@@ -171,8 +177,8 @@ class AllianceToolsController extends AbstractGameController
         unset($group);
 
         return $this->render('game/page.alliance.acs.html.twig', [
-            'groups' => $groups,
-            'nav' => $this->nav(),
+            'groups'   => $groups,
+            'nav'      => $this->nav(),
             'selfAlly' => $this->allianceId(),
         ]);
     }
@@ -186,9 +192,9 @@ class AllianceToolsController extends AbstractGameController
         }
 
         return $this->render('game/page.alliance.activity.html.twig', [
-            'grid' => $this->alliance()->activity()->grid($this->allianceId()),
+            'grid'    => $this->alliance()->activity()->grid($this->allianceId()),
             'buckets' => AllianceActivityService::BUCKETS,
-            'nav' => $this->nav(),
+            'nav'     => $this->nav(),
         ]);
     }
 
@@ -221,10 +227,10 @@ class AllianceToolsController extends AbstractGameController
         }
 
         return $this->render('game/page.alliance.wiki.html.twig', [
-            'pages' => $this->alliance()->wiki()->pages($this->allianceId()),
-            'page' => $page,
+            'pages'   => $this->alliance()->wiki()->pages($this->allianceId()),
+            'page'    => $page,
             'canEdit' => (bool) $this->rights['WIKI'],
-            'nav' => $this->nav(),
+            'nav'     => $this->nav(),
         ]);
     }
 
@@ -256,7 +262,7 @@ class AllianceToolsController extends AbstractGameController
 
         return $this->render('game/page.alliance.wikiEdit.html.twig', [
             'page' => $page,
-            'nav' => $this->nav(),
+            'nav'  => $this->nav(),
         ]);
     }
 

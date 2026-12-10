@@ -89,7 +89,10 @@ abstract class AbstractLoginController implements GameControllerInterface, Modul
             $this->sessions()->getClientIp(),
         );
 
-        return $passed ? null : $this->messageResponse($this->state->LNG['powFailed'], [['label' => $backLabel, 'url' => $backUrl]]);
+        return $passed ? null : $this->messageResponse($this->state->LNG['powFailed'], [[
+            'label' => $backLabel,
+            'url'   => $backUrl,
+        ]]);
     }
 
     /**
@@ -97,9 +100,9 @@ abstract class AbstractLoginController implements GameControllerInterface, Modul
      */
     protected function getUniverseSelector()
     {
-        $universeSelect	= [];
+        $universeSelect = [];
         foreach ($this->universe()->availableUniverses() as $uniId) {
-            $universeSelect[$uniId]	= $this->configs->get($uniId)->uni_name;
+            $universeSelect[$uniId] = $this->configs->get($uniId)->uni_name;
         }
         return $universeSelect;
     }
@@ -116,8 +119,8 @@ abstract class AbstractLoginController implements GameControllerInterface, Modul
     {
         \App\Routing\PublicCache::withdraw($this->state->request);
         $context = [
-            'message'			=> $message,
-            'redirectButtons'	=> $redirectButtons,
+            'message'         => $message,
+            'redirectButtons' => $redirectButtons,
         ];
 
         if (isset($redirect)) {
@@ -194,23 +197,23 @@ abstract class AbstractLoginController implements GameControllerInterface, Modul
     protected function layoutData(string $template): array
     {
         $LNG = $this->state->LNG;
-        $config	= $this->configs->get();
+        $config = $this->configs->get();
 
         $data = [];
         if ($this->getWindow() !== 'ajax') {
             $data = [
-                'gameName' 				=> $config->game_name,
-                'mailEnable'			=> $config->mail_active,
+                'gameName'   => $config->game_name,
+                'mailEnable' => $config->mail_active,
                 // "stay logged in" checkbox on the login form, 0 = option off
-                'rememberMeDays'		=> (int) ($config->remember_me_days ?? \App\Security\SessionPolicy::DEFAULT_REMEMBER_DAYS),
-                'referralEnable'		=> $config->ref_active,
-                'lang'					=> $LNG->getLanguage(),
-                'UNI'					=> $this->universe()->current(),
-                'version'				=> $config->version,
-                'REV'					=> substr($config->version, -4),
-                'languages'				=> $LNG->getLanguageOptions(),
+                'rememberMeDays' => (int) ($config->remember_me_days ?? \App\Security\SessionPolicy::DEFAULT_REMEMBER_DAYS),
+                'referralEnable' => $config->ref_active,
+                'lang'           => $LNG->getLanguage(),
+                'UNI'            => $this->universe()->current(),
+                'version'        => $config->version,
+                'REV'            => substr($config->version, -4),
+                'languages'      => $LNG->getLanguageOptions(),
                 // name of the account with a valid login (existing session only), null for guests
-                'loginAccountName'		=> $this->state->auth?->account()?->getAccountName(),
+                'loginAccountName' => $this->state->auth?->account()?->getAccountName(),
             ];
         }
 
@@ -226,11 +229,11 @@ abstract class AbstractLoginController implements GameControllerInterface, Modul
         }
 
         return array_replace($data, [
-            'lang'    			=> $LNG->getLanguage(),
-            'bodyclass'			=> $this->getWindow(),
-            'basepath'			=> $basePath,
-            'isMultiUniverse'	=> count($this->universe()->availableUniverses()) > 1,
-            'unisWildcast'		=> UNIS_WILDCAST,
+            'lang'            => $LNG->getLanguage(),
+            'bodyclass'       => $this->getWindow(),
+            'basepath'        => $basePath,
+            'isMultiUniverse' => count($this->universe()->availableUniverses()) > 1,
+            'unisWildcast'    => UNIS_WILDCAST,
         ]);
     }
 

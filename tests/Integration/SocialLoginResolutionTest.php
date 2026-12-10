@@ -192,7 +192,10 @@ final class SocialLoginResolutionTest extends GameTestCase
         $accountId = $util->createAccount('socialonly', $hash, 'socialonly@example.com', 'en');
         $this->assertFalse($this->accounts->hasUsablePassword($accountId));
 
-        $this->db->update('UPDATE %%ACCOUNTS%% SET `password` = :p WHERE `id` = :id;', [':p' => password_hash('new', PASSWORD_BCRYPT, ['cost' => 4]), ':id' => $accountId]);
+        $this->db->update('UPDATE %%ACCOUNTS%% SET `password` = :p WHERE `id` = :id;', [
+            ':p'  => password_hash('new', PASSWORD_BCRYPT, ['cost' => 4]),
+            ':id' => $accountId,
+        ]);
         $this->assertTrue($this->accounts->hasUsablePassword($accountId));
     }
 

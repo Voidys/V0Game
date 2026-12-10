@@ -17,9 +17,9 @@ class Achievement
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -34,7 +34,7 @@ class Achievement
         $db = $this->db;
         $sql = "SELECT * FROM %%USERS_TO_ACHIEVEMENTS%% WHERE userID = :userID;";
         $achievementList = $db->select($sql, [
-            ':userID'	=> $userID,
+            ':userID' => $userID,
         ]);
         return $achievementList;
     }
@@ -64,9 +64,9 @@ class Achievement
         $db = $this->db;
         $sql = "INSERT IGNORE INTO %%USERS_TO_ACHIEVEMENTS%% SET userID = :userID, achievementID = :achievementID, date = :date;";
         $db->insert($sql, [
-            ':userID'		=> $userID,
+            ':userID'        => $userID,
             ':achievementID' => $achievementID,
-            ':date'			=> $this->state->runtime->timestamp,
+            ':date'          => $this->state->runtime->timestamp,
         ]);
 
         // Completionist(96): 50 other achievements; 96 itself does not count (and setting it again is a no-op insert)
@@ -114,7 +114,7 @@ class Achievement
         $db = $this->db;
         $sql = "SELECT * FROM %%USERS_TO_ACHIEVEMENTS%% WHERE userID = :userID AND achievementID = :achievementID;";
         $achievementList = $db->selectSingle($sql, [
-            ':userID'		=> $userID,
+            ':userID'        => $userID,
             ':achievementID' => $achievementID,
         ]);
         return !empty($achievementList);

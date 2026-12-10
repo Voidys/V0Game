@@ -72,8 +72,8 @@ class ReferralCronjob extends AbstractCronjobTask
 		WHERE user.`ref_bonus` = 1;';
 
         $userArray = $this->db->select($sql, [
-            ':type'     => 1,
-            ':points'   => $this->configs->get(ROOT_UNI)->ref_minpoints,
+            ':type'   => 1,
+            ':points' => $this->configs->get(ROOT_UNI)->ref_minpoints,
         ]);
 
         return $userArray;

@@ -16,9 +16,9 @@ class PagesController extends AbstractAdminController
 {
     /** slug => route of the public page */
     private const ROUTES = [
-        'contacts' => 'login_disclamer_show',
+        'contacts'    => 'login_disclamer_show',
         'dataPrivacy' => 'login_data_privacy_show',
-        'rules' => 'login_rules',
+        'rules'       => 'login_rules',
     ];
 
     private ContentPages $contentPages;
@@ -86,7 +86,7 @@ class PagesController extends AbstractAdminController
         $pages = $this->pageList($languages);
 
         $vars = [
-            'pages' => $pages,
+            'pages'   => $pages,
             'message' => $message,
         ];
 
@@ -114,18 +114,18 @@ class PagesController extends AbstractAdminController
             foreach ($languages as $code => $name) {
                 $info = $edited[$code] ?? null;
                 $rows[] = [
-                    'lang' => $code,
-                    'name' => $name,
+                    'lang'   => $code,
+                    'name'   => $name,
                     'edited' => $info !== null,
-                    'date' => $info ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $info['updated_at'], $USER['timezone']) : '',
-                    'by' => $info['updated_by'] ?? '',
+                    'date'   => $info ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $info['updated_at'], $USER['timezone']) : '',
+                    'by'     => $info['updated_by'] ?? '',
                 ];
             }
             $pages[] = [
-                'slug' => $pageSlug,
+                'slug'  => $pageSlug,
                 'label' => $LNG['cms_page_' . $pageSlug],
-                'url' => $this->router->generate(self::ROUTES[$pageSlug]),
-                'rows' => $rows,
+                'url'   => $this->router->generate(self::ROUTES[$pageSlug]),
+                'rows'  => $rows,
             ];
         }
 
@@ -145,14 +145,14 @@ class PagesController extends AbstractAdminController
         $page = $this->contentPages->findExact($slug, $lang);
         return [
             'edit' => [
-                'slug' => $slug,
-                'lang' => $lang,
+                'slug'     => $slug,
+                'lang'     => $lang,
                 'langName' => $languages[$lang],
-                'label' => $LNG['cms_page_' . $slug],
-                'url' => $this->router->generate(self::ROUTES[$slug]),
-                'title' => $page['title'],
-                'content' => $page['content'],
-                'edited' => $page['edited'],
+                'label'    => $LNG['cms_page_' . $slug],
+                'url'      => $this->router->generate(self::ROUTES[$slug]),
+                'title'    => $page['title'],
+                'content'  => $page['content'],
+                'edited'   => $page['edited'],
             ],
         ];
     }

@@ -25,23 +25,12 @@ final class NewsController extends AbstractLoginController
     #[GameRoute('index', 'news/{id}', 'news', 'article', requirements: ['id' => '\d+'])]
     public function show(): Response
     {
-        $LNG = $this->state->LNG;
         $html = new HtmlContent();
         $now = $this->state->runtime->timestamp;
 
         $id = $this->input()->int('id');
         if ($id > 0) {
-            $row = $this->db->selectSingle("SELECT * FROM %%NEWS%% WHERE id = :id AND status = 1 AND date <= :now;", [
-                ':id' => $id,
-                ':now' => $now,
-            ]);
-            if (empty($row)) {
-                return $this->messageResponse($LNG['news_does_not_exist'], [['label' => $LNG['news_back'], 'url' => $this->router->generate('login_news_show')]]);
-            }
-
-            return $this->render('login/page.news.default.html.twig', [
-                'article' => $this->present($row, $html) + ['text' => new \Twig\Markup($this->body($row, $html), 'UTF-8')],
-            ]);
+            return $this->showArticle($id, $html, $now);
         }
 
         $total = (int) ($this->db->selectSingle("SELECT COUNT(*) AS n FROM %%NEWS%% WHERE status = 1 AND date <= :now;", [':now' => $now], 'n') ?? 0);
@@ -72,6 +61,26 @@ final class NewsController extends AbstractLoginController
             'newsList' => $newsList,
             'page'     => $page,
             'pages'    => $pages,
+        ]);
+    }
+
+    /** Renders a single published news article, or a not-found message when the id does not exist. */
+    private function showArticle(int $id, HtmlContent $html, int $now): Response
+    {
+        $LNG = $this->state->LNG;
+        $row = $this->db->selectSingle("SELECT * FROM %%NEWS%% WHERE id = :id AND status = 1 AND date <= :now;", [
+            ':id'  => $id,
+            ':now' => $now,
+        ]);
+        if (empty($row)) {
+            return $this->messageResponse($LNG['news_does_not_exist'], [[
+                'label' => $LNG['news_back'],
+                'url'   => $this->router->generate('login_news_show'),
+            ]]);
+        }
+
+        return $this->render('login/page.news.default.html.twig', [
+            'article' => $this->present($row, $html) + ['text' => new \Twig\Markup($this->body($row, $html), 'UTF-8')],
         ]);
     }
 
@@ -115,6 +124,11 @@ final class NewsController extends AbstractLoginController
             return null;
         }
 
-        return ['src' => 'uploads/news/' . rawurlencode($name), 'srcset' => ImageProcessor::srcset($path, 'uploads/news/' . rawurlencode($name), $size[0]), 'width' => $size[0], 'height' => $size[1]];
+        return [
+            'src'    => 'uploads/news/' . rawurlencode($name),
+            'srcset' => ImageProcessor::srcset($path, 'uploads/news/' . rawurlencode($name), $size[0]),
+            'width'  => $size[0],
+            'height' => $size[1],
+        ];
     }
 }

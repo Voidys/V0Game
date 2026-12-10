@@ -32,9 +32,9 @@ class TutorialUtil
      * Adds the missing users_tutorial and users_tutorial_goal rows (tutorials and goals that were enabled after the player started, or all for a new player); throttled to once per SYNC_INTERVAL seconds per player in the session.
      */
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {
         /**
          * @var Database
@@ -62,7 +62,11 @@ class TutorialUtil
         $this->insertMissingGoals($USER);
 
         $this->idle = $symfonySession !== null && $this->getCurrentStep((int) $USER['id'], (int) $USER['universe']) === [];
-        $symfonySession?->set('tutorialSync', ['key' => $syncKey, 'time' => $this->state->runtime->timestamp, 'idle' => $this->idle]);
+        $symfonySession?->set('tutorialSync', [
+            'key'  => $syncKey,
+            'time' => $this->state->runtime->timestamp,
+            'idle' => $this->idle,
+        ]);
     }
 
     /**
@@ -80,16 +84,16 @@ class TutorialUtil
             WHERE t.`enabled` = 1 AND tu.`id` IS NULL
               AND t.`id` NOT IN ( SELECT `tutorialID` AS id FROM %%USERS_TUTORIAL%% WHERE `userID` = :userID )";
         $missing = $db->select($sql, [
-            ':userID' => $USER['id'],
+            ':userID'   => $USER['id'],
             ':universe' => $USER['universe'],
         ]);
 
         $sql = "INSERT INTO %%USERS_TUTORIAL%% (`userID`, `tutorialID`, `claimed`) VALUES (:userID, :tutorialID, :claimed);";
         foreach ($missing as $tutorialRow) {
             $db->insert($sql, [
-                ':userID' => $USER['id'],
+                ':userID'     => $USER['id'],
                 ':tutorialID' => $tutorialRow['id'],
-                ':claimed' => ($this->viewHelpers()->isModuleAvailable(MODULE_TUTORIAL_REWARDS) ? 0 : 1),
+                ':claimed'    => ($this->viewHelpers()->isModuleAvailable(MODULE_TUTORIAL_REWARDS) ? 0 : 1),
             ]);
         }
     }
@@ -110,14 +114,14 @@ class TutorialUtil
             WHERE t.`enabled` = 1 AND tg.`enabled` = 1 AND tu.`id` IS NULL
               AND tg.`id` NOT IN ( SELECT `tutorialGoalID` AS id FROM %%USERS_TUTORIAL_GOAL%% WHERE `userID` = :userID )";
         $missing = $db->select($sql, [
-            ':userID' => $USER['id'],
+            ':userID'   => $USER['id'],
             ':universe' => $USER['universe'],
         ]);
 
         $sql = "INSERT INTO %%USERS_TUTORIAL_GOAL%% (`userID`, `tutorialGoalID`) VALUES (:userID, :tutorialGoalID);";
         foreach ($missing as $tutorialGoalRow) {
             $db->insert($sql, [
-                ':userID' => $USER['id'],
+                ':userID'         => $USER['id'],
                 ':tutorialGoalID' => $tutorialGoalRow['id'],
             ]);
         }
@@ -154,7 +158,7 @@ class TutorialUtil
 
         $position = [
             'position' => (int) ($tutorialStep['_position'] ?? 0),
-            'total' => (int) ($tutorialStep['_total'] ?? 0),
+            'total'    => (int) ($tutorialStep['_total'] ?? 0),
         ];
         $goals = $supportClass->listGoals();
         $fullfilled = true;
@@ -165,16 +169,16 @@ class TutorialUtil
             }
         }
         $tutorial = [
-            'key' => (string) $translationKey,
-            'title' => new \Twig\Markup((string) $LNG['tutorial_title'][$translationKey], 'UTF-8'),
-            'text' => new \Twig\Markup((string) $LNG['tutorial_text'][$translationKey], 'UTF-8'),
+            'key'        => (string) $translationKey,
+            'title'      => new \Twig\Markup((string) $LNG['tutorial_title'][$translationKey], 'UTF-8'),
+            'text'       => new \Twig\Markup((string) $LNG['tutorial_text'][$translationKey], 'UTF-8'),
             'fullfilled' => $fullfilled,
-            'goals' => $goals,
-            'rewards' => $supportClass->listRewards(),
-            'last' => $position['position'] >= $position['total'],
-            'skippable' => $tutorialStep['skippable'],
-            'order' => $tutorialStep['order'],
-            'id' => $tutorialStep['id'],
+            'goals'      => $goals,
+            'rewards'    => $supportClass->listRewards(),
+            'last'       => $position['position'] >= $position['total'],
+            'skippable'  => $tutorialStep['skippable'],
+            'order'      => $tutorialStep['order'],
+            'id'         => $tutorialStep['id'],
         ];
 
         return $tutorial + $position;
@@ -202,7 +206,7 @@ class TutorialUtil
 
         $sql = "UPDATE %%USERS_TUTORIAL%% SET `skipped` = 1 WHERE `userID` = :userID AND `tutorialID` = :tutorialID";
         $db->update($sql, [
-            ':userID' => $USER['id'],
+            ':userID'     => $USER['id'],
             ':tutorialID' => $tutorialStep['id'],
         ]);
     }
@@ -347,7 +351,7 @@ class TutorialUtil
               AND t.`enabled` = 1 AND tu.`id` IS NULL
             ORDER BY t.`order` LIMIT 1;";
         $tutorialStep = $db->selectSingle($sql, [
-            ':userID' => $userID,
+            ':userID'   => $userID,
             ':universe' => $universe,
         ]);
 

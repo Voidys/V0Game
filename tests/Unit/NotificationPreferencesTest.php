@@ -45,7 +45,14 @@ final class NotificationPreferencesTest extends TestCase
 
     public function testEveryTypeFollowsItsOwnPreference(): void
     {
-        $settings = ['notify_attack' => 1, 'notify_spy' => 0, 'notify_fleet_return' => 0, 'notify_queue_build' => 1, 'notify_queue_research' => 0, 'notify_queue_shipyard' => 0];
+        $settings = [
+            'notify_attack'         => 1,
+            'notify_spy'            => 0,
+            'notify_fleet_return'   => 0,
+            'notify_queue_build'    => 1,
+            'notify_queue_research' => 0,
+            'notify_queue_shipyard' => 0,
+        ];
 
         self::assertTrue(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_ATTACK));
         self::assertFalse(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_SPY));

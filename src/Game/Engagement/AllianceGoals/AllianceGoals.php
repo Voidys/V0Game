@@ -29,8 +29,8 @@ final class AllianceGoals extends EngagementFeature
     /** kind => target unit per member and per `alliance_goals_min_per_member` (expeditions count 1, resources 10 000 / 25 000) */
     public const KINDS = [
         self::KIND_EXPEDITIONS => 1,
-        self::KIND_RECYCLED => 10000,
-        self::KIND_DESTROYED => 25000,
+        self::KIND_RECYCLED    => 10000,
+        self::KIND_DESTROYED   => 25000,
     ];
 
     /** Completed goals that give a badge. */
@@ -60,7 +60,7 @@ final class AllianceGoals extends EngagementFeature
     {
         $kind = match ($key->name) {
             'RECYCLED_METAL', 'RECYCLED_CRYSTAL' => self::KIND_RECYCLED,
-            default => null,
+            default                              => null,
         };
         if ($kind !== null) {
             $this->advance($universe, $userId, $kind, $value);
@@ -106,7 +106,12 @@ final class AllianceGoals extends EngagementFeature
         $goal = $this->db->selectSingle(
             'SELECT `id` FROM %%ENG_ALLIANCE_GOALS%%
             WHERE `alliance_id` = :ally AND `week` = :week AND `kind` = :kind AND `completed_at` IS NULL AND `created_at` >= :joined;',
-            [':ally' => $member['ally_id'], ':week' => Week::key($time), ':kind' => $kind, ':joined' => $member['ally_register_time']],
+            [
+                ':ally'   => $member['ally_id'],
+                ':week'   => Week::key($time),
+                ':kind'   => $kind,
+                ':joined' => $member['ally_register_time'],
+            ],
             'id',
         );
 
@@ -226,9 +231,20 @@ final class AllianceGoals extends EngagementFeature
                 `target` = IF(`progress` = 0 AND `completed_at` IS NULL, VALUES(`target`), `target`),
                 `created_by` = IF(`progress` = 0 AND `completed_at` IS NULL, VALUES(`created_by`), `created_by`),
                 `created_at` = IF(`progress` = 0 AND `completed_at` IS NULL, VALUES(`created_at`), `created_at`);',
-            [':ally' => $alliance['id'], ':universe' => $universe, ':week' => $week, ':kind' => $kind, ':target' => $target, ':user' => $userId, ':now' => $now],
+            [
+                ':ally'     => $alliance['id'],
+                ':universe' => $universe,
+                ':week'     => $week,
+                ':kind'     => $kind,
+                ':target'   => $target,
+                ':user'     => $userId,
+                ':now'      => $now,
+            ],
         );
-        $goal = $this->db->selectSingle('SELECT `kind`, `target` FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :ally AND `week` = :week;', [':ally' => $alliance['id'], ':week' => $week]);
+        $goal = $this->db->selectSingle('SELECT `kind`, `target` FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :ally AND `week` = :week;', [
+            ':ally' => $alliance['id'],
+            ':week' => $week,
+        ]);
 
         return ($goal['kind'] ?? '') === $kind && (int) ($goal['target'] ?? 0) === $target ? null : 'eng_ag_err_locked';
     }
@@ -261,18 +277,18 @@ final class AllianceGoals extends EngagementFeature
 
         return [
             'goal' => empty($goal) ? null : [
-                'kind' => $goal['kind'],
-                'target' => (int) $goal['target'],
-                'progress' => (int) $goal['progress'],
-                'percent' => (int) floor(100 * $goal['progress'] / max(1, $goal['target'])),
+                'kind'      => $goal['kind'],
+                'target'    => (int) $goal['target'],
+                'progress'  => (int) $goal['progress'],
+                'percent'   => (int) floor(100 * $goal['progress'] / max(1, $goal['target'])),
                 'completed' => $goal['completed_at'] !== null,
             ],
             'completedCount' => $done,
-            'canSet' => $mayManage && $enoughMembers && $editable,
-            'enoughMembers' => $enoughMembers,
-            'minMembers' => max(1, (int) $this->setting($universe, 'alliance_goals_min_members', 3)),
-            'minimums' => $minimums,
-            'endsAt' => Week::end($now),
+            'canSet'         => $mayManage && $enoughMembers && $editable,
+            'enoughMembers'  => $enoughMembers,
+            'minMembers'     => max(1, (int) $this->setting($universe, 'alliance_goals_min_members', 3)),
+            'minimums'       => $minimums,
+            'endsAt'         => Week::end($now),
         ];
     }
 }

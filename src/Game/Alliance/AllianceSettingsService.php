@@ -17,9 +17,9 @@ class AllianceSettingsService
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -32,8 +32,8 @@ class AllianceSettingsService
     {
         return match ($textMode) {
             'internal' => $alliance['ally_text'],
-            'apply' => $alliance['ally_request'],
-            default => $alliance['ally_description'],
+            'apply'    => $alliance['ally_request'],
+            default    => $alliance['ally_description'],
         };
     }
 
@@ -116,8 +116,8 @@ class AllianceSettingsService
         $textSQL = match ($input['textMode']) {
             'external' => "ally_description = :text, ",
             'internal' => "ally_text = :text, ",
-            'apply' => "ally_request = :text, ",
-            default => "",
+            'apply'    => "ally_request = :text, ",
+            default    => "",
         };
 
         $sql = "UPDATE %%ALLIANCE%% SET
@@ -136,19 +136,19 @@ class AllianceSettingsService
 			WHERE id = :AllianceID;";
 
         $db->update($sql, [
-            ':AllianceTag' => $alliance['ally_tag'],
-            ':AllianceName' => $alliance['ally_name'],
-            ':AllianceOwnerRange' => $alliance['ally_owner_range'],
-            ':AllianceImage' => $alliance['ally_image'],
-            ':AllianceWeb' => $alliance['ally_web'],
-            ':AllianceRequestNotAllow' => $alliance['ally_request_notallow'],
-            ':AllianceMaxMember' => $alliance['ally_max_members'],
+            ':AllianceTag'              => $alliance['ally_tag'],
+            ':AllianceName'             => $alliance['ally_name'],
+            ':AllianceOwnerRange'       => $alliance['ally_owner_range'],
+            ':AllianceImage'            => $alliance['ally_image'],
+            ':AllianceWeb'              => $alliance['ally_web'],
+            ':AllianceRequestNotAllow'  => $alliance['ally_request_notallow'],
+            ':AllianceMaxMember'        => $alliance['ally_max_members'],
             ':AllianceRequestMinPoints' => $alliance['ally_request_min_points'],
-            ':AllianceStats' => $alliance['ally_stats'],
-            ':AllianceDiplo' => $alliance['ally_diplo'],
-            ':ChatSlowmode' => (int) ($alliance['chat_slowmode'] ?? 0),
-            ':AllianceID' => $alliance['id'],
-            ':text' => $input['text'],
+            ':AllianceStats'            => $alliance['ally_stats'],
+            ':AllianceDiplo'            => $alliance['ally_diplo'],
+            ':ChatSlowmode'             => (int) ($alliance['chat_slowmode'] ?? 0),
+            ':AllianceID'               => $alliance['id'],
+            ':text'                     => $input['text'],
         ]);
     }
 
@@ -209,7 +209,7 @@ class AllianceSettingsService
         $sql = "SELECT COUNT(*) as count FROM %%ALLIANCE%% WHERE ally_universe = :universe"
             . " AND $column = $placeholder;";
         $allianceCount = $this->db->selectSingle($sql, [
-            ':universe' => $this->universe()->current(),
+            ':universe'  => $this->universe()->current(),
             $placeholder => $value,
         ], 'count');
 

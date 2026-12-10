@@ -29,8 +29,8 @@ final class SpyReportAnalysis
         $res = $spyData[900] ?? [];
 
         return [
-            'metal' => (float) ($res[901] ?? 0),
-            'crystal' => (float) ($res[902] ?? 0),
+            'metal'     => (float) ($res[901] ?? 0),
+            'crystal'   => (float) ($res[902] ?? 0),
             'deuterium' => (float) ($res[903] ?? 0),
         ];
     }
@@ -59,8 +59,8 @@ final class SpyReportAnalysis
         $crystal += max(0.0, min($capacity, $cap('crystal') - $crystal));
 
         return [
-            'metal' => floor($metal),
-            'crystal' => floor($crystal),
+            'metal'     => floor($metal),
+            'crystal'   => floor($crystal),
             'deuterium' => floor($deuterium),
         ];
     }

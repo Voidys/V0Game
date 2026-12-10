@@ -98,12 +98,12 @@ class ApiTokensController extends AbstractGameController
         }
 
         return $this->render('game/page.api.default.html.twig', [
-            'apiTokens' => $tokens,
+            'apiTokens'   => $tokens,
             'apiNewToken' => $newToken,
-            'apiNotice' => $notice,
-            'apiMax' => ApiTokens::MAX_ACTIVE,
-            'apiScopes' => ApiTokens::SCOPES,
-            'apiBase' => substr($this->routeUrl('api_v1_me'), 0, -3),
+            'apiNotice'   => $notice,
+            'apiMax'      => ApiTokens::MAX_ACTIVE,
+            'apiScopes'   => ApiTokens::SCOPES,
+            'apiBase'     => substr($this->routeUrl('api_v1_me'), 0, -3),
         ]);
     }
 }

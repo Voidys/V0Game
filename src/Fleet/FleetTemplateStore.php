@@ -52,7 +52,13 @@ final class FleetTemplateStore
             'INSERT INTO %%FLEET_TEMPLATES%% (`user_id`, `name`, `ships`, `created_at`)
              SELECT :user, :name, :ships, :time FROM DUAL
              WHERE (SELECT COUNT(*) FROM %%FLEET_TEMPLATES%% WHERE `user_id` = :user2) < ' . self::MAX_PER_USER . ';',
-            [':user' => $userId, ':user2' => $userId, ':name' => $name, ':ships' => $ships, ':time' => $time],
+            [
+                ':user'  => $userId,
+                ':user2' => $userId,
+                ':name'  => $name,
+                ':ships' => $ships,
+                ':time'  => $time,
+            ],
         );
 
         return $this->db->rowCount() > 0 ? $this->db->lastInsertId() : 0;
@@ -61,7 +67,10 @@ final class FleetTemplateStore
     /** Deletes a template of the player; false when it does not exist or belongs to someone else. */
     public function delete(int $userId, int $id): bool
     {
-        $this->db->delete('DELETE FROM %%FLEET_TEMPLATES%% WHERE `id` = :id AND `user_id` = :user;', [':id' => $id, ':user' => $userId]);
+        $this->db->delete('DELETE FROM %%FLEET_TEMPLATES%% WHERE `id` = :id AND `user_id` = :user;', [
+            ':id'   => $id,
+            ':user' => $userId,
+        ]);
 
         return $this->db->rowCount() > 0;
     }

@@ -115,26 +115,26 @@ class ResourcesController extends AbstractGameController
         $productionList = $this->withoutBonusFusionEnergy($productionList, $bonusProduction);
 
         return $this->render('game/page.resources.default.html.twig', [
-            'header'                            => $LNG->format('rs_production_on_planet', $this->state->PLANET['name']),
-            'prodSelector'                      => $prodSelector,
-            'productionList'                    => $productionList,
-            'basicProduction'                   => $basicProduction,
-            'totalProduction'                   => $totalProduction,
-            'bonusProduction'                   => $bonusProduction,
-            'positionBasedRessourceBonus'       => $positionBasedRessourceBonus,
-            'bonusProductionPositionBased'      => $bonusProductionPositionBased,
-            'dailyProduction'                   => $this->periodProduction($totalProduction, 24),
-            'energyShortage'                    => $this->energyShortage($totalProduction, $config),
-            'weeklyProduction'                  => $this->periodProduction($totalProduction, 168),
-            'storage'                           => $this->storageList(),
-            'fullIn'                            => $this->secondsUntilFull($totalProduction),
+            'header'                       => $LNG->format('rs_production_on_planet', $this->state->PLANET['name']),
+            'prodSelector'                 => $prodSelector,
+            'productionList'               => $productionList,
+            'basicProduction'              => $basicProduction,
+            'totalProduction'              => $totalProduction,
+            'bonusProduction'              => $bonusProduction,
+            'positionBasedRessourceBonus'  => $positionBasedRessourceBonus,
+            'bonusProductionPositionBased' => $bonusProductionPositionBased,
+            'dailyProduction'              => $this->periodProduction($totalProduction, 24),
+            'energyShortage'               => $this->energyShortage($totalProduction, $config),
+            'weeklyProduction'             => $this->periodProduction($totalProduction, 168),
+            'storage'                      => $this->storageList(),
+            'fullIn'                       => $this->secondsUntilFull($totalProduction),
             ...$this->processingTechs(),
-            'metalBonusPercent'                 => $metal_bonus_percent * 100,
-            'crystalBonusPercent'               => $crystal_bonus_percent * 100,
-            'deuteriumBonusPercent'             => $deuterium_bonus_percent * 100,
-            'catchUpLine'                       => $this->catchUpLine(),
-            'relicProduction'                   => $relicProduction,
-            'relics'                            => $this->relicsContext(),
+            'metalBonusPercent'     => $metal_bonus_percent * 100,
+            'crystalBonusPercent'   => $crystal_bonus_percent * 100,
+            'deuteriumBonusPercent' => $deuterium_bonus_percent * 100,
+            'catchUpLine'           => $this->catchUpLine(),
+            'relicProduction'       => $relicProduction,
+            'relics'                => $this->relicsContext(),
         ]);
     }
 
@@ -148,9 +148,9 @@ class ResourcesController extends AbstractGameController
         $e = $this->elements();
 
         return [
-            RESOURCE_METAL => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_METAL) . '_max']),
+            RESOURCE_METAL   => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_METAL) . '_max']),
             RESOURCE_CRYSTAL => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_CRYSTAL) . '_max']),
-            RESOURCE_DEUT => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_DEUT) . '_max']),
+            RESOURCE_DEUT    => $this->viewHelpers()->shortlyNumber($this->state->PLANET[$e->column(RESOURCE_DEUT) . '_max']),
         ];
     }
 
@@ -163,10 +163,10 @@ class ResourcesController extends AbstractGameController
     private function basicProduction(array $basicIncome, object $config): array
     {
         return [
-            RESOURCE_METAL => $basicIncome[RESOURCE_METAL] * ($config->resource_multiplier / 2500),
+            RESOURCE_METAL   => $basicIncome[RESOURCE_METAL] * ($config->resource_multiplier / 2500),
             RESOURCE_CRYSTAL => $basicIncome[RESOURCE_CRYSTAL] * ($config->resource_multiplier / 2500),
-            RESOURCE_DEUT => $basicIncome[RESOURCE_DEUT] * ($config->resource_multiplier / 2500),
-            RESOURCE_ENERGY => $basicIncome[RESOURCE_ENERGY] * $config->energy_multiplier,
+            RESOURCE_DEUT    => $basicIncome[RESOURCE_DEUT] * ($config->resource_multiplier / 2500),
+            RESOURCE_ENERGY  => $basicIncome[RESOURCE_ENERGY] * $config->energy_multiplier,
         ];
     }
 
@@ -194,10 +194,10 @@ class ResourcesController extends AbstractGameController
     private function periodProduction(array $totalProduction, int $hours): array
     {
         return [
-            RESOURCE_METAL => $totalProduction[RESOURCE_METAL] * $hours,
+            RESOURCE_METAL   => $totalProduction[RESOURCE_METAL] * $hours,
             RESOURCE_CRYSTAL => $totalProduction[RESOURCE_CRYSTAL] * $hours,
-            RESOURCE_DEUT => $totalProduction[RESOURCE_DEUT] * $hours,
-            RESOURCE_ENERGY => $totalProduction[RESOURCE_ENERGY],
+            RESOURCE_DEUT    => $totalProduction[RESOURCE_DEUT] * $hours,
+            RESOURCE_ENERGY  => $totalProduction[RESOURCE_ENERGY],
         ];
     }
 
@@ -227,9 +227,9 @@ class ResourcesController extends AbstractGameController
         $e = $this->elements();
 
         return [
-            'metalProcTech'                     => $this->state->USER[$e->column(METAL_PROC_TECH)],
-            'crystalProcTech'                   => $this->state->USER[$e->column(CRYSTAL_PROC_TECH)],
-            'deuteriumProcTech'                 => $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)],
+            'metalProcTech'     => $this->state->USER[$e->column(METAL_PROC_TECH)],
+            'crystalProcTech'   => $this->state->USER[$e->column(CRYSTAL_PROC_TECH)],
+            'deuteriumProcTech' => $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)],
         ];
     }
 
@@ -262,22 +262,22 @@ class ResourcesController extends AbstractGameController
      */
     private function positionBonus(mixed $positionBasedRessourceBonus, array $temp, array $basicIncome): array
     {
-        $metal_bonus_percent     = 0;
-        $crystal_bonus_percent   = 0;
+        $metal_bonus_percent = 0;
+        $crystal_bonus_percent = 0;
         $deuterium_bonus_percent = 0;
 
         $bonusProductionPositionBased = [];
 
         if ($positionBasedRessourceBonus) {
-            $metal_bonus_percent     = $this->state->PLANET['metal_bonus_percent'] / 100;
-            $crystal_bonus_percent   = $this->state->PLANET['crystal_bonus_percent'] / 100;
+            $metal_bonus_percent = $this->state->PLANET['metal_bonus_percent'] / 100;
+            $crystal_bonus_percent = $this->state->PLANET['crystal_bonus_percent'] / 100;
             $deuterium_bonus_percent = $this->state->PLANET['deuterium_bonus_percent'] / 100;
 
             $bonusProductionPositionBased = [
-                RESOURCE_METAL => $temp[RESOURCE_METAL]['plus'] * $metal_bonus_percent,
+                RESOURCE_METAL   => $temp[RESOURCE_METAL]['plus'] * $metal_bonus_percent,
                 RESOURCE_CRYSTAL => $temp[RESOURCE_CRYSTAL]['plus'] * $crystal_bonus_percent,
-                RESOURCE_DEUT => $temp[RESOURCE_DEUT]['plus'] * $deuterium_bonus_percent,
-                RESOURCE_ENERGY => $basicIncome[RESOURCE_ENERGY] * 0,
+                RESOURCE_DEUT    => $temp[RESOURCE_DEUT]['plus'] * $deuterium_bonus_percent,
+                RESOURCE_ENERGY  => $basicIncome[RESOURCE_ENERGY] * 0,
             ];
         }
 
@@ -346,14 +346,14 @@ class ResourcesController extends AbstractGameController
             }
 
             $productionList[$ProdID] = [
-                'production'    => [
-                    RESOURCE_METAL => 0,
+                'production' => [
+                    RESOURCE_METAL   => 0,
                     RESOURCE_CRYSTAL => 0,
-                    RESOURCE_DEUT => 0,
-                    RESOURCE_ENERGY => 0,
+                    RESOURCE_DEUT    => 0,
+                    RESOURCE_ENERGY  => 0,
                 ],
-                'elementLevel'  => $this->state->PLANET[$e->column($ProdID)],
-                'prodLevel'     => $this->state->PLANET[$e->column($ProdID) . '_porcent'],
+                'elementLevel' => $this->state->PLANET[$e->column($ProdID)],
+                'prodLevel'    => $this->state->PLANET[$e->column($ProdID) . '_porcent'],
             ];
 
             $this->addBuildingProduction($productionList, $temp, $ProdID, $ressIDs, $prodLevel, $config);
@@ -506,31 +506,31 @@ class ResourcesController extends AbstractGameController
         $e = $this->elements();
         if ($positionBasedRessourceBonus) {
             $bonusProduction = [
-                RESOURCE_METAL => ($temp[RESOURCE_METAL]['plus'] + $bonusProductionPositionBased[RESOURCE_METAL]) * (0.02 * $this->state->USER[$e->column(METAL_PROC_TECH)]),
+                RESOURCE_METAL   => ($temp[RESOURCE_METAL]['plus'] + $bonusProductionPositionBased[RESOURCE_METAL]) * (0.02 * $this->state->USER[$e->column(METAL_PROC_TECH)]),
                 RESOURCE_CRYSTAL => ($temp[RESOURCE_CRYSTAL]['plus'] + $bonusProductionPositionBased[RESOURCE_CRYSTAL]) * (0.02 * $this->state->USER[$e->column(CRYSTAL_PROC_TECH)]),
-                RESOURCE_DEUT => ($temp[RESOURCE_DEUT]['plus'] + $bonusProductionPositionBased[RESOURCE_DEUT]) * (0.02 * $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)]),
-                RESOURCE_ENERGY => $temp[RESOURCE_ENERGY]['bonus'],
+                RESOURCE_DEUT    => ($temp[RESOURCE_DEUT]['plus'] + $bonusProductionPositionBased[RESOURCE_DEUT]) * (0.02 * $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)]),
+                RESOURCE_ENERGY  => $temp[RESOURCE_ENERGY]['bonus'],
             ];
 
             $totalProduction = [
-                RESOURCE_METAL => $temp[RESOURCE_METAL]['plus'] + $bonusProduction[RESOURCE_METAL] + $bonusProductionPositionBased[RESOURCE_METAL] + $basicProduction[RESOURCE_METAL],
+                RESOURCE_METAL   => $temp[RESOURCE_METAL]['plus'] + $bonusProduction[RESOURCE_METAL] + $bonusProductionPositionBased[RESOURCE_METAL] + $basicProduction[RESOURCE_METAL],
                 RESOURCE_CRYSTAL => $temp[RESOURCE_CRYSTAL]['plus'] + $bonusProduction[RESOURCE_CRYSTAL] + $bonusProductionPositionBased[RESOURCE_CRYSTAL] + $basicProduction[RESOURCE_CRYSTAL],
-                RESOURCE_DEUT => $temp[RESOURCE_DEUT]['plus'] + $bonusProduction[RESOURCE_DEUT] + $bonusProductionPositionBased[RESOURCE_DEUT] + $basicProduction[RESOURCE_DEUT] + $fusion_planet_deut,
-                RESOURCE_ENERGY => $this->state->PLANET[$e->column(RESOURCE_ENERGY)] + $this->state->PLANET[$e->column(RESOURCE_ENERGY) . '_used'],
+                RESOURCE_DEUT    => $temp[RESOURCE_DEUT]['plus'] + $bonusProduction[RESOURCE_DEUT] + $bonusProductionPositionBased[RESOURCE_DEUT] + $basicProduction[RESOURCE_DEUT] + $fusion_planet_deut,
+                RESOURCE_ENERGY  => $this->state->PLANET[$e->column(RESOURCE_ENERGY)] + $this->state->PLANET[$e->column(RESOURCE_ENERGY) . '_used'],
             ];
         } else {
             $bonusProduction = [
-                RESOURCE_METAL => $temp[RESOURCE_METAL]['plus'] * (0.02 * $this->state->USER[$e->column(METAL_PROC_TECH)]),
+                RESOURCE_METAL   => $temp[RESOURCE_METAL]['plus'] * (0.02 * $this->state->USER[$e->column(METAL_PROC_TECH)]),
                 RESOURCE_CRYSTAL => $temp[RESOURCE_CRYSTAL]['plus'] * (0.02 * $this->state->USER[$e->column(CRYSTAL_PROC_TECH)]),
-                RESOURCE_DEUT => $temp[RESOURCE_DEUT]['plus'] * (0.02 * $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)]),
-                RESOURCE_ENERGY => $temp[RESOURCE_ENERGY]['bonus'],
+                RESOURCE_DEUT    => $temp[RESOURCE_DEUT]['plus'] * (0.02 * $this->state->USER[$e->column(DEUTERIUM_PROC_TECH)]),
+                RESOURCE_ENERGY  => $temp[RESOURCE_ENERGY]['bonus'],
             ];
 
             $totalProduction = [
-                RESOURCE_METAL => $temp[RESOURCE_METAL]['plus'] + $bonusProduction[RESOURCE_METAL] + $basicProduction[RESOURCE_METAL],
+                RESOURCE_METAL   => $temp[RESOURCE_METAL]['plus'] + $bonusProduction[RESOURCE_METAL] + $basicProduction[RESOURCE_METAL],
                 RESOURCE_CRYSTAL => $temp[RESOURCE_CRYSTAL]['plus'] + $bonusProduction[RESOURCE_CRYSTAL] + $basicProduction[RESOURCE_CRYSTAL],
-                RESOURCE_DEUT => $temp[RESOURCE_DEUT]['plus'] + $bonusProduction[RESOURCE_DEUT] + $basicProduction[RESOURCE_DEUT] + $fusion_planet_deut,
-                RESOURCE_ENERGY => $this->state->PLANET[$e->column(RESOURCE_ENERGY)] + $this->state->PLANET[$e->column(RESOURCE_ENERGY) . '_used'],
+                RESOURCE_DEUT    => $temp[RESOURCE_DEUT]['plus'] + $bonusProduction[RESOURCE_DEUT] + $basicProduction[RESOURCE_DEUT] + $fusion_planet_deut,
+                RESOURCE_ENERGY  => $this->state->PLANET[$e->column(RESOURCE_ENERGY)] + $this->state->PLANET[$e->column(RESOURCE_ENERGY) . '_used'],
             ];
         }
 
@@ -564,10 +564,10 @@ class ResourcesController extends AbstractGameController
             return null;
         }
         $pct = [
-            RESOURCE_METAL => $bonus['production'][RelicCatalog::METAL] ?? 0.0,
+            RESOURCE_METAL   => $bonus['production'][RelicCatalog::METAL] ?? 0.0,
             RESOURCE_CRYSTAL => $bonus['production'][RelicCatalog::CRYSTAL] ?? 0.0,
-            RESOURCE_DEUT => $bonus['production'][RelicCatalog::DEUTERIUM] ?? 0.0,
-            RESOURCE_ENERGY => $values[RelicCatalog::ENERGY] ?? 0.0,
+            RESOURCE_DEUT    => $bonus['production'][RelicCatalog::DEUTERIUM] ?? 0.0,
+            RESOURCE_ENERGY  => $values[RelicCatalog::ENERGY] ?? 0.0,
         ];
         $rows = [];
         foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $resourceId) {
@@ -599,7 +599,10 @@ class ResourcesController extends AbstractGameController
             $this->state->PLANET,
             $this->state->LNG,
             $this->state->runtime->timestamp,
-            is_array($notice) ? ['text' => (string) ($notice['text'] ?? ''), 'error' => !empty($notice['error'])] : null,
+            is_array($notice) ? [
+                'text'  => (string) ($notice['text'] ?? ''),
+                'error' => !empty($notice['error']),
+            ] : null,
         );
     }
 
@@ -621,7 +624,12 @@ class ResourcesController extends AbstractGameController
             return null;
         }
 
-        $result = ['target' => [], 'loss' => [], 'efficiency' => [], 'satellites' => $shortage['satellites']];
+        $result = [
+            'target'     => [],
+            'loss'       => [],
+            'efficiency' => [],
+            'satellites' => $shortage['satellites'],
+        ];
         foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $id) {
             $target = $totalProduction[$id] + $shortage['loss'][$id];
             $result['target'][$id] = $target;

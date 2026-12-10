@@ -22,7 +22,7 @@ final class ContractBoard
     private const RESOURCE_COLUMNS = ['metal', 'crystal', 'deuterium'];
 
     public function __construct(
-        private \App\Game\Core\Database $db,
+        private \App\Game\Core\Database       $db,
         private \App\Game\Core\ConfigRegistry $configs,
     ) {}
 
@@ -44,23 +44,23 @@ final class ContractBoard
             $done += $row['completed_at'] !== null ? 1 : 0;
             $rerolled += (int) $row['rerolled'];
             $contracts[] = [
-                'id' => (int) $row['id'],
-                'kind' => (string) $row['kind'],
-                'target' => (int) $row['target'],
-                'progress' => (int) $row['progress'],
-                'percent' => $row['target'] > 0 ? (int) floor(100 * $row['progress'] / $row['target']) : 0,
+                'id'        => (int) $row['id'],
+                'kind'      => (string) $row['kind'],
+                'target'    => (int) $row['target'],
+                'progress'  => (int) $row['progress'],
+                'percent'   => $row['target'] > 0 ? (int) floor(100 * $row['progress'] / $row['target']) : 0,
                 'completed' => $row['completed_at'] !== null,
-                'claimed' => $row['claimed_at'] !== null,
+                'claimed'   => $row['claimed_at'] !== null,
             ];
         }
         $rerolls = (int) ($this->configs->get($universe)->contracts_rerolls ?? 1);
 
         return [
-            'previous' => $this->claimableLastWeek($userId, $now),
-            'contracts' => $contracts,
-            'done' => $done,
+            'previous'    => $this->claimableLastWeek($userId, $now),
+            'contracts'   => $contracts,
+            'done'        => $done,
             'rerollsLeft' => max(0, min(3, $rerolls) - $rerolled),
-            'endsAt' => Week::end($now),
+            'endsAt'      => Week::end($now),
         ];
     }
 
@@ -80,7 +80,12 @@ final class ContractBoard
             [':user' => $userId, ':week' => Week::key($weekStart - 86400)],
         );
 
-        return array_map(static fn(array $row): array => ['id' => (int) $row['id'], 'kind' => (string) $row['kind'], 'target' => (int) $row['target'], 'claimUntil' => $weekStart + self::CLAIM_GRACE], $rows);
+        return array_map(static fn(array $row): array => [
+            'id'         => (int) $row['id'],
+            'kind'       => (string) $row['kind'],
+            'target'     => (int) $row['target'],
+            'claimUntil' => $weekStart + self::CLAIM_GRACE,
+        ], $rows);
     }
 
     /**
@@ -91,7 +96,11 @@ final class ContractBoard
      */
     public function claim(int $userId, int $universe, int $contractId, int $planetId, int $now): array
     {
-        $failed = ['ok' => false, 'resources' => [], 'badges' => []];
+        $failed = [
+            'ok'        => false,
+            'resources' => [],
+            'badges'    => [],
+        ];
         try {
             return $this->db->transactional(function () use ($userId, $universe, $contractId, $planetId, $now, $failed): array {
                 $player = $this->db->selectSingle('SELECT `urlaubs_modus`, `bana` FROM %%USERS%% WHERE `id` = :user FOR UPDATE;', [':user' => $userId]);
@@ -104,14 +113,24 @@ final class ContractBoard
                 $this->db->update(
                     'UPDATE %%ENG_CONTRACTS%% SET `claimed_at` = :now
                     WHERE `id` = :id AND `user_id` = :user AND `week` IN (:week, :previous) AND `claimed_at` IS NULL AND `completed_at` IS NOT NULL;',
-                    [':now' => $now, ':id' => $contractId, ':user' => $userId, ':week' => $weeks[0], ':previous' => $weeks[1]],
+                    [
+                        ':now'      => $now,
+                        ':id'       => $contractId,
+                        ':user'     => $userId,
+                        ':week'     => $weeks[0],
+                        ':previous' => $weeks[1],
+                    ],
                 );
                 if ($this->db->rowCount() !== 1) {
                     return $failed;
                 }
                 $resources = $this->creditReward($userId, $universe, $planetId);
 
-                return ['ok' => true, 'resources' => $resources, 'badges' => $this->grantStreakBadges($userId, $contractId)];
+                return [
+                    'ok'        => true,
+                    'resources' => $resources,
+                    'badges'    => $this->grantStreakBadges($userId, $contractId),
+                ];
             });
         } catch (NothingToPay) {
             // the transaction was rolled back: the contract stays unclaimed
@@ -133,7 +152,10 @@ final class ContractBoard
         if ((int) ($config->contracts_reward_mode ?? 0) !== 1 || $cap <= 0) {
             return [];
         }
-        $target = $this->db->selectSingle('SELECT `id` FROM %%PLANETS%% WHERE `id` = :id AND `id_owner` = :user AND `destruyed` = 0 FOR UPDATE;', [':id' => $planetId, ':user' => $userId]);
+        $target = $this->db->selectSingle('SELECT `id` FROM %%PLANETS%% WHERE `id` = :id AND `id_owner` = :user AND `destruyed` = 0 FOR UPDATE;', [
+            ':id'   => $planetId,
+            ':user' => $userId,
+        ]);
         // the best producer, not the planet in view: a moon or a fresh colony must not burn the reward
         $best = $this->db->selectSingle(
             'SELECT `metal_perhour`, `crystal_perhour`, `deuterium_perhour` FROM %%PLANETS%%
@@ -223,7 +245,10 @@ final class ContractBoard
     {
         return $this->db->transactional(function () use ($userId, $universe, $contractId, $now): bool {
             $week = Week::key($now);
-            $rows = $this->db->select('SELECT * FROM %%ENG_CONTRACTS%% WHERE `user_id` = :user AND `week` = :week FOR UPDATE;', [':user' => $userId, ':week' => $week]);
+            $rows = $this->db->select('SELECT * FROM %%ENG_CONTRACTS%% WHERE `user_id` = :user AND `week` = :week FOR UPDATE;', [
+                ':user' => $userId,
+                ':week' => $week,
+            ]);
             $allowed = min(3, (int) ($this->configs->get($universe)->contracts_rerolls ?? 1));
             $used = array_sum(array_column($rows, 'rerolled'));
             $chosen = null;
@@ -241,7 +266,12 @@ final class ContractBoard
             $this->db->update(
                 'UPDATE %%ENG_CONTRACTS%% SET `kind` = :kind, `target` = :target, `progress` = 0, `rerolled` = `rerolled` + 1
                 WHERE `id` = :id AND `user_id` = :user AND `completed_at` IS NULL;',
-                [':kind' => $kind, ':target' => ContractKinds::target($kind, $points), ':id' => $contractId, ':user' => $userId],
+                [
+                    ':kind'   => $kind,
+                    ':target' => ContractKinds::target($kind, $points),
+                    ':id'     => $contractId,
+                    ':user'   => $userId,
+                ],
             );
 
             return $this->db->rowCount() === 1;

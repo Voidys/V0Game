@@ -22,10 +22,10 @@ class LanguageCatalog
         [$code] = explode('-', $tag);
 
         return match (true) {
-            $code === 'fil' => 'tl',
-            $tag === 'pt-br' => 'br',
+            $code === 'fil'                                                  => 'tl',
+            $tag === 'pt-br'                                                 => 'br',
             $code === 'zh' && preg_match('/-(tw|hk|mo|hant)\b/', $tag) === 1 => 'tw',
-            default => $code,
+            default                                                          => $code,
         };
     }
 
@@ -37,7 +37,7 @@ class LanguageCatalog
     public function getAllowedLangs(bool $OnlyKey = true): array
     {
         if (empty(self::$allLanguages)) {
-            $cache	= new Cache(); // the language cache reads files only
+            $cache = new Cache(); // the language cache reads files only
             self::$allLanguages = $this->sorted((array) $cache->getData('language'));
         }
 
@@ -127,7 +127,10 @@ class LanguageCatalog
         }
 
         $packs = (array) \Symfony\Component\Yaml\Yaml::parseFile($file);
-        \App\Game\Cache\Resource\PhpArrayFile::write($cacheFile, ['stamp' => $stamp, 'packs' => $packs]);
+        \App\Game\Cache\Resource\PhpArrayFile::write($cacheFile, [
+            'stamp' => $stamp,
+            'packs' => $packs,
+        ]);
 
         return $packs;
     }

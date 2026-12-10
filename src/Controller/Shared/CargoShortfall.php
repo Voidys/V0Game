@@ -20,7 +20,7 @@ trait CargoShortfall
         $total = $metal + $crystal + $deuterium + 1000;
 
         return [
-            'total' => $total,
+            'total'     => $total,
             'needed202' => ceil($total / $this->elements()->capacity(202)),
             'needed203' => ceil($total / $this->elements()->capacity(203)),
         ];
@@ -44,10 +44,10 @@ trait CargoShortfall
         }
 
         return [
-            'metal' => $metal,
-            'crystal' => $crystal,
+            'metal'     => $metal,
+            'crystal'   => $crystal,
             'deuterium' => $deuterium,
-            'source' => $this->watchSource($metal, $crystal, $deuterium),
+            'source'    => $this->watchSource($metal, $crystal, $deuterium),
         ];
     }
 
@@ -98,9 +98,9 @@ trait CargoShortfall
         $planet = $this->state->PLANET;
 
         return [
-            'galaxy' => $planet['galaxy'],
-            'system' => $planet['system'],
-            'planet' => $planet['planet'],
+            'galaxy'      => $planet['galaxy'],
+            'system'      => $planet['system'],
+            'planet'      => $planet['planet'],
             'planet_type' => $planet['planet_type'],
         ];
     }

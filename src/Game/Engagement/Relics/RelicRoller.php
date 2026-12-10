@@ -94,12 +94,12 @@ final class RelicRoller
         $mainStat = $mains[($this->rand)(0, count($mains) - 1)];
 
         return [
-            'slot' => $slot,
-            'set' => $set,
-            'rarity' => $rarity,
-            'main_stat' => $mainStat,
+            'slot'       => $slot,
+            'set'        => $set,
+            'rarity'     => $rarity,
+            'main_stat'  => $mainStat,
             'main_value' => $this->value((float) $this->config['slots'][$slot][$mainStat], $rarity),
-            'subs' => $this->subs($slot, $rarity, $mainStat),
+            'subs'       => $this->subs($slot, $rarity, $mainStat),
         ];
     }
 
@@ -132,7 +132,10 @@ final class RelicRoller
             $index = ($this->rand)(0, count($pool) - 1);
             $stat = $pool[$index];
             array_splice($pool, $index, 1);
-            $subs[] = ['stat' => $stat, 'value' => $this->value((float) $this->config['subs'][$stat]['max'], $rarity)];
+            $subs[] = [
+                'stat'  => $stat,
+                'value' => $this->value((float) $this->config['subs'][$stat]['max'], $rarity),
+            ];
         }
 
         return $subs;

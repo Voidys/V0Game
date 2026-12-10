@@ -21,9 +21,9 @@ class PlanetPositions
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -51,7 +51,7 @@ class PlanetPositions
             ':universe' => $universe,
             ':galaxy'   => $galaxy,
             ':system'   => $system,
-            ':planet' => $planet,
+            ':planet'   => $planet,
             ':type'     => $type,
         ], 'record');
 
@@ -60,7 +60,12 @@ class PlanetPositions
             // a live derelict field / pirate mothership (map content) occupies the slot
             $count = $db->selectSingle(
                 'SELECT COUNT(*) AS record FROM %%PIRATE_BASES%% WHERE `universe` = :universe AND `kind` > 0 AND `galaxy` = :galaxy AND `system` = :system AND `planet` = :planet;',
-                [':universe' => $universe, ':galaxy' => $galaxy, ':system' => $system, ':planet' => $planet],
+                [
+                    ':universe' => $universe,
+                    ':galaxy'   => $galaxy,
+                    ':system'   => $system,
+                    ':planet'   => $planet,
+                ],
                 'record',
             );
         }
@@ -130,9 +135,9 @@ class PlanetPositions
             }
         }
         $pos = [
-            'galaxy'   => $galaxy,
-            'system'   => $system,
-            'planet'   => $planet,
+            'galaxy' => $galaxy,
+            'system' => $system,
+            'planet' => $planet,
         ];
         return $pos;
     }
@@ -157,9 +162,9 @@ class PlanetPositions
         ) as tab GROUP BY `galaxy` ORDER BY tab.`galaxy` ASC;';
         $result = $db->select($sql, [
             ':universe' => $universe,
-            ':maxGala' => $config->max_galaxy,
-            ':maxSys' => $config->max_system,
-            ':ts' => $this->state->runtime->timestamp,
+            ':maxGala'  => $config->max_galaxy,
+            ':maxSys'   => $config->max_system,
+            ':ts'       => $this->state->runtime->timestamp,
             ':inactive' => INACTIVE,
         ]);
 
@@ -226,7 +231,7 @@ class PlanetPositions
         $sql = 'SELECT `system`, count(`planet`) as anz FROM %%PLANETS%%
             WHERE `planet_type` = 1 AND `galaxy` = :gala AND `universe` = :universe GROUP BY `system`;';
         $result = $this->db->select($sql, [
-            ':gala' => $galaxy,
+            ':gala'     => $galaxy,
             ':universe' => $universe,
         ]);
 
@@ -294,9 +299,9 @@ class PlanetPositions
                 } while (!$this->allowPlanetPosition($planet, null, $universe));
             } while ($this->isPositionFree($universe, $galaxy, $system, $planet) === false);
             $pos = [
-                'galaxy'   => $galaxy,
-                'system'   => $system,
-                'planet'  => $planet,
+                'galaxy' => $galaxy,
+                'system' => $system,
+                'planet' => $planet,
             ];
             return $pos;
         }
@@ -330,14 +335,14 @@ class PlanetPositions
                 GROUP BY p.`galaxy`, p.`system`
                 HAVING COUNT(p.`planet`) < :planetamount;';
             $systems = $db->select($sql, [
-                ':universe' => $universe,
-                ':maxGala' => $config->max_galaxy,
-                ':minPos' => $minPos,
-                ':maxPos' => $maxPos,
-                ':maxPlanets' => $maxPlanets,
+                ':universe'     => $universe,
+                ':maxGala'      => $config->max_galaxy,
+                ':minPos'       => $minPos,
+                ':maxPos'       => $maxPos,
+                ':maxPlanets'   => $maxPlanets,
                 ':planetamount' => $planetamount,
-                ':ts' => $this->state->runtime->timestamp,
-                ':inactive' => INACTIVE,
+                ':ts'           => $this->state->runtime->timestamp,
+                ':inactive'     => INACTIVE,
             ]);
 
             if (!empty($systems)) {
@@ -399,9 +404,9 @@ class PlanetPositions
         $config->last_planet_pos = $planet;
 
         $pos = [
-            'galaxy'   => $galaxy,
-            'system'   => $system,
-            'planet'   => $planet,
+            'galaxy' => $galaxy,
+            'system' => $system,
+            'planet' => $planet,
         ];
         return $pos;
     }
@@ -563,9 +568,9 @@ class PlanetPositions
             AND `destruyed`		= :destroyed;';
 
         $currentPlanetCount = $db->selectSingle($sql, [
-            ':userId'       => $USER['id'],
-            ':type'         => 1,
-            ':destroyed'    => 0,
+            ':userId'    => $USER['id'],
+            ':type'      => 1,
+            ':destroyed' => 0,
         ], 'state');
 
         return $currentPlanetCount;

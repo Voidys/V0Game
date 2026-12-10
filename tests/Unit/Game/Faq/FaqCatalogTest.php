@@ -17,15 +17,30 @@ final class FaqCatalogTest extends TestCase
         return [
             '1' => [
                 'category' => 'Start',
-                'icon' => 'rocket',
-                '1' => ['title' => 'First', 'body' => '<h2 id="a">Alpha</h2><p>Hello {v:x}</p>', 'slug' => 'first-week', 'audience' => 'beginner'],
+                'icon'     => 'rocket',
+                '1'        => [
+                    'title'    => 'First',
+                    'body'     => '<h2 id="a">Alpha</h2><p>Hello {v:x}</p>',
+                    'slug'     => 'first-week',
+                    'audience' => 'beginner',
+                ],
                 '2' => ['title' => 'Second', 'body' => '<p>Body</p>'],
-                '3' => ['title' => 'Relics', 'body' => '<p>R</p>', 'slug' => 'relics', 'requires' => 'relics_enabled'],
+                '3' => [
+                    'title'    => 'Relics',
+                    'body'     => '<p>R</p>',
+                    'slug'     => 'relics',
+                    'requires' => 'relics_enabled',
+                ],
             ],
             '2' => [
                 'category' => 'Only hidden',
-                'icon' => 'x y',
-                '1' => ['title' => 'Chat', 'body' => '<p>C</p>', 'slug' => 'chat', 'requires' => 'module:MODULE_CHAT'],
+                'icon'     => 'x y',
+                '1'        => [
+                    'title'    => 'Chat',
+                    'body'     => '<p>C</p>',
+                    'slug'     => 'chat',
+                    'requires' => 'module:MODULE_CHAT',
+                ],
             ],
             'junk' => 'x',
         ];

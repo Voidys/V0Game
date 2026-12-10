@@ -18,9 +18,16 @@ final class CronjobLastExecutionTest extends GameTestCase
     {
         $jobId = (int) $this->db->selectSingle("SELECT cronjobID FROM %%CRONJOBS%% WHERE name = 'statistic'", [], 'cronjobID');
         $otherId = (int) $this->db->selectSingle("SELECT cronjobID FROM %%CRONJOBS%% WHERE name <> 'statistic' LIMIT 1", [], 'cronjobID');
-        $this->db->delete('DELETE FROM %%CRONJOBS_LOG%% WHERE cronjobId IN (:a, :b);', [':a' => $jobId, ':b' => $otherId]);
+        $this->db->delete('DELETE FROM %%CRONJOBS_LOG%% WHERE cronjobId IN (:a, :b);', [
+            ':a' => $jobId,
+            ':b' => $otherId,
+        ]);
         foreach ([[$jobId, '2026-01-02 03:04:05'], [$jobId, '2026-03-04 05:06:07'], [$jobId, '2026-02-01 00:00:00'], [$otherId, '2027-01-01 00:00:00']] as [$id, $time]) {
-            $this->db->insert('INSERT INTO %%CRONJOBS_LOG%% SET cronjobId = :id, executionTime = :t, lockToken = :l', [':id' => $id, ':t' => $time, ':l' => 'x']);
+            $this->db->insert('INSERT INTO %%CRONJOBS_LOG%% SET cronjobId = :id, executionTime = :t, lockToken = :l', [
+                ':id' => $id,
+                ':t'  => $time,
+                ':l'  => 'x',
+            ]);
         }
 
         $cron = new Cronjob($this->db, $this->configs, $this->state);
@@ -48,13 +55,20 @@ final class CronjobLastExecutionTest extends GameTestCase
         $this->assertSame([], $log->lastRunsByJob());
 
         foreach ([[$statsId, '2026-01-02 03:04:05'], [$statsId, '2026-03-04 05:06:07'], [$otherId, '2026-05-01 00:00:00'], [$otherId, '2026-04-01 00:00:00']] as [$id, $time]) {
-            $this->db->insert('INSERT INTO %%CRONJOBS_LOG%% SET cronjobId = :id, executionTime = :t, lockToken = :l', [':id' => $id, ':t' => $time, ':l' => 'x']);
+            $this->db->insert('INSERT INTO %%CRONJOBS_LOG%% SET cronjobId = :id, executionTime = :t, lockToken = :l', [
+                ':id' => $id,
+                ':t'  => $time,
+                ':l'  => 'x',
+            ]);
         }
 
         $this->assertSame(strtotime('2026-05-01 00:00:00'), $log->lastRun());
         $this->assertSame(strtotime('2026-03-04 05:06:07'), $log->lastRun(jobClass: 'StatisticCronjob'));
         $this->assertFalse($log->lastRun(jobClass: 'NoSuchCronjob'));
-        $this->assertEquals([$statsId => strtotime('2026-03-04 05:06:07'), $otherId => strtotime('2026-05-01 00:00:00')], $log->lastRunsByJob(), 'per job');
+        $this->assertEquals([
+            $statsId => strtotime('2026-03-04 05:06:07'),
+            $otherId => strtotime('2026-05-01 00:00:00'),
+        ], $log->lastRunsByJob(), 'per job');
     }
 
     public function testPruneDeletesOldRowsButKeepsTheNewestRunOfEveryJob(): void
@@ -62,7 +76,11 @@ final class CronjobLastExecutionTest extends GameTestCase
         $this->db->delete('DELETE FROM %%CRONJOBS_LOG%%;');
         [$a, $b] = array_map('intval', array_column($this->db->select('SELECT cronjobID FROM %%CRONJOBS%% ORDER BY cronjobID LIMIT 2;'), 'cronjobID'));
         foreach ([[$a, '2026-01-01 00:00:00'], [$a, '2026-02-01 00:00:00'], [$a, '2026-06-01 00:00:00'], [$b, '2026-01-01 00:00:00'], [$b, '2026-02-01 00:00:00']] as [$id, $time]) {
-            $this->db->insert('INSERT INTO %%CRONJOBS_LOG%% SET cronjobId = :id, executionTime = :t, lockToken = :l', [':id' => $id, ':t' => $time, ':l' => 'x']);
+            $this->db->insert('INSERT INTO %%CRONJOBS_LOG%% SET cronjobId = :id, executionTime = :t, lockToken = :l', [
+                ':id' => $id,
+                ':t'  => $time,
+                ':l'  => 'x',
+            ]);
         }
 
         (new CronjobLog($this->db))->prune(strtotime('2026-03-01 00:00:00'));

@@ -25,7 +25,7 @@ final class FightNeutrality
 
     public function __construct(
         private Database $db,
-        private int $now,
+        private int      $now,
     ) {}
 
     public function pairIsNeutral(int $a, int $b): bool
@@ -174,13 +174,13 @@ final class FightNeutrality
             AND ((`owner_1` = :a AND `owner_2` = :b) OR (`owner_1` = :b AND `owner_2` = :a))
             AND (`expires_at` IS NULL OR `expires_at` > :now);',
             [
-                ':main' => DiploType::Main->value,
-                ':wing' => DiploType::Wing->value,
-                ':pact' => DiploType::AlliancePact->value,
+                ':main'   => DiploType::Main->value,
+                ':wing'   => DiploType::Wing->value,
+                ':pact'   => DiploType::AlliancePact->value,
                 ':secret' => DiploType::SecretAlliancePact->value,
-                ':a' => $allyA,
-                ':b' => $allyB,
-                ':now' => $this->now,
+                ':a'      => $allyA,
+                ':b'      => $allyB,
+                ':now'    => $this->now,
             ],
             'anz',
         ) > 0;

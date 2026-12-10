@@ -33,16 +33,16 @@ final class FormulaEvaluator
 
     /** native PHP functions a formula may call (lowercase), mapped to their allowed argument counts [min, max] */
     private const FUNCTIONS = [
-        'abs' => [1, 1],
-        'ceil' => [1, 1],
+        'abs'   => [1, 1],
+        'ceil'  => [1, 1],
         'floor' => [1, 1],
         'round' => [1, 2],
-        'sqrt' => [1, 1],
-        'pow' => [2, 2],
-        'min' => [1, 8],
-        'max' => [1, 8],
-        'log' => [1, 2],
-        'exp' => [1, 1],
+        'sqrt'  => [1, 1],
+        'pow'   => [2, 2],
+        'min'   => [1, 8],
+        'max'   => [1, 8],
+        'log'   => [1, 2],
+        'exp'   => [1, 1],
     ];
 
     /** @var array<string, \Closure(array<string, mixed>): mixed> compiled formulas by text */

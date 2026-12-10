@@ -86,17 +86,17 @@ class MarketPlaceController extends AbstractGameController
         $this->addScript('marketplace.js');
 
         return $this->render('game/page.marketPlace.default.html.twig', [
-            'message'               => $message,
-            'FlyingFleetList'       => $FlyingFleetList,
-            'resourceHistory'       => $history->resourceTrades(),
-            'fleetHistory'          => $history->fleetTrades(),
-            'ratio_metal'           => $this->viewHelpers()->prettyNumber($refrates['metal'], MarketManager::REFERENCE_DECIMALS),
-            'ratio_crystal'         => $this->viewHelpers()->prettyNumber($refrates['crystal'], MarketManager::REFERENCE_DECIMALS),
-            'ratio_deuterium'       => $this->viewHelpers()->prettyNumber($refrates['deuterium'], MarketManager::REFERENCE_DECIMALS),
-            'ratio_base_metal'      => sprintf('%.12F', $deutRelative['metal']),
-            'ratio_base_crystal'    => sprintf('%.12F', $deutRelative['crystal']),
-            'ratio_base_deuterium'  => sprintf('%.12F', $deutRelative['deuterium']),
-            'ratio_baseline'        => $ratioBaseline,
+            'message'              => $message,
+            'FlyingFleetList'      => $FlyingFleetList,
+            'resourceHistory'      => $history->resourceTrades(),
+            'fleetHistory'         => $history->fleetTrades(),
+            'ratio_metal'          => $this->viewHelpers()->prettyNumber($refrates['metal'], MarketManager::REFERENCE_DECIMALS),
+            'ratio_crystal'        => $this->viewHelpers()->prettyNumber($refrates['crystal'], MarketManager::REFERENCE_DECIMALS),
+            'ratio_deuterium'      => $this->viewHelpers()->prettyNumber($refrates['deuterium'], MarketManager::REFERENCE_DECIMALS),
+            'ratio_base_metal'     => sprintf('%.12F', $deutRelative['metal']),
+            'ratio_base_crystal'   => sprintf('%.12F', $deutRelative['crystal']),
+            'ratio_base_deuterium' => sprintf('%.12F', $deutRelative['deuterium']),
+            'ratio_baseline'       => $ratioBaseline,
         ]);
     }
 }

@@ -20,10 +20,10 @@ final class GalaxyRowFlagsTest extends TestCase
         return $extra + [
             'destroyed' => false,
             'ownPlanet' => false,
-            'user' => ['id' => 5, 'class' => $classes],
-            'moon' => false,
-            'debris' => false,
-            'wreck' => false,
+            'user'      => ['id' => 5, 'class' => $classes],
+            'moon'      => false,
+            'debris'    => false,
+            'wreck'     => false,
         ];
     }
 
@@ -53,8 +53,8 @@ final class GalaxyRowFlagsTest extends TestCase
     public function testDebrisMoonWreckAndRecyclers(): void
     {
         $flags = GalaxyRowFlags::compute($this->row([], [
-            'moon' => ['id' => 1],
-            'wreck' => true,
+            'moon'   => ['id' => 1],
+            'wreck'  => true,
             'debris' => ['metal' => 30000, 'crystal' => 10001],
         ]), 20000);
         self::assertSame(40001, $flags['debris']);
@@ -65,7 +65,10 @@ final class GalaxyRowFlagsTest extends TestCase
 
     public function testDestroyedPlanetOnlyKeepsDebris(): void
     {
-        $flags = GalaxyRowFlags::compute(['destroyed' => true, 'debris' => ['metal' => 100, 'crystal' => 0]], 50);
+        $flags = GalaxyRowFlags::compute(['destroyed' => true, 'debris' => [
+            'metal'   => 100,
+            'crystal' => 0,
+        ]], 50);
         self::assertSame(100, $flags['debris']);
         self::assertSame(2, $flags['recyclers']);
         self::assertFalse($flags['inRange']);

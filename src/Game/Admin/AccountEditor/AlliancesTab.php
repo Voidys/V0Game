@@ -41,7 +41,11 @@ class AlliancesTab extends AccountEditorTab
 
         // change plan: SQL set parts and parameters of the alliance update, the alliance row before and after (with the
         // changed members and, for a deletion, the removed related rows, for the log)
-        $plan = ['values' => [], 'expr' => [], 'beforeAlliance' => $beforeAlliance];
+        $plan = [
+            'values'         => [],
+            'expr'           => [],
+            'beforeAlliance' => $beforeAlliance,
+        ];
         if ($delete == 'on') {
             $this->deleteAlliance($plan, $id);
         }
@@ -325,7 +329,10 @@ class AlliancesTab extends AccountEditorTab
     private function writeAlliance(array $plan, mixed $id): void
     {
         $db = $this->db;
-        $db->updateRows('ALLIANCE', $plan['values'], ['id' => $id, 'ally_universe' => $this->universe()->getEmulated()], $plan['expr']);
+        $db->updateRows('ALLIANCE', $plan['values'], [
+            'id'            => $id,
+            'ally_universe' => $this->universe()->getEmulated(),
+        ], $plan['expr']);
 
         $LOG = new Log($this->db, $this->configs, $this->state, 6);
         $LOG->target = $id;

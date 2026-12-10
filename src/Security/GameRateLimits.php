@@ -44,16 +44,16 @@ final class GameRateLimits
 
     public function __construct(
         #[Autowire(service: 'limiter.game_actions', lazy: true)]
-        private readonly RateLimiterFactoryInterface $actions,
+        private readonly RateLimiterFactoryInterface  $actions,
         #[Autowire(service: 'limiter.game_reads', lazy: true)]
-        private readonly RateLimiterFactoryInterface $reads,
+        private readonly RateLimiterFactoryInterface  $reads,
         #[Autowire(service: 'limiter.game_anonymous', lazy: true)]
-        private readonly RateLimiterFactoryInterface $anonymous,
-        private readonly CsrfPolicy $policy,
+        private readonly RateLimiterFactoryInterface  $anonymous,
+        private readonly CsrfPolicy                   $policy,
         #[Autowire('%app.game_rate_limit.enabled%')]
-        private readonly bool $enabled,
+        private readonly bool                         $enabled,
         #[Autowire(service: 'limiter.chat_poll', lazy: true)]
-        private readonly ?RateLimiterFactoryInterface $chatPoll = null,
+        private readonly ?RateLimiterFactoryInterface $chatPoll    = null,
         #[Autowire(service: 'limiter.bounty_place', lazy: true)]
         private readonly ?RateLimiterFactoryInterface $bountyPlace = null,
     ) {}

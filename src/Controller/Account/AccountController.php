@@ -42,13 +42,13 @@ class AccountController extends AbstractAccountController
         }
 
         return $this->render('account/page.account.default.html.twig', [
-            'id'                => $ACCOUNT['id'],
-            'username'          => $ACCOUNT['accountname'],
-            'authlevel'         => $ACCOUNT['authlevel'],
-            'newUniverses'      => $newUniverses,
-            'playerUniverses'   => $playerUniverses,
-            'toplink'           => $this->router->generate('account_account_settings_show'),
-            'topname'           => $LNG->format('Settings'),
+            'id'              => $ACCOUNT['id'],
+            'username'        => $ACCOUNT['accountname'],
+            'authlevel'       => $ACCOUNT['authlevel'],
+            'newUniverses'    => $newUniverses,
+            'playerUniverses' => $playerUniverses,
+            'toplink'         => $this->router->generate('account_account_settings_show'),
+            'topname'         => $LNG->format('Settings'),
         ]);
     }
 
@@ -83,11 +83,11 @@ class AccountController extends AbstractAccountController
             'UPDATE %%ACCOUNTS%% a INNER JOIN %%USERS_SETTINGS%% us ON us.`user_id` = :userId SET a.`lang` = us.`lang` WHERE a.`id` = :accountId AND us.`lang` != \'\';',
             [':userId' => $userID, ':accountId' => $this->state->ACCOUNT['id']],
         );
-        $session	= $this->sessions()->create();
-        $session->userId		= $userID;
-        $session->universe      = $universe;
-        $session->planetId      = 0;
-        $session->adminAccess	= 0;
+        $session = $this->sessions()->create();
+        $session->userId = $userID;
+        $session->universe = $universe;
+        $session->planetId = 0;
+        $session->adminAccess = 0;
         $session->save();
 
         return $this->redirectResponse('game');

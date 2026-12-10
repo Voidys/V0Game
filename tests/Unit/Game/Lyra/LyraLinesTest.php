@@ -14,10 +14,10 @@ final class LyraLinesTest extends TestCase
     private function lines(LyraState $state): LyraLines
     {
         return new LyraLines(new \ArrayObject([
-            'lyra_attack' => ['1' => 'Fleet at %1$s.', '2' => 'Alarm for %1$s.'],
-            'lyra_energy' => ['1' => '100% power, says nobody at %1$s.'],
+            'lyra_attack'  => ['1' => 'Fleet at %1$s.', '2' => 'Alarm for %1$s.'],
+            'lyra_energy'  => ['1' => '100% power, says nobody at %1$s.'],
             'lyra_chatter' => ['1' => 'a', '2' => 'b'],
-            'lyra_scifi' => ['1' => 'c'],
+            'lyra_scifi'   => ['1' => 'c'],
             // the language returns the key itself for a missing entry
             'lyra_night' => 'lyra_night',
             'lyra_local' => 'lyra_local',

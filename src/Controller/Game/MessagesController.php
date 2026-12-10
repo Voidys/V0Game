@@ -89,7 +89,7 @@ class MessagesController extends AbstractGameController
 
         $this->setWindow('ajax');
 
-        $delMessID  = $this->input()->int('delMessID');
+        $delMessID = $this->input()->int('delMessID');
 
         if (empty($delMessID)) {
             return $this->sendData(0, $LNG['error']);
@@ -107,23 +107,26 @@ class MessagesController extends AbstractGameController
     #[GameRoute('game', 'game/messages/action', 'messages', 'action', ['POST'])]
     public function action(): Response
     {
-        $MessCategory  	= $this->input()->int('messcat', MessageType::All->value);
-        $page		 	= $this->input()->int('site', 1);
-        $messageIDs		= $this->input()->intMap('messageID');
-        $action	        = $this->input()->string('action');
+        $MessCategory = $this->input()->int('messcat', MessageType::All->value);
+        $page = $this->input()->int('site', 1);
+        $messageIDs = $this->input()->intMap('messageID');
+        $action = $this->input()->string('action');
 
         if ($action != "") {
             $this->mailbox()->applyAction($action, $MessCategory, $messageIDs);
         }
 
-        return $this->redirectToRoute('game_messages_show', ['category' => $MessCategory, 'site' => $page]);
+        return $this->redirectToRoute('game_messages_show', [
+            'category' => $MessCategory,
+            'site'     => $page,
+        ]);
     }
 
     /** Receiver search of the write dialog (JSON list of id and username). */
     #[GameRoute('game', 'game/messages/users', 'messages', 'loadUser')]
     public function loadUser(): Response
     {
-        $searchtext		= $this->input()->string('searchtext', '', true);
+        $searchtext = $this->input()->string('searchtext', '', true);
 
         return $this->jsonResponse($this->mailbox()->searchRecipients($searchtext));
     }
@@ -135,8 +138,8 @@ class MessagesController extends AbstractGameController
     public function sendForward(): Response
     {
         $LNG = $this->state->LNG;
-        $receiver   = $this->input()->stringList('to');
-        $messageID  = $this->input()->int('id');
+        $receiver = $this->input()->stringList('to');
+        $messageID = $this->input()->int('id');
         $composer = $this->composer();
 
         if (empty($receiver) || empty($messageID)) {
@@ -174,14 +177,14 @@ class MessagesController extends AbstractGameController
     public function send(): Response
     {
         $LNG = $this->state->LNG;
-        $receiver   = $this->input()->stringList('to');
-        $subject    = $this->input()->string('subject', $LNG['mg_no_subject'], true);
-        $text       = $this->input()->string('text', '', true);
-        $groupKey   = $this->input()->string('groupid', "", true);
+        $receiver = $this->input()->stringList('to');
+        $subject = $this->input()->string('subject', $LNG['mg_no_subject'], true);
+        $text = $this->input()->string('text', '', true);
+        $groupKey = $this->input()->string('groupid', "", true);
 
         // the subject field allows 40 typed characters: cut the decoded text, so no entity is split and the column (255) holds it
-        $subject    = htmlspecialchars(mb_substr(html_entity_decode((string) $subject, ENT_QUOTES | ENT_HTML5, 'UTF-8'), 0, 40), ENT_QUOTES, 'UTF-8');
-        $text		= makebr($text);
+        $subject = htmlspecialchars(mb_substr(html_entity_decode((string) $subject, ENT_QUOTES | ENT_HTML5, 'UTF-8'), 0, 40), ENT_QUOTES, 'UTF-8');
+        $text = makebr($text);
 
         if (empty($receiver) || empty($text)) {
             return $this->jsonResponse($LNG['mg_error']);
@@ -222,13 +225,13 @@ class MessagesController extends AbstractGameController
     {
         $this->setWindow('popup');
 
-        $messageID  = $this->input()->int('id');
+        $messageID = $this->input()->int('id');
 
         $this->addScript('message.js');
 
         return $this->render('game/page.messages.write.html.twig', [
             'messageID' => $messageID,
-            'action' => 'forward',
+            'action'    => 'forward',
         ]);
     }
 
@@ -244,10 +247,10 @@ class MessagesController extends AbstractGameController
 
         $db = $this->db;
 
-        $receivers      = $this->input()->stringList('receivers', true);
-        $Subject        = $this->input()->string('subject', $LNG['mg_no_subject'], true);
-        $Message        = $this->input()->string('message', "", true);
-        $messageGroup   = $this->input()->string('groupid', "", true);
+        $receivers = $this->input()->stringList('receivers', true);
+        $Subject = $this->input()->string('subject', $LNG['mg_no_subject'], true);
+        $Message = $this->input()->string('message', "", true);
+        $messageGroup = $this->input()->string('groupid', "", true);
 
         $receiverIds = array_slice(array_values(array_unique(array_filter(array_map('intval', $receivers)))), 0, \App\Game\Messages\MessageComposer::MAX_RECIPIENTS);
 
@@ -267,11 +270,11 @@ class MessagesController extends AbstractGameController
         $this->addScript('message.js');
 
         return $this->render('game/page.messages.write.html.twig', [
-            'subject'       => $Subject,
-            'receiverList'  => $receiverList,
-            'message'       => $Message,
-            'messageGroup'  => $messageGroup,
-            'action' => 'write',
+            'subject'      => $Subject,
+            'receiverList' => $receiverList,
+            'message'      => $Message,
+            'messageGroup' => $messageGroup,
+            'action'       => 'write',
         ]);
     }
 
@@ -299,19 +302,19 @@ class MessagesController extends AbstractGameController
         $this->addScript('message.js');
 
         return $this->render('game/page.messages.default.html.twig', [
-            'MessID'		                => $MessCategory,
-            'MessageList'	                => $list['MessageList'],
-            'CategoryList'	                => $list['CategoryList'],
-            'page'			                => $list['page'],
-            'maxPage'		                => $list['maxPage'],
-            'fav'			                => $fav,
-            'grp'			                => $grp,
-            'searchtext'	                => $searchtext,
+            'MessID'       => $MessCategory,
+            'MessageList'  => $list['MessageList'],
+            'CategoryList' => $list['CategoryList'],
+            'page'         => $list['page'],
+            'maxPage'      => $list['maxPage'],
+            'fav'          => $fav,
+            'grp'          => $grp,
+            'searchtext'   => $searchtext,
             ...$settings,
-            'refratesMetal'                 => $refrates['metal'],
-            'refratesCrystal'               => $refrates['crystal'],
-            'refratesDeuterium'             => $refrates['deuterium'],
-            'spyReportsCollapsed'           => $USER['spyReportsCollapsed'],
+            'refratesMetal'       => $refrates['metal'],
+            'refratesCrystal'     => $refrates['crystal'],
+            'refratesDeuterium'   => $refrates['deuterium'],
+            'spyReportsCollapsed' => $USER['spyReportsCollapsed'],
         ]);
     }
 
@@ -326,18 +329,18 @@ class MessagesController extends AbstractGameController
         $stbSettings2 = $this->playerLookup()->player_stb_settings($USER);
 
         return [
-            'stb_big_time' => $stbSettings2['stb_big_time'],
-            'stb_med_time' => $stbSettings2['stb_med_time'],
-            'stb_small_time' => $stbSettings2['stb_small_time'],
-            'stb_big_ress' => $stbSettings2['stb_big_ress'],
-            'stb_med_ress' => $stbSettings2['stb_med_ress'],
-            'stb_small_ress' => $stbSettings2['stb_small_ress'],
+            'stb_big_time'       => $stbSettings2['stb_big_time'],
+            'stb_med_time'       => $stbSettings2['stb_med_time'],
+            'stb_small_time'     => $stbSettings2['stb_small_time'],
+            'stb_big_ress'       => $stbSettings2['stb_big_ress'],
+            'stb_med_ress'       => $stbSettings2['stb_med_ress'],
+            'stb_small_ress'     => $stbSettings2['stb_small_ress'],
             'impulse_motor_tech' => $USER["impulse_motor_tech"],
-            'combustion_tech' => $USER["combustion_tech"],
-            'fleetIntoDebris' => $this->configs->get()->fleet_debris_percentage,
-            'defIntoDebris' => $this->configs->get()->def_debris_percentage,
-            'uniType' => $this->configs->get()->uni_type,
-            'maxGalaxy' => $this->configs->get()->max_galaxy,
+            'combustion_tech'    => $USER["combustion_tech"],
+            'fleetIntoDebris'    => $this->configs->get()->fleet_debris_percentage,
+            'defIntoDebris'      => $this->configs->get()->def_debris_percentage,
+            'uniType'            => $this->configs->get()->uni_type,
+            'maxGalaxy'          => $this->configs->get()->max_galaxy,
         ];
     }
 }

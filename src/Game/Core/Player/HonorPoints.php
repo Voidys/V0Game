@@ -18,9 +18,9 @@ class HonorPoints
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -291,8 +291,8 @@ class HonorPoints
 
             if (!isset($playerData[$playerID])) {
                 $playerData[$playerID] = [
-                    'side' => $side,
-                    'username' => $player['player']['username'],
+                    'side'        => $side,
+                    'username'    => $player['player']['username'],
                     'fightpoints' => 0,
                 ];
 

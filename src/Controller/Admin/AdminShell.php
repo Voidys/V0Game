@@ -114,9 +114,9 @@ final class AdminShell
     private const PAGE_ALIASES = ['clearcache' => 'maintenance', 'statupdate' => 'maintenance'];
 
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
     ) {}
 
     /** templates rendered without the shell (password prompt, popup editors) */
@@ -147,17 +147,17 @@ final class AdminShell
         $bare = in_array(basename($template), self::BARE_TEMPLATES, true) || (int) ($this->state->session->adminAccess ?? 0) !== 1;
 
         return [
-            'title' => $config->game_name . ' - ' . $LNG['adm_cp_title'],
-            'fcm_info' => $LNG['fcm_info'],
-            'lang' => $LNG->getLanguage(),
-            'REV' => substr($config->version, -4),
-            'date' => explode('|', date('Y\\|n\\|j\\|G\\|i\\|s\\|Z', $this->state->runtime->timestamp)),
-            'Offset' => $userTime->getOffset() - $serverTime->getOffset(),
-            'version' => $config->version,
-            'dpath' => 'styles/theme/nova/',
+            'title'        => $config->game_name . ' - ' . $LNG['adm_cp_title'],
+            'fcm_info'     => $LNG['fcm_info'],
+            'lang'         => $LNG->getLanguage(),
+            'REV'          => substr($config->version, -4),
+            'date'         => explode('|', date('Y\\|n\\|j\\|G\\|i\\|s\\|Z', $this->state->runtime->timestamp)),
+            'Offset'       => $userTime->getOffset() - $serverTime->getOffset(),
+            'version'      => $config->version,
+            'dpath'        => 'styles/theme/nova/',
             'themeCssPath' => 'styles/theme/nova/theme.css',
-            'bodyclass' => 'full',
-            'adminShell' => !$bare,
+            'bodyclass'    => 'full',
+            'adminShell'   => !$bare,
             // also on the notice pages, which carry no page variables
             'signalColors' => $USER['signalColors'] ?? null,
             // body id: the requested page (styling hook)
@@ -190,14 +190,14 @@ final class AdminShell
         $universes = $this->universeOptions($isAdmin);
 
         return [
-            'adminMenu' => $menu,
-            'adminTitle' => $currentTitle,
-            'adminTab' => $currentTab,
-            'adminTabs' => $tabs,
-            'adminUniverses' => $universes,
-            'adminUniverse' => $this->universe()->getEmulated(),
-            'adminUser' => $USER['username'] ?? '',
-            'adminAuthLevel' => (int) $USER['authlevel'],
+            'adminMenu'        => $menu,
+            'adminTitle'       => $currentTitle,
+            'adminTab'         => $currentTab,
+            'adminTabs'        => $tabs,
+            'adminUniverses'   => $universes,
+            'adminUniverse'    => $this->universe()->getEmulated(),
+            'adminUser'        => $USER['username'] ?? '',
+            'adminAuthLevel'   => (int) $USER['authlevel'],
             'adminOpenTickets' => $openTickets,
         ];
     }
@@ -232,20 +232,26 @@ final class AdminShell
                 }
                 $firstPage = $allowed[0]['page'];
                 $items[] = [
-                    'href' => $allowed[0]['href'],
-                    'label' => $label,
-                    'icon' => $icon,
-                    'page' => $firstPage,
+                    'href'   => $allowed[0]['href'],
+                    'label'  => $label,
+                    'icon'   => $icon,
+                    'page'   => $firstPage,
                     'active' => $activeTab !== null,
                     // the filter also finds an entry by the names of its tabs
                     'keywords' => implode(' ', array_column($allowed, 'label')),
-                    'badge' => $firstPage === 'support' && $openTickets > 0 ? $openTickets : null,
-                    'confirm' => isset(self::CONFIRM[$firstPage]) ? $LNG[self::CONFIRM[$firstPage]] : null,
+                    'badge'    => $firstPage === 'support' && $openTickets > 0 ? $openTickets : null,
+                    'confirm'  => isset(self::CONFIRM[$firstPage]) ? $LNG[self::CONFIRM[$firstPage]] : null,
                 ];
             }
             if ($items !== []) {
                 $active = in_array(true, array_column($items, 'active'), true);
-                $menu[] = ['key' => $groupKey, 'label' => $LNG[$groupKey], 'items' => $items, 'open' => $active || $this->groupOpen($groupKey), 'badge' => array_sum(array_column($items, 'badge'))];
+                $menu[] = [
+                    'key'   => $groupKey,
+                    'label' => $LNG[$groupKey],
+                    'items' => $items,
+                    'open'  => $active || $this->groupOpen($groupKey),
+                    'badge' => array_sum(array_column($items, 'badge')),
+                ];
             }
         }
 
@@ -318,8 +324,8 @@ final class AdminShell
                 && ($page !== 'search' || ($params['search'] ?? '') === $currentSearch)
                 && (!isset($params['mode']) || $params['mode'] === $currentMode);
             $tab = [
-                'href' => $this->tabHref($params, $entryTab[4]),
-                'label' => $LNG[$tabLabelKey],
+                'href'   => $this->tabHref($params, $entryTab[4]),
+                'label'  => $LNG[$tabLabelKey],
                 'active' => $active,
             ];
             if ($active) {

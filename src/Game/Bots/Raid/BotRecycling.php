@@ -30,13 +30,13 @@ class BotRecycling
     private const BUILD_MAX = 5;
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly RaidPlanner $planner,
-        private readonly RaidDispatcher $dispatcher,
+        private readonly Database         $db,
+        private readonly ConfigRegistry   $configs,
+        private readonly Singleton        $state,
+        private readonly RaidPlanner      $planner,
+        private readonly RaidDispatcher   $dispatcher,
         private readonly RaidTargetFinder $finder,
-        private readonly BotLog $botLog,
+        private readonly BotLog           $botLog,
     ) {}
 
     /**

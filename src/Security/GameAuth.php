@@ -16,10 +16,10 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 final class GameAuth
 {
     public function __construct(
-        private readonly Security $security,
-        private readonly AccountProvider $accounts,
+        private readonly Security              $security,
+        private readonly AccountProvider       $accounts,
         private readonly TokenStorageInterface $tokens,
-        private readonly RequestStack $requests,
+        private readonly RequestStack          $requests,
     ) {}
 
     /** The logged-in login account, null for visitors. */

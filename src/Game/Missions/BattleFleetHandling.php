@@ -58,10 +58,10 @@ trait BattleFleetHandling
             $targetUser,
             $this->planetBattleUnits($targetPlanet),
             [
-                'start_galaxy'    => $targetPlanet['galaxy'],
-                'start_system'    => $targetPlanet['system'],
-                'start_planet'    => $targetPlanet['planet'],
-                'start_type'      => $targetPlanet['planet_type'],
+                'start_galaxy' => $targetPlanet['galaxy'],
+                'start_system' => $targetPlanet['system'],
+                'start_planet' => $targetPlanet['planet'],
+                'start_type'   => $targetPlanet['planet_type'],
             ],
             $currentTotalFleetState[$targetUser['id']],
         );
@@ -92,7 +92,7 @@ trait BattleFleetHandling
         if ($this->_fleet['group'] != 0) {
             $sql = "DELETE FROM %%AKS%% WHERE `id` = :acsId;";
             $db->delete($sql, [
-                ':acsId'    => $this->_fleet['group'],
+                ':acsId' => $this->_fleet['group'],
             ]);
 
             $acsQuery = $db->qb()
@@ -135,10 +135,10 @@ trait BattleFleetHandling
             AND `stay_time` >= :timeStamp FOR UPDATE;";
 
         return $this->db->select($sql, [
-            ':mission'      => Mission::Hold->value,
-            ':fleetEndId'   => $this->_fleet['end_id'],
-            ':timeStamp'    => $this->_fleet['arrival_time'],
-            ':acsFleetId'   => $attackerId,
+            ':mission'    => Mission::Hold->value,
+            ':fleetEndId' => $this->_fleet['end_id'],
+            ':timeStamp'  => $this->_fleet['arrival_time'],
+            ':acsFleetId' => $attackerId,
         ]);
     }
 
@@ -159,7 +159,7 @@ trait BattleFleetHandling
 
             $sql = "SELECT * FROM %%USERS%% WHERE `id` = :userId;";
             $player = $this->db->selectSingle($sql, [
-                ':userId'   => $fleetDetail['owner'],
+                ':userId' => $fleetDetail['owner'],
             ]);
 
             $fleets[$fleetID] = new BattleFleet(
@@ -245,15 +245,15 @@ trait BattleFleetHandling
                 WHERE `id` = :fleetId;';
 
             $db->delete($sql, [
-                ':fleetId'  => $fleetID,
+                ':fleetId' => $fleetID,
             ]);
         }
 
         $sql = 'UPDATE %%LOG_FLEETS%% SET `report_id` = :reportId, `status` = :fleetState WHERE `id` = :fleetId;';
         $db->update($sql, [
-            ':reportId'     => $reportID,
-            ':fleetId'      => $fleetID,
-            ':fleetState'   => FLEET_DESTROYED,
+            ':reportId'   => $reportID,
+            ':fleetId'    => $fleetID,
+            ':fleetState' => FLEET_DESTROYED,
         ]);
     }
 
@@ -294,10 +294,10 @@ trait BattleFleetHandling
                 WHERE f.`id` = :fleetId AND l.`id` = :fleetId;";
 
             $db->update($sql, [
-                ':fleetData'    => substr($fleetArray, 0, -1),
-                ':fleetCount'   => $totalCount,
-                ':fleetId'      => $fleetID,
-                ':reportId'     => $reportID,
+                ':fleetData'  => substr($fleetArray, 0, -1),
+                ':fleetCount' => $totalCount,
+                ':fleetId'    => $fleetID,
+                ':reportId'   => $reportID,
             ]);
 
             return false;

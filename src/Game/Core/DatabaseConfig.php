@@ -15,7 +15,7 @@ final class DatabaseConfig
 {
     public function __construct(
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire(param: 'kernel.project_dir')]
-        private string $projectDir,
+        private string  $projectDir,
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire(env: 'default::DATABASE_URL')]
         private ?string $databaseUrl = null,
         #[\Symfony\Component\DependencyInjection\Attribute\Autowire(env: 'default::TABLE_PREFIX')]

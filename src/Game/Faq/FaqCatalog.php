@@ -16,18 +16,18 @@ final class FaqCatalog
      * Link targets (help icons, tutorial, LYRA) use these names, so they keep working while the content is being moved.
      */
     public const DEFAULT_SLUGS = [
-        '1/1' => 'first-steps', '1/2' => 'where-to-find-what', '1/3' => 'tutorial-and-achievements', '1/4' => 'other-players-and-bots',
-        '2/1' => 'resources-and-production', '2/2' => 'energy', '2/3' => 'storage-and-protection', '2/4' => 'constructing-buildings',
-        '2/5' => 'planet-fields', '2/6' => 'colonies',
-        '3/1' => 'research', '3/2' => 'technologies',
-        '4/1' => 'sending-a-fleet', '4/2' => 'flight-time-and-fuel', '4/3' => 'missions', '4/4' => 'debris-and-recycling',
-        '4/5' => 'recalling-fleets', '4/6' => 'trader-and-marketplace',
-        '5/1' => 'battles', '5/2' => 'loot', '5/3' => 'wrecks-and-repair-dock', '5/4' => 'defense', '5/5' => 'missiles',
-        '5/6' => 'simulator-and-reports', '5/7' => 'honor-points',
-        '6/1' => 'espionage', '6/2' => 'incoming-fleets',
-        '7/1' => 'moons', '7/2' => 'moon-buildings', '7/3' => 'phalanx', '7/4' => 'jumpgate', '7/5' => 'destroying-moons',
-        '8/1' => 'expeditions', '8/2' => 'expedition-finds',
-        '9/1' => 'alliances', '9/2' => 'alliance-diplomacy', '9/3' => 'acs', '9/4' => 'hold-and-depot', '9/5' => 'buddies',
+        '1/1'  => 'first-steps', '1/2' => 'where-to-find-what', '1/3' => 'tutorial-and-achievements', '1/4' => 'other-players-and-bots',
+        '2/1'  => 'resources-and-production', '2/2' => 'energy', '2/3' => 'storage-and-protection', '2/4' => 'constructing-buildings',
+        '2/5'  => 'planet-fields', '2/6' => 'colonies',
+        '3/1'  => 'research', '3/2' => 'technologies',
+        '4/1'  => 'sending-a-fleet', '4/2' => 'flight-time-and-fuel', '4/3' => 'missions', '4/4' => 'debris-and-recycling',
+        '4/5'  => 'recalling-fleets', '4/6' => 'trader-and-marketplace',
+        '5/1'  => 'battles', '5/2' => 'loot', '5/3' => 'wrecks-and-repair-dock', '5/4' => 'defense', '5/5' => 'missiles',
+        '5/6'  => 'simulator-and-reports', '5/7' => 'honor-points',
+        '6/1'  => 'espionage', '6/2' => 'incoming-fleets',
+        '7/1'  => 'moons', '7/2' => 'moon-buildings', '7/3' => 'phalanx', '7/4' => 'jumpgate', '7/5' => 'destroying-moons',
+        '8/1'  => 'expeditions', '8/2' => 'expedition-finds',
+        '9/1'  => 'alliances', '9/2' => 'alliance-diplomacy', '9/3' => 'acs', '9/4' => 'hold-and-depot', '9/5' => 'buddies',
         '10/1' => 'newbie-protection', '10/2' => 'bash-limit', '10/3' => 'rebuild-protection', '10/4' => 'vacation-mode',
         '10/5' => 'pushing-and-trade-limits',
         '11/1' => 'account-settings', '11/2' => 'inactivity', '11/3' => 'statistics-and-points', '11/4' => 'more-help',
@@ -61,7 +61,12 @@ final class FaqCatalog
         foreach (self::articles($questions) as [$categoryId, $articleId, $entry]) {
             $slug = self::slugOf($categoryId, $articleId, $entry);
             if ($slug !== null && !isset($index[$slug])) {
-                $index[$slug] = ['category' => $categoryId, 'id' => $articleId, 'audience' => (string) ($entry['audience'] ?? ''), 'requires' => $entry['requires'] ?? null];
+                $index[$slug] = [
+                    'category' => $categoryId,
+                    'id'       => $articleId,
+                    'audience' => (string) ($entry['audience'] ?? ''),
+                    'requires' => $entry['requires'] ?? null,
+                ];
             }
         }
 
@@ -80,7 +85,11 @@ final class FaqCatalog
         $index = [];
         foreach ($raw as $slug => $info) {
             if ($allowed($info['requires'])) {
-                $index[$slug] = ['category' => $info['category'], 'id' => $info['id'], 'audience' => $info['audience']];
+                $index[$slug] = [
+                    'category' => $info['category'],
+                    'id'       => $info['id'],
+                    'audience' => $info['audience'],
+                ];
             }
         }
 
@@ -127,9 +136,9 @@ final class FaqCatalog
             ksort($entries);
             $icon = (string) ($category['icon'] ?? '');
             $catalog[(int) $categoryId] = [
-                'id' => (int) $categoryId,
-                'name' => (string) ($category['category'] ?? ''),
-                'icon' => preg_match('/^[a-z0-9-]+$/', $icon) ? $icon : 'circle-help',
+                'id'      => (int) $categoryId,
+                'name'    => (string) ($category['category'] ?? ''),
+                'icon'    => preg_match('/^[a-z0-9-]+$/', $icon) ? $icon : 'circle-help',
                 'entries' => array_values($entries),
             ];
         }
@@ -194,20 +203,23 @@ final class FaqCatalog
         $toc = [];
         if (preg_match_all('~<h2 id="([A-Za-z0-9_-]+)">(.*?)</h2>~s', $body, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $match) {
-                $toc[] = ['id' => $match[1], 'title' => trim(html_entity_decode(strip_tags($match[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8'))];
+                $toc[] = [
+                    'id'    => $match[1],
+                    'title' => trim(html_entity_decode(strip_tags($match[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8')),
+                ];
             }
         }
         $text = str_replace(['</p>', '</li>', '</h2>', '</tr>', '</td>', '</th>', '<br>', '<br />'], ' ', $body);
         $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         return [
-            'id' => $articleId,
-            'slug' => self::slugOf($categoryId, $articleId, $entry),
+            'id'       => $articleId,
+            'slug'     => self::slugOf($categoryId, $articleId, $entry),
             'audience' => (string) ($entry['audience'] ?? ''),
-            'title' => $render((string) $entry['title']),
-            'body' => $body,
-            'text' => trim((string) preg_replace('/\s+/u', ' ', $text)),
-            'toc' => $toc,
+            'title'    => $render((string) $entry['title']),
+            'body'     => $body,
+            'text'     => trim((string) preg_replace('/\s+/u', ' ', $text)),
+            'toc'      => $toc,
         ];
     }
 }

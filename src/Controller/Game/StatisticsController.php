@@ -66,7 +66,7 @@ class StatisticsController extends AbstractGameController
         }
 
         $Selector['who'] = [
-            STATS_PLAYERS => $LNG['st_player'],
+            STATS_PLAYERS   => $LNG['st_player'],
             STATS_ALLIANCES => $LNG['st_alliance'],
         ];
         $Selector['type'] = $this->typeSelector();
@@ -98,15 +98,15 @@ class StatisticsController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         return [
-            'vacation'      => $LNG['gl_short_vacation'],
-            'banned'        => $LNG['gl_short_ban'],
-            'inactive'      => $LNG['gl_short_inactive'],
-            'longinactive'  => $LNG['gl_short_long_inactive'],
-            'noob'          => $LNG['gl_short_newbie'],
-            'strong'        => $LNG['gl_short_strong'],
-            'enemy'         => $LNG['gl_short_enemy'],
-            'friend'        => $LNG['gl_short_friend'],
-            'member'        => $LNG['gl_short_member'],
+            'vacation'     => $LNG['gl_short_vacation'],
+            'banned'       => $LNG['gl_short_ban'],
+            'inactive'     => $LNG['gl_short_inactive'],
+            'longinactive' => $LNG['gl_short_long_inactive'],
+            'noob'         => $LNG['gl_short_newbie'],
+            'strong'       => $LNG['gl_short_strong'],
+            'enemy'        => $LNG['gl_short_enemy'],
+            'friend'       => $LNG['gl_short_friend'],
+            'member'       => $LNG['gl_short_member'],
         ];
     }
 
@@ -251,20 +251,20 @@ class StatisticsController extends AbstractGameController
         foreach ($query as $StatRow) {
             $IsNoobProtec = $this->protectionRules()->checkNoobProtectionFor($this->models()->user($this->state->USER), $this->models()->user($StatRow));
             $rows[] = [
-                'id'                => $StatRow['id'],
-                'name'              => $StatRow['username'],
-                'class'             => $this->protectionRules()->userStatus($StatRow, $IsNoobProtec),
-                'isBuddy'           => $StatRow['buddy'] != null,
-                'is_leader'         => $StatRow['is_leader'],
-                'is_diplo'          => $StatRow['is_diplo'],
-                'ally_owner_range'  => $StatRow['ally_owner_range'],
-                'points'            => $this->viewHelpers()->displayNumber($StatRow[$Points]),
-                'allyid'            => $StatRow['ally_id'],
-                'allyClass'         => $this->allyClass($StatRow),
-                'rank'              => $StatRow[$Rank],
-                'allyname'          => $StatRow['ally_name'],
-                'ranking'           => $StatRow[$OldRank] - $StatRow[$Rank],
-                'honortitle'        => $type == STATS_TYPE_HONOR ? $StatRow['honor_title'] : '',
+                'id'               => $StatRow['id'],
+                'name'             => $StatRow['username'],
+                'class'            => $this->protectionRules()->userStatus($StatRow, $IsNoobProtec),
+                'isBuddy'          => $StatRow['buddy'] != null,
+                'is_leader'        => $StatRow['is_leader'],
+                'is_diplo'         => $StatRow['is_diplo'],
+                'ally_owner_range' => $StatRow['ally_owner_range'],
+                'points'           => $this->viewHelpers()->displayNumber($StatRow[$Points]),
+                'allyid'           => $StatRow['ally_id'],
+                'allyClass'        => $this->allyClass($StatRow),
+                'rank'             => $StatRow[$Rank],
+                'allyname'         => $StatRow['ally_name'],
+                'ranking'          => $StatRow[$OldRank] - $StatRow[$Rank],
+                'honortitle'       => $type == STATS_TYPE_HONOR ? $StatRow['honor_title'] : '',
             ];
         }
 
@@ -389,13 +389,13 @@ class StatisticsController extends AbstractGameController
         $rows = [];
         foreach ($query as $StatRow) {
             $rows[] = [
-                'id'            => $StatRow['id'],
-                'name'          => $StatRow['ally_name'],
-                'members'       => $StatRow['ally_members'],
-                'rank'          => $StatRow[$Rank],
-                'mppoints'      => $this->viewHelpers()->displayNumber(floor($StatRow[$Points] / (max($StatRow['ally_active'], 1)))),
-                'points'        => $this->viewHelpers()->displayNumber($StatRow[$Points]),
-                'ranking'       => $StatRow[$OldRank] - $StatRow[$Rank],
+                'id'       => $StatRow['id'],
+                'name'     => $StatRow['ally_name'],
+                'members'  => $StatRow['ally_members'],
+                'rank'     => $StatRow[$Rank],
+                'mppoints' => $this->viewHelpers()->displayNumber(floor($StatRow[$Points] / (max($StatRow['ally_active'], 1)))),
+                'points'   => $this->viewHelpers()->displayNumber($StatRow[$Points]),
+                'ranking'  => $StatRow[$OldRank] - $StatRow[$Rank],
             ];
         }
 
@@ -424,12 +424,12 @@ class StatisticsController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         return [
-            STATS_TYPE_POINTS => $LNG['st_points'],
-            STATS_TYPE_FLEET => $LNG['st_fleets'],
-            STATS_TYPE_RESEARCH => $LNG['st_researh'],
+            STATS_TYPE_POINTS    => $LNG['st_points'],
+            STATS_TYPE_FLEET     => $LNG['st_fleets'],
+            STATS_TYPE_RESEARCH  => $LNG['st_researh'],
             STATS_TYPE_BUILDINGS => $LNG['st_buildings'],
-            STATS_TYPE_DEFENSES => $LNG['st_defenses'],
-            STATS_TYPE_UNITS => $LNG['st_units'],
+            STATS_TYPE_DEFENSES  => $LNG['st_defenses'],
+            STATS_TYPE_UNITS     => $LNG['st_units'],
         ];
     }
 
@@ -461,14 +461,14 @@ class StatisticsController extends AbstractGameController
             case 2:
             case 3:
                 return [
-                    STATS_TYPE_POINTS => $LNG['st_points'],
+                    STATS_TYPE_POINTS    => $LNG['st_points'],
                     STATS_TYPE_BUILDINGS => $LNG['st_buildings'],
                 ];
             case 4:
             case 5:
                 return [
-                    STATS_TYPE_POINTS => $LNG['st_points'],
-                    STATS_TYPE_RESEARCH => $LNG['st_researh'],
+                    STATS_TYPE_POINTS    => $LNG['st_points'],
+                    STATS_TYPE_RESEARCH  => $LNG['st_researh'],
                     STATS_TYPE_BUILDINGS => $LNG['st_buildings'],
                 ];
             default:

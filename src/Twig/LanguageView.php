@@ -29,7 +29,7 @@ final class LanguageView implements \ArrayAccess, \IteratorAggregate, \Countable
      */
     private function __construct(
         private readonly ?Singleton $state,
-        private readonly ?array $values,
+        private readonly ?array     $values,
     ) {}
 
     /** the root view over the language of the current request */
@@ -146,8 +146,8 @@ final class LanguageView implements \ArrayAccess, \IteratorAggregate, \Countable
     {
         return match (true) {
             is_string($value) => new Markup($value, 'UTF-8'),
-            is_array($value) => new self(null, $value),
-            default => $value,
+            is_array($value)  => new self(null, $value),
+            default           => $value,
         };
     }
 }

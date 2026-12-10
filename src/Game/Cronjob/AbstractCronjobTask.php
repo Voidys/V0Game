@@ -15,8 +15,8 @@ abstract class AbstractCronjobTask implements CronjobTaskInterface
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected readonly Database $db,
+        protected readonly Database       $db,
         protected readonly ConfigRegistry $configs,
-        protected readonly Singleton $state,
+        protected readonly Singleton      $state,
     ) {}
 }

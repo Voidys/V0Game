@@ -16,7 +16,7 @@ class TestDataCreator extends CreatorTab
             $this->responder->message($LNG['test_data_success'], 'admin/creator', 3, true);
         }
         $this->responder->assign([
-            'gameStages'          => [
+            'gameStages' => [
                 1 => $LNG['test_data_stage'][0],
                 2 => $LNG['test_data_stage'][1],
                 3 => $LNG['test_data_stage'][2],

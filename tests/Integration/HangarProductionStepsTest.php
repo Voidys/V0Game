@@ -22,21 +22,21 @@ final class HangarProductionStepsTest extends GameTestCase
     private function starvedPlanet(int $satellites, int $lastUpdate): array
     {
         return $this->createPlayer([], [
-            'metal_mine' => 25,
-            'crystal_mine' => 20,
+            'metal_mine'           => 25,
+            'crystal_mine'         => 20,
             'deuterium_sintetizer' => 15,
-            'solar_plant' => 5,
-            'metal_store' => 10,
-            'crystal_store' => 10,
-            'deuterium_store' => 10,
-            'hangar' => 4,
-            'metal' => 1000,
-            'crystal' => 1000,
-            'deuterium' => 1000,
-            'last_update' => $lastUpdate,
-            'eco_hash' => '',
-            'b_hangar' => 0,
-            'b_hangar_id' => '[[' . SHIP_SOLSAT . ',' . $satellites . ']]',
+            'solar_plant'          => 5,
+            'metal_store'          => 10,
+            'crystal_store'        => 10,
+            'deuterium_store'      => 10,
+            'hangar'               => 4,
+            'metal'                => 1000,
+            'crystal'              => 1000,
+            'deuterium'            => 1000,
+            'last_update'          => $lastUpdate,
+            'eco_hash'             => '',
+            'b_hangar'             => 0,
+            'b_hangar_id'          => '[[' . SHIP_SOLSAT . ',' . $satellites . ']]',
         ]);
     }
 

@@ -97,7 +97,13 @@ final class AdminNotFoundMessagesTest extends GameTestCase
         $out = $this->call(
             $this->controller(SendMessagesController::class),
             'send',
-            ['action' => 'send', 'mode' => 1, 'subject' => 'S', 'text' => 'T', 'globalmessageuniverse' => 987654321],
+            [
+                'action'                => 'send',
+                'mode'                  => 1,
+                'subject'               => 'S',
+                'text'                  => 'T',
+                'globalmessageuniverse' => 987654321,
+            ],
             ['subject' => 'S', 'text' => 'T', 'mode' => 1],
         );
         $this->assertStringContainsString($this->lng['ma_no_recipients'], $out);

@@ -169,7 +169,7 @@ trait BattleReporting
             ':reportId' => $reportID,
             ':time'     => $this->_fleet['arrival_time'],
             ':universe' => $this->_fleet['universe'],
-            ':galaxy'	=> $this->_fleet['end_galaxy'],
+            ':galaxy'   => $this->_fleet['end_galaxy'],
             ':result'   => $combatResult->won,
         ]);
 

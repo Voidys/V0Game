@@ -69,13 +69,32 @@ final class InstallChatSettingsTest extends GameTestCase
         $this->service()->useLanguage('en');
         $html = self::container()->get('twig')->render('install/ins_options.html.twig', [
             'currentStep' => 4,
-            'lang' => 'en',
-            'options' => ['chat' => true, 'chat_global' => false, 'chat_block_links' => true, 'bots' => 3, 'features' => ['events' => false, 'relics' => true]],
-            'mail' => ['active' => true, 'method' => 2, 'from' => 'a@example.com', 'host' => 'smtp.example.com', 'port' => '587', 'encryption' => 'tls', 'user' => 'bob', 'password' => '', 'user_valid' => false],
-            'legal' => ['privacy_region' => 'other', 'rules_default' => 'blank', 'cookie_consent' => false, 'disclamer_mail' => '', 'disclamer_address' => ''],
-            'errors' => ['mail' => 'Boom'],
-            'testTo' => '',
-            'testOk' => null,
+            'lang'        => 'en',
+            'options'     => ['chat' => true, 'chat_global' => false, 'chat_block_links' => true, 'bots' => 3, 'features' => [
+                'events' => false,
+                'relics' => true,
+            ]],
+            'mail' => [
+                'active'     => true,
+                'method'     => 2,
+                'from'       => 'a@example.com',
+                'host'       => 'smtp.example.com',
+                'port'       => '587',
+                'encryption' => 'tls',
+                'user'       => 'bob',
+                'password'   => '',
+                'user_valid' => false,
+            ],
+            'legal' => [
+                'privacy_region'    => 'other',
+                'rules_default'     => 'blank',
+                'cookie_consent'    => false,
+                'disclamer_mail'    => '',
+                'disclamer_address' => '',
+            ],
+            'errors'        => ['mail' => 'Boom'],
+            'testTo'        => '',
+            'testOk'        => null,
             'asset_version' => 1,
         ]);
 

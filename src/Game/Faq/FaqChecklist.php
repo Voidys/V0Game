@@ -16,21 +16,21 @@ final class FaqChecklist
      * tech, 202/203 cargos, 210 probe, 401-403 the cheapest defenses, 124 astrophysics.
      */
     public const ITEMS = [
-        'solar_4' => [[4], 4],
-        'metal_6' => [[1], 6],
-        'crystal_4' => [[2], 4],
-        'deut_2' => [[3], 2],
-        'robot_2' => [[14], 2],
-        'lab_1' => [[31], 1],
-        'shipyard_2' => [[21], 2],
+        'solar_4'      => [[4], 4],
+        'metal_6'      => [[1], 6],
+        'crystal_4'    => [[2], 4],
+        'deut_2'       => [[3], 2],
+        'robot_2'      => [[14], 2],
+        'lab_1'        => [[31], 1],
+        'shipyard_2'   => [[21], 2],
         'combustion_2' => [[115], 2],
-        'espionage_2' => [[106], 2],
-        'cargo_2' => [[202, 203], 2],
-        'probe_1' => [[210], 1],
-        'defense_5' => [[401, 402, 403], 5],
-        'astro_1' => [[124], 1],
-        'colony_1' => [[], 2],
-        'alliance' => [[], 1],
+        'espionage_2'  => [[106], 2],
+        'cargo_2'      => [[202, 203], 2],
+        'probe_1'      => [[210], 1],
+        'defense_5'    => [[401, 402, 403], 5],
+        'astro_1'      => [[124], 1],
+        'colony_1'     => [[], 2],
+        'alliance'     => [[], 1],
     ];
 
     /**
@@ -61,9 +61,14 @@ final class FaqChecklist
             $have = match ($key) {
                 'colony_1' => $planets,
                 'alliance' => $inAlliance ? 1 : 0,
-                default => (int) array_sum(array_map(static fn(int $id): int|float => $levels[$id] ?? 0, $elements)),
+                default    => (int) array_sum(array_map(static fn(int $id): int|float => $levels[$id] ?? 0, $elements)),
             };
-            $rows[] = ['key' => $key, 'done' => $have >= $need, 'have' => min($have, $need), 'need' => $need];
+            $rows[] = [
+                'key'  => $key,
+                'done' => $have >= $need,
+                'have' => min($have, $need),
+                'need' => $need,
+            ];
         }
 
         return $rows;

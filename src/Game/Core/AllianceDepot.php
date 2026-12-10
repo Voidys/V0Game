@@ -30,9 +30,9 @@ class AllianceDepot
     private const HOLD_COST_DIVISOR = 10;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /** Longest stay (hours) a fleet may have left after a supply. */
@@ -110,10 +110,10 @@ class AllianceDepot
             ORDER BY f.`stay_time` ASC, f.`id` ASC;',
             [
                 ':planetId' => $planetId,
-                ':mission' => Mission::Hold->value,
-                ':status' => FLEET_HOLD,
-                ':ownerId' => $depotOwnerId,
-                ':now' => $now,
+                ':mission'  => Mission::Hold->value,
+                ':status'   => FLEET_HOLD,
+                ':ownerId'  => $depotOwnerId,
+                ':now'      => $now,
             ],
         );
 
@@ -121,13 +121,13 @@ class AllianceDepot
         foreach ($rows as $row) {
             $ships = $this->fleetFunctions()->unserialize((string) $row['ships']);
             $fleets[] = [
-                'id' => (int) $row['id'],
-                'owner' => (int) $row['owner'],
-                'username' => $row['username'],
-                'ships' => $ships,
-                'stayTime' => (int) $row['stay_time'],
+                'id'         => (int) $row['id'],
+                'owner'      => (int) $row['owner'],
+                'username'   => $row['username'],
+                'ships'      => $ships,
+                'stayTime'   => (int) $row['stay_time'],
                 'hourlyCost' => $this->hourlyCost($ships, (int) $row['owner']),
-                'maxHours' => $this->allowedHours($depotLevel, (int) $row['stay_time'], $now),
+                'maxHours'   => $this->allowedHours($depotLevel, (int) $row['stay_time'], $now),
             ];
         }
 
@@ -187,15 +187,15 @@ class AllianceDepot
         $this->moveStay($fleetId, $stayTime, (int) $fleet['return_time'], $hours * 3600);
 
         return [
-            'fleetId' => $fleetId,
+            'fleetId'    => $fleetId,
             'fleetOwner' => (int) $fleet['owner'],
-            'hours' => $hours,
-            'cost' => $cost,
-            'stayTime' => $stayTime + $hours * 3600,
-            'galaxy' => (int) $fleet['end_galaxy'],
-            'system' => (int) $fleet['end_system'],
-            'planet' => (int) $fleet['end_planet'],
-            'type' => (int) $fleet['end_type'],
+            'hours'      => $hours,
+            'cost'       => $cost,
+            'stayTime'   => $stayTime + $hours * 3600,
+            'galaxy'     => (int) $fleet['end_galaxy'],
+            'system'     => (int) $fleet['end_system'],
+            'planet'     => (int) $fleet['end_planet'],
+            'type'       => (int) $fleet['end_type'],
         ];
     }
 
@@ -257,24 +257,24 @@ class AllianceDepot
         $newReturn = $returnTime + $seconds;
 
         $this->db->update('UPDATE %%FLEETS%% SET `stay_time` = :stay, `return_time` = :return WHERE `id` = :id;', [
-            ':stay' => $newStay,
+            ':stay'   => $newStay,
             ':return' => $newReturn,
-            ':id' => $fleetId,
+            ':id'     => $fleetId,
         ]);
         $this->db->update('UPDATE %%FLEETS_EVENT%% SET `time` = :time WHERE `fleetID` = :id;', [
             ':time' => $newStay,
-            ':id' => $fleetId,
+            ':id'   => $fleetId,
         ]);
         $this->db->update(
             'UPDATE %%LOG_FLEETS%% SET `stay_time` = :stay, `stay_time_formated` = :stayFormated,
                 `return_time` = :return, `return_time_formated` = :returnFormated
             WHERE `id` = :id;',
             [
-                ':stay' => $newStay,
-                ':stayFormated' => $this->db->formatDate($newStay),
-                ':return' => $newReturn,
+                ':stay'           => $newStay,
+                ':stayFormated'   => $this->db->formatDate($newStay),
+                ':return'         => $newReturn,
                 ':returnFormated' => $this->db->formatDate($newReturn),
-                ':id' => $fleetId,
+                ':id'             => $fleetId,
             ],
         );
     }

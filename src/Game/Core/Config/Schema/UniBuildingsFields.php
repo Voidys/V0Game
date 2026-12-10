@@ -20,25 +20,25 @@ final class UniBuildingsFields
         return [
             'buildings' => [
                 'factor_university' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 3,
-                    'size' => 3,
+                    'size'      => 3,
                     'transform' => 'int',
-                    'default' => 8,
+                    'default'   => 8,
                 ],
                 'silo_factor' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 2,
-                    'size' => 2,
+                    'size'      => 2,
                     'transform' => 'int',
-                    'default' => 1,
+                    'default'   => 1,
                 ],
                 'jumpgate_factor' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 11,
-                    'size' => 11,
+                    'size'      => 11,
                     'transform' => 'int',
-                    'default' => 1,
+                    'default'   => 1,
                 ],
             ],
         ];

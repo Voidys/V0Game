@@ -47,7 +47,7 @@ class VapidKeys
     private function read(): ?array
     {
         $rows = $this->db->select('SELECT `key`, `value` FROM %%CONFIG%% WHERE `key` IN (:pub, :priv);', [
-            ':pub' => self::PUBLIC_KEY,
+            ':pub'  => self::PUBLIC_KEY,
             ':priv' => self::PRIVATE_KEY,
         ]);
         $values = array_column($rows, 'value', 'key');
@@ -55,6 +55,9 @@ class VapidKeys
             return null;
         }
 
-        return ['publicKey' => $values[self::PUBLIC_KEY], 'privateKey' => $values[self::PRIVATE_KEY]];
+        return [
+            'publicKey'  => $values[self::PUBLIC_KEY],
+            'privateKey' => $values[self::PRIVATE_KEY],
+        ];
     }
 }

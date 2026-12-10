@@ -12,7 +12,10 @@ final class SuspicionScoreTest extends TestCase
 {
     public function testNoSignalsScoreZero(): void
     {
-        $this->assertSame(['score' => 0, 'parts' => []], (new SuspicionScore())->score([]));
+        $this->assertSame([
+            'score' => 0,
+            'parts' => [],
+        ], (new SuspicionScore())->score([]));
     }
 
     public function testSingleSignalWeights(): void

@@ -28,10 +28,10 @@ final class BattleFleet
      */
     public function __construct(
         public readonly int|string $id,
-        public readonly array $player,
-        public array $units,
-        public readonly array $fleetDetail,
-        public readonly ?array $currentTotalFleetState = null,
+        public readonly array      $player,
+        public          array      $units,
+        public readonly array      $fleetDetail,
+        public readonly ?array     $currentTotalFleetState = null,
     ) {
         $this->techs = BattleTechs::fromPlayer($player);
     }
@@ -107,9 +107,9 @@ final class BattleFleet
     public function toArray(): array
     {
         $array = [
-            'player' => $this->player,
+            'player'      => $this->player,
             'fleetDetail' => $this->fleetDetail,
-            'unit' => $this->units,
+            'unit'        => $this->units,
         ];
         if ($this->currentTotalFleetState !== null) {
             $array['currentTotalFleetState'] = $this->currentTotalFleetState;

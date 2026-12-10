@@ -89,9 +89,9 @@ class FleetDealerController extends AbstractGameController
         $e = $this->elements();
         $tradeCharge = 1 - (min(max($this->tradeFee(), 0), 90) / 100);
         $resources = [
-            RESOURCE_METAL => $Count * $e->cost($shipID)->metal * $tradeCharge,
+            RESOURCE_METAL   => $Count * $e->cost($shipID)->metal * $tradeCharge,
             RESOURCE_CRYSTAL => $Count * $e->cost($shipID)->crystal * $tradeCharge,
-            RESOURCE_DEUT => $Count * $e->cost($shipID)->deuterium * $tradeCharge,
+            RESOURCE_DEUT    => $Count * $e->cost($shipID)->deuterium * $tradeCharge,
         ];
 
         return $resources;
@@ -142,7 +142,7 @@ class FleetDealerController extends AbstractGameController
 
         foreach ($allowedShipIDs as $shipID) {
             if (in_array($shipID, $e->ids('fleet')) || in_array($shipID, $e->ids('defense'))) {
-                $Cost[$shipID]  = [$PLANET[$e->column((int) $shipID)], $LNG['tech'][$shipID], $e->cost((int) $shipID)->toArray()];
+                $Cost[$shipID] = [$PLANET[$e->column((int) $shipID)], $LNG['tech'][$shipID], $e->cost((int) $shipID)->toArray()];
             }
         }
 

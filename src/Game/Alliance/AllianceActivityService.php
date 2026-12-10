@@ -20,20 +20,20 @@ class AllianceActivityService
     public const BUCKETS = ['now', 'hour', 'day', 'week', 'older'];
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /** The bucket of a member who was last online `$idleSeconds` ago: under 15 min, 1 h, 24 h, 7 d, or older. */
     public static function bucket(int $idleSeconds): string
     {
         return match (true) {
-            $idleSeconds < 900 => 'now',
-            $idleSeconds < 3600 => 'hour',
-            $idleSeconds < 86400 => 'day',
+            $idleSeconds < 900    => 'now',
+            $idleSeconds < 3600   => 'hour',
+            $idleSeconds < 86400  => 'day',
             $idleSeconds < 604800 => 'week',
-            default => 'older',
+            default               => 'older',
         };
     }
 
@@ -52,7 +52,7 @@ class AllianceActivityService
         $now = $this->state->runtime->timestamp;
         foreach ($rows as $row) {
             $grid[self::bucket(max(0, $now - (int) $row['onlinetime']))][] = [
-                'id' => (int) $row['id'],
+                'id'       => (int) $row['id'],
                 'username' => $row['username'],
             ];
         }

@@ -20,8 +20,8 @@ use Symfony\Component\Routing\Attribute\Route;
 final class VoteCallbackController
 {
     public function __construct(
-        private readonly VoteSites $votes,
-        private readonly Singleton $state,
+        private readonly VoteSites                   $votes,
+        private readonly Singleton                   $state,
         #[Autowire(service: 'limiter.vote_callback')]
         private readonly RateLimiterFactoryInterface $limiter,
     ) {}
@@ -50,9 +50,9 @@ final class VoteCallbackController
         $status = $this->votes->callback($site, $secret, $this->text($request, 'token'), time());
 
         return new JsonResponse(['status' => $status], match ($status) {
-            VoteSites::CALLBACK_FORBIDDEN => 403,
+            VoteSites::CALLBACK_FORBIDDEN     => 403,
             VoteSites::CALLBACK_UNKNOWN_TOKEN => 404,
-            default => 200,
+            default                           => 200,
         });
     }
 

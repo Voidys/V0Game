@@ -22,9 +22,9 @@ final class PlayerApi
     public const DEFAULT_REPORTS = 20;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /**
@@ -46,14 +46,14 @@ final class PlayerApi
         );
 
         return [
-            'id' => (int) $row['id'],
-            'name' => $row['username'],
-            'universe' => (int) $row['universe'],
+            'id'          => (int) $row['id'],
+            'name'        => $row['username'],
+            'universe'    => (int) $row['universe'],
             'alliance_id' => (int) $row['ally_id'],
-            'vacation' => (int) $row['urlaubs_modus'] === 1,
-            'points' => (int) ($row['total_points'] ?? 0),
-            'rank' => (int) ($row['total_rank'] ?? 0),
-            'planets' => $planets,
+            'vacation'    => (int) $row['urlaubs_modus'] === 1,
+            'points'      => (int) ($row['total_points'] ?? 0),
+            'rank'        => (int) ($row['total_rank'] ?? 0),
+            'planets'     => $planets,
         ];
     }
 
@@ -88,24 +88,50 @@ final class PlayerApi
 
         $planets = [];
         foreach ($current as $planet) {
-            $planets[] = [
-                'id' => (int) $planet['id'],
-                'name' => $planet['name'],
-                'type' => (int) $planet['planet_type'] === 3 ? 'moon' : 'planet',
-                'coords' => ['galaxy' => (int) $planet['galaxy'], 'system' => (int) $planet['system'], 'planet' => (int) $planet['planet']],
-                'fields' => ['used' => (int) $planet['field_current'], 'max' => (int) $planet['field_max']],
-                'temperature' => ['min' => (int) $planet['temp_min'], 'max' => (int) $planet['temp_max']],
-                'resources' => $this->resources($planet, ''),
-                'storage' => $this->resources($planet, '_max'),
-                'production_per_hour' => $this->resources($planet, '_perhour'),
-                'energy' => ['production' => (int) $planet['energy'], 'consumption' => abs((int) $planet['energy_used'])],
-                'buildings' => $this->levels($e->ids('build'), $planet),
-                'ships' => $this->levels($e->ids('fleet'), $planet),
-                'defense' => $this->levels($e->ids('defense'), $planet),
-            ];
+            $planets[] = $this->formatPlanet($planet);
         }
 
         return ['research' => $this->levels($e->ids('tech'), $user), 'planets' => $planets];
+    }
+
+    /**
+     * Shapes one planet or moon row for the empire API response.
+     *
+     * @param array<string, mixed> $planet
+     * @return array<string, mixed>
+     */
+    private function formatPlanet(array $planet): array
+    {
+        $e = $this->state->elementCatalog;
+
+        return [
+            'id'     => (int) $planet['id'],
+            'name'   => $planet['name'],
+            'type'   => (int) $planet['planet_type'] === 3 ? 'moon' : 'planet',
+            'coords' => [
+                'galaxy' => (int) $planet['galaxy'],
+                'system' => (int) $planet['system'],
+                'planet' => (int) $planet['planet'],
+            ],
+            'fields' => [
+                'used' => (int) $planet['field_current'],
+                'max'  => (int) $planet['field_max'],
+            ],
+            'temperature' => [
+                'min' => (int) $planet['temp_min'],
+                'max' => (int) $planet['temp_max'],
+            ],
+            'resources'           => $this->resources($planet, ''),
+            'storage'             => $this->resources($planet, '_max'),
+            'production_per_hour' => $this->resources($planet, '_perhour'),
+            'energy'              => [
+                'production'  => (int) $planet['energy'],
+                'consumption' => abs((int) $planet['energy_used']),
+            ],
+            'buildings' => $this->levels($e->ids('build'), $planet),
+            'ships'     => $this->levels($e->ids('fleet'), $planet),
+            'defense'   => $this->levels($e->ids('defense'), $planet),
+        ];
     }
 
     /**
@@ -130,20 +156,23 @@ final class PlayerApi
                 continue; // old-format (HTML) report
             }
             $reports[] = [
-                'id' => (int) $row['message_id'],
-                'time' => (int) $row['message_time'],
+                'id'     => (int) $row['message_id'],
+                'time'   => (int) $row['message_time'],
                 'target' => [
                     'player' => $data['targetUserName'] ?? '',
                     'planet' => $data['targetPlanet']['name'] ?? '',
-                    'type' => (int) ($data['targetPlanet']['planet_type'] ?? 1) === 3 ? 'moon' : 'planet',
+                    'type'   => (int) ($data['targetPlanet']['planet_type'] ?? 1) === 3 ? 'moon' : 'planet',
                     'coords' => [
                         'galaxy' => (int) ($data['targetPlanet']['galaxy'] ?? 0),
                         'system' => (int) ($data['targetPlanet']['system'] ?? 0),
                         'planet' => (int) ($data['targetPlanet']['planet'] ?? 0),
                     ],
                 ],
-                'data' => $this->spyData((array) ($data['spyData'] ?? [])),
-                'cargo_needed' => ['small' => $data['smallCargoNeeded'] ?? null, 'large' => $data['largeCargoNeeded'] ?? null],
+                'data'         => $this->spyData((array) ($data['spyData'] ?? [])),
+                'cargo_needed' => [
+                    'small' => $data['smallCargoNeeded'] ?? null,
+                    'large' => $data['largeCargoNeeded'] ?? null,
+                ],
                 'counter_espionage_chance' => $data['targetChance'] ?? null,
             ];
         }
@@ -176,17 +205,22 @@ final class PlayerApi
             }
             $coords = (array) ($report['koords'] ?? []);
             $reports[] = [
-                'id' => $row['rid'],
-                'time' => (int) $row['time'],
-                'role' => in_array((string) $userId, explode(',', (string) $row['attacker']), true) ? 'attacker' : 'defender',
+                'id'        => $row['rid'],
+                'time'      => (int) $row['time'],
+                'role'      => in_array((string) $userId, explode(',', (string) $row['attacker']), true) ? 'attacker' : 'defender',
                 'attackers' => $this->ids($row['attacker']),
                 'defenders' => $this->ids($row['defender']),
-                'result' => (string) ($report['result'] ?? ''),
-                'rounds' => count((array) ($report['rounds'] ?? [])),
-                'coords' => ['galaxy' => (int) ($coords[0] ?? 0), 'system' => (int) ($coords[1] ?? 0), 'planet' => (int) ($coords[2] ?? 0), 'type' => (int) ($coords[3] ?? 1) === 3 ? 'moon' : 'planet'],
-                'loot' => $this->resourceTriplet((array) ($report['steal'] ?? [])),
+                'result'    => (string) ($report['result'] ?? ''),
+                'rounds'    => count((array) ($report['rounds'] ?? [])),
+                'coords'    => [
+                    'galaxy' => (int) ($coords[0] ?? 0),
+                    'system' => (int) ($coords[1] ?? 0),
+                    'planet' => (int) ($coords[2] ?? 0),
+                    'type'   => (int) ($coords[3] ?? 1) === 3 ? 'moon' : 'planet',
+                ],
+                'loot'   => $this->resourceTriplet((array) ($report['steal'] ?? [])),
                 'debris' => $this->resourceTriplet((array) ($report['debris'] ?? [])),
-                'url' => '/report/' . $row['rid'],
+                'url'    => '/report/' . $row['rid'],
             ];
         }
 
@@ -210,7 +244,11 @@ final class PlayerApi
      */
     private function resourceTriplet(array $values): array
     {
-        return ['metal' => (int) ($values[901] ?? 0), 'crystal' => (int) ($values[902] ?? 0), 'deuterium' => (int) ($values[903] ?? 0)];
+        return [
+            'metal'     => (int) ($values[901] ?? 0),
+            'crystal'   => (int) ($values[902] ?? 0),
+            'deuterium' => (int) ($values[903] ?? 0),
+        ];
     }
 
     /**
@@ -220,8 +258,8 @@ final class PlayerApi
     private function resources(array $planet, string $suffix): array
     {
         return [
-            'metal' => (int) floor((float) $planet['metal' . $suffix]),
-            'crystal' => (int) floor((float) $planet['crystal' . $suffix]),
+            'metal'     => (int) floor((float) $planet['metal' . $suffix]),
+            'crystal'   => (int) floor((float) $planet['crystal' . $suffix]),
             'deuterium' => (int) floor((float) $planet['deuterium' . $suffix]),
         ];
     }
@@ -255,7 +293,13 @@ final class PlayerApi
      */
     private function spyData(array $spyData): array
     {
-        $groups = [900 => 'resources', 200 => 'ships', 400 => 'defense', 0 => 'buildings', 100 => 'research'];
+        $groups = [
+            900 => 'resources',
+            200 => 'ships',
+            400 => 'defense',
+            0   => 'buildings',
+            100 => 'research',
+        ];
         $out = [];
         foreach ($spyData as $classId => $elements) {
             $group = $groups[(int) $classId] ?? 'class_' . $classId;

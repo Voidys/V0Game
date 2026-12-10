@@ -25,8 +25,8 @@ final class GameDatabaseCollector extends AbstractDataCollector
         $queries = $this->state->queryLog ?? [];
         $this->data = [
             'queries' => $queries,
-            'count' => count($queries),
-            'time' => array_sum(array_column($queries, 'ms')),
+            'count'   => count($queries),
+            'time'    => array_sum(array_column($queries, 'ms')),
         ];
     }
 

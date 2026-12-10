@@ -18,9 +18,9 @@ class QueueOverview
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -91,10 +91,10 @@ class QueueOverview
         $last = end($queue);
 
         return [
-            'id' => $queue[0][0],
+            'id'    => $queue[0][0],
             'level' => $queue[0][1],
-            'left' => max(0, $left),
-            'more' => count($queue) - 1,
+            'left'  => max(0, $left),
+            'more'  => count($queue) - 1,
             'total' => max(0, $left + (isset($last[3]) && count($queue) > 1 ? $last[3] - $Planet['b_building'] : 0)),
         ];
     }
@@ -124,11 +124,11 @@ class QueueOverview
         $first = $this->buildFunctions()->getBuildingTime($USER, $Planet, $queue[0][0]) * $queue[0][1] - $Planet['b_hangar'];
 
         return [
-            'id' => $queue[0][0],
+            'id'     => $queue[0][0],
             'amount' => $queue[0][1],
-            'left' => max(0, $first),
-            'more' => count($queue) - 1,
-            'total' => max(0, $total),
+            'left'   => max(0, $first),
+            'more'   => count($queue) - 1,
+            'total'  => max(0, $total),
         ];
     }
 
@@ -149,6 +149,11 @@ class QueueOverview
         }
         $left = $USER['urlaubs_modus'] ? $USER['b_tech'] - $USER['urlaubs_start'] : $USER['b_tech'] - $this->state->runtime->timestamp;
 
-        return ['id' => $queue[0][0], 'level' => $queue[0][1], 'left' => max(0, $left), 'planet' => (int) ($USER['b_tech_planet'] ?: $queue[0][4])];
+        return [
+            'id'     => $queue[0][0],
+            'level'  => $queue[0][1],
+            'left'   => max(0, $left),
+            'planet' => (int) ($USER['b_tech_planet'] ?: $queue[0][4]),
+        ];
     }
 }

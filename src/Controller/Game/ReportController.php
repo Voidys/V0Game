@@ -48,10 +48,10 @@ class ReportController extends AbstractGameController
             `created_at`    = :timestamp;";
 
         $db->insert($sql, [
-            ':user'         => $USER['id'],
-            ':comment'      => urlencode($uri),
-            ':info'         => $outline,
-            ':timestamp'   => $this->state->runtime->timestamp,
+            ':user'      => $USER['id'],
+            ':comment'   => urlencode($uri),
+            ':info'      => $outline,
+            ':timestamp' => $this->state->runtime->timestamp,
         ]);
 
         return new Response('saved');

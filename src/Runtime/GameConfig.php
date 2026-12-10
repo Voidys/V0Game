@@ -29,7 +29,7 @@ final class GameConfig
         private readonly TableNames $tables,
         /** @var \Closure(): ConfigRegistry */
         #[AutowireServiceClosure(ConfigRegistry::class)]
-        private readonly \Closure $registry,
+        private readonly \Closure   $registry,
     ) {}
 
     /** Value of `$key`: the universe's own setting, else the global one, else `$default`. */

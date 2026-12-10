@@ -30,13 +30,13 @@ class BotAcs
     private const JOIN_MARGIN = 60;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly RaidPlanner $planner,
+        private readonly Singleton      $state,
+        private readonly RaidPlanner    $planner,
         private readonly RaidDispatcher $dispatcher,
-        private readonly BotEnvelope $envelope,
-        private readonly BotLog $botLog,
+        private readonly BotEnvelope    $envelope,
+        private readonly BotLog         $botLog,
     ) {}
 
     /**
@@ -80,7 +80,12 @@ class BotAcs
         $rows = $this->db->select(
             'SELECT u.id FROM %%USERS%% u INNER JOIN %%BOT_PLAYERS%% bp ON bp.user_id = u.id
             WHERE u.ally_id = :ally AND u.id <> :me AND bp.universe = :uni AND bp.session_until > :until;',
-            [':ally' => (int) $ctx->user['ally_id'], ':me' => (int) $ctx->user['id'], ':uni' => $ctx->universe, ':until' => $now + self::ONLINE_MARGIN],
+            [
+                ':ally'  => (int) $ctx->user['ally_id'],
+                ':me'    => (int) $ctx->user['id'],
+                ':uni'   => $ctx->universe,
+                ':until' => $now + self::ONLINE_MARGIN,
+            ],
         );
         $max = max(0, min((int) $ctx->config->max_participants_per_acs, (int) $ctx->config->max_fleets_per_acs) - 1);
         $out = [];
@@ -127,16 +132,23 @@ class BotAcs
         $db = $this->db;
         $db->insert('INSERT INTO %%AKS%% SET public_id = :public, name = :name, ankunft = :time, target = :target;', [
             ':public' => bin2hex(random_bytes(16)),
-            ':name' => 'AG' . random_int(100000, 999999999),
-            ':time' => $arrival,
+            ':name'   => 'AG' . random_int(100000, 999999999),
+            ':time'   => $arrival,
             ':target' => $targetPlanetId,
         ]);
         $group = (int) $db->lastInsertId();
         foreach (array_merge([(int) $ctx->user['id']], $helpers) as $user) {
-            $db->insert('INSERT INTO %%USERS_TO_ACS%% SET acsID = :acs, userID = :user;', [':acs' => $group, ':user' => $user]);
+            $db->insert('INSERT INTO %%USERS_TO_ACS%% SET acsID = :acs, userID = :user;', [
+                ':acs'  => $group,
+                ':user' => $user,
+            ]);
         }
         foreach (['FLEETS', 'LOG_FLEETS'] as $table) {
-            $db->update('UPDATE %%' . $table . '%% SET `group` = :acs WHERE id = :id AND owner = :owner;', [':acs' => $group, ':id' => $fleetId, ':owner' => (int) $ctx->user['id']]);
+            $db->update('UPDATE %%' . $table . '%% SET `group` = :acs WHERE id = :id AND owner = :owner;', [
+                ':acs'   => $group,
+                ':id'    => $fleetId,
+                ':owner' => (int) $ctx->user['id'],
+            ]);
         }
 
         return $group;
@@ -150,7 +162,10 @@ class BotAcs
     public function groupShips(int $group): array
     {
         $total = [];
-        $rows = $this->db->select('SELECT ships FROM %%FLEETS%% WHERE `group` = :g AND status = :s;', [':g' => $group, ':s' => FLEET_OUTWARD]);
+        $rows = $this->db->select('SELECT ships FROM %%FLEETS%% WHERE `group` = :g AND status = :s;', [
+            ':g' => $group,
+            ':s' => FLEET_OUTWARD,
+        ]);
         foreach ($rows as $row) {
             foreach ($this->fleetFunctions()->unserialize((string) $row['ships']) as $id => $count) {
                 $total[(int) $id] = ($total[(int) $id] ?? 0) + (int) $count;

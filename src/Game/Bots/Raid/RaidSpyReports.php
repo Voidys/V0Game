@@ -14,7 +14,7 @@ use App\Game\Core\Singleton;
 class RaidSpyReports
 {
     public function __construct(
-        private readonly Database $db,
+        private readonly Database  $db,
         private readonly Singleton $state,
     ) {}
 
@@ -35,7 +35,13 @@ class RaidSpyReports
             WHERE message_owner = :bot AND message_type = :type AND message_group = :grp AND message_universe = :uni
               AND message_time >= :since AND message_deleted IS NULL
             ORDER BY message_time DESC, message_id DESC LIMIT 1;',
-            [':bot' => $botId, ':type' => MessageType::SpyReport->value, ':grp' => 'm_' . $planetId, ':uni' => $universe, ':since' => $since],
+            [
+                ':bot'   => $botId,
+                ':type'  => MessageType::SpyReport->value,
+                ':grp'   => 'm_' . $planetId,
+                ':uni'   => $universe,
+                ':since' => $since,
+            ],
         );
         if (empty($row)) {
             return null;
@@ -73,16 +79,16 @@ class RaidSpyReports
         $target = $data['targetPlanet'] ?? [];
 
         return [
-            'planet_id' => $planetId,
-            'time' => (int) ($data['time'] ?? 0),
-            'resources' => $res,
-            'fleet' => isset($spy[200]) ? $this->counts((array) $spy[200], $e->ids('fleet')) : null,
-            'defense' => isset($spy[400]) ? $this->counts((array) $spy[400], $e->ids('defense')) : null,
+            'planet_id'    => $planetId,
+            'time'         => (int) ($data['time'] ?? 0),
+            'resources'    => $res,
+            'fleet'        => isset($spy[200]) ? $this->counts((array) $spy[200], $e->ids('fleet')) : null,
+            'defense'      => isset($spy[400]) ? $this->counts((array) $spy[400], $e->ids('defense')) : null,
             'interceptors' => (int) floor((float) ($spy[400][INTERCEPTOR_MISSILE] ?? 0)),
-            'buildings' => isset($spy[0]) ? $this->counts((array) $spy[0], $e->ids('build')) : null,
-            'techs' => isset($spy[100]) ? $this->counts((array) $spy[100], $e->ids('tech')) : null,
-            'name' => (string) ($target['name'] ?? ''),
-            'coords' => ($target['galaxy'] ?? '?') . ':' . ($target['system'] ?? '?') . ':' . ($target['planet'] ?? '?'),
+            'buildings'    => isset($spy[0]) ? $this->counts((array) $spy[0], $e->ids('build')) : null,
+            'techs'        => isset($spy[100]) ? $this->counts((array) $spy[100], $e->ids('tech')) : null,
+            'name'         => (string) ($target['name'] ?? ''),
+            'coords'       => ($target['galaxy'] ?? '?') . ':' . ($target['system'] ?? '?') . ':' . ($target['planet'] ?? '?'),
         ];
     }
 

@@ -148,10 +148,10 @@ class RepairdockController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         return [
-            'ships' => $ElementQueue,
-            'time' => $this->state->runtime->timestamp - $wreckfield['repair_order_start'],
-            'resttime'  => $USER['urlaubs_modus'] ? ($wreckfield['repair_order_end'] - $USER['urlaubs_start']) : ($wreckfield['repair_order_end'] - $this->state->runtime->timestamp),
-            'endtime'   => $this->viewHelpers()->formatDate('U', $wreckfield['repair_order_end'], $USER['timezone']),
+            'ships'           => $ElementQueue,
+            'time'            => $this->state->runtime->timestamp - $wreckfield['repair_order_start'],
+            'resttime'        => $USER['urlaubs_modus'] ? ($wreckfield['repair_order_end'] - $USER['urlaubs_start']) : ($wreckfield['repair_order_end'] - $this->state->runtime->timestamp),
+            'endtime'         => $this->viewHelpers()->formatDate('U', $wreckfield['repair_order_end'], $USER['timezone']),
             'pretty_end_time' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $wreckfield['repair_order_end'], $USER['timezone']),
         ];
     }
@@ -180,11 +180,11 @@ class RepairdockController extends AbstractGameController
             $maxBuildable = floor($ships[$elementID] * $this->getRepairRate($PLANET[$e->column(REPAIR_DOCK)]));
 
             $elementList[$elementID] = [
-                'id' => $elementID,
-                'available' => $PLANET[$e->column($elementID)],
-                'elementTime' => $elementTime,
+                'id'           => $elementID,
+                'available'    => $PLANET[$e->column($elementID)],
+                'elementTime'  => $elementTime,
                 'maxBuildable' => floatToString($maxBuildable),
-                'wrecks' => $ships[$elementID],
+                'wrecks'       => $ships[$elementID],
             ];
         }
 
@@ -235,7 +235,7 @@ class RepairdockController extends AbstractGameController
             $sql = "UPDATE %%PLANET_WRECKFIELD%% SET `ships` = :ships, `repair_order` = '', `repair_order_start` = 0, `repair_order_end` = 0, `repair_order_rate` = 0
                 WHERE `planetID` = :planetID;";
             $db->update($sql, [
-                ':ships' => $this->fleetFunctions()->serialize($ships),
+                ':ships'    => $this->fleetFunctions()->serialize($ships),
                 ':planetID' => $PLANET['id'],
             ]);
         }
@@ -288,10 +288,10 @@ class RepairdockController extends AbstractGameController
             WHERE `planetID` = :planetID;";
         $db->update($sql, [
             ':repair_order' => StoredData::encode(array_filter($ElementQueue)),
-            ':start_time' => $this->state->runtime->timestamp,
-            ':end_time' => $this->state->runtime->timestamp + $QueueTime,
-            ':rate' => $this->getRepairRate($PLANET[$e->column(REPAIR_DOCK)]),
-            ':planetID' => $PLANET['id'],
+            ':start_time'   => $this->state->runtime->timestamp,
+            ':end_time'     => $this->state->runtime->timestamp + $QueueTime,
+            ':rate'         => $this->getRepairRate($PLANET[$e->column(REPAIR_DOCK)]),
+            ':planetID'     => $PLANET['id'],
         ]);
 
         $db->commit();

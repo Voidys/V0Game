@@ -12,9 +12,9 @@ class ExpeditionFindableShipsHandler
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     private const LEGACY_FINDABLE_SHIPS = [
@@ -53,7 +53,7 @@ class ExpeditionFindableShipsHandler
             }
 
             $config[$targetShipId] = [
-                'ship_id' => $targetShipId,
+                'ship_id'     => $targetShipId,
                 'is_findable' => !empty($findableByResult) ? 1 : 0,
                 'findable_by' => $findableByResult,
             ];
@@ -110,13 +110,16 @@ class ExpeditionFindableShipsHandler
                 ON DUPLICATE KEY UPDATE `is_findable` = VALUES(`is_findable`), `findable_by` = VALUES(`findable_by`);';
 
         foreach ($elements->ids('fleet') as $shipId) {
-            $shipConfig = $submittedConfig[$shipId] ?? ['is_findable' => 0, 'findable_by' => []];
+            $shipConfig = $submittedConfig[$shipId] ?? [
+                'is_findable' => 0,
+                'findable_by' => [],
+            ];
             $isFindable = !empty($shipConfig['is_findable']) && !empty($shipConfig['findable_by']) && is_array($shipConfig['findable_by']);
             $db->insert(
                 $sql,
                 [
-                    ':universe' => $universe,
-                    ':ship_id' => $shipId,
+                    ':universe'    => $universe,
+                    ':ship_id'     => $shipId,
                     ':is_findable' => $isFindable ? 1 : 0,
                     ':findable_by' => json_encode($shipConfig['findable_by'] ?? []),
                 ],

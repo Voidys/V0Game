@@ -45,10 +45,10 @@ class ChatController extends AbstractAdminController
         $view = $this->input()->string('view') === 'reports' ? 'reports' : 'history';
         $date = fn(int $time): string => $this->viewHelpers()->formatDate($this->state->LNG['php_tdformat'], $time, $this->state->USER['timezone'] ?? null);
         $context = [
-            'view' => $view,
-            'openReports' => $moderation->openReportCount($universe),
+            'view'          => $view,
+            'openReports'   => $moderation->openReportCount($universe),
             'retentionDays' => ChatRetention::RETENTION_DAYS,
-            'reasons' => Chat::REASONS,
+            'reasons'       => Chat::REASONS,
         ];
 
         if ($view === 'reports') {
@@ -80,7 +80,10 @@ class ChatController extends AbstractAdminController
         }
         unset($entry);
 
-        return $this->render('admin/ChatPage.html.twig', $context + ['reported' => $reported, 'next' => $queue['next']]);
+        return $this->render('admin/ChatPage.html.twig', $context + [
+            'reported' => $reported,
+            'next'     => $queue['next'],
+        ]);
     }
 
     /**
@@ -92,10 +95,10 @@ class ChatController extends AbstractAdminController
     {
         $ally = max(0, $this->input()->int('ally'));
         $filters = [
-            'name' => $this->input()->string('name', '', true),
-            'text' => $this->input()->string('text', '', true),
-            'from' => $this->dayStart($this->input()->string('from')),
-            'to' => $this->dayStart($this->input()->string('to'), true),
+            'name'    => $this->input()->string('name', '', true),
+            'text'    => $this->input()->string('text', '', true),
+            'from'    => $this->dayStart($this->input()->string('from')),
+            'to'      => $this->dayStart($this->input()->string('to'), true),
             'deleted' => $this->input()->int('deleted') === 1,
         ];
         $history = $moderation->history($universe, $ally > 0 ? 'ally:' . $ally : Chat::GLOBAL, $filters, max(0, $this->input()->int('before')));
@@ -106,12 +109,12 @@ class ChatController extends AbstractAdminController
         unset($row);
 
         return $this->render('admin/ChatPage.html.twig', $context + [
-            'rows' => $history['rows'],
-            'next' => $history['next'],
-            'ally' => $ally,
+            'rows'    => $history['rows'],
+            'next'    => $history['next'],
+            'ally'    => $ally,
             'filters' => [
                 'name' => $filters['name'], 'text' => $filters['text'], 'from' => $this->input()->string('from'),
-                'to' => $this->input()->string('to'), 'deleted' => $filters['deleted'],
+                'to'   => $this->input()->string('to'), 'deleted' => $filters['deleted'],
             ],
         ]);
     }
@@ -127,10 +130,10 @@ class ChatController extends AbstractAdminController
         $admin = (int) $this->state->USER['id'];
         $moderation = $this->moderation();
         $done = match ($do) {
-            'delete' => $moderation->delete($universe, $id, $admin, $now),
+            'delete'  => $moderation->delete($universe, $id, $admin, $now),
             'restore' => $moderation->restore($universe, $id),
             'dismiss' => $moderation->dismiss($universe, $id, $admin, $now),
-            default => false,
+            default   => false,
         };
         if ($done && in_array($do, self::ACTIONS, true)) {
             $log = new Log($this->db, $this->configs, $this->state, '8');
@@ -142,14 +145,14 @@ class ChatController extends AbstractAdminController
         }
 
         return $this->redirectToRoute('admin_chat_show', array_filter([
-            'view' => $this->input()->string('back') === 'reports' ? 'reports' : null,
-            'ally' => $this->input()->int('ally') ?: null,
-            'name' => $this->input()->string('name', '', true) ?: null,
-            'text' => $this->input()->string('text', '', true) ?: null,
-            'from' => $this->input()->string('from') ?: null,
-            'to' => $this->input()->string('to') ?: null,
+            'view'    => $this->input()->string('back') === 'reports' ? 'reports' : null,
+            'ally'    => $this->input()->int('ally') ?: null,
+            'name'    => $this->input()->string('name', '', true) ?: null,
+            'text'    => $this->input()->string('text', '', true) ?: null,
+            'from'    => $this->input()->string('from') ?: null,
+            'to'      => $this->input()->string('to') ?: null,
             'deleted' => $this->input()->int('deleted') ?: null,
-            'before' => $this->input()->int('before') ?: null,
+            'before'  => $this->input()->int('before') ?: null,
         ]));
     }
 

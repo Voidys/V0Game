@@ -24,8 +24,8 @@ class HttpNotificationTransport implements NotificationTransport
     public function __construct(
         private readonly VapidKeys $vapid,
         #[Autowire('%env(DEFAULT_URI)%')]
-        private readonly string $siteUri = '',
-        ?HttpClientInterface $httpClient = null,
+        private readonly string    $siteUri    = '',
+        ?HttpClientInterface       $httpClient = null,
     ) {
         $this->httpClient = $httpClient;
     }
@@ -40,7 +40,10 @@ class HttpNotificationTransport implements NotificationTransport
             $report = $this->webPush()->sendOneNotification(
                 Subscription::create([
                     'endpoint' => $subscription['endpoint'],
-                    'keys' => ['p256dh' => $subscription['p256dh'], 'auth' => $subscription['auth']],
+                    'keys'     => [
+                        'p256dh' => $subscription['p256dh'],
+                        'auth'   => $subscription['auth'],
+                    ],
                 ]),
                 $payload,
             );
@@ -75,7 +78,10 @@ class HttpNotificationTransport implements NotificationTransport
                 try {
                     $webPush->queueNotification(Subscription::create([
                         'endpoint' => $subscription['endpoint'],
-                        'keys' => ['p256dh' => $subscription['p256dh'], 'auth' => $subscription['auth']],
+                        'keys'     => [
+                            'p256dh' => $subscription['p256dh'],
+                            'auth'   => $subscription['auth'],
+                        ],
                     ]), $message['payload']);
                     $byEndpoint[$subscription['endpoint']] = $key;
                 } catch (Throwable $e) {
@@ -111,9 +117,12 @@ class HttpNotificationTransport implements NotificationTransport
             try {
                 $responses[$key] = $client->request('POST', $message['webhook'], [
                     'max_redirects' => 0,
-                    'timeout' => 5,
-                    'headers' => ['Content-type' => 'application/json'],
-                    'body' => json_encode(['content' => $message['content'], 'allowed_mentions' => ['parse' => []]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+                    'timeout'       => 5,
+                    'headers'       => ['Content-type' => 'application/json'],
+                    'body'          => json_encode([
+                        'content'          => $message['content'],
+                        'allowed_mentions' => ['parse' => []],
+                    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
                 ]);
             } catch (Throwable) {
                 // stays false
@@ -137,9 +146,12 @@ class HttpNotificationTransport implements NotificationTransport
         try {
             $status = ($this->httpClient ??= HttpClient::create())->request('POST', $webhookUrl, [
                 'max_redirects' => 0,
-                'timeout' => 5,
-                'headers' => ['Content-type' => 'application/json'],
-                'body' => json_encode(['content' => $content, 'allowed_mentions' => ['parse' => []]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+                'timeout'       => 5,
+                'headers'       => ['Content-type' => 'application/json'],
+                'body'          => json_encode([
+                    'content'          => $content,
+                    'allowed_mentions' => ['parse' => []],
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
             ])->getStatusCode();
         } catch (Throwable) {
             return false;
@@ -153,12 +165,12 @@ class HttpNotificationTransport implements NotificationTransport
         $keys = $this->vapid->get();
 
         return $this->webPush ??= new WebPush(['VAPID' => [
-            'subject' => str_starts_with($this->siteUri, 'https://') ? $this->siteUri : 'mailto:noreply@localhost.invalid',
-            'publicKey' => $keys['publicKey'],
+            'subject'    => str_starts_with($this->siteUri, 'https://') ? $this->siteUri : 'mailto:noreply@localhost.invalid',
+            'publicKey'  => $keys['publicKey'],
             'privateKey' => $keys['privateKey'],
         ]], ['TTL' => 3600], new Psr18Client(HttpClient::create([
-            'timeout' => 5,
-            'max_duration' => 10,
+            'timeout'       => 5,
+            'max_duration'  => 10,
             'max_redirects' => 0,
         ])));
     }

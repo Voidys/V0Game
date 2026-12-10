@@ -18,10 +18,10 @@ final class BountyRules
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
-        private readonly Bounties $bounties,
+        protected        Database       $db,
+        protected        ConfigRegistry $configs,
+        protected        Singleton      $state,
+        private readonly Bounties       $bounties,
     ) {}
 
     /**
@@ -35,7 +35,10 @@ final class BountyRules
     public function checkTarget(array $placer, string $name, int $now): array
     {
         $universe = (int) $placer['universe'];
-        $target = $this->player('u.`universe` = :universe AND u.`username` = :name', [':universe' => $universe, ':name' => $name]);
+        $target = $this->player('u.`universe` = :universe AND u.`username` = :name', [
+            ':universe' => $universe,
+            ':name'     => $name,
+        ]);
         $self = $this->player('u.`id` = :id', [':id' => (int) $placer['id']]);
         if (!$target || !$self) {
             return ['error' => 'target'];

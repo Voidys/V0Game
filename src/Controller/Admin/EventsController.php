@@ -31,7 +31,7 @@ class EventsController extends AbstractAdminController
         $now = $this->state->runtime->timestamp;
 
         return $this->renderEditor([
-            'id' => 0, 'preset' => $preset, 'title' => $preset === 'custom' ? '' : (string) $this->state->LNG['ev_preset_' . $preset], 'modifiers' => UniverseEvents::PRESETS[$preset],
+            'id'        => 0, 'preset' => $preset, 'title' => $preset === 'custom' ? '' : (string) $this->state->LNG['ev_preset_' . $preset], 'modifiers' => UniverseEvents::PRESETS[$preset],
             'starts_at' => $now, 'ends_at' => $now + 86400,
         ], []);
     }
@@ -142,17 +142,21 @@ class EventsController extends AbstractAdminController
         }
         $factors = [];
         foreach (EventModifiers::KEYS as $key) {
-            $factors[] = ['key' => $key, 'label' => $LNG['ev_fx_' . $key], 'value' => $event['modifiers'][$key] ?? 1.0];
+            $factors[] = [
+                'key'   => $key,
+                'label' => $LNG['ev_fx_' . $key],
+                'value' => $event['modifiers'][$key] ?? 1.0,
+            ];
         }
 
         return $this->render('admin/EventsPage.html.twig', [
-            'editor' => true,
-            'event' => $event,
-            'eventErrors' => array_map(static fn(string $key): string => $LNG[$key], $errors),
+            'editor'       => true,
+            'event'        => $event,
+            'eventErrors'  => array_map(static fn(string $key): string => $LNG[$key], $errors),
             'eventPresets' => $presets,
             'eventFactors' => $factors,
-            'eventMin' => EventModifiers::MIN_FACTOR,
-            'eventMax' => EventModifiers::MAX_FACTOR,
+            'eventMin'     => EventModifiers::MIN_FACTOR,
+            'eventMax'     => EventModifiers::MAX_FACTOR,
         ]);
     }
 
@@ -163,7 +167,11 @@ class EventsController extends AbstractAdminController
         $uni = (int) $this->universe()->getEmulated();
         $now = $this->state->runtime->timestamp;
         $timezone = $this->state->USER['timezone'];
-        $groups = ['running' => [], 'upcoming' => [], 'past' => []];
+        $groups = [
+            'running'  => [],
+            'upcoming' => [],
+            'past'     => [],
+        ];
 
         $rows = $this->db->select('SELECT * FROM %%ENG_EVENTS%% WHERE universe = :uni ORDER BY starts_at DESC LIMIT 100;', [':uni' => $uni]);
         foreach ($rows as $row) {
@@ -181,10 +189,10 @@ class EventsController extends AbstractAdminController
             : ($this->input()->int('ended') !== 0 ? $LNG['ev_ended'] : ($this->input()->int('deleted') !== 0 ? $LNG['ev_deleted'] : null)));
 
         return $this->render('admin/EventsPage.html.twig', [
-            'editor' => false,
-            'eventGroups' => $groups,
-            'eventNotice' => $notice,
-            'eventsOn' => $this->universeEvents()->enabled($uni),
+            'editor'          => false,
+            'eventGroups'     => $groups,
+            'eventNotice'     => $notice,
+            'eventsOn'        => $this->universeEvents()->enabled($uni),
             'eventPresetKeys' => array_keys(UniverseEvents::PRESETS),
         ]);
     }

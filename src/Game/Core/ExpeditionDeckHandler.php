@@ -56,11 +56,11 @@ class ExpeditionDeckHandler
     ];
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
-        int $userId,
-        int $universe,
+        protected \App\Game\Core\Singleton      $state,
+        int                                     $userId,
+        int                                     $universe,
     ) {
         $this->userId = $userId;
         $this->universe = $universe;
@@ -228,8 +228,8 @@ class ExpeditionDeckHandler
                 `updated_at` = NOW();';
 
         $db->insert($sql, [
-            ':user_id' => $this->userId,
-            ':universe' => $this->universe,
+            ':user_id'    => $this->userId,
+            ':universe'   => $this->universe,
             ':deck_array' => json_encode($this->deckArray),
         ]);
     }
@@ -251,7 +251,7 @@ class ExpeditionDeckHandler
                 `updated_at` = NOW();';
 
         $db->insert($sql, [
-            ':universe' => $universe,
+            ':universe'  => $universe,
             ':deck_data' => json_encode($config),
         ]);
 

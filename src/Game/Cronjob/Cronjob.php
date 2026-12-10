@@ -36,11 +36,11 @@ class Cronjob
      *                                       built by hand from the same services
      */
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Database                           $db,
+        protected ConfigRegistry                     $configs,
+        protected Singleton                          $state,
         #[\Symfony\Component\DependencyInjection\Attribute\AutowireLocator('app.game_cronjob')]
-        private ?\Psr\Container\ContainerInterface $tasks = null,
+        private   ?\Psr\Container\ContainerInterface $tasks = null,
     ) {}
 
     /**
@@ -62,7 +62,7 @@ class Cronjob
         $sql = 'SELECT class FROM %%CRONJOBS%% WHERE isActive = :isActive AND cronjobID = :cronjobId AND `lock` IS NULL;';
 
         $cronjobClassName = $db->selectSingle($sql, [
-            ':isActive' => 1,
+            ':isActive'  => 1,
             ':cronjobId' => $cronjobID,
         ], 'class');
 
@@ -73,10 +73,10 @@ class Cronjob
         // take the lock atomically: only one runner wins, and only while the job is still due (a runner with a stale
         // list of due jobs finds nextTime already moved on by the runner before it)
         $db->update('UPDATE %%CRONJOBS%% SET `lock` = :lock WHERE cronjobID = :cronjobId AND isActive = 1 AND `lock` IS NULL AND (:force = 1 OR nextTime IS NULL OR nextTime < :now);', [
-            ':lock' => $lockToken,
+            ':lock'      => $lockToken,
             ':cronjobId' => $cronjobID,
-            ':now' => $this->state->runtime->timestamp,
-            ':force' => $force ? 1 : 0,
+            ':now'       => $this->state->runtime->timestamp,
+            ':force'     => $force ? 1 : 0,
         ]);
         if ($db->rowCount() !== 1) {
             return;
@@ -102,9 +102,9 @@ class Cronjob
             $done = true;
 
             $db->insert('INSERT INTO %%CRONJOBS_LOG%% SET `cronjobId` = :cronjobId, `executionTime` = :executionTime, `lockToken` = :lockToken', [
-                ':cronjobId' => $cronjobID,
+                ':cronjobId'     => $cronjobID,
                 ':executionTime' => $this->db->formatDate($this->state->runtime->timestamp),
-                ':lockToken' => $lockToken,
+                ':lockToken'     => $lockToken,
             ]);
 
             (new Discord($this->configs, $this->state))->sendLog($cronjobClassName, ['successful' => true]);
@@ -117,7 +117,7 @@ class Cronjob
             // unlock in every case, also after an \Error
             $db->update('UPDATE %%CRONJOBS%% SET `lock` = NULL WHERE cronjobID = :cronjobId AND `lock` = :lock;', [
                 ':cronjobId' => $cronjobID,
-                ':lock' => $lockToken,
+                ':lock'      => $lockToken,
             ]);
         }
     }
@@ -150,7 +150,7 @@ class Cronjob
 
         $cronjobResult = $this->db->select($sql, [
             ':isActive' => 1,
-            ':time' => $this->state->runtime->timestamp,
+            ':time'     => $this->state->runtime->timestamp,
         ]);
 
         $cronjobList = [];
@@ -201,7 +201,7 @@ class Cronjob
             $nextTime = $cron->getNextRunDate(new DateTime('@' . $this->state->runtime->timestamp))->getTimestamp();
 
             $db->update($sql, [
-                ':nextTime' => $nextTime,
+                ':nextTime'  => $nextTime,
                 ':cronjobId' => $cronjobRow['cronjobID'],
             ]);
         }

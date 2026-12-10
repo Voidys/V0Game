@@ -32,7 +32,7 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
 
     public function __construct(
         private readonly ViewHelpers $viewHelpers,
-        private readonly Singleton $state,
+        private readonly Singleton   $state,
     ) {}
 
     /** @return array{LNG: LanguageView} the translation view of the current request */
@@ -70,11 +70,11 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
     private function viewHelperCallables(): array
     {
         return [
-            'pretty_number' => $this->viewHelpers->prettyNumber(...),
-            'shortly_number' => $this->viewHelpers->shortlyNumber(...),
-            'compact_number' => $this->viewHelpers->compactNumber(...),
-            'display_number' => $this->viewHelpers->displayNumber(...),
-            'millions_number' => $this->viewHelpers->millionsNumber(...),
+            'pretty_number'     => $this->viewHelpers->prettyNumber(...),
+            'shortly_number'    => $this->viewHelpers->shortlyNumber(...),
+            'compact_number'    => $this->viewHelpers->compactNumber(...),
+            'display_number'    => $this->viewHelpers->displayNumber(...),
+            'millions_number'   => $this->viewHelpers->millionsNumber(...),
             'isModuleAvailable' => $this->viewHelpers->isModuleAvailable(...),
         ];
     }
@@ -132,9 +132,9 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
     public static function format(mixed $format, mixed ...$args): Markup
     {
         $escape = static fn(mixed $v): mixed => match (true) {
-            $v instanceof Markup => (string) $v,
+            $v instanceof Markup                     => (string) $v,
             is_string($v), $v instanceof \Stringable => GameEscaping::escape((string) $v, 'UTF-8'),
-            default => $v,
+            default                                  => $v,
         };
 
         return new Markup(sprintf((string) $escape($format), ...array_map($escape, $args)), 'UTF-8');

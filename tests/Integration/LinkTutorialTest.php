@@ -21,10 +21,19 @@ final class LinkTutorialTest extends GameTestCase
     {
         [$user] = $this->createPlayer();
         $goalId = (int) $this->db->selectSingle('SELECT id FROM %%TUTORIAL_GOALS%% WHERE tutorialID = :t;', [':t' => self::STEP_ID], 'id');
-        $this->db->insert('INSERT INTO %%USERS_TUTORIAL%% (userID, tutorialID) VALUES (:u, :t);', [':u' => $user['id'], ':t' => self::STEP_ID]);
-        $this->db->insert('INSERT INTO %%USERS_TUTORIAL_GOAL%% (userID, tutorialGoalID) VALUES (:u, :g);', [':u' => $user['id'], ':g' => $goalId]);
+        $this->db->insert('INSERT INTO %%USERS_TUTORIAL%% (userID, tutorialID) VALUES (:u, :t);', [
+            ':u' => $user['id'],
+            ':t' => self::STEP_ID,
+        ]);
+        $this->db->insert('INSERT INTO %%USERS_TUTORIAL_GOAL%% (userID, tutorialGoalID) VALUES (:u, :g);', [
+            ':u' => $user['id'],
+            ':g' => $goalId,
+        ]);
         $this->db->delete('DELETE FROM %%TUTORIAL_REWARDS%% WHERE tutorialID = :t;', [':t' => self::STEP_ID]);
-        $this->db->insert('INSERT INTO %%TUTORIAL_REWARDS%% (tutorialID, name, elementID, ammount, enabled) VALUES (:t, :n, 901, 1000, 1);', [':t' => self::STEP_ID, ':n' => 'metal']);
+        $this->db->insert('INSERT INTO %%TUTORIAL_REWARDS%% (tutorialID, name, elementID, ammount, enabled) VALUES (:t, :n, 901, 1000, 1);', [
+            ':t' => self::STEP_ID,
+            ':n' => 'metal',
+        ]);
         $this->configs->get()->discord_url = $discordUrl;
 
         return new LinkTutorialSupport($this->db, $this->configs, $this->state, ['id' => self::STEP_ID], $user);

@@ -19,7 +19,18 @@ final class PirateBaseSpyMissionTest extends GameTestCase
 {
     // GOLDEN-BEGIN
     private const GOLDEN = [
-        'report' => ['targetUserName' => 'Pirate base', 'stbEnabled' => 0, 'danger' => 35, 'dangerClass' => 'danger', 'smallCargoNeeded' => 2, 'largeCargoNeeded' => 1, 'energy' => 0, 'energyClass' => '', 'spyData' => [900 => [901 => 9000, 902 => 4000, 903 => 2000], 200 => [202 => 5, 203 => 2], 100 => [109 => 4, 110 => 2, 111 => 1]], 'repair_order' => [], 'targetChance' => 0, 'totalShipDefCount' => 7, 'isBattleSim' => true],
+        'report' => ['targetUserName' => 'Pirate base', 'stbEnabled' => 0, 'danger' => 35, 'dangerClass' => 'danger', 'smallCargoNeeded' => 2, 'largeCargoNeeded' => 1, 'energy' => 0, 'energyClass' => '', 'spyData' => [900 => [
+            901 => 9000,
+            902 => 4000,
+            903 => 2000,
+        ], 200 => [
+            202 => 5,
+            203 => 2,
+        ], 100 => [
+            109 => 4,
+            110 => 2,
+            111 => 1,
+        ]], 'repair_order' => [], 'targetChance' => 0, 'totalShipDefCount' => 7, 'isBattleSim' => true],
         'debris' => [0.0, 30000.0],
     ];
     // GOLDEN-END
@@ -30,7 +41,15 @@ final class PirateBaseSpyMissionTest extends GameTestCase
     private function spy(int $probes, string $baseShips, bool $baseExists = true): array
     {
         $resource = $this->elements()->columnMap();
-        [$sender, $senderPlanet] = $this->createPlayer(['spy_tech' => 8, 'military_tech' => 7, 'shield_tech' => 5, 'defence_tech' => 4], [$resource[210] => $probes, 'deuterium' => 1e6]);
+        [$sender, $senderPlanet] = $this->createPlayer([
+            'spy_tech'      => 8,
+            'military_tech' => 7,
+            'shield_tech'   => 5,
+            'defence_tech'  => 4,
+        ], [
+            $resource[210] => $probes,
+            'deuterium'    => 1e6,
+        ]);
         $this->db->insert('INSERT INTO %%PIRATE_BASES%% SET id_owner = 0, universe = 1, galaxy = :g, system = :s, planet_type = 4, metal = 9000, crystal = 4000, deuterium = 2000, ships = :ships;', [
             ':g' => $senderPlanet['galaxy'], ':s' => $senderPlanet['system'] + 1, ':ships' => $baseShips,
         ]);
@@ -74,7 +93,10 @@ final class PirateBaseSpyMissionTest extends GameTestCase
      */
     private function report(array $sender): array
     {
-        $text = (string) $this->db->selectSingle('SELECT m.message_text FROM %%MESSAGES%% m WHERE m.message_owner = :id AND m.message_type = :type ORDER BY m.message_id DESC LIMIT 1;', [':id' => $sender['id'], ':type' => MessageType::SpyReport->value], 'message_text');
+        $text = (string) $this->db->selectSingle('SELECT m.message_text FROM %%MESSAGES%% m WHERE m.message_owner = :id AND m.message_type = :type ORDER BY m.message_id DESC LIMIT 1;', [
+            ':id'   => $sender['id'],
+            ':type' => MessageType::SpyReport->value,
+        ], 'message_text');
         $data = json_decode($text, true);
         unset($data['spyChance'], $data['time'], $data['targetPlanet']);
 
@@ -104,6 +126,9 @@ final class PirateBaseSpyMissionTest extends GameTestCase
         [$sender] = $this->spy(10, '202,5', false);
 
         $this->assertEquals(FLEET_RETURN, $this->db->selectSingle('SELECT status FROM %%FLEETS%% WHERE id = :id;', [':id' => $this->fleetId], 'status'));
-        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%MESSAGES%% WHERE message_owner = :id AND message_type = :t;', [':id' => $sender['id'], ':t' => MessageType::SpyReport->value], 'c'), 'no spy report, only the "base gone" notice');
+        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%MESSAGES%% WHERE message_owner = :id AND message_type = :t;', [
+            ':id' => $sender['id'],
+            ':t'  => MessageType::SpyReport->value,
+        ], 'c'), 'no spy report, only the "base gone" notice');
     }
 }

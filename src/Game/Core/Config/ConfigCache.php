@@ -21,7 +21,7 @@ final class ConfigCache
 
     public function __construct(
         private readonly string $dir,
-        private readonly bool $enabled = true,
+        private readonly bool   $enabled = true,
     ) {}
 
     /** Current generation stamp ('' when none was written yet or the cache is off). */
@@ -85,7 +85,12 @@ final class ConfigCache
         if (!$this->enabled) {
             return;
         }
-        SafeFile::write($this->dir . self::FILE, '<?php return ' . var_export(['stamp' => $stamp, 'fingerprint' => $fingerprint, 'base' => $base, 'data' => $data], true) . ';');
+        SafeFile::write($this->dir . self::FILE, '<?php return ' . var_export([
+            'stamp'       => $stamp,
+            'fingerprint' => $fingerprint,
+            'base'        => $base,
+            'data'        => $data,
+        ], true) . ';');
         if (function_exists('opcache_invalidate')) {
             opcache_invalidate($this->dir . self::FILE, true);
         }

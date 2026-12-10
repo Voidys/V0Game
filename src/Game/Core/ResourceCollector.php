@@ -47,7 +47,12 @@ final class ResourceCollector
         $room = self::room($picked, $capacity);
         $cargo = self::fit(self::wanted($stock, $include, $keepDeuterium, $fuel), (int) floor($room - $fuel));
 
-        return array_sum($cargo) < 1 ? null : ['ships' => $picked, 'cargo' => $cargo, 'capacity' => $room, 'fuel' => $fuel];
+        return array_sum($cargo) < 1 ? null : [
+            'ships'    => $picked,
+            'cargo'    => $cargo,
+            'capacity' => $room,
+            'fuel'     => $fuel,
+        ];
     }
 
     /**

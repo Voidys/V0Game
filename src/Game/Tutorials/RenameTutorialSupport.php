@@ -18,11 +18,11 @@ class RenameTutorialSupport extends AbstractTutorialSupport
      * @param array<mixed> $tutorialStep
      */
     public function __construct(
-        \App\Game\Core\Database $db,
+        \App\Game\Core\Database       $db,
         \App\Game\Core\ConfigRegistry $configs,
-        \App\Game\Core\Singleton $state,
-        array $tutorialStep,
-        array $USER,
+        \App\Game\Core\Singleton      $state,
+        array                         $tutorialStep,
+        array                         $USER,
     ) {
         parent::__construct($db, $configs, $state, $tutorialStep, $USER);
     }
@@ -64,12 +64,12 @@ class RenameTutorialSupport extends AbstractTutorialSupport
             }
 
             $goals[$elementID] = [
-                'name'          => $this->getGoalName($elementID),
-                'ammount'       => $goalRow['ammount'],
-                'owned'         => $owned,
-                'fullfilled'    => $goalRow['ammount'] <= $owned,
-                'skippable'     => $goalRow['skippable'] == 1,
-                'target'        => $this->goalTarget((int) $elementID),
+                'name'       => $this->getGoalName($elementID),
+                'ammount'    => $goalRow['ammount'],
+                'owned'      => $owned,
+                'fullfilled' => $goalRow['ammount'] <= $owned,
+                'skippable'  => $goalRow['skippable'] == 1,
+                'target'     => $this->goalTarget((int) $elementID),
             ];
         }
         return $goals;
@@ -83,9 +83,18 @@ class RenameTutorialSupport extends AbstractTutorialSupport
     protected function goalTarget(int $elementID): ?array
     {
         return match ($elementID) {
-            1 => ['route' => 'game_overview_show', 'params' => []],
-            2 => ['route' => 'game_buddy_list_show', 'params' => []],
-            3 => ['route' => 'game_alliance_show', 'params' => []],
+            1 => [
+                'route'  => 'game_overview_show',
+                'params' => [],
+            ],
+            2 => [
+                'route'  => 'game_buddy_list_show',
+                'params' => [],
+            ],
+            3 => [
+                'route'  => 'game_alliance_show',
+                'params' => [],
+            ],
             default => null,
         };
     }
@@ -155,7 +164,7 @@ class RenameTutorialSupport extends AbstractTutorialSupport
                 $sql = "UPDATE %%USERS_TUTORIAL_GOAL%% SET `fullfilled` = 1 
                     WHERE `userID` = :userID AND `tutorialGoalID` = :tutorialGoalID";
                 $this->db->update($sql, [
-                    ':userID' => $this->user['id'],
+                    ':userID'         => $this->user['id'],
                     ':tutorialGoalID' => $goalRow['id'],
                 ]);
                 $goalRow['fullfilled'] = 1;

@@ -25,9 +25,9 @@ use Exception;
 class SQLDumper
 {
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -129,9 +129,9 @@ class SQLDumper
     {
         $this->setTimelimit();
 
-        $database	= $this->db->getConnectionConfig();
-        $gameVersion	= $this->configs->get()->version;
-        $fp	= fopen($filePath, 'w');
+        $database = $this->db->getConnectionConfig();
+        $gameVersion = $this->configs->get()->version;
+        $fp = fopen($filePath, 'w');
         $this->writeDumpHeader($fp, $database, $gameVersion);
 
         foreach ($dbTables as $dbTable) {
@@ -190,13 +190,13 @@ class SQLDumper
      */
     private function dumpTable($fp, string $dbTable): void
     {
-        $db	= $this->db;
+        $db = $this->db;
 
         fwrite($fp, "--\n-- Table structure for table `{$dbTable}`\n--\n\nDROP TABLE IF EXISTS `{$dbTable}`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;\n\n");
 
-        $createTable	= $db->nativeQuery("SHOW CREATE TABLE `" . $dbTable . "`");
+        $createTable = $db->nativeQuery("SHOW CREATE TABLE `" . $dbTable . "`");
         $createTableSql = isset($createTable['Create Table'])
             ? $createTable['Create Table'] : (
                 #old mysql clients
@@ -214,7 +214,7 @@ class SQLDumper
 
         $sql = "SELECT COUNT(*) as state FROM `" . $dbTable . "`;";
 
-        $count	= $db->nativeQuery($sql);
+        $count = $db->nativeQuery($sql);
         if ($count[0]['state'] == 0) {
             fwrite($fp, "\n\n--\n-- No data for table `{$dbTable}`\n--\n\n");
             return;
@@ -248,32 +248,32 @@ UNLOCK TABLES;
      */
     private function dumpRows($fp, string $dbTable): void
     {
-        $db	= $this->db;
-        $integerTypes	= ['tinyint', 'smallint', 'mediumint', 'int', 'bigint', 'decimal', 'float', 'double', 'real'];
-        $numColumns	= [];
-        $firstRow	= true;
-        $columnsData	= $db->nativeQuery("SHOW COLUMNS FROM `" . $dbTable . "`");
-        $columnNames	= [];
+        $db = $this->db;
+        $integerTypes = ['tinyint', 'smallint', 'mediumint', 'int', 'bigint', 'decimal', 'float', 'double', 'real'];
+        $numColumns = [];
+        $firstRow = true;
+        $columnsData = $db->nativeQuery("SHOW COLUMNS FROM `" . $dbTable . "`");
+        $columnNames = [];
         foreach ($columnsData as $columnData) {
-            $columnNames[]	= $columnData['Field'];
+            $columnNames[] = $columnData['Field'];
             foreach ($integerTypes as $type) {
                 if (strpos($columnData['Type'], $type . '(') !== false) {
-                    $numColumns[]	= $columnData['Field'];
+                    $numColumns[] = $columnData['Field'];
                     break;
                 }
             }
         }
 
-        $insertInto	= "INSERT INTO `{$dbTable}` (`" . implode("`, `", $columnNames) . "`) VALUES\r\n";
+        $insertInto = "INSERT INTO `{$dbTable}` (`" . implode("`, `", $columnNames) . "`) VALUES\r\n";
 
         fwrite($fp, $insertInto);
         $i = 0;
-        $tableData	= $db->select("SELECT * FROM `" . $dbTable . "`");
+        $tableData = $db->select("SELECT * FROM `" . $dbTable . "`");
         foreach ($tableData as $tableRow) {
             $rowData = [];
             $i++;
             if (($i % 50) === 0) {
-                $firstRow	= true;
+                $firstRow = true;
                 fwrite($fp, ";\r\n");
                 fwrite($fp, $insertInto);
             }
@@ -286,9 +286,9 @@ UNLOCK TABLES;
 
             foreach ($tableRow as $colum => $value) {
                 if (in_array($colum, $numColumns)) {
-                    $rowData[]	= $value === null ? 'NULL' : $value;
+                    $rowData[] = $value === null ? 'NULL' : $value;
                 } else {
-                    $rowData[]	= $value === null ? 'NULL' : $db->quote($value);
+                    $rowData[] = $value === null ? 'NULL' : $db->quote($value);
                 }
             }
             fwrite($fp, "(" . implode(", ", $rowData) . ")");

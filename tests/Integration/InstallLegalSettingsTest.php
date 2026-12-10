@@ -31,7 +31,13 @@ final class InstallLegalSettingsTest extends GameTestCase
         $checked = $this->service()->validateLegalSettings([], 'en');
 
         $this->assertNull($checked['error']);
-        $this->assertSame(['privacy_region' => 'eu', 'rules_default' => 'default', 'cookie_consent' => false, 'disclamer_mail' => '', 'disclamer_address' => ''], $checked['values']);
+        $this->assertSame([
+            'privacy_region'    => 'eu',
+            'rules_default'     => 'default',
+            'cookie_consent'    => false,
+            'disclamer_mail'    => '',
+            'disclamer_address' => '',
+        ], $checked['values']);
     }
 
     public function testRejectsUnknownChoices(): void
@@ -43,7 +49,12 @@ final class InstallLegalSettingsTest extends GameTestCase
 
     public function testAppliesTheChoices(): void
     {
-        $checked = $this->service()->validateLegalSettings(['privacy_region' => 'other', 'rules_default' => 'blank', 'disclamer_mail' => 'me@example.com', 'disclamer_address' => 'Street 1'], 'de');
+        $checked = $this->service()->validateLegalSettings([
+            'privacy_region'    => 'other',
+            'rules_default'     => 'blank',
+            'disclamer_mail'    => 'me@example.com',
+            'disclamer_address' => 'Street 1',
+        ], 'de');
         $this->assertNull($checked['error']);
 
         $this->service()->applyLegalSettings($checked['values']);
@@ -58,11 +69,21 @@ final class InstallLegalSettingsTest extends GameTestCase
     {
         $pages = self::container()->get(ContentPages::class);
 
-        $this->service()->applyLegalSettings(['privacy_region' => 'eu', 'rules_default' => 'default', 'disclamer_mail' => '', 'disclamer_address' => '']);
+        $this->service()->applyLegalSettings([
+            'privacy_region'    => 'eu',
+            'rules_default'     => 'default',
+            'disclamer_mail'    => '',
+            'disclamer_address' => '',
+        ]);
         $this->assertStringContainsString('GDPR', $pages->findExact('dataPrivacy', 'en')['content']);
         $this->assertNotSame('', trim($pages->findExact('rules', 'en')['content']));
 
-        $this->service()->applyLegalSettings(['privacy_region' => 'other', 'rules_default' => 'blank', 'disclamer_mail' => '', 'disclamer_address' => '']);
+        $this->service()->applyLegalSettings([
+            'privacy_region'    => 'other',
+            'rules_default'     => 'blank',
+            'disclamer_mail'    => '',
+            'disclamer_address' => '',
+        ]);
         $general = $pages->findExact('dataPrivacy', 'en')['content'];
         $this->assertStringNotContainsString('GDPR', $general);
         $this->assertStringContainsString('plain language', $general);
@@ -71,7 +92,11 @@ final class InstallLegalSettingsTest extends GameTestCase
 
     public function testAdminMailFillsAnEmptyImprintContact(): void
     {
-        $this->service()->applyLegalSettings(['privacy_region' => 'eu', 'rules_default' => 'default', 'disclamer_mail' => '']);
+        $this->service()->applyLegalSettings([
+            'privacy_region' => 'eu',
+            'rules_default'  => 'default',
+            'disclamer_mail' => '',
+        ]);
         $this->service()->createAdmin('imprintadmin', 'Passw0rd!long', 'boss@example.com', 'en');
         $this->assertSame('boss@example.com', $this->stored('disclamer_mail'));
     }
@@ -80,7 +105,10 @@ final class InstallLegalSettingsTest extends GameTestCase
     {
         $this->assertTrue($this->service()->validateGameSettings([], 'en')['values']['update_check']);
         $this->assertNotNull($this->service()->validateGameSettings(['discord_url' => 'javascript:alert(1)'], 'en')['error']);
-        $checked = $this->service()->validateGameSettings(['update_check' => '', 'discord_url' => 'https://discord.gg/abc'], 'en');
+        $checked = $this->service()->validateGameSettings([
+            'update_check' => '',
+            'discord_url'  => 'https://discord.gg/abc',
+        ], 'en');
         $this->assertNull($checked['error']);
 
         $this->service()->applyGameSettings($checked['values']);

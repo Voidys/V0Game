@@ -63,7 +63,7 @@ class NewsController extends AbstractAdminController
         $content = $row['format'] === 'text' ? $html->fromPlainText($row['text']) : $html->rich($row['text']);
 
         return $this->renderEditor($id, [
-            'title' => $row['title'], 'summary' => $row['summary'], 'text' => $content,
+            'title'  => $row['title'], 'summary' => $row['summary'], 'text' => $content,
             'status' => (int) $row['status'], 'pinned' => (int) $row['pinned'], 'date' => (int) $row['date'], 'image' => (string) $row['image'],
         ], null, $this->input()->int('saved') !== 0 ? $LNG['nws_saved'] : null);
     }
@@ -92,7 +92,7 @@ class NewsController extends AbstractAdminController
 
         if ($title === '' || $html->isEmpty($text)) {
             return $this->renderEditor($id, [
-                'title' => $title, 'summary' => $summary, 'text' => $text,
+                'title'  => $title, 'summary' => $summary, 'text' => $text,
                 'status' => $status, 'pinned' => $pinned, 'date' => $date,
             ], $LNG['nws_error_empty']);
         }
@@ -105,7 +105,7 @@ class NewsController extends AbstractAdminController
 
         if ($imageError !== '') {
             return $this->renderEditor($id, [
-                'title' => $title, 'summary' => $summary, 'text' => $text,
+                'title'  => $title, 'summary' => $summary, 'text' => $text,
                 'status' => $status, 'pinned' => $pinned, 'date' => $date, 'image' => $image,
             ], $imageError, $LNG['nws_saved']);
         }
@@ -128,25 +128,25 @@ class NewsController extends AbstractAdminController
         if ($id === 0) {
             $db->insert("INSERT INTO %%NEWS%% (`user`, `date`, `title`, `summary`, `text`, `status`, `pinned`, `updated_at`, `format`) VALUES (:username, :date, :title, :summary, :text, :status, :pinned, :updated, 'html');", [
                 ':username' => $USER['username'],
-                ':date' => $date,
-                ':title' => $title,
-                ':summary' => $summary,
-                ':text' => $text,
-                ':status' => $status,
-                ':pinned' => $pinned,
-                ':updated' => $now,
+                ':date'     => $date,
+                ':title'    => $title,
+                ':summary'  => $summary,
+                ':text'     => $text,
+                ':status'   => $status,
+                ':pinned'   => $pinned,
+                ':updated'  => $now,
             ]);
             $id = (int) $db->lastInsertId();
         } else {
             $db->update("UPDATE %%NEWS%% SET `title` = :title, `summary` = :summary, `text` = :text, `status` = :status, `pinned` = :pinned, `date` = :date, `updated_at` = :updated, `format` = 'html' WHERE `id` = :id LIMIT 1;", [
-                ':title' => $title,
+                ':title'   => $title,
                 ':summary' => $summary,
-                ':text' => $text,
-                ':status' => $status,
-                ':pinned' => $pinned,
-                ':date' => $date,
+                ':text'    => $text,
+                ':status'  => $status,
+                ':pinned'  => $pinned,
+                ':date'    => $date,
                 ':updated' => $now,
-                ':id' => $id,
+                ':id'      => $id,
             ]);
         }
 
@@ -185,7 +185,10 @@ class NewsController extends AbstractAdminController
             }
         }
         if ($image !== $oldImage) {
-            $db->update("UPDATE %%NEWS%% SET `image` = :image WHERE `id` = :id LIMIT 1;", [':image' => $image, ':id' => $id]);
+            $db->update("UPDATE %%NEWS%% SET `image` = :image WHERE `id` = :id LIMIT 1;", [
+                ':image' => $image,
+                ':id'    => $id,
+            ]);
         }
 
         return [$image, $imageError];
@@ -222,8 +225,8 @@ class NewsController extends AbstractAdminController
         $filter = $this->input()->string('filter', 'all');
         $where = match ($filter) {
             'published' => 'WHERE `status` = 1',
-            'drafts' => 'WHERE `status` = 0',
-            default => '',
+            'drafts'    => 'WHERE `status` = 0',
+            default     => '',
         };
         if (!in_array($filter, ['published', 'drafts'], true)) {
             $filter = 'all';
@@ -261,10 +264,10 @@ class NewsController extends AbstractAdminController
     {
         $LNG = $this->state->LNG;
         return $this->render('admin/NewsPage.html.twig', [
-            'editor'      => true,
-            'news_id'     => $id,
-            'nws_head'    => $id ? $LNG->format('nws_head_edit', htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8')) : $LNG['nws_head_create'],
-            'news'        => [
+            'editor'   => true,
+            'news_id'  => $id,
+            'nws_head' => $id ? $LNG->format('nws_head_edit', htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8')) : $LNG['nws_head_create'],
+            'news'     => [
                 'title'   => htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8'),
                 'summary' => htmlspecialchars($data['summary'], ENT_QUOTES, 'UTF-8'),
                 'text'    => htmlspecialchars($data['text'], ENT_QUOTES, 'UTF-8'),
@@ -273,8 +276,8 @@ class NewsController extends AbstractAdminController
                 'date'    => date('Y-m-d\TH:i', $data['date']),
                 'image'   => $data['image'] ?? '',
             ],
-            'newsError'   => $error,
-            'newsNotice'  => $notice,
+            'newsError'  => $error,
+            'newsNotice' => $notice,
         ]);
     }
 

@@ -15,11 +15,32 @@ final class BattleReportScrubTest extends TestCase
     public function testStartStateKeepsOnlyTheWhitelistedFields(): void
     {
         $fleet = [
-            'player' => ['id' => 7, 'username' => 'x', 'military_tech' => 3, 'shield_tech' => 2, 'defence_tech' => 1, 'user_lastip' => '1.2.3.4', 'ip_at_reg' => '1.2.3.4', 'b_tech' => '[]', 'discord_hook' => 'h'],
-            'fleetDetail' => ['id' => 5, 'start_galaxy' => 1, 'start_system' => 2, 'start_planet' => 3, 'start_type' => 1, 'resource_metal' => 10],
+            'player' => [
+                'id'            => 7,
+                'username'      => 'x',
+                'military_tech' => 3,
+                'shield_tech'   => 2,
+                'defence_tech'  => 1,
+                'user_lastip'   => '1.2.3.4',
+                'ip_at_reg'     => '1.2.3.4',
+                'b_tech'        => '[]',
+                'discord_hook'  => 'h',
+            ],
+            'fleetDetail' => [
+                'id'             => 5,
+                'start_galaxy'   => 1,
+                'start_system'   => 2,
+                'start_planet'   => 3,
+                'start_type'     => 1,
+                'resource_metal' => 10,
+            ],
             'unit' => [202 => 5],
         ];
-        $round0 = ['attacker' => ['Roundstats' => []], 'attackers' => [5 => $fleet], 'defenders' => [0 => $fleet]];
+        $round0 = [
+            'attacker'  => ['Roundstats' => []],
+            'attackers' => [5 => $fleet],
+            'defenders' => [0 => $fleet],
+        ];
 
         $scrubbed = BattleHandler::scrubStartState($round0);
 

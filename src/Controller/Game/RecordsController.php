@@ -58,15 +58,15 @@ class RecordsController extends AbstractGameController
         $lastRun = $this->cronjobs()->getLastExecutionTime('statistic');
 
         return $this->render('game/page.records.default.html.twig', [
-            'fleetList'     => $fleetList,
-            'researchList'  => $researchList,
-            'buildList'     => $buildList,
-            'update'        => $lastRun === false
+            'fleetList'    => $fleetList,
+            'researchList' => $researchList,
+            'buildList'    => $buildList,
+            'update'       => $lastRun === false
                 ? '-'
                 : $this->viewHelpers()->formatDate($LNG['php_tdformat'], $lastRun, $USER['timezone']),
-            'userTech'      => $userTechResult,
-            'userBuild'     => $userBuildResult,
-            'firstTimes'    => $firstTimes,
+            'userTech'   => $userTechResult,
+            'userBuild'  => $userBuildResult,
+            'firstTimes' => $firstTimes,
             // hidden staff (authlevel at or above stat_level) set no records: tell them why their own levels may be higher
             'staffExcluded' => (int) $this->configs->get()->stat_level > 0 && (int) $USER['authlevel'] >= (int) $this->configs->get()->stat_level,
         ]);
@@ -91,9 +91,9 @@ class RecordsController extends AbstractGameController
             LEFT JOIN %%USERS_SETTINGS%% settings ON settings.user_id = u.id
             WHERE advu.universe = :universe and advu.statvalue < :one_week_old ORDER BY `statvalue` ASC;";
         $firstTimesResult = $this->db->select($sql, [
-            ':universe'      => $universe,
-            ':one_week_old'  => $this->state->runtime->timestamp - TIME_1_WEEK,
-            ':userId'        => $USER['id'],
+            ':universe'     => $universe,
+            ':one_week_old' => $this->state->runtime->timestamp - TIME_1_WEEK,
+            ':userId'       => $USER['id'],
         ]);
 
         $firstTimes = [];
@@ -102,10 +102,10 @@ class RecordsController extends AbstractGameController
             $text = $statsHandler->getLangKey(strtolower($result['statkey']));
 
             $firstTimes[$result['statkey']] = [
-                'text'      => $text,
-                'name'      => ($result['records_optIn'] === 0 ? '-' : ($result['current_name'] ?: $result['username'])),
-                'ts'        => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $result['statvalue'], $USER['timezone']),
-                'user_ts'   => $result['uservalue'] != null ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $result['uservalue'], $USER['timezone']) : '-',
+                'text'    => $text,
+                'name'    => ($result['records_optIn'] === 0 ? '-' : ($result['current_name'] ?: $result['username'])),
+                'ts'      => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $result['statvalue'], $USER['timezone']),
+                'user_ts' => $result['uservalue'] != null ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $result['uservalue'], $USER['timezone']) : '-',
             ];
         }
 

@@ -66,8 +66,8 @@ final class Contracts extends EngagementFeature
                 }
                 $gains = [
                     ContractKinds::DESTROYED => (int) floor($destroyed / $share),
-                    ContractKinds::RAIDED => (int) floor($loot / $share),
-                    ContractKinds::WINS => $outcome->won === $winCode ? 1 : 0,
+                    ContractKinds::RAIDED    => (int) floor($loot / $share),
+                    ContractKinds::WINS      => $outcome->won === $winCode ? 1 : 0,
                 ];
                 foreach ($open as $kind) {
                     $this->advance($outcome->universe, (int) $userId, $kind, $gains[$kind] ?? 0);
@@ -109,7 +109,13 @@ final class Contracts extends EngagementFeature
             'UPDATE %%ENG_CONTRACTS%% SET `progress` = LEAST(`target`, `progress` + :amount),
                 `completed_at` = IF(`progress` >= `target`, :now, `completed_at`)
             WHERE `user_id` = :user AND `week` = :week AND `kind` = :kind AND `completed_at` IS NULL;',
-            [':amount' => $amount, ':now' => $now, ':user' => $userId, ':week' => Week::key($now), ':kind' => $kind],
+            [
+                ':amount' => $amount,
+                ':now'    => $now,
+                ':user'   => $userId,
+                ':week'   => Week::key($now),
+                ':kind'   => $kind,
+            ],
         );
     }
 
@@ -124,7 +130,10 @@ final class Contracts extends EngagementFeature
             return $this->ready[$userId][1];
         }
         $count = max(1, min(5, (int) $this->setting($universe, 'contracts_count', 3)));
-        $have = (int) $this->db->selectSingle('SELECT COUNT(*) AS anz FROM %%ENG_CONTRACTS%% WHERE `user_id` = :user AND `week` = :week;', [':user' => $userId, ':week' => $week], 'anz');
+        $have = (int) $this->db->selectSingle('SELECT COUNT(*) AS anz FROM %%ENG_CONTRACTS%% WHERE `user_id` = :user AND `week` = :week;', [
+            ':user' => $userId,
+            ':week' => $week,
+        ], 'anz');
         $ok = true;
         if ($have < $count) {
             $player = $this->db->selectSingle(
@@ -164,11 +173,19 @@ final class Contracts extends EngagementFeature
             array_slice($random->shuffleArray($stat), 0, $count - $battleCount),
         ));
         $spare = $random->shuffleArray(ContractKinds::all());
-        $existing = $this->db->select('SELECT `slot`, `kind` FROM %%ENG_CONTRACTS%% WHERE `user_id` = :user AND `week` = :week;', [':user' => $userId, ':week' => $week]);
+        $existing = $this->db->select('SELECT `slot`, `kind` FROM %%ENG_CONTRACTS%% WHERE `user_id` = :user AND `week` = :week;', [
+            ':user' => $userId,
+            ':week' => $week,
+        ]);
         $slots = array_column($existing, 'kind', 'slot');
         $taken = array_values($slots);
         $values = [];
-        $params = [':user' => $userId, ':universe' => $universe, ':week' => $week, ':now' => $now];
+        $params = [
+            ':user'     => $userId,
+            ':universe' => $universe,
+            ':week'     => $week,
+            ':now'      => $now,
+        ];
         foreach ($kinds as $slot => $kind) {
             if (isset($slots[$slot])) {
                 continue;

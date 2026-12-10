@@ -35,17 +35,35 @@ final class RelicBonusTest extends TestCase
             }
         }
 
-        return ['set_code' => $set, 'slot' => $slot, 'rarity' => 3, 'main_stat' => $main, 'main_value' => $value, 'subs' => $subs];
+        return [
+            'set_code'   => $set,
+            'slot'       => $slot,
+            'rarity'     => 3,
+            'main_stat'  => $main,
+            'main_value' => $value,
+            'subs'       => $subs,
+        ];
     }
 
     public function testNoRelicsNoBonus(): void
     {
-        $this->assertSame(['values' => [], 'capped' => [], 'sets' => [], 'production' => []], RelicBonus::compute([], $this->config, 100.0));
+        $this->assertSame([
+            'values'     => [],
+            'capped'     => [],
+            'sets'       => [],
+            'production' => [],
+        ], RelicBonus::compute([], $this->config, 100.0));
     }
 
     public function testStatsOfOneRelicAreSummed(): void
     {
-        $result = RelicBonus::compute([$this->relic('wanderer', 'metal', 2.5, [['stat' => 'metal', 'value' => 0.5], ['stat' => 'energy', 'value' => 1.0]])], $this->config, 100.0);
+        $result = RelicBonus::compute([$this->relic('wanderer', 'metal', 2.5, [[
+            'stat'  => 'metal',
+            'value' => 0.5,
+        ], [
+            'stat'  => 'energy',
+            'value' => 1.0,
+        ]])], $this->config, 100.0);
         $this->assertSame(['metal' => 3.0, 'energy' => 1.0], $result['values']);
     }
 
@@ -137,7 +155,10 @@ final class RelicBonusTest extends TestCase
 
     public function testStatsTheCatalogNoLongerAllowsGiveNothing(): void
     {
-        $relic = $this->relic('deepcore', 'metal', 3.0, [['stat' => 'energy', 'value' => 1.0], ['stat' => 'storage', 'value' => 2.0]]);
+        $relic = $this->relic('deepcore', 'metal', 3.0, [['stat' => 'energy', 'value' => 1.0], [
+            'stat'  => 'storage',
+            'value' => 2.0,
+        ]]);
         unset($this->config['slots'][1]['metal']);
         $this->config['subs']['energy']['slots'] = [2, 3, 4];
         $eff = RelicBonus::effectiveStats($relic, $this->config);

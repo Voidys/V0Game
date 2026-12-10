@@ -14,7 +14,7 @@ final class GameResponseFactory
 {
     public function __construct(
         private readonly \App\Game\Core\ErrorReporter $errorReporter,
-        private readonly \App\Game\Core\Singleton $state,
+        private readonly \App\Game\Core\Singleton     $state,
     ) {}
 
     /**

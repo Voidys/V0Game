@@ -12,13 +12,13 @@ final class LyraBriefing
 {
     /** @var array<string, array{0: string, 1: string, 2: string}> tally key => [icon, text key suffix, link label] in display order */
     private const ROWS = [
-        'attacks' => ['shield-alert', 'attacks', 'overview'],
-        'battles' => ['swords', 'battles', 'messages'],
+        'attacks'     => ['shield-alert', 'attacks', 'overview'],
+        'battles'     => ['swords', 'battles', 'messages'],
         'expeditions' => ['compass', 'expeditions', 'messages'],
-        'fleets' => ['rocket', 'fleets', 'messages'],
-        'builds' => ['hammer', 'builds', 'buildings'],
-        'research' => ['flask-conical', 'research', 'research'],
-        'resources' => ['package', 'resources', 'resources'],
+        'fleets'      => ['rocket', 'fleets', 'messages'],
+        'builds'      => ['hammer', 'builds', 'buildings'],
+        'research'    => ['flask-conical', 'research', 'research'],
+        'resources'   => ['package', 'resources', 'resources'],
     ];
 
     /** @var array<string, string> link label => route */
@@ -45,7 +45,11 @@ final class LyraBriefing
             $rows[] = [
                 'icon' => $icon,
                 'text' => sprintf($text('lyra_ui_briefing_' . $suffix), $shown),
-                'link' => ['route' => self::ROUTES[$label], 'params' => [], 'label' => $label],
+                'link' => [
+                    'route'  => self::ROUTES[$label],
+                    'params' => [],
+                    'label'  => $label,
+                ],
             ];
         }
 

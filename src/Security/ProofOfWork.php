@@ -33,7 +33,7 @@ final class ProofOfWork
     public const REASON_REPLAY = 'replay';
 
     public function __construct(
-        private readonly string $secret,
+        private readonly string         $secret,
         private readonly CacheInterface $cache,
     ) {}
 
@@ -53,11 +53,11 @@ final class ProofOfWork
         $challenge = hash('sha256', $salt . random_int(0, $maxNumber));
 
         return [
-            'salt' => $salt,
+            'salt'      => $salt,
             'challenge' => $challenge,
             'signature' => $this->sign($salt, $challenge),
             'maxnumber' => $maxNumber,
-            'wait' => $minSeconds,
+            'wait'      => $minSeconds,
         ];
     }
 

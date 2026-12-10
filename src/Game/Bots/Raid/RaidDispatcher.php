@@ -25,10 +25,10 @@ class RaidDispatcher
     use GameUtilities;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly RaidPlanner $planner,
+        private readonly Singleton      $state,
+        private readonly RaidPlanner    $planner,
     ) {}
 
     /**
@@ -47,28 +47,73 @@ class RaidDispatcher
      */
     public function send(BotActions $ctx, array &$planet, array $fleet, int $mission, int $targetPlanetId, int $targetUserId, array $cargo = [], int $speedSetting = 10, int $group = 0, int $targetType = 1): array
     {
-        $cargo = [RESOURCE_METAL => floor((float) ($cargo[RESOURCE_METAL] ?? 0)), RESOURCE_CRYSTAL => floor((float) ($cargo[RESOURCE_CRYSTAL] ?? 0)), RESOURCE_DEUT => floor((float) ($cargo[RESOURCE_DEUT] ?? 0))];
+        $cargo = [
+            RESOURCE_METAL   => floor((float) ($cargo[RESOURCE_METAL] ?? 0)),
+            RESOURCE_CRYSTAL => floor((float) ($cargo[RESOURCE_CRYSTAL] ?? 0)),
+            RESOURCE_DEUT    => floor((float) ($cargo[RESOURCE_DEUT] ?? 0)),
+        ];
         $refusal = $this->refusal($ctx, $planet, $fleet, $mission, $targetPlanetId, $targetUserId, $group, $targetType);
         if (is_string($refusal)) {
-            return ['ok' => false, 'reason' => $refusal, 'id' => 0, 'arrival' => 0, 'duration' => 0, 'consumption' => 0.0];
+            return $this->sendRefused($refusal);
         }
         [$targetPlanet] = $refusal;
 
         $flight = $this->planner->flight($ctx, $planet, $fleet, (int) $targetPlanet['galaxy'], (int) $targetPlanet['system'], (int) $targetPlanet['planet'], max(1, min(10, $speedSetting)));
-        $no = static fn(string $reason): array => ['ok' => false, 'reason' => $reason, 'id' => 0, 'arrival' => 0, 'duration' => 0, 'consumption' => 0.0];
         $cargoRefusal = $this->cargoRefusal($planet, $fleet, $cargo, $flight);
         if ($cargoRefusal !== null) {
-            return $no($cargoRefusal);
+            return $this->sendRefused($cargoRefusal);
         }
 
         $arrival = (int) (floor($flight['duration']) + $this->state->runtime->timestamp);
         if ($group > 0) {
             $arrival = $this->groupArrival($group, $arrival);
             if ($arrival === 0) {
-                return $no('would not arrive with the group');
+                return $this->sendRefused('would not arrive with the group');
             }
         }
-        $id = $this->fleetFunctions()->sendFleet(
+        $id = $this->dispatchFleet($ctx, $planet, $fleet, $mission, $targetUserId, $targetPlanetId, $targetPlanet, $targetType, $cargo, $arrival, $flight, $group);
+
+        $this->deductFromPlanet($planet, $fleet, $cargo, $flight['consumption']);
+
+        return [
+            'ok'          => true,
+            'reason'      => '',
+            'id'          => $id,
+            'arrival'     => $arrival,
+            'duration'    => $flight['duration'],
+            'consumption' => $flight['consumption'],
+        ];
+    }
+
+    /**
+     * Builds a refused dispatch result for send().
+     *
+     * @return array{ok: false, reason: string, id: int, arrival: int, duration: int, consumption: float}
+     */
+    private function sendRefused(string $reason): array
+    {
+        return [
+            'ok'          => false,
+            'reason'      => $reason,
+            'id'          => 0,
+            'arrival'     => 0,
+            'duration'    => 0,
+            'consumption' => 0.0,
+        ];
+    }
+
+    /**
+     * Calls FleetFunctions::sendFleet() with the resolved coordinates, cargo, arrival time and fuel consumption.
+     *
+     * @param array<string, mixed> $planet
+     * @param array<int, int> $fleet
+     * @param array<string, mixed> $targetPlanet
+     * @param array<int, int|float> $cargo
+     * @param array<string, mixed> $flight
+     */
+    private function dispatchFleet(BotActions $ctx, array $planet, array $fleet, int $mission, int $targetUserId, int $targetPlanetId, array $targetPlanet, int $targetType, array $cargo, int $arrival, array $flight, int $group): int
+    {
+        return $this->fleetFunctions()->sendFleet(
             $fleet,
             $mission,
             (int) $ctx->user['id'],
@@ -92,10 +137,6 @@ class RaidDispatcher
             0,
             $flight['consumption'],
         );
-
-        $this->deductFromPlanet($planet, $fleet, $cargo, $flight['consumption']);
-
-        return ['ok' => true, 'reason' => '', 'id' => $id, 'arrival' => $arrival, 'duration' => $flight['duration'], 'consumption' => $flight['consumption']];
     }
 
     /**
@@ -168,24 +209,57 @@ class RaidDispatcher
      */
     public function sendMissiles(BotActions $ctx, array &$planet, int $count, int $primaryTarget, int $targetPlanetId, int $targetUserId): array
     {
-        $no = static fn(string $reason): array => ['ok' => false, 'reason' => $reason, 'id' => 0, 'arrival' => 0];
         $e = $this->elements();
         if (!$this->viewHelpers()->isModuleAvailable(MODULE_MISSILEATTACK)) {
-            return $no('missile attacks are off');
+            return $this->missileRefused('missile attacks are off');
         }
         $refusal = $this->refusal($ctx, $planet, [INTERPLANETARY_MISSILE => $count], Mission::Missile->value, $targetPlanetId, $targetUserId);
         if (is_string($refusal)) {
-            return $no($refusal);
+            return $this->missileRefused($refusal);
         }
         [$target] = $refusal;
         if ((int) $planet[$e->column(SILO)] < 4 || (int) $ctx->user[$e->column(117)] < 1) {
-            return $no('no silo level 4 or no impulse drive');
+            return $this->missileRefused('no silo level 4 or no impulse drive');
         }
         if ((int) $target['galaxy'] !== (int) $planet['galaxy'] || (int) $target['planet_type'] !== 1 || !$this->fleetFunctions()->inMissileRange($planet, $target, (int) $ctx->user[$e->column(117)])) {
-            return $no('target out of missile range');
+            return $this->missileRefused('target out of missile range');
         }
         $arrival = $this->state->runtime->timestamp + (int) $this->fleetFunctions()->getMIPDuration((int) $planet['system'], (int) $target['system']);
-        $id = $this->fleetFunctions()->sendFleet(
+        $id = $this->dispatchMissiles($ctx, $planet, $count, $primaryTarget, $targetPlanetId, $targetUserId, $target, $arrival);
+        $planet[$e->column(INTERPLANETARY_MISSILE)] -= $count;
+
+        return [
+            'ok'      => true,
+            'reason'  => '',
+            'id'      => $id,
+            'arrival' => $arrival,
+        ];
+    }
+
+    /**
+     * Builds a refused launch result for sendMissiles().
+     *
+     * @return array{ok: false, reason: string, id: int, arrival: int}
+     */
+    private function missileRefused(string $reason): array
+    {
+        return [
+            'ok'      => false,
+            'reason'  => $reason,
+            'id'      => 0,
+            'arrival' => 0,
+        ];
+    }
+
+    /**
+     * Dispatches interplanetary missiles via FleetFunctions::sendFleet().
+     *
+     * @param array<string, mixed> $planet
+     * @param array<string, mixed> $target
+     */
+    private function dispatchMissiles(BotActions $ctx, array $planet, int $count, int $primaryTarget, int $targetPlanetId, int $targetUserId, array $target, int $arrival): int
+    {
+        return $this->fleetFunctions()->sendFleet(
             [INTERPLANETARY_MISSILE => $count],
             Mission::Missile->value,
             (int) $ctx->user['id'],
@@ -208,9 +282,6 @@ class RaidDispatcher
             $primaryTarget,
             1,
         );
-        $planet[$e->column(INTERPLANETARY_MISSILE)] -= $count;
-
-        return ['ok' => true, 'reason' => '', 'id' => $id, 'arrival' => $arrival];
     }
 
     /**
@@ -291,7 +362,14 @@ class RaidDispatcher
     private function missionRefusal(BotActions $ctx, array $fleet, int $mission, array $target, array $targetUser, bool $own = false, int $group = 0, int $targetType = 1): ?string
     {
         $user = $ctx->user;
-        $info = ['galaxy' => $target['galaxy'], 'system' => $target['system'], 'planet' => $target['planet'], 'planettype' => $targetType === 2 ? 2 : (int) $target['planet_type'], 'IsAKS' => $group, 'Ship' => $fleet];
+        $info = [
+            'galaxy'     => $target['galaxy'],
+            'system'     => $target['system'],
+            'planet'     => $target['planet'],
+            'planettype' => $targetType === 2 ? 2 : (int) $target['planet_type'],
+            'IsAKS'      => $group,
+            'Ship'       => $fleet,
+        ];
         if ($mission !== Mission::Missile->value) { // missiles are no fleet mission of the selector
             $available = $this->fleetFunctions()->getFleetMissions($user, $info, $target);
             if (!in_array($mission, $available['MissionSelector'], true)) {

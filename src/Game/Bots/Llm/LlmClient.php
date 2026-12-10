@@ -17,15 +17,15 @@ class LlmClient
 
     /** Used when no base URL is stored or entered. */
     public const DEFAULT_BASE_URLS = [
-        'openai'      => 'https://api.openai.com/v1',
-        'claude'      => 'https://api.anthropic.com/v1',
-        'deepseek'    => 'https://api.deepseek.com',
-        'openrouter'  => 'https://openrouter.ai/api/v1',
-        'groq'        => 'https://api.groq.com/openai/v1',
-        'gemini'      => 'https://generativelanguage.googleapis.com/v1beta/openai',
-        'mistral'     => 'https://api.mistral.ai/v1',
-        'cloudflare'  => 'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',
-        'ollama'      => 'http://localhost:11434/v1',
+        'openai'     => 'https://api.openai.com/v1',
+        'claude'     => 'https://api.anthropic.com/v1',
+        'deepseek'   => 'https://api.deepseek.com',
+        'openrouter' => 'https://openrouter.ai/api/v1',
+        'groq'       => 'https://api.groq.com/openai/v1',
+        'gemini'     => 'https://generativelanguage.googleapis.com/v1beta/openai',
+        'mistral'    => 'https://api.mistral.ai/v1',
+        'cloudflare' => 'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',
+        'ollama'     => 'http://localhost:11434/v1',
     ];
 
     /** Self-hosted provider: no API key needed, private/LAN addresses allowed. */
@@ -40,15 +40,15 @@ class LlmClient
      * @param int $timeout total request time in seconds (connect/idle timeout is min(8, $timeout))
      */
     public function __construct(
-        private readonly Database $db,
+        private readonly Database            $db,
         private readonly HttpClientInterface $httpClient,
-        private readonly string $provider,
-        private readonly string $apiKey,
-        private readonly string $model,
-        private string $baseUrl,
-        private readonly string $referer = 'https://v0game.local/',
-        private readonly ?LlmUrlGuard $guard = null,
-        private readonly int $timeout = self::TIMEOUT_DEFAULT,
+        private readonly string              $provider,
+        private readonly string              $apiKey,
+        private readonly string              $model,
+        private          string              $baseUrl,
+        private readonly string              $referer = 'https://v0game.local/',
+        private readonly ?LlmUrlGuard        $guard   = null,
+        private readonly int                 $timeout = self::TIMEOUT_DEFAULT,
     ) {
         if (trim($this->baseUrl) === '') {
             $this->baseUrl = self::DEFAULT_BASE_URLS[$provider] ?? '';
@@ -80,12 +80,12 @@ class LlmClient
 
         try {
             $response = $this->httpClient->request('POST', $url, [
-                'headers' => $headers,
-                'body' => json_encode($body),
-                'timeout' => (float) min(8, $this->timeout), // connect / idle
-                'max_duration' => (float) $this->timeout,
+                'headers'       => $headers,
+                'body'          => json_encode($body),
+                'timeout'       => (float) min(8, $this->timeout), // connect / idle
+                'max_duration'  => (float) $this->timeout,
                 'max_redirects' => 0,
-                'resolve' => [$target['host'] => $target['ips'][0]],
+                'resolve'       => [$target['host'] => $target['ips'][0]],
             ]);
             $status = $response->getStatusCode();
             $raw = $response->getContent(false);
@@ -159,17 +159,21 @@ class LlmClient
     private function buildRequest(string $system, string $prompt, int $maxTokens): array
     {
         $base = rtrim($this->baseUrl, '/');
-        $headers = ['Content-Type' => 'application/json', 'Accept' => 'application/json', 'User-Agent' => self::USER_AGENT];
+        $headers = [
+            'Content-Type' => 'application/json',
+            'Accept'       => 'application/json',
+            'User-Agent'   => self::USER_AGENT,
+        ];
 
         if ($this->provider === 'claude') {
             $url = $base . '/messages';
             $headers['x-api-key'] = $this->apiKey;
             $headers['anthropic-version'] = '2023-06-01';
             $body = [
-                'model' => $this->model,
+                'model'      => $this->model,
                 'max_tokens' => $maxTokens,
-                'system' => $system,
-                'messages' => [['role' => 'user', 'content' => $prompt]],
+                'system'     => $system,
+                'messages'   => [['role' => 'user', 'content' => $prompt]],
             ];
         } else {
             $url = $base . '/chat/completions';
@@ -181,7 +185,7 @@ class LlmClient
                 $headers['X-Title'] = 'V0Game';
             }
             $body = [
-                'model' => $this->model,
+                'model'    => $this->model,
                 'messages' => [
                     ['role' => 'system', 'content' => $system],
                     ['role' => 'user', 'content' => $prompt],
@@ -241,7 +245,12 @@ class LlmClient
     public function test(): array
     {
         $start = microtime(true);
-        $result = ['ok' => false, 'message' => '', 'response' => '', 'latency_ms' => 0];
+        $result = [
+            'ok'         => false,
+            'message'    => '',
+            'response'   => '',
+            'latency_ms' => 0,
+        ];
         try {
             $result['response'] = $this->complete('You are a connectivity test.', 'Reply with exactly the word: pong', 512);
             $result['ok'] = $result['response'] !== '';
@@ -254,10 +263,10 @@ class LlmClient
         $this->db->update(
             'UPDATE %%BOT_LLM_PROVIDERS%% SET last_test_at = :t, last_test_ok = :ok, last_test_message = :m WHERE provider = :p;',
             [
-                ':t' => time(),
+                ':t'  => time(),
                 ':ok' => $result['ok'] ? 1 : 0,
-                ':m' => mb_substr($result['message'], 0, 255),
-                ':p' => $this->provider,
+                ':m'  => mb_substr($result['message'], 0, 255),
+                ':p'  => $this->provider,
             ],
         );
 

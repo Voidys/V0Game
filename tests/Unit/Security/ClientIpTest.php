@@ -47,7 +47,10 @@ final class ClientIpTest extends TestCase
 
     public function testForwardingHeadersAreIgnoredWithoutTrustedProxies(): void
     {
-        $request = $this->request('203.0.113.9', ['X-Forwarded-For' => '198.51.100.7', 'Client-IP' => '198.51.100.8']);
+        $request = $this->request('203.0.113.9', [
+            'X-Forwarded-For' => '198.51.100.7',
+            'Client-IP'       => '198.51.100.8',
+        ]);
 
         self::assertSame('203.0.113.9', $this->ipFor($request));
     }

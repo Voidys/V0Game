@@ -3769,12 +3769,6 @@ parameters:
 			path: src/Game/Support/functions.php
 
 		-
-			message: '#^Function getAllPlanetPictures\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/Game/Support/planet_data.php
-
-		-
 			message: '#^Variable \$database might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1
@@ -3967,7 +3961,7 @@ parameters:
 			path: tests/Integration/BattleMissionTest.php
 
 		-
-			message: '#^Method App\\Game\\Missions\\MissionCaseDestruction@anonymous/tests/Integration/BattleMissionTest\.php\:148\:\:__construct\(\) has parameter \$fleet with no value type specified in iterable type array\.$#'
+			message: '#^Method App\\Game\\Missions\\MissionCaseDestruction@anonymous/tests/Integration/BattleMissionTest\.php\:214\:\:__construct\(\) has parameter \$fleet with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Integration/BattleMissionTest.php
@@ -4021,25 +4015,25 @@ parameters:
 			path: tests/Integration/FleetEventIsolationTest.php
 
 		-
-			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:53\:\:__construct\(\) has parameter \$configs with no type specified\.$#'
+			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:63\:\:__construct\(\) has parameter \$configs with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/Integration/FleetEventIsolationTest.php
 
 		-
-			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:53\:\:__construct\(\) has parameter \$db with no type specified\.$#'
+			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:63\:\:__construct\(\) has parameter \$db with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/Integration/FleetEventIsolationTest.php
 
 		-
-			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:53\:\:__construct\(\) has parameter \$reports with no value type specified in iterable type array\.$#'
+			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:63\:\:__construct\(\) has parameter \$reports with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
 			path: tests/Integration/FleetEventIsolationTest.php
 
 		-
-			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:53\:\:__construct\(\) has parameter \$state with no type specified\.$#'
+			message: '#^Method App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:63\:\:__construct\(\) has parameter \$state with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
 			path: tests/Integration/FleetEventIsolationTest.php
@@ -4069,7 +4063,7 @@ parameters:
 			path: tests/Integration/FleetEventIsolationTest.php
 
 		-
-			message: '#^Property App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:53\:\:\$reports is never read, only written\.$#'
+			message: '#^Property App\\Game\\Core\\ErrorReporter@anonymous/tests/Integration/FleetEventIsolationTest\.php\:63\:\:\$reports is never read, only written\.$#'
 			identifier: property.onlyWritten
 			count: 1
 			path: tests/Integration/FleetEventIsolationTest.php

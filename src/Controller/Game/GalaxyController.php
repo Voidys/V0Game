@@ -87,10 +87,10 @@ class GalaxyController extends AbstractGameController
         $e = $this->elements();
         $LNG = $this->state->LNG;
 
-        $galaxyRows	= new GalaxyRows($this->db, $this->configs, $this->state);
+        $galaxyRows = new GalaxyRows($this->db, $this->configs, $this->state);
         $galaxyRows->setGalaxy($galaxy);
         $galaxyRows->setSystem($system);
-        $Result	= $galaxyRows->getGalaxyData();
+        $Result = $galaxyRows->getGalaxyData();
 
         $recyclerCount = 0;
         $recyclerCapacity = 0;
@@ -103,29 +103,29 @@ class GalaxyController extends AbstractGameController
         }
 
         return [
-            'GalaxyRows'				=> $Result,
-            'pirateBase'                => $this->pirateBaseIn($galaxy, $system),
-            'mapContent'                => $this->mapContentIn($galaxy, $system),
-            'colonizable'               => $this->colonizablePositions($Result, $config),
-            'planetcount'				=> $LNG->format('gl_populed_planets', count($Result)),
-            'galaxy'					=> $galaxy,
-            'system'					=> $system,
-            'planet'					=> '',
-            'type'						=> null, // never set in this page (the former variable was undefined)
-            'maxfleetcount'				=> $this->fleetFunctions()->getCurrentFleets($USER['id']),
-            'fleetmax'					=> $this->fleetFunctions()->getMaxFleetSlots($USER),
-            'currentmip'				=> $this->state->PLANET[$e->column(INTERPLANETARY_MISSILE)],
-            'recyclers'   				=> $recyclerCount,
-            'spyprobes'   				=> $this->state->PLANET[$e->column(SHIP_PROBE)],
-            'settings_fleetactions'		=> $USER['settings_fleetactions'],
-            'planet_type' 				=> $this->state->PLANET['planet_type'],
-            'max_planets'               => $config->max_planets,
-            'missileSelector'			=> $this->missileSelector(),
-            'hiddenDebris'				=> $e->cost(SHIP_PROBE)->metalCrystal() * ($config->fleet_debris_percentage / 100),
-            'ShortStatus'				=> $this->shortStatusLabels(),
-            'duration'                  => $this->fleetFunctions()->getMIPDuration($this->state->PLANET['system'], $system),
-            'enablePlanetStyles'        => $USER['enable_planet_styles'],
-            'planetDataNew'             => $this->planetManager()->getPlanetDataPlanetConfig(),
+            'GalaxyRows'            => $Result,
+            'pirateBase'            => $this->pirateBaseIn($galaxy, $system),
+            'mapContent'            => $this->mapContentIn($galaxy, $system),
+            'colonizable'           => $this->colonizablePositions($Result, $config),
+            'planetcount'           => $LNG->format('gl_populed_planets', count($Result)),
+            'galaxy'                => $galaxy,
+            'system'                => $system,
+            'planet'                => '',
+            'type'                  => null, // never set in this page (the former variable was undefined)
+            'maxfleetcount'         => $this->fleetFunctions()->getCurrentFleets($USER['id']),
+            'fleetmax'              => $this->fleetFunctions()->getMaxFleetSlots($USER),
+            'currentmip'            => $this->state->PLANET[$e->column(INTERPLANETARY_MISSILE)],
+            'recyclers'             => $recyclerCount,
+            'spyprobes'             => $this->state->PLANET[$e->column(SHIP_PROBE)],
+            'settings_fleetactions' => $USER['settings_fleetactions'],
+            'planet_type'           => $this->state->PLANET['planet_type'],
+            'max_planets'           => $config->max_planets,
+            'missileSelector'       => $this->missileSelector(),
+            'hiddenDebris'          => $e->cost(SHIP_PROBE)->metalCrystal() * ($config->fleet_debris_percentage / 100),
+            'ShortStatus'           => $this->shortStatusLabels(),
+            'duration'              => $this->fleetFunctions()->getMIPDuration($this->state->PLANET['system'], $system),
+            'enablePlanetStyles'    => $USER['enable_planet_styles'],
+            'planetDataNew'         => $this->planetManager()->getPlanetDataPlanetConfig(),
         ];
     }
 
@@ -139,15 +139,15 @@ class GalaxyController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         return [
-            'vacation'					=> $LNG['gl_short_vacation'],
-            'banned'					=> $LNG['gl_short_ban'],
-            'inactive'					=> $LNG['gl_short_inactive'],
-            'longinactive'				=> $LNG['gl_short_long_inactive'],
-            'noob'						=> $LNG['gl_short_newbie'],
-            'strong'					=> $LNG['gl_short_strong'],
-            'enemy'						=> $LNG['gl_short_enemy'],
-            'friend'					=> $LNG['gl_short_friend'],
-            'member'					=> $LNG['gl_short_member'],
+            'vacation'     => $LNG['gl_short_vacation'],
+            'banned'       => $LNG['gl_short_ban'],
+            'inactive'     => $LNG['gl_short_inactive'],
+            'longinactive' => $LNG['gl_short_long_inactive'],
+            'noob'         => $LNG['gl_short_newbie'],
+            'strong'       => $LNG['gl_short_strong'],
+            'enemy'        => $LNG['gl_short_enemy'],
+            'friend'       => $LNG['gl_short_friend'],
+            'member'       => $LNG['gl_short_member'],
         ];
     }
 
@@ -159,32 +159,32 @@ class GalaxyController extends AbstractGameController
      */
     private function requestedSystem(object $config): array
     {
-        $galaxyLeft		= $this->input()->string('galaxyLeft');
-        $galaxyRight	= $this->input()->string('galaxyRight');
-        $systemLeft		= $this->input()->string('systemLeft');
-        $systemRight	= $this->input()->string('systemRight');
-        $galaxy			= min(max($this->input()->int('galaxy', (int) $this->state->PLANET['galaxy']), 1), $config->max_galaxy);
-        $system			= min(max($this->input()->int('system', (int) $this->state->PLANET['system']), 1), $config->max_system);
+        $galaxyLeft = $this->input()->string('galaxyLeft');
+        $galaxyRight = $this->input()->string('galaxyRight');
+        $systemLeft = $this->input()->string('systemLeft');
+        $systemRight = $this->input()->string('systemRight');
+        $galaxy = min(max($this->input()->int('galaxy', (int) $this->state->PLANET['galaxy']), 1), $config->max_galaxy);
+        $system = min(max($this->input()->int('system', (int) $this->state->PLANET['system']), 1), $config->max_system);
 
         if (!empty($galaxyLeft)) {
-            $galaxy	= $galaxy - 1;
+            $galaxy = $galaxy - 1;
             if ($galaxy < 1) {
                 $galaxy = $config->max_galaxy;
             }
         } elseif (!empty($galaxyRight)) {
-            $galaxy	= $galaxy + 1;
+            $galaxy = $galaxy + 1;
             if ($galaxy > $config->max_galaxy) {
                 $galaxy = 1;
             }
         }
 
         if (!empty($systemLeft)) {
-            $system	= $system - 1;
+            $system = $system - 1;
             if ($system < 1) {
                 $system = $config->max_system;
             }
         } elseif (!empty($systemRight)) {
-            $system	= $system + 1;
+            $system = $system + 1;
             if ($system > $config->max_system) {
                 $system = 1;
             }
@@ -206,8 +206,8 @@ class GalaxyController extends AbstractGameController
             if ($this->state->PLANET['deuterium'] < $config->deuterium_cost_galaxy) {
                 $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkGalaxyAchievements($USER['id']));
                 return $this->messageResponse($LNG['gl_no_deuterium_to_view_galaxy'], [[
-                    'label'	=> $LNG['sys_back'],
-                    'url'	=> $this->router->generate('game_galaxy_show'),
+                    'label' => $LNG['sys_back'],
+                    'url'   => $this->router->generate('game_galaxy_show'),
                 ]]);
             } else {
                 $resources = [RESOURCE_DEUT => $config->deuterium_cost_galaxy];
@@ -228,9 +228,9 @@ class GalaxyController extends AbstractGameController
     private function missileSelector(): array
     {
         $LNG = $this->state->LNG;
-        $targetDefensive    = $this->elements()->ids('defense');
-        $targetDefensive[]	= INTERCEPTOR_MISSILE;
-        $missileSelector[0]	= $LNG['gl_all_defenses'];
+        $targetDefensive = $this->elements()->ids('defense');
+        $targetDefensive[] = INTERCEPTOR_MISSILE;
+        $missileSelector[0] = $LNG['gl_all_defenses'];
         foreach ($targetDefensive as $Element) {
             $missileSelector[$Element] = $LNG['tech'][$Element];
         }
@@ -282,15 +282,15 @@ class GalaxyController extends AbstractGameController
         foreach ($targets->inSystem($this->universe()->current(), $galaxy, $system) as $slot => $row) {
             $derelict = (int) $row['kind'] === NpcTargets::KIND_DERELICT;
             $content[$slot] = [
-                'id' => (int) $row['id'],
-                'kind' => (int) $row['kind'],
-                'der_metal' => (float) $row['der_metal'],
+                'id'          => (int) $row['id'],
+                'kind'        => (int) $row['kind'],
+                'der_metal'   => (float) $row['der_metal'],
                 'der_crystal' => (float) $row['der_crystal'],
-                'hp_percent' => $row['hp_percent'],
+                'hp_percent'  => $row['hp_percent'],
                 'min_players' => (int) ($row['min_players'] ?? 0),
-                'hours_left' => max(0, (int) ceil(($row['expires_at'] - $this->state->runtime->timestamp) / 3600)),
-                'image' => $THEME->asset($derelict ? 'planeten/debris.jpg' : 'planeten/pirate_base.jpg'),
-                'missions' => [
+                'hours_left'  => max(0, (int) ceil(($row['expires_at'] - $this->state->runtime->timestamp) / 3600)),
+                'image'       => $THEME->asset($derelict ? 'planeten/debris.jpg' : 'planeten/pirate_base.jpg'),
+                'missions'    => [
                     20 => !$derelict && $view->isModuleAvailable(MODULE_MISSION_ATTACK),
                     21 => !$derelict && $view->isModuleAvailable(MODULE_MISSION_SPY),
                 ],
@@ -314,9 +314,9 @@ class GalaxyController extends AbstractGameController
             $sql = "SELECT `id`, `planet_type` as 'type', `der_metal` as 'metal', `der_crystal` as 'crystal' FROM %%PIRATE_BASES%% 
                 WHERE `galaxy` = :galaxy AND `system` = :system AND `id_owner` = :userId";
             $pirateBase = $this->db->selectSingle($sql, [
-                ':galaxy'   => $galaxy,
-                ':system'   => $system,
-                ':userId'   => $this->state->USER['id'],
+                ':galaxy' => $galaxy,
+                ':system' => $system,
+                ':userId' => $this->state->USER['id'],
             ]);
 
             if (!empty($pirateBase)) {

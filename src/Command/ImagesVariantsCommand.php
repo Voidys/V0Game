@@ -27,7 +27,7 @@ final class ImagesVariantsCommand extends Command
     public function __construct(
         private readonly ImageProcessor $images,
         #[Autowire('%kernel.project_dir%/public')]
-        private readonly string $publicDir,
+        private readonly string         $publicDir,
     ) {
         parent::__construct();
     }

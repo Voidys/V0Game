@@ -69,9 +69,9 @@ class AllianceController extends AbstractGameController
     private function exitWith(AllianceException $exit): Response
     {
         return match ($exit->kind) {
-            AllianceException::HOME => $this->redirectToHome(),
+            AllianceException::HOME     => $this->redirectToHome(),
             AllianceException::REDIRECT => $this->redirectToRoute($exit->payload),
-            AllianceException::MESSAGE => $this->messageResponse($exit->payload, array_map(
+            AllianceException::MESSAGE  => $this->messageResponse($exit->payload, array_map(
                 fn(array $button): array => ['url' => $this->router->generate($button['url'])] + $button,
                 $exit->buttons,
             )),
@@ -97,7 +97,7 @@ class AllianceController extends AbstractGameController
             $this->rights = $this->alliance()->repository()->rightsOf($USER, $this->allianceData);
 
             $this->assign([
-                'rights' => $this->rights,
+                'rights'        => $this->rights,
                 'AllianceOwner' => $this->allianceData['ally_owner'] == $USER['id'],
             ]);
         }
@@ -224,7 +224,7 @@ class AllianceController extends AbstractGameController
 
         return $this->messageResponse(AllianceText::html($LNG, 'al_request_confirmation_message'), [[
             'label' => $LNG['al_ok'],
-            'url' => $this->router->generate('game_overview_show'),
+            'url'   => $this->router->generate('game_overview_show'),
         ]]);
     }
 
@@ -240,8 +240,8 @@ class AllianceController extends AbstractGameController
         }
 
         return $this->render('game/page.alliance.apply.html.twig', [
-            'allyid' => $allianceId,
-            'applytext' => $allianceResult['ally_request'],
+            'allyid'           => $allianceId,
+            'applytext'        => $allianceResult['ally_request'],
             'al_write_request' => AllianceText::html($LNG, 'al_write_request', $allianceResult['ally_tag']),
         ]);
     }
@@ -261,7 +261,7 @@ class AllianceController extends AbstractGameController
 
         return $this->messageResponse(AllianceText::html($LNG, 'al_request_deleted', $allyTag), [[
             'label' => $LNG['sys_forward'],
-            'url' => $this->router->generate('game_alliance_show'),
+            'url'   => $this->router->generate('game_alliance_show'),
         ]]);
     }
 
@@ -301,7 +301,7 @@ class AllianceController extends AbstractGameController
 
         return $this->messageResponse(AllianceText::html($LNG, 'al_created', $label), [[
             'label' => $LNG['sys_forward'],
-            'url' => $this->router->generate('game_alliance_show'),
+            'url'   => $this->router->generate('game_alliance_show'),
         ]]);
     }
 
@@ -330,7 +330,10 @@ class AllianceController extends AbstractGameController
 
         $wars = (new \App\Game\Engagement\Wars\AllianceWars($this->db, $this->configs, $this->state))->summaryFor((int) $this->allianceData['id'], (int) $this->state->USER['universe']);
 
-        return $this->render('game/page.alliance.home.html.twig', $this->alliance()->pages()->home($this->allianceData) + ['activity' => $activity, 'allianceWars' => $wars]);
+        return $this->render('game/page.alliance.home.html.twig', $this->alliance()->pages()->home($this->allianceData) + [
+            'activity'     => $activity,
+            'allianceWars' => $wars,
+        ]);
     }
 
     /**
@@ -347,13 +350,13 @@ class AllianceController extends AbstractGameController
         $memberList = $lists->members($this->allianceData);
 
         return $this->render('game/page.alliance.memberList.html.twig', [
-            'memberList' => $memberList,
-            'mainList' => $lists->mainAlliances($this->allianceData),
-            'wingList' => $lists->wingAlliances($this->allianceData),
+            'memberList'    => $memberList,
+            'mainList'      => $lists->mainAlliances($this->allianceData),
+            'wingList'      => $lists->wingAlliances($this->allianceData),
             'al_users_list' => $this->state->LNG->format('al_users_list', count($memberList)),
-            'selfId' => $this->state->USER['id'],
-            'timezone' => $this->state->USER['timezone'],
-            'ShortStatus' => $lists->shortStatus(),
+            'selfId'        => $this->state->USER['id'],
+            'timezone'      => $this->state->USER['timezone'],
+            'ShortStatus'   => $lists->shortStatus(),
         ]);
     }
 
@@ -375,7 +378,7 @@ class AllianceController extends AbstractGameController
 
         return $this->messageResponse(AllianceText::html($LNG, 'al_leave_sucess', $this->allianceData['ally_name']), [[
             'label' => $LNG['sys_back'],
-            'url' => $this->router->generate('game_alliance_show'),
+            'url'   => $this->router->generate('game_alliance_show'),
         ]]);
     }
 
@@ -450,19 +453,19 @@ class AllianceController extends AbstractGameController
 
         $textMode = $this->input()->string('textMode', 'external');
         $input = [
-            'owner_range' => $this->input()->string('owner_range', '', true),
-            'web' => $this->input()->string('web'),
-            'image' => $this->input()->string('image'),
-            'request_notallow' => $this->input()->int('request_notallow'),
-            'ally_max_members' => $this->input()->string('ally_max_members'),
+            'owner_range'        => $this->input()->string('owner_range', '', true),
+            'web'                => $this->input()->string('web'),
+            'image'              => $this->input()->string('image'),
+            'request_notallow'   => $this->input()->int('request_notallow'),
+            'ally_max_members'   => $this->input()->string('ally_max_members'),
             'request_min_points' => $this->input()->int('request_min_points'),
-            'stats' => $this->input()->int('stats'),
-            'diplo' => $this->input()->int('diplo'),
-            'chat_slowmode' => $this->isLeader() && $this->input()->has('chat_slowmode') ? $this->input()->int('chat_slowmode') : null,
-            'ally_tag' => $this->input()->string('ally_tag', (string) $this->allianceData['ally_tag'], UTF8_SUPPORT),
-            'ally_name' => $this->input()->string('ally_name', (string) $this->allianceData['ally_name'], UTF8_SUPPORT),
-            'text' => $this->input()->string('text', '', true),
-            'textMode' => $textMode,
+            'stats'              => $this->input()->int('stats'),
+            'diplo'              => $this->input()->int('diplo'),
+            'chat_slowmode'      => $this->isLeader() && $this->input()->has('chat_slowmode') ? $this->input()->int('chat_slowmode') : null,
+            'ally_tag'           => $this->input()->string('ally_tag', (string) $this->allianceData['ally_tag'], UTF8_SUPPORT),
+            'ally_name'          => $this->input()->string('ally_name', (string) $this->allianceData['ally_name'], UTF8_SUPPORT),
+            'text'               => $this->input()->string('text', '', true),
+            'textMode'           => $textMode,
         ];
         try {
             $this->allianceData = $this->alliance()->settings()->save($this->allianceData, $input);
@@ -485,24 +488,27 @@ class AllianceController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         return $this->render('game/page.alliance.admin.overview.html.twig', [
-            'RequestSelector' => [0 => $LNG['al_requests_allowed'], 1 => $LNG['al_requests_not_allowed']],
-            'YesNoSelector' => [1 => $LNG['al_go_out_yes'], 0 => $LNG['al_go_out_no']],
-            'textMode' => $textMode,
-            'text' => $text,
-            'ally_tag' => $this->allianceData['ally_tag'],
-            'ally_name' => $this->allianceData['ally_name'],
-            'ally_web' => AllianceText::httpUrlOrEmpty((string) $this->allianceData['ally_web']),
-            'ally_image' => AllianceText::httpUrlOrEmpty((string) $this->allianceData['ally_image']),
-            'ally_request_notallow' => $this->allianceData['ally_request_notallow'],
-            'ally_members' => $this->allianceData['ally_members'],
-            'ally_max_members' => $this->allianceData['ally_max_members'],
+            'RequestSelector' => [
+                0 => $LNG['al_requests_allowed'],
+                1 => $LNG['al_requests_not_allowed'],
+            ],
+            'YesNoSelector'           => [1 => $LNG['al_go_out_yes'], 0 => $LNG['al_go_out_no']],
+            'textMode'                => $textMode,
+            'text'                    => $text,
+            'ally_tag'                => $this->allianceData['ally_tag'],
+            'ally_name'               => $this->allianceData['ally_name'],
+            'ally_web'                => AllianceText::httpUrlOrEmpty((string) $this->allianceData['ally_web']),
+            'ally_image'              => AllianceText::httpUrlOrEmpty((string) $this->allianceData['ally_image']),
+            'ally_request_notallow'   => $this->allianceData['ally_request_notallow'],
+            'ally_members'            => $this->allianceData['ally_members'],
+            'ally_max_members'        => $this->allianceData['ally_max_members'],
             'ally_request_min_points' => $this->allianceData['ally_request_min_points'],
-            'ally_owner_range' => $this->allianceData['ally_owner_range'],
-            'ally_stats_data' => $this->allianceData['ally_stats'],
-            'ally_diplo_data' => $this->allianceData['ally_diplo'],
-            'isLeader' => $this->isLeader(),
-            'chatSlowmodes' => $this->slowmodeChoices(),
-            'ally_chat_slowmode' => (int) ($this->allianceData['chat_slowmode'] ?? 0),
+            'ally_owner_range'        => $this->allianceData['ally_owner_range'],
+            'ally_stats_data'         => $this->allianceData['ally_stats'],
+            'ally_diplo_data'         => $this->allianceData['ally_diplo'],
+            'isLeader'                => $this->isLeader(),
+            'chatSlowmodes'           => $this->slowmodeChoices(),
+            'ally_chat_slowmode'      => (int) ($this->allianceData['chat_slowmode'] ?? 0),
         ]);
     }
 
@@ -512,10 +518,10 @@ class AllianceController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         return [
-            0 => $LNG['al_chat_slowmode_off'],
-            10 => $LNG['al_chat_slowmode_10'],
-            30 => $LNG['al_chat_slowmode_30'],
-            60 => $LNG['al_chat_slowmode_60'],
+            0   => $LNG['al_chat_slowmode_off'],
+            10  => $LNG['al_chat_slowmode_10'],
+            30  => $LNG['al_chat_slowmode_30'],
+            60  => $LNG['al_chat_slowmode_60'],
             120 => $LNG['al_chat_slowmode_120'],
             300 => $LNG['al_chat_slowmode_300'],
         ];
@@ -618,7 +624,7 @@ class AllianceController extends AbstractGameController
         if (empty($applyDetail)) {
             return $this->messageResponse($LNG['al_apply_not_exists'], [[
                 'label' => $LNG['sys_back'],
-                'url' => $this->router->generate('game_alliance_admin_manage_apply'),
+                'url'   => $this->router->generate('game_alliance_admin_manage_apply'),
             ]]);
         }
 
@@ -654,7 +660,7 @@ class AllianceController extends AbstractGameController
 
             return $this->messageResponse($result == 'yes' ? $LNG['al_apply_accepted'] : $LNG['al_apply_declined'], [[
                 'label' => $LNG['sys_back'],
-                'url' => $this->router->generate('game_alliance_admin_manage_apply'),
+                'url'   => $this->router->generate('game_alliance_admin_manage_apply'),
             ]]);
         }
 
@@ -723,14 +729,14 @@ class AllianceController extends AbstractGameController
         $memberList = $lists->adminMembers($this->allianceData);
 
         return $this->render('game/page.alliance.admin.members.html.twig', [
-            'memberList' => $memberList,
-            'rankList' => $choices['rankList'],
+            'memberList'     => $memberList,
+            'rankList'       => $choices['rankList'],
             'rankSelectList' => $choices['rankSelectList'],
-            'founder' => empty($this->allianceData['ally_owner_range'])
+            'founder'        => empty($this->allianceData['ally_owner_range'])
                 ? $LNG['al_founder_rank_text'] : $this->allianceData['ally_owner_range'],
             'al_users_list' => $LNG->format('al_users_list', count($memberList)),
-            'canKick' => $this->rights['KICK'],
-            'ShortStatus' => $lists->shortStatus(),
+            'canKick'       => $this->rights['KICK'],
+            'ShortStatus'   => $lists->shortStatus(),
         ]);
     }
 
@@ -789,7 +795,7 @@ class AllianceController extends AbstractGameController
         }
 
         return $this->render('game/page.alliance.admin.diplomacy.default.html.twig', [
-            'diploList' => $this->alliance()->diplomacy()->overview($this->allianceData),
+            'diploList'    => $this->alliance()->diplomacy()->overview($this->allianceData),
             'diploExpires' => $this->alliance()->diplomacy()->expiries($this->allianceData),
         ]);
     }
@@ -844,9 +850,9 @@ class AllianceController extends AbstractGameController
 
         return $this->render('game/page.alliance.admin.diplomacy.create.html.twig', [
             'diploLevel' => $form['diploLevel'],
-            'diploMode' => $diplomaticMode,
-            'AllyList' => $form['AllyList'],
-            'IdList' => $form['IdList'],
+            'diploMode'  => $diplomaticMode,
+            'AllyList'   => $form['AllyList'],
+            'IdList'     => $form['IdList'],
         ]);
     }
 
@@ -872,7 +878,7 @@ class AllianceController extends AbstractGameController
         }
 
         return $this->jsonResponse([
-            'error' => false,
+            'error'   => false,
             'message' => $this->state->LNG['al_diplo_create_done'],
         ]);
     }

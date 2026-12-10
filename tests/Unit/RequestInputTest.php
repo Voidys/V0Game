@@ -105,7 +105,12 @@ final class RequestInputTest extends TestCase
 
     public function testListsAreCastAndReIndexed(): void
     {
-        $input = $this->input(['x' => ['a' => '3', 'b' => '-4', 'c' => 'z', 'd' => ['no']]]);
+        $input = $this->input(['x' => [
+            'a' => '3',
+            'b' => '-4',
+            'c' => 'z',
+            'd' => ['no'],
+        ]]);
 
         $this->assertSame([3, -4, 0], $input->intList('x'));
     }
@@ -147,7 +152,12 @@ final class RequestInputTest extends TestCase
         $this->assertSame('login_lost_password_new_password', $route->name);
         $this->assertSame('/{uni}lost-password/reset', $route->path);
         $this->assertSame(['GET', 'POST'], $route->methods);
-        $this->assertSame(['uni' => '', '_area' => 'index', '_page' => 'lostpassword', '_mode' => 'newpassword'], $route->defaults);
+        $this->assertSame([
+            'uni'   => '',
+            '_area' => 'index',
+            '_page' => 'lostpassword',
+            '_mode' => 'newpassword',
+        ], $route->defaults);
 
         $this->assertSame('account_board_post', (new GameRoute('account', 'account/board/{id}', 'board', 'post'))->name);
     }

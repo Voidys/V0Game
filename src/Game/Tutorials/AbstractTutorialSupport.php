@@ -42,11 +42,11 @@ abstract class AbstractTutorialSupport
      * @param array<mixed> $tutorialStep
      */
     protected function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
-        array $tutorialStep,
-        array $USER,
+        protected \App\Game\Core\Singleton      $state,
+        array                                   $tutorialStep,
+        array                                   $USER,
     ) {
         $this->user = $USER;
         $cur = $this->state->PLANET;
@@ -72,7 +72,7 @@ abstract class AbstractTutorialSupport
             ORDER BY tg.`elementID`;";
         $result = $this->db->select($sql, [
             ':tutorialID' => $tutorialID,
-            ':userID' => $this->user['id'],
+            ':userID'     => $this->user['id'],
         ]);
         $this->tutorialGoals = is_array($result) ? $result : [];
 
@@ -85,7 +85,7 @@ abstract class AbstractTutorialSupport
                 ORDER BY tr.`elementID`;";
             $result = $this->db->select($sql, [
                 ':tutorialID' => $tutorialID,
-                ':userID' => $this->user['id'],
+                ':userID'     => $this->user['id'],
             ]);
             $this->tutorialRewards = is_array($result) ? $result : [];
         }
@@ -142,12 +142,12 @@ abstract class AbstractTutorialSupport
             }
 
             $goals[$elementID] = [
-                'name'          => $this->getGoalName($elementID),
-                'ammount'       => $goalRow['ammount'],
-                'owned'         => $owned,
-                'fullfilled'    => $goalRow['ammount'] <= $owned,
-                'skippable'     => $goalRow['skippable'] == 1,
-                'target'        => $this->goalTarget((int) $elementID),
+                'name'       => $this->getGoalName($elementID),
+                'ammount'    => $goalRow['ammount'],
+                'owned'      => $owned,
+                'fullfilled' => $goalRow['ammount'] <= $owned,
+                'skippable'  => $goalRow['skippable'] == 1,
+                'target'     => $this->goalTarget((int) $elementID),
             ];
         }
         return $goals;
@@ -162,16 +162,28 @@ abstract class AbstractTutorialSupport
     {
         $elements = $this->elements();
         if ($elements->isBuilding($elementID)) {
-            return ['route' => 'game_buildings_show', 'params' => []];
+            return [
+                'route'  => 'game_buildings_show',
+                'params' => [],
+            ];
         }
         if ($elements->isResearch($elementID)) {
-            return ['route' => 'game_research_show', 'params' => []];
+            return [
+                'route'  => 'game_research_show',
+                'params' => [],
+            ];
         }
         if ($elements->isFleet($elementID)) {
-            return ['route' => 'game_shipyard_show', 'params' => ['kind' => 'shipyard']];
+            return [
+                'route'  => 'game_shipyard_show',
+                'params' => ['kind' => 'shipyard'],
+            ];
         }
         if ($elements->isDefense($elementID) || $elements->isMissile($elementID)) {
-            return ['route' => 'game_shipyard_show', 'params' => ['kind' => 'defense']];
+            return [
+                'route'  => 'game_shipyard_show',
+                'params' => ['kind' => 'defense'],
+            ];
         }
 
         return null;
@@ -218,7 +230,7 @@ abstract class AbstractTutorialSupport
                 $sql = "UPDATE %%USERS_TUTORIAL_GOAL%% SET `skipped` = 1
                     WHERE `userID` = :userID AND `tutorialGoalID` = :tutorialGoalID";
                 $this->db->update($sql, [
-                    ':userID' => $this->user['id'],
+                    ':userID'         => $this->user['id'],
                     ':tutorialGoalID' => $goalRow['id'],
                 ]);
                 return;
@@ -278,8 +290,8 @@ abstract class AbstractTutorialSupport
             }
 
             $rewards[$elementID] = [
-                'name'      => $LNG['tech'][$elementID],
-                'ammount'   => $rewardRow['ammount'],
+                'name'    => $LNG['tech'][$elementID],
+                'ammount' => $rewardRow['ammount'],
             ];
         }
         return $rewards;
@@ -300,7 +312,7 @@ abstract class AbstractTutorialSupport
         $sql = "UPDATE %%USERS_TUTORIAL%% SET `completed` = 1, `claimed` = 1 WHERE `userID` = :userID"
             . " AND `tutorialID` = :tutorialID AND `completed` = 0";
         $this->db->update($sql, [
-            ':userID' => $this->user['id'],
+            ':userID'     => $this->user['id'],
             ':tutorialID' => $this->tutorialStep['id'],
         ]);
 
@@ -335,7 +347,7 @@ abstract class AbstractTutorialSupport
             WHERE t.`order` > :order AND t.`enabled` = 1 AND tu.`id` IS NULL
             ORDER BY t.`order`";
         $next = $this->db->selectSingle($sql, [
-            ':order' => $this->tutorialStep['order'],
+            ':order'    => $this->tutorialStep['order'],
             ':universe' => $this->user['universe'],
         ]);
         return is_array($next) ? $next : [];
@@ -361,7 +373,7 @@ abstract class AbstractTutorialSupport
         if (!isset($this->tutorialUniverse)) {
             $result = $this->db->selectSingle('SELECT * FROM %%TUTORIAL_UNIVERSE%% WHERE `tutorialID` = :tutorialID AND `universe` = :universe;', [
                 ':tutorialID' => $this->tutorialStep['id'],
-                ':universe' => $this->user['universe'],
+                ':universe'   => $this->user['universe'],
             ]);
             $this->tutorialUniverse = is_array($result) ? $result : [];
         }

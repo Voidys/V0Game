@@ -33,7 +33,11 @@ final class FleetDispatchTradeTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     protected function tearDown(): void
@@ -54,18 +58,32 @@ final class FleetDispatchTradeTest extends GameTestCase
     private function dispatchTrade(array $input): array
     {
         $resource = $this->elements()->columnMap();
-        [$user, $planet] = $this->createPlayer([], [$resource[202] => 10, 'metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6]);
+        [$user, $planet] = $this->createPlayer([], [
+            $resource[202] => 10,
+            'metal'        => 1e6,
+            'crystal'      => 1e6,
+            'deuterium'    => 1e6,
+        ]);
         $this->state->USER = $user;
         $this->state->PLANET = $planet;
         $marketSlot = $this->configs->get(1)->max_planets + 2;
         $session = (new SessionManager($this->db, $this->configs, $this->state))->load();
         $session->fleet = ['tok' => [
-            'time' => time(), 'distance' => 1000, 'targetGalaxy' => $planet['galaxy'], 'targetSystem' => $planet['system'],
+            'time'         => time(), 'distance' => 1000, 'targetGalaxy' => $planet['galaxy'], 'targetSystem' => $planet['system'],
             'targetPlanet' => $marketSlot, 'targetType' => 1, 'fleetGroup' => 0, 'fleet' => [202 => 10], 'fleetRoom' => 50000,
-            'fleetSpeed' => 10, 'ownPlanet' => $planet['id'],
+            'fleetSpeed'   => 10, 'ownPlanet' => $planet['id'],
         ]];
         $session->save();
-        $this->state->requestInput = $input + ['token' => 'tok', 'mission' => Mission::Trade->value, 'markettype' => 0, 'resEx' => 3, 'exchange' => 100, 'staytime' => 1, 'visibility' => 0, 'maxFlightTime' => 0];
+        $this->state->requestInput = $input + [
+            'token'         => 'tok',
+            'mission'       => Mission::Trade->value,
+            'markettype'    => 0,
+            'resEx'         => 3,
+            'exchange'      => 100,
+            'staytime'      => 1,
+            'visibility'    => 0,
+            'maxFlightTime' => 0,
+        ];
 
         return (new FleetDispatch($this->db, $this->configs, $this->state))->dispatch();
     }

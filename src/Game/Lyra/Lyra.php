@@ -62,19 +62,19 @@ final class Lyra
 
     /** `_page` route attribute prefix => page topic. */
     private const PAGES = [
-        'galaxy' => 'page_galaxy', 'fleet' => 'page_fleet', 'market' => 'page_market', 'alliance' => 'page_alliance',
-        'research' => 'page_research', 'shipyard' => 'page_shipyard', 'buildings' => 'page_buildings', 'empire' => 'page_empire',
+        'galaxy'     => 'page_galaxy', 'fleet' => 'page_fleet', 'market' => 'page_market', 'alliance' => 'page_alliance',
+        'research'   => 'page_research', 'shipyard' => 'page_shipyard', 'buildings' => 'page_buildings', 'empire' => 'page_empire',
         'statistics' => 'page_statistics',
     ];
 
     /** Topics (or keys) that may only come up now and then: [min, max] seconds between two of them. */
     private const GAPS = [
-        'combat_won' => [3600, 7200], 'combat_won_costly' => [3600, 7200], 'defense_held' => [3600, 7200],
-        'cancelled' => [7200, 7200], 'planet_renamed' => [7200, 7200], 'tip_attack_unscouted' => [21600, 43200],
-        'energy' => [7200, 14400], 'storage' => [10800, 21600], 'storage_soon' => [3600, 7200],
-        'tip_buildings_idle' => [7200, 14400], 'tip_research_idle' => [10800, 21600], 'tip_shipyard_idle' => [7200, 14400],
-        'fields_full' => [86400, 172800], 'colony_slot_free' => [86400, 172800], 'protection_ending' => [21600, 21600],
-        'vacation_active' => [21600, 21600], 'alliance_applications' => [21600, 43200], 'market_offers' => [21600, 43200],
+        'combat_won'          => [3600, 7200], 'combat_won_costly' => [3600, 7200], 'defense_held' => [3600, 7200],
+        'cancelled'           => [7200, 7200], 'planet_renamed' => [7200, 7200], 'tip_attack_unscouted' => [21600, 43200],
+        'energy'              => [7200, 14400], 'storage' => [10800, 21600], 'storage_soon' => [3600, 7200],
+        'tip_buildings_idle'  => [7200, 14400], 'tip_research_idle' => [10800, 21600], 'tip_shipyard_idle' => [7200, 14400],
+        'fields_full'         => [86400, 172800], 'colony_slot_free' => [86400, 172800], 'protection_ending' => [21600, 21600],
+        'vacation_active'     => [21600, 21600], 'alliance_applications' => [21600, 43200], 'market_offers' => [21600, 43200],
         'contracts_claimable' => [43200, 86400], 'night' => [7200, 14400],
     ];
 
@@ -88,9 +88,9 @@ final class Lyra
     private ?FaqService $faq = null;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /** Whether the universe has her switched on. */
@@ -128,17 +128,20 @@ final class Lyra
             return null;
         }
         $this->loadLanguage();
-        $page = $this->isPrefetch() ? ['items' => [], 'briefing' => null] : $this->page($mask, $url);
+        $page = $this->isPrefetch() ? [
+            'items'    => [],
+            'briefing' => null,
+        ] : $this->page($mask, $url);
         $s = $this->state();
         $items = array_map(fn(array $item): array => $this->outItem($item), $page['items']);
 
         return [
-            'face' => $items[0]['face'] ?? LyraTopics::CALM_FACE,
-            'items' => $items,
-            'briefing' => $page['briefing'],
-            'history' => $s->history,
-            'idleUrl' => $url('game_lyra_idle'),
-            'idleAfter' => self::IDLE_AFTER,
+            'face'        => $items[0]['face'] ?? LyraTopics::CALM_FACE,
+            'items'       => $items,
+            'briefing'    => $page['briefing'],
+            'history'     => $s->history,
+            'idleUrl'     => $url('game_lyra_idle'),
+            'idleAfter'   => self::IDLE_AFTER,
             'settingsUrl' => $url('game_settings_show'),
         ];
     }
@@ -232,7 +235,10 @@ final class Lyra
         }
         $json = $s->toJson();
         $s->dirty = false;
-        $this->db->update('UPDATE %%USERS_SETTINGS%% SET lyra_state = :state WHERE user_id = :userId;', [':state' => $json, ':userId' => $this->state->USER['id']]);
+        $this->db->update('UPDATE %%USERS_SETTINGS%% SET lyra_state = :state WHERE user_id = :userId;', [
+            ':state'  => $json,
+            ':userId' => $this->state->USER['id'],
+        ]);
         $this->state->USER['lyra_state'] = $json;
     }
 
@@ -266,7 +272,11 @@ final class Lyra
      */
     private function planetLink(string $route, int $planetId, string $label): array
     {
-        return ['route' => $route, 'params' => $planetId > 0 ? ['cp' => $planetId] : [], 'label' => $label];
+        return [
+            'route'  => $route,
+            'params' => $planetId > 0 ? ['cp' => $planetId] : [],
+            'label'  => $label,
+        ];
     }
 
     /**
@@ -293,7 +303,12 @@ final class Lyra
         } else {
             $page = $this->fullPage($s, $mask, $now, $url);
         }
-        $s->last = ['items' => $page['items'], 'briefing' => $page['briefing'], 'path' => $path, 'at' => $now];
+        $s->last = [
+            'items'    => $page['items'],
+            'briefing' => $page['briefing'],
+            'path'     => $path,
+            'at'       => $now,
+        ];
         $s->dirty = true;
         $this->save($s);
 
@@ -358,13 +373,16 @@ final class Lyra
         }
         $link = null;
         if ($entry['link'] !== null) {
-            $link = ['url' => $url((string) $entry['link']['route'], (array) ($entry['link']['params'] ?? [])), 'label' => $this->text('lyra_ui_link_' . $entry['link']['label'])];
+            $link = [
+                'url'   => $url((string) $entry['link']['route'], (array) ($entry['link']['params'] ?? [])),
+                'label' => $this->text('lyra_ui_link_' . $entry['link']['label']),
+            ];
         }
 
         return [
             'topic' => $entry['topic'], 'category' => LyraTopics::category($entry['topic']),
-            'kind' => LyraTopics::isInfo($entry['topic']) ? 'info' : 'chatter',
-            'text' => $line['text'], 'face' => $line['face'], 'link' => $link, 'help' => $this->help($entry['topic'], $url),
+            'kind'  => LyraTopics::isInfo($entry['topic']) ? 'info' : 'chatter',
+            'text'  => $line['text'], 'face' => $line['face'], 'link' => $link, 'help' => $this->help($entry['topic'], $url),
             'until' => $entry['until'], 'at' => $now,
         ];
     }
@@ -380,7 +398,10 @@ final class Lyra
         $this->faq ??= new FaqService($this->db, $this->configs, $this->state);
         $slug = $this->faq->lyraSlug($topic);
 
-        return $slug === null ? null : ['url' => $url('game_questions_slug', ['slug' => $slug]), 'label' => $this->faq->label('faq_learn_more', 'Learn more')];
+        return $slug === null ? null : [
+            'url'   => $url('game_questions_slug', ['slug' => $slug]),
+            'label' => $this->faq->label('faq_learn_more', 'Learn more'),
+        ];
     }
 
     /**
@@ -494,12 +515,16 @@ final class Lyra
                 $s->tally($done['kind'] === 'research' ? 'research' : 'builds');
                 continue;
             }
-            $topic = ['build' => 'build_done', 'research' => 'research_done', 'shipyard' => 'shipyard_done'][$done['kind']];
+            $topic = [
+                'build'    => 'build_done',
+                'research' => 'research_done',
+                'shipyard' => 'shipyard_done',
+            ][$done['kind']];
             if (LyraTopics::allows($mask, $topic)) {
                 $params = match ($done['kind']) {
                     'shipyard' => [$done['planet']],
                     'research' => [$done['label']],
-                    default => [$done['label'], $done['planet']],
+                    default    => [$done['label'], $done['planet']],
                 };
                 $s->enqueue($topic, $params, $now, 0, $this->constructionLink($done['kind'], $done['planetId']));
             }
@@ -517,7 +542,11 @@ final class Lyra
 
         return match ($kind) {
             'research' => ['route' => 'game_research_show', 'params' => $cp, 'label' => 'research'],
-            'shipyard' => ['route' => 'game_shipyard_show', 'params' => ['kind' => 'shipyard'] + $cp, 'label' => 'shipyard'],
+            'shipyard' => [
+                'route'  => 'game_shipyard_show',
+                'params' => ['kind' => 'shipyard'] + $cp,
+                'label'  => 'shipyard',
+            ],
             default => ['route' => 'game_buildings_show', 'params' => $cp, 'label' => 'buildings'],
         };
     }
@@ -529,7 +558,11 @@ final class Lyra
         $s->dirty = true;
         $watch = new LyraWatch($this->db);
         $userId = (int) $this->state->USER['id'];
-        $overview = ['route' => 'game_overview_show', 'params' => [], 'label' => 'overview'];
+        $overview = [
+            'route'  => 'game_overview_show',
+            'params' => [],
+            'label'  => 'overview',
+        ];
         foreach ($watch->hostileFleets($userId, $now) as $fleet) {
             if ($s->remember($fleet['key'])) {
                 $s->tally('attacks');
@@ -551,7 +584,11 @@ final class Lyra
             $returned += $this->messageEvent($s, $mask, $now, $message);
         }
         if ($returned > 0 && !$s->briefingDue && LyraTopics::allows($mask, 'fleets_returned')) {
-            $s->enqueue('fleets_returned', [(string) $returned], $now, 0, ['route' => 'game_messages_show', 'params' => [], 'label' => 'messages']);
+            $s->enqueue('fleets_returned', [(string) $returned], $now, 0, [
+                'route'  => 'game_messages_show',
+                'params' => [],
+                'label'  => 'messages',
+            ]);
         }
     }
 
@@ -565,7 +602,11 @@ final class Lyra
      */
     private function messageEvent(LyraState $s, int $mask, int $now, array $message): int
     {
-        $messages = ['route' => 'game_messages_show', 'params' => [], 'label' => 'messages'];
+        $messages = [
+            'route'  => 'game_messages_show',
+            'params' => [],
+            'label'  => 'messages',
+        ];
         $type = $message['type'];
         if ($type === MessageType::System->value) {
             return $this->systemMessage($s, $mask, $now, $message, $messages);
@@ -577,18 +618,26 @@ final class Lyra
         }
         $link = $messages;
         $topic = match ($type) {
-            MessageType::SpyDefence->value => $now - $message['time'] <= self::SPIED_RECENT ? 'spied_on' : null,
+            MessageType::SpyDefence->value       => $now - $message['time'] <= self::SPIED_RECENT ? 'spied_on' : null,
             MessageType::ForeignTransport->value => 'transport',
-            MessageType::Expedition->value => LyraWatch::expeditionTopic($message['text']),
-            MessageType::BattleReport->value => LyraWatch::battleTopic($message['text'], $message['ownsPlanet'], (float) ($this->state->USER['total_points'] ?? 0)),
-            default => null,
+            MessageType::Expedition->value       => LyraWatch::expeditionTopic($message['text']),
+            MessageType::BattleReport->value     => LyraWatch::battleTopic($message['text'], $message['ownsPlanet'], (float) ($this->state->USER['total_points'] ?? 0)),
+            default                              => null,
         };
         if ($type === MessageType::SpyDefence->value) {
-            $link = ['route' => 'game_overview_show', 'params' => [], 'label' => 'overview'];
+            $link = [
+                'route'  => 'game_overview_show',
+                'params' => [],
+                'label'  => 'overview',
+            ];
         }
         if ($type === MessageType::BattleReport->value) {
             $rid = LyraWatch::reportId($message['text']);
-            $link = $rid === null ? $messages : ['route' => 'game_raport_show', 'params' => ['raport' => $rid], 'label' => 'report'];
+            $link = $rid === null ? $messages : [
+                'route'  => 'game_raport_show',
+                'params' => ['raport' => $rid],
+                'label'  => 'report',
+            ];
             $this->debrisItem($s, $mask, $now, $message);
         }
         if ($topic !== null && LyraTopics::allows($mask, $topic) && (!isset(self::GAPS[$topic]) || $s->topicDue($topic, $now, ...self::GAPS[$topic]))) {
@@ -653,7 +702,10 @@ final class Lyra
         if (!$message['ownsPlanet'] || $debris < self::DEBRIS_MIN || !LyraTopics::allows($mask, 'debris_recycle')) {
             return;
         }
-        $s->enqueue('debris_recycle', [$message['planet'], $this->helpers()->prettyNumber($debris)], $now, 0, ['route' => 'game_galaxy_show', 'params' => ['galaxy' => $message['galaxy'], 'system' => $message['system']], 'label' => 'galaxy']);
+        $s->enqueue('debris_recycle', [$message['planet'], $this->helpers()->prettyNumber($debris)], $now, 0, ['route' => 'game_galaxy_show', 'params' => [
+            'galaxy' => $message['galaxy'],
+            'system' => $message['system'],
+        ], 'label' => 'galaxy']);
     }
 
     /** Community facts, each only when its module or feature is on: applications, market offers, events, contracts. */
@@ -665,10 +717,18 @@ final class Lyra
         $userId = (int) $this->state->USER['id'];
         $universe = (int) $this->state->USER['universe'];
         $applications = $watch->allianceApplications($userId, (int) ($this->state->USER['ally_id'] ?? 0));
-        $this->communityEntry($s, $now, 'alliance_applications', $applications, [(string) $applications], ['route' => 'game_alliance_admin_manage_apply', 'params' => [], 'label' => 'alliance']);
+        $this->communityEntry($s, $now, 'alliance_applications', $applications, [(string) $applications], [
+            'route'  => 'game_alliance_admin_manage_apply',
+            'params' => [],
+            'label'  => 'alliance',
+        ]);
         if ($this->helpers()->isModuleAvailable(MODULE_MISSION_TRADE)) {
             $offers = $watch->openOffers($userId, $universe, $now);
-            $this->communityEntry($s, $now, 'market_offers', $offers, [(string) $offers], ['route' => 'game_market_place_show', 'params' => [], 'label' => 'market']);
+            $this->communityEntry($s, $now, 'market_offers', $offers, [(string) $offers], [
+                'route'  => 'game_market_place_show',
+                'params' => [],
+                'label'  => 'market',
+            ]);
         }
         $events = new \App\Game\Engagement\Events\UniverseEvents($this->db, $this->configs, $this->state);
         if ($events->enabled($universe)) {
@@ -678,7 +738,11 @@ final class Lyra
         }
         if ((new \App\Game\Engagement\Contracts\Contracts($this->db, $this->configs, $this->state))->enabled($universe)) {
             $claimable = $watch->claimableContracts($userId);
-            $this->communityEntry($s, $now, 'contracts_claimable', $claimable, [(string) $claimable], ['route' => 'game_contracts_show', 'params' => [], 'label' => 'contracts']);
+            $this->communityEntry($s, $now, 'contracts_claimable', $claimable, [(string) $claimable], [
+                'route'  => 'game_contracts_show',
+                'params' => [],
+                'label'  => 'contracts',
+            ]);
         }
     }
 
@@ -702,7 +766,11 @@ final class Lyra
      */
     private function eventEntry(LyraState $s, int $now, array $event): void
     {
-        $link = ['route' => 'game_events_show', 'params' => [], 'label' => 'events'];
+        $link = [
+            'route'  => 'game_events_show',
+            'params' => [],
+            'label'  => 'events',
+        ];
         $title = (string) $event['title'];
         $endsIn = (int) $event['endsIn'];
         $week = [14 * 86400, 14 * 86400];
@@ -733,7 +801,10 @@ final class Lyra
             return null;
         }
         $rowsOut = array_map(function (array $row) use ($url): array {
-            $link = $row['link'] === null ? null : ['url' => $url($row['link']['route'], $row['link']['params']), 'label' => $this->text('lyra_ui_link_' . $row['link']['label'])];
+            $link = $row['link'] === null ? null : [
+                'url'   => $url($row['link']['route'], $row['link']['params']),
+                'label' => $this->text('lyra_ui_link_' . $row['link']['label']),
+            ];
 
             return ['icon' => $row['icon'], 'text' => $row['text'], 'link' => $link];
         }, $built);
@@ -750,7 +821,13 @@ final class Lyra
      */
     private function entry(string $topic, array $params, int $now, ?array $link = null, int $until = 0): array
     {
-        return ['topic' => $topic, 'params' => $params, 'at' => $now, 'until' => $until, 'link' => $link];
+        return [
+            'topic'  => $topic,
+            'params' => $params,
+            'at'     => $now,
+            'until'  => $until,
+            'link'   => $link,
+        ];
     }
 
     /** Whether a topic's (or key's) gap has passed; saying yes starts the next gap. */
@@ -848,7 +925,11 @@ final class Lyra
         if (count($out) < $room && $s->ready('colony_slot_free', $now)) {
             $free = (new \App\Game\Core\Player\PlanetPositions($this->db, $this->configs, $this->state))->maxPlanetCount((array) $this->state->USER) - LyraFacts::counts($rows)['planets'];
             if ($free > 0 && $this->due($s, $now, 'colony_slot_free')) {
-                $out[] = $this->entry('colony_slot_free', [(string) $free], $now, ['route' => 'game_fleet_step1_show', 'params' => [], 'label' => 'fleet']);
+                $out[] = $this->entry('colony_slot_free', [(string) $free], $now, [
+                    'route'  => 'game_fleet_step1_show',
+                    'params' => [],
+                    'label'  => 'fleet',
+                ]);
             }
         }
         $until = (int) ($this->state->USER['rebuild_protection'] ?? 0);
@@ -868,7 +949,11 @@ final class Lyra
         if (!LyraTopics::allows($mask, 'vacation_active') || !$this->due($s, $now, 'vacation_active')) {
             return [];
         }
-        $item = $this->item($this->lines($s), $this->entry('vacation_active', [], $now, ['route' => 'game_overview_show', 'params' => [], 'label' => 'overview']), $url, $now);
+        $item = $this->item($this->lines($s), $this->entry('vacation_active', [], $now, [
+            'route'  => 'game_overview_show',
+            'params' => [],
+            'label'  => 'overview',
+        ]), $url, $now);
 
         return $item === null ? [] : [$item];
     }

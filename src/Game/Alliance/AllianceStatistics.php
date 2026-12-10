@@ -21,9 +21,9 @@ class AllianceStatistics
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database           $db,
+        protected        ConfigRegistry     $configs,
+        protected        Singleton          $state,
         private readonly AllianceRepository $repository,
     ) {}
 
@@ -40,12 +40,12 @@ class AllianceStatistics
         $USER = $this->state->USER;
         $statisticData = [
             'totalfight' => 0,
-            'fightwon' => 0,
-            'fightlose' => 0,
-            'fightdraw' => 0,
-            'unitsshot' => 0,
-            'unitslose' => 0,
-            'dermetal' => 0,
+            'fightwon'   => 0,
+            'fightlose'  => 0,
+            'fightdraw'  => 0,
+            'unitsshot'  => 0,
+            'unitslose'  => 0,
+            'dermetal'   => 0,
             'dercrystal' => 0,
         ];
         $show = true;
@@ -55,12 +55,12 @@ class AllianceStatistics
 
                 $statisticData = [
                     'totalfight' => $statisticResult['wons'] + $statisticResult['loos'] + $statisticResult['draws'],
-                    'fightwon' => $statisticResult['wons'],
-                    'fightlose' => $statisticResult['loos'],
-                    'fightdraw' => $statisticResult['draws'],
-                    'unitsshot' => $this->viewHelpers()->prettyNumber($statisticResult['desunits']),
-                    'unitslose' => $this->viewHelpers()->prettyNumber($statisticResult['lostunits']),
-                    'dermetal' => $this->viewHelpers()->prettyNumber($statisticResult['kbmetal']),
+                    'fightwon'   => $statisticResult['wons'],
+                    'fightlose'  => $statisticResult['loos'],
+                    'fightdraw'  => $statisticResult['draws'],
+                    'unitsshot'  => $this->viewHelpers()->prettyNumber($statisticResult['desunits']),
+                    'unitslose'  => $this->viewHelpers()->prettyNumber($statisticResult['lostunits']),
+                    'dermetal'   => $this->viewHelpers()->prettyNumber($statisticResult['kbmetal']),
                     'dercrystal' => $this->viewHelpers()->prettyNumber($statisticResult['kbcrystal']),
                 ];
             } else {
@@ -86,25 +86,25 @@ class AllianceStatistics
         if ($this->mayViewFightStats($USER)) {
             return ['show' => true, 'fightdata' => [
                 'totalfight' => $statisticResult['wons'] + $statisticResult['loos'] + $statisticResult['draws'],
-                'wons' => $statisticResult['wons'],
-                'loos' => $statisticResult['loos'],
-                'draws' => $statisticResult['draws'],
-                'kbmetal' => $statisticResult['kbmetal'],
-                'kbcrystal' => $statisticResult['kbcrystal'],
-                'lostunits' => $statisticResult['lostunits'],
-                'desunits' => $statisticResult['desunits'],
+                'wons'       => $statisticResult['wons'],
+                'loos'       => $statisticResult['loos'],
+                'draws'      => $statisticResult['draws'],
+                'kbmetal'    => $statisticResult['kbmetal'],
+                'kbcrystal'  => $statisticResult['kbcrystal'],
+                'lostunits'  => $statisticResult['lostunits'],
+                'desunits'   => $statisticResult['desunits'],
             ]];
         }
 
         return ['show' => false, 'fightdata' => [
             'totalfight' => 0,
-            'wons' => 0,
-            'loos' => 0,
-            'draws' => 0,
-            'kbmetal' => 0,
-            'kbcrystal' => 0,
-            'lostunits' => 0,
-            'desunits' => 0,
+            'wons'       => 0,
+            'loos'       => 0,
+            'draws'      => 0,
+            'kbmetal'    => 0,
+            'kbcrystal'  => 0,
+            'lostunits'  => 0,
+            'desunits'   => 0,
         ]];
     }
 

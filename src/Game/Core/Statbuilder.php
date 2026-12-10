@@ -59,9 +59,9 @@ class Statbuilder
      * Loads the available universes and their game data (resource names, element lists, price lists from the "vars" cache) and prepares the scorer and the statpoints writer; also notes start time and memory for the run info.
      */
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {
         $this->startTime = microtime(true);
         $this->memory = [round(memory_get_usage() / 1024, 1), round(memory_get_usage(1) / 1024, 1)];
@@ -69,7 +69,7 @@ class Statbuilder
 
         $this->getUniverses();
 
-        $cache  = new Cache($this->db, $this->state);
+        $cache = new Cache($this->db, $this->state);
         $vars = $cache->getData('vars');
         foreach ($this->universes as $uni) {
             $this->catalogs[$uni] = \App\Game\Model\ElementCatalog::fromVarsData($vars, $uni);
@@ -332,12 +332,12 @@ class Statbuilder
     private function getStatsArray(): array
     {
         return [
-            'stats_time' => $this->time,
-            'totaltime' => round(microtime(true) - $this->startTime, 7),
-            'memory_peak' => [round(memory_get_peak_usage() / 1024, 1), round(memory_get_peak_usage(1) / 1024, 1)],
+            'stats_time'     => $this->time,
+            'totaltime'      => round(microtime(true) - $this->startTime, 7),
+            'memory_peak'    => [round(memory_get_peak_usage() / 1024, 1), round(memory_get_peak_usage(1) / 1024, 1)],
             'initial_memory' => $this->memory,
-            'end_memory' => [round(memory_get_usage() / 1024, 1), round(memory_get_usage(1) / 1024, 1)],
-            'sql_count' => $this->db->getQueryCounter(),
+            'end_memory'     => [round(memory_get_usage() / 1024, 1), round(memory_get_usage(1) / 1024, 1)],
+            'sql_count'      => $this->db->getQueryCounter(),
         ];
     }
 

@@ -67,7 +67,10 @@ class FleetStepAjaxController extends AbstractGameController
             return $this->jsonResponse(['ok' => false, 'error' => $LNG['fl_tpl_invalid']]);
         }
         if ($store->create($userId, $name, ShipPreset::format($ships), $this->state->runtime->timestamp) === 0) {
-            return $this->jsonResponse(['ok' => false, 'error' => $LNG->format('fl_tpl_limit', FleetTemplateStore::MAX_PER_USER)]);
+            return $this->jsonResponse([
+                'ok'    => false,
+                'error' => $LNG->format('fl_tpl_limit', FleetTemplateStore::MAX_PER_USER),
+            ]);
         }
 
         return $this->jsonResponse(['ok' => true, 'templates' => $store->all($userId)]);

@@ -35,7 +35,7 @@ class Theme
     {
         $this->cssSkin = DEFAULT_THEME;
         $this->imageSkin = DEFAULT_THEME;
-        $this->skin		= DEFAULT_THEME; // the session holds no theme (the former $_SESSION['dpath'] was never set)
+        $this->skin = DEFAULT_THEME; // the session holds no theme (the former $_SESSION['dpath'] was never set)
         $this->setUserTheme($this->skin);
     }
 
@@ -49,7 +49,7 @@ class Theme
             return false;
         }
 
-        $this->skin		= $Theme;
+        $this->skin = $Theme;
         $this->cssSkin = $Theme;
         $this->imageSkin = $Theme;
 
@@ -86,12 +86,12 @@ class Theme
             require(\App\Runtime\ProjectPaths::ROOT . 'public/styles/theme/' . $this->skin . '/settings.cfg');
         }
 
-        $this->THEMESETTINGS	= array_merge([
+        $this->THEMESETTINGS = array_merge([
             'PLANET_ROWS_ON_OVERVIEW' => 2,
             'SHORTCUT_ROWS_ON_FLEET1' => 2,
-            'COLONY_ROWS_ON_FLEET1' => 2,
-            'ACS_ROWS_ON_FLEET1' => 1,
-            'TOPNAV_SHORTLY_NUMBER' => 0,
+            'COLONY_ROWS_ON_FLEET1'   => 2,
+            'ACS_ROWS_ON_FLEET1'      => 1,
+            'TOPNAV_SHORTLY_NUMBER'   => 0,
         ], $THEMESETTINGS);
     }
 
@@ -180,14 +180,14 @@ class Theme
             }
 
             $info = array_merge([
-                'name' => $theme,
-                'cssTheme' => true,
+                'name'       => $theme,
+                'cssTheme'   => true,
                 'imageTheme' => true,
             ], $Skin);
 
             $meta[$theme] = [
-                'name' => $info['name'],
-                'cssTheme' => $info['cssTheme'],
+                'name'       => $info['name'],
+                'cssTheme'   => $info['cssTheme'],
                 'imageTheme' => $info['imageTheme'],
             ];
         }

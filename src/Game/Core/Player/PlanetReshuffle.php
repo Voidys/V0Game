@@ -20,9 +20,9 @@ class PlanetReshuffle
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -77,7 +77,7 @@ class PlanetReshuffle
             INNER JOIN %%USERS%% u ON u.`id` = p.`id_owner`
             WHERE p.`universe` = :uni AND p.`planet_type` = 1 AND p.`destruyed` = 0 AND u.`authlevel` = :auth GROUP BY p.`id_owner`) AS plani;';
         return $this->db->selectSingle($sql, [
-            ':uni' => $universe,
+            ':uni'  => $universe,
             ':auth' => AuthLevel::User->value,
         ], 'max');
     }
@@ -88,7 +88,7 @@ class PlanetReshuffle
         $sql = 'SELECT COUNT(*) AS count FROM %%FLEETS%% WHERE `universe` = :uni AND (
             `owner` IN (SELECT `id` FROM %%USERS%% WHERE `authlevel` = :auth) OR `target_owner` IN (SELECT `id` FROM %%USERS%% WHERE `authlevel` = :auth));';
         return (int) $this->db->selectSingle($sql, [
-            ':uni' => $universe,
+            ':uni'  => $universe,
             ':auth' => AuthLevel::User->value,
         ], 'count');
     }
@@ -104,23 +104,23 @@ class PlanetReshuffle
         $sql = 'UPDATE %%USERS%% SET `onlinetime` = :onlinetime WHERE `universe` = :universe;';
         $db->update($sql, [
             ':onlinetime' => $this->state->runtime->timestamp,
-            ':universe' => $universe,
+            ':universe'   => $universe,
         ]);
         $sql = 'SELECT `id` FROM %%USERS%% WHERE `authlevel` = :auth AND `universe` = :universe ORDER BY `id`;';
         $userIds = $db->select($sql, [
-            ':auth'      => AuthLevel::User->value,
+            ':auth'     => AuthLevel::User->value,
             ':universe' => $universe,
         ]);
         foreach ($userIds as $userId) {
             $sql = 'DELETE FROM %%PLANET_WRECKFIELD%% WHERE `planetID` IN (SELECT `id` FROM %%PLANETS%% WHERE `id_owner` = :userId);';
             $db->delete($sql, [
-                ':userId'   => $userId['id'],
+                ':userId' => $userId['id'],
             ]);
             // relics return to storage (the planets are deleted)
             (new \App\Game\Engagement\Relics\RelicInventory($this->db, $this->configs, $this->state))->releaseUser((int) $userId['id']);
             $sql = 'DELETE FROM %%PLANETS%% WHERE `id_owner` = :userId;';
             $db->delete($sql, [
-                ':userId'   => $userId['id'],
+                ':userId' => $userId['id'],
             ]);
         }
 
@@ -159,7 +159,7 @@ class PlanetReshuffle
         $lang = $db->selectSingle($sql, [
             ':userId' => $userId,
         ], 'lang');
-        $LNG    = new Language($this->configs, $lang);
+        $LNG = new Language($this->configs, $lang);
         $this->state->LNG = $LNG;
         $LNG->includeData(['L18N', 'INGAME', 'TECH', 'CUSTOM']);
         $name = $LNG['fcm_mainplanet'];

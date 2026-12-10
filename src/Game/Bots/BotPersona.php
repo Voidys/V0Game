@@ -101,11 +101,11 @@ class BotPersona
     private ?float $llmDeadline = null;
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Database         $db,
+        private readonly ConfigRegistry   $configs,
+        private readonly Singleton        $state,
         private readonly LlmClientFactory $llm,
-        private readonly BotLog $botLog,
+        private readonly BotLog           $botLog,
         private readonly BotNameGenerator $names,
     ) {}
 
@@ -135,7 +135,7 @@ class BotPersona
 
         return [
             'nickname' => $this->localNickname($universe),
-            'persona' => self::localPersona($style, $language),
+            'persona'  => self::localPersona($style, $language),
         ];
     }
 
@@ -592,20 +592,27 @@ class BotPersona
         $num = mt_rand(0, 2) === 0 ? (string) mt_rand(1, 99) : (string) mt_rand(1975, 2008);
 
         $nick = match (mt_rand(0, 9)) {
-            0 => $w . $w2,
-            1 => $w . $num,
-            2 => strtolower($w) . '_' . strtolower($w2),
-            3 => $pick(self::FIRST) . $num,
-            4 => strtoupper($w),
-            5 => 'xX' . $w . 'Xx',
-            6 => $pick(self::FIRST) . '_' . $w,
-            7 => $w . '.' . $pick(self::FIRST),
-            8 => strtolower($w) . $num,
+            0       => $w . $w2,
+            1       => $w . $num,
+            2       => strtolower($w) . '_' . strtolower($w2),
+            3       => $pick(self::FIRST) . $num,
+            4       => strtoupper($w),
+            5       => 'xX' . $w . 'Xx',
+            6       => $pick(self::FIRST) . '_' . $w,
+            7       => $w . '.' . $pick(self::FIRST),
+            8       => strtolower($w) . $num,
             default => $pick(self::FIRST) . $w,
         };
 
         if (mt_rand(0, 4) === 0) {
-            $nick = strtr($nick, ['e' => '3', 'E' => '3', 'o' => '0', 'a' => '4', 'i' => '1', 'l' => '1']);
+            $nick = strtr($nick, [
+                'e' => '3',
+                'E' => '3',
+                'o' => '0',
+                'a' => '4',
+                'i' => '1',
+                'l' => '1',
+            ]);
         }
         if (mb_strlen($nick) > self::MAX_NICK) {
             $nick = mb_substr($nick, 0, self::MAX_NICK);
@@ -623,18 +630,18 @@ class BotPersona
     private static function localPersona(string $style, string $language): array
     {
         $typo = match ($style) {
-            'noob' => 0.06,
-            'jobless' => 0.03,
+            'noob'         => 0.06,
+            'jobless'      => 0.03,
             'shift_worker' => 0.025,
-            'lunatic' => 0.01,
-            default => 0.02,
+            'lunatic'      => 0.01,
+            default        => 0.02,
         };
         $tone = match ($style) {
-            'noob' => 'shy',
-            'lunatic' => 'enthusiastic',
-            'jobless' => 'casual',
+            'noob'          => 'shy',
+            'lunatic'       => 'enthusiastic',
+            'jobless'       => 'casual',
             'office_worker' => 'laconic',
-            default => self::TONES[array_rand(self::TONES)],
+            default         => self::TONES[array_rand(self::TONES)],
         };
         if (mt_rand(0, 3) === 0) {
             $tone = self::TONES[array_rand(self::TONES)];
@@ -642,21 +649,21 @@ class BotPersona
         $quirkPool = self::QUIRKS[$language];
         shuffle($quirkPool);
         $age = match ($style) {
-            'noob' => ['teens', 'early 20s'][mt_rand(0, 1)],
-            'jobless' => ['early 20s', 'mid 20s', 'late 20s'][mt_rand(0, 2)],
+            'noob'          => ['teens', 'early 20s'][mt_rand(0, 1)],
+            'jobless'       => ['early 20s', 'mid 20s', 'late 20s'][mt_rand(0, 2)],
             'office_worker' => ['late 20s', '30s', 'mid 30s'][mt_rand(0, 2)],
-            'shift_worker' => ['30s', '40s'][mt_rand(0, 1)],
-            default => ['20s', '30s'][mt_rand(0, 1)],
+            'shift_worker'  => ['30s', '40s'][mt_rand(0, 1)],
+            default         => ['20s', '30s'][mt_rand(0, 1)],
         };
 
         return [
-            'bio' => mb_substr(self::BIOS[$language][array_rand(self::BIOS[$language])], 0, 140),
-            'tone' => $tone,
-            'language' => $language,
-            'quirks' => array_slice($quirkPool, 0, mt_rand(1, 2)),
-            'age_hint' => $age,
+            'bio'        => mb_substr(self::BIOS[$language][array_rand(self::BIOS[$language])], 0, 140),
+            'tone'       => $tone,
+            'language'   => $language,
+            'quirks'     => array_slice($quirkPool, 0, mt_rand(1, 2)),
+            'age_hint'   => $age,
             'play_style' => $style,
-            'typo_rate' => min(0.1, max(0.0, $typo + mt_rand(-5, 10) / 1000)),
+            'typo_rate'  => min(0.1, max(0.0, $typo + mt_rand(-5, 10) / 1000)),
         ];
     }
 

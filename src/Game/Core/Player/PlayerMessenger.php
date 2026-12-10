@@ -18,9 +18,9 @@ class PlayerMessenger
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -127,15 +127,15 @@ class PlayerMessenger
      */
     public function sendMessage(
         int|array $userId,
-        int $senderId,
-        string $senderName,
-        int $messageType,
-        string $subject,
-        string $text,
-        int $time,
-        int $unread = 1,
-        ?int $universe = null,
-        ?string $groupKey = null,
+        int       $senderId,
+        string    $senderName,
+        int       $messageType,
+        string    $subject,
+        string    $text,
+        int       $time,
+        int       $unread   = 1,
+        ?int      $universe = null,
+        ?string   $groupKey = null,
     ): void {
         if (is_null($universe)) {
             $universe = $this->universe()->current();
@@ -165,16 +165,16 @@ class PlayerMessenger
 
     /** Inserts the messages row (owner = first receiver) and returns its id. */
     private function insertMessageRow(
-        int $ownerId,
+        int     $ownerId,
         ?string $groupKey,
-        int $senderId,
-        int $time,
-        int $messageType,
-        string $senderName,
-        string $subject,
-        string $text,
-        int $unread,
-        int $universe,
+        int     $senderId,
+        int     $time,
+        int     $messageType,
+        string  $senderName,
+        string  $subject,
+        string  $text,
+        int     $unread,
+        int     $universe,
     ): int {
         $db = $this->db;
 
@@ -218,7 +218,7 @@ class PlayerMessenger
             }
             $sql = 'UPDATE %%MESSAGES%% SET `message_group` = :groupKey WHERE `message_id` = :messageId;';
             $db->update($sql, [
-                ':groupKey' => $groupKey,
+                ':groupKey'  => $groupKey,
                 ':messageId' => $lastMessageId,
             ]);
         }
@@ -252,23 +252,23 @@ class PlayerMessenger
                 continue;
             }
             $db->insert($sqlUserMessage, [
-                ':messageId'        => $messageId,
-                ':userId'           => $receiverId,
-                ':forwarder_id'     => null,
-                ':senderId'         => $senderId === 0 ? null : $senderId,
-                ':messageUnread'    => 1,
-                ':created_at'       => $time,
+                ':messageId'     => $messageId,
+                ':userId'        => $receiverId,
+                ':forwarder_id'  => null,
+                ':senderId'      => $senderId === 0 ? null : $senderId,
+                ':messageUnread' => 1,
+                ':created_at'    => $time,
             ]);
         }
 
         if ($senderId !== 0 || $senderIsReceiver) {
             $db->insert($sqlUserMessage, [
-                ':messageId'        => $messageId,
-                ':userId'           => $senderId,
-                ':forwarder_id'     => null,
-                ':senderId'         => $senderId,
-                ':messageUnread'    => 0,
-                ':created_at'       => $time,
+                ':messageId'     => $messageId,
+                ':userId'        => $senderId,
+                ':forwarder_id'  => null,
+                ':senderId'      => $senderId,
+                ':messageUnread' => 0,
+                ':created_at'    => $time,
             ]);
         }
     }
@@ -290,7 +290,7 @@ class PlayerMessenger
             WHERE `universe` = :universe AND `id` = :userID AND `authlevel` > 0;';
             $admin = $db->selectSingle($sql, [
                 ':universe' => $universe,
-                ':userID' => $receiverId,
+                ':userID'   => $receiverId,
             ]);
 
             if (!empty($admin['discord_hook'])) {
@@ -303,8 +303,8 @@ class PlayerMessenger
 
                 $content = [
                     'Universum' => $universe,
-                    'Absender' => $senderId . ' - ' . $senderName,
-                    'Betreff' => $subject,
+                    'Absender'  => $senderId . ' - ' . $senderName,
+                    'Betreff'   => $subject,
                 ];
 
                 $this->discord()->sendMessage($admin['discord_hook'], $title, $content);

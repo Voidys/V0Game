@@ -31,13 +31,13 @@ use Twig\TwigFunction;
 final class GameExtension extends AbstractExtension implements GlobalsInterface
 {
     public function __construct(
-        private readonly GameConfig $config,
-        private readonly LanguagePacks $languagePacks,
+        private readonly GameConfig     $config,
+        private readonly LanguagePacks  $languagePacks,
         private readonly RuntimeContext $runtime,
-        private readonly CspNonce $nonce,
+        private readonly CspNonce       $nonce,
         // debug (dev): scan the files on every request, so an edited module is versioned at once
         #[Autowire('%kernel.debug%')]
-        private readonly bool $debug = true,
+        private readonly bool           $debug = true,
     ) {}
 
     /**
@@ -130,7 +130,11 @@ final class GameExtension extends AbstractExtension implements GlobalsInterface
         if ($key !== null && is_file($cacheFile)) {
             $cached = include $cacheFile;
             if (is_array($cached) && ($cached['key'] ?? null) === $key && is_string($cached['json'] ?? null) && is_array($cached['imports'] ?? null) && is_array($cached['graph'] ?? null)) {
-                return $map = ['json' => $cached['json'], 'imports' => $cached['imports'], 'graph' => $cached['graph']];
+                return $map = [
+                    'json'    => $cached['json'],
+                    'imports' => $cached['imports'],
+                    'graph'   => $cached['graph'],
+                ];
             }
         }
 
@@ -150,7 +154,12 @@ final class GameExtension extends AbstractExtension implements GlobalsInterface
 
         $json = json_encode(['imports' => $imports], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
         if ($key !== null) {
-            SafeFile::write($cacheFile, '<?php return ' . var_export(['key' => $key, 'json' => $json, 'imports' => $imports, 'graph' => $graph], true) . ';');
+            SafeFile::write($cacheFile, '<?php return ' . var_export([
+                'key'     => $key,
+                'json'    => $json,
+                'imports' => $imports,
+                'graph'   => $graph,
+            ], true) . ';');
             if (function_exists('opcache_invalidate')) {
                 opcache_invalidate($cacheFile, true);
             }

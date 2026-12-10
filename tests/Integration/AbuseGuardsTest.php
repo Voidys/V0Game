@@ -33,8 +33,18 @@ final class AbuseGuardsTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
-        $this->setUniverseConfig(['noob_protection' => 0, 'bash_per_user' => 0, 'bash_per_planet' => 3, 'adm_attack' => 0, 'bash_count_missiles' => 1]);
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
+        $this->setUniverseConfig([
+            'noob_protection'     => 0,
+            'bash_per_user'       => 0,
+            'bash_per_planet'     => 3,
+            'adm_attack'          => 0,
+            'bash_count_missiles' => 1,
+        ]);
     }
 
     /**
@@ -81,7 +91,10 @@ final class AbuseGuardsTest extends GameTestCase
      */
     private function pair(): array
     {
-        [$attacker, $attackerPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], ['silo' => 5, 'interplanetary_misil' => 50]);
+        [$attacker, $attackerPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], [
+            'silo'                 => 5,
+            'interplanetary_misil' => 50,
+        ]);
         [$victim, $victimPlanet] = $this->createPlayer();
         foreach ([$attacker, $victim] as $user) {
             $this->db->insert('INSERT IGNORE INTO %%STATPOINTS%% SET id_owner = :id, universe = 1, stat_type = 1, total_points = 100;', [':id' => $user['id']]);
@@ -96,7 +109,14 @@ final class AbuseGuardsTest extends GameTestCase
      */
     private function missileInput(array $planet): array
     {
-        return ['galaxy' => $planet['galaxy'], 'system' => $planet['system'], 'planet' => $planet['planet'], 'type' => 1, 'SendMI' => 1, 'Target' => 0];
+        return [
+            'galaxy' => $planet['galaxy'],
+            'system' => $planet['system'],
+            'planet' => $planet['planet'],
+            'type'   => 1,
+            'SendMI' => 1,
+            'Target' => 0,
+        ];
     }
 
     /**
@@ -148,20 +168,40 @@ final class AbuseGuardsTest extends GameTestCase
         self::container()->get('limiter.private_messages')->create((string) $sender['id'])->reset();
 
         $many = range($other['id'], $other['id'] + MessageComposer::MAX_RECIPIENTS);
-        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, ['to' => $many, 'subject' => 's', 'text' => 'hi']);
+        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, [
+            'to'      => $many,
+            'subject' => 's',
+            'text'    => 'hi',
+        ]);
         $this->assertStringContainsString(sprintf($this->lng['mg_too_many_recipients'], MessageComposer::MAX_RECIPIENTS), $out);
 
-        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, ['to' => [$other['id']], 'subject' => 's', 'text' => str_repeat('a', 5001)]);
+        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, [
+            'to'      => [$other['id']],
+            'subject' => 's',
+            'text'    => str_repeat('a', 5001),
+        ]);
         $this->assertStringContainsString(sprintf($this->lng['mg_text_too_long'], MessageComposer::MAX_TEXT_LENGTH), $out);
 
-        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, ['to' => [$other['id']], 'subject' => 's', 'text' => 'hi']);
+        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, [
+            'to'      => [$other['id']],
+            'subject' => 's',
+            'text'    => 'hi',
+        ]);
         $this->assertStringContainsString($this->lng['mg_message_send'], $out);
 
         $limit = (int) self::container()->getParameter('app.pm_rate_limit');
         for ($i = 1; $i < $limit; $i++) {
-            $this->call(MessagesController::class, 'send', $sender, $senderPlanet, ['to' => [$other['id']], 'subject' => 's', 'text' => 'hi']);
+            $this->call(MessagesController::class, 'send', $sender, $senderPlanet, [
+                'to'      => [$other['id']],
+                'subject' => 's',
+                'text'    => 'hi',
+            ]);
         }
-        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, ['to' => [$other['id']], 'subject' => 's', 'text' => 'hi']);
+        $out = $this->call(MessagesController::class, 'send', $sender, $senderPlanet, [
+            'to'      => [$other['id']],
+            'subject' => 's',
+            'text'    => 'hi',
+        ]);
         $this->assertStringContainsString($this->lng['mg_rate_limited'], $out);
     }
 
@@ -171,8 +211,14 @@ final class AbuseGuardsTest extends GameTestCase
         [$ok] = $this->createPlayer();
         [$blocked] = $this->createPlayer();
         [$blocker] = $this->createPlayer();
-        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% SET blocked_user = :a, blocking_user = :b, block_dm = 1;', [':a' => $sender['id'], ':b' => $blocked['id']]);
-        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% SET blocked_user = :a, blocking_user = :b, block_dm = 1;', [':a' => $blocker['id'], ':b' => $sender['id']]);
+        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% SET blocked_user = :a, blocking_user = :b, block_dm = 1;', [
+            ':a' => $sender['id'],
+            ':b' => $blocked['id'],
+        ]);
+        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% SET blocked_user = :a, blocking_user = :b, block_dm = 1;', [
+            ':a' => $blocker['id'],
+            ':b' => $sender['id'],
+        ]);
         $this->state->USER = $sender;
         $composer = new MessageComposer($this->db, $this->configs, $this->state);
         $this->assertSame([(int) $ok['id']], $composer->deliverableReceivers([$ok['id'], $blocked['id'], $blocker['id'], 99999999, 'x', $ok['id']]));
@@ -201,7 +247,10 @@ final class AbuseGuardsTest extends GameTestCase
 
         // three open tickets exist; two more reach the open cap, which refuses before the limiter is consumed
         for ($i = 0; $i < 2; $i++) {
-            $this->db->insert('INSERT INTO %%TICKETS%% SET ownerID = :o, universe = 1, categoryID = 1, subject = \'x\', time = :t;', [':o' => $user['id'], ':t' => time()]);
+            $this->db->insert('INSERT INTO %%TICKETS%% SET ownerID = :o, universe = 1, categoryID = 1, subject = \'x\', time = :t;', [
+                ':o' => $user['id'],
+                ':t' => time(),
+            ]);
         }
         self::container()->get('limiter.ticket_hour')->create((string) $user['id'])->reset();
         $out = $this->call(\App\Controller\Game\TicketController::class, 'send', $user, $planet, $input);

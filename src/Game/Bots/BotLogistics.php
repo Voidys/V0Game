@@ -28,12 +28,12 @@ class BotLogistics
     private const STAY = [SHIP_SOLSAT, SHIP_COLOSHIP];
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
         private readonly RaidDispatcher $dispatcher,
-        private readonly RaidPlanner $planner,
-        private readonly BotLog $botLog,
+        private readonly RaidPlanner    $planner,
+        private readonly BotLog         $botLog,
     ) {}
 
     /**
@@ -98,7 +98,12 @@ class BotLogistics
         $incoming = [RESOURCE_METAL => 0.0, RESOURCE_CRYSTAL => 0.0, RESOURCE_DEUT => 0.0];
         $rows = $this->db->select(
             'SELECT resource_metal, resource_crystal, resource_deuterium FROM %%FLEETS%% WHERE owner = :u AND end_id = :p AND mission = :m AND status = :s;',
-            [':u' => $ctx->user['id'], ':p' => $target['id'], ':m' => Mission::Transport->value, ':s' => FLEET_OUTWARD],
+            [
+                ':u' => $ctx->user['id'],
+                ':p' => $target['id'],
+                ':m' => Mission::Transport->value,
+                ':s' => FLEET_OUTWARD,
+            ],
         );
         foreach ($rows as $row) {
             $incoming[RESOURCE_METAL] += (float) $row['resource_metal'];
@@ -278,7 +283,17 @@ class BotLogistics
     private function expeditionPlan(BotActions $ctx, array $planet, array $fleet, int $offline): ?array
     {
         $position = (int) $ctx->config->max_planets + 1;
-        $available = $this->fleetFunctions()->getFleetMissions($ctx->user, ['galaxy' => $planet['galaxy'], 'system' => $planet['system'], 'planet' => $position, 'planettype' => 1, 'IsAKS' => 0, 'Ship' => $fleet], ['id' => 0, 'id_owner' => 0]);
+        $available = $this->fleetFunctions()->getFleetMissions($ctx->user, [
+            'galaxy'     => $planet['galaxy'],
+            'system'     => $planet['system'],
+            'planet'     => $position,
+            'planettype' => 1,
+            'IsAKS'      => 0,
+            'Ship'       => $fleet,
+        ], [
+            'id'       => 0,
+            'id_owner' => 0,
+        ]);
         if (!in_array(Mission::Expedition->value, $available['MissionSelector'], true) || empty($available['StayBlock'])) {
             return null;
         }
@@ -300,7 +315,12 @@ class BotLogistics
             }
             for ($speed = 10; $speed >= 1; $speed--) {
                 $flight = $this->planner->flight($ctx, $planet, $fleet, (int) $planet['galaxy'], $system, $position, $speed);
-                $best = ['system' => $system, 'speed' => $speed, 'hours' => $hours, 'total' => 2 * $flight['duration'] + $stay];
+                $best = [
+                    'system' => $system,
+                    'speed'  => $speed,
+                    'hours'  => $hours,
+                    'total'  => 2 * $flight['duration'] + $stay,
+                ];
                 if ($best['total'] >= $offline) {
                     return $best;
                 }
@@ -409,7 +429,11 @@ class BotLogistics
             }
         }
 
-        return [$fleet, $speed ?? 10, $flight ?? ['distance' => 0, 'duration' => 0, 'consumption' => 0.0]];
+        return [$fleet, $speed ?? 10, $flight ?? [
+            'distance'    => 0,
+            'duration'    => 0,
+            'consumption' => 0.0,
+        ]];
     }
 
     /**
@@ -492,7 +516,16 @@ class BotLogistics
         $botId = (int) $ctx->user['id'];
         $rows = $this->db->select(
             'SELECT * FROM %%FLEETS%% WHERE target_owner = :u AND owner <> :u2 AND mission IN (:a, :b, :c) AND status = :s AND arrival_time > :now AND arrival_time < :soon ORDER BY arrival_time, id;',
-            [':u' => $botId, ':u2' => $botId, ':a' => Mission::Attack->value, ':b' => Mission::Acs->value, ':c' => Mission::Destruction->value, ':s' => FLEET_OUTWARD, ':now' => $now, ':soon' => $now + $ctx->bot->threatWindowSeconds()],
+            [
+                ':u'    => $botId,
+                ':u2'   => $botId,
+                ':a'    => Mission::Attack->value,
+                ':b'    => Mission::Acs->value,
+                ':c'    => Mission::Destruction->value,
+                ':s'    => FLEET_OUTWARD,
+                ':now'  => $now,
+                ':soon' => $now + $ctx->bot->threatWindowSeconds(),
+            ],
         );
         $out = [];
         foreach ($rows as $row) {
@@ -634,7 +667,15 @@ class BotLogistics
         $since = max($now - 86400, (int) ($personality['_fs']['hit'] ?? 0));
         $rows = $this->db->select(
             'SELECT end_id, MAX(arrival_time) AS hit_at FROM %%LOG_FLEETS%% WHERE target_owner = :u AND owner <> :u2 AND mission IN (:a, :b, :c) AND arrival_time > :since AND arrival_time <= :now AND hasCanceled = 0 GROUP BY end_id ORDER BY hit_at;',
-            [':u' => $botId, ':u2' => $botId, ':a' => Mission::Attack->value, ':b' => Mission::Acs->value, ':c' => Mission::Destruction->value, ':since' => $since, ':now' => $now],
+            [
+                ':u'     => $botId,
+                ':u2'    => $botId,
+                ':a'     => Mission::Attack->value,
+                ':b'     => Mission::Acs->value,
+                ':c'     => Mission::Destruction->value,
+                ':since' => $since,
+                ':now'   => $now,
+            ],
         );
         $share = max(0.1, min(1.0, 0.5 * $ctx->bot->defenseWeightPercent / 100));
         $acted = 0;

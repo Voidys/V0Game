@@ -30,10 +30,10 @@ final class ProofOfWorkTest extends TestCase
         for ($n = 0; $n <= $challenge['maxnumber']; $n++) {
             if (hash('sha256', $challenge['salt'] . $n) === $challenge['challenge']) {
                 return base64_encode((string) json_encode([
-                    'salt' => $challenge['salt'],
+                    'salt'      => $challenge['salt'],
                     'challenge' => $challenge['challenge'],
                     'signature' => $challenge['signature'],
-                    'number' => $n,
+                    'number'    => $n,
                 ]));
             }
         }

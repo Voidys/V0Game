@@ -76,7 +76,11 @@ final class BotSettingsTest extends TestCase
 
     public function testPresetKeepsRaidsAndCapacitySettings(): void
     {
-        $base = BotSettings::fromValues(['raidsEnabled' => '1', 'maxCount' => '12', 'preset' => 'custom']);
+        $base = BotSettings::fromValues([
+            'raidsEnabled' => '1',
+            'maxCount'     => '12',
+            'preset'       => 'custom',
+        ]);
         $hard = $base->withPreset(BotPresets::HARD);
 
         self::assertTrue($hard->raidsEnabled);
@@ -88,7 +92,12 @@ final class BotSettingsTest extends TestCase
 
     public function testValuesAreClampedAndParsed(): void
     {
-        $s = BotSettings::fromValues(['aggression' => '250', 'simulationRuns' => '0', 'preset' => 'nonsense', 'escortShares' => '100, 30 ,x, 30, 0']);
+        $s = BotSettings::fromValues([
+            'aggression'     => '250',
+            'simulationRuns' => '0',
+            'preset'         => 'nonsense',
+            'escortShares'   => '100, 30 ,x, 30, 0',
+        ]);
 
         self::assertSame(100, $s->aggression);
         self::assertSame(1, $s->simulationRuns);
@@ -100,7 +109,10 @@ final class BotSettingsTest extends TestCase
 
     public function testPerBotOverrideAndProfileApplication(): void
     {
-        $profile = ['raid_chance' => 40, 'min_profit_ratio' => 3.0, 'weights' => ['ships' => 10, 'defense' => 4], 'skill_gain_per_day' => 0.0, 'fleetsave_chance' => 60,
+        $profile = ['raid_chance' => 40, 'min_profit_ratio' => 3.0, 'weights' => [
+            'ships'   => 10,
+            'defense' => 4,
+        ], 'skill_gain_per_day' => 0.0, 'fleetsave_chance' => 60,
             'max_attacks_per_target_per_day' => 3, 'activity' => array_fill(0, 24, 0.5)];
 
         $d = BotSettings::defaults();
@@ -153,14 +165,20 @@ final class BotSettingsTest extends TestCase
         self::assertSame('brutal', $chosen['bots_preset']);
         self::assertSame(1, $chosen['bots_attack_actives']);
 
-        $edited = BotPresets::resolveOnSave(['bots_preset' => 'normal'], ['bots_preset' => 'normal', 'bots_aggression' => 60] + $normalKnobs);
+        $edited = BotPresets::resolveOnSave(['bots_preset' => 'normal'], [
+            'bots_preset'     => 'normal',
+            'bots_aggression' => 60,
+        ] + $normalKnobs);
         self::assertSame('custom', $edited['bots_preset']);
         self::assertSame(60, $edited['bots_aggression']);
 
         $untouched = BotPresets::resolveOnSave(['bots_preset' => 'normal'], ['bots_preset' => 'normal'] + $normalKnobs);
         self::assertSame('normal', $untouched['bots_preset']);
 
-        $custom = BotPresets::resolveOnSave(['bots_preset' => 'hard'], ['bots_preset' => 'custom', 'bots_aggression' => 33] + $normalKnobs);
+        $custom = BotPresets::resolveOnSave(['bots_preset' => 'hard'], [
+            'bots_preset'     => 'custom',
+            'bots_aggression' => 33,
+        ] + $normalKnobs);
         self::assertSame(33, $custom['bots_aggression']);
         self::assertSame('custom', $custom['bots_preset']);
 

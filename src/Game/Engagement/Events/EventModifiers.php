@@ -48,9 +48,9 @@ final class EventModifiers
     private array $combined = [];
 
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
     ) {}
 
     /** Combined factor of the key for the universe: 1.0 when the feature is off or no event with that key runs. */

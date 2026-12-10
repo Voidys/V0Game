@@ -16,9 +16,9 @@ class AllianceServices
     private array $instances = [];
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     public function repository(): AllianceRepository

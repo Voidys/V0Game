@@ -67,7 +67,7 @@ final class HallOfFame
     {
         $doc = $this->validate($json);
         $this->db->replace('REPLACE INTO %%HALL_OF_FAME%% (`universe`, `data`, `updated_at`) VALUES (:uni, :data, :time);', [
-            ':uni' => $uni,
+            ':uni'  => $uni,
             ':data' => json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
             ':time' => $now ?? time(),
         ]);
@@ -141,25 +141,44 @@ final class HallOfFame
 
         $outSections = [];
         foreach ($sections as $i => $section) {
-            $path = 'sections[' . $i . ']';
-            if (!is_array($section) || array_is_list($section)) {
-                throw new \InvalidArgumentException($path . ' must be an object');
-            }
-            $entries = $section['entries'] ?? null;
-            if (!is_array($entries) || !array_is_list($entries)) {
-                throw new \InvalidArgumentException($path . '.entries must be a list');
-            }
-            if (count($entries) > self::MAX_ENTRIES) {
-                throw new \InvalidArgumentException($path . ': too many entries (max ' . self::MAX_ENTRIES . ')');
-            }
-            $outEntries = [];
-            foreach ($entries as $j => $entry) {
-                $outEntries[] = $this->entry($entry, $path . '.entries[' . $j . ']');
-            }
-            $outSections[] = ['label' => $this->text($section['label'] ?? '', $path . '.label'), 'entries' => $outEntries];
+            $outSections[] = $this->section($section, 'sections[' . $i . ']');
         }
 
-        return ['format' => 'hall-of-fame', 'version' => 1, 'title' => $title, 'sections' => $outSections];
+        return [
+            'format'   => 'hall-of-fame',
+            'version'  => 1,
+            'title'    => $title,
+            'sections' => $outSections,
+        ];
+    }
+
+    /**
+     * Validates one section (label and list of entries) and returns it normalised.
+     *
+     * @throws \InvalidArgumentException when the section or one of its entries is malformed
+     * @return array{label: string, entries: list<array<mixed>>}
+     */
+    private function section(mixed $section, string $path): array
+    {
+        if (!is_array($section) || array_is_list($section)) {
+            throw new \InvalidArgumentException($path . ' must be an object');
+        }
+        $entries = $section['entries'] ?? null;
+        if (!is_array($entries) || !array_is_list($entries)) {
+            throw new \InvalidArgumentException($path . '.entries must be a list');
+        }
+        if (count($entries) > self::MAX_ENTRIES) {
+            throw new \InvalidArgumentException($path . ': too many entries (max ' . self::MAX_ENTRIES . ')');
+        }
+        $outEntries = [];
+        foreach ($entries as $j => $entry) {
+            $outEntries[] = $this->entry($entry, $path . '.entries[' . $j . ']');
+        }
+
+        return [
+            'label'   => $this->text($section['label'] ?? '', $path . '.label'),
+            'entries' => $outEntries,
+        ];
     }
 
     /**

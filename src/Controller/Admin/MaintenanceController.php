@@ -32,9 +32,9 @@ class MaintenanceController extends AbstractAdminController
     public function show(): Response
     {
         return $this->render('admin/MaintenancePage.html.twig', [
-            'canClearCache' => $this->viewHelpers()->allowedTo('ShowClearCachePage'),
+            'canClearCache'  => $this->viewHelpers()->allowedTo('ShowClearCachePage'),
             'canUpdateStats' => $this->viewHelpers()->allowedTo('ShowStatUpdatePage'),
-            'gameLog' => ClearLogController::logInfo(),
+            'gameLog'        => ClearLogController::logInfo(),
         ]);
     }
 }

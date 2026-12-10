@@ -22,7 +22,7 @@ final class GameLogoutListener
     public function __construct(
         private readonly Connection $connection,
         private readonly TableNames $tables,
-        private readonly Singleton $state,
+        private readonly Singleton  $state,
     ) {}
 
     /** Removes the game session row (and cookie, when the game session is loaded) belonging to the logging-out Symfony session. */

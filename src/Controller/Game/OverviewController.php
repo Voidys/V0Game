@@ -68,37 +68,37 @@ class OverviewController extends AbstractGameController
         $this->addOverviewScripts();
 
         return $this->render('game/page.overview.default.html.twig', [
-            'umode'                     => $USER['urlaubs_modus'],
-            'rankInfo'                  => $rankInfo,
-            'recentNews'                => $this->recentNews(),
-            'planetname'                => $PLANET['name'],
-            'planetimage'               => $PLANET['image'],
-            'planet_style'              => $PLANET['planet_style'],
-            'galaxy'                    => $PLANET['galaxy'],
-            'system'                    => $PLANET['system'],
-            'planet'                    => $PLANET['planet'],
-            'planet_type'               => $PLANET['planet_type'],
-            'username'                  => $USER['username'],
-            'userid'                    => $USER['id'],
-            'buildInfo'                 => $buildInfo,
-            'Moon'                      => $Moon,
-            'fleets'                    => $this->getFleets(),
-            'AllPlanets'                => $AllPlanets,
-            'AdminsOnline'              => $AdminsOnline,
-            'planet_diameter'           => $this->viewHelpers()->prettyNumber($PLANET['diameter']),
-            'planet_field_current'      => $PLANET['field_current'],
-            'planet_field_max'          => $this->planetQueries()->calculateMaxPlanetFields($PLANET),
-            'planet_temp_min'           => $PLANET['temp_min'],
-            'planet_temp_max'           => $PLANET['temp_max'],
-            'ref_active'                => $config->ref_active,
-            'servertime'                => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
-            'path'                      => $this->state->runtime->httpPath,
-            'colors'                    => $USER['colors'],
-            'enablePlanetStyles'        => $USER['enable_planet_styles'],
-            'isCatchUp'                 => $config->catch_up,
-            'catchUp'                   => $LNG->format('sys_catchup', round((1 - $this->protectionRules()->catchUpFactorFor($this->player())) * 100, 2)),
-            'outlawTime'                => $outlawTime,
-            'eventBanner'               => $this->universeEvents()->banner((int) $config->uni, $this->state->runtime->timestamp, $LNG),
+            'umode'                => $USER['urlaubs_modus'],
+            'rankInfo'             => $rankInfo,
+            'recentNews'           => $this->recentNews(),
+            'planetname'           => $PLANET['name'],
+            'planetimage'          => $PLANET['image'],
+            'planet_style'         => $PLANET['planet_style'],
+            'galaxy'               => $PLANET['galaxy'],
+            'system'               => $PLANET['system'],
+            'planet'               => $PLANET['planet'],
+            'planet_type'          => $PLANET['planet_type'],
+            'username'             => $USER['username'],
+            'userid'               => $USER['id'],
+            'buildInfo'            => $buildInfo,
+            'Moon'                 => $Moon,
+            'fleets'               => $this->getFleets(),
+            'AllPlanets'           => $AllPlanets,
+            'AdminsOnline'         => $AdminsOnline,
+            'planet_diameter'      => $this->viewHelpers()->prettyNumber($PLANET['diameter']),
+            'planet_field_current' => $PLANET['field_current'],
+            'planet_field_max'     => $this->planetQueries()->calculateMaxPlanetFields($PLANET),
+            'planet_temp_min'      => $PLANET['temp_min'],
+            'planet_temp_max'      => $PLANET['temp_max'],
+            'ref_active'           => $config->ref_active,
+            'servertime'           => $this->viewHelpers()->formatDate("M D d H:i:s", $this->state->runtime->timestamp, $USER['timezone']),
+            'path'                 => $this->state->runtime->httpPath,
+            'colors'               => $USER['colors'],
+            'enablePlanetStyles'   => $USER['enable_planet_styles'],
+            'isCatchUp'            => $config->catch_up,
+            'catchUp'              => $LNG->format('sys_catchup', round((1 - $this->protectionRules()->catchUpFactorFor($this->player())) * 100, 2)),
+            'outlawTime'           => $outlawTime,
+            'eventBanner'          => $this->universeEvents()->banner((int) $config->uni, $this->state->runtime->timestamp, $LNG),
         ]);
     }
 
@@ -167,15 +167,15 @@ class OverviewController extends AbstractGameController
             }
 
             $AllPlanets[] = [
-                'id'            => $CPLANET['id'],
-                'name'          => $CPLANET['name'],
-                'image'         => $CPLANET['image'],
-                'planet_style'  => $CPLANET['planet_style'],
-                'build'         => $BuildPlanet,
-                'type'          => $CPLANET['planet_type'],
-                'galaxy'        => $CPLANET['galaxy'],
-                'system'        => $CPLANET['system'],
-                'planet'        => $CPLANET['planet'],
+                'id'           => $CPLANET['id'],
+                'name'         => $CPLANET['name'],
+                'image'        => $CPLANET['image'],
+                'planet_style' => $CPLANET['planet_style'],
+                'build'        => $BuildPlanet,
+                'type'         => $CPLANET['planet_type'],
+                'galaxy'       => $CPLANET['galaxy'],
+                'system'       => $CPLANET['system'],
+                'planet'       => $CPLANET['planet'],
             ];
         }
 
@@ -237,8 +237,8 @@ class OverviewController extends AbstractGameController
             return false;
         }
 
-        $Queue  = StoredData::decode($PLANET['b_hangar_id']);
-        $time   = $this->buildFunctions()->getBuildingTime($USER, $PLANET, $Queue[0][0]) * $Queue[0][1];
+        $Queue = StoredData::decode($PLANET['b_hangar_id']);
+        $time = $this->buildFunctions()->getBuildingTime($USER, $PLANET, $Queue[0][0]) * $Queue[0][1];
 
         return [
             'id'        => $Queue[0][0],
@@ -301,12 +301,12 @@ class OverviewController extends AbstractGameController
         $deploy_timeleft = $USER['urlaubs_modus'] ? ($wreckfield['repair_order_end'] + TIME_72_HOURS - $USER['urlaubs_start']) : ($wreckfield['repair_order_end'] + TIME_72_HOURS - $this->state->runtime->timestamp);
 
         return [
-            'text'          => $LNG['bd_repairing'],
-            'deploy_text'   => $LNG['bd_deployable'],
-            'timeleft'      => $timeleft + ($repairing ? 0 : TIME_72_HOURS),
-            'time'          => $wreckfield['repair_order_end'] + ($repairing ? 0 : TIME_72_HOURS),
-            'starttime'     => $this->viewHelpers()->prettyTime($repairing ? $timeleft : $deploy_timeleft),
-            'repairing'     => $repairing,
+            'text'        => $LNG['bd_repairing'],
+            'deploy_text' => $LNG['bd_deployable'],
+            'timeleft'    => $timeleft + ($repairing ? 0 : TIME_72_HOURS),
+            'time'        => $wreckfield['repair_order_end'] + ($repairing ? 0 : TIME_72_HOURS),
+            'starttime'   => $this->viewHelpers()->prettyTime($repairing ? $timeleft : $deploy_timeleft),
+            'repairing'   => $repairing,
         ];
     }
 
@@ -320,14 +320,14 @@ class OverviewController extends AbstractGameController
         $sql = "SELECT id,username FROM %%USERS%%
             WHERE universe = :universe AND onlinetime >= :onlinetime AND authlevel > :authlevel;";
         $onlineAdmins = $this->db->select($sql, [
-            ':universe'     => $this->universe()->current(),
-            ':onlinetime'   => $this->state->runtime->timestamp - 10 * 60,
-            ':authlevel'    => AuthLevel::User->value,
+            ':universe'   => $this->universe()->current(),
+            ':onlinetime' => $this->state->runtime->timestamp - 10 * 60,
+            ':authlevel'  => AuthLevel::User->value,
         ]);
 
         $AdminsOnline = [];
         foreach ($onlineAdmins as $AdminRow) {
-            $AdminsOnline[$AdminRow['id']]  = $AdminRow['username'];
+            $AdminsOnline[$AdminRow['id']] = $AdminRow['username'];
         }
 
         return $AdminsOnline;
@@ -342,11 +342,14 @@ class OverviewController extends AbstractGameController
     private function rankInfo(array $USER, object $config): ?array
     {
         if (array_key_exists('total_rank', $USER) && array_key_exists('total_points', $USER)) {
-            $statData = ['total_points' => $USER['total_points'], 'total_rank' => $USER['total_rank']];
+            $statData = [
+                'total_points' => $USER['total_points'],
+                'total_rank'   => $USER['total_rank'],
+            ];
         } else {
-            $sql    = 'SELECT total_points, total_rank FROM %%STATPOINTS%%
+            $sql = 'SELECT total_points, total_rank FROM %%STATPOINTS%%
 		    WHERE id_owner = :userId AND stat_type = :statType';
-            $statData   = $this->db->selectSingle($sql, [
+            $statData = $this->db->selectSingle($sql, [
                 ':userId'   => $USER['id'],
                 ':statType' => 1,
             ]);
@@ -403,7 +406,7 @@ class OverviewController extends AbstractGameController
         return $this->render('game/page.overview.actions.html.twig', [
             'ov_security_confirm' => $LNG->format('ov_security_confirm', $PLANET['name'] . ' ['
                 . $PLANET['galaxy'] . ':' . $PLANET['system'] . ':' . $PLANET['planet'] . ']'),
-            'mainPlanet' => $USER['id_planet'],
+            'mainPlanet'    => $USER['id_planet'],
             'currentPlanet' => $PLANET['id'],
         ]);
     }
@@ -416,13 +419,19 @@ class OverviewController extends AbstractGameController
     {
         $LNG = $this->state->LNG;
         $PLANET = $this->state->PLANET;
-        $newname        = $this->input()->string('name', '', UTF8_SUPPORT);
+        $newname = $this->input()->string('name', '', UTF8_SUPPORT);
         if (!empty($newname)) {
             if (mb_strlen($newname) > 20) {
                 // PLANETS.name is varchar(20)
-                return $this->jsonResponse(['message' => $LNG->format('ov_newname_too_long', 20), 'error' => true]);
+                return $this->jsonResponse([
+                    'message' => $LNG->format('ov_newname_too_long', 20),
+                    'error'   => true,
+                ]);
             } elseif (!$this->playerRegistration()->isNameValid($newname, true)) {
-                return $this->jsonResponse(['message' => $LNG['ov_newname_specialchar'], 'error' => true]);
+                return $this->jsonResponse([
+                    'message' => $LNG['ov_newname_specialchar'],
+                    'error'   => true,
+                ]);
             } else {
                 $db = $this->db;
                 $sql = "UPDATE %%PLANETS%% SET name = :newName WHERE id = :planetID;";
@@ -448,7 +457,7 @@ class OverviewController extends AbstractGameController
     #[GameRoute('game', 'game/overview/delete', 'overview', 'delete', ['POST'])]
     public function delete(): Response
     {
-        $password   = $this->input()->string('password', '', true);
+        $password = $this->input()->string('password', '', true);
 
         if (!empty($password)) {
             return $this->abandonPlanet($password);
@@ -549,7 +558,7 @@ class OverviewController extends AbstractGameController
         $now = $this->state->runtime->timestamp;
         $rows = $this->db->select('SELECT id, title, summary, text, date, pinned FROM %%NEWS%%
             WHERE status = 1 AND date <= :now AND date >= :since ORDER BY pinned DESC, date DESC LIMIT 3;', [
-            ':now' => $now,
+            ':now'   => $now,
             ':since' => $now - 3 * 86400,
         ]);
         $LNG = $this->state->LNG;
@@ -557,11 +566,11 @@ class OverviewController extends AbstractGameController
         foreach ($rows as $row) {
             $plain = trim(preg_replace('/\s+/u', ' ', strip_tags(html_entity_decode((string) ($row['summary'] ?: $row['text']), ENT_QUOTES | ENT_HTML5, 'UTF-8'))) ?? '');
             $news[] = [
-                'id' => (int) $row['id'],
-                'title' => (string) $row['title'],
-                'date' => (string) $this->viewHelpers()->formatDate($LNG['php_tdformat'], $row['date']),
+                'id'      => (int) $row['id'],
+                'title'   => (string) $row['title'],
+                'date'    => (string) $this->viewHelpers()->formatDate($LNG['php_tdformat'], $row['date']),
                 'summary' => mb_strimwidth($plain, 0, 220, '…', 'UTF-8'),
-                'pinned' => (int) $row['pinned'] === 1,
+                'pinned'  => (int) $row['pinned'] === 1,
             ];
         }
 

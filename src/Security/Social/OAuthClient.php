@@ -19,9 +19,9 @@ final class OAuthClient
     private const MAX_DURATION = 15;
 
     private const USER_ENDPOINTS = [
-        'discord' => 'https://discord.com/api/users/@me',
-        'google' => 'https://openidconnect.googleapis.com/v1/userinfo',
-        'github' => 'https://api.github.com/user',
+        'discord'  => 'https://discord.com/api/users/@me',
+        'google'   => 'https://openidconnect.googleapis.com/v1/userinfo',
+        'github'   => 'https://api.github.com/user',
         'facebook' => 'https://graph.facebook.com/me?fields=id,name,email',
     ];
 
@@ -33,12 +33,12 @@ final class OAuthClient
     public function authorizeUrl(SocialProvider $provider, string $clientId, string $redirectUri, string $state, string $challenge): string
     {
         return $provider->authorizeUrl . '?' . http_build_query([
-            'response_type' => 'code',
-            'client_id' => $clientId,
-            'redirect_uri' => $redirectUri,
-            'scope' => $provider->scope,
-            'state' => $state,
-            'code_challenge' => $challenge,
+            'response_type'         => 'code',
+            'client_id'             => $clientId,
+            'redirect_uri'          => $redirectUri,
+            'scope'                 => $provider->scope,
+            'state'                 => $state,
+            'code_challenge'        => $challenge,
             'code_challenge_method' => 'S256',
         ], '', '&', PHP_QUERY_RFC3986);
     }
@@ -73,11 +73,11 @@ final class OAuthClient
     public function normalise(string $provider, array $profile, array $emails = []): SocialIdentity
     {
         [$uid, $email, $verified, $name] = match ($provider) {
-            'discord' => [$profile['id'] ?? null, $profile['email'] ?? null, ($profile['verified'] ?? false) === true, $profile['global_name'] ?? $profile['username'] ?? ''],
-            'google' => [$profile['sub'] ?? null, $profile['email'] ?? null, ($profile['email_verified'] ?? false) === true || ($profile['email_verified'] ?? '') === 'true', $profile['name'] ?? ''],
-            'github' => [...$this->githubEmail($emails, $profile)],
+            'discord'  => [$profile['id'] ?? null, $profile['email'] ?? null, ($profile['verified'] ?? false) === true, $profile['global_name'] ?? $profile['username'] ?? ''],
+            'google'   => [$profile['sub'] ?? null, $profile['email'] ?? null, ($profile['email_verified'] ?? false) === true || ($profile['email_verified'] ?? '') === 'true', $profile['name'] ?? ''],
+            'github'   => [...$this->githubEmail($emails, $profile)],
             'facebook' => [$profile['id'] ?? null, $profile['email'] ?? null, false, $profile['name'] ?? ''],
-            default => throw new SocialLoginException('Social login: unknown provider.'),
+            default    => throw new SocialLoginException('Social login: unknown provider.'),
         };
 
         if ((!is_string($uid) && !is_int($uid)) || (string) $uid === '' || strlen((string) $uid) > 191) {
@@ -124,16 +124,16 @@ final class OAuthClient
     {
         $response = $this->http->request('POST', $provider->tokenUrl, [
             'headers' => ['Accept' => 'application/json', 'User-Agent' => 'V0Game'],
-            'body' => [
-                'client_id' => $clientId,
+            'body'    => [
+                'client_id'     => $clientId,
                 'client_secret' => $clientSecret,
-                'code' => $code,
-                'redirect_uri' => $redirectUri,
-                'grant_type' => 'authorization_code',
+                'code'          => $code,
+                'redirect_uri'  => $redirectUri,
+                'grant_type'    => 'authorization_code',
                 'code_verifier' => $verifier,
             ],
-            'timeout' => self::TIMEOUT,
-            'max_duration' => self::MAX_DURATION,
+            'timeout'       => self::TIMEOUT,
+            'max_duration'  => self::MAX_DURATION,
             'max_redirects' => 0,
         ]);
         if ($response->getStatusCode() !== 200) {
@@ -158,9 +158,13 @@ final class OAuthClient
     private function getJson(string $url, string $token): array
     {
         $response = $this->http->request('GET', $url, [
-            'headers' => ['Authorization' => 'Bearer ' . $token, 'Accept' => 'application/json', 'User-Agent' => 'V0Game'],
-            'timeout' => self::TIMEOUT,
-            'max_duration' => self::MAX_DURATION,
+            'headers' => [
+                'Authorization' => 'Bearer ' . $token,
+                'Accept'        => 'application/json',
+                'User-Agent'    => 'V0Game',
+            ],
+            'timeout'       => self::TIMEOUT,
+            'max_duration'  => self::MAX_DURATION,
             'max_redirects' => 0,
         ]);
         if ($response->getStatusCode() !== 200) {

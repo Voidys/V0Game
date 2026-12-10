@@ -32,9 +32,9 @@ class InactiveMailCronjob extends AbstractCronjobTask
 {
     /** @param string $defaultUri public base URL of the site (env DEFAULT_URI), used for the link when run from the console */
     public function __construct(
-        Database $db,
-        ConfigRegistry $configs,
-        Singleton $state,
+        Database                $db,
+        ConfigRegistry          $configs,
+        Singleton               $state,
         #[Autowire('%env(DEFAULT_URI)%')]
         private readonly string $defaultUri = '',
     ) {
@@ -81,7 +81,7 @@ class InactiveMailCronjob extends AbstractCronjobTask
     {
         $LNG = $this->state->LNG;
 
-        $config	= $this->configs->get(ROOT_UNI);
+        $config = $this->configs->get(ROOT_UNI);
 
         if ($config->mail_active == 1 && $config->sendmail_inactive) {
             $before = $this->state->runtime->timestamp - max(1, (int) $config->del_user_sendmail) * 24 * 60 * 60;
@@ -90,25 +90,25 @@ class InactiveMailCronjob extends AbstractCronjobTask
                 SET us.`inactive_mail` = 0 WHERE us.`inactive_mail` = 1 AND u.`onlinetime` >= :time;', [':time' => $before]);
 
             /** @var Language[] $langObjects */
-            $langObjects	= [];
+            $langObjects = [];
 
-            $inactiveUsers	= $this->inactiveUsers($before);
+            $inactiveUsers = $this->inactiveUsers($before);
 
             foreach ($inactiveUsers as $user) {
                 if (!isset($langObjects[$user['lang']])) {
-                    $langObjects[$user['lang']]	= new Language($this->configs, $user['lang']);
+                    $langObjects[$user['lang']] = new Language($this->configs, $user['lang']);
                     $langObjects[$user['lang']]->includeData(['L18N', 'INGAME', 'PUBLIC', 'CUSTOM']);
                 }
 
-                $userConfig	= $this->configs->get($user['universe']);
+                $userConfig = $this->configs->get($user['universe']);
 
-                $LNG			= $langObjects[$user['lang']];
+                $LNG = $langObjects[$user['lang']];
                 $this->state->LNG = $LNG; // the last mailed language stays the active one (as before)
 
-                $MailSubject	= $LNG->format('spec_mail_inactive_title', $userConfig->game_name . ' - ' . $userConfig->uni_name);
-                $MailRAW		= $LNG->getTemplate('email_inactive');
+                $MailSubject = $LNG->format('spec_mail_inactive_title', $userConfig->game_name . ' - ' . $userConfig->uni_name);
+                $MailRAW = $LNG->getTemplate('email_inactive');
 
-                $MailContent	= str_replace([
+                $MailContent = str_replace([
                     '{USERNAME}',
                     '{GAMENAME}',
                     '{LASTDATE}',
@@ -122,9 +122,9 @@ class InactiveMailCronjob extends AbstractCronjobTask
 
                 $this->mailer()->send($user['email'], $user['username'], $MailSubject, $MailContent);
 
-                $sql	= 'UPDATE %%USERS_SETTINGS%% SET `inactive_mail` = 1 WHERE `user_id` = :userId;';
+                $sql = 'UPDATE %%USERS_SETTINGS%% SET `inactive_mail` = 1 WHERE `user_id` = :userId;';
                 $this->db->update($sql, [
-                    ':userId'	=> $user['id'],
+                    ':userId' => $user['id'],
                 ]);
             }
         }

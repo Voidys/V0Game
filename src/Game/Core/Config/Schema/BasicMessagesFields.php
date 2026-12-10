@@ -20,12 +20,12 @@ final class BasicMessagesFields
         return [
             'messages' => [
                 'message_delete_days' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 3,
-                    'size' => 3,
+                    'size'      => 3,
                     'transform' => 'int',
-                    'min' => 0,
-                    'default' => 7,
+                    'min'       => 0,
+                    'default'   => 7,
                 ],
             ],
         ];

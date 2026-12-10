@@ -49,12 +49,12 @@ final class OAuthClientTest extends TestCase
         parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
 
         $this->assertSame([
-            'response_type' => 'code',
-            'client_id' => 'cid',
-            'redirect_uri' => 'https://game.example/login/discord/callback',
-            'scope' => 'identify email',
-            'state' => 'st4te',
-            'code_challenge' => 'chall',
+            'response_type'         => 'code',
+            'client_id'             => 'cid',
+            'redirect_uri'          => 'https://game.example/login/discord/callback',
+            'scope'                 => 'identify email',
+            'state'                 => 'st4te',
+            'code_challenge'        => 'chall',
             'code_challenge_method' => 'S256',
         ], $query);
     }
@@ -63,9 +63,9 @@ final class OAuthClientTest extends TestCase
     public static function authorizeEndpoints(): array
     {
         return [
-            'discord' => ['discord', 'https://discord.com/oauth2/authorize', 'identify email'],
-            'google' => ['google', 'https://accounts.google.com/o/oauth2/v2/auth', 'openid email profile'],
-            'github' => ['github', 'https://github.com/login/oauth/authorize', 'read:user user:email'],
+            'discord'  => ['discord', 'https://discord.com/oauth2/authorize', 'identify email'],
+            'google'   => ['google', 'https://accounts.google.com/o/oauth2/v2/auth', 'openid email profile'],
+            'github'   => ['github', 'https://github.com/login/oauth/authorize', 'read:user user:email'],
             'facebook' => ['facebook', 'https://www.facebook.com/v19.0/dialog/oauth', 'email public_profile'],
         ];
     }
@@ -90,7 +90,13 @@ final class OAuthClientTest extends TestCase
     {
         $client = $this->client([
             ['access_token' => 'tok', 'token_type' => 'Bearer'],
-            ['id' => '80351110224678912', 'username' => 'nelly', 'global_name' => 'Nelly', 'email' => 'Nelly@Example.com', 'verified' => true],
+            [
+                'id'          => '80351110224678912',
+                'username'    => 'nelly',
+                'global_name' => 'Nelly',
+                'email'       => 'Nelly@Example.com',
+                'verified'    => true,
+            ],
         ]);
 
         $identity = $client->fetchIdentity($this->provider('discord'), 'cid', 'sec', 'the-code', 'https://game.example/login/discord/callback', 'ver1fier');
@@ -100,11 +106,11 @@ final class OAuthClientTest extends TestCase
         $this->assertSame(['POST', 'https://discord.com/api/oauth2/token'], [$token['method'], $token['url']]);
         parse_str((string) $token['options']['body'], $body);
         $this->assertSame([
-            'client_id' => 'cid',
+            'client_id'     => 'cid',
             'client_secret' => 'sec',
-            'code' => 'the-code',
-            'redirect_uri' => 'https://game.example/login/discord/callback',
-            'grant_type' => 'authorization_code',
+            'code'          => 'the-code',
+            'redirect_uri'  => 'https://game.example/login/discord/callback',
+            'grant_type'    => 'authorization_code',
             'code_verifier' => 'ver1fier',
         ], $body);
         $this->assertSame(10.0, (float) $token['options']['timeout']);
@@ -114,7 +120,12 @@ final class OAuthClientTest extends TestCase
 
     public function testDiscordUnverifiedEmailIsNotUsable(): void
     {
-        $identity = $this->client([['access_token' => 't'], ['id' => '1', 'username' => 'u', 'email' => 'u@example.com', 'verified' => false]])
+        $identity = $this->client([['access_token' => 't'], [
+            'id'       => '1',
+            'username' => 'u',
+            'email'    => 'u@example.com',
+            'verified' => false,
+        ]])
             ->fetchIdentity($this->provider('discord'), 'c', 's', 'x', 'https://r', 'v');
 
         $this->assertFalse($identity->emailVerified);
@@ -124,7 +135,12 @@ final class OAuthClientTest extends TestCase
 
     public function testGoogleIdentity(): void
     {
-        $identity = $this->client([['access_token' => 't'], ['sub' => '1234', 'email' => 'g@example.com', 'email_verified' => true, 'name' => 'Gina']])
+        $identity = $this->client([['access_token' => 't'], [
+            'sub'            => '1234',
+            'email'          => 'g@example.com',
+            'email_verified' => true,
+            'name'           => 'Gina',
+        ]])
             ->fetchIdentity($this->provider('google'), 'c', 's', 'x', 'https://r', 'v');
 
         $this->assertEquals(new SocialIdentity('google', '1234', 'g@example.com', true, 'Gina'), $identity);
@@ -133,7 +149,11 @@ final class OAuthClientTest extends TestCase
 
     public function testGoogleUnverifiedEmail(): void
     {
-        $identity = $this->client([])->normalise('google', ['sub' => '1', 'email' => 'g@example.com', 'email_verified' => false]);
+        $identity = $this->client([])->normalise('google', [
+            'sub'            => '1',
+            'email'          => 'g@example.com',
+            'email_verified' => false,
+        ]);
 
         $this->assertNull($identity->usableEmail());
     }
@@ -142,7 +162,12 @@ final class OAuthClientTest extends TestCase
     {
         $identity = $this->client([
             ['access_token' => 't'],
-            ['id' => 583231, 'login' => 'octocat', 'name' => null, 'email' => 'public@example.com'],
+            [
+                'id'    => 583231,
+                'login' => 'octocat',
+                'name'  => null,
+                'email' => 'public@example.com',
+            ],
             [
                 ['email' => 'other@example.com', 'primary' => false, 'verified' => true],
                 ['email' => 'Main@Example.com', 'primary' => true, 'verified' => true],
@@ -156,7 +181,11 @@ final class OAuthClientTest extends TestCase
 
     public function testGithubWithoutAPrimaryVerifiedEmailHasNone(): void
     {
-        $identity = $this->client([])->normalise('github', ['id' => 5, 'login' => 'x', 'email' => 'public@example.com'], [
+        $identity = $this->client([])->normalise('github', [
+            'id'    => 5,
+            'login' => 'x',
+            'email' => 'public@example.com',
+        ], [
             ['email' => 'a@example.com', 'primary' => true, 'verified' => false],
             ['email' => 'b@example.com', 'primary' => false, 'verified' => true],
         ]);
@@ -167,7 +196,11 @@ final class OAuthClientTest extends TestCase
 
     public function testFacebookEmailIsNeverVerified(): void
     {
-        $identity = $this->client([['access_token' => 't'], ['id' => '10159', 'name' => 'Fay', 'email' => 'fay@example.com']])
+        $identity = $this->client([['access_token' => 't'], [
+            'id'    => '10159',
+            'name'  => 'Fay',
+            'email' => 'fay@example.com',
+        ]])
             ->fetchIdentity($this->provider('facebook'), 'c', 's', 'x', 'https://r', 'v');
 
         $this->assertSame('fay@example.com', $identity->email);
@@ -180,19 +213,27 @@ final class OAuthClientTest extends TestCase
     {
         $client = $this->client([]);
 
-        $this->assertNull($client->normalise('discord', ['id' => '1', 'email' => 'not-an-address', 'verified' => true])->email);
-        $this->assertNull($client->normalise('discord', ['id' => '1', 'email' => str_repeat('a', 60) . '@example.com', 'verified' => true])->usableEmail());
+        $this->assertNull($client->normalise('discord', [
+            'id'       => '1',
+            'email'    => 'not-an-address',
+            'verified' => true,
+        ])->email);
+        $this->assertNull($client->normalise('discord', [
+            'id'       => '1',
+            'email'    => str_repeat('a', 60) . '@example.com',
+            'verified' => true,
+        ])->usableEmail());
     }
 
     /** @return array<string, array{0: string, 1: array<string, mixed>}> */
     public static function profilesWithoutUserId(): array
     {
         return [
-            'discord' => ['discord', ['username' => 'x']],
-            'google' => ['google', ['email' => 'a@example.com']],
-            'github' => ['github', ['login' => 'x']],
-            'facebook' => ['facebook', ['id' => ['nested']]],
-            'empty id' => ['discord', ['id' => '']],
+            'discord'     => ['discord', ['username' => 'x']],
+            'google'      => ['google', ['email' => 'a@example.com']],
+            'github'      => ['github', ['login' => 'x']],
+            'facebook'    => ['facebook', ['id' => ['nested']]],
+            'empty id'    => ['discord', ['id' => '']],
             'overlong id' => ['discord', ['id' => str_repeat('1', 192)]],
         ];
     }

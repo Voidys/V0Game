@@ -20,9 +20,9 @@ final class UniLyraFields
         return [
             'lyra' => [
                 'lyra_enabled' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => false,
+                    'default'   => false,
                 ],
             ],
         ];

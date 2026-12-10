@@ -36,8 +36,8 @@ class VertifyController extends AbstractLoginController
     {
         $LNG = $this->state->LNG;
 
-        $validationID	= $this->input()->int('i');
-        $validationKey	= $this->input()->string('k');
+        $validationID = $this->input()->int('i');
+        $validationKey = $this->input()->string('k');
 
         $db = $this->db;
 
@@ -61,8 +61,8 @@ class VertifyController extends AbstractLoginController
         }
 
         return [
-            'accountID'	=> $accountID,
-            'accountname'	=> $userData['accountname'],
+            'accountID'   => $accountID,
+            'accountname' => $userData['accountname'],
         ];
     }
 
@@ -77,9 +77,9 @@ class VertifyController extends AbstractLoginController
         $config = $this->configs->get();
 
         if ($config->mail_active == 1) {
-            $MailSubject	= $LNG->format('registerMailCompleteTitle', $config->game_name);
-            $MailRAW		= $LNG->getTemplate('email_reg_done');
-            $MailContent	= str_replace([
+            $MailSubject = $LNG->format('registerMailCompleteTitle', $config->game_name);
+            $MailRAW = $LNG->getTemplate('email_reg_done');
+            $MailContent = str_replace([
                 '{USERNAME}',
                 '{GAMENAME}',
                 '{DISCORD}',
@@ -110,9 +110,9 @@ class VertifyController extends AbstractLoginController
     {
         $db = $this->db;
         $userData = $db->selectSingle("SELECT * FROM %%ACCOUNTS_VALID%% WHERE validationID = :validationID AND validationKey = :validationKey AND date > :oldest;", [
-            ':validationKey'	=> $validationKey,
-            ':validationID'		=> $validationID,
-            ':oldest'		=> $this->state->runtime->timestamp - 3 * TIME_24_HOURS,
+            ':validationKey' => $validationKey,
+            ':validationID'  => $validationID,
+            ':oldest'        => $this->state->runtime->timestamp - 3 * TIME_24_HOURS,
         ]);
         if (empty($userData)) {
             return null;
@@ -122,8 +122,8 @@ class VertifyController extends AbstractLoginController
         $accountID = $taken ? null : $this->accountUtil()->createAccount($userData['accountname'], $userData['password'], $userData['email'], $userData['language'], 0, $userData['ip'], $userData['timezone']);
 
         $db->delete("DELETE FROM %%ACCOUNTS_VALID%% WHERE validationID = :validationID AND validationKey = :validationKey;", [
-            ':validationID'	=> $validationID,
-            ':validationKey'	=> $validationKey,
+            ':validationID'  => $validationID,
+            ':validationKey' => $validationKey,
         ]);
 
         return $accountID === null ? null : [$userData, $accountID];
@@ -135,14 +135,14 @@ class VertifyController extends AbstractLoginController
     #[GameRoute('index', 'verify', 'verify')]
     public function show(): Response
     {
-        $userData	= $this->_activeUser();
+        $userData = $this->_activeUser();
         if ($userData instanceof Response) {
             return $userData;
         }
         $db = $this->db;
         $sql = "SELECT * FROM %%ACCOUNTS%% WHERE `id` = :accountID;";
         $this->state->ACCOUNT = $db->selectSingle($sql, [
-            ':accountID'	=> $userData['accountID'],
+            ':accountID' => $userData['accountID'],
         ]);
         // verified: log the new account in (the game session follows on the account page)
         $this->state->auth->login((int) $userData['accountID']);
@@ -157,7 +157,7 @@ class VertifyController extends AbstractLoginController
     public function json(): Response
     {
         $LNG = $this->state->LNG;
-        $userData	= $this->_activeUser();
+        $userData = $this->_activeUser();
         if ($userData instanceof Response) {
             return $userData;
         }

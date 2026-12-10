@@ -20,76 +20,76 @@ final class BasicSmtpFields
         return [
             'smtp' => [
                 'mail_active' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => false,
+                    'default'   => false,
                 ],
                 'smtp_sendmail' => [
-                    'type' => ConfigFieldSchema::TYPE_TEXT,
+                    'type'      => ConfigFieldSchema::TYPE_TEXT,
                     'maxlength' => 255,
-                    'size' => 60,
+                    'size'      => 60,
                     'transform' => 'string',
-                    'sanitize' => true,
-                    'default' => '',
+                    'sanitize'  => true,
+                    'default'   => '',
                 ],
                 'mail_use' => [
-                    'type' => ConfigFieldSchema::TYPE_SELECT,
+                    'type'      => ConfigFieldSchema::TYPE_SELECT,
                     'transform' => 'int',
-                    'options' => [
+                    'options'   => [
                         0 => $LNG['se_mail_sel'][0], //PHP mail() Function
                         2 => $LNG['se_mail_sel'][2], //SMTP
                     ],
                     'default' => 0,
                 ],
                 'smail_path' => [
-                    'type' => ConfigFieldSchema::TYPE_TEXT,
+                    'type'      => ConfigFieldSchema::TYPE_TEXT,
                     'maxlength' => 255,
-                    'size' => 60,
+                    'size'      => 60,
                     'transform' => 'string',
-                    'default' => '/usr/sbin/sendmail',
+                    'default'   => '/usr/sbin/sendmail',
                 ],
                 'smtp_ssl' => [
-                    'type' => ConfigFieldSchema::TYPE_SELECT,
+                    'type'      => ConfigFieldSchema::TYPE_SELECT,
                     'transform' => 'string',
-                    'options' => [
-                        '' => $LNG['se_smtp_ssl_sel'][0], // None
+                    'options'   => [
+                        ''    => $LNG['se_smtp_ssl_sel'][0], // None
                         'ssl' => $LNG['se_smtp_ssl_sel'][1], // SSL
                         'tls' => $LNG['se_smtp_ssl_sel'][2], // TLS
                     ],
                     'default' => '',
                 ],
                 'smtp_host' => [
-                    'type' => ConfigFieldSchema::TYPE_TEXT,
+                    'type'      => ConfigFieldSchema::TYPE_TEXT,
                     'maxlength' => 255,
-                    'size' => 60,
+                    'size'      => 60,
                     'transform' => 'string',
-                    'sanitize' => true,
-                    'default' => '',
+                    'sanitize'  => true,
+                    'default'   => '',
                 ],
                 'smtp_port' => [
-                    'type' => ConfigFieldSchema::TYPE_NUMBER,
+                    'type'      => ConfigFieldSchema::TYPE_NUMBER,
                     'maxlength' => 5,
-                    'size' => 5,
+                    'size'      => 5,
                     'transform' => 'int',
-                    'min' => 0,
-                    'default' => 0,
+                    'min'       => 0,
+                    'default'   => 0,
                 ],
                 'smtp_user' => [
-                    'type' => ConfigFieldSchema::TYPE_TEXT,
+                    'type'      => ConfigFieldSchema::TYPE_TEXT,
                     'maxlength' => 255,
-                    'size' => 60,
+                    'size'      => 60,
                     'transform' => 'string',
-                    'sanitize' => true,
-                    'default' => '',
+                    'sanitize'  => true,
+                    'default'   => '',
                 ],
                 'smtp_pass' => [
-                    'type' => ConfigFieldSchema::TYPE_TEXT,
-                    'secret' => true,
+                    'type'      => ConfigFieldSchema::TYPE_TEXT,
+                    'secret'    => true,
                     'maxlength' => 255,
-                    'size' => 60,
+                    'size'      => 60,
                     'transform' => 'string',
-                    'sanitize' => true,
-                    'default' => '',
+                    'sanitize'  => true,
+                    'default'   => '',
                 ],
             ],
         ];

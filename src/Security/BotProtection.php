@@ -28,12 +28,16 @@ final class BotProtection
     private const DEFAULT_FACTORS = [PowRisk::TIER_ELEVATED => 20, PowRisk::TIER_HIGH => 100];
     private const DEFAULT_CAP = 1500000;
     /** extra minimum fill time (seconds) per tier */
-    private const WAIT_BONUS = [PowRisk::TIER_NORMAL => 0, PowRisk::TIER_ELEVATED => 2, PowRisk::TIER_HIGH => 5];
+    private const WAIT_BONUS = [
+        PowRisk::TIER_NORMAL   => 0,
+        PowRisk::TIER_ELEVATED => 2,
+        PowRisk::TIER_HIGH     => 5,
+    ];
 
     public function __construct(
         private readonly ProofOfWork $proof,
-        private readonly GameConfig $config,
-        private readonly PowRisk $risk,
+        private readonly GameConfig  $config,
+        private readonly PowRisk     $risk,
     ) {}
 
     /**

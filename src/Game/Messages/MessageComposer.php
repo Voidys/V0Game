@@ -19,9 +19,9 @@ class MessageComposer
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /** Most recipients of one private message or forward (rejected before any query). */
@@ -167,7 +167,7 @@ class MessageComposer
     public function send(array $receiverList, mixed $requested, string $subject, string $text, string $groupKey): bool
     {
         $USER = $this->state->USER;
-        $senderName	= $USER['username'] . ' [' . $USER['galaxy'] . ':' . $USER['system'] . ':' . $USER['planet'] . ']';
+        $senderName = $USER['username'] . ' [' . $USER['galaxy'] . ':' . $USER['system'] . ':' . $USER['planet'] . ']';
         $db = $this->db;
         $config = $this->configs->get();
         $sql = "SELECT `text` FROM %%MESSAGES_FORBIDDEN%%";
@@ -184,12 +184,12 @@ class MessageComposer
                     $accountId = $this->playerLookup()->get_account_id($USER['id']);
                     $this->accountUtil()->banAccount($accountId, 'Forbidden message content');
                     $this->discord()->sendMessage($config->discord_tickets_hook, 'Automatic user message bann', [
-                        'AccountID' => $accountId,
-                        'User' => $USER['username'] . ' (' . $USER['id'] . ')',
+                        'AccountID'      => $accountId,
+                        'User'           => $USER['username'] . ' (' . $USER['id'] . ')',
                         'Forbidden Text' => $textRow['text'],
-                        'Subject' => $subject,
-                        'Message' => $text,
-                        'ReceiverID' => $receiverID,
+                        'Subject'        => $subject,
+                        'Message'        => $text,
+                        'ReceiverID'     => $receiverID,
                     ]);
                     break;
                 }

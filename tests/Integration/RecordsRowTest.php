@@ -20,8 +20,14 @@ final class RecordsRowTest extends GameTestCase
         );
 
         return $template->render([
-            'rows' => [['userID' => 7, 'username' => 'holder', 'level' => 20, 'records_optIn' => 1, 'name' => 'metal_mine']],
-            'own' => $own,
+            'rows' => [[
+                'userID'        => 7,
+                'username'      => 'holder',
+                'level'         => 20,
+                'records_optIn' => 1,
+                'name'          => 'metal_mine',
+            ]],
+            'own'   => $own,
             'staff' => $staff,
         ]);
     }

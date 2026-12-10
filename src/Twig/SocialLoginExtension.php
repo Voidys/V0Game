@@ -16,7 +16,7 @@ use Twig\TwigFunction;
 final class SocialLoginExtension extends AbstractExtension
 {
     public function __construct(
-        private readonly SocialSettings $settings,
+        private readonly SocialSettings        $settings,
         private readonly UrlGeneratorInterface $router,
     ) {}
 
@@ -36,10 +36,10 @@ final class SocialLoginExtension extends AbstractExtension
         $buttons = [];
         foreach ($this->settings->enabledProviders() as $provider) {
             $buttons[] = [
-                'id' => $provider->id,
+                'id'    => $provider->id,
                 'label' => $provider->label,
-                'icon' => $provider->icon,
-                'url' => $this->router->generate('login_social_start', ['provider' => $provider->id]),
+                'icon'  => $provider->icon,
+                'url'   => $this->router->generate('login_social_start', ['provider' => $provider->id]),
             ];
         }
 

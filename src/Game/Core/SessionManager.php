@@ -13,9 +13,9 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 class SessionManager
 {
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /** The universe settings of the request (for the engagement login hook of the session). */

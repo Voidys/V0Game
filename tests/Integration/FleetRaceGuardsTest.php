@@ -30,7 +30,12 @@ final class FleetRaceGuardsTest extends GameTestCase
      */
     private function launch(int $mission = Mission::Transport->value): array
     {
-        [$user, $planet] = $this->createPlayer([], ['small_ship_cargo' => 20, 'metal' => 10000, 'crystal' => 10000, 'deuterium' => 10000]);
+        [$user, $planet] = $this->createPlayer([], [
+            'small_ship_cargo' => 20,
+            'metal'            => 10000,
+            'crystal'          => 10000,
+            'deuterium'        => 10000,
+        ]);
         [$targetUser, $target] = $this->createPlayer();
         $now = $this->state->runtime->timestamp;
 
@@ -64,7 +69,10 @@ final class FleetRaceGuardsTest extends GameTestCase
 
     public function testDestroyMissilesDoesNotRestoreMissilesLaunchedBehindItsBack(): void
     {
-        [$user, $planet] = $this->createPlayer([], ['interceptor_misil' => 10, 'interplanetary_misil' => 10]);
+        [$user, $planet] = $this->createPlayer([], [
+            'interceptor_misil'    => 10,
+            'interplanetary_misil' => 10,
+        ]);
         $resource = $this->elements()->columnMap();
 
         $this->state->USER = $user + ['messages' => 0];
@@ -106,13 +114,20 @@ final class FleetRaceGuardsTest extends GameTestCase
     {
         [$user, $fleetId] = $this->launch();
         $now = $this->state->runtime->timestamp;
-        $this->db->update('UPDATE %%FLEETS%% SET start_time = :s, arrival_time = :a WHERE id = :id;', [':s' => $now - 700, ':a' => $now - 100, ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS%% SET start_time = :s, arrival_time = :a WHERE id = :id;', [
+            ':s'  => $now - 700,
+            ':a'  => $now - 100,
+            ':id' => $fleetId,
+        ]);
 
         $this->assertFalse($this->launcher()->sendFleetBack($user, $fleetId));
         $this->assertSame(FLEET_OUTWARD, (int) $this->db->selectSingle('SELECT status FROM %%FLEETS%% WHERE id = :id;', [':id' => $fleetId], 'status'));
 
         // still in flight: recallable
-        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :a WHERE id = :id;', [':a' => $now + 100, ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :a WHERE id = :id;', [
+            ':a'  => $now + 100,
+            ':id' => $fleetId,
+        ]);
         $this->assertTrue($this->launcher()->sendFleetBack($user, $fleetId));
     }
 
@@ -121,8 +136,8 @@ final class FleetRaceGuardsTest extends GameTestCase
         [$user, $fleetId] = $this->launch(Mission::Hold->value);
         $now = $this->state->runtime->timestamp;
         $this->db->update('UPDATE %%FLEETS%% SET start_time = :s, arrival_time = :a, status = :st WHERE id = :id;', [
-            ':s' => $now - 1000,
-            ':a' => $now - 400,
+            ':s'  => $now - 1000,
+            ':a'  => $now - 400,
             ':st' => FLEET_HOLD,
             ':id' => $fleetId,
         ]);
@@ -134,8 +149,15 @@ final class FleetRaceGuardsTest extends GameTestCase
     {
         [, $fleetId] = $this->launch(Mission::Station->value);
         $now = $this->state->runtime->timestamp;
-        $this->db->update('UPDATE %%FLEETS%% SET start_time = :s, arrival_time = :a WHERE id = :id;', [':s' => $now - 700, ':a' => $now - 100, ':id' => $fleetId]);
-        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `time` = :t WHERE fleetID = :id;', [':t' => $now - 100, ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS%% SET start_time = :s, arrival_time = :a WHERE id = :id;', [
+            ':s'  => $now - 700,
+            ':a'  => $now - 100,
+            ':id' => $fleetId,
+        ]);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `time` = :t WHERE fleetID = :id;', [
+            ':t'  => $now - 100,
+            ':id' => $fleetId,
+        ]);
 
         $driver = self::container()->get(FleetEventCronjob::class);
         $this->assertGreaterThanOrEqual(1, $driver->processDueEvents());

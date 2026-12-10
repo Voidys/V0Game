@@ -24,9 +24,9 @@ class AllianceRepository
             WHERE ally_id = :AllianceID;";
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -40,7 +40,7 @@ class AllianceRepository
 
         return $this->db->selectSingle($sql, [
             ':allianceId' => $allianceId,
-            ':universe' => $this->universe()->current(),
+            ':universe'   => $this->universe()->current(),
         ]) ?: null;
     }
 
@@ -93,7 +93,7 @@ class AllianceRepository
 			WHERE id_owner = :userId AND stat_type = :statType';
 
         return $this->db->selectSingle($sql, [
-            ':userId' => $userId,
+            ':userId'   => $userId,
             ':statType' => 1,
         ], 'total_points');
     }
@@ -248,7 +248,7 @@ class AllianceRepository
 
             return $db->select($sql, [
                 ':allianceId' => $ownAllyId,
-                ':id' => $targetAllyId,
+                ':id'         => $targetAllyId,
             ]);
         }
 

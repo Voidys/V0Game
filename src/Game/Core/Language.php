@@ -38,7 +38,7 @@ class Language implements ArrayAccess
 
     public function __construct(
         private ConfigRegistry $configs,
-        ?string $language = null,
+        ?string                $language = null,
     ) {
         $this->setLanguage($language);
         if ($language === null) {
@@ -83,7 +83,7 @@ class Language implements ArrayAccess
             $code = LanguageCatalog::packCodeForTag($matches[1]);
 
             if (in_array($code, $this->catalog()->getAllowedLangs())) {
-                $language	= $code;
+                $language = $code;
                 break;
             }
         }
@@ -100,9 +100,9 @@ class Language implements ArrayAccess
         if (!is_null($language) && in_array($language, $this->catalog()->getAllowedLangs())) {
             $this->language = $language;
         } elseif ($this->configs->gameState()->runtime->mode !== 'INSTALL') {
-            $this->language	= $this->configs->get()->lang;
+            $this->language = $this->configs->get()->lang;
         } else {
-            $this->language	= DEFAULT_LANG;
+            $this->language = DEFAULT_LANG;
         }
     }
 
@@ -378,9 +378,9 @@ class Language implements ArrayAccess
     private static function escapeArgument(mixed $value): mixed
     {
         return match (true) {
-            $value instanceof \Twig\Markup => (string) $value,
+            $value instanceof \Twig\Markup                   => (string) $value,
             is_string($value), $value instanceof \Stringable => \App\Twig\GameEscaping::escape((string) $value, 'UTF-8'),
-            default => $value,
+            default                                          => $value,
         };
     }
 

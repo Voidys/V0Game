@@ -13,9 +13,9 @@ use App\Game\Core\Singleton;
 class PairNeutrality
 {
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /** Inactive defender, same alliance or buddies (the rules of calculate_honorpoints_single()). */

@@ -101,7 +101,10 @@ final class ReferralChainTest extends GameTestCase
         $name = 'refacc' . random_int(1000, 999999);
         $id = (new \App\Game\Core\AccountUtil($this->db, $this->configs, $this->state))
             ->createAccount($name, password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]), $name . '@example.com', 'en');
-        $this->db->update('UPDATE %%ACCOUNTS%% SET referralID = :r WHERE id = :id;', [':r' => $referral, ':id' => $id]);
+        $this->db->update('UPDATE %%ACCOUNTS%% SET referralID = :r WHERE id = :id;', [
+            ':r'  => $referral,
+            ':id' => $id,
+        ]);
 
         return $this->accountRow($id);
     }
@@ -113,7 +116,12 @@ final class ReferralChainTest extends GameTestCase
         for ($n = 0; hash('sha256', $challenge['salt'] . $n) !== $challenge['challenge']; $n++) {
         }
 
-        return base64_encode((string) json_encode(['salt' => $challenge['salt'], 'challenge' => $challenge['challenge'], 'signature' => $challenge['signature'], 'number' => $n]));
+        return base64_encode((string) json_encode([
+            'salt'      => $challenge['salt'],
+            'challenge' => $challenge['challenge'],
+            'signature' => $challenge['signature'],
+            'number'    => $n,
+        ]));
     }
 
     /**
@@ -123,7 +131,12 @@ final class ReferralChainTest extends GameTestCase
     private function registerPlayer(array $account, string $username): ?array
     {
         $controller = $this->wire(new AccountRegister());
-        $this->call($controller, 'send', ['universe' => 1, 'username' => $username, 'language' => 'en', 'timezone' => 'Europe/Berlin'], $account);
+        $this->call($controller, 'send', [
+            'universe' => 1,
+            'username' => $username,
+            'language' => 'en',
+            'timezone' => 'Europe/Berlin',
+        ], $account);
 
         return $this->db->selectSingle('SELECT * FROM %%USERS%% WHERE username = :n;', [':n' => $username]) ?: null;
     }
@@ -134,9 +147,9 @@ final class ReferralChainTest extends GameTestCase
         $this->state->ACCOUNT = ['id' => 0, 'authlevel' => 0];
         $this->call($this->wire(new LoginRegister()), 'send', [
             'username' => 'refpend', 'password' => 'secret12', 'passwordReplay' => 'secret12',
-            'email' => 'refpend@example.com', 'emailReplay' => 'refpend@example.com',
-            'rules' => 1, 'privacy' => 1, 'lang' => 'en', 'time' => 'Europe/Berlin', 'referralID' => $recruiter['id'],
-            'pow' => $this->botCheckSolution(), 'website' => '',
+            'email'    => 'refpend@example.com', 'emailReplay' => 'refpend@example.com',
+            'rules'    => 1, 'privacy' => 1, 'lang' => 'en', 'time' => 'Europe/Berlin', 'referralID' => $recruiter['id'],
+            'pow'      => $this->botCheckSolution(), 'website' => '',
         ]);
 
         $pending = $this->db->selectSingle('SELECT * FROM %%ACCOUNTS_VALID%% WHERE accountname = :n;', [':n' => 'refpend']);
@@ -148,11 +161,18 @@ final class ReferralChainTest extends GameTestCase
         [$recruiter] = $this->createPlayer();
         $this->db->insert(
             "INSERT INTO %%ACCOUNTS_VALID%% SET validationKey = 'k1', accountname = 'refver', password = :p, email = 'refver@example.com', date = :t, ip = '127.0.0.1', language = 'en', timezone = 'Europe/Berlin', referralID = :r;",
-            [':p' => password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]), ':t' => time(), ':r' => $recruiter['id']],
+            [
+                ':p' => password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]),
+                ':t' => time(),
+                ':r' => $recruiter['id'],
+            ],
         );
         $validationId = $this->db->lastInsertId();
 
-        $this->call($this->wire(new VertifyController()), 'json', ['i' => $validationId, 'k' => 'k1']);
+        $this->call($this->wire(new VertifyController()), 'json', [
+            'i' => $validationId,
+            'k' => 'k1',
+        ]);
 
         $account = $this->db->selectSingle('SELECT * FROM %%ACCOUNTS%% WHERE accountname = :n;', [':n' => 'refver']);
         $this->assertSame((int) $recruiter['id'], (int) $account['referralID']);
@@ -206,7 +226,10 @@ final class ReferralChainTest extends GameTestCase
     {
         [$recruiter] = $this->createPlayer();
         [$recruit] = $this->createPlayer();
-        $this->db->update('UPDATE %%USERS%% SET ref_id = :r, ref_bonus = 1 WHERE id = :id;', [':r' => $recruiter['id'], ':id' => $recruit['id']]);
+        $this->db->update('UPDATE %%USERS%% SET ref_id = :r, ref_bonus = 1 WHERE id = :id;', [
+            ':r'  => $recruiter['id'],
+            ':id' => $recruit['id'],
+        ]);
 
         $task = self::container()->get(ReferralCronjob::class);
         $this->db->insert('INSERT INTO %%STATPOINTS%% SET id_owner = :id, id_ally = 0, stat_type = 1, universe = 1, total_points = 50 ON DUPLICATE KEY UPDATE total_points = 50;', [':id' => $recruit['id']]);

@@ -48,9 +48,9 @@ class EmpireController extends AbstractGameController
 
         [$researchid, $researchlvl, $planetid] = $this->researchQueueHead();
         $researchQueue = [
-            'researchq_id'      => $researchid,
-            'researchq_lvl'     => $researchlvl,
-            'researchq_planet'  => $planetid,
+            'researchq_id'     => $researchid,
+            'researchq_lvl'    => $researchlvl,
+            'researchq_planet' => $planetid,
         ];
 
         $sumBuildings = $this->emptyBuildingSums();
@@ -74,18 +74,18 @@ class EmpireController extends AbstractGameController
         $this->addScript('empire.js');
 
         return $this->render('game/page.empire.default.html.twig', $researchQueue + [
-            'colspan'                       => count($PLANETS) + 2,
-            'research'                      => $this->queueOverview()->research(),
-            'collectTargets'                => $this->collectTargets($PLANETS),
-            'collectDefaultTarget'          => (int) $this->state->USER['id_planet'],
-            'umode'                         => (int) $this->state->USER['urlaubs_modus'],
-            'chartPoints'                   => $this->playerCharts()->getChartPoints($this->state->USER['id'], $this->state->USER, TIME_1_WEEK * 2),
-            'empireList'                    => $planetList,
-            'hasEnergyShortage'             => $planetList['hasEnergyShortage'] ?? false,
-            'avgBuildings'                  => $avgBuildings,
-            'currentPlanetCount'            => $this->planetPositions()->currentPlanetCount($this->state->USER),
-            'maxPlanetCount'                => $this->planetPositions()->maxPlanetCount($this->state->USER),
-            'enablePlanetStyles'            => $this->state->USER['enable_planet_styles'],
+            'colspan'              => count($PLANETS) + 2,
+            'research'             => $this->queueOverview()->research(),
+            'collectTargets'       => $this->collectTargets($PLANETS),
+            'collectDefaultTarget' => (int) $this->state->USER['id_planet'],
+            'umode'                => (int) $this->state->USER['urlaubs_modus'],
+            'chartPoints'          => $this->playerCharts()->getChartPoints($this->state->USER['id'], $this->state->USER, TIME_1_WEEK * 2),
+            'empireList'           => $planetList,
+            'hasEnergyShortage'    => $planetList['hasEnergyShortage'] ?? false,
+            'avgBuildings'         => $avgBuildings,
+            'currentPlanetCount'   => $this->planetPositions()->currentPlanetCount($this->state->USER),
+            'maxPlanetCount'       => $this->planetPositions()->maxPlanetCount($this->state->USER),
+            'enablePlanetStyles'   => $this->state->USER['enable_planet_styles'],
             ...$this->displayFlags(),
         ]);
     }
@@ -134,10 +134,10 @@ class EmpireController extends AbstractGameController
     private function displayFlags(): array
     {
         return [
-            'enableShowProdPerHour'         => $this->state->requestCookies['empire_showProdPerHour'] ?? true,
-            'enableShowStorageFilled'       => $this->state->requestCookies['empire_showStorageFilled'] ?? true,
-            'enableHiglightBuildable'       => $this->state->requestCookies['empire_highlightBuildable'] ?? false,
-            'enableHiglightNonBuildable'    => $this->state->requestCookies['empire_highlightNonBuildable'] ?? false,
+            'enableShowProdPerHour'      => $this->state->requestCookies['empire_showProdPerHour'] ?? true,
+            'enableShowStorageFilled'    => $this->state->requestCookies['empire_showStorageFilled'] ?? true,
+            'enableHiglightBuildable'    => $this->state->requestCookies['empire_highlightBuildable'] ?? false,
+            'enableHiglightNonBuildable' => $this->state->requestCookies['empire_highlightNonBuildable'] ?? false,
         ];
     }
 
@@ -508,7 +508,7 @@ class EmpireController extends AbstractGameController
     private function collectTargets(array $planets): array
     {
         return array_map(static fn(array $p): array => [
-            'id' => (int) $p['id'], 'name' => (string) $p['name'], 'galaxy' => (int) $p['galaxy'], 'system' => (int) $p['system'],
+            'id'     => (int) $p['id'], 'name' => (string) $p['name'], 'galaxy' => (int) $p['galaxy'], 'system' => (int) $p['system'],
             'planet' => (int) $p['planet'], 'type' => (int) $p['planet_type'],
         ], $planets);
     }
@@ -528,11 +528,11 @@ class EmpireController extends AbstractGameController
         $rows = $this->collectRows($planets, $request);
 
         return $this->render('game/page.empire.collect.html.twig', [
-            'request' => $request,
-            'rows' => $rows,
+            'request'  => $request,
+            'rows'     => $rows,
             'sendable' => count(array_filter($rows, static fn(array $row): bool => $row['status'] === 'ok')),
-            'umode' => (int) $this->state->USER['urlaubs_modus'],
-            'result' => null,
+            'umode'    => (int) $this->state->USER['urlaubs_modus'],
+            'result'   => null,
         ]);
     }
 
@@ -561,7 +561,7 @@ class EmpireController extends AbstractGameController
                 ? $dispatcher->send($row['planetRow'], $target, $row['plan'])
                 : ['ok' => false, 'message' => '', 'arrival' => ''];
             $results[] = ['id' => $row['id'], 'name' => $row['name'], 'coords' => $row['coords'], 'status' => $outcome['ok'] ? 'sent' : ($row['status'] === 'ok' ? 'refused' : $row['status']),
-                'message' => $outcome['message'], 'arrival' => $outcome['arrival'], 'cargo' => $row['plan']['cargo'] ?? [], 'ships' => $row['plan']['ships'] ?? []];
+                'message'      => $outcome['message'], 'arrival' => $outcome['arrival'], 'cargo' => $row['plan']['cargo'] ?? [], 'ships' => $row['plan']['ships'] ?? []];
         }
         $session = $this->sessions()->load();
         $session->empireCollect = ['target' => $target['name'], 'results' => $results];
@@ -579,7 +579,13 @@ class EmpireController extends AbstractGameController
             return $this->redirectToRoute('game_empire_show');
         }
 
-        return $this->render('game/page.empire.collect.html.twig', ['result' => $outcome, 'request' => null, 'rows' => [], 'sendable' => 0, 'umode' => 0]);
+        return $this->render('game/page.empire.collect.html.twig', [
+            'result'   => $outcome,
+            'request'  => null,
+            'rows'     => [],
+            'sendable' => 0,
+            'umode'    => 0,
+        ]);
     }
 
     /**
@@ -601,12 +607,20 @@ class EmpireController extends AbstractGameController
         if ($target === null) {
             return null;
         }
-        $include = [901 => $this->input()->bool('metal'), 902 => $this->input()->bool('crystal'), 903 => $this->input()->bool('deuterium')];
+        $include = [
+            901 => $this->input()->bool('metal'),
+            902 => $this->input()->bool('crystal'),
+            903 => $this->input()->bool('deuterium'),
+        ];
         if (!in_array(true, $include, true)) {
             $include = [901 => true, 902 => true, 903 => true];
         }
 
-        return ['target' => $target, 'include' => $include, 'keep' => max(0, (int) $this->input()->bigNumber('keep'))];
+        return [
+            'target'  => $target,
+            'include' => $include,
+            'keep'    => max(0, (int) $this->input()->bigNumber('keep')),
+        ];
     }
 
     /**
@@ -623,7 +637,10 @@ class EmpireController extends AbstractGameController
         $userModel = $this->models()->user($this->state->USER);
         $slots = $this->fleetFunctions()->maxFleetSlotsFor($userModel) - $this->fleetFunctions()->getCurrentFleets((int) $this->state->USER['id']);
         $e = $this->elements();
-        $capacity = [ResourceCollector::LARGE_CARGO => $e->capacity(ResourceCollector::LARGE_CARGO), ResourceCollector::SMALL_CARGO => $e->capacity(ResourceCollector::SMALL_CARGO)];
+        $capacity = [
+            ResourceCollector::LARGE_CARGO => $e->capacity(ResourceCollector::LARGE_CARGO),
+            ResourceCollector::SMALL_CARGO => $e->capacity(ResourceCollector::SMALL_CARGO),
+        ];
         $rows = [];
         foreach ($planets as $planet) {
             if ($planet['id'] == $target['id']) {
@@ -653,8 +670,15 @@ class EmpireController extends AbstractGameController
     {
         $planet = $row['planetRow'];
         $e = $this->elements();
-        $ships = [ResourceCollector::LARGE_CARGO => (int) $planet[$e->column(ResourceCollector::LARGE_CARGO)], ResourceCollector::SMALL_CARGO => (int) $planet[$e->column(ResourceCollector::SMALL_CARGO)]];
-        $stock = [901 => $planet[$e->column(901)], 902 => $planet[$e->column(902)], 903 => $planet[$e->column(903)]];
+        $ships = [
+            ResourceCollector::LARGE_CARGO => (int) $planet[$e->column(ResourceCollector::LARGE_CARGO)],
+            ResourceCollector::SMALL_CARGO => (int) $planet[$e->column(ResourceCollector::SMALL_CARGO)],
+        ];
+        $stock = [
+            901 => $planet[$e->column(901)],
+            902 => $planet[$e->column(902)],
+            903 => $planet[$e->column(903)],
+        ];
         $distance = $this->fleetFunctions()->getTargetDistance([$planet['galaxy'], $planet['system'], $planet['planet']], [$target['galaxy'], $target['system'], $target['planet']]);
         $speedFactor = $this->fleetFunctions()->getGameSpeedFactor();
         $duration = function (array $fleet) use ($distance, $speedFactor, $userModel): int {

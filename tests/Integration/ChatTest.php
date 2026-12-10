@@ -24,7 +24,12 @@ final class ChatTest extends GameTestCase
     private function chat(int $gapLimit = 1000, int $burstLimit = 1000, int $reportLimit = 1000): Chat
     {
         $factory = static fn(string $id, int $limit, string $interval): RateLimiterFactory => new RateLimiterFactory(
-            ['id' => $id, 'policy' => 'sliding_window', 'limit' => $limit, 'interval' => $interval],
+            [
+                'id'       => $id,
+                'policy'   => 'sliding_window',
+                'limit'    => $limit,
+                'interval' => $interval,
+            ],
             new InMemoryStorage(),
         );
 
@@ -109,7 +114,10 @@ final class ChatTest extends GameTestCase
         $other = $this->player();
         $chat->send($author, 'global', 'noise', self::NOW);
         $chat->send($other, 'global', 'signal', self::NOW);
-        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (`blocking_user`, `blocked_user`, `block_dm`) VALUES (:a, :b, 1);', [':a' => $reader['id'], ':b' => $author['id']]);
+        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (`blocking_user`, `blocked_user`, `block_dm`) VALUES (:a, :b, 1);', [
+            ':a' => $reader['id'],
+            ':b' => $author['id'],
+        ]);
 
         $texts = array_column($chat->messages(1, 'global', (int) $reader['id'], 0), 'text');
         $this->assertSame(['signal'], $texts);
@@ -185,7 +193,10 @@ final class ChatTest extends GameTestCase
             (SELECT 0 N UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9) a,
             (SELECT 0 N UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9) b,
             (SELECT 0 N UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 7 UNION SELECT 8 UNION SELECT 9) c,
-            (SELECT 0 N UNION SELECT 1 UNION SELECT 2) d) t WHERE n <= ' . (ChatRetention::CHANNEL_CAP + 50) . ';', [':u' => $user['id'], ':t' => self::NOW]);
+            (SELECT 0 N UNION SELECT 1 UNION SELECT 2) d) t WHERE n <= ' . (ChatRetention::CHANNEL_CAP + 50) . ';', [
+            ':u' => $user['id'],
+            ':t' => self::NOW,
+        ]);
         (new ChatRetention($this->db))->purge(self::NOW);
         $this->assertSame(ChatRetention::CHANNEL_CAP, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%CHAT_MESSAGES%% WHERE `channel` = \'ally:77\';', [], 'c'));
         $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%CHAT_MESSAGES%% WHERE `channel` = \'global\';', [], 'c'));
@@ -274,7 +285,11 @@ final class ChatTest extends GameTestCase
             ':n' => 'slowmode test', ':t' => 'slow', ':o' => (int) $owner['id'],
         ]);
         $allyId = $this->db->lastInsertId();
-        $this->db->update('UPDATE %%USERS%% SET `ally_id` = :a WHERE `id` IN (:o, :m);', [':a' => $allyId, ':o' => (int) $owner['id'], ':m' => (int) $member['id']]);
+        $this->db->update('UPDATE %%USERS%% SET `ally_id` = :a WHERE `id` IN (:o, :m);', [
+            ':a' => $allyId,
+            ':o' => (int) $owner['id'],
+            ':m' => (int) $member['id'],
+        ]);
         $owner['ally_id'] = $member['ally_id'] = $allyId;
 
         $this->assertArrayHasKey('id', $chat->send($member, 'alliance', 'hello', self::NOW));
@@ -356,7 +371,10 @@ final class ChatTest extends GameTestCase
         $this->assertTrue($exists($kept));
         $this->assertFalse($exists($gone));
         $this->assertFalse($exists($dismissed));
-        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%CHAT_REPORTS%% WHERE `message_id` IN (:a, :b);', [':a' => $kept, ':b' => $dismissed], 'c'), 'reports of removed messages go too');
+        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%CHAT_REPORTS%% WHERE `message_id` IN (:a, :b);', [
+            ':a' => $kept,
+            ':b' => $dismissed,
+        ], 'c'), 'reports of removed messages go too');
     }
 
     public function testModerationHistoryFiltersPaginationDeleteAndRestore(): void
@@ -383,7 +401,10 @@ final class ChatTest extends GameTestCase
         $this->assertCount(0, $mod->history(1, 'global', ['name' => 'nobody'], 0)['rows']);
         $names = array_unique(array_column($mod->history(1, 'global', ['name' => 'annachat'], 0)['rows'], 'username'));
         $this->assertSame(['AnnaChat'], array_values($names));
-        $this->assertCount(2, $mod->history(1, 'global', ['from' => self::NOW + 10, 'to' => self::NOW + 11], 0)['rows']);
+        $this->assertCount(2, $mod->history(1, 'global', [
+            'from' => self::NOW + 10,
+            'to'   => self::NOW + 11,
+        ], 0)['rows']);
 
         $this->assertTrue($mod->delete(1, $ids[3], 1, self::NOW + 500));
         $this->assertFalse($mod->delete(2, $ids[4], 1, self::NOW), 'other universe');

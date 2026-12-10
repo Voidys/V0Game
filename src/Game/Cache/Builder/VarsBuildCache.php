@@ -28,7 +28,7 @@ use App\Game\Core\Universe;
 class VarsBuildCache implements BuildCacheInterface
 {
     public function __construct(
-        private ?Database $db = null,
+        private ?Database                 $db    = null,
         private ?\App\Game\Core\Singleton $state = null,
     ) {}
 
@@ -105,12 +105,12 @@ class VarsBuildCache implements BuildCacheInterface
         }
 
         return [
-            'reslist'       => $reslist,
-            'ProdGrid'      => $ProdGrid,
-            'CombatCaps'    => $CombatCaps,
-            'resource'      => $resource,
-            'pricelist'     => $pricelist,
-            'requeriments'  => $requeriments,
+            'reslist'      => $reslist,
+            'ProdGrid'     => $ProdGrid,
+            'CombatCaps'   => $CombatCaps,
+            'resource'     => $resource,
+            'pricelist'    => $pricelist,
+            'requeriments' => $requeriments,
         ];
     }
 
@@ -184,24 +184,24 @@ class VarsBuildCache implements BuildCacheInterface
     private function pricelistOf(array $varsRow): array
     {
         return [
-            'cost'      => [
+            'cost' => [
                 901 => $varsRow['cost901'],
                 902 => $varsRow['cost902'],
                 903 => $varsRow['cost903'],
                 911 => $varsRow['cost911'],
             ],
-            'factor'        => $varsRow['factor'],
-            'max'           => $varsRow['maxLevel'],
-            'consumption1'  => $varsRow['consumption1'],
-            'consumption2'  => $varsRow['consumption2'],
-            'consumption3'  => $varsRow['consumption3'],
-            'tech1'         => $varsRow['speedTech1'],
-            'tech2'         => $varsRow['speedTech2'],
-            'tech3'         => $varsRow['speedTech3'],
-            'speed1'        => $varsRow['speed1'],
-            'speed2'        => $varsRow['speed2'],
-            'speed3'		=> $varsRow['speed3'],
-            'capacity'      => $varsRow['capacity'],
+            'factor'           => $varsRow['factor'],
+            'max'              => $varsRow['maxLevel'],
+            'consumption1'     => $varsRow['consumption1'],
+            'consumption2'     => $varsRow['consumption2'],
+            'consumption3'     => $varsRow['consumption3'],
+            'tech1'            => $varsRow['speedTech1'],
+            'tech2'            => $varsRow['speedTech2'],
+            'tech3'            => $varsRow['speedTech3'],
+            'speed1'           => $varsRow['speed1'],
+            'speed2'           => $varsRow['speed2'],
+            'speed3'           => $varsRow['speed3'],
+            'capacity'         => $varsRow['capacity'],
             'max_useful_level' => $varsRow['max_useful_level'],
         ];
     }

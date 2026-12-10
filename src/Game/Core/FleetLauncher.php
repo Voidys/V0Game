@@ -18,9 +18,9 @@ class FleetLauncher
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -40,7 +40,7 @@ class FleetLauncher
         }
 
         $ActualFleets = $this->db->selectSingle($sql, [
-            ':userId' => $userId,
+            ':userId'       => $userId,
             ':fleetMission' => $fleetMission,
         ]);
         return $ActualFleets['state'];
@@ -168,7 +168,7 @@ class FleetLauncher
             LEFT JOIN %%FLEETS_EVENT%% fe ON fe.`fleetID` = f.`id`
             WHERE f.`id` = :fleetId AND f.`cannotCancel` = :cannotCancel AND fe.`lock` IS NULL;';
         $fleetResult = $this->db->selectSingle($sql, [
-            ':fleetId' => $FleetID,
+            ':fleetId'      => $FleetID,
             ':cannotCancel' => 0,
         ]);
 
@@ -216,12 +216,12 @@ class FleetLauncher
             WHERE `id` = :id AND `id` = `fleetID` AND `lock` IS NULL;';
 
         $db->update($sql, [
-            ':id'           => $recallFleetId,
-            ':endStayTime'  => $this->state->runtime->timestamp,
-            ':endTime'      => $recallEndTime,
-            ':fleetGroup'   => 0,
-            ':hasCanceled'  => 1,
-            ':fleetState'   => FLEET_RETURN,
+            ':id'          => $recallFleetId,
+            ':endStayTime' => $this->state->runtime->timestamp,
+            ':endTime'     => $recallEndTime,
+            ':fleetGroup'  => 0,
+            ':hasCanceled' => 1,
+            ':fleetState'  => FLEET_RETURN,
         ]);
         if ($db->rowCount() === 0) {
             // the event was claimed between the check and the update: leave the flight (and its log) alone
@@ -238,13 +238,13 @@ class FleetLauncher
             WHERE `id` = :id;';
 
         $db->update($sql, [
-            ':id' => $recallFleetId,
-            ':endStayTime' => $this->state->runtime->timestamp,
-            ':endTime' => $recallEndTime,
+            ':id'               => $recallFleetId,
+            ':endStayTime'      => $this->state->runtime->timestamp,
+            ':endTime'          => $recallEndTime,
             ':stayTimeFormated' => $this->db->formatDate($this->state->runtime->timestamp),
-            ':endTimeFormated' => $this->db->formatDate($recallEndTime),
-            ':fleetState' => FLEET_RETURN,
-            ':hasCanceled' => 1,
+            ':endTimeFormated'  => $this->db->formatDate($recallEndTime),
+            ':fleetState'       => FLEET_RETURN,
+            ':hasCanceled'      => 1,
         ]);
 
         return true;
@@ -262,51 +262,51 @@ class FleetLauncher
      */
     public function sendFleet(
         array $fleetArray,
-        int $fleetMission,
-        int $fleetStartOwner,
-        int $fleetStartPlanetID,
-        int $fleetStartPlanetGalaxy,
-        int $fleetStartPlanetSystem,
-        int $fleetStartPlanetPlanet,
-        int $fleetStartPlanetType,
-        int $fleetTargetOwner,
-        int $fleetTargetPlanetID,
-        int $fleetTargetPlanetGalaxy,
-        int $fleetTargetPlanetSystem,
-        int $fleetTargetPlanetPlanet,
-        int $fleetTargetPlanetType,
+        int   $fleetMission,
+        int   $fleetStartOwner,
+        int   $fleetStartPlanetID,
+        int   $fleetStartPlanetGalaxy,
+        int   $fleetStartPlanetSystem,
+        int   $fleetStartPlanetPlanet,
+        int   $fleetStartPlanetType,
+        int   $fleetTargetOwner,
+        int   $fleetTargetPlanetID,
+        int   $fleetTargetPlanetGalaxy,
+        int   $fleetTargetPlanetSystem,
+        int   $fleetTargetPlanetPlanet,
+        int   $fleetTargetPlanetType,
         array $fleetResource,
-        int $arrivalTime,
-        int $stayTime,
-        int $endTime,
-        int $fleetGroup = 0,
-        int $missileTarget = 0,
-        int $cannotCancel = 0,
-        float $consumption = 0.0,
+        int   $arrivalTime,
+        int   $stayTime,
+        int   $endTime,
+        int   $fleetGroup    = 0,
+        int   $missileTarget = 0,
+        int   $cannotCancel  = 0,
+        float $consumption   = 0.0,
     ): int {
         $fleetTargetPlanetType = ($fleetTargetPlanetID === 0 ? 1 : $fleetTargetPlanetType);
         $fleetData = $this->takeFromStartPlanet($fleetArray, $fleetResource, $fleetStartPlanetID, $consumption);
 
         $flight = $this->locationParams('fleetStartPlanet', $fleetStartPlanetID, $fleetStartPlanetGalaxy, $fleetStartPlanetSystem, $fleetStartPlanetPlanet, $fleetStartPlanetType)
             + $this->locationParams('fleetTargetPlanet', $fleetTargetPlanetID, $fleetTargetPlanetGalaxy, $fleetTargetPlanetSystem, $fleetTargetPlanetPlanet, $fleetTargetPlanetType) + [
-                ':fleetGroup' => $fleetGroup,
-                ':universe' => $this->universe()->current(),
-                ':fleetMission' => $fleetMission,
-                ':fleetStartOwner' => $fleetStartOwner,
+                ':fleetGroup'       => $fleetGroup,
+                ':universe'         => $this->universe()->current(),
+                ':fleetMission'     => $fleetMission,
+                ':fleetStartOwner'  => $fleetStartOwner,
                 ':fleetTargetOwner' => $fleetTargetOwner,
-                ':fleetShipCount' => array_sum($fleetArray),
-                ':fleetData' => implode(';', $fleetData),
-                ':fleetDataStart' => implode(';', $fleetData),
-                ':startTime' => $this->state->runtime->timestamp,
-                ':arrivalTime' => $arrivalTime,
-                ':stayTime' => $stayTime,
-                ':endTime' => $endTime,
-                ':missileTarget' => $missileTarget,
-                ':fuelCost' => $consumption,
+                ':fleetShipCount'   => array_sum($fleetArray),
+                ':fleetData'        => implode(';', $fleetData),
+                ':fleetDataStart'   => implode(';', $fleetData),
+                ':startTime'        => $this->state->runtime->timestamp,
+                ':arrivalTime'      => $arrivalTime,
+                ':stayTime'         => $stayTime,
+                ':endTime'          => $endTime,
+                ':missileTarget'    => $missileTarget,
+                ':fuelCost'         => $consumption,
                 ':fleetResource901' => $fleetResource[901],
                 ':fleetResource902' => $fleetResource[902],
                 ':fleetResource903' => $fleetResource[903],
-                ':cannotCancel' => $cannotCancel,
+                ':cannotCancel'     => $cannotCancel,
             ];
 
         return $this->registerFlight($flight, $fleetResource, $fleetMission, $fleetStartOwner, $fleetStartPlanetID, $arrivalTime, $consumption);
@@ -321,11 +321,11 @@ class FleetLauncher
     private function locationParams(string $prefix, int $planetId, int $galaxy, int $system, int $planet, int $type): array
     {
         return [
-            ':' . $prefix . 'ID' => $planetId,
+            ':' . $prefix . 'ID'     => $planetId,
             ':' . $prefix . 'Galaxy' => $galaxy,
             ':' . $prefix . 'System' => $system,
             ':' . $prefix . 'Planet' => $planet,
-            ':' . $prefix . 'Type' => $type,
+            ':' . $prefix . 'Type'   => $type,
         ];
     }
 
@@ -346,8 +346,8 @@ class FleetLauncher
 
         $sql = 'INSERT INTO %%FLEETS_EVENT%% SET fleetID	= :fleetId, `time` = :endTime, `universe` = :universe;';
         $this->db->insert($sql, [
-            ':fleetId' => $fleetId,
-            ':endTime' => $arrivalTime,
+            ':fleetId'  => $fleetId,
+            ':endTime'  => $arrivalTime,
             ':universe' => $this->universe()->current(),
         ]);
 
@@ -453,14 +453,14 @@ class FleetLauncher
         $fleetTargetOwnerName = $db->selectSingle("SELECT username from %%USERS%% WHERE id = :id", [':id' => $flight[':fleetTargetOwner']], 'username');
 
         $db->insert($sql, $flight + [
-            ':fleetId' => $fleetId,
-            ':fleetStartOwnerName' => $fleetStartOwnerName,
+            ':fleetId'              => $fleetId,
+            ':fleetStartOwnerName'  => $fleetStartOwnerName,
             ':fleetTargetOwnerName' => $fleetTargetOwnerName,
-            ':startTimeFormated' => $this->db->formatDate($flight[':startTime']),
-            ':arrivalTimeFormated' => $this->db->formatDate($flight[':arrivalTime']),
-            ':stayTimeFormated' => $this->db->formatDate($flight[':stayTime']),
-            ':endTimeFormated' => $this->db->formatDate($flight[':endTime']),
-            ':current_market_rate' => $current_market_rate,
+            ':startTimeFormated'    => $this->db->formatDate($flight[':startTime']),
+            ':arrivalTimeFormated'  => $this->db->formatDate($flight[':arrivalTime']),
+            ':stayTimeFormated'     => $this->db->formatDate($flight[':stayTime']),
+            ':endTimeFormated'      => $this->db->formatDate($flight[':endTime']),
+            ':current_market_rate'  => $current_market_rate,
             ':current_market_value' => $current_market_value,
         ]);
     }

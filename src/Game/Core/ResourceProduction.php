@@ -25,9 +25,9 @@ class ResourceProduction
     public ?float $solarOverride = null;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -189,8 +189,16 @@ class ResourceProduction
         $temp = $this->sumBuildings($user, $planet);
         $relicBonus = $this->relicBonus()->forPlanet($user->id, $user->universe, $planet->id);
         [$metalBonus, $crystalBonus, $deuteriumBonus, $catchUp] = $this->productionBonuses($user, $planet, $config, $relicBonus);
-        $bonus = [RESOURCE_METAL => $metalBonus, RESOURCE_CRYSTAL => $crystalBonus, RESOURCE_DEUT => $deuteriumBonus];
-        $procTech = [RESOURCE_METAL => METAL_PROC_TECH, RESOURCE_CRYSTAL => CRYSTAL_PROC_TECH, RESOURCE_DEUT => DEUTERIUM_PROC_TECH];
+        $bonus = [
+            RESOURCE_METAL   => $metalBonus,
+            RESOURCE_CRYSTAL => $crystalBonus,
+            RESOURCE_DEUT    => $deuteriumBonus,
+        ];
+        $procTech = [
+            RESOURCE_METAL   => METAL_PROC_TECH,
+            RESOURCE_CRYSTAL => CRYSTAL_PROC_TECH,
+            RESOURCE_DEUT    => DEUTERIUM_PROC_TECH,
+        ];
 
         $loss = [];
         foreach ($bonus as $id => $factor) {
@@ -200,8 +208,8 @@ class ResourceProduction
 
         return [
             'efficiency' => $efficiency,
-            'loss' => $loss,
-            'deficit' => $energyUsed - $energy,
+            'loss'       => $loss,
+            'deficit'    => $energyUsed - $energy,
             'satellites' => $this->satellitesFor($user, $planet, $energyUsed - $energy, $config, $relicBonus),
         ];
     }

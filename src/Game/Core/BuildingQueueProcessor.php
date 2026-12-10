@@ -14,9 +14,9 @@ class BuildingQueueProcessor
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -49,13 +49,13 @@ class BuildingQueueProcessor
         ($st->updateResource)($BuildEndTime, !$OnHash);
 
         if ($BuildMode == 'build') {
-            $st->planet['field_current']      += 1;
-            $st->planet[$elements->column($Element)]  = $BuildLevel;
-            $st->builded[$Element]            = $BuildLevel;
+            $st->planet['field_current'] += 1;
+            $st->planet[$elements->column($Element)] = $BuildLevel;
+            $st->builded[$Element] = $BuildLevel;
         } else {
-            $st->planet['field_current']      -= 1;
-            $st->planet[$elements->column($Element)]  = $BuildLevel - 1;
-            $st->builded[$Element]            = $BuildLevel - 1;
+            $st->planet['field_current'] -= 1;
+            $st->planet[$elements->column($Element)] = $BuildLevel - 1;
+            $st->builded[$Element] = $BuildLevel - 1;
         }
 
         array_shift($CurrentQueue);

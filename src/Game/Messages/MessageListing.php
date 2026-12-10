@@ -27,10 +27,10 @@ class MessageListing
     private SpyReport $reports;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
-        ?CacheInterface $spyReportCache = null,
+        protected Singleton      $state,
+        ?CacheInterface          $spyReportCache = null,
     ) {
         $this->reports = new SpyReport($db, $configs, $state, $spyReportCache);
     }
@@ -55,9 +55,9 @@ class MessageListing
         $this->typeCounts = [];
         foreach ($this->db->select($sql, [':userID' => $this->state->USER['id']]) as $row) {
             $this->typeCounts[$row['message_type']] = [
-                'count' => $row['count'],
+                'count'  => $row['count'],
                 'unread' => $row['message_unread'],
-                'fav' => $row['fav'],
+                'fav'    => $row['fav'],
             ];
         }
 
@@ -72,22 +72,22 @@ class MessageListing
      */
     public function categoryList(): array
     {
-        $CategoryList   = [];
+        $CategoryList = [];
         $TitleColor = [
-            MessageType::SpyReport->value         => '#FFFF00',
-            MessageType::SpyDefence->value        => '#FBE870',
-            MessageType::User->value               => '#FF6699',
-            MessageType::Alliance->value           => '#FF3300',
-            MessageType::BattleReport->value      => '#FF9900',
-            MessageType::System->value             => '#773399',
-            MessageType::Transport->value          => '#009933',
-            MessageType::ForeignTransport->value  => '#005e1f',
-            MessageType::Expedition->value         => '#6495ed',
-            MessageType::Game->value               => '#666600',
-            MessageType::BuildList->value         => '#007070',
-            MessageType::All->value                => '#ABABAB',
-            MessageType::Favorites->value          => '#CCCCCC',
-            MessageType::Search->value             => '#CCCCCC',
+            MessageType::SpyReport->value        => '#FFFF00',
+            MessageType::SpyDefence->value       => '#FBE870',
+            MessageType::User->value             => '#FF6699',
+            MessageType::Alliance->value         => '#FF3300',
+            MessageType::BattleReport->value     => '#FF9900',
+            MessageType::System->value           => '#773399',
+            MessageType::Transport->value        => '#009933',
+            MessageType::ForeignTransport->value => '#005e1f',
+            MessageType::Expedition->value       => '#6495ed',
+            MessageType::Game->value             => '#666600',
+            MessageType::BuildList->value        => '#007070',
+            MessageType::All->value              => '#ABABAB',
+            MessageType::Favorites->value        => '#CCCCCC',
+            MessageType::Search->value           => '#CCCCCC',
         ];
         $Total = $UnRead = array_fill_keys(array_keys($TitleColor), 0);
 
@@ -98,15 +98,15 @@ class MessageListing
             $MessFav += $counts['fav'];
         }
 
-        $UnRead[MessageType::All->value]       = array_sum($UnRead);
-        $Total[MessageType::All->value]        = array_sum($Total);
-        $Total[MessageType::Favorites->value]  = $MessFav;
+        $UnRead[MessageType::All->value] = array_sum($UnRead);
+        $Total[MessageType::All->value] = array_sum($Total);
+        $Total[MessageType::Favorites->value] = $MessFav;
 
         foreach ($TitleColor as $CategoryID => $CategoryColor) {
-            $CategoryList[$CategoryID]	= [
-                'color'		=> $CategoryColor,
-                'unread'	=> $UnRead[$CategoryID],
-                'total'		=> $Total[$CategoryID],
+            $CategoryList[$CategoryID] = [
+                'color'  => $CategoryColor,
+                'unread' => $UnRead[$CategoryID],
+                'total'  => $Total[$CategoryID],
             ];
         }
 
@@ -220,7 +220,12 @@ class MessageListing
         }
         $MessageResult = $this->hideReturnedFleetButtons($MessageResult);
 
-        return ['rows' => $MessageResult, 'count' => $MessageCount, 'page' => $page, 'maxPage' => $maxPage];
+        return [
+            'rows'    => $MessageResult,
+            'count'   => $MessageCount,
+            'page'    => $page,
+            'maxPage' => $maxPage,
+        ];
     }
 
     /** The page query: conversation blocks of 4 messages plus the single messages, cut to one page. */
@@ -315,7 +320,7 @@ class MessageListing
 
         return (int) $this->db->selectSingle($sql, [
             ':universe' => $this->universe()->current(), ':galaxy' => (int) $target['galaxy'], ':system' => (int) $target['system'],
-            ':planet' => (int) $target['planet'], ':type' => (int) $target['planet_type'],
+            ':planet'   => (int) $target['planet'], ':type' => (int) $target['planet_type'],
         ], 'id');
     }
 
@@ -352,7 +357,11 @@ class MessageListing
     {
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
-        $info = ['displayTime' => $MessageRow['message_time'], 'forwarderText' => '', 'originalTimeText' => ''];
+        $info = [
+            'displayTime'      => $MessageRow['message_time'],
+            'forwarderText'    => '',
+            'originalTimeText' => '',
+        ];
         if (empty($MessageRow['message_forwarded'])) {
             return $info;
         }
@@ -407,25 +416,25 @@ class MessageListing
         ['displayTime' => $displayTime, 'forwarderText' => $forwarderText, 'originalTimeText' => $originalTimeText] = $this->forwardInfo($MessageRow);
 
         return [
-            'id'		=> $MessageRow['message_id'],
-            'time'		=> $this->viewHelpers()->formatDate($LNG['php_tdformat'], $displayTime, $USER['timezone']),
+            'id'               => $MessageRow['message_id'],
+            'time'             => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $displayTime, $USER['timezone']),
             'originalTimeText' => $originalTimeText,
-            'forwarderText' => $forwarderText,
-            'from'		=> $MessageRow['message_from'],
-            'subject'	=> $MessageRow['message_subject'],
-            'sender'	=> $MessageRow['message_sender'],
-            'type'		=> $MessageRow['message_type'],
-            'unread'	=> $MessageRow['message_unread'],
-            'favorite'	=> $MessageRow['message_favorite'],
-            'forwarded'	=> $MessageRow['message_forwarded'],
-            'text'		=> $MessageRow['message_text'],
-            'spyTitle'	=> $spyTitle,
-            'spyPlanetId' => $spyPlanetId,
-            'grp_id'	=> empty($MessageRow['grp_id']) ? $MessageRow['message_id'] : $MessageRow['grp_id'],
-            'group'		=> empty($MessageRow['message_group']) ? $MessageRow['message_id'] : $MessageRow['message_group'],
-            'myself'	=> $MessageRow['message_sender'] == $USER['id'],
-            'receiver'	=> $receiverList,
-            'answerTo'	=> $answerTo,
+            'forwarderText'    => $forwarderText,
+            'from'             => $MessageRow['message_from'],
+            'subject'          => $MessageRow['message_subject'],
+            'sender'           => $MessageRow['message_sender'],
+            'type'             => $MessageRow['message_type'],
+            'unread'           => $MessageRow['message_unread'],
+            'favorite'         => $MessageRow['message_favorite'],
+            'forwarded'        => $MessageRow['message_forwarded'],
+            'text'             => $MessageRow['message_text'],
+            'spyTitle'         => $spyTitle,
+            'spyPlanetId'      => $spyPlanetId,
+            'grp_id'           => empty($MessageRow['grp_id']) ? $MessageRow['message_id'] : $MessageRow['grp_id'],
+            'group'            => empty($MessageRow['message_group']) ? $MessageRow['message_id'] : $MessageRow['message_group'],
+            'myself'           => $MessageRow['message_sender'] == $USER['id'],
+            'receiver'         => $receiverList,
+            'answerTo'         => $answerTo,
         ];
     }
 
@@ -443,8 +452,8 @@ class MessageListing
     {
         $USER = $this->state->USER;
         $db = $this->db;
-        $MessageList    = [];
-        $MessagesID     = [];
+        $MessageList = [];
+        $MessagesID = [];
         [$conditions, $params] = $this->filter($MessCategory, $fav, $searchtext);
         $groupedArray = $this->groupedTypes($grp);
         $data = $this->fetchPage($conditions, $params, $groupedArray, $page, $MessCategory, $fav, $searchtext);
@@ -473,11 +482,11 @@ class MessageListing
         $CategoryList = $this->categoryList();
 
         return [
-            'MessageList' => $MessageList,
+            'MessageList'  => $MessageList,
             'CategoryList' => $CategoryList,
             'MessageCount' => $data['count'],
-            'page' => $data['page'],
-            'maxPage' => $data['maxPage'],
+            'page'         => $data['page'],
+            'maxPage'      => $data['maxPage'],
         ];
     }
 

@@ -19,10 +19,10 @@ class MarketOfferListing
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
-        private ?MarketRules $rules = null,
+        protected Singleton      $state,
+        private   ?MarketRules   $rules = null,
     ) {
         $this->rules ??= new MarketRules($db, $configs, $state);
     }
@@ -52,12 +52,12 @@ class MarketOfferListing
             AND f.`stay_time` > :now
             ORDER BY f.`stay_time` ASC;';
         return $this->db->select($sql, [
-            ':al'           => $USER['ally_id'],
-            ':trade'        => Mission::Trade->value,
-            ':buyerid'      => $USER['id'],
-            ':universe'     => $this->universe()->current(),
-            ':fleetState'   => FLEET_HOLD,
-            ':now'          => $this->state->runtime->timestamp,
+            ':al'         => $USER['ally_id'],
+            ':trade'      => Mission::Trade->value,
+            ':buyerid'    => $USER['id'],
+            ':universe'   => $this->universe()->current(),
+            ':fleetState' => FLEET_HOLD,
+            ':now'        => $this->state->runtime->timestamp,
         ]);
     }
 
@@ -138,13 +138,13 @@ class MarketOfferListing
         if ($buyer == $seller) {
             return [
                 'buyable' => false,
-                'reason' => 'N/A', // todo $LNG['text'] - creative input needed
+                'reason'  => 'N/A', // todo $LNG['text'] - creative input needed
             ];
         }
         if ($this->rules->checkPush($fleetsRow, $buyer, $seller, $pMarket)) {
             return [
                 'buyable' => false,
-                'reason' => $LNG['market_buyable_no_tech'],
+                'reason'  => $LNG['market_buyable_no_tech'],
             ];
         }
         //Level 5 - enemies
@@ -153,7 +153,7 @@ class MarketOfferListing
         if ($limit > 0 && $sellerDuration > $limit) {
             return [
                 'buyable' => false,
-                'reason' => $LNG['market_buyable_too_far'],
+                'reason'  => $LNG['market_buyable_too_far'],
             ];
         }
         return $this->rules->checkDiplo(
@@ -181,7 +181,7 @@ class MarketOfferListing
         if ($fleetsRow['accept'] == 0) {
             $fleetsRow['level'] = null;
         }
-        $FROM_fleet =  $this->fleetFunctions()->unserialize($fleetsRow['ships']);
+        $FROM_fleet = $this->fleetFunctions()->unserialize($fleetsRow['ships']);
         $durations = $this->tripDurations($fleetsRow, $FROM_fleet);
 
         $fleet_str = $this->fleetSummary($FROM_fleet);
@@ -191,29 +191,29 @@ class MarketOfferListing
         [$ask, $tradeDeut, $fleetRatio] = $this->tradeRatio($fleetsRow, $pMarket, $FROM_fleet, $offerType, $offerAmount);
 
         return [
-            'id'                        => $fleetsRow['id'],
-            'type'                      => $fleetsRow['transaction_type'],
-            'resource_metal'            => $fleetsRow['resource_metal'],
-            'resource_crystal'          => $fleetsRow['resource_crystal'],
-            'resource_deuterium'        => $fleetsRow['resource_deuterium'],
-            'fleet'                     => $fleet_str,
-            'diplo'                     => $fleetsRow['level'],
-            'from_alliance'             => $fleetsRow['ally_id'] == $USER['ally_id'],
-            'possible_to_buy'           => $buy['buyable'],
-            'reason'                    => $buy['reason'],
-            'offer_resource'            => $offerName,
-            'offer_resource_id'         => $offerType,
-            'offer_resource_amount'     => $offerAmount,
-            'wanted_resource'           => $resourceN,
-            'wanted_resource_id'        => $fleetsRow['ex_resource_type'],
-            'wanted_resource_amount'    => $fleetsRow['ex_resource_amount'],
-            'end'                       => $fleetsRow['stay_time'] - $this->state->runtime->timestamp,
-            'from_duration'             => $durations['from'],
-            'to_lc_duration'            => $durations['lc'],
-            'to_hc_duration'            => $durations['hc'],
-            'offer_deut'                => $tradeDeut,
-            'ask_deut'                  => $ask,
-            'fleet_ratio'               => $fleetRatio,
+            'id'                     => $fleetsRow['id'],
+            'type'                   => $fleetsRow['transaction_type'],
+            'resource_metal'         => $fleetsRow['resource_metal'],
+            'resource_crystal'       => $fleetsRow['resource_crystal'],
+            'resource_deuterium'     => $fleetsRow['resource_deuterium'],
+            'fleet'                  => $fleet_str,
+            'diplo'                  => $fleetsRow['level'],
+            'from_alliance'          => $fleetsRow['ally_id'] == $USER['ally_id'],
+            'possible_to_buy'        => $buy['buyable'],
+            'reason'                 => $buy['reason'],
+            'offer_resource'         => $offerName,
+            'offer_resource_id'      => $offerType,
+            'offer_resource_amount'  => $offerAmount,
+            'wanted_resource'        => $resourceN,
+            'wanted_resource_id'     => $fleetsRow['ex_resource_type'],
+            'wanted_resource_amount' => $fleetsRow['ex_resource_amount'],
+            'end'                    => $fleetsRow['stay_time'] - $this->state->runtime->timestamp,
+            'from_duration'          => $durations['from'],
+            'to_lc_duration'         => $durations['lc'],
+            'to_hc_duration'         => $durations['hc'],
+            'offer_deut'             => $tradeDeut,
+            'ask_deut'               => $ask,
+            'fleet_ratio'            => $fleetRatio,
         ];
     }
 

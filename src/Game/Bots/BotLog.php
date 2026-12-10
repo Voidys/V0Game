@@ -19,11 +19,11 @@ class BotLog
             $this->db->insert(
                 'INSERT INTO %%BOT_LOG%% SET user_id = :u, universe = :uni, `time` = :t, action = :a, detail = :d;',
                 [
-                    ':u' => $userId,
+                    ':u'   => $userId,
                     ':uni' => $universe,
-                    ':t' => time(),
-                    ':a' => mb_substr($action, 0, 32),
-                    ':d' => mb_substr($detail, 0, 255),
+                    ':t'   => time(),
+                    ':a'   => mb_substr($action, 0, 32),
+                    ':d'   => mb_substr($detail, 0, 255),
                 ],
             );
         } catch (Throwable $e) {

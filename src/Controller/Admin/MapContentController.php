@@ -70,13 +70,13 @@ class MapContentController extends AbstractAdminController
         }
 
         return $this->render('admin/MapContent.html.twig', [
-            'universe' => $universe,
-            'derelictsEnabled' => $derelicts->enabled($universe),
+            'universe'          => $universe,
+            'derelictsEnabled'  => $derelicts->enabled($universe),
             'mothershipEnabled' => $mothership->enabled($universe),
-            'derelicts' => $live,
-            'mothership' => $ship,
-            'message' => $message,
-            'messageType' => $messageType,
+            'derelicts'         => $live,
+            'mothership'        => $ship,
+            'message'           => $message,
+            'messageType'       => $messageType,
         ]);
     }
 }

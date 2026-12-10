@@ -17,9 +17,9 @@ class DisposableEmailDomainsCronjob extends AbstractCronjobTask
     private const SOURCE_URL = 'https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/master/disposable_email_blocklist.conf';
 
     public function __construct(
-        Database $db,
-        ConfigRegistry $configs,
-        Singleton $state,
+        Database                             $db,
+        ConfigRegistry                       $configs,
+        Singleton                            $state,
         private readonly HttpClientInterface $httpClient,
     ) {
         parent::__construct($db, $configs, $state);
@@ -35,9 +35,9 @@ class DisposableEmailDomainsCronjob extends AbstractCronjobTask
     {
         try {
             $response = $this->httpClient->request('GET', self::SOURCE_URL, [
-                'timeout' => 10,
+                'timeout'      => 10,
                 'max_duration' => 30,
-                'headers' => ['User-Agent' => 'V0Game disposable-domain-list updater'],
+                'headers'      => ['User-Agent' => 'V0Game disposable-domain-list updater'],
                 // https only, also after redirects
                 'on_progress' => static function (int $downloaded, int $total, array $info): void {
                     if (!str_starts_with((string) ($info['url'] ?? 'https://'), 'https://')) {

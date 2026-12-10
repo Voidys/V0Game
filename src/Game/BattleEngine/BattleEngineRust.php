@@ -88,7 +88,11 @@ class BattleEngineRust extends AbstractBattleEngine
     protected function runEngine(string $json): ?string
     {
         // stderr (the library's progress lines) goes to /dev/null, so a full pipe can never block the engine
-        $process = \proc_open([static::binary()], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
+        $process = \proc_open([static::binary()], [
+            0 => ['pipe', 'r'],
+            1 => ['pipe', 'w'],
+            2 => ['file', '/dev/null', 'w'],
+        ], $pipes);
         if (!\is_resource($process)) {
             return null;
         }
@@ -218,7 +222,10 @@ class BattleEngineRust extends AbstractBattleEngine
 
         $stats = $this->collectKillStats($rounds);
 
-        $debris = ['attacker' => [901 => 0, 902 => 0], 'defender' => [901 => 0, 902 => 0]];
+        $debris = [
+            'attacker' => [901 => 0, 902 => 0],
+            'defender' => [901 => 0, 902 => 0],
+        ];
 
         $totalLost = ['attacker' => 0, 'defender' => 0];
         [$unitsLost, $capacityLost] = $this->initLossLedgers($attackers, $defenders);
@@ -275,8 +282,14 @@ class BattleEngineRust extends AbstractBattleEngine
      */
     private function initLossLedgers(array $attackers, array $defenders): array
     {
-        $unitsLost = ['attacker' => [], 'defender' => []];
-        $capacityLost = ['attacker' => [], 'defender' => []];
+        $unitsLost = [
+            'attacker' => [],
+            'defender' => [],
+        ];
+        $capacityLost = [
+            'attacker' => [],
+            'defender' => [],
+        ];
         // every participating user is listed, also without losses (as the PHP engine does)
         foreach (['attacker' => $attackers, 'defender' => $defenders] as $side => $fleets) {
             foreach ($fleets as $fleet) {

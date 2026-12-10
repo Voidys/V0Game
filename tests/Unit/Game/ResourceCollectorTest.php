@@ -24,7 +24,14 @@ final class ResourceCollectorTest extends TestCase
 
     public function testLargeCargosFirstThenSmallForTheRest(): void
     {
-        $plan = ResourceCollector::plan([901 => 60000, 902 => 0, 903 => 1000], [203 => 10, 202 => 10], self::CAP, [901 => true, 902 => true, 903 => true], 0, self::fuel(...));
+        $plan = ResourceCollector::plan([901 => 60000, 902 => 0, 903 => 1000], [
+            203 => 10,
+            202 => 10,
+        ], self::CAP, [
+            901 => true,
+            902 => true,
+            903 => true,
+        ], 0, self::fuel(...));
 
         $this->assertNotNull($plan);
         $this->assertSame([203 => 2, 202 => 3], $plan['ships'], 'small cargos carry the remainder');
@@ -44,7 +51,14 @@ final class ResourceCollectorTest extends TestCase
 
     public function testCargoIsTrimmedWhenTheShipsAreNotEnough(): void
     {
-        $plan = ResourceCollector::plan([901 => 100000, 902 => 100000, 903 => 100000], [203 => 1, 202 => 1], self::CAP, [901 => true, 902 => true, 903 => true], 0, self::fuel(...));
+        $plan = ResourceCollector::plan([901 => 100000, 902 => 100000, 903 => 100000], [
+            203 => 1,
+            202 => 1,
+        ], self::CAP, [
+            901 => true,
+            902 => true,
+            903 => true,
+        ], 0, self::fuel(...));
 
         $this->assertSame([203 => 1, 202 => 1], $plan['ships']);
         $this->assertSame(30000 - 200, array_sum($plan['cargo']), 'capacity minus fuel');
@@ -53,7 +67,11 @@ final class ResourceCollectorTest extends TestCase
 
     public function testDeuteriumIsKeptAndOnlyChosenResourcesAreTaken(): void
     {
-        $plan = ResourceCollector::plan([901 => 9999, 902 => 5000, 903 => 3000], [203 => 5], self::CAP, [901 => false, 902 => true, 903 => true], 1000, self::fuel(...));
+        $plan = ResourceCollector::plan([901 => 9999, 902 => 5000, 903 => 3000], [203 => 5], self::CAP, [
+            901 => false,
+            902 => true,
+            903 => true,
+        ], 1000, self::fuel(...));
 
         $this->assertSame(0, $plan['cargo'][901]);
         $this->assertSame(5000, $plan['cargo'][902]);
@@ -64,7 +82,11 @@ final class ResourceCollectorTest extends TestCase
     {
         $none = static fn(array $s): float => 0.0;
         $this->assertNull(ResourceCollector::plan([901 => 1000], [203 => 0, 202 => 0], self::CAP, [901 => true], 0, $none));
-        $this->assertNull(ResourceCollector::plan([901 => 0, 902 => 0, 903 => 0], [203 => 2], self::CAP, [901 => true, 902 => true, 903 => true], 0, $none));
+        $this->assertNull(ResourceCollector::plan([901 => 0, 902 => 0, 903 => 0], [203 => 2], self::CAP, [
+            901 => true,
+            902 => true,
+            903 => true,
+        ], 0, $none));
         $this->assertNull(ResourceCollector::plan([901 => 1000, 903 => 50], [203 => 2], self::CAP, [901 => true], 0, static fn(array $s): float => 500.0), 'the planet cannot pay the fuel');
         $this->assertNull(ResourceCollector::plan([901 => 0, 903 => 500], [203 => 2], self::CAP, [903 => true], 500, $none), 'everything is reserved');
     }

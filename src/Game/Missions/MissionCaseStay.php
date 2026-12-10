@@ -62,7 +62,7 @@ class MissionCaseStay extends MissionFunctions implements MissionInterface
             INNER JOIN %%USERS_SETTINGS%% as s ON s.`user_id` = u.`id` 
             WHERE u.`id` = :userId;';
         $senderUser = $db->selectSingle($sql, [
-            ':userId'   => $this->_fleet['owner'],
+            ':userId' => $this->_fleet['owner'],
         ]);
 
         $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
@@ -130,7 +130,7 @@ class MissionCaseStay extends MissionFunctions implements MissionInterface
 
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
         $startPlanetName = $db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['start_id'],
+            ':planetId' => $this->_fleet['start_id'],
         ], 'name');
 
         $stationShips = "";

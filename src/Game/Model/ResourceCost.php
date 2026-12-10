@@ -36,11 +36,11 @@ final readonly class ResourceCost
     public function of(int $resourceId): int|float
     {
         return match ($resourceId) {
-            RESOURCE_METAL => $this->metal,
+            RESOURCE_METAL   => $this->metal,
             RESOURCE_CRYSTAL => $this->crystal,
-            RESOURCE_DEUT => $this->deuterium,
-            RESOURCE_ENERGY => $this->energy,
-            default => 0,
+            RESOURCE_DEUT    => $this->deuterium,
+            RESOURCE_ENERGY  => $this->energy,
+            default          => 0,
         };
     }
 
@@ -53,10 +53,10 @@ final readonly class ResourceCost
     public function toArray(): array
     {
         return [
-            RESOURCE_METAL => $this->metal,
+            RESOURCE_METAL   => $this->metal,
             RESOURCE_CRYSTAL => $this->crystal,
-            RESOURCE_DEUT => $this->deuterium,
-            RESOURCE_ENERGY => $this->energy,
+            RESOURCE_DEUT    => $this->deuterium,
+            RESOURCE_ENERGY  => $this->energy,
         ];
     }
 

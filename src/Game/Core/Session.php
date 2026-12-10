@@ -77,7 +77,7 @@ class Session
      */
     public function __set($name, $value)
     {
-        $this->data[$name]  = $value;
+        $this->data[$name] = $value;
     }
 
     /**
@@ -174,9 +174,9 @@ class Session
     /** Stores the sync key and activity data of a session row write. */
     private function rememberWrite(string $syncKey, mixed $userIpAddress): void
     {
-        $this->data['syncKey']       = $syncKey;
-        $this->data['lastActivity']  = $this->manager->gameState()->runtime->timestamp;
-        $this->data['sessionId']     = $this->manager->id();
+        $this->data['syncKey'] = $syncKey;
+        $this->data['lastActivity'] = $this->manager->gameState()->runtime->timestamp;
+        $this->data['sessionId'] = $this->manager->id();
         $this->data['userIpAddress'] = $userIpAddress;
     }
 
@@ -199,7 +199,7 @@ class Session
      */
     private function writeSessionRow(string $userIpAddress): int|string
     {
-        $sql    = 'REPLACE INTO %%SESSION%% SET
+        $sql = 'REPLACE INTO %%SESSION%% SET
             sessionID	= :sessionId,
             userID		= :userId,
             accountID	= :accountId,
@@ -207,7 +207,7 @@ class Session
             created		= :created,
             userIP		= :userAddress;';
 
-        $db     = $this->db;
+        $db = $this->db;
 
         $sql_created = 'SELECT created FROM %%SESSION%% 
             WHERE sessionID = :sessionId 
@@ -215,9 +215,9 @@ class Session
             AND accountID = :accountId;';
 
         $created = $db->selectSingle($sql_created, [
-            ':sessionId'    => $this->manager->id(),
-            ':userId'       => $this->data['userId'],
-            ':accountId'    => $this->data['accountId'],
+            ':sessionId' => $this->manager->id(),
+            ':userId'    => $this->data['userId'],
+            ':accountId' => $this->data['accountId'],
         ], 'created');
 
         if (empty($created)) {
@@ -229,7 +229,7 @@ class Session
             ':userId'       => $this->data['userId'],
             ':accountId'    => $this->data['accountId'],
             ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
-            ':created'  => $created,
+            ':created'      => $created,
             ':userAddress'  => $userIpAddress,
         ]);
 
@@ -255,37 +255,37 @@ class Session
             WHERE id = :userId;';
 
             $db->update($sql, [
-                ':userAddress'   => $userIpAddress,
-                ':lastActivity'  => $this->manager->gameState()->runtime->timestamp,
-                ':userId'        => $this->data['userId'],
+                ':userAddress'  => $userIpAddress,
+                ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
+                ':userId'       => $this->data['userId'],
             ]);
 
             // Remove multisessions
             if (PREVENT_MULTISESSIONS == true) {
-                $sql    = 'DELETE FROM %%SESSION%% WHERE (userID = :userId AND sessionID != :sessionId);';
+                $sql = 'DELETE FROM %%SESSION%% WHERE (userID = :userId AND sessionID != :sessionId);';
                 $db->delete($sql, [
-                    ':userId'   => $this->data['userId'],
-                    ':sessionId'    => $this->manager->id(),
+                    ':userId'    => $this->data['userId'],
+                    ':sessionId' => $this->manager->id(),
                 ]);
             }
 
-            $this->data['requestPath']   = $this->getRequestPath();
+            $this->data['requestPath'] = $this->getRequestPath();
         } else {
             $sql = 'UPDATE %%ACCOUNTS%% SET
             onlinetime	= :lastActivity
             WHERE id = :accountId;';
 
             $db->update($sql, [
-                ':lastActivity'     => $this->manager->gameState()->runtime->timestamp,
-                ':accountId'        => $this->data['accountId'],
+                ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
+                ':accountId'    => $this->data['accountId'],
             ]);
 
             // Remove multisessions
             if (PREVENT_MULTISESSIONS == true) {
-                $sql    = 'DELETE FROM %%SESSION%% WHERE (accountID = :accountId AND sessionID != :sessionId);';
+                $sql = 'DELETE FROM %%SESSION%% WHERE (accountID = :accountId AND sessionID != :sessionId);';
                 $db->delete($sql, [
-                    ':accountId'    => $this->data['accountId'],
-                    ':sessionId'    => $this->manager->id(),
+                    ':accountId' => $this->data['accountId'],
+                    ':sessionId' => $this->manager->id(),
                 ]);
             }
         }
@@ -314,8 +314,8 @@ class Session
      */
     public function delete()
     {
-        $sql    = 'DELETE FROM %%SESSION%% WHERE sessionID = :sessionId;';
-        $db     = $this->db;
+        $sql = 'DELETE FROM %%SESSION%% WHERE sessionID = :sessionId;';
+        $db = $this->db;
 
         $db->delete($sql, [':sessionId' => $this->manager->id()]);
         (new HTTP($this->manager->gameState()))->sendCookie("2Moons", "", time() - 3600);
@@ -355,7 +355,7 @@ class Session
         }
 
         $sql = 'SELECT COUNT(*) as record FROM %%SESSION%% WHERE sessionID = :sessionId;';
-        $db     = $this->db;
+        $db = $this->db;
 
         $sessionCount = $db->selectSingle($sql, [':sessionId' => $this->manager->id()], 'record');
 
@@ -371,13 +371,13 @@ class Session
      */
     public function selectActivePlanet()
     {
-        $httpData   = (new RequestInput($this->manager->gameState()))->int('cp');
+        $httpData = (new RequestInput($this->manager->gameState()))->int('cp');
 
         if (!empty($httpData)) {
-            $sql    = 'SELECT id FROM %%PLANETS%% WHERE id = :planetId AND id_owner = :userId;';
+            $sql = 'SELECT id FROM %%PLANETS%% WHERE id = :planetId AND id_owner = :userId;';
 
             $db = $this->db;
-            $planetId   = $db->selectSingle($sql, [
+            $planetId = $db->selectSingle($sql, [
                 ':userId'   => $this->data['userId'],
                 ':planetId' => $httpData,
             ], 'id');
@@ -401,7 +401,7 @@ class Session
     private function checkMultiIP()
     {
 
-        $db     = $this->db;
+        $db = $this->db;
         $userIpAddress = $this->manager->getClientIp();
         if (isset($this->data['userId']) && $this->data['userId'] != 0 && isset($this->data['universe'])) {
             // Check fpr MultiIP
@@ -424,8 +424,8 @@ class Session
                     WHERE `multi_ip` = :userAddress
                     AND `universe` = :universe;";
                 $multiEntry = $db->selectSingle($sql, [
-                    ':userAddress'  => $userIpAddress,
-                    ':universe'     => $this->data['universe'],
+                    ':userAddress' => $userIpAddress,
+                    ':universe'    => $this->data['universe'],
                 ]);
 
                 if (empty($multiEntry)) {
@@ -468,7 +468,7 @@ class Session
         $sql = "SELECT * FROM %%MULTI%%
             WHERE `multiID` = :multiID;";
         return $db->selectSingle($sql, [
-            ':multiID'  => $multiID,
+            ':multiID' => $multiID,
         ]);
     }
 
@@ -486,9 +486,9 @@ class Session
             `universe` = :universe,
             `allowed` = 0;";
         $db->insert($sql, [
-            ':userAddress' => $userIpAddress,
+            ':userAddress'  => $userIpAddress,
             ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
-            ':universe' => $this->data['universe'],
+            ':universe'     => $this->data['universe'],
         ]);
         $multiID = $db->lastInsertId();
 
@@ -500,8 +500,8 @@ class Session
 
         foreach ($multis as $multi) {
             $db->insert($sql, [
-                ':multiID' => $multiID,
-                ':userID' => $multi['id'],
+                ':multiID'      => $multiID,
+                ':userID'       => $multi['id'],
                 ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
             ]);
         }
@@ -525,7 +525,7 @@ class Session
         $db->update($sql, [
             ':userAddress'  => $userIpAddress,
             ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
-            ':multiID' => $multiID,
+            ':multiID'      => $multiID,
         ]);
 
         $sqlSelect = "SELECT * FROM %%MULTI_TO_USERS%%
@@ -542,20 +542,20 @@ class Session
         foreach ($multis as $multi) {
             $result = $db->selectSingle($sqlSelect, [
                 ':multiID' => $multiID,
-                ':userID' => $multi['id'],
+                ':userID'  => $multi['id'],
             ]);
 
             if (empty($result)) {
                 $db->insert($sqlInsert, [
-                    ':multiID' => $multiID,
-                    ':userID' => $multi['id'],
+                    ':multiID'      => $multiID,
+                    ':userID'       => $multi['id'],
                     ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
                 ]);
             } elseif ($multi['id'] == $this->data['userId']) {
                 $db->update($sqlUpdate, [
                     ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
-                    ':multiID' => $multiID,
-                    ':userID' => $multi['id'],
+                    ':multiID'      => $multiID,
+                    ':userID'       => $multi['id'],
                 ]);
             }
         }

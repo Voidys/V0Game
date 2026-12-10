@@ -55,8 +55,8 @@ class ActiveController extends AbstractAdminController
         }
 
         return $this->render('admin/ActivePage.html.twig', [
-            'accounts'     => $accounts,
-            'uni'          => $this->universe()->getEmulated(),
+            'accounts' => $accounts,
+            'uni'      => $this->universe()->getEmulated(),
         ]);
     }
 }

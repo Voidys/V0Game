@@ -19,7 +19,13 @@ use App\Game\Engagement\MapContent\NpcTargets;
 final class Mothership extends EngagementFeature
 {
     /** Share of the fleet value per ship type (heavy mix); ships the universe does not know are skipped. */
-    private const MIX = [SHIP_BATTLESHIP => 0.30, SHIP_BATTLECRUISER => 0.30, SHIP_CRUISER => 0.15, SHIP_DESTROYER => 0.15, SHIP_BOMBER => 0.10];
+    private const MIX = [
+        SHIP_BATTLESHIP    => 0.30,
+        SHIP_BATTLECRUISER => 0.30,
+        SHIP_CRUISER       => 0.15,
+        SHIP_DESTROYER     => 0.15,
+        SHIP_BOMBER        => 0.10,
+    ];
 
     public function enabled(int $universe): bool
     {
@@ -81,7 +87,7 @@ final class Mothership extends EngagementFeature
                     `planet_type` = 1, `metal` = :m, `crystal` = :c, `deuterium` = :d, `ships` = :ships;',
                 [
                     ':universe' => $universe, ':kind' => NpcTargets::KIND_MOTHERSHIP, ':galaxy' => $galaxy, ':system' => $slot['system'], ':planet' => $slot['planet'],
-                    ':m' => $loot[0], ':c' => $loot[1], ':d' => $loot[2], ':ships' => $serialized,
+                    ':m'        => $loot[0], ':c' => $loot[1], ':d' => $loot[2], ':ships' => $serialized,
                 ],
             );
             $baseId = $this->db->lastInsertId();
@@ -90,8 +96,8 @@ final class Mothership extends EngagementFeature
                     `start_value` = :value, `loot_metal` = :m, `loot_crystal` = :c, `loot_deuterium` = :d, `min_players` = :min, `spawned_at` = :now, `expires_at` = :expires;',
                 [
                     ':universe' => $universe, ':base' => $baseId, ':galaxy' => $galaxy, ':system' => $slot['system'], ':planet' => $slot['planet'],
-                    ':value' => $slotFinder->shipValue($serialized), ':m' => $loot[0], ':c' => $loot[1], ':d' => $loot[2],
-                    ':min' => max(1, (int) $this->setting($universe, 'mothership_min_players', 2)), ':now' => $now, ':expires' => $now + $lifetime,
+                    ':value'    => $slotFinder->shipValue($serialized), ':m' => $loot[0], ':c' => $loot[1], ':d' => $loot[2],
+                    ':min'      => max(1, (int) $this->setting($universe, 'mothership_min_players', 2)), ':now' => $now, ':expires' => $now + $lifetime,
                 ],
             );
 
@@ -140,11 +146,17 @@ final class Mothership extends EngagementFeature
             // same lock order as the fight (pirate base row first); waits for a fight that is running right now
             $this->db->selectSingle('SELECT `id` FROM %%PIRATE_BASES%% WHERE `id` = :id FOR UPDATE;', [':id' => $row['base_id']]);
             $this->db->selectSingle('SELECT `id` FROM %%ENG_MOTHERSHIPS%% WHERE `id` = :id FOR UPDATE;', [':id' => $row['id']]);
-            $this->db->update('UPDATE %%ENG_MOTHERSHIPS%% SET `status` = 2, `ended_at` = :now WHERE `id` = :id AND `status` = 0;', [':now' => $now, ':id' => $row['id']]);
+            $this->db->update('UPDATE %%ENG_MOTHERSHIPS%% SET `status` = 2, `ended_at` = :now WHERE `id` = :id AND `status` = 0;', [
+                ':now' => $now,
+                ':id'  => $row['id'],
+            ]);
             if ($this->db->rowCount() !== 1) {
                 return false;
             }
-            $this->db->delete('DELETE FROM %%PIRATE_BASES%% WHERE `id` = :id AND `kind` = :kind;', [':id' => $row['base_id'], ':kind' => NpcTargets::KIND_MOTHERSHIP]);
+            $this->db->delete('DELETE FROM %%PIRATE_BASES%% WHERE `id` = :id AND `kind` = :kind;', [
+                ':id'   => $row['base_id'],
+                ':kind' => NpcTargets::KIND_MOTHERSHIP,
+            ]);
 
             return true;
         });
@@ -169,7 +181,10 @@ final class Mothership extends EngagementFeature
             [':universe' => $universe],
         );
         if ($top === []) {
-            return ['fleet' => 0.0, 'production' => [0.0, 0.0, 0.0]];
+            return [
+                'fleet'      => 0.0,
+                'production' => [0.0, 0.0, 0.0],
+            ];
         }
         $count = count($top);
         // statistic points are worth 1000 resource units each
@@ -179,7 +194,10 @@ final class Mothership extends EngagementFeature
             "SELECT SUM(`metal_perhour`) AS m, SUM(`crystal_perhour`) AS c, SUM(`deuterium_perhour`) AS d FROM %%PLANETS%% WHERE `id_owner` IN ($ids) AND `destruyed` = 0 AND `planet_type` = 1;",
         );
 
-        return ['fleet' => $fleet, 'production' => [(float) $sum['m'] / $count, (float) $sum['c'] / $count, (float) $sum['d'] / $count]];
+        return [
+            'fleet'      => $fleet,
+            'production' => [(float) $sum['m'] / $count, (float) $sum['c'] / $count, (float) $sum['d'] / $count],
+        ];
     }
 
     /**

@@ -19,9 +19,9 @@ class FleetMissionRules
     public const HOLD_STAY_HOURS = [1, 2, 4, 8, 12, 16, 32];
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -49,7 +49,16 @@ class FleetMissionRules
         } elseif (in_array(Mission::Hold->value, $Missions)) {
             $stayBlock = array_combine(self::HOLD_STAY_HOURS, self::HOLD_STAY_HOURS);
         } elseif (in_array(Mission::Trade->value, $Missions)) {
-            $stayBlock = [1 => 1, 2 => 2, 4 => 4, 8 => 8, 12 => 12, 24 => 24, 48 => 48, 168 => 168];
+            $stayBlock = [
+                1   => 1,
+                2   => 2,
+                4   => 4,
+                8   => 8,
+                12  => 12,
+                24  => 24,
+                48  => 48,
+                168 => 168,
+            ];
             $exchange = true;
         }
 
@@ -294,7 +303,7 @@ class FleetMissionRules
             return false;
         }
 
-        $PhRange	= (new FleetMath($this->db, $this->configs, $this->state))->getPhalanxRange($PLANET[$elements->column(42)]);
+        $PhRange = (new FleetMath($this->db, $this->configs, $this->state))->getPhalanxRange($PLANET[$elements->column(42)]);
         if ($this->configs->get()->galaxy_type == 2) {
             // same rule as the missile range (FleetMath::inMissileRange): flat distance, range > 1 reaches every system
             return $PhRange > 1;
@@ -322,8 +331,8 @@ class FleetMissionRules
                 return ($toSystem >= $systemMin && $toSystem <= $max) || ($toSystem >= 1 && $toSystem <= $systemMax);
             }
         } else {
-            $systemMin  = max(1, $PLANET['system'] - $PhRange);
-            $systemMax  = $PLANET['system'] + $PhRange;
+            $systemMin = max(1, $PLANET['system'] - $PhRange);
+            $systemMax = $PLANET['system'] + $PhRange;
 
             return $toSystem >= $systemMin && $toSystem <= $systemMax;
         }

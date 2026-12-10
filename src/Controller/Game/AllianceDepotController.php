@@ -44,10 +44,16 @@ class AllianceDepotController extends AbstractGameController
         $LNG = $this->state->LNG;
         $PLANET = $this->state->PLANET;
         $level = (int) ($PLANET[$this->elements()->column(34)] ?? 0);
-        $back = [['label' => $LNG['bd_continue'], 'url' => $this->router->generate('game_alliance_depot_show')]];
+        $back = [[
+            'label' => $LNG['bd_continue'],
+            'url'   => $this->router->generate('game_alliance_depot_show'),
+        ]];
 
         if ($level < 1) {
-            return $this->messageResponse($LNG['depot_err_no_depot'], [['label' => $LNG['lm_buildings'], 'url' => $this->router->generate('game_buildings_show')]]);
+            return $this->messageResponse($LNG['depot_err_no_depot'], [[
+                'label' => $LNG['lm_buildings'],
+                'url'   => $this->router->generate('game_buildings_show'),
+            ]]);
         }
 
         if ($supply) {
@@ -60,9 +66,9 @@ class AllianceDepotController extends AbstractGameController
 
         return $this->render('game/page.allianceDepot.default.html.twig', [
             'depotLevel' => $level,
-            'fleets' => $fleets,
-            'deuterium' => $PLANET[$this->elements()->column(RESOURCE_DEUT)],
-            'maxStay' => $this->allianceDepot()->maxRemainingStayHours(),
+            'fleets'     => $fleets,
+            'deuterium'  => $PLANET[$this->elements()->column(RESOURCE_DEUT)],
+            'maxStay'    => $this->allianceDepot()->maxRemainingStayHours(),
         ]);
     }
 
@@ -114,12 +120,12 @@ class AllianceDepotController extends AbstractGameController
                 $ships[] = ['id' => (int) $shipId, 'count' => $count];
             }
             $fleets[] = [
-                'id' => $fleet['id'],
-                'username' => $fleet['username'],
-                'ships' => $ships,
-                'stayEnd' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleet['stayTime'], $USER['timezone']),
+                'id'         => $fleet['id'],
+                'username'   => $fleet['username'],
+                'ships'      => $ships,
+                'stayEnd'    => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleet['stayTime'], $USER['timezone']),
                 'hourlyCost' => $fleet['hourlyCost'],
-                'maxHours' => $fleet['maxHours'],
+                'maxHours'   => $fleet['maxHours'],
             ];
         }
 

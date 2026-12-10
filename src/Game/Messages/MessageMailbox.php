@@ -22,9 +22,9 @@ class MessageMailbox
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -40,24 +40,24 @@ class MessageMailbox
         $sql = "SELECT `message_favorite` FROM %%USERS_TO_MESSAGES%%
             WHERE `user_id` = :userID AND `message_id` = :messID;";
         $fav = $db->selectSingle($sql, [
-            ':userID'   => $USER['id'],
-            ':messID'   => $favMessID,
+            ':userID' => $USER['id'],
+            ':messID' => $favMessID,
         ], 'message_favorite');
 
         if ($fav == 1) {
             $sql = "UPDATE %%USERS_TO_MESSAGES%% SET `message_favorite` = 0 
                 WHERE `message_id` = :messID AND `user_id` = :userID;";
             $db->update($sql, [
-                ':messID'   => $favMessID,
-                ':userID'   => $USER['id'],
+                ':messID' => $favMessID,
+                ':userID' => $USER['id'],
             ]);
             return 0;
         } else {
             $sql = "UPDATE %%USERS_TO_MESSAGES%% SET `message_favorite` = 1 
                 WHERE `message_id` = :messID AND `user_id` = :userID;";
             $db->update($sql, [
-                ':messID'   => $favMessID,
-                ':userID'   => $USER['id'],
+                ':messID' => $favMessID,
+                ':userID' => $USER['id'],
             ]);
             return 1;
         }
@@ -72,9 +72,9 @@ class MessageMailbox
         $sql = "UPDATE %%USERS_TO_MESSAGES%% SET `deleted_at` = :timestamp 
             WHERE `message_id` = :messID AND `user_id` = :userID;";
         $db->update($sql, [
-            ':timestamp'    => $this->state->runtime->timestamp,
-            ':messID'       => $delMessID,
-            ':userID'       => $USER['id'],
+            ':timestamp' => $this->state->runtime->timestamp,
+            ':messID'    => $delMessID,
+            ':userID'    => $USER['id'],
         ]);
     }
 
@@ -93,15 +93,15 @@ class MessageMailbox
     public function applyAction(string $action, mixed $MessCategory, mixed $messageIDs): void
     {
         if ($action == 'deleteunmarked' && empty($messageIDs)) {
-            $action	= 'deletetypeall';
+            $action = 'deletetypeall';
         }
 
         if ($action == 'deletetypeall' && $MessCategory == MessageType::All->value) {
-            $action	= 'deleteall';
+            $action = 'deleteall';
         }
 
         if ($action == 'readtypeall' && $MessCategory == MessageType::All->value) {
-            $action	= 'readall';
+            $action = 'readall';
         }
 
         switch ($action) {
@@ -162,7 +162,7 @@ class MessageMailbox
         $sql = "UPDATE %%USERS_TO_MESSAGES%% 
                     SET `message_unread` = 0 WHERE `user_id` = :userID;";
         $this->db->update($sql, [
-            ':userID'   => $USER['id'],
+            ':userID' => $USER['id'],
         ]);
     }
 
@@ -207,8 +207,8 @@ class MessageMailbox
                     WHERE `user_id` = :userID
                       AND `message_favorite` = 0;";
         $this->db->update($sql, [
-            ':timestamp'    => $this->state->runtime->timestamp,
-            ':userID'       => $USER['id'],
+            ':timestamp' => $this->state->runtime->timestamp,
+            ':userID'    => $USER['id'],
         ]);
     }
 
@@ -223,8 +223,8 @@ class MessageMailbox
                       AND m.`message_type` = :messCategory
                       AND um.`message_favorite` = 0;";
         $this->db->update($sql, [
-            ':timestamp' => $this->state->runtime->timestamp,
-            ':userID' => $USER['id'],
+            ':timestamp'    => $this->state->runtime->timestamp,
+            ':userID'       => $USER['id'],
             ':messCategory' => $MessCategory,
         ]);
     }
@@ -247,7 +247,7 @@ class MessageMailbox
                       AND um.`deleted_at` IS NULL";
         $params = [
             ':timestamp' => $this->state->runtime->timestamp,
-            ':userID' => $USER['id'],
+            ':userID'    => $USER['id'],
         ];
         if ($MessCategory != MessageType::All->value) {
             $sql .= ' AND m.`message_type` = :messCategory';
@@ -340,8 +340,8 @@ class MessageMailbox
             LIMIT 20;";
 
         return $this->db->select($sql, [
-            ':searchtext'   => '%' . addcslashes($searchtext, '%_\\') . '%',
-            ':universe'     => $this->universe()->current(),
+            ':searchtext' => '%' . addcslashes($searchtext, '%_\\') . '%',
+            ':universe'   => $this->universe()->current(),
         ]);
     }
 }

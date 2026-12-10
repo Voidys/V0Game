@@ -19,7 +19,7 @@ final class CsrfExtension extends AbstractExtension
 {
     public function __construct(
         private readonly CsrfTokenManagerInterface $tokens,
-        private readonly RequestStack $requests,
+        private readonly RequestStack              $requests,
     ) {}
 
     /**

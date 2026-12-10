@@ -27,7 +27,13 @@ final class InstallMailSettingsTest extends GameTestCase
 
     public function testSmtpNeedsHostPortAndSender(): void
     {
-        $base = ['active' => '1', 'method' => 2, 'from' => 'noreply@example.com', 'host' => 'smtp.example.com', 'port' => '587'];
+        $base = [
+            'active' => '1',
+            'method' => 2,
+            'from'   => 'noreply@example.com',
+            'host'   => 'smtp.example.com',
+            'port'   => '587',
+        ];
 
         $this->assertNull($this->service()->validateMailSettings($base, 'en')['error']);
         $this->assertNotNull($this->service()->validateMailSettings(['host' => ''] + $base, 'en')['error']);
@@ -35,7 +41,11 @@ final class InstallMailSettingsTest extends GameTestCase
         $this->assertNotNull($this->service()->validateMailSettings(['port' => '70000'] + $base, 'en')['error']);
         $this->assertNotNull($this->service()->validateMailSettings(['from' => 'nope'] + $base, 'en')['error']);
         // PHP mail() needs no host or port; mail off needs nothing
-        $this->assertNull($this->service()->validateMailSettings(['method' => 0, 'host' => '', 'port' => ''] + $base, 'en')['error']);
+        $this->assertNull($this->service()->validateMailSettings([
+            'method' => 0,
+            'host'   => '',
+            'port'   => '',
+        ] + $base, 'en')['error']);
         $this->assertNull($this->service()->validateMailSettings([], 'en')['error']);
     }
 
@@ -43,7 +53,7 @@ final class InstallMailSettingsTest extends GameTestCase
     {
         $checked = $this->service()->validateMailSettings([
             'active' => '1', 'method' => 2, 'from' => 'noreply@example.com', 'host' => 'smtp.example.com',
-            'port' => '465', 'encryption' => 'ssl', 'user' => 'bob', 'password' => 's3cret',
+            'port'   => '465', 'encryption' => 'ssl', 'user' => 'bob', 'password' => 's3cret',
         ], 'de');
         $this->assertNull($checked['error']);
 
@@ -62,7 +72,12 @@ final class InstallMailSettingsTest extends GameTestCase
 
     public function testUserValidNeedsMailOn(): void
     {
-        $on = $this->service()->validateMailSettings(['active' => '1', 'method' => 0, 'from' => 'a@example.com', 'user_valid' => '1'], 'en')['values'];
+        $on = $this->service()->validateMailSettings([
+            'active'     => '1',
+            'method'     => 0,
+            'from'       => 'a@example.com',
+            'user_valid' => '1',
+        ], 'en')['values'];
         $this->service()->applyMailSettings($on);
         $this->assertSame('1', $this->stored('user_valid'));
 
@@ -74,7 +89,16 @@ final class InstallMailSettingsTest extends GameTestCase
 
     public function testSkipLeavesMailOff(): void
     {
-        $this->service()->applyMailSettings(['active' => true, 'method' => 0, 'from' => 'a@example.com', 'encryption' => '', 'host' => '', 'port' => '', 'user' => '', 'password' => '']);
+        $this->service()->applyMailSettings([
+            'active'     => true,
+            'method'     => 0,
+            'from'       => 'a@example.com',
+            'encryption' => '',
+            'host'       => '',
+            'port'       => '',
+            'user'       => '',
+            'password'   => '',
+        ]);
         $this->service()->applyMailSettings(['active' => false, 'user_valid' => true]);
 
         $this->assertSame('0', $this->stored('mail_active'));
@@ -85,7 +109,7 @@ final class InstallMailSettingsTest extends GameTestCase
     {
         $values = $this->service()->validateMailSettings([
             'active' => '1', 'method' => 2, 'from' => 'noreply@example.com', 'host' => '127.0.0.1',
-            'port' => '1', 'user' => 'bob', 'password' => 'topsecret',
+            'port'   => '1', 'user' => 'bob', 'password' => 'topsecret',
         ], 'en')['values'];
 
         $error = $this->service()->sendTestMail($values, 'me@example.com', 'en');

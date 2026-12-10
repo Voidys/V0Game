@@ -76,7 +76,10 @@ final class AdminNameAndScopeTest extends GameTestCase
 
     public function testAllianceValueTaken(): void
     {
-        $this->db->insert('INSERT INTO %%ALLIANCE%% SET ally_name = :n, ally_tag = :t, ally_universe = 1, ally_owner = 0, ally_register_time = 0;', [':n' => 'Zz Name', ':t' => 'ZZT']);
+        $this->db->insert('INSERT INTO %%ALLIANCE%% SET ally_name = :n, ally_tag = :t, ally_universe = 1, ally_owner = 0, ally_register_time = 0;', [
+            ':n' => 'Zz Name',
+            ':t' => 'ZZT',
+        ]);
         $id = (int) $this->db->lastInsertId();
         $reg = $this->registration();
 
@@ -94,7 +97,10 @@ final class AdminNameAndScopeTest extends GameTestCase
         $this->db->update('UPDATE %%PLANETS%% SET universe = 2 WHERE id = :id;', [':id' => $planet['id']]);
         $before = (string) $this->db->selectSingle('SELECT a.password AS p FROM %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% au ON au.account_id = a.id WHERE au.user_id = :u;', [':u' => $user['id']], 'p');
 
-        $this->quickEdit('player', (int) $user['id'], ['password' => 'n3w-secret', 'computer_tech' => '9'], $admin);
+        $this->quickEdit('player', (int) $user['id'], [
+            'password'      => 'n3w-secret',
+            'computer_tech' => '9',
+        ], $admin);
         $this->quickEdit('planet', (int) $planet['id'], ['metal' => '999'], $admin);
 
         $after = (string) $this->db->selectSingle('SELECT a.password AS p FROM %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% au ON au.account_id = a.id WHERE au.user_id = :u;', [':u' => $user['id']], 'p');
@@ -120,7 +126,14 @@ final class AdminNameAndScopeTest extends GameTestCase
         file_put_contents($root . '/config/game.php', '<?php // installed');
         try {
             $service = new InstallService($this->db, $this->configs, $this->state, self::container()->get(\App\Game\Bots\BotSpawner::class), $root);
-            $result = $service->prepareDatabase(['host' => 'localhost', 'port' => 3306, 'user' => 'x', 'dbname' => 'db', 'prefix' => 'uni1_', 'createdb' => false], 'pw', 'en');
+            $result = $service->prepareDatabase([
+                'host'     => 'localhost',
+                'port'     => 3306,
+                'user'     => 'x',
+                'dbname'   => 'db',
+                'prefix'   => 'uni1_',
+                'createdb' => false,
+            ], 'pw', 'en');
 
             $this->assertFalse($result['passed']);
             $this->assertSame('<?php // installed', file_get_contents($root . '/config/game.php'));

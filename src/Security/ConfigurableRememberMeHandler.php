@@ -27,11 +27,11 @@ final class ConfigurableRememberMeHandler implements RememberMeHandlerInterface
     private ?SignatureRememberMeHandler $inner = null;
 
     public function __construct(
-        private readonly SessionPolicy $policy,
+        private readonly SessionPolicy   $policy,
         private readonly AccountProvider $accounts,
-        private readonly RequestStack $requestStack,
+        private readonly RequestStack    $requestStack,
         #[Autowire('%kernel.secret%')]
-        private readonly string $secret,
+        private readonly string          $secret,
     ) {}
 
     public function createRememberMeCookie(UserInterface $user): void
@@ -64,11 +64,11 @@ final class ConfigurableRememberMeHandler implements RememberMeHandlerInterface
             $this->accounts,
             $this->requestStack,
             [
-                'name' => self::COOKIE,
+                'name'     => self::COOKIE,
                 'lifetime' => max(1, $this->policy->rememberMeLifetime()),
-                'path' => '/',
-                'domain' => null,
-                'secure' => null,
+                'path'     => '/',
+                'domain'   => null,
+                'secure'   => null,
                 'httponly' => true,
                 'samesite' => 'lax',
             ],

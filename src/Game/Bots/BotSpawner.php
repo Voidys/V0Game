@@ -18,13 +18,13 @@ class BotSpawner
     public const PERSONALITY_CATEGORIES = ['mines', 'energy', 'storage', 'facilities', 'research', 'ships', 'defense'];
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly BotProfiles $profiles,
-        private readonly BotPersona $persona,
+        private readonly Database         $db,
+        private readonly ConfigRegistry   $configs,
+        private readonly Singleton        $state,
+        private readonly BotProfiles      $profiles,
+        private readonly BotPersona       $persona,
         private readonly BotNameGenerator $names,
-        private readonly BotLog $botLog,
+        private readonly BotLog           $botLog,
     ) {}
 
     /**
@@ -166,14 +166,14 @@ class BotSpawner
                 user_id = :userId, universe = :universe, profile_id = :profileId, skill = :skill,
                 personality = :personality, next_tick = :nextTick, persona = :persona, created_at = :now;',
             [
-                ':userId' => $userId,
-                ':universe' => $universe,
-                ':profileId' => $profile['row']['id'],
-                ':skill' => (float) $s['skill_start'],
+                ':userId'      => $userId,
+                ':universe'    => $universe,
+                ':profileId'   => $profile['row']['id'],
+                ':skill'       => (float) $s['skill_start'],
                 ':personality' => json_encode($personality),
-                ':nextTick' => $now + random_int(0, 600),
-                ':persona' => $persona !== null ? json_encode($persona) : null,
-                ':now' => $now,
+                ':nextTick'    => $now + random_int(0, 600),
+                ':persona'     => $persona !== null ? json_encode($persona) : null,
+                ':now'         => $now,
             ],
         );
     }

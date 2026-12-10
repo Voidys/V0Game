@@ -32,11 +32,21 @@ final class FleetEventIsolationTest extends GameTestCase
     {
         $this->db->insert(
             "INSERT INTO %%FLEETS%% (universe, mission, owner, target_owner, ship_amount, ships, start_ships, start_time, arrival_time, stay_time, return_time, start_id, end_id, start_galaxy, start_system, start_planet, start_type, end_galaxy, end_system, end_planet, end_type, status) VALUES (1, :m, :o, :o, 1, '202,1', '202,1', :t, :t, :t, :t, :p, :p, 1, 1, 1, 1, 1, 1, 1, 1, :st);",
-            [':m' => $mission, ':o' => $owner, ':t' => $time, ':p' => $planetId, ':st' => FLEET_RETURN],
+            [
+                ':m'  => $mission,
+                ':o'  => $owner,
+                ':t'  => $time,
+                ':p'  => $planetId,
+                ':st' => FLEET_RETURN,
+            ],
         );
         $id = (int) $this->db->lastInsertId();
         $this->fleetIds[] = $id;
-        $this->db->insert('INSERT INTO %%FLEETS_EVENT%% SET fleetID = :id, `time` = :t, universe = 1, `lock` = :l;', [':id' => $id, ':t' => $time, ':l' => $token]);
+        $this->db->insert('INSERT INTO %%FLEETS_EVENT%% SET fleetID = :id, `time` = :t, universe = 1, `lock` = :l;', [
+            ':id' => $id,
+            ':t'  => $time,
+            ':l'  => $token,
+        ]);
 
         return $id;
     }
@@ -86,8 +96,14 @@ final class FleetEventIsolationTest extends GameTestCase
         $stale = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'dead-worker', $now - 5000);
         $fresh = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'live-worker', $now - 5000);
         $admin = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'ADM_LOCK', $now - 5000);
-        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [':t' => $now - FlyingFleetHandler::STALE_LOCK_SECONDS - 5, ':id' => $stale]);
-        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [':t' => $now - 30, ':id' => $fresh]);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [
+            ':t'  => $now - FlyingFleetHandler::STALE_LOCK_SECONDS - 5,
+            ':id' => $stale,
+        ]);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [
+            ':t'  => $now - 30,
+            ':id' => $fresh,
+        ]);
 
         $handler = new FlyingFleetHandler($this->db, $this->configs, $this->state, self::container()->get(ErrorReporter::class));
         $this->assertSame(1, $handler->reclaimStaleLocks(1));
@@ -103,7 +119,10 @@ final class FleetEventIsolationTest extends GameTestCase
         [$user, $planet] = $this->createPlayer();
         $now = $this->state->runtime->timestamp;
         $stale = $this->fleet((int) $user['id'], (int) $planet['id'], Mission::Station->value, 'dead-worker', $now + 5000);
-        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [':t' => $now - FlyingFleetHandler::STALE_LOCK_SECONDS - 5, ':id' => $stale]);
+        $this->db->update('UPDATE %%FLEETS_EVENT%% SET lock_time = :t WHERE fleetID = :id;', [
+            ':t'  => $now - FlyingFleetHandler::STALE_LOCK_SECONDS - 5,
+            ':id' => $stale,
+        ]);
         $lock = fn() => $this->db->selectSingle('SELECT `lock` FROM %%FLEETS_EVENT%% WHERE fleetID = :id;', [':id' => $stale], 'lock');
 
         $handler = new FlyingFleetHandler($this->db, $this->configs, $this->state, self::container()->get(ErrorReporter::class));

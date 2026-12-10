@@ -66,7 +66,12 @@ final class RelicRollerTest extends TestCase
     public function testSubstatCountFollowsTheRarity(): void
     {
         $roller = new RelicRoller($this->config);
-        foreach ([0 => 1, 1 => 2, 2 => 3, 3 => 4] as $rarity => $count) {
+        foreach ([
+            0 => 1,
+            1 => 2,
+            2 => 3,
+            3 => 4,
+        ] as $rarity => $count) {
             $this->assertCount($count, $roller->roll($rarity, 1)['subs']);
         }
     }

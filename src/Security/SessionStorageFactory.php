@@ -18,7 +18,7 @@ final class SessionStorageFactory implements SessionStorageFactoryInterface
     public function __construct(
         #[AutowireDecorated]
         private readonly SessionStorageFactoryInterface $inner,
-        private readonly SessionPolicy $policy,
+        private readonly SessionPolicy                  $policy,
     ) {}
 
     /** The native storage of the decorated factory with gc_maxlifetime set to the idle limit of SessionPolicy. */

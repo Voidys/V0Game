@@ -58,11 +58,11 @@ class ResourceUpdate
      * @param bool $Tech false: do not process the research queue in CalcResource().
      */
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
         $Build = true,
-        $Tech = true,
+        $Tech  = true,
     ) {
         $this->Build = $Build;
         $this->Tech = $Tech;
@@ -386,9 +386,9 @@ class ResourceUpdate
         $result = $this->persistence()->savePlanet($USER, $PLANET, $this->st->builded, $this->st->repaired, $this->st->time);
 
         $this->st->builded = [
-            RESOURCE_METAL => 0,
+            RESOURCE_METAL   => 0,
             RESOURCE_CRYSTAL => 0,
-            RESOURCE_DEUT => 0,
+            RESOURCE_DEUT    => 0,
         ];
         $this->st->repaired = [];
 

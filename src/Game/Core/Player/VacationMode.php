@@ -30,9 +30,9 @@ class VacationMode
     ];
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -55,7 +55,7 @@ class VacationMode
         // would then shift every queue by TIMESTAMP.
         $sql = 'SELECT * FROM %%USERS%% WHERE `id` = :userID FOR UPDATE;';
         $u = $db->selectSingle($sql, [
-            ':userID'   => $USER['id'],
+            ':userID' => $USER['id'],
         ]);
         if (empty($u) || $u['urlaubs_modus'] != 1) {
             return;
@@ -75,7 +75,7 @@ class VacationMode
                 `urlaubs_until` = 0,
                 `urlaubs_start` = 0
                 WHERE `id` = :userID;';
-            $db->update($sql, [':userID'   => $USER['id']]);
+            $db->update($sql, [':userID' => $USER['id']]);
 
             $USER['urlaubs_modus'] = 0;
             $USER['urlaubs_until'] = 0;
@@ -159,7 +159,7 @@ class VacationMode
     {
         $db = $this->db;
         if (!empty($USER['b_tech']) && !empty($USER['b_tech_queue'])) {
-            $CurrentQueue       = StoredData::decode($USER['b_tech_queue']);
+            $CurrentQueue = StoredData::decode($USER['b_tech_queue']);
             foreach ($CurrentQueue as &$TechArray) {
                 $TechArray[3] += $umode_delta;
             }
@@ -170,8 +170,8 @@ class VacationMode
                 `b_tech_queue` = :b_tech_queue
                 WHERE `id` = :userID;';
             $db->update($sql, [
-                ':umode_delta' => $umode_delta,
-                ':userID'   => $USER['id'],
+                ':umode_delta'  => $umode_delta,
+                ':userID'       => $USER['id'],
                 ':b_tech_queue' => $USER['b_tech_queue'],
             ]);
             $USER['b_tech'] = $USER['b_tech'] + $umode_delta;
@@ -189,7 +189,7 @@ class VacationMode
     {
         if (!empty($PLANET['b_building']) && !empty($PLANET['b_building_id'])) {
             $PLANET['b_building'] = $PLANET['b_building'] + $umode_delta;
-            $CurrentQueue       = StoredData::decode($PLANET['b_building_id']);
+            $CurrentQueue = StoredData::decode($PLANET['b_building_id']);
             foreach ($CurrentQueue as &$BuildArray) {
                 $BuildArray[3] += $umode_delta;
             }
@@ -214,7 +214,7 @@ class VacationMode
         $db = $this->db;
         $sql = 'SELECT `id`, `b_building`, `b_building_id`, `porcent_saved` FROM %%PLANETS%% WHERE `id_owner` = :userID AND `destruyed` = 0 FOR UPDATE;';
         $planets = $db->select($sql, [
-            ':userID'   => $userId,
+            ':userID' => $userId,
         ]);
         $restored = [];
 
@@ -237,16 +237,16 @@ class VacationMode
             $percents = self::percentsFromSnapshot($CPLANET['porcent_saved']);
             $restored[$CPLANET['id']] = $percents;
             $db->update($sql, [
-                ':metal' => $percents['metal_mine_porcent'],
-                ':crystal' => $percents['crystal_mine_porcent'],
-                ':deuterium' => $percents['deuterium_sintetizer_porcent'],
-                ':solar' => $percents['solar_plant_porcent'],
-                ':fusion' => $percents['fusion_plant_porcent'],
-                ':satellite' => $percents['solar_satelit_porcent'],
-                ':planetID' => $CPLANET['id'],
-                ':building' => $CPLANET['b_building'],
+                ':metal'         => $percents['metal_mine_porcent'],
+                ':crystal'       => $percents['crystal_mine_porcent'],
+                ':deuterium'     => $percents['deuterium_sintetizer_porcent'],
+                ':solar'         => $percents['solar_plant_porcent'],
+                ':fusion'        => $percents['fusion_plant_porcent'],
+                ':satellite'     => $percents['solar_satelit_porcent'],
+                ':planetID'      => $CPLANET['id'],
+                ':building'      => $CPLANET['b_building'],
                 ':current_queue' => $CPLANET['b_building_id'],
-                ':timestamp' => $this->state->runtime->timestamp,
+                ':timestamp'     => $this->state->runtime->timestamp,
             ]);
 
             $this->postponeWreckField((int) $CPLANET['id'], $umode_delta);
@@ -288,7 +288,7 @@ class VacationMode
             WHERE `planetID` = :planetID;';
         $this->db->update($sql, [
             ':umode_delta' => $umode_delta,
-            ':planetID' => $planetId,
+            ':planetID'    => $planetId,
         ]);
     }
 
@@ -307,14 +307,14 @@ class VacationMode
         $sql = 'UPDATE %%USERS%% SET `urlaubs_modus` = 1, `urlaubs_until` = :time, `urlaubs_start` = :startTime
             WHERE `id` = :userID';
         $db->update($sql, [
-            ':userID'       => $USER['id'],
-            ':time'         => $byBan ? 0 : ($this->state->runtime->timestamp + $this->configs->get()->vmode_min_time),
-            ':startTime'    => $this->state->runtime->timestamp,
+            ':userID'    => $USER['id'],
+            ':time'      => $byBan ? 0 : ($this->state->runtime->timestamp + $this->configs->get()->vmode_min_time),
+            ':startTime' => $this->state->runtime->timestamp,
         ]);
 
         // remember the player's levels for the way back (a second call while already in vacation keeps the first snapshot)
         $db->update('UPDATE %%PLANETS%% SET `porcent_saved` = ' . self::percentSnapshotSql() . " WHERE `id_owner` = :userID AND `porcent_saved` = '';", [
-            ':userID'   => $USER['id'],
+            ':userID' => $USER['id'],
         ]);
 
         $sql = 'UPDATE %%PLANETS%% SET `energy_used` = 0, `energy` = 0, `metal_mine_porcent` = "0",
@@ -322,7 +322,7 @@ class VacationMode
             `fusion_plant_porcent` = "0", `solar_satelit_porcent` = "0", `metal_perhour` = 0,
             `crystal_perhour` = 0, `deuterium_perhour` = 0 WHERE `id_owner` = :userID;';
         $db->update($sql, [
-            ':userID'   => $USER['id'],
+            ':userID' => $USER['id'],
         ]);
 
         $sql = 'SELECT `id`, `owner` FROM %%FLEETS%%

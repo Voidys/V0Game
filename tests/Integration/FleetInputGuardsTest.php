@@ -32,7 +32,11 @@ final class FleetInputGuardsTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     /**
@@ -57,7 +61,10 @@ final class FleetInputGuardsTest extends GameTestCase
 
     public function testMissileAtAnUnknownPlanetShowsTheNotFoundMessage(): void
     {
-        [$user, $planet] = $this->createPlayer(['impulse_motor_tech' => 5], ['silo' => 5, 'interplanetary_misil' => 10]);
+        [$user, $planet] = $this->createPlayer(['impulse_motor_tech' => 5], [
+            'silo'                 => 5,
+            'interplanetary_misil' => 10,
+        ]);
         $out = $this->callShow(FleetMissileController::class, $user, $planet, [
             'galaxy' => $planet['galaxy'], 'system' => 499, 'planet' => 3, 'type' => 1, 'SendMI' => 1, 'Target' => 0,
         ]);
@@ -68,16 +75,30 @@ final class FleetInputGuardsTest extends GameTestCase
     public function testStepTwoWithADisallowedSpeedGoesBackToTheFleetPage(): void
     {
         foreach ([0, 11] as $speed) {
-            [$user, $planet] = $this->createPlayer([], ['small_ship_cargo' => 5, 'deuterium' => 100000]);
+            [$user, $planet] = $this->createPlayer([], [
+                'small_ship_cargo' => 5,
+                'deuterium'        => 100000,
+            ]);
             $this->state->USER = $user;
             $this->state->PLANET = $planet;
             // validation runs on the GET of the step (a POST is only redirected there: post/redirect/get)
             $this->state->requestServer['REQUEST_METHOD'] = 'GET';
             $controller = (new FleetStep2Controller())->withGameServices($this->db, $this->configs, $this->state);
             $session = $this->sessionOf($controller);
-            $session->fleet = ['tok' => ['fleet' => [202 => 1], 'fleetRoom' => 5000, 'predefinedResources' => []]];
+            $session->fleet = ['tok' => [
+                'fleet'               => [202 => 1],
+                'fleetRoom'           => 5000,
+                'predefinedResources' => [],
+            ]];
             $session->save();
-            $this->state->requestInput = ['token' => 'tok', 'galaxy' => $planet['galaxy'], 'system' => $planet['system'], 'planet' => $planet['planet'], 'type' => 1, 'speed' => $speed];
+            $this->state->requestInput = [
+                'token'  => 'tok',
+                'galaxy' => $planet['galaxy'],
+                'system' => $planet['system'],
+                'planet' => $planet['planet'],
+                'type'   => 1,
+                'speed'  => $speed,
+            ];
             $response = $controller->show();
             $this->assertTrue($response->isRedirection(), "speed $speed goes back to the fleet page instead of dividing by zero");
         }

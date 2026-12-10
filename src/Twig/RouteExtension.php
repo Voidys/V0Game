@@ -19,7 +19,7 @@ final class RouteExtension extends AbstractExtension
 {
     public function __construct(
         private readonly UrlGeneratorInterface $router,
-        private readonly RequestStack $requests,
+        private readonly RequestStack          $requests,
     ) {}
 
     /** @return list<TwigFunction> */

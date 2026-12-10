@@ -19,8 +19,16 @@ final class SpyMissionTest extends GameTestCase
 {
     // GOLDEN-BEGIN
     private const GOLDEN = [
-        'big tech report' => ['stbEnabled' => 0, 'danger' => 15, 'dangerClass' => 'danger', 'smallCargoNeeded' => 2, 'largeCargoNeeded' => 1, 'energy' => 0, 'energyClass' => '', 'spyData' => [900 => [901 => 5000, 902 => 3000, 903 => 1000], 200 => [202 => 3], 400 => [], 0 => [1 => 4], 100 => [106 => 1]], 'repair_order' => [], 'targetChance' => 0, 'totalShipDefCount' => 3, 'isBattleSim' => true, 'targetInactive' => false],
-        'no tech report' => ['stbEnabled' => 0, 'danger' => 15, 'dangerClass' => 'danger', 'smallCargoNeeded' => 2, 'largeCargoNeeded' => 1, 'energy' => 0, 'energyClass' => '', 'spyData' => [900 => [901 => 5000, 902 => 3000, 903 => 1000], 200 => [202 => 3], 400 => []], 'repair_order' => [], 'targetChance' => 0, 'totalShipDefCount' => 3, 'isBattleSim' => true, 'targetInactive' => false],
+        'big tech report' => ['stbEnabled' => 0, 'danger' => 15, 'dangerClass' => 'danger', 'smallCargoNeeded' => 2, 'largeCargoNeeded' => 1, 'energy' => 0, 'energyClass' => '', 'spyData' => [900 => [
+            901 => 5000,
+            902 => 3000,
+            903 => 1000,
+        ], 200 => [202 => 3], 400 => [], 0 => [1 => 4], 100 => [106 => 1]], 'repair_order' => [], 'targetChance' => 0, 'totalShipDefCount' => 3, 'isBattleSim' => true, 'targetInactive' => false],
+        'no tech report' => ['stbEnabled' => 0, 'danger' => 15, 'dangerClass' => 'danger', 'smallCargoNeeded' => 2, 'largeCargoNeeded' => 1, 'energy' => 0, 'energyClass' => '', 'spyData' => [900 => [
+            901 => 5000,
+            902 => 3000,
+            903 => 1000,
+        ], 200 => [202 => 3], 400 => []], 'repair_order' => [], 'targetChance' => 0, 'totalShipDefCount' => 3, 'isBattleSim' => true, 'targetInactive' => false],
         'debris of shot down probes' => [0.0, 30000.0],
     ];
     // GOLDEN-END
@@ -32,8 +40,16 @@ final class SpyMissionTest extends GameTestCase
     private function spy(int $probes, int $senderSpyTech, array $targetPlanetColumns): array
     {
         $resource = $this->elements()->columnMap();
-        [$sender, $senderPlanet] = $this->createPlayer(['spy_tech' => $senderSpyTech], [$resource[210] => $probes, 'deuterium' => 1e6]);
-        [$target, $targetPlanet] = $this->createPlayer(['spy_tech' => 1], $targetPlanetColumns + ['metal' => 5000, 'crystal' => 3000, 'deuterium' => 1000, $resource[1] => 4]);
+        [$sender, $senderPlanet] = $this->createPlayer(['spy_tech' => $senderSpyTech], [
+            $resource[210] => $probes,
+            'deuterium'    => 1e6,
+        ]);
+        [$target, $targetPlanet] = $this->createPlayer(['spy_tech' => 1], $targetPlanetColumns + [
+            'metal'      => 5000,
+            'crystal'    => 3000,
+            'deuterium'  => 1000,
+            $resource[1] => 4,
+        ]);
         $now = time();
         $this->state->USER = $sender;
         $this->state->PLANET = $senderPlanet;
@@ -72,7 +88,10 @@ final class SpyMissionTest extends GameTestCase
      */
     private function report(array $sender): array
     {
-        $text = (string) $this->db->selectSingle('SELECT m.message_text FROM %%MESSAGES%% m WHERE m.message_owner = :id AND m.message_type = :type ORDER BY m.message_id DESC LIMIT 1;', [':id' => $sender['id'], ':type' => MessageType::SpyReport->value], 'message_text');
+        $text = (string) $this->db->selectSingle('SELECT m.message_text FROM %%MESSAGES%% m WHERE m.message_owner = :id AND m.message_type = :type ORDER BY m.message_id DESC LIMIT 1;', [
+            ':id'   => $sender['id'],
+            ':type' => MessageType::SpyReport->value,
+        ], 'message_text');
         $data = json_decode($text, true);
         unset($data['spyChance'], $data['time'], $data['targetUserName'], $data['targetPlanet']);
 
@@ -86,7 +105,10 @@ final class SpyMissionTest extends GameTestCase
         $this->goldenAssert('big tech report', $this->report($sender));
         $fleet = $this->db->selectSingle('SELECT status FROM %%FLEETS%% WHERE id = :id;', [':id' => $this->fleetId]);
         $this->assertEquals(FLEET_RETURN, $fleet['status']);
-        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%MESSAGES%% WHERE message_owner = :id AND message_type = :t;', [':id' => $target['id'], ':t' => MessageType::SpyDefence->value], 'c'), 'the target owner is told about the foreign fleet');
+        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%MESSAGES%% WHERE message_owner = :id AND message_type = :t;', [
+            ':id' => $target['id'],
+            ':t'  => MessageType::SpyDefence->value,
+        ], 'c'), 'the target owner is told about the foreign fleet');
     }
 
     public function testProbesWithoutTechOnlySeeTheResources(): void

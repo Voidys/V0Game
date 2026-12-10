@@ -40,10 +40,10 @@ class CosmeticsController extends AbstractGameController
         $notice = $this->input()->string('notice');
 
         return $this->render('game/page.cosmetics.default.html.twig', [
-            'cosmBadges' => $badges,
-            'cosmTitles' => $titles,
-            'cosmColors' => $colors,
-            'cosmNotice' => in_array($notice, ['saved', 'invalid'], true) ? $this->state->LNG['cosm_notice_' . $notice] : null,
+            'cosmBadges'   => $badges,
+            'cosmTitles'   => $titles,
+            'cosmColors'   => $colors,
+            'cosmNotice'   => in_array($notice, ['saved', 'invalid'], true) ? $this->state->LNG['cosm_notice_' . $notice] : null,
             'cosmNoticeOk' => $notice === 'saved',
         ]);
     }

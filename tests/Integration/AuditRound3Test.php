@@ -39,7 +39,11 @@ final class AuditRound3Test extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     protected function tearDown(): void
@@ -116,7 +120,17 @@ final class AuditRound3Test extends GameTestCase
         $before = $this->banRow($target);
 
         // the authorisation looks at unban_id (a plain player); the old form then banned ban_id
-        $this->prepare($mod, [], ['bannow' => 1, 'ban_id' => $target, 'unban_id' => $plain['id'], 'permanent' => 1, 'ban_name' => 'x', 'why' => 'x'], ['page' => 'ban', 'mode' => 'user']);
+        $this->prepare($mod, [], [
+            'bannow'    => 1,
+            'ban_id'    => $target,
+            'unban_id'  => $plain['id'],
+            'permanent' => 1,
+            'ban_name'  => 'x',
+            'why'       => 'x',
+        ], [
+            'page' => 'ban',
+            'mode' => 'user',
+        ]);
         $this->drive(new BanController(), 'playersAct');
 
         $this->assertEquals($before['bana'], $this->banRow($target)['bana'], 'the higher user stays unbanned');
@@ -130,7 +144,16 @@ final class AuditRound3Test extends GameTestCase
         [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
         [$plain] = $this->createPlayer();
 
-        $this->prepare($admin, [], ['bannow' => 1, 'ban_id' => $plain['id'], 'permanent' => 1, 'ban_name' => 'x', 'why' => 'cheating'], ['page' => 'ban', 'mode' => 'user']);
+        $this->prepare($admin, [], [
+            'bannow'    => 1,
+            'ban_id'    => $plain['id'],
+            'permanent' => 1,
+            'ban_name'  => 'x',
+            'why'       => 'cheating',
+        ], [
+            'page' => 'ban',
+            'mode' => 'user',
+        ]);
         $this->drive(new BanController(), 'playersAct');
 
         $row = $this->banRow((int) $plain['id']);
@@ -144,10 +167,19 @@ final class AuditRound3Test extends GameTestCase
     {
         $resource = $this->elements()->columnMap();
         $now = $this->state->runtime->timestamp;
-        [$user, $main] = $this->createPlayer([], [$resource[RESEARCH_LABORATORY] => 3, 'metal' => 1000, 'crystal' => 1000, 'deuterium' => 1000, 'last_update' => $now]);
+        [$user, $main] = $this->createPlayer([], [
+            $resource[RESEARCH_LABORATORY] => 3,
+            'metal'                        => 1000,
+            'crystal'                      => 1000,
+            'deuterium'                    => 1000,
+            'last_update'                  => $now,
+        ]);
         $players = new PlanetManager($this->db, $this->configs, $this->state);
         $colonyId = $players->createPlanet(7, 77, 7, 1, (int) $user['id'], 'Colony');
-        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [':t' => $now, ':id' => $colonyId]);
+        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [
+            ':t'  => $now,
+            ':id' => $colonyId,
+        ]);
 
         $queue = '[[' . ENERGY_TECH . ',1,60,' . ($now + 3600) . ',' . $colonyId . ',{"901":500,"902":500,"903":500}]]';
         $this->db->update('UPDATE %%USERS%% SET b_tech = :t, b_tech_id = :e, b_tech_planet = :p, b_tech_queue = :q WHERE id = :id;', [
@@ -155,7 +187,10 @@ final class AuditRound3Test extends GameTestCase
         ]);
 
         // abandon the colony
-        $this->prepare($this->loadUser((int) $user['id']), $this->loadPlanet($colonyId), ['password' => 'Colony'], ['page' => 'overview', 'mode' => 'delete']);
+        $this->prepare($this->loadUser((int) $user['id']), $this->loadPlanet($colonyId), ['password' => 'Colony'], [
+            'page' => 'overview',
+            'mode' => 'delete',
+        ]);
         $this->drive(new OverviewController(), 'delete');
         $this->assertGreaterThan(0, (int) $this->loadPlanet($colonyId)['destruyed'], 'the colony is marked as destroyed');
 
@@ -186,7 +221,15 @@ final class AuditRound3Test extends GameTestCase
         $this->db->delete('DELETE FROM %%PLANET_WRECKFIELD%% WHERE planetID = :id;', [':id' => $planet['id']]);
         $this->db->insert(
             'INSERT INTO %%PLANET_WRECKFIELD%% SET planetID = :id, created = :c, ships = :s, repair_order = :o, repair_order_start = :st, repair_order_end = :e, repair_order_rate = :r;',
-            [':id' => $planet['id'], ':c' => $this->state->runtime->timestamp, ':s' => '206,40', ':o' => $order, ':st' => $order === '' ? 0 : $this->state->runtime->timestamp - 3600, ':e' => $order === '' ? 0 : $this->state->runtime->timestamp - 10, ':r' => $order === '' ? 0 : 0.25],
+            [
+                ':id' => $planet['id'],
+                ':c'  => $this->state->runtime->timestamp,
+                ':s'  => '206,40',
+                ':o'  => $order,
+                ':st' => $order === '' ? 0 : $this->state->runtime->timestamp - 3600,
+                ':e'  => $order === '' ? 0 : $this->state->runtime->timestamp - 10,
+                ':r'  => $order === '' ? 0 : 0.25,
+            ],
         );
 
         return [$user, $this->loadPlanet((int) $planet['id'])];

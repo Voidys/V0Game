@@ -13,7 +13,7 @@ class MissionCaseTransfer extends MissionFunctions implements MissionInterface
     public function __construct($Fleet, \App\Game\Core\Database $db, \App\Game\Core\ConfigRegistry $configs, \App\Game\Core\Singleton $state)
     {
         parent::__construct($db, $configs, $state);
-        $this->_fleet	= $Fleet;
+        $this->_fleet = $Fleet;
     }
 
     /**
@@ -39,8 +39,8 @@ class MissionCaseTransfer extends MissionFunctions implements MissionInterface
 
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
 
-        $startPlanetName	= $db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['start_id'],
+        $startPlanetName = $db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['start_id'],
         ], 'name');
 
         $fleet = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
@@ -61,9 +61,9 @@ class MissionCaseTransfer extends MissionFunctions implements MissionInterface
      */
     private function reportToOwner(string|false|null $startPlanetName, array $targetPlanet, array $fleet): void
     {
-        $LNG			= $this->getLanguage(null, $this->_fleet['owner']);
+        $LNG = $this->getLanguage(null, $this->_fleet['owner']);
 
-        $Message		= $LNG->format(
+        $Message = $LNG->format(
             'sys_tran_mess_owner',
             $startPlanetName,
             GetStartAddressLink($this->_fleet, ''),
@@ -80,7 +80,7 @@ class MissionCaseTransfer extends MissionFunctions implements MissionInterface
 
 
         foreach ($fleet as $elementID => $amount) {
-            $Message   	.= '<br>' . $LNG['tech'][$elementID] . ': ' . $this->viewHelpers()->prettyNumber($amount);
+            $Message .= '<br>' . $LNG['tech'][$elementID] . ': ' . $this->viewHelpers()->prettyNumber($amount);
         }
 
         $this->playerMessenger()->sendMessage(
@@ -105,8 +105,8 @@ class MissionCaseTransfer extends MissionFunctions implements MissionInterface
      */
     private function reportToTargetOwner(string|false|null $startPlanetName, array $targetPlanet, array $fleet): void
     {
-        $LNG			= $this->getLanguage(null, $this->_fleet['target_owner']);
-        $Message        = $LNG->format(
+        $LNG = $this->getLanguage(null, $this->_fleet['target_owner']);
+        $Message = $LNG->format(
             'sys_tran_mess_user',
             $startPlanetName,
             GetStartAddressLink($this->_fleet, ''),
@@ -121,7 +121,7 @@ class MissionCaseTransfer extends MissionFunctions implements MissionInterface
         );
 
         foreach ($fleet as $elementID => $amount) {
-            $Message   	.= '<br>' . $LNG['tech'][$elementID] . ': ' . $this->viewHelpers()->prettyNumber($amount);
+            $Message .= '<br>' . $LNG['tech'][$elementID] . ': ' . $this->viewHelpers()->prettyNumber($amount);
         }
 
         $this->playerMessenger()->sendMessage(
@@ -150,7 +150,7 @@ class MissionCaseTransfer extends MissionFunctions implements MissionInterface
      */
     public function ReturnEvent()
     {
-        $LNG				= $this->getLanguage(null, $this->_fleet['owner']);
+        $LNG = $this->getLanguage(null, $this->_fleet['owner']);
 
         $db = $this->db;
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';

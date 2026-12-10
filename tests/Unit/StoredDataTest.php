@@ -17,7 +17,10 @@ final class StoredDataTest extends TestCase
     public function testRoundTripKeepsStructureKeysAndTypes(): void
     {
         $this->assertSame(self::QUEUE, StoredData::decode(StoredData::encode(self::QUEUE)));
-        $this->assertSame([202 => 5.0, 204 => 3], StoredData::decode(StoredData::encode([202 => 5.0, 204 => 3])));
+        $this->assertSame([202 => 5.0, 204 => 3], StoredData::decode(StoredData::encode([
+            202 => 5.0,
+            204 => 3,
+        ])));
     }
 
     public function testEncodeWritesJson(): void

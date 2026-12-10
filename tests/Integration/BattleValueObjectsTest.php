@@ -25,17 +25,29 @@ final class BattleValueObjectsTest extends GameTestCase
 {
     // GOLDEN-BEGIN
     private const REPORT_HASHES = [
-        'A-php' => ['868a84aa7954a439', '307609ac9db0aa63'],
-        'A-rust' => ['5700cccc1ce7fc9b', '307609ac9db0aa63'],
-        'multi-php' => ['06afdb21b6fc8754', 'f692a55216c96b55'],
+        'A-php'      => ['868a84aa7954a439', '307609ac9db0aa63'],
+        'A-rust'     => ['5700cccc1ce7fc9b', '307609ac9db0aa63'],
+        'multi-php'  => ['06afdb21b6fc8754', 'f692a55216c96b55'],
         'multi-rust' => ['e2a00b3eee513699', 'f692a55216c96b55'],
-        'npc-php' => ['11cca57de930a461', '80ad852a3aa0b32c'],
-        'npc-rust' => ['16e8e6cd9e00fc24', 'c32aff4d7a0804f6'],
+        'npc-php'    => ['11cca57de930a461', '80ad852a3aa0b32c'],
+        'npc-rust'   => ['16e8e6cd9e00fc24', 'c32aff4d7a0804f6'],
     ];
     // GOLDEN-END
 
-    private const FLEET_A = [[204 => 100, 205 => 40, 207 => 10], [5, 3, 4], [202 => 20, 204 => 50, 401 => 80, 402 => 30], [3, 2, 2]];
-    private const FLEET_D = [[206 => 30, 207 => 20, 211 => 5], [8, 6, 7], [205 => 40, 206 => 10, 401 => 200, 403 => 50, 404 => 5, 407 => 1], [7, 7, 8]];
+    private const FLEET_A = [[204 => 100, 205 => 40, 207 => 10], [5, 3, 4], [
+        202 => 20,
+        204 => 50,
+        401 => 80,
+        402 => 30,
+    ], [3, 2, 2]];
+    private const FLEET_D = [[206 => 30, 207 => 20, 211 => 5], [8, 6, 7], [
+        205 => 40,
+        206 => 10,
+        401 => 200,
+        403 => 50,
+        404 => 5,
+        407 => 1,
+    ], [7, 7, 8]];
 
     /**
      * @param array<int, int|float> $units
@@ -46,9 +58,23 @@ final class BattleValueObjectsTest extends GameTestCase
     {
         return new BattleFleet(
             $id,
-            ['id' => $userId, 'username' => 'p' . $userId, 'military_tech' => $tech[0], 'shield_tech' => $tech[1], 'defence_tech' => $tech[2]] + $extraPlayer,
+            [
+                'id'            => $userId,
+                'username'      => 'p' . $userId,
+                'military_tech' => $tech[0],
+                'shield_tech'   => $tech[1],
+                'defence_tech'  => $tech[2],
+            ] + $extraPlayer,
             $units,
-            ['start_galaxy' => 1, 'start_system' => 2, 'start_planet' => 3, 'start_type' => 1, 'resource_metal' => 0, 'resource_crystal' => 0, 'resource_deuterium' => 0],
+            [
+                'start_galaxy'       => 1,
+                'start_system'       => 2,
+                'start_planet'       => 3,
+                'start_type'         => 1,
+                'resource_metal'     => 0,
+                'resource_crystal'   => 0,
+                'resource_deuterium' => 0,
+            ],
         );
     }
 
@@ -58,15 +84,24 @@ final class BattleValueObjectsTest extends GameTestCase
         [$a, $d] = [self::FLEET_A, self::FLEET_D];
 
         return [
-            'A' => [[1001 => $this->fleet(1001, 1001, $a[0], $a[1])], [0 => $this->fleet(0, 2001, $a[2], $a[3])], 42],
+            'A'     => [[1001 => $this->fleet(1001, 1001, $a[0], $a[1])], [0 => $this->fleet(0, 2001, $a[2], $a[3])], 42],
             'multi' => [
-                [1001 => $this->fleet(1001, 1001, $d[0], $d[1]), 77 => $this->fleet(77, 1002, [206 => 15, 204 => 60], [6, 4, 5])],
-                [0 => $this->fleet(0, 2001, $d[2], $d[3]), 9 => $this->fleet(9, 2002, [203 => 3], [1, 0, 12])],
+                [1001 => $this->fleet(1001, 1001, $d[0], $d[1]), 77 => $this->fleet(77, 1002, [
+                    206 => 15,
+                    204 => 60,
+                ], [6, 4, 5])],
+                [
+                    0 => $this->fleet(0, 2001, $d[2], $d[3]),
+                    9 => $this->fleet(9, 2002, [203 => 3], [1, 0, 12]),
+                ],
                 5,
             ],
             'npc' => [
                 [1001 => $this->fleet(1001, 1001, [206 => 10, 207 => 4], [3, 3, 3])],
-                [0 => $this->fleet(0, 0, [204 => 8, 205 => 3], [0, 0, 0], ['factor' => [1 => 0, 2 => 0]])],
+                [0 => $this->fleet(0, 0, [204 => 8, 205 => 3], [0, 0, 0], ['factor' => [
+                    1 => 0,
+                    2 => 0,
+                ]])],
                 11,
             ],
         ];
@@ -78,14 +113,24 @@ final class BattleValueObjectsTest extends GameTestCase
         $fixture = json_decode((string) file_get_contents(__DIR__ . '/../Fixtures/battle-engine-input.json'), true, flags: JSON_THROW_ON_ERROR);
         [$a, $d] = [self::FLEET_A, self::FLEET_D];
         $inputs = [
-            'A' => [[1001 => $this->fleet(1001, 1001, $a[0], $a[1])], [0 => $this->fleet(0, 2001, $a[2], $a[3])], null],
+            'A'      => [[1001 => $this->fleet(1001, 1001, $a[0], $a[1])], [0 => $this->fleet(0, 2001, $a[2], $a[3])], null],
             'D-seed' => [[1001 => $this->fleet(1001, 1001, $d[0], $d[1])], [0 => $this->fleet(0, 2001, $d[2], $d[3])], 42],
-            'multi' => [
-                [1001 => $this->fleet(1001, 1001, $d[0], $d[1]), 77 => $this->fleet(77, 1002, [206 => 15, 204 => 60, 210 => 0], [6, 4, 5])],
-                [0 => $this->fleet(0, 2001, $d[2], $d[3]), 9 => $this->fleet(9, 2002, [203 => 3], [1, 0, 12])],
+            'multi'  => [
+                [1001 => $this->fleet(1001, 1001, $d[0], $d[1]), 77 => $this->fleet(77, 1002, [
+                    206 => 15,
+                    204 => 60,
+                    210 => 0,
+                ], [6, 4, 5])],
+                [
+                    0 => $this->fleet(0, 2001, $d[2], $d[3]),
+                    9 => $this->fleet(9, 2002, [203 => 3], [1, 0, 12]),
+                ],
                 5,
             ],
-            'fractional' => [[1001 => $this->fleet(1001, 1001, [213 => 12.0, 214 => 3], [2.5, 0, 7])], [0 => $this->fleet(0, 2001, [401 => 1000.0, 405 => 12], [0, 3, 0])], null],
+            'fractional' => [[1001 => $this->fleet(1001, 1001, [213 => 12.0, 214 => 3], [2.5, 0, 7])], [0 => $this->fleet(0, 2001, [
+                401 => 1000.0,
+                405 => 12,
+            ], [0, 3, 0])], null],
         ];
         $this->assertSame(array_keys($fixture), array_keys($inputs));
 
@@ -104,8 +149,18 @@ final class BattleValueObjectsTest extends GameTestCase
     public function testReportDataAndResultAreUnchanged(): void
     {
         $info = [
-            'thisFleet' => ['start_galaxy' => 1, 'start_system' => 33, 'start_planet' => 7, 'start_type' => 1, 'end_galaxy' => 1, 'end_system' => 33, 'end_planet' => 7, 'end_type' => 1, 'arrival_time' => 1000],
-            'debris' => [901 => 1, 902 => 2], 'stealResource' => [901 => 0, 902 => 0, 903 => 0], 'moonChance' => 3, 'additionalChance' => 0, 'moonDestroy' => false,
+            'thisFleet' => [
+                'start_galaxy' => 1,
+                'start_system' => 33,
+                'start_planet' => 7,
+                'start_type'   => 1,
+                'end_galaxy'   => 1,
+                'end_system'   => 33,
+                'end_planet'   => 7,
+                'end_type'     => 1,
+                'arrival_time' => 1000,
+            ],
+            'debris'   => [901 => 1, 902 => 2], 'stealResource' => [901 => 0, 902 => 0, 903 => 0], 'moonChance' => 3, 'additionalChance' => 0, 'moonDestroy' => false,
             'moonName' => null, 'moonDestroyChance' => null, 'moonDestroySuccess' => null, 'fleetDestroyChance' => null, 'fleetDestroySuccess' => null, 'additionalInfo' => 'x',
         ];
         $handler = new BattleHandler(false, $this->db, $this->configs, $this->state);
@@ -160,7 +215,12 @@ final class BattleValueObjectsTest extends GameTestCase
 
     public function testTechsAndFleetValueObjects(): void
     {
-        $techs = BattleTechs::fromPlayer(['military_tech' => '5', 'shield_tech' => 2.5, 'defence_tech' => null, 'factor' => [1 => 0]]);
+        $techs = BattleTechs::fromPlayer([
+            'military_tech' => '5',
+            'shield_tech'   => 2.5,
+            'defence_tech'  => null,
+            'factor'        => [1 => 0],
+        ]);
         $this->assertSame([5, 2.5, 0], [$techs->weapons, $techs->shields, $techs->armor]);
         $this->assertSame([1 => 0], $techs->factor);
         $this->assertSame([1.5, 1.25, 1.0], $techs->multipliers());

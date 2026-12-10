@@ -32,13 +32,13 @@ class DumpCronjob extends AbstractCronjobTask
      */
     public function run(): void
     {
-        $prefixCounts	= strlen($this->db->getTablePrefix());
-        $dbTables		= [];
-        $tableNames		= $this->db->nativeQuery('SHOW TABLE STATUS FROM ' . $this->db->getDatabaseName() . ';');
+        $prefixCounts = strlen($this->db->getTablePrefix());
+        $dbTables = [];
+        $tableNames = $this->db->nativeQuery('SHOW TABLE STATUS FROM ' . $this->db->getDatabaseName() . ';');
 
         foreach ($tableNames as $table) {
             if ($this->db->getTablePrefix() == substr($table['Name'], 0, $prefixCounts)) {
-                $dbTables[]	= $table['Name'];
+                $dbTables[] = $table['Name'];
             }
         }
 
@@ -46,10 +46,10 @@ class DumpCronjob extends AbstractCronjobTask
             throw new Exception('No tables found for dump.');
         }
 
-        $fileName	= 'v0gameBackup_' . date('d_m_Y_H_i_s', $this->state->runtime->timestamp) . '.sql';
-        $filePath	= 'var/backups/' . $fileName;
+        $fileName = 'v0gameBackup_' . date('d_m_Y_H_i_s', $this->state->runtime->timestamp) . '.sql';
+        $filePath = 'var/backups/' . $fileName;
 
-        $dump	= new SQLDumper($this->db, $this->configs, $this->state);
+        $dump = new SQLDumper($this->db, $this->configs, $this->state);
         $dump->dumpTablesToFile($dbTables, $filePath);
     }
 }

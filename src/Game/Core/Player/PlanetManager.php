@@ -21,9 +21,9 @@ class PlanetManager
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /** @var array<string, array<int, array<string, mixed>>> process-level cache of planet_data by cache key */
@@ -119,14 +119,14 @@ class PlanetManager
      * @throws Exception when the position is outside the universe or already taken
      */
     public function createPlanet(
-        int $galaxy,
-        int $system,
-        int $planet,
-        int $universe,
-        int $userId,
-        ?string $name = null,
-        bool $isHome = false,
-        int $authlevel = 0,
+        int     $galaxy,
+        int     $system,
+        int     $planet,
+        int     $universe,
+        int     $userId,
+        ?string $name      = null,
+        bool    $isHome    = false,
+        int     $authlevel = 0,
     ): int {
         $this->assertPositionUsable($universe, $galaxy, $system, $planet);
         $db = $this->db;
@@ -182,26 +182,26 @@ class PlanetManager
         [$metalBonusPercent, $crystalBonusPercent, $deuteriumBonusPercent] = $bonus;
 
         return [
-            ':name'                     => $name,
-            ':universe'                 => $universe,
-            ':userId'                   => $userId,
-            ':galaxy'                   => $galaxy,
-            ':system'                   => $system,
-            ':planet'                   => $planet,
-            ':updateTimestamp'          => $this->state->runtime->timestamp,
-            ':type'                     => 1,
-            ':imageName'                => $imageName,
-            ':diameter'                 => $diameter,
-            ':maxFields'                => $maxFields,
-            ':minTemperature'           => $minTemperature,
-            ':maxTemperature'           => $maxTemperature,
-            ':metal_start'              => $config->metal_start,
-            ':metalBonusPercent'        => $metalBonusPercent,
-            ':crystal_start'            => $config->crystal_start,
-            ':crystalBonusPercent'      => $crystalBonusPercent,
-            ':deuterium_start'          => $config->deuterium_start,
-            ':deuteriumBonusPercent'    => $deuteriumBonusPercent,
-            ':creation_time'            => $this->state->runtime->timestamp,
+            ':name'                  => $name,
+            ':universe'              => $universe,
+            ':userId'                => $userId,
+            ':galaxy'                => $galaxy,
+            ':system'                => $system,
+            ':planet'                => $planet,
+            ':updateTimestamp'       => $this->state->runtime->timestamp,
+            ':type'                  => 1,
+            ':imageName'             => $imageName,
+            ':diameter'              => $diameter,
+            ':maxFields'             => $maxFields,
+            ':minTemperature'        => $minTemperature,
+            ':maxTemperature'        => $maxTemperature,
+            ':metal_start'           => $config->metal_start,
+            ':metalBonusPercent'     => $metalBonusPercent,
+            ':crystal_start'         => $config->crystal_start,
+            ':crystalBonusPercent'   => $crystalBonusPercent,
+            ':deuterium_start'       => $config->deuterium_start,
+            ':deuteriumBonusPercent' => $deuteriumBonusPercent,
+            ':creation_time'         => $this->state->runtime->timestamp,
         ];
     }
 
@@ -423,14 +423,14 @@ class PlanetManager
      * @return int id of the moon
      */
     public function createMoon(
-        int $universe,
-        int $galaxy,
-        int $system,
-        int $planet,
-        int $userId,
-        float $chance,
+        int     $universe,
+        int     $galaxy,
+        int     $system,
+        int     $planet,
+        int     $userId,
+        float   $chance,
         ?string $moonName = null,
-        ?int $diameter = null,
+        ?int    $diameter = null,
     ): int {
         $db = $this->db;
 
@@ -485,25 +485,25 @@ class PlanetManager
         [$minTemperature, $maxTemperature] = $temperature;
 
         return [
-            ':name'             => $moonName,
-            ':owner'            => $userId,
-            ':universe'         => $universe,
-            ':galaxy'           => $galaxy,
-            ':system'           => $system,
-            ':planet'           => $planet,
-            ':updateTimestamp'  => $this->state->runtime->timestamp,
-            ':type'             => 3,
-            ':image'            => 'mond0' . rand(1, 9),
-            ':diameter'         => $diameter,
-            ':fields'           => 1,
-            ':minTemperature'   => $minTemperature,
-            ':maxTemperature'   => $maxTemperature,
-            ':metal'            => 0,
-            ':metPerHour'       => 0,
-            ':crystal'          => 0,
-            ':cryPerHour'       => 0,
-            ':deuterium'        => 0,
-            ':deuPerHour'       => 0,
+            ':name'            => $moonName,
+            ':owner'           => $userId,
+            ':universe'        => $universe,
+            ':galaxy'          => $galaxy,
+            ':system'          => $system,
+            ':planet'          => $planet,
+            ':updateTimestamp' => $this->state->runtime->timestamp,
+            ':type'            => 3,
+            ':image'           => 'mond0' . rand(1, 9),
+            ':diameter'        => $diameter,
+            ':fields'          => 1,
+            ':minTemperature'  => $minTemperature,
+            ':maxTemperature'  => $maxTemperature,
+            ':metal'           => 0,
+            ':metPerHour'      => 0,
+            ':crystal'         => 0,
+            ':cryPerHour'      => 0,
+            ':deuterium'       => 0,
+            ':deuPerHour'      => 0,
         ];
     }
 
@@ -558,7 +558,7 @@ class PlanetManager
         $this->relicInventory()->releasePlanet($planetId);
         $sql = 'UPDATE %%PLANETS%% SET `destruyed` = :time WHERE `id` = :planetID;';
         $db->update($sql, [
-            ':time'   => $this->state->runtime->timestamp + 86400,
+            ':time'     => $this->state->runtime->timestamp + 86400,
             ':planetID' => $planetId,
         ]);
         $sql = 'DELETE FROM %%PLANETS%% WHERE `id` = :lunaID;';

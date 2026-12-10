@@ -54,20 +54,20 @@ class VoteController extends AbstractGameController
                 }
             }
             $sites[] = [
-                'id' => $site['id'],
-                'name' => $site['name'],
-                'image' => $site['image_url'],
-                'rewards' => $rewards,
+                'id'       => $site['id'],
+                'name'     => $site['name'],
+                'image'    => $site['image_url'],
+                'rewards'  => $rewards,
                 'postback' => $site['verification'] === VoteSites::VERIFY_POSTBACK,
-                'ready' => $remaining === 0,
-                'hours' => intdiv((int) ceil($remaining / 60), 60),
-                'minutes' => (int) ceil($remaining / 60) % 60,
+                'ready'    => $remaining === 0,
+                'hours'    => intdiv((int) ceil($remaining / 60), 60),
+                'minutes'  => (int) ceil($remaining / 60) % 60,
             ];
         }
 
         $notice = $this->input()->string('notice');
         return $this->render('game/page.vote.default.html.twig', [
-            'voteSites' => $sites,
+            'voteSites'  => $sites,
             'voteNotice' => in_array($notice, ['rewarded', 'pending', 'cooldown'], true) ? $LNG['vt_notice_' . $notice] : null,
         ]);
     }

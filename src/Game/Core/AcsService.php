@@ -15,9 +15,9 @@ class AcsService
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -55,7 +55,11 @@ class AcsService
                     OR EXISTS (SELECT 1 FROM %%USERS%% leader WHERE leader.`ally_id` = :allianceId AND leader.`id` =
                         (SELECT lf.`owner` FROM %%FLEETS%% lf WHERE lf.`group` = acs.`id` ORDER BY lf.`id` ASC LIMIT 1)))
             ORDER BY acs.`ankunft` ASC;',
-            [':allianceId' => $allianceId, ':viewer' => $viewerId, ':now' => $this->state->runtime->timestamp],
+            [
+                ':allianceId' => $allianceId,
+                ':viewer'     => $viewerId,
+                ':now'        => $this->state->runtime->timestamp,
+            ],
         );
 
         foreach ($groups as &$group) {
@@ -90,7 +94,7 @@ class AcsService
 
         $sql = 'UPDATE %%AKS%% SET ankunft = ankunft + :time WHERE id = :acsId;';
         $db->update($sql, [
-            ':time' => $timeDifference,
+            ':time'  => $timeDifference,
             ':acsId' => $acsId,
         ]);
 
@@ -102,8 +106,8 @@ class AcsService
             WHERE `group` = :acsId AND `id` = fleetID;';
 
         $db->update($sql, [
-            ':time'     => $timeDifference,
-            ':acsId'    => $acsId,
+            ':time'  => $timeDifference,
+            ':acsId' => $acsId,
         ]);
 
         $this->shiftLogFleetTimes($timeDifference, $acsId);
@@ -135,11 +139,11 @@ class AcsService
             $db->update($sql, [
                 ':arrival_time'          => $logFleet['arrival_time'] + $timeDifference,
                 ':arrival_time_formated' => $this->db->formatDate($logFleet['arrival_time'] + $timeDifference),
-                ':stay_time'            => $logFleet['stay_time'] + $timeDifference,
-                ':stay_time_formated'   => $this->db->formatDate($logFleet['stay_time'] + $timeDifference),
-                ':return_time'          => $logFleet['return_time'] + $timeDifference,
-                ':return_time_formated' => $this->db->formatDate($logFleet['return_time'] + $timeDifference),
-                ':id'                   => $logFleet['id'],
+                ':stay_time'             => $logFleet['stay_time'] + $timeDifference,
+                ':stay_time_formated'    => $this->db->formatDate($logFleet['stay_time'] + $timeDifference),
+                ':return_time'           => $logFleet['return_time'] + $timeDifference,
+                ':return_time_formated'  => $this->db->formatDate($logFleet['return_time'] + $timeDifference),
+                ':id'                    => $logFleet['id'],
             ]);
         }
     }

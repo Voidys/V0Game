@@ -20,8 +20,8 @@ final class BattleLosses
     public function __construct(
         public readonly int|float $attackerValue,
         public readonly int|float $defenderValue,
-        public readonly array $valuePerUser,
-        public readonly array $capacityPerUser,
+        public readonly array     $valuePerUser,
+        public readonly array     $capacityPerUser,
     ) {}
 
     /** Metal+crystal value lost by a side. */

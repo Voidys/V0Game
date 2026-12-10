@@ -9,7 +9,7 @@ use App\Game\Core\Singleton;
 class StatArchive
 {
     public function __construct(
-        private readonly Database $db,
+        private readonly Database  $db,
         private readonly Singleton $state,
     ) {}
 
@@ -24,7 +24,7 @@ class StatArchive
             WHERE `key` = 'uni_status' AND `value` IN (:status_open, :status_login)
             ORDER BY `uni` ASC;";
         $uniResult = $db->select($sql, [
-            ':status_open' => STATUS_OPEN,
+            ':status_open'  => STATUS_OPEN,
             ':status_login' => STATUS_LOGIN_ONLY,
         ]);
 
@@ -36,13 +36,19 @@ class StatArchive
                 `total_rank`, `total_points`, `total_count`,
                 `honor_points`, `honor_rank`, `honorable_fights`, `dishonorable_fights`, `honor_title`
                 FROM %%STATPOINTS%% WHERE `universe` = :universe;";
-            $db->insert($sql, [':timestamp' => $this->state->runtime->timestamp, ':universe' => $uni['uni']]);
+            $db->insert($sql, [
+                ':timestamp' => $this->state->runtime->timestamp,
+                ':universe'  => $uni['uni'],
+            ]);
 
             $sql = "INSERT INTO %%ADVANCED_STATS_HISTORY%%
                 SELECT :timestamp AS `timestamp`, st.*
                     FROM %%ADVANCED_STATS%% st
                     WHERE st.`universe` = :universe;";
-            $db->insert($sql, [':timestamp' => $this->state->runtime->timestamp, ':universe' => $uni['uni']]);
+            $db->insert($sql, [
+                ':timestamp' => $this->state->runtime->timestamp,
+                ':universe'  => $uni['uni'],
+            ]);
         }
     }
 }

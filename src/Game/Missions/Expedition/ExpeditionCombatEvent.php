@@ -47,10 +47,10 @@ class ExpeditionCombatEvent extends ExpeditionEvent
         $targetFleetData = array_filter($targetFleetData);
 
         $returnArray = [
-            'message' => $Message,
+            'message'   => $Message,
             'fleetData' => $targetFleetData,
             'techbonus' => $pirates ? -3 : 3,
-            'username' => $pirates ? $LNG['sys_expe_attackname_1'] : $LNG['sys_expe_attackname_2'],
+            'username'  => $pirates ? $LNG['sys_expe_attackname_1'] : $LNG['sys_expe_attackname_2'],
         ];
 
 
@@ -119,25 +119,25 @@ class ExpeditionCombatEvent extends ExpeditionEvent
         $enemy = new BattleFleet(
             0,
             [
-                'id' => 0,
-                'username' => $encounterSetupData['username'],
+                'id'            => 0,
+                'username'      => $encounterSetupData['username'],
                 'military_tech' => $techs->weapons,
-                'shield_tech' => $techs->shields,
-                'defence_tech' => $techs->armor,
-                'factor' => array_fill_keys($bonusList, 0),
+                'shield_tech'   => $techs->shields,
+                'defence_tech'  => $techs->armor,
+                'factor'        => array_fill_keys($bonusList, 0),
             ],
             $encounterSetupData['fleetData'],
             [
-                'start_galaxy' => $this->fleet['end_galaxy'],
-                'start_system' => $this->fleet['end_system'],
-                'start_planet' => $this->fleet['end_planet'],
-                'start_type' => 1,
-                'end_galaxy' => $this->fleet['end_galaxy'],
-                'end_system' => $this->fleet['end_system'],
-                'end_planet' => $this->fleet['end_planet'],
-                'end_type' => 1,
-                'resource_metal' => 0,
-                'resource_crystal' => 0,
+                'start_galaxy'       => $this->fleet['end_galaxy'],
+                'start_system'       => $this->fleet['end_system'],
+                'start_planet'       => $this->fleet['end_planet'],
+                'start_type'         => 1,
+                'end_galaxy'         => $this->fleet['end_galaxy'],
+                'end_system'         => $this->fleet['end_system'],
+                'end_planet'         => $this->fleet['end_planet'],
+                'end_type'           => 1,
+                'resource_metal'     => 0,
+                'resource_crystal'   => 0,
                 'resource_deuterium' => 0,
             ],
         );

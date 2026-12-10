@@ -13,9 +13,9 @@ class Maintenance
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -133,7 +133,11 @@ class Maintenance
         }
 
         if ($mtime > 0 && is_dir(dirname($cacheFile))) {
-            $code = '<?php return ' . var_export(['mtime' => $mtime, 'directory' => $directory, 'files' => $migrationFileList], true) . ';';
+            $code = '<?php return ' . var_export([
+                'mtime'     => $mtime,
+                'directory' => $directory,
+                'files'     => $migrationFileList,
+            ], true) . ';';
             SafeFile::write($cacheFile, $code);
         }
 

@@ -44,8 +44,8 @@ final class BattleFeed extends EngagementFeature
         $this->db->insert('INSERT INTO %%CHAT_MESSAGES%% (`universe`, `channel`, `user_id`, `username`, `ally_tag`, `message`, `original_message`, `created_at`)
             VALUES (:universe, \'global\', 0, \'\', NULL, :message, NULL, :now);', [
             ':universe' => $universe,
-            ':message' => mb_substr($text, 0, 400) . Chat::SYSTEM_REPORT_MARK . $outcome->reportId,
-            ':now' => $outcome->time,
+            ':message'  => mb_substr($text, 0, 400) . Chat::SYSTEM_REPORT_MARK . $outcome->reportId,
+            ':now'      => $outcome->time,
         ]);
     }
 
@@ -54,7 +54,11 @@ final class BattleFeed extends EngagementFeature
     {
         return (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS c FROM %%CHAT_MESSAGES%% WHERE `universe` = :u AND `channel` = \'global\' AND `user_id` = 0 AND `message` LIKE :mark AND `created_at` > :since;',
-            [':u' => $universe, ':since' => $now - 3600, ':mark' => '%' . Chat::SYSTEM_REPORT_MARK . '%'],
+            [
+                ':u'     => $universe,
+                ':since' => $now - 3600,
+                ':mark'  => '%' . Chat::SYSTEM_REPORT_MARK . '%',
+            ],
             'c',
         );
     }

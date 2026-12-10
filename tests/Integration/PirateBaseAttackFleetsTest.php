@@ -20,7 +20,7 @@ final class PirateBaseAttackFleetsTest extends GameTestCase
         $fleets = [
             900001 => new BattleFleet(900001, ['id' => 1, 'username' => 'a'], [202 => 0], []),
             900002 => new BattleFleet(900002, ['id' => 1, 'username' => 'a'], [202 => 5], []),
-            0 => new BattleFleet(0, ['id' => 0, 'username' => 'base'], [202 => 3], []),
+            0      => new BattleFleet(0, ['id' => 0, 'username' => 'base'], [202 => 3], []),
         ];
 
         $method = new \ReflectionMethod($mission, 'updateFleetsAfterBattle');

@@ -64,9 +64,9 @@ class IndexController extends AbstractLoginController
         }
 
         return $this->render('login/page.index.default.html.twig', [
-            'code'              => $loginCode,
-            'rulesUrl'          => $this->router->generate('login_rules', ['lang' => $this->state->requestCookies['lang'] ?? 'de']),
-            'universeStarts'    => $universeStarts,
+            'code'           => $loginCode,
+            'rulesUrl'       => $this->router->generate('login_rules', ['lang' => $this->state->requestCookies['lang'] ?? 'de']),
+            'universeStarts' => $universeStarts,
         ] + $this->memes() + $this->latestNews() + $this->discordWidgetData());
     }
 
@@ -103,8 +103,8 @@ class IndexController extends AbstractLoginController
             }
 
             $universeStarts[] = [
-                'name' => $universeConfig->uni_name,
-                'date' => $start->format('d.m.Y H:i T'),
+                'name'      => $universeConfig->uni_name,
+                'date'      => $start->format('d.m.Y H:i T'),
                 'timestamp' => $startTimestamp,
             ];
         }
@@ -137,11 +137,11 @@ class IndexController extends AbstractLoginController
             $name = pathinfo($file, PATHINFO_FILENAME);
             $altKey = 'home_meme_alt_' . str_replace('-', '_', $name);
             $memes[] = [
-                'src' => 'memes/' . rawurlencode(basename($file)) . '?v=' . filemtime($file),
-                'width' => $size[0],
+                'src'    => 'memes/' . rawurlencode(basename($file)) . '?v=' . filemtime($file),
+                'width'  => $size[0],
                 'height' => $size[1],
                 'srcset' => ImageProcessor::srcset($file, 'memes/' . rawurlencode(basename($file)), $size[0]),
-                'alt' => isset($LNG[$altKey]) ? $LNG[$altKey] : $LNG['home_meme_alt'],
+                'alt'    => isset($LNG[$altKey]) ? $LNG[$altKey] : $LNG['home_meme_alt'],
             ];
         }
 
@@ -167,7 +167,7 @@ class IndexController extends AbstractLoginController
 
         return ['discordWidget' => [
             'online' => $widget['online'],
-            'url' => $url !== '' ? $url : $widget['invite'],
+            'url'    => $url !== '' ? $url : $widget['invite'],
         ]];
     }
 
@@ -185,9 +185,9 @@ class IndexController extends AbstractLoginController
         ]);
         foreach ($rows as $row) {
             $items[] = [
-                'id' => (int) $row['id'],
+                'id'    => (int) $row['id'],
                 'title' => htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8'),
-                'date' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $row['date']),
+                'date'  => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $row['date']),
             ];
         }
 

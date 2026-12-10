@@ -21,11 +21,11 @@ class AllianceMembershipService
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database           $db,
+        protected        ConfigRegistry     $configs,
+        protected        Singleton          $state,
         private readonly AllianceRepository $repository,
-        private readonly AllianceMessenger $messenger,
+        private readonly AllianceMessenger  $messenger,
     ) {}
 
     /**
@@ -83,8 +83,8 @@ class AllianceMembershipService
         AND (ally_tag = :allianceTag OR ally_name = :allianceName);';
 
         $allianceCount = $db->selectSingle($sql, [
-            ':universe' => $this->universe()->current(),
-            ':allianceTag' => $allianceTag,
+            ':universe'     => $this->universe()->current(),
+            ':allianceTag'  => $allianceTag,
             ':allianceName' => $allianceName,
         ], 'count');
 
@@ -130,12 +130,12 @@ class AllianceMembershipService
             . " ally_owner_range = :allianceOwnerRange, ally_members = 1, ally_register_time = :time,"
             . " ally_universe = :universe;";
         $db->insert($sql, [
-            ':allianceName' => $allianceName,
-            ':allianceTag' => $allianceTag,
-            ':userId' => $USER['id'],
+            ':allianceName'       => $allianceName,
+            ':allianceTag'        => $allianceTag,
+            ':userId'             => $USER['id'],
             ':allianceOwnerRange' => $LNG['al_default_leader_name'],
-            ':time' => $this->state->runtime->timestamp,
-            ':universe' => $this->universe()->current(),
+            ':time'               => $this->state->runtime->timestamp,
+            ':universe'           => $this->universe()->current(),
         ]);
 
         $allianceId = $db->lastInsertId();
@@ -144,14 +144,14 @@ class AllianceMembershipService
             . " WHERE id = :userId;";
         $db->update($sql, [
             ':allianceId' => $allianceId,
-            ':time' => $this->state->runtime->timestamp,
-            ':userId' => $USER['id'],
+            ':time'       => $this->state->runtime->timestamp,
+            ':userId'     => $USER['id'],
         ]);
 
         $sql = "UPDATE %%STATPOINTS%% SET id_ally = :allianceId WHERE id_owner = :userId AND stat_type = 1;";
         $db->update($sql, [
             ':allianceId' => $allianceId,
-            ':userId' => $USER['id'],
+            ':userId'     => $USER['id'],
         ]);
     }
 
@@ -268,9 +268,9 @@ class AllianceMembershipService
             . " ON r.rankID = u.ally_rank_id AND r.allianceID = u.ally_id AND r.TRANSFER = 1"
             . " WHERE u.id = :LeaderID AND u.ally_id = :allianceId AND u.id != :ownerId;";
         $Rank = $db->selectSingle($sql, [
-            ':LeaderID' => (int) $newLeaderId,
+            ':LeaderID'   => (int) $newLeaderId,
             ':allianceId' => $alliance['id'],
-            ':ownerId' => $USER['id'],
+            ':ownerId'    => $USER['id'],
         ]);
 
         if (!$Rank) {
@@ -279,7 +279,7 @@ class AllianceMembershipService
 
         $sql = "UPDATE %%USERS%% SET ally_rank_id = :AllyRank WHERE id = :UserID;";
         $db->update($sql, [
-            ':UserID' => $USER['id'],
+            ':UserID'   => $USER['id'],
             ':AllyRank' => $Rank['ally_rank_id'],
         ]);
 
@@ -290,7 +290,7 @@ class AllianceMembershipService
 
         $sql = "UPDATE %%ALLIANCE%% SET ally_owner = :LeaderID WHERE id = :AllianceID;";
         $db->update($sql, [
-            ':LeaderID' => $newLeaderId,
+            ':LeaderID'   => $newLeaderId,
             ':AllianceID' => $alliance['id'],
         ]);
     }
@@ -308,7 +308,7 @@ class AllianceMembershipService
             . " AND id != :allianceOwner;";
         $transferUserResult = $this->db->select($sql, [
             ':allianceOwner' => $alliance['ally_owner'],
-            ':allianceId' => $alliance['id'],
+            ':allianceId'    => $alliance['id'],
         ]);
 
         $transferUserList = [];

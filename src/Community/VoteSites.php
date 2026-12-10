@@ -60,7 +60,10 @@ final class VoteSites
     /** Is the voting module (MODULE_VOTING) switched on in the universe? Read straight from the table, so it works without the booted game. */
     public function moduleEnabled(int $universe): bool
     {
-        return (int) $this->db->selectSingle('SELECT `state` FROM %%CONFIG_UNIVERSE_MODULES%% WHERE `uni` = :uni AND `module` = :module;', [':uni' => $universe, ':module' => MODULE_VOTING], 'state') === 1;
+        return (int) $this->db->selectSingle('SELECT `state` FROM %%CONFIG_UNIVERSE_MODULES%% WHERE `uni` = :uni AND `module` = :module;', [
+            ':uni'    => $universe,
+            ':module' => MODULE_VOTING,
+        ], 'state') === 1;
     }
 
     /** Is there an active site in the universe (the menu entry of the game)? */
@@ -105,14 +108,14 @@ final class VoteSites
         $verification = ($post['verification'] ?? '') === self::VERIFY_POSTBACK ? self::VERIFY_POSTBACK : self::VERIFY_NONE;
 
         return [[
-            'name' => $name,
-            'vote_url' => $voteUrl,
-            'image_url' => $imageUrl,
+            'name'           => $name,
+            'vote_url'       => $voteUrl,
+            'image_url'      => $imageUrl,
             'cooldown_hours' => max(1, min(self::MAX_COOLDOWN_HOURS, (int) ($post['cooldown_hours'] ?? 24))),
-            'verification' => $verification,
-            'active' => empty($post['active']) ? 0 : 1,
-            'sort' => max(-100000, min(100000, (int) ($post['sort'] ?? 0))),
-            'reward' => json_encode($rewards, JSON_THROW_ON_ERROR),
+            'verification'   => $verification,
+            'active'         => empty($post['active']) ? 0 : 1,
+            'sort'           => max(-100000, min(100000, (int) ($post['sort'] ?? 0))),
+            'reward'         => json_encode($rewards, JSON_THROW_ON_ERROR),
         ], array_values(array_unique($errors))];
     }
 
@@ -126,9 +129,9 @@ final class VoteSites
     public function save(int $id, int $universe, array $values, int $now, bool $newSecret = false): int
     {
         $params = [
-            ':name' => $values['name'], ':vote_url' => $values['vote_url'], ':image_url' => $values['image_url'],
+            ':name'     => $values['name'], ':vote_url' => $values['vote_url'], ':image_url' => $values['image_url'],
             ':cooldown' => $values['cooldown_hours'], ':reward' => $values['reward'], ':verification' => $values['verification'],
-            ':active' => $values['active'], ':sort' => $values['sort'],
+            ':active'   => $values['active'], ':sort' => $values['sort'],
         ];
         if ($id === 0) {
             $this->db->insert('INSERT INTO %%VOTE_SITES%% (`universe`, `name`, `vote_url`, `image_url`, `cooldown_hours`, `reward`, `verification`, `active`, `sort`, `secret`, `created`)
@@ -140,7 +143,10 @@ final class VoteSites
         }
         $this->db->update('UPDATE %%VOTE_SITES%% SET `name` = :name, `vote_url` = :vote_url, `image_url` = :image_url, `cooldown_hours` = :cooldown,
             `reward` = :reward, `verification` = :verification, `active` = :active, `sort` = :sort' . ($newSecret ? ', `secret` = :secret' : '')
-            . ' WHERE `id` = :id AND `universe` = :uni;', $params + [':id' => $id, ':uni' => $universe] + ($newSecret ? [':secret' => self::randomToken()] : []));
+            . ' WHERE `id` = :id AND `universe` = :uni;', $params + [
+                ':id'  => $id,
+                ':uni' => $universe,
+            ] + ($newSecret ? [':secret' => self::randomToken()] : []));
 
         return $id;
     }
@@ -148,14 +154,24 @@ final class VoteSites
     /** Flips the active flag of a site of the universe. */
     public function setActive(int $id, int $universe, bool $active): void
     {
-        $this->db->update('UPDATE %%VOTE_SITES%% SET `active` = :active WHERE `id` = :id AND `universe` = :uni;', [':active' => $active ? 1 : 0, ':id' => $id, ':uni' => $universe]);
+        $this->db->update('UPDATE %%VOTE_SITES%% SET `active` = :active WHERE `id` = :id AND `universe` = :uni;', [
+            ':active' => $active ? 1 : 0,
+            ':id'     => $id,
+            ':uni'    => $universe,
+        ]);
     }
 
     /** Deletes a site of the universe with its log. */
     public function delete(int $id, int $universe): void
     {
-        $this->db->delete('DELETE l FROM %%VOTE_LOG%% l INNER JOIN %%VOTE_SITES%% s ON s.`id` = l.`site_id` WHERE s.`id` = :id AND s.`universe` = :uni;', [':id' => $id, ':uni' => $universe]);
-        $this->db->delete('DELETE FROM %%VOTE_SITES%% WHERE `id` = :id AND `universe` = :uni;', [':id' => $id, ':uni' => $universe]);
+        $this->db->delete('DELETE l FROM %%VOTE_LOG%% l INNER JOIN %%VOTE_SITES%% s ON s.`id` = l.`site_id` WHERE s.`id` = :id AND s.`universe` = :uni;', [
+            ':id'  => $id,
+            ':uni' => $universe,
+        ]);
+        $this->db->delete('DELETE FROM %%VOTE_SITES%% WHERE `id` = :id AND `universe` = :uni;', [
+            ':id'  => $id,
+            ':uni' => $universe,
+        ]);
     }
 
     /**
@@ -199,14 +215,18 @@ final class VoteSites
             $paysNow = $site['verification'] === self::VERIFY_NONE;
             $this->db->insert('INSERT INTO %%VOTE_LOG%% (`site_id`, `user_id`, `token`, `clicked_at`, `verified_at`, `rewarded_at`, `ip`)
                 VALUES (:site, :user, :token, :now, :verified, :rewarded, :ip);', [
-                ':site' => $site['id'], ':user' => $userId, ':token' => $token, ':now' => $now,
+                ':site'     => $site['id'], ':user' => $userId, ':token' => $token, ':now' => $now,
                 ':verified' => $paysNow ? $now : null, ':rewarded' => $paysNow ? $now : null, ':ip' => mb_substr($ip, 0, 45),
             ]);
             if ($paysNow) {
                 $this->credit($user, $site['rewards']);
             }
 
-            return ['status' => $paysNow ? 'rewarded' : 'pending', 'url' => self::fillUrl((string) $site['vote_url'], $token, $userId), 'remaining' => 0];
+            return [
+                'status'    => $paysNow ? 'rewarded' : 'pending',
+                'url'       => self::fillUrl((string) $site['vote_url'], $token, $userId),
+                'remaining' => 0,
+            ];
         });
     }
 
@@ -227,7 +247,10 @@ final class VoteSites
         }
 
         return $this->db->transactional(function () use ($site, $token, $now): string {
-            $log = $this->db->selectSingle('SELECT `id`, `user_id`, `verified_at` FROM %%VOTE_LOG%% WHERE `token` = :token AND `site_id` = :site FOR UPDATE;', [':token' => $token, ':site' => $site['id']]);
+            $log = $this->db->selectSingle('SELECT `id`, `user_id`, `verified_at` FROM %%VOTE_LOG%% WHERE `token` = :token AND `site_id` = :site FOR UPDATE;', [
+                ':token' => $token,
+                ':site'  => $site['id'],
+            ]);
             if (empty($log)) {
                 return self::CALLBACK_UNKNOWN_TOKEN;
             }
@@ -239,11 +262,17 @@ final class VoteSites
                 return self::CALLBACK_UNKNOWN_TOKEN;
             }
             if ($this->cooldownRemaining($site, (int) $log['user_id'], $now) > 0) {
-                $this->db->update('UPDATE %%VOTE_LOG%% SET `verified_at` = :now WHERE `id` = :id;', [':now' => $now, ':id' => $log['id']]);
+                $this->db->update('UPDATE %%VOTE_LOG%% SET `verified_at` = :now WHERE `id` = :id;', [
+                    ':now' => $now,
+                    ':id'  => $log['id'],
+                ]);
 
                 return self::CALLBACK_COOLDOWN;
             }
-            $this->db->update('UPDATE %%VOTE_LOG%% SET `verified_at` = :now, `rewarded_at` = :now WHERE `id` = :id;', [':now' => $now, ':id' => $log['id']]);
+            $this->db->update('UPDATE %%VOTE_LOG%% SET `verified_at` = :now, `rewarded_at` = :now WHERE `id` = :id;', [
+                ':now' => $now,
+                ':id'  => $log['id'],
+            ]);
             $this->credit($user, $site['rewards']);
 
             return self::CALLBACK_OK;
@@ -260,7 +289,10 @@ final class VoteSites
         return $this->db->select('SELECT l.*, s.`name` AS site_name, u.`username` FROM %%VOTE_LOG%% l
             INNER JOIN %%VOTE_SITES%% s ON s.`id` = l.`site_id`
             LEFT JOIN %%USERS%% u ON u.`id` = l.`user_id`
-            WHERE s.`universe` = :uni ORDER BY l.`id` DESC LIMIT :limit;', [':uni' => $universe, ':limit' => $limit]);
+            WHERE s.`universe` = :uni ORDER BY l.`id` DESC LIMIT :limit;', [
+            ':uni'   => $universe,
+            ':limit' => $limit,
+        ]);
     }
 
     /**
@@ -273,7 +305,11 @@ final class VoteSites
         $totals = [];
         foreach ($this->db->select('SELECT l.`site_id`, COUNT(*) AS clicks, COUNT(l.`verified_at`) AS verified, COUNT(l.`rewarded_at`) AS rewarded
             FROM %%VOTE_LOG%% l INNER JOIN %%VOTE_SITES%% s ON s.`id` = l.`site_id` WHERE s.`universe` = :uni GROUP BY l.`site_id`;', [':uni' => $universe]) as $row) {
-            $totals[(int) $row['site_id']] = ['clicks' => (int) $row['clicks'], 'verified' => (int) $row['verified'], 'rewarded' => (int) $row['rewarded']];
+            $totals[(int) $row['site_id']] = [
+                'clicks'   => (int) $row['clicks'],
+                'verified' => (int) $row['verified'],
+                'rewarded' => (int) $row['rewarded'],
+            ];
         }
 
         return $totals;

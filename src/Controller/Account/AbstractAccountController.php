@@ -75,7 +75,7 @@ abstract class AbstractAccountController implements GameControllerInterface, Mod
     protected function messageResponse($message, $redirectButtons = null, $redirect = null, $fullSide = true): Response
     {
         $context = [
-            'message' => $message,
+            'message'         => $message,
             'redirectButtons' => $redirectButtons,
         ];
 
@@ -122,22 +122,22 @@ abstract class AbstractAccountController implements GameControllerInterface, Mod
         if (!empty($ACCOUNT['guest'])) {
             // start page frame (account/layout.site extends login/layout.base)
             $data += [
-                'gameName'          => $config->game_name,
-                'languages'         => $this->state->LNG->getLanguageOptions(),
-                'isMultiUniverse'   => count($this->universe()->availableUniverses()) > 1,
-                'unisWildcast'      => UNIS_WILDCAST,
-                'referralEnable'    => $config->ref_active,
+                'gameName'        => $config->game_name,
+                'languages'       => $this->state->LNG->getLanguageOptions(),
+                'isMultiUniverse' => count($this->universe()->availableUniverses()) > 1,
+                'unisWildcast'    => UNIS_WILDCAST,
+                'referralEnable'  => $config->ref_active,
             ];
         }
 
         return array_replace($data, [
-            'lang'              => $ACCOUNT['lang'],
-            'accountname'       => $ACCOUNT['accountname'],
-            'dpath'             => $THEME->getTheme(),
-            'themeCssPath'      => $THEME->getThemeCssPath(),
-            'basepath'          => $this->state->runtime->protocol . $this->state->runtime->httpHost . $this->state->runtime->httpBase,
-            'TIMEZONESTRING'    => $ACCOUNT['timezone'],
-            'signalColors'      => $ACCOUNT['signalColors'],
+            'lang'           => $ACCOUNT['lang'],
+            'accountname'    => $ACCOUNT['accountname'],
+            'dpath'          => $THEME->getTheme(),
+            'themeCssPath'   => $THEME->getThemeCssPath(),
+            'basepath'       => $this->state->runtime->protocol . $this->state->runtime->httpHost . $this->state->runtime->httpBase,
+            'TIMEZONESTRING' => $ACCOUNT['timezone'],
+            'signalColors'   => $ACCOUNT['signalColors'],
         ]);
     }
 
@@ -169,17 +169,17 @@ abstract class AbstractAccountController implements GameControllerInterface, Mod
             $deletion = $LNG->format('tn_delete_mode', $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->accountUtil()->getDeletionDate($ACCOUNT['db_deaktjava'], $config), $ACCOUNT['timezone']));
         }
         return [
-            'delete' => $deletion,
-            'authlevel' => $ACCOUNT['authlevel'],
-            'userID' => $ACCOUNT['id'],
-            'bodyclass' => $this->getWindow(),
-            'game_name' => $config->game_name,
-            'uni_name' => $config->uni_name,
-            'debug' => $config->debug,
-            'version' => $config->version,
-            'date' => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', $this->state->runtime->timestamp)),
-            'REV' => substr($config->version, -4),
-            'Offset' => $userTime->getOffset() - $serverTime->getOffset(),
+            'delete'        => $deletion,
+            'authlevel'     => $ACCOUNT['authlevel'],
+            'userID'        => $ACCOUNT['id'],
+            'bodyclass'     => $this->getWindow(),
+            'game_name'     => $config->game_name,
+            'uni_name'      => $config->uni_name,
+            'debug'         => $config->debug,
+            'version'       => $config->version,
+            'date'          => explode("|", date('Y\|n\|j\|G\|i\|s\|Z', $this->state->runtime->timestamp)),
+            'REV'           => substr($config->version, -4),
+            'Offset'        => $userTime->getOffset() - $serverTime->getOffset(),
             'themeSettings' => $THEME->getStyleSettings(),
         ];
     }

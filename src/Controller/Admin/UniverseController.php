@@ -112,7 +112,7 @@ class UniverseController extends AbstractAdminController
     private function renderList(): Response
     {
         return $this->render('admin/UniversePage.html.twig', [
-            'uniList'      => $this->universeList(),
+            'uniList' => $this->universeList(),
         ]);
     }
 
@@ -346,11 +346,11 @@ class UniverseController extends AbstractAdminController
         $LNG = $this->state->LNG;
         $options = [
             'max_redirects' => 0,
-            'headers' => [
+            'headers'       => [
                 'User-Agent' => "Mozilla/5.0 (compatible; V0Game/" . $this->configs->get()->version
                     . "; +https://github.com/Voidys/V0Game)",
-                'Accept' => "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                'Accept-Charset' => "ISO-8859-1,utf-8;q=0.7,*;q=0.3",
+                'Accept'          => "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                'Accept-Charset'  => "ISO-8859-1,utf-8;q=0.7,*;q=0.3",
                 'Accept-Language' => "de-DE,de;q=0.8,en-US;q=0.6,en;q=0.4",
             ],
         ];
@@ -405,8 +405,8 @@ class UniverseController extends AbstractAdminController
                 $value = $LNG['fcm_universe'] . ' ' . $newUniverse;
             }
             $db->insert($sql, [
-                ':uni' => $newUniverse,
-                ':key' => $fieldName,
+                ':uni'   => $newUniverse,
+                ':key'   => $fieldName,
                 ':value' => $value,
             ]);
         }
@@ -438,17 +438,17 @@ class UniverseController extends AbstractAdminController
         foreach ($this->universe()->availableUniverses() as $universeId) {
             $config = $this->configs->get($universeId);
             $uniList[$universeId] = [
-                'uni' => $universeId,
-                'uni_name' => $config->uni_name,
-                'uni_status' => $config->uni_status,
-                'users_amount' => $config->users_amount,
-                'energy_multiplier' => $config->energy_multiplier,
+                'uni'                  => $universeId,
+                'uni_name'             => $config->uni_name,
+                'uni_status'           => $config->uni_status,
+                'users_amount'         => $config->users_amount,
+                'energy_multiplier'    => $config->energy_multiplier,
                 'expo_hold_multiplier' => $config->expo_hold_multiplier,
-                'resource_multiplier' => $config->resource_multiplier,
-                'fleet_speed' => $config->fleet_speed,
-                'building_speed' => $config->building_speed,
-                'shipyard_speed' => $config->shipyard_speed,
-                'research_speed' => $config->research_speed,
+                'resource_multiplier'  => $config->resource_multiplier,
+                'fleet_speed'          => $config->fleet_speed,
+                'building_speed'       => $config->building_speed,
+                'shipyard_speed'       => $config->shipyard_speed,
+                'research_speed'       => $config->research_speed,
             ];
 
             $sql = "SELECT COUNT(`id`) as 'inactive'

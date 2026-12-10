@@ -196,8 +196,14 @@ class BattleEngineSteemNova extends AbstractBattleEngine
     private function tallyStartValues(array $attackers, array $defenders): array
     {
         $e = $this->elements();
-        $unitsLost = ['attacker' => [], 'defender' => []];
-        $capacityLost = ['attacker' => [], 'defender' => []];
+        $unitsLost = [
+            'attacker' => [],
+            'defender' => [],
+        ];
+        $capacityLost = [
+            'attacker' => [],
+            'defender' => [],
+        ];
 
         $TRES = ['attacker' => 0, 'defender' => 0];
         $ARES = $DRES = ['metal' => 0, 'crystal' => 0];
@@ -210,7 +216,14 @@ class BattleEngineSteemNova extends AbstractBattleEngine
 
         $this->tallyDefenders($defenders, $unitsLost, $capacityLost, $TRES, $DRES, $STARTDEF);
 
-        return ['unitsLost' => $unitsLost, 'capacityLost' => $capacityLost, 'TRES' => $TRES, 'ARES' => $ARES, 'DRES' => $DRES, 'STARTDEF' => $STARTDEF];
+        return [
+            'unitsLost'    => $unitsLost,
+            'capacityLost' => $capacityLost,
+            'TRES'         => $TRES,
+            'ARES'         => $ARES,
+            'DRES'         => $DRES,
+            'STARTDEF'     => $STARTDEF,
+        ];
     }
 
     /**
@@ -303,7 +316,10 @@ class BattleEngineSteemNova extends AbstractBattleEngine
         }
         $budget = $this->shipBudget((int) $totalShips);
         $scale = max($this->minScale, $totalShips > $budget ? (int) ceil($totalShips / $budget) : 1);
-        $realUnits = ['attackers' => [], 'defenders' => []];
+        $realUnits = [
+            'attackers' => [],
+            'defenders' => [],
+        ];
         if ($scale > 1) {
             foreach (['attackers', 'defenders'] as $sideName) {
                 foreach ($$sideName as $fleetID => $fleet) {
@@ -355,8 +371,8 @@ class BattleEngineSteemNova extends AbstractBattleEngine
             $ROUND[$ROUNDC] = [
                 'attackers' => $this->withoutUnits($attackers),
                 'defenders' => $this->withoutUnits($defenders),
-                'infoA' => $att['attArray'],
-                'infoD' => $def['attArray'],
+                'infoA'     => $att['attArray'],
+                'infoD'     => $def['attArray'],
             ];
 
             if ($att['attackAmount']['total'] > 0 && $def['attackAmount']['total'] > 0 && $ROUNDC < MAX_ATTACK_ROUNDS) {
@@ -764,18 +780,18 @@ class BattleEngineSteemNova extends AbstractBattleEngine
 
         if ($this->dsAvailable) {
             return new \Ds\Map([
-                'attack' => $attack['attack'],
-                'defense' => $defense['attack'],
+                'attack'       => $attack['attack'],
+                'defense'      => $defense['attack'],
                 'attackShield' => $defense['shield'],
-                'defShield' => $attack['shield'],
+                'defShield'    => $attack['shield'],
             ]);
         }
 
         return [
-            'attack' => $attack['attack'],
-            'defense' => $defense['attack'],
+            'attack'       => $attack['attack'],
+            'defense'      => $defense['attack'],
             'attackShield' => $defense['shield'],
-            'defShield' => $attack['shield'],
+            'defShield'    => $attack['shield'],
         ];
     }
 
@@ -986,10 +1002,10 @@ class BattleEngineSteemNova extends AbstractBattleEngine
     private function newShip($element, $shield, $armor, $att): array
     {
         return [
-            'unit' => $element,
-            'shield' => $shield,
-            'armor' => $armor,
-            'att' => $att,
+            'unit'    => $element,
+            'shield'  => $shield,
+            'armor'   => $armor,
+            'att'     => $att,
             'explode' => false,
         ];
     }

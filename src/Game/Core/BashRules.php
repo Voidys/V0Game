@@ -18,9 +18,9 @@ class BashRules
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -31,8 +31,8 @@ class BashRules
     {
         $USER = $this->state->USER;
         $config = $this->configs->get();
-        $bashPerPlanet  = $config->bash_per_planet;
-        $bashPerUser    = $config->bash_per_user;
+        $bashPerPlanet = $config->bash_per_planet;
+        $bashPerUser = $config->bash_per_user;
 
         if ($bashPerPlanet == 0 && $bashPerUser == 0) {
             return false;
@@ -60,14 +60,14 @@ class BashRules
 
         $isUserBash = false;
         if ($bashPerUser != 0) {
-            $userCounts   = $this->userBashCheck($USER, $PlanetOwner, $fleetGroup);
-            $isUserBash   = ($userCounts['CountSoloAttacksOnUser'] + $userCounts['CountAcsAttacksOnUser']) >= $bashPerUser;
+            $userCounts = $this->userBashCheck($USER, $PlanetOwner, $fleetGroup);
+            $isUserBash = ($userCounts['CountSoloAttacksOnUser'] + $userCounts['CountAcsAttacksOnUser']) >= $bashPerUser;
         }
 
         $isPlanetBash = false;
         if ($bashPerPlanet != 0) {
-            $planetCounts   = $this->planetBashCheck($USER, $Target, $fleetGroup);
-            $isPlanetBash   = ($planetCounts['CountSoloAttacksOnPlanet'] + $planetCounts['CountAcsAttacksOnPlanet']) >= $bashPerPlanet;
+            $planetCounts = $this->planetBashCheck($USER, $Target, $fleetGroup);
+            $isPlanetBash = ($planetCounts['CountSoloAttacksOnPlanet'] + $planetCounts['CountAcsAttacksOnPlanet']) >= $bashPerPlanet;
         }
 
         return  ($isUserBash || $isPlanetBash);
@@ -100,13 +100,13 @@ class BashRules
             AND `hasCanceled` = 0;';
 
         $log_fleets = $this->db->select($sql, [
-            ':fleetOwner' => $USER['id'],
+            ':fleetOwner'    => $USER['id'],
             ':fleetEndOwner' => $targetUser,
-            ':arrivalTime' => ($this->state->runtime->timestamp - BASH_TIME),
-            ':att' => Mission::Attack->value,
-            ':aks' => Mission::Acs->value,
-            ':dest' => Mission::Destruction->value,
-            ':mis' => $this->missionCountedAsMissile(),
+            ':arrivalTime'   => ($this->state->runtime->timestamp - BASH_TIME),
+            ':att'           => Mission::Attack->value,
+            ':aks'           => Mission::Acs->value,
+            ':dest'          => Mission::Destruction->value,
+            ':mis'           => $this->missionCountedAsMissile(),
         ]);
 
         $CountSoloAttacksOnUser = $this->countNonProbeFleets($log_fleets);
@@ -122,14 +122,14 @@ class BashRules
         AND `hasCanceled` = 0;';
 
         $CountAcsAttacksOnUser = $this->db->selectSingle($sql, [
-            ':fleetOwner' => $USER['id'],
+            ':fleetOwner'    => $USER['id'],
             ':fleetEndOwner' => $targetUser,
-            ':arrivalTime' => ($this->state->runtime->timestamp - BASH_TIME),
-            ':att' => Mission::Attack->value,
-            ':aks' => Mission::Acs->value,
-            ':dest' => Mission::Destruction->value,
-            ':mis' => $this->missionCountedAsMissile(),
-            ':fleetGroup' => $fleetGroup,
+            ':arrivalTime'   => ($this->state->runtime->timestamp - BASH_TIME),
+            ':att'           => Mission::Attack->value,
+            ':aks'           => Mission::Acs->value,
+            ':dest'          => Mission::Destruction->value,
+            ':mis'           => $this->missionCountedAsMissile(),
+            ':fleetGroup'    => $fleetGroup,
         ], 'amount');
         return [
             'CountSoloAttacksOnUser' => $CountSoloAttacksOnUser,
@@ -155,13 +155,13 @@ class BashRules
         AND `hasCanceled` = 0;';
 
         $log_fleets = $this->db->select($sql, [
-            ':fleetOwner' => $USER['id'],
-            ':fleetEndId' => $Target,
+            ':fleetOwner'  => $USER['id'],
+            ':fleetEndId'  => $Target,
             ':arrivalTime' => ($this->state->runtime->timestamp - BASH_TIME),
-            ':att' => Mission::Attack->value,
-            ':aks' => Mission::Acs->value,
-            ':dest' => Mission::Destruction->value,
-            ':mis' => $this->missionCountedAsMissile(),
+            ':att'         => Mission::Attack->value,
+            ':aks'         => Mission::Acs->value,
+            ':dest'        => Mission::Destruction->value,
+            ':mis'         => $this->missionCountedAsMissile(),
         ]);
 
         $CountSoloAttacksOnPlanet = $this->countNonProbeFleets($log_fleets);
@@ -177,14 +177,14 @@ class BashRules
         AND `hasCanceled` = 0;';
 
         $CountAcsAttacksOnPlanet = $this->db->selectSingle($sql, [
-            ':fleetOwner' => $USER['id'],
-            ':fleetEndId' => $Target,
+            ':fleetOwner'  => $USER['id'],
+            ':fleetEndId'  => $Target,
             ':arrivalTime' => ($this->state->runtime->timestamp - BASH_TIME),
-            ':att' => Mission::Attack->value,
-            ':aks' => Mission::Acs->value,
-            ':dest' => Mission::Destruction->value,
-            ':mis' => $this->missionCountedAsMissile(),
-            ':fleetGroup' => $fleetGroup,
+            ':att'         => Mission::Attack->value,
+            ':aks'         => Mission::Acs->value,
+            ':dest'        => Mission::Destruction->value,
+            ':mis'         => $this->missionCountedAsMissile(),
+            ':fleetGroup'  => $fleetGroup,
         ], 'amount');
         return [
             'CountSoloAttacksOnPlanet' => $CountSoloAttacksOnPlanet,

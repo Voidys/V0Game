@@ -91,11 +91,11 @@ class Database
      * (no Symfony context) it connects itself with the settings from DatabaseConfig.
      */
     public function __construct(
-        DatabaseConfig $config,
+        DatabaseConfig    $config,
         private Singleton $state,
-        ?Connection $connection = null,
+        ?Connection       $connection = null,
         /** debug mode: every query is recorded in $state->queryLog for the profiler (GameDatabaseCollector) */
-        private bool $debug = false,
+        private bool      $debug      = false,
     ) {
         $database = $config->get();
         $this->connectionConfig = $database;
@@ -116,8 +116,8 @@ class Database
         $dbTableNames = [];
         include __DIR__ . '/../Support/tables.php';
         foreach ($dbTableNames as $key => $name) {
-            $this->dbTableNames['keys'][]   = '%%' . $key . '%%';
-            $this->dbTableNames['names'][]  = $name;
+            $this->dbTableNames['keys'][] = '%%' . $key . '%%';
+            $this->dbTableNames['names'][] = $name;
         }
     }
 
@@ -323,9 +323,9 @@ class Database
         $this->rowCount = 0;
         $qry = preg_replace('/(?<!:)\bsystem\b(?!`)/', '`system`', $qry);
         $qry = preg_replace('/(?<!:)\brank\b(?!`)/', '`rank`', $qry);
-        $qry    = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
+        $qry = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
         /** @var PDOStatement $stmt */
-        $stmt   = $this->dbHandle->prepare($qry);
+        $stmt = $this->dbHandle->prepare($qry);
         $this->bindTypedParams($stmt, $params);
 
         try {
@@ -645,10 +645,10 @@ class Database
     {
         $this->lastInsertId = 0;
         $this->rowCount = 0;
-        $qry    = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
+        $qry = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
         $start = microtime(true);
         /** @var PDOStatement $stmt */
-        $stmt   = $this->dbHandle->query($qry);
+        $stmt = $this->dbHandle->query($qry);
         $this->rowCount = $stmt->rowCount();
         $this->queryCounter++;
         $this->logQuery($qry, [], 'native', $start);
@@ -664,7 +664,12 @@ class Database
     {
         if ($this->debug) {
             $this->state->queryLog ??= [];
-            $this->state->queryLog[] = ['sql' => $qry, 'params' => $params, 'type' => $type, 'ms' => (microtime(true) - $start) * 1000];
+            $this->state->queryLog[] = [
+                'sql'    => $qry,
+                'params' => $params,
+                'type'   => $type,
+                'ms'     => (microtime(true) - $start) * 1000,
+            ];
         }
     }
 
@@ -696,11 +701,11 @@ class Database
      */
     public function log(string $qry, array $params = []): string
     {
-        $qry    = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
+        $qry = str_replace($this->dbTableNames['keys'], $this->dbTableNames['names'], $qry);
         $parameters = [];
         foreach ($params as $key => $value) {
-            $parameters['keys'][]       = $key;
-            $parameters['values'][]     = str_starts_with($value, "%") ? "'$value'" : "$value";
+            $parameters['keys'][] = $key;
+            $parameters['values'][] = str_starts_with($value, "%") ? "'$value'" : "$value";
         }
         $qry = str_replace($parameters['keys'], $parameters['values'], $qry);
         error_log($qry);

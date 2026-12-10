@@ -35,7 +35,7 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
     public function __construct(array $Fleet, \App\Game\Core\Database $db, \App\Game\Core\ConfigRegistry $configs, \App\Game\Core\Singleton $state)
     {
         parent::__construct($db, $configs, $state);
-        $this->_fleet	= $Fleet;
+        $this->_fleet = $Fleet;
     }
 
     /**
@@ -51,9 +51,9 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
     {
         $e = $this->elements();
 
-        $elementIDs	= array_merge($e->ids('defense'), $e->ids('missile'));
+        $elementIDs = array_merge($e->ids('defense'), $e->ids('missile'));
 
-        $targetData	= $this->loadTarget($elementIDs);
+        $targetData = $this->loadTarget($elementIDs);
 
         // kill fleet if target planet deleted
         if ($targetData == false) {
@@ -73,16 +73,16 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
 
         $primaryTarget = $this->choosePrimaryTarget();
 
-        $targetDefensive    = [];
+        $targetDefensive = [];
 
         foreach ($elementIDs as $elementID) {
-            $targetDefensive[$elementID]	= $targetData[$e->column($elementID)];
+            $targetDefensive[$elementID] = $targetData[$e->column($elementID)];
         }
 
         unset($targetDefensive[INTERCEPTOR_MISSILE]);
 
-        $senderData['LNG']	= $this->getLanguage($senderData['lang']);
-        $targetData['LNG']	= $this->getLanguage($targetData['lang']);
+        $senderData['LNG'] = $this->getLanguage($senderData['lang']);
+        $targetData['LNG'] = $this->getLanguage($targetData['lang']);
 
         $senderData['MSG'] = false;
         $targetData['MSG'] = false;
@@ -109,7 +109,7 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
             INNER JOIN %%USERS_SETTINGS%% us ON us.`user_id` = u.`id` 
             WHERE u.`id` = :userId;';
         return $db->selectSingle($sql, [
-            ':userId'	=> $this->_fleet['owner'],
+            ':userId' => $this->_fleet['owner'],
         ]);
     }
 
@@ -130,9 +130,9 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
             || $this->_fleet['missile_target'] == INTERCEPTOR_MISSILE
             || $this->_fleet['missile_target'] == 0
         ) {
-            $primaryTarget	= MISSILE_LAUNCHER;
+            $primaryTarget = MISSILE_LAUNCHER;
         } else {
-            $primaryTarget	= $this->_fleet['missile_target'];
+            $primaryTarget = $this->_fleet['missile_target'];
         }
 
         return $primaryTarget;
@@ -147,14 +147,14 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
     private function prependReportIntro(array &$senderData, array &$targetData): void
     {
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
-        $planetName	= $this->db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['start_id'],
+        $planetName = $this->db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['start_id'],
         ], 'name');
 
-        $ownerLink			= $planetName . " " . GetStartAddressLink($this->_fleet);
-        $targetLink 		= $targetData['name'] . " " . GetTargetAddressLink($this->_fleet);
-        $senderData['MSG'] 	= $senderData['LNG']->format('sys_irak_mess', $this->_fleet['ship_amount'], $ownerLink, $targetLink) . $senderData['MSG'];
-        $targetData['MSG']	= $targetData['LNG']->format('sys_irak_mess', $this->_fleet['ship_amount'], $ownerLink, $targetLink) . $targetData['MSG'];
+        $ownerLink = $planetName . " " . GetStartAddressLink($this->_fleet);
+        $targetLink = $targetData['name'] . " " . GetTargetAddressLink($this->_fleet);
+        $senderData['MSG'] = $senderData['LNG']->format('sys_irak_mess', $this->_fleet['ship_amount'], $ownerLink, $targetLink) . $senderData['MSG'];
+        $targetData['MSG'] = $targetData['LNG']->format('sys_irak_mess', $this->_fleet['ship_amount'], $ownerLink, $targetLink) . $targetData['MSG'];
     }
 
     /**
@@ -229,8 +229,8 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
         $destroyed = 0;
 
         if ($targetData[$e->column(INTERCEPTOR_MISSILE)] >= $this->_fleet['ship_amount']) {
-            $senderData['MSG'] 	= $senderData['LNG']['sys_irak_no_att'];
-            $targetData['MSG']	= $targetData['LNG']['sys_irak_no_att'];
+            $senderData['MSG'] = $senderData['LNG']['sys_irak_no_att'];
+            $targetData['MSG'] = $targetData['LNG']['sys_irak_no_att'];
             $this->deduct($targetData['id'], INTERCEPTOR_MISSILE, $this->_fleet['ship_amount']);
             $this->statsHandler->updateDestroyedAdvancedStats($this->_fleet['target_owner'], $this->_fleet['owner'], INTERPLANETARY_MISSILE, $this->_fleet['ship_amount'], false);
             $this->statsHandler->updateLostAdvancedStats($this->_fleet['target_owner'], [INTERCEPTOR_MISSILE => $this->_fleet['ship_amount']]);
@@ -276,7 +276,7 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
         $destroyed = 0;
 
         if (!empty($targetDefensive)) {
-            $result   	= $this->calculateMIPAttack(
+            $result = $this->calculateMIPAttack(
                 $targetData["defence_tech"],
                 $senderData["military_tech"],
                 $this->_fleet['ship_amount'],
@@ -285,17 +285,17 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
                 $targetData[$e->column(INTERCEPTOR_MISSILE)],
             );
 
-            $result		= array_filter($result);
+            $result = array_filter($result);
 
 
-            $senderData['MSG'] 	= $senderData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
-            $targetData['MSG']	= $targetData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
+            $senderData['MSG'] = $senderData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
+            $targetData['MSG'] = $targetData['LNG']->format('sys_irak_def', $targetData[$e->column(INTERCEPTOR_MISSILE)]) . '<br><br>';
 
             ksort($result, SORT_NUMERIC);
 
             foreach ($result as $Element => $destroy) {
-                $senderData['MSG'] 	.= sprintf('%s (- %d)<br>', $senderData['LNG']['tech'][$Element], $destroy);
-                $targetData['MSG']	.= sprintf('%s (- %d)<br>', $targetData['LNG']['tech'][$Element], $destroy);
+                $senderData['MSG'] .= sprintf('%s (- %d)<br>', $senderData['LNG']['tech'][$Element], $destroy);
+                $targetData['MSG'] .= sprintf('%s (- %d)<br>', $targetData['LNG']['tech'][$Element], $destroy);
 
                 $destroyed += (int) $destroy;
                 $this->deduct($targetData['id'], (int) $Element, $destroy);
@@ -304,8 +304,8 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
             $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], [INTERPLANETARY_MISSILE => $this->_fleet['ship_amount'] - $targetData[$e->column(INTERCEPTOR_MISSILE)]]);
         } else {
             $this->statsHandler->updateLostAdvancedStats($this->_fleet['owner'], [INTERPLANETARY_MISSILE => $this->_fleet['ship_amount']]);
-            $senderData['MSG'] 	= $senderData['LNG']['sys_irak_no_def'];
-            $targetData['MSG']	= $targetData['LNG']['sys_irak_no_def'];
+            $senderData['MSG'] = $senderData['LNG']['sys_irak_no_def'];
+            $targetData['MSG'] = $targetData['LNG']['sys_irak_no_def'];
         }
 
         return $destroyed;
@@ -386,12 +386,12 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
      * @return array<int,int> destroyed amount by defense id.
      */
     private function calculateMIPAttack(
-        int $TargetDefTech,
-        int $OwnerAttTech,
-        int $missiles,
+        int   $TargetDefTech,
+        int   $OwnerAttTech,
+        int   $missiles,
         array $targetDefensive,
-        int $firstTarget,
-        int $defenseMissles,
+        int   $firstTarget,
+        int   $defenseMissles,
     ): array {
         $e = $this->elements();
         $destroyShips = [];
@@ -401,13 +401,13 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
             return $destroyShips;
         }
 
-        $totalAttack = $countMissles * $e->combat(INTERPLANETARY_MISSILE)->attack * (1 +  0.1 * $OwnerAttTech);
+        $totalAttack = $countMissles * $e->combat(INTERPLANETARY_MISSILE)->attack * (1 + 0.1 * $OwnerAttTech);
 
         // Select primary target, if exists
         if (isset($targetDefensive[$firstTarget])) {
-            $firstTargetData	= [$firstTarget => $targetDefensive[$firstTarget]];
+            $firstTargetData = [$firstTarget => $targetDefensive[$firstTarget]];
             unset($targetDefensive[$firstTarget]);
-            $targetDefensive	= $firstTargetData + $targetDefensive;
+            $targetDefensive = $firstTargetData + $targetDefensive;
         }
 
         foreach ($targetDefensive as $element => $count) {
@@ -415,11 +415,11 @@ class MissionCaseMIP extends MissionFunctions implements MissionInterface
                 throw new \Exception("Unknown error. Please report this error at https://github.com/Voidys/V0Game/issues. Debuginforations:<br><br>" . json_encode([$TargetDefTech, $OwnerAttTech, $missiles, $targetDefensive, $firstTarget, $defenseMissles]));
             }
             $elementStructurePoints = ($e->cost($element)->metal + $e->cost($element)->crystal) * (1 + 0.1 * $TargetDefTech) / 10;
-            $destroyCount           = floor($totalAttack / $elementStructurePoints);
-            $destroyCount           = min($destroyCount, $count);
-            $totalAttack           -= $destroyCount * $elementStructurePoints;
+            $destroyCount = floor($totalAttack / $elementStructurePoints);
+            $destroyCount = min($destroyCount, $count);
+            $totalAttack -= $destroyCount * $elementStructurePoints;
 
-            $destroyShips[$element]	= $destroyCount;
+            $destroyShips[$element] = $destroyCount;
             if ($totalAttack <= 0) {
                 return $destroyShips;
             }

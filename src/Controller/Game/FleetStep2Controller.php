@@ -50,10 +50,7 @@ class FleetStep2Controller extends AbstractGameController
 
         // post/redirect/get: the posted choice becomes a GET url, so reload and browser back work and nothing is resubmitted
         if (($this->state->requestServer['REQUEST_METHOD'] ?? '') === 'POST') {
-            return $this->redirectToRoute('game_fleet_step2_show', [
-                'token' => $token, 'galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'type' => $targetType,
-                'target_mission' => $targetMission, 'speed' => $fleetSpeed, 'group' => $fleetGroupPublicId,
-            ]);
+            return $this->redirectToStep2($token, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $targetMission, $fleetSpeed, $fleetGroupPublicId);
         }
 
         $session = $this->sessions()->load();
@@ -82,7 +79,6 @@ class FleetStep2Controller extends AbstractGameController
         $targetMission = $this->resolveMission($targetMission, $MissionOutput['MissionSelector'], $targetPlanetData, $fleetArray, $fleetGroup);
 
         $questionList = empty($targetPlanetData['npc_kind']) ? $this->confirmationQuestions($targetPlanetData, $targetGalaxy, $targetSystem) : [];
-        $fleetData = ['fleetroom' => floatToString($fleet[$token]['fleetRoom']), 'consumption' => floatToString($consumption)];
 
         $tradeMarket = empty($MissionOutput['Exchange']) ? null : $this->tradeMarketData($fleetArray);
 
@@ -90,9 +86,30 @@ class FleetStep2Controller extends AbstractGameController
             return $unavailable;
         }
 
-        $variables = $this->formVariables($questionList, $fleetData, $consumption, $targetMission, $MissionOutput, $tradeMarket, $token, $duration, $fleet[$token]['predefinedResources']);
+        $variables = $this->formVariables($questionList, $fleet[$token]['fleetRoom'], $consumption, $targetMission, $MissionOutput, $tradeMarket, $token, $duration, $fleet[$token]['predefinedResources']);
 
         return $this->renderForm($variables, $targetPlanetData, $fleetArray, [$targetGalaxy, $targetSystem, $targetPlanet, $targetType], $fleetSpeed, $fleetGroupPublicId, $MaxFleetSpeed, $distance);
+    }
+
+    /**
+     * Redirects a POSTed step-2 form to the equivalent GET URL (post/redirect/get).
+     *
+     * @param array{int, int, int, int} $target galaxy, system, planet, type
+     */
+    private function redirectToStep2(string $token, array $target, int $targetMission, int $fleetSpeed, string $fleetGroupPublicId): Response
+    {
+        [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $target;
+
+        return $this->redirectToRoute('game_fleet_step2_show', [
+            'token'          => $token,
+            'galaxy'         => $targetGalaxy,
+            'system'         => $targetSystem,
+            'planet'         => $targetPlanet,
+            'type'           => $targetType,
+            'target_mission' => $targetMission,
+            'speed'          => $fleetSpeed,
+            'group'          => $fleetGroupPublicId,
+        ]);
     }
 
     /**
@@ -111,7 +128,11 @@ class FleetStep2Controller extends AbstractGameController
         foreach (array_keys(FleetFunctions::$allowedSpeed) as $step) {
             $duration = $functions->missionDurationFor($step, $maxFleetSpeed, $distance, $gameSpeed, $userModel);
             $fuel = $functions->fleetConsumptionFor($fleetArray, $duration, $distance, $userModel, $gameSpeed, startPlanetId: (int) $this->state->PLANET['id']);
-            $plan[$step] = ['duration' => $duration, 'fuel' => (int) round($fuel), 'affordable' => $fuel <= $this->state->PLANET['deuterium']];
+            $plan[$step] = [
+                'duration'   => $duration,
+                'fuel'       => (int) round($fuel),
+                'affordable' => $fuel <= $this->state->PLANET['deuterium'],
+            ];
         }
         ksort($plan);
 
@@ -169,15 +190,15 @@ class FleetStep2Controller extends AbstractGameController
         [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $target;
 
         return $this->storeFlight($session, $fleet, $token, [
-            'speed' => $MaxFleetSpeed,
-            'distance' => $distance,
+            'speed'        => $MaxFleetSpeed,
+            'distance'     => $distance,
             'targetGalaxy' => $targetGalaxy,
             'targetSystem' => $targetSystem,
             'targetPlanet' => $targetPlanet,
-            'targetType' => $targetType,
-            'fleetGroup' => $fleetGroup,
-            'fleetSpeed' => $fleetSpeed,
-            'ownPlanet' => $PLANET['id'],
+            'targetType'   => $targetType,
+            'fleetGroup'   => $fleetGroup,
+            'fleetSpeed'   => $fleetSpeed,
+            'ownPlanet'    => $PLANET['id'],
         ]);
     }
 
@@ -194,13 +215,13 @@ class FleetStep2Controller extends AbstractGameController
         [$targetGalaxy, $targetSystem, $targetPlanet, $targetType] = $target;
 
         return $this->render('game/page.fleetStep2.default.html.twig', [
-            'galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'type' => $targetType,
-            'targetName' => (string) ($targetPlanetData['name'] ?? ''),
+            'galaxy'      => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'type' => $targetType,
+            'targetName'  => (string) ($targetPlanetData['name'] ?? ''),
             'targetOwner' => (string) ($targetPlanetData['owner_name'] ?? ''),
-            'protection' => $this->protectionNotice((int) ($targetPlanetData['id_owner'] ?? 0)),
-            'FleetList' => $fleetArray,
-            'speedStep' => (int) $fleetSpeed, 'groupId' => $fleetGroupPublicId,
-            'speedPlan' => $this->speedPlan($fleetArray, (int) $MaxFleetSpeed, (int) $distance),
+            'protection'  => $this->protectionNotice((int) ($targetPlanetData['id_owner'] ?? 0)),
+            'FleetList'   => $fleetArray,
+            'speedStep'   => (int) $fleetSpeed, 'groupId' => $fleetGroupPublicId,
+            'speedPlan'   => $this->speedPlan($fleetArray, (int) $MaxFleetSpeed, (int) $distance),
         ] + $variables);
     }
 
@@ -224,7 +245,12 @@ class FleetStep2Controller extends AbstractGameController
         [$MaxFleetSpeed, $distance, $duration, $consumption] = $this->flightPlan($fleetArray, $targetGalaxy, $targetSystem, $targetPlanet, $fleetSpeed);
 
         if ($consumption > $this->state->PLANET['deuterium']) {
-            return $this->backToFleetTable($LNG['fl_not_enough_deuterium'], $fleetArray, ['galaxy' => $targetGalaxy, 'system' => $targetSystem, 'planet' => $targetPlanet, 'planettype' => $targetType]);
+            return $this->backToFleetTable($LNG['fl_not_enough_deuterium'], $fleetArray, [
+                'galaxy'     => $targetGalaxy,
+                'system'     => $targetSystem,
+                'planet'     => $targetPlanet,
+                'planettype' => $targetType,
+            ]);
         }
 
         return [$MaxFleetSpeed, $distance, $duration, $consumption];
@@ -259,20 +285,30 @@ class FleetStep2Controller extends AbstractGameController
         $LNG = $this->state->LNG;
         if ($targetType == 2 && !empty($targetPlanetData) && ($targetPlanetData['der_metal'] + $targetPlanetData['der_crystal']) == 0
             && $targetPlanetData['tf_active'] == 0) {
-            return $this->backToFleetTable($LNG['fl_error_empty_derbis'], $fleetArray, ['galaxy' => (int) $targetGalaxy, 'system' => (int) $targetSystem, 'planet' => (int) $targetPlanet, 'planettype' => (int) $targetType]);
+            return $this->backToFleetTable($LNG['fl_error_empty_derbis'], $fleetArray, [
+                'galaxy'     => (int) $targetGalaxy,
+                'system'     => (int) $targetSystem,
+                'planet'     => (int) $targetPlanet,
+                'planettype' => (int) $targetType,
+            ]);
         }
 
         $MissionOutput = $this->fleetFunctions()->getFleetMissions($this->state->USER, [
-            'galaxy' => $targetGalaxy,
-            'system' => $targetSystem,
-            'planet' => $targetPlanet,
+            'galaxy'     => $targetGalaxy,
+            'system'     => $targetSystem,
+            'planet'     => $targetPlanet,
             'planettype' => $targetType,
-            'IsAKS' => $fleetGroup,
-            'Ship' => $fleetArray,
+            'IsAKS'      => $fleetGroup,
+            'Ship'       => $fleetArray,
         ], $targetPlanetData);
 
         if (empty($MissionOutput['MissionSelector'])) {
-            return $this->backToFleetTable($LNG['fl_empty_target'], $fleetArray, ['galaxy' => (int) $targetGalaxy, 'system' => (int) $targetSystem, 'planet' => (int) $targetPlanet, 'planettype' => (int) $targetType]);
+            return $this->backToFleetTable($LNG['fl_empty_target'], $fleetArray, [
+                'galaxy'     => (int) $targetGalaxy,
+                'system'     => (int) $targetSystem,
+                'planet'     => (int) $targetPlanet,
+                'planettype' => (int) $targetType,
+            ]);
         }
 
         return $MissionOutput;
@@ -306,28 +342,30 @@ class FleetStep2Controller extends AbstractGameController
      * FleetFunctions::getFleetMissions(), the trade market. The caller adds the target (coordinates, name, owner) and the ships.
      *
      * @param array<int, string> $questionList mission => confirmation question
-     * @param array<string, mixed> $fleetData fleetroom and consumption
      * @param array<string, mixed> $MissionOutput result of getFleetMissions()
      * @param array<string, mixed>|null $tradeMarket from tradeMarketData()
      * @return array<string, mixed>
      */
-    private function formVariables(array $questionList, array $fleetData, mixed $consumption, mixed $targetMission, array $MissionOutput, ?array $tradeMarket, mixed $token, mixed $duration, mixed $predefinedResources): array
+    private function formVariables(array $questionList, mixed $fleetRoom, mixed $consumption, mixed $targetMission, array $MissionOutput, ?array $tradeMarket, mixed $token, mixed $duration, mixed $predefinedResources): array
     {
         $LNG = $this->state->LNG;
 
         return [
-            'questionList'      => $questionList,
-            'fleetdata'         => $fleetData,
-            'consumption'       => floatToString($consumption),
-            'mission'           => $targetMission,
-            'MissionSelector'   => $MissionOutput['MissionSelector'],
-            'StaySelector'      => $MissionOutput['StayBlock'],
-            'Exchange'          => $MissionOutput['Exchange'],
-            'tradeMarket'       => $tradeMarket,
-            'fl_continue'       => $LNG['fl_continue'],
-            'token'             => $token,
-            'duration'          => $duration,
-            'predefinedRes'     => $predefinedResources,
+            'questionList' => $questionList,
+            'fleetdata'    => [
+                'fleetroom'   => floatToString($fleetRoom),
+                'consumption' => floatToString($consumption),
+            ],
+            'consumption'     => floatToString($consumption),
+            'mission'         => $targetMission,
+            'MissionSelector' => $MissionOutput['MissionSelector'],
+            'StaySelector'    => $MissionOutput['StayBlock'],
+            'Exchange'        => $MissionOutput['Exchange'],
+            'tradeMarket'     => $tradeMarket,
+            'fl_continue'     => $LNG['fl_continue'],
+            'token'           => $token,
+            'duration'        => $duration,
+            'predefinedRes'   => $predefinedResources,
         ];
     }
 
@@ -364,7 +402,7 @@ class FleetStep2Controller extends AbstractGameController
                 INNER JOIN %%AKS%% acs ON usersToAcs.acsID = acs.`id`
                 WHERE usersToAcs.`userID` = :userID AND acs.`public_id` = :publicId;";
             $fleetGroup = (int) $db->selectSingle($sql, [
-                ':userID' => $USER['id'],
+                ':userID'   => $USER['id'],
                 ':publicId' => $fleetGroupPublicId,
             ], 'id');
         }
@@ -391,10 +429,10 @@ class FleetStep2Controller extends AbstractGameController
                 FROM %%PIRATE_BASES%% 
                 WHERE `universe` = :universe AND `galaxy` = :targetGalaxy AND `system` = :targetSystem AND `id_owner` = :userId;";
             $targetPlanetData = $db->selectSingle($sql, [
-                ':universe' => $this->universe()->current(),
+                ':universe'     => $this->universe()->current(),
                 ':targetGalaxy' => $targetGalaxy,
                 ':targetSystem' => $targetSystem,
-                ':userId' => $USER['id'],
+                ':userId'       => $USER['id'],
             ]);
         } else {
             $fleetGroup = $this->combatGroupId($fleetGroupPublicId);
@@ -406,8 +444,8 @@ class FleetStep2Controller extends AbstractGameController
                 `system` = :targetSystem AND `planet` = :targetPlanet AND `planet_type` = :planetType;";
             // A moon target needs the moon row; debris fields hang off the planet (type 1)
             $targetPlanetData = $db->selectSingle($sql, [
-                ':planetType' => $targetType == 3 ? 3 : 1,
-                ':universe' => $this->universe()->current(),
+                ':planetType'   => $targetType == 3 ? 3 : 1,
+                ':universe'     => $this->universe()->current(),
                 ':targetGalaxy' => $targetGalaxy,
                 ':targetSystem' => $targetSystem,
                 ':targetPlanet' => $targetPlanet,
@@ -438,7 +476,7 @@ class FleetStep2Controller extends AbstractGameController
             FROM %%USERS_SETTINGS%%
             WHERE `user_id` = :userID ;";
         $missionprios = $this->db->selectSingle($sql, [
-            ':userID'   => $this->state->USER['id'],
+            ':userID' => $this->state->USER['id'],
         ]);
         $targetMission = $current;
         $bestmission = 999;
@@ -472,9 +510,9 @@ class FleetStep2Controller extends AbstractGameController
             WHERE u.`universe` = :universe AND u.`id` = :targetPlayerId AND d.`level` IN (1,2,4,6);";
 
         return $this->db->selectSingle($sql, [
-            ':universe' => $this->universe()->current(),
+            ':universe'       => $this->universe()->current(),
             ':targetPlayerId' => $targetPlayerId,
-            ':ally_id' => $this->state->USER['ally_id'],
+            ':ally_id'        => $this->state->USER['ally_id'],
         ]);
     }
 
@@ -490,7 +528,7 @@ class FleetStep2Controller extends AbstractGameController
                OR (`sender` = :targetPlayerId AND `owner` = :id);";
 
         return $this->db->selectSingle($sql, [
-            ':id' => $this->state->USER['id'],
+            ':id'             => $this->state->USER['id'],
             ':targetPlayerId' => $targetPlayerId,
         ]);
     }
@@ -583,7 +621,7 @@ class FleetStep2Controller extends AbstractGameController
                   AND `destruyed` = 0;";
 
         $coloniesInSys = $this->db->selectSingle($sql, [
-            ':id' => $USER['id'],
+            ':id'     => $USER['id'],
             ':galaxy' => $targetGalaxy,
             ':system' => $targetSystem,
         ]);
@@ -645,12 +683,12 @@ class FleetStep2Controller extends AbstractGameController
 
         return [
             'rates' => [
-                'metal' => sprintf('%.12F', $deutRelative['metal']),
-                'crystal' => sprintf('%.12F', $deutRelative['crystal']),
+                'metal'     => sprintf('%.12F', $deutRelative['metal']),
+                'crystal'   => sprintf('%.12F', $deutRelative['crystal']),
                 'deuterium' => sprintf('%.12F', $deutRelative['deuterium']),
             ],
             'fleetDeut' => $pMarket->getFleetValue($fleetArray),
-            'decimals' => MarketManager::REFERENCE_DECIMALS,
+            'decimals'  => MarketManager::REFERENCE_DECIMALS,
         ];
     }
 

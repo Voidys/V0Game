@@ -85,21 +85,25 @@ final class LyraState
                 $link = $entry['link'] ?? null;
                 $state->queue[] = [
                     'topic' => $entry['topic'], 'params' => array_map(strval(...), array_values((array) ($entry['params'] ?? []))),
-                    'at' => (int) ($entry['at'] ?? 0), 'until' => (int) ($entry['until'] ?? 0), 'link' => is_array($link) ? $link : null,
+                    'at'    => (int) ($entry['at'] ?? 0), 'until' => (int) ($entry['until'] ?? 0), 'link' => is_array($link) ? $link : null,
                 ];
             }
         }
         foreach ((array) ($data['history'] ?? []) as $item) {
             if (is_array($item) && isset($item['text'], $item['category']) && is_string($item['text']) && is_string($item['category'])) {
-                $state->history[] = ['text' => $item['text'], 'category' => $item['category'], 'at' => (int) ($item['at'] ?? 0)];
+                $state->history[] = [
+                    'text'     => $item['text'],
+                    'category' => $item['category'],
+                    'at'       => (int) ($item['at'] ?? 0),
+                ];
             }
         }
         $last = $data['last'] ?? null;
         if (is_array($last) && isset($last['path']) && is_string($last['path']) && is_array($last['items'] ?? null)) {
             $state->last = [
-                'items' => array_values(array_filter($last['items'], is_array(...))),
+                'items'    => array_values(array_filter($last['items'], is_array(...))),
                 'briefing' => is_array($last['briefing'] ?? null) ? $last['briefing'] : null,
-                'path' => $last['path'], 'at' => (int) ($last['at'] ?? 0),
+                'path'     => $last['path'], 'at' => (int) ($last['at'] ?? 0),
             ];
         }
 
@@ -110,11 +114,11 @@ final class LyraState
     public function toArray(): array
     {
         return [
-            'deck' => $this->deck, 'seenAt' => $this->seenAt, 'sessionStart' => $this->sessionStart, 'checkedAt' => $this->checkedAt,
+            'deck'        => $this->deck, 'seenAt' => $this->seenAt, 'sessionStart' => $this->sessionStart, 'checkedAt' => $this->checkedAt,
             'communityAt' => $this->communityAt, 'chatterAt' => $this->chatterAt, 'longAt' => $this->longAt, 'seenMessage' => $this->seenMessage,
-            'planets' => $this->planets, 'moons' => $this->moons, 'holiday' => $this->holiday, 'briefingDue' => $this->briefingDue,
-            'awaySince' => $this->awaySince, 'away' => $this->away, 'pages' => $this->pages, 'events' => $this->events,
-            'topicDue' => $this->topicDue, 'tracked' => $this->tracked, 'queue' => $this->queue, 'history' => $this->history, 'last' => $this->last,
+            'planets'     => $this->planets, 'moons' => $this->moons, 'holiday' => $this->holiday, 'briefingDue' => $this->briefingDue,
+            'awaySince'   => $this->awaySince, 'away' => $this->away, 'pages' => $this->pages, 'events' => $this->events,
+            'topicDue'    => $this->topicDue, 'tracked' => $this->tracked, 'queue' => $this->queue, 'history' => $this->history, 'last' => $this->last,
         ];
     }
 
@@ -178,7 +182,13 @@ final class LyraState
      */
     public function enqueue(string $topic, array $params, int $now, int $until = 0, ?array $link = null): void
     {
-        $this->queue[] = ['topic' => $topic, 'params' => $params, 'at' => $now, 'until' => $until, 'link' => $link];
+        $this->queue[] = [
+            'topic'  => $topic,
+            'params' => $params,
+            'at'     => $now,
+            'until'  => $until,
+            'link'   => $link,
+        ];
         $this->queue = array_slice($this->queue, -self::QUEUE_MAX);
         $this->dirty = true;
     }
@@ -248,7 +258,11 @@ final class LyraState
         }
         $items = [];
         foreach ($this->last['items'] as $item) {
-            $items[] = ['text' => (string) ($item['text'] ?? ''), 'category' => (string) ($item['category'] ?? ''), 'at' => (int) ($item['at'] ?? $this->last['at'])];
+            $items[] = [
+                'text'     => (string) ($item['text'] ?? ''),
+                'category' => (string) ($item['category'] ?? ''),
+                'at'       => (int) ($item['at'] ?? $this->last['at']),
+            ];
         }
         $this->history = array_slice([...array_reverse($items), ...$this->history], 0, self::HISTORY_MAX);
         $this->dirty = true;

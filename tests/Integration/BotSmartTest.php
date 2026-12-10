@@ -28,7 +28,12 @@ final class BotSmartTest extends GameTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->setUniverseConfig(['noob_protection' => 0, 'bash_per_user' => 0, 'bash_per_planet' => 0, 'adm_attack' => 0]);
+        $this->setUniverseConfig([
+            'noob_protection' => 0,
+            'bash_per_user'   => 0,
+            'bash_per_planet' => 0,
+            'adm_attack'      => 0,
+        ]);
     }
 
     /**
@@ -40,7 +45,11 @@ final class BotSmartTest extends GameTestCase
     {
         $this->slot++;
 
-        return $this->createPlayer($user, $planet + ['galaxy' => self::GALAXY, 'system' => 50 + $this->slot * 3, 'planet' => 8]);
+        return $this->createPlayer($user, $planet + [
+            'galaxy' => self::GALAXY,
+            'system' => 50 + $this->slot * 3,
+            'planet' => 8,
+        ]);
     }
 
     /**
@@ -54,10 +63,34 @@ final class BotSmartTest extends GameTestCase
     private function bot(array $user = [], array $first = [], array $second = []): array
     {
         $r = $this->elements()->columnMap();
-        [$u, $a] = $this->player($user + ['computer_tech' => 10, 'spy_tech' => 8], $first + [$r[203] => 40, $r[202] => 40, $r[206] => 20, 'metal' => 500000, 'crystal' => 800000, 'deuterium' => 200000, 'metal_max' => 2000000, 'crystal_max' => 2000000, 'deuterium_max' => 2000000]);
-        [$helper, $b] = $this->player([], $second + ['metal' => 10, 'crystal' => 10, 'deuterium' => 10, 'metal_max' => 1000000, 'crystal_max' => 1000000, 'deuterium_max' => 1000000]);
-        $this->db->update('UPDATE %%PLANETS%% SET id_owner = :o WHERE id = :id;', [':o' => $u['id'], ':id' => $b['id']]);
-        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [':u' => $u['id'], ':p' => '{}', ':t' => time() - 86400]);
+        [$u, $a] = $this->player($user + ['computer_tech' => 10, 'spy_tech' => 8], $first + [
+            $r[203]         => 40,
+            $r[202]         => 40,
+            $r[206]         => 20,
+            'metal'         => 500000,
+            'crystal'       => 800000,
+            'deuterium'     => 200000,
+            'metal_max'     => 2000000,
+            'crystal_max'   => 2000000,
+            'deuterium_max' => 2000000,
+        ]);
+        [$helper, $b] = $this->player([], $second + [
+            'metal'         => 10,
+            'crystal'       => 10,
+            'deuterium'     => 10,
+            'metal_max'     => 1000000,
+            'crystal_max'   => 1000000,
+            'deuterium_max' => 1000000,
+        ]);
+        $this->db->update('UPDATE %%PLANETS%% SET id_owner = :o WHERE id = :id;', [
+            ':o'  => $u['id'],
+            ':id' => $b['id'],
+        ]);
+        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [
+            ':u' => $u['id'],
+            ':p' => '{}',
+            ':t' => time() - 86400,
+        ]);
 
         return [$u, $a, $this->loadPlanet((int) $b['id'])];
     }
@@ -101,8 +134,17 @@ final class BotSmartTest extends GameTestCase
         $this->db->update('UPDATE %%PLANETS%% SET metal = 1000, crystal = 500, deuterium = 0, metal_max = 100000, crystal_max = 100000 WHERE id = :id;', [':id' => $planetId]);
         $ctx = $this->ctx($bot);
         $brain = self::container()->get(BotBrain::class);
-        $goal = ['type' => 'build', 'element' => 1, 'planet' => $planetId, 'cost' => [901 => 5000, 902 => 2500, 903 => 0], 'raw' => 80.0, 'affordable' => false, 'label' => 'metal_mine'];
-        $other = fn(array $cost, string $type = 'build', int $element = 2): array => ['type' => $type, 'element' => $element, 'planet' => $planetId, 'cost' => $cost];
+        $goal = ['type' => 'build', 'element' => 1, 'planet' => $planetId, 'cost' => [
+            901 => 5000,
+            902 => 2500,
+            903 => 0,
+        ], 'raw' => 80.0, 'affordable' => false, 'label' => 'metal_mine'];
+        $other = fn(array $cost, string $type = 'build', int $element = 2): array => [
+            'type'    => $type,
+            'element' => $element,
+            'planet'  => $planetId,
+            'cost'    => $cost,
+        ];
 
         $this->assertTrue($brain->compatibleWithSaving($ctx, $goal, $goal), 'the goal itself');
         $this->assertFalse($brain->compatibleWithSaving($ctx, $other([901 => 600]), $goal), 'would eat the metal the goal lacks');
@@ -119,9 +161,25 @@ final class BotSmartTest extends GameTestCase
         $ctx = $this->ctx($bot);
         $brain = self::container()->get(BotBrain::class);
         $p = (int) $a['id'];
-        $cheap = ['type' => 'build', 'element' => 1, 'planet' => $p, 'cost' => [901 => 1100, 902 => 520, 903 => 0], 'raw' => 60.0, 'affordable' => false, 'label' => 'cheap'];
-        $dear = ['type' => 'build', 'element' => 2, 'planet' => $p, 'cost' => [901 => 90000000, 902 => 40000000, 903 => 0], 'raw' => 90.0, 'affordable' => false, 'label' => 'dear'];
-        $ship = ['type' => 'ship', 'element' => 202, 'planet' => $p, 'cost' => [901 => 100], 'raw' => 500.0, 'affordable' => true, 'label' => 'ship'];
+        $cheap = ['type' => 'build', 'element' => 1, 'planet' => $p, 'cost' => [
+            901 => 1100,
+            902 => 520,
+            903 => 0,
+        ], 'raw' => 60.0, 'affordable' => false, 'label' => 'cheap'];
+        $dear = ['type' => 'build', 'element' => 2, 'planet' => $p, 'cost' => [
+            901 => 90000000,
+            902 => 40000000,
+            903 => 0,
+        ], 'raw' => 90.0, 'affordable' => false, 'label' => 'dear'];
+        $ship = [
+            'type'       => 'ship',
+            'element'    => 202,
+            'planet'     => $p,
+            'cost'       => [901 => 100],
+            'raw'        => 500.0,
+            'affordable' => true,
+            'label'      => 'ship',
+        ];
 
         $goal = $brain->goal($ctx, [$dear, $ship, $cheap], 1.0);
         $this->assertSame('cheap', $goal['label'], 'ships are no goal; a goal days away is ignored');
@@ -134,10 +192,17 @@ final class BotSmartTest extends GameTestCase
         $ctx = $this->ctx($bot);
         $logistics = self::container()->get(BotLogistics::class);
         // goal on B (empty), A is rich and has cargo ships
-        $goal = ['type' => 'build', 'element' => 1, 'planet' => (int) $b['id'], 'cost' => [901 => 60000, 902 => 30000, 903 => 0], 'label' => 'metal_mine 9'];
+        $goal = ['type' => 'build', 'element' => 1, 'planet' => (int) $b['id'], 'cost' => [
+            901 => 60000,
+            902 => 30000,
+            903 => 0,
+        ], 'label' => 'metal_mine 9'];
 
         $this->assertSame('transport', $logistics->consolidate($ctx, $goal));
-        $fleet = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Transport->value]);
+        $fleet = $this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Transport->value,
+        ]);
         $this->assertSame((int) $b['id'], (int) $fleet['end_id']);
         $this->assertEqualsWithDelta(59990, (float) $fleet['resource_metal'], 1);
         $this->assertEqualsWithDelta(29990, (float) $fleet['resource_crystal'], 1);
@@ -183,7 +248,11 @@ final class BotSmartTest extends GameTestCase
         $this->assertSame(0, $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE owner = :u;', [':u' => $bot['id']], 'c') + 0);
 
         [$lonely, $planet] = $this->player(['computer_tech' => 5], [$this->elements()->column(203) => 5]);
-        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [':u' => $lonely['id'], ':p' => '{}', ':t' => time()]);
+        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [
+            ':u' => $lonely['id'],
+            ':p' => '{}',
+            ':t' => time(),
+        ]);
         $this->assertSame(0, $logistics->fleetSave($this->ctx($lonely), $this->settings(['fleetsave_chance' => 100]), 6 * 3600, 'test'));
         $this->assertStringContainsString('no second planet', $this->log((int) $lonely['id'])['fleetsave_skip']);
     }
@@ -230,7 +299,12 @@ final class BotSmartTest extends GameTestCase
     public function testStrongerIncomingAttackTriggersFleetsaveAndAWeakOneDefense(): void
     {
         $r = $this->elements()->columnMap();
-        [$bot, $a] = $this->bot(['spy_tech' => 8, 'military_tech' => 2, 'shield_tech' => 2, 'defence_tech' => 2]);
+        [$bot, $a] = $this->bot([
+            'spy_tech'      => 8,
+            'military_tech' => 2,
+            'shield_tech'   => 2,
+            'defence_tech'  => 2,
+        ]);
         $this->db->update('UPDATE %%PLANETS%% SET ' . $r[207] . ' = 3000, ' . $r[212] . ' = 0, hangar = 5 WHERE id = :id;', [':id' => $a['id']]);
         $enemyShips = [207 => 5000];
         $logistics = self::container()->get(BotLogistics::class);
@@ -241,7 +315,10 @@ final class BotSmartTest extends GameTestCase
         $acted = $logistics->threats($this->ctx($bot), $this->settings(['fleetsave_chance' => 100]), $personality, time());
         $this->assertSame(1, $acted, json_encode($this->log((int) $bot['id'])));
         $this->assertStringContainsString('likely stronger', $this->log((int) $bot['id'])['threat'] ?? 'no threat logged');
-        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Transport->value], 'c'));
+        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Transport->value,
+        ], 'c'));
         $this->assertNotEmpty($personality['_fs']['seen'], 'the fleet is judged once');
         $this->assertSame(0, $logistics->threats($this->ctx($bot), $this->settings(['fleetsave_chance' => 100]), $personality, time()), 'not judged twice');
     }
@@ -316,7 +393,10 @@ final class BotSmartTest extends GameTestCase
         $expeditions = self::container()->get(BotExpeditions::class);
         $now = time();
         $id = $this->attackerFleetRow($bot, $a, [203 => 4]);
-        $personality = ['_expo' => ['fleets' => [$id => ['ships' => [203 => 10], 'at' => $now]]]];
+        $personality = ['_expo' => ['fleets' => [$id => [
+            'ships' => [203 => 10],
+            'at'    => $now,
+        ]]]];
 
         $expeditions->settle(['user_id' => $bot['id'], 'universe' => 1], $personality, $now);
         $this->assertArrayNotHasKey($id, $personality['_expo']['fleets']);
@@ -325,7 +405,10 @@ final class BotSmartTest extends GameTestCase
         $this->assertStringContainsString('lost 60 %', $this->log((int) $bot['id'])['expo_result']);
 
         $fine = $this->attackerFleetRow($bot, $a, [203 => 10]);
-        $other = ['_expo' => ['fleets' => [$fine => ['ships' => [203 => 10], 'at' => $now]]]];
+        $other = ['_expo' => ['fleets' => [$fine => [
+            'ships' => [203 => 10],
+            'at'    => $now,
+        ]]]];
         $expeditions->settle(['user_id' => $bot['id'], 'universe' => 1], $other, $now);
         $this->assertArrayNotHasKey('mult', $other['_expo'], 'no loss, no caution');
     }
@@ -361,7 +444,10 @@ final class BotSmartTest extends GameTestCase
             $now - 50,
             $now + 1000,
         );
-        $this->db->update('UPDATE %%FLEETS%% SET status = :s WHERE id = :id;', [':s' => FLEET_RETURN, ':id' => $id]);
+        $this->db->update('UPDATE %%FLEETS%% SET status = :s WHERE id = :id;', [
+            ':s'  => FLEET_RETURN,
+            ':id' => $id,
+        ]);
 
         return (int) $id;
     }
@@ -399,7 +485,11 @@ final class BotSmartTest extends GameTestCase
         $this->assertGreaterThan($d['noob']['settings']['fleetsave_chance'], $d['lunatic']['settings']['fleetsave_chance']);
         $this->assertGreaterThan($d['noob']['settings']['saving_discipline'], $d['lunatic']['settings']['saving_discipline']);
         $this->assertSame(2, $d['lunatic']['settings']['expedition_slots']);
-        $n = $profiles->normalizeSettings(['fleetsave_chance' => 500, 'saving_discipline' => -4, 'expedition_slots' => 99]);
+        $n = $profiles->normalizeSettings([
+            'fleetsave_chance'  => 500,
+            'saving_discipline' => -4,
+            'expedition_slots'  => 99,
+        ]);
         $this->assertSame([100, 0, 5], [$n['fleetsave_chance'], $n['saving_discipline'], $n['expedition_slots']]);
     }
 

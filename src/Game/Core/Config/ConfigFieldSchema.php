@@ -36,8 +36,8 @@ class ConfigFieldSchema
      *                         loaded into it when none is set yet, as before)
      */
     public function __construct(
-        string $config_type,
-        private Singleton $state,
+        string                                $config_type,
+        private Singleton                     $state,
         private \App\Game\Core\ConfigRegistry $configs,
     ) {
         if ($config_type === self::CONFIG_TYPE_BASIC) {

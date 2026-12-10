@@ -62,14 +62,14 @@ class ConfigUniController extends AbstractAdminController
 
         // Selector Options + Config Values
         return $this->render('admin/ConfigUni.html.twig', [
-            'configValues' => $configValues,
-            'configSchema' => $schema->getSchema(),
+            'configValues'      => $configValues,
+            'configSchema'      => $schema->getSchema(),
             'flightTimePreview' => [
-                'shipSpeed' => 45000,
-                'speedFactor' => 10,
-                'gameSpeed' => 1,
+                'shipSpeed'        => 45000,
+                'speedFactor'      => 10,
+                'gameSpeed'        => 1,
                 'fleetSpeedFactor' => 1,
-                'minDuration' => MIN_FLEET_TIME,
+                'minDuration'      => MIN_FLEET_TIME,
             ],
         ]);
     }
@@ -186,7 +186,7 @@ class ConfigUniController extends AbstractAdminController
             $db->update('UPDATE %%PLANETS%% SET `b_building` = `b_building` + :delta, `b_building_id` = :queue WHERE `id` = :id;', [
                 ':delta' => $delta,
                 ':queue' => StoredData::encode($queue),
-                ':id' => $planet['id'],
+                ':id'    => $planet['id'],
             ]);
         }
 
@@ -200,7 +200,7 @@ class ConfigUniController extends AbstractAdminController
             $db->update('UPDATE %%USERS%% SET `b_tech` = `b_tech` + :delta, `b_tech_queue` = :queue WHERE `id` = :id;', [
                 ':delta' => $delta,
                 ':queue' => StoredData::encode($queue),
-                ':id' => $user['id'],
+                ':id'    => $user['id'],
             ]);
         }
     }

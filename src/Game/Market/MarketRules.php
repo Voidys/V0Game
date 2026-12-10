@@ -20,9 +20,9 @@ class MarketRules
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -53,12 +53,12 @@ class MarketRules
         if ($USER['urlaubs_modus'] == 1) {
             return [
                 'buyable' => false,
-                'reason' => $LNG['fa_vacation_mode_current'],
+                'reason'  => $LNG['fa_vacation_mode_current'],
             ];
         }
         return [
             'buyable' => true,
-            'reason' => '',
+            'reason'  => '',
         ];
     }
 
@@ -84,7 +84,7 @@ class MarketRules
         if (($visibility == 2 && $level == 5) || $blocked['block_trade'] || $blockedInverse['block_trade']) {
             return [
                 'buyable' => false,
-                'reason' => $LNG['market_buyable_no_enemies'],
+                'reason'  => $LNG['market_buyable_no_enemies'],
             ];
         }
 
@@ -93,13 +93,13 @@ class MarketRules
         if ($visibility == 1 && !$buddy && !$sameAlliance && ($level == null || ($level > 3 && $level != 6))) {
             return [
                 'buyable' => false,
-                'reason' => $LNG['market_buyable_only_trade_partners'],
+                'reason'  => $LNG['market_buyable_only_trade_partners'],
             ];
         }
 
         return [
             'buyable' => true,
-            'reason' => '',
+            'reason'  => '',
         ];
     }
 
@@ -127,8 +127,8 @@ class MarketRules
             return $pMarket->isFleetPush($fleet, $ask, $seller, $buyer);
         } else {
             $offerArray = [
-                'metal' => $fleetsRow['resource_metal'],
-                'crystal' => $fleetsRow['resource_crystal'],
+                'metal'     => $fleetsRow['resource_metal'],
+                'crystal'   => $fleetsRow['resource_crystal'],
                 'deuterium' => $fleetsRow['resource_deuterium'],
             ];
 
@@ -161,9 +161,9 @@ class MarketRules
         }
 
         return [
-            'id' => (int) $offerType,
+            'id'     => (int) $offerType,
             'amount' => $offerAmount,
-            'name' => $resourceNames[$offerType] ?? ' ',
+            'name'   => $resourceNames[$offerType] ?? ' ',
         ];
     }
 }

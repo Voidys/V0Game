@@ -24,9 +24,9 @@ class AllianceRankService
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database           $db,
+        protected        ConfigRegistry     $configs,
+        protected        Singleton          $state,
         private readonly AllianceRepository $repository,
     ) {}
 
@@ -64,9 +64,9 @@ class AllianceRankService
         }
 
         return [
-            'rankList' => $rankList,
+            'rankList'        => $rankList,
             'changeableRanks' => $changeableRanks,
-            'availableRanks' => $availableRanks,
+            'availableRanks'  => $availableRanks,
         ];
     }
 
@@ -122,13 +122,13 @@ class AllianceRankService
         $sql = "DELETE FROM %%ALLIANCE_RANK%% WHERE rankID = :rankID AND allianceId = :allianceId;";
         $this->db->delete($sql, [
             ':allianceId' => $alliance['id'],
-            ':rankID' => $rankId,
+            ':rankID'     => $rankId,
         ]);
 
         $sql = "UPDATE %%USERS%% SET ally_rank_id = 0 WHERE ally_rank_id = :rankID AND ally_id = :allianceId;";
         $this->db->update($sql, [
             ':allianceId' => $alliance['id'],
-            ':rankID' => $rankId,
+            ':rankID'     => $rankId,
         ]);
     }
 
@@ -168,7 +168,10 @@ class AllianceRankService
                 }
             }
 
-            $this->db->updateRows('ALLIANCE_RANK', $values, ['rankID' => $rankId, 'allianceID' => $alliance['id']]);
+            $this->db->updateRows('ALLIANCE_RANK', $values, [
+                'rankID'     => $rankId,
+                'allianceID' => $alliance['id'],
+            ]);
         }
     }
 
@@ -232,8 +235,8 @@ class AllianceRankService
             $sql = 'UPDATE %%USERS%% SET ally_rank_id = :rankID WHERE id = :userId AND ally_id = :allianceId;';
             $this->db->update($sql, [
                 ':allianceId' => $alliance['id'],
-                ':rankID' => (int) $rankId,
-                ':userId' => (int) $userId,
+                ':rankID'     => (int) $rankId,
+                ':userId'     => (int) $userId,
             ]);
         }
     }

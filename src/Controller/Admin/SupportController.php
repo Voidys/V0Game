@@ -38,7 +38,7 @@ class SupportController extends AbstractAdminController
     {
         parent::construct();
 
-        $this->ticketObj    = new SupportTickets($this->db, $this->configs, $this->state);
+        $this->ticketObj = new SupportTickets($this->db, $this->configs, $this->state);
     }
 
     /**
@@ -63,7 +63,7 @@ class SupportController extends AbstractAdminController
 
         foreach ($ticketResult as $ticketRow) {
             $ticketRow['time'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $ticketRow['time'], $this->state->USER['timezone']);
-            $ticketList[$ticketRow['ticketID']]	= $ticketRow;
+            $ticketList[$ticketRow['ticketID']] = $ticketRow;
         }
 
         $categories = [
@@ -141,10 +141,10 @@ class SupportController extends AbstractAdminController
 
         if (isset($config->discord_tickets_hook) && !empty($config->discord_tickets_hook)) {
             $this->discord()->sendMessage($config->discord_tickets_hook, $title, [
-                'Universe' => $this->universe()->current(),
+                'Universe'  => $this->universe()->current(),
                 'Ticket-ID' => '[' . $ticketID . '](' . $this->routeUrl('admin_support_view', ['id' => $ticketID]) . ')',
-                'User' => $USER['username'] . ' (' . $USER['id'] . ')',
-                'Subject' => $subject,
+                'User'      => $USER['username'] . ' (' . $USER['id'] . ')',
+                'Subject'   => $subject,
             ] + $extra);
         }
     }
@@ -199,18 +199,18 @@ class SupportController extends AbstractAdminController
                 $ticket_status = $answerRow['status'];
             }
 
-            $answerRow['time']	= $this->viewHelpers()->formatDate($LNG['php_tdformat'], $answerRow['time'], $USER['timezone']);
+            $answerRow['time'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $answerRow['time'], $USER['timezone']);
 
-            $answerList[$answerRow['answerID']]	= $answerRow;
+            $answerList[$answerRow['answerID']] = $answerRow;
         }
 
         $categoryList = $this->ticketObj->getCategoryList();
 
         return $this->render('admin/page.ticket.view.html.twig', [
-            'ticketID'		=> $ticketID,
+            'ticketID'      => $ticketID,
             'ticket_status' => $ticket_status,
-            'categoryList'	=> $categoryList,
-            'answerList'	=> $answerList,
+            'categoryList'  => $categoryList,
+            'answerList'    => $answerList,
         ]);
     }
 }

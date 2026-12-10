@@ -14,7 +14,13 @@ namespace App\Game\Core;
 final class TechTree
 {
     /** category => id of the headline translation (tech[0] "Buildings", tech[100] "Research", ...) */
-    public const HEADLINES = ['build' => 0, 'tech' => 100, 'fleet' => 200, 'defense' => 400, 'missile' => 500];
+    public const HEADLINES = [
+        'build'   => 0,
+        'tech'    => 100,
+        'fleet'   => 200,
+        'defense' => 400,
+        'missile' => 500,
+    ];
 
     /** barycenter sweeps (down + up) applied to every tab */
     private const ORDER_PASSES = 4;
@@ -39,9 +45,9 @@ final class TechTree
                 continue;
             }
             $tabs[] = [
-                'group' => $group,
+                'group'    => $group,
                 'headline' => self::HEADLINES[$group] ?? 0,
-                'rows' => $this->rows($nodes, $ids),
+                'rows'     => $this->rows($nodes, $ids),
             ];
         }
 
@@ -63,14 +69,14 @@ final class TechTree
         foreach ($groups as $group => $ids) {
             foreach ($ids as $id) {
                 $nodes[$id] = [
-                    'id' => $id,
-                    'name' => $names[$id] ?? (string) $id,
-                    'group' => $group,
-                    'image' => 'gebaeude/' . $id . '.' . ($id >= 600 && $id <= 699 ? 'jpg' : 'gif'),
-                    'level' => (int) ($levels[$id] ?? 0),
+                    'id'           => $id,
+                    'name'         => $names[$id] ?? (string) $id,
+                    'group'        => $group,
+                    'image'        => 'gebaeude/' . $id . '.' . ($id >= 600 && $id <= 699 ? 'jpg' : 'gif'),
+                    'level'        => (int) ($levels[$id] ?? 0),
                     'requirements' => [],
-                    'status' => 'locked',
-                    'depth' => 0,
+                    'status'       => 'locked',
+                    'depth'        => 0,
                 ];
             }
         }
@@ -83,7 +89,12 @@ final class TechTree
                 $own = (int) ($levels[$requiredId] ?? 0);
                 $met = $own >= $needed;
                 $allMet = $allMet && $met;
-                $node['requirements'][] = ['id' => $requiredId, 'level' => (int) $needed, 'own' => $own, 'met' => $met];
+                $node['requirements'][] = [
+                    'id'    => $requiredId,
+                    'level' => (int) $needed,
+                    'own'   => $own,
+                    'met'   => $met,
+                ];
             }
             $node['status'] = $node['level'] > 0 ? 'owned' : ($allMet ? 'available' : 'locked');
         }

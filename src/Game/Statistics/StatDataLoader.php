@@ -15,8 +15,8 @@ class StatDataLoader
      */
     public function __construct(
         private readonly Database $db,
-        private readonly array $universes,
-        private readonly array $catalogs,
+        private readonly array    $universes,
+        private readonly array    $catalogs,
     ) {}
 
     /**
@@ -30,11 +30,11 @@ class StatDataLoader
     {
         $database = $this->db;
         $Return = [
-            'Planets' => [],
-            'Users' => [],
-            'Fleets' => [],
+            'Planets'  => [],
+            'Users'    => [],
+            'Fleets'   => [],
             'Alliance' => [],
-            'Honor' => [],
+            'Honor'    => [],
         ];
         foreach ($this->universes as $uni) {
             $Return['Fleets'] = array_replace($Return['Fleets'], $this->flyingShips($uni));

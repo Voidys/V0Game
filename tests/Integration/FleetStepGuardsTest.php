@@ -30,7 +30,11 @@ final class FleetStepGuardsTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     /**
@@ -62,14 +66,26 @@ final class FleetStepGuardsTest extends GameTestCase
     /** @return array<string, mixed> */
     private function prepared(): array
     {
-        return ['ownPlanet' => 0, 'time' => $this->state->runtime->timestamp, 'fleet' => [202 => 1], 'fleetRoom' => 5000, 'predefinedResources' => []];
+        return [
+            'ownPlanet'           => 0,
+            'time'                => $this->state->runtime->timestamp,
+            'fleet'               => [202 => 1],
+            'fleetRoom'           => 5000,
+            'predefinedResources' => [],
+        ];
     }
 
     public function testStepThreeByGetDoesNotSendAndKeepsTheToken(): void
     {
         [$user, $planet] = $this->createPlayer([], ['small_ship_cargo' => 5, 'deuterium' => 100000]);
         [, $target] = $this->createPlayer();
-        $input = ['token' => 'tok', 'mission' => Mission::Transport->value, 'metal' => 0, 'crystal' => 0, 'deuterium' => 0];
+        $input = [
+            'token'     => 'tok',
+            'mission'   => Mission::Transport->value,
+            'metal'     => 0,
+            'crystal'   => 0,
+            'deuterium' => 0,
+        ];
         $controller = $this->controller(FleetStep3Controller::class, $user, $planet, $input, 'GET');
         $session = $this->session($controller);
         $session->fleet = ['tok' => $this->prepared() + ['target' => $target['id']]];

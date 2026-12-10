@@ -20,9 +20,9 @@ class AllianceMemberLists
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database           $db,
+        protected        ConfigRegistry     $configs,
+        protected        Singleton          $state,
         private readonly AllianceRepository $repository,
     ) {}
 
@@ -57,7 +57,11 @@ class AllianceMemberLists
                 $online++;
             }
             if (count($top) < $limit) {
-                $top[] = ['id' => $row['id'], 'username' => $row['username'], 'onlinetime' => $minutes];
+                $top[] = [
+                    'id'         => $row['id'],
+                    'username'   => $row['username'],
+                    'onlinetime' => $minutes,
+                ];
             }
         }
 
@@ -116,16 +120,16 @@ class AllianceMemberLists
             }
 
             $memberList[$memberRow['id']] = [
-                'class' => $class,
-                'username' => $memberRow['username'],
-                'galaxy' => $memberRow['galaxy'],
-                'system' => $memberRow['system'],
-                'planet' => $memberRow['planet'],
+                'class'         => $class,
+                'username'      => $memberRow['username'],
+                'galaxy'        => $memberRow['galaxy'],
+                'system'        => $memberRow['system'],
+                'planet'        => $memberRow['planet'],
                 'register_time' => $memberRow['ally_register_time'],
-                'points' => $memberRow['total_points'],
-                'rankID' => $memberRow['ally_rank_id'],
-                'onlinetime' => $this->idleMinutes($memberRow),
-                'kickQuestion' => $LNG->format('al_kick_player', $memberRow['username']),
+                'points'        => $memberRow['total_points'],
+                'rankID'        => $memberRow['ally_rank_id'],
+                'onlinetime'    => $this->idleMinutes($memberRow),
+                'kickQuestion'  => $LNG->format('al_kick_player', $memberRow['username']),
             ];
         }
 
@@ -163,15 +167,15 @@ class AllianceMemberLists
         $LNG = $this->state->LNG;
 
         return [
-            'vacation' => $LNG['gl_short_vacation'],
-            'banned' => $LNG['gl_short_ban'],
-            'inactive' => $LNG['gl_short_inactive'],
+            'vacation'     => $LNG['gl_short_vacation'],
+            'banned'       => $LNG['gl_short_ban'],
+            'inactive'     => $LNG['gl_short_inactive'],
             'longinactive' => $LNG['gl_short_long_inactive'],
-            'noob' => $LNG['gl_short_newbie'],
-            'strong' => $LNG['gl_short_strong'],
-            'enemy' => $LNG['gl_short_enemy'],
-            'friend' => $LNG['gl_short_friend'],
-            'member' => $LNG['gl_short_member'],
+            'noob'         => $LNG['gl_short_newbie'],
+            'strong'       => $LNG['gl_short_strong'],
+            'enemy'        => $LNG['gl_short_enemy'],
+            'friend'       => $LNG['gl_short_friend'],
+            'member'       => $LNG['gl_short_member'],
         ];
     }
 
@@ -229,15 +233,15 @@ class AllianceMemberLists
             }
 
             $memberList[$memberRow['id']] = [
-                'class' => $class,
-                'username' => $memberRow['username'],
-                'galaxy' => $memberRow['galaxy'],
-                'system' => $memberRow['system'],
-                'planet' => $memberRow['planet'],
+                'class'         => $class,
+                'username'      => $memberRow['username'],
+                'galaxy'        => $memberRow['galaxy'],
+                'system'        => $memberRow['system'],
+                'planet'        => $memberRow['planet'],
                 'register_time' => $memberRow['ally_register_time'],
-                'points' => $memberRow['total_points'],
-                'rankName' => $rankName,
-                'onlinetime' => $this->idleMinutes($memberRow),
+                'points'        => $memberRow['total_points'],
+                'rankName'      => $rankName,
+                'onlinetime'    => $this->idleMinutes($memberRow),
             ];
         }
 
@@ -270,7 +274,7 @@ class AllianceMemberLists
             $this->state->USER += $this->db->selectSingle(
                 'SELECT total_points FROM %%STATPOINTS%% WHERE id_owner = :userId AND stat_type = :statType',
                 [
-                    ':userId' => $this->state->USER['id'],
+                    ':userId'   => $this->state->USER['id'],
                     ':statType' => 1,
                 ],
             ) ?: ['total_points' => 0];

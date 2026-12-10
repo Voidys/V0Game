@@ -52,9 +52,9 @@ class HofController extends AbstractLoginController
         }
 
         return $this->render('login/page.hof.default.html.twig', [
-            'universe' => $universe,
+            'universe'       => $universe,
             'universeSelect' => $universeSelect,
-            'hof' => $universe > 0 ? $this->hallOfFame->find($universe) : null,
+            'hof'            => $universe > 0 ? $this->hallOfFame->find($universe) : null,
         ]);
     }
 }

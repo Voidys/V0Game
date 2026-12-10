@@ -21,11 +21,11 @@ class AllianceApplicationService
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database           $db,
+        protected        ConfigRegistry     $configs,
+        protected        Singleton          $state,
         private readonly AllianceRepository $repository,
-        private readonly AllianceMessenger $messenger,
+        private readonly AllianceMessenger  $messenger,
     ) {}
 
     /**
@@ -53,20 +53,20 @@ class AllianceApplicationService
 				) DESC,ally_name ASC LIMIT 25;";
 
             $searchResult = $this->db->select($sql, [
-                ':universe' => $this->universe()->current(),
-                ':searchTextLike' => '%' . $searchText . '%',
+                ':universe'        => $this->universe()->current(),
+                ':searchTextLike'  => '%' . $searchText . '%',
                 ':searchTextEqual' => $searchText,
             ]);
         }
 
         foreach ($searchResult as $searchRow) {
             $searchList[] = [
-                'id' => $searchRow['id'],
-                'tag' => $searchRow['ally_tag'],
-                'members' => $searchRow['ally_members'],
-                'name' => $searchRow['ally_name'],
+                'id'         => $searchRow['id'],
+                'tag'        => $searchRow['ally_tag'],
+                'members'    => $searchRow['ally_members'],
+                'name'       => $searchRow['ally_name'],
                 'maxMembers' => $searchRow['ally_max_members'],
-                'open' => (int) $searchRow['ally_request_notallow'] === 0 && (int) $searchRow['ally_members'] < (int) $searchRow['ally_max_members'],
+                'open'       => (int) $searchRow['ally_request_notallow'] === 0 && (int) $searchRow['ally_members'] < (int) $searchRow['ally_max_members'],
             ];
         }
 
@@ -105,7 +105,7 @@ class AllianceApplicationService
             FROM %%ALLIANCE%% WHERE id = :allianceId AND ally_universe = :universe;";
         $allianceResult = $this->db->selectSingle($sql, [
             ':allianceId' => $allianceId,
-            ':universe' => $this->universe()->current(),
+            ':universe'   => $this->universe()->current(),
         ]);
 
         if (!$allianceResult) {
@@ -149,9 +149,9 @@ class AllianceApplicationService
 
         $this->db->insert($sql, [
             ':allianceId' => $allianceId,
-            ':text' => $text,
-            ':time' => $this->state->runtime->timestamp,
-            ':userId' => $this->state->USER['id'],
+            ':text'       => $text,
+            ':time'       => $this->state->runtime->timestamp,
+            ':userId'     => $this->state->USER['id'],
         ]);
 
         $this->messenger->applicationReceived($allianceId);
@@ -200,8 +200,8 @@ class AllianceApplicationService
         foreach ($applyResult as $applyRow) {
             $applyList[] = [
                 'username' => $applyRow['username'],
-                'id' => $applyRow['applyID'],
-                'time' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $applyRow['time'], $USER['timezone']),
+                'id'       => $applyRow['applyID'],
+                'time'     => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $applyRow['time'], $USER['timezone']),
             ];
         }
 
@@ -222,7 +222,7 @@ class AllianceApplicationService
             WHERE applyID = :applyID AND r.allianceId = :allianceId;';
 
         return $this->db->selectSingle($sql, [
-            ':applyID' => $applyId,
+            ':applyID'    => $applyId,
             ':allianceId' => $alliance['id'],
         ]) ?: null;
     }
@@ -249,7 +249,7 @@ class AllianceApplicationService
 
         $sql = "SELECT userId FROM %%ALLIANCE_REQUEST%% WHERE applyID = :applyID AND allianceId = :allianceId;";
         $userId = $db->selectSingle($sql, [
-            ':applyID' => $applyID,
+            ':applyID'    => $applyID,
             ':allianceId' => $alliance['id'],
         ], 'userId');
 
@@ -336,14 +336,14 @@ class AllianceApplicationService
             WHERE id = :userId;";
         $db->update($sql, [
             ':allianceId' => $alliance['id'],
-            ':time' => $this->state->runtime->timestamp,
-            ':userId' => $userId,
+            ':time'       => $this->state->runtime->timestamp,
+            ':userId'     => $userId,
         ]);
 
         $sql = "UPDATE %%STATPOINTS%% SET id_ally = :allianceId WHERE id_owner = :userId AND stat_type = 1;";
         $db->update($sql, [
             ':allianceId' => $alliance['id'],
-            ':userId' => $userId,
+            ':userId'     => $userId,
         ]);
 
         $sql = "UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :allianceId;";
@@ -403,11 +403,11 @@ class AllianceApplicationService
             'realdestory'   => $LNG->format('pl_destroy_real', $player_data['username']),
             ...$this->rankingRows($view, $total_data, $tech_data, $build_data, $def_data, $fleet_data),
             ...$this->battleRows($view, $battle_stats, $units, $real_units),
-            'showBuild'     => $showBuild,
-            'showTech'      => $showTech,
-            'showDef'       => $showDef,
-            'showFleet'     => $showFleet,
-            'showBattle'    => $showBattle,
+            'showBuild'  => $showBuild,
+            'showTech'   => $showTech,
+            'showDef'    => $showDef,
+            'showFleet'  => $showFleet,
+            'showBattle' => $showBattle,
         ];
     }
 
@@ -477,7 +477,7 @@ class AllianceApplicationService
     {
         $sql = "DELETE FROM %%ALLIANCE_REQUEST%% WHERE applyID = :applyID AND allianceId = :allianceId";
         $this->db->delete($sql, [
-            ':applyID' => $applyID,
+            ':applyID'    => $applyID,
             ':allianceId' => $alliance['id'],
         ]);
     }

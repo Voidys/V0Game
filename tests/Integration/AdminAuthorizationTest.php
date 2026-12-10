@@ -146,7 +146,10 @@ final class AdminAuthorizationTest extends GameTestCase
 
     public function testRightsPageIsAdminOnly(): void
     {
-        [$mod] = $this->createPlayer(['authlevel' => AuthLevel::Operator->value, 'rights' => '{"ShowRightsPage":1}']);
+        [$mod] = $this->createPlayer([
+            'authlevel' => AuthLevel::Operator->value,
+            'rights'    => '{"ShowRightsPage":1}',
+        ]);
         $this->asUser($mod);
         $controller = (new RightsController())->withGameServices($this->db, $this->configs, $this->state);
 
@@ -182,7 +185,15 @@ final class AdminAuthorizationTest extends GameTestCase
     public function testCreatorNeverGivesAHigherLevelThanTheCreators(): void
     {
         [$mod] = $this->createPlayer(['authlevel' => AuthLevel::Moderator->value]);
-        $this->asUser($mod, ['name' => 'evilnew', 'password' => 'secret12', 'password2' => 'secret12', 'email' => 'evilnew@example.com', 'email2' => 'evilnew@example.com', 'authlevel' => AuthLevel::Admin->value, 'lang' => 'en']);
+        $this->asUser($mod, [
+            'name'      => 'evilnew',
+            'password'  => 'secret12',
+            'password2' => 'secret12',
+            'email'     => 'evilnew@example.com',
+            'email2'    => 'evilnew@example.com',
+            'authlevel' => AuthLevel::Admin->value,
+            'lang'      => 'en',
+        ]);
         $responder = new ClosureAdminResponder(
             static function (): never {
                 throw new EndOfRequest();

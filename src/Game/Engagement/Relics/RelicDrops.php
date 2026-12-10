@@ -20,8 +20,8 @@ final class RelicDrops extends EngagementFeature
     /** source => [how the rarity setting is used, default chance in percent] */
     private const SOURCES = [
         'mothership' => ['min', 100],
-        'story' => ['min', 50],
-        'season' => ['fixed', 100],
+        'story'      => ['min', 50],
+        'season'     => ['fixed', 100],
     ];
 
     private const DEFAULT_RARITY = ['mothership' => 2, 'story' => 0, 'season' => 3];

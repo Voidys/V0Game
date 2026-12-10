@@ -21,28 +21,28 @@ final class BasicLegalFields
         return [
             'legal' => [
                 'privacy_region' => [
-                    'type' => ConfigFieldSchema::TYPE_SELECT,
+                    'type'      => ConfigFieldSchema::TYPE_SELECT,
                     'transform' => 'string',
-                    'options' => [
-                        'eu' => $LNG['se_privacy_region_sel']['eu'],
+                    'options'   => [
+                        'eu'    => $LNG['se_privacy_region_sel']['eu'],
                         'other' => $LNG['se_privacy_region_sel']['other'],
                     ],
                     'default' => 'eu',
                 ],
                 'rules_default' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => true,
+                    'default'   => true,
                 ],
                 'cookie_consent' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => false,
+                    'default'   => false,
                 ],
                 'board_enabled' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => true,
+                    'default'   => true,
                 ],
             ],
         ];

@@ -45,17 +45,17 @@ class AbuseReportController extends AbstractAdminController
         unset($row);
 
         return $this->render('admin/AbuseReportPage.html.twig', [
-            'report' => $report,
-            'days' => $report['days'],
-            'minTransfer' => AbuseReportQuery::MIN_TRANSFER_VALUE,
-            'returnShare' => (int) round(AbuseReportQuery::MAX_RETURN_SHARE * 100),
-            'minTrades' => AbuseReportQuery::MIN_REPEATED_TRADES,
-            'outlierPercent' => (int) round((AbuseReportQuery::TRADE_OUTLIER_RATIO - 1) * 100),
-            'graphDays' => AbuseReportQuery::GRAPH_DAYS,
-            'graphMinValue' => AbuseReportQuery::GRAPH_MIN_VALUE_FACTOR * AbuseReportQuery::MIN_TRANSFER_VALUE,
-            'graphMinFlows' => AbuseReportQuery::GRAPH_MIN_FLOWS,
+            'report'           => $report,
+            'days'             => $report['days'],
+            'minTransfer'      => AbuseReportQuery::MIN_TRANSFER_VALUE,
+            'returnShare'      => (int) round(AbuseReportQuery::MAX_RETURN_SHARE * 100),
+            'minTrades'        => AbuseReportQuery::MIN_REPEATED_TRADES,
+            'outlierPercent'   => (int) round((AbuseReportQuery::TRADE_OUTLIER_RATIO - 1) * 100),
+            'graphDays'        => AbuseReportQuery::GRAPH_DAYS,
+            'graphMinValue'    => AbuseReportQuery::GRAPH_MIN_VALUE_FACTOR * AbuseReportQuery::MIN_TRANSFER_VALUE,
+            'graphMinFlows'    => AbuseReportQuery::GRAPH_MIN_FLOWS,
             'graphMaxClusters' => AbuseReportQuery::GRAPH_MAX_CLUSTERS,
-            'maxDays' => AbuseReportQuery::MAX_DAYS,
+            'maxDays'          => AbuseReportQuery::MAX_DAYS,
         ]);
     }
 }

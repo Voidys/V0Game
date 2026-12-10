@@ -47,11 +47,11 @@ class BountiesController extends AbstractGameController
         }
 
         return $this->render('game/page.bounties.default.html.twig', [
-            'open' => array_map(fn(array $row): array => $this->row($row, $now, true), $feature->openList($universe, $now, (int) $USER['id'])),
-            'mine' => array_map(fn(array $row): array => $this->row($row, $now, false), $feature->placedBy((int) $USER['id'])),
-            'notice' => $notice,
+            'open'       => array_map(fn(array $row): array => $this->row($row, $now, true), $feature->openList($universe, $now, (int) $USER['id'])),
+            'mine'       => array_map(fn(array $row): array => $this->row($row, $now, false), $feature->placedBy((int) $USER['id'])),
+            'notice'     => $notice,
             'feePercent' => (int) $feature->option($universe, 'bounty_fee_percent'),
-            'minTotal' => (int) $feature->option($universe, 'bounty_min_total'),
+            'minTotal'   => (int) $feature->option($universe, 'bounty_min_total'),
             'planetName' => $this->state->PLANET['name'],
         ]);
     }
@@ -92,17 +92,17 @@ class BountiesController extends AbstractGameController
     private function row(array $row, int $now, bool $open): array
     {
         return [
-            'id' => (int) $row['id'],
-            'target' => $row['target_name'],
-            'metal' => (int) $row['metal'],
-            'crystal' => (int) $row['crystal'],
+            'id'        => (int) $row['id'],
+            'target'    => $row['target_name'],
+            'metal'     => (int) $row['metal'],
+            'crystal'   => (int) $row['crystal'],
             'deuterium' => (int) $row['deuterium'],
-            'total' => (int) $row['metal'] + (int) $row['crystal'] + (int) $row['deuterium'],
-            'required' => (int) ceil((float) $row['required_value']),
-            'progress' => $open ? (int) floor((float) $row['my_credit']) : 0,
-            'expires' => $this->viewHelpers()->formatDate($this->state->LNG['php_tdformat'], (int) $row['expires_at'], $this->state->USER['timezone']),
-            'status' => $row['status'],
-            'left' => max(0, (int) $row['expires_at'] - $now),
+            'total'     => (int) $row['metal'] + (int) $row['crystal'] + (int) $row['deuterium'],
+            'required'  => (int) ceil((float) $row['required_value']),
+            'progress'  => $open ? (int) floor((float) $row['my_credit']) : 0,
+            'expires'   => $this->viewHelpers()->formatDate($this->state->LNG['php_tdformat'], (int) $row['expires_at'], $this->state->USER['timezone']),
+            'status'    => $row['status'],
+            'left'      => max(0, (int) $row['expires_at'] - $now),
         ];
     }
 }

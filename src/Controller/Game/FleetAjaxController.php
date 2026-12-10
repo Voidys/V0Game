@@ -326,7 +326,7 @@ class FleetAjaxController extends AbstractGameController
 
         try {
             $this->state->USER += $db->selectSingle($sql, [
-                ':userId' => $this->state->USER['id'],
+                ':userId'   => $this->state->USER['id'],
                 ':statType' => 1,
             ]) ?: ['total_points' => 0];
         } catch (Exception $exception) {
@@ -421,8 +421,8 @@ class FleetAjaxController extends AbstractGameController
     private function markSenderOutlaw(): void
     {
         $this->db->update('UPDATE %%USERS%% SET outlaw_time = :outlawTime WHERE id = :userId;', [
-            ':outlawTime'   => $this->state->runtime->timestamp,
-            ':userId'       => $this->state->USER['id'],
+            ':outlawTime' => $this->state->runtime->timestamp,
+            ':userId'     => $this->state->USER['id'],
         ]);
         (new AdvancedStatsHandler($this->db, $this->configs, $this->state))->increment($this->state->USER['id'], AdvancedStatsEnum::OUTLAW_ACTIVATIONS);
     }
@@ -541,7 +541,13 @@ class FleetAjaxController extends AbstractGameController
             if ($npc !== null) {
                 $fits = $npc['npc_kind'] === NpcTargets::KIND_DERELICT ? $mission == Mission::PiratebaseRecycling->value : $mission == Mission::PiratebaseSpy->value;
 
-                return $fits ? ['id_owner' => 0, 'galaxy' => $npc['galaxy'], 'system' => $npc['system'], 'planet' => $npc['planet'], 'planet_type' => $npc['planet_type']] : [];
+                return $fits ? [
+                    'id_owner'    => 0,
+                    'galaxy'      => $npc['galaxy'],
+                    'system'      => $npc['system'],
+                    'planet'      => $npc['planet'],
+                    'planet_type' => $npc['planet_type'],
+                ] : [];
             }
             $config = $this->configs->get();
             $planet = $config->max_planets + 3;

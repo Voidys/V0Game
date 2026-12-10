@@ -32,10 +32,10 @@ final class ContentSecurityPolicy
 
     /** controller namespace segment => area name */
     private const AREAS = [
-        'Game' => 'game',
-        'Login' => 'login',
+        'Game'    => 'game',
+        'Login'   => 'login',
         'Account' => 'account',
-        'Admin' => 'admin',
+        'Admin'   => 'admin',
     ];
 
     /**
@@ -48,8 +48,8 @@ final class ContentSecurityPolicy
 
     /** @param list<string> $enforcedAreas areas that are enforced when the mode is "enforce" */
     public function __construct(
-        private readonly string $mode = self::MODE_ENFORCE,
-        private readonly array $enforcedAreas = ['game', 'login', 'account', 'admin', 'install'],
+        private readonly string $mode          = self::MODE_ENFORCE,
+        private readonly array  $enforcedAreas = ['game', 'login', 'account', 'admin', 'install'],
     ) {}
 
     /**
@@ -61,16 +61,16 @@ final class ContentSecurityPolicy
     public function build(string $nonce, array $features = [], array $extraSources = []): string
     {
         $directives = [
-            'default-src' => ["'self'"],
-            'script-src' => ["'self'", "'nonce-" . $nonce . "'"],
-            'style-src' => ["'self'", "'unsafe-inline'"],
-            'img-src' => ["'self'", 'data:', 'https:'],
-            'connect-src' => ["'self'"],
-            'font-src' => ["'self'"],
+            'default-src'     => ["'self'"],
+            'script-src'      => ["'self'", "'nonce-" . $nonce . "'"],
+            'style-src'       => ["'self'", "'unsafe-inline'"],
+            'img-src'         => ["'self'", 'data:', 'https:'],
+            'connect-src'     => ["'self'"],
+            'font-src'        => ["'self'"],
             'frame-ancestors' => ["'self'"],
-            'base-uri' => ["'self'"],
-            'form-action' => ["'self'"],
-            'object-src' => ["'none'"],
+            'base-uri'        => ["'self'"],
+            'form-action'     => ["'self'"],
+            'object-src'      => ["'none'"],
         ];
         foreach ($features as $feature) {
             // @phpstan-ignore foreach.emptyArray, nullCoalesce.offset (FEATURES is empty at the moment, the mechanism stays)

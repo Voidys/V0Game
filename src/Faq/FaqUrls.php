@@ -21,10 +21,10 @@ class FaqUrls
 
     public function __construct(
         private readonly UrlGeneratorInterface $router,
-        private readonly RequestStack $requests,
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly RequestStack          $requests,
+        private readonly Database              $db,
+        private readonly ConfigRegistry        $configs,
+        private readonly Singleton             $state,
     ) {}
 
     /** The game-side FAQ service of this request. */

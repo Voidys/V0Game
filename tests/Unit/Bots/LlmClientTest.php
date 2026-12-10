@@ -76,7 +76,13 @@ final class LlmClientTest extends TestCase
 
     public function testClaudeRequestShapeAndResponse(): void
     {
-        $client = $this->client('claude', new MockResponse(json_encode(['content' => [['type' => 'text', 'text' => 'a'], ['type' => 'text', 'text' => 'b']]])));
+        $client = $this->client('claude', new MockResponse(json_encode(['content' => [[
+            'type' => 'text',
+            'text' => 'a',
+        ], [
+            'type' => 'text',
+            'text' => 'b',
+        ]]])));
 
         self::assertSame('ab', $client->complete('sys', 'prompt', 50));
         self::assertSame('https://api.anthropic.com/v1/messages', $this->requests[0]['url']);

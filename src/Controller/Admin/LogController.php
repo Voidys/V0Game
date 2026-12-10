@@ -148,19 +148,19 @@ class LogController extends AbstractAdminController
         $this->collectNestedLogRows($LogArray, $Wrapper, $conf_before, $conf_after);
 
         return $this->render('admin/LogDetail.html.twig', [
-            'LogArray'     => $LogArray,
-            'admin'        => $result['admin_username'],
-            'target'       => $result['universe'],
-            'id'           => $result['id'],
-            'time'         => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $result['time'], $USER['timezone']),
-            'log_info'     => $LNG['log_info'],
-            'log_admin'    => $LNG['log_admin'],
-            'log_time'     => $LNG['log_time'],
-            'log_target'   => $LNG['log_universe'],
-            'log_id'       => $LNG['log_id'],
-            'log_element'  => $LNG['log_element'],
-            'log_old'      => $LNG['log_old'],
-            'log_new'      => $LNG['log_new'],
+            'LogArray'    => $LogArray,
+            'admin'       => $result['admin_username'],
+            'target'      => $result['universe'],
+            'id'          => $result['id'],
+            'time'        => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $result['time'], $USER['timezone']),
+            'log_info'    => $LNG['log_info'],
+            'log_admin'   => $LNG['log_admin'],
+            'log_time'    => $LNG['log_time'],
+            'log_target'  => $LNG['log_universe'],
+            'log_id'      => $LNG['log_id'],
+            'log_element' => $LNG['log_element'],
+            'log_old'     => $LNG['log_old'],
+            'log_new'     => $LNG['log_new'],
         ]);
     }
 
@@ -361,7 +361,7 @@ class LogController extends AbstractAdminController
                 'target_uni' => $LogRow['universe'],
                 'target'     => '[' . $LogRow['target_galaxy'] . ':' . $LogRow['target_system'] . ':'
                     . $LogRow['target_planet'] . '] -> ' . $LogRow['target_username'],
-                'time'       => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $LogRow['time'], $USER['timezone']),
+                'time' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $LogRow['time'], $USER['timezone']),
             ];
         }
 

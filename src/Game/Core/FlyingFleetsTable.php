@@ -33,21 +33,21 @@ class FlyingFleetsTable
 
     /** css style name of a mission (prefixed with own/hostile for the popup links and coordinates) */
     private const MISSION_STYLES = [
-        Mission::Attack->value => 'attack',
-        Mission::Acs->value => 'federation',
-        Mission::Transport->value => 'transport',
-        Mission::Station->value => 'deploy',
-        Mission::Hold->value => 'hold',
-        Mission::Spy->value => 'espionage',
-        Mission::Colonisation->value => 'colony',
-        Mission::Recycling->value => 'harvest',
-        Mission::Destruction->value => 'destroy',
-        Mission::Missile->value => 'missile',
-        Mission::Expedition->value => 'transport',
-        Mission::Trade->value => 'transport',
-        Mission::Transfer->value => 'transport',
-        Mission::PiratebaseAttack->value => 'attack',
-        Mission::PiratebaseSpy->value => 'espionage',
+        Mission::Attack->value              => 'attack',
+        Mission::Acs->value                 => 'federation',
+        Mission::Transport->value           => 'transport',
+        Mission::Station->value             => 'deploy',
+        Mission::Hold->value                => 'hold',
+        Mission::Spy->value                 => 'espionage',
+        Mission::Colonisation->value        => 'colony',
+        Mission::Recycling->value           => 'harvest',
+        Mission::Destruction->value         => 'destroy',
+        Mission::Missile->value             => 'missile',
+        Mission::Expedition->value          => 'transport',
+        Mission::Trade->value               => 'transport',
+        Mission::Transfer->value            => 'transport',
+        Mission::PiratebaseAttack->value    => 'attack',
+        Mission::PiratebaseSpy->value       => 'espionage',
         Mission::PiratebaseRecycling->value => 'harvest',
     ];
 
@@ -57,9 +57,9 @@ class FlyingFleetsTable
     protected string $missions = '';
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     public function setUser(int $userId): void
@@ -138,8 +138,8 @@ class FlyingFleetsTable
                 ':return'   => FLEET_RETURN,
             ];
         } elseif ($acsID > 0) {
-            $where  = 'fleet.`group` = :acsId';
-            $param = [':acsId'    => $acsID];
+            $where = 'fleet.`group` = :acsId';
+            $param = [':acsId' => $acsID];
         } elseif ($this->missions) {
             $where = '(fleet.`owner` = :userId OR (fleet.`target_owner` = :userId AND fleet.`mission` != :rec AND fleet.`mission` != :trade))'
                 . ' AND fleet.`mission` IN (:missions)';
@@ -150,11 +150,11 @@ class FlyingFleetsTable
                 ':trade'    => Mission::Trade->value,
             ];
         } else {
-            $where  = 'fleet.`owner` = :userId OR (fleet.`target_owner` = :userId AND fleet.`mission` != :rec AND fleet.`mission` != :trade)';
+            $where = 'fleet.`owner` = :userId OR (fleet.`target_owner` = :userId AND fleet.`mission` != :rec AND fleet.`mission` != :trade)';
             $param = [
-                ':userId'   => $this->userId,
-                ':rec'      => Mission::Recycling->value,
-                ':trade'    => Mission::Trade->value,
+                ':userId' => $this->userId,
+                ':rec'    => Mission::Recycling->value,
+                ':trade'  => Mission::Trade->value,
             ];
         }
 
@@ -170,9 +170,9 @@ class FlyingFleetsTable
      */
     public function renderTable(bool $isPhalanx = false): array
     {
-        $fleetResult            = $this->getFleets();
-        $ACSDone                = [];
-        $FleetData              = [];
+        $fleetResult = $this->getFleets();
+        $ACSDone = [];
+        $FleetData = [];
 
         $phalanxLogID = $isPhalanx ? $this->logPhalanxScan() : 0;
 
@@ -203,11 +203,11 @@ class FlyingFleetsTable
             VALUES (:owner, :planet_id, :target, :designatedPlanetID, :timestamp);';
 
         $db->insert($sql, [
-            ':owner'                => $USER['id'],
-            ':planet_id'            => $PLANET['id'],
-            ':target'               => $this->userId,
-            ':designatedPlanetID'   => $this->planetId,
-            ':timestamp'            => $this->state->runtime->timestamp,
+            ':owner'              => $USER['id'],
+            ':planet_id'          => $PLANET['id'],
+            ':target'             => $this->userId,
+            ':designatedPlanetID' => $this->planetId,
+            ':timestamp'          => $this->state->runtime->timestamp,
         ]);
 
         return $db->lastInsertId();
@@ -235,19 +235,19 @@ class FlyingFleetsTable
 
         return [
             // built from translations, numbers and the escaped player name: trusted markup
-            'text'          => new \Twig\Markup($EventString, 'UTF-8'),
-            'returntime'    => $Time,
-            'resttime'      => $Rest,
+            'text'       => new \Twig\Markup($EventString, 'UTF-8'),
+            'returntime' => $Time,
+            'resttime'   => $Rest,
             // someone else's fleet heading for one of the viewer's planets with a hostile mission (attack, ACS attack, spy, destroy, missile)
-            'hostile'       => $FleetState == 0 && $fleetRow['owner'] != $this->userId && $fleetRow['target_owner'] == $this->userId && in_array((int) $fleetRow['mission'], [1, 2, 6, 9, 10], true),
+            'hostile' => $FleetState == 0 && $fleetRow['owner'] != $this->userId && $fleetRow['target_owner'] == $this->userId && in_array((int) $fleetRow['mission'], [1, 2, 6, 9, 10], true),
             // structured facts for the live event feed (LiveEventsPayload)
-            'id'            => (int) $fleetRow['id'],
-            'mission'       => (int) $fleetRow['mission'],
-            'returning'     => $FleetState == 1,
-            'own'           => $fleetRow['owner'] == $this->userId,
-            'cssClass'      => preg_match('/^<span class="([A-Za-z0-9_ -]*)">/', $EventString, $m) ? $m[1] : '',
-            'origin'        => $this->eventEndpoint($fleetRow, 'start', 'own_planetname'),
-            'target'        => $this->eventEndpoint($fleetRow, 'end', 'target_planetname'),
+            'id'        => (int) $fleetRow['id'],
+            'mission'   => (int) $fleetRow['mission'],
+            'returning' => $FleetState == 1,
+            'own'       => $fleetRow['owner'] == $this->userId,
+            'cssClass'  => preg_match('/^<span class="([A-Za-z0-9_ -]*)">/', $EventString, $m) ? $m[1] : '',
+            'origin'    => $this->eventEndpoint($fleetRow, 'start', 'own_planetname'),
+            'target'    => $this->eventEndpoint($fleetRow, 'end', 'target_planetname'),
         ];
     }
 
@@ -261,7 +261,7 @@ class FlyingFleetsTable
     public function getEventData(array $fleetRow, int $Status): array
     {
         $LNG = $this->state->LNG;
-        $Owner          = $fleetRow['owner'] == $this->userId;
+        $Owner = $fleetRow['owner'] == $this->userId;
         $friendly = !$Owner && $fleetRow['target_owner'] != $this->userId;
 
         $MissionType = $fleetRow['mission'];
@@ -302,7 +302,7 @@ class FlyingFleetsTable
 
         $Time = $this->eventTimestamp($fleetRow, $Status);
 
-        $Rest   = $Time - $this->state->runtime->timestamp;
+        $Rest = $Time - $this->state->runtime->timestamp;
         return [$Rest, $EventString, $Time];
     }
 
@@ -473,11 +473,11 @@ class FlyingFleetsTable
             );
         } else {
             if ($Status == FLEET_HOLD) {
-                $Message    = 'cff_mission_target_stay';
+                $Message = 'cff_mission_target_stay';
             } elseif (in_array($MissionType, $GoodMissions)) {
-                $Message    = 'cff_mission_target_good';
+                $Message = 'cff_mission_target_good';
             } else {
-                $Message    = 'cff_mission_target_bad';
+                $Message = 'cff_mission_target_bad';
             }
 
             $EventString = $LNG->format(
@@ -509,7 +509,7 @@ class FlyingFleetsTable
 
         if ($Owner == true) {
             if ($Status == FLEET_OUTWARD) {
-                $EventString  = $LNG->format(
+                $EventString = $LNG->format(
                     $textKey('cff_mission_own_0'),
                     $FleetContent,
                     $StartType,
@@ -521,7 +521,7 @@ class FlyingFleetsTable
                     $FleetCapacity,
                 );
             } elseif ($Status == FLEET_RETURN) {
-                $EventString  = $LNG->format(
+                $EventString = $LNG->format(
                     $textKey('cff_mission_own_1'),
                     $FleetContent,
                     $TargetType,
@@ -533,7 +533,7 @@ class FlyingFleetsTable
                     $FleetCapacity,
                 );
             } else {
-                $EventString  = $LNG->format(
+                $EventString = $LNG->format(
                     $textKey('cff_mission_own_2'),
                     $FleetContent,
                     $StartType,
@@ -620,7 +620,7 @@ class FlyingFleetsTable
     private function createFleetPopupedMissionLink(array $fleetRow, string $Texte, string $FleetType): string
     {
         $LNG = $this->state->LNG;
-        $FleetTotalC  = $fleetRow['resource_metal'] + $fleetRow['resource_crystal']
+        $FleetTotalC = $fleetRow['resource_metal'] + $fleetRow['resource_crystal']
             + $fleetRow['resource_deuterium'];
         if ($FleetTotalC != 0 && !$this->IsPhalanx) {
             $textForBlind = $LNG['tech'][900] . ': ';
@@ -628,22 +628,22 @@ class FlyingFleetsTable
             $textForBlind .= '; ' . floatToString($fleetRow['resource_crystal']) . ' ' . $LNG['tech'][902];
             $textForBlind .= '; ' . floatToString($fleetRow['resource_deuterium']) . ' ' . $LNG['tech'][903];
 
-            $FRessource   = '<table class=\'tip-table\'>';
-            $FRessource  .= '<tr><td>' . $LNG['tech'][901]
+            $FRessource = '<table class=\'tip-table\'>';
+            $FRessource .= '<tr><td>' . $LNG['tech'][901]
                 . '</td><td>' . $this->viewHelpers()->prettyNumber($fleetRow['resource_metal'])
                 . '</td></tr>';
-            $FRessource  .= '<tr><td>' . $LNG['tech'][902]
+            $FRessource .= '<tr><td>' . $LNG['tech'][902]
                 . '</td><td>' . $this->viewHelpers()->prettyNumber($fleetRow['resource_crystal'])
                 . '</td></tr>';
-            $FRessource  .= '<tr><td>' . $LNG['tech'][903]
+            $FRessource .= '<tr><td>' . $LNG['tech'][903]
                 . '</td><td>' . $this->viewHelpers()->prettyNumber($fleetRow['resource_deuterium'])
                 . '</td></tr>';
-            $FRessource  .= '</table>';
+            $FRessource .= '</table>';
 
-            $MissionPopup  = '<a data-tooltip-content="' . $FRessource . '" class="tooltip ' . $FleetType . '">'
+            $MissionPopup = '<a data-tooltip-content="' . $FRessource . '" class="tooltip ' . $FleetType . '">'
                 . $Texte . '</a><span class="textForBlind"> (' . $textForBlind . ')</span>';
         } else {
-            $MissionPopup  = $Texte;
+            $MissionPopup = $Texte;
         }
 
         return $MissionPopup;
@@ -661,49 +661,49 @@ class FlyingFleetsTable
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
         $elements = $this->elements();
-        $SpyTech        = $USER[$elements->column(106)];
-        $Owner          = $fleetRow['owner'] == $this->userId && !$this->IsPhalanx;
-        $FleetRec       = explode(';', $fleetRow['ships']);
-        $FleetPopup     = '<a href="#" data-tooltip-content="<table class=\'tip-table\'>';
-        $textForBlind   = '';
+        $SpyTech = $USER[$elements->column(106)];
+        $Owner = $fleetRow['owner'] == $this->userId && !$this->IsPhalanx;
+        $FleetRec = explode(';', $fleetRow['ships']);
+        $FleetPopup = '<a href="#" data-tooltip-content="<table class=\'tip-table\'>';
+        $textForBlind = '';
         if ($this->IsPhalanx || $SpyTech >= 2 || $Owner) {
             if ($SpyTech < 8 && !$Owner) {
                 $addColon = $SpyTech >= 4 ? ": " : "";
-                $FleetPopup     .= '<tr><td class=\'tip-wide\'>' . $LNG['cff_aproaching']
+                $FleetPopup .= '<tr><td class=\'tip-wide\'>' . $LNG['cff_aproaching']
                     . $fleetRow['ship_amount'] . $LNG['cff_ships'] . $addColon . '</td></tr>';
-                $textForBlind   = $LNG['cff_aproaching'] . $fleetRow['ship_amount'] . $LNG['cff_ships'] . $addColon;
+                $textForBlind = $LNG['cff_aproaching'] . $fleetRow['ship_amount'] . $LNG['cff_ships'] . $addColon;
             }
-            $shipsData  = [];
+            $shipsData = [];
             foreach ($FleetRec as $Item => $Group) {
                 if (empty($Group)) {
                     continue;
                 }
 
-                $Ship    = explode(',', $Group);
+                $Ship = explode(',', $Group);
                 if ($Owner) {
-                    $FleetPopup     .= '<tr><td>' . $LNG['tech'][$Ship[0]]
+                    $FleetPopup .= '<tr><td>' . $LNG['tech'][$Ship[0]]
                         . ':</td><td>' . $this->viewHelpers()->prettyNumber($Ship[1]) . '</td></tr>';
-                    $shipsData[]    = floatToString($Ship[1]) . ' ' . $LNG['tech'][$Ship[0]];
+                    $shipsData[] = floatToString($Ship[1]) . ' ' . $LNG['tech'][$Ship[0]];
                 } else {
                     if ($SpyTech >= 8) {
-                        $FleetPopup     .= '<tr><td>' . $LNG['tech'][$Ship[0]]
+                        $FleetPopup .= '<tr><td>' . $LNG['tech'][$Ship[0]]
                             . ':</td><td>' . $this->viewHelpers()->prettyNumber($Ship[1]) . '</td></tr>';
-                        $shipsData[]    = floatToString($Ship[1]) . ' ' . $LNG['tech'][$Ship[0]];
+                        $shipsData[] = floatToString($Ship[1]) . ' ' . $LNG['tech'][$Ship[0]];
                     } elseif ($SpyTech >= 4) {
-                        $FleetPopup     .= '<tr><td class=\'tip-wide\'>' . $LNG['tech'][$Ship[0]]
+                        $FleetPopup .= '<tr><td class=\'tip-wide\'>' . $LNG['tech'][$Ship[0]]
                             . '</td></tr>';
-                        $shipsData[]    = $LNG['tech'][$Ship[0]];
+                        $shipsData[] = $LNG['tech'][$Ship[0]];
                     }
                 }
             }
-            $textForBlind   .= implode('; ', $shipsData);
+            $textForBlind .= implode('; ', $shipsData);
         } else {
-            $FleetPopup     .= '<tr><td class=\'tip-wide\'>' . $LNG['cff_no_fleet_data']
+            $FleetPopup .= '<tr><td class=\'tip-wide\'>' . $LNG['cff_no_fleet_data']
                 . '</span></td></tr>';
-            $textForBlind   = $LNG['cff_no_fleet_data'];
+            $textForBlind = $LNG['cff_no_fleet_data'];
         }
 
-        $FleetPopup  .= '</table>" class="tooltip ' . $FleetType . '">' . $Text . '</a><span class="textForBlind"> ('
+        $FleetPopup .= '</table>" class="tooltip ' . $FleetType . '">' . $Text . '</a><span class="textForBlind"> ('
             . $textForBlind . ')</span>';
 
         return $FleetPopup;
@@ -720,8 +720,8 @@ class FlyingFleetsTable
             INNER JOIN %%FLEETS%% AS f ON uta.`acsID` = f.`group`
             WHERE uta.`userID` = :userId AND f.`id` = :fleetId;";
         $friend = $this->db->selectSingle($sql, [
-            ':userId'   => $this->state->USER['id'],
-            ':fleetId'  => $fleetRow['id'],
+            ':userId'  => $this->state->USER['id'],
+            ':fleetId' => $fleetRow['id'],
         ], 'count');
         if ($Owner == true) {
             return 'colorMission2Own';
@@ -777,20 +777,20 @@ class FlyingFleetsTable
      */
     private function acsGroupEvents(int|string $group, int $FleetState, bool $groupedOnly): array
     {
-        $Time   = 0;
-        $Rest   = 0;
-        $acsResult      = $this->getFleets($group);
-        $EventString    = '';
+        $Time = 0;
+        $Rest = 0;
+        $acsResult = $this->getFleets($group);
+        $EventString = '';
 
         foreach ($acsResult as $acsRow) {
             if ($groupedOnly && $acsRow['group'] == 0) {
                 continue;
             }
-            $Return         = $this->getEventData($acsRow, $FleetState);
+            $Return = $this->getEventData($acsRow, $FleetState);
 
-            $Rest           = $Return[0];
-            $EventString    .= $Return[1] . '<br><br>';
-            $Time           = $Return[2];
+            $Rest = $Return[0];
+            $EventString .= $Return[1] . '<br><br>';
+            $Time = $Return[2];
         }
 
         return [$Rest, substr($EventString, 0, -8), $Time];
@@ -843,7 +843,7 @@ class FlyingFleetsTable
             $fleetRow['status'] == FLEET_OUTWARD && $fleetRow['arrival_time'] > $this->state->runtime->timestamp
             && ($fleetRow['group'] == 0 || !isset($ACSDone[$fleetRow['group']]))
         ) {
-            $ACSDone[$fleetRow['group']]      = true;
+            $ACSDone[$fleetRow['group']] = true;
             $FleetData[$fleetRow['arrival_time'] . sprintf('%010d', $fleetRow['id'])] = $this->buildFleetEventTable(
                 $fleetRow,
                 0,

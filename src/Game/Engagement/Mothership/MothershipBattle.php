@@ -22,9 +22,9 @@ final class MothershipBattle
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -131,7 +131,11 @@ final class MothershipBattle
                 $this->db->insert(
                     'INSERT INTO %%ENG_MOTHERSHIP_DAMAGE%% SET `mothership_id` = :id, `user_id` = :user, `damage` = :damage, `fights` = 1
                     ON DUPLICATE KEY UPDATE `damage` = `damage` + VALUES(`damage`), `fights` = `fights` + 1;',
-                    [':id' => $mothership['id'], ':user' => $userId, ':damage' => $damage * $userPower / $total],
+                    [
+                        ':id'     => $mothership['id'],
+                        ':user'   => $userId,
+                        ':damage' => $damage * $userPower / $total,
+                    ],
                 );
             }
         }
@@ -148,7 +152,10 @@ final class MothershipBattle
      */
     private function payOut(array $mothership, int $now): void
     {
-        $this->db->update('UPDATE %%ENG_MOTHERSHIPS%% SET `status` = 1, `ended_at` = :now WHERE `id` = :id AND `status` = 0;', [':now' => $now, ':id' => $mothership['id']]);
+        $this->db->update('UPDATE %%ENG_MOTHERSHIPS%% SET `status` = 1, `ended_at` = :now WHERE `id` = :id AND `status` = 0;', [
+            ':now' => $now,
+            ':id'  => $mothership['id'],
+        ]);
         if ($this->db->rowCount() !== 1) {
             return; // somebody else already finished it
         }

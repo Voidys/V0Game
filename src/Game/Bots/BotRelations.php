@@ -27,16 +27,16 @@ class BotRelations
 
     /** Balance change per event. */
     public const EVENTS = [
-        self::EVENT_MESSAGE => 1,
-        self::EVENT_BUDDY_REQUEST => 3,
-        self::EVENT_BUDDY_ACCEPTED => 2,
-        self::EVENT_PLAYER_SPIED => -2,
+        self::EVENT_MESSAGE         => 1,
+        self::EVENT_BUDDY_REQUEST   => 3,
+        self::EVENT_BUDDY_ACCEPTED  => 2,
+        self::EVENT_PLAYER_SPIED    => -2,
         self::EVENT_PLAYER_ATTACKED => -8,
-        self::EVENT_BOT_RAIDED => -3,
-        self::EVENT_MSG_FRIENDLY => 3,
-        self::EVENT_MSG_HOSTILE => -5,
-        self::EVENT_MSG_THREAT => -6,
-        self::EVENT_MSG_APOLOGY => 4,
+        self::EVENT_BOT_RAIDED      => -3,
+        self::EVENT_MSG_FRIENDLY    => 3,
+        self::EVENT_MSG_HOSTILE     => -5,
+        self::EVENT_MSG_THREAT      => -6,
+        self::EVENT_MSG_APOLOGY     => 4,
     ];
 
     /** Events that mean the player got in touch with the bot (sets `player_contacted`). */
@@ -44,11 +44,11 @@ class BotRelations
 
     /** Grudge points an event adds (the grudge decays 10 % per day, see grudge()). */
     public const GRUDGE_EVENTS = [
-        self::EVENT_PLAYER_SPIED => 2.0,
+        self::EVENT_PLAYER_SPIED    => 2.0,
         self::EVENT_PLAYER_ATTACKED => 10.0,
-        self::EVENT_MSG_HOSTILE => 1.5,
-        self::EVENT_MSG_THREAT => 3.0,
-        self::EVENT_MSG_APOLOGY => -5.0,
+        self::EVENT_MSG_HOSTILE     => 1.5,
+        self::EVENT_MSG_THREAT      => 3.0,
+        self::EVENT_MSG_APOLOGY     => -5.0,
     ];
 
     /** Daily decay factor of a grudge. */
@@ -78,7 +78,7 @@ class BotRelations
             ? 'grudge = GREATEST(0, LEAST(100, grudge * POW(' . self::GRUDGE_DECAY . ', GREATEST(0, :now3 - grudge_at) / 86400) + :g2)), grudge_at = :now4,'
             : '';
         $params = [
-            ':bot' => $bot, ':bot2' => $bot, ':player' => $player, ':uni' => $uni, ':delta' => $delta,
+            ':bot'    => $bot, ':bot2' => $bot, ':player' => $player, ':uni' => $uni, ':delta' => $delta,
             ':delta2' => $delta, ':contact' => $contact, ':contact2' => $contact, ':now' => $now, ':now2' => $now, ':now6' => $now, ':g' => max(0.0, $grudge),
         ];
         if ($grudge != 0.0) {
@@ -102,10 +102,10 @@ class BotRelations
     {
         return match ($mood) {
             'friendly' => self::EVENT_MSG_FRIENDLY,
-            'hostile' => self::EVENT_MSG_HOSTILE,
-            'threat' => self::EVENT_MSG_THREAT,
-            'apology' => self::EVENT_MSG_APOLOGY,
-            default => null,
+            'hostile'  => self::EVENT_MSG_HOSTILE,
+            'threat'   => self::EVENT_MSG_THREAT,
+            'apology'  => self::EVENT_MSG_APOLOGY,
+            default    => null,
         };
     }
 
@@ -152,10 +152,13 @@ class BotRelations
      */
     public function get(int $bot, int $player): array
     {
-        $row = $this->db->selectSingle('SELECT * FROM %%BOT_RELATIONS%% WHERE bot_id = :bot AND player_id = :player;', [':bot' => $bot, ':player' => $player]);
+        $row = $this->db->selectSingle('SELECT * FROM %%BOT_RELATIONS%% WHERE bot_id = :bot AND player_id = :player;', [
+            ':bot'    => $bot,
+            ':player' => $player,
+        ]);
 
         return !empty($row) ? $row : [
-            'bot_id' => $bot, 'player_id' => $player, 'balance' => 0, 'interactions' => 0, 'player_contacted' => 0,
+            'bot_id'           => $bot, 'player_id' => $player, 'balance' => 0, 'interactions' => 0, 'player_contacted' => 0,
             'last_interaction' => 0, 'last_handled_message_id' => 0, 'last_bot_message_at' => 0,
         ];
     }
@@ -181,7 +184,13 @@ class BotRelations
         $this->db->insert(
             'INSERT INTO %%BOT_RELATIONS%% (bot_id, player_id, universe, last_handled_message_id) VALUES (:bot, :player, :uni, :id)
              ON DUPLICATE KEY UPDATE last_handled_message_id = GREATEST(last_handled_message_id, CAST(:id2 AS UNSIGNED));',
-            [':bot' => $bot, ':player' => $player, ':uni' => $uni, ':id' => $messageId, ':id2' => $messageId],
+            [
+                ':bot'    => $bot,
+                ':player' => $player,
+                ':uni'    => $uni,
+                ':id'     => $messageId,
+                ':id2'    => $messageId,
+            ],
         );
     }
 
@@ -192,7 +201,13 @@ class BotRelations
         $this->db->insert(
             'INSERT INTO %%BOT_RELATIONS%% (bot_id, player_id, universe, last_bot_message_at) VALUES (:bot, :player, :uni, :now)
              ON DUPLICATE KEY UPDATE last_bot_message_at = :now2;',
-            [':bot' => $bot, ':player' => $player, ':uni' => $uni, ':now' => $now, ':now2' => $now],
+            [
+                ':bot'    => $bot,
+                ':player' => $player,
+                ':uni'    => $uni,
+                ':now'    => $now,
+                ':now2'   => $now,
+            ],
         );
     }
 

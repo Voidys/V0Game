@@ -25,9 +25,9 @@ class SupportTickets
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -38,7 +38,7 @@ class SupportTickets
     public function createTicket($ownerID, $categoryID, $subject)
     {
         $db = $this->db;
-        $sql 	= 'INSERT INTO %%TICKETS%% SET
+        $sql = 'INSERT INTO %%TICKETS%% SET
 		ownerID		= :ownerId,
 		universe	= :universe,
 		categoryID	= :categoryId,
@@ -46,11 +46,11 @@ class SupportTickets
 		time		= :time;';
 
         $db->insert($sql, [
-            ':ownerId'		=> $ownerID,
-            ':universe'		=> $this->universe()->current(),
-            ':categoryId'	=> $categoryID,
-            ':subject'		=> $subject,
-            ':time'			=> $this->state->runtime->timestamp,
+            ':ownerId'    => $ownerID,
+            ':universe'   => $this->universe()->current(),
+            ':categoryId' => $categoryID,
+            ':subject'    => $subject,
+            ':time'       => $this->state->runtime->timestamp,
         ]);
 
         $id = $db->lastInsertId();
@@ -74,21 +74,21 @@ class SupportTickets
 		time		= :time;';
 
         $db->insert($sql, [
-            ':ticketId'		=> $ticketID,
-            ':ownerId'		=> $ownerID,
-            ':ownerName'	=> $ownerName,
-            ':subject'		=> $subject,
-            ':message'		=> $message,
-            ':time'			=> $this->state->runtime->timestamp,
+            ':ticketId'  => $ticketID,
+            ':ownerId'   => $ownerID,
+            ':ownerName' => $ownerName,
+            ':subject'   => $subject,
+            ':message'   => $message,
+            ':time'      => $this->state->runtime->timestamp,
         ]);
 
         $answerId = $db->lastInsertId();
 
-        $sql	= 'UPDATE %%TICKETS%% SET status = :status WHERE ticketID = :ticketId;';
+        $sql = 'UPDATE %%TICKETS%% SET status = :status WHERE ticketID = :ticketId;';
 
         $db->update($sql, [
-            ':status'	=> $status,
-            ':ticketId'	=> $ticketID,
+            ':status'   => $status,
+            ':ticketId' => $ticketID,
         ]);
 
         return $answerId;
@@ -101,13 +101,13 @@ class SupportTickets
      */
     public function getCategoryList()
     {
-        $sql	= 'SELECT * FROM %%TICKETS_CATEGORY%%;';
+        $sql = 'SELECT * FROM %%TICKETS_CATEGORY%%;';
 
-        $categoryResult		= $this->db->select($sql);
-        $categoryList		= [];
+        $categoryResult = $this->db->select($sql);
+        $categoryList = [];
 
         foreach ($categoryResult as $categoryRow) {
-            $categoryList[$categoryRow['categoryID']]	= $categoryRow['name'];
+            $categoryList[$categoryRow['categoryID']] = $categoryRow['name'];
         }
 
         return $categoryList;

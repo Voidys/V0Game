@@ -13,7 +13,7 @@ use App\Game\Core\Singleton;
 class BotProfiles
 {
     public function __construct(
-        private readonly Database $db,
+        private readonly Database  $db,
         private readonly Singleton $state,
     ) {}
 
@@ -81,7 +81,12 @@ class BotProfiles
         if ($id > 0) {
             $db->update(
                 "UPDATE %%BOT_PROFILES%% SET name = :name, description = :description, settings = :settings WHERE id = :id;",
-                [':name' => $name, ':description' => $description, ':settings' => $settings, ':id' => $id],
+                [
+                    ':name'        => $name,
+                    ':description' => $description,
+                    ':settings'    => $settings,
+                    ':id'          => $id,
+                ],
             );
             return $id;
         }
@@ -100,7 +105,13 @@ class BotProfiles
 
         $db->insert(
             "INSERT INTO %%BOT_PROFILES%% SET profile_key = :k, name = :name, description = :description, is_default = 0, settings = :settings, created_at = :t;",
-            [':k' => $key, ':name' => $name, ':description' => $description, ':settings' => $settings, ':t' => $this->state->runtime->timestamp],
+            [
+                ':k'           => $key,
+                ':name'        => $name,
+                ':description' => $description,
+                ':settings'    => $settings,
+                ':t'           => $this->state->runtime->timestamp,
+            ],
         );
 
         return $db->lastInsertId();
@@ -126,12 +137,23 @@ class BotProfiles
             if ($exists) {
                 $db->update(
                     "UPDATE %%BOT_PROFILES%% SET name = :n, description = :d, is_default = 1, settings = :s WHERE id = :id;",
-                    [':n' => $profile['name'], ':d' => $profile['description'], ':s' => $json, ':id' => $exists],
+                    [
+                        ':n'  => $profile['name'],
+                        ':d'  => $profile['description'],
+                        ':s'  => $json,
+                        ':id' => $exists,
+                    ],
                 );
             } else {
                 $db->insert(
                     "INSERT INTO %%BOT_PROFILES%% SET profile_key = :k, name = :n, description = :d, is_default = 1, settings = :s, created_at = :t;",
-                    [':k' => $key, ':n' => $profile['name'], ':d' => $profile['description'], ':s' => $json, ':t' => $this->state->runtime->timestamp],
+                    [
+                        ':k' => $key,
+                        ':n' => $profile['name'],
+                        ':d' => $profile['description'],
+                        ':s' => $json,
+                        ':t' => $this->state->runtime->timestamp,
+                    ],
                 );
             }
         }
@@ -164,7 +186,11 @@ class BotProfiles
         $out['pattern_shift_hours'] = self::clampInt($in['pattern_shift_hours'] ?? 0, 0, 23);
         $out['pattern_shift_days'] = self::clampInt($in['pattern_shift_days'] ?? 0, 0, 365);
 
-        foreach (['check_interval' => [1, 1440], 'session_minutes' => [1, 600], 'actions_per_session' => [1, 100]] as $k => [$lo, $hi]) {
+        foreach ([
+            'check_interval'      => [1, 1440],
+            'session_minutes'     => [1, 600],
+            'actions_per_session' => [1, 100],
+        ] as $k => [$lo, $hi]) {
             $pair = array_values((array) ($in[$k] ?? $base[$k]));
             $a = self::clampInt($pair[0] ?? $base[$k][0], $lo, $hi);
             $b = self::clampInt($pair[1] ?? $base[$k][1], $lo, $hi);
@@ -212,16 +238,16 @@ class BotProfiles
         $b = self::clampInt($streak[1] ?? $a, 0, 600);
 
         return [
-            'raid_enabled' => !empty($in['raid_enabled']),
-            'raid_chance' => self::clampInt($in['raid_chance'], 0, 100),
-            'scout_range' => self::clampInt($in['scout_range'], 1, 200),
-            'min_profit_ratio' => self::clampFloat($in['min_profit_ratio'], 0.5, 100),
-            'relentless_minutes' => [min($a, $b), max($a, $b)],
-            'recall_check_chance' => self::clampInt($in['recall_check_chance'], 0, 100),
+            'raid_enabled'                   => !empty($in['raid_enabled']),
+            'raid_chance'                    => self::clampInt($in['raid_chance'], 0, 100),
+            'scout_range'                    => self::clampInt($in['scout_range'], 1, 200),
+            'min_profit_ratio'               => self::clampFloat($in['min_profit_ratio'], 0.5, 100),
+            'relentless_minutes'             => [min($a, $b), max($a, $b)],
+            'recall_check_chance'            => self::clampInt($in['recall_check_chance'], 0, 100),
             'max_attacks_per_target_per_day' => self::clampInt($in['max_attacks_per_target_per_day'], 1, 50),
-            'attack_bots' => !empty($in['attack_bots']),
-            'attack_humans' => !empty($in['attack_humans']),
-            'prefer_inactive' => self::clampInt($in['prefer_inactive'], 0, 100),
+            'attack_bots'                    => !empty($in['attack_bots']),
+            'attack_humans'                  => !empty($in['attack_humans']),
+            'prefer_inactive'                => self::clampInt($in['prefer_inactive'], 0, 100),
         ];
     }
 
@@ -286,33 +312,33 @@ class BotProfiles
     {
         return [
             'office_worker' => $this->officeWorker(),
-            'jobless' => $this->jobless(),
-            'shift_worker' => $this->shiftWorker(),
-            'lunatic' => $this->lunatic(),
-            'noob' => $this->noob(),
+            'jobless'       => $this->jobless(),
+            'shift_worker'  => $this->shiftWorker(),
+            'lunatic'       => $this->lunatic(),
+            'noob'          => $this->noob(),
         ];
     }
 
     /** Raid settings of a profile that has none stored and is not one of the defaults: cautious, rarely raids. */
     private const RAID_FALLBACK = [
-        'raid_enabled' => true,
-        'raid_chance' => 8,
-        'scout_range' => 15,
-        'min_profit_ratio' => 4.0,
-        'relentless_minutes' => [10, 25],
-        'recall_check_chance' => 20,
+        'raid_enabled'                   => true,
+        'raid_chance'                    => 8,
+        'scout_range'                    => 15,
+        'min_profit_ratio'               => 4.0,
+        'relentless_minutes'             => [10, 25],
+        'recall_check_chance'            => 20,
         'max_attacks_per_target_per_day' => 2,
-        'attack_bots' => true,
-        'attack_humans' => true,
-        'prefer_inactive' => 80,
+        'attack_bots'                    => true,
+        'attack_humans'                  => true,
+        'prefer_inactive'                => 80,
     ];
 
     /** Settings every default profile shares (profiles override single keys). */
     private const COMMON_SETTINGS = [
         'pattern_shift_hours' => 0,
-        'pattern_shift_days' => 0,
-        'skill_gain_per_day' => 0.0,
-        'llm_advice' => true,
+        'pattern_shift_days'  => 0,
+        'skill_gain_per_day'  => 0.0,
+        'llm_advice'          => true,
     ];
 
     /**
@@ -340,7 +366,7 @@ class BotProfiles
     private function weights(int $m, int $e, int $st, int $f, int $r, int $sh, int $d): array
     {
         return [
-            'mines' => $m, 'energy' => $e, 'storage' => $st, 'facilities' => $f,
+            'mines'    => $m, 'energy' => $e, 'storage' => $st, 'facilities' => $f,
             'research' => $r, 'ships' => $sh, 'defense' => $d,
         ];
     }
@@ -354,16 +380,16 @@ class BotProfiles
     private function raid(int $chance, int $range, float $ratio, array $streak, int $recall, int $maxAttacks, int $preferInactive, bool $enabled = true): array
     {
         return [
-            'raid_enabled' => $enabled,
-            'raid_chance' => $chance,
-            'scout_range' => $range,
-            'min_profit_ratio' => $ratio,
-            'relentless_minutes' => $streak,
-            'recall_check_chance' => $recall,
+            'raid_enabled'                   => $enabled,
+            'raid_chance'                    => $chance,
+            'scout_range'                    => $range,
+            'min_profit_ratio'               => $ratio,
+            'relentless_minutes'             => $streak,
+            'recall_check_chance'            => $recall,
             'max_attacks_per_target_per_day' => $maxAttacks,
-            'attack_bots' => true,
-            'attack_humans' => true,
-            'prefer_inactive' => $preferInactive,
+            'attack_bots'                    => true,
+            'attack_humans'                  => true,
+            'prefer_inactive'                => $preferInactive,
         ];
     }
 
@@ -375,28 +401,28 @@ class BotProfiles
     private function officeWorker(): array
     {
         return [
-            'name' => 'Office worker',
+            'name'        => 'Office worker',
             'description' => 'Plays before work, at lunch and in the evening.',
-            'settings' => [
-                'activity' => $this->hourly([[0, 5, 0.05], [6, 7, 0.6], [8, 11, 0.15], [12, 12, 0.6], [13, 16, 0.15], [17, 22, 0.7], [23, 23, 0.3]]),
-                'check_interval' => [20, 60],
-                'session_minutes' => [5, 15],
-                'actions_per_session' => [2, 5],
-                'weights' => $this->weights(42, 15, 6, 12, 17, 5, 3),
-                'expedition_chance' => 6,
-                'colonize_chance' => 30,
-                'skill_start' => 0.75,
-                'skill_max' => 0.9,
-                'mistake_chance' => 8,
-                'randomness' => 20,
-                'reply_chance' => 50,
-                'alliance_chance' => 10,
+            'settings'    => [
+                'activity'             => $this->hourly([[0, 5, 0.05], [6, 7, 0.6], [8, 11, 0.15], [12, 12, 0.6], [13, 16, 0.15], [17, 22, 0.7], [23, 23, 0.3]]),
+                'check_interval'       => [20, 60],
+                'session_minutes'      => [5, 15],
+                'actions_per_session'  => [2, 5],
+                'weights'              => $this->weights(42, 15, 6, 12, 17, 5, 3),
+                'expedition_chance'    => 6,
+                'colonize_chance'      => 30,
+                'skill_start'          => 0.75,
+                'skill_max'            => 0.9,
+                'mistake_chance'       => 8,
+                'randomness'           => 20,
+                'reply_chance'         => 50,
+                'alliance_chance'      => 10,
                 'alliance_join_chance' => 3,
-                'fleetsave_chance' => 60,
-                'saving_discipline' => 70,
-                'expedition_slots' => 0,
-                'buddy_accept_chance' => 50,
-                'chat_style' => 'short, polite, businesslike, few words',
+                'fleetsave_chance'     => 60,
+                'saving_discipline'    => 70,
+                'expedition_slots'     => 0,
+                'buddy_accept_chance'  => 50,
+                'chat_style'           => 'short, polite, businesslike, few words',
             ] + $this->raid(8, 15, 4.0, [10, 25], 20, 2, 80) + self::COMMON_SETTINGS,
         ];
     }
@@ -409,28 +435,28 @@ class BotProfiles
     private function jobless(): array
     {
         return [
-            'name' => 'Jobless',
+            'name'        => 'Jobless',
             'description' => 'Lots of time, online most of the afternoon and night.',
-            'settings' => [
-                'activity' => $this->hourly([[0, 3, 0.6], [4, 9, 0.1], [10, 11, 0.5], [12, 23, 0.8]]),
-                'check_interval' => [10, 30],
-                'session_minutes' => [10, 40],
-                'actions_per_session' => [3, 9],
-                'weights' => $this->weights(38, 14, 6, 12, 16, 10, 4),
-                'expedition_chance' => 15,
-                'colonize_chance' => 40,
-                'skill_start' => 0.8,
-                'skill_max' => 0.92,
-                'mistake_chance' => 6,
-                'randomness' => 25,
-                'reply_chance' => 95,
-                'alliance_chance' => 25,
+            'settings'    => [
+                'activity'             => $this->hourly([[0, 3, 0.6], [4, 9, 0.1], [10, 11, 0.5], [12, 23, 0.8]]),
+                'check_interval'       => [10, 30],
+                'session_minutes'      => [10, 40],
+                'actions_per_session'  => [3, 9],
+                'weights'              => $this->weights(38, 14, 6, 12, 16, 10, 4),
+                'expedition_chance'    => 15,
+                'colonize_chance'      => 40,
+                'skill_start'          => 0.8,
+                'skill_max'            => 0.92,
+                'mistake_chance'       => 6,
+                'randomness'           => 25,
+                'reply_chance'         => 95,
+                'alliance_chance'      => 25,
                 'alliance_join_chance' => 6,
-                'fleetsave_chance' => 85,
-                'saving_discipline' => 55,
-                'expedition_slots' => 1,
-                'buddy_accept_chance' => 70,
-                'chat_style' => 'chatty, casual, relaxed, uses slang',
+                'fleetsave_chance'     => 85,
+                'saving_discipline'    => 55,
+                'expedition_slots'     => 1,
+                'buddy_accept_chance'  => 70,
+                'chat_style'           => 'chatty, casual, relaxed, uses slang',
             ] + $this->raid(45, 30, 2.5, [30, 90], 50, 3, 50) + self::COMMON_SETTINGS,
         ];
     }
@@ -446,28 +472,28 @@ class BotProfiles
         $shift = $this->hourly([[0, 23, 0.05], [8, 15, 0.7], [16, 19, 0.4]]);
 
         return [
-            'name' => 'Shift worker',
+            'name'        => 'Shift worker',
             'description' => 'Rotating shifts: the play pattern moves by 8 hours every week.',
-            'settings' => [
-                'activity' => $shift,
-                'check_interval' => [15, 45],
-                'session_minutes' => [5, 25],
-                'actions_per_session' => [2, 7],
-                'weights' => $this->weights(40, 15, 7, 12, 16, 6, 4),
-                'expedition_chance' => 8,
-                'colonize_chance' => 30,
-                'skill_start' => 0.75,
-                'skill_max' => 0.9,
-                'mistake_chance' => 9,
-                'randomness' => 25,
-                'reply_chance' => 75,
-                'alliance_chance' => 20,
+            'settings'    => [
+                'activity'             => $shift,
+                'check_interval'       => [15, 45],
+                'session_minutes'      => [5, 25],
+                'actions_per_session'  => [2, 7],
+                'weights'              => $this->weights(40, 15, 7, 12, 16, 6, 4),
+                'expedition_chance'    => 8,
+                'colonize_chance'      => 30,
+                'skill_start'          => 0.75,
+                'skill_max'            => 0.9,
+                'mistake_chance'       => 9,
+                'randomness'           => 25,
+                'reply_chance'         => 75,
+                'alliance_chance'      => 20,
                 'alliance_join_chance' => 5,
-                'fleetsave_chance' => 70,
-                'saving_discipline' => 65,
-                'expedition_slots' => 1,
-                'buddy_accept_chance' => 60,
-                'chat_style' => 'medium length, friendly, a bit tired',
+                'fleetsave_chance'     => 70,
+                'saving_discipline'    => 65,
+                'expedition_slots'     => 1,
+                'buddy_accept_chance'  => 60,
+                'chat_style'           => 'medium length, friendly, a bit tired',
             ] + ['pattern_shift_hours' => 8, 'pattern_shift_days' => 7] + $this->raid(20, 20, 3.0, [15, 45], 35, 2, 60) + self::COMMON_SETTINGS,
         ];
     }
@@ -480,28 +506,28 @@ class BotProfiles
     private function lunatic(): array
     {
         return [
-            'name' => 'Lunatic',
+            'name'        => 'Lunatic',
             'description' => 'Always online, long sessions, plays almost perfectly.',
-            'settings' => [
-                'activity' => $this->hourly([[0, 7, 0.7], [8, 23, 0.9]]),
-                'check_interval' => [3, 10],
-                'session_minutes' => [20, 60],
-                'actions_per_session' => [5, 15],
-                'weights' => $this->weights(36, 13, 5, 14, 20, 9, 3),
-                'expedition_chance' => 25,
-                'colonize_chance' => 60,
-                'skill_start' => 0.92,
-                'skill_max' => 0.98,
-                'mistake_chance' => 2,
-                'randomness' => 10,
-                'reply_chance' => 95,
-                'alliance_chance' => 30,
+            'settings'    => [
+                'activity'             => $this->hourly([[0, 7, 0.7], [8, 23, 0.9]]),
+                'check_interval'       => [3, 10],
+                'session_minutes'      => [20, 60],
+                'actions_per_session'  => [5, 15],
+                'weights'              => $this->weights(36, 13, 5, 14, 20, 9, 3),
+                'expedition_chance'    => 25,
+                'colonize_chance'      => 60,
+                'skill_start'          => 0.92,
+                'skill_max'            => 0.98,
+                'mistake_chance'       => 2,
+                'randomness'           => 10,
+                'reply_chance'         => 95,
+                'alliance_chance'      => 30,
                 'alliance_join_chance' => 8,
-                'fleetsave_chance' => 98,
-                'saving_discipline' => 90,
-                'expedition_slots' => 2,
-                'buddy_accept_chance' => 80,
-                'chat_style' => 'very chatty, enthusiastic, long messages, emojis',
+                'fleetsave_chance'     => 98,
+                'saving_discipline'    => 90,
+                'expedition_slots'     => 2,
+                'buddy_accept_chance'  => 80,
+                'chat_style'           => 'very chatty, enthusiastic, long messages, emojis',
             ] + $this->raid(70, 50, 2.0, [60, 180], 80, 4, 30) + self::COMMON_SETTINGS,
         ];
     }
@@ -514,29 +540,29 @@ class BotProfiles
     private function noob(): array
     {
         return [
-            'name' => 'Noob',
+            'name'        => 'Noob',
             'description' => 'Still learning: makes many mistakes, improves slowly.',
-            'settings' => [
-                'activity' => $this->hourly([[0, 23, 0.3], [15, 21, 0.5]]),
-                'check_interval' => [15, 90],
-                'session_minutes' => [3, 15],
-                'actions_per_session' => [1, 5],
-                'weights' => $this->weights(25, 10, 10, 15, 10, 15, 15),
-                'expedition_chance' => 5,
-                'colonize_chance' => 15,
-                'skill_start' => 0.2,
-                'skill_max' => 0.85,
-                'skill_gain_per_day' => 0.03,
-                'mistake_chance' => 45,
-                'randomness' => 40,
-                'reply_chance' => 90,
-                'alliance_chance' => 40,
+            'settings'    => [
+                'activity'             => $this->hourly([[0, 23, 0.3], [15, 21, 0.5]]),
+                'check_interval'       => [15, 90],
+                'session_minutes'      => [3, 15],
+                'actions_per_session'  => [1, 5],
+                'weights'              => $this->weights(25, 10, 10, 15, 10, 15, 15),
+                'expedition_chance'    => 5,
+                'colonize_chance'      => 15,
+                'skill_start'          => 0.2,
+                'skill_max'            => 0.85,
+                'skill_gain_per_day'   => 0.03,
+                'mistake_chance'       => 45,
+                'randomness'           => 40,
+                'reply_chance'         => 90,
+                'alliance_chance'      => 40,
                 'alliance_join_chance' => 4,
-                'fleetsave_chance' => 15,
-                'saving_discipline' => 25,
-                'expedition_slots' => 0,
-                'buddy_accept_chance' => 85,
-                'chat_style' => 'friendly, curious newbie, asks naive questions, typos',
+                'fleetsave_chance'     => 15,
+                'saving_discipline'    => 25,
+                'expedition_slots'     => 0,
+                'buddy_accept_chance'  => 85,
+                'chat_style'           => 'friendly, curious newbie, asks naive questions, typos',
             ] + $this->raid(0, 5, 8.0, [0, 0], 0, 1, 90, false) + self::COMMON_SETTINGS,
         ];
     }

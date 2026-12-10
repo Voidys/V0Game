@@ -46,7 +46,7 @@ class PlayerCardController extends AbstractGameController
         // dialog request (ajax): bare card; opened directly (middle click, link): inside the game shell
         $this->setWindow($this->state->runtime->ajax ? 'popup' : 'full');
 
-        $PlayerID 	= $this->input()->int('id');
+        $PlayerID = $this->input()->int('id');
 
         if (!$this->playerExists($PlayerID)) {
             // missing or unknown id: the game's usual message page instead of an exception
@@ -75,10 +75,10 @@ class PlayerCardController extends AbstractGameController
             $this->battleVariables($player_data, $battle_stats, $units, $real_units),
             $flags,
             [
-                'achievements'	        => $this->get_achievements($PlayerID),
-                'blockTrade'            => $blocked['block_trade'],
-                'blockDm'               => $blocked['block_dm'],
-                'targetRights'          => $authlevel,
+                'achievements' => $this->get_achievements($PlayerID),
+                'blockTrade'   => $blocked['block_trade'],
+                'blockDm'      => $blocked['block_dm'],
+                'targetRights' => $authlevel,
             ],
             $this->honorVariables($battle_stats, $honor_data),
         );
@@ -125,12 +125,12 @@ class PlayerCardController extends AbstractGameController
         $viewer = $this->models()->user($this->state->USER);
 
         return [
-            'showBuild' => $this->protectionRules()->spyTechAllowedFor(2, $PlayerID, $viewer),
-            'showTech' => $this->protectionRules()->spyTechAllowedFor(4, $PlayerID, $viewer),
-            'showDef' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
-            'showFleet' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
+            'showBuild'  => $this->protectionRules()->spyTechAllowedFor(2, $PlayerID, $viewer),
+            'showTech'   => $this->protectionRules()->spyTechAllowedFor(4, $PlayerID, $viewer),
+            'showDef'    => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
+            'showFleet'  => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
             'showBattle' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
-            'showHonor' => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
+            'showHonor'  => $this->protectionRules()->spyTechAllowedFor(6, $PlayerID, $viewer),
         ];
     }
 
@@ -170,15 +170,15 @@ class PlayerCardController extends AbstractGameController
     private function identityVariables(int $PlayerID, array $player_data): array
     {
         return [
-            'id'			        => $PlayerID,
-            'yourid'		        => $this->state->USER['id'],
-            'name'			        => $player_data['username'],
-            'homeplanet'	        => $player_data['planetname'],
-            'galaxy'		        => $player_data['galaxy'],
-            'system'		        => $player_data['system'],
-            'planet'		        => $player_data['planet'],
-            'allyid'		        => $player_data['ally_id'],
-            'allyname'		        => $player_data['ally_name'],
+            'id'         => $PlayerID,
+            'yourid'     => $this->state->USER['id'],
+            'name'       => $player_data['username'],
+            'homeplanet' => $player_data['planetname'],
+            'galaxy'     => $player_data['galaxy'],
+            'system'     => $player_data['system'],
+            'planet'     => $player_data['planet'],
+            'allyid'     => $player_data['ally_id'],
+            'allyname'   => $player_data['ally_name'],
         ];
     }
 
@@ -196,20 +196,20 @@ class PlayerCardController extends AbstractGameController
     private function rankingVariables(array $total_data, array $tech_data, array $build_data, array $def_data, array $fleet_data): array
     {
         return [
-            'tech_rank'             => $this->viewHelpers()->prettyNumber($tech_data['tech_rank']),
-            'tech_points'           => $this->viewHelpers()->prettyNumber($tech_data['tech_points']),
-            'build_rank'            => $this->viewHelpers()->prettyNumber($build_data['build_rank']),
-            'build_points'          => $this->viewHelpers()->prettyNumber($build_data['build_points']),
-            'defs_rank'             => $this->viewHelpers()->prettyNumber($def_data['defs_rank']),
-            'defs_points'           => $this->viewHelpers()->prettyNumber($def_data['defs_points']),
-            'fleet_rank'            => $this->viewHelpers()->prettyNumber($fleet_data['fleet_rank']),
-            'fleet_points'          => $this->viewHelpers()->prettyNumber($fleet_data['fleet_points']),
-            'total_rank'            => $this->viewHelpers()->prettyNumber($total_data['total_rank']),
-            'total_points'          => $this->viewHelpers()->prettyNumber($total_data['total_points']),
-            'tech_percent'          => $tech_data['tech_percent'] == 0 ? '0,00' : round($tech_data['tech_percent'], 2),
-            'build_percent'         => $build_data['build_percent'] == 0 ? '0,00' : round($build_data['build_percent'], 2),
-            'defs_percent'          => $def_data['defs_percent'] == 0 ? '0,00' : round($def_data['defs_percent'], 2),
-            'fleet_percent'         => $fleet_data['fleet_percent'] == 0 ? '0,00' : round($fleet_data['fleet_percent'], 2),
+            'tech_rank'     => $this->viewHelpers()->prettyNumber($tech_data['tech_rank']),
+            'tech_points'   => $this->viewHelpers()->prettyNumber($tech_data['tech_points']),
+            'build_rank'    => $this->viewHelpers()->prettyNumber($build_data['build_rank']),
+            'build_points'  => $this->viewHelpers()->prettyNumber($build_data['build_points']),
+            'defs_rank'     => $this->viewHelpers()->prettyNumber($def_data['defs_rank']),
+            'defs_points'   => $this->viewHelpers()->prettyNumber($def_data['defs_points']),
+            'fleet_rank'    => $this->viewHelpers()->prettyNumber($fleet_data['fleet_rank']),
+            'fleet_points'  => $this->viewHelpers()->prettyNumber($fleet_data['fleet_points']),
+            'total_rank'    => $this->viewHelpers()->prettyNumber($total_data['total_rank']),
+            'total_points'  => $this->viewHelpers()->prettyNumber($total_data['total_points']),
+            'tech_percent'  => $tech_data['tech_percent'] == 0 ? '0,00' : round($tech_data['tech_percent'], 2),
+            'build_percent' => $build_data['build_percent'] == 0 ? '0,00' : round($build_data['build_percent'], 2),
+            'defs_percent'  => $def_data['defs_percent'] == 0 ? '0,00' : round($def_data['defs_percent'], 2),
+            'fleet_percent' => $fleet_data['fleet_percent'] == 0 ? '0,00' : round($fleet_data['fleet_percent'], 2),
         ];
     }
 
@@ -228,23 +228,23 @@ class PlayerCardController extends AbstractGameController
         $LNG = $this->state->LNG;
 
         return [
-            'playerdestory'         => $LNG->format('pl_destroy', $player_data['username']),
-            'realdestory'           => $LNG->format('pl_destroy_real', $player_data['username']),
-            'wons'                  => $this->viewHelpers()->prettyNumber($battle_stats['wons']),
-            'loos'                  => $this->viewHelpers()->prettyNumber($battle_stats['loos']),
-            'draws'                 => $this->viewHelpers()->prettyNumber($battle_stats['draws']),
-            'kbmetal'               => $this->viewHelpers()->prettyNumber($units['kbmetal']),
-            'kbcrystal'             => $this->viewHelpers()->prettyNumber($units['kbcrystal']),
-            'lostunits'             => $this->viewHelpers()->prettyNumber($units['lostunits']),
-            'desunits'              => $this->viewHelpers()->prettyNumber($units['desunits']),
-            'realdesunits'          => $this->viewHelpers()->prettyNumber($real_units["destroyed"]),
-            'reallostunits'         => $this->viewHelpers()->prettyNumber($real_units["lost"]),
-            'realmetal'             => $this->viewHelpers()->prettyNumber($real_units["debris_metal"]),
-            'realcrystal'           => $this->viewHelpers()->prettyNumber($real_units["debris_crystal"]),
-            'totalfights'           => $this->viewHelpers()->prettyNumber($battle_stats['totalfights']),
-            'siegprozent'           => round($battle_stats["siegprozent"], 2),
-            'loosprozent'           => round($battle_stats["loosprozent"], 2),
-            'drawsprozent'          => round($battle_stats["drawsprozent"], 2),
+            'playerdestory' => $LNG->format('pl_destroy', $player_data['username']),
+            'realdestory'   => $LNG->format('pl_destroy_real', $player_data['username']),
+            'wons'          => $this->viewHelpers()->prettyNumber($battle_stats['wons']),
+            'loos'          => $this->viewHelpers()->prettyNumber($battle_stats['loos']),
+            'draws'         => $this->viewHelpers()->prettyNumber($battle_stats['draws']),
+            'kbmetal'       => $this->viewHelpers()->prettyNumber($units['kbmetal']),
+            'kbcrystal'     => $this->viewHelpers()->prettyNumber($units['kbcrystal']),
+            'lostunits'     => $this->viewHelpers()->prettyNumber($units['lostunits']),
+            'desunits'      => $this->viewHelpers()->prettyNumber($units['desunits']),
+            'realdesunits'  => $this->viewHelpers()->prettyNumber($real_units["destroyed"]),
+            'reallostunits' => $this->viewHelpers()->prettyNumber($real_units["lost"]),
+            'realmetal'     => $this->viewHelpers()->prettyNumber($real_units["debris_metal"]),
+            'realcrystal'   => $this->viewHelpers()->prettyNumber($real_units["debris_crystal"]),
+            'totalfights'   => $this->viewHelpers()->prettyNumber($battle_stats['totalfights']),
+            'siegprozent'   => round($battle_stats["siegprozent"], 2),
+            'loosprozent'   => round($battle_stats["loosprozent"], 2),
+            'drawsprozent'  => round($battle_stats["drawsprozent"], 2),
         ];
     }
 
@@ -258,14 +258,14 @@ class PlayerCardController extends AbstractGameController
     private function honorVariables(array $battle_stats, array $honor_data): array
     {
         return [
-            'honor_rank'            => $this->viewHelpers()->prettyNumber($honor_data['honor_rank']),
-            'honorpoints'           => $this->viewHelpers()->prettyNumber($honor_data['honorpoints']),
-            'honorable_fights'      => $this->viewHelpers()->prettyNumber($honor_data['honorable_fights']),
-            'dishonorable_fights'   => $this->viewHelpers()->prettyNumber($honor_data['dishonorable_fights']),
-            'neutral_fights'        => $this->viewHelpers()->prettyNumber($battle_stats['totalfights'] - $honor_data['honorable_fights'] - $honor_data['dishonorable_fights']),
-            'honorable_percent'     => round($honor_data['honorable_percent'], 2),
-            'dishonorable_percent'  => round($honor_data['dishonorable_percent'], 2),
-            'neutral_percent'       => round($honor_data['neutral_percent'], 2),
+            'honor_rank'           => $this->viewHelpers()->prettyNumber($honor_data['honor_rank']),
+            'honorpoints'          => $this->viewHelpers()->prettyNumber($honor_data['honorpoints']),
+            'honorable_fights'     => $this->viewHelpers()->prettyNumber($honor_data['honorable_fights']),
+            'dishonorable_fights'  => $this->viewHelpers()->prettyNumber($honor_data['dishonorable_fights']),
+            'neutral_fights'       => $this->viewHelpers()->prettyNumber($battle_stats['totalfights'] - $honor_data['honorable_fights'] - $honor_data['dishonorable_fights']),
+            'honorable_percent'    => round($honor_data['honorable_percent'], 2),
+            'dishonorable_percent' => round($honor_data['dishonorable_percent'], 2),
+            'neutral_percent'      => round($honor_data['neutral_percent'], 2),
         ];
     }
 
@@ -279,7 +279,7 @@ class PlayerCardController extends AbstractGameController
 				INNER JOIN %%USERS_TO_ACHIEVEMENTS%% ua ON ua.achievementID = a.id
 				WHERE ua.userID = :userID;";
         $achievementResult = $db->select($sql, [
-            ':userID'	=> $userid,
+            ':userID' => $userid,
         ]);
         return $achievementResult;
     }
@@ -302,10 +302,10 @@ class PlayerCardController extends AbstractGameController
         }
 
         return [
-            "destroyed"         => $units_real_destroyed,
-            "lost"              => $units_real_lost,
-            "debris_metal"      => $debris_real_metal,
-            "debris_crystal"    => $debris_real_crystal];
+            "destroyed"      => $units_real_destroyed,
+            "lost"           => $units_real_lost,
+            "debris_metal"   => $debris_real_metal,
+            "debris_crystal" => $debris_real_crystal];
     }
 
     /**
@@ -326,10 +326,10 @@ class PlayerCardController extends AbstractGameController
         }
 
         return [
-            "kbmetal"       => $kbmetal,
-            "kbcrystal"     => $kbcrystal,
-            "lostunits"     => $lostunits,
-            "desunits"      => $desunits,
+            "kbmetal"   => $kbmetal,
+            "kbcrystal" => $kbcrystal,
+            "lostunits" => $lostunits,
+            "desunits"  => $desunits,
         ];
     }
 
@@ -350,22 +350,22 @@ class PlayerCardController extends AbstractGameController
         $totalfights = $wons + $loos + $draws;
 
         if ($totalfights == 0) {
-            $siegprozent                = 0;
-            $loosprozent                = 0;
-            $drawsprozent               = 0;
+            $siegprozent = 0;
+            $loosprozent = 0;
+            $drawsprozent = 0;
         } else {
-            $siegprozent                = 100 / $totalfights * $stats['wons'];
-            $loosprozent                = 100 / $totalfights * $stats['loos'];
-            $drawsprozent               = 100 / $totalfights * $stats['draws'];
+            $siegprozent = 100 / $totalfights * $stats['wons'];
+            $loosprozent = 100 / $totalfights * $stats['loos'];
+            $drawsprozent = 100 / $totalfights * $stats['draws'];
         }
         return [
-            "totalfights"   => $totalfights,
-            "siegprozent"   => $siegprozent,
-            "loosprozent"   => $loosprozent,
-            "drawsprozent"  => $drawsprozent,
-            "wons"          => $wons,
-            "loos"          => $loos,
-            "draws"         => $draws,
+            "totalfights"  => $totalfights,
+            "siegprozent"  => $siegprozent,
+            "loosprozent"  => $loosprozent,
+            "drawsprozent" => $drawsprozent,
+            "wons"         => $wons,
+            "loos"         => $loos,
+            "draws"        => $draws,
         ];
     }
 
@@ -390,8 +390,8 @@ class PlayerCardController extends AbstractGameController
 				LEFT JOIN %%ALLIANCE%% a ON a.id = u.ally_id
 				WHERE u.id = :playerID AND u.universe = :universe;";
         $query = $db->selectSingle($sql, [
-            ':universe'	=> $this->universe()->current(),
-            ':playerID'	=> $playerId,
+            ':universe' => $this->universe()->current(),
+            ':playerID' => $playerId,
         ]);
 
         if (!$query) {
@@ -421,13 +421,13 @@ class PlayerCardController extends AbstractGameController
     public function get_player_data($data)
     {
         return [
-            "username"      => $data['username'],
-            "planetname"    => $data['name'],
-            "galaxy"        => $data['galaxy'],
-            "system"        => $data['system'],
-            "planet"        => $data['planet'],
-            "ally_id"       => $data['ally_id'],
-            "ally_name"     => $data['ally_name'],
+            "username"   => $data['username'],
+            "planetname" => $data['name'],
+            "galaxy"     => $data['galaxy'],
+            "system"     => $data['system'],
+            "planet"     => $data['planet'],
+            "ally_id"    => $data['ally_id'],
+            "ally_name"  => $data['ally_name'],
         ];
     }
 
@@ -446,9 +446,9 @@ class PlayerCardController extends AbstractGameController
             $tech_percent = 0;
         }
         return [
-            "tech_rank"     => $tech_rank,
-            "tech_points"   => $tech_points,
-            "tech_percent"  => $tech_percent,
+            "tech_rank"    => $tech_rank,
+            "tech_points"  => $tech_points,
+            "tech_percent" => $tech_percent,
         ];
     }
 
@@ -488,9 +488,9 @@ class PlayerCardController extends AbstractGameController
             $defs_percent = 0;
         }
         return [
-            "defs_rank"     => $defs_rank,
-            "defs_points"   => $defs_points,
-            "defs_percent"  => $defs_percent,
+            "defs_rank"    => $defs_rank,
+            "defs_points"  => $defs_points,
+            "defs_percent" => $defs_percent,
         ];
     }
 
@@ -546,22 +546,22 @@ class PlayerCardController extends AbstractGameController
 
         $totalfights = $data['wons'] + $data['loos'] + $data['draws'];
         if ($totalfights == 0) {
-            $honorable_percent      = 0;
-            $dishonorable_percent   = 0;
-            $neutral_percent        = 0;
+            $honorable_percent = 0;
+            $dishonorable_percent = 0;
+            $neutral_percent = 0;
         } else {
-            $honorable_percent      = 100 / $totalfights * $data['honorable_fights'];
-            $dishonorable_percent   = 100 / $totalfights * $data['dishonorable_fights'];
-            $neutral_percent        = 100 / $totalfights * ($totalfights - $data['honorable_fights'] - $data['dishonorable_fights']);
+            $honorable_percent = 100 / $totalfights * $data['honorable_fights'];
+            $dishonorable_percent = 100 / $totalfights * $data['dishonorable_fights'];
+            $neutral_percent = 100 / $totalfights * ($totalfights - $data['honorable_fights'] - $data['dishonorable_fights']);
         }
         return [
-            "honor_rank"            => $data['honor_rank'],
-            "honorpoints"           => $data['honorpoints'],
-            "honorable_fights"      => $data['honorable_fights'],
-            "dishonorable_fights"   => $data['dishonorable_fights'],
-            'honorable_percent'     => $honorable_percent,
-            'dishonorable_percent'  => $dishonorable_percent,
-            'neutral_percent'       => $neutral_percent,
+            "honor_rank"           => $data['honor_rank'],
+            "honorpoints"          => $data['honorpoints'],
+            "honorable_fights"     => $data['honorable_fights'],
+            "dishonorable_fights"  => $data['dishonorable_fights'],
+            'honorable_percent'    => $honorable_percent,
+            'dishonorable_percent' => $dishonorable_percent,
+            'neutral_percent'      => $neutral_percent,
         ];
     }
 
@@ -573,13 +573,13 @@ class PlayerCardController extends AbstractGameController
     private function emptyHonorData(): array
     {
         return [
-            "honor_rank"            => 0,
-            "honorpoints"           => 0,
-            "honorable_fights"      => 0,
-            "dishonorable_fights"   => 0,
-            'honorable_percent'     => 0,
-            'dishonorable_percent'  => 0,
-            'neutral_percent'       => 0,
+            "honor_rank"           => 0,
+            "honorpoints"          => 0,
+            "honorable_fights"     => 0,
+            "dishonorable_fights"  => 0,
+            'honorable_percent'    => 0,
+            'dishonorable_percent' => 0,
+            'neutral_percent'      => 0,
         ];
     }
 
@@ -589,8 +589,8 @@ class PlayerCardController extends AbstractGameController
     public function get_total_data($data)
     {
         return [
-            "total_rank"    => $data['total_rank'],
-            "total_points"  => $data['total_points'],
+            "total_rank"   => $data['total_rank'],
+            "total_points" => $data['total_points'],
         ];
     }
 
@@ -607,33 +607,33 @@ class PlayerCardController extends AbstractGameController
 
         $this->setWindow('ajax');
 
-        $PlayerID 	    = $this->input()->int('id');
-        $blockTrade     = min(1, max(0, $this->input()->int('blockTrade')));
-        $blockDm        = min(1, max(0, $this->input()->int('blockDm')));
+        $PlayerID = $this->input()->int('id');
+        $blockTrade = min(1, max(0, $this->input()->int('blockTrade')));
+        $blockDm = min(1, max(0, $this->input()->int('blockDm')));
 
         $sql = "SELECT id FROM %%USERS_BLOCKLIST%% 
                 WHERE blocking_user = :userID AND blocked_user = :targetID;";
         $blockid = $db->selectSingle($sql, [
-            ':userID'       => $USER['id'],
-            ':targetID'     => $PlayerID,
+            ':userID'   => $USER['id'],
+            ':targetID' => $PlayerID,
         ], 'id');
         if ($blockid && $blockTrade == 0 && $blockDm == 0) {
-            $sql =  "DELETE FROM %%USERS_BLOCKLIST%% 
+            $sql = "DELETE FROM %%USERS_BLOCKLIST%% 
 		        WHERE blocking_user = :userID AND blocked_user = :targetID;";
             $db->delete($sql, [
-                ':userID'             => $USER['id'],
-                ':targetID'           => $PlayerID,
+                ':userID'   => $USER['id'],
+                ':targetID' => $PlayerID,
             ]);
         } elseif ($blockid) {
-            $sql =  "UPDATE %%USERS_BLOCKLIST%% SET
+            $sql = "UPDATE %%USERS_BLOCKLIST%% SET
 		        block_dm		= :block_dm,
 		        block_trade	    = :block_trade
 		        WHERE blocking_user = :userID AND blocked_user = :targetID;";
             $db->update($sql, [
-                ':block_dm'           => $blockDm,
-                ':block_trade'        => $blockTrade,
-                ':userID'             => $USER['id'],
-                ':targetID'           => $PlayerID,
+                ':block_dm'    => $blockDm,
+                ':block_trade' => $blockTrade,
+                ':userID'      => $USER['id'],
+                ':targetID'    => $PlayerID,
             ]);
         } elseif (!$this->canBlock((int) $PlayerID)) {
             return $this->sendData(400, 'Invalid player');
@@ -644,10 +644,10 @@ class PlayerCardController extends AbstractGameController
                 block_dm		= :block_dm,
                 block_trade	    = :block_trade;";
             $db->insert($sql, [
-                ':userID'       => $USER['id'],
-                ':targetID'     => $PlayerID,
-                ':block_dm'     => $blockDm,
-                ':block_trade'  => $blockTrade,
+                ':userID'      => $USER['id'],
+                ':targetID'    => $PlayerID,
+                ':block_dm'    => $blockDm,
+                ':block_trade' => $blockTrade,
             ]);
         }
         return $this->sendData(200, 'Successfully changed block settings');
@@ -668,7 +668,7 @@ class PlayerCardController extends AbstractGameController
         $row = $this->db->selectSingle($sql, [
             ':targetID' => $targetId,
             ':universe' => $this->universe()->current(),
-            ':userID' => $userId,
+            ':userID'   => $userId,
         ]);
 
         return $row['target'] > 0 && $row['blocks'] < self::MAX_BLOCKS;

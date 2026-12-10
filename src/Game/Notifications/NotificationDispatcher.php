@@ -28,13 +28,13 @@ class NotificationDispatcher
 
     /** type => users_settings column that switches it on; a type not listed here is sent whenever a channel exists */
     public const PREFERENCE_COLUMNS = [
-        self::TYPE_ATTACK => 'notify_attack',
-        self::TYPE_SPY => 'notify_spy',
-        self::TYPE_FLEET_RETURN => 'notify_fleet_return',
-        self::TYPE_QUEUE_BUILD => 'notify_queue_build',
+        self::TYPE_ATTACK         => 'notify_attack',
+        self::TYPE_SPY            => 'notify_spy',
+        self::TYPE_FLEET_RETURN   => 'notify_fleet_return',
+        self::TYPE_QUEUE_BUILD    => 'notify_queue_build',
         self::TYPE_QUEUE_RESEARCH => 'notify_queue_research',
         self::TYPE_QUEUE_SHIPYARD => 'notify_queue_shipyard',
-        self::TYPE_FARM_AWAKE => 'notify_farm_awake',
+        self::TYPE_FARM_AWAKE     => 'notify_farm_awake',
     ];
 
     private readonly NotificationTransport $transport;
@@ -44,11 +44,11 @@ class NotificationDispatcher
      * @param string $defaultUri public base URL (env DEFAULT_URI), used to make relative links absolute when run from the console
      */
     public function __construct(
-        private readonly Database $db,
+        private readonly Database  $db,
         private readonly Singleton $state,
-        ?NotificationTransport $transport = null,
+        ?NotificationTransport     $transport  = null,
         #[Autowire('%env(DEFAULT_URI)%')]
-        private readonly string $defaultUri = '',
+        private readonly string    $defaultUri = '',
     ) {
         $this->transport = $transport ?? new HttpNotificationTransport(new VapidKeys($db), $defaultUri);
     }
@@ -61,7 +61,13 @@ class NotificationDispatcher
      */
     public function notify(int $userId, string $type, string $title, string $body, string $url): void
     {
-        $this->notifyBatch([['user_id' => $userId, 'type' => $type, 'title' => $title, 'body' => $body, 'url' => $url]]);
+        $this->notifyBatch([[
+            'user_id' => $userId,
+            'type'    => $type,
+            'title'   => $title,
+            'body'    => $body,
+            'url'     => $url,
+        ]]);
     }
 
     /**
@@ -76,17 +82,7 @@ class NotificationDispatcher
             return;
         }
         $ids = array_values(array_unique(array_map(static fn(array $n): int => (int) $n['user_id'], $notifications)));
-        $settings = [];
-        $subscriptions = [];
-        foreach (array_chunk($ids, 500) as $chunk) {
-            $in = implode(',', $chunk);
-            foreach ($this->db->select('SELECT * FROM %%USERS_SETTINGS%% WHERE `user_id` IN (' . $in . ');') as $row) {
-                $settings[(int) $row['user_id']] = $row;
-            }
-            foreach ($this->db->select('SELECT `id`, `user_id`, `endpoint`, `p256dh`, `auth` FROM %%PUSH_SUBSCRIPTIONS%% WHERE `user_id` IN (' . $in . ');') as $row) {
-                $subscriptions[(int) $row['user_id']][] = $row;
-            }
-        }
+        [$settings, $subscriptions] = $this->loadRecipients($ids);
 
         $push = [];
         $discord = [];
@@ -96,13 +92,24 @@ class NotificationDispatcher
                 continue;
             }
             $url = $this->absoluteUrl($n['url']);
-            $payload = json_encode(['title' => $n['title'], 'body' => $n['body'], 'url' => $url, 'tag' => $n['type']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            $payload = json_encode([
+                'title' => $n['title'],
+                'body'  => $n['body'],
+                'url'   => $url,
+                'tag'   => $n['type'],
+            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
             foreach ($subscriptions[$userId] ?? [] as $subscription) {
-                $push[$index . ':' . $subscription['id']] = ['subscription' => $subscription, 'payload' => $payload];
+                $push[$index . ':' . $subscription['id']] = [
+                    'subscription' => $subscription,
+                    'payload'      => $payload,
+                ];
             }
             $hook = trim((string) ($settings[$userId]['notify_discord_webhook'] ?? ''));
             if ($hook !== '' && Discord::isAllowedWebhook($hook)) {
-                $discord[$index] = ['webhook' => $hook, 'content' => '**' . $n['title'] . '**' . "\n" . $n['body'] . "\n" . $url];
+                $discord[$index] = [
+                    'webhook' => $hook,
+                    'content' => '**' . $n['title'] . '**' . "\n" . $n['body'] . "\n" . $url,
+                ];
             }
         }
 
@@ -124,6 +131,29 @@ class NotificationDispatcher
         $column = self::PREFERENCE_COLUMNS[$type] ?? null;
 
         return $column === null || !empty($settings[$column]);
+    }
+
+    /**
+     * Loads settings and push subscriptions for the given user IDs in chunks.
+     *
+     * @param list<int> $ids
+     * @return array{0: array<int, array<string, mixed>>, 1: array<int, list<array<string, mixed>>>}
+     */
+    private function loadRecipients(array $ids): array
+    {
+        $settings = [];
+        $subscriptions = [];
+        foreach (array_chunk($ids, 500) as $chunk) {
+            $in = implode(',', $chunk);
+            foreach ($this->db->select('SELECT * FROM %%USERS_SETTINGS%% WHERE `user_id` IN (' . $in . ');') as $row) {
+                $settings[(int) $row['user_id']] = $row;
+            }
+            foreach ($this->db->select('SELECT `id`, `user_id`, `endpoint`, `p256dh`, `auth` FROM %%PUSH_SUBSCRIPTIONS%% WHERE `user_id` IN (' . $in . ');') as $row) {
+                $subscriptions[(int) $row['user_id']][] = $row;
+            }
+        }
+
+        return [$settings, $subscriptions];
     }
 
     /**

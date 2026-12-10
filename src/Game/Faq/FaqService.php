@@ -25,9 +25,9 @@ final class FaqService
     private ?array $catalog = null;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /**
@@ -86,7 +86,10 @@ final class FaqService
     {
         $map = FaqLinks::forRoute($route, $kind);
 
-        return $map !== null && $this->resolve($map[0]) !== null ? ['slug' => $map[0], 'anchor' => $map[1] ?? null] : null;
+        return $map !== null && $this->resolve($map[0]) !== null ? [
+            'slug'   => $map[0],
+            'anchor' => $map[1] ?? null,
+        ] : null;
     }
 
     /** Slug of the article for a tutorial step, null when unmapped or not available. */
@@ -201,7 +204,10 @@ final class FaqService
     {
         $user = $this->state->USER;
         $elements = $this->state->elementCatalog;
-        $planet = $this->db->selectSingle('SELECT * FROM %%PLANETS%% WHERE `id` = :id AND `id_owner` = :owner;', [':id' => (int) ($user['id_planet'] ?? 0), ':owner' => (int) ($user['id'] ?? 0)]);
+        $planet = $this->db->selectSingle('SELECT * FROM %%PLANETS%% WHERE `id` = :id AND `id_owner` = :owner;', [
+            ':id'    => (int) ($user['id_planet'] ?? 0),
+            ':owner' => (int) ($user['id'] ?? 0),
+        ]);
         $planet = is_array($planet) ? $planet : [];
         $levels = [];
         foreach (FaqChecklist::elementIds() as $id) {

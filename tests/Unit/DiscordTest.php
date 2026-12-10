@@ -38,14 +38,23 @@ final class DiscordTest extends TestCase
 
     public function testSendLogPostsJsonPayload(): void
     {
-        $this->discord(new MockResponse('', ['http_code' => 204]))->sendLog('cron', ['successful' => true, 'list' => [1, 2]]);
+        $this->discord(new MockResponse('', ['http_code' => 204]))->sendLog('cron', [
+            'successful' => true,
+            'list'       => [1, 2],
+        ]);
 
         self::assertCount(1, $this->requests);
         self::assertSame('POST', $this->requests[0]['method']);
         self::assertSame('https://discord.com/api/webhooks/1/abcdefghij0123456789_-AB', $this->requests[0]['url']);
         self::assertContains('Content-type: application/json', $this->requests[0]['options']['headers']);
         self::assertSame(
-            ['content' => "**cron**\n```successful: 1\nlist: [1,2]\n```", 'username' => 'V0Game', 'tts' => false, 'allowed_mentions' => ['parse' => []], 'embeds' => []],
+            [
+                'content'          => "**cron**\n```successful: 1\nlist: [1,2]\n```",
+                'username'         => 'V0Game',
+                'tts'              => false,
+                'allowed_mentions' => ['parse' => []],
+                'embeds'           => [],
+            ],
             json_decode($this->requests[0]['options']['body'], true),
         );
     }

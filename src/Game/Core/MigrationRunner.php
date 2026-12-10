@@ -12,9 +12,9 @@ class MigrationRunner
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -33,8 +33,8 @@ class MigrationRunner
 
         foreach ($this->maintenance()->listMigrations() as $fileInfo) {
             $result = match ($fileInfo['fileExtension']) {
-                'php' => $this->runPhp($fileInfo),
-                'sql' => $this->runSql($fileInfo),
+                'php'   => $this->runPhp($fileInfo),
+                'sql'   => $this->runSql($fileInfo),
                 default => null,
             };
             if ($result === null) {
@@ -82,9 +82,9 @@ class MigrationRunner
 
         return [
             'revision' => (string) $fileInfo['fileRevision'],
-            'file' => $fileInfo['fileName'],
-            'ok' => $exitCode === 0,
-            'message' => implode("\n", $output),
+            'file'     => $fileInfo['fileName'],
+            'ok'       => $exitCode === 0,
+            'message'  => implode("\n", $output),
             'warnings' => [],
         ];
     }
@@ -117,18 +117,18 @@ class MigrationRunner
         } catch (\Exception $e) {
             return [
                 'revision' => (string) $fileInfo['fileRevision'],
-                'file' => $fileInfo['fileName'],
-                'ok' => false,
-                'message' => $e->getMessage(),
+                'file'     => $fileInfo['fileName'],
+                'ok'       => false,
+                'message'  => $e->getMessage(),
                 'warnings' => $warnings,
             ];
         }
 
         return [
             'revision' => (string) $fileInfo['fileRevision'],
-            'file' => $fileInfo['fileName'],
-            'ok' => true,
-            'message' => '',
+            'file'     => $fileInfo['fileName'],
+            'ok'       => true,
+            'message'  => '',
             'warnings' => $warnings,
         ];
     }

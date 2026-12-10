@@ -13,11 +13,11 @@ final class LlmCapacity
 
     /** Free tiers: key => calls per day they roughly allow (translation key suffix bot_cap_<key>). */
     public const FREE_TIERS = [
-        'cloudflare_free' => 800,
-        'groq_free' => 300,
-        'openrouter_free' => 50,
+        'cloudflare_free'   => 800,
+        'groq_free'         => 300,
+        'openrouter_free'   => 50,
         'openrouter_credit' => 1000,
-        'gemini_free' => 1000,
+        'gemini_free'       => 1000,
     ];
 
     /** Self-hosted tier shown with "hardware" as capacity: it always fits, the hardware sets the limit. */
@@ -26,9 +26,9 @@ final class LlmCapacity
     /** Paid tiers: key => rough price in USD per 1M tokens. */
     public const PAID_TIERS = [
         'deepseek' => 0.3,
-        'mistral' => 0.3,
-        'groq' => 0.2,
-        'openai' => 0.6,
+        'mistral'  => 0.3,
+        'groq'     => 0.2,
+        'openai'   => 0.6,
     ];
 
     /**
@@ -43,7 +43,13 @@ final class LlmCapacity
         $calls = $llmEnabled ? $bots * $limit : 0;
         $tokens = $calls * self::TOKENS_PER_CALL;
 
-        return ['bots' => $bots, 'limit' => $limit, 'calls_day' => $calls, 'tokens_day' => $tokens, 'tokens_month' => $tokens * 30];
+        return [
+            'bots'         => $bots,
+            'limit'        => $limit,
+            'calls_day'    => $calls,
+            'tokens_day'   => $tokens,
+            'tokens_month' => $tokens * 30,
+        ];
     }
 
     /**
@@ -56,12 +62,31 @@ final class LlmCapacity
     {
         $rows = [];
         foreach (self::FREE_TIERS as $key => $capacity) {
-            $rows[] = ['key' => $key, 'free' => true, 'capacity' => $capacity, 'fits' => $callsPerDay <= $capacity, 'monthly_cost' => null];
+            $rows[] = [
+                'key'          => $key,
+                'free'         => true,
+                'capacity'     => $capacity,
+                'fits'         => $callsPerDay <= $capacity,
+                'monthly_cost' => null,
+            ];
         }
-        $rows[] = ['key' => self::HARDWARE_TIER, 'free' => true, 'capacity' => null, 'fits' => true, 'monthly_cost' => null, 'hardware' => true];
+        $rows[] = [
+            'key'          => self::HARDWARE_TIER,
+            'free'         => true,
+            'capacity'     => null,
+            'fits'         => true,
+            'monthly_cost' => null,
+            'hardware'     => true,
+        ];
         $tokensMonth = $callsPerDay * self::TOKENS_PER_CALL * 30;
         foreach (self::PAID_TIERS as $key => $price) {
-            $rows[] = ['key' => $key, 'free' => false, 'capacity' => null, 'fits' => true, 'monthly_cost' => round($tokensMonth / 1_000_000 * $price, 2)];
+            $rows[] = [
+                'key'          => $key,
+                'free'         => false,
+                'capacity'     => null,
+                'fits'         => true,
+                'monthly_cost' => round($tokensMonth / 1_000_000 * $price, 2),
+            ];
         }
 
         return $rows;

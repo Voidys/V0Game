@@ -30,10 +30,10 @@ final class RateLimitListener
     public const RETRY_AFTER = '_rate_limited';
 
     public function __construct(
-        private readonly GameRateLimits $limits,
+        private readonly GameRateLimits        $limits,
         private readonly TokenStorageInterface $tokens,
         #[Autowire(lazy: true)]
-        private readonly TranslatorInterface $translator,
+        private readonly TranslatorInterface   $translator,
     ) {}
 
     /**
@@ -58,7 +58,11 @@ final class RateLimitListener
         if ($this->expectsJson($request)) {
             $locale = $request->getPreferredLanguage(['de', 'en']) ?? 'en';
             $message = sprintf($this->translator->trans('rl_too_many_requests', [], 'ingame', $locale), $retry);
-            $event->setResponse($this->withRetryAfter(new JsonResponse(['error' => true, 'rateLimited' => true, 'message' => $message], Response::HTTP_TOO_MANY_REQUESTS), $retry));
+            $event->setResponse($this->withRetryAfter(new JsonResponse([
+                'error'       => true,
+                'rateLimited' => true,
+                'message'     => $message,
+            ], Response::HTTP_TOO_MANY_REQUESTS), $retry));
 
             return;
         }

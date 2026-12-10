@@ -59,10 +59,10 @@ class ExpeditionDeckController extends AbstractAdminController
         $deckStats = $this->calculateDeckStats($deckConfig);
 
         return $this->render('admin/ExpeditionDeck.html.twig', [
-            'universe' => $universe,
-            'deckStats' => $deckStats,
-            'deckJson' => json_encode($deckConfig, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
-            'message' => $message,
+            'universe'    => $universe,
+            'deckStats'   => $deckStats,
+            'deckJson'    => json_encode($deckConfig, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
+            'message'     => $message,
             'messageType' => $messageType,
         ]);
     }
@@ -95,7 +95,7 @@ class ExpeditionDeckController extends AbstractAdminController
     {
         $stats = [
             'total_cards' => 0,
-            'by_type' => [],
+            'by_type'     => [],
         ];
 
         foreach ($deckConfig as $card) {
@@ -110,7 +110,7 @@ class ExpeditionDeckController extends AbstractAdminController
         // Calculate percentages
         foreach ($stats['by_type'] as &$count) {
             $count = [
-                'cards' => $count,
+                'cards'      => $count,
                 'percentage' => round($count / $stats['total_cards'] * 100, 1),
             ];
         }

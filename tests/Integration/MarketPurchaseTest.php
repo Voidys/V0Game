@@ -26,16 +26,39 @@ final class MarketPurchaseTest extends GameTestCase
     private function offer(float $wantedMetal = 900): array
     {
         [$seller, $sellerPlanet] = $this->createPlayer(['computer_tech' => 5]);
-        [$buyer, $buyerPlanet] = $this->createPlayer(['computer_tech' => 5], ['metal' => 1e7, 'crystal' => 1e7, 'deuterium' => 1e7, 'small_ship_cargo' => 100, 'big_ship_cargo' => 20]);
+        [$buyer, $buyerPlanet] = $this->createPlayer(['computer_tech' => 5], [
+            'metal'            => 1e7,
+            'crystal'          => 1e7,
+            'deuterium'        => 1e7,
+            'small_ship_cargo' => 100,
+            'big_ship_cargo'   => 20,
+        ]);
         $now = time();
         $this->db->insert(
             "INSERT INTO %%FLEETS%% (universe, mission, owner, target_owner, ship_amount, ships, start_ships, start_time, arrival_time, stay_time, return_time, start_id, end_id, start_galaxy, start_system, start_planet, start_type, end_galaxy, end_system, end_planet, end_type, resource_metal, status, cannotCancel) VALUES (1, :m, :o, 0, 5, '202,5', '202,5', :t, :t, :stay, :ret, :p, 0, :g, :s, :pl, 1, :g, :s, :mp, 1, 1000, :st, 1);",
-            [':m' => Mission::Trade->value, ':o' => $seller['id'], ':t' => $now - 100, ':stay' => $now + 20000, ':ret' => $now + 40000, ':p' => $sellerPlanet['id'], ':g' => $sellerPlanet['galaxy'], ':s' => $sellerPlanet['system'], ':pl' => $sellerPlanet['planet'], ':mp' => $this->configs->get(1)->max_planets + 2, ':st' => FLEET_HOLD],
+            [
+                ':m'    => Mission::Trade->value,
+                ':o'    => $seller['id'],
+                ':t'    => $now - 100,
+                ':stay' => $now + 20000,
+                ':ret'  => $now + 40000,
+                ':p'    => $sellerPlanet['id'],
+                ':g'    => $sellerPlanet['galaxy'],
+                ':s'    => $sellerPlanet['system'],
+                ':pl'   => $sellerPlanet['planet'],
+                ':mp'   => $this->configs->get(1)->max_planets + 2,
+                ':st'   => FLEET_HOLD,
+            ],
         );
         $fleetId = $this->db->lastInsertId();
         $this->db->insert(
             'INSERT INTO %%TRADES%% SET transaction_type = 0, seller_fleet_id = :f, filter_visibility = 0, filter_flighttime = 0, ex_resource_type = 1, ex_resource_amount = :w, resource_type = 1, resource_amount = 1000, marketplace_galaxy = :g, marketplace_system = :s;',
-            [':f' => $fleetId, ':w' => $wantedMetal, ':g' => $sellerPlanet['galaxy'], ':s' => $sellerPlanet['system']],
+            [
+                ':f' => $fleetId,
+                ':w' => $wantedMetal,
+                ':g' => $sellerPlanet['galaxy'],
+                ':s' => $sellerPlanet['system'],
+            ],
         );
 
         return [$seller, $buyer, $buyerPlanet, $fleetId];
@@ -71,7 +94,10 @@ final class MarketPurchaseTest extends GameTestCase
         $this->assertSame((int) $buyer['id'], (int) $buyerFleet['owner']);
         $this->assertEquals(900, $buyerFleet['resource_metal']);
         $this->assertSame(Mission::Trade->value, (int) $buyerFleet['mission']);
-        $messages = (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_TO_MESSAGES%% WHERE user_id IN (:a, :b);', [':a' => $seller['id'], ':b' => $buyer['id']], 'c');
+        $messages = (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_TO_MESSAGES%% WHERE user_id IN (:a, :b);', [
+            ':a' => $seller['id'],
+            ':b' => $buyer['id'],
+        ], 'c');
         $this->assertGreaterThanOrEqual(2, $messages);
     }
 
@@ -85,8 +111,14 @@ final class MarketPurchaseTest extends GameTestCase
         [$sellerRow, $sellerPlanet] = [$this->loadUser((int) $seller['id']), $this->loadPlanet((int) $seller['id_planet'])];
         $this->assertSame($LNG['market_p_msg_own_offer'], $this->buy($sellerRow, $sellerPlanet, $fleetId));
         // push prevention: weak seller, strong buyer, the ask is far below the offer
-        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [':p' => 5000, ':id' => $seller['id']]);
-        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [':p' => 100000, ':id' => $buyer['id']]);
+        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [
+            ':p'  => 5000,
+            ':id' => $seller['id'],
+        ]);
+        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [
+            ':p'  => 100000,
+            ':id' => $buyer['id'],
+        ]);
         $this->db->update('UPDATE %%TRADES%% SET ex_resource_amount = 1 WHERE seller_fleet_id = :f;', [':f' => $fleetId]);
         $this->assertSame($LNG['market_buyable_no_tech'], $this->buy($buyer, $planet, $fleetId));
         $this->assertSame(FLEET_HOLD, (int) $this->db->selectSingle('SELECT status FROM %%FLEETS%% WHERE id = :id;', [':id' => $fleetId], 'status'));
@@ -104,8 +136,17 @@ final class MarketPurchaseTest extends GameTestCase
         [, $buyer, $planet, $fleetId] = $this->offer();
         $this->buy($buyer, $planet, $fleetId);
         // the seller fleet has arrived at the market again and holds with the payment (finished trade)
-        $this->db->update('UPDATE %%FLEETS%% SET status = :s WHERE id = :id;', [':s' => FLEET_HOLD, ':id' => $fleetId]);
-        [, $second, $secondPlanet] = [null, ...array_slice($this->createPlayer(['computer_tech' => 5], ['metal' => 1e7, 'crystal' => 1e7, 'deuterium' => 1e7, 'small_ship_cargo' => 100, 'big_ship_cargo' => 20]), 0, 2)];
+        $this->db->update('UPDATE %%FLEETS%% SET status = :s WHERE id = :id;', [
+            ':s'  => FLEET_HOLD,
+            ':id' => $fleetId,
+        ]);
+        [, $second, $secondPlanet] = [null, ...array_slice($this->createPlayer(['computer_tech' => 5], [
+            'metal'            => 1e7,
+            'crystal'          => 1e7,
+            'deuterium'        => 1e7,
+            'small_ship_cargo' => 100,
+            'big_ship_cargo'   => 20,
+        ]), 0, 2)];
         $linked = $this->db->selectSingle('SELECT buyer_fleet_id FROM %%TRADES%% WHERE seller_fleet_id = :id;', [':id' => $fleetId], 'buyer_fleet_id');
 
         $this->assertSame($this->state->LNG['market_p_msg_not_found'], $this->buy($second, $secondPlanet, $fleetId));
@@ -116,7 +157,10 @@ final class MarketPurchaseTest extends GameTestCase
     {
         [, $buyer, $planet, $fleetId] = $this->offer();
         $startId = (int) $this->db->selectSingle('SELECT start_id FROM %%FLEETS%% WHERE id = :id;', [':id' => $fleetId], 'start_id');
-        $this->db->update('UPDATE %%PLANETS%% SET destruyed = :t WHERE id = :id;', [':t' => time() + 3600, ':id' => $startId]);
+        $this->db->update('UPDATE %%PLANETS%% SET destruyed = :t WHERE id = :id;', [
+            ':t'  => time() + 3600,
+            ':id' => $startId,
+        ]);
 
         $this->assertSame($this->state->LNG['market_p_msg_not_found'], $this->buy($buyer, $planet, $fleetId));
         $this->assertNull($this->db->selectSingle('SELECT buyer_fleet_id FROM %%TRADES%% WHERE seller_fleet_id = :id;', [':id' => $fleetId], 'buyer_fleet_id'));
@@ -128,7 +172,10 @@ final class MarketPurchaseTest extends GameTestCase
     public function testAnOfferWhoseStayIsOverCannotBeBought(): void
     {
         [, $buyer, $planet, $fleetId] = $this->offer();
-        $this->db->update('UPDATE %%FLEETS%% SET stay_time = :t WHERE id = :id;', [':t' => $this->state->runtime->timestamp - 5, ':id' => $fleetId]);
+        $this->db->update('UPDATE %%FLEETS%% SET stay_time = :t WHERE id = :id;', [
+            ':t'  => $this->state->runtime->timestamp - 5,
+            ':id' => $fleetId,
+        ]);
 
         $this->assertSame($this->state->LNG['market_p_msg_not_found'], $this->buy($buyer, $planet, $fleetId));
     }
@@ -139,12 +186,18 @@ final class MarketPurchaseTest extends GameTestCase
         $blocked = $this->state->LNG['market_buyable_no_enemies'];
 
         // the seller blocked the buyer
-        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (blocked_user, blocking_user, block_dm, block_trade) VALUES (:b, :s, 0, 1);', [':b' => $buyer['id'], ':s' => $seller['id']]);
+        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (blocked_user, blocking_user, block_dm, block_trade) VALUES (:b, :s, 0, 1);', [
+            ':b' => $buyer['id'],
+            ':s' => $seller['id'],
+        ]);
         $this->assertSame($blocked, $this->buy($buyer, $planet, $fleetId));
         $this->db->delete('DELETE FROM %%USERS_BLOCKLIST%%;');
 
         // the buyer blocked the seller
-        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (blocked_user, blocking_user, block_dm, block_trade) VALUES (:b, :s, 0, 1);', [':b' => $seller['id'], ':s' => $buyer['id']]);
+        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (blocked_user, blocking_user, block_dm, block_trade) VALUES (:b, :s, 0, 1);', [
+            ':b' => $seller['id'],
+            ':s' => $buyer['id'],
+        ]);
         $this->assertSame($blocked, $this->buy($buyer, $planet, $fleetId));
         $this->assertSame(FLEET_HOLD, (int) $this->db->selectSingle('SELECT status FROM %%FLEETS%% WHERE id = :id;', [':id' => $fleetId], 'status'));
 

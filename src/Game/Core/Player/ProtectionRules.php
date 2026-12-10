@@ -19,9 +19,9 @@ class ProtectionRules
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -99,15 +99,15 @@ class ProtectionRules
         $sql = 'SELECT MAX(`level`) AS `level` FROM %%RECORDS%% WHERE `elementID` = :elementId AND `universe` = :universe;';
         $maxLevel = (int) $db->selectSingle($sql, [
             ':elementId' => $elementId,
-            ':universe' => $universe ?? $this->universe()->current(),
+            ':universe'  => $universe ?? $this->universe()->current(),
         ], 'level');
 
         $diff = $maxLevel - $currentLevel;
         return match (true) {
-            $diff <= 0 => 1.0,
+            $diff <= 0  => 1.0,
             $diff === 1 => $factor + (1 - $factor) * 2 / 3.0,
             $diff === 2 => $factor + (1 - $factor) * 1 / 3.0,
-            default => $factor,
+            default     => $factor,
         };
     }
 
@@ -240,7 +240,7 @@ class ProtectionRules
         }
 
         return [
-            'NoobPlayer' => $noob,
+            'NoobPlayer'   => $noob,
             'StrongPlayer' => $strong && !$noob,
         ];
     }

@@ -42,9 +42,9 @@ class MissionCaseAttack extends AbstractBattleMission
     {
         $config = $this->configs->get($this->_fleet['universe']);
         $stealResource = [
-            RESOURCE_METAL      => 0,
-            RESOURCE_CRYSTAL    => 0,
-            RESOURCE_DEUT       => 0,
+            RESOURCE_METAL   => 0,
+            RESOURCE_CRYSTAL => 0,
+            RESOURCE_DEUT    => 0,
         ];
         $messageHTML = $this->getMessageText();
 
@@ -152,17 +152,17 @@ class MissionCaseAttack extends AbstractBattleMission
         }
 
         $reportInfo = [
-            'thisFleet'             => $this->_fleet,
-            'debris'                => $debris,
-            'stealResource'         => $stealResource,
-            'moonChance'            => $chanceCreateMoon,
-            'additionalChance'      => $additionalChance,
-            'moonDestroy'           => false,
-            'moonName'              => null,
-            'moonDestroyChance'     => null,
-            'moonDestroySuccess'    => null,
-            'fleetDestroyChance'    => null,
-            'fleetDestroySuccess'   => null,
+            'thisFleet'           => $this->_fleet,
+            'debris'              => $debris,
+            'stealResource'       => $stealResource,
+            'moonChance'          => $chanceCreateMoon,
+            'additionalChance'    => $additionalChance,
+            'moonDestroy'         => false,
+            'moonName'            => null,
+            'moonDestroyChance'   => null,
+            'moonDestroySuccess'  => null,
+            'fleetDestroyChance'  => null,
+            'fleetDestroySuccess' => null,
         ];
 
         $moonId = $this->rollAndCreateMoon($setup, $targetUser, $chanceCreateMoon, $additionalChance, $moons_received, $reportInfo, $planetDebris);

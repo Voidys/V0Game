@@ -19,10 +19,10 @@ class BattleHandler
     public BattleEngineInterface $engine;
 
     public function __construct(
-        bool $sim,
-        private \App\Game\Core\Database $db,
+        bool                                  $sim,
+        private \App\Game\Core\Database       $db,
         private \App\Game\Core\ConfigRegistry $configs,
-        private \App\Game\Core\Singleton $state,
+        private \App\Game\Core\Singleton      $state,
     ) {
         $this->engine = $this->resolve($sim);
     }
@@ -305,7 +305,10 @@ class BattleHandler
      */
     private function reportRoundFleet(array $player, array $infoByShip): array
     {
-        $playerData = ['userID' => $player['player']['id'], 'ships' => []];
+        $playerData = [
+            'userID' => $player['player']['id'],
+            'ships'  => [],
+        ];
 
         if (array_sum($player['unit']) == 0) {
             return $playerData;
@@ -669,13 +672,13 @@ class BattleHandler
             }
 
             $db->updateRows('FLEETS', [], ['id' => $FleetID], [], [
-                'resource_metal' => $share[$firstResource],
-                'resource_crystal' => $share[$secondResource],
+                'resource_metal'     => $share[$firstResource],
+                'resource_crystal'   => $share[$secondResource],
                 'resource_deuterium' => $share[$thirdResource],
             ]);
             $db->updateRows('LOG_FLEETS', [], ['id' => $FleetID], [], [
-                'gained_metal' => $share[$firstResource],
-                'gained_crystal' => $share[$secondResource],
+                'gained_metal'     => $share[$firstResource],
+                'gained_crystal'   => $share[$secondResource],
                 'gained_deuterium' => $share[$thirdResource],
             ]);
         }
@@ -734,14 +737,14 @@ class BattleHandler
         $e = $this->elements();
 
         $targetResource = [
-            RESOURCE_METAL   => $defenderPlanet[$e->column(RESOURCE_METAL)]   / 2,
+            RESOURCE_METAL   => $defenderPlanet[$e->column(RESOURCE_METAL)] / 2,
             RESOURCE_CRYSTAL => $defenderPlanet[$e->column(RESOURCE_CRYSTAL)] / 2,
-            RESOURCE_DEUT    => $defenderPlanet[$e->column(RESOURCE_DEUT)]    / 2,
+            RESOURCE_DEUT    => $defenderPlanet[$e->column(RESOURCE_DEUT)] / 2,
         ];
 
         $shipCapacity = (int) $e->capacity(SHIP_SMALL_CARGO);
 
-        $low  = 0;
+        $low = 0;
         $high = max(
             $shipCapacity,
             (int) ceil(array_sum($targetResource) / $shipCapacity) * $shipCapacity,
@@ -771,22 +774,22 @@ class BattleHandler
     private function canStealHalf(int $capacity, array $targetResource): bool
     {
         $stolenMetal = min($capacity / 3, $targetResource[RESOURCE_METAL]);
-        $remaining   = $capacity - $stolenMetal;
+        $remaining = $capacity - $stolenMetal;
 
         $stolenCrystal = min($remaining / 2, $targetResource[RESOURCE_CRYSTAL]);
-        $remaining    -= $stolenCrystal;
+        $remaining -= $stolenCrystal;
 
         $stolenDeut = min($remaining, $targetResource[RESOURCE_DEUT]);
         $remaining -= $stolenDeut;
 
-        $extraMetal   = min($remaining / 2, max(0, $targetResource[RESOURCE_METAL] - $stolenMetal));
+        $extraMetal = min($remaining / 2, max(0, $targetResource[RESOURCE_METAL] - $stolenMetal));
         $stolenMetal += $extraMetal;
-        $remaining   -= $extraMetal;
+        $remaining -= $extraMetal;
 
         $stolenCrystal += min($remaining, max(0, $targetResource[RESOURCE_CRYSTAL] - $stolenCrystal));
 
-        return $stolenMetal   >= $targetResource[RESOURCE_METAL]
+        return $stolenMetal >= $targetResource[RESOURCE_METAL]
             && $stolenCrystal >= $targetResource[RESOURCE_CRYSTAL]
-            && $stolenDeut    >= $targetResource[RESOURCE_DEUT];
+            && $stolenDeut >= $targetResource[RESOURCE_DEUT];
     }
 }

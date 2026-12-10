@@ -34,7 +34,7 @@ class MultiIPController extends AbstractAdminController
     public function show(): Response
     {
         return $this->render('admin/MultiIPs.html.twig', [
-            'multiGroups'  => $this->multiGroups(),
+            'multiGroups' => $this->multiGroups(),
         ]);
     }
 

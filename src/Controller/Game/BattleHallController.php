@@ -36,22 +36,22 @@ class BattleHallController extends AbstractGameController
 
         $Selectors = [];
         $Selectors['memorial'] = [
-            BattleHallFilter::MEMORIAL_ALL => $LNG['tkb_all'],
+            BattleHallFilter::MEMORIAL_ALL     => $LNG['tkb_all'],
             BattleHallFilter::MEMORIAL_EXCLUDE => $LNG['tkb_exclude'],
-            BattleHallFilter::MEMORIAL_ONLY => $LNG['tkb_only'],
+            BattleHallFilter::MEMORIAL_ONLY    => $LNG['tkb_only'],
         ];
 
         $Selectors['timeframe'] = [
-            BattleHallFilter::TIMEFRAME_ALL => $LNG['tkb_all'],
-            BattleHallFilter::TIMEFRAME_24H => $LNG['tkb_day'],
-            BattleHallFilter::TIMEFRAME_1WK => $LNG['tkb_week'],
+            BattleHallFilter::TIMEFRAME_ALL  => $LNG['tkb_all'],
+            BattleHallFilter::TIMEFRAME_24H  => $LNG['tkb_day'],
+            BattleHallFilter::TIMEFRAME_1WK  => $LNG['tkb_week'],
             BattleHallFilter::TIMEFRAME_1MTH => $LNG['tkb_month'],
         ];
 
         $Selectors['diplomacy'] = [
-            BattleHallFilter::DIPLOMACY_ALL => $LNG['tkb_all'],
+            BattleHallFilter::DIPLOMACY_ALL      => $LNG['tkb_all'],
             BattleHallFilter::DIPLOMACY_ALLIANCE => $LNG['pl_ally'],
-            BattleHallFilter::DIPLOMACY_SELF => $LNG['tkb_self'],
+            BattleHallFilter::DIPLOMACY_SELF     => $LNG['tkb_self'],
         ];
 
         $maxgala = $this->configs->get()->max_galaxy;
@@ -90,7 +90,10 @@ class BattleHallController extends AbstractGameController
             if ($row['name'] === null || $row['name'] === '') {
                 continue;
             }
-            $result[$row['rid']][(int) $row['role']][] = ['id' => (int) $row['uid'], 'name' => $row['name']];
+            $result[$row['rid']][(int) $row['role']][] = [
+                'id'   => (int) $row['uid'],
+                'name' => $row['name'],
+            ];
         }
 
         return $result;
@@ -112,25 +115,25 @@ class BattleHallController extends AbstractGameController
         $galaxy = $this->input()->int('galaxy');
 
         $filters = [
-            'memorial' => $memorial,
+            'memorial'  => $memorial,
             'timeframe' => $timeframe,
             'diplomacy' => $diplomacy,
-            'galaxy' => $galaxy,
+            'galaxy'    => $galaxy,
         ];
 
         $pBHFilter = new BattleHallFilter($this->db, $this->configs, $this->state, $filters);
         $top = $pBHFilter->getTopKBs();
 
-        $TopKBList	= [];
+        $TopKBList = [];
         foreach ($top as $data) {
-            $TopKBList[]	= [
-                'result'	=> $data['result'],
-                'date'		=> $this->viewHelpers()->formatDate($LNG['php_tdformat'], $data['time'], $USER['timezone']),
-                'time'		=> $this->state->runtime->timestamp - $data['time'],
-                'units'		=> $data['units'],
-                'rid'		=> $data['rid'],
-                'attacker'	=> $data['attacker'],
-                'defender'	=> $data['defender'],
+            $TopKBList[] = [
+                'result'   => $data['result'],
+                'date'     => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $data['time'], $USER['timezone']),
+                'time'     => $this->state->runtime->timestamp - $data['time'],
+                'units'    => $data['units'],
+                'rid'      => $data['rid'],
+                'attacker' => $data['attacker'],
+                'defender' => $data['defender'],
             ];
         }
 
@@ -143,12 +146,12 @@ class BattleHallController extends AbstractGameController
         unset($entry);
 
         return $this->render('game/page.battleHall.default.html.twig', [
-            'TopKBList'		=> $TopKBList,
-            'Selectors'		=> $Selectors,
-            'memorial'		=> $memorial,
-            'timeframe'		=> $timeframe,
-            'diplomacy'		=> $diplomacy,
-            'galaxy'		=> $galaxy,
+            'TopKBList' => $TopKBList,
+            'Selectors' => $Selectors,
+            'memorial'  => $memorial,
+            'timeframe' => $timeframe,
+            'diplomacy' => $diplomacy,
+            'galaxy'    => $galaxy,
         ]);
     }
 }

@@ -38,7 +38,11 @@ final class RepairdockTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     /**
@@ -53,7 +57,15 @@ final class RepairdockTest extends GameTestCase
         $this->db->delete('DELETE FROM %%PLANET_WRECKFIELD%% WHERE planetID = :id;', [':id' => $planet['id']]);
         $this->db->insert(
             'INSERT INTO %%PLANET_WRECKFIELD%% SET planetID = :id, created = :c, ships = :s, repair_order = :o, repair_order_start = :st, repair_order_end = :e, repair_order_rate = :r;',
-            [':id' => $planet['id'], ':c' => $this->state->runtime->timestamp, ':s' => implode(';', array_map(static fn($id, $n) => $id . ',' . $n, array_keys($wrecks), $wrecks)), ':o' => $order, ':st' => $orderEnd ? $orderEnd - 3600 : 0, ':e' => $orderEnd, ':r' => $rate],
+            [
+                ':id' => $planet['id'],
+                ':c'  => $this->state->runtime->timestamp,
+                ':s'  => implode(';', array_map(static fn($id, $n) => $id . ',' . $n, array_keys($wrecks), $wrecks)),
+                ':o'  => $order,
+                ':st' => $orderEnd ? $orderEnd - 3600 : 0,
+                ':e'  => $orderEnd,
+                ':r'  => $rate,
+            ],
         );
 
         return [$user, $this->loadPlanet((int) $planet['id'])];

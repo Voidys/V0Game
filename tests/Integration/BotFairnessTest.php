@@ -30,7 +30,13 @@ final class BotFairnessTest extends GameTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->setUniverseConfig(['noob_protection' => 0, 'bash_per_user' => 0, 'bash_per_planet' => 0, 'adm_attack' => 0, 'bots_raids_enabled' => 1]);
+        $this->setUniverseConfig([
+            'noob_protection'    => 0,
+            'bash_per_user'      => 0,
+            'bash_per_planet'    => 0,
+            'adm_attack'         => 0,
+            'bots_raids_enabled' => 1,
+        ]);
     }
 
     /**
@@ -42,7 +48,11 @@ final class BotFairnessTest extends GameTestCase
     {
         $this->slot++;
 
-        return $this->createPlayer($user + ['onlinetime' => time() - 10 * 86400], $planet + ['galaxy' => self::GALAXY, 'system' => 20 + $this->slot * 2, 'planet' => 8]);
+        return $this->createPlayer($user + ['onlinetime' => time() - 10 * 86400], $planet + [
+            'galaxy' => self::GALAXY,
+            'system' => 20 + $this->slot * 2,
+            'planet' => 8,
+        ]);
     }
 
     /**
@@ -53,8 +63,24 @@ final class BotFairnessTest extends GameTestCase
     private function bot(array $user = [], array $planet = []): array
     {
         $r = $this->elements()->columnMap();
-        [$u, $p] = $this->player($user + ['spy_tech' => 8, 'computer_tech' => 10, 'onlinetime' => time()], $planet + [$r[203] => 60, $r[202] => 40, $r[206] => 20, $r[210] => 6, 'metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6]);
-        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [':u' => $u['id'], ':p' => '{}', ':t' => time() - 86400]);
+        [$u, $p] = $this->player($user + [
+            'spy_tech'      => 8,
+            'computer_tech' => 10,
+            'onlinetime'    => time(),
+        ], $planet + [
+            $r[203]     => 60,
+            $r[202]     => 40,
+            $r[206]     => 20,
+            $r[210]     => 6,
+            'metal'     => 1e6,
+            'crystal'   => 1e6,
+            'deuterium' => 1e6,
+        ]);
+        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [
+            ':u' => $u['id'],
+            ':p' => '{}',
+            ':t' => time() - 86400,
+        ]);
 
         return [$u, $p];
     }
@@ -87,7 +113,15 @@ final class BotFairnessTest extends GameTestCase
     {
         $this->db->insert(
             'INSERT INTO %%LOG_FLEETS%% SET id = :id, universe = 1, mission = :m, owner = :o, target_owner = :t, arrival_time = :a, start_time = :s, start_id = 0, end_id = :e, hasCanceled = 0;',
-            [':e' => $endId, ':id' => 900000 + random_int(1, 90000000), ':m' => $mission, ':o' => $botId, ':t' => $targetId, ':a' => $arrival, ':s' => $arrival - 600],
+            [
+                ':e'  => $endId,
+                ':id' => 900000 + random_int(1, 90000000),
+                ':m'  => $mission,
+                ':o'  => $botId,
+                ':t'  => $targetId,
+                ':a'  => $arrival,
+                ':s'  => $arrival - 600,
+            ],
         );
     }
 
@@ -98,7 +132,11 @@ final class BotFairnessTest extends GameTestCase
         [$human] = $this->player();
         [$botTarget] = $this->bot();
         $envelope = self::container()->get(BotEnvelope::class);
-        $ctx = $this->ctx($bot, BotSettings::fromValues(['raidsPerHumanDay' => 2, 'humanCooldownHours' => 1, 'probesPerHumanDay' => 3]));
+        $ctx = $this->ctx($bot, BotSettings::fromValues([
+            'raidsPerHumanDay'   => 2,
+            'humanCooldownHours' => 1,
+            'probesPerHumanDay'  => 3,
+        ]));
         $attack = Mission::Attack->value;
         $spy = Mission::Spy->value;
 
@@ -158,7 +196,10 @@ final class BotFairnessTest extends GameTestCase
         $fleet = [SHIP_SMALL_CARGO => 5];
 
         // a buddy relation that arose after scouting
-        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :s, owner = :o, universe = 1;', [':s' => $human['id'], ':o' => $bot['id']]);
+        $this->db->insert('INSERT INTO %%BUDDY%% SET sender = :s, owner = :o, universe = 1;', [
+            ':s' => $human['id'],
+            ':o' => $bot['id'],
+        ]);
         $result = $dispatcher->send($ctx, $ctx->planets[(int) $botPlanet['id']], $fleet, Mission::Attack->value, (int) $humanPlanet['id'], (int) $human['id']);
         $this->assertFalse($result['ok']);
         $this->assertStringContainsString('buddy', $result['reason']);
@@ -289,7 +330,10 @@ final class BotFairnessTest extends GameTestCase
         [$bot, $planet] = $this->bot(['spy_tech' => 8]);
         $first = $this->attackerAt($planet, [SHIP_CRUISER => 2]);
         $second = $this->attackerAt($planet, [SHIP_CRUISER => 3]);
-        $this->db->update('UPDATE %%FLEETS%% SET `group` = 7 WHERE id IN (:a, :b);', [':a' => $first, ':b' => $second]);
+        $this->db->update('UPDATE %%FLEETS%% SET `group` = 7 WHERE id IN (:a, :b);', [
+            ':a' => $first,
+            ':b' => $second,
+        ]);
         $logistics = self::container()->get(BotLogistics::class);
         $personality = [];
 

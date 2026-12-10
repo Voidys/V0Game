@@ -94,7 +94,10 @@ class RelicsController extends AbstractGameController
         $LNG = $this->state->LNG;
         $ok = $code === 'ok';
         $key = $ok ? 'rl_msg_ok_' . $action : 'rl_msg_' . $code;
-        $this->sessions()->symfonySession()->set(self::NOTICE_KEY, ['text' => (string) $LNG[$key], 'error' => !$ok]);
+        $this->sessions()->symfonySession()->set(self::NOTICE_KEY, [
+            'text'  => (string) $LNG[$key],
+            'error' => !$ok,
+        ]);
 
         return $this->redirectToRoute('game_resources_show');
     }

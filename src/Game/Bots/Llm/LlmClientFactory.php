@@ -13,22 +13,22 @@ class LlmClientFactory
 {
     /** Example model name per provider (placeholder in the admin form). */
     public const MODEL_HINTS = [
-        'openai' => 'gpt-4.1-mini',
-        'claude' => 'claude-haiku-4-5',
-        'deepseek' => 'deepseek-chat',
+        'openai'     => 'gpt-4.1-mini',
+        'claude'     => 'claude-haiku-4-5',
+        'deepseek'   => 'deepseek-chat',
         'openrouter' => 'openai/gpt-oss-20b:free',
-        'groq' => 'openai/gpt-oss-20b',
-        'gemini' => 'gemini-2.5-flash-lite',
-        'mistral' => 'mistral-small-latest',
+        'groq'       => 'openai/gpt-oss-20b',
+        'gemini'     => 'gemini-2.5-flash-lite',
+        'mistral'    => 'mistral-small-latest',
         'cloudflare' => '@cf/openai/gpt-oss-20b',
-        'ollama' => 'qwen2.5:7b',
+        'ollama'     => 'qwen2.5:7b',
     ];
 
     public function __construct(
-        private readonly Database $db,
-        private readonly Singleton $state,
+        private readonly Database            $db,
+        private readonly Singleton           $state,
         private readonly HttpClientInterface $httpClient,
-        private readonly LlmUrlGuard $guard = new LlmUrlGuard(),
+        private readonly LlmUrlGuard         $guard = new LlmUrlGuard(),
     ) {}
 
     /** The active provider with a stored key and model, else null. */
@@ -83,18 +83,18 @@ class LlmClientFactory
         foreach ($this->db->select('SELECT * FROM %%BOT_LLM_PROVIDERS%%;') as $row) {
             $key = (string) $row['api_key'];
             $rows[$row['provider']] = [
-                'provider' => (string) $row['provider'],
-                'has_key' => $key !== '',
-                'key_hint' => $key !== '' ? '••••' . mb_substr($key, -4) : '',
-                'model' => (string) $row['model'],
-                'base_url' => (string) $row['base_url'],
-                'timeout' => self::clampTimeout((int) ($row['timeout'] ?? 0)),
-                'default_url' => LlmClient::defaultBaseUrl((string) $row['provider']),
-                'model_hint' => self::MODEL_HINTS[$row['provider']] ?? '',
-                'is_active' => (int) $row['is_active'],
-                'last_test_at' => (int) $row['last_test_at'],
+                'provider'          => (string) $row['provider'],
+                'has_key'           => $key !== '',
+                'key_hint'          => $key !== '' ? '••••' . mb_substr($key, -4) : '',
+                'model'             => (string) $row['model'],
+                'base_url'          => (string) $row['base_url'],
+                'timeout'           => self::clampTimeout((int) ($row['timeout'] ?? 0)),
+                'default_url'       => LlmClient::defaultBaseUrl((string) $row['provider']),
+                'model_hint'        => self::MODEL_HINTS[$row['provider']] ?? '',
+                'is_active'         => (int) $row['is_active'],
+                'last_test_at'      => (int) $row['last_test_at'],
                 'last_test_at_text' => $row['last_test_at'] ? date('d.m.Y H:i', (int) $row['last_test_at']) : '',
-                'last_test_ok' => (int) $row['last_test_ok'],
+                'last_test_ok'      => (int) $row['last_test_ok'],
                 'last_test_message' => (string) $row['last_test_message'],
             ];
         }
@@ -130,9 +130,17 @@ class LlmClientFactory
             $this->db->update('UPDATE %%BOT_LLM_PROVIDERS%% SET is_active = 0 WHERE provider <> :p;', [':p' => $provider]);
         }
 
-        $params = [':m' => $model, ':u' => $baseUrl, ':a' => $active ? 1 : 0, ':p' => $provider];
+        $params = [
+            ':m' => $model,
+            ':u' => $baseUrl,
+            ':a' => $active ? 1 : 0,
+            ':p' => $provider,
+        ];
         if ($timeout !== null) {
-            $this->db->update('UPDATE %%BOT_LLM_PROVIDERS%% SET timeout = :t WHERE provider = :p;', [':t' => self::clampTimeout($timeout), ':p' => $provider]);
+            $this->db->update('UPDATE %%BOT_LLM_PROVIDERS%% SET timeout = :t WHERE provider = :p;', [
+                ':t' => self::clampTimeout($timeout),
+                ':p' => $provider,
+            ]);
         }
         $key = $apiKey === null ? '' : trim($apiKey);
         if ($key === '' && $provider !== LlmClient::SELF_HOSTED && $this->baseUrlChanged($provider, $baseUrl)) {

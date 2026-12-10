@@ -85,7 +85,10 @@ final class MissionQueriesTest extends GameTestCase
     {
         $resource = $this->elements()->columnMap();
         [$sender, $senderPlanet] = $this->createPlayer([], [$resource[209] => 5, 'deuterium' => 1e6]);
-        [$owner, $ownerPlanet] = $this->createPlayer([], ['der_metal' => 30000, 'der_crystal' => 10000]);
+        [$owner, $ownerPlanet] = $this->createPlayer([], [
+            'der_metal'   => 30000,
+            'der_crystal' => 10000,
+        ]);
         $fleet = $this->fleet($sender, $senderPlanet, $owner, $ownerPlanet, Mission::Recycling->value, [209 => 1]);
         $capacity = $this->elements()->capacity(209);
 
@@ -121,8 +124,14 @@ final class MissionQueriesTest extends GameTestCase
     public function testMissilesAreInterceptedBeforeTheyHitTheDefense(): void
     {
         $resource = $this->elements()->columnMap();
-        [$sender, $senderPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], [$resource[503] => 10, 'deuterium' => 1e6]);
-        [$owner, $ownerPlanet] = $this->createPlayer([], [$resource[502] => 20, $resource[401] => 50]);
+        [$sender, $senderPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], [
+            $resource[503] => 10,
+            'deuterium'    => 1e6,
+        ]);
+        [$owner, $ownerPlanet] = $this->createPlayer([], [
+            $resource[502] => 20,
+            $resource[401] => 50,
+        ]);
         $fleet = $this->fleet($sender, $senderPlanet, $owner, $ownerPlanet, Mission::Missile->value, [503 => 10], 401);
 
         (new MissionCaseMIP($fleet, $this->db, $this->configs, $this->state))->TargetEvent();
@@ -136,7 +145,10 @@ final class MissionQueriesTest extends GameTestCase
     public function testMissilesAtAVacationTargetAreSpentWithoutLeavingAZombieEvent(): void
     {
         $resource = $this->elements()->columnMap();
-        [$sender, $senderPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], [$resource[503] => 10, 'deuterium' => 1e6]);
+        [$sender, $senderPlanet] = $this->createPlayer(['impulse_motor_tech' => 5], [
+            $resource[503] => 10,
+            'deuterium'    => 1e6,
+        ]);
         [$owner, $ownerPlanet] = $this->createPlayer(['urlaubs_modus' => 1], [$resource[401] => 50]);
         $fleet = $this->fleet($sender, $senderPlanet, $owner, $ownerPlanet, Mission::Missile->value, [503 => 10], 401);
 
@@ -154,7 +166,13 @@ final class MissionQueriesTest extends GameTestCase
     public function testMissilesDestroyDefenseWhenSomeGetThrough(): void
     {
         $resource = $this->elements()->columnMap();
-        [$sender, $senderPlanet] = $this->createPlayer(['impulse_motor_tech' => 5, 'military_tech' => 10], [$resource[503] => 10, 'deuterium' => 1e6]);
+        [$sender, $senderPlanet] = $this->createPlayer([
+            'impulse_motor_tech' => 5,
+            'military_tech'      => 10,
+        ], [
+            $resource[503] => 10,
+            'deuterium'    => 1e6,
+        ]);
         [$owner, $ownerPlanet] = $this->createPlayer([], [$resource[502] => 3, $resource[401] => 50]);
         $fleet = $this->fleet($sender, $senderPlanet, $owner, $ownerPlanet, Mission::Missile->value, [503 => 10], 401);
 
@@ -195,7 +213,11 @@ final class MissionQueriesTest extends GameTestCase
     public function testFleetTableListsTheSameRowsAsThePlainSql(): void
     {
         $resource = $this->elements()->columnMap();
-        [$a, $aPlanet] = $this->createPlayer([], [$resource[202] => 50, $resource[209] => 5, 'deuterium' => 1e6]);
+        [$a, $aPlanet] = $this->createPlayer([], [
+            $resource[202] => 50,
+            $resource[209] => 5,
+            'deuterium'    => 1e6,
+        ]);
         [$b, $bPlanet] = $this->createPlayer([], [$resource[202] => 50, 'deuterium' => 1e6]);
         $this->fleet($a, $aPlanet, $b, $bPlanet, Mission::Transport->value, [202 => 1]);
         $this->fleet($a, $aPlanet, $b, $bPlanet, Mission::Recycling->value, [209 => 1]);
@@ -226,7 +248,7 @@ final class MissionQueriesTest extends GameTestCase
             . ' (fleet.`end_id` = :planetId AND fleet.`end_type` = :type AND fleet.`mission` != :rec AND fleet.`mission` != :trade AND fleet.`status` IN (:outward, :return))';
         $this->assertSame($this->oracle($phalanxWhere, [
             ':planetId' => $bPlanet['id'], ':type' => PlanetType::Planet->value, ':stay' => Mission::Station->value,
-            ':rec' => Mission::Recycling->value, ':trade' => Mission::Trade->value, ':outward' => FLEET_OUTWARD, ':return' => FLEET_RETURN,
+            ':rec'      => Mission::Recycling->value, ':trade' => Mission::Trade->value, ':outward' => FLEET_OUTWARD, ':return' => FLEET_RETURN,
         ]), $this->listed($phalanx));
         $this->assertNotEmpty($this->listed($phalanx));
 

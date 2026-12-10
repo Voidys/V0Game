@@ -49,22 +49,22 @@ class NotesController extends AbstractGameController
 
         $sql = "SELECT * FROM %%NOTES%% WHERE owner = :userID ORDER BY priority DESC, time DESC;";
         $notesResult = $db->select($sql, [
-            ':userID'   => $USER['id'],
+            ':userID' => $USER['id'],
         ]);
 
-        $notesList		= [];
+        $notesList = [];
 
         foreach ($notesResult as $notesRow) {
-            $notesList[$notesRow['id']]	= [
-                'time'		=> $this->viewHelpers()->formatDate($LNG['php_tdformat'], $notesRow['time'], $USER['timezone']),
-                'title'		=> $notesRow['title'],
-                'size'		=> strlen($notesRow['text']),
-                'priority'	=> $notesRow['priority'],
+            $notesList[$notesRow['id']] = [
+                'time'     => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $notesRow['time'], $USER['timezone']),
+                'title'    => $notesRow['title'],
+                'size'     => strlen($notesRow['text']),
+                'priority' => $notesRow['priority'],
             ];
         }
 
         return $this->render('game/page.notes.default.html.twig', [
-            'notesList'	=> $notesList,
+            'notesList' => $notesList,
         ]);
     }
 
@@ -77,28 +77,32 @@ class NotesController extends AbstractGameController
     {
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
-        $noteID		= $this->input()->int('id');
+        $noteID = $this->input()->int('id');
 
         if (!empty($noteID)) {
             $db = $this->db;
 
             $sql = "SELECT * FROM %%NOTES%% WHERE id = :noteID AND owner = :userID;";
             $noteDetail = $db->selectSingle($sql, [
-                ':userID'   => $USER['id'],
-                ':noteID'   => $noteID,
+                ':userID' => $USER['id'],
+                ':noteID' => $noteID,
             ]);
         } else {
-            $noteDetail	= [
-                'id'		=> 0,
-                'priority'	=> 1,
-                'text'		=> '',
-                'title'		=> '',
+            $noteDetail = [
+                'id'       => 0,
+                'priority' => 1,
+                'text'     => '',
+                'title'    => '',
             ];
         }
 
         return $this->render('game/page.notes.detail.html.twig', [
-            'PriorityList'	=> [2 => $LNG['nt_important'], 1 => $LNG['nt_normal'], 0 => $LNG['nt_unimportant']],
-            'noteDetail'	=> $noteDetail,
+            'PriorityList' => [
+                2 => $LNG['nt_important'],
+                1 => $LNG['nt_normal'],
+                0 => $LNG['nt_unimportant'],
+            ],
+            'noteDetail' => $noteDetail,
         ]);
     }
 
@@ -111,12 +115,12 @@ class NotesController extends AbstractGameController
     {
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
-        $priority 	= $this->input()->int('priority', 1);
-        $title 		= $this->input()->string('title', '', true);
-        $text 		= $this->input()->string('text', '', true);
-        $id			= $this->input()->int('id');
-        $title 		= !empty($title) ? $title : $LNG['nt_no_title'];
-        $text 		= !empty($text) ? $text : $LNG['nt_no_text'];
+        $priority = $this->input()->int('priority', 1);
+        $title = $this->input()->string('title', '', true);
+        $text = $this->input()->string('text', '', true);
+        $id = $this->input()->int('id');
+        $title = !empty($title) ? $title : $LNG['nt_no_title'];
+        $text = !empty($text) ? $text : $LNG['nt_no_text'];
         // the title is stored encoded (e.g. & -> &amp;); cut it so that it fits into varchar(32)
         if (mb_strlen($title) > 32) {
             // do not leave a truncated entity (e.g. "&am") at the end
@@ -146,7 +150,7 @@ class NotesController extends AbstractGameController
                 ':universe' => $this->universe()->current(),
             ]);
         } else {
-            $sql	= "UPDATE %%NOTES%% SET time = :time, priority = :priority, title = :title, text = :text WHERE id = :noteID AND owner = :userID;";
+            $sql = "UPDATE %%NOTES%% SET time = :time, priority = :priority, title = :title, text = :text WHERE id = :noteID AND owner = :userID;";
             $db->update($sql, [
                 ':noteID'   => $id,
                 ':userID'   => $USER['id'],
@@ -168,8 +172,8 @@ class NotesController extends AbstractGameController
     {
         $USER = $this->state->USER;
 
-        $deleteIds	= array_keys($this->input()->intMap('delmes'));
-        $deleteIds	= array_map('intval', array_filter($deleteIds, 'is_numeric'));
+        $deleteIds = array_keys($this->input()->intMap('delmes'));
+        $deleteIds = array_map('intval', array_filter($deleteIds, 'is_numeric'));
 
         if (!empty($deleteIds)) {
             // the ids are bound as one integer list: request values never reach the SQL text

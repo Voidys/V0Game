@@ -100,7 +100,7 @@ class VotesController extends AbstractAdminController
     private function emptySite(): array
     {
         return [
-            'id' => 0, 'name' => '', 'vote_url' => '', 'image_url' => '', 'cooldown_hours' => 24, 'verification' => VoteSites::VERIFY_NONE,
+            'id'     => 0, 'name' => '', 'vote_url' => '', 'image_url' => '', 'cooldown_hours' => 24, 'verification' => VoteSites::VERIFY_NONE,
             'active' => 1, 'sort' => 0, 'secret' => '', 'rewards' => array_fill_keys(array_keys(VoteSites::RESOURCES), 0),
         ];
     }
@@ -120,12 +120,12 @@ class VotesController extends AbstractAdminController
             : '';
 
         return $this->render('admin/VotesPage.html.twig', [
-            'editor' => true,
-            'site' => $site,
-            'voteErrors' => array_map(static fn(string $key): string => $LNG[$key], $errors),
-            'voteSaved' => $saved,
+            'editor'      => true,
+            'site'        => $site,
+            'voteErrors'  => array_map(static fn(string $key): string => $LNG[$key], $errors),
+            'voteSaved'   => $saved,
             'postbackUrl' => $postbackUrl,
-            'resources' => array_keys(VoteSites::RESOURCES),
+            'resources'   => array_keys(VoteSites::RESOURCES),
         ]);
     }
 
@@ -149,11 +149,11 @@ class VotesController extends AbstractAdminController
         }
 
         return $this->render('admin/VotesPage.html.twig', [
-            'editor' => false,
-            'voteSites' => $sites,
-            'voteLog' => $log,
+            'editor'       => false,
+            'voteSites'    => $sites,
+            'voteLog'      => $log,
             'voteModuleOn' => $this->votes->moduleEnabled($uni),
-            'voteNotice' => $this->input()->int('saved') !== 0 ? $LNG['vt_saved'] : ($this->input()->int('deleted') !== 0 ? $LNG['vt_deleted'] : null),
+            'voteNotice'   => $this->input()->int('saved') !== 0 ? $LNG['vt_saved'] : ($this->input()->int('deleted') !== 0 ? $LNG['vt_deleted'] : null),
         ]);
     }
 }

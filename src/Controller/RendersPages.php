@@ -71,7 +71,7 @@ trait RendersPages
     {
         $context = array_replace($this->viewData, $context, $this->layoutData($template), [
             'layout_template' => $this->layoutTemplate(),
-            'scripts' => $this->pageScripts,
+            'scripts'         => $this->pageScripts,
         ]);
 
         return $this->gameView()->response($template, $context);

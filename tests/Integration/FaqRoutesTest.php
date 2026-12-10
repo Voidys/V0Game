@@ -29,7 +29,11 @@ final class FaqRoutesTest extends GameTestCase
         self::container()->get('request_stack')->push($this->request);
         $this->state->request = $this->request;
         $this->state->twig = self::container()->get('twig');
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     private function controller(string $slug): QuestionsController
@@ -94,7 +98,10 @@ final class FaqRoutesTest extends GameTestCase
         $this->controller('x');
         $html = self::container()->get('twig')->render('game/lyra.panel.html.twig', ['lyra' => [
             'items' => [['topic' => 'storage', 'category' => 'economy', 'kind' => 'info', 'text' => 'Full.', 'face' => 'o_o', 'link' => null, 'countdown' => null,
-                'help' => ['url' => '/game/faq/storage-and-protection', 'label' => 'Learn more']]],
+                'help'           => [
+                    'url'   => '/game/faq/storage-and-protection',
+                    'label' => 'Learn more',
+                ]]],
             'settingsUrl' => '/game/settings', 'idleUrl' => '/x', 'idleAfter' => 0, 'face' => 'o_o', 'history' => [],
         ]]);
         $this->assertStringContainsString('<a class="lyra-link lyra-link--help" href="/game/faq/storage-and-protection">Learn more</a>', $html);

@@ -57,12 +57,32 @@ class AdvancedStatsController extends AbstractGameController
     public function show(): Response
     {
         $USER = $this->state->USER;
-        $LNG = $this->state->LNG;
         $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
-
         $advancedStats = $statsHandler->getAllStats($USER['id']);
+
+        return $this->render(
+            'game/page.advancedStats.default.html.twig',
+            $this->groupStats($advancedStats, $statsHandler),
+        );
+    }
+
+    /**
+     * Groups the player's advanced statistics into the page sections, filtering element-specific counters by availability.
+     *
+     * @param array<string, mixed> $advancedStats
+     * @return array<string, array<string, array{text: mixed, value: string}>>
+     */
+    private function groupStats(array $advancedStats, AdvancedStatsHandler $statsHandler): array
+    {
         // key part => group of the page; a key can belong to several groups, keys of none land in "rest"
-        $groups = ['build_' => [], 'lost_' => [], 'repaired_' => [], 'destroyed_' => [], 'expo_' => [], 'first_' => []];
+        $groups = [
+            'build_'     => [],
+            'lost_'      => [],
+            'repaired_'  => [],
+            'destroyed_' => [],
+            'expo_'      => [],
+            'first_'     => [],
+        ];
         $rest = [];
         foreach ($advancedStats as $key => $value) {
             if ($key == 'userId') {
@@ -76,7 +96,10 @@ class AdvancedStatsController extends AbstractGameController
                 if (str_contains($key, $part)) {
                     $others = false;
                     if ($this->checkAvailable($key)) {
-                        $groups[$part][$key] = ['text' => $statsHandler->getLangKey($key), 'value' => $value];
+                        $groups[$part][$key] = [
+                            'text'  => $statsHandler->getLangKey($key),
+                            'value' => $value,
+                        ];
                     }
                 }
             }
@@ -85,22 +108,15 @@ class AdvancedStatsController extends AbstractGameController
             }
         }
 
-        $build = $groups['build_'];
-        $lost = $groups['lost_'];
-        $repaired = $groups['repaired_'];
-        $destroyed = $groups['destroyed_'];
-        $expo = $groups['expo_'];
-        $first = $groups['first_'];
-
-        return $this->render('game/page.advancedStats.default.html.twig', [
-            'build'     => $build,
-            'lost'      => $lost,
-            'repaired'  => $repaired,
-            'destroyed' => $destroyed,
-            'expo'      => $expo,
-            'first'     => $first,
+        return [
+            'build'     => $groups['build_'],
+            'lost'      => $groups['lost_'],
+            'repaired'  => $groups['repaired_'],
+            'destroyed' => $groups['destroyed_'],
+            'expo'      => $groups['expo_'],
+            'first'     => $groups['first_'],
             'rest'      => $rest,
-        ]);
+        ];
     }
 
     /**

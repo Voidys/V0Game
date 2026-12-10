@@ -18,11 +18,11 @@ final class Account implements UserInterface, PasswordAuthenticatedUserInterface
     ];
 
     public function __construct(
-        private readonly int $id,
-        private readonly string $accountName,
-        private readonly string $email,
-        private readonly int $authLevel,
-        private readonly string $language,
+        private readonly int     $id,
+        private readonly string  $accountName,
+        private readonly string  $email,
+        private readonly int     $authLevel,
+        private readonly string  $language,
         #[\SensitiveParameter]
         private readonly ?string $password = null,
     ) {}

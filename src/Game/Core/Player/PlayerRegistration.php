@@ -23,9 +23,9 @@ class PlayerRegistration
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -57,22 +57,22 @@ class PlayerRegistration
      * @throws Exception when a given position is outside the universe or taken
      */
     public function createPlayer(
-        int $accountId,
-        int $universe,
-        string $userName,
-        ?string $userLanguage = null,
-        ?int $galaxy = null,
-        ?int $system = null,
-        ?int $planet = null,
-        ?string $name = null,
-        int $authlevel = 0,
-        ?string $userIpAddress = null,
-        ?string $stb = null,
-        ?string $colorSettings = null,
+        int     $accountId,
+        int     $universe,
+        string  $userName,
+        ?string $userLanguage    = null,
+        ?int    $galaxy          = null,
+        ?int    $system          = null,
+        ?int    $planet          = null,
+        ?string $name            = null,
+        int     $authlevel       = 0,
+        ?string $userIpAddress   = null,
+        ?string $stb             = null,
+        ?string $colorSettings   = null,
         ?string $missionSettings = null,
-        ?string $timezone = null,
-        ?string $imageTheme = null,
-        ?string $cssTheme = null,
+        ?string $timezone        = null,
+        ?string $imageTheme      = null,
+        ?string $cssTheme        = null,
     ): array {
         return $this->register(new NewPlayerOptions(
             $accountId,
@@ -186,8 +186,8 @@ class PlayerRegistration
             user_id         = :userId,
             end_time        = 0;';
         $this->db->insert($sql, [
-            ':userId'    => $userId,
-            ':accId'    => $accountId,
+            ':userId' => $userId,
+            ':accId'  => $accountId,
         ]);
     }
 
@@ -205,8 +205,8 @@ class PlayerRegistration
     {
         if (isset($universe, $galaxy, $system, $planet)) {
             $pos = [
-                'galaxy'   => $galaxy,
-                'system'   => $system,
+                'galaxy' => $galaxy,
+                'system' => $system,
                 'planet' => $planet,
             ];
         } else {
@@ -237,10 +237,10 @@ class PlayerRegistration
      * @return int id of the new user
      */
     private function insertUserRecords(
-        Config $config,
-        int $universe,
-        string $userName,
-        int $authlevel,
+        Config  $config,
+        int     $universe,
+        string  $userName,
+        int     $authlevel,
         ?string $userIpAddress,
         ?string $userLanguage,
         ?string $timezone,
@@ -282,8 +282,8 @@ class PlayerRegistration
 
     /** Inserts the users_settings row of a new player (language, themes, timezone, decimal separator). */
     private function insertUserSettings(
-        int $userId,
-        Config $config,
+        int     $userId,
+        Config  $config,
         ?string $userLanguage,
         ?string $timezone,
         ?string $imageTheme,
@@ -292,12 +292,12 @@ class PlayerRegistration
         $db = $this->db;
         $timezone = $timezone ?? $config->timezone;
         $params = [
-            ':userId'            => $userId,
-            ':language'          => $userLanguage,
-            ':dpath'             => $imageTheme,
-            ':css_dpath'         => $cssTheme,
-            ':timezone'          => $timezone,
-            ':decimalSeparator'  => (new NumberAbbreviation())->defaultDecimalSeparatorForLang($userLanguage),
+            ':userId'           => $userId,
+            ':language'         => $userLanguage,
+            ':dpath'            => $imageTheme,
+            ':css_dpath'        => $cssTheme,
+            ':timezone'         => $timezone,
+            ':decimalSeparator' => (new NumberAbbreviation())->defaultDecimalSeparatorForLang($userLanguage),
         ];
 
         $sql = 'INSERT INTO %%USERS_SETTINGS%% SET
@@ -379,10 +379,10 @@ class PlayerRegistration
             `total_rank` = :rank;";
 
         $db->insert($sql, [
-            ':universe'  => $universe,
-            ':userId'    => $userId,
-            ':type'      => 1,
-            ':rank'      => $rank + 1,
+            ':universe' => $universe,
+            ':userId'   => $userId,
+            ':type'     => 1,
+            ':rank'     => $rank + 1,
         ]);
     }
 
@@ -412,9 +412,9 @@ class PlayerRegistration
             WHERE dest.`user_id` = :userId;';
 
         $this->db->update($sql, [
-            ':accId' => $accountId,
+            ':accId'    => $accountId,
             ':universe' => $sourceUniverse,
-            ':userId' => $userId,
+            ':userId'   => $userId,
         ]);
     }
 

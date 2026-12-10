@@ -45,9 +45,15 @@ final class AccountEditorTabsTest extends GameTestCase
         [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
         [$member] = $this->createPlayer();
         $this->state->USER = $admin;
-        $this->db->insert("INSERT INTO %%ALLIANCE%% (ally_name, ally_tag, ally_owner, ally_register_time, ally_universe, ally_events, ally_members) VALUES ('EdFix', 'EDF', :o, :t, 1, '', 1);", [':o' => $member['id'], ':t' => time()]);
+        $this->db->insert("INSERT INTO %%ALLIANCE%% (ally_name, ally_tag, ally_owner, ally_register_time, ally_universe, ally_events, ally_members) VALUES ('EdFix', 'EDF', :o, :t, 1, '', 1);", [
+            ':o' => $member['id'],
+            ':t' => time(),
+        ]);
         $allyId = $this->db->lastInsertId();
-        $this->db->update('UPDATE %%USERS%% SET ally_id = :a, ally_rank_id = 1, ally_register_time = 5 WHERE id = :u;', [':a' => $allyId, ':u' => $member['id']]);
+        $this->db->update('UPDATE %%USERS%% SET ally_id = :a, ally_rank_id = 1, ally_register_time = 5 WHERE id = :u;', [
+            ':a' => $allyId,
+            ':u' => $member['id'],
+        ]);
 
         return [$allyId, $admin, $member];
     }

@@ -16,7 +16,12 @@ final class LyraCategories
     ];
 
     /** @var array<string, int> chatter categories, in display order */
-    public const CHATTER = ['reactions' => 128, 'smalltalk' => 256, 'random' => 512, 'idle' => 1024];
+    public const CHATTER = [
+        'reactions' => 128,
+        'smalltalk' => 256,
+        'random'    => 512,
+        'idle'      => 1024,
+    ];
 
     /** Minutes between chatter remarks the player can choose; the default is the third. */
     public const GAPS = [2, 5, 10, 20, 30, 60];
@@ -48,11 +53,11 @@ final class LyraCategories
         $chatty = $info['threats'] | $info['combat'] | self::CHATTER['reactions'] | self::CHATTER['smalltalk'] | self::CHATTER['random'] | self::CHATTER['idle'];
 
         return [
-            'off' => self::MASK_OFF,
+            'off'         => self::MASK_OFF,
             'informative' => self::informative(),
-            'balanced' => self::informative() | self::CHATTER['reactions'] | self::CHATTER['smalltalk'],
-            'chatty' => $chatty,
-            'everything' => self::everything(),
+            'balanced'    => self::informative() | self::CHATTER['reactions'] | self::CHATTER['smalltalk'],
+            'chatty'      => $chatty,
+            'everything'  => self::everything(),
         ];
     }
 
@@ -105,18 +110,22 @@ final class LyraCategories
     public static function settingsVar(int $mask, int $gap): array
     {
         $group = static fn(array $categories): array => array_map(
-            static fn(string $key, int $bit): array => ['key' => $key, 'bit' => $bit, 'checked' => ($mask & $bit) !== 0],
+            static fn(string $key, int $bit): array => [
+                'key'     => $key,
+                'bit'     => $bit,
+                'checked' => ($mask & $bit) !== 0,
+            ],
             array_keys($categories),
             array_values($categories),
         );
 
         return [
-            'mask' => $mask,
-            'gap' => self::cleanGap($gap),
-            'preset' => self::presetOf($mask),
+            'mask'    => $mask,
+            'gap'     => self::cleanGap($gap),
+            'preset'  => self::presetOf($mask),
             'presets' => array_diff_key(self::presets(), ['custom' => 0]),
-            'groups' => ['info' => $group(self::INFO), 'chatter' => $group(self::CHATTER)],
-            'gaps' => self::GAPS,
+            'groups'  => ['info' => $group(self::INFO), 'chatter' => $group(self::CHATTER)],
+            'gaps'    => self::GAPS,
         ];
     }
 }

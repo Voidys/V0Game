@@ -26,7 +26,10 @@ class AllianceGoalController extends AbstractGameController
         $USER = $this->state->USER;
         $universe = (int) $USER['universe'];
         $goals = new AllianceGoals($this->db, $this->configs, $this->state);
-        $back = [['url' => $this->router->generate('game_alliance_show'), 'label' => $LNG['lm_alliance']]];
+        $back = [[
+            'url'   => $this->router->generate('game_alliance_show'),
+            'label' => $LNG['lm_alliance'],
+        ]];
         if (!$goals->enabled($universe)) {
             return $this->messageResponse($LNG['sys_module_inactive'], $back);
         }

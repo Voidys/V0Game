@@ -65,7 +65,7 @@ class PushController extends AbstractGameController
     public function unsubscribe(): Response
     {
         $this->db->delete('DELETE FROM %%PUSH_SUBSCRIPTIONS%% WHERE `user_id` = :user AND `endpoint` = :endpoint;', [
-            ':user' => $this->state->USER['id'],
+            ':user'     => $this->state->USER['id'],
             ':endpoint' => trim($this->input()->rawString('endpoint')),
         ]);
 
@@ -87,6 +87,10 @@ class PushController extends AbstractGameController
             $this->notifications()->notify($userId, NotificationDispatcher::TYPE_TEST, $LNG['notif_test_title'], $LNG['notif_test_body'], 'game/settings');
         }
 
-        return $this->jsonResponse(['ok' => $subscriptions > 0 || $discord, 'push' => $subscriptions, 'discord' => $discord]);
+        return $this->jsonResponse([
+            'ok'      => $subscriptions > 0 || $discord,
+            'push'    => $subscriptions,
+            'discord' => $discord,
+        ]);
     }
 }

@@ -30,9 +30,23 @@ final class BattleEngineScalingTest extends GameTestCase
     {
         return new BattleFleet(
             $id,
-            ['id' => $userId, 'username' => 'p' . $userId, 'military_tech' => 0, 'shield_tech' => 0, 'defence_tech' => 0],
+            [
+                'id'            => $userId,
+                'username'      => 'p' . $userId,
+                'military_tech' => 0,
+                'shield_tech'   => 0,
+                'defence_tech'  => 0,
+            ],
             $units,
-            ['start_galaxy' => 1, 'start_system' => 2, 'start_planet' => 3, 'start_type' => 1, 'resource_metal' => 0, 'resource_crystal' => 0, 'resource_deuterium' => 0],
+            [
+                'start_galaxy'       => 1,
+                'start_system'       => 2,
+                'start_planet'       => 3,
+                'start_type'         => 1,
+                'resource_metal'     => 0,
+                'resource_crystal'   => 0,
+                'resource_deuterium' => 0,
+            ],
         );
     }
 
@@ -50,7 +64,10 @@ final class BattleEngineScalingTest extends GameTestCase
             $this->assertSame(20000, (int) $start['attackers'][1]['unit'][204], 'round 0 shows the real amounts');
             $this->assertSame(2, (int) $start['attackers'][1]['unit'][207]);
             $this->assertSame(3, (int) $start['defenders'][0]['unit'][206]);
-            foreach ([[$attackers[1], [204 => 20000, 207 => 2]], [$defenders[0], [204 => 2000, 206 => 3]]] as [$fleet, $real]) {
+            foreach ([[$attackers[1], [204 => 20000, 207 => 2]], [$defenders[0], [
+                204 => 2000,
+                206 => 3,
+            ]]] as [$fleet, $real]) {
                 foreach ($real as $element => $amount) {
                     $left = (int) ($fleet->units[$element] ?? 0);
                     $this->assertGreaterThanOrEqual(0, $left);

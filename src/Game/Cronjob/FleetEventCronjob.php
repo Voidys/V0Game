@@ -19,9 +19,9 @@ use App\Game\Core\Singleton;
 class FleetEventCronjob extends AbstractCronjobTask
 {
     public function __construct(
-        Database $db,
-        ConfigRegistry $configs,
-        Singleton $state,
+        Database                            $db,
+        ConfigRegistry                      $configs,
+        Singleton                           $state,
         private readonly FlyingFleetHandler $fleetHandler,
     ) {
         parent::__construct($db, $configs, $state);

@@ -19,9 +19,9 @@ class NotificationCronjob extends AbstractCronjobTask
     private array $languages = [];
 
     public function __construct(
-        Database $db,
-        ConfigRegistry $configs,
-        Singleton $state,
+        Database                                $db,
+        ConfigRegistry                          $configs,
+        Singleton                               $state,
         private readonly NotificationDispatcher $dispatcher,
     ) {
         parent::__construct($db, $configs, $state);
@@ -77,7 +77,13 @@ class NotificationCronjob extends AbstractCronjobTask
             $LNG = $this->language((string) $user['lang']);
             [$title, $body, $path] = $this->texts($event, $LNG, (string) $user['timezone']);
             $prefix = (int) $user['universe'] > 1 ? 'uni' . (int) $user['universe'] . '/' : '';
-            $notifications[] = ['user_id' => (int) $event['user_id'], 'type' => $event['type'], 'title' => $title, 'body' => $body, 'url' => $prefix . $path];
+            $notifications[] = [
+                'user_id' => (int) $event['user_id'],
+                'type'    => $event['type'],
+                'title'   => $title,
+                'body'    => $body,
+                'url'     => $prefix . $path,
+            ];
         }
         $this->dispatcher->notifyBatch($notifications);
     }

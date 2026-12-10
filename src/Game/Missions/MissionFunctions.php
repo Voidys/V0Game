@@ -45,9 +45,9 @@ class MissionFunctions
     protected $statsHandler;
 
     protected function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {
         $this->statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
     }
@@ -132,8 +132,8 @@ class MissionFunctions
 
             $sql = 'UPDATE %%FLEETS_EVENT%% SET `time` = :time WHERE `fleetID` = :fleetId;';
             $this->db->update($sql, [
-                ':time'     => $this->eventTime,
-                ':fleetId'  => $this->_fleet['id'],
+                ':time'    => $this->eventTime,
+                ':fleetId' => $this->_fleet['id'],
             ]);
         }
 
@@ -405,7 +405,7 @@ class MissionFunctions
             INNER JOIN %%USERS_SETTINGS%% us ON us.`user_id` = u.`id`
             WHERE u.`id` = :userId FOR UPDATE;';
         $targetUser = $this->db->selectSingle($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
         $sql = "SELECT * FROM %%PLANETS%% WHERE `id` = :planetId FOR UPDATE;";
         $planet = $this->db->selectSingle($sql, [
@@ -437,10 +437,10 @@ class MissionFunctions
         $updateQuery = [];
 
         $param = [
-            ':metal'        => $this->_fleet['resource_metal'],
-            ':crystal'      => $this->_fleet['resource_crystal'],
-            ':deuterium'    => $this->_fleet['resource_deuterium'],
-            ':planetId'     => $planetId,
+            ':metal'     => $this->_fleet['resource_metal'],
+            ':crystal'   => $this->_fleet['resource_crystal'],
+            ':deuterium' => $this->_fleet['resource_deuterium'],
+            ':planetId'  => $planetId,
         ];
 
         foreach ($fleetData as $shipId => $shipAmount) {
@@ -474,10 +474,10 @@ class MissionFunctions
             WHERE p.`id` = :planetId AND u.`id` = p.`id_owner`;';
 
         $this->db->update($sql, [
-            ':metal'        => $this->_fleet['resource_metal'],
-            ':crystal'      => $this->_fleet['resource_crystal'],
-            ':deuterium'    => $this->_fleet['resource_deuterium'],
-            ':planetId'     => ($onStart == true ? $this->_fleet['start_id'] : $this->_fleet['end_id']),
+            ':metal'     => $this->_fleet['resource_metal'],
+            ':crystal'   => $this->_fleet['resource_crystal'],
+            ':deuterium' => $this->_fleet['resource_deuterium'],
+            ':planetId'  => ($onStart == true ? $this->_fleet['start_id'] : $this->_fleet['end_id']),
         ]);
 
         $this->UpdateFleet('resource_metal', '0');
@@ -544,7 +544,7 @@ class MissionFunctions
             WHERE `id` = :fleetId';
 
         $this->db->delete($sql, [
-            ':fleetId'  => $this->_fleet['id'],
+            ':fleetId' => $this->_fleet['id'],
         ]);
     }
 
@@ -594,12 +594,12 @@ class MissionFunctions
 
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
         $planetNameStart = $this->db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['start_id'],
+            ':planetId' => $this->_fleet['start_id'],
         ], 'name');
 
         $sql = 'SELECT `name` FROM %%PLANETS%% WHERE `id` = :planetId;';
-        $planetNameEnd	= $this->db->selectSingle($sql, [
-            ':planetId'	=> $this->_fleet['end_id'],
+        $planetNameEnd = $this->db->selectSingle($sql, [
+            ':planetId' => $this->_fleet['end_id'],
         ], 'name');
 
         $Message = $LNG->format(
@@ -710,8 +710,8 @@ class MissionFunctions
             WHERE `universe` = :universe AND `memorial` = 0 
             ORDER BY `units` DESC LIMIT 1 OFFSET :offset;";
         $topKbUnits = $db->selectSingle($sql, [
-            ':universe'     => $universe,
-            ':offset'  => TOPKB_LIMIT - 1,
+            ':universe' => $universe,
+            ':offset'   => TOPKB_LIMIT - 1,
         ], 'units');
 
         $result = false;

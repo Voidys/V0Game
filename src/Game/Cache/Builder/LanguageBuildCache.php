@@ -38,11 +38,11 @@ class LanguageBuildCache implements BuildCacheInterface
         }
 
         // Selectable languages and their metadata: config/languages.yaml (formerly LANG.cfg per pack)
-        $languages	= [];
+        $languages = [];
         foreach ((new \App\Game\Core\LanguageCatalog())->getPacks() as $lang => $metadata) {
             $this->cacheLanguage(\App\Runtime\ProjectPaths::ROOT . 'translations/', $lang);
             if (is_array($metadata) && isset($metadata['name'])) {
-                $languages[$lang]	= $metadata;
+                $languages[$lang] = $metadata;
             }
         }
 

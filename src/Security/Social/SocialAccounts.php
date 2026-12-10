@@ -44,7 +44,13 @@ class SocialAccounts
         try {
             $this->db->insert(
                 'INSERT INTO %%ACCOUNTS_SOCIAL%% SET `account_id` = :account, `provider` = :provider, `provider_uid` = :uid, `email` = :email, `created_at` = :now;',
-                [':account' => $accountId, ':provider' => $identity->provider, ':uid' => $identity->uid, ':email' => $identity->email, ':now' => $now],
+                [
+                    ':account'  => $accountId,
+                    ':provider' => $identity->provider,
+                    ':uid'      => $identity->uid,
+                    ':email'    => $identity->email,
+                    ':now'      => $now,
+                ],
             );
         } catch (\Throwable) {
             return $this->linkedAccountId($identity->provider, $identity->uid) === $accountId;
@@ -58,7 +64,12 @@ class SocialAccounts
     {
         $this->db->update(
             'UPDATE %%ACCOUNTS_SOCIAL%% SET `last_login_at` = :now, `email` = COALESCE(:email, `email`) WHERE `provider` = :provider AND `provider_uid` = :uid;',
-            [':now' => $now, ':email' => $identity->email, ':provider' => $identity->provider, ':uid' => $identity->uid],
+            [
+                ':now'      => $now,
+                ':email'    => $identity->email,
+                ':provider' => $identity->provider,
+                ':uid'      => $identity->uid,
+            ],
         );
     }
 
@@ -71,7 +82,10 @@ class SocialAccounts
     {
         $links = [];
         foreach ($this->db->select('SELECT `provider`, `email`, `created_at` FROM %%ACCOUNTS_SOCIAL%% WHERE `account_id` = :account ORDER BY `id`;', [':account' => $accountId]) as $row) {
-            $links[(string) $row['provider']] = ['email' => $row['email'] === null ? null : (string) $row['email'], 'created_at' => (int) $row['created_at']];
+            $links[(string) $row['provider']] = [
+                'email'      => $row['email'] === null ? null : (string) $row['email'],
+                'created_at' => (int) $row['created_at'],
+            ];
         }
 
         return $links;
@@ -81,7 +95,10 @@ class SocialAccounts
     public function unlink(int $accountId, string $provider): bool
     {
         $before = count($this->linksOf($accountId));
-        $this->db->delete('DELETE FROM %%ACCOUNTS_SOCIAL%% WHERE `account_id` = :account AND `provider` = :provider;', [':account' => $accountId, ':provider' => $provider]);
+        $this->db->delete('DELETE FROM %%ACCOUNTS_SOCIAL%% WHERE `account_id` = :account AND `provider` = :provider;', [
+            ':account'  => $accountId,
+            ':provider' => $provider,
+        ]);
 
         return count($this->linksOf($accountId)) < $before;
     }
@@ -104,7 +121,10 @@ class SocialAccounts
             [':mail' => $email],
         );
 
-        return is_array($row) && $row !== [] ? ['id' => (int) $row['id'], 'password' => (string) $row['password']] : null;
+        return is_array($row) && $row !== [] ? [
+            'id'       => (int) $row['id'],
+            'password' => (string) $row['password'],
+        ] : null;
     }
 
     /** Does an account or a still unverified registration already use the address? */

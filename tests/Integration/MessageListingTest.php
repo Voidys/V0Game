@@ -23,12 +23,25 @@ final class MessageListingTest extends GameTestCase
     {
         $this->db->insert(
             "INSERT INTO %%MESSAGES%% (message_group, message_owner, message_sender, message_time, message_type, message_from, message_subject, message_text, message_unread, message_universe) VALUES (:g, :u, 0, :t, :type, 'from', 'subject', :text, 1, 1);",
-            [':g' => $group, ':u' => $userId, ':t' => 1700000000 + $this->db->lastInsertId(), ':type' => $type, ':text' => $text],
+            [
+                ':g'    => $group,
+                ':u'    => $userId,
+                ':t'    => 1700000000 + $this->db->lastInsertId(),
+                ':type' => $type,
+                ':text' => $text,
+            ],
         );
         $messageId = $this->db->lastInsertId();
         $this->db->insert(
             'INSERT INTO %%USERS_TO_MESSAGES%% (message_id, user_id, sender_id, message_unread, message_favorite, deleted_at) VALUES (:m, :u, :s, :unread, :fav, :del);',
-            [':m' => $messageId, ':u' => $userId, ':s' => $senderId, ':unread' => (int) $unread, ':fav' => (int) $favorite, ':del' => $deletedAt],
+            [
+                ':m'      => $messageId,
+                ':u'      => $userId,
+                ':s'      => $senderId,
+                ':unread' => (int) $unread,
+                ':fav'    => (int) $favorite,
+                ':del'    => $deletedAt,
+            ],
         );
 
         return $messageId;
@@ -97,13 +110,13 @@ final class MessageListingTest extends GameTestCase
         $this->seedMessages((int) $user['id']);
 
         $cases = [
-            'spy' => [[MessageType::SpyReport->value], 7],
-            'spy favourites' => [[MessageType::SpyReport->value, 1, 1], 3],
-            'all favourites' => [[MessageType::All->value, 1, 1], 5],
-            'favourites category' => [[MessageType::Favorites->value], 5],
+            'spy'                      => [[MessageType::SpyReport->value], 7],
+            'spy favourites'           => [[MessageType::SpyReport->value, 1, 1], 3],
+            'all favourites'           => [[MessageType::All->value, 1, 1], 5],
+            'favourites category'      => [[MessageType::Favorites->value], 5],
             'search category, no text' => [[MessageType::Search->value], 13],
-            'text search' => [[MessageType::All->value, 1, 0, 'needle'], 4],
-            'unknown category' => [[42], 0],
+            'text search'              => [[MessageType::All->value, 1, 0, 'needle'], 4],
+            'unknown category'         => [[42], 0],
         ];
         foreach ($cases as $label => [$args, $expected]) {
             $list = $this->list($user, ...$args);
@@ -136,7 +149,11 @@ final class MessageListingTest extends GameTestCase
         foreach ([$first, $second] as $messageId) {
             $this->db->insert(
                 'INSERT INTO %%USERS_TO_MESSAGES%% (message_id, user_id, sender_id, message_unread) VALUES (:m, :u, :s, 1);',
-                [':m' => $messageId, ':u' => $other['id'], ':s' => $messageId === $first ? $sender['id'] : $other['id']],
+                [
+                    ':m' => $messageId,
+                    ':u' => $other['id'],
+                    ':s' => $messageId === $first ? $sender['id'] : $other['id'],
+                ],
             );
         }
 
@@ -172,10 +189,10 @@ final class MessageListingTest extends GameTestCase
         [$user] = $this->createPlayer();
         $cache = new ArrayAdapter();
         $variants = [
-            'base' => [],
-            'timezone' => ['timezone' => 'Asia/Tokyo'],
+            'base'              => [],
+            'timezone'          => ['timezone' => 'Asia/Tokyo'],
             'decimal separator' => ['decimal_separator' => ($user['decimal_separator'] ?? 0) == 0 ? 1 : 0],
-            'css theme' => ['css_dpath' => 'other-theme'],
+            'css theme'         => ['css_dpath' => 'other-theme'],
         ];
         foreach ($variants as $changes) {
             $this->state->USER = $changes + $user;

@@ -23,25 +23,25 @@ class QueuesController extends AbstractGameController
         $rows = [];
         foreach ($planets as $planet) {
             $rows[] = [
-                'id' => (int) $planet['id'],
-                'name' => $planet['name'],
-                'galaxy' => (int) $planet['galaxy'],
-                'system' => (int) $planet['system'],
-                'planet' => (int) $planet['planet'],
-                'image' => $planet['image'],
-                'style' => (int) $planet['planet_style'],
-                'isMoon' => $planet['planet_type'] == \App\Game\Enum\PlanetType::Moon->value,
-                'current' => (int) $planet['id'] === (int) $this->state->PLANET['id'],
-                'building' => $overview->building($planet),
-                'shipyard' => $overview->shipyard($planet),
+                'id'          => (int) $planet['id'],
+                'name'        => $planet['name'],
+                'galaxy'      => (int) $planet['galaxy'],
+                'system'      => (int) $planet['system'],
+                'planet'      => (int) $planet['planet'],
+                'image'       => $planet['image'],
+                'style'       => (int) $planet['planet_style'],
+                'isMoon'      => $planet['planet_type'] == \App\Game\Enum\PlanetType::Moon->value,
+                'current'     => (int) $planet['id'] === (int) $this->state->PLANET['id'],
+                'building'    => $overview->building($planet),
+                'shipyard'    => $overview->shipyard($planet),
                 'hasShipyard' => ($planet[$shipyardColumn] ?? 0) > 0,
             ];
         }
 
         return $this->render('game/page.queues.default.html.twig', [
-            'rows' => $rows,
-            'research' => $overview->research(),
-            'umode' => (int) $this->state->USER['urlaubs_modus'],
+            'rows'               => $rows,
+            'research'           => $overview->research(),
+            'umode'              => (int) $this->state->USER['urlaubs_modus'],
             'enablePlanetStyles' => $this->state->USER['enable_planet_styles'],
         ]);
     }

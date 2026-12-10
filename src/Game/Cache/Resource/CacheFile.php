@@ -25,7 +25,7 @@ class CacheFile
     private $path;
     public function __construct()
     {
-        $this->path	= is_writable(\App\Runtime\ProjectPaths::CACHE) ? \App\Runtime\ProjectPaths::CACHE : $this->getTempPath();
+        $this->path = is_writable(\App\Runtime\ProjectPaths::CACHE) ? \App\Runtime\ProjectPaths::CACHE : $this->getTempPath();
     }
 
     private function getTempPath()

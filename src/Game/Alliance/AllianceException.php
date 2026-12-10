@@ -22,9 +22,9 @@ final class AllianceException extends \RuntimeException
      * @param array<array{label: string, url: string}> $buttons
      */
     private function __construct(
-        public readonly string $kind,
+        public readonly string                   $kind,
         public readonly string|Markup|array|null $payload = null,
-        public readonly array $buttons = [],
+        public readonly array                    $buttons = [],
     ) {
         parent::__construct($kind);
     }

@@ -17,9 +17,9 @@ class PlayerCharts
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -33,21 +33,42 @@ class PlayerCharts
      */
     public function getChartPoints(int $targetUserId, array $USER, int $timespan = TIME_1_WEEK): array
     {
-        $db = $this->db;
-
         $sql = "SELECT * FROM %%STATPOINTS_HISTORY%%
                 WHERE `id_owner` = :userId AND `timestamp` < :timestamp AND `timestamp` > :timespan
                 ORDER BY `timestamp` DESC;";
-        $statpoints = $db->select($sql, [
-            ':userId' => $targetUserId,
+        $statpoints = $this->db->select($sql, [
+            ':userId'    => $targetUserId,
             ':timestamp' => ($targetUserId == $USER['id'] ? $this->state->runtime->timestamp : $this->state->runtime->timestamp - TIME_24_HOURS),
-            ':timespan' => $this->state->runtime->timestamp - $timespan,
+            ':timespan'  => $this->state->runtime->timestamp - $timespan,
         ]);
         $statpoints = array_reverse($statpoints);
 
-        $result = [
+        return [
             'userId' => $targetUserId,
-            'points' => ['time' => [], 'hoursAgo' => [], 'hoursBack' => [], 'total' => [], 'build' => [], 'tech' => [], 'fleet' => [], 'defence' => [], 'ownTotal' => []],
+            'points' => $this->buildPointSeries($statpoints, $targetUserId, $USER),
+            'bars'   => $this->scoreBars($statpoints),
+        ];
+    }
+
+    /**
+     * Builds the chart point series from history rows, hiding categories the viewer lacks spy tech to see.
+     *
+     * @param list<array<string, mixed>> $statpoints history rows, oldest first
+     * @param array<string, mixed> $USER viewing user row
+     * @return array<string, list<mixed>>
+     */
+    private function buildPointSeries(array $statpoints, int $targetUserId, array $USER): array
+    {
+        $points = [
+            'time'      => [],
+            'hoursAgo'  => [],
+            'hoursBack' => [],
+            'total'     => [],
+            'build'     => [],
+            'tech'      => [],
+            'fleet'     => [],
+            'defence'   => [],
+            'ownTotal'  => [],
         ];
         $isSelf = $targetUserId == $USER['id'];
         $ownByTimestamp = $isSelf ? [] : $this->ownRowsAt($statpoints, $USER);
@@ -59,24 +80,22 @@ class PlayerCharts
         $allowTech = $rules->spyTechAllowedFor(4, $targetUserId, $viewer);
         $allowFleetDef = $rules->spyTechAllowedFor(6, $targetUserId, $viewer);
         foreach ($statpoints as $row) {
-            $result['points']['time'][] = $this->viewHelpers()->formatDate("M d Y H:i", $row['timestamp'], $USER['timezone']);
-            $result['points']['hoursAgo'][] = $this->formatChartHoursAgo((int) $row['timestamp'], $LNG);
+            $points['time'][] = $this->viewHelpers()->formatDate("M d Y H:i", $row['timestamp'], $USER['timezone']);
+            $points['hoursAgo'][] = $this->formatChartHoursAgo((int) $row['timestamp'], $LNG);
             // exact age in hours for a time-proportional x axis (the snapshots are not evenly spaced)
-            $result['points']['hoursBack'][] = round(max(0, $this->state->runtime->timestamp - (int) $row['timestamp']) / 3600, 2);
-            $result['points']['tech'][] = $allowTech ? $row['tech_points'] : 0;
-            $result['points']['build'][] = $allowBuild ? $row['build_points'] : 0;
-            $result['points']['defence'][] = $allowFleetDef ? $row['defs_points'] : 0;
-            $result['points']['fleet'][] = $allowFleetDef ? $row['fleet_points'] : 0;
-            $result['points']['total'][] = $row['total_points'];
+            $points['hoursBack'][] = round(max(0, $this->state->runtime->timestamp - (int) $row['timestamp']) / 3600, 2);
+            $points['tech'][] = $allowTech ? $row['tech_points'] : 0;
+            $points['build'][] = $allowBuild ? $row['build_points'] : 0;
+            $points['defence'][] = $allowFleetDef ? $row['defs_points'] : 0;
+            $points['fleet'][] = $allowFleetDef ? $row['fleet_points'] : 0;
+            $points['total'][] = $row['total_points'];
 
-            $result['points']['ownTotal'][] = $isSelf
+            $points['ownTotal'][] = $isSelf
                 ? $row['total_points']
                 : ($ownByTimestamp[$row['timestamp']]['total_points'] ?? 0);
         }
 
-        $result['bars'] = $this->scoreBars($statpoints);
-
-        return $result;
+        return $points;
     }
 
     /**
@@ -204,9 +223,9 @@ class PlayerCharts
             ORDER BY s.`timestamp`
         ";
         return $db->select($sql, [
-            ':allyId' => $allyId,
+            ':allyId'    => $allyId,
             ':startTime' => $this->state->runtime->timestamp - $timespan,
-            ':now' => $this->state->runtime->timestamp - TIME_24_HOURS,
+            ':now'       => $this->state->runtime->timestamp - TIME_24_HOURS,
         ]);
     }
 
@@ -236,7 +255,7 @@ class PlayerCharts
             $usersData[$uid]['data'][$idx] = (int) $r['total_points'];
         }
 
-        $colors = ['red','orange','yellow','green','blue','indigo','white','lightgreen','lightblue'];
+        $colors = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'white', 'lightgreen', 'lightblue'];
         $i = 0;
         foreach ($usersData as &$u) {
             $u['borderColor'] = $colors[$i % count($colors)];

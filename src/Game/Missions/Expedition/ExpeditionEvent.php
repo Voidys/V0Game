@@ -30,9 +30,9 @@ abstract class ExpeditionEvent
     protected Language $LNG;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Database          $db,
+        protected ConfigRegistry    $configs,
+        protected Singleton         $state,
         protected ExpeditionContext $ctx,
     ) {
         $this->fleet = $ctx->fleet();

@@ -24,9 +24,9 @@ class PlanetRessAchievement
     private array $held = [];
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -44,7 +44,13 @@ class PlanetRessAchievement
         if ($element == INTERGALACTIC_TECH && $level == 1) {
             $achievementId = 27;
         } elseif ($element == DEFENCE_TECH) {
-            $defenceAchievements = [3 => 19, 6 => 20, 9 => 21, 12 => 22, 15 => 23];
+            $defenceAchievements = [
+                3  => 19,
+                6  => 20,
+                9  => 21,
+                12 => 22,
+                15 => 23,
+            ];
             $achievementId = $defenceAchievements[$level] ?? null;
         } elseif ($element == GRAVITON_TECH && $level == 2) {
             $achievementId = 5;

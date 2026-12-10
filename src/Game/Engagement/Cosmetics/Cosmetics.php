@@ -35,7 +35,12 @@ final class Cosmetics
 
         return $this->db->insert(
             'INSERT IGNORE INTO %%ENG_COSMETICS%% (`user_id`, `kind`, `code`, `source`, `granted_at`, `active`) VALUES (:userId, :kind, :code, :source, UNIX_TIMESTAMP(), 0);',
-            [':userId' => $userId, ':kind' => $kind, ':code' => $code, ':source' => mb_substr($source, 0, 64)],
+            [
+                ':userId' => $userId,
+                ':kind'   => $kind,
+                ':code'   => $code,
+                ':source' => mb_substr($source, 0, 64),
+            ],
         ) && $this->db->rowCount() > 0;
     }
 
@@ -52,11 +57,11 @@ final class Cosmetics
         );
 
         return array_map(static fn(array $row): array => [
-            'kind' => (string) $row['kind'],
-            'code' => (string) $row['code'],
-            'source' => (string) $row['source'],
+            'kind'       => (string) $row['kind'],
+            'code'       => (string) $row['code'],
+            'source'     => (string) $row['source'],
             'granted_at' => (int) $row['granted_at'],
-            'active' => (int) $row['active'] === 1,
+            'active'     => (int) $row['active'] === 1,
         ], $rows);
     }
 

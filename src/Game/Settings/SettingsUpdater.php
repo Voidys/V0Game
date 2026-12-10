@@ -27,97 +27,97 @@ class SettingsUpdater
 
     /** users_settings column => [request parameter, default]; the type of the default decides how the input is read */
     private const FIELDS = [
-        'timezone' => ['timezone', ''],
-        'planet_sort' => ['planetSort', 0],
-        'planet_sort_order' => ['planetOrder', 0],
-        'settings_esp' => ['galaxySpy', 0],
-        'settings_wri' => ['galaxyMessage', 0],
-        'settings_bud' => ['galaxyBuddyList', 0],
-        'settings_mis' => ['galaxyMissle', 0],
-        'settings_rep' => ['galaxySpyReport', 0],
-        'spy_report_fresh_hours' => ['spyReportFreshHours', 24],
-        'spy_report_recent_hours' => ['spyReportRecentHours', 168],
-        'settings_blockPM' => ['blockPM', 0],
-        'showMessageCategory' => ['showMessageCategory', 0],
-        'enable_planet_styles' => ['enablePlanetStyles', 0],
-        'hof' => ['queueMessages', 0],
-        'spyMessagesMode' => ['spyMessagesMode', 0],
-        'spyReportsCollapsed' => ['spyReportsCollapsed', 0],
-        'rapidfireDisplay' => ['rapidfireDisplay', 1],
-        'show_all_buildable_elements' => ['show_all_buildable_elements', 0],
+        'timezone'                     => ['timezone', ''],
+        'planet_sort'                  => ['planetSort', 0],
+        'planet_sort_order'            => ['planetOrder', 0],
+        'settings_esp'                 => ['galaxySpy', 0],
+        'settings_wri'                 => ['galaxyMessage', 0],
+        'settings_bud'                 => ['galaxyBuddyList', 0],
+        'settings_mis'                 => ['galaxyMissle', 0],
+        'settings_rep'                 => ['galaxySpyReport', 0],
+        'spy_report_fresh_hours'       => ['spyReportFreshHours', 24],
+        'spy_report_recent_hours'      => ['spyReportRecentHours', 168],
+        'settings_blockPM'             => ['blockPM', 0],
+        'showMessageCategory'          => ['showMessageCategory', 0],
+        'enable_planet_styles'         => ['enablePlanetStyles', 0],
+        'hof'                          => ['queueMessages', 0],
+        'spyMessagesMode'              => ['spyMessagesMode', 0],
+        'spyReportsCollapsed'          => ['spyReportsCollapsed', 0],
+        'rapidfireDisplay'             => ['rapidfireDisplay', 1],
+        'show_all_buildable_elements'  => ['show_all_buildable_elements', 0],
         'missing_requirements_opacity' => ['missing_requirements_opacity', 0],
-        'missing_resources_opacity' => ['missing_resources_opacity', 0],
-        'hide_useless' => ['hide_useless', 0],
-        'hangar_filters_enabled' => ['hangarFiltersEnabled', 0],
-        'colorMission2friend' => ['colorMission2friend', '#ff00ff'],
-        'colorMission1Own' => ['colorMission1Own', '#66cc33'],
-        'colorMission2Own' => ['colorMission2Own', '#339966'],
-        'colorMission3Own' => ['colorMission3Own', '#5bf1c2'],
-        'colorMission4Own' => ['colorMission4Own', '#cf79de'],
-        'colorMission5Own' => ['colorMission5Own', '#80a0c0'],
-        'colorMission6Own' => ['colorMission6Own', '#ffcc66'],
-        'colorMission7Own' => ['colorMission7Own', '#c1c1c1'],
-        'colorMission7OwnReturn' => ['colorMission7OwnReturn', '#cf79de'],
-        'colorMission8Own' => ['colorMission8Own', '#ceff68'],
-        'colorMission9Own' => ['colorMission9Own', '#ffff99'],
-        'colorMission10Own' => ['colorMission10Own', '#ffcc66'],
-        'colorMission15Own' => ['colorMission15Own', '#5bf1c2'],
-        'colorMission16Own' => ['colorMission16Own', '#5bf1c2'],
-        'colorMission17Own' => ['colorMission17Own', '#5bf1c2'],
-        'colorMissionReturnOwn' => ['colorMissionReturnOwn', '#6e8eea'],
-        'colorMission1Foreign' => ['colorMission1Foreign', '#ff0000'],
-        'colorMission2Foreign' => ['colorMission2Foreign', '#aa0000'],
-        'colorMission3Foreign' => ['colorMission3Foreign', '#00ff00'],
-        'colorMission4Foreign' => ['colorMission4Foreign', '#ad57bc'],
-        'colorMission5Foreign' => ['colorMission5Foreign', '#3399cc'],
-        'colorMission6Foreign' => ['colorMission6Foreign', '#ff6600'],
-        'colorMission7Foreign' => ['colorMission7Foreign', '#00ff00'],
-        'colorMission8Foreign' => ['colorMission8Foreign', '#acdd46'],
-        'colorMission9Foreign' => ['colorMission9Foreign', '#dddd77'],
-        'colorMission10Foreign' => ['colorMission10Foreign', '#ff6600'],
-        'colorMission15Foreign' => ['colorMission15Foreign', '#39d0a0'],
-        'colorMission16Foreign' => ['colorMission16Foreign', '#39d0a0'],
-        'colorMission17Foreign' => ['colorMission17Foreign', '#39d0a0'],
-        'colorMissionReturnForeign' => ['colorMissionReturnForeign', '#6e8eea'],
-        'colorStaticTimer' => ['colorStaticTimer', '#ffff00'],
-        'colorPositive' => ['colorPositive', '#00ff00'],
-        'colorNegative' => ['colorNegative', '#ff0000'],
-        'colorNeutral' => ['colorNeutral', '#ffd600'],
-        'prioMission1' => ['type_mission_1', 1],
-        'prioMission2' => ['type_mission_2', 2],
-        'prioMission3' => ['type_mission_3', 0],
-        'prioMission4' => ['type_mission_4', 3],
-        'prioMission5' => ['type_mission_5', 4],
-        'prioMission6' => ['type_mission_6', 5],
-        'prioMission7' => ['type_mission_7', 6],
-        'prioMission8' => ['type_mission_8', 7],
-        'prioMission9' => ['type_mission_9', 8],
-        'prioMission17' => ['type_mission_17', 9],
-        'records_optIn' => ['recordsOptIn', 0],
-        'stb_small_ress' => ['stb_small_ress', 500],
-        'stb_med_ress' => ['stb_med_ress', 3000],
-        'stb_big_ress' => ['stb_big_ress', 7000],
-        'stb_small_time' => ['stb_small_time', 1],
-        'stb_med_time' => ['stb_med_time', 2],
-        'stb_big_time' => ['stb_big_time', 3],
-        'stb_enabled' => ['stb_enabled', 0],
-        'publish_achievement' => ['publish_achievement', 0],
-        'colonyWarn' => ['colonyWarn', 0],
-        'noob_interface' => ['noob_interface', 0],
-        'notify_attack' => ['notifyAttack', 0],
-        'notify_spy' => ['notifySpy', 0],
-        'notify_fleet_return' => ['notifyFleetReturn', 0],
-        'notify_queue_build' => ['notifyQueueBuild', 0],
-        'notify_queue_research' => ['notifyQueueResearch', 0],
-        'notify_queue_shipyard' => ['notifyQueueShipyard', 0],
-        'notify_farm_awake' => ['notifyFarmAwake', 0],
-        'number_format' => ['numberFormat', 0],
+        'missing_resources_opacity'    => ['missing_resources_opacity', 0],
+        'hide_useless'                 => ['hide_useless', 0],
+        'hangar_filters_enabled'       => ['hangarFiltersEnabled', 0],
+        'colorMission2friend'          => ['colorMission2friend', '#ff00ff'],
+        'colorMission1Own'             => ['colorMission1Own', '#66cc33'],
+        'colorMission2Own'             => ['colorMission2Own', '#339966'],
+        'colorMission3Own'             => ['colorMission3Own', '#5bf1c2'],
+        'colorMission4Own'             => ['colorMission4Own', '#cf79de'],
+        'colorMission5Own'             => ['colorMission5Own', '#80a0c0'],
+        'colorMission6Own'             => ['colorMission6Own', '#ffcc66'],
+        'colorMission7Own'             => ['colorMission7Own', '#c1c1c1'],
+        'colorMission7OwnReturn'       => ['colorMission7OwnReturn', '#cf79de'],
+        'colorMission8Own'             => ['colorMission8Own', '#ceff68'],
+        'colorMission9Own'             => ['colorMission9Own', '#ffff99'],
+        'colorMission10Own'            => ['colorMission10Own', '#ffcc66'],
+        'colorMission15Own'            => ['colorMission15Own', '#5bf1c2'],
+        'colorMission16Own'            => ['colorMission16Own', '#5bf1c2'],
+        'colorMission17Own'            => ['colorMission17Own', '#5bf1c2'],
+        'colorMissionReturnOwn'        => ['colorMissionReturnOwn', '#6e8eea'],
+        'colorMission1Foreign'         => ['colorMission1Foreign', '#ff0000'],
+        'colorMission2Foreign'         => ['colorMission2Foreign', '#aa0000'],
+        'colorMission3Foreign'         => ['colorMission3Foreign', '#00ff00'],
+        'colorMission4Foreign'         => ['colorMission4Foreign', '#ad57bc'],
+        'colorMission5Foreign'         => ['colorMission5Foreign', '#3399cc'],
+        'colorMission6Foreign'         => ['colorMission6Foreign', '#ff6600'],
+        'colorMission7Foreign'         => ['colorMission7Foreign', '#00ff00'],
+        'colorMission8Foreign'         => ['colorMission8Foreign', '#acdd46'],
+        'colorMission9Foreign'         => ['colorMission9Foreign', '#dddd77'],
+        'colorMission10Foreign'        => ['colorMission10Foreign', '#ff6600'],
+        'colorMission15Foreign'        => ['colorMission15Foreign', '#39d0a0'],
+        'colorMission16Foreign'        => ['colorMission16Foreign', '#39d0a0'],
+        'colorMission17Foreign'        => ['colorMission17Foreign', '#39d0a0'],
+        'colorMissionReturnForeign'    => ['colorMissionReturnForeign', '#6e8eea'],
+        'colorStaticTimer'             => ['colorStaticTimer', '#ffff00'],
+        'colorPositive'                => ['colorPositive', '#00ff00'],
+        'colorNegative'                => ['colorNegative', '#ff0000'],
+        'colorNeutral'                 => ['colorNeutral', '#ffd600'],
+        'prioMission1'                 => ['type_mission_1', 1],
+        'prioMission2'                 => ['type_mission_2', 2],
+        'prioMission3'                 => ['type_mission_3', 0],
+        'prioMission4'                 => ['type_mission_4', 3],
+        'prioMission5'                 => ['type_mission_5', 4],
+        'prioMission6'                 => ['type_mission_6', 5],
+        'prioMission7'                 => ['type_mission_7', 6],
+        'prioMission8'                 => ['type_mission_8', 7],
+        'prioMission9'                 => ['type_mission_9', 8],
+        'prioMission17'                => ['type_mission_17', 9],
+        'records_optIn'                => ['recordsOptIn', 0],
+        'stb_small_ress'               => ['stb_small_ress', 500],
+        'stb_med_ress'                 => ['stb_med_ress', 3000],
+        'stb_big_ress'                 => ['stb_big_ress', 7000],
+        'stb_small_time'               => ['stb_small_time', 1],
+        'stb_med_time'                 => ['stb_med_time', 2],
+        'stb_big_time'                 => ['stb_big_time', 3],
+        'stb_enabled'                  => ['stb_enabled', 0],
+        'publish_achievement'          => ['publish_achievement', 0],
+        'colonyWarn'                   => ['colonyWarn', 0],
+        'noob_interface'               => ['noob_interface', 0],
+        'notify_attack'                => ['notifyAttack', 0],
+        'notify_spy'                   => ['notifySpy', 0],
+        'notify_fleet_return'          => ['notifyFleetReturn', 0],
+        'notify_queue_build'           => ['notifyQueueBuild', 0],
+        'notify_queue_research'        => ['notifyQueueResearch', 0],
+        'notify_queue_shipyard'        => ['notifyQueueShipyard', 0],
+        'notify_farm_awake'            => ['notifyFarmAwake', 0],
+        'number_format'                => ['numberFormat', 0],
     ];
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -140,8 +140,8 @@ class SettingsUpdater
 
         [$adminprotection, $discord_id, $discord_hook] = $this->resolveAdminAndDiscord($form['adminprotection'], $discord_id, $discord_hook);
 
-        $spycount           = min(max(round($form['spycount']), 1), 4294967295);
-        $fleetactions       = min(max($form['fleetactions'], 1), 99);
+        $spycount = min(max(round($form['spycount']), 1), 4294967295);
+        $fleetactions = min(max($form['fleetactions'], 1), 99);
 
         $this->assertSpyReportHours($values['spy_report_fresh_hours'], $values['spy_report_recent_hours']);
 
@@ -156,14 +156,14 @@ class SettingsUpdater
         $this->changeUsername($username);
 
         $this->writeSettings($values + [
-            'dpath' => $imageTheme,
-            'css_dpath' => $cssTheme,
-            'spio_anz' => $spycount,
+            'dpath'                 => $imageTheme,
+            'css_dpath'             => $cssTheme,
+            'spio_anz'              => $spycount,
             'settings_fleetactions' => $fleetactions,
-            'lang' => $language,
-            'decimal_separator' => $decimalSeparator,
-            'hangar_filters' => $form['hangarFilters'],
-            'messages_per_page' => $messagesPerPage,
+            'lang'                  => $language,
+            'decimal_separator'     => $decimalSeparator,
+            'hangar_filters'        => $form['hangarFilters'],
+            'messages_per_page'     => $messagesPerPage,
         ], $adminprotection, $discord_id, $discord_hook);
         // the account area (lobby, account settings, board) wears the same skin and language as the game
         $this->syncAccountSkin($imageTheme, $cssTheme, $language);
@@ -254,7 +254,12 @@ class SettingsUpdater
         $this->db->update(
             'UPDATE %%ACCOUNTS%% a INNER JOIN %%ACCOUNTS_TO_USERS%% atu ON atu.account_id = a.id AND atu.end_time = 0'
             . ' SET a.dpath = :dpath, a.css_dpath = :cssDpath, a.lang = :lang WHERE atu.user_id = :userId;',
-            [':dpath' => $imageTheme, ':cssDpath' => $cssTheme, ':lang' => $language, ':userId' => $this->state->USER['id']],
+            [
+                ':dpath'    => $imageTheme,
+                ':cssDpath' => $cssTheme,
+                ':lang'     => $language,
+                ':userId'   => $this->state->USER['id'],
+            ],
         );
     }
 
@@ -281,7 +286,12 @@ class SettingsUpdater
     private function postedHangarGroups(): array
     {
         $groups = [];
-        foreach (['hangarFilterCivil' => 'civil', 'hangarFilterMilitary' => 'military', 'hangarFilterRecycler' => 'recycler', 'hangarFilterAll' => 'all'] as $field => $group) {
+        foreach ([
+            'hangarFilterCivil'    => 'civil',
+            'hangarFilterMilitary' => 'military',
+            'hangarFilterRecycler' => 'recycler',
+            'hangarFilterAll'      => 'all',
+        ] as $field => $group) {
             if ($this->input()->int($field)) {
                 $groups[] = $group;
             }
@@ -316,26 +326,26 @@ class SettingsUpdater
             $values['lyra_categories'] = LyraCategories::maskOf($this->input()->stringList('lyraCat'));
             $values['lyra_gap'] = LyraCategories::cleanGap($this->input()->int('lyraGap', LyraCategories::DEFAULT_GAP));
         }
-        $imageThemeInput    = $this->input()->string('imageTheme');
+        $imageThemeInput = $this->input()->string('imageTheme');
         if ($imageThemeInput === '') {
             $imageThemeInput = $this->input()->typed('theme', $THEME->getImageThemeName());
         }
         $hangarFilterGroups = $this->postedHangarGroups();
 
         return [
-            'values'          => $values,
-            'adminprotection' => $this->input()->int('adminprotection'),
-            'discord_id'      => $this->input()->string('discord_id'),
-            'discord_hook'    => $this->input()->string('discord_hook'),
-            'username'        => $this->input()->typed('username', $this->state->USER['username'], UTF8_SUPPORT),
-            'language'        => $this->input()->string('language'),
+            'values'           => $values,
+            'adminprotection'  => $this->input()->int('adminprotection'),
+            'discord_id'       => $this->input()->string('discord_id'),
+            'discord_hook'     => $this->input()->string('discord_hook'),
+            'username'         => $this->input()->typed('username', $this->state->USER['username'], UTF8_SUPPORT),
+            'language'         => $this->input()->string('language'),
             'decimalSeparator' => $this->input()->int('decimalSeparator'),
-            'imageThemeInput' => $imageThemeInput,
-            'cssThemeInput'   => $this->input()->typed('cssTheme', $THEME->getCssThemeName()),
-            'spycount'        => $this->input()->float('spycount', 1.0),
-            'fleetactions'    => $this->input()->int('fleetactions', 5),
-            'messagesPerPage' => $this->input()->int('messagesPerPage', 10),
-            'hangarFilters'   => $this->hangarFilters()->encode($this->hangarFilters()->mergeGroups(
+            'imageThemeInput'  => $imageThemeInput,
+            'cssThemeInput'    => $this->input()->typed('cssTheme', $THEME->getCssThemeName()),
+            'spycount'         => $this->input()->float('spycount', 1.0),
+            'fleetactions'     => $this->input()->int('fleetactions', 5),
+            'messagesPerPage'  => $this->input()->int('messagesPerPage', 10),
+            'hangarFilters'    => $this->hangarFilters()->encode($this->hangarFilters()->mergeGroups(
                 $this->hangarFilters()->parse($this->state->USER['hangar_filters'] ?? null),
                 $hangarFilterGroups,
             )),
@@ -366,7 +376,7 @@ class SettingsUpdater
         $sql = "SELECT u.username, u.uctime FROM %%USERS%% u INNER JOIN %%USERS_SETTINGS%% us ON u.id = us.user_id WHERE u.universe = :universe AND u.id = :id FOR UPDATE;";
         $locked = $db->selectSingle($sql, [
             ':universe' => $this->universe()->current(),
-            ':id' => $this->state->USER['id'],
+            ':id'       => $this->state->USER['id'],
         ]);
         if (!empty($locked)) {
             // the page-start copy is stale when a second request renamed the player meanwhile (name cooldown)
@@ -376,7 +386,7 @@ class SettingsUpdater
         $sql = "SELECT * FROM %%PLANETS%% WHERE universe = :universe AND id_owner = :id FOR UPDATE;";
         $db->select($sql, [
             ':universe' => $this->universe()->current(),
-            ':id' => $this->state->USER['id'],
+            ':id'       => $this->state->USER['id'],
         ]);
     }
 
@@ -410,8 +420,8 @@ class SettingsUpdater
                     $sql = "UPDATE %%USERS%% SET username = :username, uctime = :timestamp WHERE id = :userID;";
                     try {
                         $db->update($sql, [
-                            ':username' => $username,
-                            ':userID'   => $this->state->USER['id'],
+                            ':username'  => $username,
+                            ':userID'    => $this->state->USER['id'],
                             ':timestamp' => $this->state->runtime->timestamp,
                         ]);
                     } catch (\Throwable $exception) {
@@ -441,10 +451,10 @@ class SettingsUpdater
 		discord_id				        = :discord_id,
 		discord_hook				    = :discord_hook
 		WHERE id = :userID;", [
-            ':adminProtection'              => $adminprotection,
-            ':discord_id'                   => $discord_id,
-            ':discord_hook'                 => $discord_hook,
-            ':userID'                       => $USER['id'],
+            ':adminProtection' => $adminprotection,
+            ':discord_id'      => $discord_id,
+            ':discord_hook'    => $discord_hook,
+            ':userID'          => $USER['id'],
         ]);
 
         // $values: settings column => value, built from the fixed setting list of the form

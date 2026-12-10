@@ -31,8 +31,8 @@ class AchievementsController extends AbstractGameController
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
 
-        $allAchievements    = $this->achievement()->getAchievementList();
-        $userAchievements   = $this->achievement()->getUserAchievements($USER['id']);
+        $allAchievements = $this->achievement()->getAchievementList();
+        $userAchievements = $this->achievement()->getUserAchievements($USER['id']);
 
         // unlock date per achievement id
         $unlocked = [];
@@ -56,9 +56,9 @@ class AchievementsController extends AbstractGameController
         $unlockedCount = count(array_filter($achievements, static fn(array $a): bool => $a['unlocked']));
 
         return $this->render('game/page.achievements.default.html.twig', [
-            'achievements'          => $achievements,
-            'unlockedCount'         => $unlockedCount,
-            'totalCount'            => count($achievements),
+            'achievements'  => $achievements,
+            'unlockedCount' => $unlockedCount,
+            'totalCount'    => count($achievements),
         ]);
     }
 }

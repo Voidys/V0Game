@@ -47,12 +47,12 @@ class FleetMissileController extends AbstractGameController
         }
 
         $LNG = $this->state->LNG;
-        $targetGalaxy       = $this->input()->int('galaxy');
-        $targetSystem       = $this->input()->int('system');
-        $targetPlanet       = $this->input()->int('planet');
-        $targetType         = $this->input()->int('type');
-        $requested          = $this->input()->int('SendMI');
-        $primaryTarget      = $this->input()->int('Target');
+        $targetGalaxy = $this->input()->int('galaxy');
+        $targetSystem = $this->input()->int('system');
+        $targetPlanet = $this->input()->int('planet');
+        $targetType = $this->input()->int('type');
+        $requested = $this->input()->int('SendMI');
+        $primaryTarget = $this->input()->int('Target');
 
         $planet = $this->state->PLANET;
         $sent = null;
@@ -89,7 +89,7 @@ class FleetMissileController extends AbstractGameController
         }
 
         $missileCount = $this->state->PLANET['interplanetary_misil'];
-        $anz          = min($requested, $missileCount);
+        $anz = min($requested, $missileCount);
 
         $target = $this->findTarget($targetGalaxy, $targetSystem, $targetPlanet, $targetType);
 
@@ -184,7 +184,7 @@ class FleetMissileController extends AbstractGameController
               AND p.`system` = :targetSystem AND p.`planet` = :targetPlanet AND p.`planet_type` = :targetType;";
 
         return $this->db->selectSingle($sql, [
-            ':universe' => $this->universe()->current(),
+            ':universe'     => $this->universe()->current(),
             ':targetGalaxy' => $targetGalaxy,
             ':targetSystem' => $targetSystem,
             ':targetPlanet' => $targetPlanet,
@@ -285,18 +285,18 @@ class FleetMissileController extends AbstractGameController
     {
         $PLANET = $this->state->PLANET;
 
-        $Duration       = $this->fleetFunctions()->getMIPDuration($PLANET['system'], $targetSystem);
+        $Duration = $this->fleetFunctions()->getMIPDuration($PLANET['system'], $targetSystem);
 
-        $fleetArray     = [INTERPLANETARY_MISSILE => $anz];
+        $fleetArray = [INTERPLANETARY_MISSILE => $anz];
 
         $fleetStartTime = $this->state->runtime->timestamp + $Duration;
-        $fleetStayTime  = $fleetStartTime;
-        $fleetEndTime   = $fleetStartTime;
+        $fleetStayTime = $fleetStartTime;
+        $fleetEndTime = $fleetStartTime;
 
-        $fleetResource  = [
-            RESOURCE_METAL      => 0,
-            RESOURCE_CRYSTAL    => 0,
-            RESOURCE_DEUT       => 0,
+        $fleetResource = [
+            RESOURCE_METAL   => 0,
+            RESOURCE_CRYSTAL => 0,
+            RESOURCE_DEUT    => 0,
         ];
 
         $this->fleetFunctions()->sendFleet(
@@ -332,8 +332,11 @@ class FleetMissileController extends AbstractGameController
     private function launchMessage(mixed $targetGalaxy, mixed $targetSystem, mixed $primaryTarget, int $anz): Response
     {
         $LNG = $this->state->LNG;
-        $DefenseLabel   = ($primaryTarget == 0) ? $LNG['ma_all'] : $LNG['tech'][$primaryTarget];
-        $url = $this->router->generate('game_galaxy_show', ['galaxy' => $targetGalaxy, 'system' => $targetSystem]);
+        $DefenseLabel = ($primaryTarget == 0) ? $LNG['ma_all'] : $LNG['tech'][$primaryTarget];
+        $url = $this->router->generate('game_galaxy_show', [
+            'galaxy' => $targetGalaxy,
+            'system' => $targetSystem,
+        ]);
         // the amount is numeric, the texts are translations (trusted markup)
         return $this->messageResponse(new \Twig\Markup('<b>' . (int) $anz . '</b>' . $LNG['ma_missiles_sended'] . $DefenseLabel, 'UTF-8'), [[
             'label' => $LNG['sys_back'],

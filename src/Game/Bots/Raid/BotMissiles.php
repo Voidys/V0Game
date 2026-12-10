@@ -25,12 +25,12 @@ class BotMissiles
     private const MAX_VOLLEY = 60;
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly RaidPlanner $planner,
+        private readonly Singleton      $state,
+        private readonly RaidPlanner    $planner,
         private readonly RaidDispatcher $dispatcher,
-        private readonly BotEnvelope $envelope,
+        private readonly BotEnvelope    $envelope,
     ) {}
 
     /**
@@ -59,7 +59,10 @@ class BotMissiles
                 if (!$sent['ok']) {
                     return null;
                 }
-                $mem['strikes'][(int) $target['planet_id']] = ['at' => $sent['arrival'] + 15, 'target' => $target];
+                $mem['strikes'][(int) $target['planet_id']] = [
+                    'at'     => $sent['arrival'] + 15,
+                    'target' => $target,
+                ];
 
                 return $n . ' missiles at the defense of ' . $target['name'] . ' [' . $target['coords'] . '], impact ' . date('H:i:s', $sent['arrival']);
             }
@@ -81,7 +84,11 @@ class BotMissiles
         $best = null;
         foreach ($ctx->planets as $id => $planet) {
             $have = (int) $planet[$e->column(INTERPLANETARY_MISSILE)];
-            $row = ['galaxy' => $target['galaxy'], 'system' => $target['system'], 'planet' => $target['planet']];
+            $row = [
+                'galaxy' => $target['galaxy'],
+                'system' => $target['system'],
+                'planet' => $target['planet'],
+            ];
             if ($have < 1 || (int) $planet[$e->column(SILO)] < 4 || $range < 1 || (int) $planet['galaxy'] !== (int) $target['galaxy'] || !$this->fleetFunctions()->inMissileRange($planet, $row, $range)) {
                 continue;
             }

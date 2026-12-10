@@ -36,7 +36,7 @@ class InformationController extends AbstractAdminController
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
         #[Autowire('%kernel.debug%')]
-        private readonly bool $debug,
+        private readonly bool   $debug,
         #[Autowire('%env(default:session_handler_default:SESSION_HANDLER_DSN)%')]
         private readonly string $sessionDsn,
     ) {}
@@ -56,7 +56,12 @@ class InformationController extends AbstractAdminController
         $universe = (int) $this->universe()->getEmulated();
 
         $checks = $info->checks($this->environment, $this->debug, $this->sessionDsn, $formatDate);
-        $counts = [ServerInfo::OK => 0, ServerInfo::WARN => 0, ServerInfo::FAIL => 0, ServerInfo::INFO => 0];
+        $counts = [
+            ServerInfo::OK   => 0,
+            ServerInfo::WARN => 0,
+            ServerInfo::FAIL => 0,
+            ServerInfo::INFO => 0,
+        ];
         foreach ($checks as $check) {
             ++$counts[$check['status']];
         }
@@ -74,16 +79,16 @@ class InformationController extends AbstractAdminController
 
         return $this->render('admin/ShowInformationPage.html.twig', [
             'git_issues_link' => $config->git_issues_link,
-            'checks' => $checks,
-            'checkCounts' => $counts,
-            'server' => $server,
-            'opcache' => $info->opcacheStatus(),
-            'database' => $database,
-            'game' => $game,
-            'logs' => $logs,
-            'timezones' => $this->timezones($config->timezone, $USER['timezone']),
-            'vGame' => $gameVersion,
-            'gameHost' => $this->state->runtime->httpHost,
+            'checks'          => $checks,
+            'checkCounts'     => $counts,
+            'server'          => $server,
+            'opcache'         => $info->opcacheStatus(),
+            'database'        => $database,
+            'game'            => $game,
+            'logs'            => $logs,
+            'timezones'       => $this->timezones($config->timezone, $USER['timezone']),
+            'vGame'           => $gameVersion,
+            'gameHost'        => $this->state->runtime->httpHost,
         ]);
     }
 
@@ -95,14 +100,23 @@ class InformationController extends AbstractAdminController
     private function timezones(string $configZone, string $userZone): array
     {
         $rows = [];
-        foreach (['php' => (string) ini_get('date.timezone') ?: date_default_timezone_get(), 'config' => $configZone, 'user' => $userZone] as $key => $name) {
+        foreach ([
+            'php'    => (string) ini_get('date.timezone') ?: date_default_timezone_get(),
+            'config' => $configZone,
+            'user'   => $userZone,
+        ] as $key => $name) {
             try {
                 $zone = new DateTimeZone($name);
             } catch (Exception) {
                 $zone = new DateTimeZone(date_default_timezone_get());
             }
             $now = new DateTime('now', $zone);
-            $rows[] = ['key' => $key, 'name' => $zone->getName(), 'time' => $now->format('Y-m-d H:i:s'), 'offset' => $now->format('P')];
+            $rows[] = [
+                'key'    => $key,
+                'name'   => $zone->getName(),
+                'time'   => $now->format('Y-m-d H:i:s'),
+                'offset' => $now->format('P'),
+            ];
         }
 
         return $rows;

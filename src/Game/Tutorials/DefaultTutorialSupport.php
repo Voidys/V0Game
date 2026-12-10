@@ -18,11 +18,11 @@ class DefaultTutorialSupport extends AbstractTutorialSupport
      * @param array<mixed> $tutorialStep
      */
     public function __construct(
-        \App\Game\Core\Database $db,
+        \App\Game\Core\Database       $db,
         \App\Game\Core\ConfigRegistry $configs,
-        \App\Game\Core\Singleton $state,
-        array $tutorialStep,
-        array $USER,
+        \App\Game\Core\Singleton      $state,
+        array                         $tutorialStep,
+        array                         $USER,
     ) {
         parent::__construct($db, $configs, $state, $tutorialStep, $USER);
     }

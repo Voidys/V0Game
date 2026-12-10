@@ -20,7 +20,7 @@ final class CanonicalUrl
         #[Autowire('%env(DEFAULT_URI)%')]
         private readonly string $defaultUri,
         #[Autowire('%kernel.debug%')]
-        private readonly bool $debug = false,
+        private readonly bool   $debug = false,
     ) {}
 
     /** Is DEFAULT_URI set to a real address (not empty, not the placeholder localhost)? */

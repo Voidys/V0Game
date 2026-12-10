@@ -18,14 +18,26 @@ final class BotSocialChatTest extends GameTestCase
     {
         [$bot] = $this->createPlayer(['username' => 'Zorbaxx']);
         [$human] = $this->createPlayer();
-        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [':u' => $bot['id'], ':p' => '{}', ':t' => time()]);
-        $this->setUniverseConfig(['bots_chat_mentions' => 1, 'bots_llm_enabled' => 0, 'chat_min_account_age_hours' => 0, 'chat_block_links' => 1]);
+        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [
+            ':u' => $bot['id'],
+            ':p' => '{}',
+            ':t' => time(),
+        ]);
+        $this->setUniverseConfig([
+            'bots_chat_mentions'         => 1,
+            'bots_llm_enabled'           => 0,
+            'chat_min_account_age_hours' => 0,
+            'chat_block_links'           => 1,
+        ]);
         $config = $this->configs->get(1);
         $modules = $config->moduls;
         $modules[MODULE_CHAT] = 1;
         $config->moduls = $modules;
         $ctx = [
-            'bot' => (int) $bot['id'], 'uni' => 1, 'me' => $bot, 'row' => [], 'persona' => ['language' => 'en', 'typo_rate' => 0.0],
+            'bot' => (int) $bot['id'], 'uni' => 1, 'me' => $bot, 'row' => [], 'persona' => [
+                'language'  => 'en',
+                'typo_rate' => 0.0,
+            ],
             'profile' => ['reply_chance' => 100],
         ];
 
@@ -70,7 +82,10 @@ final class BotSocialChatTest extends GameTestCase
         $this->assertTrue($step->stepChat($ctx));
         $line = $this->db->selectSingle('SELECT message FROM %%CHAT_MESSAGES%% WHERE user_id = :u;', [':u' => $bot['id']], 'message');
         $this->assertContains($line, ['hm?', 'yes?', "what's up?", 'yeah?', 'hey, what is it?']);
-        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%BOT_RELATIONS%% WHERE bot_id = :b AND player_id = :p;', [':b' => $bot['id'], ':p' => $human['id']], 'c'));
+        $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%BOT_RELATIONS%% WHERE bot_id = :b AND player_id = :p;', [
+            ':b' => $bot['id'],
+            ':p' => $human['id'],
+        ], 'c'));
 
         // throttle: a second mention within 15 minutes gets nothing
         $this->say($human, 'hey zorbaxx???');

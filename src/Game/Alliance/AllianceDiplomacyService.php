@@ -22,11 +22,11 @@ class AllianceDiplomacyService
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected        Database           $db,
+        protected        ConfigRegistry     $configs,
+        protected        Singleton          $state,
         private readonly AllianceRepository $repository,
-        private readonly AllianceMessenger $messenger,
+        private readonly AllianceMessenger  $messenger,
     ) {}
 
     /**
@@ -91,23 +91,23 @@ class AllianceDiplomacyService
     public function overview(array $alliance): array
     {
         $emptyStatus = [
-            DiploType::Main->value => [],
-            DiploType::Wing->value => [],
-            DiploType::AlliancePact->value => [],
-            DiploType::TradePact->value => [],
-            DiploType::NonAgressionPact->value => [],
-            DiploType::War->value => [],
+            DiploType::Main->value               => [],
+            DiploType::Wing->value               => [],
+            DiploType::AlliancePact->value       => [],
+            DiploType::TradePact->value          => [],
+            DiploType::NonAgressionPact->value   => [],
+            DiploType::War->value                => [],
             DiploType::SecretAlliancePact->value => [],
-            DiploType::Peace->value => [],
+            DiploType::Peace->value              => [],
         ];
         $diplomaticList = [
             0 => [
-                DiploType::Main->value => [],
-                DiploType::Wing->value => [],
-                DiploType::AlliancePact->value => [],
-                DiploType::TradePact->value => [],
-                DiploType::NonAgressionPact->value => [],
-                DiploType::War->value => [],
+                DiploType::Main->value               => [],
+                DiploType::Wing->value               => [],
+                DiploType::AlliancePact->value       => [],
+                DiploType::TradePact->value          => [],
+                DiploType::NonAgressionPact->value   => [],
+                DiploType::War->value                => [],
                 DiploType::SecretAlliancePact->value => [],
             ],
             1 => $emptyStatus,
@@ -161,8 +161,8 @@ class AllianceDiplomacyService
 
             return $db->selectSingle($sql, [
                 ':allianceId' => $USER['ally_id'],
-                ':id' => $id,
-                ':universe' => $this->universe()->current(),
+                ':id'         => $id,
+                ':universe'   => $this->universe()->current(),
             ]);
         }
 
@@ -174,8 +174,8 @@ class AllianceDiplomacyService
 
         return $db->selectSingle($sql, [
             ':allianceId' => $USER['ally_id'],
-            ':id' => $id,
-            ':universe' => $this->universe()->current(),
+            ':id'         => $id,
+            ':universe'   => $this->universe()->current(),
         ]);
     }
 
@@ -205,7 +205,7 @@ class AllianceDiplomacyService
             $sql = "SELECT `ally_tag`, `ally_name`, `id` FROM %%ALLIANCE%% WHERE `id` != :allianceId AND `ally_universe` = :universe ORDER BY `ally_tag` ASC;";
             $diplomaticAlly = $this->db->select($sql, [
                 ':allianceId' => $USER['ally_id'],
-                ':universe' => $this->universe()->current(),
+                ':universe'   => $this->universe()->current(),
             ]);
             foreach ($diplomaticAlly as $i) {
                 $IdList[] = $i['id'];
@@ -239,7 +239,7 @@ class AllianceDiplomacyService
         // Only the recipient of an open request may accept it.
         $sql = "SELECT COUNT(*) as c FROM %%DIPLO%% WHERE id = :id AND owner_2 = :allianceId AND accept = 0;";
         $canAccept = $db->selectSingle($sql, [
-            ':id' => $id,
+            ':id'         => $id,
             ':allianceId' => $alliance['id'],
         ], 'c');
         if (!$canAccept) {
@@ -278,10 +278,10 @@ class AllianceDiplomacyService
             $sql = "DELETE FROM %%DIPLO%% WHERE `level` IN (:war,:piece)
                 AND `owner_1` IN (:allianceId1,:allianceId2) AND `owner_2` IN (:allianceId1,:allianceId2)";
             $db->delete($sql, [
-                ':war'          => DiploType::War->value,
-                ':piece'        => DiploType::Peace->value,
-                ':allianceId1'  => $alliance['id'],
-                ':allianceId2'  => $targetAlliance['id'],
+                ':war'         => DiploType::War->value,
+                ':piece'       => DiploType::Peace->value,
+                ':allianceId1' => $alliance['id'],
+                ':allianceId2' => $targetAlliance['id'],
             ]);
         } else {
             // a treaty proposed with a duration runs that long from the acceptance on (assignments run left to right)
@@ -352,14 +352,14 @@ class AllianceDiplomacyService
         $sql = "INSERT INTO %%DIPLO%% SET owner_1 = :allianceId, owner_2 = :allianceTargetID, level	= :level,"
             . " accept = :accept, accept_text = :text, universe = :universe, request_time = :request_time, expires_at = :expires";
         $this->db->insert($sql, [
-            ':allianceId' => $USER['ally_id'],
+            ':allianceId'       => $USER['ally_id'],
             ':allianceTargetID' => $targetAlliance['id'],
-            ':level' => $level,
-            ':accept' => $level == DiploType::War->value ? 1 : 0,
-            ':text' => $text,
-            ':universe' => $this->universe()->current(),
-            ':request_time' => $this->state->runtime->timestamp,
-            ':expires' => $expiresDays > 0 ? $this->state->runtime->timestamp + $expiresDays * 86400 : null,
+            ':level'            => $level,
+            ':accept'           => $level == DiploType::War->value ? 1 : 0,
+            ':text'             => $text,
+            ':universe'         => $this->universe()->current(),
+            ':request_time'     => $this->state->runtime->timestamp,
+            ':expires'          => $expiresDays > 0 ? $this->state->runtime->timestamp + $expiresDays * 86400 : null,
         ]);
     }
 
@@ -466,20 +466,20 @@ class AllianceDiplomacyService
 
         if (empty($targetAlliance)) {
             throw AllianceException::json([
-                'error' => true,
+                'error'   => true,
                 'message' => $LNG->format('al_diplo_no_alliance', $id),
             ]);
         }
 
         if (!empty($targetAlliance['diplo']) && ($targetAlliance['diplo'] != DiploType::War->value || $level != DiploType::Peace->value)) {
             throw AllianceException::json([
-                'error' => true,
+                'error'   => true,
                 'message' => $LNG->format('al_diplo_exists', $targetAlliance['ally_name']),
             ]);
         }
         if ($targetAlliance['id'] == $alliance['id']) {
             throw AllianceException::json([
-                'error' => true,
+                'error'   => true,
                 'message' => $LNG['al_diplo_same_alliance'],
             ]);
         }
@@ -523,7 +523,11 @@ class AllianceDiplomacyService
             INNER JOIN %%ALLIANCE%% a1 ON a1.id = d.owner_1
             INNER JOIN %%ALLIANCE%% a2 ON a2.id = d.owner_2
             WHERE d.expires_at IS NOT NULL AND d.expires_at <= :now AND d.level NOT IN (:war, :peace);',
-            [':now' => $this->state->runtime->timestamp, ':war' => DiploType::War->value, ':peace' => DiploType::Peace->value],
+            [
+                ':now'   => $this->state->runtime->timestamp,
+                ':war'   => DiploType::War->value,
+                ':peace' => DiploType::Peace->value,
+            ],
         );
 
         foreach ($rows as $row) {
@@ -558,12 +562,12 @@ class AllianceDiplomacyService
             AND `owner_1` IN (:id1, :id2) AND `owner_2` IN (:id1, :id2);";
         $openPeace = $this->db->selectSingle($sql, [
             ':peace' => DiploType::Peace->value,
-            ':id1' => $alliance['id'],
-            ':id2' => $targetAlliance['id'],
+            ':id1'   => $alliance['id'],
+            ':id2'   => $targetAlliance['id'],
         ], 'c');
         if ($openPeace) {
             throw AllianceException::json([
-                'error' => true,
+                'error'   => true,
                 'message' => $this->state->LNG->format('al_diplo_exists', $targetAlliance['ally_name']),
             ]);
         }
@@ -618,7 +622,7 @@ class AllianceDiplomacyService
         $sql = "DELETE FROM %%DIPLO%% WHERE `id` = :id AND (`owner_1` = :allianceId OR `owner_2` = :allianceId);";
         $this->db->delete($sql, [
             ':allianceId' => $alliance['id'],
-            ':id' => $id,
+            ':id'         => $id,
         ]);
     }
 }

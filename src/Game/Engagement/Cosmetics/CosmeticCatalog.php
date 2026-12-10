@@ -19,8 +19,8 @@ final class CosmeticCatalog
     ];
 
     private const CATEGORY_ICONS = [
-        'raider' => 'crosshair',
-        'warrior' => 'swords',
+        'raider'   => 'crosshair',
+        'warrior'  => 'swords',
         'defender' => 'shield',
         'explorer' => 'compass',
         'recycler' => 'refresh-cw',
@@ -49,13 +49,13 @@ final class CosmeticCatalog
         $sourceLabel = $this->sourceLabel($source);
 
         return [
-            'code' => $code,
-            'kind' => $kind,
-            'label' => $label,
-            'icon' => $icon,
-            'tint' => $tint,
-            'source' => $sourceLabel,
-            'tooltip' => $sourceLabel !== '' ? $label . ' - ' . $sourceLabel : $label,
+            'code'       => $code,
+            'kind'       => $kind,
+            'label'      => $label,
+            'icon'       => $icon,
+            'tint'       => $tint,
+            'source'     => $sourceLabel,
+            'tooltip'    => $sourceLabel !== '' ? $label . ' - ' . $sourceLabel : $label,
             'colorClass' => $kind === Cosmetics::KIND_COLOR ? self::colorClass($code) : null,
         ];
     }
@@ -111,7 +111,7 @@ final class CosmeticCatalog
             return [$this->LNG->format('cosm_ally_goal', $m[1]), 'users', match (true) {
                 (int) $m[1] >= 25 => 'gold',
                 (int) $m[1] >= 10 => 'silver',
-                default => 'bronze',
+                default           => 'bronze',
             }];
         }
         if ($kind === Cosmetics::KIND_COLOR && $code === 'champion_gold') {
@@ -128,9 +128,9 @@ final class CosmeticCatalog
         }
 
         return match ($source) {
-            'contracts' => $this->LNG['cosm_source_contracts'],
+            'contracts'     => $this->LNG['cosm_source_contracts'],
             'alliance_goal' => $this->LNG['cosm_source_alliance_goal'],
-            default => '',
+            default         => '',
         };
     }
 }

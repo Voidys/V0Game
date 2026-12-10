@@ -20,7 +20,7 @@ final class CspListener
 {
     public function __construct(
         private readonly ContentSecurityPolicy $policy,
-        private readonly CspNonce $nonce,
+        private readonly CspNonce              $nonce,
     ) {}
 
     /**

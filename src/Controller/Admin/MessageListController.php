@@ -62,16 +62,16 @@ class MessageListController extends AbstractAdminController
         $messageList = $this->messageRows($filter, $page, $perSide);
 
         return $this->render('admin/MessageList.html.twig', [
-            'categories'   => $categories,
-            'maxPage'      => $maxPage,
-            'page'         => $page,
-            'messageList'  => $messageList,
-            'type'         => $type,
-            'dateStart'    => $dateStart,
-            'dateEnd'      => $dateEnd,
-            'sender'       => $sender,
-            'receiver'     => $receiver,
-            'Selected'     => 0,
+            'categories'  => $categories,
+            'maxPage'     => $maxPage,
+            'page'        => $page,
+            'messageList' => $messageList,
+            'type'        => $type,
+            'dateStart'   => $dateStart,
+            'dateEnd'     => $dateEnd,
+            'sender'      => $sender,
+            'receiver'    => $receiver,
+            'Selected'    => 0,
         ]);
     }
 
@@ -93,7 +93,7 @@ class MessageListController extends AbstractAdminController
         if ($useDateStart && $useDateEnd) {
             $dateFilter = ['um.`created_at` BETWEEN :msgTimeStart AND :msgTimeEnd', [
                 'msgTimeStart' => mktime(0, 0, 0, (int) $dateStart['month'], (int) $dateStart['day'], (int) $dateStart['year']),
-                'msgTimeEnd' => mktime(23, 59, 59, (int) $dateEnd['month'], (int) $dateEnd['day'], (int) $dateEnd['year']),
+                'msgTimeEnd'   => mktime(23, 59, 59, (int) $dateEnd['month'], (int) $dateEnd['day'], (int) $dateEnd['year']),
             ]];
         } elseif ($useDateStart) {
             $dateFilter = ['um.`created_at` > :msgTime', [

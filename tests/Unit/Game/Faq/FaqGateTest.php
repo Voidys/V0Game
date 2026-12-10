@@ -32,7 +32,11 @@ final class FaqGateTest extends TestCase
     public function testAllows(mixed $requires, bool $expected): void
     {
         $gate = new FaqGate(
-            static fn(string $key): mixed => ['lyra_enabled' => '1', 'relics_enabled' => 0, 'zero_flag' => '0'][$key] ?? null,
+            static fn(string $key): mixed => [
+                'lyra_enabled'   => '1',
+                'relics_enabled' => 0,
+                'zero_flag'      => '0',
+            ][$key] ?? null,
             static fn(string $name): ?int => ['MODULE_CHAT' => 1, 'MODULE_VOTING' => 2][$name] ?? null,
             static fn(int $id): bool => $id === 1,
         );

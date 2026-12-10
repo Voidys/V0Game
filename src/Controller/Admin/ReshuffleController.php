@@ -33,7 +33,7 @@ class ReshuffleController extends AbstractAdminController
         ksort($universeSelect);
 
         return $this->render('admin/ReshufflePage.html.twig', [
-            'universes'    => $universeSelect,
+            'universes' => $universeSelect,
         ]);
     }
 

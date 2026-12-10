@@ -51,7 +51,7 @@ class TechtreeController extends AbstractGameController
         }
 
         return $this->render('game/page.techTree.default.html.twig', [
-            'TechTree' => (new TechTree())->build($groups, $this->elements()->requirementMap(), $levels, $names),
+            'TechTree'  => (new TechTree())->build($groups, $this->elements()->requirementMap(), $levels, $names),
             'Headlines' => array_map(static fn(int $id): string => $LNG['tech'][$id] ?? '', TechTree::HEADLINES),
         ]);
     }

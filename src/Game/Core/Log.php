@@ -30,14 +30,14 @@ class Log
     private array $data = [];
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
-        string $mode,
+        protected \App\Game\Core\Singleton      $state,
+        string                                  $mode,
     ) {
-        $this->data['mode']     = $mode;
-        $this->data['admin']    = $this->actingUserId();
-        $this->data['uni']      = $this->universe()->getEmulated();
+        $this->data['mode'] = $mode;
+        $this->data['admin'] = $this->actingUserId();
+        $this->data['uni'] = $this->universe()->getEmulated();
     }
     /**
      * Id of the user who causes the log entry: the logged-in user of the current request, or 0 (system)

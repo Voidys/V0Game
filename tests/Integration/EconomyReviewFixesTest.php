@@ -44,7 +44,11 @@ final class EconomyReviewFixesTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
     }
 
     private function planets(): PlanetManager
@@ -94,7 +98,11 @@ final class EconomyReviewFixesTest extends GameTestCase
     public function testLeavingVacationModeRebuildsProductionAndEnergy(): void
     {
         $now = $this->state->runtime->timestamp;
-        [$user, $planet] = $this->createPlayer(['urlaubs_modus' => 0], ['metal_mine' => 10, 'solar_plant' => 10, 'last_update' => $now - 100]);
+        [$user, $planet] = $this->createPlayer(['urlaubs_modus' => 0], [
+            'metal_mine'  => 10,
+            'solar_plant' => 10,
+            'last_update' => $now - 100,
+        ]);
         [$user, $planet] = (new ResourceUpdate($this->db, $this->configs, $this->state))->CalcResource($user, $planet, true);
         $this->assertGreaterThan(0, (float) $this->loadPlanet((int) $planet['id'])['metal_perhour']);
 
@@ -104,14 +112,20 @@ final class EconomyReviewFixesTest extends GameTestCase
         $players->enable_vmode($user, $planet);
         $this->assertEquals(0, $this->loadPlanet((int) $planet['id'])['metal_perhour']);
 
-        $this->db->update('UPDATE %%USERS%% SET `urlaubs_until` = 0, `urlaubs_start` = :t WHERE id = :id;', [':t' => $now - 100, ':id' => $user['id']]);
+        $this->db->update('UPDATE %%USERS%% SET `urlaubs_until` = 0, `urlaubs_start` = :t WHERE id = :id;', [
+            ':t'  => $now - 100,
+            ':id' => $user['id'],
+        ]);
         $user = $this->loadUser((int) $user['id']);
         $planet = $this->loadPlanet((int) $planet['id']);
         $players->disable_vmode($user, $planet);
         $this->assertGreaterThan(0, (float) $this->loadPlanet((int) $planet['id'])['metal_perhour'], 'the request that ends the vacation already rebuilds production');
 
         // the next update, some time later, recalculates production and energy (before: stayed 0 until the hash changed)
-        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [':t' => $now - 50, ':id' => $planet['id']]);
+        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [
+            ':t'  => $now - 50,
+            ':id' => $planet['id'],
+        ]);
         [, $planet] = (new ResourceUpdate($this->db, $this->configs, $this->state))->CalcResource($this->loadUser((int) $user['id']), $this->loadPlanet((int) $planet['id']), true);
         $row = $this->loadPlanet((int) $planet['id']);
         $this->assertGreaterThan(0, (float) $row['metal_perhour']);
@@ -123,7 +137,12 @@ final class EconomyReviewFixesTest extends GameTestCase
     public function testResearchCannotBeTornDown(): void
     {
         $resource = $this->elements()->columnMap();
-        [$user, $planet] = $this->createPlayer([], [$resource[RESEARCH_LABORATORY] => 3, 'metal' => 100000, 'crystal' => 100000, 'deuterium' => 100000]);
+        [$user, $planet] = $this->createPlayer([], [
+            $resource[RESEARCH_LABORATORY] => 3,
+            'metal'                        => 100000,
+            'crystal'                      => 100000,
+            'deuterium'                    => 100000,
+        ]);
 
         $this->prepare($user, $planet, ['cmd' => 'destroy', 'tech' => ENERGY_TECH]);
         $this->call(new ResearchController(), 'show');
@@ -241,7 +260,10 @@ final class EconomyReviewFixesTest extends GameTestCase
         $this->assertSame(5, $this->buddyRows((int) $user['id']));
 
         // the sender withdrawing his request tells nobody; the recipient rejecting does
-        $buddy = $this->db->selectSingle('SELECT id FROM %%BUDDY%% WHERE sender = :s AND owner = :o;', [':s' => $user['id'], ':o' => $ids[0]]);
+        $buddy = $this->db->selectSingle('SELECT id FROM %%BUDDY%% WHERE sender = :s AND owner = :o;', [
+            ':s' => $user['id'],
+            ':o' => $ids[0],
+        ]);
         $messages = static fn(self $t, int $userId): int => (int) $t->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_TO_MESSAGES%% WHERE user_id = :id;', [':id' => $userId], 'c');
         $before = $messages($this, $ids[0]);
         $this->prepare($user, $planet, ['id' => $buddy['id']]);
@@ -255,12 +277,22 @@ final class EconomyReviewFixesTest extends GameTestCase
     public function testNotesAreCappedInCountAndLength(): void
     {
         [$user, $planet] = $this->createPlayer();
-        $this->prepare($user, $planet, ['id' => 0, 'priority' => 1, 'title' => 't', 'text' => str_repeat('a', 20000)]);
+        $this->prepare($user, $planet, [
+            'id'       => 0,
+            'priority' => 1,
+            'title'    => 't',
+            'text'     => str_repeat('a', 20000),
+        ]);
         $this->call(new NotesController(), 'insert');
         $this->assertSame(10000, strlen((string) $this->db->selectSingle('SELECT text FROM %%NOTES%% WHERE owner = :id;', [':id' => $user['id']], 'text')));
 
         for ($i = 0; $i < 110; $i++) {
-            $this->prepare($user, $planet, ['id' => 0, 'priority' => 1, 'title' => 't' . $i, 'text' => 'x']);
+            $this->prepare($user, $planet, [
+                'id'       => 0,
+                'priority' => 1,
+                'title'    => 't' . $i,
+                'text'     => 'x',
+            ]);
             $this->call(new NotesController(), 'insert');
         }
         $this->assertSame(100, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%NOTES%% WHERE owner = :id;', [':id' => $user['id']], 'c'));
@@ -290,7 +322,10 @@ final class EconomyReviewFixesTest extends GameTestCase
     {
         [$user] = $this->createPlayer();
         $now = $this->state->runtime->timestamp;
-        $this->db->update('UPDATE %%USERS%% SET uctime = :t WHERE id = :id;', [':t' => $now, ':id' => $user['id']]);
+        $this->db->update('UPDATE %%USERS%% SET uctime = :t WHERE id = :id;', [
+            ':t'  => $now,
+            ':id' => $user['id'],
+        ]);
         $this->state->USER = ['uctime' => 0] + $user; // stale copy: "never renamed"
 
         $updater = new SettingsUpdater($this->db, $this->configs, $this->state);
@@ -308,7 +343,10 @@ final class EconomyReviewFixesTest extends GameTestCase
         [$first] = $this->createPlayer();
         [$second] = $this->createPlayer();
         $this->expectException(\Throwable::class);
-        $this->db->update('UPDATE %%USERS%% SET username = :n WHERE id = :id;', [':n' => $first['username'], ':id' => $second['id']]);
+        $this->db->update('UPDATE %%USERS%% SET username = :n WHERE id = :id;', [
+            ':n'  => $first['username'],
+            ':id' => $second['id'],
+        ]);
     }
 
     // ---- 10 abandon recalls foreign fleets
@@ -318,7 +356,12 @@ final class EconomyReviewFixesTest extends GameTestCase
         [$owner] = $this->createPlayer();
         $colonyId = $this->planets()->createPlanet(2, 21, 6, 1, (int) $owner['id'], 'Colony');
         $colony = $this->loadPlanet($colonyId);
-        [$sender, $senderPlanet] = $this->createPlayer([], ['small_ship_cargo' => 20, 'metal' => 10000, 'crystal' => 10000, 'deuterium' => 10000]);
+        [$sender, $senderPlanet] = $this->createPlayer([], [
+            'small_ship_cargo' => 20,
+            'metal'            => 10000,
+            'crystal'          => 10000,
+            'deuterium'        => 10000,
+        ]);
         $now = $this->state->runtime->timestamp;
         $fleetId = (new \App\Game\Core\FleetLauncher($this->db, $this->configs, $this->state))->sendFleet(
             [202 => 5],
@@ -356,7 +399,11 @@ final class EconomyReviewFixesTest extends GameTestCase
     public function testSiloCannotBeDemolishedWhileMissilesAreQueued(): void
     {
         $resource = $this->elements()->columnMap();
-        [$user, $planet] = $this->createPlayer([], [$resource[SHIPYARD] => 2, $resource[SILO] => 3, 'b_hangar_id' => '[[' . INTERCEPTOR_MISSILE . ',4]]']);
+        [$user, $planet] = $this->createPlayer([], [
+            $resource[SHIPYARD] => 2,
+            $resource[SILO]     => 3,
+            'b_hangar_id'       => '[[' . INTERCEPTOR_MISSILE . ',4]]',
+        ]);
         $this->prepare($user, $planet, []);
         $controller = (new BuildingsController())->withGameServices($this->db, $this->configs, $this->state);
         $can = new \ReflectionMethod($controller, 'canQueueBuilding');
@@ -389,11 +436,16 @@ final class EconomyReviewFixesTest extends GameTestCase
     public function testShipyardRefusesAnOrderWhileTheShipyardIsUpgrading(): void
     {
         $resource = $this->elements()->columnMap();
-        [$user, $planet] = $this->createPlayer([$resource[COMBUSTION_TECH] => 2], [$resource[SHIPYARD] => 2, 'metal' => 100000, 'crystal' => 100000, 'deuterium' => 100000]);
+        [$user, $planet] = $this->createPlayer([$resource[COMBUSTION_TECH] => 2], [
+            $resource[SHIPYARD] => 2,
+            'metal'             => 100000,
+            'crystal'           => 100000,
+            'deuterium'         => 100000,
+        ]);
         // the upgrade is queued after the page started: the page-start copy does not know it
         $this->db->update('UPDATE %%PLANETS%% SET b_building = :t, b_building_id = :q WHERE id = :id;', [
-            ':t' => $this->state->runtime->timestamp + 600,
-            ':q' => '[[' . SHIPYARD . ',3,600,' . ($this->state->runtime->timestamp + 600) . ',"build",{}]]',
+            ':t'  => $this->state->runtime->timestamp + 600,
+            ':q'  => '[[' . SHIPYARD . ',3,600,' . ($this->state->runtime->timestamp + 600) . ',"build",{}]]',
             ':id' => $planet['id'],
         ]);
 
@@ -412,7 +464,10 @@ final class EconomyReviewFixesTest extends GameTestCase
         [$user] = $this->createPlayer();
         $players = $this->planets();
         $colonyId = $players->createPlanet(2, 22, 6, 1, (int) $user['id'], 'Colony');
-        $this->db->update('UPDATE %%PLANETS%% SET destruyed = :t WHERE id = :id;', [':t' => time() + 86400, ':id' => $colonyId]);
+        $this->db->update('UPDATE %%PLANETS%% SET destruyed = :t WHERE id = :id;', [
+            ':t'  => time() + 86400,
+            ':id' => $colonyId,
+        ]);
 
         $this->assertEquals(0, $players->createMoon(1, 2, 22, 6, (int) $user['id'], 10.0));
         $this->assertEquals(0, $players->createMoon(1, 2, 22, 7, (int) $user['id'], 10.0), 'no planet at all');
@@ -423,7 +478,12 @@ final class EconomyReviewFixesTest extends GameTestCase
     public function testShipyardKeysAreIntegerIds(): void
     {
         $resource = $this->elements()->columnMap();
-        [$user, $planet] = $this->createPlayer([$resource[COMBUSTION_TECH] => 2], [$resource[SHIPYARD] => 2, 'metal' => 100000, 'crystal' => 100000, 'deuterium' => 100000]);
+        [$user, $planet] = $this->createPlayer([$resource[COMBUSTION_TECH] => 2], [
+            $resource[SHIPYARD] => 2,
+            'metal'             => 100000,
+            'crystal'           => 100000,
+            'deuterium'         => 100000,
+        ]);
 
         $this->prepare($user, $planet, ['fmenge' => ['202.0' => 3, '202abc' => 3, 202 => 2]]);
         $this->call(new ShipyardController(), 'order');

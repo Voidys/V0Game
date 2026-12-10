@@ -57,8 +57,24 @@ final class QueryBuilderQueriesTest extends GameTestCase
     private function sixPlayers(): array
     {
         $players = [];
-        foreach ([['name' => 'zed', 'online' => 100], ['name' => 'amy', 'online' => 100], ['name' => 'bob', 'online' => 300], ['name' => 'cat', 'online' => 200], ['name' => 'dan', 'online' => 200], ['name' => 'eve', 'online' => 50]] as $i => $spec) {
-            [$user, $planet] = $this->createPlayer(['username' => $spec['name'] . 'qb', 'onlinetime' => $spec['online'], 'authlevel' => $i === 5 ? 1 : 0]);
+        foreach ([['name' => 'zed', 'online' => 100], ['name' => 'amy', 'online' => 100], [
+            'name'   => 'bob',
+            'online' => 300,
+        ], [
+            'name'   => 'cat',
+            'online' => 200,
+        ], [
+            'name'   => 'dan',
+            'online' => 200,
+        ], [
+            'name'   => 'eve',
+            'online' => 50,
+        ]] as $i => $spec) {
+            [$user, $planet] = $this->createPlayer([
+                'username'   => $spec['name'] . 'qb',
+                'onlinetime' => $spec['online'],
+                'authlevel'  => $i === 5 ? 1 : 0,
+            ]);
             $players[] = $user + ['planet' => $planet];
         }
 
@@ -76,7 +92,7 @@ final class QueryBuilderQueriesTest extends GameTestCase
         $controller = (new SearchController())->withGameServices($this->db, $this->configs, $this->state);
         $controller->setRouter(self::container()->get('router'));
         $items = match ($table) {
-            'USERS' => ['id', 'username', 'onlinetime', 'register_time', 'user_lastip', 'authlevel', 'bana', 'urlaubs_modus'],
+            'USERS'   => ['id', 'username', 'onlinetime', 'register_time', 'user_lastip', 'authlevel', 'bana', 'urlaubs_modus'],
             'PLANETS' => ['p.id', 'p.name', "CONCAT(u.username, ' (ID:&nbsp;', p.id_owner, ')') AS owner", 'p.last_update', 'p.galaxy', 'p.`system`', 'p.planet', 'p.id_luna'],
         };
         $orderable = $table === 'USERS'
@@ -87,9 +103,9 @@ final class QueryBuilderQueriesTest extends GameTestCase
         $special = $table === 'USERS' ? [['universe', '=', 1]] : [['p.universe', '=', 1], ['p.planet_type', '=', 1]];
         [$operator, $value] = match ($method) {
             'exacto' => ['= :searchKey', $key],
-            'last' => ['LIKE :searchKey', $key . '%'],
-            'first' => ['LIKE :searchKey', '%' . $key],
-            default => ['LIKE :searchKey', '%' . $key . '%'],
+            'last'   => ['LIKE :searchKey', $key . '%'],
+            'first'  => ['LIKE :searchKey', '%' . $key],
+            default  => ['LIKE :searchKey', '%' . $key . '%'],
         };
 
         return $controller->MyCrazyLittleSearch(
@@ -165,7 +181,10 @@ final class QueryBuilderQueriesTest extends GameTestCase
      */
     private function topKbOracle(array $filter, array $user): array
     {
-        $memorial = [BattleHallFilter::MEMORIAL_EXCLUDE => ' AND %%TOPKB%%.memorial = 0 ', BattleHallFilter::MEMORIAL_ONLY => ' AND %%TOPKB%%.memorial = 1 '][$filter['memorial']] ?? '';
+        $memorial = [
+            BattleHallFilter::MEMORIAL_EXCLUDE => ' AND %%TOPKB%%.memorial = 0 ',
+            BattleHallFilter::MEMORIAL_ONLY    => ' AND %%TOPKB%%.memorial = 1 ',
+        ][$filter['memorial']] ?? '';
         $time = '';
         if ($filter['timeframe']) {
             $span = [1 => TIME_24_HOURS, 2 => TIME_1_WEEK, 3 => TIME_1_MONTH][$filter['timeframe']] + TIME_6_HOURS;
@@ -203,7 +222,10 @@ final class QueryBuilderQueriesTest extends GameTestCase
         [$me] = $this->createPlayer();
         [$friend] = $this->createPlayer();
         [$stranger] = $this->createPlayer();
-        $this->db->update('UPDATE %%USERS%% SET ally_id = 77 WHERE id IN (:a, :b);', [':a' => $me['id'], ':b' => $friend['id']]);
+        $this->db->update('UPDATE %%USERS%% SET ally_id = 77 WHERE id IN (:a, :b);', [
+            ':a' => $me['id'],
+            ':b' => $friend['id'],
+        ]);
         $me['ally_id'] = 77;
         $now = time();
         // equal units on purpose: the tie is broken by the older report first
@@ -216,9 +238,22 @@ final class QueryBuilderQueriesTest extends GameTestCase
             ['r6', 5000, $now - 85000, 1, 0, $friend, $friend],
         ];
         foreach ($reports as [$rid, $units, $time, $galaxy, $memorial, $attacker, $defender]) {
-            $this->db->insert('INSERT INTO %%TOPKB%% (rid, units, result, time, universe, galaxy, memorial) VALUES (:rid, :units, :result, :time, 1, :galaxy, :memorial);', [':rid' => $rid, ':units' => $units, ':result' => 'a', ':time' => $time, ':galaxy' => $galaxy, ':memorial' => $memorial]);
-            $this->db->insert("INSERT INTO %%TOPKB_USERS%% (rid, uid, username, role) VALUES (:rid, :uid, '', 1);", [':rid' => $rid, ':uid' => $attacker['id']]);
-            $this->db->insert("INSERT INTO %%TOPKB_USERS%% (rid, uid, username, role) VALUES (:rid, :uid, '', 2);", [':rid' => $rid, ':uid' => $defender['id']]);
+            $this->db->insert('INSERT INTO %%TOPKB%% (rid, units, result, time, universe, galaxy, memorial) VALUES (:rid, :units, :result, :time, 1, :galaxy, :memorial);', [
+                ':rid'      => $rid,
+                ':units'    => $units,
+                ':result'   => 'a',
+                ':time'     => $time,
+                ':galaxy'   => $galaxy,
+                ':memorial' => $memorial,
+            ]);
+            $this->db->insert("INSERT INTO %%TOPKB_USERS%% (rid, uid, username, role) VALUES (:rid, :uid, '', 1);", [
+                ':rid' => $rid,
+                ':uid' => $attacker['id'],
+            ]);
+            $this->db->insert("INSERT INTO %%TOPKB_USERS%% (rid, uid, username, role) VALUES (:rid, :uid, '', 2);", [
+                ':rid' => $rid,
+                ':uid' => $defender['id'],
+            ]);
         }
         $this->state->USER = $me;
         $this->state->universeCurrent = 1;
@@ -228,7 +263,12 @@ final class QueryBuilderQueriesTest extends GameTestCase
             foreach ([0, 1, 2, 3] as $timeframe) {
                 foreach ([0, 1, 2] as $diplomacy) {
                     foreach ([0, 1, 2] as $galaxy) {
-                        $filter = ['memorial' => $memorial, 'timeframe' => $timeframe, 'diplomacy' => $diplomacy, 'galaxy' => $galaxy];
+                        $filter = [
+                            'memorial'  => $memorial,
+                            'timeframe' => $timeframe,
+                            'diplomacy' => $diplomacy,
+                            'galaxy'    => $galaxy,
+                        ];
                         $expected = $this->topKbOracle($filter, $me);
                         $actual = (new BattleHallFilter($this->db, $this->configs, $this->state, $filter))->getTopKBs();
                         $this->assertSame($expected, $actual, json_encode($filter));
@@ -275,9 +315,20 @@ final class QueryBuilderQueriesTest extends GameTestCase
     {
         $ids = [];
         foreach ($types as $type) {
-            $this->db->insert('INSERT INTO %%MESSAGES%% (message_owner, message_sender, message_time, message_type, message_from, message_subject, message_text, message_unread, message_universe) VALUES (:o, 0, :t, :type, :f, :s, :x, 1, 1);', [':o' => $user['id'], ':t' => time(), ':type' => $type, ':f' => 'sys', ':s' => 'subject', ':x' => 'text']);
+            $this->db->insert('INSERT INTO %%MESSAGES%% (message_owner, message_sender, message_time, message_type, message_from, message_subject, message_text, message_unread, message_universe) VALUES (:o, 0, :t, :type, :f, :s, :x, 1, 1);', [
+                ':o'    => $user['id'],
+                ':t'    => time(),
+                ':type' => $type,
+                ':f'    => 'sys',
+                ':s'    => 'subject',
+                ':x'    => 'text',
+            ]);
             $messageId = $this->db->lastInsertId();
-            $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% (message_id, user_id, sender_id, forwarder_id, message_unread, message_favorite, message_forwarded, created_at) VALUES (:m, :u, NULL, NULL, 1, 0, 0, :t);', [':m' => $messageId, ':u' => $user['id'], ':t' => time()]);
+            $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% (message_id, user_id, sender_id, forwarder_id, message_unread, message_favorite, message_forwarded, created_at) VALUES (:m, :u, NULL, NULL, 1, 0, 0, :t);', [
+                ':m' => $messageId,
+                ':u' => $user['id'],
+                ':t' => time(),
+            ]);
             $ids[] = $messageId;
         }
 
@@ -292,7 +343,10 @@ final class QueryBuilderQueriesTest extends GameTestCase
     {
         $state = [];
         foreach ($this->db->select('SELECT message_id, message_unread, deleted_at FROM %%USERS_TO_MESSAGES%% WHERE user_id = :u ORDER BY message_id;', [':u' => $user['id']]) as $row) {
-            $state[(int) $row['message_id']] = ['unread' => (int) $row['message_unread'], 'deleted' => $row['deleted_at'] !== null];
+            $state[(int) $row['message_id']] = [
+                'unread'  => (int) $row['message_unread'],
+                'deleted' => $row['deleted_at'] !== null,
+            ];
         }
 
         return $state;
@@ -309,11 +363,18 @@ final class QueryBuilderQueriesTest extends GameTestCase
         $this->db->update('UPDATE %%USERS_TO_MESSAGES%% SET message_favorite = 1 WHERE message_id = :m;', [':m' => $mine[3]]);
         $mailbox = new MessageMailbox($this->db, $this->configs, $this->state);
 
-        $mailbox->applyAction('readmarked', MessageType::All->value, [$mine[0] => 'on', $theirs[0] => 'on', 'x1' => 'on']);
+        $mailbox->applyAction('readmarked', MessageType::All->value, [
+            $mine[0]   => 'on',
+            $theirs[0] => 'on',
+            'x1'       => 'on',
+        ]);
         $this->assertSame([0, 1, 1, 1], array_column(array_values($this->mailboxState($user)), 'unread'));
         $this->assertSame(1, $this->mailboxState($other)[$theirs[0]]['unread'], 'foreign messages stay untouched');
 
-        $mailbox->applyAction('deletemarked', MessageType::All->value, [$mine[1] => 'on', $mine[3] => 'on']);
+        $mailbox->applyAction('deletemarked', MessageType::All->value, [
+            $mine[1] => 'on',
+            $mine[3] => 'on',
+        ]);
         $this->assertSame([false, true, false, false], array_column(array_values($this->mailboxState($user)), 'deleted'), 'favourites are not deleted');
 
         // delete everything of the category that is not selected: message 0 is selected, 3 is a favourite, 1 is already gone
@@ -327,12 +388,22 @@ final class QueryBuilderQueriesTest extends GameTestCase
 
     public function testUpdateRowsBindsValuesExpressionsAndIncrements(): void
     {
-        [, $planet] = $this->createPlayer([], ['metal' => 1000, 'crystal' => 500, 'metal_mine' => 4, 'name' => 'Before', 'b_building_id' => 'x']);
+        [, $planet] = $this->createPlayer([], [
+            'metal'         => 1000,
+            'crystal'       => 500,
+            'metal_mine'    => 4,
+            'name'          => 'Before',
+            'b_building_id' => 'x',
+        ]);
         $id = (int) $planet['id'];
 
         $this->assertSame(0, $this->db->updateRows('PLANETS', [], ['id' => $id]), 'nothing to set runs no query');
         $before = $this->db->getQueryCounter();
-        $this->assertSame(1, $this->db->updateRows('PLANETS', ['name' => "O'Brien; DROP x"], ['id' => $id], ['b_building_id' => "''"], ['metal' => -300, 'crystal' => '250', 'metal_mine' => 1]));
+        $this->assertSame(1, $this->db->updateRows('PLANETS', ['name' => "O'Brien; DROP x"], ['id' => $id], ['b_building_id' => "''"], [
+            'metal'      => -300,
+            'crystal'    => '250',
+            'metal_mine' => 1,
+        ]));
         $this->assertSame($before + 1, $this->db->getQueryCounter());
 
         $after = $this->loadPlanet($id);
@@ -343,7 +414,10 @@ final class QueryBuilderQueriesTest extends GameTestCase
         $this->assertSame(5, (int) $after['metal_mine']);
 
         // a where on a value that does not match changes nothing
-        $this->assertSame(0, $this->db->updateRows('PLANETS', ['name' => 'Other'], ['id' => $id, 'universe' => 99]));
+        $this->assertSame(0, $this->db->updateRows('PLANETS', ['name' => 'Other'], [
+            'id'       => $id,
+            'universe' => 99,
+        ]));
         $this->assertSame("O'Brien; DROP x", $this->loadPlanet($id)['name']);
 
         // reserved words are quoted by the helper

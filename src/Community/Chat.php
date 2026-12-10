@@ -56,7 +56,7 @@ final class Chat
     public const ALLIANCE_SLOWMODES = [0, 10, 30, 60, 120, 300];
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database                    $db,
         #[Autowire(service: 'limiter.chat_gap')]
         private readonly RateLimiterFactoryInterface $gap,
         #[Autowire(service: 'limiter.chat_burst')]
@@ -191,13 +191,13 @@ final class Chat
         $this->db->insert('INSERT INTO %%CHAT_MESSAGES%% (`universe`, `channel`, `user_id`, `username`, `ally_tag`, `message`, `original_message`, `created_at`)
             VALUES (:universe, :channel, :user, :username, :tag, :message, :original, :now);', [
             ':universe' => (int) $user['universe'],
-            ':channel' => $channel,
-            ':user' => (int) $user['id'],
+            ':channel'  => $channel,
+            ':user'     => (int) $user['id'],
             ':username' => mb_substr((string) $user['username'], 0, 32),
-            ':tag' => $tag === null || $tag === false || $tag === '' ? null : (string) $tag,
-            ':message' => $text,
+            ':tag'      => $tag === null || $tag === false || $tag === '' ? null : (string) $tag,
+            ':message'  => $text,
             ':original' => $original,
-            ':now' => $now,
+            ':now'      => $now,
         ]);
 
         return ['id' => $this->db->lastInsertId()];
@@ -283,7 +283,11 @@ final class Chat
     private function recentTexts(int $universe, int $userId, int $now): array
     {
         $rows = $this->db->select('SELECT `message` FROM %%CHAT_MESSAGES%% WHERE `universe` = :universe AND `channel` = \'global\' AND `user_id` = :user AND `created_at` >= :since
-            ORDER BY `id` DESC LIMIT 3;', [':universe' => $universe, ':user' => $userId, ':since' => $now - self::DUPLICATE_WINDOW]);
+            ORDER BY `id` DESC LIMIT 3;', [
+            ':universe' => $universe,
+            ':user'     => $userId,
+            ':since'    => $now - self::DUPLICATE_WINDOW,
+        ]);
 
         return array_map(static fn(array $row): string => (string) $row['message'], $rows);
     }
@@ -316,13 +320,13 @@ final class Chat
             }
 
             return [
-                'id' => (int) $row['id'],
-                'uid' => (int) $row['user_id'],
-                'user' => (string) $row['username'],
-                'ally' => $row['ally_tag'] === null ? null : (string) $row['ally_tag'],
-                'text' => $text,
-                'time' => (int) $row['created_at'],
-                'own' => (int) $row['user_id'] === $readerId,
+                'id'     => (int) $row['id'],
+                'uid'    => (int) $row['user_id'],
+                'user'   => (string) $row['username'],
+                'ally'   => $row['ally_tag'] === null ? null : (string) $row['ally_tag'],
+                'text'   => $text,
+                'time'   => (int) $row['created_at'],
+                'own'    => (int) $row['user_id'] === $readerId,
                 'report' => $report,
             ];
         }, $rows);
@@ -336,7 +340,11 @@ final class Chat
     public function deletedSince(int $universe, string $channel, int $from): array
     {
         $rows = $this->db->select('SELECT `id` FROM %%CHAT_MESSAGES%% WHERE `universe` = :universe AND `channel` = :channel AND `id` >= :from AND `deleted` = 1
-            ORDER BY `id` DESC LIMIT 100;', [':universe' => $universe, ':channel' => $channel, ':from' => $from]);
+            ORDER BY `id` DESC LIMIT 100;', [
+            ':universe' => $universe,
+            ':channel'  => $channel,
+            ':from'     => $from,
+        ]);
 
         return array_map(static fn(array $row): int => (int) $row['id'], $rows);
     }
@@ -452,7 +460,10 @@ final class Chat
         if ((int) $message['user_id'] === (int) $user['id']) {
             return ['error' => self::ERR_SELF];
         }
-        $known = $this->db->selectSingle('SELECT `id` FROM %%CHAT_REPORTS%% WHERE `message_id` = :m AND `reporter_id` = :r;', [':m' => $messageId, ':r' => (int) $user['id']], 'id');
+        $known = $this->db->selectSingle('SELECT `id` FROM %%CHAT_REPORTS%% WHERE `message_id` = :m AND `reporter_id` = :r;', [
+            ':m' => $messageId,
+            ':r' => (int) $user['id'],
+        ], 'id');
         if ($known) {
             return ['error' => self::ERR_DUPLICATE_REPORT];
         }
@@ -486,7 +497,10 @@ final class Chat
         if ($author === (int) $user['id']) {
             return ['error' => self::ERR_SELF];
         }
-        $row = $this->db->selectSingle('SELECT `id` FROM %%USERS_BLOCKLIST%% WHERE `blocking_user` = :me AND `blocked_user` = :them;', [':me' => (int) $user['id'], ':them' => $author], 'id');
+        $row = $this->db->selectSingle('SELECT `id` FROM %%USERS_BLOCKLIST%% WHERE `blocking_user` = :me AND `blocked_user` = :them;', [
+            ':me'   => (int) $user['id'],
+            ':them' => $author,
+        ], 'id');
         if ($row) {
             $this->db->update('UPDATE %%USERS_BLOCKLIST%% SET `block_dm` = 1 WHERE `id` = :id;', [':id' => $row]);
 
@@ -496,7 +510,10 @@ final class Chat
         if ($count >= self::MAX_BLOCKS) {
             return ['error' => self::ERR_LIMIT];
         }
-        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (`blocking_user`, `blocked_user`, `block_dm`, `block_trade`) VALUES (:me, :them, 1, 0);', [':me' => (int) $user['id'], ':them' => $author]);
+        $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% (`blocking_user`, `blocked_user`, `block_dm`, `block_trade`) VALUES (:me, :them, 1, 0);', [
+            ':me'   => (int) $user['id'],
+            ':them' => $author,
+        ]);
 
         return ['ok' => true];
     }

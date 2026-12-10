@@ -19,14 +19,14 @@ class BotSocial
     use GameUtilities;
 
     public function __construct(
-        private readonly Database $db,
-        private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly BotLog $botLog,
-        private readonly BotRelations $relations,
+        private readonly Database           $db,
+        private readonly ConfigRegistry     $configs,
+        private readonly Singleton          $state,
+        private readonly BotLog             $botLog,
+        private readonly BotRelations       $relations,
         private readonly BotSocialMessaging $messaging,
-        private readonly BotSocialAlliance $alliance,
-        private readonly BotSocialChat $chat,
+        private readonly BotSocialAlliance  $alliance,
+        private readonly BotSocialChat      $chat,
     ) {}
 
     /**
@@ -54,12 +54,12 @@ class BotSocial
                 return;
             }
             $ctx = [
-                'bot' => $botId,
-                'uni' => $universe,
-                'me' => $me,
-                'row' => $botRow,
-                'persona' => BotPersona::decode($botRow['persona'] ?? null),
-                'profile' => $profile,
+                'bot'        => $botId,
+                'uni'        => $universe,
+                'me'         => $me,
+                'row'        => $botRow,
+                'persona'    => BotPersona::decode($botRow['persona'] ?? null),
+                'profile'    => $profile,
                 'disclosure' => BotDisclosure::normalize($this->configs->get($universe)->bots_ai_disclosure ?? null),
             ];
         } catch (Throwable $e) {
@@ -67,10 +67,10 @@ class BotSocial
         }
 
         $steps = [
-            'threats' => fn() => $this->messaging->stepThreats($ctx),
-            'reply' => fn() => $this->messaging->stepReply($ctx),
-            'chat' => fn() => $this->chat->stepChat($ctx),
-            'buddy' => fn() => $this->stepBuddy($ctx),
+            'threats'  => fn() => $this->messaging->stepThreats($ctx),
+            'reply'    => fn() => $this->messaging->stepReply($ctx),
+            'chat'     => fn() => $this->chat->stepChat($ctx),
+            'buddy'    => fn() => $this->stepBuddy($ctx),
             'alliance' => fn() => $this->alliance->stepAlliance($ctx),
         ];
         foreach ($steps as $name => $step) {

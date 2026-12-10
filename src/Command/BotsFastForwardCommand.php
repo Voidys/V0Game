@@ -26,15 +26,19 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final class BotsFastForwardCommand extends Command
 {
     /** Bot raid memory keys that hold absolute times, per entry list. */
-    private const MEMORY_TIMES = ['attacks' => ['impact', 'recheck_at', 'probe_sent', 'read_at', 'settle_at'], 'spies' => ['sent', 'arrive'], 'targets' => ['spy_at', 'skip_until', 'seen', 'last_hit']];
+    private const MEMORY_TIMES = [
+        'attacks' => ['impact', 'recheck_at', 'probe_sent', 'read_at', 'settle_at'],
+        'spies'   => ['sent', 'arrive'],
+        'targets' => ['spy_at', 'skip_until', 'seen', 'last_hit'],
+    ];
 
     public function __construct(
-        private readonly GameKernel $kernel,
-        private readonly BotEngine $engine,
-        private readonly Database $db,
+        private readonly GameKernel     $kernel,
+        private readonly BotEngine      $engine,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
         #[Autowire('%kernel.environment%')]
-        private readonly string $environment,
+        private readonly string         $environment,
     ) {
         parent::__construct();
     }
@@ -77,15 +81,30 @@ final class BotsFastForwardCommand extends Command
         }
         $step = max(1, (int) $input->getOption('step'));
         $steps = (int) ceil((int) $input->getOption('minutes') * 60 / $step);
-        $last = (int) $this->db->selectSingle('SELECT COALESCE(MAX(id), 0) AS m FROM %%BOT_LOG%%;', [], 'm');
+        $limit = (int) ($input->getOption('limit') ?: 1000);
+        $this->runSteps($output, $universe, $step, $steps, $limit, (bool) $input->getOption('stats'));
 
-        $stats = (bool) $input->getOption('stats');
-        $totals = ['steps' => 0, 'bots' => 0, 'queries' => 0, 'ms' => 0.0, 'max_ms' => 0.0];
+        return Command::SUCCESS;
+    }
+
+    /**
+     * Runs `$steps` fast-forward ticks of `$step` seconds each, printing either the bot log lines or the --stats summary.
+     */
+    private function runSteps(OutputInterface $output, int $universe, int $step, int $steps, int $limit, bool $stats): void
+    {
+        $last = (int) $this->db->selectSingle('SELECT COALESCE(MAX(id), 0) AS m FROM %%BOT_LOG%%;', [], 'm');
+        $totals = [
+            'steps'   => 0,
+            'bots'    => 0,
+            'queries' => 0,
+            'ms'      => 0.0,
+            'max_ms'  => 0.0,
+        ];
         for ($i = 1; $i <= $steps; $i++) {
             $this->shift($universe, $step);
             $queries = $this->db->getQueryCounter();
             $start = microtime(true);
-            $bots = $this->engine->tick($universe, (int) ($input->getOption('limit') ?: 1000));
+            $bots = $this->engine->tick($universe, $limit);
             $ms = (microtime(true) - $start) * 1000;
             $totals['steps']++;
             $totals['bots'] += $bots;
@@ -102,8 +121,6 @@ final class BotsFastForwardCommand extends Command
         if ($stats) {
             $this->printStats($output, $totals);
         }
-
-        return Command::SUCCESS;
     }
 
     /** Prints the bot log lines written after id `$last` and returns the new last id. */
@@ -156,7 +173,11 @@ final class BotsFastForwardCommand extends Command
             $personality = json_decode((string) $bot['personality'], true) ?: [];
             $db->update(
                 'UPDATE %%BOT_PLAYERS%% SET personality = :p, next_tick = IF(next_tick > :s, next_tick - :s, 0), session_until = IF(session_until > :s, session_until - :s, 0) WHERE user_id = :id;',
-                [':p' => json_encode($this->shiftMemory($personality, $seconds)), ':s' => $seconds, ':id' => $bot['user_id']],
+                [
+                    ':p'  => json_encode($this->shiftMemory($personality, $seconds)),
+                    ':s'  => $seconds,
+                    ':id' => $bot['user_id'],
+                ],
             );
         }
     }
@@ -170,13 +191,25 @@ final class BotsFastForwardCommand extends Command
     {
         $db = $this->db;
         $own = 'SELECT user_id FROM %%BOT_PLAYERS%% WHERE universe = :u';
-        $db->update("UPDATE %%PLANETS%% SET last_update = last_update - :s, b_building = IF(b_building > :s, b_building - :s, b_building) WHERE id_owner IN ($own);", [':s' => $seconds, ':u' => $universe]);
-        $db->update("UPDATE %%USERS%% SET onlinetime = onlinetime - :s, b_tech = IF(b_tech > :s, b_tech - :s, b_tech) WHERE id IN ($own);", [':s' => $seconds, ':u' => $universe]);
+        $db->update("UPDATE %%PLANETS%% SET last_update = last_update - :s, b_building = IF(b_building > :s, b_building - :s, b_building) WHERE id_owner IN ($own);", [
+            ':s' => $seconds,
+            ':u' => $universe,
+        ]);
+        $db->update("UPDATE %%USERS%% SET onlinetime = onlinetime - :s, b_tech = IF(b_tech > :s, b_tech - :s, b_tech) WHERE id IN ($own);", [
+            ':s' => $seconds,
+            ':u' => $universe,
+        ]);
         foreach ($db->select("SELECT id, b_building_id FROM %%PLANETS%% WHERE id_owner IN ($own) AND b_building_id IS NOT NULL AND b_building_id != '';", [':u' => $universe]) as $row) {
-            $db->update('UPDATE %%PLANETS%% SET b_building_id = :q WHERE id = :id;', [':q' => $this->shiftQueue((string) $row['b_building_id'], $seconds), ':id' => $row['id']]);
+            $db->update('UPDATE %%PLANETS%% SET b_building_id = :q WHERE id = :id;', [
+                ':q'  => $this->shiftQueue((string) $row['b_building_id'], $seconds),
+                ':id' => $row['id'],
+            ]);
         }
         foreach ($db->select("SELECT id, b_tech_queue FROM %%USERS%% WHERE id IN ($own) AND b_tech_queue IS NOT NULL AND b_tech_queue != '';", [':u' => $universe]) as $row) {
-            $db->update('UPDATE %%USERS%% SET b_tech_queue = :q WHERE id = :id;', [':q' => $this->shiftQueue((string) $row['b_tech_queue'], $seconds), ':id' => $row['id']]);
+            $db->update('UPDATE %%USERS%% SET b_tech_queue = :q WHERE id = :id;', [
+                ':q'  => $this->shiftQueue((string) $row['b_tech_queue'], $seconds),
+                ':id' => $row['id'],
+            ]);
         }
     }
 

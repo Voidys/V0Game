@@ -16,9 +16,9 @@ class StatRanker
 
     /** @param list<int> $universes ids of all universes */
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly array $universes,
+        private readonly array          $universes,
     ) {}
 
     /**
@@ -61,7 +61,7 @@ class StatRanker
                 SET s.' . $type . '_rank = tr.' . $type . '_rank
                 WHERE s.universe = :uni AND s.stat_type = :type;';
             $db->update($sql, [
-                ':uni' => $uni,
+                ':uni'  => $uni,
                 ':type' => 1,
             ]);
 
@@ -75,7 +75,7 @@ class StatRanker
                 WHERE universe = :uni AND stat_type = :type
                 ORDER BY ' . $type . '_points DESC, id_owner ASC;';
             $db->update($sql, [
-                ':uni' => $uni,
+                ':uni'  => $uni,
                 ':type' => 1,
             ]);
         }
@@ -93,7 +93,7 @@ class StatRanker
             WHERE universe = :uni AND stat_type = :type
             ORDER BY ' . $type . '_points DESC, id_owner ASC;';
         $db->update($sql, [
-            ':uni' => $uni,
+            ':uni'  => $uni,
             ':type' => 2,
         ]);
     }
@@ -134,7 +134,7 @@ class StatRanker
                 JOIN temp_honor_ranking tr ON s.id_owner = tr.id_owner
                 SET s.honor_rank = tr.honor_rank
                 WHERE s.universe = :uni AND s.stat_type = :type;', [
-                ':uni' => $uni,
+                ':uni'  => $uni,
                 ':type' => self::STAT_TYPE_USER,
             ]);
 
@@ -147,7 +147,7 @@ class StatRanker
                 WHERE universe = :uni AND stat_type = :type
                 ORDER BY honor_points DESC, honorable_fights DESC,
                          dishonorable_fights ASC, id_owner ASC;', [
-                ':uni' => $uni,
+                ':uni'  => $uni,
                 ':type' => self::STAT_TYPE_USER,
             ]);
         }
@@ -166,7 +166,7 @@ class StatRanker
             WHERE universe = :uni AND stat_type = :type
             ORDER BY honor_points DESC, honorable_fights DESC,
                      dishonorable_fights ASC, id_owner ASC;', [
-            ':uni' => $uni,
+            ':uni'  => $uni,
             ':type' => self::STAT_TYPE_ALLIANCE,
         ]);
     }
@@ -220,14 +220,14 @@ class StatRanker
     private function honorTiers(int $limTop10, int $limTop20, int $limTop30, int $totalRanked): array
     {
         return [
-            ['top1',  'honor_rank = :bound',  1,                            'honor_points >= :floor',  50000],
-            ['top10', 'honor_rank < :bound',  $limTop10,                    'honor_points >= :floor',  15000],
-            ['top20', 'honor_rank < :bound',  $limTop20,                    'honor_points >= :floor',   2500],
-            ['top30', 'honor_rank < :bound',  $limTop30,                    'honor_points >= :floor',    500],
-            ['low1',  'honor_rank = :bound',  $totalRanked,                 'honor_points <= :floor', -50000],
-            ['low10', 'honor_rank > :bound',  $totalRanked - $limTop10 + 1, 'honor_points <= :floor', -15000],
-            ['low20', 'honor_rank > :bound',  $totalRanked - $limTop20 + 1, 'honor_points <= :floor',  -2500],
-            ['low30', 'honor_rank > :bound',  $totalRanked - $limTop30 + 1, 'honor_points <= :floor',   -500],
+            ['top1', 'honor_rank = :bound', 1, 'honor_points >= :floor', 50000],
+            ['top10', 'honor_rank < :bound', $limTop10, 'honor_points >= :floor', 15000],
+            ['top20', 'honor_rank < :bound', $limTop20, 'honor_points >= :floor', 2500],
+            ['top30', 'honor_rank < :bound', $limTop30, 'honor_points >= :floor', 500],
+            ['low1', 'honor_rank = :bound', $totalRanked, 'honor_points <= :floor', -50000],
+            ['low10', 'honor_rank > :bound', $totalRanked - $limTop10 + 1, 'honor_points <= :floor', -15000],
+            ['low20', 'honor_rank > :bound', $totalRanked - $limTop20 + 1, 'honor_points <= :floor', -2500],
+            ['low30', 'honor_rank > :bound', $totalRanked - $limTop30 + 1, 'honor_points <= :floor', -500],
         ];
     }
 

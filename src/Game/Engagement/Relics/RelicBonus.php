@@ -22,12 +22,17 @@ final class RelicBonus
     /** @var array<string, array<string, mixed>> "user:planet" => compute() result */
     private static array $computed = [];
 
-    private const NONE = ['values' => [], 'capped' => [], 'sets' => [], 'production' => []];
+    private const NONE = [
+        'values'     => [],
+        'capped'     => [],
+        'sets'       => [],
+        'production' => [],
+    ];
 
     public function __construct(
-        private Database $db,
+        private Database       $db,
         private ConfigRegistry $configs,
-        private Singleton $state,
+        private Singleton      $state,
     ) {}
 
     /** Forgets everything read so far (after relics changed within the process). */
@@ -61,7 +66,11 @@ final class RelicBonus
         $cut = static fn(float $value, float $max): float => round(min($value, $max * $top), 2);
 
         $mainMax = $config['slots'][$slot][$relic['main_stat']] ?? null;
-        $main = ['stat' => (string) $relic['main_stat'], 'value' => (float) $relic['main_value'], 'active' => $mainMax !== null];
+        $main = [
+            'stat'   => (string) $relic['main_stat'],
+            'value'  => (float) $relic['main_value'],
+            'active' => $mainMax !== null,
+        ];
         if ($mainMax !== null) {
             $main['value'] = $cut($main['value'], (float) $mainMax);
         }
@@ -73,10 +82,18 @@ final class RelicBonus
             }
             $row = $config['subs'][$sub['stat']] ?? null;
             $active = $row !== null && $row['max'] > 0 && in_array($slot, $row['slots'], true);
-            $subs[] = ['stat' => (string) $sub['stat'], 'value' => $active ? $cut((float) $sub['value'], (float) $row['max']) : (float) $sub['value'], 'active' => $active];
+            $subs[] = [
+                'stat'   => (string) $sub['stat'],
+                'value'  => $active ? $cut((float) $sub['value'], (float) $row['max']) : (float) $sub['value'],
+                'active' => $active,
+            ];
         }
 
-        return ['usable' => ($config['slots'][$slot] ?? []) !== [], 'main' => $main, 'subs' => $subs];
+        return [
+            'usable' => ($config['slots'][$slot] ?? []) !== [],
+            'main'   => $main,
+            'subs'   => $subs,
+        ];
     }
 
     /**
@@ -132,7 +149,12 @@ final class RelicBonus
             }
         }
 
-        return ['values' => $values, 'capped' => $capped, 'sets' => $pieces, 'production' => $production];
+        return [
+            'values'     => $values,
+            'capped'     => $capped,
+            'sets'       => $pieces,
+            'production' => $production,
+        ];
     }
 
     /**

@@ -41,7 +41,10 @@ final class LyraTest extends GameTestCase
     {
         $this->setUniverseConfig(['lyra_enabled' => $enabled]);
         [$user, $planet] = $this->createPlayer();
-        $this->db->update('UPDATE %%USERS_SETTINGS%% SET lyra_categories = :mask WHERE user_id = :id;', [':mask' => $mask, ':id' => $user['id']]);
+        $this->db->update('UPDATE %%USERS_SETTINGS%% SET lyra_categories = :mask WHERE user_id = :id;', [
+            ':mask' => $mask,
+            ':id'   => $user['id'],
+        ]);
         $user = $this->loadUser((int) $user['id']);
         $user['PLANETS'] = [(int) $planet['id'] => $this->db->selectSingle('SELECT id, name, galaxy, `system`, planet, planet_type, b_building, b_building_id, b_hangar_id, id_luna, field_current, field_max, last_update, metal, crystal, deuterium, metal_max, crystal_max, deuterium_max, metal_perhour, crystal_perhour, deuterium_perhour, low_energy_since FROM %%PLANETS%% WHERE id = :id;', [':id' => $planet['id']])];
         $this->user = $user;
@@ -102,10 +105,21 @@ final class LyraTest extends GameTestCase
     {
         $this->db->insert(
             'INSERT INTO %%MESSAGES%% SET message_owner = :id, message_sender = 0, message_time = :time, message_type = :type, message_subject = :subject, message_text = :text, message_universe = 1, message_group = :group;',
-            [':id' => $this->user['id'], ':time' => $this->now - 20, ':type' => $type, ':subject' => $subject, ':text' => $text, ':group' => 'm_' . ($planetId ?? $this->state->PLANET['id'])],
+            [
+                ':id'      => $this->user['id'],
+                ':time'    => $this->now - 20,
+                ':type'    => $type,
+                ':subject' => $subject,
+                ':text'    => $text,
+                ':group'   => 'm_' . ($planetId ?? $this->state->PLANET['id']),
+            ],
         );
         $messageId = (int) $this->db->selectSingle('SELECT MAX(message_id) AS id FROM %%MESSAGES%%', [], 'id');
-        $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% SET message_id = :m, user_id = :u, created_at = :t;', [':m' => $messageId, ':u' => $this->user['id'], ':t' => $this->now]);
+        $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% SET message_id = :m, user_id = :u, created_at = :t;', [
+            ':m' => $messageId,
+            ':u' => $this->user['id'],
+            ':t' => $this->now,
+        ]);
     }
 
     private function addHostileFleet(int $mission, int $group = 0, int $arrivesIn = 3600): void
@@ -115,8 +129,8 @@ final class LyraTest extends GameTestCase
             . ' start_id = 0, end_galaxy = :eg, end_system = :es, end_planet = :ep, end_type = 1, end_id = :eid, status = :outward;',
             [
                 ':mission' => $mission, ':grp' => $group, ':target' => $this->user['id'], ':now' => $this->now, ':arrival' => $this->now + $arrivesIn,
-                ':eg' => $this->state->PLANET['galaxy'], ':es' => $this->state->PLANET['system'], ':ep' => $this->state->PLANET['planet'],
-                ':eid' => $this->state->PLANET['id'], ':outward' => FLEET_OUTWARD,
+                ':eg'      => $this->state->PLANET['galaxy'], ':es' => $this->state->PLANET['system'], ':ep' => $this->state->PLANET['planet'],
+                ':eid'     => $this->state->PLANET['id'], ':outward' => FLEET_OUTWARD,
             ],
         );
     }
@@ -310,7 +324,11 @@ final class LyraTest extends GameTestCase
         $lyra = $this->lyra(LyraCategories::everything());
         $lyra->react('cancelled');
         $before = $this->storedState()->toArray();
-        foreach (['Sec-Purpose' => 'prefetch', 'X-Sec-Purpose' => 'prefetch', 'Purpose' => 'prefetch'] as $name => $value) {
+        foreach ([
+            'Sec-Purpose'   => 'prefetch',
+            'X-Sec-Purpose' => 'prefetch',
+            'Purpose'       => 'prefetch',
+        ] as $name => $value) {
             $this->assertSame([], $this->visit($lyra, '/game', [$name => $value])['items']);
         }
         $this->assertSame($before, $this->storedState()->toArray());
@@ -347,7 +365,10 @@ final class LyraTest extends GameTestCase
         $this->firstLook($lyra);
         $state = $this->storedState();
         $state->seenAt = $this->now - 8 * 3600;
-        $this->db->update('UPDATE %%USERS_SETTINGS%% SET lyra_state = :s WHERE user_id = :id;', [':s' => $state->toJson(), ':id' => $this->user['id']]);
+        $this->db->update('UPDATE %%USERS_SETTINGS%% SET lyra_state = :s WHERE user_id = :id;', [
+            ':s'  => $state->toJson(),
+            ':id' => $this->user['id'],
+        ]);
         $this->state->USER['lyra_state'] = $state->toJson();
         $this->state->USER['PLANETS'][(int) $this->state->PLANET['id']]['metal_perhour'] = 1000;
         $this->state->PLANET['metal_perhour'] = 1000;
@@ -383,7 +404,11 @@ final class LyraTest extends GameTestCase
     public function testBotsGetNoReactions(): void
     {
         $lyra = $this->lyra(LyraCategories::everything());
-        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :id, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [':id' => $this->user['id'], ':p' => '{}', ':t' => $this->now]);
+        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :id, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t;', [
+            ':id' => $this->user['id'],
+            ':p'  => '{}',
+            ':t'  => $this->now,
+        ]);
         $lyra->react('cancelled');
         $this->assertSame([], $this->storedState()->queue);
     }
@@ -392,20 +417,31 @@ final class LyraTest extends GameTestCase
     {
         $lyra = $this->lyra(LyraCategories::MASK_BALANCED);
         [$other, $otherPlanet] = $this->createPlayer();
-        $lyra->launched(Mission::Attack->value, ['id' => $otherPlanet['id'], 'id_owner' => $other['id']]);
+        $lyra->launched(Mission::Attack->value, [
+            'id'       => $otherPlanet['id'],
+            'id_owner' => $other['id'],
+        ]);
         $this->assertSame('tip_attack_unscouted', $this->storedState()->queue[0]['topic']);
 
         $this->db->update('UPDATE %%USERS_SETTINGS%% SET lyra_state = NULL WHERE user_id = :id;', [':id' => $this->user['id']]);
         $again = $this->build();
         $this->state->USER['lyra_state'] = null;
-        $again->launched(Mission::Transport->value, ['id' => $otherPlanet['id'], 'id_owner' => $other['id']]);
+        $again->launched(Mission::Transport->value, [
+            'id'       => $otherPlanet['id'],
+            'id_owner' => $other['id'],
+        ]);
         $this->assertSame([], $this->storedState()->queue, 'only attacks');
     }
 
     public function testTheSettingsFormBuildsTheMaskFromTheTickedCategories(): void
     {
         $this->lyra();
-        $this->state->requestInput = ['lyraForm' => '1', 'lyraCat' => ['threats', 'idle', 'bogus'], 'lyraGap' => '30', 'lyraPreset' => 'everything'];
+        $this->state->requestInput = [
+            'lyraForm'   => '1',
+            'lyraCat'    => ['threats', 'idle', 'bogus'],
+            'lyraGap'    => '30',
+            'lyraPreset' => 'everything',
+        ];
         $values = $this->readSettingsForm();
         $this->assertSame(1 | 1024, $values['lyra_categories']);
         $this->assertSame(30, $values['lyra_gap']);

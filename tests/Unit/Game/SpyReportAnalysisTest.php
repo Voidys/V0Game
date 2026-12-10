@@ -25,14 +25,22 @@ final class SpyReportAnalysisTest extends TestCase
 
     public function testUnlimitedCapacityTakesHalfOfEachStock(): void
     {
-        $loot = SpyReportAnalysis::loot(['metal' => 1000.0, 'crystal' => 600.0, 'deuterium' => 201.0]);
+        $loot = SpyReportAnalysis::loot([
+            'metal'     => 1000.0,
+            'crystal'   => 600.0,
+            'deuterium' => 201.0,
+        ]);
         $this->assertSame(['metal' => 500.0, 'crystal' => 300.0, 'deuterium' => 100.0], $loot);
     }
 
     public function testLimitedCapacityFollowsTheOneThirdRule(): void
     {
         // capacity 900: metal min(300, 5000) = 300, crystal min(300, 5000) = 300, deuterium 300, nothing left
-        $loot = SpyReportAnalysis::loot(['metal' => 10000.0, 'crystal' => 10000.0, 'deuterium' => 10000.0], 900.0);
+        $loot = SpyReportAnalysis::loot([
+            'metal'     => 10000.0,
+            'crystal'   => 10000.0,
+            'deuterium' => 10000.0,
+        ], 900.0);
         $this->assertSame(['metal' => 300.0, 'crystal' => 300.0, 'deuterium' => 300.0], $loot);
         $this->assertSame(900.0, SpyReportAnalysis::total($loot));
     }
@@ -40,7 +48,11 @@ final class SpyReportAnalysisTest extends TestCase
     public function testLeftoverCapacityRefillsMetalThenCrystal(): void
     {
         // no deuterium: step 1 metal 300, step 2 crystal min(300, 5000) = 300, rest 300 -> metal +150, crystal +150
-        $loot = SpyReportAnalysis::loot(['metal' => 10000.0, 'crystal' => 10000.0, 'deuterium' => 0.0], 900.0);
+        $loot = SpyReportAnalysis::loot([
+            'metal'     => 10000.0,
+            'crystal'   => 10000.0,
+            'deuterium' => 0.0,
+        ], 900.0);
         $this->assertSame(['metal' => 450.0, 'crystal' => 450.0, 'deuterium' => 0.0], $loot);
     }
 
@@ -52,7 +64,11 @@ final class SpyReportAnalysisTest extends TestCase
 
         $this->assertSame($full, SpyReportAnalysis::total(SpyReportAnalysis::loot($res, (float) $min)));
         $this->assertLessThan($full, SpyReportAnalysis::total(SpyReportAnalysis::loot($res, (float) ($min - 1))));
-        $this->assertSame(0, SpyReportAnalysis::minCapacity(['metal' => 0.0, 'crystal' => 0.0, 'deuterium' => 0.0]));
+        $this->assertSame(0, SpyReportAnalysis::minCapacity([
+            'metal'     => 0.0,
+            'crystal'   => 0.0,
+            'deuterium' => 0.0,
+        ]));
     }
 
     public function testShipsNeededRoundsUp(): void
@@ -64,8 +80,16 @@ final class SpyReportAnalysisTest extends TestCase
 
     public function testUnitValuesSplitFleetAndDefense(): void
     {
-        $costs = [204 => [3000, 1000, 0], 401 => [2000, 0, 0], 502 => [8000, 0, 2000]];
-        $value = SpyReportAnalysis::unitValues([200 => [204 => 2], 400 => [401 => 5], 500 => [502 => 9]], $costs);
+        $costs = [
+            204 => [3000, 1000, 0],
+            401 => [2000, 0, 0],
+            502 => [8000, 0, 2000],
+        ];
+        $value = SpyReportAnalysis::unitValues([
+            200 => [204 => 2],
+            400 => [401 => 5],
+            500 => [502 => 9],
+        ], $costs);
 
         $this->assertSame(['fleet' => 8000.0, 'defense' => 10000.0], $value);
     }

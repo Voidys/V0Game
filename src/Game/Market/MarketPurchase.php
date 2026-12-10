@@ -27,10 +27,10 @@ class MarketPurchase
     private ?int $soldTo = null;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
-        private ?MarketRules $rules = null,
+        protected Singleton      $state,
+        private   ?MarketRules   $rules = null,
     ) {
         $this->rules ??= new MarketRules($db, $configs, $state);
     }
@@ -126,11 +126,11 @@ class MarketPurchase
             WHERE f.`id` = :id AND f.`status` = :fleetState AND f.`mission` = :mission AND f.`universe` = :universe
               AND f.`stay_time` > :now AND t.`buyer_fleet_id` IS NULL FOR UPDATE;";
         $fleetResult = $this->db->selectSingle($sql, [
-            ':id' => $FleetID,
+            ':id'         => $FleetID,
             ':fleetState' => FLEET_HOLD,
-            ':mission' => Mission::Trade->value,
-            ':universe' => $this->universe()->current(),
-            ':now' => $this->state->runtime->timestamp,
+            ':mission'    => Mission::Trade->value,
+            ':universe'   => $this->universe()->current(),
+            ':now'        => $this->state->runtime->timestamp,
         ]);
 
         if ($this->db->rowCount() == 0) {
@@ -192,7 +192,7 @@ class MarketPurchase
         $sql = "SELECT * FROM %%DIPLO%% WHERE ((owner_1 = :ow AND owner_2 = :ow2) OR"
             . " (owner_2 = :ow AND owner_1 = :ow2)) AND accept = 1;";
         $res = $this->db->select($sql, [
-            ':ow' => $USER['ally_id'],
+            ':ow'  => $USER['ally_id'],
             ':ow2' => $fleetResult['ally_id'],
         ]);
         $level = null;
@@ -271,13 +271,13 @@ class MarketPurchase
         }
 
         return [
-            'fleetArray' => $fleetArray,
-            'consumption' => $consumption,
+            'fleetArray'    => $fleetArray,
+            'consumption'   => $consumption,
             'fleetResource' => $fleetResource,
-            'marketplace' => $marketplace,
-            'startTime' => $fleetStartTime,
-            'stayTime' => $fleetStayTime,
-            'endTime' => $fleetEndTime,
+            'marketplace'   => $marketplace,
+            'startTime'     => $fleetStartTime,
+            'stayTime'      => $fleetStayTime,
+            'endTime'       => $fleetEndTime,
         ];
     }
 
@@ -370,9 +370,9 @@ class MarketPurchase
         }
 
         return [
-            RESOURCE_METAL => $met,
+            RESOURCE_METAL   => $met,
             RESOURCE_CRYSTAL => $cry,
-            RESOURCE_DEUT => $deu,
+            RESOURCE_DEUT    => $deu,
         ];
     }
 
@@ -491,7 +491,12 @@ class MarketPurchase
             $fleetEndTime = $fleetStayTime + $Duration;
         }
 
-        return ['start' => $startTime, 'arrival' => $fleetStartTime, 'stay' => $fleetStayTime, 'end' => $fleetEndTime];
+        return [
+            'start'   => $startTime,
+            'arrival' => $fleetStartTime,
+            'stay'    => $fleetStayTime,
+            'end'     => $fleetEndTime,
+        ];
     }
 
     /**
@@ -507,42 +512,42 @@ class MarketPurchase
         $PLANET = $this->state->PLANET;
         $db = $this->db;
         $route = [
-            'mission' => $fleetResult['transaction_type'] == 0 ? Mission::Trade->value : Mission::Transfer->value,
+            'mission'      => $fleetResult['transaction_type'] == 0 ? Mission::Trade->value : Mission::Transfer->value,
             'target_owner' => $USER['id'],
-            'start_time' => $times['start'],
+            'start_time'   => $times['start'],
             'arrival_time' => $times['arrival'],
-            'stay_time' => $times['stay'],
-            'return_time' => $times['end'],
-            'end_id' => $isFleetTrade ? $PLANET['id'] : 0,
-            'end_planet' => $isFleetTrade ? $PLANET['planet'] : $marketplace,
-            'end_system' => $PLANET['system'],
-            'end_galaxy' => $PLANET['galaxy'],
+            'stay_time'    => $times['stay'],
+            'return_time'  => $times['end'],
+            'end_id'       => $isFleetTrade ? $PLANET['id'] : 0,
+            'end_planet'   => $isFleetTrade ? $PLANET['planet'] : $marketplace,
+            'end_system'   => $PLANET['system'],
+            'end_galaxy'   => $PLANET['galaxy'],
         ];
         $db->updateRows('FLEETS', $route + [
-            'resource_metal' => 0,
-            'resource_crystal' => 0,
+            'resource_metal'     => 0,
+            'resource_crystal'   => 0,
             'resource_deuterium' => 0,
-            'status' => FLEET_OUTWARD,
-            'cannotCancel' => 1,
+            'status'             => FLEET_OUTWARD,
+            'cannotCancel'       => 1,
         ], ['id' => $FleetID]);
         $db->updateRows('LOG_FLEETS', $route + [
-            'start_time_formated' => $this->db->formatDate($times['start']),
+            'start_time_formated'   => $this->db->formatDate($times['start']),
             'arrival_time_formated' => $this->db->formatDate($times['arrival']),
-            'stay_time_formated' => $this->db->formatDate($times['stay']),
-            'return_time_formated' => $this->db->formatDate($times['end']),
-            'status' => FLEET_OUTWARD,
-            'cannotCancel' => 1,
+            'stay_time_formated'    => $this->db->formatDate($times['stay']),
+            'return_time_formated'  => $this->db->formatDate($times['end']),
+            'status'                => FLEET_OUTWARD,
+            'cannotCancel'          => 1,
         ], ['id' => $FleetID]);
         $sql = 'UPDATE %%FLEETS_EVENT%% SET `time` = :endTime WHERE `fleetID` = :fleetId;';
         $db->update($sql, [
-            ':fleetId'  => $FleetID,
-            ':endTime'  => $times['arrival'],
+            ':fleetId' => $FleetID,
+            ':endTime' => $times['arrival'],
         ]);
 
         $sql = 'UPDATE %%TRADES%% SET `buyer_fleet_id` = :buyerFleetId,`buy_time` = NOW()
             WHERE `seller_fleet_id` = :fleetId;';
         $db->update($sql, [
-            ':fleetId'  => $FleetID,
+            ':fleetId'      => $FleetID,
             ':buyerFleetId' => $buyerfleet,
         ]);
         $this->achievementGuard()->run(function () use ($fleetResult): void {

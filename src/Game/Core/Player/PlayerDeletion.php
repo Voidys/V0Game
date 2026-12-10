@@ -18,9 +18,9 @@ class PlayerDeletion
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -38,7 +38,7 @@ class PlayerDeletion
         if (!empty($userData['ally_id'])) {
             $sql = 'SELECT `ally_owner`, `ally_members` FROM %%ALLIANCE%% WHERE `id` = :allianceId;';
             $allyData = $db->selectSingle($sql, [
-                ':allianceId'   => $userData['ally_id'],
+                ':allianceId' => $userData['ally_id'],
             ]);
 
             if ($allyData['ally_members'] > 1) {
@@ -48,7 +48,7 @@ class PlayerDeletion
                     // Removed player is not leader, just reduce member amount
                     $sql = 'UPDATE %%ALLIANCE%% SET `ally_members` = `ally_members` - 1 WHERE `id` = :allianceId;';
                     $db->update($sql, [
-                        ':allianceId'   => $userData['ally_id'],
+                        ':allianceId' => $userData['ally_id'],
                     ]);
                 }
             } else {
@@ -62,15 +62,15 @@ class PlayerDeletion
 
             $sql = 'UPDATE %%STATPOINTS%% SET `id_ally` = :resetId WHERE `stat_type` = :type AND `id_owner` = :UserID;';
             $db->update($sql, [
-                ':UserID'   => $userData['id'],
-                ':resetId'  => 0,
-                ':type'     => 1,
+                ':UserID'  => $userData['id'],
+                ':resetId' => 0,
+                ':type'    => 1,
             ]);
         }
 
         $sql = 'DELETE FROM %%ALLIANCE_REQUEST%% WHERE `userID` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userData['id'],
+            ':userId' => $userData['id'],
         ]);
     }
 
@@ -99,14 +99,14 @@ class PlayerDeletion
             // Update ally_owner to new leader and reduce member amount
             $sql = 'UPDATE %%ALLIANCE%% SET `ally_owner` = :UserID, `ally_members` = `ally_members` - 1 WHERE `id` = :allianceId;';
             $db->update($sql, [
-                ':allianceId'   => $userData['ally_id'],
-                ':UserID' => $newLeader,
+                ':allianceId' => $userData['ally_id'],
+                ':UserID'     => $newLeader,
             ]);
         } else {
             // No new leader found, just reduce member amount
             $sql = 'UPDATE %%ALLIANCE%% SET `ally_members` = `ally_members` - 1 WHERE `id` = :allianceId;';
             $db->update($sql, [
-                ':allianceId'   => $userData['ally_id'],
+                ':allianceId' => $userData['ally_id'],
             ]);
         }
     }
@@ -130,9 +130,9 @@ class PlayerDeletion
               ORDER BY r.`transfer` DESC, r.`admin` DESC, r.`kick` DESC, r.`diplomatic` DESC, r.`manageusers` DESC, r.`ranks` DESC, u.`onlinetime` DESC
               LIMIT 1;';
         $newLeaders = $db->select($sql, [
-            ':allianceId'   => $userData['ally_id'],
-            ':removedId'    => $userData['id'],
-            ':onlinetime'   => $this->state->runtime->timestamp - TIME_72_HOURS,
+            ':allianceId' => $userData['ally_id'],
+            ':removedId'  => $userData['id'],
+            ':onlinetime' => $this->state->runtime->timestamp - TIME_72_HOURS,
         ]);
 
         $newLeader = 0;
@@ -145,8 +145,8 @@ class PlayerDeletion
                 WHERE u.`ally_id` = :allianceId AND u.`id` != :removedId
                 ORDER BY u.`onlinetime` DESC LIMIT 1;';
             $newLeader = $db->selectSingle($sql, [
-                ':allianceId'   => $userData['ally_id'],
-                ':removedId'    => $userData['id'],
+                ':allianceId' => $userData['ally_id'],
+                ':removedId'  => $userData['id'],
             ], 'id');
         }
 
@@ -164,42 +164,42 @@ class PlayerDeletion
         // Delete alliance, since there are no members
         $sql = 'DELETE FROM %%ALLIANCE%% WHERE `id` = :allianceId;';
         $db->delete($sql, [
-            ':allianceId'   => $allianceId,
+            ':allianceId' => $allianceId,
         ]);
 
         $db->delete('DELETE FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
 
         $sql = 'DELETE FROM %%ALLIANCE_RANK%% WHERE `allianceID` = :allianceId;';
         $db->delete($sql, [
-            ':allianceId'   => $allianceId,
+            ':allianceId' => $allianceId,
         ]);
 
         $sql = 'DELETE FROM %%ALLIANCE_REQUEST%% WHERE `allianceID` = :allianceId;';
         $db->delete($sql, [
-            ':allianceId'   => $allianceId,
+            ':allianceId' => $allianceId,
         ]);
 
         $sql = 'DELETE FROM %%DIPLO%% WHERE `owner_1` = :allianceId OR `owner_2` = :allianceId;';
         $db->delete($sql, [
-            ':allianceId'   => $allianceId,
+            ':allianceId' => $allianceId,
         ]);
 
         $sql = 'DELETE FROM %%STATPOINTS%% WHERE `stat_type` = :type AND `id_owner` = :allianceId;';
         $db->delete($sql, [
-            ':allianceId'   => $allianceId,
-            ':type'         => 2,
+            ':allianceId' => $allianceId,
+            ':type'       => 2,
         ]);
 
         $sql = 'DELETE FROM %%STATPOINTS_HISTORY%% WHERE `stat_type` = :type AND `id_owner` = :allianceId;';
         $db->delete($sql, [
-            ':allianceId'   => $allianceId,
-            ':type'         => 2,
+            ':allianceId' => $allianceId,
+            ':type'       => 2,
         ]);
 
         $sql = 'UPDATE %%STATPOINTS%% SET `id_ally` = :resetId WHERE `id_ally` = :allianceId;';
         $db->update($sql, [
-            ':allianceId'   => $allianceId,
-            ':resetId'      => 0,
+            ':allianceId' => $allianceId,
+            ':resetId'    => 0,
         ]);
     }
 
@@ -213,7 +213,7 @@ class PlayerDeletion
         $db = $this->db;
         $sql = 'DELETE FROM %%BUDDY%% WHERE `owner` = :userId OR `sender` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
     }
 
@@ -237,7 +237,7 @@ class PlayerDeletion
         $db = $this->db;
         $sql = 'SELECT `id`, `universe`, `ally_id` FROM %%USERS%% WHERE `id` = :userId;';
         $userData = $db->selectSingle($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         if (empty($userData)) {
@@ -317,14 +317,14 @@ class PlayerDeletion
             INNER JOIN %%FLEETS%% f ON f.`id` = t.`seller_fleet_id`
             WHERE f.`owner` = :userId;';
         $this->db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         $sql = 'DELETE %%FLEETS%%, %%FLEETS_EVENT%%
             FROM %%FLEETS%% LEFT JOIN %%FLEETS_EVENT%% on `id` = fleetId
             WHERE `owner` = :userId;';
         $this->db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
     }
 
@@ -335,7 +335,7 @@ class PlayerDeletion
             FROM %%PLANETS%% LEFT JOIN %%PLANET_WRECKFIELD%% on `planetID` = id
             WHERE `id_owner` = :userId;';
         $this->db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
     }
 
@@ -344,12 +344,12 @@ class PlayerDeletion
     {
         $sql = 'DELETE FROM %%USERS_SETTINGS%% WHERE `user_id` = :userId;';
         $this->db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         $sql = 'DELETE FROM %%USERS%% WHERE `id` = :userId;';
         $this->db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
     }
 
@@ -357,7 +357,7 @@ class PlayerDeletion
     private function recallIncomingFleets(int $userId): void
     {
         $fleetIds = $this->db->select('SELECT `id`, `owner` FROM %%FLEETS%% WHERE `target_owner` = :userId AND `owner` != :userId;', [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         foreach ($fleetIds as $fleetId) {
@@ -370,7 +370,7 @@ class PlayerDeletion
     {
         $sql = 'DELETE FROM %%ACCOUNTS_TO_USERS%% WHERE `user_id` = :userId;';
         $this->db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
     }
 
@@ -386,12 +386,12 @@ class PlayerDeletion
     {
         $db = $this->db;
         $messageIds = $db->select('SELECT `message_id` FROM %%USERS_TO_MESSAGES%% WHERE `user_id` = :userId;', [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         $sql = 'DELETE FROM %%USERS_TO_MESSAGES%% WHERE `user_id` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         foreach (array_column($messageIds, 'message_id') as $messageId) {
@@ -418,31 +418,31 @@ class PlayerDeletion
         $db = $this->db;
 
         $perUserTables = [
-            'USERS_BLOCKLIST'       => ['blocking_user', 'blocked_user'],
-            'ALLIANCE_REQUEST'      => ['userID'],
-            'USERS_COMMENTS'        => ['user_id'],
-            'USERS_ANALYTICS'       => ['userID'],
-            'USERS_TO_ACHIEVEMENTS' => ['userID'],
-            'USERS_TO_ACS'          => ['userID'],
-            'USERS_TUTORIAL'        => ['userID'],
-            'USERS_TUTORIAL_GOAL'   => ['userID'],
-            'EXPEDITION_USER_DECK'  => ['user_id'],
-            'MULTI_TO_USERS'        => ['userID'],
-            'SHORTCUTS'             => ['ownerID'],
-            'SESSION'               => ['userID'],
-            'RECORDS'               => ['userID'],
+            'USERS_BLOCKLIST'         => ['blocking_user', 'blocked_user'],
+            'ALLIANCE_REQUEST'        => ['userID'],
+            'USERS_COMMENTS'          => ['user_id'],
+            'USERS_ANALYTICS'         => ['userID'],
+            'USERS_TO_ACHIEVEMENTS'   => ['userID'],
+            'USERS_TO_ACS'            => ['userID'],
+            'USERS_TUTORIAL'          => ['userID'],
+            'USERS_TUTORIAL_GOAL'     => ['userID'],
+            'EXPEDITION_USER_DECK'    => ['user_id'],
+            'MULTI_TO_USERS'          => ['userID'],
+            'SHORTCUTS'               => ['ownerID'],
+            'SESSION'                 => ['userID'],
+            'RECORDS'                 => ['userID'],
             'ADVANCED_STATS_UNIVERSE' => ['userId'],
-            'PHALANX_LOG'           => ['owner', 'target'],
-            'ENG_COSMETICS'         => ['user_id'],
-            'ENG_SEASON_SCORES'     => ['user_id'],
-            'ENG_SEASON_PAIRS'      => ['user_id', 'opponent_id'],
-            'ENG_SEASON_DAILY'      => ['user_id'],
-            'ENG_MOTHERSHIP_DAMAGE' => ['user_id'],
-            'ENG_STORIES'           => ['user_id'],
-            'ENG_DERELICT_COLLECT'  => ['user_id'],
-            'ENG_CONTRACTS'         => ['user_id'],
-            'ENG_RETURNS'           => ['user_id'],
-            'ENG_CATCHUP'           => ['user_id'],
+            'PHALANX_LOG'             => ['owner', 'target'],
+            'ENG_COSMETICS'           => ['user_id'],
+            'ENG_SEASON_SCORES'       => ['user_id'],
+            'ENG_SEASON_PAIRS'        => ['user_id', 'opponent_id'],
+            'ENG_SEASON_DAILY'        => ['user_id'],
+            'ENG_MOTHERSHIP_DAMAGE'   => ['user_id'],
+            'ENG_STORIES'             => ['user_id'],
+            'ENG_DERELICT_COLLECT'    => ['user_id'],
+            'ENG_CONTRACTS'           => ['user_id'],
+            'ENG_RETURNS'             => ['user_id'],
+            'ENG_CATCHUP'             => ['user_id'],
         ];
         foreach ($perUserTables as $table => $columns) {
             $delete = $db->qb()->delete($db->table($table))->setParameter('userId', $userId);
@@ -462,17 +462,17 @@ class PlayerDeletion
         $sql = 'DELETE a FROM %%TICKETS_ANSWER%% a INNER JOIN %%TICKETS%% t ON t.`ticketID` = a.`ticketID`
             WHERE t.`ownerID` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         $sql = 'DELETE FROM %%TICKETS%% WHERE `ownerID` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
 
         $sql = 'DELETE FROM %%NOTES%% WHERE `owner` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userId,
+            ':userId' => $userId,
         ]);
     }
 
@@ -487,24 +487,24 @@ class PlayerDeletion
 
         $sql = 'DELETE FROM %%STATPOINTS%% WHERE `stat_type` = :type AND `id_owner` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userId,
-            ':type'     => 1,
+            ':userId' => $userId,
+            ':type'   => 1,
         ]);
 
         $sql = 'DELETE FROM %%STATPOINTS_HISTORY%% WHERE `stat_type` = :type AND `id_owner` = :userId;';
         $db->delete($sql, [
-            ':userId'   => $userId,
-            ':type'     => 1,
+            ':userId' => $userId,
+            ':type'   => 1,
         ]);
 
         $sql = 'DELETE FROM %%ADVANCED_STATS%% WHERE `userId` = :userId;';
         $db->delete($sql, [
-            ':userId'    => $userId,
+            ':userId' => $userId,
         ]);
 
         $sql = 'DELETE FROM %%ADVANCED_STATS_HISTORY%% WHERE `userId` = :userId;';
         $db->delete($sql, [
-            ':userId'    => $userId,
+            ':userId' => $userId,
         ]);
     }
 }

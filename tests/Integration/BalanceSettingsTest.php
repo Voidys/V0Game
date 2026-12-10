@@ -79,15 +79,29 @@ final class BalanceSettingsTest extends GameTestCase
         $now = $this->state->runtime->timestamp;
         $allies = [];
         foreach ([1, 2] as $i) {
-            $this->db->insert('INSERT INTO %%ALLIANCE%% SET ally_name = :n, ally_tag = :t, ally_owner = 0, ally_register_time = 0, ally_universe = 1;', [':n' => 'bw' . $i . mt_rand(), ':t' => 'B' . $i]);
+            $this->db->insert('INSERT INTO %%ALLIANCE%% SET ally_name = :n, ally_tag = :t, ally_owner = 0, ally_register_time = 0, ally_universe = 1;', [
+                ':n' => 'bw' . $i . mt_rand(),
+                ':t' => 'B' . $i,
+            ]);
             $allies[$i] = (int) $this->db->lastInsertId();
         }
         [$attacker] = $this->createPlayer(['ally_id' => $allies[1]]);
         [$victim, $planet] = $this->createPlayer(['ally_id' => $allies[2], 'onlinetime' => $now]);
-        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 5, accept = 1, accept_text = \'\', request_time = :t, universe = 1;', [':a' => $allies[1], ':b' => $allies[2], ':t' => $now - 2 * ONE_DAY]);
+        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 5, accept = 1, accept_text = \'\', request_time = :t, universe = 1;', [
+            ':a' => $allies[1],
+            ':b' => $allies[2],
+            ':t' => $now - 2 * ONE_DAY,
+        ]);
         $this->db->insert(
             'INSERT INTO %%LOG_FLEETS%% SET id = :id, `group` = 0, universe = 1, mission = :m, owner = :o, target_owner = :t, start_id = 0, end_id = :e, ships = \'204,5\', arrival_time = :at, hasCanceled = 0;',
-            [':id' => mt_rand(1000000, 99999999), ':m' => Mission::Attack->value, ':o' => $attacker['id'], ':t' => $victim['id'], ':e' => $planet['id'], ':at' => $now - 100],
+            [
+                ':id' => mt_rand(1000000, 99999999),
+                ':m'  => Mission::Attack->value,
+                ':o'  => $attacker['id'],
+                ':t'  => $victim['id'],
+                ':e'  => $planet['id'],
+                ':at' => $now - 100,
+            ],
         );
         $this->state->USER = $attacker;
 
@@ -152,7 +166,10 @@ final class BalanceSettingsTest extends GameTestCase
         $honor->calculate_honorpoints_single((int) $d['id'], (int) $a['id'], 1000000, 1000000);
         $result = $honor->calculate_honorpoints_single((int) $a['id'], (int) $d['id'], 1000000, 1000000);
 
-        $this->assertSame(['attackersH' => [], 'defendersH' => []], $result);
+        $this->assertSame([
+            'attackersH' => [],
+            'defendersH' => [],
+        ], $result);
         $this->assertSame(2, $this->honorFights((int) $a['id']));
         $this->assertSame(2, $this->honorFights((int) $d['id']));
     }
@@ -162,8 +179,14 @@ final class BalanceSettingsTest extends GameTestCase
         $this->setUniverseConfig(['honor_pair_cap' => 1]);
         [$a, $d] = $this->honorPair();
         $honor = new HonorPoints($this->db, $this->configs, $this->state);
-        $attackers = [1 => ['player' => ['id' => $a['id'], 'username' => $a['username']], 'unit' => [202 => 10]]];
-        $defenders = [2 => ['player' => ['id' => $d['id'], 'username' => $d['username']], 'unit' => [202 => 10]]];
+        $attackers = [1 => [
+            'player' => ['id' => $a['id'], 'username' => $a['username']],
+            'unit'   => [202 => 10],
+        ]];
+        $defenders = [2 => [
+            'player' => ['id' => $d['id'], 'username' => $d['username']],
+            'unit'   => [202 => 10],
+        ]];
 
         $honor->calculate_honorpoints_multi($attackers, $defenders, 1000000, 1000000);
         $this->assertSame(1, $this->honorFights((int) $a['id']));
@@ -200,16 +223,33 @@ final class BalanceSettingsTest extends GameTestCase
         $request->setSession(new Session(new MockArraySessionStorage()));
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
         $this->setUniverseConfig(['noob_protection' => 0] + $config);
 
         $resource = $this->elements()->columnMap();
-        [$user, $planet] = $this->createPlayer([], [$resource[203] => 20, 'metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6]);
+        [$user, $planet] = $this->createPlayer([], [
+            $resource[203] => 20,
+            'metal'        => 1e6,
+            'crystal'      => 1e6,
+            'deuterium'    => 1e6,
+        ]);
         [$other, $otherPlanet] = $this->createPlayer();
         $target = $toOwnPlanet ? $this->createPlanetFor($user) : $otherPlanet;
         $log = fn(int $from, int $to, int $mission, string $ships, int $metal) => $this->db->insert(
             'INSERT INTO %%LOG_FLEETS%% SET id = :id, `group` = 0, universe = 1, mission = :m, owner = :o, target_owner = :t, start_id = 0, end_id = 0, ships = :s, start_time = :st, arrival_time = :st, resource_metal = :metal, hasCanceled = 0;',
-            [':id' => mt_rand(100000000, 900000000), ':m' => $mission, ':o' => $from, ':t' => $to, ':s' => $ships, ':st' => $this->state->runtime->timestamp - 3 * ONE_DAY, ':metal' => $metal],
+            [
+                ':id'    => mt_rand(100000000, 900000000),
+                ':m'     => $mission,
+                ':o'     => $from,
+                ':t'     => $to,
+                ':s'     => $ships,
+                ':st'    => $this->state->runtime->timestamp - 3 * ONE_DAY,
+                ':metal' => $metal,
+            ],
         );
         if ($returnedMetal > 0) {
             $log((int) $other['id'], (int) $user['id'], Mission::Transport->value, '202,1', $returnedMetal);
@@ -221,12 +261,19 @@ final class BalanceSettingsTest extends GameTestCase
         $this->state->PLANET = $planet;
         $session = (new SessionManager($this->db, $this->configs, $this->state))->load();
         $session->fleet = ['tok' => [
-            'time' => time(), 'distance' => 1000, 'targetGalaxy' => $target['galaxy'], 'targetSystem' => $target['system'],
+            'time'         => time(), 'distance' => 1000, 'targetGalaxy' => $target['galaxy'], 'targetSystem' => $target['system'],
             'targetPlanet' => $target['planet'], 'targetType' => 1, 'fleetGroup' => 0, 'fleet' => [203 => 20], 'fleetRoom' => 500000,
-            'fleetSpeed' => 10, 'ownPlanet' => $planet['id'],
+            'fleetSpeed'   => 10, 'ownPlanet' => $planet['id'],
         ]];
         $session->save();
-        $this->state->requestInput = ['token' => 'tok', 'mission' => Mission::Transport->value, 'metal' => 100000, 'crystal' => 0, 'deuterium' => 0, 'staytime' => 1];
+        $this->state->requestInput = [
+            'token'     => 'tok',
+            'mission'   => Mission::Transport->value,
+            'metal'     => 100000,
+            'crystal'   => 0,
+            'deuterium' => 0,
+            'staytime'  => 1,
+        ];
         try {
             (new FleetDispatch($this->db, $this->configs, $this->state))->dispatch();
         } catch (FleetDispatchRefused $refused) {
@@ -263,7 +310,10 @@ final class BalanceSettingsTest extends GameTestCase
 
     public function testLargeTransportIsAllowedWithTheGuardOff(): void
     {
-        $this->assertNull($this->transport(['transport_push_check' => 0, 'transport_push_limit' => 1000]));
+        $this->assertNull($this->transport([
+            'transport_push_check' => 0,
+            'transport_push_limit' => 1000,
+        ]));
     }
 
     public function testPushGuardIsOnByDefault(): void
@@ -285,7 +335,10 @@ final class BalanceSettingsTest extends GameTestCase
 
     public function testTransportIsAllowedWhenTheReceiverSentAnEqualValueBack(): void
     {
-        $this->assertNull($this->transport(['transport_push_check' => 1, 'transport_push_limit' => 1000], false, 100000));
+        $this->assertNull($this->transport([
+            'transport_push_check' => 1,
+            'transport_push_limit' => 1000,
+        ], false, 100000));
     }
 
     public function testAOneUnitReturnDoesNotUnlockTheGuard(): void
@@ -339,11 +392,17 @@ final class BalanceSettingsTest extends GameTestCase
 
     public function testTransportBelowTheLimitIsAllowed(): void
     {
-        $this->assertNull($this->transport(['transport_push_check' => 1, 'transport_push_limit' => 100000000]));
+        $this->assertNull($this->transport([
+            'transport_push_check' => 1,
+            'transport_push_limit' => 100000000,
+        ]));
     }
 
     public function testTransportToOwnPlanetIsNeverRefused(): void
     {
-        $this->assertNull($this->transport(['transport_push_check' => 1, 'transport_push_limit' => 1000], true));
+        $this->assertNull($this->transport([
+            'transport_push_check' => 1,
+            'transport_push_limit' => 1000,
+        ], true));
     }
 }

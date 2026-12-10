@@ -22,8 +22,8 @@ final class DiscordWidget
 
     public function __construct(
         private readonly HttpClientInterface $httpClient,
-        private readonly CacheInterface $cache,
-        private readonly LoggerInterface $logger,
+        private readonly CacheInterface      $cache,
+        private readonly LoggerInterface     $logger,
     ) {}
 
     /** a Discord server ID (snowflake: 17-20 digits) */
@@ -65,9 +65,9 @@ final class DiscordWidget
     {
         try {
             $response = $this->httpClient->request('GET', 'https://discord.com/api/guilds/' . $guildId . '/widget.json', [
-                'timeout' => 2,
+                'timeout'      => 2,
                 'max_duration' => 3,
-                'headers' => ['Accept' => 'application/json'],
+                'headers'      => ['Accept' => 'application/json'],
             ]);
             if ($response->getStatusCode() !== 200) {
                 return null;

@@ -30,13 +30,16 @@ final class CombatReportValue
         $rounds = $report['rounds'] ?? [];
         $first = $rounds[0] ?? [];
         $last = $rounds ? $rounds[array_key_last($rounds)] : [];
-        $result = ['attacker' => [], 'defender' => []];
+        $result = [
+            'attacker' => [],
+            'defender' => [],
+        ];
         foreach (array_keys($result) as $side) {
             foreach ($first[$side . 's'] ?? [] as $fleetId => $fleet) {
                 $result[$side][] = [
-                    'name' => (string) ($fleet['player']['username'] ?? ''),
+                    'name'  => (string) ($fleet['player']['username'] ?? ''),
                     'start' => self::amounts($first[$side]['Roundstats'][$fleetId] ?? [], 'amount'),
-                    'end' => self::amounts($last[$side]['Roundstats'][$fleetId] ?? [], 'amount'),
+                    'end'   => self::amounts($last[$side]['Roundstats'][$fleetId] ?? [], 'amount'),
                 ];
             }
         }
@@ -55,13 +58,16 @@ final class CombatReportValue
         $rounds = $report['rounds'] ?? [];
         $first = $rounds[0] ?? [];
         $last = $rounds ? $rounds[array_key_last($rounds)] : [];
-        $result = ['attacker' => [], 'defender' => []];
+        $result = [
+            'attacker' => [],
+            'defender' => [],
+        ];
         foreach (array_keys($result) as $side) {
             foreach ($first[$side] ?? [] as $nr => $fleet) {
                 $result[$side][] = [
-                    'name' => (string) ($report['players'][$fleet['userID'] ?? 0]['name'] ?? ''),
+                    'name'  => (string) ($report['players'][$fleet['userID'] ?? 0]['name'] ?? ''),
                     'start' => self::amounts($fleet['ships'] ?? [], 0),
-                    'end' => self::amounts($last[$side][$nr]['ships'] ?? [], 0),
+                    'end'   => self::amounts($last[$side][$nr]['ships'] ?? [], 0),
                 ];
             }
         }
@@ -78,7 +84,13 @@ final class CombatReportValue
      */
     public function loss(array $start, array $end): array
     {
-        $loss = ['units' => 0, 'metal' => 0.0, 'crystal' => 0.0, 'deuterium' => 0.0, 'total' => 0.0];
+        $loss = [
+            'units'     => 0,
+            'metal'     => 0.0,
+            'crystal'   => 0.0,
+            'deuterium' => 0.0,
+            'total'     => 0.0,
+        ];
         foreach ($start as $id => $count) {
             $lost = max(0, (int) $count - (int) ($end[$id] ?? 0));
             if ($lost === 0) {
@@ -106,7 +118,13 @@ final class CombatReportValue
         $out = [];
         foreach ($fleets as $side => $list) {
             $players = [];
-            $zero = ['units' => 0, 'metal' => 0.0, 'crystal' => 0.0, 'deuterium' => 0.0, 'total' => 0.0];
+            $zero = [
+                'units'     => 0,
+                'metal'     => 0.0,
+                'crystal'   => 0.0,
+                'deuterium' => 0.0,
+                'total'     => 0.0,
+            ];
             $total = $zero;
             foreach ($list as $fleet) {
                 $loss = $this->loss($fleet['start'], $fleet['end']);

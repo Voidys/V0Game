@@ -34,9 +34,9 @@ class BotNameGenerator
     private const SUFFIXES = ['xx', 'x', 'pro', 'hd', 'gg', 'tv', 'one', 'real', 'official', '1337'];
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /**
@@ -73,11 +73,11 @@ class BotNameGenerator
     private static function numberSuffix(): string
     {
         return match (random_int(0, 5)) {
-            0 => (string) random_int(1, 99),
-            1 => (string) random_int(70, 99),
-            2 => (string) random_int(1985, 2012),
-            3 => (string) random_int(1, 9),
-            4 => (string) random_int(100, 999),
+            0       => (string) random_int(1, 99),
+            1       => (string) random_int(70, 99),
+            2       => (string) random_int(1985, 2012),
+            3       => (string) random_int(1, 9),
+            4       => (string) random_int(100, 999),
             default => '',
         };
     }

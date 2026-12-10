@@ -50,8 +50,8 @@ class RulesController extends AbstractGameController
         $empty = $this->htmlContent->isEmpty($page['content']);
         return $this->render('game/page.rules.default.html.twig', [
             // sanitized CMS HTML (ContentPages) or the trusted default template
-            'rules' => $empty ? '' : new \Twig\Markup($page['content'], 'UTF-8'),
-            'rulesEmpty' => $empty,
+            'rules'         => $empty ? '' : new \Twig\Markup($page['content'], 'UTF-8'),
+            'rulesEmpty'    => $empty,
             'universeRules' => $this->universeRules->groups(),
         ]);
     }

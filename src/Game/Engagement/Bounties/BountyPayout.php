@@ -20,9 +20,9 @@ final class BountyPayout
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -36,9 +36,9 @@ final class BountyPayout
         $this->db->update('UPDATE %%PLANETS%% p INNER JOIN %%USERS%% u ON u.`id_planet` = p.`id` AND u.`id` = :user AND p.`id_owner` = u.`id` AND p.`destruyed` = 0
             SET p.`metal` = p.`metal` + :m, p.`crystal` = p.`crystal` + :c, p.`deuterium` = p.`deuterium` + :d;', [
             ':user' => $userId,
-            ':m' => (int) $bounty['metal'],
-            ':c' => (int) $bounty['crystal'],
-            ':d' => (int) $bounty['deuterium'],
+            ':m'    => (int) $bounty['metal'],
+            ':c'    => (int) $bounty['crystal'],
+            ':d'    => (int) $bounty['deuterium'],
         ]);
 
         return $this->db->rowCount() === 1;

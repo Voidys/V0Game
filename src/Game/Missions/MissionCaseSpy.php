@@ -33,7 +33,7 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
     public function __construct($Fleet, \App\Game\Core\Database $db, \App\Game\Core\ConfigRegistry $configs, \App\Game\Core\Singleton $state)
     {
         parent::__construct($db, $configs, $state);
-        $this->_fleet   = $Fleet;
+        $this->_fleet = $Fleet;
     }
 
     /**
@@ -223,24 +223,24 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
         }
 
         $reportData = [
-            'targetUserName'    => $targetUser['username'],
-            'time'              => $this->_fleet['stay_time'],
-            'targetInactive'    => $targetUser['onlinetime'] < $this->_fleet['stay_time'] - INACTIVE, // for the farm list's "woke up" marker
-            'stbEnabled'        => $stbSettings['stb_enabled'],
-            'danger'            => $danger,
-            'dangerClass'       => $dangerClass,
-            'smallCargoNeeded'  => $smallCargoNeeded,
-            'largeCargoNeeded'  => $largeCargoNeeded,
-            'energy'            => $energy,
-            'energyClass'       => $energyClass,
-            'spyData'           => $spyData,
-            'repair_order'      => $repair_order,
-            'targetPlanet'      => [
-                'name'          => $targetPlanet['name'],
-                'planet_type'   => $targetPlanet['planet_type'],
-                'galaxy'        => $targetPlanet['galaxy'],
-                'system'        => $targetPlanet['system'],
-                'planet'        => $targetPlanet['planet'],
+            'targetUserName'   => $targetUser['username'],
+            'time'             => $this->_fleet['stay_time'],
+            'targetInactive'   => $targetUser['onlinetime'] < $this->_fleet['stay_time'] - INACTIVE, // for the farm list's "woke up" marker
+            'stbEnabled'       => $stbSettings['stb_enabled'],
+            'danger'           => $danger,
+            'dangerClass'      => $dangerClass,
+            'smallCargoNeeded' => $smallCargoNeeded,
+            'largeCargoNeeded' => $largeCargoNeeded,
+            'energy'           => $energy,
+            'energyClass'      => $energyClass,
+            'spyData'          => $spyData,
+            'repair_order'     => $repair_order,
+            'targetPlanet'     => [
+                'name'        => $targetPlanet['name'],
+                'planet_type' => $targetPlanet['planet_type'],
+                'galaxy'      => $targetPlanet['galaxy'],
+                'system'      => $targetPlanet['system'],
+                'planet'      => $targetPlanet['planet'],
             ],
             'targetChance'      => $targetChance,
             'spyChance'         => $spyChance,
@@ -264,11 +264,11 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
             INNER JOIN %%USERS_SETTINGS%% us ON u.`id` = us.`user_id` 
             WHERE u.`id` = :userId;';
         $senderUser = $db->selectSingle($sql, [
-            ':userId'   => $this->_fleet['owner'],
+            ':userId' => $this->_fleet['owner'],
         ]);
 
         $targetUser = $db->selectSingle($sql, [
-            ':userId'   => $this->_fleet['target_owner'],
+            ':userId' => $this->_fleet['target_owner'],
         ]);
 
         $sql = 'SELECT `name`, `planet_type` FROM %%PLANETS%% WHERE `id` = :planetId;';
@@ -502,10 +502,10 @@ class MissionCaseSpy extends MissionFunctions implements MissionInterface
 			WHERE ' . $whereCol . ' = :planetId;';
 
         $this->db->update($sql, [
-            ':metal'    => $fleetAmount * $e->cost(SHIP_PROBE)->metal * $config->fleet_debris_percentage / 100,
-            ':crystal'  => $fleetAmount * $e->cost(SHIP_PROBE)->crystal * $config->fleet_debris_percentage / 100,
+            ':metal'      => $fleetAmount * $e->cost(SHIP_PROBE)->metal * $config->fleet_debris_percentage / 100,
+            ':crystal'    => $fleetAmount * $e->cost(SHIP_PROBE)->crystal * $config->fleet_debris_percentage / 100,
             ':new_debris' => 1,
-            ':planetId' => $this->_fleet['end_id'],
+            ':planetId'   => $this->_fleet['end_id'],
         ]);
 
         $this->statsHandler->updateDestroyedAdvancedStats($this->_fleet['target_owner'], $this->_fleet['owner'], SHIP_PROBE, $fleetAmount);

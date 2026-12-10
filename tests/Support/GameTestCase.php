@@ -54,7 +54,10 @@ abstract class GameTestCase extends TestCase
             self::$kernel = new Kernel('test', true);
             self::$kernel->boot();
             self::$container = self::$kernel->getContainer()->get('test.service_container');
-            self::$container->get(Singleton::class)->time = ['start' => microtime(true), 'db' => 0.0];
+            self::$container->get(Singleton::class)->time = [
+                'start' => microtime(true),
+                'db'    => 0.0,
+            ];
 
             $dbName = (string) self::$container->get(Database::class)->selectSingle('SELECT DATABASE() AS db', [], 'db');
             if (!str_ends_with($dbName, '_test')) {
@@ -83,36 +86,36 @@ abstract class GameTestCase extends TestCase
         $this->configs->reload();
         // the defaults of a fresh install, spelled out so a golden value never depends on a changed default
         $this->setUniverseConfig([
-            'uni_status' => STATUS_OPEN,
-            'uni_type' => 0,
-            'galaxy_type' => 0,
-            'building_speed' => 2500,
-            'shipyard_speed' => 2500,
-            'research_speed' => 2500,
-            'fleet_speed' => 2500,
-            'resource_multiplier' => 2500,
-            'storage_multiplier' => 1,
-            'energy_multiplier' => 1,
-            'metal_basic_income' => 20,
-            'crystal_basic_income' => 10,
-            'deuterium_basic_income' => 0,
-            'max_overflow' => 1,
-            'factor_university' => 8,
-            'min_build_time' => 1,
-            'catch_up' => false,
-            'planet_ressource_bonus' => false,
-            'max_galaxy' => 9,
-            'max_system' => 400,
-            'max_planets' => 15,
-            'max_elements_build' => 5,
-            'max_elements_tech' => 2,
-            'galaxy_distance_factor' => 20000,
-            'system_distance_factor' => 95,
-            'system_distance' => 2700,
-            'planet_distance_factor' => 5,
-            'planet_distance' => 1000,
+            'uni_status'              => STATUS_OPEN,
+            'uni_type'                => 0,
+            'galaxy_type'             => 0,
+            'building_speed'          => 2500,
+            'shipyard_speed'          => 2500,
+            'research_speed'          => 2500,
+            'fleet_speed'             => 2500,
+            'resource_multiplier'     => 2500,
+            'storage_multiplier'      => 1,
+            'energy_multiplier'       => 1,
+            'metal_basic_income'      => 20,
+            'crystal_basic_income'    => 10,
+            'deuterium_basic_income'  => 0,
+            'max_overflow'            => 1,
+            'factor_university'       => 8,
+            'min_build_time'          => 1,
+            'catch_up'                => false,
+            'planet_ressource_bonus'  => false,
+            'max_galaxy'              => 9,
+            'max_system'              => 400,
+            'max_planets'             => 15,
+            'max_elements_build'      => 5,
+            'max_elements_tech'       => 2,
+            'galaxy_distance_factor'  => 20000,
+            'system_distance_factor'  => 95,
+            'system_distance'         => 2700,
+            'planet_distance_factor'  => 5,
+            'planet_distance'         => 1000,
             'fleet_debris_percentage' => 30,
-            'def_debris_percentage' => 0,
+            'def_debris_percentage'   => 0,
         ]);
     }
 
@@ -131,7 +134,15 @@ abstract class GameTestCase extends TestCase
     private function purgeCommittedPlayers(): void
     {
         foreach ($this->createdPlayers as [$accountId, $userId]) {
-            foreach (['PLANETS' => 'id_owner', 'STATPOINTS' => 'id_owner', 'USERS_SETTINGS' => 'user_id', 'MESSAGES' => 'message_owner', 'USERS_TO_MESSAGES' => 'user_id', 'ALLIANCE_REQUEST' => 'userId', 'USERS' => 'id'] as $table => $column) {
+            foreach ([
+                'PLANETS'           => 'id_owner',
+                'STATPOINTS'        => 'id_owner',
+                'USERS_SETTINGS'    => 'user_id',
+                'MESSAGES'          => 'message_owner',
+                'USERS_TO_MESSAGES' => 'user_id',
+                'ALLIANCE_REQUEST'  => 'userId',
+                'USERS'             => 'id',
+            ] as $table => $column) {
                 $this->db->delete("DELETE FROM %%$table%% WHERE $column = :id;", [':id' => $userId]);
             }
             $this->db->delete('DELETE FROM %%ACCOUNTS%% WHERE id = :id;', [':id' => $accountId]);
@@ -169,7 +180,10 @@ abstract class GameTestCase extends TestCase
         [$userId, $planetId] = $players->createPlayer($accountId, 1, $name, 'en', 1 + intdiv($n, 400) % 9, 1 + ($n % 400), 8);
 
         $this->createdPlayers[] = [(int) $accountId, (int) $userId];
-        foreach (['users' => [$user, $userId], 'planets' => [$planet, $planetId]] as $table => [$values, $id]) {
+        foreach ([
+            'users'   => [$user, $userId],
+            'planets' => [$planet, $planetId],
+        ] as $table => [$values, $id]) {
             if ($values === []) {
                 continue;
             }

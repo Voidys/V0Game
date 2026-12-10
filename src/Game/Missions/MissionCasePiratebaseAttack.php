@@ -121,8 +121,8 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
         $db = $this->db;
         $sql = "UPDATE %%PIRATE_BASES%% SET `ships` = :fleetArray WHERE `id` = :baseId;";
         $db->update($sql, [
-            ':fleetArray'   => $this->fleetFunctions()->serialize($fleetDefend[0]->units),
-            ':baseId'       => $this->_fleet['end_id'],
+            ':fleetArray' => $this->fleetFunctions()->serialize($fleetDefend[0]->units),
+            ':baseId'     => $this->_fleet['end_id'],
         ]);
     }
 
@@ -139,9 +139,9 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
     private function resolveFight(BattleHandler $battleHandler, \App\Game\BattleEngine\BattleResult $combatResult, array $targetBase, array $fleetAttack, array $fleetDefend, array $userAttack, array $userDefend, string $reportID): void
     {
         $stealResource = [
-            RESOURCE_METAL      => 0,
-            RESOURCE_CRYSTAL    => 0,
-            RESOURCE_DEUT       => 0,
+            RESOURCE_METAL   => 0,
+            RESOURCE_CRYSTAL => 0,
+            RESOURCE_DEUT    => 0,
         ];
 
         $mothership = $targetBase['kind'] == NpcTargets::KIND_MOTHERSHIP;
@@ -152,21 +152,24 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
         [$debris, $planetDebris] = $this->debrisOf($targetBase, $combatResult);
         if ($mothership) {
             $debris = [RESOURCE_METAL => 0, RESOURCE_CRYSTAL => 0];
-            $planetDebris = [RESOURCE_METAL => $targetBase['der_metal'], RESOURCE_CRYSTAL => $targetBase['der_crystal']];
+            $planetDebris = [
+                RESOURCE_METAL   => $targetBase['der_metal'],
+                RESOURCE_CRYSTAL => $targetBase['der_crystal'],
+            ];
         }
 
         $reportInfo = [
-            'thisFleet'             => $this->_fleet,
-            'debris'                => $debris,
-            'stealResource'         => $stealResource,
-            'moonChance'            => 0,
-            'additionalChance'      => 0,
-            'moonDestroy'           => false,
-            'moonName'              => null,
-            'moonDestroyChance'     => null,
-            'moonDestroySuccess'    => null,
-            'fleetDestroyChance'    => null,
-            'fleetDestroySuccess'   => null,
+            'thisFleet'           => $this->_fleet,
+            'debris'              => $debris,
+            'stealResource'       => $stealResource,
+            'moonChance'          => 0,
+            'additionalChance'    => 0,
+            'moonDestroy'         => false,
+            'moonName'            => null,
+            'moonDestroyChance'   => null,
+            'moonDestroySuccess'  => null,
+            'fleetDestroyChance'  => null,
+            'fleetDestroySuccess' => null,
         ];
 
         $reportData = $battleHandler->GenerateReport($combatResult, $reportInfo, PIRATE_BASE_FIGHT, $fleetAttack, $fleetDefend, $battleHandler->engine->getName());
@@ -220,7 +223,7 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
         foreach ($incomingFleets as $fleetID => $fleetDetail) {
             $sql = "SELECT * FROM %%USERS%% WHERE `id` = :userId;";
             $player = $db->selectSingle($sql, [
-                ':userId'   => $fleetDetail['owner'],
+                ':userId' => $fleetDetail['owner'],
             ]);
 
             $fleetAttack[$fleetID] = new BattleFleet(
@@ -266,10 +269,10 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
             $pirates,
             $this->fleetFunctions()->unserialize($targetBase['ships']),
             [
-                'start_galaxy'    => $this->_fleet['end_galaxy'],
-                'start_system'    => $this->_fleet['end_system'],
-                'start_planet'    => $this->_fleet['end_planet'],
-                'start_type'      => $this->_fleet['end_type'],
+                'start_galaxy' => $this->_fleet['end_galaxy'],
+                'start_system' => $this->_fleet['end_system'],
+                'start_planet' => $this->_fleet['end_planet'],
+                'start_type'   => $this->_fleet['end_type'],
             ],
         );
 
@@ -422,12 +425,12 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
             WHERE `id` = :baseId;';
 
         $db->update($sql, [
-            ':metal'        => $stealResource[901],
-            ':crystal'      => $stealResource[902],
-            ':deuterium'    => $stealResource[903],
-            ':der_metal'    => $planetDebris[901],
-            ':der_crystal'  => $planetDebris[902],
-            ':baseId'   => $this->_fleet['end_id'],
+            ':metal'       => $stealResource[901],
+            ':crystal'     => $stealResource[902],
+            ':deuterium'   => $stealResource[903],
+            ':der_metal'   => $planetDebris[901],
+            ':der_crystal' => $planetDebris[902],
+            ':baseId'      => $this->_fleet['end_id'],
         ]);
     }
 
@@ -540,10 +543,10 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
                     WHERE f.`id` = :fleetId AND l.`id` = :fleetId;";
 
                 $db->update($sql, [
-                    ':fleetData'    => substr($fleetArray, 0, -1),
-                    ':fleetCount'   => $totalCount,
-                    ':fleetId'      => $fleetID,
-                    ':reportId'     => $reportID,
+                    ':fleetData'  => substr($fleetArray, 0, -1),
+                    ':fleetCount' => $totalCount,
+                    ':fleetId'    => $fleetID,
+                    ':reportId'   => $reportID,
                 ]);
             } else {
                 throw new OutOfRangeException("Negative Fleet amount ....");
@@ -564,15 +567,15 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
                         WHERE `id` = :fleetId;';
 
             $db->delete($sql, [
-                ':fleetId'  => $fleetID,
+                ':fleetId' => $fleetID,
             ]);
         }
 
         $sql = 'UPDATE %%LOG_FLEETS%% SET `report_id` = :reportId, `status` = :fleetState WHERE `id` = :fleetId;';
         $db->update($sql, [
-            ':reportId'     => $reportID,
-            ':fleetId'      => $fleetID,
-            ':fleetState'   => FLEET_DESTROYED,
+            ':reportId'   => $reportID,
+            ':fleetId'    => $fleetID,
+            ':fleetState' => FLEET_DESTROYED,
         ]);
     }
 
@@ -587,12 +590,12 @@ class MissionCasePiratebaseAttack extends MissionFunctions implements MissionInt
             $db = $this->db;
             $sql = "DELETE FROM %%AKS%% WHERE `id` = :acsId;";
             $db->delete($sql, [
-                ':acsId'    => $this->_fleet['group'],
+                ':acsId' => $this->_fleet['group'],
             ]);
 
             $sql = "SELECT * FROM %%FLEETS%% WHERE `group` = :acsId ORDER BY `id` ASC;";
             $incomingFleetsResult = $db->select($sql, [
-                ':acsId'    => $this->_fleet['group'],
+                ':acsId' => $this->_fleet['group'],
             ]);
 
             foreach ($incomingFleetsResult as $incomingFleetRow) {

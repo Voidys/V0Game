@@ -39,7 +39,11 @@ final class GalaxyNavigationTest extends GameTestCase
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
         $this->state->twig = self::container()->get('twig');
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0,
+        ];
         $this->setUniverseConfig(['deuterium_cost_galaxy' => self::COST]);
     }
 
@@ -96,7 +100,10 @@ final class GalaxyNavigationTest extends GameTestCase
     public function testOwnSystemIsFree(): void
     {
         [$user, $planet] = $this->createPlayer([], ['deuterium' => 1000]);
-        $response = $this->controller($user, $planet, ['galaxy' => (int) $planet['galaxy'], 'system' => (int) $planet['system']])->rows();
+        $response = $this->controller($user, $planet, [
+            'galaxy' => (int) $planet['galaxy'],
+            'system' => (int) $planet['system'],
+        ])->rows();
         $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
         $this->assertSame(1000.0, $this->deuterium((int) $planet['id']));
         $this->assertSame(0.0, $this->spent((int) $user['id']));
@@ -105,9 +112,17 @@ final class GalaxyNavigationTest extends GameTestCase
     public function testArrowStepMovesFromTheGivenCoordinatesAndWraps(): void
     {
         [$user, $planet] = $this->createPlayer([], ['deuterium' => 1000]);
-        $response = $this->controller($user, $planet, ['galaxy' => 1, 'system' => 400, 'systemRight' => 1])->rows();
+        $response = $this->controller($user, $planet, [
+            'galaxy'      => 1,
+            'system'      => 400,
+            'systemRight' => 1,
+        ])->rows();
         $this->assertStringContainsString('data-galaxy="1" data-system="1"', (string) $response->getContent());
-        $response = $this->controller($user, $this->loadPlanet((int) $planet['id']), ['galaxy' => 1, 'system' => 1, 'systemLeft' => 1])->rows();
+        $response = $this->controller($user, $this->loadPlanet((int) $planet['id']), [
+            'galaxy'     => 1,
+            'system'     => 1,
+            'systemLeft' => 1,
+        ])->rows();
         $this->assertStringContainsString('data-galaxy="1" data-system="400"', (string) $response->getContent());
     }
 
@@ -115,7 +130,10 @@ final class GalaxyNavigationTest extends GameTestCase
     {
         [$user, $planet] = $this->createPlayer([], ['deuterium' => self::COST - 1]);
         $other = (int) $planet['system'] % 400 + 1;
-        $response = $this->controller($user, $planet, ['galaxy' => (int) $planet['galaxy'], 'system' => $other])->rows();
+        $response = $this->controller($user, $planet, [
+            'galaxy' => (int) $planet['galaxy'],
+            'system' => $other,
+        ])->rows();
         $this->assertSame(Response::HTTP_CONFLICT, $response->getStatusCode());
         $this->assertSame('', (string) $response->getContent());
         $this->assertSame((float) (self::COST - 1), $this->deuterium((int) $planet['id']));
@@ -140,7 +158,10 @@ final class GalaxyNavigationTest extends GameTestCase
     public function testFragmentRouteCountsInTheReadsBucket(): void
     {
         $bucket = static fn(int $burst, int $perSecond): RateLimiterFactory => new RateLimiterFactory(
-            ['id' => 'g' . $burst, 'policy' => 'token_bucket', 'limit' => $burst, 'rate' => ['interval' => '1 second', 'amount' => $perSecond]],
+            ['id' => 'g' . $burst, 'policy' => 'token_bucket', 'limit' => $burst, 'rate' => [
+                'interval' => '1 second',
+                'amount'   => $perSecond,
+            ]],
             new InMemoryStorage(),
         );
         $limits = new GameRateLimits($bucket(5, 1), $bucket(4, 2), $bucket(3, 1), self::container()->get(CsrfPolicy::class), true);

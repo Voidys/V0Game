@@ -25,9 +25,9 @@ final class FleetDailyCaps
         #[Autowire(service: 'limiter.fleet_attacks')]
         private readonly RateLimiterFactoryInterface $attacks,
         #[Autowire('%app.fleet_launches_per_day%')]
-        private readonly int $launchLimit,
+        private readonly int                         $launchLimit,
         #[Autowire('%app.attacks_per_day%')]
-        private readonly int $attackLimit,
+        private readonly int                         $attackLimit,
     ) {}
 
     public static function isAttack(mixed $mission): bool
@@ -55,7 +55,12 @@ final class FleetDailyCaps
             if ($limiter->consume(0)->getRemainingTokens() < 1) {
                 $seconds = max(0, $limiter->consume(1)->getRetryAfter()->getTimestamp() - time());
 
-                return ['key' => $key, 'limit' => $limit, 'hours' => intdiv($seconds, 3600), 'minutes' => intdiv($seconds % 3600, 60) + 1];
+                return [
+                    'key'     => $key,
+                    'limit'   => $limit,
+                    'hours'   => intdiv($seconds, 3600),
+                    'minutes' => intdiv($seconds % 3600, 60) + 1,
+                ];
             }
         }
         foreach ($caps as [$factory]) {

@@ -55,12 +55,12 @@ class CreatorController extends AbstractAdminController
             fn(string $template): Response => $this->render($template),
         );
         $tab = match ($this->input()->string('tab')) {
-            'account' => AccountCreator::class,
-            'user' => UserCreator::class,
-            'moon' => MoonCreator::class,
-            'planet' => PlanetCreator::class,
+            'account'   => AccountCreator::class,
+            'user'      => UserCreator::class,
+            'moon'      => MoonCreator::class,
+            'planet'    => PlanetCreator::class,
             'test-data' => TestDataCreator::class,
-            default => throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException(),
+            default     => throw new \Symfony\Component\HttpKernel\Exception\NotFoundHttpException(),
         };
 
         return (new $tab($this->db, $this->configs, $this->state, $responder))->handle();

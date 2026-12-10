@@ -229,17 +229,17 @@ class MissionCaseDestruction extends AbstractBattleMission
     private function initialReportInfo(mixed $debris, array $stealResource): array
     {
         return [
-            'thisFleet'             => $this->_fleet,
-            'debris'                => $debris,
-            'stealResource'         => $stealResource,
-            'moonChance'            => null,
-            'additionalChance'      => 0,
-            'moonDestroy'           => true,
-            'moonName'              => null,
-            'moonDestroyChance'     => null,
-            'moonDestroySuccess'    => null,
-            'fleetDestroyChance'    => null,
-            'fleetDestroySuccess'   => false,
+            'thisFleet'           => $this->_fleet,
+            'debris'              => $debris,
+            'stealResource'       => $stealResource,
+            'moonChance'          => null,
+            'additionalChance'    => 0,
+            'moonDestroy'         => true,
+            'moonName'            => null,
+            'moonDestroyChance'   => null,
+            'moonDestroySuccess'  => null,
+            'fleetDestroyChance'  => null,
+            'fleetDestroySuccess' => false,
         ];
     }
 
@@ -255,7 +255,7 @@ class MissionCaseDestruction extends AbstractBattleMission
 
         $sql = 'SELECT id FROM %%PLANETS%% WHERE id_luna = :moonId;';
         $planetID = $db->selectSingle($sql, [
-            ':moonId'   => $moonId,
+            ':moonId' => $moonId,
         ], 'id');
 
 
@@ -266,8 +266,8 @@ class MissionCaseDestruction extends AbstractBattleMission
 
         $db->update($sql, [
             ':startType' => PlanetType::Planet->value,
-            ':planetId' => $planetID,
-            ':moonId'   => $moonId,
+            ':planetId'  => $planetID,
+            ':moonId'    => $moonId,
         ]);
 
         $sql = 'UPDATE %%FLEETS%% SET

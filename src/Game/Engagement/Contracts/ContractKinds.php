@@ -28,13 +28,13 @@ final class ContractKinds
      */
     private const DEFINITIONS = [
         self::EXPEDITIONS => ['stat', 100000.0, 2, 10],
-        self::RECYCLED => ['stat', 0.05, 50000, 50000000],
-        self::SHIPS => ['stat', 50.0, 10, 2000],
-        self::DEFENSE => ['stat', 40.0, 10, 2000],
-        self::FUEL => ['stat', 0.03, 10000, 5000000],
-        self::DESTROYED => ['battle', 0.1, 20000, 100000000],
-        self::RAIDED => ['battle', 0.05, 20000, 50000000],
-        self::WINS => ['battle', 5000.0, 2, 8],
+        self::RECYCLED    => ['stat', 0.05, 50000, 50000000],
+        self::SHIPS       => ['stat', 50.0, 10, 2000],
+        self::DEFENSE     => ['stat', 40.0, 10, 2000],
+        self::FUEL        => ['stat', 0.03, 10000, 5000000],
+        self::DESTROYED   => ['battle', 0.1, 20000, 100000000],
+        self::RAIDED      => ['battle', 0.05, 20000, 50000000],
+        self::WINS        => ['battle', 5000.0, 2, 8],
     ];
 
     /** Ships that do not count for "ships built" (cheap probes and satellites). */

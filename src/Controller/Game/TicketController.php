@@ -137,8 +137,8 @@ class TicketController extends AbstractGameController
 
         if (empty($subject)) {
             return $this->messageResponse($LNG['ti_error_no_subject'], [[
-                'label' => $LNG['sys_back'],
-                'url' => '#',
+                'label'  => $LNG['sys_back'],
+                'url'    => '#',
                 'action' => 'history-back',
             ]]);
         }
@@ -164,11 +164,11 @@ class TicketController extends AbstractGameController
 
         if (isset($config->discord_tickets_hook) && !empty($config->discord_tickets_hook)) {
             $this->discord()->sendMessage($config->discord_tickets_hook, 'New ingame ticket created', [
-                'Universe' => $this->universe()->current(),
+                'Universe'  => $this->universe()->current(),
                 'Ticket-ID' => '[' . $ticketID . '](' . $this->routeUrl('admin_support_view', ['id' => $ticketID]) . ')',
-                'User' => $USER['username'] . ' (' . $USER['id'] . ')',
-                'Subject' => $subject,
-                'Message' => $message,
+                'User'      => $USER['username'] . ' (' . $USER['id'] . ')',
+                'Subject'   => $subject,
+                'Message'   => $message,
             ]);
         }
 
@@ -192,13 +192,13 @@ class TicketController extends AbstractGameController
             WHERE `ticketID` = :ticketID AND `ownerID` = :ownerID AND `categoryID` != 9;';
         $ticket = $db->selectSingle($sql, [
             ':ticketID' => $ticketID,
-            ':ownerID' => $USER['id'],
+            ':ownerID'  => $USER['id'],
         ]);
 
         if (empty($ticket)) {
             return $this->messageResponse($LNG->format('ti_not_exist', $ticketID), [[
                 'label' => $LNG['sys_back'],
-                'url' => $this->router->generate('game_ticket_show'),
+                'url'   => $this->router->generate('game_ticket_show'),
             ]]);
         }
         $subject = 'RE: ' . $ticket['subject'];
@@ -207,11 +207,11 @@ class TicketController extends AbstractGameController
             return $this->messageResponse($LNG['ti_error_closed']);
         } elseif (isset($config->discord_tickets_hook) && !empty($config->discord_tickets_hook)) {
             $this->discord()->sendMessage($config->discord_tickets_hook, 'New ticket reply', [
-                'Universe' => $this->universe()->current(),
+                'Universe'  => $this->universe()->current(),
                 'Ticket-ID' => '[' . $ticketID . '](' . $this->routeUrl('admin_support_view', ['id' => $ticketID]) . ')',
-                'User' => $USER['username'] . ' (' . $USER['id'] . ')',
-                'Subject' => $subject,
-                'Message' => $message,
+                'User'      => $USER['username'] . ' (' . $USER['id'] . ')',
+                'Subject'   => $subject,
+                'Message'   => $message,
             ]);
         }
 
@@ -238,7 +238,7 @@ class TicketController extends AbstractGameController
             ORDER BY a.`answerID`;';
         $answerResult = $db->select($sql, [
             ':ticketID' => $ticketID,
-            ':ownerID' => $USER['id'],
+            ':ownerID'  => $USER['id'],
         ]);
 
         $answerList = [];
@@ -246,7 +246,7 @@ class TicketController extends AbstractGameController
         if (empty($answerResult)) {
             return $this->messageResponse($LNG->format('ti_not_exist', $ticketID), [[
                 'label' => $LNG['sys_back'],
-                'url' => $this->router->generate('game_ticket_show'),
+                'url'   => $this->router->generate('game_ticket_show'),
             ]]);
         }
 
@@ -263,10 +263,10 @@ class TicketController extends AbstractGameController
         $categoryList = $this->ticketObj->getCategoryList();
 
         return $this->render('game/page.ticket.view.html.twig', [
-            'ticketID' => $ticketID,
+            'ticketID'     => $ticketID,
             'categoryList' => $categoryList,
-            'answerList' => $answerList,
-            'status' => $ticket_status,
+            'answerList'   => $answerList,
+            'status'       => $ticket_status,
         ]);
     }
 }

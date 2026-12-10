@@ -85,7 +85,13 @@ final class SectionGroupsExtension extends AbstractExtension
             if ($step !== null && ($minStep === null || $step < $minStep)) {
                 continue;
             }
-            $visible[] = ['key' => $key, 'route' => $route, 'params' => $params, 'icon' => $icon, 'label' => $label];
+            $visible[] = [
+                'key'    => $key,
+                'route'  => $route,
+                'params' => $params,
+                'icon'   => $icon,
+                'label'  => $label,
+            ];
         }
 
         return $visible;

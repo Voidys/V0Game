@@ -22,11 +22,21 @@ final class UniverseEvents extends EngagementFeature
 
     /** preset => factors; "custom" starts with every factor at 1.0 */
     public const PRESETS = [
-        'ion_storm' => [EventModifiers::EXPEDITION_FIND => 1.25, EventModifiers::FLEET_SPEED => 0.85],
-        'trade_fair' => [EventModifiers::TRADER_COST => 0.9],
+        'ion_storm' => [
+            EventModifiers::EXPEDITION_FIND => 1.25,
+            EventModifiers::FLEET_SPEED     => 0.85,
+        ],
+        'trade_fair'    => [EventModifiers::TRADER_COST => 0.9],
         'solar_maximum' => [EventModifiers::SOLAR => 1.2],
-        'pirate_surge' => [EventModifiers::PIRATE_STRENGTH => 1.3, EventModifiers::PIRATE_LOOT => 1.3],
-        'speed_weekend' => [EventModifiers::BUILD_SPEED => 1.5, EventModifiers::RESEARCH_SPEED => 1.5, EventModifiers::FLEET_SPEED => 1.25],
+        'pirate_surge'  => [
+            EventModifiers::PIRATE_STRENGTH => 1.3,
+            EventModifiers::PIRATE_LOOT     => 1.3,
+        ],
+        'speed_weekend' => [
+            EventModifiers::BUILD_SPEED    => 1.5,
+            EventModifiers::RESEARCH_SPEED => 1.5,
+            EventModifiers::FLEET_SPEED    => 1.25,
+        ],
         'custom' => [],
     ];
 
@@ -89,11 +99,11 @@ final class UniverseEvents extends EngagementFeature
         foreach ($rows as $row) {
             $running = (int) $row['starts_at'] <= $now;
             $out[] = [
-                'title' => $this->titleOf($row, $LNG),
-                'effects' => self::describe(EventModifiers::decode((string) $row['modifiers']), $LNG),
-                'running' => $running,
+                'title'    => $this->titleOf($row, $LNG),
+                'effects'  => self::describe(EventModifiers::decode((string) $row['modifiers']), $LNG),
+                'running'  => $running,
                 'startsIn' => max(0, (int) $row['starts_at'] - $now),
-                'endsIn' => max(0, (int) $row['ends_at'] - $now),
+                'endsIn'   => max(0, (int) $row['ends_at'] - $now),
             ];
         }
 
@@ -176,11 +186,11 @@ final class UniverseEvents extends EngagementFeature
         }
 
         return [[
-            'preset' => $preset,
-            'title' => $title,
+            'preset'    => $preset,
+            'title'     => $title,
             'modifiers' => $modifiers,
             'starts_at' => $starts,
-            'ends_at' => $ends,
+            'ends_at'   => $ends,
         ], array_values(array_unique($errors))];
     }
 
@@ -194,7 +204,7 @@ final class UniverseEvents extends EngagementFeature
     {
         $params = [
             ':preset' => $values['preset'], ':title' => $values['title'], ':mods' => json_encode($values['modifiers']),
-            ':start' => $values['starts_at'], ':end' => $values['ends_at'],
+            ':start'  => $values['starts_at'], ':end' => $values['ends_at'],
         ];
         if ($id === 0) {
             $this->db->insert(
@@ -210,7 +220,14 @@ final class UniverseEvents extends EngagementFeature
             'UPDATE %%ENG_EVENTS%% SET preset = :preset, title = :title, modifiers = :mods, starts_at = :start, ends_at = :end,
                 announced_start = IF(:start2 > :now, 0, announced_start), announced_end = IF(:end2 > :now2, 0, announced_end)
             WHERE id = :id AND universe = :uni;',
-            $params + [':start2' => $values['starts_at'], ':end2' => $values['ends_at'], ':now' => $now, ':now2' => $now, ':id' => $id, ':uni' => $universe],
+            $params + [
+                ':start2' => $values['starts_at'],
+                ':end2'   => $values['ends_at'],
+                ':now'    => $now,
+                ':now2'   => $now,
+                ':id'     => $id,
+                ':uni'    => $universe,
+            ],
         );
 
         return $id;
@@ -221,7 +238,13 @@ final class UniverseEvents extends EngagementFeature
     {
         $this->db->update(
             'UPDATE %%ENG_EVENTS%% SET ends_at = :end WHERE id = :id AND universe = :uni AND starts_at <= :start AND ends_at > :end2;',
-            [':end' => $now, ':id' => $id, ':uni' => $universe, ':start' => $now, ':end2' => $now],
+            [
+                ':end'   => $now,
+                ':id'    => $id,
+                ':uni'   => $universe,
+                ':start' => $now,
+                ':end2'  => $now,
+            ],
         );
 
         return $this->db->rowCount() === 1;
@@ -230,7 +253,10 @@ final class UniverseEvents extends EngagementFeature
     /** Deletes an event. */
     public function delete(int $id, int $universe): bool
     {
-        $this->db->delete('DELETE FROM %%ENG_EVENTS%% WHERE id = :id AND universe = :uni;', [':id' => $id, ':uni' => $universe]);
+        $this->db->delete('DELETE FROM %%ENG_EVENTS%% WHERE id = :id AND universe = :uni;', [
+            ':id'  => $id,
+            ':uni' => $universe,
+        ]);
 
         return $this->db->rowCount() === 1;
     }
@@ -240,7 +266,10 @@ final class UniverseEvents extends EngagementFeature
      */
     private function claim(int $id, string $column, int $value = 1): bool
     {
-        $this->db->update("UPDATE %%ENG_EVENTS%% SET `$column` = :v WHERE id = :id AND `$column` = 0;", [':id' => $id, ':v' => $value]);
+        $this->db->update("UPDATE %%ENG_EVENTS%% SET `$column` = :v WHERE id = :id AND `$column` = 0;", [
+            ':id' => $id,
+            ':v'  => $value,
+        ]);
 
         return $this->db->rowCount() === 1;
     }
@@ -259,7 +288,10 @@ final class UniverseEvents extends EngagementFeature
         $text = $LNG->format('ev_news_start_text', $title, $until) . "\n\n" . implode("\n", $effects);
 
         $this->postNews($LNG->format('ev_news_start_title', $title), $text);
-        $this->discordMessage($universe, $LNG->format('ev_news_start_title', $title), ['effects' => implode(', ', $effects), 'until' => $until]);
+        $this->discordMessage($universe, $LNG->format('ev_news_start_title', $title), [
+            'effects' => implode(', ', $effects),
+            'until'   => $until,
+        ]);
     }
 
     /**
@@ -291,7 +323,13 @@ final class UniverseEvents extends EngagementFeature
         $this->db->insert(
             "INSERT INTO %%NEWS%% (user, date, title, summary, text, status, pinned, updated_at, format, image)
             VALUES (:user, :date, :title, '', :text, 1, 0, :date2, 'text', '');",
-            [':user' => 'events', ':date' => $now, ':title' => mb_substr($title, 0, 160), ':text' => $text, ':date2' => $now],
+            [
+                ':user'  => 'events',
+                ':date'  => $now,
+                ':title' => mb_substr($title, 0, 160),
+                ':text'  => $text,
+                ':date2' => $now,
+            ],
         );
     }
 }

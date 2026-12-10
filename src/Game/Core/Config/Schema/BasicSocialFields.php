@@ -25,26 +25,26 @@ final class BasicSocialFields
         $fields = [];
         foreach (self::PROVIDERS as $provider) {
             $fields['social_' . $provider . '_enabled'] = [
-                'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                 'transform' => 'bool',
-                'default' => false,
+                'default'   => false,
             ];
             $fields['social_' . $provider . '_client_id'] = [
-                'type' => ConfigFieldSchema::TYPE_TEXT,
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
                 'maxlength' => 255,
-                'size' => 60,
+                'size'      => 60,
                 'transform' => 'string',
-                'sanitize' => true,
-                'default' => '',
+                'sanitize'  => true,
+                'default'   => '',
             ];
             $fields['social_' . $provider . '_client_secret'] = [
-                'type' => ConfigFieldSchema::TYPE_TEXT,
-                'secret' => true,
+                'type'      => ConfigFieldSchema::TYPE_TEXT,
+                'secret'    => true,
                 'maxlength' => 255,
-                'size' => 60,
+                'size'      => 60,
                 'transform' => 'string',
-                'sanitize' => true,
-                'default' => '',
+                'sanitize'  => true,
+                'default'   => '',
             ];
         }
 

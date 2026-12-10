@@ -38,11 +38,11 @@ class BotActions
     public BotSettings $bot;
 
     public function __construct(
-        int $universe,
-        private readonly Database $db,
+        int                             $universe,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly BotPersona $persona,
+        private readonly Singleton      $state,
+        private readonly BotPersona     $persona,
     ) {
         $this->universe = $universe;
         $this->config = $configs->get($universe);
@@ -552,12 +552,12 @@ class BotActions
 
         $targetPlanetData = ['id' => 0, 'id_owner' => 0];
         $misInfo = [
-            'galaxy' => $galaxy,
-            'system' => $system,
-            'planet' => $pos,
+            'galaxy'     => $galaxy,
+            'system'     => $system,
+            'planet'     => $pos,
             'planettype' => 1,
-            'IsAKS' => 0,
-            'Ship' => $fleetArray,
+            'IsAKS'      => 0,
+            'Ship'       => $fleetArray,
         ];
         $available = $this->fleetFunctions()->getFleetMissions($this->user, $misInfo, $targetPlanetData);
         if (!in_array($mission, $available['MissionSelector'])) {
@@ -657,7 +657,23 @@ class BotActions
     }
 
     /** Planets of a colony system the way experienced players rate positions (size and temperature by position, 8 best, edges worst). */
-    private const POSITION_VALUE = [8 => 100, 7 => 92, 9 => 92, 6 => 85, 10 => 85, 5 => 75, 11 => 75, 4 => 65, 12 => 60, 3 => 50, 13 => 45, 2 => 35, 14 => 30, 15 => 25, 1 => 20];
+    private const POSITION_VALUE = [
+        8  => 100,
+        7  => 92,
+        9  => 92,
+        6  => 85,
+        10 => 85,
+        5  => 75,
+        11 => 75,
+        4  => 65,
+        12 => 60,
+        3  => 50,
+        13 => 45,
+        2  => 35,
+        14 => 30,
+        15 => 25,
+        1  => 20,
+    ];
 
     /**
      * Picks the colony position: free, allowed for the user and not targeted yet, within 3 systems of the origin (10 when nothing is free
@@ -702,7 +718,13 @@ class BotActions
         return (int) $this->db->selectSingle(
             'SELECT COUNT(*) as count FROM %%FLEETS%%
             WHERE universe = :universe AND mission = :mission AND end_galaxy = :g AND end_system = :s AND end_planet = :p;',
-            [':universe' => $this->universe, ':mission' => Mission::Colonisation->value, ':g' => $galaxy, ':s' => $system, ':p' => $pos],
+            [
+                ':universe' => $this->universe,
+                ':mission'  => Mission::Colonisation->value,
+                ':g'        => $galaxy,
+                ':s'        => $system,
+                ':p'        => $pos,
+            ],
             'count',
         ) > 0;
     }

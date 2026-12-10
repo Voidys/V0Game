@@ -33,7 +33,14 @@ final class FaqTokensTest extends TestCase
 
     public function testSettingsAreScaledAndFormatted(): void
     {
-        $tokens = $this->tokens(['building_speed' => 10000, 'fleet_speed' => 6250, 'resource_multiplier' => '5000', 'max_elements_build' => '8', 'vmode_min_time' => 86400, 'noob_protection_multi' => 3.25]);
+        $tokens = $this->tokens([
+            'building_speed'        => 10000,
+            'fleet_speed'           => 6250,
+            'resource_multiplier'   => '5000',
+            'max_elements_build'    => '8',
+            'vmode_min_time'        => 86400,
+            'noob_protection_multi' => 3.25,
+        ]);
         $this->assertSame('4', $tokens->value('speed_building'));
         $this->assertSame('2.5', $tokens->value('speed_fleet'));
         $this->assertSame('2', $tokens->value('speed_resources'));
@@ -44,7 +51,11 @@ final class FaqTokensTest extends TestCase
 
     public function testDerivedValues(): void
     {
-        $tokens = $this->tokens(['max_initial_planets' => 1, 'max_additional_planets' => 11, 'planets_per_tech' => 0.5]);
+        $tokens = $this->tokens([
+            'max_initial_planets'    => 1,
+            'max_additional_planets' => 11,
+            'planets_per_tech'       => 0.5,
+        ]);
         $this->assertSame('12', $tokens->value('planets_max'));
         $this->assertSame('2', $tokens->value('astro_per_planet'), 'astrophysics levels per extra planet');
         $this->assertSame('7', $tokens->value('inactive_days'));

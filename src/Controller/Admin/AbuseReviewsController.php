@@ -18,7 +18,12 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class AbuseReviewsController extends AbstractAdminController
 {
-    private const ACTIONS = ['dismiss' => 'dismissed', 'confirm' => 'confirmed', 'actioned' => 'actioned', 'reopen' => 'open'];
+    private const ACTIONS = [
+        'dismiss'  => 'dismissed',
+        'confirm'  => 'confirmed',
+        'actioned' => 'actioned',
+        'reopen'   => 'open',
+    ];
 
     /** Shares the right of the abuse report instead of a right of its own. */
     protected function construct(): void
@@ -48,11 +53,11 @@ class AbuseReviewsController extends AbstractAdminController
         unset($review);
 
         return $this->render('admin/AbuseReviewsPage.html.twig', [
-            'reviews' => $reviews,
-            'status' => $status,
-            'sort' => $sort,
-            'dir' => $desc ? 'desc' : 'asc',
-            'statuses' => AbuseReviewService::STATUSES,
+            'reviews'   => $reviews,
+            'status'    => $status,
+            'sort'      => $sort,
+            'dir'       => $desc ? 'desc' : 'asc',
+            'statuses'  => AbuseReviewService::STATUSES,
             'threshold' => (int) ($this->configs->get()->abuse_review_threshold ?? AbuseReviewService::DEFAULT_THRESHOLD),
         ]);
     }
@@ -79,9 +84,9 @@ class AbuseReviewsController extends AbstractAdminController
         $review['reviewedDate'] = $review['reviewed_at'] ? $date((int) $review['reviewed_at']) : '';
 
         return $this->render('admin/AbuseReviewDetail.html.twig', [
-            'review' => $review,
+            'review'   => $review,
             'evidence' => $evidence,
-            'days' => AbuseReviewService::REFRESH_DAYS,
+            'days'     => AbuseReviewService::REFRESH_DAYS,
         ]);
     }
 

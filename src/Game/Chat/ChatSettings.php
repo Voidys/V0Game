@@ -12,11 +12,11 @@ use App\Game\Core\Config;
 final class ChatSettings
 {
     public function __construct(
-        public readonly bool $globalEnabled = true,
-        public readonly ChatFilter $filter = new ChatFilter(),
-        public readonly int $minAccountAgeHours = 0,
-        public readonly int $minPoints = 0,
-        public readonly int $globalSlowmode = 0,
+        public readonly bool       $globalEnabled      = true,
+        public readonly ChatFilter $filter             = new ChatFilter(),
+        public readonly int        $minAccountAgeHours = 0,
+        public readonly int        $minPoints          = 0,
+        public readonly int        $globalSlowmode     = 0,
     ) {}
 
     /** account age (hours) required for the global channel when the universe has no setting yet; also the schema default */

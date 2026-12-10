@@ -150,7 +150,10 @@ final class AuthRound2Test extends GameTestCase
     {
         $this->db->insert(
             "INSERT INTO %%ACCOUNTS_VALID%% SET validationKey = 'once-key', accountname = 'oncer', password = :p, email = 'oncer@example.com', date = :t, ip = '127.0.0.1', language = 'en', timezone = 'Europe/Berlin', referralID = 0;",
-            [':p' => password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]), ':t' => time()],
+            [
+                ':p' => password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]),
+                ':t' => time(),
+            ],
         );
         $validationId = $this->db->lastInsertId();
         $this->db->nativeQuery('SET foreign_key_checks = 0');
@@ -168,7 +171,11 @@ final class AuthRound2Test extends GameTestCase
     {
         $this->db->insert(
             "INSERT INTO %%ACCOUNTS_VALID%% SET validationKey = 'dup-key', accountname = 'duper', password = :p, email = :e, date = :t, ip = '127.0.0.1', language = 'en', timezone = 'Europe/Berlin', referralID = 0;",
-            [':p' => password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]), ':e' => 'taken' . random_int(1, 99999) . '@example.com', ':t' => time()],
+            [
+                ':p' => password_hash('secret', PASSWORD_BCRYPT, ['cost' => 4]),
+                ':e' => 'taken' . random_int(1, 99999) . '@example.com',
+                ':t' => time(),
+            ],
         );
         $validationId = $this->db->lastInsertId();
         $email = $this->db->selectSingle('SELECT email FROM %%ACCOUNTS_VALID%% WHERE validationID = :i;', [':i' => $validationId], 'email');
@@ -182,7 +189,12 @@ final class AuthRound2Test extends GameTestCase
     public function testResetKeyIsNotUsedUpByAGetAndWorksOnceByPost(): void
     {
         $id = $this->account('old-password');
-        $this->db->insert('INSERT INTO %%LOSTPASSWORD%% SET accountID = :a, `key` = :k, `time` = :t, hasChanged = 0, fromIP = :ip;', [':a' => $id, ':k' => str_repeat('ab', 16), ':t' => time(), ':ip' => '127.0.0.1']);
+        $this->db->insert('INSERT INTO %%LOSTPASSWORD%% SET accountID = :a, `key` = :k, `time` = :t, hasChanged = 0, fromIP = :ip;', [
+            ':a'  => $id,
+            ':k'  => str_repeat('ab', 16),
+            ':t'  => time(),
+            ':ip' => '127.0.0.1',
+        ]);
         $input = ['u' => $id, 'k' => str_repeat('ab', 16)];
         $hash = fn(): string => (string) $this->db->selectSingle('SELECT password FROM %%ACCOUNTS%% WHERE id = :id;', [':id' => $id], 'password');
         $before = $hash();
@@ -202,7 +214,16 @@ final class AuthRound2Test extends GameTestCase
     public function testAccountRegisterRefusesAnUnknownUniverse(): void
     {
         $account = $this->account('secret-one');
-        $this->state->ACCOUNT = ['id' => $account, 'authlevel' => 0, 'accountname' => 'x', 'timezone' => 'Europe/Berlin', 'lang' => 'en', 'referralID' => 0, 'db_deaktjava' => 0, 'signalColors' => []];
+        $this->state->ACCOUNT = [
+            'id'           => $account,
+            'authlevel'    => 0,
+            'accountname'  => 'x',
+            'timezone'     => 'Europe/Berlin',
+            'lang'         => 'en',
+            'referralID'   => 0,
+            'db_deaktjava' => 0,
+            'signalColors' => [],
+        ];
 
         // before the fix an unknown universe ended in an exception (HTTP 503); now it is an ordinary error page
         $this->call(new AccountRegister(), 'send', ['universe' => 999, 'username' => 'nobody1']);
@@ -226,7 +247,10 @@ final class AuthRound2Test extends GameTestCase
         $this->assertNotFalse($row());
 
         // the login is 20 hours old, but the player is active right now: the session must not be cut at 12 hours since login
-        $this->db->update('UPDATE %%SESSION%% SET created = :c WHERE sessionID = :id;', [':c' => time() - 20 * 3600, ':id' => $sessionId]);
+        $this->db->update('UPDATE %%SESSION%% SET created = :c WHERE sessionID = :id;', [
+            ':c'  => time() - 20 * 3600,
+            ':id' => $sessionId,
+        ]);
         $session->save(true);
 
         $stored = $row();

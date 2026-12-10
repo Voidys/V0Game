@@ -29,7 +29,10 @@ final class GameRateLimitsTest extends GameTestCase
     {
         // the limiter reads microtime() and refills in whole seconds, so paced play is scripted with real one second sleeps
         $bucket = static fn(int $burst, int $perSecond): RateLimiterFactory => new RateLimiterFactory(
-            ['id' => 't' . $burst, 'policy' => 'token_bucket', 'limit' => $burst, 'rate' => ['interval' => '1 second', 'amount' => $perSecond]],
+            ['id' => 't' . $burst, 'policy' => 'token_bucket', 'limit' => $burst, 'rate' => [
+                'interval' => '1 second',
+                'amount'   => $perSecond,
+            ]],
             new InMemoryStorage(),
         );
 
@@ -77,8 +80,16 @@ final class GameRateLimitsTest extends GameTestCase
 
     public function testChatPollHasItsOwnBucket(): void
     {
-        $poll = new RateLimiterFactory(['id' => 'poll', 'policy' => 'sliding_window', 'limit' => 3, 'interval' => '1 minute'], new InMemoryStorage());
-        $bucket = new RateLimiterFactory(['id' => 'b', 'policy' => 'token_bucket', 'limit' => 5, 'rate' => ['interval' => '1 second', 'amount' => 1]], new InMemoryStorage());
+        $poll = new RateLimiterFactory([
+            'id'       => 'poll',
+            'policy'   => 'sliding_window',
+            'limit'    => 3,
+            'interval' => '1 minute',
+        ], new InMemoryStorage());
+        $bucket = new RateLimiterFactory(['id' => 'b', 'policy' => 'token_bucket', 'limit' => 5, 'rate' => [
+            'interval' => '1 second',
+            'amount'   => 1,
+        ]], new InMemoryStorage());
         $limits = new GameRateLimits($bucket, $bucket, $bucket, self::container()->get(CsrfPolicy::class), true, $poll);
         $request = $this->request('game_chat_poll', \App\Controller\Game\ChatController::class, 'GET');
         for ($i = 0; $i < 3; $i++) {
@@ -186,11 +197,23 @@ final class GameRateLimitsTest extends GameTestCase
         $request->getSession()->set('board_csrf', 'tok');
         self::container()->get('request_stack')->push($request);
         $this->state->request = $request;
-        $this->state->time = ['start' => microtime(true), 'end_common' => microtime(true), 'db' => 0.0];
+        $this->state->time = [
+            'start'      => microtime(true),
+            'end_common' => microtime(true),
+            'db'         => 0.0,
+        ];
         $me = 900000 + random_int(1, 90000);
         self::container()->get('limiter.board_votes')->create((string) $me)->reset();
         self::container()->get('limiter.board_writes')->create((string) $me)->reset();
-        $this->state->ACCOUNT = ['id' => $me, 'authlevel' => 0, 'db_deaktjava' => 0, 'lang' => 'en', 'accountname' => 'tester', 'timezone' => 'UTC', 'signalColors' => ''];
+        $this->state->ACCOUNT = [
+            'id'           => $me,
+            'authlevel'    => 0,
+            'db_deaktjava' => 0,
+            'lang'         => 'en',
+            'accountname'  => 'tester',
+            'timezone'     => 'UTC',
+            'signalColors' => '',
+        ];
         $this->state->requestServer['REQUEST_METHOD'] = 'POST';
         $controller = (new BoardController())->withGameServices($this->db, $this->configs, $this->state);
         $controller->setSecurityServices(self::container()->get(AuthRateLimits::class), self::container()->get(\App\Runtime\CanonicalUrl::class));
@@ -219,7 +242,13 @@ final class GameRateLimitsTest extends GameTestCase
 
     private function insertPost(int $accountId): int
     {
-        $this->db->insert('INSERT INTO %%BOARD_POSTS%% SET account_id = :a, title = :t, body = :b, created_at = :n, last_activity = :n2;', [':a' => $accountId, ':t' => 't', ':b' => 'b', ':n' => time(), ':n2' => time()]);
+        $this->db->insert('INSERT INTO %%BOARD_POSTS%% SET account_id = :a, title = :t, body = :b, created_at = :n, last_activity = :n2;', [
+            ':a'  => $accountId,
+            ':t'  => 't',
+            ':b'  => 'b',
+            ':n'  => time(),
+            ':n2' => time(),
+        ]);
 
         return (int) $this->db->lastInsertId();
     }
@@ -235,7 +264,11 @@ final class GameRateLimitsTest extends GameTestCase
         $this->assertSame($this->state->LNG['rl_board_err_self_vote'], $out['error']);
         $this->assertSame(0, (int) $this->db->selectSingle('SELECT score FROM %%BOARD_POSTS%% WHERE id = :i;', [':i' => $own], 'score'));
 
-        $out = json_decode($this->act($board, 'vote', ['type' => 'post', 'id' => $foreign, 'value' => 1]), true);
+        $out = json_decode($this->act($board, 'vote', [
+            'type'  => 'post',
+            'id'    => $foreign,
+            'value' => 1,
+        ]), true);
         $this->assertTrue($out['ok']);
         $this->assertSame(1, $out['score']);
     }
@@ -248,7 +281,11 @@ final class GameRateLimitsTest extends GameTestCase
         $limiter = self::container()->get('limiter.board_votes')->create((string) $me);
         $limiter->consume($cap);
 
-        $out = json_decode($this->act($board, 'vote', ['type' => 'post', 'id' => $foreign, 'value' => 1]), true);
+        $out = json_decode($this->act($board, 'vote', [
+            'type'  => 'post',
+            'id'    => $foreign,
+            'value' => 1,
+        ]), true);
         $this->assertFalse($out['ok']);
         $this->assertSame($this->state->LNG['rl_board_err_vote_cap'], $out['error']);
     }
@@ -260,9 +297,17 @@ final class GameRateLimitsTest extends GameTestCase
         $cap = (int) self::container()->getParameter('app.board_writes_per_day');
         self::container()->get('limiter.board_writes')->create((string) $me)->consume($cap);
 
-        $out = $this->act($board, 'comment', ['post_id' => $foreign, 'parent_id' => 0, 'body' => 'hello']);
+        $out = $this->act($board, 'comment', [
+            'post_id'   => $foreign,
+            'parent_id' => 0,
+            'body'      => 'hello',
+        ]);
         $this->assertStringContainsString(htmlspecialchars($this->state->LNG['rl_board_err_write_cap'], ENT_QUOTES), $out);
-        $out = $this->act($board, 'create', ['title' => 'A title', 'body' => 'hello world', 'flair' => 'general']);
+        $out = $this->act($board, 'create', [
+            'title' => 'A title',
+            'body'  => 'hello world',
+            'flair' => 'general',
+        ]);
         $this->assertStringContainsString(htmlspecialchars($this->state->LNG['rl_board_err_write_cap'], ENT_QUOTES), $out);
         $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%BOARD_COMMENTS%% WHERE account_id = :a;', [':a' => $me], 'c'));
     }

@@ -28,12 +28,12 @@ final class GalaxyRowFlags
 
         return [
             'inactive' => !$destroyed && ($has('inactive') || $has('longinactive')),
-            'inRange' => !$destroyed && !empty($row['user']) && empty($row['ownPlanet'])
+            'inRange'  => !$destroyed && !empty($row['user']) && empty($row['ownPlanet'])
                 && !$has('noob') && !$has('strong') && !$has('vacation') && !$has('banned'),
-            'debris' => $debrisTotal,
-            'moon' => !$destroyed && !empty($row['moon']),
-            'vacation' => !$destroyed && $has('vacation'),
-            'wreck' => !$destroyed && !empty($row['wreck']),
+            'debris'    => $debrisTotal,
+            'moon'      => !$destroyed && !empty($row['moon']),
+            'vacation'  => !$destroyed && $has('vacation'),
+            'wreck'     => !$destroyed && !empty($row['wreck']),
             'recyclers' => self::recyclersNeeded($debrisTotal, $recyclerCapacity),
         ];
     }

@@ -27,9 +27,9 @@ class BattleAchievement
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -490,13 +490,13 @@ class BattleAchievement
                 $sql = "SELECT count(*) as count FROM %%LOG_FLEETS%% WHERE owner = :defender AND return_time - start_time >= :inactive AND return_time < :timestamp AND
 					start_galaxy = :start_galaxy AND start_system = :start_system AND start_planet = :start_planet AND start_type = :start_type;";
                 $count = $db->selectSingle($sql, [
-                    ':defender' => $planetDefender,
-                    ':inactive' => INACTIVE,
-                    ':timestamp' => $this->state->runtime->timestamp,
+                    ':defender'     => $planetDefender,
+                    ':inactive'     => INACTIVE,
+                    ':timestamp'    => $this->state->runtime->timestamp,
                     ':start_galaxy' => $DATA['koords'][0],
                     ':start_system' => $DATA['koords'][1],
                     ':start_planet' => $DATA['koords'][2],
-                    ':start_type' => $DATA['koords'][3],
+                    ':start_type'   => $DATA['koords'][3],
                 ], 'count');
 
                 if ($count > 0 && !$this->achievement()->checkAchievement($planetDefender, 43)) {
@@ -583,7 +583,7 @@ class BattleAchievement
             $this->db->update('UPDATE %%USERS%% SET `night_attacks_date` = :night, `night_attacks` = :count WHERE `id` = :id;', [
                 ':night' => $night,
                 ':count' => $count,
-                ':id' => $userId,
+                ':id'    => $userId,
             ]);
             if ($count >= 5) {
                 $this->achievement()->setAchievement($userId, 1);
@@ -676,10 +676,10 @@ class BattleAchievement
         $count = $this->db->selectSingle("SELECT COUNT(*) AS amount FROM %%LOG_FLEETS%%
             WHERE `owner` = :owner AND `end_id` = :target AND `arrival_time` = :arrival AND `group` = '0'
             AND `mission` IN (:attack, :destruction) AND `hasCanceled` = 0;", [
-            ':owner' => $owner,
-            ':target' => $fleet['end_id'],
-            ':arrival' => $fleet['arrival_time'],
-            ':attack' => Mission::Attack->value,
+            ':owner'       => $owner,
+            ':target'      => $fleet['end_id'],
+            ':arrival'     => $fleet['arrival_time'],
+            ':attack'      => Mission::Attack->value,
             ':destruction' => Mission::Destruction->value,
         ], 'amount');
         if ($count >= 2) {
@@ -704,7 +704,7 @@ class BattleAchievement
             $count = $this->db->selectSingle("SELECT COUNT(DISTINCT t.rid) AS amount FROM %%TOPKB_USERS%% u
                 INNER JOIN %%TOPKB%% t ON t.rid = u.rid
                 WHERE u.uid = :uid AND ((u.role = 1 AND t.result = :defender) OR (u.role = 2 AND t.result = :attacker));", [
-                ':uid' => $userId,
+                ':uid'      => $userId,
                 ':defender' => DEFENDER,
                 ':attacker' => ATTACKER,
             ], 'amount');
@@ -771,7 +771,7 @@ class BattleAchievement
         return (int) $this->db->selectSingle($sql, [
             ':owner' => $fleet['owner'],
             ':value' => $value,
-            ':from' => $fleet['arrival_time'] - BASH_TIME,
+            ':from'  => $fleet['arrival_time'] - BASH_TIME,
             ':until' => $fleet['arrival_time'],
         ], 'amount');
     }

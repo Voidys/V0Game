@@ -18,7 +18,7 @@ use App\Game\Engagement\Seasons\FightNeutrality;
 final class WarScoring
 {
     public function __construct(
-        private readonly Database $db,
+        private readonly Database     $db,
         private readonly AllianceWars $wars,
     ) {}
 

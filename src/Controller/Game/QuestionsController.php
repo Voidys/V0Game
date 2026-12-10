@@ -40,7 +40,7 @@ class QuestionsController extends AbstractGameController
 
         return $this->render('game/page.questions.default.html.twig', [
             'catalog' => $faq->catalog(),
-            'start' => $this->startBlock($faq),
+            'start'   => $this->startBlock($faq),
         ]);
     }
 
@@ -97,18 +97,22 @@ class QuestionsController extends AbstractGameController
         $entry = $current['entry'];
 
         return $this->render('game/page.questions.single.html.twig', [
-            'category'	=> ['id' => $current['category']['id'], 'name' => $current['category']['name'], 'icon' => $current['category']['icon']],
-            'entry'		=> [
-                'id'	=> $entry['id'],
-                'slug'	=> $entry['slug'],
-                'title'	=> $entry['title'],
-                'body'	=> new \Twig\Markup($entry['body'], 'UTF-8'),
+            'category' => [
+                'id'   => $current['category']['id'],
+                'name' => $current['category']['name'],
+                'icon' => $current['category']['icon'],
             ],
-            'toc'		=> $entry['toc'],
-            'prev'		=> $position > 0 ? $this->neighbour($flat[$position - 1]) : null,
-            'next'		=> $position < count($flat) - 1 ? $this->neighbour($flat[$position + 1]) : null,
-            'position'	=> $position + 1,
-            'total'		=> count($flat),
+            'entry' => [
+                'id'    => $entry['id'],
+                'slug'  => $entry['slug'],
+                'title' => $entry['title'],
+                'body'  => new \Twig\Markup($entry['body'], 'UTF-8'),
+            ],
+            'toc'      => $entry['toc'],
+            'prev'     => $position > 0 ? $this->neighbour($flat[$position - 1]) : null,
+            'next'     => $position < count($flat) - 1 ? $this->neighbour($flat[$position + 1]) : null,
+            'position' => $position + 1,
+            'total'    => count($flat),
         ]);
     }
 
@@ -119,11 +123,11 @@ class QuestionsController extends AbstractGameController
     private function neighbour(array $item): array
     {
         return [
-            'categoryID'	=> $item['category']['id'],
-            'questionID'	=> $item['entry']['id'],
-            'slug'			=> $item['entry']['slug'],
-            'title'			=> $item['entry']['title'],
-            'category'		=> $item['category']['name'],
+            'categoryID' => $item['category']['id'],
+            'questionID' => $item['entry']['id'],
+            'slug'       => $item['entry']['slug'],
+            'title'      => $item['entry']['title'],
+            'category'   => $item['category']['name'],
         ];
     }
 
@@ -147,18 +151,21 @@ class QuestionsController extends AbstractGameController
             $done += $row['done'] ? 1 : 0;
             $items[] = $row + [
                 'text' => $faq->text('faq_check_' . $row['key']),
-                'why' => $faq->text('faq_check_' . $row['key'] . '_why'),
+                'why'  => $faq->text('faq_check_' . $row['key'] . '_why'),
                 'slug' => $slug !== null && $faq->resolve($slug) !== null ? $slug : null,
             ];
         }
         $summary = $faq->text('faq_check_done');
 
         return [
-            'open' => $faq->isBeginner(),
-            'texts' => $texts + ['check_title' => $faq->text('faq_check_title'), 'check_intro' => $faq->text('faq_check_intro')],
-            'items' => $items,
-            'done' => $done,
-            'total' => count($items),
+            'open'  => $faq->isBeginner(),
+            'texts' => $texts + [
+                'check_title' => $faq->text('faq_check_title'),
+                'check_intro' => $faq->text('faq_check_intro'),
+            ],
+            'items'   => $items,
+            'done'    => $done,
+            'total'   => count($items),
             'summary' => sprintf($summary ?? '%1$s / %2$s', $done, count($items)),
             'reading' => $this->readingList($faq),
         ];
@@ -175,7 +182,11 @@ class QuestionsController extends AbstractGameController
         foreach ($faq->catalog() as $category) {
             foreach ($category['entries'] as $entry) {
                 if ($entry['audience'] === 'beginner' && $entry['slug'] !== null) {
-                    $list[] = ['slug' => $entry['slug'], 'title' => $entry['title'], 'category' => $category['name']];
+                    $list[] = [
+                        'slug'     => $entry['slug'],
+                        'title'    => $entry['title'],
+                        'category' => $category['name'],
+                    ];
                 }
             }
         }

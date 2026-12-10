@@ -42,7 +42,10 @@ final class AllianceToolsTest extends GameTestCase
     private function member(array $alliance): array
     {
         $player = $this->createPlayer()[0];
-        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id = :u;', [':a' => $alliance['id'], ':u' => $player['id']]);
+        $this->db->update('UPDATE %%USERS%% SET ally_id = :a WHERE id = :u;', [
+            ':a' => $alliance['id'],
+            ':u' => $player['id'],
+        ]);
 
         return $this->loadUser((int) $player['id']);
     }
@@ -82,7 +85,10 @@ final class AllianceToolsTest extends GameTestCase
         self::assertSame(T::DENIED, $targets->unclaim($a, $id, (int) $other['id'], false), 'only holder or manager lifts it');
 
         // an expired claim is free and shows as no claim
-        $this->db->update('UPDATE %%ALLIANCE_TARGETS%% SET claimed_until = :t WHERE id = :id;', [':t' => $this->state->runtime->timestamp - 5, ':id' => $id]);
+        $this->db->update('UPDATE %%ALLIANCE_TARGETS%% SET claimed_until = :t WHERE id = :id;', [
+            ':t'  => $this->state->runtime->timestamp - 5,
+            ':id' => $id,
+        ]);
         self::assertNull($targets->list($a)[0]['claimed_by']);
         self::assertSame(T::OK, $targets->claim($a, $id, (int) $other['id'], 1));
         self::assertSame((int) $other['id'], (int) $targets->list($a)[0]['claimed_by']);
@@ -136,7 +142,10 @@ final class AllianceToolsTest extends GameTestCase
 
         [$owner, $alliance] = $this->found('TLF');
         $old = $this->member($alliance);
-        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => $this->state->runtime->timestamp - 10 * 86400, ':id' => $old['id']]);
+        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [
+            ':t'  => $this->state->runtime->timestamp - 10 * 86400,
+            ':id' => $old['id'],
+        ]);
         $grid = $this->services($owner)->activity()->grid((int) $alliance['id']);
         self::assertSame([(int) $old['id']], array_column($grid['older'], 'id'));
     }
@@ -167,11 +176,27 @@ final class AllianceToolsTest extends GameTestCase
         [$foreignOwner, $foreign] = $this->found('TLJ');
         $planetId = (int) $this->db->selectSingle('SELECT id FROM %%PLANETS%% WHERE id_owner = :u LIMIT 1;', [':u' => $owner['id']], 'id');
         $now = $this->state->runtime->timestamp;
-        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = :t, ankunft = :a;', [':p' => str_repeat('a', 32), ':n' => 'Raid', ':t' => $planetId, ':a' => $now + 600]);
+        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = :t, ankunft = :a;', [
+            ':p' => str_repeat('a', 32),
+            ':n' => 'Raid',
+            ':t' => $planetId,
+            ':a' => $now + 600,
+        ]);
         $acsId = $this->db->lastInsertId();
-        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [':u' => $owner['id'], ':a' => $acsId]);
-        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = :t, ankunft = :a;', [':p' => str_repeat('b', 32), ':n' => 'Old', ':t' => $planetId, ':a' => $now - 600]);
-        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [':u' => $owner['id'], ':a' => $this->db->lastInsertId()]);
+        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [
+            ':u' => $owner['id'],
+            ':a' => $acsId,
+        ]);
+        $this->db->insert('INSERT INTO %%AKS%% SET public_id = :p, name = :n, target = :t, ankunft = :a;', [
+            ':p' => str_repeat('b', 32),
+            ':n' => 'Old',
+            ':t' => $planetId,
+            ':a' => $now - 600,
+        ]);
+        $this->db->insert('INSERT INTO %%USERS_TO_ACS%% SET userID = :u, acsID = :a;', [
+            ':u' => $owner['id'],
+            ':a' => $this->db->lastInsertId(),
+        ]);
 
         $acs = new AcsService($this->db, $this->configs, $this->state);
         $groups = $acs->groupsForAlliance((int) $alliance['id'], (int) $owner['id']);
@@ -186,7 +211,10 @@ final class AllianceToolsTest extends GameTestCase
         [$ownerB, $allianceB] = $this->found('TLL');
         $diplomacy = $this->services($ownerA)->diplomacy();
         $diplomacy->create($allianceA, $allianceB['id'], DiploType::TradePact->value, 'trade', 14);
-        $treaty = (int) $this->db->selectSingle('SELECT id FROM %%DIPLO%% WHERE owner_1 = :a AND owner_2 = :b;', [':a' => $allianceA['id'], ':b' => $allianceB['id']], 'id');
+        $treaty = (int) $this->db->selectSingle('SELECT id FROM %%DIPLO%% WHERE owner_1 = :a AND owner_2 = :b;', [
+            ':a' => $allianceA['id'],
+            ':b' => $allianceB['id'],
+        ], 'id');
         $expires = (int) $this->db->selectSingle('SELECT expires_at FROM %%DIPLO%% WHERE id = :id;', [':id' => $treaty], 'expires_at');
         self::assertSame($this->state->runtime->timestamp + 14 * 86400, $expires);
 
@@ -194,7 +222,10 @@ final class AllianceToolsTest extends GameTestCase
         self::assertSame(0, $this->services($ownerA)->diplomacy()->expireTreaties(), 'not due yet');
 
         $before = $this->messages((int) $ownerA['id']) + $this->messages((int) $ownerB['id']);
-        $this->db->update('UPDATE %%DIPLO%% SET expires_at = :t WHERE id = :id;', [':t' => $this->state->runtime->timestamp - 1, ':id' => $treaty]);
+        $this->db->update('UPDATE %%DIPLO%% SET expires_at = :t WHERE id = :id;', [
+            ':t'  => $this->state->runtime->timestamp - 1,
+            ':id' => $treaty,
+        ]);
         self::assertSame(1, $this->services($ownerA)->diplomacy()->expireTreaties());
         self::assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%DIPLO%% WHERE id = :id;', [':id' => $treaty], 'c'));
         self::assertSame($before + 2, $this->messages((int) $ownerA['id']) + $this->messages((int) $ownerB['id']));

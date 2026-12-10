@@ -44,13 +44,13 @@ class BotSocialChat
     ];
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
-        private readonly BotPersona $persona,
-        private readonly BotLog $botLog,
-        private readonly BotRelations $relations,
-        private readonly Chat $chat,
+        private readonly Singleton      $state,
+        private readonly BotPersona     $persona,
+        private readonly BotLog         $botLog,
+        private readonly BotRelations   $relations,
+        private readonly Chat           $chat,
     ) {}
 
     /**
@@ -118,11 +118,20 @@ class BotSocialChat
         if ($newest <= $pointer) {
             return null;
         }
-        $this->db->update('UPDATE %%BOT_PLAYERS%% SET last_chat_id = :id WHERE user_id = :bot;', [':id' => $newest, ':bot' => $bot]);
+        $this->db->update('UPDATE %%BOT_PLAYERS%% SET last_chat_id = :id WHERE user_id = :bot;', [
+            ':id'  => $newest,
+            ':bot' => $bot,
+        ]);
         if ($pointer === 0) {
             return null;
         }
-        $params = [':uni' => (int) $ctx['uni'], ':from' => $pointer, ':to' => $newest, ':since' => time() - self::MAX_AGE, ':bot' => $bot];
+        $params = [
+            ':uni'   => (int) $ctx['uni'],
+            ':from'  => $pointer,
+            ':to'    => $newest,
+            ':since' => time() - self::MAX_AGE,
+            ':bot'   => $bot,
+        ];
         $marks = [];
         foreach ($channels as $i => $channel) {
             $marks[] = ':c' . $i;
@@ -203,7 +212,10 @@ class BotSocialChat
 
             return false;
         }
-        $this->db->update('UPDATE %%BOT_PLAYERS%% SET last_chat_at = :now WHERE user_id = :bot;', [':now' => $now, ':bot' => $bot]);
+        $this->db->update('UPDATE %%BOT_PLAYERS%% SET last_chat_at = :now WHERE user_id = :bot;', [
+            ':now' => $now,
+            ':bot' => $bot,
+        ]);
         $this->relations->record($bot, (int) $mention['user_id'], $uni, BotRelations::EVENT_MESSAGE);
         $this->botLog->log($bot, $uni, 'chat', 'answered #' . $mention['user_id'] . ' in ' . ($mention['channel'] === Chat::GLOBAL ? 'global' : 'alliance'));
 
@@ -262,7 +274,11 @@ class BotSocialChat
         $rows = $this->db->select(
             'SELECT username, message FROM %%CHAT_MESSAGES%% WHERE universe = :uni AND channel = :channel AND id <= :id AND deleted = 0 AND user_id > 0
              ORDER BY id DESC LIMIT 8;',
-            [':uni' => (int) $ctx['uni'], ':channel' => $mention['channel'], ':id' => (int) $mention['id']],
+            [
+                ':uni'     => (int) $ctx['uni'],
+                ':channel' => $mention['channel'],
+                ':id'      => (int) $mention['id'],
+            ],
         );
         $lines = [];
         foreach (array_reverse($rows) as $row) {
@@ -271,9 +287,9 @@ class BotSocialChat
         $kind = $mention['channel'] === Chat::GLOBAL ? 'the global chat (everybody on the server reads it)' : 'the chat of your own alliance';
         $stance = $this->relations->stance($this->relations->get((int) $ctx['bot'], (int) $mention['user_id']));
         $tone = match ($stance) {
-            'hostile' => ' You dislike this player (curt and cold, but no insults).',
+            'hostile'  => ' You dislike this player (curt and cold, but no insults).',
             'friendly' => ' You like this player.',
-            default => '',
+            default    => '',
         };
 
         return 'You are chatting in ' . $kind . ". The latest lines, oldest first:\n<chat>\n" . implode("\n", $lines) . "\n</chat>\n"

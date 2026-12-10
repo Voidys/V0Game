@@ -16,10 +16,10 @@ class MarketTradeHistory
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
-        private ?MarketRules $rules = null,
+        protected Singleton      $state,
+        private   ?MarketRules   $rules = null,
     ) {
         $this->rules ??= new MarketRules($db, $configs, $state);
     }
@@ -106,7 +106,7 @@ class MarketTradeHistory
         ];
         for ($i = 0; $i < count($trades); $i++) {
             $this->assignTime($trades[$i]);
-            $fleet =  $this->fleetFunctions()->unserialize($trades[$i]['fleet']);
+            $fleet = $this->fleetFunctions()->unserialize($trades[$i]['fleet']);
             $fleet_str = '';
             foreach ($fleet as $name => $amount) {
                 $fleet_str .= $LNG['shortNames'][$name] . ' x' . $amount . "\n";

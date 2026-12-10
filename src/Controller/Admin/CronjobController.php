@@ -149,7 +149,7 @@ class CronjobController extends AbstractAdminController
         $db->update(
             "UPDATE %%CRONJOBS%% SET `isActive` = :isActive WHERE cronjobID = :cronjobID;",
             [
-                ':isActive' => $this->input()->int('enable'),
+                ':isActive'  => $this->input()->int('enable'),
                 ':cronjobID' => $cronjobId,
             ],
         );
@@ -252,13 +252,13 @@ class CronjobController extends AbstractAdminController
             $db->update(
                 "UPDATE %%CRONJOBS%% SET name = :name, min = :min, hours = :hours, month = :month, dow = :dow, dom = :dom, class = :class WHERE cronjobID = :cronjobID;",
                 [
-                    ':name' => $post_name,
-                    ':min' => $post_min,
-                    ':hours' => $post_hours,
-                    ':month' => $post_month,
-                    ':dow' => $post_dow,
-                    ':dom' => $post_dom,
-                    ':class' => $post_class,
+                    ':name'      => $post_name,
+                    ':min'       => $post_min,
+                    ':hours'     => $post_hours,
+                    ':month'     => $post_month,
+                    ':dow'       => $post_dow,
+                    ':dom'       => $post_dom,
+                    ':class'     => $post_class,
                     ':cronjobID' => $post_id,
                 ],
             );
@@ -266,12 +266,12 @@ class CronjobController extends AbstractAdminController
             $db->insert(
                 "INSERT INTO %%CRONJOBS%% SET name = :name, min = :min, hours = :hours, month = :month, dow = :dow, dom = :dom, class = :class;",
                 [
-                    ':name' => $post_name,
-                    ':min' => $post_min,
+                    ':name'  => $post_name,
+                    ':min'   => $post_min,
                     ':hours' => $post_hours,
                     ':month' => $post_month,
-                    ':dow' => $post_dow,
-                    ':dom' => $post_dom,
+                    ':dow'   => $post_dow,
+                    ':dom'   => $post_dom,
                     ':class' => $post_class,
                 ],
             );
@@ -333,25 +333,25 @@ class CronjobController extends AbstractAdminController
             ],
         );
         return [
-            'id'           => $CronjobRow['cronjobID'],
-            'name'         => isset($this->state->requestPost['name']) ? $this->input()->string('name') : $CronjobRow['name'],
-            'min'          => isset($this->state->requestPost['min_all']) ? [0 => '*'] : (
+            'id'   => $CronjobRow['cronjobID'],
+            'name' => isset($this->state->requestPost['name']) ? $this->input()->string('name') : $CronjobRow['name'],
+            'min'  => isset($this->state->requestPost['min_all']) ? [0 => '*'] : (
                 isset($this->state->requestPost['min']) ? $this->input()->stringList('min') : $this->getCronjobTimes($CronjobRow['min'], 59)
             ),
-            'hours'        => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : (
+            'hours' => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : (
                 isset($this->state->requestPost['hours']) ? $this->input()->stringList('hours') : $this->getCronjobTimes($CronjobRow['hours'], 23)
             ),
-            'dom'          => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : (
+            'dom' => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : (
                 isset($this->state->requestPost['dom']) ? $this->input()->stringList('dom') : $this->getCronjobTimes($CronjobRow['dom'], 31)
             ),
-            'month'        => isset($this->state->requestPost['month_all']) ? [0 => '*'] : (
+            'month' => isset($this->state->requestPost['month_all']) ? [0 => '*'] : (
                 isset($this->state->requestPost['month']) ? $this->input()->stringList('month') : $this->getCronjobTimes($CronjobRow['month'], 12)
             ),
-            'dow'          => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : (
+            'dow' => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : (
                 isset($this->state->requestPost['dow']) ? $this->input()->stringList('dow') : $this->getCronjobTimes($CronjobRow['dow'], 6)
             ),
-            'class'        => isset($this->state->requestPost['class']) ? $this->input()->string('class') : $CronjobRow['class'],
-            'error_msg'    => $error_msg,
+            'class'     => isset($this->state->requestPost['class']) ? $this->input()->string('class') : $CronjobRow['class'],
+            'error_msg' => $error_msg,
         ];
     }
 
@@ -364,15 +364,15 @@ class CronjobController extends AbstractAdminController
     private function newJobContext(?array $error_msg): array
     {
         return [
-            'id'           => 'add',
-            'name'         => $this->input()->string('name'),
-            'min'          => isset($this->state->requestPost['min_all']) ? [0 => '*'] : $this->input()->stringList('min'),
-            'hours'        => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : $this->input()->stringList('hours'),
-            'dom'          => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : $this->input()->stringList('dom'),
-            'month'        => isset($this->state->requestPost['month_all']) ? [0 => '*'] : $this->input()->stringList('month'),
-            'dow'          => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : $this->input()->stringList('dow'),
-            'class'        => $this->input()->string('class'),
-            'error_msg'    => $error_msg,
+            'id'        => 'add',
+            'name'      => $this->input()->string('name'),
+            'min'       => isset($this->state->requestPost['min_all']) ? [0 => '*'] : $this->input()->stringList('min'),
+            'hours'     => isset($this->state->requestPost['hours_all']) ? [0 => '*'] : $this->input()->stringList('hours'),
+            'dom'       => isset($this->state->requestPost['dom_all']) ? [0 => '*'] : $this->input()->stringList('dom'),
+            'month'     => isset($this->state->requestPost['month_all']) ? [0 => '*'] : $this->input()->stringList('month'),
+            'dow'       => isset($this->state->requestPost['dow_all']) ? [0 => '*'] : $this->input()->stringList('dow'),
+            'class'     => $this->input()->string('class'),
+            'error_msg' => $error_msg,
         ];
     }
 

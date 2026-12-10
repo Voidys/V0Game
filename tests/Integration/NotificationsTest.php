@@ -73,7 +73,10 @@ final class NotificationsTest extends GameTestCase
 
     private function subscribe(int $userId, string $endpoint = 'https://push.example/abc'): void
     {
-        $this->db->insert('INSERT INTO %%PUSH_SUBSCRIPTIONS%% (user_id, endpoint, p256dh, auth, created_at) VALUES (:u, :e, \'p\', \'a\', 1);', [':u' => $userId, ':e' => $endpoint]);
+        $this->db->insert('INSERT INTO %%PUSH_SUBSCRIPTIONS%% (user_id, endpoint, p256dh, auth, created_at) VALUES (:u, :e, \'p\', \'a\', 1);', [
+            ':u' => $userId,
+            ':e' => $endpoint,
+        ]);
     }
 
     /** @param array<string, int|string> $prefs */
@@ -174,14 +177,35 @@ final class NotificationsTest extends GameTestCase
         };
 
         $this->dispatcher($transport)->notifyBatch([
-            ['user_id' => (int) $a['id'], 'type' => NotificationDispatcher::TYPE_ATTACK, 'title' => 'A', 'body' => 'x', 'url' => 'game'],
-            ['user_id' => (int) $b['id'], 'type' => NotificationDispatcher::TYPE_ATTACK, 'title' => 'B', 'body' => 'x', 'url' => 'game'],
-            ['user_id' => (int) $a['id'], 'type' => NotificationDispatcher::TYPE_SPY, 'title' => 'S', 'body' => 'x', 'url' => 'game'],
+            [
+                'user_id' => (int) $a['id'],
+                'type'    => NotificationDispatcher::TYPE_ATTACK,
+                'title'   => 'A',
+                'body'    => 'x',
+                'url'     => 'game',
+            ],
+            [
+                'user_id' => (int) $b['id'],
+                'type'    => NotificationDispatcher::TYPE_ATTACK,
+                'title'   => 'B',
+                'body'    => 'x',
+                'url'     => 'game',
+            ],
+            [
+                'user_id' => (int) $a['id'],
+                'type'    => NotificationDispatcher::TYPE_SPY,
+                'title'   => 'S',
+                'body'    => 'x',
+                'url'     => 'game',
+            ],
         ]);
 
         self::assertSame(1, $transport->batches);
         self::assertSame(1, $transport->discordBatches);
-        $left = array_column($this->db->select('SELECT endpoint FROM %%PUSH_SUBSCRIPTIONS%% WHERE user_id IN (:a, :b);', [':a' => $a['id'], ':b' => $b['id']]), 'endpoint');
+        $left = array_column($this->db->select('SELECT endpoint FROM %%PUSH_SUBSCRIPTIONS%% WHERE user_id IN (:a, :b);', [
+            ':a' => $a['id'],
+            ':b' => $b['id'],
+        ]), 'endpoint');
         self::assertSame(['https://push.example/a'], $left, 'the expired subscription is removed, the delivered one stays');
         self::assertGreaterThan(0, (int) $this->db->selectSingle('SELECT last_used_at l FROM %%PUSH_SUBSCRIPTIONS%% WHERE endpoint = \'https://push.example/a\';', [], 'l'));
     }
@@ -203,7 +227,16 @@ final class NotificationsTest extends GameTestCase
     private function fleet(int $owner, int $target, int $mission, int $arrival, int $start = self::NOW - 60, int $group = 0, int $status = 0): int
     {
         $this->db->insert('INSERT INTO %%FLEETS%% SET `group` = :g, universe = 1, mission = :m, owner = :o, target_owner = :t, ship_amount = 5, ships = \'202,5\', start_time = :s,
-            arrival_time = :a, return_time = :r, start_id = 1, end_id = 1, status = :st;', [':g' => $group, ':m' => $mission, ':o' => $owner, ':t' => $target, ':s' => $start, ':a' => $arrival, ':r' => $arrival * 2 - $start, ':st' => $status]);
+            arrival_time = :a, return_time = :r, start_id = 1, end_id = 1, status = :st;', [
+            ':g'  => $group,
+            ':m'  => $mission,
+            ':o'  => $owner,
+            ':t'  => $target,
+            ':s'  => $start,
+            ':a'  => $arrival,
+            ':r'  => $arrival * 2 - $start,
+            ':st' => $status,
+        ]);
 
         return $this->db->lastInsertId();
     }
@@ -288,8 +321,15 @@ final class NotificationsTest extends GameTestCase
         [$user, $planet] = $this->createPlayer();
         $u = (int) $user['id'];
         $this->setPrefs($u, ['notify_queue_build' => 1, 'notify_queue_research' => 1]);
-        $this->db->update('UPDATE %%PLANETS%% SET b_building = :t, b_building_id = :q WHERE id = :id;', [':t' => self::NOW - 30, ':q' => json_encode([[1, 3, 100, self::NOW - 30, 'build']]), ':id' => $planet['id']]);
-        $this->db->update('UPDATE %%USERS%% SET b_tech = :t, b_tech_id = 106 WHERE id = :id;', [':t' => self::NOW - 20, ':id' => $u]);
+        $this->db->update('UPDATE %%PLANETS%% SET b_building = :t, b_building_id = :q WHERE id = :id;', [
+            ':t'  => self::NOW - 30,
+            ':q'  => json_encode([[1, 3, 100, self::NOW - 30, 'build']]),
+            ':id' => $planet['id'],
+        ]);
+        $this->db->update('UPDATE %%USERS%% SET b_tech = :t, b_tech_id = 106 WHERE id = :id;', [
+            ':t'  => self::NOW - 20,
+            ':id' => $u,
+        ]);
 
         $detector = $this->detector();
         $buildings = array_filter($detector->finishedBuildings(self::NOW), static fn(array $e): bool => $e['user_id'] === $u);
@@ -313,10 +353,17 @@ final class NotificationsTest extends GameTestCase
         $u = (int) $user['id'];
         $this->setPrefs($u, ['notify_queue_shipyard' => 1]);
         // a one ship queue that finished 50 seconds before "now": b_hangar (elapsed build time) is set to match
-        $this->db->update('UPDATE %%PLANETS%% SET b_hangar = 0, b_hangar_id = :q, last_update = :t WHERE id = :id;', [':q' => json_encode([[202, 1]]), ':t' => self::NOW - 100, ':id' => $planet['id']]);
+        $this->db->update('UPDATE %%PLANETS%% SET b_hangar = 0, b_hangar_id = :q, last_update = :t WHERE id = :id;', [
+            ':q'  => json_encode([[202, 1]]),
+            ':t'  => self::NOW - 100,
+            ':id' => $planet['id'],
+        ]);
         $endWithoutProgress = $this->detector()->hangarEndTime($this->loadUser($u), $this->loadPlanet((int) $planet['id']));
         self::assertGreaterThan(self::NOW - 100, $endWithoutProgress);
-        $this->db->update('UPDATE %%PLANETS%% SET b_hangar = :b WHERE id = :id;', [':b' => $endWithoutProgress - (self::NOW - 50), ':id' => $planet['id']]);
+        $this->db->update('UPDATE %%PLANETS%% SET b_hangar = :b WHERE id = :id;', [
+            ':b'  => $endWithoutProgress - (self::NOW - 50),
+            ':id' => $planet['id'],
+        ]);
 
         $events = array_filter($this->detector()->finishedShipyards(self::NOW), static fn(array $e): bool => $e['user_id'] === $u);
         self::assertCount(1, $events);
@@ -328,9 +375,24 @@ final class NotificationsTest extends GameTestCase
 
     private function spyReport(int $spy, int $targetPlanet, int $time, bool $inactive): void
     {
-        $text = json_encode(['time' => $time, 'targetInactive' => $inactive, 'targetPlanet' => ['galaxy' => 1, 'system' => 1, 'planet' => 1, 'planet_type' => 1], 'targetUserName' => 'x', 'spyData' => []]);
-        $this->db->insert('INSERT INTO %%MESSAGES%% (message_group, message_owner, message_sender, message_time, message_type, message_from, message_subject, message_text, message_unread, message_universe) VALUES (:g, :u, 0, :t, :type, \'f\', \'s\', :x, 1, 1);', [':g' => 'm_' . $targetPlanet, ':u' => $spy, ':t' => $time, ':type' => \App\Game\Enum\MessageType::SpyReport->value, ':x' => $text]);
-        $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% (message_id, user_id, sender_id, created_at) VALUES (:m, :u, NULL, :t);', [':m' => $this->db->lastInsertId(), ':u' => $spy, ':t' => $time]);
+        $text = json_encode(['time' => $time, 'targetInactive' => $inactive, 'targetPlanet' => [
+            'galaxy'      => 1,
+            'system'      => 1,
+            'planet'      => 1,
+            'planet_type' => 1,
+        ], 'targetUserName' => 'x', 'spyData' => []]);
+        $this->db->insert('INSERT INTO %%MESSAGES%% (message_group, message_owner, message_sender, message_time, message_type, message_from, message_subject, message_text, message_unread, message_universe) VALUES (:g, :u, 0, :t, :type, \'f\', \'s\', :x, 1, 1);', [
+            ':g'    => 'm_' . $targetPlanet,
+            ':u'    => $spy,
+            ':t'    => $time,
+            ':type' => \App\Game\Enum\MessageType::SpyReport->value,
+            ':x'    => $text,
+        ]);
+        $this->db->insert('INSERT INTO %%USERS_TO_MESSAGES%% (message_id, user_id, sender_id, created_at) VALUES (:m, :u, NULL, :t);', [
+            ':m' => $this->db->lastInsertId(),
+            ':u' => $spy,
+            ':t' => $time,
+        ]);
     }
 
     public function testFarmThatWokeUpIsReportedOnce(): void
@@ -343,11 +405,17 @@ final class NotificationsTest extends GameTestCase
         $this->spyReport($s, (int) $targetPlanet['id'], self::NOW - 86400, true);
         $mine = static fn(array $e): bool => $e['user_id'] === $s;
 
-        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t, urlaubs_modus = 0 WHERE id = :id;', [':t' => self::NOW - 7 * 86400, ':id' => $t]);
+        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t, urlaubs_modus = 0 WHERE id = :id;', [
+            ':t'  => self::NOW - 7 * 86400,
+            ':id' => $t,
+        ]);
         $stillInactive = array_filter($this->detector()->awakeFarms(self::NOW), $mine);
         self::assertSame([], $stillInactive, 'still inactive');
 
-        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => self::NOW - 60, ':id' => $t]);
+        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [
+            ':t'  => self::NOW - 60,
+            ':id' => $t,
+        ]);
         $events = array_values(array_filter($this->detector()->awakeFarms(self::NOW), $mine));
         self::assertCount(1, $events);
         self::assertSame(NotificationDispatcher::TYPE_FARM_AWAKE, $events[0]['type']);
@@ -367,7 +435,10 @@ final class NotificationsTest extends GameTestCase
         $s = (int) $spy['id'];
         $this->setPrefs($s, ['notify_farm_awake' => 1]);
         $this->spyReport($s, (int) $targetPlanet['id'], self::NOW - 86400, false);
-        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [':t' => self::NOW - 60, ':id' => $target['id']]);
+        $this->db->update('UPDATE %%USERS%% SET onlinetime = :t WHERE id = :id;', [
+            ':t'  => self::NOW - 60,
+            ':id' => $target['id'],
+        ]);
 
         self::assertSame([], array_filter($this->detector()->awakeFarms(self::NOW), static fn(array $e): bool => $e['user_id'] === $s));
     }

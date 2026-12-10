@@ -40,7 +40,7 @@ class FlyingFleetController extends AbstractAdminController
         }
 
         return $this->render('admin/FlyingFleetPage.html.twig', [
-            'FleetList'    => $FleetList,
+            'FleetList' => $FleetList,
         ]);
     }
 
@@ -57,8 +57,8 @@ class FlyingFleetController extends AbstractAdminController
                 $this->deny();
             }
             $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = :lock, `lock_time` = NULL WHERE `fleetID` = :id AND `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe);", [
-                ':lock' => $SQL,
-                ':id' => $id,
+                ':lock'     => $SQL,
+                ':id'       => $id,
                 ':universe' => $this->universe()->getEmulated(),
             ]);
         }
@@ -151,16 +151,16 @@ class FlyingFleetController extends AbstractAdminController
         }
 
         return [
-            'fleetID'            => $fleetRow['id'],
-            'lock'               => !empty($fleetRow['lock']),
-            'count'              => $fleetRow['ship_amount'],
-            'error'              => !$fleetRow['error'],
-            'ships'              => $shipList,
-            'state'              => $fleetRow['status'],
-            'starttime'          => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetRow['start_time'], $this->state->USER['timezone']),
-            'arrivaltime'        => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetRow['arrival_time'], $this->state->USER['timezone']),
-            'stayhour'           => round(($fleetRow['stay_time'] - $fleetRow['arrival_time']) / 3600),
-            'staytime'           => $fleetRow['arrival_time'] !== $fleetRow['stay_time']
+            'fleetID'     => $fleetRow['id'],
+            'lock'        => !empty($fleetRow['lock']),
+            'count'       => $fleetRow['ship_amount'],
+            'error'       => !$fleetRow['error'],
+            'ships'       => $shipList,
+            'state'       => $fleetRow['status'],
+            'starttime'   => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetRow['start_time'], $this->state->USER['timezone']),
+            'arrivaltime' => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetRow['arrival_time'], $this->state->USER['timezone']),
+            'stayhour'    => round(($fleetRow['stay_time'] - $fleetRow['arrival_time']) / 3600),
+            'staytime'    => $fleetRow['arrival_time'] !== $fleetRow['stay_time']
                 ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetRow['stay_time'], $this->state->USER['timezone']) : 0,
             'endtime'            => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $fleetRow['return_time'], $this->state->USER['timezone']),
             'missionID'          => $fleetRow['mission'],
@@ -183,9 +183,9 @@ class FlyingFleetController extends AbstractAdminController
             'targetPlanetPlanet' => $fleetRow['end_planet'],
             'targetPlanetType'   => $fleetRow['end_type'],
             'resource'           => [
-                RESOURCE_METAL => $fleetRow['resource_metal'],
+                RESOURCE_METAL   => $fleetRow['resource_metal'],
                 RESOURCE_CRYSTAL => $fleetRow['resource_crystal'],
-                RESOURCE_DEUT => $fleetRow['resource_deuterium'],
+                RESOURCE_DEUT    => $fleetRow['resource_deuterium'],
             ],
         ];
     }
@@ -194,7 +194,7 @@ class FlyingFleetController extends AbstractAdminController
     private function mayActOnFleetOwner(int $fleetID): bool
     {
         $owner = $this->db->selectSingle('SELECT `owner` FROM %%FLEETS%% WHERE `id` = :id AND `universe` = :universe;', [
-            ':id' => $fleetID,
+            ':id'       => $fleetID,
             ':universe' => $this->universe()->getEmulated(),
         ], 'owner');
 
@@ -215,7 +215,7 @@ class FlyingFleetController extends AbstractAdminController
             JOIN %%FLEETS%% f ON f.`owner` = u.`id`
             WHERE f.`id` = :id AND f.`universe` = :universe;";
         $USER = $db->selectSingle($sql, [
-            ':id' => $fleetID,
+            ':id'       => $fleetID,
             ':universe' => $this->universe()->getEmulated(),
         ]);
 
@@ -261,8 +261,8 @@ class FlyingFleetController extends AbstractAdminController
             ':acs'         => Mission::Acs->value,
             ':destruction' => Mission::Destruction->value,
             ':universe'    => $this->universe()->getEmulated(),
-            ':inactive'  => $this->state->runtime->timestamp - INACTIVE,
-            ':fleetState' => FLEET_RETURN,
+            ':inactive'    => $this->state->runtime->timestamp - INACTIVE,
+            ':fleetState'  => FLEET_RETURN,
         ]);
     }
 
@@ -305,7 +305,7 @@ class FlyingFleetController extends AbstractAdminController
         $db->update($sql, [
             ':id'          => $fleet['id'],
             ':hasCanceled' => 1,
-            ':fleetState'   => FLEET_RETURN,
+            ':fleetState'  => FLEET_RETURN,
         ]);
 
         $sql = "UPDATE %%FLEETS_EVENT%% SET

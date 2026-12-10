@@ -32,7 +32,10 @@ final class HttpInputTest extends TestCase
 
     public function testRawInputKeepsTheValueExactlyAsSent(): void
     {
-        $http = $this->http(['pw' => "  a&b\"<c>'ä ", 'arr' => ['x']]);
+        $http = $this->http([
+            'pw'  => "  a&b\"<c>'ä ",
+            'arr' => ['x'],
+        ]);
 
         $this->assertSame("  a&b\"<c>'ä ", $http->rawString('pw'));
         $this->assertSame('', $http->rawString('arr'));

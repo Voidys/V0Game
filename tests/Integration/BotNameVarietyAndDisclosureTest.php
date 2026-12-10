@@ -53,11 +53,18 @@ final class BotNameVarietyAndDisclosureTest extends GameTestCase
     public function testPlanetNameSkipsUsedCandidatesAndListsExistingNames(): void
     {
         [$owner] = $this->createPlayer();
-        $this->db->update('UPDATE %%PLANETS%% SET name = :n WHERE id_owner = :o;', [':n' => 'Nova Prime', ':o' => $owner['id']]);
+        $this->db->update('UPDATE %%PLANETS%% SET name = :n WHERE id_owner = :o;', [
+            ':n' => 'Nova Prime',
+            ':o' => $owner['id'],
+        ]);
         $prompts = [];
         $persona = $this->persona(["1. nova prime\n2. \"Bad<b>Name\"\n3. Cinder Quay\n4. Tide Gate"], $prompts);
 
-        $name = $persona->planetName(['user_id' => 0, 'universe' => 1], ['tone' => 'casual', 'language' => 'en', 'bio' => 'x'], true);
+        $name = $persona->planetName(['user_id' => 0, 'universe' => 1], [
+            'tone'     => 'casual',
+            'language' => 'en',
+            'bio'      => 'x',
+        ], true);
 
         $this->assertSame('Cinder Quay', $name);
         $this->assertStringContainsString('Nova Prime', $prompts[0]);
@@ -76,7 +83,10 @@ final class BotNameVarietyAndDisclosureTest extends GameTestCase
             $this->assertArrayNotHasKey(strtolower($name), $seen);
             $seen[strtolower($name)] = true;
             [$o] = $this->createPlayer();
-            $this->db->update('UPDATE %%PLANETS%% SET name = :n WHERE id_owner = :o;', [':n' => $name, ':o' => $o['id']]);
+            $this->db->update('UPDATE %%PLANETS%% SET name = :n WHERE id_owner = :o;', [
+                ':n' => $name,
+                ':o' => $o['id'],
+            ]);
         }
     }
 
@@ -104,7 +114,11 @@ final class BotNameVarietyAndDisclosureTest extends GameTestCase
     /** @return array<string, array{string}> */
     public static function modes(): array
     {
-        return ['marked' => ['marked'], 'honest' => ['honest'], 'human' => ['human']];
+        return [
+            'marked' => ['marked'],
+            'honest' => ['honest'],
+            'human'  => ['human'],
+        ];
     }
 
     #[DataProvider('modes')]
@@ -113,20 +127,36 @@ final class BotNameVarietyAndDisclosureTest extends GameTestCase
         $c = self::container();
         [$bot] = $this->createPlayer(['username' => 'Zorbaxx']);
         [$human] = $this->createPlayer();
-        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t, last_chat_id = 0;', [':u' => $bot['id'], ':p' => '{}', ':t' => time()]);
-        $this->setUniverseConfig(['bots_chat_mentions' => 1, 'bots_llm_enabled' => 1, 'chat_min_account_age_hours' => 0]);
+        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t, last_chat_id = 0;', [
+            ':u' => $bot['id'],
+            ':p' => '{}',
+            ':t' => time(),
+        ]);
+        $this->setUniverseConfig([
+            'bots_chat_mentions'         => 1,
+            'bots_llm_enabled'           => 1,
+            'chat_min_account_age_hours' => 0,
+        ]);
         $config = $this->configs->get(1);
         $modules = $config->moduls;
         $modules[MODULE_CHAT] = 1;
         $config->moduls = $modules;
         $ctx = [
-            'bot' => (int) $bot['id'], 'uni' => 1, 'me' => $bot, 'row' => [], 'persona' => ['language' => 'en', 'typo_rate' => 0.0],
+            'bot' => (int) $bot['id'], 'uni' => 1, 'me' => $bot, 'row' => [], 'persona' => [
+                'language'  => 'en',
+                'typo_rate' => 0.0,
+            ],
             'profile' => ['reply_chance' => 100], 'disclosure' => $mode,
         ];
         $prompts = [];
         $persona = $this->persona(['Yes, I am a computer-controlled player.'], $prompts);
         $step = new BotSocialChat($this->db, $this->configs, $this->state, $persona, $c->get(BotLog::class), $c->get(BotRelations::class), $c->get(Chat::class));
-        $say = fn(string $t) => $this->db->insert('INSERT INTO %%CHAT_MESSAGES%% (`universe`, `channel`, `user_id`, `username`, `message`, `created_at`) VALUES (1, \'global\', :u, :n, :m, :t);', [':u' => $human['id'], ':n' => $human['username'], ':m' => $t, ':t' => time()]);
+        $say = fn(string $t) => $this->db->insert('INSERT INTO %%CHAT_MESSAGES%% (`universe`, `channel`, `user_id`, `username`, `message`, `created_at`) VALUES (1, \'global\', :u, :n, :m, :t);', [
+            ':u' => $human['id'],
+            ':n' => $human['username'],
+            ':m' => $t,
+            ':t' => time(),
+        ]);
 
         $say('init');
         $step->stepChat($ctx);

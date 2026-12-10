@@ -51,7 +51,10 @@ class FleetStep3Controller extends AbstractGameController
             $session->fleetOutcome = [
                 'message' => $refused->getMessage(),
                 'buttons' => array_map(
-                    fn(array $button): array => ['label' => $button['label'], 'url' => $this->router->generate($button['url'])],
+                    fn(array $button): array => [
+                        'label' => $button['label'],
+                        'url'   => $this->router->generate($button['url']),
+                    ],
                     $refused->buttons,
                 ),
             ];

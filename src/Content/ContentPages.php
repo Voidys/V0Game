@@ -19,24 +19,24 @@ final class ContentPages
 {
     /** slug => former text template (null: built from the contact config) */
     public const SLUGS = [
-        'contacts' => null,
+        'contacts'    => null,
         'dataPrivacy' => 'dataPrivacy',
-        'rules' => 'rules',
+        'rules'       => 'rules',
     ];
 
     /** slug => translation key of the title (domain public) */
     private const TITLE_KEYS = [
-        'contacts' => 'siteTitleDisclamer',
+        'contacts'    => 'siteTitleDisclamer',
         'dataPrivacy' => 'siteTitleDataPrivacy',
-        'rules' => 'siteTitleRules',
+        'rules'       => 'siteTitleRules',
     ];
 
     public function __construct(
-        private readonly Connection $connection,
-        private readonly TableNames $tables,
-        private readonly HtmlContent $html,
-        private readonly GameConfig $config,
-        private readonly LanguagePacks $languagePacks,
+        private readonly Connection          $connection,
+        private readonly TableNames          $tables,
+        private readonly HtmlContent         $html,
+        private readonly GameConfig          $config,
+        private readonly LanguagePacks       $languagePacks,
         private readonly TranslatorInterface $translator,
     ) {}
 
@@ -63,11 +63,11 @@ final class ContentPages
         }
 
         return [
-            'slug' => $slug,
-            'lang' => (string) $row['lang'],
-            'title' => (string) $row['title'],
-            'content' => $this->html->rich((string) $row['content']),
-            'edited' => true,
+            'slug'       => $slug,
+            'lang'       => (string) $row['lang'],
+            'title'      => (string) $row['title'],
+            'content'    => $this->html->rich((string) $row['content']),
+            'edited'     => true,
             'updated_at' => (int) $row['updated_at'],
             'updated_by' => (string) $row['updated_by'],
         ];
@@ -98,7 +98,10 @@ final class ContentPages
 
         $info = [];
         foreach ($this->rows($slug) as $lang => $row) {
-            $info[$lang] = ['updated_at' => (int) $row['updated_at'], 'updated_by' => (string) $row['updated_by']];
+            $info[$lang] = [
+                'updated_at' => (int) $row['updated_at'],
+                'updated_by' => (string) $row['updated_by'],
+            ];
         }
 
         return $info;
@@ -170,11 +173,11 @@ final class ContentPages
         $title = $this->translator->trans(self::TITLE_KEYS[$slug], [], 'public', $lang);
 
         return [
-            'slug' => $slug,
-            'lang' => $lang,
-            'title' => $title,
-            'content' => $this->defaultContent($slug, $lang),
-            'edited' => false,
+            'slug'       => $slug,
+            'lang'       => $lang,
+            'title'      => $title,
+            'content'    => $this->defaultContent($slug, $lang),
+            'edited'     => false,
             'updated_at' => 0,
             'updated_by' => '',
         ];
@@ -239,22 +242,22 @@ final class ContentPages
         $mail = trim((string) $this->config->get('disclamer_mail', ''));
 
         $features = [
-            'mail' => $mail !== '',
+            'mail'     => $mail !== '',
             'inactive' => $days('del_user_automatic') > 0,
             'messages' => $days('message_delete_days') > 0,
-            'board' => (int) $this->config->get('board_enabled', '1') !== 0,
+            'board'    => (int) $this->config->get('board_enabled', '1') !== 0,
         ];
         foreach ($features as $name => $active) {
             $text = (string) preg_replace('#<!--' . $name . '-->(.*?)<!--/' . $name . '-->#s', $active ? '$1' : '', $text);
         }
 
         return strtr($text, [
-            '{game_name}' => $e($this->config->get('game_name', '')),
-            '{contacts_url}' => './disclaimer',
-            '{contact_mail}' => '<a href="mailto:' . $e($mail) . '">' . $e($mail) . '</a>',
+            '{game_name}'     => $e($this->config->get('game_name', '')),
+            '{contacts_url}'  => './disclaimer',
+            '{contact_mail}'  => '<a href="mailto:' . $e($mail) . '">' . $e($mail) . '</a>',
             '{deletion_days}' => (string) $days('del_user_manually'),
             '{inactive_days}' => (string) $days('del_user_automatic'),
-            '{message_days}' => (string) $days('message_delete_days'),
+            '{message_days}'  => (string) $days('message_delete_days'),
         ]);
     }
 

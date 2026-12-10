@@ -21,9 +21,9 @@ final class FightValidity
     private static array $verdicts = [];
 
     public function __construct(
-        private \App\Game\Core\Database $db,
+        private \App\Game\Core\Database       $db,
         private \App\Game\Core\ConfigRegistry $configs,
-        private \App\Game\Core\Singleton $state,
+        private \App\Game\Core\Singleton      $state,
     ) {}
 
     /**

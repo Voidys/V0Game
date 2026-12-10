@@ -35,12 +35,20 @@ class BotBrain
     ];
 
     /** defense id => [base score, softcap] */
-    private const DEFENSE = [401 => [28, 30], 402 => [24, 20], 403 => [16, 12], 404 => [9, 6], 405 => [6, 4], 407 => [14, 1], 408 => [10, 1]];
+    private const DEFENSE = [
+        401 => [28, 30],
+        402 => [24, 20],
+        403 => [16, 12],
+        404 => [9, 6],
+        405 => [6, 4],
+        407 => [14, 1],
+        408 => [10, 1],
+    ];
 
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly Singleton $state,
+        private readonly Singleton      $state,
     ) {}
 
     /**
@@ -434,7 +442,7 @@ class BotBrain
                 }
                 [$ok, $factor] = $penalty($cost);
                 $out[] = [
-                    'type' => 'build', 'planet' => $pid, 'element' => $el, 'count' => 1, 'cat' => $cat, 'cost' => $cost, 'raw' => $score * $wf($cat),
+                    'type'  => 'build', 'planet' => $pid, 'element' => $el, 'count' => 1, 'cat' => $cat, 'cost' => $cost, 'raw' => $score * $wf($cat),
                     'score' => $score * $wf($cat) * $factor, 'affordable' => $ok,
                     'label' => $e->column($el) . ' ' . $level . ' on ' . $name,
                 ];
@@ -472,7 +480,7 @@ class BotBrain
                 }
                 $score *= $this->researchBoost($ctx, $el, $settings);
                 $out[] = [
-                    'type' => 'research', 'planet' => $pid, 'element' => $el, 'count' => 1, 'cat' => 'research', 'cost' => $cost, 'raw' => $score * $wf('research'),
+                    'type'  => 'research', 'planet' => $pid, 'element' => $el, 'count' => 1, 'cat' => 'research', 'cost' => $cost, 'raw' => $score * $wf('research'),
                     'score' => $score * $wf('research') * $factor, 'affordable' => $ok,
                     'label' => $e->column($el) . ' ' . $level . ' on ' . $name,
                 ];
@@ -493,11 +501,11 @@ class BotBrain
         $flies = $raids || (int) ($settings['expedition_chance'] ?? 0) >= 10;
 
         return match ($el) {
-            124 => $this->planetPositions()->currentPlanetCount($ctx->user) >= $this->planetPositions()->maxPlanetCount($ctx->user) ? 1.8 : 0.6,
-            108 => $this->fleetFunctions()->getMaxFleetSlots($ctx->user) <= 2 + (int) ($settings['expedition_slots'] ?? 0) ? 1.6 : 1.0,
-            106 => $raids ? 1.7 : 1.0,
+            124      => $this->planetPositions()->currentPlanetCount($ctx->user) >= $this->planetPositions()->maxPlanetCount($ctx->user) ? 1.8 : 0.6,
+            108      => $this->fleetFunctions()->getMaxFleetSlots($ctx->user) <= 2 + (int) ($settings['expedition_slots'] ?? 0) ? 1.6 : 1.0,
+            106      => $raids ? 1.7 : 1.0,
             115, 117 => $flies ? 1.3 : 1.0,
-            default => 1.0,
+            default  => 1.0,
         };
     }
 
@@ -621,7 +629,7 @@ class BotBrain
         [$ok, $factor] = $penalty($cost);
 
         $out[] = [
-            'type' => $type, 'planet' => $pid, 'element' => $el, 'count' => $count, 'cat' => $cat, 'cost' => $cost, 'raw' => $score * $wf,
+            'type'  => $type, 'planet' => $pid, 'element' => $el, 'count' => $count, 'cat' => $cat, 'cost' => $cost, 'raw' => $score * $wf,
             'score' => $score * $wf * $factor, 'affordable' => $ok,
             'label' => $count . ' x ' . $e->column($el) . ' on ' . $name,
         ];

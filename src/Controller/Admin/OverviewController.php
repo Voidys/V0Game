@@ -56,36 +56,54 @@ class OverviewController extends AbstractAdminController
         }
         $cronWarning = $USER['authlevel'] >= AuthLevel::Admin->value ? $this->cronWarning() : null;
         $config = $this->configs->get($universe);
-        $uniStatusLabels = [0 => 'se_uni_status_regopen_gameopen', 1 => 'se_uni_status_regclosed_gameclosed', 2 => 'se_uni_status_regopen_gameclosed', 3 => 'se_uni_status_regclosed_gameopen'];
-        $system = [
-            'version' => $config->version,
-            'php' => PHP_VERSION,
-            'uniStatus' => $LNG[$uniStatusLabels[(int) $config->uni_status] ?? ''] ?? (string) $config->uni_status,
-            'uniStatusOpen' => (int) $config->uni_status === 0,
-            'nextCron' => $cronjobs[0] ?? null,
-            'cronjobs' => count($cronjobs),
-        ];
+        $system = $this->systemInfo($config, $cronjobs);
 
         $unprotected = $USER['authlevel'] >= AuthLevel::Admin->value ? $this->unprotectedWarnings($config) : [];
 
         $update = $this->updateNotice($config);
 
         $this->assign([
-            'update'            => $update,
-            'updateDocsUrl'     => UpdateCheck::UPDATE_DOCS_URL,
-            'gitVersion'        => is_dir($this->state->runtime->rootPath . '.git') ? $this->state->runtime->gitVersion : '',
-            'unprotected'       => $unprotected,
-            'Messages'          => $Message,
-            'cronWarning'       => $cronWarning,
-            'cronDocsUrl'       => InstallService::CRON_DOCS_URL,
-            'stats'             => $stats,
-            'canReviews'        => $this->viewHelpers()->allowedTo('ShowAbuseReportPage'),
-            'system'            => $system,
-            'nextCronTime'      => $system['nextCron'] ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], (int) $system['nextCron']['nextTime'], $USER['timezone']) : '–',
-            'date'              => date('m\_Y', $this->state->runtime->timestamp),
+            'update'        => $update,
+            'updateDocsUrl' => UpdateCheck::UPDATE_DOCS_URL,
+            'gitVersion'    => is_dir($this->state->runtime->rootPath . '.git') ? $this->state->runtime->gitVersion : '',
+            'unprotected'   => $unprotected,
+            'Messages'      => $Message,
+            'cronWarning'   => $cronWarning,
+            'cronDocsUrl'   => InstallService::CRON_DOCS_URL,
+            'stats'         => $stats,
+            'canReviews'    => $this->viewHelpers()->allowedTo('ShowAbuseReportPage'),
+            'system'        => $system,
+            'nextCronTime'  => $system['nextCron'] ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], (int) $system['nextCron']['nextTime'], $USER['timezone']) : '–',
+            'date'          => date('m\_Y', $this->state->runtime->timestamp),
         ]);
 
         return $this->render('admin/OverviewBody.html.twig');
+    }
+
+    /**
+     * System and universe status summary for the admin dashboard.
+     *
+     * @param list<array<string, mixed>> $cronjobs
+     * @return array<string, mixed>
+     */
+    private function systemInfo(object $config, array $cronjobs): array
+    {
+        $LNG = $this->state->LNG;
+        $uniStatusLabels = [
+            0 => 'se_uni_status_regopen_gameopen',
+            1 => 'se_uni_status_regclosed_gameclosed',
+            2 => 'se_uni_status_regopen_gameclosed',
+            3 => 'se_uni_status_regclosed_gameopen',
+        ];
+
+        return [
+            'version'       => $config->version,
+            'php'           => PHP_VERSION,
+            'uniStatus'     => $LNG[$uniStatusLabels[(int) $config->uni_status] ?? ''] ?? (string) $config->uni_status,
+            'uniStatusOpen' => (int) $config->uni_status === 0,
+            'nextCron'      => $cronjobs[0] ?? null,
+            'cronjobs'      => count($cronjobs),
+        ];
     }
 
     /**
@@ -98,10 +116,16 @@ class OverviewController extends AbstractAdminController
         $db = $this->db;
 
         return [
-            'online' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND onlinetime >= :since;', [':uni' => $universe, ':since' => $now - 15 * 60], 'c'),
-            'players' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
-            'fleets' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
-            'registered' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND register_time >= :since;', [':uni' => $universe, ':since' => $now - 86400], 'c'),
+            'online' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND onlinetime >= :since;', [
+                ':uni'   => $universe,
+                ':since' => $now - 15 * 60,
+            ], 'c'),
+            'players'    => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
+            'fleets'     => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE universe = :uni;', [':uni' => $universe], 'c'),
+            'registered' => (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE universe = :uni AND register_time >= :since;', [
+                ':uni'   => $universe,
+                ':since' => $now - 86400,
+            ], 'c'),
             'reviews' => (int) $db->selectSingle("SELECT COUNT(*) AS c FROM %%ABUSE_REVIEWS%% WHERE universe = :uni AND `status` = 'open';", [':uni' => $universe], 'c'),
         ];
     }

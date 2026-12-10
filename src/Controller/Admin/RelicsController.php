@@ -77,13 +77,23 @@ class RelicsController extends AbstractAdminController
      */
     private function rawFromPost(array $post): array
     {
-        $raw = ['slots' => [], 'subs' => [], 'rarities' => [], 'reforge_base' => [], 'sets' => [], 'caps' => []];
+        $raw = [
+            'slots'        => [],
+            'subs'         => [],
+            'rarities'     => [],
+            'reforge_base' => [],
+            'sets'         => [],
+            'caps'         => [],
+        ];
         foreach (array_keys(RelicCatalog::SLOTS) as $slot) {
             $raw['slots'][$slot] = is_array($post['slots'][$slot] ?? null) ? $post['slots'][$slot] : [];
         }
         foreach (RelicCatalog::STATS as $stat) {
             $row = is_array($post['subs'][$stat] ?? null) ? $post['subs'][$stat] : [];
-            $raw['subs'][$stat] = ['max' => $row['max'] ?? 0, 'slots' => is_array($row['slots'] ?? null) ? $row['slots'] : []];
+            $raw['subs'][$stat] = [
+                'max'   => $row['max'] ?? 0,
+                'slots' => is_array($row['slots'] ?? null) ? $row['slots'] : [],
+            ];
         }
         foreach ((array) ($post['rarities'] ?? []) as $id => $row) {
             $raw['rarities'][(int) $id] = is_array($row) ? $row : [];
@@ -93,9 +103,9 @@ class RelicsController extends AbstractAdminController
             if (is_array($row)) {
                 $raw['sets'][(string) $code] = [
                     'enabled' => isset($row['enabled']),
-                    'name' => $row['name'] ?? '',
-                    'b2' => array_values(is_array($row['b2'] ?? null) ? $row['b2'] : []),
-                    'b4' => array_values(is_array($row['b4'] ?? null) ? $row['b4'] : []),
+                    'name'    => $row['name'] ?? '',
+                    'b2'      => array_values(is_array($row['b2'] ?? null) ? $row['b2'] : []),
+                    'b4'      => array_values(is_array($row['b4'] ?? null) ? $row['b4'] : []),
                 ];
             }
         }
@@ -120,19 +130,19 @@ class RelicsController extends AbstractAdminController
         }
 
         return $this->render('admin/RelicsPage.html.twig', [
-            'relicsOn' => $this->catalog()->enabled($uni),
-            'relicNotice' => $noticeKey === null ? null : $LNG[$noticeKey],
-            'relicErrors' => array_map(static fn(string $key): string => $LNG[$key], $errors),
-            'relicStats' => $stats,
-            'relicSlots' => $this->slotColumns(),
-            'relicMatrix' => $this->matrix($config),
-            'relicSubs' => $this->subRows($config, $stats),
-            'relicRarities' => $this->rarityRows($config),
+            'relicsOn'         => $this->catalog()->enabled($uni),
+            'relicNotice'      => $noticeKey === null ? null : $LNG[$noticeKey],
+            'relicErrors'      => array_map(static fn(string $key): string => $LNG[$key], $errors),
+            'relicStats'       => $stats,
+            'relicSlots'       => $this->slotColumns(),
+            'relicMatrix'      => $this->matrix($config),
+            'relicSubs'        => $this->subRows($config, $stats),
+            'relicRarities'    => $this->rarityRows($config),
             'relicReforgeBase' => $config['reforge_base'],
-            'relicSets' => $this->setRows($config),
-            'relicCaps' => $this->capRows($config, $stats),
-            'relicJson' => json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
-            'relicLog' => $this->logRows($uni),
+            'relicSets'        => $this->setRows($config),
+            'relicCaps'        => $this->capRows($config, $stats),
+            'relicJson'        => json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
+            'relicLog'         => $this->logRows($uni),
         ]);
     }
 
@@ -141,7 +151,10 @@ class RelicsController extends AbstractAdminController
     {
         $columns = [];
         foreach (RelicCatalog::SLOTS as $slot => $code) {
-            $columns[] = ['slot' => $slot, 'label' => (string) $this->state->LNG['rl_slot_' . $code]];
+            $columns[] = [
+                'slot'  => $slot,
+                'label' => (string) $this->state->LNG['rl_slot_' . $code],
+            ];
         }
 
         return $columns;
@@ -176,7 +189,12 @@ class RelicsController extends AbstractAdminController
             foreach (array_keys(RelicCatalog::SLOTS) as $slot) {
                 $slots[$slot] = in_array($slot, $config['subs'][$stat]['slots'], true);
             }
-            $rows[] = ['stat' => $stat, 'label' => $label, 'max' => $config['subs'][$stat]['max'], 'slots' => $slots];
+            $rows[] = [
+                'stat'  => $stat,
+                'label' => $label,
+                'max'   => $config['subs'][$stat]['max'],
+                'slots' => $slots,
+            ];
         }
 
         return $rows;
@@ -190,7 +208,10 @@ class RelicsController extends AbstractAdminController
     {
         $rows = [];
         foreach ($config['rarities'] as $id => $row) {
-            $rows[] = ['id' => $id, 'label' => (string) $this->state->LNG['rl_rarity_' . RelicCatalog::RARITIES[$id]]] + $row;
+            $rows[] = [
+                'id'    => $id,
+                'label' => (string) $this->state->LNG['rl_rarity_' . RelicCatalog::RARITIES[$id]],
+            ] + $row;
         }
 
         return $rows;
@@ -204,16 +225,19 @@ class RelicsController extends AbstractAdminController
      */
     private function setRows(array $config): array
     {
-        $pad = static fn(array $lines): array => array_merge($lines, array_fill(0, max(0, 4 - count($lines)), ['stat' => '', 'value' => '']));
+        $pad = static fn(array $lines): array => array_merge($lines, array_fill(0, max(0, 4 - count($lines)), [
+            'stat'  => '',
+            'value' => '',
+        ]));
         $rows = [];
         foreach ($config['sets'] as $code => $set) {
             $rows[] = [
-                'code' => $code,
-                'label' => RelicCatalog::setLabel($this->state->LNG, $config, $code),
+                'code'    => $code,
+                'label'   => RelicCatalog::setLabel($this->state->LNG, $config, $code),
                 'enabled' => $set['enabled'],
-                'name' => $set['name'],
-                'b2' => $pad($set['b2']),
-                'b4' => $pad($set['b4']),
+                'name'    => $set['name'],
+                'b2'      => $pad($set['b2']),
+                'b4'      => $pad($set['b4']),
             ];
         }
 

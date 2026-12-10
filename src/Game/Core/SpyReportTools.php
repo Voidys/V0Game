@@ -31,9 +31,9 @@ class SpyReportTools
     private ?array $unitCostCache = null;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -64,9 +64,9 @@ class SpyReportTools
             LIMIT " . max(1, $limit),
             [
                 ':messageType' => MessageType::SpyReport->value,
-                ':userId' => $userId,
-                ':universe' => $universe,
-                ':since' => $since,
+                ':userId'      => $userId,
+                ':universe'    => $universe,
+                ':since'       => $since,
                 ':onlineSince' => $onlineSince,
             ],
         );
@@ -106,17 +106,17 @@ class SpyReportTools
         $values = SpyReportAnalysis::unitValues($reportData['spyData'] ?? [], $this->unitCosts());
 
         return [
-            'loot' => $loot,
-            'lootTotal' => $lootTotal,
-            'small' => $small,
-            'large' => $large,
-            'fuel' => $fuel,
-            'net' => $lootTotal - $fuel,
-            'fleetValue' => $values['fleet'],
+            'loot'         => $loot,
+            'lootTotal'    => $lootTotal,
+            'small'        => $small,
+            'large'        => $large,
+            'fuel'         => $fuel,
+            'net'          => $lootTotal - $fuel,
+            'fleetValue'   => $values['fleet'],
             'defenseValue' => $values['defense'],
-            'age' => max(0, $now - (int) ($reportData['time'] ?? $now)),
-            'distance' => $distance,
-            'spyShips' => max(1, (int) ($this->state->USER['spio_anz'] ?? 1)),
+            'age'          => max(0, $now - (int) ($reportData['time'] ?? $now)),
+            'distance'     => $distance,
+            'spyShips'     => max(1, (int) ($this->state->USER['spio_anz'] ?? 1)),
         ];
     }
 

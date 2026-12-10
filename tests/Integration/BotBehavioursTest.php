@@ -38,7 +38,7 @@ final class BotBehavioursTest extends GameTestCase
     {
         parent::setUp();
         $this->setUniverseConfig([
-            'noob_protection' => 0, 'rebuild_protection' => 0, 'adm_attack' => 0, 'bash_per_user' => 0, 'bash_per_planet' => 0,
+            'noob_protection'    => 0, 'rebuild_protection' => 0, 'adm_attack' => 0, 'bash_per_user' => 0, 'bash_per_planet' => 0,
             'bots_raids_enabled' => 1,
         ]);
     }
@@ -51,8 +51,15 @@ final class BotBehavioursTest extends GameTestCase
     private function player(array $user = [], array $planet = [], int $points = 100000): array
     {
         $this->slot++;
-        [$u, $p] = $this->createPlayer($user + ['onlinetime' => time() - 10 * 86400], $planet + ['galaxy' => self::GALAXY, 'system' => 100 + $this->slot * 3, 'planet' => 8]);
-        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [':p' => $points, ':id' => $u['id']]);
+        [$u, $p] = $this->createPlayer($user + ['onlinetime' => time() - 10 * 86400], $planet + [
+            'galaxy' => self::GALAXY,
+            'system' => 100 + $this->slot * 3,
+            'planet' => 8,
+        ]);
+        $this->db->update('UPDATE %%STATPOINTS%% SET total_points = :p WHERE id_owner = :id AND stat_type = 1;', [
+            ':p'  => $points,
+            ':id' => $u['id'],
+        ]);
 
         return [$u, $p];
     }
@@ -66,10 +73,31 @@ final class BotBehavioursTest extends GameTestCase
     {
         $r = $this->elements()->columnMap();
         [$u, $p] = $this->player(
-            $user + ['spy_tech' => 8, 'computer_tech' => 10, 'military_tech' => 3, 'shield_tech' => 3, 'defence_tech' => 3, 'impulse_motor_tech' => 5, 'onlinetime' => time()],
-            $planet + [$r[203] => 60, $r[202] => 100, $r[206] => 30, $r[210] => 6, 'metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6],
+            $user + [
+                'spy_tech'           => 8,
+                'computer_tech'      => 10,
+                'military_tech'      => 3,
+                'shield_tech'        => 3,
+                'defence_tech'       => 3,
+                'impulse_motor_tech' => 5,
+                'onlinetime'         => time(),
+            ],
+            $planet + [
+                $r[203]     => 60,
+                $r[202]     => 100,
+                $r[206]     => 30,
+                $r[210]     => 6,
+                'metal'     => 1e6,
+                'crystal'   => 1e6,
+                'deuterium' => 1e6,
+            ],
         );
-        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t, session_until = :s;', [':u' => $u['id'], ':p' => '{}', ':t' => time() - 86400, ':s' => time() + 3600]);
+        $this->db->insert('INSERT INTO %%BOT_PLAYERS%% SET user_id = :u, universe = 1, profile_id = 4, skill = 0.9, personality = :p, created_at = :t, session_until = :s;', [
+            ':u' => $u['id'],
+            ':p' => '{}',
+            ':t' => time() - 86400,
+            ':s' => time() + 3600,
+        ]);
 
         return [$u, $p];
     }
@@ -105,7 +133,11 @@ final class BotBehavioursTest extends GameTestCase
      */
     private function report(array $fleet = [], array $defense = [], array $resources = [400000, 200000, 100000]): array
     {
-        return ['planet_id' => 1, 'time' => time(), 'resources' => [901 => $resources[0], 902 => $resources[1], 903 => $resources[2]], 'fleet' => $fleet, 'defense' => $defense, 'interceptors' => 0, 'buildings' => null, 'techs' => null, 'name' => 'x', 'coords' => '6:1:8'];
+        return ['planet_id' => 1, 'time' => time(), 'resources' => [
+            901 => $resources[0],
+            902 => $resources[1],
+            903 => $resources[2],
+        ], 'fleet' => $fleet, 'defense' => $defense, 'interceptors' => 0, 'buildings' => null, 'techs' => null, 'name' => 'x', 'coords' => '6:1:8'];
     }
 
     /**
@@ -115,7 +147,17 @@ final class BotBehavioursTest extends GameTestCase
      */
     private function targetOf(array $planet, array $extra = []): array
     {
-        return $extra + ['planet_id' => (int) $planet['id'], 'user_id' => (int) $planet['id_owner'], 'name' => 'target', 'galaxy' => (int) $planet['galaxy'], 'system' => (int) $planet['system'], 'planet' => (int) $planet['planet'], 'coords' => $planet['galaxy'] . ':' . $planet['system'] . ':' . $planet['planet'], 'activity_minutes' => null, 'is_bot' => false];
+        return $extra + [
+            'planet_id'        => (int) $planet['id'],
+            'user_id'          => (int) $planet['id_owner'],
+            'name'             => 'target',
+            'galaxy'           => (int) $planet['galaxy'],
+            'system'           => (int) $planet['system'],
+            'planet'           => (int) $planet['planet'],
+            'coords'           => $planet['galaxy'] . ':' . $planet['system'] . ':' . $planet['planet'],
+            'activity_minutes' => null,
+            'is_bot'           => false,
+        ];
     }
 
     /** Writes a finished attack of a bot into the fleet log. */
@@ -123,7 +165,15 @@ final class BotBehavioursTest extends GameTestCase
     {
         $this->db->insert(
             'INSERT INTO %%LOG_FLEETS%% SET id = :id, `group` = :g, universe = 1, mission = :m, owner = :o, target_owner = :t, arrival_time = :a, start_time = :s, start_id = 0, end_id = 0, hasCanceled = 0;',
-            [':id' => 900000 + random_int(1, 90000000), ':g' => $group, ':m' => $mission, ':o' => $botId, ':t' => $targetId, ':a' => $arrival, ':s' => $arrival - 600],
+            [
+                ':id' => 900000 + random_int(1, 90000000),
+                ':g'  => $group,
+                ':m'  => $mission,
+                ':o'  => $botId,
+                ':t'  => $targetId,
+                ':a'  => $arrival,
+                ':s'  => $arrival - 600,
+            ],
         );
     }
 
@@ -134,7 +184,20 @@ final class BotBehavioursTest extends GameTestCase
      */
     private function extraPlanet(int $userId, int $system, int $position, int $type, array $ships): int
     {
-        $values = ['name' => 'extra', 'id_owner' => $userId, 'universe' => 1, 'galaxy' => self::GALAXY, 'system' => $system, 'planet' => $position, 'planet_type' => $type, 'last_update' => time(), 'field_max' => 200, 'metal' => 1e6, 'crystal' => 1e6, 'deuterium' => 1e6] + $ships;
+        $values = [
+            'name'        => 'extra',
+            'id_owner'    => $userId,
+            'universe'    => 1,
+            'galaxy'      => self::GALAXY,
+            'system'      => $system,
+            'planet'      => $position,
+            'planet_type' => $type,
+            'last_update' => time(),
+            'field_max'   => 200,
+            'metal'       => 1e6,
+            'crystal'     => 1e6,
+            'deuterium'   => 1e6,
+        ] + $ships;
         $set = implode(', ', array_map(static fn(string $c): string => "`$c` = :$c", array_keys($values)));
 
         $this->db->insert("INSERT INTO %%PLANETS%% SET $set;", array_combine(array_map(static fn(string $c): string => ':' . $c, array_keys($values)), array_values($values)));
@@ -164,7 +227,11 @@ final class BotBehavioursTest extends GameTestCase
     public function testASettledRaidThatCostMoreThanSimulatedRaisesThePlannersLossEstimate(): void
     {
         [$bot, $botPlanet] = $this->bot();
-        [$target, $targetPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => 60, 'planet' => 8]);
+        [$target, $targetPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => 60,
+            'planet' => 8,
+        ]);
         $ctx = $this->ctx($bot);
         $planner = self::container()->get(RaidPlanner::class);
         $t = $this->targetOf($targetPlanet);
@@ -183,12 +250,25 @@ final class BotBehavioursTest extends GameTestCase
         $fleetId = 700000 + random_int(1, 90000);
         $this->db->insert(
             'INSERT INTO %%LOG_FLEETS%% SET id = :id, `group` = \'0\', universe = 1, mission = 1, owner = :o, target_owner = :t, arrival_time = :a, start_time = :s, start_id = 0, end_id = 0, status = 1, ships = :ships, start_ships = :start, gained_metal = 100;',
-            [':id' => $fleetId, ':o' => $bot['id'], ':t' => $target['id'], ':a' => time() - 100, ':s' => time() - 700, ':ships' => SHIP_CRUISER . ',5', ':start' => SHIP_CRUISER . ',20'],
+            [
+                ':id'    => $fleetId,
+                ':o'     => $bot['id'],
+                ':t'     => $target['id'],
+                ':a'     => time() - 100,
+                ':s'     => time() - 700,
+                ':ships' => SHIP_CRUISER . ',5',
+                ':start' => SHIP_CRUISER . ',20',
+            ],
         );
         $followUp = self::container()->get(RaidFollowUp::class);
         $mem = ['targets' => [], 'spies' => [], 'attacks' => [$fleetId => [
-            'id' => $fleetId, 'state' => 'none', 'settle_at' => time() - 10, 'planet' => (int) $targetPlanet['id'], 'user' => (int) $target['id'], 'name' => 'target', 'coords' => '6:60:8', 'is_bot' => true,
-            'plan' => ['loot' => 5000.0, 'losses' => 100.0, 'losses_sim' => 100.0, 'fuel' => 10.0],
+            'id'   => $fleetId, 'state' => 'none', 'settle_at' => time() - 10, 'planet' => (int) $targetPlanet['id'], 'user' => (int) $target['id'], 'name' => 'target', 'coords' => '6:60:8', 'is_bot' => true,
+            'plan' => [
+                'loot'       => 5000.0,
+                'losses'     => 100.0,
+                'losses_sim' => 100.0,
+                'fuel'       => 10.0,
+            ],
         ]], 'cand' => [], 'scouted_at' => 0];
         $personality = [];
         $botRow = $this->db->selectSingle('SELECT * FROM %%BOT_PLAYERS%% WHERE user_id = :u;', [':u' => $bot['id']]);
@@ -223,11 +303,28 @@ final class BotBehavioursTest extends GameTestCase
     {
         [$bot] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
-        [$friend, $friendPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => 120, 'planet' => 8]);
-        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [':t' => time() - 86400, ':id' => $friendPlanet['id']]);
-        [$foe, $foePlanet] = $this->player(['onlinetime' => time() - 5 * 86400], ['galaxy' => self::GALAXY, 'system' => 125, 'planet' => 8], 50000);
-        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [':t' => time() - 60, ':id' => $foePlanet['id']]);
-        $ctx = $this->ctx($bot, BotSettings::fromValues(['revenge' => true, 'attackActives' => false]));
+        [$friend, $friendPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => 120,
+            'planet' => 8,
+        ]);
+        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [
+            ':t'  => time() - 86400,
+            ':id' => $friendPlanet['id'],
+        ]);
+        [$foe, $foePlanet] = $this->player(['onlinetime' => time() - 5 * 86400], [
+            'galaxy' => self::GALAXY,
+            'system' => 125,
+            'planet' => 8,
+        ], 50000);
+        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [
+            ':t'  => time() - 60,
+            ':id' => $foePlanet['id'],
+        ]);
+        $ctx = $this->ctx($bot, BotSettings::fromValues([
+            'revenge'       => true,
+            'attackActives' => false,
+        ]));
         $finder = self::container()->get(RaidTargetFinder::class);
         $s = $this->settings(['scout_range' => 50]);
 
@@ -255,14 +352,30 @@ final class BotBehavioursTest extends GameTestCase
         [$other] = $this->bot([], ['system' => 400]);
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 100000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
         $resource = $this->elements()->columnMap();
-        [$foe, $foePlanet] = $this->player(['spy_tech' => 1], [$resource[1] => 5, 'metal' => 400000, 'crystal' => 200000, 'deuterium' => 100000], 90000);
+        [$foe, $foePlanet] = $this->player(['spy_tech' => 1], [
+            $resource[1] => 5,
+            'metal'      => 400000,
+            'crystal'    => 200000,
+            'deuterium'  => 100000,
+        ], 90000);
         self::container()->get(BotRelations::class)->record((int) $bot['id'], (int) $foe['id'], 1, BotRelations::EVENT_PLAYER_ATTACKED);
         $knobs = BotSettings::fromValues(['revenge' => true, 'raidsPerHumanDay' => 1]);
         $botRow = $this->db->selectSingle('SELECT * FROM %%BOT_PLAYERS%% WHERE user_id = :u;', [':u' => $bot['id']]);
-        $settings = $this->settings(['recall_check_chance' => 0, 'min_profit_ratio' => 1.0, 'scout_range' => 50]);
+        $settings = $this->settings([
+            'recall_check_chance' => 0,
+            'min_profit_ratio'    => 1.0,
+            'scout_range'         => 50,
+        ]);
         $raids = self::container()->get(BotRaids::class);
-        $spyFlights = fn(): array => $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m AND target_owner = :t ORDER BY id DESC;', [':u' => $bot['id'], ':m' => Mission::Spy->value, ':t' => $foe['id']]);
-        $attackFlights = fn(): array => $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Attack->value]);
+        $spyFlights = fn(): array => $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m AND target_owner = :t ORDER BY id DESC;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Spy->value,
+            ':t' => $foe['id'],
+        ]);
+        $attackFlights = fn(): array => $this->db->select('SELECT * FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Attack->value,
+        ]);
 
         // another bot has used the daily quota on this player already: the bot does not even look at him
         $this->logFlight((int) $other['id'], (int) $foe['id'], Mission::Attack->value, time() - 7200);
@@ -278,7 +391,11 @@ final class BotBehavioursTest extends GameTestCase
         $raids->play($this->ctx($bot, $knobs), $botRow, $settings, $personality, $session, time());
         $spies = $spyFlights();
         $this->assertCount(1, $spies, json_encode($this->db->select('SELECT action, detail FROM %%BOT_LOG%% WHERE user_id = :u;', [':u' => $bot['id']])));
-        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :t, start_time = :s WHERE id = :id;', [':t' => time(), ':s' => time() - 60, ':id' => $spies[0]['id']]);
+        $this->db->update('UPDATE %%FLEETS%% SET arrival_time = :t, start_time = :s WHERE id = :id;', [
+            ':t'  => time(),
+            ':s'  => time() - 60,
+            ':id' => $spies[0]['id'],
+        ]);
         (new MissionCaseSpy($this->db->selectSingle('SELECT * FROM %%FLEETS%% WHERE id = :id;', [':id' => $spies[0]['id']]), $this->db, $this->configs, $this->state))->TargetEvent();
 
         // in the meantime another bot attacks him: the revenge attack is refused by the shared cap
@@ -291,7 +408,18 @@ final class BotBehavioursTest extends GameTestCase
         // without that attack the same report leads to the revenge raid
         $this->db->delete('DELETE FROM %%LOG_FLEETS%% WHERE owner = :o;', [':o' => $other['id']]);
         $personality['_raid']['targets'] = [];
-        $personality['_raid']['spies'] = [(int) $spies[0]['id'] => ['planet' => (int) $foePlanet['id'], 'sent' => time() - 120, 'arrive' => time() - 20, 'n' => 2, 'target' => ['planet_id' => (int) $foePlanet['id'], 'user_id' => (int) $foe['id'], 'name' => $foe['username'], 'galaxy' => (int) $foePlanet['galaxy'], 'system' => (int) $foePlanet['system'], 'planet' => (int) $foePlanet['planet'], 'coords' => '6:' . $foePlanet['system'] . ':8', 'is_bot' => false, 'activity_minutes' => null, 'revenge' => true]]];
+        $personality['_raid']['spies'] = [(int) $spies[0]['id'] => ['planet' => (int) $foePlanet['id'], 'sent' => time() - 120, 'arrive' => time() - 20, 'n' => 2, 'target' => [
+            'planet_id'        => (int) $foePlanet['id'],
+            'user_id'          => (int) $foe['id'],
+            'name'             => $foe['username'],
+            'galaxy'           => (int) $foePlanet['galaxy'],
+            'system'           => (int) $foePlanet['system'],
+            'planet'           => (int) $foePlanet['planet'],
+            'coords'           => '6:' . $foePlanet['system'] . ':8',
+            'is_bot'           => false,
+            'activity_minutes' => null,
+            'revenge'          => true,
+        ]]];
         $raids->play($this->ctx($bot, $knobs), $botRow, $settings, $personality, $session, time());
         $this->assertCount(1, $attackFlights(), json_encode($this->db->select('SELECT action, detail FROM %%BOT_LOG%% WHERE user_id = :u ORDER BY id;', [':u' => $bot['id']])));
         $attacked = implode(' | ', array_column($this->db->select('SELECT detail FROM %%BOT_LOG%% WHERE user_id = :u AND action = \'raid_attack\';', [':u' => $bot['id']]), 'detail'));
@@ -302,8 +430,15 @@ final class BotBehavioursTest extends GameTestCase
     {
         $resource = $this->elements()->columnMap();
         [$bot, $home] = $this->bot([], [$resource[203] => 60, $resource[206] => 30]);
-        [$target, $targetPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => 300, 'planet' => 8]);
-        $near = $this->extraPlanet((int) $bot['id'], 296, 5, 1, [$resource[203] => 60, $resource[206] => 30]);
+        [$target, $targetPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => 300,
+            'planet' => 8,
+        ]);
+        $near = $this->extraPlanet((int) $bot['id'], 296, 5, 1, [
+            $resource[203] => 60,
+            $resource[206] => 30,
+        ]);
         $planner = self::container()->get(RaidPlanner::class);
         $t = $this->targetOf($targetPlanet);
         $ctx = $this->ctx($bot);
@@ -323,9 +458,20 @@ final class BotBehavioursTest extends GameTestCase
     public function testAMoonWithTheFleetIsAnOriginWhenTheKnobIsOn(): void
     {
         $resource = $this->elements()->columnMap();
-        [$bot, $home] = $this->bot([], [$resource[203] => 0, $resource[202] => 0, $resource[206] => 0]);
-        $moon = $this->extraPlanet((int) $bot['id'], (int) $home['system'], (int) $home['planet'], 3, [$resource[203] => 80, $resource[206] => 40]);
-        [$target, $targetPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => (int) $home['system'] + 5, 'planet' => 8]);
+        [$bot, $home] = $this->bot([], [
+            $resource[203] => 0,
+            $resource[202] => 0,
+            $resource[206] => 0,
+        ]);
+        $moon = $this->extraPlanet((int) $bot['id'], (int) $home['system'], (int) $home['planet'], 3, [
+            $resource[203] => 80,
+            $resource[206] => 40,
+        ]);
+        [$target, $targetPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => (int) $home['system'] + 5,
+            'planet' => 8,
+        ]);
         $planner = self::container()->get(RaidPlanner::class);
         $t = $this->targetOf($targetPlanet);
 
@@ -365,7 +511,11 @@ final class BotBehavioursTest extends GameTestCase
     {
         $resource = $this->elements()->columnMap();
         [$bot, $home] = $this->bot([], [$resource[SHIP_RECYCLER] => 20]);
-        [$other, $otherPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => (int) $home['system'] + 4, 'planet' => 8]);
+        [$other, $otherPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => (int) $home['system'] + 4,
+            'planet' => 8,
+        ]);
         $recycling = self::container()->get(BotRecycling::class);
         $s = $this->settings(['scout_range' => 20]);
 
@@ -388,8 +538,18 @@ final class BotBehavioursTest extends GameTestCase
     public function testABotWithoutRecyclersBuildsSomeForARichField(): void
     {
         $resource = $this->elements()->columnMap();
-        [$bot, $home] = $this->bot(['combustion_tech' => 8], [$resource[SHIP_RECYCLER] => 0, $resource[21] => 8, 'metal' => 5e6, 'crystal' => 5e6, 'deuterium' => 5e6]);
-        [$other, $otherPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => (int) $home['system'] + 4, 'planet' => 8]);
+        [$bot, $home] = $this->bot(['combustion_tech' => 8], [
+            $resource[SHIP_RECYCLER] => 0,
+            $resource[21]            => 8,
+            'metal'                  => 5e6,
+            'crystal'                => 5e6,
+            'deuterium'              => 5e6,
+        ]);
+        [$other, $otherPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => (int) $home['system'] + 4,
+            'planet' => 8,
+        ]);
         $this->db->update('UPDATE %%PLANETS%% SET der_metal = 200000, der_crystal = 100000 WHERE id = :id;', [':id' => $otherPlanet['id']]);
         $ctx = $this->ctx($bot, BotSettings::fromValues(['recycling' => true]));
         $personality = [];
@@ -401,8 +561,18 @@ final class BotBehavioursTest extends GameTestCase
     public function testMissilesClearDefenseForARaidTheFleetCannotDoAlone(): void
     {
         $resource = $this->elements()->columnMap();
-        [$bot, $home] = $this->bot([], [$resource[SILO] => 5, $resource[INTERPLANETARY_MISSILE] => 40, $resource[203] => 40, $resource[202] => 0, $resource[206] => 5]);
-        [$target, $targetPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => (int) $home['system'] + 3, 'planet' => 8]);
+        [$bot, $home] = $this->bot([], [
+            $resource[SILO]                   => 5,
+            $resource[INTERPLANETARY_MISSILE] => 40,
+            $resource[203]                    => 40,
+            $resource[202]                    => 0,
+            $resource[206]                    => 5,
+        ]);
+        [$target, $targetPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => (int) $home['system'] + 3,
+            'planet' => 8,
+        ]);
         $ctx = $this->ctx($bot, BotSettings::fromValues(['missiles' => true]));
         $missiles = self::container()->get(BotMissiles::class);
         $planner = self::container()->get(RaidPlanner::class);
@@ -418,7 +588,10 @@ final class BotBehavioursTest extends GameTestCase
         $mem = ['strikes' => []];
         $text = $missiles->strike($ctx, $report, $t, $s, $mem, time());
         $this->assertNotNull($text);
-        $fleet = $this->db->selectSingle('SELECT mission, ship_amount, cannotCancel FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [':u' => $bot['id'], ':m' => Mission::Missile->value]);
+        $fleet = $this->db->selectSingle('SELECT mission, ship_amount, cannotCancel FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Missile->value,
+        ]);
         $this->assertSame(1, (int) $fleet['cannotCancel']);
         $this->assertArrayHasKey((int) $targetPlanet['id'], $mem['strikes']);
         $this->assertSame(40 - (int) $fleet['ship_amount'], (int) $ctx->planets[(int) $home['id']][$resource[INTERPLANETARY_MISSILE]]);
@@ -427,10 +600,26 @@ final class BotBehavioursTest extends GameTestCase
     public function testAnAcsGroupCountsAsOneAttackForTheEnvelopeAndHelpersJoinOnTime(): void
     {
         $resource = $this->elements()->columnMap();
-        [$leader, $leaderPlanet] = $this->bot(['ally_id' => 77], [$resource[203] => 60, $resource[206] => 4]);
-        [$helper, $helperPlanet] = $this->bot(['ally_id' => 77], [$resource[203] => 0, $resource[202] => 0, $resource[206] => 300, $resource[210] => 6]);
-        $this->db->update('UPDATE %%PLANETS%% SET galaxy = :g, `system` = :s, planet = 9 WHERE id = :id;', [':g' => self::GALAXY, ':s' => $leaderPlanet['system'], ':id' => $helperPlanet['id']]);
-        [$human, $humanPlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => (int) $leaderPlanet['system'] + 2, 'planet' => 8]);
+        [$leader, $leaderPlanet] = $this->bot(['ally_id' => 77], [
+            $resource[203] => 60,
+            $resource[206] => 4,
+        ]);
+        [$helper, $helperPlanet] = $this->bot(['ally_id' => 77], [
+            $resource[203] => 0,
+            $resource[202] => 0,
+            $resource[206] => 300,
+            $resource[210] => 6,
+        ]);
+        $this->db->update('UPDATE %%PLANETS%% SET galaxy = :g, `system` = :s, planet = 9 WHERE id = :id;', [
+            ':g'  => self::GALAXY,
+            ':s'  => $leaderPlanet['system'],
+            ':id' => $helperPlanet['id'],
+        ]);
+        [$human, $humanPlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => (int) $leaderPlanet['system'] + 2,
+            'planet' => 8,
+        ]);
         $knobs = BotSettings::fromValues(['botAcs' => true, 'raidsPerHumanDay' => 1]);
         $acs = self::container()->get(BotAcs::class);
         $envelope = self::container()->get(BotEnvelope::class);
@@ -495,12 +684,23 @@ final class BotBehavioursTest extends GameTestCase
         // an active human is a target for a warmonger although actives are not wanted
         [$bot, $botPlanet] = $this->bot();
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 90000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
-        [$active, $activePlanet] = $this->player([], ['galaxy' => self::GALAXY, 'system' => (int) $botPlanet['system'] + 6, 'planet' => 8], 60000);
-        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [':t' => time() - 60, ':id' => $activePlanet['id']]);
+        [$active, $activePlanet] = $this->player([], [
+            'galaxy' => self::GALAXY,
+            'system' => (int) $botPlanet['system'] + 6,
+            'planet' => 8,
+        ], 60000);
+        $this->db->update('UPDATE %%PLANETS%% SET last_update = :t WHERE id = :id;', [
+            ':t'  => time() - 60,
+            ':id' => $activePlanet['id'],
+        ]);
         $finder = self::container()->get(RaidTargetFinder::class);
         $without = $finder->scout($this->ctx($bot, BotSettings::fromValues(['attackActives' => false])), $this->settings(['scout_range' => 50]), []);
         $this->assertNotContains((int) $active['id'], array_column($without['candidates'], 'user_id'));
-        $with = $finder->scout($this->ctx($bot, BotSettings::fromValues(['attackActives' => false, 'warmonger' => true, 'warmongerPoints' => 50000])), $this->settings(['scout_range' => 50]), []);
+        $with = $finder->scout($this->ctx($bot, BotSettings::fromValues([
+            'attackActives'   => false,
+            'warmonger'       => true,
+            'warmongerPoints' => 50000,
+        ])), $this->settings(['scout_range' => 50]), []);
         $this->assertContains((int) $active['id'], array_column($with['candidates'], 'user_id'));
     }
 
@@ -516,7 +716,10 @@ final class BotBehavioursTest extends GameTestCase
         $brutal = $this->ctx($bot, BotSettings::defaults()->withPreset('brutal'));
         $this->assertGreaterThan(1.0, $brain->warFactor($hard));
         $this->assertGreaterThan($brain->warFactor($hard), $brain->warFactor($brutal));
-        $this->assertSame(1.0, $brain->warFactor($this->ctx($bot, BotSettings::fromValues(['aggression' => 90, 'shipWeightPercent' => 0]))), 'the ship weight knob 0 means no war fleet');
+        $this->assertSame(1.0, $brain->warFactor($this->ctx($bot, BotSettings::fromValues([
+            'aggression'        => 90,
+            'shipWeightPercent' => 0,
+        ]))), 'the ship weight knob 0 means no war fleet');
 
         $this->db->update('UPDATE %%STATPOINTS%% SET total_points = 10000 WHERE id_owner = :id AND stat_type = 1;', [':id' => $bot['id']]);
         $this->assertLessThan($brain->warFactor($brutal), $brain->warFactor($this->ctx($bot, BotSettings::defaults()->withPreset('brutal'))), 'a newcomer builds less of a war fleet');

@@ -17,9 +17,9 @@ class PlanetQueries
     use GameUtilities;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /**
@@ -40,9 +40,9 @@ class PlanetQueries
             AND `planet_type` = 1;";
         $planet = $db->selectSingle($sql, [
             ':universe' => $user['universe'],
-            ':galaxy' => $user['galaxy'],
-            ':system' => $user['system'],
-            ':planet' => $user['planet'],
+            ':galaxy'   => $user['galaxy'],
+            ':system'   => $user['system'],
+            ':planet'   => $user['planet'],
         ]);
         return is_array($planet) ? $planet : [];
     }

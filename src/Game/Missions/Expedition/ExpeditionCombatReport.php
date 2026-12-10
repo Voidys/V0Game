@@ -61,21 +61,21 @@ HTML;
         $debris = [RESOURCE_METAL => 0, RESOURCE_CRYSTAL => 0];
         $stealResource = [RESOURCE_METAL => 0, RESOURCE_CRYSTAL => 0, RESOURCE_DEUT => 0];
         $reportInfo = [
-            'thisFleet' => $this->fleet,
-            'debris' => $debris,
-            'stealResource' => $stealResource,
-            'moonChance' => 0,
-            'additionalChance' => 0,
-            'moonDestroy' => false,
-            'moonName' => null,
-            'moonDestroyChance' => null,
-            'moonDestroySuccess' => null,
-            'fleetDestroyChance' => null,
+            'thisFleet'           => $this->fleet,
+            'debris'              => $debris,
+            'stealResource'       => $stealResource,
+            'moonChance'          => 0,
+            'additionalChance'    => 0,
+            'moonDestroy'         => false,
+            'moonName'            => null,
+            'moonDestroyChance'   => null,
+            'moonDestroySuccess'  => null,
+            'fleetDestroyChance'  => null,
             'fleetDestroySuccess' => null,
         ];
 
         $reportData = $battleHandler->GenerateReport($combatResult, $reportInfo, EXPO_FIGHT, $fleetAttack, $fleetDefend, $battleHandler->engine->getName());
-        $reportData['time']	= $this->fleet['stay_time'];
+        $reportData['time'] = $this->fleet['stay_time'];
         $reportID = bin2hex(random_bytes(16));
 
         $this->storeReport($battleHandler, $reportData, $reportID);

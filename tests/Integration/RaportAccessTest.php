@@ -23,7 +23,10 @@ final class RaportAccessTest extends GameTestCase
         $this->state->USER = $viewer;
         $controller = (new RaportController())->withGameServices($this->db, $this->configs, $this->state);
 
-        return (new \ReflectionMethod($controller, 'detailAccess'))->invoke($controller, ['attacker' => $attackers, 'defender' => $defenders]);
+        return (new \ReflectionMethod($controller, 'detailAccess'))->invoke($controller, [
+            'attacker' => $attackers,
+            'defender' => $defenders,
+        ]);
     }
 
     public function testEmptyParticipantListsAreNotPublic(): void

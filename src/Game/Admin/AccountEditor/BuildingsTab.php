@@ -45,7 +45,10 @@ class BuildingsTab extends AccountEditorTab
             [$QryUpdate, $afterBuildings, $fields] = $this->collectChanges($PlanetData, $beforeBuildings, false);
         }
         if (!empty($QryUpdate)) {
-            $db->updateRows('PLANETS', [], ['id' => $id, 'universe' => $this->universe()->getEmulated()], ['eco_hash' => "''"], $QryUpdate + ['field_current' => $fields]);
+            $db->updateRows('PLANETS', [], [
+                'id'       => $id,
+                'universe' => $this->universe()->getEmulated(),
+            ], ['eco_hash' => "''"], $QryUpdate + ['field_current' => $fields]);
 
             $LOG = new Log($this->db, $this->configs, $this->state, 2);
             $LOG->target = $id;

@@ -63,8 +63,14 @@ final class BattleDebris
     public function toArray(): array
     {
         return [
-            'attacker' => [RESOURCE_METAL => $this->attackerMetal, RESOURCE_CRYSTAL => $this->attackerCrystal],
-            'defender' => [RESOURCE_METAL => $this->defenderMetal, RESOURCE_CRYSTAL => $this->defenderCrystal],
+            'attacker' => [
+                RESOURCE_METAL   => $this->attackerMetal,
+                RESOURCE_CRYSTAL => $this->attackerCrystal,
+            ],
+            'defender' => [
+                RESOURCE_METAL   => $this->defenderMetal,
+                RESOURCE_CRYSTAL => $this->defenderCrystal,
+            ],
         ];
     }
 }

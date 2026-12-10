@@ -39,9 +39,9 @@ class NotificationDetector
     private const KEEP_EVENTS = 172800;
 
     public function __construct(
-        protected Database $db,
+        protected Database       $db,
         protected ConfigRegistry $configs,
-        protected Singleton $state,
+        protected Singleton      $state,
     ) {}
 
     /** @var array<string, array<int, true>>|null user ids that switched a notify_* flag on, by column; loaded once per run */
@@ -106,13 +106,13 @@ class NotificationDetector
         $sql = str_replace('{OWNERS}', $this->ownerIn('f.`target_owner`', $attack + $spyers), $sql);
         $rows = $this->db->select($sql, [
             ':outward' => FLEET_OUTWARD,
-            ':since' => $now - self::WINDOW,
-            ':now' => $now,
-            ':attack' => Mission::Attack->value,
-            ':acs' => Mission::Acs->value,
+            ':since'   => $now - self::WINDOW,
+            ':now'     => $now,
+            ':attack'  => Mission::Attack->value,
+            ':acs'     => Mission::Acs->value,
             ':destroy' => Mission::Destruction->value,
             ':missile' => Mission::Missile->value,
-            ':spy' => Mission::Spy->value,
+            ':spy'     => Mission::Spy->value,
         ]);
 
         $events = [];
@@ -127,10 +127,10 @@ class NotificationDetector
             $row['notify_spy'] = isset($spyers[$owner]) ? 1 : 0;
             $key = ($spy ? 'spy:' : 'atk:') . ((int) $row['group'] > 0 ? 'g' . $row['group'] : $row['id']);
             $events[$key] ??= [
-                'key' => $key,
+                'key'     => $key,
                 'user_id' => (int) $row['target_owner'],
-                'type' => $spy ? NotificationDispatcher::TYPE_SPY : NotificationDispatcher::TYPE_ATTACK,
-                'data' => $row,
+                'type'    => $spy ? NotificationDispatcher::TYPE_SPY : NotificationDispatcher::TYPE_ATTACK,
+                'data'    => $row,
             ];
         }
 
@@ -160,7 +160,12 @@ class NotificationDetector
             if ((int) $row['return_time'] > $now + self::RETURN_SLACK || (int) $row['return_time'] < $now - self::WINDOW) {
                 continue;
             }
-            $events[] = ['key' => 'ret:' . $row['fleet_id'], 'user_id' => (int) $row['user_id'], 'type' => NotificationDispatcher::TYPE_FLEET_RETURN, 'data' => $row];
+            $events[] = [
+                'key'     => 'ret:' . $row['fleet_id'],
+                'user_id' => (int) $row['user_id'],
+                'type'    => NotificationDispatcher::TYPE_FLEET_RETURN,
+                'data'    => $row,
+            ];
         }
 
         return $this->unseen($events);
@@ -178,7 +183,7 @@ class NotificationDetector
         }
         $fleets = $this->db->select('SELECT f.`id`, f.`owner`, f.`return_time` FROM %%FLEETS%% f
             WHERE f.`mission` != :missile AND f.`status` != :destroyed AND f.`owner` != 0' . $this->ownerIn('f.`owner`', $optedIn) . ';', [
-            ':missile' => Mission::Missile->value,
+            ':missile'   => Mission::Missile->value,
             ':destroyed' => FLEET_DESTROYED,
         ]);
         $watched = array_column($this->db->select('SELECT `fleet_id`, `return_time` FROM %%NOTIFICATION_WATCH%%;'), 'return_time', 'fleet_id');
@@ -187,7 +192,11 @@ class NotificationDetector
                 continue;
             }
             $this->db->insert('INSERT INTO %%NOTIFICATION_WATCH%% (`fleet_id`, `user_id`, `return_time`) VALUES (:id, :user, :time)
-                ON DUPLICATE KEY UPDATE `return_time` = VALUES(`return_time`);', [':id' => $fleet['id'], ':user' => $fleet['owner'], ':time' => $fleet['return_time']]);
+                ON DUPLICATE KEY UPDATE `return_time` = VALUES(`return_time`);', [
+                ':id'   => $fleet['id'],
+                ':user' => $fleet['owner'],
+                ':time' => $fleet['return_time'],
+            ]);
         }
     }
 
@@ -207,7 +216,7 @@ class NotificationDetector
             FROM %%PLANETS%% p
             WHERE p.`destruyed` = 0 AND p.`b_building` BETWEEN :since AND :now AND p.`b_building_id` != \'\'' . $this->ownerIn('p.`id_owner`', $optedIn) . ';', [
             ':since' => $now - self::WINDOW,
-            ':now' => $now,
+            ':now'   => $now,
         ]);
         $events = [];
         foreach ($rows as $row) {
@@ -220,7 +229,12 @@ class NotificationDetector
             }
             $row['element'] = (int) $queue[0][0];
             $row['level'] = (int) $queue[0][1];
-            $events[] = ['key' => 'bld:' . $row['id'] . ':' . $row['b_building'], 'user_id' => (int) $row['id_owner'], 'type' => NotificationDispatcher::TYPE_QUEUE_BUILD, 'data' => $row];
+            $events[] = [
+                'key'     => 'bld:' . $row['id'] . ':' . $row['b_building'],
+                'user_id' => (int) $row['id_owner'],
+                'type'    => NotificationDispatcher::TYPE_QUEUE_BUILD,
+                'data'    => $row,
+            ];
         }
 
         return $this->unseen($events);
@@ -241,14 +255,19 @@ class NotificationDetector
             FROM %%USERS%% u
             WHERE u.`b_tech_id` > 0 AND u.`b_tech` BETWEEN :since AND :now' . $this->ownerIn('u.`id`', $optedIn) . ';', [
             ':since' => $now - self::WINDOW,
-            ':now' => $now,
+            ':now'   => $now,
         ]);
         $events = [];
         foreach ($rows as $row) {
             if (!isset($optedIn[(int) $row['id']])) {
                 continue;
             }
-            $events[] = ['key' => 'res:' . $row['id'] . ':' . $row['b_tech'], 'user_id' => (int) $row['id'], 'type' => NotificationDispatcher::TYPE_QUEUE_RESEARCH, 'data' => $row];
+            $events[] = [
+                'key'     => 'res:' . $row['id'] . ':' . $row['b_tech'],
+                'user_id' => (int) $row['id'],
+                'type'    => NotificationDispatcher::TYPE_QUEUE_RESEARCH,
+                'data'    => $row,
+            ];
         }
 
         return $this->unseen($events);
@@ -286,7 +305,10 @@ class NotificationDetector
             if ($end === null || $end > $now || $end < $now - self::WINDOW) {
                 continue;
             }
-            $events[] = ['key' => 'hng:' . $planet['id'] . ':' . $end, 'user_id' => (int) $user['id'], 'type' => NotificationDispatcher::TYPE_QUEUE_SHIPYARD, 'data' => ['id' => $planet['id'], 'name' => $planet['name']]];
+            $events[] = ['key' => 'hng:' . $planet['id'] . ':' . $end, 'user_id' => (int) $user['id'], 'type' => NotificationDispatcher::TYPE_QUEUE_SHIPYARD, 'data' => [
+                'id'   => $planet['id'],
+                'name' => $planet['name'],
+            ]];
         }
 
         return $this->unseen($events);
@@ -338,7 +360,11 @@ class NotificationDetector
                     continue; // several planets of one owner: the newest report counts
                 }
                 $owners[$report['id_owner']] = true;
-                $events[$key] ??= ['key' => $key, 'user_id' => (int) $player['id'], 'type' => NotificationDispatcher::TYPE_FARM_AWAKE, 'data' => ['username' => $report['username'], 'owner' => (int) $report['id_owner'], 'planet' => (int) $report['planet_id']]];
+                $events[$key] ??= ['key' => $key, 'user_id' => (int) $player['id'], 'type' => NotificationDispatcher::TYPE_FARM_AWAKE, 'data' => [
+                    'username' => $report['username'],
+                    'owner'    => (int) $report['id_owner'],
+                    'planet'   => (int) $report['planet_id'],
+                ]];
             }
         }
 
@@ -375,7 +401,10 @@ class NotificationDetector
     public function markSeen(array $events, int $now): void
     {
         foreach ($events as $event) {
-            $this->db->insert('INSERT IGNORE INTO %%NOTIFICATION_EVENTS%% (`event_key`, `created_at`) VALUES (:key, :now);', [':key' => $event['key'], ':now' => $now]);
+            $this->db->insert('INSERT IGNORE INTO %%NOTIFICATION_EVENTS%% (`event_key`, `created_at`) VALUES (:key, :now);', [
+                ':key' => $event['key'],
+                ':now' => $now,
+            ]);
         }
     }
 

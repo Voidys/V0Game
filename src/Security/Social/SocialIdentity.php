@@ -11,11 +11,11 @@ namespace App\Security\Social;
 final readonly class SocialIdentity
 {
     public function __construct(
-        public string $provider,
-        public string $uid,
+        public string  $provider,
+        public string  $uid,
         public ?string $email,
-        public bool $emailVerified,
-        public string $displayName,
+        public bool    $emailVerified,
+        public string  $displayName,
     ) {}
 
     /** The e-mail address for decisions (matching an account, registering): only a verified, valid one, lower case. */
@@ -43,7 +43,13 @@ final readonly class SocialIdentity
      */
     public function toArray(): array
     {
-        return ['provider' => $this->provider, 'uid' => $this->uid, 'email' => $this->email, 'verified' => $this->emailVerified, 'name' => $this->displayName];
+        return [
+            'provider' => $this->provider,
+            'uid'      => $this->uid,
+            'email'    => $this->email,
+            'verified' => $this->emailVerified,
+            'name'     => $this->displayName,
+        ];
     }
 
     /**

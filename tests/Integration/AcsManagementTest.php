@@ -106,12 +106,19 @@ final class AcsManagementTest extends GameTestCase
 
         // the member's own fleet joined the group (flies later, so it has the higher id)
         [, $memberFleet] = $this->attackFleet($target);
-        $this->db->update('UPDATE %%FLEETS%% SET `owner` = :o, `group` = :g WHERE id = :id;', [':o' => $member['id'], ':g' => $acsId, ':id' => $memberFleet]);
+        $this->db->update('UPDATE %%FLEETS%% SET `owner` = :o, `group` = :g WHERE id = :id;', [
+            ':o'  => $member['id'],
+            ':g'  => $acsId,
+            ':id' => $memberFleet,
+        ]);
 
         $invited = $this->acsPage($member, $memberFleet, ['username' => $stranger['username']]);
 
         $this->assertSame([], $invited, 'a member gets no management page');
-        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_TO_ACS%% WHERE acsID = :a AND userID = :u;', [':a' => $acsId, ':u' => $stranger['id']], 'c'));
+        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS_TO_ACS%% WHERE acsID = :a AND userID = :u;', [
+            ':a' => $acsId,
+            ':u' => $stranger['id'],
+        ], 'c'));
     }
 
     public function testPlayersBlockingPrivateMessagesAreNotInvited(): void

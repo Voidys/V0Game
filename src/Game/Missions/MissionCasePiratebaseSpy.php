@@ -29,7 +29,7 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
     public function __construct($Fleet, \App\Game\Core\Database $db, \App\Game\Core\ConfigRegistry $configs, \App\Game\Core\Singleton $state)
     {
         parent::__construct($db, $configs, $state);
-        $this->_fleet   = $Fleet;
+        $this->_fleet = $Fleet;
     }
 
     /**
@@ -112,7 +112,7 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
             INNER JOIN %%USERS_SETTINGS%% us ON u.`id` = us.`user_id` 
             WHERE u.`id` = :userId;";
         return $db->selectSingle($sql, [
-            ':userId'   => $this->_fleet['owner'],
+            ':userId' => $this->_fleet['owner'],
         ]);
     }
 
@@ -126,23 +126,23 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
     private function buildReportData(\App\Game\Core\Language $LNG, array $spyData, int|float $danger, mixed $smallCargoNeeded, mixed $largeCargoNeeded, array $stbSettings, int $targetChance, int $spyChance, int|float $totalShipDefCount): array
     {
         return [
-            'targetUserName'    => $LNG['type_planet_4'],
-            'time'              => $this->_fleet['stay_time'],
-            'stbEnabled'        => $stbSettings['stb_enabled'],
-            'danger'            => $danger,
-            'dangerClass'       => $danger > 0 ? 'danger' : 'nonedanger',
-            'smallCargoNeeded'  => $smallCargoNeeded,
-            'largeCargoNeeded'  => $largeCargoNeeded,
-            'energy'            => 0, // a base has no energy to show
-            'energyClass'       => '',
-            'spyData'           => $spyData,
-            'repair_order'      => [],
-            'targetPlanet'      => [
-                'name'          => $LNG['type_planet_4'],
-                'planet_type'   => $this->_fleet['end_type'],
-                'galaxy'        => $this->_fleet['end_galaxy'],
-                'system'        => $this->_fleet['end_system'],
-                'planet'        => $this->_fleet['end_planet'],
+            'targetUserName'   => $LNG['type_planet_4'],
+            'time'             => $this->_fleet['stay_time'],
+            'stbEnabled'       => $stbSettings['stb_enabled'],
+            'danger'           => $danger,
+            'dangerClass'      => $danger > 0 ? 'danger' : 'nonedanger',
+            'smallCargoNeeded' => $smallCargoNeeded,
+            'largeCargoNeeded' => $largeCargoNeeded,
+            'energy'           => 0, // a base has no energy to show
+            'energyClass'      => '',
+            'spyData'          => $spyData,
+            'repair_order'     => [],
+            'targetPlanet'     => [
+                'name'        => $LNG['type_planet_4'],
+                'planet_type' => $this->_fleet['end_type'],
+                'galaxy'      => $this->_fleet['end_galaxy'],
+                'system'      => $this->_fleet['end_system'],
+                'planet'      => $this->_fleet['end_planet'],
             ],
             'targetChance'      => $targetChance,
             'spyChance'         => $spyChance,
@@ -217,9 +217,9 @@ class MissionCasePiratebaseSpy extends MissionFunctions implements MissionInterf
                 WHERE `id` = :baseId;';
 
         $this->db->update($sql, [
-            ':metal'    => $fleetAmount * $e->cost(SHIP_PROBE)->metal * $config->fleet_debris_percentage / 100,
-            ':crystal'  => $fleetAmount * $e->cost(SHIP_PROBE)->crystal * $config->fleet_debris_percentage / 100,
-            ':baseId' => $this->_fleet['end_id'],
+            ':metal'   => $fleetAmount * $e->cost(SHIP_PROBE)->metal * $config->fleet_debris_percentage / 100,
+            ':crystal' => $fleetAmount * $e->cost(SHIP_PROBE)->crystal * $config->fleet_debris_percentage / 100,
+            ':baseId'  => $this->_fleet['end_id'],
         ]);
 
         $this->statsHandler->updateDestroyedAdvancedStats(0, $this->_fleet['owner'], SHIP_PROBE, $fleetAmount);

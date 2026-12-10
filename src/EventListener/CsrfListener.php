@@ -31,12 +31,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 final class CsrfListener
 {
     public function __construct(
-        private readonly CsrfPolicy $policy,
+        private readonly CsrfPolicy                $policy,
         // only a rejected or checked state-changing request needs them: no service graph on a plain page view
         #[Autowire(lazy: true)]
         private readonly CsrfTokenManagerInterface $tokens,
         #[Autowire(lazy: true)]
-        private readonly TranslatorInterface $translator,
+        private readonly TranslatorInterface       $translator,
     ) {}
 
     /**

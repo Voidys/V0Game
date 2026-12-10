@@ -39,11 +39,11 @@ class CleanerCronjob extends AbstractCronjobTask
     public function run(): void
     {
         $config = $this->configs->get(ROOT_UNI);
-        $unis   = $this->universe()->availableUniverses();
+        $unis = $this->universe()->availableUniverses();
 
         //Delete old messages
-        $del_before     = $this->state->runtime->timestamp - ($config->del_oldstuff * 86400);
-        $del_messages   = $this->state->runtime->timestamp - ($config->message_delete_days * 86400);
+        $del_before = $this->state->runtime->timestamp - ($config->del_oldstuff * 86400);
+        $del_messages = $this->state->runtime->timestamp - ($config->message_delete_days * 86400);
 
         $this->deleteOldMessages($del_messages);
         $this->deleteExpiredGameData($del_before);
@@ -65,8 +65,8 @@ class CleanerCronjob extends AbstractCronjobTask
             LEFT JOIN %%MESSAGES%% m ON m.`message_id` = um.`message_id`
             WHERE `deleted_at` < :time OR (um.`created_at` < :time AND (um.`message_favorite` = 0 OR m.`message_type` = :mess_type_spy));';
         $db->delete($sql, [
-            ':time'             => $del_messages,
-            ':mess_type_spy'    => MessageType::SpyReport->value,
+            ':time'          => $del_messages,
+            ':mess_type_spy' => MessageType::SpyReport->value,
         ]);
 
         $sql = 'DELETE m
@@ -152,14 +152,14 @@ class CleanerCronjob extends AbstractCronjobTask
                 continue;
             }
 
-            $now            = $this->state->runtime->timestamp;
-            $inactiveDays   = (int) $config->del_user_automatic;
+            $now = $this->state->runtime->timestamp;
+            $inactiveDays = (int) $config->del_user_automatic;
             // per group: threshold timestamp, 0 = group off (no onlinetime is smaller than 0, so nobody matches);
             // days 0 for vacation/banned players means "same as inactive players" (the former single rule)
             $limit = static fn(bool $on, int $days): int => $on && ($days > 0 ? $days : $inactiveDays) > 0
                 ? $now - (($days > 0 ? $days : $inactiveDays) * 86400)
                 : 0;
-            $del_deleted    = $now - ($config->del_user_manually * 86400);
+            $del_deleted = $now - ($config->del_user_manually * 86400);
             $sql = 'SELECT `id` FROM %%USERS%% WHERE `authlevel` = :authlevel AND universe = :uni
                 AND ((`db_deaktjava` != 0 AND `db_deaktjava` < :timeDeleted)
                 OR (`bana` = 0 AND `urlaubs_modus` = 0 AND `onlinetime` < :timeInactive)
@@ -192,13 +192,13 @@ class CleanerCronjob extends AbstractCronjobTask
         $db = $this->db;
         //delete accounts set to delete
         $config = $this->configs->get();
-        $del_deleted  = $this->state->runtime->timestamp - ($config->del_user_manually * 86400);
+        $del_deleted = $this->state->runtime->timestamp - ($config->del_user_manually * 86400);
         $sql = 'SELECT `id` FROM %%ACCOUNTS%% WHERE `authlevel` = :authlevel AND 
             (`db_deaktjava` != 0 AND `db_deaktjava` < :timeDeleted);';
 
         $deleteAccountIds = $db->select($sql, [
-            ':authlevel'    => AuthLevel::User->value,
-            ':timeDeleted'  => $del_deleted,
+            ':authlevel'   => AuthLevel::User->value,
+            ':timeDeleted' => $del_deleted,
         ]);
 
         if (!empty($deleteAccountIds)) {
@@ -210,8 +210,8 @@ class CleanerCronjob extends AbstractCronjobTask
         //delete accounts without users without activity for 28 days
         $sql = "SELECT * FROM %%ACCOUNTS%% WHERE `id` NOT IN (SELECT DISTINCT(account_id) FROM %%ACCOUNTS_TO_USERS%%) AND `onlinetime` < :inactive AND `authlevel` = :authlevel;";
         $deleteAccountIds = $db->select($sql, [
-            ':authlevel'    => AuthLevel::User->value,
-            ':inactive'     => $this->state->runtime->timestamp - TIME_1_MONTH,
+            ':authlevel' => AuthLevel::User->value,
+            ':inactive'  => $this->state->runtime->timestamp - TIME_1_MONTH,
         ]);
 
         if (!empty($deleteAccountIds)) {

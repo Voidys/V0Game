@@ -55,12 +55,12 @@ final class FlyingFleetsTableTextTest extends GameTestCase
                         foreach ($missions as $mission) {
                             foreach ([FLEET_OUTWARD, FLEET_RETURN, FLEET_HOLD] as $status) {
                                 $row = [
-                                    'id' => 77, 'owner' => $owner, 'target_owner' => $targetOwner, 'group' => $group, 'mission' => $mission,
-                                    'start_type' => 1, 'end_type' => 3, 'own_planetname' => 'Home <b>', 'target_planetname' => 'Away',
-                                    'own_username' => 'Fl<y>er', 'ship_amount' => 12, 'ships' => '202,10;203,2',
+                                    'id'             => 77, 'owner' => $owner, 'target_owner' => $targetOwner, 'group' => $group, 'mission' => $mission,
+                                    'start_type'     => 1, 'end_type' => 3, 'own_planetname' => 'Home <b>', 'target_planetname' => 'Away',
+                                    'own_username'   => 'Fl<y>er', 'ship_amount' => 12, 'ships' => '202,10;203,2',
                                     'resource_metal' => 1500, 'resource_crystal' => 0, 'resource_deuterium' => 77,
-                                    'start_galaxy' => 1, 'start_system' => 2, 'start_planet' => 3, 'end_galaxy' => 4, 'end_system' => 5, 'end_planet' => 6,
-                                    'arrival_time' => 1000, 'stay_time' => 2000, 'return_time' => 3000,
+                                    'start_galaxy'   => 1, 'start_system' => 2, 'start_planet' => 3, 'end_galaxy' => 4, 'end_system' => 5, 'end_planet' => 6,
+                                    'arrival_time'   => 1000, 'stay_time' => 2000, 'return_time' => 3000,
                                 ];
                                 $result = $this->table($viewer, $phalanx)->getEventData($row, $status);
                                 $lines[] = $result[1] . '|' . $result[2];

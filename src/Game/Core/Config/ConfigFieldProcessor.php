@@ -79,13 +79,13 @@ class ConfigFieldProcessor
     private static function applyTransform(mixed $value, string $transform): mixed
     {
         return match ($transform) {
-            'int' => (int) $value,
-            'float' => (float) $value,
-            'string' => (string) $value,
-            'bool' => (bool) $value,
+            'int'               => (int) $value,
+            'float'             => (float) $value,
+            'string'            => (string) $value,
+            'bool'              => (bool) $value,
             'int_multiply_2500' => (int) $value * 2500,
-            'hours_to_seconds' => (int) $value * 3600,
-            default => $value,
+            'hours_to_seconds'  => (int) $value * 3600,
+            default             => $value,
         };
     }
 
@@ -96,10 +96,10 @@ class ConfigFieldProcessor
     {
         return match ($transform) {
             'int', 'int_multiply_2500', 'hours_to_seconds' => (int) $value,
-            'float' => (float) $value,
-            'string' => (string) $value,
-            'bool' => (bool) $value,
-            default => $value,
+            'float'                                        => (float) $value,
+            'string'                                       => (string) $value,
+            'bool'                                         => (bool) $value,
+            default                                        => $value,
         };
     }
 

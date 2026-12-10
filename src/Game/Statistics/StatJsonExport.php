@@ -21,10 +21,10 @@ class StatJsonExport
 
     /** @param list<int> $universes ids of all universes */
     public function __construct(
-        protected Database $db,
-        protected ConfigRegistry $configs,
-        protected Singleton $state,
-        private readonly array $universes,
+        protected        Database       $db,
+        protected        ConfigRegistry $configs,
+        protected        Singleton      $state,
+        private readonly array          $universes,
     ) {}
 
     /**
@@ -113,19 +113,19 @@ class StatJsonExport
             ORDER BY sh.`total_rank`;");
 
         return $database->select($sql, [
-            ':wons' => AdvancedStatsEnum::WONS->name,
-            ':loos' => AdvancedStatsEnum::LOOS->name,
-            ':draw' => AdvancedStatsEnum::DRAWS->name,
-            ':kbmetalt' => AdvancedStatsEnum::KBMETAL->name,
+            ':wons'       => AdvancedStatsEnum::WONS->name,
+            ':loos'       => AdvancedStatsEnum::LOOS->name,
+            ':draw'       => AdvancedStatsEnum::DRAWS->name,
+            ':kbmetalt'   => AdvancedStatsEnum::KBMETAL->name,
             ':kbcrystalt' => AdvancedStatsEnum::KBCRYSTAL->name,
-            ':desunitst' => AdvancedStatsEnum::DESUNITS->name,
+            ':desunitst'  => AdvancedStatsEnum::DESUNITS->name,
             ':lostunitst' => AdvancedStatsEnum::LOSTUNITS->name,
-            ':kbmetalr' => AdvancedStatsEnum::KBMETAL_REAL->name,
+            ':kbmetalr'   => AdvancedStatsEnum::KBMETAL_REAL->name,
             ':kbcrystalr' => AdvancedStatsEnum::KBCRYSTAL_REAL->name,
-            ':desunitsr' => AdvancedStatsEnum::DESUNITS_REAL->name,
+            ':desunitsr'  => AdvancedStatsEnum::DESUNITS_REAL->name,
             ':lostunitsr' => AdvancedStatsEnum::LOSTUNITS_REAL->name,
-            ':universe' => $uni,
-            ':delay' => $config->statsjson_delay,
+            ':universe'   => $uni,
+            ':delay'      => $config->statsjson_delay,
         ]);
     }
 

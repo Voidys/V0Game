@@ -104,7 +104,10 @@ final class AllianceServicesTest extends GameTestCase
      */
     private function rank(array $alliance, string $name, array $rights = []): int
     {
-        $this->db->insert('INSERT INTO %%ALLIANCE_RANK%% SET rankName = :n, allianceID = :a;', [':n' => $name, ':a' => $alliance['id']]);
+        $this->db->insert('INSERT INTO %%ALLIANCE_RANK%% SET rankName = :n, allianceID = :a;', [
+            ':n' => $name,
+            ':a' => $alliance['id'],
+        ]);
         $rankId = (int) $this->db->lastInsertId();
         foreach ($rights as $right) {
             $this->db->update("UPDATE %%ALLIANCE_RANK%% SET `$right` = 1 WHERE rankID = :r;", [':r' => $rankId]);
@@ -143,7 +146,14 @@ final class AllianceServicesTest extends GameTestCase
     private function purge(): void
     {
         foreach ($this->purgeUsers as $id) {
-            foreach (['PLANETS' => 'id_owner', 'STATPOINTS' => 'id_owner', 'USERS_SETTINGS' => 'user_id', 'MESSAGES' => 'message_owner', 'ALLIANCE_REQUEST' => 'userId', 'USERS' => 'id'] as $table => $column) {
+            foreach ([
+                'PLANETS'          => 'id_owner',
+                'STATPOINTS'       => 'id_owner',
+                'USERS_SETTINGS'   => 'user_id',
+                'MESSAGES'         => 'message_owner',
+                'ALLIANCE_REQUEST' => 'userId',
+                'USERS'            => 'id',
+            ] as $table => $column) {
                 $this->db->delete("DELETE FROM %%$table%% WHERE $column = :id;", [':id' => $id]);
             }
         }
@@ -357,15 +367,29 @@ final class AllianceServicesTest extends GameTestCase
         $manager = $this->join($this->player(), $alliance, $managerRank);
         $rights = $this->rights($manager, $alliance);
 
-        $this->services($manager)->ranks()->create($alliance, $rights, ['rankName' => 'Scout', '0' => '1', '7' => '1', '9' => '1']);
+        $this->services($manager)->ranks()->create($alliance, $rights, [
+            'rankName' => 'Scout',
+            '0'        => '1',
+            '7'        => '1',
+            '9'        => '1',
+        ]);
 
-        $scout = $this->db->selectSingle('SELECT * FROM %%ALLIANCE_RANK%% WHERE allianceID = :a AND rankName = :n;', [':a' => $alliance['id'], ':n' => 'Scout']);
+        $scout = $this->db->selectSingle('SELECT * FROM %%ALLIANCE_RANK%% WHERE allianceID = :a AND rankName = :n;', [
+            ':a' => $alliance['id'],
+            ':n' => 'Scout',
+        ]);
         self::assertEquals(1, $scout['MEMBERLIST'], 'right the manager holds (index 0) is set');
         self::assertEquals(0, $scout['KICK'], 'KICK (index 7) is a right the manager lacks');
         self::assertEquals(1, $scout['RANKS'], 'RANKS (index 9) is a right the manager holds');
         // the leader can grant everything
-        $this->services($owner)->ranks()->create($alliance, AllianceRights::all(true), ['rankName' => 'Warden', '7' => '1']);
-        self::assertEquals(1, $this->db->selectSingle('SELECT KICK FROM %%ALLIANCE_RANK%% WHERE allianceID = :a AND rankName = :n;', [':a' => $alliance['id'], ':n' => 'Warden'], 'KICK'));
+        $this->services($owner)->ranks()->create($alliance, AllianceRights::all(true), [
+            'rankName' => 'Warden',
+            '7'        => '1',
+        ]);
+        self::assertEquals(1, $this->db->selectSingle('SELECT KICK FROM %%ALLIANCE_RANK%% WHERE allianceID = :a AND rankName = :n;', [
+            ':a' => $alliance['id'],
+            ':n' => 'Warden',
+        ], 'KICK'));
     }
 
     public function testRankNamesAreValidated(): void
@@ -454,7 +478,7 @@ final class AllianceServicesTest extends GameTestCase
 
         $this->services($manager)->ranks()->assign($alliance, $rights, [
             $member['id'] => $high,
-            $owner['id'] => $low,
+            $owner['id']  => $low,
         ]);
         self::assertSame(0, (int) $this->loadUser((int) $member['id'])['ally_rank_id'], 'rank with KICK is out of reach');
         self::assertSame(0, (int) $this->loadUser((int) $owner['id'])['ally_rank_id'], 'the leader is never given a rank');
@@ -565,7 +589,10 @@ final class AllianceServicesTest extends GameTestCase
         [, $other] = $this->foundAlliance('DI2', 'Disband Two');
         $member = $this->join($this->player(), $alliance);
         $this->rank($alliance, 'Rank');
-        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 3, accept = 1, universe = 1, request_time = 1;', [':a' => $alliance['id'], ':b' => $other['id']]);
+        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 3, accept = 1, universe = 1, request_time = 1;', [
+            ':a' => $alliance['id'],
+            ':b' => $other['id'],
+        ]);
         $alliance = $this->reloadAlliance($alliance['id']);
 
         self::assertFalse($this->services($member)->membership()->disband($alliance));
@@ -595,7 +622,10 @@ final class AllianceServicesTest extends GameTestCase
 
     private function treatyId(int|string $a, int|string $b): int
     {
-        return (int) $this->db->selectSingle('SELECT id FROM %%DIPLO%% WHERE owner_1 = :a AND owner_2 = :b;', [':a' => $a, ':b' => $b], 'id');
+        return (int) $this->db->selectSingle('SELECT id FROM %%DIPLO%% WHERE owner_1 = :a AND owner_2 = :b;', [
+            ':a' => $a,
+            ':b' => $b,
+        ], 'id');
     }
 
     public function testDiplomacyRequestIsAcceptedOnlyByTheRecipient(): void
@@ -679,7 +709,10 @@ final class AllianceServicesTest extends GameTestCase
         // the proposer cannot accept; the recipient can, which removes war and peace rows
         self::assertSame(AllianceException::REDIRECT, $this->exitOf(fn() => $this->services($ownerB)->diplomacy()->accept($allianceB, $peace))->kind);
         $this->services($ownerA)->diplomacy()->accept($allianceA, $peace);
-        self::assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%DIPLO%% WHERE owner_1 IN (:a,:b) AND owner_2 IN (:a,:b);', [':a' => $allianceA['id'], ':b' => $allianceB['id']], 'c'));
+        self::assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%DIPLO%% WHERE owner_1 IN (:a,:b) AND owner_2 IN (:a,:b);', [
+            ':a' => $allianceA['id'],
+            ':b' => $allianceB['id'],
+        ], 'c'));
     }
 
     public function testAWarCannotBeEndedByDeletingOrRejectingIt(): void
@@ -827,7 +860,10 @@ final class AllianceServicesTest extends GameTestCase
     public function testMainAndWingAlliancesAreListed(): void
     {
         [$ownerA, $allianceA, , $allianceB] = $this->twoAlliances();
-        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 1, accept = 1, universe = 1, request_time = 1;', [':a' => $allianceA['id'], ':b' => $allianceB['id']]);
+        $this->db->insert('INSERT INTO %%DIPLO%% SET owner_1 = :a, owner_2 = :b, level = 1, accept = 1, universe = 1, request_time = 1;', [
+            ':a' => $allianceA['id'],
+            ':b' => $allianceB['id'],
+        ]);
         $lists = $this->services($ownerA)->memberLists();
 
         $wings = $lists->wingAlliances($allianceA);
@@ -846,18 +882,18 @@ final class AllianceServicesTest extends GameTestCase
         $alliance = $this->reloadAlliance($alliance['id']);
         $settings = $this->services($owner)->settings();
         $input = [
-            'owner_range' => str_repeat('L', 40),
-            'web' => 'javascript:alert(1)',
-            'image' => 'https://example.com/logo.png',
-            'request_notallow' => 7,
-            'ally_max_members' => 1,
+            'owner_range'        => str_repeat('L', 40),
+            'web'                => 'javascript:alert(1)',
+            'image'              => 'https://example.com/logo.png',
+            'request_notallow'   => 7,
+            'ally_max_members'   => 1,
             'request_min_points' => 10,
-            'stats' => 1,
-            'diplo' => 1,
-            'ally_tag' => 'SET',
-            'ally_name' => 'Settings Alliance',
-            'text' => 'external text',
-            'textMode' => 'external',
+            'stats'              => 1,
+            'diplo'              => 1,
+            'ally_tag'           => 'SET',
+            'ally_name'          => 'Settings Alliance',
+            'text'               => 'external text',
+            'textMode'           => 'external',
         ];
 
         $saved = $settings->save($alliance, $input);
@@ -900,18 +936,18 @@ final class AllianceServicesTest extends GameTestCase
     {
         [$owner, $alliance] = $this->foundAlliance('CLP', 'Clamp Alliance');
         $input = [
-            'owner_range' => 'Leader',
-            'web' => '',
-            'image' => '',
-            'request_notallow' => 0,
-            'ally_max_members' => 1,
+            'owner_range'        => 'Leader',
+            'web'                => '',
+            'image'              => '',
+            'request_notallow'   => 0,
+            'ally_max_members'   => 1,
             'request_min_points' => -500,
-            'stats' => 99,
-            'diplo' => -3,
-            'ally_tag' => 'CLP',
-            'ally_name' => 'Clamp Alliance',
-            'text' => 'x',
-            'textMode' => 'external',
+            'stats'              => 99,
+            'diplo'              => -3,
+            'ally_tag'           => 'CLP',
+            'ally_name'          => 'Clamp Alliance',
+            'text'               => 'x',
+            'textMode'           => 'external',
         ];
 
         $this->services($owner)->settings()->save($alliance, $input);

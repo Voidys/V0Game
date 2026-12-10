@@ -117,7 +117,10 @@ final class PlayerLifecycleTest extends GameTestCase
         $this->assertSame(0, (int) $this->loadPlanet((int) $planet['id'])['metal_mine_porcent']);
 
         // vacation by ban has no minimum duration; leaving ends the flag and restores the mine percentage
-        $this->db->update('UPDATE %%USERS%% SET `urlaubs_until` = 0, `urlaubs_start` = :t WHERE id = :id;', [':t' => time() - 100, ':id' => $user['id']]);
+        $this->db->update('UPDATE %%USERS%% SET `urlaubs_until` = 0, `urlaubs_start` = :t WHERE id = :id;', [
+            ':t'  => time() - 100,
+            ':id' => $user['id'],
+        ]);
         $user = $this->loadUser((int) $user['id']);
         $planet = $this->loadPlanet((int) $planet['id']);
         $this->vacation()->disable_vmode($user, $planet);
@@ -127,14 +130,32 @@ final class PlayerLifecycleTest extends GameTestCase
 
     public function testNoobProtectionBetweenPlayers(): void
     {
-        $this->setUniverseConfig(['noob_protection' => 1, 'noob_protection_time' => 5000, 'noob_protection_multi' => 5, 'noob_inactives' => 0, 'rebuild_protection' => 0, 'noob_protection_outlaw' => 0]);
-        $small = ['id' => 1, 'banaday' => 0, 'onlinetime' => time(), 'total_points' => 100, 'rebuild_protection' => 0, 'rebuild_protection_attackers' => null, 'outlaw_time' => 0];
+        $this->setUniverseConfig([
+            'noob_protection'        => 1,
+            'noob_protection_time'   => 5000,
+            'noob_protection_multi'  => 5,
+            'noob_inactives'         => 0,
+            'rebuild_protection'     => 0,
+            'noob_protection_outlaw' => 0,
+        ]);
+        $small = [
+            'id'                           => 1,
+            'banaday'                      => 0,
+            'onlinetime'                   => time(),
+            'total_points'                 => 100,
+            'rebuild_protection'           => 0,
+            'rebuild_protection_attackers' => null,
+            'outlaw_time'                  => 0,
+        ];
         $big = ['id' => 2, 'total_points' => 100000] + $small;
 
         $this->assertSame(['NoobPlayer' => true, 'StrongPlayer' => false], $this->protection()->checkNoobProtection($big, $small));
         $this->assertSame(['NoobPlayer' => false, 'StrongPlayer' => true], $this->protection()->checkNoobProtection($small, $big));
         $this->assertSame(['NoobPlayer' => false, 'StrongPlayer' => false], $this->protection()->checkNoobProtection($small, $small + ['total_points' => 200]));
-        $this->assertSame(['banned', 'noob'], $this->protection()->userStatus(['banaday' => time() + 1000], ['NoobPlayer' => true, 'StrongPlayer' => false]));
+        $this->assertSame(['banned', 'noob'], $this->protection()->userStatus(['banaday' => time() + 1000], [
+            'NoobPlayer'   => true,
+            'StrongPlayer' => false,
+        ]));
     }
 
     public function testDeletePlayerRemovesOwnedRows(): void
@@ -157,7 +178,10 @@ final class PlayerLifecycleTest extends GameTestCase
         $userId = (int) $user['id'];
         $otherId = (int) $other['id'];
         foreach ([[$userId, $otherId], [$otherId, $userId], [$otherId, $otherId + 1000]] as [$blocking, $blocked]) {
-            $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% SET blocking_user = :a, blocked_user = :b;', [':a' => $blocking, ':b' => $blocked]);
+            $this->db->insert('INSERT INTO %%USERS_BLOCKLIST%% SET blocking_user = :a, blocked_user = :b;', [
+                ':a' => $blocking,
+                ':b' => $blocked,
+            ]);
         }
 
         $this->assertTrue($this->deletion()->deletePlayer($userId));

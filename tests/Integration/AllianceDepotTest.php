@@ -48,24 +48,24 @@ final class AllianceDepotTest extends GameTestCase
     {
         $now = $this->state->runtime->timestamp;
         $row = $override + [
-            'universe' => 1,
-            'mission' => Mission::Hold->value,
-            'owner' => $owner['id'],
+            'universe'     => 1,
+            'mission'      => Mission::Hold->value,
+            'owner'        => $owner['id'],
             'target_owner' => $planet['id_owner'],
-            'ship_amount' => 10,
-            'ships' => $ships,
-            'start_ships' => $ships,
-            'start_time' => $now - 7200,
+            'ship_amount'  => 10,
+            'ships'        => $ships,
+            'start_ships'  => $ships,
+            'start_time'   => $now - 7200,
             'arrival_time' => $now - 3600,
-            'stay_time' => $now + $stayLeft,
-            'return_time' => $now + $stayLeft + 3600,
-            'start_id' => $owner['id'],
-            'end_id' => $planet['id'],
-            'end_galaxy' => $planet['galaxy'],
-            'end_system' => $planet['system'],
-            'end_planet' => $planet['planet'],
-            'end_type' => 1,
-            'status' => FLEET_HOLD,
+            'stay_time'    => $now + $stayLeft,
+            'return_time'  => $now + $stayLeft + 3600,
+            'start_id'     => $owner['id'],
+            'end_id'       => $planet['id'],
+            'end_galaxy'   => $planet['galaxy'],
+            'end_system'   => $planet['system'],
+            'end_planet'   => $planet['planet'],
+            'end_type'     => 1,
+            'status'       => FLEET_HOLD,
         ];
         $columns = array_keys($row);
         $this->db->insert(
@@ -75,7 +75,7 @@ final class AllianceDepotTest extends GameTestCase
         $id = (int) $this->db->lastInsertId();
         $this->fleetIds[] = $id;
         $this->db->insert('INSERT INTO %%FLEETS_EVENT%% (`fleetID`, `time`, `universe`, `lock`) VALUES (:id, :time, 1, :lock);', [
-            ':id' => $id,
+            ':id'   => $id,
             ':time' => $row['stay_time'],
             ':lock' => $eventLock === null ? null : 'token',
         ]);
@@ -92,7 +92,10 @@ final class AllianceDepotTest extends GameTestCase
     /** @return array{0: array<string, mixed>, 1: array<string, mixed>, 2: array<string, mixed>} depot owner, depot planet, fleet owner */
     private function scenario(int $level = 3, int $deuterium = 1000): array
     {
-        [$owner, $planet] = $this->createPlayer([], ['ally_deposit' => $level, 'deuterium' => $deuterium]);
+        [$owner, $planet] = $this->createPlayer([], [
+            'ally_deposit' => $level,
+            'deuterium'    => $deuterium,
+        ]);
         [$guest] = $this->createPlayer();
 
         return [$owner, $planet, $guest];
@@ -112,14 +115,14 @@ final class AllianceDepotTest extends GameTestCase
     public static function hourlyCosts(): array
     {
         return [
-            'nothing' => ['', 0],
-            '10 small cargo (consumption 10 each)' => ['202,10', 10],
-            'one small cargo rounds up' => ['202,1', 1],
-            '3 small cargo' => ['202,3', 3],
-            'light fighter 20 each' => ['204,1', 2],
-            'sum of several types' => ['202,10;203,4;204,5', 40],
+            'nothing'                                                   => ['', 0],
+            '10 small cargo (consumption 10 each)'                      => ['202,10', 10],
+            'one small cargo rounds up'                                 => ['202,1', 1],
+            '3 small cargo'                                             => ['202,3', 3],
+            'light fighter 20 each'                                     => ['204,1', 2],
+            'sum of several types'                                      => ['202,10;203,4;204,5', 40],
             'impulse ship uses its own drive: 7 heavy fighters 75 each' => ['205,7', 53],
-            'hyperspace ship: one death star 1' => ['214,1', 1],
+            'hyperspace ship: one death star 1'                         => ['214,1', 1],
         ];
     }
 
@@ -138,7 +141,11 @@ final class AllianceDepotTest extends GameTestCase
 
         $result = $this->depot()->extend((int) $planet['id'], (int) $owner['id'], $id, 2);
 
-        $this->assertSame(['hours' => 2, 'cost' => 20, 'fleetOwner' => (int) $guest['id']], ['hours' => $result['hours'], 'cost' => $result['cost'], 'fleetOwner' => $result['fleetOwner']]);
+        $this->assertSame(['hours' => 2, 'cost' => 20, 'fleetOwner' => (int) $guest['id']], [
+            'hours'      => $result['hours'],
+            'cost'       => $result['cost'],
+            'fleetOwner' => $result['fleetOwner'],
+        ]);
         $fleet = $this->fleet($id);
         $this->assertSame($now + 3600 + 7200, (int) $fleet['stay_time']);
         $this->assertSame($now + 7200 + 7200, (int) $fleet['return_time']);

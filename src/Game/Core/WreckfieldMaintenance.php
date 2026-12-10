@@ -18,9 +18,9 @@ class WreckfieldMaintenance
     private $repairJobWreckfield = null;
 
     public function __construct(
-        protected \App\Game\Core\Database $db,
+        protected \App\Game\Core\Database       $db,
         protected \App\Game\Core\ConfigRegistry $configs,
-        protected \App\Game\Core\Singleton $state,
+        protected \App\Game\Core\Singleton      $state,
     ) {}
 
     /**
@@ -56,9 +56,9 @@ class WreckfieldMaintenance
                     $builded[$elementID] = 0;
                 }
 
-                $repaired[$elementID]           += $amount;
-                $builded[$elementID]            += $amount;
-                $planet[$elements->column($elementID)]  += $amount;
+                $repaired[$elementID] += $amount;
+                $builded[$elementID] += $amount;
+                $planet[$elements->column($elementID)] += $amount;
             }
 
             $sql = "UPDATE %%PLANET_WRECKFIELD%% SET `repair_order` = '', `repair_order_start` = 0, `repair_order_end` = 0

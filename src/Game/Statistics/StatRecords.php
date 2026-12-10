@@ -17,10 +17,10 @@ class StatRecords
      * @param array<int, ElementCatalog>               $catalogs  universe => game data of that universe
      */
     public function __construct(
-        private readonly Database $db,
+        private readonly Database       $db,
         private readonly ConfigRegistry $configs,
-        private readonly array $universes,
-        private readonly array $catalogs,
+        private readonly array          $universes,
+        private readonly array          $catalogs,
     ) {}
 
     /**

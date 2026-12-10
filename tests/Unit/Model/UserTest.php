@@ -13,29 +13,34 @@ use PHPUnit\Framework\TestCase;
  */
 final class UserTest extends TestCase
 {
-    private const RESOURCE = [106 => 'spy_tech', 108 => 'computer_tech', 118 => 'hyperspace_motor_tech', 901 => 'metal'];
+    private const RESOURCE = [
+        106 => 'spy_tech',
+        108 => 'computer_tech',
+        118 => 'hyperspace_motor_tech',
+        901 => 'metal',
+    ];
 
     public function testMapsAndCastsTheStateArray(): void
     {
         $user = User::fromState([
-            'id' => '7',
-            'username' => 'neo',
-            'universe' => '1',
-            'authlevel' => '2',
-            'id_planet' => '70',
-            'galaxy' => '3',
-            'system' => '120',
-            'planet' => '8',
-            'onlinetime' => '1000',
-            'ally_id' => '4',
-            'urlaubs_modus' => '1',
-            'banaday' => '5000',
-            'rebuild_protection' => '900',
+            'id'                           => '7',
+            'username'                     => 'neo',
+            'universe'                     => '1',
+            'authlevel'                    => '2',
+            'id_planet'                    => '70',
+            'galaxy'                       => '3',
+            'system'                       => '120',
+            'planet'                       => '8',
+            'onlinetime'                   => '1000',
+            'ally_id'                      => '4',
+            'urlaubs_modus'                => '1',
+            'banaday'                      => '5000',
+            'rebuild_protection'           => '900',
             'rebuild_protection_attackers' => null,
-            'total_points' => '12345',
-            'b_tech' => '777',
-            'spy_tech' => '5',
-            'computer_tech' => 3,
+            'total_points'                 => '12345',
+            'b_tech'                       => '777',
+            'spy_tech'                     => '5',
+            'computer_tech'                => 3,
         ], self::RESOURCE);
 
         $this->assertSame(7, $user->id);
@@ -71,7 +76,10 @@ final class UserTest extends TestCase
 
     public function testFactorsAndFlags(): void
     {
-        $user = User::fromState(['banaday' => 100, 'onlinetime' => 50, 'factor' => ['FlyTime' => '-0.1', 'Attack' => 0]], self::RESOURCE);
+        $user = User::fromState(['banaday' => 100, 'onlinetime' => 50, 'factor' => [
+            'FlyTime' => '-0.1',
+            'Attack'  => 0,
+        ]], self::RESOURCE);
 
         $this->assertSame(-0.1, $user->factor('FlyTime'));
         $this->assertSame(0.0, $user->factor('Attack'));

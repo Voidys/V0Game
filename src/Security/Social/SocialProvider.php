@@ -28,10 +28,10 @@ final readonly class SocialProvider
     public static function catalog(): array
     {
         return [
-            'discord' => new self('discord', 'Discord', 'https://discord.com/oauth2/authorize', 'https://discord.com/api/oauth2/token', 'identify email', 'discord', 'https://discord.com/developers/applications'),
+            'discord'  => new self('discord', 'Discord', 'https://discord.com/oauth2/authorize', 'https://discord.com/api/oauth2/token', 'identify email', 'discord', 'https://discord.com/developers/applications'),
             'facebook' => new self('facebook', 'Facebook', 'https://www.facebook.com/v19.0/dialog/oauth', 'https://graph.facebook.com/v19.0/oauth/access_token', 'email public_profile', 'facebook', 'https://developers.facebook.com/apps/'),
-            'github' => new self('github', 'GitHub', 'https://github.com/login/oauth/authorize', 'https://github.com/login/oauth/access_token', 'read:user user:email', 'github', 'https://github.com/settings/developers'),
-            'google' => new self('google', 'Google', 'https://accounts.google.com/o/oauth2/v2/auth', 'https://oauth2.googleapis.com/token', 'openid email profile', 'globe', 'https://console.cloud.google.com/apis/credentials'),
+            'github'   => new self('github', 'GitHub', 'https://github.com/login/oauth/authorize', 'https://github.com/login/oauth/access_token', 'read:user user:email', 'github', 'https://github.com/settings/developers'),
+            'google'   => new self('google', 'Google', 'https://accounts.google.com/o/oauth2/v2/auth', 'https://oauth2.googleapis.com/token', 'openid email profile', 'globe', 'https://console.cloud.google.com/apis/credentials'),
         ];
     }
 

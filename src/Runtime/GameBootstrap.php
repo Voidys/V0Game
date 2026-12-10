@@ -27,12 +27,12 @@ final class GameBootstrap
     use \App\Game\Core\GameUtilities;
 
     public function __construct(
-        private \App\Game\Core\Database $db,
-        private \App\Game\Core\ConfigRegistry $configs,
-        private \App\Game\Core\Singleton $state,
+        private \App\Game\Core\Database           $db,
+        private \App\Game\Core\ConfigRegistry     $configs,
+        private \App\Game\Core\Singleton          $state,
         private \App\Game\Core\FlyingFleetHandler $fleetHandler,
-        private \App\Game\Core\ErrorReporter $errorReporter,
-        private \App\Security\GameAuth $auth,
+        private \App\Game\Core\ErrorReporter      $errorReporter,
+        private \App\Security\GameAuth            $auth,
     ) {}
 
     /**
@@ -66,7 +66,7 @@ final class GameBootstrap
         // runtime data lives in var/ (game caches in var/game/, sessions shared with Symfony in var/sessions/)
         $this->ensureRuntimeDirs();
 
-        $THEME      = new Theme();
+        $THEME = new Theme();
         $this->state->THEME = $THEME;
 
         if ($this->state->runtime->mode === 'INSTALL') {
@@ -118,7 +118,7 @@ final class GameBootstrap
         if ($this->state->runtime->mode === 'INGAME' || $this->state->runtime->mode === 'ADMIN' || $this->state->runtime->mode === 'CRON') {
             $LNG = $this->bootPlayerMode($THEME);
         } elseif ($this->state->runtime->mode === 'LOGIN') {
-            $LNG    = new Language($this->configs);
+            $LNG = new Language($this->configs);
             $this->state->LNG = $LNG;
             $LNG->includeData(['L18N', 'INGAME', 'PUBLIC', 'CUSTOM']);
         } elseif ($this->state->runtime->mode === 'ACCOUNT' && $this->auth->accountId() === 0 && $this->state->request?->attributes->get('_page') === 'board') {
@@ -171,7 +171,7 @@ final class GameBootstrap
     {
         $raportWithoutSession = $this->auth->account() === null && $this->state->request?->attributes->get('_route') === 'game_raport_show' && $this->state->runtime->mode === 'INGAME';
         // a battle report link without login needs no game session (and so sets no cookie: the page is publicly cacheable)
-        $session    = $raportWithoutSession ? null : $this->sessions()->load();
+        $session = $raportWithoutSession ? null : $this->sessions()->load();
 
         if (!$raportWithoutSession) {
             $this->syncGameSession($session);
@@ -186,7 +186,7 @@ final class GameBootstrap
             $this->loadSessionUser($session);
         }
 
-        $LNG    = new Language($this->configs, $this->state->USER['lang']);
+        $LNG = new Language($this->configs, $this->state->USER['lang']);
         $this->state->LNG = $LNG;
         if ($lean !== []) {
             $this->state->completeLean = $this->leanCompletion($session, $LNG, $raportWithoutSession);
@@ -267,9 +267,9 @@ final class GameBootstrap
      */
     private function loadSessionUser(\App\Game\Core\Session $session): void
     {
-        $db     = $this->db;
+        $db = $this->db;
 
-        $sql    = "SELECT
+        $sql = "SELECT
     	u.*, us.*, s.total_points, s.total_rank,
     	COUNT(um.message_id) as messages,
         CASE
@@ -285,11 +285,11 @@ final class GameBootstrap
     	WHERE u.id = :userId
     	GROUP BY um.user_id;";
 
-        $this->state->USER   = $db->selectSingle($sql, [
-            ':statTypeUser'     => 1,
-            ':unread'           => 1,
-            ':userId'           => $session->userId,
-            ':accountId'        => $this->auth->accountId(),
+        $this->state->USER = $db->selectSingle($sql, [
+            ':statTypeUser' => 1,
+            ':unread'       => 1,
+            ':userId'       => $session->userId,
+            ':accountId'    => $this->auth->accountId(),
         ]);
 
         if (empty($this->state->USER)) {
@@ -301,7 +301,7 @@ final class GameBootstrap
                 if ((int) $this->state->USER['bana'] !== 0 || (int) $this->state->USER['banaday'] !== 0) {
                     $sql = "UPDATE %%USERS%% SET bana = 0, banaday = 0 WHERE id = :userId";
                     $db->update($sql, [
-                        ':userId'   => $session->userId,
+                        ':userId' => $session->userId,
                     ]);
                 }
                 $this->state->USER['bana'] = 0;
@@ -318,7 +318,7 @@ final class GameBootstrap
      */
     private function gateBannedUser(Language $LNG, $config): void
     {
-        $db     = $this->db;
+        $db = $this->db;
 
         $banUntil = (int) $this->state->USER['banaday'];
         $reason = null;
@@ -342,7 +342,10 @@ final class GameBootstrap
             } elseif ($accountRow === null) {
                 $account = $db->selectSingle(
                     'SELECT a.`banaday`, b.`theme` FROM %%ACCOUNTS%% a LEFT JOIN %%ACCOUNTS_BANNED%% b ON b.`account_id` = a.`id` WHERE a.`id` = :accountId AND a.`bana` = 1 AND a.`banaday` > :now;',
-                    [':accountId' => $this->auth->accountId(), ':now' => $this->state->runtime->timestamp],
+                    [
+                        ':accountId' => $this->auth->accountId(),
+                        ':now'       => $this->state->runtime->timestamp,
+                    ],
                 );
                 if (!empty($account)) {
                     $banned = true;
@@ -368,7 +371,7 @@ final class GameBootstrap
      */
     private function loadModeContext(\App\Game\Core\Session $session, Language $LNG): void
     {
-        $db     = $this->db;
+        $db = $this->db;
 
         if ($this->state->runtime->mode === 'INGAME') {
             $universeAmount = count($this->universe()->availableUniverses());
@@ -385,13 +388,13 @@ final class GameBootstrap
 
             $session->selectActivePlanet();
 
-            $sql    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
+            $sql = "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
             $this->state->PLANET = $db->selectSingle($sql, [
                 ':planetId' => $session->planetId,
             ]);
 
             if (empty($this->state->PLANET) || !empty($this->state->PLANET['destruyed'])) {
-                $sql    = "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
+                $sql = "SELECT * FROM %%PLANETS%% WHERE id = :planetId;";
                 $this->state->PLANET = $db->selectSingle($sql, [
                     ':planetId' => $this->state->USER['id_planet'],
                 ]);
@@ -403,11 +406,11 @@ final class GameBootstrap
                 $session->planetId = $this->state->USER['id_planet'];
             }
 
-            $this->state->USER['PLANETS']    = $this->planetQueries()->getPlanets($this->state->USER);
+            $this->state->USER['PLANETS'] = $this->planetQueries()->getPlanets($this->state->USER);
         } elseif ($this->state->runtime->mode === 'ADMIN') {
             error_reporting(E_ERROR | E_WARNING | E_PARSE);
 
-            $this->state->USER['rights']     = StoredData::tryDecode($this->state->USER['rights']);
+            $this->state->USER['rights'] = StoredData::tryDecode($this->state->USER['rights']);
             $LNG->includeData(['ADMIN', 'CUSTOM']);
         }
     }
@@ -440,7 +443,7 @@ final class GameBootstrap
      */
     private function logAnalytics(): void
     {
-        $db     = $this->db;
+        $db = $this->db;
 
         if (isset($this->state->USER['enable_analytics']) && $this->state->USER['enable_analytics'] == 1) {
             $sql = 'INSERT INTO %%USERS_ANALYTICS%% (`userID`, `onlinetime`, `url`)
@@ -461,18 +464,18 @@ final class GameBootstrap
      */
     private function bootAccount(Theme $THEME): Language
     {
-        $sql    = "SELECT * FROM %%ACCOUNTS%% WHERE id = :id;";
-        $db     = $this->db;
-        $session    = $this->sessions()->load();
+        $sql = "SELECT * FROM %%ACCOUNTS%% WHERE id = :id;";
+        $db = $this->db;
+        $session = $this->sessions()->load();
         $this->syncGameSession($session);
-        $this->state->ACCOUNT   = $db->selectSingle($sql, [
-            ':id'           => $this->auth->accountId(),
+        $this->state->ACCOUNT = $db->selectSingle($sql, [
+            ':id' => $this->auth->accountId(),
         ]);
         if (empty($this->state->ACCOUNT)) {
             $this->auth->logout();
             $this->http()->redirectTo('./?code=3');
         }
-        $LNG    = new Language($this->configs, $this->state->ACCOUNT['lang']);
+        $LNG = new Language($this->configs, $this->state->ACCOUNT['lang']);
         $this->state->LNG = $LNG;
         $LNG->includeData(['L18N', 'INGAME', 'TECH', 'CUSTOM']);
         if (!empty($this->state->ACCOUNT['dpath'])) {
@@ -507,16 +510,16 @@ final class GameBootstrap
         $LNG->includeData(['L18N', 'INGAME', 'PUBLIC', 'TECH', 'CUSTOM']);
         $this->state->LNG = $LNG;
         $this->state->ACCOUNT = [
-            'id' => 0,
-            'guest' => true,
-            'accountname' => '',
-            'authlevel' => AuthLevel::User->value,
-            'lang' => $LNG->getLanguage(),
-            'timezone' => $this->configs->get()->timezone,
+            'id'           => 0,
+            'guest'        => true,
+            'accountname'  => '',
+            'authlevel'    => AuthLevel::User->value,
+            'lang'         => $LNG->getLanguage(),
+            'timezone'     => $this->configs->get()->timezone,
             'db_deaktjava' => 0,
-            'bana' => 0,
+            'bana'         => 0,
             'signalColors' => $this->playerLookup()->player_signal_colors(),
-            'colors' => $this->playerLookup()->player_colors(),
+            'colors'       => $this->playerLookup()->player_colors(),
         ];
     }
 

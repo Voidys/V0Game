@@ -38,11 +38,11 @@ class HallOfFameController extends AbstractAdminController
         $this->session()->remove('hof_flash');
 
         return $this->render('admin/HallOfFamePage.html.twig', [
-            'hofUni' => $uni,
-            'hofExists' => $doc !== null,
+            'hofUni'     => $uni,
+            'hofExists'  => $doc !== null,
             'hofEntries' => $doc !== null ? HallOfFame::countEntries($doc) : 0,
             'hofUpdated' => $doc !== null ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], $doc['updated_at'], $this->state->USER['timezone']) : '',
-            'hofFlash' => is_array($flash) ? $flash : null,
+            'hofFlash'   => is_array($flash) ? $flash : null,
         ]);
     }
 
@@ -57,7 +57,7 @@ class HallOfFameController extends AbstractAdminController
         }
 
         return new Response($json, Response::HTTP_OK, [
-            'Content-Type' => 'application/json; charset=utf-8',
+            'Content-Type'        => 'application/json; charset=utf-8',
             'Content-Disposition' => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_ATTACHMENT, 'hall-of-fame-uni' . $uni . '.json'),
         ]);
     }

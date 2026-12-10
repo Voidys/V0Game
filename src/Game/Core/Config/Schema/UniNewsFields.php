@@ -20,16 +20,16 @@ final class UniNewsFields
         return [
             'news' => [
                 'overview_news_frame' => [
-                    'type' => ConfigFieldSchema::TYPE_CHECKBOX,
+                    'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
                     'transform' => 'bool',
-                    'default' => true,
+                    'default'   => true,
                 ],
                 'overview_news_text' => [
-                    'type' => ConfigFieldSchema::TYPE_TEXTAREA,
-                    'cols' => 80,
-                    'rows' => 5,
+                    'type'      => ConfigFieldSchema::TYPE_TEXTAREA,
+                    'cols'      => 80,
+                    'rows'      => 5,
                     'transform' => 'string',
-                    'default' => $LNG['sql_welcome'],
+                    'default'   => $LNG['sql_welcome'],
                 ],
             ],
         ];
