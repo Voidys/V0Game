@@ -6,6 +6,26 @@ import { visit } from '../../app/page.js';
 const CATEGORY_KEY = 'messages.lastCategory';
 const OPEN_ALL_KEY = 'messages.openAllWithoutCategory';
 const REMEMBER_CATEGORY_KEY = 'messages.rememberLastCategory';
+const SPY_COLLAPSE_KEY = 'messages.spyCollapsed';
+
+/** Per-report collapsed flags (message id => boolean), stored locally so each report keeps its own state. */
+const readSpyStates = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem(SPY_COLLAPSE_KEY) ?? '{}');
+    return value && typeof value === 'object' ? value : {};
+  } catch {
+    return {};
+  }
+};
+
+/** Stores the collapsed flag of one spy report locally. */
+const saveSpyState = (messageId, collapse) => {
+  try {
+    localStorage.setItem(SPY_COLLAPSE_KEY, JSON.stringify({ ...readSpyStates(), [String(messageId)]: Boolean(collapse) }));
+  } catch {
+    /* storage unavailable: the report still toggles for this page */
+  }
+};
 
 /** Stores the shown category id in localStorage (numeric ids only). */
 const rememberCategory = (category) => {
@@ -105,7 +125,18 @@ export const initBulkActions = () => {
       }
     });
   }
+  applySavedSpyStates();
   syncToggleAllButtons();
+};
+
+/** Applies locally remembered per-report collapse states over the server-rendered default. */
+const applySavedSpyStates = () => {
+  const states = readSpyStates();
+  for (const [id, collapse] of Object.entries(states)) {
+    if (document.getElementById(`msgcontent_${id}`)) {
+      setSpyReportState(id, Boolean(collapse));
+    }
+  }
 };
 
 /** Layout touches of the message list (phones: collapsible tools, active category scroll, edge fades) and duplicate checkbox sync. */
@@ -216,7 +247,9 @@ const setSpyReportState = (messageId, collapse, collapseUrl = '', expandUrl = ''
 export const toggleSpyReport = (messageId, collapseUrl, expandUrl) => {
   const content = document.getElementById(`msgcontent_${messageId}`);
   if (!content) return;
-  setSpyReportState(messageId, content.style.display !== 'none', collapseUrl, expandUrl);
+  const collapse = content.style.display !== 'none';
+  setSpyReportState(messageId, collapse, collapseUrl, expandUrl);
+  saveSpyState(messageId, collapse);
   syncToggleAllButtons();
 };
 
@@ -227,6 +260,7 @@ export const toggleAllSpyReports = () => {
   const anyCollapsed = ids.some((id) => document.getElementById(`msgcontent_${id}`)?.style.display === 'none');
   for (const id of ids) {
     setSpyReportState(id, !anyCollapsed);
+    saveSpyState(id, !anyCollapsed);
   }
   syncToggleAllButtons();
 };
