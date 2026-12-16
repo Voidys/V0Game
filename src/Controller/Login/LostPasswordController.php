@@ -137,6 +137,8 @@ class LostPasswordController extends AbstractLoginController
             ':accountID'   => $accountID,
             ':newPassword' => $this->accountUtil()->cryptPassword($newPassword),
         ]);
+        // API tokens, push subscriptions and social links of the account end with the old password
+        (new \App\Security\CredentialRevocation($db))->revokeAllOfAccount((int) $accountID);
 
         return $newPassword;
     }

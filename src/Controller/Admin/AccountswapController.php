@@ -81,6 +81,11 @@ class AccountswapController extends AbstractAdminController
             ':a2' => $acc2['account_id'],
         ]);
 
+        // tokens and push subscriptions of a moved player belong to the former account owner
+        $revocation = new \App\Security\CredentialRevocation($db);
+        $revocation->revokeOfPlayer((int) $user1);
+        $revocation->revokeOfPlayer((int) $user2);
+
         return $this->messageResponse($LNG['ac_swap_success'], $this->router->generate('admin_account_swap_show'));
     }
 }

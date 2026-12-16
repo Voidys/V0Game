@@ -178,6 +178,8 @@ socialConnected: Ligado
 socialConnectedAs: Ligado (%s)
 socialNotConnected: Não ligado
 socialConnect: Ligar
+socialReauthFailed: "Enter your current password to connect a service."
+socialConnectPassword: "Current password"
 socialDisconnect: Desligar
 socialLinked: O serviço está agora ligado à tua conta.
 socialUnlinked: O serviço foi desligado.

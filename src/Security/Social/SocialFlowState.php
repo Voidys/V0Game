@@ -20,6 +20,8 @@ final class SocialFlowState
 {
     public const REQUEST_KEY = 'social_oauth';
     public const PENDING_KEY = 'social_pending';
+    public const REAUTH_KEY = 'social_link_reauth';
+    public const REAUTH_MAX_AGE = 600;
     public const REQUEST_MAX_AGE = 600;
     public const PENDING_MAX_AGE = 900;
 
@@ -67,6 +69,21 @@ final class SocialFlowState
             'verifier' => $stored['verifier'],
             'intent'   => ($stored['intent'] ?? '') === 'link' ? 'link' : 'login',
         ];
+    }
+
+    /** Remembers that the logged-in person just proved the account password (allows one link start within 10 minutes). */
+    public function markReauthenticated(SessionInterface $session, int $now): void
+    {
+        $session->set(self::REAUTH_KEY, $now);
+    }
+
+    /** Takes the re-authentication mark out of the session (single use); true when it was set less than 10 minutes ago. */
+    public function consumeReauthentication(SessionInterface $session, int $now): bool
+    {
+        $at = $session->remove(self::REAUTH_KEY);
+        $age = is_int($at) ? $now - $at : -1;
+
+        return $age >= 0 && $age <= self::REAUTH_MAX_AGE;
     }
 
     /** Keeps the identity for the next step (replaces an earlier pending one). */

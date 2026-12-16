@@ -11,6 +11,7 @@ namespace App\Controller\Account;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\Theme;
 use App\Routing\GameRoute;
+use App\Security\CredentialRevocation;
 use App\Security\PasswordSupport;
 use App\Security\Social\SocialAccounts;
 use App\Security\Social\SocialProvider;
@@ -26,6 +27,7 @@ class AccountSettingsController extends AbstractAccountController
         'unlinked' => ['socialUnlinked', 'success'],
         'taken'    => ['socialErrorTaken', 'danger'],
         'last'     => ['socialLastMethod', 'danger'],
+        'reauth'   => ['socialReauthFailed', 'danger'],
     ];
 
     private SocialSettings $socialSettings;
@@ -81,7 +83,7 @@ class AccountSettingsController extends AbstractAccountController
 
     /**
      * "Connected services": a row per provider that is switched on or still linked to the account (so a switched-off provider
-     * can be disconnected): link data, the URL that connects it (intent=link) and whether disconnecting is allowed. The last
+     * can be disconnected): link data, the URL that starts connecting it (POST, with the password for accounts that have one) and whether disconnecting is allowed. The last
      * login method cannot be removed from an account without a usable password.
      *
      * @return list<array<string, mixed>>
@@ -89,7 +91,8 @@ class AccountSettingsController extends AbstractAccountController
     private function socialConnections(int $accountId): array
     {
         $links = $this->social->linksOf($accountId);
-        $canRemove = $this->social->hasUsablePassword($accountId) || count($links) > 1;
+        $needsPassword = $this->social->hasUsablePassword($accountId);
+        $canRemove = $needsPassword || count($links) > 1;
         $rows = [];
         foreach (SocialProvider::catalog() as $provider) {
             $enabled = $this->socialSettings->isUsable($provider->id);
@@ -97,15 +100,13 @@ class AccountSettingsController extends AbstractAccountController
                 continue;
             }
             $rows[] = [
-                'id'         => $provider->id,
-                'label'      => $provider->label,
-                'icon'       => $provider->icon,
-                'connected'  => isset($links[$provider->id]),
-                'email'      => $links[$provider->id]['email'] ?? null,
-                'connectUrl' => $enabled ? $this->router->generate('login_social_start', [
-                    'provider' => $provider->id,
-                    'intent'   => 'link',
-                ]) : null,
+                'id'            => $provider->id,
+                'label'         => $provider->label,
+                'icon'          => $provider->icon,
+                'connected'     => isset($links[$provider->id]),
+                'email'         => $links[$provider->id]['email'] ?? null,
+                'connectUrl'    => $enabled ? $this->router->generate('account_social_connect', ['provider' => $provider->id]) : null,
+                'needsPassword' => $needsPassword,
                 'disconnectUrl' => $this->router->generate('account_social_disconnect', ['provider' => $provider->id]),
                 'canDisconnect' => $canRemove,
             ];
@@ -119,8 +120,8 @@ class AccountSettingsController extends AbstractAccountController
      * email, language, theme, timezone (language/theme must be among the offered ones, otherwise the current is kept).
      * A new password needs the current one and matching repetitions; it revokes all sessions of the account and logs it out.
      * A changed e-mail needs the current password, a valid address that is not used by another account or pending
-     * registration; it is stored with `setmail` = now + 7 days (change period) and a notification mail is sent to the old
-     * address (email_2). Language, theme and timezone are always written. Ends with a message page.
+     * registration; it replaces both `email` and `email_2` (the address password recovery uses) and a notification mail is
+     * sent to the old address. Language, theme and timezone are always written. Ends with a message page.
      */
     #[GameRoute('account', 'account/settings', 'accountSettings', 'send', ['POST'])]
     public function send(): Response
@@ -240,6 +241,8 @@ class AccountSettingsController extends AbstractAccountController
             $db->update('UPDATE %%LOSTPASSWORD%% SET hasChanged = 1 WHERE accountID = :accountID AND hasChanged = 0;', [':accountID' => $this->state->ACCOUNT['id']]);
             // the new password ends every session of the account, this one included
             $this->sessions()->revokeAccountSessions((int) $this->state->ACCOUNT['id']);
+            // API tokens, push subscriptions and social links do not survive a password change either
+            (new CredentialRevocation($db))->revokeAllOfAccount((int) $this->state->ACCOUNT['id']);
             $this->state->auth->logout();
         }
 
@@ -249,7 +252,7 @@ class AccountSettingsController extends AbstractAccountController
     /**
      * Changes the e-mail address when it differs from the current one: needs the current password, a valid address that
      * no other account or pending registration uses (each failure ends with a message page), stores it with
-     * `setmail` = now + 7 days and notifies the old address (email_2).
+     * as `email` and `email_2` and notifies the old address.
      *
      * @return Response|null the message page of a refused change
      */
@@ -302,16 +305,15 @@ class AccountSettingsController extends AbstractAccountController
         return null;
     }
 
-    /** Stores the new e-mail address (change period 7 days) and notifies the old address. */
+    /** Stores the new e-mail address (login and recovery address alike) and notifies the old address. */
     private function storeNewEmail(mixed $email): void
     {
         $LNG = $this->state->LNG;
         $db = $this->db;
 
-        $sql = "UPDATE %%ACCOUNTS%% SET email = :email, setmail = :time WHERE id = :userID;";
+        $sql = "UPDATE %%ACCOUNTS%% SET email = :email, email_2 = :email WHERE id = :userID;";
         $db->update($sql, [
             ':email'  => $email,
-            ':time'   => ($this->state->runtime->timestamp + 604800),
             ':userID' => $this->state->ACCOUNT['id'],
         ]);
 

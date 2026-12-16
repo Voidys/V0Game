@@ -49,7 +49,10 @@
             {% endif %}
           {% else %}
             <span class="acc-social__state">{{ LNG.socialNotConnected }}</span>
-            <a class="btn btn--primary" href="{{ row.connectUrl }}" rel="nofollow">{{ LNG.socialConnect }}</a>
+            <form action="{{ row.connectUrl }}" method="post">{{ csrf_field() }}
+              {% if row.needsPassword %}<input type="password" name="password" required autocomplete="current-password" placeholder="{{ LNG.socialConnectPassword }}">{% endif %}
+              <button type="submit" class="btn btn--primary">{{ LNG.socialConnect }}</button>
+            </form>
           {% endif %}
         </li>
       {% endfor %}

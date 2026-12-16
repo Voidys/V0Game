@@ -368,6 +368,8 @@ class PlayerDeletion
     /** Removes the link between the player and its account. */
     private function unlinkAccount(int $userId): void
     {
+        (new \App\Security\CredentialRevocation($this->db))->deleteOfPlayer($userId);
+
         $sql = 'DELETE FROM %%ACCOUNTS_TO_USERS%% WHERE `user_id` = :userId;';
         $this->db->delete($sql, [
             ':userId' => $userId,
