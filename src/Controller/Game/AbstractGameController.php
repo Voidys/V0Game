@@ -99,15 +99,19 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
     /**
      * Runs before every in-game page. Full page loads (not XHR) lock the player row and then the current planet row (always in that
      * order, like research, empire and fleet code, to avoid deadlocks), recalculate the planet's resources up to now (ResourceUpdate::CalcResource,
-     * including finished queues) from the locked rows and commit. Pages that set $disableEcoSystem skip this. XHR requests only select the ajax layout.
+     * including finished queues) from the locked rows and commit. Pages that set $disableEcoSystem skip this. Safe (GET/HEAD) XHR requests
+     * only select the ajax layout; unsafe ones are settled like full page loads.
      */
     public function initialize(): void
     {
         $this->trackDevice();
-        // pages (also in XHR/fragment mode) debit and credit through it; only the recalculation below is skipped for XHR
+        // pages (also in XHR/fragment mode) debit and credit through it; only the recalculation below is skipped for safe XHR
         $this->ecoObj = new ResourceUpdate($this->db, $this->configs, $this->state);
-        if (!$this->state->runtime->ajax) {
-            $this->setWindow('full');
+        $this->setWindow($this->state->runtime->ajax ? 'ajax' : 'full');
+        // the client-controlled ajax flag only picks the layout: unsafe requests (POST etc.) always settle and lock first,
+        // otherwise actions would act on stale USER/PLANET rows (retroactive production, vacation races)
+        $settle = !$this->state->runtime->ajax || $this->state->request?->isMethodSafe() !== true;
+        if ($settle) {
             if (!$this->disableEcoSystem) {
 
                 // POST requests and every request that updates the planet keep the locked re-read (see isUntouchedView())
@@ -137,8 +141,6 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
                     $db->commit();
                 }
             }
-        } else {
-            $this->setWindow('ajax');
         }
     }
 

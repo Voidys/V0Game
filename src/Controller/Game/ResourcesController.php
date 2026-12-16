@@ -72,6 +72,8 @@ class ResourcesController extends AbstractGameController
         }
 
         $this->state->PLANET = $db->selectSingle('SELECT * FROM %%PLANETS%% WHERE id = :planetId FOR UPDATE;', [':planetId' => $this->state->PLANET['id']]);
+        // settle up to now at the old percentages first: the new ones must not apply to the elapsed time
+        [$this->state->USER, $this->state->PLANET] = $this->ecoObj->CalcResource($this->state->USER, $this->state->PLANET, true);
 
         foreach ($this->state->requestPost['prod'] as $resourceId => $Value) {
             if ($e->find((int) $resourceId) === null) {
@@ -119,6 +121,8 @@ class ResourcesController extends AbstractGameController
         );
 
         foreach ($planets as $planet) {
+            // settle every planet up to now at its old percentages before switching them
+            [$this->state->USER, $planet] = $this->ecoObj->CalcResource($this->state->USER, $planet, true);
             $productionValues = [];
             foreach ($e->ids('prod') as $prodId) {
                 $fieldName = $e->column($prodId) . '_porcent';
