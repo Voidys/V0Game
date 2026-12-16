@@ -15,7 +15,10 @@ use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 /** Rights editor and quick editor views keep the admin rank boundary (mayActOn). */
 final class AdminRankBoundaryTest extends GameTestCase
 {
-    /** @param array<string, mixed> $post */
+    /**
+     * @param array<string, mixed> $actor
+     * @param array<string, mixed> $post
+     */
     private function rights(array $actor, array $post, string $method): void
     {
         $this->state->USER = $actor;
