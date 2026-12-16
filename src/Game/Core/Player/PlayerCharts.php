@@ -51,6 +51,125 @@ class PlayerCharts
     }
 
     /**
+     * Compact points-history snapshot for server-rendered sparklines and composition bars: at most 40 samples
+     * on a logarithmic y scale, the target and the viewer's own comparison line, the net change and the latest
+     * composition by points category.
+     *
+     * @param int $targetUserId player shown
+     * @param array<string, mixed> $USER viewing user row
+     * @param int $timespan seconds of history
+     * @return array{hasData: bool, width: int, height: int, points: string, ownPoints: string, hasOwn: bool, days: int, change: float, latestTotal: float, composition: list<array{key: string, value: float, pct: float}>}
+     */
+    public function getSparkline(int $targetUserId, array $USER, int $timespan = TIME_1_MONTH): array
+    {
+        $series = $this->getChartPoints($targetUserId, $USER, $timespan)['points'];
+        $count = count($series['total']);
+        $empty = [
+            'hasData'     => false, 'width' => 160, 'height' => 36, 'points' => '', 'ownPoints' => '',
+            'hasOwn'      => false, 'days' => (int) round($timespan / TIME_24_HOURS), 'change' => 0.0,
+            'latestTotal' => 0.0, 'composition' => [],
+        ];
+        if ($count < 2) {
+            return $empty;
+        }
+
+        $indexes = $this->sampleIndexes($count, 40);
+        $target = array_map(static fn(int $index): float => (float) ($series['total'][$index] ?? 0), $indexes);
+        $own = array_map(static fn(int $index): float => (float) ($series['ownTotal'][$index] ?? 0), $indexes);
+        [$line, $ownLine, $hasOwn] = $this->sparklineLines($target, $own, (int) $USER['id'] !== $targetUserId);
+        $last = $count - 1;
+        $latestTotal = max(0.0, (float) ($series['total'][$last] ?? 0));
+
+        return array_replace($empty, [
+            'hasData'     => true,
+            'points'      => $line,
+            'ownPoints'   => $ownLine,
+            'hasOwn'      => $hasOwn,
+            'change'      => round((float) ($series['total'][$last] ?? 0) - (float) ($series['total'][0] ?? 0), 2),
+            'latestTotal' => $latestTotal,
+            'composition' => $this->sparklineComposition($series, $last, $latestTotal),
+        ]);
+    }
+
+    /**
+     * Evenly spaced history indexes including the first and last sample.
+     *
+     * @param int $count number of history points
+     * @param int $maxPoints maximum samples returned
+     * @return list<int>
+     */
+    private function sampleIndexes(int $count, int $maxPoints): array
+    {
+        if ($count <= $maxPoints) {
+            return range(0, $count - 1);
+        }
+
+        $indexes = [];
+        for ($i = 0; $i < $maxPoints; $i++) {
+            $indexes[] = (int) round($i * ($count - 1) / ($maxPoints - 1));
+        }
+
+        return array_values(array_unique($indexes));
+    }
+
+    /**
+     * SVG polyline coordinates for the target history and optionally the viewer's own line (same log scale).
+     *
+     * @param list<float> $target target totals
+     * @param list<float> $own viewer totals at the same samples
+     * @param bool $withOwn whether the own comparison line may be shown
+     * @return array{0: string, 1: string, 2: bool}
+     */
+    private function sparklineLines(array $target, array $own, bool $withOwn): array
+    {
+        $hasOwn = $withOwn && array_filter($own, static fn(float $value): bool => $value > 0) !== [];
+        $values = $hasOwn ? array_merge($target, $own) : $target;
+        $logs = array_map(static fn(float $value): float => log10(max($value, 1.0)), $values);
+        $min = min($logs);
+        $span = max($logs) - $min;
+        $points = static function (array $series) use ($min, $span): string {
+            $count = count($series);
+            $out = [];
+            foreach ($series as $index => $value) {
+                $x = $count <= 1 ? 80.0 : 2.0 + ($index * 156.0 / ($count - 1));
+                $y = $span > 1e-9 ? 33.0 - ((log10(max($value, 1.0)) - $min) / $span * 30.0) : 18.0;
+                $out[] = round($x, 1) . ',' . round($y, 1);
+            }
+
+            return implode(' ', $out);
+        };
+
+        return [$points($target), $hasOwn ? $points($own) : '', $hasOwn];
+    }
+
+    /**
+     * Shares of the latest points by category (build, tech, fleet, defence) of the target history.
+     *
+     * @param array<string, list<mixed>> $series point series from getChartPoints()
+     * @param int $last last index
+     * @param float $total total points at $last
+     * @return list<array{key: string, value: float, pct: float}>
+     */
+    private function sparklineComposition(array $series, int $last, float $total): array
+    {
+        if ($total <= 0) {
+            return [];
+        }
+
+        $composition = [];
+        foreach (['build', 'tech', 'fleet', 'defence'] as $key) {
+            $value = max(0.0, (float) ($series[$key][$last] ?? 0));
+            $composition[] = [
+                'key'   => $key,
+                'value' => $value,
+                'pct'   => round($value / $total * 100, 1),
+            ];
+        }
+
+        return $composition;
+    }
+
+    /**
      * Builds the chart point series from history rows, hiding categories the viewer lacks spy tech to see.
      *
      * @param list<array<string, mixed>> $statpoints history rows, oldest first

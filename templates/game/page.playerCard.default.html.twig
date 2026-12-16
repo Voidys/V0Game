@@ -1,4 +1,5 @@
 {% import '_macros/ui.html.twig' as ui -%}
+{% import 'game/macros.charts.html.twig' as charts -%}
 {% macro row(label, value, pct, lockText) %}
 <tr>
 	<td>{% if lockText %}<div class="tooltip1"><img src="./styles/resource/images/icons/lock.webp" height="10" width="10" alt=""><span class="tooltiptext">{{ lockText }}</span></div> {% endif %}{{ label }}</td>
@@ -34,6 +35,26 @@
 	<div class="stat"><span class="stat__label">{{ LNG.pl_points }}</span><span class="stat__value">{{ total_points }}</span></div>
 	<div class="stat"><span class="stat__label">{{ LNG.pl_range }}</span><span class="stat__value">{{ total_rank }}</span></div>
 </div>
+
+{% if pointsChart.hasData %}
+{% set changeText = (pointsChart.change > 0 ? '+' : '') ~ pretty_number(pointsChart.change) %}
+{% set pointsLabels = {build: LNG.pl_builds, tech: LNG.pl_tech, fleet: LNG.pl_fleet, defence: LNG.pl_def} %}
+<section class="panel spark-panel">
+	{{ ui.panel_head(LNG.pl_points_history) }}
+	<div class="panel__body spark-card spark-card--split">
+		<div class="spark-trend">
+			<p class="spark-trend__meta"><span class="hint">{{ LNG.format('pl_points_days', pointsChart.days) }}</span><strong class="mono {{ pointsChart.change > 0 ? 'colorPositive' : (pointsChart.change < 0 ? 'colorNegative' : 'colorNeutral') }}">{{ LNG.format('pl_points_change', changeText, pointsChart.days) }}</strong></p>
+			{{ charts.sparkline(pointsChart, LNG.format('pl_points_history_aria', pointsChart.days), id != yourid ? LNG.pl_points_own : '') }}
+		</div>
+		{% if pointsCompositionVisible %}
+		<div class="spark-composition-wrap">
+			<p class="spark-card__label">{{ LNG.pl_points_composition }}</p>
+			{{ charts.composition(pointsChart.composition, pointsLabels, LNG.pl_points_composition) }}
+		</div>
+		{% endif %}
+	</div>
+</section>
+{% endif %}
 
 <section class="panel panel--flush">
 	{{ ui.panel_head(LNG.pl_overview) }}

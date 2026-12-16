@@ -206,6 +206,29 @@
   .fleet-arrive { max-inline-size: 100%; }
   .fleet-stay { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); border-block-start: 1px solid var(--c-border); }
   .fleet-stay:has(#stay[style*="none"]) { display: none; }
+
+  /* step 2 speed plan: compact rows of time and fuel per speed step, bar length = relative fuel */
+  .speed-plan { display: grid; gap: var(--space-2); padding-block-start: var(--space-2); text-align: start; }
+  .speed-plan__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); margin: 0; font-size: var(--fs-sm); font-weight: 600; }
+  .speed-plan__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: var(--space-1) var(--space-2); }
+  .speed-step {
+    position: relative; display: grid; gap: 0.1rem; padding: var(--space-2) var(--space-2) var(--space-2) 0.55rem;
+    overflow: hidden; border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-bg-2);
+    color: var(--c-muted); text-align: start; font-size: var(--fs-xs); line-height: 1.3; cursor: pointer;
+  }
+  .speed-step::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--fuel, 0%); max-inline-size: 100%; background: var(--tint); pointer-events: none; }
+  .speed-step > * { position: relative; }
+  .speed-step:hover:not(:disabled), .speed-step:focus-visible { border-color: var(--c-accent); color: var(--c-text); }
+  .speed-step.is-selected { border-color: var(--c-accent); background: var(--tint); color: var(--c-text); }
+  .speed-step__pct { color: var(--c-text); font-weight: 700; }
+  .speed-step__fuel { color: var(--c-info); }
+  .speed-step.is-unaffordable { opacity: 0.5; cursor: not-allowed; }
+  .speed-step.is-unaffordable .speed-step__fuel { color: var(--c-negative); text-decoration: line-through; }
+  @media (max-width: 40rem) {
+    .speed-plan__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .speed-step { min-block-size: 2.75rem; }
+  }
+
   .mission-list { padding: var(--pad); }
   .fleet-alert, .fleet-warning { color: var(--c-negative); }
   .acs-split { border-block-start: 1px solid var(--c-border); }

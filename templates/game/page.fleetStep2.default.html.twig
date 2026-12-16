@@ -86,6 +86,24 @@
             </select>
           </td>
         </tr>
+        <tr class="speed-plan-row">
+          <td colspan="2">
+            <div class="speed-plan" role="group" aria-label="{{ LNG.fl_speed_plan_title|e('html_attr') }}">
+              <p class="speed-plan__head"><span>{{ LNG.fl_speed_plan_title }}</span><span class="hint">{{ LNG.fl_speed_plan_hint }}</span></p>
+              {% set maxFuel = max(speedPlan|column('fuel')|merge([1])) %}
+              <div class="speed-plan__grid">
+                {% for step, plan in speedPlan %}
+                  {% set pct = maxFuel > 0 ? (plan.fuel / maxFuel * 100)|round(0) : 0 %}
+                  <button type="button" class="speed-step{% if step == speedStep %} is-selected{% endif %}{% if not plan.affordable %} is-unaffordable{% endif %}" data-action="step2-speed-pick" data-speed-step="{{ step }}" aria-pressed="{{ step == speedStep ? 'true' : 'false' }}"{% if not plan.affordable %} disabled title="{{ LNG.fl_speed_plan_unaffordable|e('html_attr') }}"{% endif %} style="--fuel: {{ pct }}%">
+                    <span class="speed-step__pct mono">{{ step * 10 }} %</span>
+                    <span class="speed-step__time mono">{{ getRestTimeFormat(plan.duration, true) }}</span>
+                    <span class="speed-step__fuel mono">{{ shortly_number(plan.fuel, null, true) }} {{ LNG.tech[903] }}</span>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+          </td>
+        </tr>
         <tr>
           <td>{{ LNG.fl_fuel_consumption }}</td>
           <td class="num"><span id="consumption" class="consumption">{{ consumption }}</span></td>

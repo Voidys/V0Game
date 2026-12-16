@@ -74,17 +74,18 @@ class StatisticsController extends AbstractGameController
         $lastFirstRank = (int) array_key_last($Selector['range']);
 
         return $this->render('game/page.statistics.default.html.twig', [
-            'Selectors'   => $Selector,
-            'who'         => $who,
-            'type'        => $type,
-            'range'       => $firstRank,
-            'rangePrev'   => $firstRank > 1 ? $firstRank - 100 : null,
-            'rangeNext'   => $firstRank < $lastFirstRank ? $firstRank + 100 : null,
-            'RangeList'   => $RangeList,
-            'CUser_ally'  => $this->state->USER['ally_id'],
-            'CUser_id'    => $this->state->USER['id'],
-            'stat_date'   => $this->statisticTime(),
-            'ShortStatus' => $this->shortStatusLabels(),
+            'Selectors'    => $Selector,
+            'who'          => $who,
+            'type'         => $type,
+            'range'        => $firstRank,
+            'rangePrev'    => $firstRank > 1 ? $firstRank - 100 : null,
+            'rangeNext'    => $firstRank < $lastFirstRank ? $firstRank + 100 : null,
+            'RangeList'    => $RangeList,
+            'CUser_ally'   => $this->state->USER['ally_id'],
+            'CUser_id'     => $this->state->USER['id'],
+            'stat_date'    => $this->statisticTime(),
+            'ShortStatus'  => $this->shortStatusLabels(),
+            'ownSparkline' => $who === STATS_PLAYERS ? $this->playerCharts()->getSparkline((int) $this->state->USER['id'], $this->state->USER, TIME_1_MONTH) : null,
         ]);
     }
 

@@ -436,12 +436,23 @@ const restoreStep2Cargo = () => {
   }
 };
 
+/** Highlights the chosen speed step in the compact speed plan (also before the server-rendered reload lands). */
+const markSpeedStep = (speedStep) => {
+  const step = String(speedStep);
+  qsa('.speed-step').forEach((button) => {
+    const on = button.dataset.speedStep === step;
+    button.classList.toggle('is-selected', on);
+    button.setAttribute('aria-pressed', String(on));
+  });
+};
+
 /** Reloads step 2 with the chosen speed step (preserving typed cargo inputs; the server updates the session fleetSpeed). */
 const applyStep2Speed = (speedStep) => {
   const step = Number(speedStep);
   if (!step || step === Number(fleetPage.speedStep)) {
     return;
   }
+  markSpeedStep(step);
   saveStep2Cargo();
   removeBeforeUnload();
   const url = new URL(urls.step2, document.location.href);
@@ -668,6 +679,7 @@ registerActions({
   'arrive-at': () => updateArriveAt(),
   'arrive-apply': () => applyArriveSpeed(),
   'step2-speed': (select) => applyStep2Speed(select.value),
+  'step2-speed-pick': (button) => applyStep2Speed(button.dataset.speedStep),
   'check-hold': (radio) => { checkHold(Number(radio.dataset.mission)); showMissionInSummary(radio); refreshSendGate(); },
   'calc-capacity': () => { calculateTransportCapacity(); },
   'max-trade-offer': () => trade.maxTradeOffer(),

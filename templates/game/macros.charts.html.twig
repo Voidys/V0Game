@@ -1,0 +1,29 @@
+{#
+  Server-rendered data graphics: inline SVG sparklines and CSS composition bars over data prepared in PHP
+  (PlayerCharts::getSparkline). No client library, no page script.
+#}
+{% macro sparkline(chart, label, ownLabel = '') %}
+  {% if chart.hasData %}
+    <svg class="sparkline" viewBox="0 0 {{ chart.width }} {{ chart.height }}" preserveAspectRatio="none" role="img" aria-label="{{ label|e('html_attr') }}">
+      <title>{{ label }}</title>
+      {% if chart.hasOwn %}<polyline class="sparkline__own" points="{{ chart.ownPoints }}"/>{% endif %}
+      <polyline class="sparkline__line" points="{{ chart.points }}"/>
+    </svg>
+    {% if chart.hasOwn and ownLabel %}<p class="spark-own"><span class="spark-own__swatch" aria-hidden="true"></span>{{ ownLabel }}</p>{% endif %}
+  {% endif %}
+{% endmacro %}
+
+{% macro composition(items, labels, label) %}
+  {% if items is not empty %}
+    <div class="spark-composition" role="img" aria-label="{{ label|e('html_attr') }}">
+      <div class="spark-bar">
+        {% for item in items %}{% if item.pct > 0 %}<span class="spark-bar__seg spark-bar__seg--{{ item.key }}" style="width: {{ item.pct }}%"></span>{% endif %}{% endfor %}
+      </div>
+      <ul class="spark-legend">
+        {% for item in items %}
+          <li><span class="spark-legend__dot spark-legend__dot--{{ item.key }}" aria-hidden="true"></span>{{ labels[item.key] ?? item.key }} <span class="mono">{{ item.pct|number_format(1, '.', '') }}%</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endmacro %}

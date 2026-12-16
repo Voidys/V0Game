@@ -75,10 +75,12 @@ class PlayerCardController extends AbstractGameController
             $this->battleVariables($player_data, $battle_stats, $units, $real_units),
             $flags,
             [
-                'achievements' => $this->get_achievements($PlayerID),
-                'blockTrade'   => $blocked['block_trade'],
-                'blockDm'      => $blocked['block_dm'],
-                'targetRights' => $authlevel,
+                'achievements'             => $this->get_achievements($PlayerID),
+                'blockTrade'               => $blocked['block_trade'],
+                'blockDm'                  => $blocked['block_dm'],
+                'targetRights'             => $authlevel,
+                'pointsChart'              => $this->playerCharts()->getSparkline($PlayerID, $USER, TIME_1_MONTH),
+                'pointsCompositionVisible' => $flags['showBuild'] && $flags['showTech'] && $flags['showFleet'] && $flags['showDef'],
             ],
             $this->honorVariables($battle_stats, $honor_data),
         );
