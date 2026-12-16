@@ -21,8 +21,6 @@ import { initTimers } from './timers.js';
 import { initResourceTickers } from './ticker.js';
 import { initUi } from './ui.js';
 import { initPopovers } from './popovers.js';
-import { initPalette } from './palette.js';
-import { initShortcuts } from './shortcuts.js';
 import { initLiveStatus } from './liveStatus.js';
 
 // ---------------------------------------------------------------------------------------- lazy chat module
@@ -107,6 +105,72 @@ function initChatLauncher() {
   loadChat().then((module) => module?.openChatFromLauncher?.());
 }
 
+// ---------------------------------------------------------------------------------------- idle shell modules
+
+let shellExtras = null;
+let shellExtrasLoading = null;
+let shellExtrasHooked = false;
+
+/** Loads the command palette and keyboard shortcuts on demand (idle or first interaction), keeping them off the critical path. */
+function loadShellExtras() {
+  if (shellExtrasLoading) return shellExtrasLoading;
+  shellExtrasLoading = Promise.all([import('./palette.js'), import('./shortcuts.js')])
+    .then(([palette, shortcuts]) => {
+      shellExtras = { palette, shortcuts };
+      if (!shellExtrasHooked) {
+        shellExtrasHooked = true;
+        onRender(() => {
+          const cleanups = [palette.initPalette(), shortcuts.initShortcuts()];
+          return () => cleanups.forEach((cleanup) => cleanup());
+        });
+      }
+      return shellExtras;
+    })
+    .catch((error) => {
+      shellExtrasLoading = null;
+      console.error(error);
+      return null;
+    });
+  return shellExtrasLoading;
+}
+
+// first interaction (or idle) starts the import; first clicks/keys wait for the module and replay
+for (const type of ['pointerdown', 'keydown', 'focusin']) {
+  document.addEventListener(type, () => { if (!shellExtras) loadShellExtras(); }, { capture: true, passive: true });
+}
+const pendingKeys = [];
+const shortcutKeys = new Set(['k', '/', '?', '\\', 'g', 'o', 'e', 'b', 'r', 's', 'd', 'f', 'm', 'a', ',']);
+document.addEventListener('keydown', (event) => {
+  if (shellExtras || event.defaultPrevented || event.isComposing) return;
+  const typing = event.target instanceof HTMLElement && (event.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName));
+  const modified = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+  if (typing || (!modified && (event.ctrlKey || event.metaKey || event.altKey || !shortcutKeys.has(event.key.toLowerCase())))) return;
+  if (!modified && !['/', '?', '\\', 'g'].includes(event.key) && pendingKeys.length === 0) return;
+  event.preventDefault();
+  pendingKeys.push({ key: event.key, ctrlKey: event.ctrlKey, metaKey: event.metaKey, altKey: event.altKey, shiftKey: event.shiftKey });
+  if (pendingKeys.length > 12) pendingKeys.shift();
+  loadShellExtras().then((mods) => {
+    if (!mods) return;
+    while (pendingKeys.length) {
+      const key = pendingKeys.shift();
+      document.dispatchEvent(new KeyboardEvent('keydown', { ...key, bubbles: true, cancelable: true }));
+    }
+  });
+}, true);
+document.addEventListener('click', (event) => {
+  if (shellExtras) return;
+  const trigger = event.target instanceof Element ? event.target.closest('[data-action="palette"], [data-action="shortcuts"]') : null;
+  if (!trigger) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  loadShellExtras().then((mods) => { if (mods) trigger.click(); });
+}, true);
+if ('requestIdleCallback' in window) {
+  window.requestIdleCallback(() => loadShellExtras(), { timeout: 2500 });
+} else {
+  window.setTimeout(() => loadShellExtras(), 800);
+}
+
 // page widgets run on every page: first load and after every Turbo visit (see ./page.js); each init sets up the page on
 // screen (listeners on document/window, timers, observers) and returns the cleanup that tears it down before the swap
-[initTooltips, initTimers, initUi, initPopovers, initPalette, initShortcuts, initResourceTickers, initLiveStatus, initChatLauncher].forEach((init) => onRender(init));
+[initTooltips, initTimers, initUi, initPopovers, initResourceTickers, initLiveStatus, initChatLauncher].forEach((init) => onRender(init));
