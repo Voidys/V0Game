@@ -96,10 +96,14 @@ class SupportController extends AbstractAdminController
 
         $sql = 'SELECT `ownerID`, `subject`, `status` 
             FROM %%TICKETS%% 
-            WHERE `ticketID` = :ticketID;';
+            WHERE `ticketID` = :ticketID AND `universe` = :universe;';
         $ticketDetail = $db->selectSingle($sql, [
             ':ticketID' => $ticketID,
+            ':universe' => $this->universe()->getEmulated(),
         ]);
+        if (empty($ticketDetail)) {
+            return $this->redirectToRoute('admin_support_show');
+        }
 
         $status = ($change ? ($ticketDetail['status'] <= 1 ? 2 : 1) : 1);
 
@@ -185,11 +189,15 @@ class SupportController extends AbstractAdminController
         $sql = 'SELECT a.*, t.`categoryID`, t.`status`
             FROM %%TICKETS_ANSWER%% a
             INNER JOIN %%TICKETS%% t USING(`ticketID`)
-            WHERE a.`ticketID` = :ticketID 
+            WHERE a.`ticketID` = :ticketID AND t.`universe` = :universe
             ORDER BY a.`answerID`;';
         $answerResult = $db->select($sql, [
             ':ticketID' => $ticketID,
+            ':universe' => $this->universe()->getEmulated(),
         ]);
+        if (empty($answerResult)) {
+            return $this->redirectToRoute('admin_support_show');
+        }
         $answerList = [];
 
         $ticket_status = 0;
