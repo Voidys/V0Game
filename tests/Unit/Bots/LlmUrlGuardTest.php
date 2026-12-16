@@ -26,6 +26,28 @@ final class LlmUrlGuardTest extends TestCase
         yield 'ipv6 unique local' => ['http://[fd00::1]/'];
         yield 'ipv6 link local' => ['http://[fe80::1]/'];
         yield 'ipv4-mapped metadata' => ['http://[::ffff:169.254.169.254]/'];
+        yield 'hex-mapped metadata' => ['http://[::ffff:a9fe:a9fe]/'];
+        yield 'hex-mapped loopback' => ['http://[::ffff:7f00:1]/'];
+        yield 'hex-mapped private' => ['http://[::ffff:a00:1]/'];
+        yield 'ipv4-compatible loopback' => ['http://[::7f00:1]/'];
+        yield 'nat64' => ['http://[64:ff9b::a9fe:a9fe]/'];
+        yield 'nat64 local-use' => ['http://[64:ff9b:1::1]/'];
+        yield '6to4' => ['http://[2002:a9fe:a9fe::1]/'];
+        yield 'teredo' => ['http://[2001:0:4136:e378:8000:63bf:3fff:fdd2]/'];
+        yield 'ipv6 documentation' => ['http://[2001:db8::1]/'];
+        yield 'ipv6 multicast' => ['http://[ff02::1]/'];
+        yield 'ipv6 unspecified' => ['http://[::]/'];
+        yield 'benchmark 198.18' => ['http://198.18.0.1/'];
+        yield 'benchmark 198.19' => ['http://198.19.255.254/'];
+        yield '6to4 relay' => ['http://192.88.99.1/'];
+        yield 'ipv4 multicast' => ['http://224.0.0.1/'];
+        yield 'ipv4 reserved' => ['http://240.0.0.1/'];
+        yield 'broadcast' => ['http://255.255.255.255/'];
+        yield 'this network' => ['http://0.0.0.0/'];
+        yield 'doc 192.0.2' => ['http://192.0.2.1/'];
+        yield 'doc 198.51.100' => ['http://198.51.100.1/'];
+        yield 'doc 203.0.113' => ['http://203.0.113.1/'];
+        yield 'ietf 192.0.0' => ['http://192.0.0.1/'];
         yield 'file scheme' => ['file:///etc/passwd'];
         yield 'ftp scheme' => ['ftp://example.com/'];
         yield 'credentials' => ['https://user:pw@example.com/'];
@@ -85,6 +107,16 @@ final class LlmUrlGuardTest extends TestCase
         yield 'unspecified ipv6' => ['http://[::]/v1', false];
         yield 'reserved' => ['http://240.0.0.1/v1', false];
         yield 'mapped metadata' => ['http://[::ffff:169.254.169.254]/v1', false];
+        yield 'hex-mapped metadata' => ['http://[::ffff:a9fe:a9fe]:8080/v1', false];
+        yield 'compat metadata' => ['http://[::a9fe:a9fe]/v1', false];
+        yield 'nat64' => ['http://[64:ff9b::a9fe:a9fe]/v1', false];
+        yield 'nat64 local-use' => ['http://[64:ff9b:1::1]/v1', false];
+        yield '6to4' => ['http://[2002:7f00:1::1]/v1', false];
+        yield 'teredo' => ['http://[2001:0:4136:e378:8000:63bf:3fff:fdd2]/v1', false];
+        yield 'hex-mapped multicast' => ['http://[::ffff:e000:1]/v1', false];
+        yield 'hex-mapped loopback' => ['http://[::ffff:7f00:1]:11434/v1', true];
+        yield 'dotted-mapped loopback' => ['http://[::ffff:127.0.0.1]:11434/v1', true];
+        yield 'hex-mapped private' => ['http://[::ffff:a00:1]:11434/v1', true];
     }
 
     #[DataProvider('selfHostedTargets')]

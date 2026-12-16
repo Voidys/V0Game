@@ -50,51 +50,85 @@ final class LlmUrlGuard
         return ['host' => $host, 'ips' => array_values($ips)];
     }
 
-    /** True for a target a self-hosted server may live on: public or loopback/private/LAN, but never link-local, multicast, unspecified or reserved. */
+    /** True for a target a self-hosted server may live on: public or loopback/private/LAN, but never link-local, multicast, unspecified, tunnel (NAT64/6to4/Teredo) or reserved. */
     public static function isAllowedLocal(string $ip): bool
     {
-        if (preg_match('/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i', $ip, $m) === 1) {
-            $ip = $m[1];
-        }
-        if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+        $packed = self::canonical($ip);
+        if ($packed === null) {
             return false;
         }
-        $packed = inet_pton($ip);
-        if (strlen($packed) === 16) {
-            $first = ord($packed[0]);
-            $second = ord($packed[1]);
-
-            return !($packed === inet_pton('::') || $first === 0xff || ($first === 0xfe && ($second & 0xc0) === 0x80));
+        if (strlen($packed) === 4) {
+            return !self::inCidrs($packed, [
+                ['0.0.0.0', 8], ['169.254.0.0', 16], ['224.0.0.0', 4], ['240.0.0.0', 4],
+            ]);
         }
-        $long = ip2long($ip);
 
-        return !($long < ip2long('1.0.0.0') || ($long >= ip2long('169.254.0.0') && $long <= ip2long('169.254.255.255')) || $long >= ip2long('224.0.0.0'));
+        return !self::inCidrs($packed, [
+            ['::', 128], ['fe80::', 10], ['ff00::', 8], ['64:ff9b::', 96], ['64:ff9b:1::', 48],
+            ['2002::', 16], ['2001::', 32],
+        ]);
     }
 
-    /** True for a globally routable address (IPv4-mapped IPv6 is judged by its IPv4 part). */
+    /** True for a globally routable address (IPv4-mapped/compatible IPv6 is judged by its IPv4 part). */
     public static function isPublic(string $ip): bool
     {
-        if (preg_match('/^::ffff:(\d+\.\d+\.\d+\.\d+)$/i', $ip, $m) === 1) {
-            $ip = $m[1];
-        }
-        if (filter_var($ip, FILTER_VALIDATE_IP) === false) {
+        $packed = self::canonical($ip);
+        if ($packed === null) {
             return false;
         }
-        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
-            return false;
+        if (strlen($packed) === 4) {
+            return !self::inCidrs($packed, [
+                ['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16],
+                ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.88.99.0', 24], ['192.168.0.0', 16],
+                ['198.18.0.0', 15], ['198.51.100.0', 24], ['203.0.113.0', 24], ['224.0.0.0', 4], ['240.0.0.0', 4],
+                ['255.255.255.255', 32],
+            ]);
         }
-        // ranges PHP's flags miss: carrier-grade NAT, IPv6 unique-local/link-local/loopback/unspecified/documentation, 6to4/Teredo-style tunnels
-        if (str_contains($ip, ':')) {
-            $packed = inet_pton($ip);
-            $first = ord($packed[0]);
-            $second = ord($packed[1]);
 
-            return !($packed === inet_pton('::') || $packed === inet_pton('::1') || ($first & 0xfe) === 0xfc || ($first === 0xfe && ($second & 0xc0) === 0x80)
-                || ($first === 0x20 && $second === 0x01 && ord($packed[2]) === 0x0d && ord($packed[3]) === 0xb8));
+        return !self::inCidrs($packed, [
+            ['::', 128], ['::1', 128], ['fe80::', 10], ['fc00::', 7], ['ff00::', 8], ['64:ff9b::', 96],
+            ['64:ff9b:1::', 48], ['2002::', 16], ['2001::', 32], ['2001:db8::', 32],
+        ]);
+    }
+
+    /** Binary form of the address (4 bytes IPv4, 16 bytes IPv6) with IPv4-mapped/-compatible IPv6 unwrapped to IPv4; null when invalid. */
+    private static function canonical(string $ip): ?string
+    {
+        $packed = filter_var($ip, FILTER_VALIDATE_IP) === false ? false : @inet_pton($ip);
+        if ($packed === false) {
+            return null;
         }
-        $long = ip2long($ip);
+        if (strlen($packed) === 16) {
+            $tail = substr($packed, 12, 4);
+            $mapped = str_starts_with($packed, str_repeat("\0", 10) . "\xff\xff");
+            $compat = str_starts_with($packed, str_repeat("\0", 12)) && $tail !== "\0\0\0\0" && $tail !== "\0\0\0\1";
+            if ($mapped || $compat) {
+                return $tail;
+            }
+        }
 
-        return !($long >= ip2long('100.64.0.0') && $long <= ip2long('100.127.255.255'));
+        return $packed;
+    }
+
+    /** @param list<array{string, int}> $cidrs */
+    private static function inCidrs(string $packed, array $cidrs): bool
+    {
+        foreach ($cidrs as [$net, $bits]) {
+            $netBin = inet_pton($net);
+            if ($netBin === false || strlen($netBin) !== strlen($packed)) {
+                continue;
+            }
+            $full = intdiv($bits, 8);
+            if (substr($packed, 0, $full) !== substr($netBin, 0, $full)) {
+                continue;
+            }
+            $rest = $bits % 8;
+            if ($rest === 0 || ((ord($packed[$full]) ^ ord($netBin[$full])) & ((0xff << (8 - $rest)) & 0xff)) === 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** @return list<string> */
