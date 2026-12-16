@@ -98,7 +98,14 @@ class FleetDispatch
 
             // Serialise parallel dispatches of the same player, so the slot and expedition limits cannot be raced
             // from several planets/sessions (the user row is locked before the planet row, always in this order).
-            $db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $USER['id']]);
+            // re-read under the lock: a concurrent request may have enabled vacation mode since the boot read
+            $lockedUser = $db->selectSingle('SELECT * FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $USER['id']]);
+            if (!empty($lockedUser)) {
+                $this->state->USER = array_merge($this->state->USER, $lockedUser);
+            }
+            if (empty($lockedUser) || IsVacationMode($this->state->USER)) {
+                throw FleetDispatchRefused::backToFleetPage(0);
+            }
             // all checks below (ships, fuel, cargo) run on the locked row, not on the copy read at the start of the request
             $locked = $this->lockPlanet($this->state->PLANET['id']);
             if (!empty($locked)) {

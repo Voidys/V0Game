@@ -40,10 +40,6 @@ class FleetDealerController extends AbstractGameController
         $Count = max(0, round($this->input()->float('count')));
         $allowedShipIDs = explode(',', $this->configs->get()->trade_allowed_ships);
 
-        if ($USER['urlaubs_modus'] == 1) {
-            return $this->backToDealer($LNG['fl_vacation_mode_active']);
-        }
-
         if (
             empty($shipID)
             || empty($Count)
@@ -55,6 +51,11 @@ class FleetDealerController extends AbstractGameController
         $shipColumn = $e->column($shipID);
         $db = $this->db;
         $db->startTransaction();
+        if (!$this->lockUserOutOfVacation((int) $USER['id'])) {
+            $db->rollback();
+
+            return $this->backToDealer($LNG['fl_vacation_mode_active']);
+        }
         $sql = 'SELECT * FROM %%PLANETS%% WHERE id = :planetID FOR UPDATE;';
         $lockedPlanet = $db->selectSingle($sql, [
             ':planetID' => $this->state->PLANET['id'],
@@ -125,6 +126,17 @@ class FleetDealerController extends AbstractGameController
         }
 
         return $session->getFlashBag();
+    }
+
+    /**
+     * Locks the user row (before the planet: lock order) and re-reads vacation mode, which a concurrent request may have
+     * enabled since the boot read. False when the player is (now) in vacation mode.
+     */
+    private function lockUserOutOfVacation(int $userId): bool
+    {
+        $mode = $this->db->selectSingle('SELECT `urlaubs_modus` FROM %%USERS%% WHERE id = :userId FOR UPDATE;', [':userId' => $userId], 'urlaubs_modus');
+
+        return $mode !== null && $mode !== false && (int) $mode === 0;
     }
 
     /**

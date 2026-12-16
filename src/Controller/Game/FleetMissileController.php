@@ -82,7 +82,11 @@ class FleetMissileController extends AbstractGameController
     {
         $this->state->PLANET = $planet;
         $LNG = $this->state->LNG;
-        $this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
+        // re-read under the lock: a concurrent request may have enabled vacation mode since the boot read
+        $lockedUser = $this->db->selectSingle('SELECT * FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
+        if (!empty($lockedUser)) {
+            $this->state->USER = array_merge($this->state->USER, $lockedUser);
+        }
         $locked = $this->db->selectSingle('SELECT * FROM %%PLANETS%% WHERE `id` = :planetId FOR UPDATE;', [':planetId' => $this->state->PLANET['id']]);
         if (!empty($locked)) {
             $this->state->PLANET = array_merge($this->state->PLANET, $locked);

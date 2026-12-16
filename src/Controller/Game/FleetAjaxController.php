@@ -80,10 +80,13 @@ class FleetAjaxController extends AbstractGameController
         return new Response();
     }
 
-    /** Locks the user and the current planet row and refreshes the planet copy (ships, fuel) from the locked row. */
+    /** Locks the user and the current planet row and refreshes both copies (vacation mode, ships, fuel) from the locked rows. */
     private function lockPlayerAndPlanet(): void
     {
-        $this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
+        $user = $this->db->selectSingle('SELECT * FROM %%USERS%% WHERE `id` = :userId FOR UPDATE;', [':userId' => $this->state->USER['id']]);
+        if (!empty($user)) {
+            $this->state->USER = array_merge($this->state->USER, $user);
+        }
         $planet = $this->db->selectSingle('SELECT * FROM %%PLANETS%% WHERE `id` = :planetId FOR UPDATE;', [':planetId' => $this->state->PLANET['id']]);
         if (!empty($planet)) {
             $this->state->PLANET = array_merge($this->state->PLANET, $planet);
