@@ -19,7 +19,7 @@
 		</div>
 	</section>
 	{% endif %}
-	{% if lyraOn and lyraSettings is defined %}{% set lyraBits = {} %}{% for group in lyraSettings.groups %}{% for cat in group %}{% set lyraBits = lyraBits|merge({(cat.key): cat.bit}) %}{% endfor %}{% endfor %}<script type="application/json" id="lyra-presets">{{ {presets: lyraSettings.presets, bits: lyraBits}|json_script }}</script><script type="module" src="./scripts/game/lyra-settings.js?v={{ asset_version }}"></script>{% endif %}
+	{% if lyraOn and lyraSettings is defined %}{% set lyraBits = {} %}{% for group in lyraSettings.groups %}{% for cat in group %}{% set lyraBits = lyraBits|merge({(cat.key): cat.bit}) %}{% endfor %}{% endfor %}<script type="application/json" id="lyra-presets">{{ {presets: lyraSettings.presets, bits: lyraBits}|json_script }}</script>{% endif %}
 	<div class="tabs settings-tabs stack" data-tabs="settings">
 	<div class="toolbar settings-search">
 		<input type="search" id="settings-filter" class="settings-filter" placeholder="{{ LNG.sh_search|default('Search') }}…" aria-label="{{ LNG.sh_search|default('Search') }}">
@@ -71,7 +71,7 @@
 		</tbody>
 	</table>
 	</section>
-	<section class="panel panel--flush tabs__panel" role="tabpanel" id="settings-panel-general" aria-labelledby="settings-tab-general" data-tab="general" tabindex="0" hidden>
+	<section class="panel panel--flush tabs__panel" role="tabpanel" id="settings-panel-general" aria-labelledby="settings-tab-general" data-tab="general" tabindex="0"{% if lyraOn and lyraSettings is defined %} data-lazy-script="./scripts/game/lyra-settings.js?v={{ asset_version }}"{% endif %} hidden>
 	{{ ui.panel_head(LNG.op_general_settings) }}
 	<table class="form-table">
 		<tbody>
@@ -669,7 +669,7 @@
 		</tbody>
 	</table>
 	</section>
-	<section class="panel panel--flush tabs__panel" role="tabpanel" id="settings-panel-notify" aria-labelledby="settings-tab-notify" data-tab="notify" tabindex="0" hidden>
+	<section class="panel panel--flush tabs__panel" role="tabpanel" id="settings-panel-notify" aria-labelledby="settings-tab-notify" data-tab="notify" data-lazy-script="./scripts/app/push.js?v={{ asset_version }}" tabindex="0" hidden>
 	{{ ui.panel_head(LNG.notif_section) }}
 	<table class="form-table">
 		<tbody>
@@ -742,5 +742,4 @@
 {% endblock %}
 {% block script %}{{ parent() }}
 <script type="module" src="./scripts/app/tabs.js?v={{ asset_version }}"></script>
-<script type="module" src="./scripts/app/push.js?v={{ asset_version }}"></script>
 {% endblock %}
