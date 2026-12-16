@@ -23,7 +23,13 @@
 				<td>{{ bounty.target }}</td>
 				<td class="num">{{ pretty_number(bounty.total) }}</td>
 				<td class="num">{{ pretty_number(bounty.required) }}</td>
-				<td class="num">{{ pretty_number(bounty.progress) }}</td>
+				<td class="num">
+					{% set pct = bounty.required > 0 ? min(100, bounty.progress / bounty.required * 100) : 0 %}
+					<span class="bo-progress">
+						<span class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct|round }}" aria-label="{{ LNG.bo_progress }}" style="--fill: {{ (pct / 100)|round(3) }}"></span>
+						<span class="mono">{{ pretty_number(bounty.progress) }}</span>
+					</span>
+				</td>
 				<td>{{ bounty.expires }}</td>
 			</tr>
 		{% endfor %}

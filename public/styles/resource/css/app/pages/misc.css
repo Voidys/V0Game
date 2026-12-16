@@ -166,6 +166,10 @@
   .danger-zone { align-items: center; gap: var(--space-4); }
   .danger-zone form { margin: 0; }
 
+  /* bounties: progress toward the required value */
+  .bo-progress { display: grid; gap: var(--space-1); min-inline-size: 7rem; }
+  .bo-progress .meter { margin: 0; }
+
   /* ------------------------------------------------------------------ player card */
   .ach-icons + .empty { padding: 0; }
   /* server-rendered sparklines and composition bars (player card, statistics, game overview) */
