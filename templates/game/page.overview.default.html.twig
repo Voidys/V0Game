@@ -54,6 +54,57 @@
         </div>
     </section>
 
+    {% set digestHealth = overviewDigest.health|default({}) %}
+    <section class="panel overview-digest" aria-labelledby="overview-digest-title">
+        <header class="panel__head">
+            <h2 id="overview-digest-title">{{ LNG.ov_digest_title }}</h2>
+            <a class="hint" href="{{ path('game_queues_show') }}">{{ LNG.lm_queues }}</a>
+        </header>
+        <div class="panel__body digest-grid">
+            <div class="digest-upcoming">
+                {% if overviewDigest.upcoming|default([]) %}
+                    <ul class="digest-list">
+                        {% for item in overviewDigest.upcoming %}
+                            <li class="digest-row">
+                                <span class="tag digest-kind digest-kind--{{ item.kind }}">{{ icon(item.kind == 'building' ? 'hammer' : (item.kind == 'research' ? 'flask-conical' : (item.kind == 'shipyard' ? 'rocket' : 'wrench'))) }} {{ LNG['ov_digest_' ~ item.kind] }}</span>
+                                <a class="digest-main" href="{{ path(item.route, item.params) }}">{% if item.id %}{{ LNG.tech[item.id] }}{% if item.level %}<span class="lvl">{{ item.level }}</span>{% endif %}{% if item.mode|default('') == 'destroy' %} {{ LNG.bd_dismantle }}{% endif %}{% else %}{{ LNG.lm_repairdock }}{% endif %}</a>
+                                <span class="digest-place muted">{{ item.place }}</span>
+                                <span class="timer mono" data-umode="{{ umode }}" data-time="{{ item.seconds }}">{{ getRestTimeFormat(item.seconds, true) }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="hint muted">{{ LNG.ov_digest_none }}</p>
+                {% endif %}
+            </div>
+            <div class="digest-health">
+                <p class="digest-health__title">{{ LNG.ov_digest_health }}</p>
+                <ul class="digest-chips">
+                    <li class="digest-chip{% if digestHealth.energyDeficit|default(0) %} is-warn{% endif %}"><span>{{ LNG.ov_digest_energy }}</span><b class="mono">{{ digestHealth.energyDeficit|default(0) }}</b></li>
+                    <li class="digest-chip{% if digestHealth.storageFull|default(0) %} is-warn{% endif %}"><span>{{ LNG.ov_digest_storage }}</span><b class="mono">{{ digestHealth.storageFull|default(0) }}</b></li>
+                    <li class="digest-chip"><span>{{ LNG.ov_digest_builders }}</span><b class="mono">{{ digestHealth.idleBuilders|default(0) }}</b></li>
+                    <li class="digest-chip"><span>{{ LNG.ov_digest_shipyards }}</span><b class="mono">{{ digestHealth.idleShipyards|default(0) }}</b></li>
+                    <li class="digest-chip{% if digestHealth.wreckfields|default(0) %} is-warn{% endif %}"><span>{{ LNG.ov_digest_wreckfields }}</span><b class="mono">{{ digestHealth.wreckfields|default(0) }}</b></li>
+                    {% if resourceTable is defined %}
+                        {% for resId in [901, 902, 903] %}
+                            {% set res = resourceTable[resId]|default(null) %}
+                            {% if res and res.max is defined and res.current is defined and res.current < res.max and res.production|default(0) > 0 %}
+                                {% set eta = (res.max - res.current) * 3600 / res.production %}
+                                <li class="digest-chip{% if eta <= 3600 %} is-warn{% endif %}"><span>{{ LNG.tech[resId] }} {{ LNG.ov_digest_full_in }}</span><b class="mono">{{ getRestTimeFormat(eta, true) }}</b></li>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                    {% if digestHealth.hostile is not null %}
+                        <li class="digest-chip is-warn">{{ icon('triangle-alert') }}<span>{{ LNG.ov_digest_hostile }}</span><b class="mono fleets" data-fleet-time="{{ digestHealth.hostile }}">{{ getRestTimeFormat(digestHealth.hostile) }}</b></li>
+                    {% endif %}
+                    {% if digestHealth.own is not null %}
+                        <li class="digest-chip">{{ icon('rocket') }}<span>{{ LNG.ov_digest_own }}</span><b class="mono fleets" data-fleet-time="{{ digestHealth.own }}">{{ getRestTimeFormat(digestHealth.own) }}</b></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </section>
+
     {% if recentNews %}
     {# community news of the last three days (OverviewController::recentNews), above the tutorial #}
     <section class="panel overview-news" aria-labelledby="overview-news-title">

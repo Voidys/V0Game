@@ -211,6 +211,9 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
     /** @var array<int, int> account id per user id, looked up once per request (navigation and page data) */
     private array $accountIds = [];
 
+    /** @var list<array<string, mixed>>|null cached planet list of the current request (nav rail and overview digest) */
+    private ?array $planetListCache = null;
+
     /** Account of a player; the logged-in player's account comes from authentication, others from accounts_to_users. */
     private function accountIdOfUser(int $userId): int
     {
@@ -492,11 +495,14 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
      * @return list<array<string, mixed>> per planet: id, name, galaxy, system, planet, image, style, current, fields, fieldsMax,
      *                                     build (null | {id, level, mode}), moon (null | same shape without moon)
      */
-    private function planetList(): array
+    protected function planetList(): array
     {
+        if ($this->planetListCache !== null) {
+            return $this->planetListCache;
+        }
         $rows = $this->state->USER['PLANETS'] ?? [];
         if (!$rows) {
-            return [];
+            return $this->planetListCache = [];
         }
         $first = reset($rows);
         if (is_array($first) && array_key_exists('field_max', $first) && array_key_exists('terraformer', $first)) {
@@ -537,7 +543,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             }
         }
 
-        return $list;
+        return $this->planetListCache = $list;
     }
 
     /**

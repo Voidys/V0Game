@@ -173,6 +173,52 @@
 		</section>
 		<div class="panel fleet-dock prod-dock"><footer class="panel__foot"><input value="{{ LNG.rs_calculate }}" type="submit" class="btn--primary"></footer></div>
 	</form>
+	{% if upgradeRoi %}
+	<details class="panel rs-roi">
+		<summary class="panel__head">
+			<h2>{{ LNG.rs_upgrade_title }}</h2>
+			<span class="hint">{{ LNG.rs_upgrade_hint }}</span>
+		</summary>
+		<div class="table-scroll">
+			<table class="data rs-roi-table">
+				<thead>
+					<tr>
+						<th>{{ LNG.rs_upgrade_building }}</th>
+						<th class="num">{{ LNG.rs_upgrade_cost }}</th>
+						<th class="num">{{ LNG.rs_upgrade_time }}</th>
+						<th class="num">{{ LNG.rs_upgrade_delta }}</th>
+						<th class="num">{{ LNG.rs_upgrade_payback }}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for row in upgradeRoi %}
+						<tr{% if not row.affordable %} class="is-unaffordable"{% endif %}>
+							<td>{{ LNG.tech[row.id] }} <span class="lvl">{{ row.level }}</span>{% if not row.affordable %} <span class="tag tag--warn">{{ LNG.rs_upgrade_unaffordable }}</span>{% endif %}</td>
+							<td class="num">{% for resId in [901, 902, 903] %}{% if row.cost[resId] > 0 %}<span class="nowrap">{{ pretty_number(row.cost[resId]) }} {{ LNG.tech[resId] }}</span>{% if not loop.last %}<br>{% endif %}{% endif %}{% endfor %}</td>
+							<td class="num">{{ getRestTimeFormat(row.seconds, true) }}</td>
+							<td class="num rs-roi-delta">
+								{% for resId in [901, 902, 903, 911] %}
+									{% if row.delta[resId] is defined and row.delta[resId] != 0 %}
+										<span class="nowrap {{ row.delta[resId] > 0 ? 'colorPositive' : 'colorNegative' }}">{{ row.delta[resId] > 0 ? '+' : '' }}{{ pretty_number(row.delta[resId], 1) }} {{ LNG.tech[resId] }}{% if not row.storage %}/h{% endif %}</span>
+									{% endif %}
+								{% endfor %}
+							</td>
+							<td class="num">
+								{% if row.storage %}
+									<span class="muted">{{ LNG.rs_storage_capacity }}</span>
+								{% elseif row.payback is not null %}
+									<span class="rs-roi-payback"><span class="rs-roi-bar" aria-hidden="true"><span style="width: {{ row.bar }}%"></span></span><span class="mono">{{ pretty_number(row.payback, 1) }} h</span></span>
+								{% else %}
+									<span class="muted">{{ LNG.rs_upgrade_no_delta }}</span>
+								{% endif %}
+							</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</details>
+	{% endif %}
 	{% include 'game/engagement/_relics.html.twig' %}
 	<script type="module" src="./scripts/game/resources.js?v={{ asset_version }}"></script>
 {% endblock %}

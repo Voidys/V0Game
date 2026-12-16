@@ -60,6 +60,7 @@ class OverviewController extends AbstractGameController
         $AllPlanets = $this->otherPlanets($USER, $PLANET);
         $Moon = $this->moonOf($PLANET, $USER);
         $buildInfo = $this->buildInfo($PLANET, $USER);
+        $fleets = $this->getFleets();
         $AdminsOnline = $this->adminsOnline();
         $config = $this->configs->get();
         $rankInfo = $this->rankInfo($USER, $config);
@@ -81,8 +82,9 @@ class OverviewController extends AbstractGameController
             'username'             => $USER['username'],
             'userid'               => $USER['id'],
             'buildInfo'            => $buildInfo,
+            'overviewDigest'       => $this->overviewDigest($buildInfo, $fleets),
             'Moon'                 => $Moon,
-            'fleets'               => $this->getFleets(),
+            'fleets'               => $fleets,
             'AllPlanets'           => $AllPlanets,
             'AdminsOnline'         => $AdminsOnline,
             'planet_diameter'      => $this->viewHelpers()->prettyNumber($PLANET['diameter']),
@@ -100,6 +102,94 @@ class OverviewController extends AbstractGameController
             'outlawTime'           => $outlawTime,
             'eventBanner'          => $this->universeEvents()->banner((int) $config->uni, $this->state->runtime->timestamp, $LNG),
         ]);
+    }
+
+    /**
+     * Compact overview digest: finishes in the next 60 minutes across all planets/moons plus empire health counters
+     * (energy deficits, full storages, idle builders/shipyards, wreckfields, next hostile/own fleet).
+     *
+     * @param array<string, mixed> $buildInfo current planet queues
+     * @param list<array<string, mixed>> $fleets fleet rows
+     * @return array{upcoming: list<array<string, mixed>>, health: array<string, int|string|null>}
+     */
+    private function overviewDigest(array $buildInfo, array $fleets): array
+    {
+        $upcoming = [];
+        $health = [
+            'energyDeficit' => 0, 'storageFull' => 0, 'idleBuilders' => 0, 'idleShipyards' => 0,
+            'wreckfields' => 0, 'hostile' => null, 'own' => null,
+        ];
+        foreach ($this->planetList() as $entry) {
+            $this->collectDigestEntry($entry, false, $upcoming, $health);
+        }
+        if (!empty($buildInfo['tech']) && $buildInfo['tech']['timeleft'] > 0 && $buildInfo['tech']['timeleft'] <= 3600) {
+            $upcoming[] = [
+                'kind' => 'research', 'seconds' => (int) $buildInfo['tech']['timeleft'], 'id' => (int) $buildInfo['tech']['id'],
+                'level' => (int) $buildInfo['tech']['level'], 'place' => $this->state->PLANET['name'],
+                'route' => 'game_research_show', 'params' => ['cp' => (int) ($this->state->USER['b_tech_planet'] ?: $this->state->PLANET['id'])],
+            ];
+        }
+        if (!empty($buildInfo['fleet']) && $buildInfo['fleet']['timeleft'] > 0 && $buildInfo['fleet']['timeleft'] <= 3600) {
+            $upcoming[] = [
+                'kind' => 'shipyard', 'seconds' => (int) $buildInfo['fleet']['timeleft'], 'id' => (int) $buildInfo['fleet']['id'],
+                'level' => (int) $buildInfo['fleet']['level'], 'place' => $this->state->PLANET['name'],
+                'route' => 'game_shipyard_show', 'params' => ['kind' => 'shipyard', 'cp' => (int) $this->state->PLANET['id']],
+            ];
+        }
+        if (!empty($buildInfo['repair']) && $buildInfo['repair']['repairing'] && $buildInfo['repair']['timeleft'] > 0 && $buildInfo['repair']['timeleft'] <= 3600) {
+            $upcoming[] = [
+                'kind' => 'repair', 'seconds' => (int) $buildInfo['repair']['timeleft'], 'id' => 0, 'level' => 0,
+                'place' => $this->state->PLANET['name'], 'route' => 'game_repairdock_show', 'params' => [],
+            ];
+        }
+        foreach ($fleets as $fleet) {
+            $rest = max(0, (int) ($fleet['resttime'] ?? 0));
+            $key = !empty($fleet['hostile']) ? 'hostile' : 'own';
+            if ($health[$key] === null || $rest < (int) $health[$key]) {
+                $health[$key] = $rest;
+            }
+        }
+        usort($upcoming, static fn(array $a, array $b): int => $a['seconds'] <=> $b['seconds']);
+
+        return ['upcoming' => array_slice($upcoming, 0, 6), 'health' => $health];
+    }
+
+    /**
+     * Adds one planet or moon entry (and its nested moon) to the overview digest lists.
+     *
+     * @param array<string, mixed> $entry planetList() entry
+     * @param list<array<string, mixed>> $upcoming upcoming completions, extended in place
+     * @param array<string, mixed> $health health counters, extended in place
+     */
+    private function collectDigestEntry(array $entry, bool $isMoon, array &$upcoming, array &$health): void
+    {
+        $status = $entry['status'] ?? [];
+        $left = (int) ($status['buildLeft'] ?? 0);
+        if (!empty($entry['build']['id']) && $left > 0 && $left <= 3600) {
+            $upcoming[] = [
+                'kind' => 'building', 'seconds' => $left, 'id' => (int) $entry['build']['id'],
+                'level' => (int) $entry['build']['level'], 'mode' => (string) ($entry['build']['mode'] ?? 'build'),
+                'place' => (string) $entry['name'], 'route' => 'game_buildings_show', 'params' => ['cp' => (int) $entry['id']],
+            ];
+        }
+        if (!$isMoon && !empty($status['energyDeficit'])) {
+            $health['energyDeficit']++;
+        }
+        if (!empty($status['full'])) {
+            $health['storageFull']++;
+        }
+        if (!empty($status['buildIdle'])) {
+            $health['idleBuilders']++;
+        }
+        if (($status['shipIdle'] ?? null) === true) {
+            $health['idleShipyards']++;
+        }
+        if (!empty($status['hasWreckfield'])) {
+            $health['wreckfields']++;
+        }
+        if (!empty($entry['moon']) && is_array($entry['moon'])) {
+            $this->collectDigestEntry($entry['moon'], true, $upcoming, $health);
+        }
     }
 
     /**

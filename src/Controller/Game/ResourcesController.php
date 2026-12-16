@@ -176,12 +176,14 @@ class ResourcesController extends AbstractGameController
         );
 
         $productionList = $this->withoutBonusFusionEnergy($productionList, $bonusProduction);
+        $upgradeRoi = $this->upgradeRoi($productionList, $bonusProduction, $config);
 
         return $this->render('game/page.resources.default.html.twig', [
             'currentPlanetId'              => (int) $this->state->PLANET['id'],
             'header'                       => $LNG->format('rs_production_on_planet', $this->state->PLANET['name']),
             'prodSelector'                 => $prodSelector,
             'productionList'               => $productionList,
+            'upgradeRoi'                   => $upgradeRoi,
             'basicProduction'              => $basicProduction,
             'totalProduction'              => $totalProduction,
             'bonusProduction'              => $bonusProduction,
@@ -263,6 +265,148 @@ class ResourcesController extends AbstractGameController
             RESOURCE_DEUT    => $totalProduction[RESOURCE_DEUT] * $hours,
             RESOURCE_ENERGY  => $totalProduction[RESOURCE_ENERGY],
         ];
+    }
+
+    /**
+     * Next-level ROI rows for the planet's producers and storages: price, build time, hourly production/storage
+     * change and simple payback in hours; affordable rows with a positive payback first. Uses the same formulas as
+     * the production table and adds no query.
+     *
+     * @param array<int, array<string, mixed>> $productionList current production rows
+     * @param array<int, int|float> $bonusProduction research bonus per resource (fusion energy adjustment)
+     * @return list<array<string, mixed>>
+     */
+    private function upgradeRoi(array $productionList, array $bonusProduction, object $config): array
+    {
+        $elements = $this->elements();
+        $userModel = $this->models()->user($this->state->USER);
+        $planetModel = $this->models()->planet($this->state->PLANET);
+        $rows = [];
+        foreach (array_merge($elements->ids('prod'), $elements->ids('storage')) as $id) {
+            if (!$this->buildFunctions()->isEnabled($id)) {
+                continue;
+            }
+            $column = $elements->column($id);
+            $level = (int) ($this->state->PLANET[$column] ?? 0);
+            $element = $elements->get($id);
+            if ($element->maxLevel !== null && $level >= $element->maxLevel) {
+                continue;
+            }
+            $cost = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $id, false, $level + 1);
+            $seconds = (int) round($this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $id, $cost, false, null, 0));
+            $isStorage = in_array($id, $elements->ids('storage'), true);
+            $delta = $isStorage ? $this->storageDelta($id, $level) : $this->productionDelta($id, $level, $productionList, $bonusProduction, $config);
+            $totalCost = (float) ($cost[RESOURCE_METAL] ?? 0) + (float) ($cost[RESOURCE_CRYSTAL] ?? 0) + (float) ($cost[RESOURCE_DEUT] ?? 0);
+            $gain = max(0.0, (float) ($delta[RESOURCE_METAL] ?? 0)) + max(0.0, (float) ($delta[RESOURCE_CRYSTAL] ?? 0)) + max(0.0, (float) ($delta[RESOURCE_DEUT] ?? 0));
+            $rows[] = [
+                'id' => $id, 'level' => $level + 1, 'storage' => $isStorage,
+                'cost' => [RESOURCE_METAL => (float) ($cost[RESOURCE_METAL] ?? 0), RESOURCE_CRYSTAL => (float) ($cost[RESOURCE_CRYSTAL] ?? 0), RESOURCE_DEUT => (float) ($cost[RESOURCE_DEUT] ?? 0)],
+                'seconds' => $seconds, 'delta' => $delta,
+                'payback' => $gain > 0 ? round($totalCost / $gain, 1) : null,
+                'affordable' => $this->isAffordable($userModel, $planetModel, $id, $cost),
+            ];
+        }
+        $cheapest = null;
+        foreach ($rows as $row) {
+            if ($row['payback'] !== null && ($cheapest === null || $row['payback'] < $cheapest)) {
+                $cheapest = $row['payback'];
+            }
+        }
+        foreach ($rows as &$row) {
+            $row['bar'] = $row['payback'] !== null && $cheapest !== null && $row['payback'] > 0 ? (int) max(4, min(100, round($cheapest / $row['payback'] * 100))) : 0;
+        }
+        unset($row);
+        usort($rows, static function (array $a, array $b): int {
+            if ($a['affordable'] !== $b['affordable']) {
+                return $a['affordable'] ? -1 : 1;
+            }
+            return ($a['payback'] ?? PHP_FLOAT_MAX) <=> ($b['payback'] ?? PHP_FLOAT_MAX);
+        });
+
+        return $rows;
+    }
+
+    /**
+     * Whether the next level costs fit the planet's current stock (the same check the build card uses).
+     *
+     * @param array<int, float|int> $cost
+     */
+    private function isAffordable(object $userModel, object $planetModel, int $id, array $cost): bool
+    {
+        foreach ($this->buildFunctions()->restPriceFor($userModel, $planetModel, $id, $cost) as $missing) {
+            if ($missing > 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Hourly production change of the next level of a producer (same multipliers and energy throttle as the table).
+     *
+     * @param array<int, array<string, mixed>> $productionList current rows
+     * @param array<int, int|float> $bonusProduction research bonus per resource
+     * @return array<int, float>
+     */
+    private function productionDelta(int $id, int $level, array $productionList, array $bonusProduction, object $config): array
+    {
+        $elements = $this->elements();
+        $currentRow = $productionList[$id]['production'] ?? [];
+        $energyTech = $this->state->USER[$elements->column(ENERGY_TECH)];
+        $temp = $this->state->PLANET['temp_max'];
+        $factor = $this->state->PLANET[$elements->column($id) . '_porcent'] ?? 10;
+        $prodLevel = $this->state->PLANET['energy_used'] != 0 ? min(1, $this->state->PLANET['energy'] / abs($this->state->PLANET['energy_used'])) : 1;
+        $next = [];
+        foreach (array_merge([], $elements->resourceIds(1), $elements->resourceIds(2)) as $resId) {
+            $formula = $elements->productionFormula($id, $resId);
+            if ($formula === null) {
+                continue;
+            }
+            $value = FormulaEvaluator::evaluate($formula, ['BuildLevel' => $level + 1, 'BuildLevelFactor' => $factor, 'BuildEnergy' => $energyTech, 'BuildTemp' => $temp]);
+            if (in_array($resId, $elements->resourceIds(2))) {
+                $value *= $config->energy_multiplier;
+                if ($value > 0 && in_array($id, [solar_plant, SHIP_SOLSAT], true)) {
+                    $value *= $this->eventModifiers()->factor($this->player()->universe, EventModifiers::SOLAR);
+                }
+            } else {
+                if ($value > 0) {
+                    $value *= $this->catchUpFactor();
+                }
+                $value *= ($value > 0 ? $prodLevel : 1) * ($config->resource_multiplier / 2500);
+            }
+            if ($id == fusion_plant && $resId == RESOURCE_ENERGY) {
+                $value -= (float) ($bonusProduction[RESOURCE_ENERGY] ?? 0);
+            }
+            $next[$resId] = (float) $value - (float) ($currentRow[$resId] ?? 0);
+        }
+
+        return $next;
+    }
+
+    /**
+     * Storage capacity change of the next level of a storage building, per resource.
+     *
+     * @return array<int, float>
+     */
+    private function storageDelta(int $id, int $level): array
+    {
+        $elements = $this->elements();
+        $element = $elements->get($id);
+        $energyTech = $this->state->USER[$elements->column(ENERGY_TECH)];
+        $temp = $this->state->PLANET['temp_max'];
+        $delta = [];
+        foreach ($elements->resourceIds(1) as $resId) {
+            $formula = $element->storageFormula($resId);
+            if ($formula === null) {
+                continue;
+            }
+            $current = FormulaEvaluator::evaluate($formula, ['BuildLevel' => $level, 'BuildTemp' => $temp, 'BuildEnergy' => $energyTech]);
+            $next = FormulaEvaluator::evaluate($formula, ['BuildLevel' => $level + 1, 'BuildTemp' => $temp, 'BuildEnergy' => $energyTech]);
+            $delta[$resId] = (float) round($next - $current);
+        }
+
+        return $delta;
     }
 
     /**

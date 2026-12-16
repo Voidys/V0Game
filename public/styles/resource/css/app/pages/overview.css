@@ -6,6 +6,33 @@
     display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); align-items: center;
     padding: var(--space-5) var(--pad);
   }
+  /* overview digest: upcoming completions + health chips (OverviewController::overviewDigest) */
+  .overview-digest .digest-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: start; }
+  .digest-upcoming, .digest-health { min-inline-size: 0; }
+  .digest-list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+  .digest-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2) var(--space-3); padding-block: var(--space-1); border-block-end: 1px solid var(--c-border); font-size: var(--fs-sm); }
+  .digest-row:last-child { border-block-end: 0; }
+  .digest-kind { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+  .digest-kind .icon { inline-size: 0.8rem; block-size: 0.8rem; }
+  .digest-kind--research, .digest-kind--building { color: var(--c-info); }
+  .digest-kind--shipyard, .digest-kind--repair { color: var(--c-warning); }
+  .digest-main { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .digest-place { font-size: var(--fs-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 9rem; }
+  .digest-health__title { margin: 0 0 var(--space-2); color: var(--c-muted); font-size: var(--fs-sm); }
+  .digest-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .digest-chip { display: inline-flex; align-items: baseline; gap: var(--space-2); padding: 0.25rem 0.55rem; border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-bg-2); color: var(--c-muted); font-size: var(--fs-xs); }
+  .digest-chip b { color: var(--c-text); font-size: var(--fs-sm); }
+  .digest-chip.is-warn { border-color: color-mix(in oklab, var(--c-warning) 55%, var(--c-border)); }
+  .digest-chip.is-warn b { color: var(--c-warning); }
+  .digest-chip .icon { inline-size: 0.85rem; block-size: 0.85rem; vertical-align: -0.15em; }
+  @media (max-width: 60rem) {
+    .overview-digest .digest-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 40rem) {
+    .digest-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .digest-place { grid-column: 2 / -1; grid-row: 2; max-inline-size: none; }
+  }
+
   .hero::before { /* faint dot grid, fading out from the planet */
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(circle, color-mix(in oklab, var(--c-text) 18%, transparent) 1px, transparent 1.5px) 0 0 / 1.25rem 1.25rem;
@@ -263,4 +290,16 @@
   }
   /* legacy content.css fixes the rules link to a hard blue; use the theme link colour */
   .rules-link { color: var(--c-link); }
+
+  /* resources: collapsible next-upgrade ROI table */
+  .rs-roi > summary { cursor: pointer; list-style: none; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+  .rs-roi > summary::-webkit-details-marker { display: none; }
+  .rs-roi > summary::after { content: "▸"; margin-inline-start: auto; color: var(--c-muted); }
+  .rs-roi[open] > summary::after { content: "▾"; }
+  .rs-roi-table { min-inline-size: 42rem; }
+  .rs-roi-table tr.is-unaffordable > td { opacity: 0.62; }
+  .rs-roi-delta .nowrap { display: inline-block; margin-inline-end: var(--space-2); }
+  .rs-roi-payback { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-2); white-space: nowrap; }
+  .rs-roi-bar { display: inline-block; inline-size: 4.5rem; block-size: 0.4rem; overflow: hidden; border-radius: 999px; background: var(--c-bg-2); border: 1px solid var(--c-border); }
+  .rs-roi-bar > span { display: block; block-size: 100%; background: var(--c-accent); }
 }
