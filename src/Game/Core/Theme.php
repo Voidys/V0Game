@@ -45,16 +45,17 @@ class Theme
      */
     public function setUserTheme($Theme, $cssTheme = null)
     {
-        if (!file_exists(\App\Runtime\ProjectPaths::ROOT . 'public/styles/theme/' . $Theme . '/style.cfg')) {
+        // only selectable themes (no path traversal, no disabled themes); the CSS theme must offer CSS
+        if (!is_string($Theme) || !array_key_exists($Theme, self::getAvailableImageThemes())) {
             return false;
         }
 
         $this->skin = $Theme;
-        $this->cssSkin = $Theme;
         $this->imageSkin = $Theme;
+        $this->cssSkin = array_key_exists($Theme, self::getAvailableCssThemes()) ? $Theme : DEFAULT_THEME;
 
-        // a stored CSS theme that no longer exists (removed theme) keeps the image theme's own CSS
-        if ($cssTheme !== null && file_exists(\App\Runtime\ProjectPaths::ROOT . 'public/styles/theme/' . $cssTheme . '/style.cfg')) {
+        // a stored CSS theme that is no longer available keeps the image theme's own CSS
+        if (is_string($cssTheme) && array_key_exists($cssTheme, self::getAvailableCssThemes())) {
             $this->cssSkin = $cssTheme;
         }
         $this->setStyleSettings();

@@ -119,7 +119,7 @@ class QuickEditorController extends AbstractAdminController
         $db = $this->db;
 
         [$PlanetData] = $this->loadPlanet($id);
-        if (!is_array($PlanetData)) {
+        if (!is_array($PlanetData) || !$this->mayActOn((int) $PlanetData['id_owner'], true)) {
             return $this->denyResponse();
         }
 
@@ -222,7 +222,7 @@ class QuickEditorController extends AbstractAdminController
         $db = $this->db;
 
         [$UserData, , $ChangePW] = $this->loadPlayer($id);
-        if (!is_array($UserData)) {
+        if (!is_array($UserData) || !$this->mayActOn($id, true)) {
             return $this->denyResponse();
         }
 

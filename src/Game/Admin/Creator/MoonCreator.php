@@ -56,6 +56,8 @@ class MoonCreator extends CreatorTab
             $this->responder->message($LNG['mo_planet_doesnt_exist'], 'admin/creator/moon', 3, true);
         }
 
+        $this->requireMayActOn((int) $MoonPlanet['id_owner']);
+
         $moonId = $this->planetManager()->createMoon(
             $this->universe()->getEmulated(),
             $MoonPlanet['galaxy'],

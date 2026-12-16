@@ -143,8 +143,7 @@ class RegisterController extends AbstractAccountController
 
         $userName = $this->input()->string('username', '', UTF8_SUPPORT);
         $language = $this->input()->string('language', 'en');
-        $imageTheme = $this->input()->string('imageTheme');
-        $cssTheme = $this->input()->string('cssTheme');
+        [$imageTheme, $cssTheme] = $this->postedThemes($config->default_theme ?? null);
         $timezone = $this->input()->string('timezone');
         $timezone = in_array($timezone, \DateTimeZone::listIdentifiers(), true) ? $timezone : (string) $ACCOUNT['timezone'];
         $language = array_key_exists($language, $LNG->getAllowedLangs(false)) ? $language : $LNG->getLanguage();
@@ -171,6 +170,23 @@ class RegisterController extends AbstractAccountController
         $this->loginAsPlayer($userID, $universe);
 
         return $this->redirectResponse('game');
+    }
+
+    /**
+     * Posted image and CSS theme, each only from the available (enabled) themes, else the universe default.
+     *
+     * @return array{string, string}
+     */
+    private function postedThemes(?string $configuredDefault): array
+    {
+        $defaultTheme = Theme::resolveDefaultTheme($configuredDefault);
+        $imageTheme = $this->input()->string('imageTheme');
+        $cssTheme = $this->input()->string('cssTheme');
+
+        return [
+            array_key_exists($imageTheme, Theme::getAvailableImageThemes()) ? $imageTheme : $defaultTheme,
+            array_key_exists($cssTheme, Theme::getAvailableCssThemes()) ? $cssTheme : $defaultTheme,
+        ];
     }
 
     /** Message page "universe closed" with a browser-history back button. */

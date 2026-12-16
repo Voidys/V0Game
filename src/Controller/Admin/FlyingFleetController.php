@@ -70,9 +70,17 @@ class FlyingFleetController extends AbstractAdminController
     #[GameRoute('admin', 'admin/flying-fleets/unlock-all', 'flyingFleet', 'unlockAll', ['POST'])]
     public function unlockAll(): Response
     {
-        $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL WHERE `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe);", [
-            ':universe' => $this->universe()->getEmulated(),
-        ]);
+        $USER = $this->state->USER;
+        $params = [':universe' => $this->universe()->getEmulated()];
+        $ownerFilter = '';
+        if ((int) $USER['id'] !== ROOT_USER) {
+            // rank boundary as mayActOn(): own fleets, otherwise only owners of a strictly lower authlevel (never root)
+            $ownerFilter = ' AND (`owner` = :me OR (`owner` <> :root AND COALESCE((SELECT u.`authlevel` FROM %%USERS%% u WHERE u.`id` = `owner`), -1) < :level))';
+            $params[':me'] = (int) $USER['id'];
+            $params[':root'] = ROOT_USER;
+            $params[':level'] = (int) $USER['authlevel'];
+        }
+        $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL WHERE `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe" . $ownerFilter . ");", $params);
 
         return $this->show();
     }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
+use App\Controller\Admin\ActiveController;
 use App\Controller\Account\RegisterController as AccountRegister;
 use App\Controller\Login\RegisterController as LoginRegister;
-use App\Controller\Login\VertifyController;
 use App\Game\Core\EndOfRequest;
 use App\Game\Cronjob\ReferralCronjob;
 use App\Runtime\CanonicalUrl;
@@ -169,9 +169,8 @@ final class ReferralChainTest extends GameTestCase
         );
         $validationId = $this->db->lastInsertId();
 
-        $this->call($this->wire(new VertifyController()), 'json', [
-            'i' => $validationId,
-            'k' => 'k1',
+        $this->call($this->wire(new ActiveController()), 'activate', [
+            'id' => $validationId,
         ]);
 
         $account = $this->db->selectSingle('SELECT * FROM %%ACCOUNTS%% WHERE accountname = :n;', [':n' => 'refver']);

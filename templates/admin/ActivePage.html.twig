@@ -28,7 +28,7 @@
               <td>{{ account.email }}</td>
               <td class="mono">{{ account.ip }}</td>
               <td class="actions">
-                <a href="#" class="button btn--small" data-validation-id="{{ account.validationID }}" data-validation-key="{{ account.validationKey }}">{{ icon('user-check') }}{{ LNG.ap_aktivieren }}</a>
+                <a href="#" class="button btn--small" data-validation-id="{{ account.validationID }}" data-activate-url="{{ path('admin_active_activate') }}">{{ icon('user-check') }}{{ LNG.ap_aktivieren }}</a>
                 <a data-method="post" href="{{ path('admin_active_delete', {id: account.validationID}) }}" class="button btn--small btn--danger" title="{{ LNG.ap_del }}" data-confirm-danger data-confirm="{{ (LNG.ap_sicher ~ account.accountname ~ ' ' ~ LNG.ap_entfernen)|e('html_attr') }}" aria-label="{{ LNG.ap_del }}">{{ icon('trash-2') }}</a>
               </td>
             </tr>

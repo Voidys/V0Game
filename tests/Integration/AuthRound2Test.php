@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Integration;
 
+use App\Controller\Admin\ActiveController;
 use App\Controller\Account\RegisterController as AccountRegister;
 use App\Controller\Login\LostPasswordController;
-use App\Controller\Login\VertifyController;
 use App\Game\Core\EndOfRequest;
 use App\Runtime\CanonicalUrl;
 use App\Security\Account;
@@ -146,6 +146,13 @@ final class AuthRound2Test extends GameTestCase
         return $output;
     }
 
+    /** admin activation of the pending registration (the validation key is looked up server side) */
+    private function activatePending(int|string $validationId): void
+    {
+        $this->state->requestPost = $this->state->requestInput = $this->state->requestQuery = ['id' => $validationId];
+        (new ActiveController())->withGameServices($this->db, $this->configs, $this->state)->activate();
+    }
+
     public function testVerificationLinkCreatesTheAccountOnlyOnce(): void
     {
         $this->db->insert(
@@ -159,7 +166,7 @@ final class AuthRound2Test extends GameTestCase
         $this->db->nativeQuery('SET foreign_key_checks = 0');
 
         for ($i = 0; $i < 3; $i++) {
-            $this->call(new VertifyController(), 'json', ['i' => $validationId, 'k' => 'once-key']);
+            $this->activatePending($validationId);
         }
 
         $this->assertSame(1, (int) $this->db->selectSingle("SELECT COUNT(*) AS c FROM %%ACCOUNTS%% WHERE email = 'oncer@example.com';", [], 'c'));
@@ -181,7 +188,7 @@ final class AuthRound2Test extends GameTestCase
         $email = $this->db->selectSingle('SELECT email FROM %%ACCOUNTS_VALID%% WHERE validationID = :i;', [':i' => $validationId], 'email');
         (new \App\Game\Core\AccountUtil($this->db, $this->configs, $this->state))->createAccount('already', password_hash('x', PASSWORD_BCRYPT, ['cost' => 4]), $email, 'en');
 
-        $this->call(new VertifyController(), 'json', ['i' => $validationId, 'k' => 'dup-key']);
+        $this->activatePending($validationId);
 
         $this->assertSame(1, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%ACCOUNTS%% WHERE email = :e;', [':e' => $email], 'c'));
     }

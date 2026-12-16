@@ -17,12 +17,15 @@
 
 namespace App\Controller\Admin;
 
+use App\Controller\Shared\ActivatesPendingAccounts;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
-/** Lists pending account activations and deletes entries. */
+/** Lists pending account activations, activates and deletes entries. */
 class ActiveController extends AbstractAdminController
 {
+    use ActivatesPendingAccounts;
+
     /**
      * Deletes the pending registration `id` (validation id) and returns to the list.
      */
@@ -39,6 +42,25 @@ class ActiveController extends AbstractAdminController
     }
 
     /**
+     * Activates the pending registration `id` (validation id) like the verification mail link, but without a login: the
+     * validation key is looked up here and never leaves the server. Answers the confirmation message as JSON.
+     */
+    #[GameRoute('admin', 'admin/active/activate', 'active', 'activate', ['POST'])]
+    public function activate(): Response
+    {
+        $LNG = $this->state->LNG;
+        $LNG->includeData(['PUBLIC']);
+        $id = $this->input()->int('id');
+        $key = $id > 0 ? $this->db->selectSingle('SELECT validationKey FROM %%ACCOUNTS_VALID%% WHERE validationID = :validationID;', [':validationID' => $id], 'validationKey') : null;
+        $userData = empty($key) ? null : $this->activatePendingAccount($id, (string) $key);
+        if ($userData === null) {
+            return $this->jsonResponse($LNG['vertifyNoUserFound']);
+        }
+
+        return $this->jsonResponse($LNG->format('vertifyAdminMessage', $userData['accountname']));
+    }
+
+    /**
      * Pending (not yet verified) registrations from ACCOUNTS_VALID with their registration date in the admin's timezone.
      */
     #[GameRoute('admin', 'admin/active', 'active')]
@@ -48,7 +70,7 @@ class ActiveController extends AbstractAdminController
         $USER = $this->state->USER;
         $db = $this->db;
 
-        $sql = "SELECT * FROM %%ACCOUNTS_VALID%% ORDER BY validationID ASC;";
+        $sql = "SELECT validationID, accountname, email, date, ip FROM %%ACCOUNTS_VALID%% ORDER BY validationID ASC;";
         $accounts = $db->select($sql);
         foreach ($accounts as &$account) {
             $account['date'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $account['date'], $USER['timezone']);

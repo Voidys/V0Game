@@ -203,18 +203,22 @@ class GalaxyController extends AbstractGameController
         $LNG = $this->state->LNG;
         $USER = $this->state->USER;
         if ($galaxy != $this->state->PLANET['galaxy'] || $system != $this->state->PLANET['system']) {
-            if ($this->state->PLANET['deuterium'] < $config->deuterium_cost_galaxy) {
+            // one guarded UPDATE pays the view: parallel requests cannot spend the same deuterium twice
+            $cost = (int) $config->deuterium_cost_galaxy;
+            $this->db->update('UPDATE %%PLANETS%% SET deuterium = deuterium - :cost WHERE id = :planetID AND deuterium >= :cost;', [
+                ':cost'     => $cost,
+                ':planetID' => $this->state->PLANET['id'],
+            ]);
+            if ($this->db->rowCount() !== 1) {
                 $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkGalaxyAchievements($USER['id']));
                 return $this->messageResponse($LNG['gl_no_deuterium_to_view_galaxy'], [[
                     'label' => $LNG['sys_back'],
                     'url'   => $this->router->generate('game_galaxy_show'),
                 ]]);
-            } else {
-                $resources = [RESOURCE_DEUT => $config->deuterium_cost_galaxy];
-                $this->ecoObj->removeResources($this->state->PLANET['id'], $resources, $this->state->PLANET);
-                $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
-                $statsHandler->increment($USER['id'], AdvancedStatsEnum::GALAXY_SCROLL_SPENDING, $config->deuterium_cost_galaxy, (int) $USER['universe']);
             }
+            $this->state->PLANET['deuterium'] -= $cost;
+            $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
+            $statsHandler->increment($USER['id'], AdvancedStatsEnum::GALAXY_SCROLL_SPENDING, $config->deuterium_cost_galaxy, (int) $USER['universe']);
         }
 
         return null;

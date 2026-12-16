@@ -171,8 +171,9 @@ final class Installer
                 $this->gameView()->messagePage('Migration password is not set. Please set migration password in config.php and try again.', false, 3, true),
             );
         }
-        $migrationpw = $this->input()->string('migrationpw');
-        if (!empty($migrationpw) && $migrationpw === $database['migrationpw']) {
+        // the password is only read from the POST body (never from the URL), throttled and compared in constant time
+        $migrationpw = (string) ($this->state->requestPost['migrationpw'] ?? '');
+        if ($migrationpw !== '' && $this->migrationAttemptAllowed() && hash_equals((string) $database['migrationpw'], $migrationpw)) {
             $session = $this->sessions()->create();
             $session->migrationAccess = 1;
             $session->save();
@@ -184,6 +185,28 @@ final class Installer
         }
 
         return $session;
+    }
+
+    /**
+     * Throttles upgrade password guesses: at most 5 attempts per 15 minutes (counter file in var/game/, shared by all
+     * clients because the installer is a rarely used one-admin tool).
+     */
+    private function migrationAttemptAllowed(): bool
+    {
+        $file = \App\Runtime\ProjectPaths::CACHE . 'migration_attempts.json';
+        $now = time();
+        $attempts = is_file($file) ? json_decode((string) file_get_contents($file), true) : [];
+        $attempts = array_values(array_filter(is_array($attempts) ? $attempts : [], static fn($t): bool => is_int($t) && $t > $now - 900));
+        if (count($attempts) >= 5) {
+            return false;
+        }
+        $attempts[] = $now;
+        if (!is_dir(dirname($file))) {
+            mkdir(dirname($file), 0775, true);
+        }
+        file_put_contents($file, json_encode($attempts), LOCK_EX);
+
+        return true;
     }
 
     /**

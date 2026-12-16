@@ -64,6 +64,7 @@ class PlanetCreator extends CreatorTab
         if (!$this->planetPositions()->checkPosition($this->universe()->getEmulated(), $Galaxy, $System, $Planet) || !isset($ISUser)) {
             $this->responder->message($LNG['po_complete_all'], 'admin/creator/planet', 3, true);
         }
+        $this->requireMayActOn((int) $ISUser['id']);
 
         $planetId = $this->planetManager()->createPlanet(
             $Galaxy,
