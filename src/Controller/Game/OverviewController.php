@@ -117,28 +117,31 @@ class OverviewController extends AbstractGameController
         $upcoming = [];
         $health = [
             'energyDeficit' => 0, 'storageFull' => 0, 'idleBuilders' => 0, 'idleShipyards' => 0,
-            'wreckfields' => 0, 'hostile' => null, 'own' => null,
+            'wreckfields'   => 0, 'hostile' => null, 'own' => null,
         ];
         foreach ($this->planetList() as $entry) {
             $this->collectDigestEntry($entry, false, $upcoming, $health);
         }
         if (!empty($buildInfo['tech']) && $buildInfo['tech']['timeleft'] > 0 && $buildInfo['tech']['timeleft'] <= 3600) {
             $upcoming[] = [
-                'kind' => 'research', 'seconds' => (int) $buildInfo['tech']['timeleft'], 'id' => (int) $buildInfo['tech']['id'],
+                'kind'  => 'research', 'seconds' => (int) $buildInfo['tech']['timeleft'], 'id' => (int) $buildInfo['tech']['id'],
                 'level' => (int) $buildInfo['tech']['level'], 'place' => $this->state->PLANET['name'],
                 'route' => 'game_research_show', 'params' => ['cp' => (int) ($this->state->USER['b_tech_planet'] ?: $this->state->PLANET['id'])],
             ];
         }
         if (!empty($buildInfo['fleet']) && $buildInfo['fleet']['timeleft'] > 0 && $buildInfo['fleet']['timeleft'] <= 3600) {
             $upcoming[] = [
-                'kind' => 'shipyard', 'seconds' => (int) $buildInfo['fleet']['timeleft'], 'id' => (int) $buildInfo['fleet']['id'],
+                'kind'  => 'shipyard', 'seconds' => (int) $buildInfo['fleet']['timeleft'], 'id' => (int) $buildInfo['fleet']['id'],
                 'level' => (int) $buildInfo['fleet']['level'], 'place' => $this->state->PLANET['name'],
-                'route' => 'game_shipyard_show', 'params' => ['kind' => 'shipyard', 'cp' => (int) $this->state->PLANET['id']],
+                'route' => 'game_shipyard_show', 'params' => [
+                    'kind' => 'shipyard',
+                    'cp'   => (int) $this->state->PLANET['id'],
+                ],
             ];
         }
         if (!empty($buildInfo['repair']) && $buildInfo['repair']['repairing'] && $buildInfo['repair']['timeleft'] > 0 && $buildInfo['repair']['timeleft'] <= 3600) {
             $upcoming[] = [
-                'kind' => 'repair', 'seconds' => (int) $buildInfo['repair']['timeleft'], 'id' => 0, 'level' => 0,
+                'kind'  => 'repair', 'seconds' => (int) $buildInfo['repair']['timeleft'], 'id' => 0, 'level' => 0,
                 'place' => $this->state->PLANET['name'], 'route' => 'game_repairdock_show', 'params' => [],
             ];
         }
@@ -167,7 +170,7 @@ class OverviewController extends AbstractGameController
         $left = (int) ($status['buildLeft'] ?? 0);
         if (!empty($entry['build']['id']) && $left > 0 && $left <= 3600) {
             $upcoming[] = [
-                'kind' => 'building', 'seconds' => $left, 'id' => (int) $entry['build']['id'],
+                'kind'  => 'building', 'seconds' => $left, 'id' => (int) $entry['build']['id'],
                 'level' => (int) $entry['build']['level'], 'mode' => (string) ($entry['build']['mode'] ?? 'build'),
                 'place' => (string) $entry['name'], 'route' => 'game_buildings_show', 'params' => ['cp' => (int) $entry['id']],
             ];

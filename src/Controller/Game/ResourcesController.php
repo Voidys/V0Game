@@ -286,26 +286,52 @@ class ResourcesController extends AbstractGameController
             if (!$this->buildFunctions()->isEnabled($id)) {
                 continue;
             }
-            $column = $elements->column($id);
-            $level = (int) ($this->state->PLANET[$column] ?? 0);
-            $element = $elements->get($id);
-            if ($element->maxLevel !== null && $level >= $element->maxLevel) {
+            $level = (int) ($this->state->PLANET[$elements->column($id)] ?? 0);
+            $maxLevel = $elements->get($id)->maxLevel;
+            if ($maxLevel !== null && $level >= $maxLevel) {
                 continue;
             }
-            $cost = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $id, false, $level + 1);
-            $seconds = (int) round($this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $id, $cost, false, null, 0));
-            $isStorage = in_array($id, $elements->ids('storage'), true);
-            $delta = $isStorage ? $this->storageDelta($id, $level) : $this->productionDelta($id, $level, $productionList, $bonusProduction, $config);
-            $totalCost = (float) ($cost[RESOURCE_METAL] ?? 0) + (float) ($cost[RESOURCE_CRYSTAL] ?? 0) + (float) ($cost[RESOURCE_DEUT] ?? 0);
-            $gain = max(0.0, (float) ($delta[RESOURCE_METAL] ?? 0)) + max(0.0, (float) ($delta[RESOURCE_CRYSTAL] ?? 0)) + max(0.0, (float) ($delta[RESOURCE_DEUT] ?? 0));
-            $rows[] = [
-                'id' => $id, 'level' => $level + 1, 'storage' => $isStorage,
-                'cost' => [RESOURCE_METAL => (float) ($cost[RESOURCE_METAL] ?? 0), RESOURCE_CRYSTAL => (float) ($cost[RESOURCE_CRYSTAL] ?? 0), RESOURCE_DEUT => (float) ($cost[RESOURCE_DEUT] ?? 0)],
-                'seconds' => $seconds, 'delta' => $delta,
-                'payback' => $gain > 0 ? round($totalCost / $gain, 1) : null,
-                'affordable' => $this->isAffordable($userModel, $planetModel, $id, $cost),
-            ];
+            $rows[] = $this->roiRow($id, $level, $productionList, $bonusProduction, $config, $userModel, $planetModel);
         }
+
+        return $this->rankRoiRows($rows);
+    }
+
+    /**
+     * One next-level ROI row for a producer or storage building.
+     *
+     * @param array<int, array<string, mixed>> $productionList current production rows
+     * @param array<int, int|float> $bonusProduction research bonus per resource
+     * @return array<string, mixed>
+     */
+    private function roiRow(int $id, int $level, array $productionList, array $bonusProduction, object $config, object $userModel, object $planetModel): array
+    {
+        $cost = $this->buildFunctions()->elementPriceFor($userModel, $planetModel, $id, false, $level + 1);
+        $seconds = (int) round($this->buildFunctions()->buildingTimeFor($userModel, $planetModel, $id, $cost, false, null, 0));
+        $isStorage = in_array($id, $this->elements()->ids('storage'), true);
+        $delta = $isStorage ? $this->storageDelta($id, $level) : $this->productionDelta($id, $level, $productionList, $bonusProduction, $config);
+        $totalCost = (float) ($cost[RESOURCE_METAL] ?? 0) + (float) ($cost[RESOURCE_CRYSTAL] ?? 0) + (float) ($cost[RESOURCE_DEUT] ?? 0);
+        $gain = max(0.0, (float) ($delta[RESOURCE_METAL] ?? 0)) + max(0.0, (float) ($delta[RESOURCE_CRYSTAL] ?? 0)) + max(0.0, (float) ($delta[RESOURCE_DEUT] ?? 0));
+
+        return [
+            'id'   => $id, 'level' => $level + 1, 'storage' => $isStorage,
+            'cost' => [
+                RESOURCE_METAL => (float) ($cost[RESOURCE_METAL] ?? 0), RESOURCE_CRYSTAL => (float) ($cost[RESOURCE_CRYSTAL] ?? 0),
+                RESOURCE_DEUT  => (float) ($cost[RESOURCE_DEUT] ?? 0),
+            ],
+            'seconds'    => $seconds, 'delta' => $delta, 'payback' => $gain > 0 ? round($totalCost / $gain, 1) : null,
+            'affordable' => $this->isAffordable($userModel, $planetModel, $id, $cost),
+        ];
+    }
+
+    /**
+     * Adds payback bar widths and sorts the ROI rows: affordable rows with the shortest payback first.
+     *
+     * @param list<array<string, mixed>> $rows ROI rows
+     * @return list<array<string, mixed>>
+     */
+    private function rankRoiRows(array $rows): array
+    {
         $cheapest = null;
         foreach ($rows as $row) {
             if ($row['payback'] !== null && ($cheapest === null || $row['payback'] < $cheapest)) {
@@ -363,7 +389,12 @@ class ResourcesController extends AbstractGameController
             if ($formula === null) {
                 continue;
             }
-            $value = FormulaEvaluator::evaluate($formula, ['BuildLevel' => $level + 1, 'BuildLevelFactor' => $factor, 'BuildEnergy' => $energyTech, 'BuildTemp' => $temp]);
+            $value = FormulaEvaluator::evaluate($formula, [
+                'BuildLevel'       => $level + 1,
+                'BuildLevelFactor' => $factor,
+                'BuildEnergy'      => $energyTech,
+                'BuildTemp'        => $temp,
+            ]);
             if (in_array($resId, $elements->resourceIds(2))) {
                 $value *= $config->energy_multiplier;
                 if ($value > 0 && in_array($id, [solar_plant, SHIP_SOLSAT], true)) {
@@ -401,8 +432,16 @@ class ResourcesController extends AbstractGameController
             if ($formula === null) {
                 continue;
             }
-            $current = FormulaEvaluator::evaluate($formula, ['BuildLevel' => $level, 'BuildTemp' => $temp, 'BuildEnergy' => $energyTech]);
-            $next = FormulaEvaluator::evaluate($formula, ['BuildLevel' => $level + 1, 'BuildTemp' => $temp, 'BuildEnergy' => $energyTech]);
+            $current = FormulaEvaluator::evaluate($formula, [
+                'BuildLevel'  => $level,
+                'BuildTemp'   => $temp,
+                'BuildEnergy' => $energyTech,
+            ]);
+            $next = FormulaEvaluator::evaluate($formula, [
+                'BuildLevel'  => $level + 1,
+                'BuildTemp'   => $temp,
+                'BuildEnergy' => $energyTech,
+            ]);
             $delta[$resId] = (float) round($next - $current);
         }
 
