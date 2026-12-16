@@ -337,8 +337,65 @@ const resetStore = async () => {
   saveStore();
 };
 
+const fillMemoText = (key, ...values) => values.reduce((text, value) => text.replace('%s', String(value)), String(galaxyData.memo?.[key] ?? key));
+
+/** Lists what changed in this system between the previous saved snapshot and the current view. */
+const systemChanges = (previous, next) => {
+  const changes = [];
+  if (!previous) {
+    return null;
+  }
+  const positions = new Set([...Object.keys(previous), ...Object.keys(next)].filter((key) => key !== 'timepoint'));
+  for (const position of [...positions].sort((a, b) => Number(a) - Number(b))) {
+    const before = previous[position] ?? null;
+    const after = next[position] ?? null;
+    const coord = `[${galakey}:${position}]`;
+    if (!before && after) {
+      changes.push(fillMemoText('new', coord, `${after.planetname} (${after.name})`));
+      continue;
+    }
+    if (before && !after) {
+      changes.push(fillMemoText('gone', coord));
+      continue;
+    }
+    if (!before || !after) {
+      continue;
+    }
+    if (before.hasmoon !== after.hasmoon) {
+      changes.push(fillMemoText('moon', coord));
+    }
+    if (before.playerid !== after.playerid || before.planetname !== after.planetname) {
+      changes.push(fillMemoText('owner', coord, `${after.planetname} (${after.name})`));
+    }
+    if (before.allianceid !== after.allianceid) {
+      changes.push(fillMemoText('alliance', coord, after.alliancename));
+    }
+    if (before.special !== after.special) {
+      changes.push(fillMemoText('status', coord, after.special || '-'));
+    }
+  }
+  return changes;
+};
+
+/** Shows the local change memo after a sync (hidden on the very first save of a system). */
+const renderMemo = (changes) => {
+  const box = document.getElementById('galaxy-memo');
+  const list = document.getElementById('galaxy-memo-list');
+  if (!box || !list || changes === null) {
+    return;
+  }
+  list.replaceChildren(...(changes.length ? changes : [fillMemoText('none')]).map((text) => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+  box.hidden = false;
+};
+
 /** Stores the currently viewed system, with its players and alliances, in the local galaxy data. */
 const syncSystem = () => {
+  const previous = universe[galakey];
+  renderMemo(systemChanges(previous, systemdata));
   universe[galakey] = systemdata;
   for (const position in systemdata) {
     const planet = systemdata[position];

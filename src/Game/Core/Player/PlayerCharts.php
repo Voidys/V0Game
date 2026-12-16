@@ -413,20 +413,10 @@ class PlayerCharts
         if ($count < 2 || $dataSets === []) {
             return $empty;
         }
-        usort($dataSets, static function (array $a, array $b): int {
-            return (int) (end($b['data']) ?: 0) <=> (int) (end($a['data']) ?: 0);
-        });
+        usort($dataSets, static fn(array $a, array $b): int => (int) (end($b['data']) ?: 0) <=> (int) (end($a['data']) ?: 0));
         $top = array_slice($dataSets, 0, 5);
         $indexes = $this->sampleIndexes($count, 40);
-        $values = [];
-        foreach ($top as $dataset) {
-            foreach ($indexes as $index) {
-                $value = $dataset['data'][$index] ?? null;
-                if ($value !== null) {
-                    $values[] = (float) $value;
-                }
-            }
-        }
+        $values = $this->previewValues($top, $indexes);
         if ($values === []) {
             return $empty;
         }
@@ -434,20 +424,10 @@ class PlayerCharts
         $span = max($values) - $min;
         $lines = [];
         foreach ($top as $dataset) {
-            $coords = [];
-            foreach ($indexes as $position => $index) {
-                $value = $dataset['data'][$index] ?? null;
-                if ($value === null) {
-                    continue;
-                }
-                $x = 4.0 + ($position / max(1, count($indexes) - 1)) * 312.0;
-                $y = $span > 1e-9 ? 112.0 - (((float) $value - $min) / $span * 104.0) : 60.0;
-                $coords[] = round($x, 1) . ',' . round($y, 1);
-            }
             $lines[] = [
                 'label'  => (string) $dataset['label'],
                 'color'  => (string) $dataset['borderColor'],
-                'points' => implode(' ', $coords),
+                'points' => $this->previewCoords($dataset['data'], $indexes, $min, $span),
             ];
         }
 
@@ -457,6 +437,52 @@ class PlayerCharts
             'height'  => 120,
             'lines'   => $lines,
         ];
+    }
+
+    /**
+     * All non-null values of the preview datasets at the sampled indexes.
+     *
+     * @param list<array<string, mixed>> $dataSets preview datasets
+     * @param list<int> $indexes sampled indexes
+     * @return list<float>
+     */
+    private function previewValues(array $dataSets, array $indexes): array
+    {
+        $values = [];
+        foreach ($dataSets as $dataset) {
+            foreach ($indexes as $index) {
+                $value = $dataset['data'][$index] ?? null;
+                if ($value !== null) {
+                    $values[] = (float) $value;
+                }
+            }
+        }
+
+        return $values;
+    }
+
+    /**
+     * SVG polyline coordinates of one preview dataset on a shared linear y scale.
+     *
+     * @param list<int|float|null> $data dataset points
+     * @param list<int> $indexes sampled indexes
+     * @return string space-separated "x,y" pairs
+     */
+    private function previewCoords(array $data, array $indexes, float $min, float $span): string
+    {
+        $coords = [];
+        $last = max(1, count($indexes) - 1);
+        foreach ($indexes as $position => $index) {
+            $value = $data[$index] ?? null;
+            if ($value === null) {
+                continue;
+            }
+            $x = 4.0 + ($position / $last) * 312.0;
+            $y = $span > 1e-9 ? 112.0 - (((float) $value - $min) / $span * 104.0) : 60.0;
+            $coords[] = round($x, 1) . ',' . round($y, 1);
+        }
+
+        return implode(' ', $coords);
     }
 
     /**

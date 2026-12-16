@@ -102,6 +102,11 @@
 			{% endif %}
 			</tbody>
 		</table>
+		{% if showBattle %}
+		<div class="panel__body">
+			<div class="stats-split" role="img" aria-label="{{ LNG.pl_fightstats }}"><span class="stats-split__seg stats-split__seg--win" style="width: {{ siegprozent }}%"></span><span class="stats-split__seg stats-split__seg--draw" style="width: {{ drawsprozent }}%"></span><span class="stats-split__seg stats-split__seg--loss" style="width: {{ loosprozent }}%"></span></div>
+		</div>
+		{% endif %}
 	</section>
 
 	{% if not showBattle or isModuleAvailable(constant('MODULE_HONORPOINTS')) %}
@@ -138,6 +143,11 @@
 			{% endif %}
 			</tbody>
 		</table>
+		{% if showBattle %}
+		<div class="panel__body">
+			<div class="stats-split" role="img" aria-label="{{ LNG.honorpoints }}"><span class="stats-split__seg stats-split__seg--honor" style="width: {{ honorable_percent }}%"></span><span class="stats-split__seg stats-split__seg--neutral" style="width: {{ neutral_percent }}%"></span><span class="stats-split__seg stats-split__seg--dishonor" style="width: {{ dishonorable_percent }}%"></span></div>
+		</div>
+		{% endif %}
 	</section>
 	{% endif %}
 </div>

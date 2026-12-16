@@ -41,6 +41,10 @@
   </div>
   </details>
   <div id="galaxy-status" class="textForBlind" role="status" aria-live="polite"></div>
+  <details id="galaxy-memo" class="panel galaxy-memo" hidden>
+    <summary class="panel__head"><h2>{{ LNG.gl_memo_title }}</h2><span class="hint">{{ LNG.gl_memo_hint }}</span></summary>
+    <ul id="galaxy-memo-list" class="galaxy-memo__list"></ul>
+  </details>
   {% include 'game/galaxy.system.html.twig' %}
 
   <div class="panel galaxy-status" hidden id="fleetstatusrow">
@@ -51,6 +55,15 @@
     planetLng: LNG['bonus']['Planets'],
     moonShortLng: LNG['type_planet_short_3'],
     confirmLng: LNG['delete_confirm_gala'],
+    memo: {
+      new: LNG.gl_memo_new,
+      gone: LNG.gl_memo_gone,
+      moon: LNG.gl_memo_moon,
+      owner: LNG.gl_memo_owner,
+      alliance: LNG.gl_memo_alliance,
+      status: LNG.gl_memo_status,
+      none: LNG.gl_memo_none
+    },
     urls: {
       fleetAjax: path('game_fleet_ajax_show'),
       galaxy: path('game_galaxy_show'),

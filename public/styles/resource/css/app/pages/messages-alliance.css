@@ -87,6 +87,7 @@
 
   /* ---------------------------------------------------------------- messages: list */
   .mail-list { display: block; }
+  .mail-list > .mail, .mail-group > .mail { content-visibility: auto; contain-intrinsic-block-size: auto 3rem; }
   .mail-group { display: block; }
   .mail-group > .mail:not(:first-child) { border-inline-start: 2px solid var(--c-border-strong); }
   .mail { --cat: var(--c-muted); position: relative; transition: background var(--t-fast) var(--ease); }

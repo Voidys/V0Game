@@ -103,6 +103,12 @@
   .ach-page[data-ach-filter="unlocked"] .ach-card[data-state="locked"],
   .ach-page[data-ach-filter="locked"] .ach-card[data-state="unlocked"] { display: none; }
   .ach-grid { margin: 0; padding: 0; list-style: none; }
+  .ach-grid > .ach-card { content-visibility: auto; contain-intrinsic-block-size: auto 5rem; }
+  .stats-split { display: flex; overflow: hidden; block-size: 0.6rem; margin: var(--space-2) 0; border-radius: 999px; background: var(--c-bg-2); border: 1px solid var(--c-border); }
+  .stats-split__seg { block-size: 100%; }
+  .stats-split__seg--win, .stats-split__seg--honor { background: var(--c-positive); }
+  .stats-split__seg--draw, .stats-split__seg--neutral { background: var(--c-warning); }
+  .stats-split__seg--loss, .stats-split__seg--dishonor { background: var(--c-negative); }
   .ach-card { overflow: hidden; }
   .ach-card.is-unlocked { border-color: var(--c-accent); }
   .ach-card__button {

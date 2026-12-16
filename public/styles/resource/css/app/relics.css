@@ -114,6 +114,7 @@
 .rl-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
 .rl-split:has(.rl-detail:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); }
 .rl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.rl-grid > .rl-tile { content-visibility: auto; contain-intrinsic-block-size: auto 12rem; }
 .rl-tile {
 	position: relative; display: flex; flex-direction: column; gap: var(--space-2); min-inline-size: 0; padding: var(--space-3);
 	background: var(--c-bg-2); border: 1px solid color-mix(in oklab, var(--rl) 45%, var(--c-border)); border-radius: var(--r);
