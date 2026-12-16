@@ -72,6 +72,7 @@ class EmpireController extends AbstractGameController
 
 
         $this->addScript('empire.js');
+        $chartPoints = $this->playerCharts()->getChartPoints($this->state->USER['id'], $this->state->USER, TIME_1_WEEK * 2);
 
         return $this->render('game/page.empire.default.html.twig', $researchQueue + [
             'colspan'              => count($PLANETS) + 2,
@@ -79,7 +80,8 @@ class EmpireController extends AbstractGameController
             'collectTargets'       => $this->collectTargets($PLANETS),
             'collectDefaultTarget' => (int) $this->state->USER['id_planet'],
             'umode'                => (int) $this->state->USER['urlaubs_modus'],
-            'chartPoints'          => $this->playerCharts()->getChartPoints($this->state->USER['id'], $this->state->USER, TIME_1_WEEK * 2),
+            'chartPoints'          => $chartPoints,
+            'pointsPreview'        => $this->playerCharts()->getSeriesSparkline($chartPoints['points'], false, TIME_1_WEEK * 2),
             'empireList'           => $planetList,
             'hasEnergyShortage'    => $planetList['hasEnergyShortage'] ?? false,
             'avgBuildings'         => $avgBuildings,

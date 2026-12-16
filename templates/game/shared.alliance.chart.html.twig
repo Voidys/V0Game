@@ -1,7 +1,30 @@
 {% if chartData.dataSets %}
-<div class="alliance-chart chart">
-				<canvas id="allianceChart"></canvas>
-			</div>
+{% import '_macros/ui.html.twig' as ui %}
+{% import 'game/macros.charts.html.twig' as charts %}
+<section class="panel alliance-chart-panel">
+	{{ ui.panel_head(LNG.al_points_history, LNG.al_points_history_hint) }}
+	<div class="panel__body alliance-chart-preview-wrap">
+		<div class="alliance-chart-preview" id="alliance-chart-preview">
+			{{ charts.lines(chartData.preview, LNG.al_points_history) }}
+			<button type="button" class="btn btn--sm" id="alliance-chart-open">{{ icon('chart-line') }} <span>{{ LNG.al_open_interactive_chart }}</span></button>
+		</div>
+		<div class="alliance-chart chart" id="alliance-chart-canvas" hidden>
+			<canvas id="allianceChart"></canvas>
+		</div>
+	</div>
+	{% if chartData.members %}
+	<div class="table-scroll alliance-members-scroll">
+		<table class="data alliance-members">
+			<thead><tr><th>{{ LNG.al_member }}</th><th class="num">{{ LNG.al_points }}</th><th class="num">{{ LNG.al_points_7d }}</th><th class="num">{{ LNG.al_points_share }}</th></tr></thead>
+			<tbody>
+				{% for member in chartData.members %}
+					<tr><td>{{ member.label }}</td><td class="num">{{ pretty_number(member.points) }}</td><td class="num {{ member.delta7 > 0 ? 'colorPositive' : (member.delta7 < 0 ? 'colorNegative' : 'colorNeutral') }}">{% if member.delta7 is null %}-{% else %}{{ member.delta7 > 0 ? '+' : '' }}{{ pretty_number(member.delta7) }}{% endif %}</td><td class="num"><span class="alliance-share"><span class="alliance-share__bar" style="width: {{ member.share }}%"></span></span> {{ member.share|number_format(1, '.', '') }} %</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% endif %}
+</section>
 {# chart data for scripts/game/alliance-chart.js #}
 {{ data_island('alliance-chart-data', {
 	times: chartData.timesFormated,

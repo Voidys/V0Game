@@ -251,6 +251,8 @@
   .empire-collect .toolbar { gap: var(--space-3); }
   .empire-collect input[type="number"] { inline-size: 7rem; }
   .empire-table td .colorNeutral, .empire-table td .colorPositive, .empire-table td .colorNegative { font-size: var(--fs-sm); }
+  .empire-chart-preview { display: grid; gap: var(--space-2); justify-items: start; padding: var(--space-2); }
+  .empire-chart-preview .spark-trend__meta { margin: 0; }
   .empire-table .empire-opt { display: none; }
   .empire-table.show-prod .empire-opt--prod, .empire-table.show-full .empire-opt--full { display: inline; }
   .empire-table.hl-buildable .empire-lv.is-buildable { color: var(--signal-positive-local, var(--signal-positive, var(--theme-pos))); }

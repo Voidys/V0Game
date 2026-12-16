@@ -1,6 +1,7 @@
 {% extends layout_template %}
 {% block title %}{{ LNG.lm_empire }}{{ parent() }}{% endblock %}
 {% import '_macros/ui.html.twig' as ui %}
+{% import 'game/macros.charts.html.twig' as charts %}
 {% macro art(image, style, enabled) -%}
 {%- if not enabled or style == 0 -%}{{ theme_asset('planeten/' ~ image ~ '.jpg') }}
 {%- elseif style == 1 -%}{{ theme_asset('planeten/varianten/v1_magic/' ~ image ~ '_v1_magic.webp') }}
@@ -99,10 +100,18 @@
     </th></tr>
     <tr class="chart"> <!-- Diagram -->
       <td colspan="100">
-        <div class="chart empire-chart empire-chart--points">
+        <div class="empire-chart-preview" id="empire-chart-preview">
+          {% if pointsPreview.hasData %}
+            {% set previewChange = (pointsPreview.change > 0 ? '+' : '') ~ pretty_number(pointsPreview.change) %}
+            <p class="spark-trend__meta"><span>{{ LNG.ov_points_history }}</span><span class="hint">{{ LNG.format('pl_points_days', pointsPreview.days) }}</span><strong class="mono {{ pointsPreview.change > 0 ? 'colorPositive' : (pointsPreview.change < 0 ? 'colorNegative' : 'colorNeutral') }}">{{ LNG.format('pl_points_change', previewChange, pointsPreview.days) }}</strong></p>
+            {{ charts.sparkline(pointsPreview, LNG.format('pl_points_history_aria', pointsPreview.days)) }}
+          {% endif %}
+          <button type="button" class="btn btn--sm" id="empire-chart-open">{{ icon('chart-line') }} <span>{{ LNG.ov_open_interactive_chart }}</span></button>
+        </div>
+        <div class="chart empire-chart empire-chart--points" id="empire-chart-points" hidden>
           <canvas id="playerChart"></canvas>
         </div>
-        <div class="chart empire-chart empire-chart--bars">
+        <div class="chart empire-chart empire-chart--bars" id="empire-chart-bars" hidden>
           <canvas id="playerChartBars"></canvas>
         </div>
       </td>

@@ -13,6 +13,15 @@
   {% endif %}
 {% endmacro %}
 
+{% macro lines(preview, label) %}
+  {% if preview.hasData %}
+    <svg class="sparkline sparkline--lines" viewBox="0 0 {{ preview.width }} {{ preview.height }}" role="img" aria-label="{{ label|e('html_attr') }}">
+      <title>{{ label }}</title>
+      {% for line in preview.lines %}<polyline class="sparkline__member" points="{{ line.points }}" style="stroke: {{ line.color }}"/>{% endfor %}
+    </svg>
+  {% endif %}
+{% endmacro %}
+
 {% macro composition(items, labels, label) %}
   {% if items is not empty %}
     <div class="spark-composition" role="img" aria-label="{{ label|e('html_attr') }}">

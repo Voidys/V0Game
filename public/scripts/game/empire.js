@@ -50,10 +50,6 @@ on(document, 'click', '[data-toggle-rows]', (event, el) => {
   const hidden = !current.includes(target);
   setFolded(hidden ? [...current, target] : current.filter((name) => name !== target));
   localStorage.setItem(target, String(hidden));
-  if (target === 'chart' && !hidden) {
-    // the charts are built on first open; canvases measured 0×0 while hidden
-    showCharts();
-  }
 });
 const TABLE_TOGGLES = {
   empire_showProdPerHour: 'show-prod',
@@ -522,21 +518,21 @@ async function showCharts() {
 
 onPage(import.meta.url, () => {
   const stopFit = initGroups();
-  const row = document.querySelector('tr.chart');
-  let observer = null;
-  if (row && document.getElementById('empire-chart-data')) {
-    // open group: build the charts once the row comes near the viewport (nothing is loaded while it is folded or far below)
-    observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting) && !foldedGroups().includes('chart')) {
-        observer.disconnect();
-        showCharts();
-      }
-    }, { rootMargin: '200px' });
-    observer.observe(row);
-  }
+  const openButton = document.getElementById('empire-chart-open');
+  const openCharts = () => {
+    if (foldedGroups().includes('chart')) {
+      return;
+    }
+    document.getElementById('empire-chart-preview')?.setAttribute('hidden', '');
+    document.getElementById('empire-chart-points')?.removeAttribute('hidden');
+    document.getElementById('empire-chart-bars')?.removeAttribute('hidden');
+    openButton?.setAttribute('hidden', '');
+    showCharts();
+  };
+  openButton?.addEventListener('click', openCharts);
   return () => {
     stopFit();
-    observer?.disconnect();
+    openButton?.removeEventListener('click', openCharts);
     if (Chart) ['playerChart', 'playerChartBars'].forEach((id) => Chart.getChart(id)?.destroy());
   };
 });
