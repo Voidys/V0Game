@@ -175,6 +175,9 @@
   .api-docs :is(code, pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
   .api-docs li { min-inline-size: 0; }
   .market-list thead th { white-space: normal; }
+  .market-offer-counts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .market-ratio-bars { display: flex; align-items: end; gap: 4px; block-size: 3rem; padding: var(--space-1) var(--space-2); border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-bg-2); }
+  .market-ratio-bars__item { flex: 1 1 0.5rem; max-inline-size: 1.5rem; block-size: var(--h, 4%); min-block-size: 3px; border-radius: 2px 2px 0 0; background: var(--c-accent); opacity: 0.8; }
   tr.trade-unaffordable > td:not(.act) { opacity: 0.5; }
   tr.trade-unaffordable .market_buy_button { opacity: 0.6; }
 }

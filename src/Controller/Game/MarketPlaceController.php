@@ -82,13 +82,17 @@ class MarketPlaceController extends AbstractGameController
         $ratioBaseline = 'deuterium';
         // $refrates = $pMarket->getReferenceRatios();
         // $ratioBaseline = array_search(min($deutRelative), $deutRelative, true);
+        $resourceHistory = $history->resourceTrades();
+        $offerCounts = $this->decorateOfferInsights($FlyingFleetList);
 
         $this->addScript('marketplace.js');
 
         return $this->render('game/page.marketPlace.default.html.twig', [
             'message'              => $message,
             'FlyingFleetList'      => $FlyingFleetList,
-            'resourceHistory'      => $history->resourceTrades(),
+            'offerCounts'          => $offerCounts,
+            'referenceHistory'     => $this->recentReferenceHistory($resourceHistory),
+            'resourceHistory'      => $resourceHistory,
             'fleetHistory'         => $history->fleetTrades(),
             'ratio_metal'          => $this->viewHelpers()->prettyNumber($refrates['metal'], MarketManager::REFERENCE_DECIMALS),
             'ratio_crystal'        => $this->viewHelpers()->prettyNumber($refrates['crystal'], MarketManager::REFERENCE_DECIMALS),
@@ -98,5 +102,64 @@ class MarketPlaceController extends AbstractGameController
             'ratio_base_deuterium' => sprintf('%.12F', $deutRelative['deuterium']),
             'ratio_baseline'       => $ratioBaseline,
         ]);
+    }
+
+    /**
+     * Adds the value ratio versus the current reference rates to every open offer and counts open resource offers
+     * by offered and wanted resource.
+     *
+     * @param list<array<string, mixed>> $offers offer rows (offer_deut/ask_deut are deuterium values at the reference)
+     * @return array{offered: array<int, int>, wanted: array<int, int>}
+     */
+    private function decorateOfferInsights(array &$offers): array
+    {
+        $counts = [
+            'offered' => [1 => 0, 2 => 0, 3 => 0],
+            'wanted'  => [1 => 0, 2 => 0, 3 => 0],
+        ];
+        foreach ($offers as &$offer) {
+            $ask = (float) ($offer['ask_deut'] ?? 0);
+            $value = (float) ($offer['offer_deut'] ?? 0);
+            $offer['value_vs_ref'] = $ask > 0 && $value > 0 ? round(($value / $ask - 1) * 100, 1) : null;
+            $offeredId = (int) ($offer['offer_resource_id'] ?? 0);
+            $wantedId = (int) ($offer['wanted_resource_id'] ?? 0);
+            if (isset($counts['offered'][$offeredId])) {
+                $counts['offered'][$offeredId]++;
+            }
+            if (isset($counts['wanted'][$wantedId])) {
+                $counts['wanted'][$wantedId]++;
+            }
+        }
+        unset($offer);
+
+        return $counts;
+    }
+
+    /**
+     * Last resource trades as compact amount-ratio bars (relative to the largest ratio of the slice).
+     *
+     * @param list<array<string, mixed>> $trades newest resource trade rows
+     * @return list<array<string, mixed>>
+     */
+    private function recentReferenceHistory(array $trades): array
+    {
+        $rows = [];
+        $max = 0.0;
+        foreach (array_slice($trades, 0, 12) as $trade) {
+            $offer = (float) ($trade['offer_amount'] ?? 0);
+            $cost = (float) ($trade['cost_amount'] ?? 0);
+            if ($offer <= 0 || $cost <= 0) {
+                continue;
+            }
+            $ratio = $cost / $offer;
+            $max = max($max, $ratio);
+            $rows[] = $trade + ['ratio' => $ratio];
+        }
+        foreach ($rows as &$row) {
+            $row['bar'] = $max > 0 ? (int) max(4, round($row['ratio'] / $max * 100)) : 0;
+        }
+        unset($row);
+
+        return array_reverse($rows);
     }
 }

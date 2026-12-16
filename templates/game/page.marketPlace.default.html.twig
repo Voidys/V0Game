@@ -58,6 +58,29 @@
 </table>
 </section>
 
+{% if offerCounts or referenceHistory %}
+<section class="panel market-insights">
+	{{ ui.panel_head(LNG.market_insights) }}
+	<div class="panel__body stack">
+		<div class="market-offer-counts" role="list" aria-label="{{ LNG.market_offer_counts|e('html_attr') }}">
+			{% for resId in [1, 2, 3] %}
+				<span class="tag tag--info" role="listitem">{{ LNG.tech[900 + resId] }}: {{ LNG.market_offered_short }} {{ offerCounts.offered[resId]|default(0) }} &middot; {{ LNG.market_wanted_short }} {{ offerCounts.wanted[resId]|default(0) }}</span>
+			{% endfor %}
+		</div>
+		{% if referenceHistory %}
+		<div>
+			<p class="spark-card__label">{{ LNG.market_recent_ratios }} <span class="hint">{{ LNG.market_recent_ratios_hint }}</span></p>
+			<div class="market-ratio-bars" role="img" aria-label="{{ LNG.market_recent_ratios|e('html_attr') }}">
+				{% for row in referenceHistory %}
+					<span class="market-ratio-bars__item" title="{{ row.time }}: {{ pretty_number(row.offer_amount) }} {{ row.offer_name }} &rarr; {{ pretty_number(row.cost_amount) }} {{ row.cost_name }} ({{ LNG.market_ratio }} {{ pretty_number(row.ratio, 2) }})" style="--h: {{ row.bar }}%"></span>
+				{% endfor %}
+			</div>
+		</div>
+		{% endif %}
+	</div>
+</section>
+{% endif %}
+
 {% if message %}
 <section class="panel">
 	{{ ui.panel_head(LNG.fcm_info) }}
@@ -141,7 +164,7 @@
 			{% endif %}
 			{{ FlyingFleetRow.wanted_resource }}
 		</td>
-		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}">{{ FlyingFleetRow.fleet_ratio }}</td>
+		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}">{{ FlyingFleetRow.fleet_ratio }}{% if FlyingFleetRow.value_vs_ref is not null %}<br><span class="tag {{ FlyingFleetRow.value_vs_ref > 0 ? 'tag--pos' : (FlyingFleetRow.value_vs_ref < 0 ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ FlyingFleetRow.value_vs_ref > 0 ? '+' : '' }}{{ pretty_number(FlyingFleetRow.value_vs_ref, 1) }} %</span>{% endif %}</td>
 		<td class="num" data-time="{{ FlyingFleetRow.end }}">{{ getRestTimeFormat(FlyingFleetRow.end) }}</td>
 		<td class="num LC" hidden data-seconds="{{ FlyingFleetRow.to_lc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_lc_duration) }}</td>
 		<td class="num HC" data-seconds="{{ FlyingFleetRow.to_hc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_hc_duration) }}</td>
@@ -257,7 +280,7 @@
 			{{ FlyingFleetRow.wanted_resource }}
 		</td>
 		<td class="num" data-seconds="{{ FlyingFleetRow.from_duration }}">{{ pretty_fly_time(FlyingFleetRow.from_duration) }}</td>
-		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}">{{ FlyingFleetRow.fleet_ratio }}</td>
+		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}">{{ FlyingFleetRow.fleet_ratio }}{% if FlyingFleetRow.value_vs_ref is not null %}<br><span class="tag {{ FlyingFleetRow.value_vs_ref > 0 ? 'tag--pos' : (FlyingFleetRow.value_vs_ref < 0 ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ FlyingFleetRow.value_vs_ref > 0 ? '+' : '' }}{{ pretty_number(FlyingFleetRow.value_vs_ref, 1) }} %</span>{% endif %}</td>
 		<td class="num" data-time="{{ FlyingFleetRow.end }}">{{ getRestTimeFormat(FlyingFleetRow.end) }}</td>
 		<td class="num LC" hidden data-seconds="{{ FlyingFleetRow.to_lc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_lc_duration) }}</td>
 		<td class="num HC" data-seconds="{{ FlyingFleetRow.to_hc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_hc_duration) }}</td>
