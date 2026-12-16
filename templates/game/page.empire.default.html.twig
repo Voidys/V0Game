@@ -106,7 +106,7 @@
             <p class="spark-trend__meta"><span>{{ LNG.ov_points_history }}</span><span class="hint">{{ LNG.format('pl_points_days', pointsPreview.days) }}</span><strong class="mono {{ pointsPreview.change > 0 ? 'colorPositive' : (pointsPreview.change < 0 ? 'colorNegative' : 'colorNeutral') }}">{{ LNG.format('pl_points_change', previewChange, pointsPreview.days) }}</strong></p>
             {{ charts.sparkline(pointsPreview, LNG.format('pl_points_history_aria', pointsPreview.days)) }}
           {% endif %}
-          <button type="button" class="btn btn--sm" id="empire-chart-open">{{ icon('chart-line') }} <span>{{ LNG.ov_open_interactive_chart }}</span></button>
+          <button type="button" class="btn btn-sm" id="empire-chart-open" data-chart-url="{{ path('game_empire_chart') }}">{{ icon('chart-line') }} <span>{{ LNG.ov_open_interactive_chart }}</span></button>
         </div>
         <div class="chart empire-chart empire-chart--points" id="empire-chart-points" hidden>
           <canvas id="playerChart"></canvas>
@@ -369,21 +369,4 @@
   </table>
   </div>
   </section>
-{% endblock %}
-{% block script %}{{ parent() }}
-  {# chart data for scripts/game/empire.js #}
-  {{ data_island('empire-chart-data', {
-    times: chartPoints.points.time,
-    hoursAgo: chartPoints.points.hoursAgo,
-    hoursBack: chartPoints.points.hoursBack,
-    hourUnit: LNG.short_hour,
-    total: chartPoints.points.total,
-    build: chartPoints.points.build,
-    tech: chartPoints.points.tech,
-    fleet: chartPoints.points.fleet,
-    defence: chartPoints.points.defence,
-    relative: chartPoints.bars.scoreRelative,
-    absolute: chartPoints.bars.scoreAbsolute,
-    labels: { points: LNG.st_points, buildings: LNG.st_buildings, research: LNG.st_researh, fleets: LNG.st_fleets, defenses: LNG.st_defenses },
-  }) }}
 {% endblock %}

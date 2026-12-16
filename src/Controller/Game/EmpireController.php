@@ -93,6 +93,37 @@ class EmpireController extends AbstractGameController
     }
 
     /**
+     * Points-history data of the interactive Empire charts (requested only when the player opens them).
+     */
+    #[GameRoute('game', 'game/empire/chart', 'empire', 'chart')]
+    public function chartData(): Response
+    {
+        $LNG = $this->state->LNG;
+        $chartPoints = $this->playerCharts()->getChartPoints($this->state->USER['id'], $this->state->USER, TIME_1_WEEK * 2);
+
+        return $this->jsonResponse([
+            'times'     => $chartPoints['points']['time'],
+            'hoursAgo'  => $chartPoints['points']['hoursAgo'],
+            'hoursBack' => $chartPoints['points']['hoursBack'],
+            'hourUnit'  => $LNG['short_hour'],
+            'total'     => $chartPoints['points']['total'],
+            'build'     => $chartPoints['points']['build'],
+            'tech'      => $chartPoints['points']['tech'],
+            'fleet'     => $chartPoints['points']['fleet'],
+            'defence'   => $chartPoints['points']['defence'],
+            'relative'  => $chartPoints['bars']['scoreRelative'],
+            'absolute'  => $chartPoints['bars']['scoreAbsolute'],
+            'labels'    => [
+                'points'    => $LNG['st_points'],
+                'buildings' => $LNG['st_buildings'],
+                'research'  => $LNG['st_researh'],
+                'fleets'    => $LNG['st_fleets'],
+                'defenses'  => $LNG['st_defenses'],
+            ],
+        ]);
+    }
+
+    /**
      * Adds the production lost to missing energy per planet (loss per resource, efficiency in %, solar satellites needed).
      *
      * @param array<string, mixed> $planetList template matrix, extended in place (hasEnergyShortage = some planet lacks energy)

@@ -1,6 +1,6 @@
 // Empire page: collapsible row groups and the two score charts (points history on a log scale; score change
 // per interval as bars + line on two aligned axes). Data: <script id="empire-chart-data"> (EmpireController).
-import { on, cookie } from '../app/core.js';
+import { on, cookie, getJSON } from '../app/core.js';
 import { onPage } from '../app/page.js';
 
 // Chart.js (app/charts.js) is imported only when a chart is about to be shown, see loadCharts()
@@ -496,15 +496,25 @@ function loadCharts() {
   return chartsLoading;
 }
 
+/** Loads the chart data from the server on first explicit open (kept out of the initial document). */
+async function fetchChartData() {
+  const el = document.getElementById('empire-chart-data');
+  if (el?.textContent) {
+    return JSON.parse(el.textContent);
+  }
+  const url = document.getElementById('empire-chart-open')?.dataset.chartUrl;
+  return url ? getJSON(url) : null;
+}
+
 /** Builds the two charts (first call) or resizes them (after the group opened). Only while the chart group is open. */
 async function showCharts() {
-  if (foldedGroups().includes('chart')) return;
-  const el = document.getElementById('empire-chart-data');
-  if (!el) return;
+  if (foldedGroups().includes('chart')) return false;
+  let data = null;
   await loadCharts();
   if (!Chart.getChart('playerChart')) {
+    data = await fetchChartData();
+    if (!data) return false;
     applyPageTheme();
-    const data = JSON.parse(el.textContent);
     // one task per chart, so the main thread is never blocked for both at once
     const yieldToBrowser = () => new Promise((resolve) => setTimeout(resolve));
     pointsChart(data);
@@ -512,6 +522,7 @@ async function showCharts() {
     changeChart(data);
   }
   requestAnimationFrame(() => ['playerChart', 'playerChartBars'].forEach((id) => Chart.getChart(id)?.resize()));
+  return true;
 }
 
 // ------------------------------------------------------------------ start
@@ -519,15 +530,26 @@ async function showCharts() {
 onPage(import.meta.url, () => {
   const stopFit = initGroups();
   const openButton = document.getElementById('empire-chart-open');
-  const openCharts = () => {
-    if (foldedGroups().includes('chart')) {
+  const openCharts = async () => {
+    if (foldedGroups().includes('chart') || !openButton) {
       return;
     }
-    document.getElementById('empire-chart-preview')?.setAttribute('hidden', '');
-    document.getElementById('empire-chart-points')?.removeAttribute('hidden');
-    document.getElementById('empire-chart-bars')?.removeAttribute('hidden');
-    openButton?.setAttribute('hidden', '');
-    showCharts();
+    openButton.disabled = true;
+    try {
+      document.getElementById('empire-chart-preview')?.setAttribute('hidden', '');
+      document.getElementById('empire-chart-points')?.removeAttribute('hidden');
+      document.getElementById('empire-chart-bars')?.removeAttribute('hidden');
+      const shown = await showCharts();
+      if (shown === false) {
+        document.getElementById('empire-chart-preview')?.removeAttribute('hidden');
+        document.getElementById('empire-chart-points')?.setAttribute('hidden', '');
+        document.getElementById('empire-chart-bars')?.setAttribute('hidden', '');
+      } else {
+        openButton.setAttribute('hidden', '');
+      }
+    } finally {
+      openButton.disabled = false;
+    }
   };
   openButton?.addEventListener('click', openCharts);
   return () => {
