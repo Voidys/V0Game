@@ -29,7 +29,7 @@
       <input value="{{ LNG.mg_confirm }}" type="submit">
     </form>
     {% if hasSpyReports %}
-      <button type="button" class="button" data-action="msg-toggle-all-spy" data-expand-label="Expand all" data-collapse-label="Collapse all">{{ icon(spyReportsCollapsed == 1 ? 'chevron-down' : 'chevron-up') }} <span>{{ spyReportsCollapsed == 1 ? 'Expand all' : 'Collapse all' }}</span></button>
+      <button type="button" class="button" data-action="msg-toggle-all-spy" data-expand-label="{{ LNG.mg_expand_all|e('html_attr') }}" data-collapse-label="{{ LNG.mg_collapse_all|e('html_attr') }}">{{ icon(spyReportsCollapsed == 1 ? 'chevron-down' : 'chevron-up') }}<span>{{ spyReportsCollapsed == 1 ? LNG.mg_expand_all : LNG.mg_collapse_all }}</span></button>
     {% endif %}
     {% if maxPage > 1 %}
       {% set url = path('game_messages_show', {category: MessID, fav: fav, site: ''}) %}
@@ -189,7 +189,7 @@
             {% endif %}
             <a href="#" class="msg-act" data-action="dialog-forward" data-id="{{ Message.id }}" title="{{ LNG.mg_forward }}" aria-label="{{ LNG.mg_forward }}">{{ icon('forward') }}</a>
             {% if Message.type == constant('App\\Game\\Enum\\MessageType::SpyReport').value %}
-              <a href="#" class="msg-act" data-action="msg-toggle-spy" data-id="{{ Message.id }}" title="Toggle" aria-label="Toggle"><span id="imgtoggle_{{ Message.id }}" class="msg-toggle{% if spyCollapsed %} is-collapsed{% endif %}">{{ icon('chevron-up') }}{{ icon('chevron-down') }}</span></a>
+              <a href="#" class="msg-act" data-action="msg-toggle-spy" data-id="{{ Message.id }}" title="{{ LNG.mg_toggle_spy|e('html_attr') }}" aria-label="{{ LNG.mg_toggle_spy|e('html_attr') }}"><span id="imgtoggle_{{ Message.id }}" class="msg-toggle{% if spyCollapsed %} is-collapsed{% endif %}">{{ icon('chevron-up') }}{{ icon('chevron-down') }}</span></a>
             {% endif %}
             <a href="#" class="msg-act msg-act--delete" data-action="msg-delete" data-confirm="{{ LNG.mg_confirm_delete_one }}" data-confirm-danger data-url="{{ path('game_messages_delete') }}" data-id="{{ Message.id }}" data-group="group_{{ groupId }}" title="{{ LNG.mg_delete }}" aria-label="{{ LNG.mg_delete }}">{{ icon('trash-2') }}</a>
           </span>

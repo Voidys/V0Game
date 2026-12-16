@@ -120,8 +120,8 @@
 		<td id="fleettime_{{ index }}" class="fleets ctr" data-fleet-end-time="{{ fleet.returntime }}" data-fleet-time="{{ fleet.resttime }}">00:00:00</td>
 		<td>{{ fleet.text }}</td>
 		<td class="num nowrap">
-			<button type="button" class="btn btn--sm" data-copy-ts="{{ fleet.arrivalHms }}" data-copy-iso="{{ fleet.arrivalIso }}" title="Copy {{ fleet.arrivalIso }}" aria-label="Copy timestamp {{ fleet.arrivalHms }}">{{ icon('copy') }}<span>{{ fleet.arrivalHms }}</span></button>
-			<a class="btn btn--sm" href="{{ interceptUrl }}" target="_top" title="{{ LNG.type_mission_1|default('Attack') }}">{{ icon('crosshair') }}<span>Intercept</span></a>
+			<button type="button" class="btn btn--sm" data-copy-ts="{{ fleet.arrivalHms }}" data-copy-iso="{{ fleet.arrivalIso }}" title="{{ LNG.format('ph_copy_timestamp', fleet.arrivalHms)|e('html_attr') }}" aria-label="{{ LNG.format('ph_copy_timestamp', fleet.arrivalHms)|e('html_attr') }}">{{ icon('copy') }}<span>{{ fleet.arrivalHms }}</span></button>
+			<a class="btn btn--sm" href="{{ interceptUrl }}" target="_top" title="{{ LNG.ph_intercept|e('html_attr') }}">{{ icon('crosshair') }}<span>{{ LNG.ph_intercept }}</span></a>
 		</td>
 	</tr>
 	{% else %}

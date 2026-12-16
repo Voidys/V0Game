@@ -146,12 +146,21 @@ export function reload() {
 }
 
 /**
- * Holds the swap until the new page's first images are decoded (at most 250 ms), so cards do not show empty for a
- * frame after the body is replaced; the images are usually in the browser cache already.
+ * Holds the swap until a few eager above-the-fold images of the new page are decoded (at most 120 ms), so they do
+ * not show empty for a frame after the body is replaced. Lazy images, hidden panels and duplicate sources are skipped.
  */
 function decodeImagesFirst(event) {
   // the new body lives in a parsed document without a window (its images never load): decode copies in this one
-  const sources = Array.from(event.detail.newBody.querySelectorAll('img[src]'), (img) => img.getAttribute('src')).slice(0, 40);
+  const sources = [];
+  const seen = new Set();
+  for (const img of event.detail.newBody.querySelectorAll('img[src]')) {
+    if (img.getAttribute('loading') === 'lazy' || img.closest('[hidden]')) continue;
+    const src = img.getAttribute('src');
+    if (!src || seen.has(src)) continue;
+    seen.add(src);
+    sources.push(src);
+    if (sources.length >= 12) break;
+  }
   if (sources.length === 0) return;
   event.preventDefault();
   const decoded = Promise.allSettled(sources.map((src) => {
@@ -159,7 +168,7 @@ function decodeImagesFirst(event) {
     copy.src = new URL(src, document.baseURI).href;
     return copy.decode();
   }));
-  const limit = new Promise((resolve) => { window.setTimeout(resolve, 250); });
+  const limit = new Promise((resolve) => { window.setTimeout(resolve, 120); });
   Promise.race([decoded, limit]).then(() => event.detail.resume());
 }
 

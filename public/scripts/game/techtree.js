@@ -273,6 +273,14 @@ function select(id, pin) {
   renderDetail();
 }
 
+/** Starts loading the node art of a panel that was hidden until now (data-src set by the template). */
+function hydrateImages(panel) {
+  for (const img of panel.querySelectorAll('img[data-src]')) {
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  }
+}
+
 /** Shows one tech tree group, builds its graph on first use and clears the current selection. */
 function showPanel(group, focusTab) {
   const root = document.getElementById('tt-root');
@@ -286,6 +294,7 @@ function showPanel(group, focusTab) {
     panel.hidden = panel.dataset.group !== group;
     if (!panel.hidden) state.panel = panel;
   }
+  if (state.panel) hydrateImages(state.panel);
   state.pinned = null;
   state.hovered = null;
   if (!graphs.has(state.panel)) buildGraph(state.panel);

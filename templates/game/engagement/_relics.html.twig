@@ -96,11 +96,11 @@
 					<option value="">{{ LNG.rl_ui_all_rarities }}</option>
 					{% for f in relics.filters.rarities %}<option value="{{ f.key }}">{{ f.label }}</option>{% endfor %}
 				</select>
-				<select data-rl-filter="status" aria-label="Status">
-					<option value="">{{ LNG.fm_all|default('All') }}</option>
-					<option value="unequipped">Unequipped</option>
-					<option value="here">{{ LNG.rl_ui_here|default('Equipped here') }}</option>
-					<option value="elsewhere">Equipped elsewhere</option>
+				<select data-rl-filter="status" aria-label="{{ LNG.rl_ui_filter_status|e('html_attr') }}">
+					<option value="">{{ LNG.fm_all }}</option>
+					<option value="unequipped">{{ LNG.rl_ui_unequipped }}</option>
+					<option value="here">{{ LNG.rl_ui_equipped_here }}</option>
+					<option value="elsewhere">{{ LNG.rl_ui_elsewhere }}</option>
 				</select>
 				<select data-rl-sort aria-label="{{ LNG.rl_ui_sort|e('html_attr') }}">
 					<option value="rarity">{{ LNG.rl_ui_sort_rarity }}</option>

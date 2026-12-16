@@ -291,51 +291,6 @@
     </tr>
   </table>
   </section>
-  <section class="panel panel--flush">
-  <header class="panel__head clickable" data-action="toggle-custom-fleet"><h2><span id="c_fleet_span">▼</span> {{ LNG["custom_fleet"] }}</h2></header>
-  <table id="customfleet" style="display: none" data-noname="{{ LNG['fleet_table_custom_empty_name'] }}" data-delconf="{{ LNG['custom_fleet_confirm'] }}" data-saved="{{ LNG['al_saved'] }}">
-    <tr>
-      <th colspan=3><select id="cfleet_select" class="control-wide">
-
-        </select></th>
-    </tr>
-    <tr>
-      <th colspan=3><input id="cfleet_name" placeholder="name" class="control-wide"></th>
-    </tr>
-    <tr>
-      <td colspan=1>{{ LNG['type_mission_15'] }}</td>
-      <td colspan=2 id="ship_expo_points"></td>
-    </tr>
-    <tr>
-      <td colspan=1>{{ LNG['in_capacity'] }}</td>
-      <td colspan=2 id="ship_cargo_points"></td>
-    </tr>
-
-    <tr>
-      <th colspan="2">{{ LNG.tech[200] }}</th>
-      <th colspan="1" class="num">{{ LNG['rec_count'] }}</th>
-    </tr>
-      {% for elementID, fleetArray in shiptypes %}
-        <tr>
-          <td colspan="2">{{ LNG.tech[fleetArray.id] }}</td>
-          <td colspan="1" class="num"><input id="ship_{{ fleetArray.id }}" type="number" inputmode="numeric" value="0"></td>
-        </tr>
-      {% endfor %}
-
-    <tr>
-      <td colspan="3" class="form-actions">
-        <button id="cf_save">
-            {{ LNG['al_save'] }}
-        </button>
-        <button id="cf_del">
-            {{ LNG['al_dlte'] }}
-        </button>
-      </td>
-    </tr>
-
-
-  </table>
-  </section>
 {% endblock %}
 {% block script %}{{ parent() }}
   <script type="module" src="scripts/game/fleetTable.js?v={{ asset_version }}"></script>

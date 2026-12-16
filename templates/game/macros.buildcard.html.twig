@@ -84,7 +84,7 @@
     {% if (mask % 2) >= 1 %}{% set over = over|merge([LNG.tech[901]]) %}{% endif %}
     {% if ((mask // 2) % 2) >= 1 %}{% set over = over|merge([LNG.tech[902]]) %}{% endif %}
     {% if ((mask // 4) % 2) >= 1 %}{% set over = over|merge([LNG.tech[903]]) %}{% endif %}
-    <span class="reason reason--bad">{{ icon('triangle-alert') }} Exceeds storage capacity ({{ over|join(', ') }})</span>
+    <span class="reason reason--bad">{{ icon('triangle-alert') }} {{ LNG.format('bd_exceeds_storage', over|join(', ')) }}</span>
   {% else %}
     <span class="reason reason--bad">{{ LNG.bd_remaining }}</span>
   {% endif %}
@@ -102,7 +102,7 @@
   {% import _self as b %}
   <article class="card infos{% if o.cls is defined %} {{ o.cls }}{% endif %}{% if o.locked|default(false) %} is-locked unavailable{% endif %}{% if o.queued|default(false) %} is-queued{% endif %}"{% if o.domId is defined %} id="{{ o.domId }}"{% endif %}>
     <a href="#" class="card__art" data-action="dialog-info" data-id="{{ ID }}" tabindex="-1" aria-hidden="true">
-      <img src="{{ theme_asset('gebaeude/' ~ ID ~ '.gif') }}" alt="" width="120" height="120">
+      <img src="{{ theme_asset('gebaeude/' ~ ID ~ '.gif') }}" alt="" width="120" height="120"{% if o.index is not defined or o.index >= 4 %} loading="lazy"{% endif %} decoding="async">
       {% if o.chip is defined %}{{ o.chip }}{% elseif o.level is defined and o.level is not null %}
         <span class="card__level">{{ LNG.tt_lv_short|trim }} <b>{{ o.level }}</b>{% if o.queued|default(false) %} &rarr; <b>{{ o.levelTo }}</b>{% endif %}{% if o.maxLevel is defined and o.maxLevel != 255 %}<span class="card__level-max">/{{ o.maxLevel }}</span>{% endif %}</span>
       {% endif %}

@@ -13,7 +13,8 @@
     {% endfor %}
   </div>
   {% for tab in TechTree.tabs %}
-  <section class="tt-panel" role="tabpanel" id="tt-panel-{{ tab.group }}" aria-labelledby="tt-tab-{{ tab.group }}" data-group="{{ tab.group }}"{% if not loop.first %} hidden{% endif %}>
+  {% set isFirstTab = loop.first %}
+  <section class="tt-panel" role="tabpanel" id="tt-panel-{{ tab.group }}" aria-labelledby="tt-tab-{{ tab.group }}" data-group="{{ tab.group }}"{% if not isFirstTab %} hidden{% endif %}>
     <div class="tt-scroll">
       <div class="tt-canvas">
         {% for row in tab.rows %}
@@ -22,7 +23,7 @@
           {% set node = TechTree.nodes[id] %}
           <div class="tt-cell tt-{{ node.status }}{% if node.group != tab.group %} tt-ghost{% endif %}" data-id="{{ id }}">
             <div class="tt-node" role="button" tabindex="0" data-id="{{ id }}" aria-pressed="false" aria-label="{{ node.name }}" title="{{ node.name }}{% if node.group != tab.group %} ({{ LNG.tt_foreign }}: {{ Headlines[node.group] }}){% endif %}">
-              <span class="tt-img"><img src="{{ theme_asset(node.image) }}" width="36" height="36" alt="" loading="lazy">{% if node.level > 0 %}<span class="tt-lv" title="{{ LNG.tt_lvl|trim }} {{ node.level }}">{{ LNG.tt_lv_short }} {{ node.level }}</span>{% endif %}</span>
+              <span class="tt-img"><img {% if isFirstTab %}src="{{ theme_asset(node.image) }}"{% else %}data-src="{{ theme_asset(node.image) }}"{% endif %} width="36" height="36" alt="" loading="lazy" decoding="async">{% if node.level > 0 %}<span class="tt-lv" title="{{ LNG.tt_lvl|trim }} {{ node.level }}">{{ LNG.tt_lv_short }} {{ node.level }}</span>{% endif %}</span>
               <span class="tt-name">{{ node.name }}</span>
             </div>
             <a href="#" class="tt-info" data-action="dialog-info" data-id="{{ id }}" aria-label="{{ node.name }}">{{ icon('info') }}</a>

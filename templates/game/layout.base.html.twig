@@ -34,18 +34,18 @@
   <link rel="stylesheet" href="./styles/resource/css/app/utilities.css?v={{ asset_version }}" data-turbo-track="reload">
   <link rel="stylesheet" href="./styles/resource/css/app/theme-contract.css?v={{ asset_version }}">
   <link rel="stylesheet" href="{{ themeCssPath }}?v={{ asset_version }}" data-turbo-track="reload">
-  <link rel="stylesheet" href="./styles/resource/css/app/rte.css?v={{ asset_version }}">
+  {% if pageStyles.rte|default(true) %}<link rel="stylesheet" href="./styles/resource/css/app/rte.css?v={{ asset_version }}">{% endif %}
   <link rel="stylesheet" href="./styles/resource/css/app/content.css?v={{ asset_version }}">
   {# strict layout ruleset, then tables/forms and app components (all layer "components") #}
   <link rel="stylesheet" href="./styles/resource/css/app/ui.css?v={{ asset_version }}">
   <link rel="stylesheet" href="./styles/resource/css/app/tables-forms.css?v={{ asset_version }}">
   <link rel="stylesheet" href="./styles/resource/css/app/components.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="./styles/resource/css/app/community.css?v={{ asset_version }}">
-  <link rel="stylesheet" href="./styles/resource/css/app/relics.css?v={{ asset_version }}">
+  {% if pageStyles.community|default(true) %}<link rel="stylesheet" href="./styles/resource/css/app/community.css?v={{ asset_version }}">{% endif %}
+  {% if pageStyles.relics|default(true) %}<link rel="stylesheet" href="./styles/resource/css/app/relics.css?v={{ asset_version }}">{% endif %}
   <link rel="stylesheet" href="./styles/resource/css/app/overlays.css?v={{ asset_version }}">
-  {# page groups (layer "pages"), one file per group of pages #}
-  {% for pageCss in ['overview', 'build', 'galaxy-fleet', 'messages-alliance', 'misc'] %}
-  <link rel="stylesheet" href="./styles/resource/css/app/pages/{{ pageCss }}.css?v={{ asset_version }}">
+  {# page groups (layer "pages"): only the active page's group(s); RendersPages::pageStyles() maps the template #}
+  {% for pageCss in pageStyles.groups|default(['overview', 'build', 'galaxy-fleet', 'messages-alliance', 'misc']) %}
+  <link rel="stylesheet" href="./styles/resource/css/app/pages/{{ pageCss }}.css?v={{ asset_version }}" data-page-css>
   {% endfor %}
   <link rel="stylesheet" href="./styles/resource/css/app/shell/topbar.css?v={{ asset_version }}">
   <link rel="stylesheet" href="./styles/resource/css/app/shell/layout.css?v={{ asset_version }}">

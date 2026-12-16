@@ -35,14 +35,14 @@
                   <form action="{{ path('game_' ~ queuePage ~ '_command') }}" method="post" class="build_form">
                     <input type="hidden" name="cmd" value="move_up">
                     <input type="hidden" name="listid" value="{{ loop.index }}">
-                    <button type="submit" class="btn--small" title="↑" aria-label="Move up">↑</button>
+                    <button type="submit" class="btn--small" title="↑" aria-label="{{ LNG.ui_move_up|e('html_attr') }}">↑</button>
                   </form>
                 {% endif %}
                 {% if not loop.last %}
                   <form action="{{ path('game_' ~ queuePage ~ '_command') }}" method="post" class="build_form">
                     <input type="hidden" name="cmd" value="move_down">
                     <input type="hidden" name="listid" value="{{ loop.index }}">
-                    <button type="submit" class="btn--small" title="↓" aria-label="Move down">↓</button>
+                    <button type="submit" class="btn--small" title="↓" aria-label="{{ LNG.ui_move_down|e('html_attr') }}">↓</button>
                   </form>
                 {% endif %}
               {% endif %}

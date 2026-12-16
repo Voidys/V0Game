@@ -72,9 +72,42 @@ trait RendersPages
         $context = array_replace($this->viewData, $context, $this->layoutData($template), [
             'layout_template' => $this->layoutTemplate(),
             'scripts'         => $this->pageScripts,
+            'pageStyles'      => $this->pageStyles($template),
         ]);
 
         return $this->gameView()->response($template, $context);
+    }
+
+    /**
+     * Stylesheets the game layout needs for a page template: its page group (or small pair) plus optional
+     * feature stylesheets for rich text, community widgets and the relic system.
+     *
+     * @return array{groups: list<string>, rte: bool, community: bool, relics: bool}
+     */
+    private function pageStyles(string $template): array
+    {
+        $name = basename($template, '.html.twig');
+        $overview = ['page.overview.default', 'page.overview.actions', 'page.empire.default', 'page.empire.collect', 'page.queues.default', 'page.resources.default'];
+        $build = ['page.buildings.default', 'page.research.default', 'page.shipyard.default', 'page.repairdock.default', 'page.techTree.default', 'page.information.default', 'page.allianceDepot.default', 'page.spyReportPopup.default'];
+        $galaxyFleet = ['page.galaxy.default', 'page.fleetStep1.default', 'page.fleetStep2.default', 'page.fleetStep3.default', 'page.fleetTable.default', 'page.fleetDealer.default', 'page.phalanx.default', 'page.battleSimulator.default', 'page.farms.default'];
+        $messages = ['page.messages.default', 'page.messages.write', 'page.notes.default', 'page.notes.detail', 'page.ticket.default', 'page.ticket.create', 'page.ticket.view', 'page.buddyList.default', 'page.buddyList.request'];
+        $misc = ['page.statistics.default', 'page.advancedStats.default', 'page.battleHall.default', 'page.search.default', 'page.search.result.default', 'page.search.result.ally', 'page.banList.default', 'page.team.default', 'page.vote.default', 'page.records.default', 'page.settings.default', 'page.settings.vacation', 'page.playerCard.default', 'page.achievements.default', 'page.changelog.default', 'page.rules.default', 'page.questions.default', 'page.questions.single', 'page.api.default', 'page.contracts.default', 'page.cosmetics.default', 'page.season.default', 'page.bounties.default'];
+        $groups = match (true) {
+            in_array($name, $overview, true)                                           => ['overview'],
+            in_array($name, $build, true)                                              => ['build'],
+            in_array($name, $galaxyFleet, true)                                        => ['galaxy-fleet'],
+            in_array($name, $messages, true), str_starts_with($name, 'page.alliance.') => ['messages-alliance'],
+            $name === 'page.marketPlace.default'                                       => ['galaxy-fleet', 'misc'],
+            in_array($name, $misc, true)                                               => ['misc'],
+            default                                                                    => ['overview', 'build', 'galaxy-fleet', 'messages-alliance', 'misc'],
+        };
+
+        return [
+            'groups'    => $groups,
+            'rte'       => $name === 'page.rules.default',
+            'community' => in_array($name, ['page.settings.default', 'page.ticket.default', 'page.search.result.default', 'page.search.result.ally', 'page.statistics.default', 'page.alliance.search'], true),
+            'relics'    => $name === 'page.resources.default',
+        ];
     }
 
     /** hook run before a response is built (the public pages save their state here) */

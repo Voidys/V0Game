@@ -7,12 +7,12 @@ import { env } from '../app/env.js';
  * combined multi-unit total bar (M/C/D cost, total build time and finish time), URL prefill (?prefill_212=N),
  * and client-saved presets in localStorage per kind (shipyard / defense).
  * The server recomputes everything on submit (fields fmenge[<id>] and orderModeUpto[]).
- * Data island #hangar-order-data: {kind, queueTime, umode, names, preview, current}.
+ * Data island #hangar-order-data: {kind, queueTime, umode, names, preview, current, texts}.
  */
 const MAX_PRESETS = 12;
 
 /** the island's values, read on every page init (set before any form event can fire) */
-let kind, queueTime, umode, names, preview, current;
+let kind, queueTime, umode, names, preview, current, texts = {};
 
 /** localStorage key for the current page kind (shipyard or defense). */
 const presetStorageKey = () => `v0game_hangar_presets_${kind || 'shipyard'}`;
@@ -188,7 +188,7 @@ function renderPresets() {
         const del = document.createElement('span');
         del.className = 'hangar-filter-remove';
         del.setAttribute('role', 'button');
-        del.setAttribute('aria-label', `Delete ${preset.name}`);
+        del.setAttribute('aria-label', (texts.deletePreset ?? 'Delete %s').replace('%s', preset.name));
         del.textContent = '×';
         del.addEventListener('click', (event) => {
             event.stopPropagation();
@@ -220,7 +220,7 @@ function applyQueryPrefill() {
 }
 
 onPage(import.meta.url, () => {
-    ({ kind, queueTime, umode, names, preview, current } = pageData('hangar-order-data'));
+    ({ kind, queueTime, umode, names, preview, current, texts = {} } = pageData('hangar-order-data'));
     qsa('[data-hangar-order]').forEach((card) => {
         const input = card.querySelector('input[type="number"]');
         const upto = card.querySelector('[data-hangar-upto]');
@@ -248,7 +248,7 @@ onPage(import.meta.url, () => {
                 return;
             }
             const existing = loadPresets();
-            const rawName = window.prompt('Preset name:', `Preset ${existing.length + 1}`);
+            const rawName = window.prompt(texts.presetName ?? 'Preset name:', (texts.presetDefault ?? 'Preset %d').replace('%d', String(existing.length + 1)));
             const name = rawName ? rawName.trim().slice(0, 32) : '';
             if (!name) {
                 return;

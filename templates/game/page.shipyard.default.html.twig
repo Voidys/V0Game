@@ -74,7 +74,7 @@
 
 	{% set hangarKind = mode == 'defense' ? 'defense' : 'shipyard' %}
 	<div class="toolbar" id="hangar-presets" data-presets-kind="{{ hangarKind }}">
-		<button type="button" class="btn--small" id="hangar-preset-save" disabled title="Save current quantities as preset">{{ icon('plus') }} Save preset</button>
+		<button type="button" class="btn--small" id="hangar-preset-save" disabled title="{{ LNG.hq_save_preset_title|e('html_attr') }}">{{ icon('plus') }} {{ LNG.hq_save_preset }}</button>
 		<span id="hangar-preset-list" class="segmented" role="group" hidden></span>
 	</div>
 
@@ -152,7 +152,12 @@
 		umode: umode,
 		names: {901: LNG.tech[901], 902: LNG.tech[902], 903: LNG.tech[903]},
 		preview: LNG.hq_preview,
-		current: LNG.hq_current
+		current: LNG.hq_current,
+		texts: {
+			presetName: LNG.hq_preset_name,
+			presetDefault: LNG.hq_preset_default,
+			deletePreset: LNG.hq_delete_preset
+		}
 	}) }}
 	{% if BuildList %}
 	{{ data_island('shipyard-data', {data: BuildList, bdOperating: LNG.bd_operating, bdAvailable: LNG.bd_available}) }}

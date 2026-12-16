@@ -15,8 +15,8 @@
 			<span class="prod-actions toolbar">
 				<button type="button" class="btn-sm" data-prod-all="10" data-confirm="{{ LNG.rs_ramp_up_confirm|e('html_attr') }}">{{ LNG.rs_ramp_up }}</button>
 				<button type="button" class="btn-sm" data-prod-all="0" data-confirm="{{ LNG.rs_shut_down_confirm|e('html_attr') }}" data-confirm-danger>{{ LNG.rs_shut_down }}</button>
-				<button type="submit" name="action" value="all_up" class="btn-sm" data-confirm="{{ (LNG.rs_ramp_up_confirm ~ ' (All planets)')|e('html_attr') }}">All 100%</button>
-				<button type="submit" name="action" value="all_down" class="btn-sm" data-confirm="{{ (LNG.rs_shut_down_confirm ~ ' (All planets)')|e('html_attr') }}" data-confirm-danger>All 0%</button>
+				<button type="submit" name="action" value="all_up" class="btn-sm" data-confirm="{{ (LNG.rs_ramp_up_confirm ~ ' (' ~ LNG.rs_all_planets ~ ')')|e('html_attr') }}">{{ LNG.rs_all_up }}</button>
+				<button type="submit" name="action" value="all_down" class="btn-sm" data-confirm="{{ (LNG.rs_shut_down_confirm ~ ' (' ~ LNG.rs_all_planets ~ ')')|e('html_attr') }}" data-confirm-danger>{{ LNG.rs_all_down }}</button>
 				<input value="{{ LNG.rs_calculate }}" type="submit" id="prod-save" class="btn--primary btn-sm">
 			</span>
 		</header>

@@ -54,7 +54,7 @@
           <table class="data">
             <thead>
               <tr>
-                <th>{% if sendable > 0 %}<input type="checkbox" data-collect-toggle-all checked aria-label="Select / Deselect all" title="Select / Deselect all">{% endif %}</th>
+                <th>{% if sendable > 0 %}<input type="checkbox" data-collect-toggle-all checked aria-label="{{ LNG.emp_collect_toggle_all|e('html_attr') }}" title="{{ LNG.emp_collect_toggle_all|e('html_attr') }}">{% endif %}</th>
                 <th>{{ LNG.lv_planet }}</th>
                 <th>{{ LNG.emp_collect_ships }}</th>
                 <th>{{ LNG.emp_collect_cargo }}</th>

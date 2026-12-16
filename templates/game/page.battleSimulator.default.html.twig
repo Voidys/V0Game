@@ -76,9 +76,9 @@
       <section class="panel panel--flush">
         {% if slot == 0 and (fleetSources.planets is not empty or fleetSources.templates is not empty) %}
         <div class="panel__head sim-fleet-loader" data-first-slot-only>
-          <label for="sim-load-fleet">Load fleet from...</label>
+          <label for="sim-load-fleet">{{ LNG.bs_load_fleet_from }}</label>
           <select id="sim-load-fleet" data-sim-load-fleet>
-            <option value="">-- Select --</option>
+            <option value="">{{ LNG.bs_select_placeholder }}</option>
             {% if fleetSources.planets is not empty %}
               <optgroup label="{{ LNG.lv_planet|default('Planets') }}">
                 {% for src in fleetSources.planets %}
