@@ -571,6 +571,63 @@ input.fleet-radio { width: 3.75rem; }
 .spyRaport .spyRaportContainerCell:is(.colorPositive, .colorNegative, .colorNeutral) { color: var(--c-text); }
 .spyRaport .spyRaportContainer > div:not([class]) { padding: var(--space-2) var(--pad); font-size: var(--fs-sm); color: var(--c-muted); }
 .spyRaport .spyRaportContainer > br { display: none; }
+.spy-tools {
+	display: grid;
+	background: var(--c-panel);
+	border: 1px solid var(--c-border);
+	border-radius: var(--r);
+	overflow: hidden;
+}
+.spy-tools__head {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	min-block-size: var(--row-h, 2.5rem);
+	padding: 0 var(--pad);
+	background: var(--c-bg-2, var(--c-panel-2));
+	border-block-end: 1px solid var(--c-border);
+	color: var(--c-muted);
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.spy-tools__head .icon { inline-size: 0.9rem; block-size: 0.9rem; }
+.spy-tools__stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin: 0;
+}
+.spy-tools__stats > div {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--pad);
+	border-block-end: 1px solid var(--c-border);
+	border-inline-end: 1px solid var(--c-border);
+	font-size: var(--fs-sm);
+	min-inline-size: 0;
+}
+.spy-tools__stats > div:nth-child(3n) { border-inline-end: 0; }
+.spy-tools__stats dt { color: var(--c-muted); min-inline-size: 0; }
+.spy-tools__stats dd { margin: 0; text-align: end; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.spy-tools__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-2) var(--pad);
+	background: var(--c-bg-2, var(--c-panel-2));
+}
+.spy-tools__actions .btn { text-decoration: none; }
+.spy-tools__note { margin: 0; padding: var(--space-2) var(--pad); border-block-start: 1px solid var(--c-border); color: var(--c-muted); font-size: var(--fs-xs); }
+@media (max-width: 40rem) {
+	.spy-tools__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.spy-tools__stats > div:nth-child(3n) { border-inline-end: 1px solid var(--c-border); }
+	.spy-tools__stats > div:nth-child(2n) { border-inline-end: 0; }
+}
 .spyRaportFooter {
 	display: flex;
 	flex-direction: row;
