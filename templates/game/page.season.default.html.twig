@@ -33,7 +33,14 @@
 	<p class="empty">{{ LNG.season_empty }}</p>
 	{% endif %}
 	<div class="panel__body">
-		{% if seasonOwn %}<p>{{ LNG.format('season_own', seasonOwn.rank, pretty_number(seasonOwn.score)) }}</p>{% else %}<p class="hint">{{ LNG.season_own_none }}</p>{% endif %}
+		{% if seasonOwn %}
+			<p>{{ LNG.format('season_own', seasonOwn.rank, pretty_number(seasonOwn.score)) }}</p>
+			{% if seasonOwn.rankDelta is not null %}
+				{% set rankText = seasonOwn.rankDelta > 0 ? '+' ~ seasonOwn.rankDelta : (seasonOwn.rankDelta < 0 ? seasonOwn.rankDelta ~ '' : '0') %}
+				{% set scoreText = (seasonOwn.scoreDelta > 0 ? '+' : '') ~ pretty_number(seasonOwn.scoreDelta, 1) %}
+				<p class="hint season-delta">{{ LNG.format('season_daily_delta', rankText, scoreText) }}</p>
+			{% endif %}
+		{% else %}<p class="hint">{{ LNG.season_own_none }}</p>{% endif %}
 	</div>
 </section>
 {% else %}

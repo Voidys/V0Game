@@ -125,6 +125,33 @@
   </table>
   </div>
   </section>
+  {% if fleetLedger is defined %}
+  <details class="panel fleet-ledger">
+    <summary class="panel__head"><h2>{{ LNG.fl_ledger_title }}</h2><span class="hint">{{ LNG.fl_ledger_hint }}</span></summary>
+    {% if fleetLedger.hasData %}
+    <div class="table-scroll">
+      <table class="data fleet-ledger__table">
+        <thead>
+          <tr><th>{{ LNG.fl_ledger_period }}</th><th class="num">{{ LNG.fl_ledger_launches }}</th><th class="num">{{ LNG.fl_ledger_attacks }}</th><th class="num">{{ LNG.fl_ledger_fuel }}</th><th class="num">{{ LNG.fl_ledger_cargo }}</th><th class="num">{{ LNG.fl_ledger_loot }}</th><th class="num">{{ LNG.fl_ledger_canceled }}</th></tr>
+        </thead>
+        <tbody>
+          {% for period in fleetLedger.periods %}
+            <tr><td>{{ attribute(LNG, 'fl_ledger_' ~ period.key) }}</td><td class="num">{{ pretty_number(period.launches) }}</td><td class="num">{{ pretty_number(period.attacks) }}</td><td class="num">{{ pretty_number(period.fuel) }}</td><td class="num">{{ pretty_number(period.cargo) }}</td><td class="num">{{ pretty_number(period.loot) }}</td><td class="num">{{ pretty_number(period.canceled) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="fleet-ledger__foot">
+      {% if fleetLedger.topTarget %}<p class="hint">{{ LNG.fl_ledger_top_target }}: <strong>{{ fleetLedger.topTarget.label }}</strong> ({{ fleetLedger.topTarget.count }})</p>{% endif %}
+      <div class="fleet-ledger__days" role="img" aria-label="{{ LNG.fl_ledger_daily }}">
+        {% for day in fleetLedger.days %}<span class="fleet-ledger__day" title="{{ php_date('d.m.', day.timestamp) }}: {{ pretty_number(day.launches) }}"><span style="--h: {{ day.bar }}%"></span></span>{% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <p class="panel__body hint">{{ LNG.fl_ledger_no_data }}</p>
+    {% endif %}
+  </details>
+  {% endif %}
     {% if acsData %}
         {% include 'game/shared.fleetTable.acsTable.html.twig' %}
     {% endif %}

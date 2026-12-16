@@ -51,7 +51,7 @@ class SeasonController extends AbstractGameController
             foreach ($seasons->ladder($universe, (int) $season['id'], $active, self::LADDER_SIZE) as $entry) {
                 $rows[] = $entry + ['own' => $entry['user_id'] === $userId];
             }
-            $own = $seasons->standing($universe, (int) $season['id'], $active, $userId);
+            $own = $seasons->standingWithDelta($universe, (int) $season['id'], $active, $userId, $this->state->runtime->timestamp);
         }
 
         return $this->render('game/page.season.default.html.twig', [

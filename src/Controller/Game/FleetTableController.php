@@ -26,6 +26,7 @@ use App\Fleet\ShipPreset;
 use Doctrine\DBAL\ArrayParameterType;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\Universe;
+use App\Game\Core\FleetActivityLedger;
 use App\Routing\GameRoute;
 use App\Controller\Shared\CargoShortfall;
 
@@ -578,6 +579,7 @@ class FleetTableController extends AbstractGameController
             'shiptypes'      => $shipinfos,
             'watchList'      => $watchList,
             'fleetTemplates' => (new FleetTemplateStore($this->db))->all((int) $USER['id']),
+            'fleetLedger'    => (new FleetActivityLedger($this->db))->summary((int) $USER['id'], (int) $this->universe()->current(), $this->state->runtime->timestamp),
         ]);
     }
 

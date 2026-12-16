@@ -128,6 +128,7 @@ $dbTableNames = [
     'ENG_SEASON_SCORES'         => $prefix . 'eng_season_scores',
     'ENG_SEASON_PAIRS'          => $prefix . 'eng_season_pairs',
     'ENG_SEASON_DAILY'          => $prefix . 'eng_season_daily',
+    'ENG_SEASON_DAILY_RANK'     => $prefix . 'eng_season_daily_rank',
     'ENG_COSMETICS'             => $prefix . 'eng_cosmetics',
     'ENG_BOUNTIES'              => $prefix . 'eng_bounties',
     'ENG_BOUNTY_PROGRESS'       => $prefix . 'eng_bounty_progress',

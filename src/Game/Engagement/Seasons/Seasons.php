@@ -147,7 +147,7 @@ final class Seasons extends EngagementFeature
                 'UPDATE %%ENG_SEASONS%% SET `rewarded_at` = :now WHERE `id` = :id AND `rewarded_at` IS NULL;',
                 [':now' => $now, ':id' => $closed['id']],
             );
-            foreach (['ENG_SEASON_PAIRS', 'ENG_SEASON_DAILY'] as $table) {
+            foreach (['ENG_SEASON_PAIRS', 'ENG_SEASON_DAILY', 'ENG_SEASON_DAILY_RANK'] as $table) {
                 $this->db->delete('DELETE FROM %%' . $table . '%% WHERE `season_id` = :id;', [':id' => $closed['id']]);
             }
         }
@@ -232,6 +232,57 @@ final class Seasons extends EngagementFeature
         );
 
         return ['score' => (float) $own, 'rank' => $better + 1];
+    }
+
+    /**
+     * Current standing plus the change against the latest earlier daily snapshot; records today's snapshot once.
+     *
+     * @return array{score: float, rank: int, rankDelta: int|null, scoreDelta: float|null}|null
+     */
+    public function standingWithDelta(int $universe, int $seasonId, string $category, int $userId, int $now): ?array
+    {
+        $standing = $this->standing($universe, $seasonId, $category, $userId);
+        if ($standing === null) {
+            return null;
+        }
+        $day = intdiv($now, 86400);
+        $this->recordDailyStanding($seasonId, $userId, $category, $day, $standing);
+        $previous = $this->db->selectSingle(
+            'SELECT `standing_rank`, `standing_score` FROM %%ENG_SEASON_DAILY_RANK%%
+             WHERE `season_id` = :season AND `user_id` = :user AND `category` = :category AND `day` < :day
+             ORDER BY `day` DESC LIMIT 1;',
+            [
+                ':season'   => $seasonId,
+                ':user'     => $userId,
+                ':category' => $category,
+                ':day'      => $day,
+            ],
+        );
+
+        return [
+            'score'      => $standing['score'],
+            'rank'       => $standing['rank'],
+            'rankDelta'  => empty($previous) ? null : (int) $previous['standing_rank'] - $standing['rank'],
+            'scoreDelta' => empty($previous) ? null : $standing['score'] - (float) $previous['standing_score'],
+        ];
+    }
+
+    /**
+     * Stores today's standing once per season/user/category (idempotent), skipping closed seasons.
+     *
+     * @param array{score: float, rank: int} $standing
+     */
+    private function recordDailyStanding(int $seasonId, int $userId, string $category, int $day, array $standing): void
+    {
+        $this->db->insert(
+            'INSERT IGNORE INTO %%ENG_SEASON_DAILY_RANK%%
+                (`season_id`, `user_id`, `category`, `day`, `standing_rank`, `standing_score`)
+             SELECT `id`, :user, :category, :day, :rank, :score FROM %%ENG_SEASONS%% WHERE `id` = :season AND `closed_at` IS NULL;',
+            [
+                ':season' => $seasonId, ':user' => $userId, ':category' => $category, ':day' => $day,
+                ':rank'   => $standing['rank'], ':score' => $standing['score'],
+            ],
+        );
     }
 
     /**
