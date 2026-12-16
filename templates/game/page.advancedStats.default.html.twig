@@ -4,6 +4,44 @@
 {% block title %}{{ LNG.advancedStats }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.advancedStats, 'activity', LNG.as_intro) }}{% endblock %}
 {% block content %}
+{% if summary %}
+<section class="panel as-summary">
+  {{ ui.panel_head(LNG.as_summary) }}
+  <div class="panel__body as-summary__grid">
+    <div class="as-tile">
+      <h3>{{ LNG.pl_fightstats }}</h3>
+      {% if summary.fights.total > 0 %}
+        <p class="as-tile__meta">{{ LNG.pl_totalfight }}: <b class="mono">{{ pretty_number(summary.fights.total) }}</b></p>
+        <div class="stats-split" role="img" aria-label="{{ LNG.pl_fightstats }}"><span class="stats-split__seg stats-split__seg--win" style="width: {{ summary.fights.wonPct }}%"></span><span class="stats-split__seg stats-split__seg--draw" style="width: {{ summary.fights.drawPct }}%"></span><span class="stats-split__seg stats-split__seg--loss" style="width: {{ summary.fights.lostPct }}%"></span></div>
+        <ul class="spark-legend"><li><span class="as-dot as-dot--win"></span>{{ LNG.pl_fightwon }} <span class="mono">{{ summary.fights.wonPct }}%</span></li><li><span class="as-dot as-dot--draw"></span>{{ LNG.pl_fightdraw }} <span class="mono">{{ summary.fights.drawPct }}%</span></li><li><span class="as-dot as-dot--loss"></span>{{ LNG.pl_fightlose }} <span class="mono">{{ summary.fights.lostPct }}%</span></li></ul>
+      {% else %}<p class="hint">{{ LNG.as_summary_empty }}</p>{% endif %}
+    </div>
+    <div class="as-tile">
+      <h3>{{ LNG.honorpoints }}</h3>
+      {% if summary.fights.total > 0 %}
+        <div class="stats-split" role="img" aria-label="{{ LNG.honorpoints }}"><span class="stats-split__seg stats-split__seg--honor" style="width: {{ summary.honor.honorablePct }}%"></span><span class="stats-split__seg stats-split__seg--neutral" style="width: {{ summary.honor.neutralPct }}%"></span><span class="stats-split__seg stats-split__seg--dishonor" style="width: {{ summary.honor.dishonorablePct }}%"></span></div>
+        <ul class="spark-legend"><li><span class="as-dot as-dot--win"></span>{{ LNG.honorable_fights }} <span class="mono">{{ summary.honor.honorablePct }}%</span></li><li><span class="as-dot as-dot--draw"></span>{{ LNG.neutral_fights }} <span class="mono">{{ summary.honor.neutralPct }}%</span></li><li><span class="as-dot as-dot--loss"></span>{{ LNG.dishonorable_fights }} <span class="mono">{{ summary.honor.dishonorablePct }}%</span></li></ul>
+      {% else %}<p class="hint">{{ LNG.as_summary_empty }}</p>{% endif %}
+    </div>
+    <div class="as-tile">
+      <h3>{{ LNG.as_summary_activity }}</h3>
+      <dl class="as-bars">
+        {% for key, label in {builtShips: LNG.as_summary_built_ships, builtDefense: LNG.as_summary_built_defense, lostShips: LNG.as_summary_lost_ships, repairedShips: LNG.as_summary_repaired_ships} %}
+          <dt>{{ label }} <b class="mono">{{ pretty_number(summary.activity[key]) }}</b></dt><dd><span class="as-bars__track" aria-hidden="true"><span class="as-bars__fill as-bars__fill--{{ key }}" style="width: {{ summary.activity[key ~ 'Pct'] }}%"></span></span></dd>
+        {% endfor %}
+      </dl>
+    </div>
+    <div class="as-tile">
+      <h3>{{ LNG.as_summary_top_expo }}</h3>
+      {% if summary.topExpo %}
+        <dl class="as-bars">
+          {% for row in summary.topExpo %}<dt>{{ row.text }} <b class="mono">{{ pretty_number(row.value) }}</b></dt><dd><span class="as-bars__track" aria-hidden="true"><span class="as-bars__fill" style="width: {{ row.pct }}%"></span></span></dd>{% endfor %}
+        </dl>
+      {% else %}<p class="hint">{{ LNG.as_summary_empty }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
 {% set groups = [
   {key: 'expo', label: LNG.expedition, rows: expo},
   {key: 'build', label: LNG.build, rows: build},

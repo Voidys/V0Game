@@ -62,8 +62,116 @@ class AdvancedStatsController extends AbstractGameController
 
         return $this->render(
             'game/page.advancedStats.default.html.twig',
-            $this->groupStats($advancedStats, $statsHandler),
+            $this->groupStats($advancedStats, $statsHandler) + ['summary' => $this->summary($advancedStats, $statsHandler)],
         );
+    }
+
+    /**
+     * Compact summary tiles of the player's advanced statistics: fight outcome and honor splits, ships/defense
+     * built, lost and repaired with relative bars, and the largest expedition outcomes.
+     *
+     * @param array<string, float|int> $stats raw counters from AdvancedStatsHandler::getAllStats()
+     * @return array<string, mixed>
+     */
+    private function summary(array $stats, AdvancedStatsHandler $handler): array
+    {
+        $won = (float) ($stats['wons'] ?? 0);
+        $lost = (float) ($stats['loos'] ?? 0);
+        $draw = (float) ($stats['draws'] ?? 0);
+        $fights = $won + $lost + $draw;
+        $honorable = (float) ($stats['honorable_fights'] ?? 0);
+        $dishonorable = (float) ($stats['dishonorable_fights'] ?? 0);
+        $neutral = max(0.0, $fights - $honorable - $dishonorable);
+        $honorTotal = $honorable + $dishonorable + $neutral;
+
+        return [
+            'fights' => [
+                'total'  => $fights, 'won' => $won, 'lost' => $lost, 'draw' => $draw,
+                'wonPct' => $this->share($won, $fights), 'lostPct' => $this->share($lost, $fights), 'drawPct' => $this->share($draw, $fights),
+            ],
+            'honor' => [
+                'honorable'    => $honorable, 'dishonorable' => $dishonorable, 'neutral' => $neutral,
+                'honorablePct' => $this->share($honorable, $honorTotal), 'dishonorablePct' => $this->share($dishonorable, $honorTotal), 'neutralPct' => $this->share($neutral, $honorTotal),
+            ],
+            'activity' => $this->summaryActivity($stats),
+            'topExpo'  => $this->summaryTopExpo($stats, $handler),
+        ];
+    }
+
+    /**
+     * Ships/defense built, lost and repaired totals with bars relative to the largest value.
+     *
+     * @param array<string, float|int> $stats
+     * @return array<string, float>
+     */
+    private function summaryActivity(array $stats): array
+    {
+        $builtShips = $this->sumRange($stats, 'build_', 202, 232);
+        $builtDefense = $this->sumRange($stats, 'build_', 401, 414);
+        $lostShips = $this->sumRange($stats, 'lost_', 202, 232);
+        $repairedShips = $this->sumRange($stats, 'repaired_', 202, 232);
+        $max = max($builtShips, $builtDefense, $lostShips, $repairedShips, 1.0);
+
+        return [
+            'builtShips'    => $builtShips, 'builtDefense' => $builtDefense, 'lostShips' => $lostShips, 'repairedShips' => $repairedShips,
+            'builtShipsPct' => round($builtShips / $max * 100, 1), 'builtDefensePct' => round($builtDefense / $max * 100, 1),
+            'lostShipsPct'  => round($lostShips / $max * 100, 1), 'repairedShipsPct' => round($repairedShips / $max * 100, 1),
+        ];
+    }
+
+    /**
+     * Five largest non-zero expedition outcome counters with labels and relative bar widths.
+     *
+     * @param array<string, float|int> $stats
+     * @return list<array{text: string, value: float, pct: float}>
+     */
+    private function summaryTopExpo(array $stats, AdvancedStatsHandler $handler): array
+    {
+        $expo = [];
+        foreach ($stats as $key => $value) {
+            if ($value > 0 && str_starts_with((string) $key, 'expo_')) {
+                $expo[$key] = (float) $value;
+            }
+        }
+        arsort($expo);
+        $max = $expo === [] ? 1.0 : max(1.0, (float) reset($expo));
+        $top = [];
+        foreach (array_slice($expo, 0, 5, true) as $key => $value) {
+            $top[] = [
+                'text'  => $handler->getLangKey((string) $key),
+                'value' => $value,
+                'pct'   => round($value / $max * 100, 1),
+            ];
+        }
+
+        return $top;
+    }
+
+    /** Percentage of $part in $total rounded to one decimal, 0 for an empty total. */
+    private function share(float $part, float $total): float
+    {
+        return $total > 0 ? round($part / $total * 100, 1) : 0.0;
+    }
+
+    /**
+     * Sum of counters whose key is $prefix followed by an element id in [$from, $to].
+     *
+     * @param array<string, float|int> $stats
+     */
+    private function sumRange(array $stats, string $prefix, int $from, int $to): float
+    {
+        $sum = 0.0;
+        foreach ($stats as $key => $value) {
+            if (!str_starts_with((string) $key, $prefix)) {
+                continue;
+            }
+            $id = (int) substr((string) $key, strlen($prefix));
+            if ($id >= $from && $id <= $to) {
+                $sum += (float) $value;
+            }
+        }
+
+        return $sum;
     }
 
     /**

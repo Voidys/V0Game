@@ -35,6 +35,25 @@
   .battle-link :is(.colorPositive, .colorNegative) a { color: inherit; }
   .battle-link__vs { inline-size: 1rem; block-size: 1rem; flex: none; color: var(--c-muted); }
 
+  /* advanced statistics: summary tiles with CSS outcome/activity bars */
+  .as-summary__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-3) var(--space-5); align-items: start; }
+  .as-tile { min-inline-size: 0; padding: var(--space-3); border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-bg-2); }
+  .as-tile h3 { margin: 0 0 var(--space-2); font-size: var(--fs-sm); }
+  .as-tile__meta { margin: 0 0 var(--space-1); color: var(--c-muted); font-size: var(--fs-sm); }
+  .as-dot { display: inline-block; inline-size: 0.55rem; block-size: 0.55rem; border-radius: 50%; flex: none; }
+  .as-dot--win { background: var(--c-positive); }
+  .as-dot--draw { background: var(--c-warning); }
+  .as-dot--loss { background: var(--c-negative); }
+  .as-bars { display: grid; gap: var(--space-1) var(--space-2); margin: 0; font-size: var(--fs-xs); }
+  .as-bars dt { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--c-muted); }
+  .as-bars dt b { color: var(--c-text); font-weight: 600; }
+  .as-bars dd { margin: 0 0 var(--space-1); }
+  .as-bars__track { display: block; block-size: 0.4rem; overflow: hidden; border-radius: 999px; background: color-mix(in oklab, var(--c-border) 55%, transparent); }
+  .as-bars__fill { display: block; block-size: 100%; min-inline-size: 2px; background: var(--c-accent); }
+  .as-bars__fill--lostShips { background: var(--c-negative); }
+  .as-bars__fill--repairedShips { background: var(--c-positive); }
+  .as-bars__fill--builtDefense { background: var(--c-warning); }
+
   /* ------------------------------------------------------------------ search */
   #search-form input[type="text"] { flex: 1 1 14rem; max-inline-size: 28rem; }
   #search-form #loading { color: var(--c-muted); font-size: var(--fs-sm); }
