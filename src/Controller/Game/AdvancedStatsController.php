@@ -67,6 +67,35 @@ class AdvancedStatsController extends AbstractGameController
     }
 
     /**
+     * Table body of one advanced-statistics tab, fetched when that hidden tab is opened (P-09 deferred panels).
+     */
+    #[GameRoute('game', 'game/stats/panel', 'advancedStats', 'panel')]
+    public function panel(): Response
+    {
+        $tabs = [
+            'expo'      => 'expo',
+            'build'     => 'build',
+            'lost'      => 'lost',
+            'destroyed' => 'destroyed',
+            'repaired'  => 'repaired',
+            'first'     => 'first',
+            'other'     => 'rest',
+        ];
+        $tab = $this->input()->string('tab');
+        if (!isset($tabs[$tab])) {
+            return new Response('', Response::HTTP_NOT_FOUND);
+        }
+        $statsHandler = new AdvancedStatsHandler($this->db, $this->configs, $this->state);
+        $stats = $statsHandler->getAllStats((int) $this->state->USER['id']);
+        $groups = $this->groupStats($stats, $statsHandler);
+
+        return $this->gameView()->response('game/partial.advancedStats.table.html.twig', [
+            'groupKey' => $tab,
+            'rows'     => $groups[$tabs[$tab]],
+        ]);
+    }
+
+    /**
      * Compact summary tiles of the player's advanced statistics: fight outcome and honor splits, ships/defense
      * built, lost and repaired with relative bars, and the largest expedition outcomes.
      *

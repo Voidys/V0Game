@@ -1,4 +1,3 @@
-{% macro sub(key) %}{% if key starts with 'expo_found' %}found{% elseif key starts with 'expo_lost' %}lost{% elseif key starts with 'expo_first' or key starts with 'first_' %}first{% else %}count{% endif %}{% endmacro %}
 {% import '_macros/ui.html.twig' as ui -%}
 {% extends layout_template %}
 {% block title %}{{ LNG.advancedStats }}{{ parent() }}{% endblock %}
@@ -62,21 +61,12 @@
   <label class="control-group"><input type="checkbox" id="as-show-empty"> {{ LNG.as_show_empty }}</label>
   </div>
   {% for group in groups %}
-    <section class="panel panel--flush tabs__panel" role="tabpanel" id="as-panel-{{ group.key }}" aria-labelledby="as-tab-{{ group.key }}" data-tab="{{ group.key }}" tabindex="0"{% if not loop.first %} hidden{% endif %}>
-      <table class="data advanced-stats__table">
-        <tbody>
-          {% set rowKeys = group.rows|keys %}
-          {% for elementID, elementRow in group.rows %}
-            {% if group.key == 'expo' %}{% set subNow = _self.sub(elementID)|trim %}{% if loop.first or subNow != _self.sub(rowKeys[loop.index0 - 1])|trim %}<tr class="sub-head"><th colspan="2">{{ attribute(LNG, 'as_sub_' ~ subNow) }}</th></tr>{% endif %}{% endif %}
-            <tr id="{{ elementID }}"{% if (elementRow.value|striptags|trim) in ['', '-', '0'] %} class="is-empty"{% endif %}>
-              <td>{{ elementRow.text }}</td>
-              <td class="num">{{ elementRow.value }}</td>
-            </tr>
-          {% else %}
-            <tr><td colspan="2" class="ctr">-</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+    <section class="panel panel--flush tabs__panel" role="tabpanel" id="as-panel-{{ group.key }}" aria-labelledby="as-tab-{{ group.key }}" data-tab="{{ group.key }}" tabindex="0"{% if not loop.first %} hidden data-lazy-url="{{ path('game_advanced_stats_panel', {tab: group.key}) }}"{% endif %}>
+      {% if loop.first %}
+        {% include 'game/partial.advancedStats.table.html.twig' with {groupKey: group.key, rows: group.rows} only %}
+      {% else %}
+        <p class="panel__body hint">{{ LNG.as_loading }}</p>
+      {% endif %}
     </section>
   {% endfor %}
 </div>

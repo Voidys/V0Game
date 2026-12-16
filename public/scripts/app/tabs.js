@@ -7,6 +7,28 @@
 import { onRender } from './page.js';
 import { store } from './core.js';
 
+/** Fetches the contents of a lazy panel (`data-lazy-url`) on first activation; failures leave it retryable. */
+function loadLazyPanel(panel) {
+  if (!panel.dataset.lazyUrl || panel.dataset.lazyState) return;
+  panel.dataset.lazyState = 'loading';
+  panel.setAttribute('aria-busy', 'true');
+  fetch(new URL(panel.dataset.lazyUrl, document.baseURI).href, { credentials: 'same-origin' })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.text();
+    })
+    .then((html) => {
+      panel.innerHTML = html;
+      panel.dataset.lazyState = 'loaded';
+      panel.removeAttribute('aria-busy');
+    })
+    .catch((error) => {
+      delete panel.dataset.lazyState;
+      panel.removeAttribute('aria-busy');
+      console.error('lazy panel could not be loaded', error);
+    });
+}
+
 /** Activates one tab and shows its panel, moving focus if asked and remembering the choice. */
 function select(root, key, focus) {
   for (const tab of root.querySelectorAll('.tabs__tab')) {
@@ -22,6 +44,7 @@ function select(root, key, focus) {
   }
   for (const panel of root.querySelectorAll('.tabs__panel')) {
     panel.hidden = panel.dataset.tab !== key;
+    if (!panel.hidden) loadLazyPanel(panel);
   }
   store.set(`tabs:${root.dataset.tabs}`, key);
 }
