@@ -80,6 +80,9 @@ class RightsController extends AbstractAdminController
         if ($USER['id'] != ROOT_USER && $id == ROOT_USER) {
             return $this->messageResponse($LNG['ad_authlevel_error_3'], $this->router->generate('admin_rights_rights'));
         }
+        if (!$this->mayManage($id)) {
+            return $this->denyResponse();
+        }
 
         if (!isset($this->state->requestPost['rights'])) {
             $this->state->requestPost['rights'] = [];
@@ -108,6 +111,16 @@ class RightsController extends AbstractAdminController
             'button_submit'      => $LNG['button_submit'],
             'User'               => '',
         ]);
+    }
+
+    /** Rank boundary: root may manage anyone (itself included), others only strictly lower-ranked players. */
+    private function mayManage(int $id): bool
+    {
+        if ((int) $this->state->USER['id'] === ROOT_USER) {
+            return true;
+        }
+
+        return $this->mayActOn($id);
     }
 
     /** Stores the posted page rights of the player and logs the change (admin log type 1, one flat key per page). */
@@ -181,8 +194,12 @@ class RightsController extends AbstractAdminController
         if ($USER['id'] != ROOT_USER && $id == ROOT_USER) {
             return $this->messageResponse($LNG['ad_authlevel_error_3'], $back);
         }
-        // only known levels, never above the acting admin's own
-        if ($authlevel < AuthLevel::User->value || $authlevel > (int) $USER['authlevel']) {
+        if (!$this->mayManage($id)) {
+            return $this->denyResponse();
+        }
+        // only known levels; non-root admins may only grant levels strictly below their own
+        if ($authlevel < AuthLevel::User->value || $authlevel > (int) $USER['authlevel']
+            || ($USER['id'] != ROOT_USER && $authlevel >= (int) $USER['authlevel'])) {
             return $this->messageResponse($LNG['ad_authlevel_error_3'], $back);
         }
 
