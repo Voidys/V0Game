@@ -1,7 +1,7 @@
 // Empire page: collapsible row groups and the two score charts (points history on a log scale; score change
 // per interval as bars + line on two aligned axes). Data: <script id="empire-chart-data"> (EmpireController).
 import { on, cookie } from '../app/core.js';
-import { onPage, visit } from '../app/page.js';
+import { onPage } from '../app/page.js';
 
 // Chart.js (app/charts.js) is imported only when a chart is about to be shown, see loadCharts()
 let Chart, applyPageTheme, hexWithAlpha, formatPoints, timeAgoTicks, tooltip;
@@ -55,9 +55,17 @@ on(document, 'click', '[data-toggle-rows]', (event, el) => {
     showCharts();
   }
 });
+const TABLE_TOGGLES = {
+  empire_showProdPerHour: 'show-prod',
+  empire_showStorageFilled: 'show-full',
+  empire_highlightBuildable: 'hl-buildable',
+  empire_highlightNonBuildable: 'hl-nonbuildable',
+};
 on(document, 'input', 'input[data-cookie]', (event, input) => {
+  if (!(input instanceof HTMLInputElement)) return;
   cookie.set(input.dataset.cookie, input.checked);
-  visit(window.location.href, { action: 'replace' });
+  const tableClass = TABLE_TOGGLES[input.dataset.cookie];
+  if (tableClass) document.querySelector('.empire-table')?.classList.toggle(tableClass, input.checked);
 });
 
 // ------------------------------------------------------------------ resource collector preview select-all

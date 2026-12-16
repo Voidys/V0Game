@@ -43,7 +43,11 @@
   </section>
   <section class="panel panel--flush">
   <div class="table-scroll">
-  <table class="empire-table data">
+  {% set showProd = enableShowProdPerHour %}
+  {% set showFull = enableShowStorageFilled %}
+  {% set hlBuild = enableHiglightBuildable %}
+  {% set hlNon = enableHiglightNonBuildable %}
+  <table class="empire-table data{% if showProd %} show-prod{% endif %}{% if showFull %} show-full{% endif %}{% if hlBuild %} hl-buildable{% endif %}{% if hlNon %} hl-nonbuildable{% endif %}">
     <thead>
     <tr class="empire-head">
       <th>{{ LNG.lv_imperium_title }}</th>
@@ -135,8 +139,8 @@
       <th colspan="{{ colspan }}">
         <span data-toggle-rows="ressources"><span id="ressources-toggle">▲</span> {{ LNG.lv_resources }}</span>
         <span class="group__opts">
-          <label>{{ LNG.lv_show }}{{ LNG.lv_prodPerHour }} <input class="showProdPerHour" type="checkbox" {% if enableShowProdPerHour == "true" %}checked="checked"{% endif %} data-cookie="empire_showProdPerHour" /></label>
-          | <label>{{ LNG.lv_storageFilled }} <input class="showStorageFilled" type="checkbox" {% if enableShowStorageFilled == "true" %}checked="checked"{% endif %} data-cookie="empire_showStorageFilled" /></label>
+          <label>{{ LNG.lv_show }}{{ LNG.lv_prodPerHour }} <input class="showProdPerHour" type="checkbox" {% if showProd %}checked="checked"{% endif %} data-cookie="empire_showProdPerHour" /></label>
+          | <label>{{ LNG.lv_storageFilled }} <input class="showStorageFilled" type="checkbox" {% if showFull %}checked="checked"{% endif %} data-cookie="empire_showStorageFilled" /></label>
         </span>
       </th>
     </tr>
@@ -148,21 +152,17 @@
         <td class="num">
           {{ pretty_number(array_sum(resourceArray)) }}
           {% if elementID in [901, 902, 903] %}
-            {% if enableShowProdPerHour == "true" %}
-              <br><span class="colorPositive">
-                {{ pretty_number(array_sum(empireList.resourcePerHour[elementID])) }} /h
-              </span>
-            {% endif %}
-            {% if enableShowStorageFilled == "true" %}
-              {% set fullHours = empireList.resourceFull[elementID]|default([])|filter(h => h is not null) %}
-              {% set minFull = fullHours ? min(fullHours) : null %}
-              <br><span {% if minFull is null %}class="colorNeutral"{% elseif minFull > 23 %}class="colorPositive"
-                  {% elseif minFull > 6 %}class="colorNeutral"
-                  {% else %}class="colorNegative"
-                {% endif %}>
-                {% if minFull is null %}&infin;{% else %}{{ pretty_number(minFull) }} h{% endif %}
-              </span>
-            {% endif %}
+            <span class="empire-opt empire-opt--prod"><br><span class="colorPositive">
+              {{ pretty_number(array_sum(empireList.resourcePerHour[elementID])) }} /h
+            </span></span>
+            {% set fullHours = empireList.resourceFull[elementID]|default([])|filter(h => h is not null) %}
+            {% set minFull = fullHours ? min(fullHours) : null %}
+            <span class="empire-opt empire-opt--full"><br><span {% if minFull is null %}class="colorNeutral"{% elseif minFull > 23 %}class="colorPositive"
+                {% elseif minFull > 6 %}class="colorNeutral"
+                {% else %}class="colorNegative"
+              {% endif %}>
+              {% if minFull is null %}&infin;{% else %}{{ pretty_number(minFull) }} h{% endif %}
+            </span></span>
             {% if array_sum(empireList.energyLoss[elementID]) >= 1 %}
               <br><span class="colorNegative tooltip" data-tooltip-content="{{ LNG.lv_energy_loss }}">-{{ pretty_number(array_sum(empireList.energyLoss[elementID])) }} /h</span>
             {% endif %}
@@ -176,23 +176,19 @@
             {{ pretty_number(resource) }}
             {% if elementID in [901, 902, 903] %}
               {% if empireList.planet_type[planetID] == 1 %}
-                {% if enableShowProdPerHour == "true" %}
-                  <br><span {% if empireList.resourceProductionPercent[elementID][planetID] < 10 %}
-                      class="colorNeutral tooltip" data-tooltip-content="{{ LNG['bd_actual_production'] }} {{ empireList.resourceProductionPercent[elementID][planetID] * 10 }} %"
-                    {% else %}
-                      class="colorPositive"
-                    {% endif %}>
-                    {{ pretty_number(empireList.resourcePerHour[elementID][planetID]) }} /h
-                  </span>
-                {% endif %}
-                {% if enableShowStorageFilled == "true" %}
-                  {% set full = empireList.resourceFull[elementID][planetID] ?? null %}
-                  <br><span {% if full is null %}class="colorNeutral"{% elseif full > 23 %}class="colorPositive"
-                      {% elseif full > 6 %}class="colorNeutral"
-                      {% else %}class="colorNegative"{% endif %}>
-                    {% if full is null %}&infin;{% else %}{{ pretty_number(full) }} h{% endif %}
-                  </span>
-                {% endif %}
+                <span class="empire-opt empire-opt--prod"><br><span {% if empireList.resourceProductionPercent[elementID][planetID] < 10 %}
+                    class="colorNeutral tooltip" data-tooltip-content="{{ LNG['bd_actual_production'] }} {{ empireList.resourceProductionPercent[elementID][planetID] * 10 }} %"
+                  {% else %}
+                    class="colorPositive"
+                  {% endif %}>
+                  {{ pretty_number(empireList.resourcePerHour[elementID][planetID]) }} /h
+                </span></span>
+                {% set full = empireList.resourceFull[elementID][planetID] ?? null %}
+                <span class="empire-opt empire-opt--full"><br><span {% if full is null %}class="colorNeutral"{% elseif full > 23 %}class="colorPositive"
+                    {% elseif full > 6 %}class="colorNeutral"
+                    {% else %}class="colorNegative"{% endif %}>
+                  {% if full is null %}&infin;{% else %}{{ pretty_number(full) }} h{% endif %}
+                </span></span>
               {% endif %}
               {% if empireList.energyLoss[elementID][planetID] >= 1 %}
                 <br><span class="colorNegative tooltip" data-tooltip-content="{{ LNG.lv_energy_loss }}">-{{ pretty_number(empireList.energyLoss[elementID][planetID]) }} /h</span>
@@ -225,8 +221,8 @@
       <th colspan="{{ colspan }}">
         <span data-toggle-rows="buildings"><span id="buildings-toggle">▲</span> {{ LNG.lv_buildings }}</span>
         <span class="group__opts">
-          <label>{{ LNG.lv_highlight }}{{ LNG.lv_buildable }} <input class="highlightBuildable" type="checkbox" {% if enableHiglightBuildable == "true" %}checked="checked"{% endif %} data-cookie="empire_highlightBuildable" /></label>
-          | <label>{{ LNG.lv_unbuildable }} <input class="highlightNonBuildable" type="checkbox" {% if enableHiglightNonBuildable == "true" %}checked="checked"{% endif %} data-cookie="empire_highlightNonBuildable" /></label>
+          <label>{{ LNG.lv_highlight }}{{ LNG.lv_buildable }} <input class="highlightBuildable" type="checkbox" {% if hlBuild %}checked="checked"{% endif %} data-cookie="empire_highlightBuildable" /></label>
+          | <label>{{ LNG.lv_unbuildable }} <input class="highlightNonBuildable" type="checkbox" {% if hlNon %}checked="checked"{% endif %} data-cookie="empire_highlightNonBuildable" /></label>
         </span>
       </th>
     </tr>
@@ -238,8 +234,7 @@
         <td class="num">{{ pretty_number(avgBuildings[elementID], 1) }}</td>
         {% for planetID, build in buildArray %}
           <td class="num">
-            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
-            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(build) }}</span>
+            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(build) }}</span>
             {% if empireList.currentBuilding[planetID]==elementID %}
               <span class="colorNeutral"> ⬆ {{ empireList.currentBuildinglvl[planetID] }}</span>
             {% endif %}
@@ -268,8 +263,7 @@
         {% for planetID, tech in techArray %}
           {% if empireList.tech[elementID][planetID] >= 0 %}
             <td class="num">
-              {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
-              <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(tech) }}</span>
+              <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(tech) }}</span>
               {% if planetID==researchq_planet and elementID== researchq_id %}<span class="colorNeutral"> ⬆ {{ researchq_lvl }}</span>{% endif %}
             </td>
           {% else %}
@@ -297,8 +291,7 @@
         </td>
         {% for planetID, fleet in fleetArray %}
           <td class="num">
-            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
-            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(fleet) }}</span>
+            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(fleet) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
               <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}
@@ -325,8 +318,7 @@
         </td>
         {% for planetID, defence in defenceArray %}
           <td class="num">
-            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
-            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(defence) }}</span>
+            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(defence) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
               <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}
@@ -353,8 +345,7 @@
         </td>
         {% for planetID, missile in missileArray %}
           <td class="num">
-            {%- set hl = empireList.buildable[elementID][planetID] ? (enableHiglightBuildable == "true" ? 'colorPositive') : (enableHiglightNonBuildable == "true" ? 'colorNegative') -%}
-            <span{% if hl %} class="{{ hl }}"{% endif %}>{{ pretty_number(missile) }}</span>
+            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(missile) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
               <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}

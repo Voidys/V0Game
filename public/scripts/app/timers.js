@@ -3,7 +3,7 @@
  * static durations (.statictime[timestamp]), arrival clocks (.statictimer[data-time]) and the missile
  * flight time (#irakFlyTime). All derive from absolute server time, so hidden tabs can skip ticks.
  */
-import { qsa, now, arrivalClock, getFormatedDate, getFormatedTime, getRestTimeFormat } from './core.js';
+import { qsa, now, arrivalClock, getFormatedDate, getFormatedTime, getRestTimeFormat, onSecond } from './core.js';
 
 const startTime = () => window.startTime ?? now().getTime();
 const elapsed = () => (now().getTime() - startTime()) / 1000;
@@ -44,25 +44,8 @@ export function initTimers() {
   updateClock();
   updateCountdowns();
   staticTimes();
-  let timer = 0;
-  /** Clock and countdowns, run just after each full server second (a free-running 1 s interval drifted against it, so seconds were skipped or shown twice); skipped while the tab is hidden. */
-  const tick = () => {
-    if (!document.hidden) {
-      updateClock();
-      updateCountdowns();
-    }
-    timer = window.setTimeout(tick, 1000 - (now().getTime() % 1000) + 5);
-  };
-  timer = window.setTimeout(tick, 1000 - (now().getTime() % 1000) + 5);
-  const controller = new AbortController();
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      updateClock();
-      updateCountdowns();
-    }
-  }, { signal: controller.signal });
-  return () => {
-    window.clearTimeout(timer);
-    controller.abort();
-  };
+  return onSecond(() => {
+    updateClock();
+    updateCountdowns();
+  });
 }

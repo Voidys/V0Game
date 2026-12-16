@@ -133,11 +133,19 @@ class EmpireController extends AbstractGameController
      */
     private function displayFlags(): array
     {
+        $read = static function (mixed $value, bool $default): bool {
+            if ($value === null || $value === '') {
+                return $default;
+            }
+
+            return filter_var($value, FILTER_VALIDATE_BOOLEAN);
+        };
+
         return [
-            'enableShowProdPerHour'      => $this->state->requestCookies['empire_showProdPerHour'] ?? true,
-            'enableShowStorageFilled'    => $this->state->requestCookies['empire_showStorageFilled'] ?? true,
-            'enableHiglightBuildable'    => $this->state->requestCookies['empire_highlightBuildable'] ?? false,
-            'enableHiglightNonBuildable' => $this->state->requestCookies['empire_highlightNonBuildable'] ?? false,
+            'enableShowProdPerHour'      => $read($this->state->requestCookies['empire_showProdPerHour'] ?? null, true),
+            'enableShowStorageFilled'    => $read($this->state->requestCookies['empire_showStorageFilled'] ?? null, true),
+            'enableHiglightBuildable'    => $read($this->state->requestCookies['empire_highlightBuildable'] ?? null, false),
+            'enableHiglightNonBuildable' => $read($this->state->requestCookies['empire_highlightNonBuildable'] ?? null, false),
         ];
     }
 

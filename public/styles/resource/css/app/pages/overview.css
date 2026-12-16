@@ -224,6 +224,10 @@
   .empire-collect .toolbar { gap: var(--space-3); }
   .empire-collect input[type="number"] { inline-size: 7rem; }
   .empire-table td .colorNeutral, .empire-table td .colorPositive, .empire-table td .colorNegative { font-size: var(--fs-sm); }
+  .empire-table .empire-opt { display: none; }
+  .empire-table.show-prod .empire-opt--prod, .empire-table.show-full .empire-opt--full { display: inline; }
+  .empire-table.hl-buildable .empire-lv.is-buildable { color: var(--signal-positive-local, var(--signal-positive, var(--theme-pos))); }
+  .empire-table.hl-nonbuildable .empire-lv.is-unbuildable { color: var(--signal-negative-local, var(--signal-negative, var(--theme-neg))); }
 
   /* ---------------------------------------------------------------- queues (all planets) */
   .queue-research { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); }

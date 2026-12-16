@@ -1,8 +1,9 @@
 /**
- * In-game chat widget (module MODULE_CHAT; native ES module, loaded only while the module is on). Plain HTTP polling, no
- * push: panel open and tab visible = every 4 s (messages of the open channel plus the unread counts), panel closed = every
- * 30 s (counts only), tab hidden = no polling, after errors 15 s and then 60 s. Open state, tab and last-read ids live in
- * localStorage. Messages are plain text and are only ever written with textContent.
+ * In-game chat widget (module MODULE_CHAT; native ES module, lazily loaded with its stylesheet by app/main.js on first
+ * open or when the saved state is open on desktop). Plain HTTP polling, no push: panel open and tab visible = every 4 s
+ * (messages of the open channel plus the unread counts), panel closed = no polling, tab hidden = no polling, after
+ * errors 15 s and then 60 s. Open state, tab and last-read ids live in localStorage. Messages are plain text and are
+ * only ever written with textContent.
  * Markup: templates/game/chat.widget.html.twig (data island "chat-config" with URLs and texts).
  */
 import { qs, qsa, on, pageData, post } from '../app/core.js';
@@ -15,8 +16,14 @@ import { onRender } from '../app/page.js';
  */
 let started = false;
 let resync = () => {};
+let openPanel = null;
 
 onRender(() => {
+  resync();
+});
+
+/** Called by the lazy loader in app/main.js after importing this module: starts the widget once and opens the panel. */
+export function openChatFromLauncher(trigger = null) {
   if (!started) {
     const config = pageData('chat-config');
     const panel = qs('#chat-panel');
@@ -25,8 +32,8 @@ onRender(() => {
       start(panel, config);
     }
   }
-  resync();
-});
+  openPanel?.(trigger);
+}
 
 /** Builds the chat widget for the permanent panel: state, rendering, polling, document listeners (installed once). */
 function start(panel, config) {
@@ -307,7 +314,8 @@ function start(panel, config) {
 
   const schedule = (ms = delay()) => {
     clearTimeout(timer);
-    if (!document.hidden && !stopped) timer = setTimeout(poll, ms);
+    timer = null;
+    if (!document.hidden && !stopped && state.open) timer = setTimeout(poll, ms);
   };
 
   /** the session is gone (401, or the login page came back instead of JSON): stop polling and ask for a reload */
@@ -633,9 +641,9 @@ function start(panel, config) {
     renderBadges();
   };
 
-  if (saved.open === true && !phone.matches) {
+  // the lazy loader opens the panel explicitly on first use (or when the saved desktop state was open)
+  openPanel = (trigger) => {
+    if (!state.open) opener = trigger instanceof Element ? trigger : qs('[data-chat-toggle]');
     setOpen(true, false);
-  } else {
-    schedule(0);
-  }
+  };
 }

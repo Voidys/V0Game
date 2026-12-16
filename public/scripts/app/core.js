@@ -321,6 +321,56 @@ export function clearVisibleInterval(id) {
   visibleIntervals.delete(id);
 }
 
+const secondTasks = new Set();
+let secondTimer = 0;
+let secondVisibilityBound = false;
+
+/** Runs every registered one-second task (skipped while the tab is hidden). */
+function runSecondTasks() {
+  if (document.hidden) return;
+  secondTasks.forEach((task) => {
+    try {
+      task();
+    } catch (error) {
+      console.error(error);
+    }
+  });
+}
+
+/** Schedules the shared one-second timer aligned to the server clock's full seconds. */
+function scheduleSecondTimer() {
+  if (!secondTasks.size) {
+    secondTimer = 0;
+    return;
+  }
+  secondTimer = window.setTimeout(() => {
+    runSecondTasks();
+    scheduleSecondTimer();
+  }, 1000 - (now().getTime() % 1000) + 5);
+}
+
+/**
+ * Registers `task` on the shared one-second scheduler (one timer for clock, countdowns, tickers and page timers;
+ * paused while the tab is hidden and caught up immediately when it becomes visible). Returns the cleanup.
+ */
+export function onSecond(task) {
+  secondTasks.add(task);
+  if (!secondVisibilityBound) {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) runSecondTasks();
+    });
+    secondVisibilityBound = true;
+  }
+  if (!secondTimer) scheduleSecondTimer();
+  return () => {
+    secondTasks.delete(task);
+    if (!secondTasks.size && secondTimer) {
+      window.clearTimeout(secondTimer);
+      secondTimer = 0;
+    }
+  };
+}
+
 // ---------------------------------------------------------------------------------------- misc
 
 /** formerly a popup window; now the page's modal (scripts/app/dialog.js), height follows the content */
