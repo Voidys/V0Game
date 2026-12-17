@@ -46,7 +46,24 @@ trait FleetDispatchMissionRules
         }
         $this->checkHostileRules();
         $this->checkHoldRules();
+        $this->checkSittingRestrictions();
         $this->checkSanctionRestrictions();
+    }
+
+    /**
+     * Sitting: a sitter dispatches no fleet at all, and a sitter's own player may not send anything to the player he
+     * sits for (nor the other way round) while the sitting runs.
+     */
+    private function checkSittingRestrictions(): void
+    {
+        $LNG = $this->state->LNG;
+        $userId = (int) $this->state->USER['id'];
+        if (
+            $this->state->sitting !== null
+            || $this->sittings()->interactionBlocked($userId, (int) ($this->targetPlayerData['id'] ?? 0), $this->state->runtime->timestamp)
+        ) {
+            $this->refuse($LNG['sit_blocked_fleet'], 'game_fleet_table_show');
+        }
     }
 
     /** Sanctions: a trade restriction blocks market offers (mission Trade), a transport restriction blocks transports, holds and transfers to other players. */

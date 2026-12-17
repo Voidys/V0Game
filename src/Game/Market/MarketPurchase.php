@@ -62,6 +62,10 @@ class MarketPurchase
         if ($refusal !== null) {
             return $refusal;
         }
+        // a sitter's own player may not trade with the player he sits for
+        if ($this->sittings()->interactionBlocked((int) $this->state->USER['id'], (int) $fleetResult['owner'], $this->state->runtime->timestamp)) {
+            return $LNG['sit_blocked_trade'];
+        }
         $isFleetTrade = ($fleetResult['transaction_type'] == 1);
 
         $trip = $this->planBuyerTrip($fleetResult, $isFleetTrade, $shipType);
@@ -97,6 +101,9 @@ class MarketPurchase
      */
     private function buyerRefusal(): ?string
     {
+        if ($this->state->sitting !== null) {
+            return $this->state->LNG['sit_blocked_trade'];
+        }
         $restricted = $this->sanctionGuard()->refusal((int) $this->state->USER['id'], \App\Game\Sanctions\Sanction::RESTRICT_TRADE);
         if ($restricted !== null) {
             return $restricted;

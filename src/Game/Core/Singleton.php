@@ -67,6 +67,9 @@ class Singleton
     /** @var list<string> parts of the game boot the action skips (App\Routing\LeanBoot constants) */
     public array $lean = [];
 
+    /** @var array<string, mixed>|null the running sitting of this request (a sitter plays the player of another account), see GameBootstrap */
+    public ?array $sitting = null;
+
     /** @var array<int|string, string>|null module constant value => name */
     public ?array $modules = null;
 

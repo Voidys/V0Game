@@ -167,6 +167,20 @@ final class UniAttacksFields
                 'min'       => 1,
                 'max'       => 100,
             ],
+            'sitting_max_hours' => [
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
+                'transform' => 'int',
+                'default'   => 72,
+                'unit'      => 'h',
+                'min'       => 1,
+            ],
+            'sitting_cooldown_hours' => [
+                'type'      => ConfigFieldSchema::TYPE_NUMBER,
+                'transform' => 'int',
+                'default'   => 168,
+                'unit'      => 'h',
+                'min'       => 0,
+            ],
             'sig_hosting_ranges' => [
                 'type'      => ConfigFieldSchema::TYPE_TEXTAREA,
                 'cols'      => 60,

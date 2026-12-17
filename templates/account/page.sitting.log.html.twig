@@ -1,0 +1,26 @@
+{% extends layout_template %}
+
+{% block title %}
+{{ LNG["sit_log_title"] }}{{ parent() }}{% endblock %}
+
+{% block content %}
+<div class="account-settings">
+  <h1 class="acc-title">{{ icon('scroll-text') }}{{ LNG.format('sit_log_heading', sitting.player_name|default('?'), sitting.sitter_name|default('?')) }}</h1>
+  <p class="muted">{{ LNG.format('sit_log_period', sitting.fromDate, sitting.untilDate) }}</p>
+  <section class="panel acc-form-panel">
+    {% if log %}
+    <table>
+      <thead><tr><th>{{ LNG["sit_col_time"] }}</th><th>{{ LNG["sit_col_action"] }}</th></tr></thead>
+      <tbody>
+      {% for entry in log %}
+        <tr><td>{{ entry.date }}</td><td class="mono">{{ entry.action }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">{{ LNG["sit_log_empty"] }}</p>
+    {% endif %}
+  </section>
+  <p><a class="btn" href="{{ path('account_sitting_show') }}">{{ LNG["sit_back"] }}</a></p>
+</div>
+{% endblock %}

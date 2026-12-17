@@ -146,6 +146,20 @@ final class RetentionPolicy
                 ['delete', 'DELETE FROM %%TIMING_DAILY%% WHERE `day` < :c LIMIT %BATCH%'],
             ],
         ],
+        'sitting' => [
+            'setting' => 'ret_sitting_days',
+            'default' => 90,
+            'action'  => 'delete',
+            'tables'  => 'sittings, sitting_log',
+            'count'   => 'SELECT (SELECT COUNT(*) FROM %%SITTINGS%%) + (SELECT COUNT(*) FROM %%SITTING_LOG%%) AS cnt',
+            'due'     => 'SELECT (SELECT COUNT(*) FROM %%SITTINGS%% WHERE LEAST(`ends`, COALESCE(`revoked_at`, `ends`)) < :c)
+                + (SELECT COUNT(*) FROM %%SITTING_LOG%% WHERE `sitting_id` IN (SELECT `id` FROM %%SITTINGS%% WHERE LEAST(`ends`, COALESCE(`revoked_at`, `ends`)) < :c2)
+                    OR `sitting_id` NOT IN (SELECT `id` FROM %%SITTINGS%%)) AS cnt',
+            'purge' => [
+                ['delete', 'DELETE FROM %%SITTING_LOG%% WHERE `sitting_id` IN (SELECT `id` FROM %%SITTINGS%% WHERE LEAST(`ends`, COALESCE(`revoked_at`, `ends`)) < :c) OR `sitting_id` NOT IN (SELECT `id` FROM %%SITTINGS%%) LIMIT %BATCH%'],
+                ['delete', 'DELETE FROM %%SITTINGS%% WHERE LEAST(`ends`, COALESCE(`revoked_at`, `ends`)) < :c LIMIT %BATCH%'],
+            ],
+        ],
     ];
 
     /**

@@ -154,5 +154,7 @@ $dbTableNames = [
     'ENG_RELIC_LOG'             => $prefix . 'eng_relic_log',
     'ENG_RELIC_CONFIG'          => $prefix . 'eng_relic_config',
     'ENG_RELIC_FLEET'           => $prefix . 'eng_relic_fleet',
+    'SITTINGS'                  => $prefix . 'sittings',
+    'SITTING_LOG'               => $prefix . 'sitting_log',
 ];
 // MOD-TABLES

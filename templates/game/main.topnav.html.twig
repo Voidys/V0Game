@@ -54,6 +54,9 @@
 </ul>
 
 <div class="topbar-tools">
+  {% if sittingBadge is defined and sittingBadge %}
+    <a class="sitting-badge" href="{{ sittingBadge.url }}" title="{{ sittingBadge.text }}">{{ icon('users') }}<span>{{ sittingBadge.text }}</span></a>
+  {% endif %}
   <button class="search-btn" type="button" data-action="palette" aria-label="{{ LNG.shell_jump }}" data-tip="{{ LNG.shell_jump_tip }}" data-tip-kbd="Ctrl K">
     {{ icon('search') }}<kbd>Ctrl K</kbd>
   </button>

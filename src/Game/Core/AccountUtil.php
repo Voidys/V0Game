@@ -158,13 +158,23 @@ class AccountUtil
     }
 
     /**
-     * The account's own records besides the account row: social logins,
+     * The account's own records besides the account row: sittings (granted or performed, with logs), social logins,
      * board votes (deleted) and posts/comments (anonymous tombstones), lost-password requests and sessions. Ban and
      * sanction records stay on purpose (legal claims, Art. 17(3)(e) GDPR; own retention period).
      */
     private function deleteAccountRecords(int $accountId): void
     {
         $db = $this->db;
+
+        // sittings the account granted or performed, with their action logs
+        $db->delete('DELETE l FROM %%SITTING_LOG%% l INNER JOIN %%SITTINGS%% s ON s.`id` = l.`sitting_id` WHERE s.`owner_account` = :a OR s.`sitter_account` = :b;', [
+            ':a' => $accountId,
+            ':b' => $accountId,
+        ]);
+        $db->delete('DELETE FROM %%SITTINGS%% WHERE `owner_account` = :a OR `sitter_account` = :b;', [
+            ':a' => $accountId,
+            ':b' => $accountId,
+        ]);
 
         // accounts_banned and sanctions stay on purpose (legal claims, Art. 17(3)(e) GDPR; own retention period)
 

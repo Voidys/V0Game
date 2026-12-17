@@ -39,6 +39,11 @@
   </section>
   {% endif %}
 
+  <section class="acc-section" aria-labelledby="sitting-link">
+    <h2 class="acc-title" id="sitting-link">{{ LNG["sit_title"] }}</h2>
+    <p><a class="btn" href="{{ path('account_sitting_show') }}">{{ icon('users') }}{{ LNG["sit_title"] }}</a></p>
+  </section>
+
   {% if newUniverses %}
   <section class="acc-section" aria-labelledby="other-universes">
     <h2 class="acc-title" id="other-universes">{{ LNG["Other_universes"] }}</h2>

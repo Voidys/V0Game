@@ -482,6 +482,9 @@ class PlayerDeletion
         // multi-IP groups nobody belongs to anymore (they only carry IP hashes)
         $db->delete('DELETE FROM %%MULTI%% WHERE `multiID` NOT IN (SELECT `multiID` FROM %%MULTI_TO_USERS%%);');
 
+        // sittings granted for the player, with their action logs
+        $db->delete('DELETE l FROM %%SITTING_LOG%% l INNER JOIN %%SITTINGS%% s ON s.`id` = l.`sitting_id` WHERE s.`player_id` = :userId;', [':userId' => $userId]);
+        $db->delete('DELETE FROM %%SITTINGS%% WHERE `player_id` = :userId;', [':userId' => $userId]);
 
         $this->deleteSupportData($userId);
     }

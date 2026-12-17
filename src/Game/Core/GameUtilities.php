@@ -121,6 +121,18 @@ trait GameUtilities
         return $this->gameUtility(\App\Game\Sanctions\SanctionAppeals::class);
     }
 
+    /** who sits for whom (technical account sitting, read side) */
+    protected function sittings(): \App\Game\Sitting\SittingRegistry
+    {
+        return $this->gameUtility(\App\Game\Sitting\SittingRegistry::class);
+    }
+
+    /** grants, revokes and logs sittings */
+    protected function sittingService(): \App\Game\Sitting\SittingService
+    {
+        return $this->gameUtility(\App\Game\Sitting\SittingService::class);
+    }
+
     protected function playerDeletion(): \App\Game\Core\Player\PlayerDeletion
     {
         return $this->gameUtility(\App\Game\Core\Player\PlayerDeletion::class);

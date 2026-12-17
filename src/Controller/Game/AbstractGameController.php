@@ -160,7 +160,8 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
      */
     private function trackDevice(): void
     {
-        if (!isset($this->deviceLinks) || empty($this->state->USER['id']) || $this->state->runtime->ajax) {
+        // a sitter's device says nothing about the sat player (legitimate shared access)
+        if (!isset($this->deviceLinks) || empty($this->state->USER['id']) || $this->state->runtime->ajax || $this->state->sitting !== null) {
             return;
         }
         $deviceId = $this->state->requestCookies[DeviceLinks::COOKIE] ?? null;
@@ -275,7 +276,38 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             ...$this->chatNavigation($config),
             'voteNav' => $badges['voteNav'],
             ...$this->engagementNav($config),
-            'lyra' => $this->lyraShell(),
+            'lyra'         => $this->lyraShell(),
+            'sittingBadge' => $this->sittingBadge(),
+        ];
+    }
+
+    /**
+     * Ends the request of a sitter with the refusal text (translation key) in the game layout: the route is not open to a
+     * sitting session (see App\Game\Sitting\SittingGate). No resources are settled and no action runs.
+     */
+    public function refuseSitting(string $key): never
+    {
+        $this->disableEcoSystem = true;
+        self::initialize();
+        $this->printMessage($this->state->LNG[$key]);
+    }
+
+    /**
+     * Top-bar badge of a sitting session ("Sitting for X - ends in ..."), null for a normal session.
+     *
+     * @return array{text: string, url: string}|null
+     */
+    private function sittingBadge(): ?array
+    {
+        $sitting = $this->state->sitting;
+        if ($sitting === null) {
+            return null;
+        }
+        $left = max(0, (int) $sitting['effective_end'] - $this->state->runtime->timestamp);
+
+        return [
+            'text' => $this->state->LNG->format('sit_badge', $this->state->USER['username'], $this->viewHelpers()->prettyTime($left)),
+            'url'  => $this->router->generate('account_sitting_show'),
         ];
     }
 

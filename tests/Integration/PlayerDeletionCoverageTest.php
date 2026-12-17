@@ -94,6 +94,7 @@ final class PlayerDeletionCoverageTest extends GameTestCase
         'push_subscriptions'      => ['user_id'],
         'accounts_to_users'       => ['user_id'],
         'fleets'                  => ['owner'],
+        'sittings'                => ['player_id'],
     ];
 
     /** Extra column values some tables need to be reached by the deletion (stat_type = player). */

@@ -88,6 +88,8 @@ class AccountController extends AbstractAccountController
         $session->universe = $universe;
         $session->planetId = 0;
         $session->adminAccess = 0;
+        // entering an own player ends a sitting context left over from the lobby
+        $session->sittingId = 0;
         $session->save();
 
         return $this->redirectResponse('game');

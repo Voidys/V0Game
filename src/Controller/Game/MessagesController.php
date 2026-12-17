@@ -53,6 +53,25 @@ class MessagesController extends AbstractGameController
         return new MessageComposer($this->db, $this->configs, $this->state);
     }
 
+    /**
+     * Sitting: a sitter may only write to the players of the account that owns the sat player (his inbox stays private); a
+     * sitter's own player may not write to the player he sits for.
+     *
+     * @param list<int> $ids deliverable receivers
+     * @return list<int> the receivers left
+     */
+    private function sittingReceivers(array $ids): array
+    {
+        $sitting = $this->state->sitting;
+        if ($sitting !== null) {
+            return array_values(array_intersect($ids, $this->sittings()->ownerPlayerIds((int) $sitting['owner_account'], (int) $sitting['universe'])));
+        }
+        $self = (int) $this->state->USER['id'];
+        $now = $this->state->runtime->timestamp;
+
+        return array_values(array_filter($ids, fn(int $id): bool => !$this->sittings()->interactionBlocked($self, $id, $now)));
+    }
+
     private function sendData($Code, $Message): Response
     {
         return $this->jsonResponse([
@@ -168,6 +187,9 @@ class MessagesController extends AbstractGameController
         if (empty($receiverList)) {
             return $this->jsonResponse($LNG['mg_error']);
         }
+        if (($receiverList = $this->sittingReceivers($receiverList)) === []) {
+            return $this->jsonResponse($LNG['sit_blocked_message']);
+        }
 
         $composer->forward($receiverList, $messageID);
 
@@ -213,6 +235,9 @@ class MessagesController extends AbstractGameController
 
         if (empty($receiverList)) {
             return $this->jsonResponse($LNG['mg_blocked']);
+        }
+        if (($receiverList = $this->sittingReceivers($receiverList)) === []) {
+            return $this->jsonResponse($LNG['sit_blocked_message']);
         }
 
         $composer->send($receiverList, $receiver, $subject, $text, $groupKey);

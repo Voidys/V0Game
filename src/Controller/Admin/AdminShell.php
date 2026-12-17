@@ -62,6 +62,7 @@ final class AdminShell
                 ['chat', '', 'chat_admin_menu', 'ShowChatPage', 'admin_chat_show'],
                 ['comments', '', 'rgt_player_reports', 'ShowCommentsPage', 'admin_comments_show'],
                 ['analytics', '', 'adm_analytics', 'ShowAnalyticsPage', 'admin_analytics_show'],
+                ['sittings', '', 'sit_a_menu', 'ShowSittingsPage', 'admin_sittings_show'],
             ]],
             ['adm_nav_messages', 'messages-square', [
                 ['messageList', '', 'mu_mess_list', 'ShowMessageListPage', 'admin_message_list_show'],

@@ -142,7 +142,9 @@ class Session
 
             $created = $this->writeSessionRow($userIpAddress);
             $this->touchOwner($created, $userIpAddress);
-            $this->checkMultiIP();
+            if (empty($this->data['sittingId'])) {
+                $this->checkMultiIP();
+            }
 
             $this->rememberWrite($syncKey, $userIpAddress);
 
@@ -249,8 +251,11 @@ class Session
         $db = $this->db;
 
         if ($this->data['userId'] != 0) {
-            $this->noteReturn((int) $this->data['userId']);
-            $this->writeUserActivity($userIpAddress);
+            // a sitter plays the player of another account: the sitter's address and activity are not the player's (legitimate shared access)
+            if (empty($this->data['sittingId'])) {
+                $this->noteReturn((int) $this->data['userId']);
+                $this->writeUserActivity($userIpAddress);
+            }
 
             // Remove multisessions
             if (PREVENT_MULTISESSIONS == true) {

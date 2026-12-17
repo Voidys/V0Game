@@ -1,0 +1,92 @@
+{% extends layout_template %}
+
+{% block title %}
+{{ LNG["sit_title"] }}{{ parent() }}{% endblock %}
+
+{% block content %}
+<div class="account-settings">
+  <h1 class="acc-title">{{ icon('users') }}{{ LNG["sit_title"] }}</h1>
+  <p class="muted">{{ LNG["sit_intro"] }}</p>
+
+  <section class="panel acc-form-panel" aria-labelledby="sit-for">
+    <h2 class="acc-social__title" id="sit-for">{{ LNG["sit_for_title"] }}</h2>
+    {% if open %}
+    <table>
+      <thead><tr><th>{{ LNG["sit_player"] }}</th><th>{{ LNG["sit_owner"] }}</th><th>{{ LNG["sit_from"] }}</th><th>{{ LNG["sit_until"] }}</th><th>{{ LNG["sit_status"] }}</th><th></th></tr></thead>
+      <tbody>
+      {% for s in open %}
+        <tr>
+          <td>{{ s.player_name }}</td>
+          <td>{{ s.owner_name }}</td>
+          <td>{{ s.fromDate }}</td>
+          <td>{{ s.untilDate }}</td>
+          <td>{{ attribute(LNG, 'sit_status_' ~ s.status) }}</td>
+          <td>
+            {% if s.status == 'running' %}
+            <form action="{{ path('account_sitting_enter', {id: s.id}) }}" method="post">{{ csrf_field() }}<button type="submit" class="btn btn--primary">{{ LNG["sit_enter"] }}</button></form>
+            {% endif %}
+          </td>
+        </tr>
+        {% if s.note %}<tr><td colspan="6" class="muted">{{ s.note }}</td></tr>{% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">{{ LNG["sit_for_none"] }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel acc-form-panel" aria-labelledby="sit-grant">
+    <h2 class="acc-social__title" id="sit-grant">{{ LNG["sit_grant_title"] }}</h2>
+    {% if players %}
+    <form action="{{ path('account_sitting_grant') }}" method="post">
+      {{ csrf_field() }}
+      <div class="acc-form">
+        <label class="acc-form__label" for="sit_player">{{ LNG["sit_player"] }}:</label>
+        <div class="acc-form__field"><select id="sit_player" name="player">{% for p in players %}<option value="{{ p.id }}">{{ p.username }} (#{{ p.universe }})</option>{% endfor %}</select></div>
+        <label class="acc-form__label" for="sit_sitter">{{ LNG["sit_sitter_name"] }}:</label>
+        <div class="acc-form__field"><input id="sit_sitter" name="sitter" maxlength="32" required autocomplete="off"></div>
+        <label class="acc-form__label" for="sit_delay">{{ LNG["sit_start_in"] }}:</label>
+        <div class="acc-form__field"><input id="sit_delay" name="delay" type="number" min="0" max="336" value="0"></div>
+        <label class="acc-form__label" for="sit_hours">{{ LNG.format('sit_duration', maxHours) }}:</label>
+        <div class="acc-form__field"><input id="sit_hours" name="hours" type="number" min="1" max="{{ maxHours }}" value="{{ maxHours < 24 ? maxHours : 24 }}" required></div>
+        <label class="acc-form__label" for="sit_note">{{ LNG["sit_note"] }}:</label>
+        <div class="acc-form__field"><input id="sit_note" name="note" maxlength="255"></div>
+      </div>
+      <div class="acc-form__actions"><button type="submit" class="btn btn--primary">{{ LNG["sit_grant_button"] }}</button></div>
+    </form>
+    {% else %}
+    <p class="muted">{{ LNG["sit_no_players"] }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel acc-form-panel" aria-labelledby="sit-granted">
+    <h2 class="acc-social__title" id="sit-granted">{{ LNG["sit_granted_title"] }}</h2>
+    {% if granted %}
+    <table>
+      <thead><tr><th>{{ LNG["sit_player"] }}</th><th>{{ LNG["sit_sitter"] }}</th><th>{{ LNG["sit_from"] }}</th><th>{{ LNG["sit_until"] }}</th><th>{{ LNG["sit_status"] }}</th><th></th></tr></thead>
+      <tbody>
+      {% for s in granted %}
+        <tr>
+          <td>{{ s.player_name }}</td>
+          <td>{{ s.sitter_name }}</td>
+          <td>{{ s.fromDate }}</td>
+          <td>{{ s.untilDate }}</td>
+          <td>{{ attribute(LNG, 'sit_status_' ~ s.status) }}</td>
+          <td>
+            <a class="btn" href="{{ path('account_sitting_detail', {id: s.id}) }}">{{ LNG["sit_log_link"] }}</a>
+            {% if s.status == 'planned' or s.status == 'running' %}
+            <form action="{{ path('account_sitting_revoke', {id: s.id}) }}" method="post" class="inline">{{ csrf_field() }}<button type="submit" class="btn btn--danger" data-confirm="{{ LNG["sit_revoke_confirm"]|e('html_attr') }}" data-confirm-danger>{{ LNG["sit_revoke"] }}</button></form>
+            {% endif %}
+          </td>
+        </tr>
+        {% if s.note %}<tr><td colspan="6" class="muted">{{ s.note }}</td></tr>{% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">{{ LNG["sit_none"] }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

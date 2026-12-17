@@ -216,6 +216,24 @@ kbd {
 .resource__bar.is-full::after { background: var(--theme-neg); }
 
 .topbar-tools { display: flex; align-items: center; gap: var(--space-2); }
+/* sitting session ("Sitting for X, ends in ..."): visible while somebody else plays the account's player */
+.sitting-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: 18rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--theme-panel);
+  border: 1px solid var(--theme-warn);
+  border-radius: var(--r);
+  color: var(--theme-warn);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+.sitting-badge span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 60rem) {
+  .sitting-badge span { display: none; }
+}
 .search-btn {
   display: flex;
   align-items: center;

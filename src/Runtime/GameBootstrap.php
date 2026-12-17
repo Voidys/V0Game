@@ -208,6 +208,7 @@ final class GameBootstrap
         if ($session !== null) {
             $this->loadModeContext($session, $LNG);
         }
+        $this->gateSitting();
 
         $this->gateUniverseStatus($LNG, $config, $raportWithoutSession);
         $this->logAnalytics();
@@ -268,6 +269,8 @@ final class GameBootstrap
     private function loadSessionUser(\App\Game\Core\Session $session): void
     {
         $db = $this->db;
+        // a sitter plays a player of another account: the player is looked up under the owner account
+        $ownerAccountId = $this->resolveSitting($session);
 
         $sql = "SELECT
     	u.*, us.*, s.total_points, s.total_rank,
@@ -289,7 +292,7 @@ final class GameBootstrap
             ':statTypeUser' => 1,
             ':unread'       => 1,
             ':userId'       => $session->userId,
-            ':accountId'    => $this->auth->accountId(),
+            ':accountId'    => $ownerAccountId ?? $this->auth->accountId(),
         ]);
 
         if (empty($this->state->USER)) {
@@ -310,6 +313,57 @@ final class GameBootstrap
 
             $this->state->USER['signalColors'] = $this->playerLookup()->player_signal_colors($this->state->USER);
             $this->state->USER['colors'] = $this->playerLookup()->player_colors($this->state->USER);
+        }
+    }
+
+    /**
+     * Sitting context of the session: a session that carries a sitting id plays a player of another account for a limited
+     * time. While the sitting runs `state->sitting` holds it (and the owner account is returned); once it ended or was
+     * revoked the session is sent back to the account page.
+     *
+     * @return int|null the owner account of a running sitting, null for a normal session
+     */
+    private function resolveSitting(\App\Game\Core\Session $session): ?int
+    {
+        $sittingId = (int) ($session->sittingId ?? 0);
+        if ($sittingId === 0) {
+            return null;
+        }
+        $sitting = $this->sittings()->runningForSitter($sittingId, $this->auth->accountId(), $this->state->runtime->timestamp);
+        if ($sitting === null || (int) $sitting['player_id'] !== (int) $session->userId) {
+            $session->sittingId = 0;
+            $session->userId = 0;
+            $session->save();
+            $this->http()->redirectTo('account');
+        }
+        $this->state->sitting = $sitting;
+
+        return (int) $sitting['owner_account'];
+    }
+
+    /**
+     * A sitter may only call the routes of SittingGate (everything else is marked `blocked` in `state->sitting` and ends
+     * with a message page in the controller); every state-changing call that passes is written to the sitting log as a
+     * coarse label.
+     */
+    private function gateSitting(): void
+    {
+        $sitting = $this->state->sitting;
+        if ($sitting === null || $this->state->runtime->mode !== 'INGAME') {
+            return;
+        }
+        $gate = new \App\Game\Sitting\SittingGate();
+        $route = (string) $this->state->request?->attributes->get('_route');
+        $method = (string) $this->state->request?->getMethod();
+        $refusal = $gate->refusal($route);
+        if ($refusal !== null) {
+            // the controller of the route ends the request with the message page (GameControllerListener, refuseSitting())
+            $this->state->sitting['blocked'] = $refusal;
+
+            return;
+        }
+        if ($gate->isLogged($route, $method)) {
+            $this->sittingService()->record((int) $sitting['id'], $gate->label($route, $this->state->requestInput), $this->state->runtime->timestamp);
         }
     }
 

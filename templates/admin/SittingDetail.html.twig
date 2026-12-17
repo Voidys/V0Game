@@ -1,0 +1,41 @@
+{% include 'admin/overall_header.html.twig' %}
+<div class="stack">
+  <section class="card">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('users') }}{{ LNG.format('sit_a_detail_title', sitting.id) }}</h2>
+    </header>
+    <div class="card__body">
+      <dl class="kv">
+        <dt>{{ LNG.sit_a_player }}</dt>
+        <dd>{% if allowed_to('ShowPlayerCasePage') %}<a href="{{ path('admin_player_case_detail', {id: sitting.player_id}) }}">{{ sitting.player_name|default('#' ~ sitting.player_id) }}</a>{% else %}<a href="{{ path('admin_account_data_detail', {id_u: sitting.player_id}) }}">{{ sitting.player_name|default('#' ~ sitting.player_id) }}</a>{% endif %}</dd>
+        <dt>{{ LNG.sit_a_owner }}</dt><dd>{{ sitting.owner_name|default('-') }}</dd>
+        <dt>{{ LNG.sit_a_sitter }}</dt><dd>{{ sitting.sitter_name|default('-') }}</dd>
+        <dt>{{ LNG.sit_a_from }}</dt><dd>{{ sitting.fromDate }}</dd>
+        <dt>{{ LNG.sit_a_until }}</dt><dd>{{ sitting.untilDate }}</dd>
+        {% if sitting.note %}<dt>{{ LNG.sit_a_note }}</dt><dd>{{ sitting.note }}</dd>{% endif %}
+      </dl>
+      <div class="quick-links">
+        <a class="quick-link" href="{{ path('admin_sittings_show', {status: 'all'}) }}">{{ icon('arrow-left') }}<span>{{ LNG.sit_a_back }}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('scroll-text') }}{{ LNG.sit_a_log_title }} <span class="badge badge--muted">{{ log|length }}</span></h2></header>
+    <div class="card__body">
+      {% if log %}
+      <div class="table-wrap">
+        <table class="data data--compact">
+          <thead><tr><th>{{ LNG.sit_a_col_time }}</th><th>{{ LNG.sit_a_col_action }}</th></tr></thead>
+          <tbody>
+            {% for entry in log %}<tr><td class="nowrap">{{ entry.date }}</td><td class="mono">{{ entry.action }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">{{ icon('scroll-text') }}<p>{{ LNG.sit_a_log_empty }}</p></div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% include 'admin/overall_footer.html.twig' %}

@@ -1,0 +1,57 @@
+{% include 'admin/overall_header.html.twig' %}
+{% macro player(id, name) %}{% if allowed_to('ShowPlayerCasePage') %}<a href="{{ path('admin_player_case_detail', {id: id}) }}">{{ name }}</a>{% else %}<a href="{{ path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% endif %}{% endmacro %}
+<div class="stack">
+  <nav class="tabs">
+    {% for s in statuses %}
+      <a href="{{ path('admin_sittings_show', {status: s, q: q}) }}"{% if status == s %} aria-current="page"{% endif %}>{{ attribute(LNG, 'sit_a_status_' ~ s) }}</a>
+    {% endfor %}
+  </nav>
+
+  <p class="muted small">{{ LNG.sit_a_info }}</p>
+
+  <section class="card card--flush">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('users') }}{{ LNG.sit_a_title }} <span class="badge badge--muted">{{ rows|length }}</span></h2>
+      <form class="card__actions" method="get" action="{{ path('admin_sittings_show') }}" role="search">
+        <input type="hidden" name="status" value="{{ status }}">
+        <input type="search" name="q" value="{{ q }}" maxlength="64" placeholder="{{ LNG.sit_a_search }}" aria-label="{{ LNG.sit_a_search }}">
+        <button type="submit" class="btn--primary btn--small">{{ icon('search') }}{{ LNG.sit_a_filter }}</button>
+      </form>
+    </header>
+    <div class="card__body">
+      {% if rows %}
+      <div class="table-wrap">
+        <table class="data data--compact">
+          <thead><tr>
+            <th>{{ LNG.sit_a_player }}</th>
+            <th>{{ LNG.sit_a_owner }}</th>
+            <th>{{ LNG.sit_a_sitter }}</th>
+            <th>{{ LNG.sit_a_from }}</th>
+            <th>{{ LNG.sit_a_until }}</th>
+            <th>{{ LNG.sit_a_status }}</th>
+            <th class="num">{{ LNG.sit_a_actions }}</th>
+            <th class="actions"></th>
+          </tr></thead>
+          <tbody>
+            {% for r in rows %}
+            <tr>
+              <td>{{ _self.player(r.player_id, r.player_name|default('#' ~ r.player_id)) }}</td>
+              <td>{{ r.owner_name|default('-') }}</td>
+              <td>{{ r.sitter_name|default('-') }}</td>
+              <td class="nowrap">{{ r.fromDate }}</td>
+              <td class="nowrap">{{ r.untilDate }}</td>
+              <td><span class="badge badge--{{ r.state == 'running' ? 'ok' : 'muted' }}">{{ attribute(LNG, 'sit_a_status_' ~ r.state) }}</span></td>
+              <td class="num">{{ r.log_count }}</td>
+              <td class="actions"><a class="btn btn--small" href="{{ path('admin_sittings_detail', {id: r.id}) }}">{{ icon('eye') }}{{ LNG.sit_a_log }}</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty">{{ icon('users') }}<p>{{ LNG.sit_a_none }}</p></div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% include 'admin/overall_footer.html.twig' %}

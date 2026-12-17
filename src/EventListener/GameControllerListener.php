@@ -4,6 +4,7 @@ namespace App\EventListener;
 
 use App\Controller\GameControllerInterface;
 use App\Controller\ModuleGuard;
+use App\Game\Core\Singleton;
 use App\Routing\GameRoute;
 use App\Routing\LeanBoot;
 use App\Runtime\GameKernel;
@@ -25,6 +26,7 @@ final class GameControllerListener
         private readonly GameKernel          $kernel,
         private readonly GameResponseFactory $responses,
         private readonly RouterInterface     $router,
+        private readonly Singleton           $state,
     ) {}
 
     /**
@@ -67,9 +69,14 @@ final class GameControllerListener
             return;
         }
         $lean = $this->leanBoot($controller);
-        $event->setController(static function (...$arguments) use ($controller, $object, $kernel, $responses, $mode, $area, $lean) {
-            return $responses->run(static function () use ($controller, $object, $kernel, $arguments, $mode, $area, $lean) {
+        $state = $this->state;
+        $event->setController(static function (...$arguments) use ($controller, $object, $kernel, $responses, $mode, $area, $lean, $state) {
+            return $responses->run(static function () use ($controller, $object, $kernel, $arguments, $mode, $area, $lean, $state) {
                 $kernel->boot($mode, $area, $lean);
+                // a sitter called a route a sitting does not allow (GameBootstrap::gateSitting): message page instead of the action
+                if (($state->sitting['blocked'] ?? null) !== null && method_exists($object, 'refuseSitting')) {
+                    $object->refuseSitting((string) $state->sitting['blocked']);
+                }
                 $object->initialize();
                 if ($object instanceof ModuleGuard) {
                     $object->assertModuleAvailable();
