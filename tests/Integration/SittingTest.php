@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Tests\Integration;
 
 use App\Account\SittingSections;
+use App\Game\Core\ConfigRegistry;
+use App\Game\Core\Database;
 use App\Game\Core\Player\PlayerDeletion;
+use App\Game\Core\Singleton;
 use App\Game\Privacy\RetentionPolicy;
 use App\Game\Sitting\SittingException;
 use App\Game\Sitting\SittingGate;
@@ -370,7 +373,19 @@ final class SittingTest extends GameTestCase
             /** @var array<string, mixed> */
             public array $targetPlayerData = [];
 
-            public function __construct(protected $db, protected $configs, protected $state) {}
+            private mixed $targetMission = null;
+            private mixed $targetGalaxy = null;
+            private mixed $targetSystem = null;
+            private mixed $targetPlanet = null;
+            private mixed $targetType = null;
+            private mixed $fleetGroup = null;
+            private mixed $fleetArray = [];
+            private mixed $fleetResource = [];
+            private mixed $targetPlanetData = [];
+            private mixed $availableMissions = [];
+            private mixed $config = null;
+
+            public function __construct(protected Database $db, protected ConfigRegistry $configs, protected Singleton $state) {}
 
             private function refuse(string $message, string $url): never
             {
@@ -385,7 +400,7 @@ final class SittingTest extends GameTestCase
 
         // the sitter plays the sat player: no mission at all
         $this->state->sitting = ['id' => 1];
-        $this->state->USER = ['id' => $player];
+        $this->state->USER = $this->loadUser($player);
         $probe->targetPlayerData = ['id' => $stranger];
         try {
             $probe->check();
@@ -396,7 +411,7 @@ final class SittingTest extends GameTestCase
 
         // the sitter's own player towards the sat player
         $this->state->sitting = null;
-        $this->state->USER = ['id' => $sitterPlayer];
+        $this->state->USER = $this->loadUser($sitterPlayer);
         $probe->targetPlayerData = ['id' => $player];
         try {
             $probe->check();
@@ -407,8 +422,13 @@ final class SittingTest extends GameTestCase
 
         // everybody else is not affected
         $probe->targetPlayerData = ['id' => $stranger];
-        $probe->check();
-        $this->assertTrue(true);
+        $refused = false;
+        try {
+            $probe->check();
+        } catch (\RuntimeException) {
+            $refused = true;
+        }
+        $this->assertFalse($refused, 'a stranger target is not affected by the sitting rules');
     }
 
     /** The market: a sitter buys nothing. */

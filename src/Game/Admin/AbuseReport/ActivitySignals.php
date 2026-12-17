@@ -239,7 +239,11 @@ final class ActivitySignals
         ), 'bucket'));
     }
 
-    /** Whether one daily timing row looks scripted (enough intervals and a very low CV, many sub-human intervals or a day-long streak). */
+    /**
+     * Whether one daily timing row looks scripted (enough intervals and a very low CV, many sub-human intervals or a day-long streak).
+     *
+     * @param array<string, mixed> $row
+     */
     public static function regularDay(array $row): bool
     {
         if ((int) $row['n'] < self::REG_MIN_N) {

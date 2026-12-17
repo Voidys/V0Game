@@ -290,7 +290,7 @@ final class ActivityAggregatesTest extends GameTestCase
         $this->assertSame(1, $purged['timing']);
         $this->assertSame(1, $this->rowsOf('ACTIVITY_BUCKETS', $user));
         $this->assertSame(1, $this->rowsOf('TIMING_DAILY', $user));
-        $this->assertSame(0, (new RetentionPolicy($this->db, static fn(string $key): ?string => '0'))->purge('activity', self::NOW));
+        $this->assertSame(0, (new RetentionPolicy($this->db, static fn(string $key): string => '0'))->purge('activity', self::NOW));
     }
 
     public function testExportSectionAndDeletion(): void

@@ -69,7 +69,8 @@ final class ScheduledAdminToolsTest extends GameTestCase
                 ':m' => StoredData::encode(['active24' => 10]),
             ]);
         }
-        $this->assertSame([], $this->health()->medians(1, self::NOW));
+        $tooFew = $this->health()->medians(1, self::NOW);
+        $this->assertSame([], $tooFew);
         foreach ([3, 4, 5] as $back) {
             $this->db->replace('REPLACE INTO %%UNI_HEALTH_DAILY%% SET `universe` = 1, `day` = :d, `metrics` = :m;', [
                 ':d' => $day - $back,

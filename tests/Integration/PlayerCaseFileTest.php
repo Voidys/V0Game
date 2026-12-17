@@ -44,7 +44,10 @@ final class PlayerCaseFileTest extends GameTestCase
         return new StaffNotes($this->db, $this->configs, $this->state);
     }
 
-    /** @param array<string, mixed> $query */
+    /**
+     * @param array<string, mixed> $query
+     * @param array<string, mixed> $post
+     */
     private function controller(array $query = [], array $post = []): PlayerCaseController
     {
         $this->state->requestQuery = $query;

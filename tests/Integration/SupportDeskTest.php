@@ -29,7 +29,10 @@ final class SupportDeskTest extends GameTestCase
         return $id;
     }
 
-    /** @param list<array<string, mixed>> $rows @return list<int> */
+    /**
+     * @param list<array<string, mixed>> $rows
+     * @return list<int>
+     */
     private function ids(array $rows): array
     {
         return array_map(static fn(array $r): int => (int) $r['ticketID'], $rows);

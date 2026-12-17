@@ -202,7 +202,11 @@ final class RetentionPolicy
     /** @param \Closure(string): ?string $setting reads a global setting (null when it is not stored) */
     public function __construct(private readonly Database $db, private readonly \Closure $setting) {}
 
-    /** The class keys in display order. @return list<string> */
+    /**
+     * The class keys in display order.
+     *
+     * @return list<string>
+     */
     public static function classKeys(): array
     {
         return array_keys(self::CLASSES);

@@ -20,7 +20,11 @@ class SittingController extends AbstractAccountController
         return $this->viewHelpers()->formatDate($this->state->LNG['php_tdformat'], $time, $this->state->ACCOUNT['timezone']);
     }
 
-    /** `planned`, `running`, `revoked` or `ended` of a sitting row. */
+    /**
+     * `planned`, `running`, `revoked` or `ended` of a sitting row.
+     *
+     * @param array<string, mixed> $row
+     */
     private function status(array $row, int $now): string
     {
         if ($row['revoked_at'] !== null) {

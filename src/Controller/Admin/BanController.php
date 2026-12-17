@@ -347,7 +347,11 @@ class BanController extends AbstractAdminController
         ];
     }
 
-    /** A sanction with an end needs a duration or "permanent". */
+    /**
+     * A sanction with an end needs a duration or "permanent".
+     *
+     * @param array<string, mixed> $form
+     */
     private function durationMissing(array $form): bool
     {
         return $form['until'] !== null && $form['until'] <= $this->state->runtime->timestamp;

@@ -83,7 +83,10 @@ final class SanctionsTest extends GameTestCase
         return $this->state->runtime->timestamp;
     }
 
-    /** @param array<mixed> $post */
+    /**
+     * @param array<mixed> $post
+     * @param array<mixed> $query
+     */
     private function call(string $class, string $method, array $post, array $query = []): mixed
     {
         $controller = (new $class())->withGameServices($this->db, $this->configs, $this->state);

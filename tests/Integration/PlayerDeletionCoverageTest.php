@@ -163,9 +163,6 @@ final class PlayerDeletionCoverageTest extends GameTestCase
         'eng_alliance_goals.created_by'         => 'anonymised, see shared records test',
     ];
 
-    /** Columns tables of parallel work packages may have; they are classified here once their deletion exists. */
-    private const PENDING_PACKAGES = [];
-
     private static int $unique = 0;
 
     private function prefix(): string
@@ -512,7 +509,7 @@ final class PlayerDeletionCoverageTest extends GameTestCase
         $unclassified = [];
         foreach ($rows as $row) {
             $table = substr((string) $row['t'], strlen($prefix));
-            if (in_array($table, self::PENDING_PACKAGES, true) || isset($covered[strtolower($table . '.' . $row['c'])])) {
+            if (isset($covered[strtolower($table . '.' . $row['c'])])) {
                 continue;
             }
             $unclassified[] = $table . '.' . $row['c'];

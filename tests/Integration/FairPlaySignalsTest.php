@@ -6,7 +6,6 @@ namespace App\Tests\Integration;
 
 use App\Game\Admin\AbuseReport\AbuseReportQuery;
 use App\Game\Admin\AbuseReport\AbuseReviewService;
-use App\Game\Admin\AbuseReport\HostingRanges;
 use App\Game\Cronjob\AbuseReviewCronjob;
 use App\Game\Enum\Mission;
 use App\Tests\Support\GameTestCase;
@@ -22,12 +21,15 @@ final class FairPlaySignalsTest extends GameTestCase
     private static int $fleetId = 9300000;
 
     /** @return array<string, mixed> */
-    private function fairplay(?HostingRanges $ranges = null): array
+    private function fairplay(): array
     {
-        return (new AbuseReportQuery($this->db, $this->elements(), $ranges ?? new HostingRanges()))->report(1, 30, self::NOW)['fairplay'];
+        return (new AbuseReportQuery($this->db, $this->elements()))->report(1, 30, self::NOW)['fairplay'];
     }
 
-    /** @return int user id of a new player */
+    /**
+     * @param array<string, mixed> $user
+     * @return int user id of a new player
+     */
     private function player(array $user = []): int
     {
         [$u] = $this->createPlayer($user);

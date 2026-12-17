@@ -81,7 +81,11 @@ class UniverseHealth
         return $oldest ? max(0, $now - (int) $oldest) : 0;
     }
 
-    /** Writes (or replaces) today's snapshot of every given universe and drops snapshots older than KEEP_DAYS. */
+    /**
+     * Writes (or replaces) today's snapshot of every given universe and drops snapshots older than KEEP_DAYS.
+     *
+     * @param array<int, int|string> $universes
+     */
     public function snapshot(array $universes, int $now): void
     {
         $day = intdiv($now, 86400);
@@ -122,7 +126,11 @@ class UniverseHealth
         return array_map(self::median(...), $series);
     }
 
-    /** Median of a non-empty list of numbers. */
+    /**
+     * Median of a non-empty list of numbers.
+     *
+     * @param array<int, int|float> $values
+     */
     public static function median(array $values): float
     {
         sort($values);

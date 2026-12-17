@@ -85,7 +85,11 @@ class ScheduledAnnouncements
         return $id;
     }
 
-    /** Whether the payload has the text the type needs. */
+    /**
+     * Whether the payload has the text the type needs.
+     *
+     * @param array<string, mixed> $payload
+     */
     private function validPayload(string $type, array $payload): bool
     {
         return match ($type) {
@@ -202,7 +206,12 @@ class ScheduledAnnouncements
         return $this->db->rowCount() === 1;
     }
 
-    /** The universes of a row: its list, or all available ones. @return list<int> */
+    /**
+     * The universes of a row: its list, or all available ones.
+     *
+     * @param array<string, mixed> $row
+     * @return list<int>
+     */
     private function targets(array $row): array
     {
         if ($row['universeIds'] !== []) {
@@ -212,7 +221,11 @@ class ScheduledAnnouncements
         return array_map('intval', $this->universe()->availableUniverses());
     }
 
-    /** Sends the in-game message to every player of the target universes (once). */
+    /**
+     * Sends the in-game message to every player of the target universes (once).
+     *
+     * @param array<string, mixed> $row
+     */
     private function sendMessage(array $row, int $now): bool
     {
         if (!$this->transition((int) $row['id'], 'pending', 'done', $now)) {
@@ -241,7 +254,11 @@ class ScheduledAnnouncements
         return true;
     }
 
-    /** Publishes the news item (once). */
+    /**
+     * Publishes the news item (once).
+     *
+     * @param array<string, mixed> $row
+     */
     private function publishNews(array $row, int $now): bool
     {
         if (!$this->transition((int) $row['id'], 'pending', 'done', $now)) {
@@ -273,6 +290,8 @@ class ScheduledAnnouncements
     /**
      * Closes the target universes (STATUS_CLOSED with the reason as close text) and remembers the previous status and
      * text in the payload so endMaintenance() can restore them. A window that is already over (a late cron) is only marked done.
+     *
+     * @param array<string, mixed> $row
      */
     private function startMaintenance(array $row, int $now): bool
     {
@@ -321,7 +340,11 @@ class ScheduledAnnouncements
         return true;
     }
 
-    /** Restores status and close text of the universes from the payload and marks the window done (or cancelled when an admin ended it early). */
+    /**
+     * Restores status and close text of the universes from the payload and marks the window done (or cancelled when an admin ended it early).
+     *
+     * @param array<string, mixed> $row
+     */
     private function endMaintenance(array $row, int $now, bool $cancelled): bool
     {
         if (!$this->transition((int) $row['id'], 'active', $cancelled ? 'cancelled' : 'done', $now)) {

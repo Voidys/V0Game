@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Game\Admin\AbuseReport\AbuseReportQuery;
-use App\Game\Admin\AbuseReport\HostingRanges;
 use App\Game\Admin\PlayerCase;
 use App\Game\Admin\StaffNotes;
 use App\Game\Core\StoredData;
@@ -116,7 +115,11 @@ class PlayerCaseController extends AbstractAdminController
         ] + $this->tabData($tab, $id, $uni));
     }
 
-    /** The player of the emulated universe the viewer may see (authlevel up to his own), null otherwise. */
+    /**
+     * The player of the emulated universe the viewer may see (authlevel up to his own), null otherwise.
+     *
+     * @return array<string, mixed>|null
+     */
     private function visiblePlayer(int $id): ?array
     {
         $row = $this->db->selectSingle(
@@ -212,8 +215,7 @@ class PlayerCaseController extends AbstractAdminController
     private function economyTab(int $id, int $uni): array
     {
         $days = max(1, min(AbuseReportQuery::MAX_DAYS, $this->input()->int('days', AbuseReportQuery::DEFAULT_DAYS)));
-        $ranges = new HostingRanges((string) ($this->configs->get($uni)->sig_hosting_ranges ?? ''));
-        $report = (new AbuseReportQuery($this->db, $this->elements(), $ranges))->report($uni, $days, $this->state->runtime->timestamp);
+        $report = (new AbuseReportQuery($this->db, $this->elements()))->report($uni, $days, $this->state->runtime->timestamp);
         $economy = PlayerCase::economy($report, $id);
         foreach (['transfers', 'trades', 'push', 'volume'] as $section) {
             foreach ($economy[$section] as &$row) {

@@ -230,8 +230,8 @@ class BuildingQueueProcessor
     /**
      * Renumbers the levels of the remaining entries from the current planet level (after the head was dropped).
      *
-     * @param array<int, array> $queue
-     * @return array<int, array>
+     * @param array<int, array<int, mixed>> $queue
+     * @return array<int, array<int, mixed>>
      */
     private function renumberBuildingQueue(QueueState $st, array $queue): array
     {

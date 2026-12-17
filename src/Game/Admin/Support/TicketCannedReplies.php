@@ -86,7 +86,11 @@ final class TicketCannedReplies
         return true;
     }
 
-    /** One reply or null. @return array<string, mixed>|null */
+    /**
+     * One reply or null.
+     *
+     * @return array<string, mixed>|null
+     */
     public function find(int $id): ?array
     {
         $row = $this->db->selectSingle('SELECT * FROM %%TICKETS_CANNED%% WHERE `id` = :id;', [':id' => $id]);

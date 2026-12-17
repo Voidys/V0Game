@@ -82,7 +82,11 @@ class StaffNotes
         return empty($row) ? null : $row;
     }
 
-    /** Whether the admin may still edit the note: he wrote it and the edit window did not close. */
+    /**
+     * Whether the admin may still edit the note: he wrote it and the edit window did not close.
+     *
+     * @param array<string, mixed> $note
+     */
     public function canEdit(array $note, int $adminId): bool
     {
         return (int) $note['author_id'] === $adminId
