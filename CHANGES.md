@@ -1679,3 +1679,4 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 
 ## 213. Upstream sync (pr0game `a67b6dc9..41700244`)
 - `PlayerRegistration`: new players get `honor_rank`/`units_rank` = last rank too (were 0 = top of the honor/units lists until the next stats run; upstream d87ae6a4).
+- `BuildingQueueProcessor::dropQueueHead()` / `ResearchQueueProcessor::dropUnaffordable()`: when the queue head is dropped (no resources/fields/level), the remaining entries are renumbered from the current planet/user level before re-timing (they kept a level one too high: wrong price, skipped level; upstream 05cacc8a, 78602793).

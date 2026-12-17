@@ -186,7 +186,7 @@ class BuildingQueueProcessor
         array_shift($CurrentQueue);
 
         if (count($CurrentQueue) != 0) {
-            $CurrentQueue = $this->retimeBuildingQueue($st, $CurrentQueue, $baseTime);
+            $CurrentQueue = $this->retimeBuildingQueue($st, $this->renumberBuildingQueue($st, $CurrentQueue), $baseTime);
         }
 
         return $CurrentQueue;
@@ -225,6 +225,28 @@ class BuildingQueueProcessor
                 $st->planet[$elements->column($resourceId)] -= $costResources[$resourceId];
             }
         }
+    }
+
+    /**
+     * Renumbers the levels of the remaining entries from the current planet level (after the head was dropped).
+     *
+     * @param array<int, array> $queue
+     * @return array<int, array>
+     */
+    private function renumberBuildingQueue(QueueState $st, array $queue): array
+    {
+        $levels = [];
+        foreach ($queue as $key => $ListIDArray) {
+            $element = $ListIDArray[0];
+            $levels[$element] ??= (int) $st->planet[$this->elements()->column($element)];
+            if ($ListIDArray[4] == 'destroy') {
+                $queue[$key][1] = $levels[$element]--;
+            } else {
+                $queue[$key][1] = ++$levels[$element];
+            }
+        }
+
+        return $queue;
     }
 
     /**

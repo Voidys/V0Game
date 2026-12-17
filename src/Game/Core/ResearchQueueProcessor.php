@@ -179,6 +179,13 @@ class ResearchQueueProcessor
             return null;
         }
 
+        $levels = [];
+        foreach ($CurrentQueue as $key => $ListIDArray) {
+            $element = $ListIDArray[0];
+            $levels[$element] ??= (int) $st->user[$this->elements()->column($element)];
+            $CurrentQueue[$key][1] = ++$levels[$element];
+        }
+
         return $this->retimeQueue($st, $PLANET, $CurrentQueue, $retimeStart);
     }
 
