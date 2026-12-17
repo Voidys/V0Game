@@ -23,18 +23,6 @@ use Symfony\Component\HttpFoundation\Response;
 class ConfigPlanetsController extends AbstractAdminController
 {
     /**
-     * Only authlevel ADM may open the page (checked before the permission system).
-     */
-    protected function construct(): void
-    {
-        if (!$this->viewHelpers()->allowedTo('ShowMultiIPPage')) {
-            $this->deny();
-        }
-
-        parent::construct();
-    }
-
-    /**
      * Saves the per-position planet defaults: temperature, fields and production bonuses per planet position, stored in
      * PLANET_DATA (insert for new positions, update for existing ones), then shows the table again.
      */

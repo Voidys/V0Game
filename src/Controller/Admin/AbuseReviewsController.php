@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Review queue of the anti-multi / push-trade detection (`admin/abuse/reviews`): scored player pairs (SuspicionScore,
  * refreshed hourly by AbuseReviewCronjob) with sortable list, evidence of the abuse report for the pair and the actions
- * dismiss / confirm / mark actioned / reopen and note. Same right as the abuse report (ShowAbuseReportPage). Status changes
+ * dismiss / confirm / mark actioned / reopen and note. Own right (ShowAbuseReviewsPage). Status changes
  * and notes are written to the admin log (type 8, target = review id).
  */
 class AbuseReviewsController extends AbstractAdminController
@@ -24,14 +24,6 @@ class AbuseReviewsController extends AbstractAdminController
         'actioned' => 'actioned',
         'reopen'   => 'open',
     ];
-
-    /** Shares the right of the abuse report instead of a right of its own. */
-    protected function construct(): void
-    {
-        if (!$this->viewHelpers()->allowedTo('ShowAbuseReportPage')) {
-            $this->deny();
-        }
-    }
 
     private function service(): AbuseReviewService
     {

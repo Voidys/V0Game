@@ -71,7 +71,7 @@ class OverviewController extends AbstractAdminController
             'cronWarning'   => $cronWarning,
             'cronDocsUrl'   => InstallService::CRON_DOCS_URL,
             'stats'         => $stats,
-            'canReviews'    => $this->viewHelpers()->allowedTo('ShowAbuseReportPage'),
+            'canReviews'    => $this->viewHelpers()->allowedTo('ShowAbuseReviewsPage'),
             'system'        => $system,
             'nextCronTime'  => $system['nextCron'] ? $this->viewHelpers()->formatDate($LNG['php_tdformat'], (int) $system['nextCron']['nextTime'], $USER['timezone']) : '–',
             'date'          => date('m\_Y', $this->state->runtime->timestamp),

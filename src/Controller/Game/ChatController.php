@@ -71,7 +71,7 @@ class ChatController extends AbstractGameController
         return $messages;
     }
 
-    /** Moderator of the chat: staff with the same admin right as the chat page of the admin panel (`ShowAbuseReportPage`). */
+    /** Moderator of the chat: staff with the same admin right as the chat page of the admin panel (`ShowChatPage`). */
     private function isModerator(): bool
     {
         $user = $this->state->USER;
@@ -84,7 +84,7 @@ class ChatController extends AbstractGameController
         // game requests keep the rights column undecoded (only the admin boot decodes it)
         $rights = is_array($user['rights'] ?? null) ? $user['rights'] : StoredData::tryDecode($user['rights'] ?? '');
 
-        return ($rights['ShowAbuseReportPage'] ?? 0) == 1;
+        return ($rights['ShowChatPage'] ?? 0) == 1;
     }
 
     /** Admin action log entry (type 8, target = message id), the same as written by the admin chat page. */

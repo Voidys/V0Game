@@ -14,19 +14,11 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Chat review (`admin/chat`): the history of the global channel (or one alliance channel) of the universe with deleted and
  * filter-masked messages, filters (player, text, dates, deleted only), keyset pagination, delete / restore, and the queue of
- * reported messages with context. Same right as the abuse report. Every action is written to the admin log (type 8, target = message id).
+ * reported messages with context. Own right (ShowChatPage). Every action is written to the admin log (type 8, target = message id).
  */
 class ChatController extends AbstractAdminController
 {
     private const ACTIONS = ['delete', 'restore', 'dismiss'];
-
-    /** Shares the right of the abuse report instead of a right of its own. */
-    protected function construct(): void
-    {
-        if (!$this->viewHelpers()->allowedTo('ShowAbuseReportPage')) {
-            $this->deny();
-        }
-    }
 
     private function moderation(): ChatModeration
     {

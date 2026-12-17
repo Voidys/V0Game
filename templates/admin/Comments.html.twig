@@ -2,7 +2,7 @@
 <div class="stack">
   <section class="card card--flush">
     <header class="card__head">
-      <h2 class="card__title">{{ icon('message-circle') }}{{ LNG.adm_comments }} <span class="badge badge--muted">{{ total }}</span></h2>
+      <h2 class="card__title">{{ icon('message-circle') }}{{ LNG.rgt_player_reports }} <span class="badge badge--muted">{{ total }}</span></h2>
       <form class="card__actions" method="get" action="{{ path('admin_comments_show') }}" role="search">
         <input type="search" name="q" value="{{ query }}" placeholder="{{ LNG.adm_filter_page }}" aria-label="{{ LNG.adm_filter_page }}">
         <button type="submit" class="btn--primary btn--small">{{ icon('search') }}{{ LNG.se_search }}</button>

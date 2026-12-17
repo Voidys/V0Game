@@ -56,10 +56,10 @@ final class AdminShell
                 ['active', '', 'mu_vaild_users', 'ShowActivePage', 'admin_active_show'],
                 ['multiIP', '', 'mu_multiip_page', 'ShowMultiIPPage', 'admin_multi_ip_show'],
                 ['abuseReport', '', 'abuse_menu', 'ShowAbuseReportPage', 'admin_abuse_report_show'],
-                ['abuseReviews', '', 'abuse_reviews_menu', 'ShowAbuseReportPage', 'admin_abuse_reviews_show'],
-                ['chat', '', 'chat_admin_menu', 'ShowAbuseReportPage', 'admin_chat_show'],
-                ['comments', '', 'adm_comments', 'ShowMultiIPPage', 'admin_comments_show'],
-                ['analytics', '', 'adm_analytics', 'ShowMultiIPPage', 'admin_analytics_show'],
+                ['abuseReviews', '', 'abuse_reviews_menu', 'ShowAbuseReviewsPage', 'admin_abuse_reviews_show'],
+                ['chat', '', 'chat_admin_menu', 'ShowChatPage', 'admin_chat_show'],
+                ['comments', '', 'rgt_player_reports', 'ShowCommentsPage', 'admin_comments_show'],
+                ['analytics', '', 'adm_analytics', 'ShowAnalyticsPage', 'admin_analytics_show'],
             ]],
             ['adm_nav_messages', 'messages-square', [
                 ['messageList', '', 'mu_mess_list', 'ShowMessageListPage', 'admin_message_list_show'],
@@ -83,7 +83,7 @@ final class AdminShell
             ['adm_nav_settings', 'sliders-horizontal', [
                 ['configBasic', '', 'adm_tab_server', 'ShowConfigBasicPage', 'admin_config_basic_show'],
                 ['configUni', '', 'adm_tab_universe', 'ShowConfigUniPage', 'admin_config_uni_show'],
-                ['configPlanets', '', 'adm_tab_planets', 'ShowMultiIPPage', 'admin_config_planets_show'],
+                ['configPlanets', '', 'adm_tab_planets', 'ShowConfigPlanetsPage', 'admin_config_planets_show'],
                 ['module', '', 'mu_module', 'ShowModulePage', 'admin_module_show'],
             ]],
             ['adm_nav_social', 'log-in', [['configSocial', '', 'adm_nav_social', 'ShowConfigSocialPage', 'admin_config_social_show']]],
@@ -108,6 +108,36 @@ final class AdminShell
     ];
 
     /** pages that ask for confirmation before they run (label key of the question) */
+    /**
+     * The rights the menu uses by menu group, each once, with the label key of its page (the label of the entry, or of
+     * the tab when the entry has several tabs with different rights): the rows of the rights editor. Entries that accept
+     * several rights ("A|B", the maintenance tools) are left out, their rights are listed with a label of their own.
+     *
+     * @return array<string, list<array{0: string, 1: string}>> group label key => [right, label key]
+     */
+    public static function menuRightGroups(): array
+    {
+        $groups = [];
+        $seen = [];
+        foreach (self::MENU as $group => $entries) {
+            foreach ($entries as [$entryLabel, , $tabs]) {
+                $rights = array_unique(array_merge(...array_map(static fn(array $tab): array => array_filter(explode('|', (string) $tab[3])), $tabs)));
+                foreach ($tabs as $tab) {
+                    foreach (array_filter(explode('|', (string) $tab[3])) as $right) {
+                        if (isset($seen[$right]) || str_contains((string) $tab[3], '|')) {
+                            continue;
+                        }
+                        $seen[$right] = true;
+                        $shared = count(array_filter($tabs, static fn(array $other): bool => $other[3] === $tab[3])) > 1;
+                        $groups[$group][] = [$right, count($rights) === 1 || $shared ? $entryLabel : $tab[2]];
+                    }
+                }
+            }
+        }
+
+        return $groups;
+    }
+
     private const CONFIRM = [];
 
     /** action pages without a menu entry of their own, shown under the entry of the given page */

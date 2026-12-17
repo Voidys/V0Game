@@ -6,21 +6,9 @@ use App\Game\Core\Universe;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
-/** Lists the admin comments stored on players of the universe. */
+/** Lists the player reports (users_comments, written by the in-game report button) of the universe. */
 class CommentsController extends AbstractAdminController
 {
-    /**
-     * Skips the per-page permission check: every admin may read the comments.
-     */
-    protected function construct(): void
-    {
-        if (!$this->viewHelpers()->allowedTo('ShowMultiIPPage')) {
-            $this->deny();
-        }
-
-        parent::construct();
-    }
-
     /**
      * Lists the admin comments (USERS_COMMENTS) stored on players of the universe with player and alliance names.
      */

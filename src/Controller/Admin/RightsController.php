@@ -101,9 +101,8 @@ class RightsController extends AbstractAdminController
 
         $Rights['rights'] = StoredData::tryDecode($Rights['rights']);
 
-        $Files = $this->rightsPageFiles();
         return $this->render('admin/ModerrationRightsPostPage.html.twig', [
-            'Files'              => $Files,
+            'RightGroups'        => $this->rightsGroups(),
             'Rights'             => $Rights['rights'],
             'id'                 => $id,
             'yesorno'            => [1 => $LNG['one_is_yes_1'], 0 => $LNG['one_is_yes_0']],
@@ -143,34 +142,42 @@ class RightsController extends AbstractAdminController
     }
 
     /**
-     * Admin page file names (the former page class names) shown as rows of the rights matrix.
-     *
-     * @return array<mixed>
+     * Rights that are checked outside the menu (name => label key): the login and logout pages, the quick editor popups,
+     * the maintenance tools and the name autocompletion. Together with the menu rights these are exactly the rights in use.
      */
-    private function rightsPageFiles(): array
+    private const EXTRA_RIGHTS = [
+        'ShowLoginPage'        => 'rgt_login',
+        'ShowLogoutPage'       => 'rgt_logout',
+        'ShowQuickEditorPage'  => 'rgt_quick_editor',
+        'ShowClearCachePage'   => 'rgt_clear_cache',
+        'ShowStatUpdatePage'   => 'rgt_stat_update',
+        'ShowAutoCompletePage' => 'rgt_autocomplete',
+    ];
+
+    /**
+     * The rights shown as rows of the rights matrix, by menu group: every right the admin menu checks plus the extra ones,
+     * nothing else. Rights are stored under the former page class names (see AbstractAdminController).
+     *
+     * @return list<array{label: string, rows: list<array{right: string, label: string}>}>
+     */
+    private function rightsGroups(): array
     {
-        return array_map(
-            [$this, 'prepare'],
-            array_diff(
-                // rights are stored under the former page class names (see AbstractAdminController)
-                array_map(
-                    static fn(string $file): string => 'Show' . basename($file, 'Controller.php') . 'Page.php',
-                    array_filter(glob(__DIR__ . '/*Controller.php'), static fn(string $file): bool => !str_starts_with(basename($file), 'Abstract')),
-                ),
-                [
-                    '.',
-                    '..',
-                    '.svn',
-                    'index.html',
-                    '.htaccess',
-                    'ShowIndexPage.php',
-                    'ShowErrorPage.php',
-                    'ShowOverviewPage.php',
-                    'ShowMenuPage.php',
-                    'ShowTopnavPage.php',
-                ],
-            ),
-        );
+        $LNG = $this->state->LNG;
+        $groups = AdminShell::menuRightGroups();
+        $groups['adm_rights_other'] = array_map(null, array_keys(self::EXTRA_RIGHTS), array_values(self::EXTRA_RIGHTS));
+
+        $result = [];
+        foreach ($groups as $group => $rights) {
+            $result[] = [
+                'label' => (string) $LNG[$group],
+                'rows'  => array_map(static fn(array $row): array => [
+                    'right' => $row[0],
+                    'label' => (string) $LNG[$row[1]],
+                ], $rights),
+            ];
+        }
+
+        return $result;
     }
 
     /**
