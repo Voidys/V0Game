@@ -4,6 +4,7 @@ import { registerActions } from '../app/actions.js';
 import { onPage } from '../app/page.js';
 import {
   initCategoryPreferences,
+  initCategoryVisibility,
   initBulkActions,
   initMailListLayout,
   deleteMessage,
@@ -60,6 +61,7 @@ onPage(import.meta.url, () => {
   if (qs('#message-open-all')) {
     initCategoryPreferences();
   }
+  initCategoryVisibility();
   initBulkActions();
   scavengers();
   initMailListLayout();

@@ -73,7 +73,12 @@
   .mail-cat:hover { background: var(--c-panel-2); color: var(--c-text); }
   .mail-cat.is-active { background: var(--tint); color: var(--c-text); border-color: var(--c-accent); }
   .mail-cat.is-empty:not(.is-active) { opacity: 0.55; }
-  .mail-cat.has-unread { color: var(--c-text); }
+  .mail-cat.has-unread { color: var(--c-text); order: -1; }
+  /* empty categories stay hidden (the active one never) until "show all categories" is switched on */
+  .mail-cats:not(.show-all) .mail-cat.is-empty:not(.is-active) { display: none; }
+  .mail-cats__toggle { order: 1; min-block-size: var(--control-h); padding: 0 var(--space-3); border: 1px dashed var(--c-border); border-radius: var(--r); background: none; color: var(--c-muted); font-size: var(--fs-sm); cursor: pointer; }
+  .mail-cats__toggle:hover, .mail-cats__toggle:focus-visible { color: var(--c-accent); border-color: var(--c-accent); }
+  @media (max-width: 40rem) { .mail-cats__toggle { flex: none; min-block-size: 2.75rem; } }
   .mail-cat__count { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--c-muted); font-size: var(--fs-xs); }
   .mail-cat__count .badge:not(.badge--accent) { border-color: transparent; padding: 0; }
 

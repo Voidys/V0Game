@@ -57,11 +57,14 @@ class NotesController extends AbstractGameController
         foreach ($notesResult as $notesRow) {
             $notesList[$notesRow['id']] = [
                 'time'     => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $notesRow['time'], $USER['timezone']),
+                'stamp'    => (int) $notesRow['time'],
                 'title'    => $notesRow['title'],
                 'size'     => strlen($notesRow['text']),
                 'priority' => $notesRow['priority'],
             ];
         }
+
+        $this->addScript('notes.js');
 
         return $this->render('game/page.notes.default.html.twig', [
             'notesList' => $notesList,

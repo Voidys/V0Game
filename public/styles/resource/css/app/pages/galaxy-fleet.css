@@ -33,6 +33,7 @@
   .galaxy-table .galaxy-pos--blocked.colorNegative { color: var(--galaxy-pos-blocked, var(--c-negative)); }
   .galaxy-table a { text-decoration: none; }
   .galaxy-planet a, .galaxy-debris a { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .galaxy-debris a { vertical-align: middle; }
   .galaxy-planet img, .galaxy-moon img { inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; object-fit: cover; }
   .galaxy-moon img { inline-size: 1.375rem; block-size: 1.375rem; }
   .galaxy-debris { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--c-muted); }
@@ -45,7 +46,20 @@
   .galaxy-rank-leader .icon, .galaxy-rank-diplo .icon { inline-size: 1rem; block-size: 1rem; vertical-align: -0.15em; }
   .galaxy-alliance-cell { font-family: var(--font-mono); color: var(--c-muted); }
   .galaxy-friend { color: var(--c-positive); }
-  .galaxy-actions__list { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); max-inline-size: 9.5rem; }
+  .galaxy-actions__list { display: inline-flex; flex-wrap: nowrap; justify-content: center; gap: var(--space-1); }
+  /* recent systems chip row, folded runs of free positions */
+  .galaxy-recent { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block: var(--space-2); }
+  .galaxy-recent[hidden] { display: none; }
+  .galaxy-recent .galaxy-nav__label { color: var(--c-muted); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+  .galaxy-recent__list { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); }
+  .galaxy-chip { display: inline-flex; align-items: center; min-block-size: 2rem; padding: 0 var(--space-3); border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-panel-2); color: var(--c-text); font-family: var(--font-mono); font-size: var(--fs-sm); text-decoration: none; }
+  .galaxy-chip:hover, .galaxy-chip:focus-visible { border-color: var(--c-accent); color: var(--c-accent); }
+  .galaxy-chip[aria-current] { border-color: var(--c-accent); background: var(--tint); }
+  @media (pointer: coarse) { .galaxy-chip { min-block-size: 2.5rem; } }
+  .galaxy-table tr.is-folded { display: none !important; }
+  .galaxy-free-toggle { min-block-size: 2rem; padding: 0 var(--space-3); border: 1px dashed var(--c-border); background: none; color: var(--c-positive); cursor: pointer; }
+  .galaxy-free-toggle:hover, .galaxy-free-toggle:focus-visible { background: var(--tint); }
+  @media (pointer: coarse) { .galaxy-free-toggle { min-block-size: 2.5rem; } }
   .galaxy-action {
     position: relative; display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem;
     border-radius: var(--r); color: var(--c-muted); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
@@ -53,6 +67,7 @@
   .galaxy-action .icon { inline-size: 1.05rem; block-size: 1.05rem; }
   .galaxy-action:hover, .galaxy-action:focus-visible { background: var(--tint); color: var(--c-accent); }
   .galaxy-action--attack { color: var(--c-negative); }
+  @media (pointer: coarse) { .galaxy-action { inline-size: 2.5rem; block-size: 2.5rem; } }
   .spy-report-indicator.spy-report-none .icon { opacity: 0.35; }
   .spy-report-indicator::after { content: ""; position: absolute; inset-block-end: 0.125rem; inset-inline-end: 0.125rem; inline-size: 0.4375rem; block-size: 0.4375rem; border-radius: 50%; }
   .spy-report-indicator.spy-report-none::after { display: none; }
@@ -98,7 +113,7 @@
   .galaxy-table td[data-mark="5"] { --mark: #a060d0; }
   .galaxy-table td[data-mark]:not([data-mark=""]) { background: color-mix(in oklab, var(--mark) 22%, transparent); box-shadow: inset 3px 0 0 var(--mark); }
   .galaxy-table td[data-mark]:not([data-mark=""]) .galaxy-mark { opacity: 1; color: var(--mark); }
-  .galaxy-recyclers { margin-inline-start: var(--space-2); font-size: var(--fs-xs); color: var(--c-muted); }
+  .galaxy-recyclers { margin-inline-start: var(--space-2); vertical-align: middle; line-height: 1; font-size: var(--fs-xs); color: var(--c-muted); }
   .galaxy-wreck { margin-inline-start: var(--space-2); vertical-align: middle; }
   .galaxy-wreck .icon { inline-size: 0.85rem; block-size: 0.85rem; }
 

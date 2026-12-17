@@ -189,4 +189,18 @@
   .market-ratio-bars__item { flex: 1 1 0.5rem; max-inline-size: 1.5rem; block-size: var(--h, 4%); min-block-size: 3px; border-radius: 2px 2px 0 0; background: var(--c-accent); opacity: 0.8; }
   tr.trade-unaffordable > td:not(.act) { opacity: 0.5; }
   tr.trade-unaffordable .market_buy_button { opacity: 0.6; }
+
+  /* ---- package nav: recent searches (search page), notes filter / sort toolbar */
+  .search-recent { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block: var(--space-2); }
+  .search-recent[hidden] { display: none; }
+  .search-recent__title { color: var(--c-muted); font-size: var(--fs-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+  .search-recent__list { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); }
+  .search-recent__item, .search-recent__clear { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 2.25rem; padding: 0 var(--space-3); border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-panel-2); color: var(--c-text); font-size: var(--fs-sm); cursor: pointer; }
+  .search-recent__item small { color: var(--c-muted); }
+  .search-recent__clear { border-style: dashed; color: var(--c-muted); }
+  .search-recent__item:hover, .search-recent__item:focus-visible, .search-recent__clear:hover, .search-recent__clear:focus-visible { border-color: var(--c-accent); color: var(--c-accent); }
+  .notes-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--pad); border-block-end: 1px solid var(--c-border); }
+  .notes-tools input[type="search"] { flex: 1 1 14rem; min-inline-size: 0; }
+  .notes-tools select { flex: none; }
+  @media (pointer: coarse) { .search-recent__item, .search-recent__clear { min-block-size: 2.5rem; } }
 }

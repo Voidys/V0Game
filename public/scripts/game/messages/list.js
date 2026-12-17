@@ -67,11 +67,16 @@ export const initCategoryPreferences = () => {
       return;
     }
 
-    // neither switch is on: open the first category that has unread messages (never "all", favourites or search)
+    // neither switch is on: open the first category that has unread messages (never "all", favourites or search), else all messages (no blank "pick a category" state)
     const unread = qsa('[data-message-category].has-unread')
       .find((chip) => !['100', '998', '999'].includes(chip.dataset.messageCategory));
     if (unread && !url.searchParams.has('searchtext')) {
       url.searchParams.set('category', unread.dataset.messageCategory);
+      visit(url.toString(), { action: 'replace' });
+      return;
+    }
+    if (!url.searchParams.has('searchtext')) {
+      url.searchParams.set('category', '100');
       visit(url.toString(), { action: 'replace' });
       return;
     }
@@ -290,3 +295,38 @@ export const spyAgain = async (url, planetID, mission = 6) => {
   }
   NotifyBox(answer.mess, { kind: answer.code === 600 ? 'success' : 'error', top: true, ms: 3500 });
 };
+
+const SHOW_ALL_CATS_KEY = 'messages.showAllCategories';
+
+/** Applies the "show all categories" state to the chip row and its toggle button (label, aria-pressed). */
+const applyCategoryVisibility = (showAll) => {
+  const nav = qs('.mail-cats');
+  const button = qs('.mail-cats__toggle');
+  if (!nav || !button) return;
+  nav.classList.toggle('show-all', showAll);
+  button.setAttribute('aria-pressed', String(showAll));
+  button.textContent = showAll ? button.dataset.hide : button.dataset.show;
+};
+
+/** Restores the remembered "show all categories" state of the chip row (empty categories are hidden by default). */
+export const initCategoryVisibility = () => {
+  let showAll = false;
+  try {
+    showAll = localStorage.getItem(SHOW_ALL_CATS_KEY) === '1';
+  } catch {
+    /* storage unavailable: default (hidden) */
+  }
+  applyCategoryVisibility(showAll);
+};
+
+registerActions({
+  'msg-toggle-cats': (button) => {
+    const showAll = button.getAttribute('aria-pressed') !== 'true';
+    applyCategoryVisibility(showAll);
+    try {
+      localStorage.setItem(SHOW_ALL_CATS_KEY, showAll ? '1' : '0');
+    } catch {
+      /* storage unavailable: the choice only lasts for this page */
+    }
+  },
+});

@@ -25,6 +25,10 @@
     <span class="toolbar__spacer"></span>
     <span class="galaxy-toolbar__keys">{{ LNG.gl_keys_hint }}</span>
   </form>
+  <nav id="galaxy-recent" class="galaxy-recent" aria-label="{{ LNG.nav_galaxy_recent|e('html_attr') }}" hidden>
+    <span class="galaxy-nav__label">{{ LNG.nav_galaxy_recent }}</span>
+    <span class="galaxy-recent__list" id="galaxy-recent-list"></span>
+  </nav>
   <details id="galaxy-filter-box" class="galaxy-filter-box" open>
   <summary class="galaxy-nav__label">{{ icon('filter') }} {{ LNG.gl_flt_title }} <span class="tag tag--info galaxy-filter-count" id="galaxy-filter-count" hidden></span></summary>
   <div id="galaxy-filters" class="toolbar galaxy-filters" role="group" aria-label="{{ LNG.gl_flt_title }}">
@@ -55,6 +59,7 @@
     planetLng: LNG['bonus']['Planets'],
     moonShortLng: LNG['type_planet_short_3'],
     confirmLng: LNG['delete_confirm_gala'],
+    freeLng: LNG.nav_galaxy_free_positions,
     memo: {
       new: LNG.gl_memo_new,
       gone: LNG.gl_memo_gone,

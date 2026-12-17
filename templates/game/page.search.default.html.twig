@@ -12,5 +12,6 @@
 	<input type="submit" class="btn--primary" value="{{ LNG.sh_search }}">
 	<span id="loading" style="display:none;">{{ LNG.sh_loading }}</span>
 </form>
+<div id="search-recent" class="search-recent" role="group" aria-label="{{ LNG.nav_search_recent|e('html_attr') }}" data-heading="{{ LNG.nav_search_recent|e('html_attr') }}" data-clear="{{ LNG.nav_search_clear|e('html_attr') }}" hidden></div>
 <div id="search-results" aria-live="polite"><p class="hint search-hint">{{ LNG.sh_hint }}</p></div>
 {% endblock %}

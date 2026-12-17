@@ -70,6 +70,8 @@
             {% endif %}
           </a>
         {% endfor %}
+        {% set emptyCats = 0 %}{% for CategoryID, CategoryRow in CategoryList %}{% if CategoryRow.total == 0 and CategoryRow.unread == 0 and CategoryID != constant('App\\Game\\Enum\\MessageType::Search').value and CategoryID != MessID %}{% set emptyCats = emptyCats + 1 %}{% endif %}{% endfor %}
+        {% if emptyCats > 0 %}<button type="button" class="mail-cats__toggle" data-action="msg-toggle-cats" aria-pressed="false" data-show="{{ LNG.nav_msg_show_all_cats|e('html_attr') }}" data-hide="{{ LNG.nav_msg_hide_empty_cats|e('html_attr') }}">{{ LNG.nav_msg_show_all_cats }}</button>{% endif %}
       </nav>
       {# search, filters and bulk actions: always open on wide screens; on phones collapsed (message.js) #}
       <details class="mail-tools" open{% if searchtext %} data-keep-open{% endif %}>

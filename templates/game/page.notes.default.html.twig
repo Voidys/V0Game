@@ -12,6 +12,15 @@
 {% endif %}
 <form class="panel panel--flush" action="{{ path('game_notes_delete') }}" method="post">
 	{% if notesList is not empty %}
+	<div class="notes-tools" data-notes-tools>
+		<input type="search" id="notes-filter" placeholder="{{ LNG.nav_notes_filter|e('html_attr') }}" aria-label="{{ LNG.nav_notes_filter|e('html_attr') }}" autocomplete="off">
+		<select id="notes-sort" aria-label="{{ LNG.nav_notes_sort|e('html_attr') }}">
+			<option value="default">{{ LNG.nav_notes_sort_default }}</option>
+			<option value="new">{{ LNG.nav_notes_sort_new }}</option>
+			<option value="old">{{ LNG.nav_notes_sort_old }}</option>
+		</select>
+		<span class="hint" id="notes-nomatch" hidden>{{ LNG.nav_notes_no_match }}</span>
+	</div>
 	<table class="data notes-table">
 		<thead><tr>
 			<th class="ctr">{{ LNG.nt_dlte_note }}</th>
@@ -21,7 +30,7 @@
 		</tr></thead>
 		<tbody>
 		{% for notesID, notesRow in notesList %}
-		<tr>
+		<tr data-note data-time="{{ notesRow.stamp }}">
 			<td class="ctr"><label class="check-hit"><input name="delmes[{{ notesID }}]" type="checkbox" aria-label="{{ LNG.nt_dlte_note }}: {{ notesRow.title }}"></label></td>
 			<td class="mono">{{ notesRow.time }}</td>
 			<td><a href="{{ path('game_notes_detail', {id: notesID}) }}">

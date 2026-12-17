@@ -523,8 +523,74 @@ const cycleMark = (kind, id) => {
   applyView();
 };
 
+/** Number of systems kept in the "recent systems" chip row. */
+const RECENT_MAX = 8;
+
+/** Puts the shown system first in the stored list of recently visited systems ("g:s", newest first, RECENT_MAX long) and redraws the chip row. */
+const recordRecent = () => {
+  const stored = galaxyStore.get('recent', []);
+  const recent = [galakey, ...(Array.isArray(stored) ? stored : []).filter((key) => key !== galakey)].slice(0, RECENT_MAX);
+  galaxyStore.set('recent', recent);
+  const box = document.getElementById('galaxy-recent');
+  const list = document.getElementById('galaxy-recent-list');
+  if (!box || !list) return;
+  const base = galaxyData.urls.galaxy;
+  list.replaceChildren(...recent.map((key) => {
+    const [galaxy, system] = key.split(':');
+    const chip = document.createElement('a');
+    chip.className = 'galaxy-chip';
+    chip.href = `${base}/${galaxy}/${system}`;
+    chip.dataset.action = 'galaxy-go';
+    chip.dataset.galaxy = galaxy;
+    chip.dataset.system = system;
+    chip.textContent = `${galaxy}:${system}`;
+    if (key === galakey) chip.setAttribute('aria-current', 'true');
+    return chip;
+  }));
+  box.hidden = recent.length < 2;
+};
+
+/** Smallest run of consecutive free (colonizable) positions that is folded into one row. */
+const FREE_RUN_MIN = 3;
+
+/** Folds the rows of one run of free positions behind a summary row with a toggle button (the rows stay in the table, so the colonize tooltips remain reachable). */
+const foldFreeRun = (run) => {
+  const label = (galaxyData.freeLng ?? '%s').replace('%s', String(run.length));
+  const first = run[0].querySelector('.galaxy-pos')?.textContent.trim();
+  const last = run[run.length - 1].querySelector('.galaxy-pos')?.textContent.trim();
+  const summary = document.createElement('tr');
+  summary.className = 'is-empty galaxy-free-run';
+  summary.innerHTML = '<td class="ctr galaxy-pos galaxy-pos--free"></td><td colspan="6"><button type="button" class="galaxy-free-toggle" aria-expanded="false"></button></td>';
+  summary.firstElementChild.textContent = '…';
+  const button = summary.querySelector('button');
+  button.textContent = `${label} (${first}–${last})`;
+  for (const row of run) row.classList.add('is-folded');
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    for (const row of run) row.classList.toggle('is-folded', !open);
+  });
+  run[0].before(summary);
+};
+
+/** Collapses every run of at least FREE_RUN_MIN consecutive free positions of the shown system into one expandable row. */
+const collapseFreeRuns = () => {
+  let run = [];
+  const flush = () => {
+    if (run.length >= FREE_RUN_MIN) foldFreeRun(run);
+    run = [];
+  };
+  for (const row of qsa('#galaxy-view .galaxy-table tbody > tr')) {
+    if (row.hasAttribute('data-free')) run.push(row);
+    else if (!row.classList.contains('galaxy-free-run')) flush();
+  }
+  flush();
+};
+
 /** Adds the stored positions to the player tooltips of the shown system and hooks its sync / export / import / reset buttons. */
 const bindView = () => {
+  recordRecent();
+  collapseFreeRuns();
   document.getElementById('gala_upload').addEventListener('change', onImportChange);
   document.getElementById('gala_exportjson').addEventListener('click', exportJson);
   document.getElementById('gala_exportcsv').addEventListener('click', exportCsv);
