@@ -185,6 +185,27 @@ abstract class AbstractAccountController implements GameControllerInterface, Mod
     }
 
     /**
+     * Runs $work while holding the named MySQL lock `registration` (same lock as the registration forms and the e-mail
+     * activation), so "is it free?" checks and the writes of parallel requests cannot interleave. Released afterwards.
+     *
+     * @template T
+     * @param callable(): T $work
+     * @return T
+     */
+    protected function withRegistrationLock(callable $work): mixed
+    {
+        $locked = (int) $this->db->selectSingle("SELECT GET_LOCK('registration', 10) AS locked;", [], 'locked');
+        if ($locked !== 1) {
+            throw new \RuntimeException('Could not get the registration lock.');
+        }
+        try {
+            return $work();
+        } finally {
+            $this->db->selectSingle("SELECT RELEASE_LOCK('registration') AS released;", [], 'released');
+        }
+    }
+
+    /**
      * Ends the request with a JSON answer (helpers; an action returns jsonResponse()).
      */
     protected function sendJSON($data): never

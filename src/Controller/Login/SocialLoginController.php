@@ -73,6 +73,10 @@ class SocialLoginController extends AbstractLoginController
             && !$this->flow->consumeReauthentication($this->session(), $this->state->runtime->timestamp)) {
             return $this->redirectToRoute('account_account_settings_show', ['social' => 'reauth']);
         }
+        if ($intent === 'link' && !$this->social->hasUsablePassword($this->loggedInAccountId())
+            && !$this->social->loggedInRecently($this->sessions()->id(), $this->state->runtime->timestamp)) {
+            return $this->redirectToRoute('account_account_settings_show', ['social' => 'recent']);
+        }
         $request = $this->flow->begin($this->session(), $provider->id, $intent, $this->state->runtime->timestamp);
         [$clientId] = $this->settings->credentials($provider->id);
 

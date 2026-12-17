@@ -16,6 +16,8 @@ class SocialAccounts
     /** marker of a password hash nobody can match (password_verify() is false for it): social-only accounts */
     private const UNUSABLE_PREFIX = '!';
 
+    public const RECENT_LOGIN_MAX_AGE = 900;
+
     public function __construct(private readonly Database $db) {}
 
     /** The account an identity is linked to, null when it is not linked. */
@@ -162,5 +164,16 @@ class SocialAccounts
         $hash = (string) $this->db->selectSingle('SELECT `password` FROM %%ACCOUNTS%% WHERE `id` = :id;', [':id' => $accountId], 'password');
 
         return $hash !== '' && !str_starts_with($hash, self::UNUSABLE_PREFIX);
+    }
+
+    /**
+     * Whether the game session (login) was started less than 15 minutes ago: the proof of presence for accounts without a
+     * password, who cannot re-enter one before changing their login methods.
+     */
+    public function loggedInRecently(string $sessionId, int $now): bool
+    {
+        $created = (int) $this->db->selectSingle('SELECT `created` FROM %%SESSION%% WHERE `sessionID` = :id;', [':id' => $sessionId], 'created');
+
+        return $created > 0 && $now - $created <= self::RECENT_LOGIN_MAX_AGE;
     }
 }

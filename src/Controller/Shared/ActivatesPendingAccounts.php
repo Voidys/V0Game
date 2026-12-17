@@ -115,7 +115,7 @@ trait ActivatesPendingAccounts
             return null;
         }
 
-        $taken = (int) $db->selectSingle("SELECT COUNT(*) AS count FROM %%ACCOUNTS%% WHERE email = :email;", [':email' => $userData['email']], 'count') > 0;
+        $taken = (int) $db->selectSingle("SELECT COUNT(*) AS count FROM %%ACCOUNTS%% WHERE email = :email OR email_2 = :email;", [':email' => $userData['email']], 'count') > 0;
         $accountID = $taken ? null : $this->accountUtil()->createAccount($userData['accountname'], $userData['password'], $userData['email'], $userData['language'], 0, $userData['ip'], $userData['timezone']);
 
         $db->delete("DELETE FROM %%ACCOUNTS_VALID%% WHERE validationID = :validationID AND validationKey = :validationKey;", [

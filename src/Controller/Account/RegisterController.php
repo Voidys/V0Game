@@ -151,19 +151,19 @@ class RegisterController extends AbstractAccountController
         $mission = $this->input()->string('missionPrios', 'default');
         $stb = $this->input()->string('stbSettings', 'default');
 
-        $errors = $this->newPlayerErrors($userName, $universe);
-
         [$colorSettingsUni, $missionSettingsUni, $stbSettingsUni] = $this->settingsSourceUniverses($colors, $mission, $stb);
-
-        if (!empty($errors)) {
-            return $this->abortWithErrors($errors);
-        }
 
         $referralID = $this->validReferralId($universe);
 
-        $validationKey = bin2hex(random_bytes(16));
+        // check and insert under the registration lock: parallel requests of one account must not both pass the checks
+        $userID = $this->withRegistrationLock(function () use ($userName, $universe, $language, $stbSettingsUni, $colorSettingsUni, $missionSettingsUni, $timezone, $imageTheme, $cssTheme): array|int {
+            $errors = $this->newPlayerErrors($userName, $universe);
 
-        $userID = $this->createPlayer($universe, $userName, $language, $stbSettingsUni, $colorSettingsUni, $missionSettingsUni, $timezone, $imageTheme, $cssTheme);
+            return !empty($errors) ? $errors : $this->createPlayer($universe, $userName, $language, $stbSettingsUni, $colorSettingsUni, $missionSettingsUni, $timezone, $imageTheme, $cssTheme);
+        });
+        if (is_array($userID)) {
+            return $this->abortWithErrors($userID);
+        }
         $this->applyReferral($referralID, $userID);
         $this->sendWelcomeMessage($userID, $universe);
 

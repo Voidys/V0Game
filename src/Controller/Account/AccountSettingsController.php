@@ -30,6 +30,7 @@ class AccountSettingsController extends AbstractAccountController
         'taken'    => ['socialErrorTaken', 'danger'],
         'last'     => ['socialLastMethod', 'danger'],
         'reauth'   => ['socialReauthFailed', 'danger'],
+        'recent'   => ['socialRecentLoginNeeded', 'danger'],
     ];
 
     private SocialSettings $socialSettings;
@@ -297,20 +298,26 @@ class AccountSettingsController extends AbstractAccountController
                 $sql = "SELECT"
                     . " (SELECT COUNT(*) FROM %%ACCOUNTS%% WHERE id != :accountID AND (email ="
                     . " :email OR email_2 = :email)) + (SELECT COUNT(*) FROM %%ACCOUNTS_VALID%% WHERE email = :email) as count";
-                $Count = $db->selectSingle($sql, [
-                    ':accountID' => $this->state->ACCOUNT['id'],
-                    ':email'     => $email,
-                ], 'count');
+                // count and update under the registration lock (registrations and activations claim addresses under it too)
+                $taken = $this->withRegistrationLock(function () use ($db, $sql, $email): bool {
+                    $count = $db->selectSingle($sql, [
+                        ':accountID' => $this->state->ACCOUNT['id'],
+                        ':email'     => $email,
+                    ], 'count');
+                    if (empty($count)) {
+                        $this->storeNewEmail($email);
+                    }
 
-                if (!empty($Count)) {
+                    return !empty($count);
+                });
+
+                if ($taken) {
                     return $this->messageResponse($LNG->format('op_change_mail_exist', $email), [
                         [
                             'label' => $LNG['sys_back'],
                             'url'   => $this->router->generate('account_account_settings_show'),
                         ],
                     ]);
-                } else {
-                    $this->storeNewEmail($email);
                 }
             }
         }

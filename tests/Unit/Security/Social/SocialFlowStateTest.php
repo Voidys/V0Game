@@ -61,14 +61,16 @@ final class SocialFlowStateTest extends TestCase
         $this->assertFalse($session->has(SocialFlowState::REQUEST_KEY));
     }
 
-    public function testWrongStateIsRefusedAndStillBurnsTheStoredOne(): void
+    public function testWrongStateIsRefusedAndKeepsTheStoredOne(): void
     {
         $session = $this->session();
         $flow = new SocialFlowState();
         $request = $flow->begin($session, 'discord', 'login', self::NOW);
 
         $this->assertNull($flow->consume($session, 'discord', 'forged', self::NOW));
-        $this->assertNull($flow->consume($session, 'discord', $request['state'], self::NOW), 'a failed attempt uses the state up');
+        $this->assertNull($flow->consume($session, 'github', $request['state'], self::NOW));
+        $this->assertNotNull($flow->consume($session, 'discord', $request['state'], self::NOW), 'a forged callback must not use up the real state');
+        $this->assertNull($flow->consume($session, 'discord', $request['state'], self::NOW), 'a valid state is single use');
     }
 
     public function testEmptyStateAndMissingStoredStateAreRefused(): void

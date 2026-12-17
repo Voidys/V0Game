@@ -43,7 +43,7 @@
           {% if row.connected %}
             <span class="acc-social__state">{{ row.email ? LNG.format('socialConnectedAs', row.email) : LNG.socialConnected }}</span>
             {% if row.canDisconnect %}
-              <form action="{{ row.disconnectUrl }}" method="post">{{ csrf_field() }}<button type="submit" class="btn">{{ LNG.socialDisconnect }}</button></form>
+              <form action="{{ row.disconnectUrl }}" method="post">{{ csrf_field() }}{% if row.needsPassword %}<input type="password" name="password" required autocomplete="current-password" placeholder="{{ LNG.socialConnectPassword }}">{% endif %}<button type="submit" class="btn">{{ LNG.socialDisconnect }}</button></form>
             {% else %}
               <span class="acc-social__hint">{{ LNG.socialLastMethodHint }}</span>
             {% endif %}

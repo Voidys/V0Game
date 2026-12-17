@@ -34,12 +34,11 @@ class SocialConnectionsController extends AbstractAccountController
     {
         $accountId = (int) $this->state->ACCOUNT['id'];
         $provider = $this->input()->rawString('provider');
+        $denied = $this->reauthenticate($accountId);
+        if ($denied !== null) {
+            return $denied;
+        }
         if ($this->social->hasUsablePassword($accountId)) {
-            $password = $this->input()->rawString('password');
-            if (!$this->rateLimits->allowAccountSettingsPassword($accountId)
-                || !PasswordSupport::verifyAny($password, $this->state->ACCOUNT['password'])) {
-                return $this->redirectToRoute('account_account_settings_show', ['social' => 'reauth']);
-            }
             $this->flow->markReauthenticated($this->state->request->getSession(), $this->state->runtime->timestamp);
         }
 
@@ -64,8 +63,34 @@ class SocialConnectionsController extends AbstractAccountController
         if (isset($links[$provider]) && count($links) <= 1 && !$this->social->hasUsablePassword($accountId)) {
             return $this->redirectToRoute('account_account_settings_show', ['social' => 'last']);
         }
+        $denied = $this->reauthenticate($accountId);
+        if ($denied !== null) {
+            return $denied;
+        }
         $result = $this->social->unlink($accountId, $provider) ? 'unlinked' : null;
 
         return $this->redirectToRoute('account_account_settings_show', $result === null ? [] : ['social' => $result]);
+    }
+
+    /**
+     * Proof that the person at the keyboard owns the account before its login methods change (a stolen session alone must
+     * not do it): the current password (limited per account) for an account with one, a login within the last 15 minutes
+     * for a social-only account. Null when fine, else the redirect to the settings page (`social=reauth` | `recent`).
+     */
+    private function reauthenticate(int $accountId): ?Response
+    {
+        if ($this->social->hasUsablePassword($accountId)) {
+            if (!$this->rateLimits->allowAccountSettingsPassword($accountId)
+                || !PasswordSupport::verifyAny($this->input()->rawString('password'), $this->state->ACCOUNT['password'])) {
+                return $this->redirectToRoute('account_account_settings_show', ['social' => 'reauth']);
+            }
+
+            return null;
+        }
+        if (!$this->social->loggedInRecently($this->sessions()->id(), $this->state->runtime->timestamp)) {
+            return $this->redirectToRoute('account_account_settings_show', ['social' => 'recent']);
+        }
+
+        return null;
     }
 }

@@ -48,22 +48,31 @@ final class SocialFlowState
     }
 
     /**
-     * Takes the stored authorization out of the session (it is gone after this call, whatever the result) and checks
-     * it against the returned state: constant-time compare, same provider, not older than 10 minutes.
+     * Checks the returned state against the stored authorization (constant-time compare, same provider, not older than
+     * 10 minutes) and takes it out of the session (single use) on success; an expired one is dropped, a mismatching
+     * callback leaves it for the real one.
      *
      * @return array{verifier: string, intent: string}|null null for a missing, foreign, used or expired state
      */
     public function consume(SessionInterface $session, string $provider, string $givenState, int $now): ?array
     {
-        $stored = $session->remove(self::REQUEST_KEY);
+        $stored = $session->get(self::REQUEST_KEY);
         if (!is_array($stored) || !is_string($stored['state'] ?? null) || !is_string($stored['verifier'] ?? null)) {
+            $session->remove(self::REQUEST_KEY);
+
             return null;
         }
         $age = $now - (int) ($stored['created'] ?? 0);
-        if ($givenState === '' || !hash_equals($stored['state'], $givenState)
-            || ($stored['provider'] ?? '') !== $provider || $age < 0 || $age > self::REQUEST_MAX_AGE) {
+        if ($age < 0 || $age > self::REQUEST_MAX_AGE) {
+            $session->remove(self::REQUEST_KEY);
+
             return null;
         }
+        // a forged or foreign callback must not use up the pending authorization of the real one
+        if ($givenState === '' || !hash_equals($stored['state'], $givenState) || ($stored['provider'] ?? '') !== $provider) {
+            return null;
+        }
+        $session->remove(self::REQUEST_KEY);
 
         return [
             'verifier' => $stored['verifier'],
