@@ -174,6 +174,16 @@ final class UniAttacksFields
                 'transform' => 'string',
                 'default'   => '',
             ],
+            'tim_buckets' => [
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
+                'transform' => 'bool',
+                'default'   => true,
+            ],
+            'tim_timing' => [
+                'type'      => ConfigFieldSchema::TYPE_CHECKBOX,
+                'transform' => 'bool',
+                'default'   => true,
+            ],
         ];
     }
 }

@@ -83,7 +83,9 @@ final class AbuseReportQuery
      *     recalls: list<array<string, mixed>>,
      *     graph: list<array<string, mixed>>,
      *     activity: list<array<string, mixed>>,
-     *     fairplay: array{push: list<array<string, mixed>>, young: list<array<string, mixed>>, chains: list<array<string, mixed>>, volume: list<array<string, mixed>>}
+     *     fairplay: array{push: list<array<string, mixed>>, young: list<array<string, mixed>>, chains: list<array<string, mixed>>, volume: list<array<string, mixed>>},
+     *     handover: list<array<string, mixed>>,
+     *     regularity: list<array<string, mixed>>
      * }
      */
     public function report(int $universe, int $days, int $now): array
@@ -94,7 +96,7 @@ final class AbuseReportQuery
         $graphSince = $now - self::GRAPH_DAYS * 86400;
         $edges = $this->tradeEdges($universe, $graphSince, $weights, false);
 
-        return [
+        $report = [
             'days'        => $days,
             'since'       => $since,
             'weights'     => $weights,
@@ -113,6 +115,15 @@ final class AbuseReportQuery
                 fn(array $rows, string $keyA, string $keyB): array => $this->withLinks($rows, $keyA, $keyB, $universe),
                 fn(int $x, int $y): bool => $this->linked($universe, $x, $y),
             ),
+        ];
+
+        // activity aggregates: handover pattern of the candidate pairs, inhuman regularity of single players
+        $activity = new ActivitySignals($this->db);
+        $handover = $activity->handovers($universe, $now, $activity->candidates($universe, $report));
+
+        return $report + [
+            'handover'   => $this->withLinks($handover, 'giver', 'receiver', $universe),
+            'regularity' => $activity->regularity($universe, $now),
         ];
     }
 

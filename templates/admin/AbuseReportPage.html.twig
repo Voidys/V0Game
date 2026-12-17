@@ -343,6 +343,67 @@
 
   <section class="card">
     <header class="card__head">
+      <h2 class="card__title">{{ icon('repeat') }}{{ LNG.tim_handover }}</h2>
+      <div class="card__actions"><span class="badge badge--muted">{{ report.handover|length }}</span></div>
+    </header>
+    <div class="card__body">
+      <p class="muted small">{{ LNG.format('tim_handover_info', act.windowDays, act.hoMin, act.hoGap, act.hoOverlap ~ ' %', act.hoShare ~ ' %') }}</p>
+      {% if report.handover %}
+      <div class="table-wrap">
+        <table class="data data--compact">
+          <thead><tr>
+            <th>{{ LNG.abuse_giver }}</th><th>{{ LNG.abuse_receiver }}</th><th class="num">{{ LNG.tim_col_handovers }}</th>
+            <th class="num">{{ LNG.tim_col_overlap }}</th><th class="num">{{ LNG.tim_col_sessions }}</th><th>{{ LNG.abuse_linked }}</th>
+          </tr></thead>
+          <tbody>
+            {% for row in report.handover %}
+            <tr>
+              <td>{{ _self.player(row.giver, row.giverName) }}</td><td>{{ _self.player(row.receiver, row.receiverName) }}</td>
+              <td class="num"><strong>{{ row.handovers }}</strong></td><td class="num">{{ row.overlapPercent }} %</td>
+              <td class="num">{{ row.sessionsA }} / {{ row.sessionsB }}</td><td>{{ _self.links(row) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty empty--inline">{{ icon('repeat') }}<p>{{ LNG.abuse_none }}</p></div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('timer') }}{{ LNG.tim_regularity }}</h2>
+      <div class="card__actions"><span class="badge badge--muted">{{ report.regularity|length }}</span></div>
+    </header>
+    <div class="card__body">
+      <p class="muted small">{{ LNG.format('tim_regularity_info', act.windowDays, act.regN, act.regCv, act.regFast ~ ' %', act.regStreak, act.regDays) }}</p>
+      {% if report.regularity %}
+      <div class="table-wrap">
+        <table class="data data--compact">
+          <thead><tr>
+            <th>{{ LNG.abuse_player }}</th><th class="num">{{ LNG.tim_col_days }}</th><th class="num">{{ LNG.tim_col_actions }}</th>
+            <th class="num">{{ LNG.tim_col_cv }}</th><th class="num">{{ LNG.tim_col_fast }}</th><th class="num">{{ LNG.tim_col_streak }}</th>
+          </tr></thead>
+          <tbody>
+            {% for row in report.regularity %}
+            <tr>
+              <td>{{ _self.player(row.id, row.name) }}</td><td class="num"><strong>{{ row.days }}</strong></td><td class="num">{{ row.actions }}</td>
+              <td class="num">{{ row.minCv|number_format(2) }}</td><td class="num">{{ (row.maxFast * 100)|round }} %</td><td class="num">{{ row.maxStreakH|number_format(1) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty empty--inline">{{ icon('timer') }}<p>{{ LNG.abuse_none }}</p></div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <header class="card__head">
       <h2 class="card__title">{{ icon('activity') }}{{ LNG.abuse_activity }}</h2>
       <div class="card__actions"><span class="badge badge--muted">{{ report.activity|length }}</span></div>
     </header>

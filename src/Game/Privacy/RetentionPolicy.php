@@ -124,6 +124,28 @@ final class RetentionPolicy
                 ['delete', 'DELETE FROM %%ACCOUNTS_BANNED%% WHERE `longer` > 0 AND `longer` < :c LIMIT %BATCH%'],
             ],
         ],
+        'activity' => [
+            'setting' => 'ret_activity_days',
+            'default' => 30,
+            'action'  => 'delete',
+            'tables'  => 'activity_buckets',
+            'count'   => 'SELECT COUNT(*) AS cnt FROM %%ACTIVITY_BUCKETS%%',
+            'due'     => 'SELECT COUNT(*) AS cnt FROM %%ACTIVITY_BUCKETS%% WHERE `bucket` < :c',
+            'purge'   => [
+                ['delete', 'DELETE FROM %%ACTIVITY_BUCKETS%% WHERE `bucket` < :c LIMIT %BATCH%'],
+            ],
+        ],
+        'timing' => [
+            'setting' => 'ret_timing_days',
+            'default' => 30,
+            'action'  => 'delete',
+            'tables'  => 'timing_daily',
+            'count'   => 'SELECT COUNT(*) AS cnt FROM %%TIMING_DAILY%%',
+            'due'     => 'SELECT COUNT(*) AS cnt FROM %%TIMING_DAILY%% WHERE `day` < :c',
+            'purge'   => [
+                ['delete', 'DELETE FROM %%TIMING_DAILY%% WHERE `day` < :c LIMIT %BATCH%'],
+            ],
+        ],
     ];
 
     /**

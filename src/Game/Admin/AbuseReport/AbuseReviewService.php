@@ -65,6 +65,9 @@ final class AbuseReviewService
             ]);
         }
         $this->mergeFairPlay($pairs, $report['fairplay'] ?? []);
+        foreach ($report['handover'] ?? [] as $row) {
+            $this->mergePairSignals($pairs, (int) $row['giver'], (int) $row['receiver'], $row + ['handover' => true]);
+        }
         $clusterOf = [];
         foreach ($report['graph'] ?? [] as $index => $cluster) {
             foreach ($cluster['members'] as $member) {
@@ -130,7 +133,7 @@ final class AbuseReviewService
             'b'       => $b,
             'signals' => [],
         ];
-        foreach (['ip', 'device', 'multi', 'subnet', 'hosting', 'young', 'chain'] as $flag) {
+        foreach (['ip', 'device', 'multi', 'subnet', 'hosting', 'young', 'chain', 'handover'] as $flag) {
             $cur['signals'][$flag] = !empty($cur['signals'][$flag]) || !empty($signals[$flag]);
         }
         $cur['signals']['multiKnown'] = ($cur['signals']['multiKnown'] ?? true) && ($signals['multiKnown'] ?? true);
@@ -320,7 +323,7 @@ final class AbuseReviewService
      * The evidence of the existing report for one pair: transfers (either direction), trades and the value-flow cluster
      * that contains both players.
      *
-     * @return array{transfers: list<array<string, mixed>>, trades: list<array<string, mixed>>, cluster: array<string, mixed>|null, links: array<string, mixed>, push: list<array<string, mixed>>, young: list<array<string, mixed>>, volume: list<array<string, mixed>>, chains: list<array<string, mixed>>}
+     * @return array{transfers: list<array<string, mixed>>, trades: list<array<string, mixed>>, cluster: array<string, mixed>|null, links: array<string, mixed>, push: list<array<string, mixed>>, young: list<array<string, mixed>>, volume: list<array<string, mixed>>, chains: list<array<string, mixed>>, handover: list<array<string, mixed>>}
      */
     public function evidence(int $universe, int $a, int $b, int $now): array
     {
@@ -346,6 +349,7 @@ final class AbuseReviewService
             'push'      => $ofPair($fair['push']),
             'young'     => $ofPair($fair['young']),
             'volume'    => $ofPair($fair['volume']),
+            'handover'  => $ofPair($report['handover'] ?? []),
             'chains'    => array_values(array_filter($fair['chains'], static fn(array $c): bool => in_array($a, [$c['a'], $c['b'], $c['c']], true) && in_array($b, [$c['a'], $c['b'], $c['c']], true))),
         ];
     }

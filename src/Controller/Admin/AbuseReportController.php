@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Game\Admin\AbuseReport\AbuseReportQuery;
+use App\Game\Admin\AbuseReport\ActivitySignals;
 use App\Game\Admin\AbuseReport\FairPlaySignals;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
@@ -65,6 +66,7 @@ class AbuseReportController extends AbstractAdminController
             'graphMaxClusters' => AbuseReportQuery::GRAPH_MAX_CLUSTERS,
             'maxDays'          => AbuseReportQuery::MAX_DAYS,
             'fp'               => FairPlaySignals::thresholds(),
+            'act'              => ActivitySignals::thresholds(),
         ]);
     }
 }

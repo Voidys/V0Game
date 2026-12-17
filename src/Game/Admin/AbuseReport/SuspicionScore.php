@@ -19,9 +19,12 @@ namespace App\Game\Admin\AbuseReport;
  *  - young giver feeding an older account (sig_young): 15
  *  - two-hop relay chain A -> B -> C (sig_chain): 10
  *  - market volume of the pair over all offer types (sig_volume): 10 from VOLUME_MIN up to 20 at VOLUME_FULL, linear between
+ *  - handover pattern of the activity buckets (tim_handover): 15 (two accounts that never overlap but hand over within minutes)
  *  - the shared IP / subnet lies in a configured VPN / hosting range (sig_hosting): only 10 / 3 instead of 30 / 10 (weak evidence)
  *
- * The score only ranks pairs for the human review queue; nothing here bans, restricts or messages anybody.
+ * The score only ranks pairs for the human review queue; nothing here bans, restricts or messages anybody. Human review
+ * only (Art. 22 GDPR): the score is never a decision, a sanction is always entered by a staff member (guarded by
+ * NoAutomatedSanctionsTest).
  */
 final class SuspicionScore
 {
@@ -40,6 +43,7 @@ final class SuspicionScore
     public const W_PUSH_RECYCLED = 25;
     public const W_YOUNG = 15;
     public const W_CHAIN = 10;
+    public const W_HANDOVER = ActivitySignals::W_HANDOVER;
     public const VOLUME_MIN_POINTS = 10;
     public const VOLUME_MAX_POINTS = 20;
     public const TRADES_BASE = 10;
@@ -50,7 +54,7 @@ final class SuspicionScore
     /**
      * Adds the weighted suspicion signals into one score, capped at MAX, with the points of each signal.
      *
-     * @param array{ip?: bool, device?: bool, multi?: bool, multiKnown?: bool, subnet?: bool, hosting?: bool, transferNet?: float|int, skewedTrades?: int, cluster?: bool, pushFights?: int, moonShots?: int, pushRecycled?: int, young?: bool, chain?: bool, marketVolume?: float|int} $signals
+     * @param array{ip?: bool, device?: bool, multi?: bool, multiKnown?: bool, subnet?: bool, hosting?: bool, transferNet?: float|int, skewedTrades?: int, cluster?: bool, pushFights?: int, moonShots?: int, pushRecycled?: int, young?: bool, chain?: bool, handover?: bool, marketVolume?: float|int} $signals
      * @return array{score: int, parts: array<string, int>} total (0-100) and the points per signal that contributed
      */
     public function score(array $signals): array
@@ -84,7 +88,7 @@ final class SuspicionScore
     }
 
     /**
-     * Points of the fair-play signals (push / moon-shot, young giver, relay chain, market volume).
+     * Points of the fair-play signals (push / moon-shot, young giver, relay chain, handover pattern, market volume).
      *
      * @param array<string, mixed> $signals
      * @return array<string, int>
@@ -101,6 +105,9 @@ final class SuspicionScore
         }
         if (!empty($signals['chain'])) {
             $parts['sig_chain'] = self::W_CHAIN;
+        }
+        if (!empty($signals['handover'])) {
+            $parts['tim_handover'] = self::W_HANDOVER;
         }
         $volume = $this->volumePoints((float) ($signals['marketVolume'] ?? 0));
         if ($volume > 0) {

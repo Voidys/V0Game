@@ -141,6 +141,21 @@
   </section>
 
   <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('repeat') }}{{ LNG.tim_handover }}</h2></header>
+    <div class="card__body">
+      {% if evidence.handover %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.abuse_giver }}</th><th>{{ LNG.abuse_receiver }}</th><th class="num">{{ LNG.tim_col_handovers }}</th><th class="num">{{ LNG.tim_col_overlap }}</th><th class="num">{{ LNG.tim_col_sessions }}</th></tr></thead>
+        <tbody>{% for row in evidence.handover %}<tr>
+          <td>{{ _self.player(row.giver, row.giverName) }}</td><td>{{ _self.player(row.receiver, row.receiverName) }}</td>
+          <td class="num"><strong>{{ row.handovers }}</strong></td><td class="num">{{ row.overlapPercent }} %</td><td class="num">{{ row.sessionsA }} / {{ row.sessionsB }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('repeat') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('network') }}{{ LNG.abuse_review_cluster }}</h2></header>
     <div class="card__body">
       {% if evidence.cluster %}
