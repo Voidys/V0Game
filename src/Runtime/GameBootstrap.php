@@ -554,6 +554,15 @@ final class GameBootstrap
         }
         $this->state->ACCOUNT['signalColors'] = $this->playerLookup()->player_signal_colors();
         $this->state->ACCOUNT['colors'] = $this->playerLookup()->player_colors();
+        if ((int) $this->state->ACCOUNT['bana'] === 1 && (int) $this->state->ACCOUNT['banaday'] <= $this->state->runtime->timestamp) {
+            // the account ban ran out: clear the flags like the player path does
+            $db->update('UPDATE %%ACCOUNTS%% SET `bana` = 0, `banaday` = 0 WHERE `id` = :id AND `bana` = 1 AND `banaday` <= :now;', [
+                ':id'  => $this->state->ACCOUNT['id'],
+                ':now' => $this->state->runtime->timestamp,
+            ]);
+            $this->state->ACCOUNT['bana'] = 0;
+            $this->state->ACCOUNT['banaday'] = 0;
+        }
         // the appeal page stays open for a banned account (one appeal per account sanction)
         if ($this->state->ACCOUNT['bana'] == 1 && $this->state->request?->attributes->get('_page') !== 'appeal') {
             $sql = 'SELECT theme FROM %%ACCOUNTS_BANNED%% WHERE account_id = :account_id ORDER BY longer DESC, id DESC LIMIT 1';

@@ -124,7 +124,7 @@ class BanController extends AbstractAdminController
     private function playerRow(int $id): ?array
     {
         $row = $this->db->selectSingle(
-            'SELECT `id`, `username`, `urlaubs_modus`, `bana`, `banaday` FROM %%USERS%% WHERE `id` = :id AND `universe` = :universe;',
+            'SELECT `id`, `username`, `universe`, `urlaubs_modus`, `bana`, `banaday` FROM %%USERS%% WHERE `id` = :id AND `universe` = :universe;',
             [':id' => $id, ':universe' => $this->universe()->getEmulated()],
         );
 
@@ -305,6 +305,16 @@ class BanController extends AbstractAdminController
     /** May the acting admin sanction the account: every player of it must be one they may act on (never themselves, user 1 or an equal/higher level). */
     private function mayActOnAccount(int $accountId): bool
     {
+        if ($accountId === ROOT_USER) {
+            return false;
+        }
+        $level = $this->db->selectSingle('SELECT `authlevel` FROM %%ACCOUNTS%% WHERE `id` = :id;', [':id' => $accountId], 'authlevel');
+        if ($level === null || $level === false) {
+            return false;
+        }
+        if ((int) $this->state->USER['id'] !== ROOT_USER && (int) $level >= (int) $this->state->USER['authlevel']) {
+            return false;
+        }
         $users = $this->db->select('SELECT `user_id` FROM %%ACCOUNTS_TO_USERS%% WHERE `account_id` = :id;', [':id' => $accountId]);
         foreach ($users as $row) {
             if (!$this->mayActOn((int) $row['user_id'])) {

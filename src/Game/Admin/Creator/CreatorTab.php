@@ -35,11 +35,17 @@ abstract class CreatorTab
             $allowed = $level === null || $level === false || (int) $level < (int) $USER['authlevel'];
         }
         if (!$allowed) {
-            $response = $this->gameView()->messagePage($this->state->LNG['adm_permission_error'], false, 3, true);
-            $response->setStatusCode(Response::HTTP_FORBIDDEN);
-
-            throw EndOfRequest::withResponse($response);
+            $this->denyAccess();
         }
+    }
+
+    /** Ends the request with the 403 deny page. */
+    protected function denyAccess(): never
+    {
+        $response = $this->gameView()->messagePage($this->state->LNG['adm_permission_error'], false, 3, true);
+        $response->setStatusCode(Response::HTTP_FORBIDDEN);
+
+        throw EndOfRequest::withResponse($response);
     }
 
     /** Shows the tab form, or creates the posted object. */

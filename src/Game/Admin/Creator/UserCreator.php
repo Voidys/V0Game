@@ -44,6 +44,8 @@ class UserCreator extends CreatorTab
             $this->responder->message(new \Twig\Markup($errors, 'UTF-8'), 'admin/creator/user', 10, true);
         }
 
+        $this->requireMayActOnAccount((int) $accountID);
+
         $Language = array_key_exists($Language, $LNG->getAllowedLangs(false)) ? $Language : $config->lang;
 
         $player = $this->playerRegistration()->createPlayer(
@@ -64,6 +66,32 @@ class UserCreator extends CreatorTab
             'authlevel' => (int) $UserAuth,
         ]);
         $this->responder->message($LNG->format('new_user_success', $player[0], $player[1]), 'admin/creator/user', 5, true);
+    }
+
+    /**
+     * Rank boundary for the target account (as AbstractAdminController::mayActOn): it must exist, never the root account
+     * and, for non-root actors, only the own account or a strictly lower-ranked one, and so must each of its players.
+     */
+    private function requireMayActOnAccount(int $accountId): void
+    {
+        $USER = $this->state->USER;
+        $level = $this->db->selectSingle('SELECT `authlevel` FROM %%ACCOUNTS%% WHERE `id` = :id;', [':id' => $accountId], 'authlevel');
+        if ($level === null || $level === false) {
+            $this->denyAccess();
+        }
+        $players = array_map('intval', array_column(
+            $this->db->select('SELECT `user_id` FROM %%ACCOUNTS_TO_USERS%% WHERE `account_id` = :id;', [':id' => $accountId]),
+            'user_id',
+        ));
+        if ((int) $USER['id'] !== ROOT_USER) {
+            $own = in_array((int) $USER['id'], $players, true);
+            if ($accountId === ROOT_USER || (!$own && (int) $level >= (int) $USER['authlevel'])) {
+                $this->denyAccess();
+            }
+        }
+        foreach ($players as $userId) {
+            $this->requireMayActOn($userId);
+        }
     }
 
     /**

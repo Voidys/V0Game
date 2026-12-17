@@ -330,7 +330,7 @@ class VacationMode
             AND `mission` = :fleet_mision
             AND `target_owner` = :id;';
         $FleetsRAW = $db->select($sql, [
-            ':universe'     => $this->universe()->current(),
+            ':universe'     => (int) ($USER['universe'] ?? $this->universe()->current()),
             ':fleet_mision' => Mission::Hold->value,
             ':id'           => $USER['id'],
         ]);
