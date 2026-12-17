@@ -88,7 +88,7 @@
 	</section>
 	<section class="panel panel--flush">
 		{{ ui.panel_head(LNG.first) }}
-		<table class="data">
+		<table class="data table--stack">
 			<thead><tr>
 				<th>{{ LNG.first }}</th>
 				<th>{{ LNG.rec_players }}</th>
@@ -98,10 +98,10 @@
 			<tbody>
 			{% for statkey, row in firstTimes %}
 				<tr>
-					<td>{{ row.text }}</td>
-					<td>{{ row.name }}</td>
-					<td class="num">{{ row.ts }}</td>
-					<td class="num">{{ row.user_ts }}</td>
+					<td class="cell-title">{{ row.text }}</td>
+					<td data-label="{{ LNG.rec_players|e('html_attr') }}">{{ row.name }}</td>
+					<td class="num" data-label="{{ LNG.rec_time|e('html_attr') }}">{{ row.ts }}</td>
+					<td class="num" data-label="{{ LNG.own|e('html_attr') }}">{{ row.user_ts }}</td>
 				</tr>
 			{% endfor %}
 			</tbody>

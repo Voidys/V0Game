@@ -252,6 +252,7 @@
 @media (pointer: coarse) {
   :root { --control-h: 2.75rem; --control-h-sm: 2.25rem; --row-h: 3rem; }
   .row-action, .galaxy-action, .galaxy-step, .icon-btn, .search-btn, .login-notice .login-notice__close { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  :is(.btn--icon, .btn--small, .btn-sm):is(button, a, .btn, .button):has(> .icon:only-child) { min-inline-size: 2.5rem; min-block-size: 2.5rem; justify-content: center; } /* icon-only buttons: 40 px tap target, desktop density untouched */
   .alert__body { padding-inline-end: 3.75rem; }
   .galaxy-mark { padding: 0.65rem; margin: -0.65rem; }
   .queue-strip .build-queue__action button { inline-size: 2.5rem; block-size: 2.5rem; }

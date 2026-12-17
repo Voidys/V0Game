@@ -732,4 +732,57 @@
     .content .panel--flush > table.data:not(:has(thead th:nth-child(6))) :is(th, td).num { white-space: normal; }
     .content .panel--flush > table.data:not(:has(thead th:nth-child(6))) thead th { white-space: normal; overflow-wrap: normal; letter-spacing: 0; font-size: 0.75rem; }
   }
+
+  /* ------------------------------------------------------------------ stacked tables (table.table--stack)
+     Phones: every row becomes a card. Each <td data-label="header text"> shows its label left and the value right
+     (numbers keep their right alignment); <td class="cell-title"> is the card title (first line, full width, no label);
+     cells without data-label (icon/action cells) just sit right-aligned. The header row is hidden, so column sorting
+     is a desktop feature. Same label style as the fleet movements cards above. */
+  @media (max-width: 40rem) {
+    .content table.table--stack { display: block; border: 0; background: none; }
+    .content table.table--stack thead { display: none; }
+    .content table.table--stack tbody { display: block; }
+    .content table.table--stack tr {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      padding: var(--space-2) var(--space-3);
+      border-block-end: 0.0625rem solid var(--c-border);
+    }
+    .content table.table--stack tr:last-child { border-block-end: 0; }
+    .content table.table--stack td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      inline-size: auto;
+      block-size: auto;
+      min-block-size: 0;
+      padding: 0.125rem 0;
+      border: 0;
+      text-align: end;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .content table.table--stack td[data-label]::before {
+      content: attr(data-label);
+      flex: none;
+      color: var(--c-muted, inherit);
+      font-size: 0.6875rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: start;
+    }
+    .content table.table--stack td.cell-title { order: -1; justify-content: flex-start; font-weight: 600; font-size: var(--fs-base, 1rem); text-align: start; padding-block-end: 0.25rem; }
+    .content table.table--stack td.cell-title::before { display: none; }
+    .content table.table--stack td:empty { display: none; }
+    .content table.table--stack td.act { flex-wrap: wrap; }
+    /* .table--stack-grid: many short cells (statistics): label above value, several cells per line under the title */
+    .content table.table--stack-grid tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr)); position: relative; gap: 0.125rem var(--space-2); align-items: start; }
+    .content table.table--stack-grid td { overflow-wrap: break-word; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; text-align: start; }
+    .content table.table--stack-grid td.num { align-items: flex-start; }
+    .content table.table--stack-grid td.cell-title { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 0 var(--space-2); }
+    .content table.table--stack-grid td.act { position: absolute; inset-block-start: var(--space-1); inset-inline-end: var(--space-2); justify-content: flex-end; padding: 0; } /* row actions ride in the card corner */
+    .content table.table--stack td.act { justify-content: flex-end; }
+  }
 }

@@ -10,9 +10,9 @@
 <tbody>
 {% for RangeInfo in RangeList %}
 <tr{% if RangeInfo.id == CUser_id %} id="my-rank" class="my-row"{% endif %}>
-	<td class="num">{% set tt_rank %}{% if RangeInfo.ranking == 0 %}<span class='color-star'>*</span>{% elseif RangeInfo.ranking < 0 %}<span class='colorNegative'>{{ RangeInfo.ranking }}</span>{% elseif RangeInfo.ranking > 0 %}<span class='color-green'>+{{ RangeInfo.ranking }}</span>{% endif %}{% endset %}<a class="tooltip" data-tooltip-content="{{ tt_rank|e('html_attr') }}">{{ RangeInfo.rank }}</a></td>
-	<td class="num rank-delta-col">{{ c.rank_delta(RangeInfo.ranking) }}</td>
-	<td>
+	<td class="num" data-label="{{ LNG.st_position|e('html_attr') }}">{% set tt_rank %}{% if RangeInfo.ranking == 0 %}<span class='color-star'>*</span>{% elseif RangeInfo.ranking < 0 %}<span class='colorNegative'>{{ RangeInfo.ranking }}</span>{% elseif RangeInfo.ranking > 0 %}<span class='color-green'>+{{ RangeInfo.ranking }}</span>{% endif %}{% endset %}<a class="tooltip" data-tooltip-content="{{ tt_rank|e('html_attr') }}">{{ RangeInfo.rank }}</a></td>
+	<td class="num rank-delta-col" data-label="&plusmn;">{{ c.rank_delta(RangeInfo.ranking) }}</td>
+	<td class="cell-title">
 		{% if type == 6 and who == 1 %}
 			{% if RangeInfo.honortitle == "top1" %}
 				[<span class="color-gold">{{ LNG.honor_rank_top_1 }}</span>]
@@ -38,8 +38,8 @@
 		{% if RangeInfo.is_diplo %}{% set tt_rank %}<table class='w-100'><tr><th class='text-center' colspan='2'>{{ LNG.al_rank_diplo }}</th></tr><tr><td class='transparent'>{{ RangeInfo.allyname }}</td></tr></table>{% endset %}<a class="tooltip color-orange" data-tooltip-content="{{ tt_rank|e('html_attr') }}">{{ icon('handshake') }}</a>{% endif %} 
 		{% if RangeInfo.id != CUser_id and RangeInfo.class %}{% for class in RangeInfo.class %}{% if not loop.first %}&nbsp;{% endif %}<span class="tag {{ {banned: 'tag--neg', vacation: 'tag--info', noob: 'tag--warn', strong: 'tag--warn', enemy: 'tag--neg', friend: 'tag--pos', member: 'tag--pos'}[class]|default('tag--muted') }} galaxy-short-{{ class }}">{{ ShortStatus[class] }}</span>{% endfor %}{% endif %}</td>
 	<td class="act stats-actions">{% if RangeInfo.id != CUser_id %}<span class="row-actions"><a class="row-action" href="#" data-action="dialog-pm" data-id="{{ RangeInfo.id }}" aria-label="{{ LNG.st_write_message }}" data-tip="{{ LNG.st_write_message }}">{{ icon('mail') }}</a><a class="row-action" href="#" data-action="dialog-buddy" data-id="{{ RangeInfo.id }}" aria-label="{{ LNG.sh_buddy_request }}" data-tip="{{ LNG.sh_buddy_request }}">{{ icon('user-plus') }}</a></span>{% endif %}</td>
-	<td>{% if RangeInfo.allyid != 0 %}<a href="{{ path('game_alliance_info', {id: RangeInfo.allyid}) }}"><span class="{% for class in RangeInfo.allyClass %}{% if not loop.first %} {% endif %}galaxy-alliance-{{ class }}{% endfor %} galaxy-alliance">{{ RangeInfo.allyname }}</span></a>{% else %}-{% endif %}</td>
-	<td class="num">{{ RangeInfo.points }}</td>
+	<td data-label="{{ LNG.st_alliance|e('html_attr') }}">{% if RangeInfo.allyid != 0 %}<a href="{{ path('game_alliance_info', {id: RangeInfo.allyid}) }}"><span class="{% for class in RangeInfo.allyClass %}{% if not loop.first %} {% endif %}galaxy-alliance-{{ class }}{% endfor %} galaxy-alliance">{{ RangeInfo.allyname }}</span></a>{% else %}-{% endif %}</td>
+	<td class="num" data-label="{{ LNG.st_points|e('html_attr') }}">{{ RangeInfo.points }}</td>
 </tr>
 {% endfor %}
 </tbody>

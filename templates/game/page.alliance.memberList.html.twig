@@ -5,7 +5,7 @@
 <section class="panel panel--flush">
 	<header class="panel__head"><h2>{% if titleUrl %}<a href="{{ titleUrl }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h2><span class="badge">{{ list|length }}</span></header>
 	<div class="table-scroll">
-	<table class="data" id="{{ tableId }}" data-sortable>
+	<table class="data table--stack" id="{{ tableId }}" data-sortable>
 		<thead>
 			<tr>
 				<th class="no-sort ctr">{{ LNG.al_num }}</th>
@@ -23,16 +23,16 @@
 		<tbody>
 		{% for userID, memberListRow in list %}
 		<tr>
-			<td class="ctr">{{ loop.index }}</td>
-			<td><a href="#" data-action="dialog-playercard" data-id="{{ userID }}">{{ memberListRow.username }}</a> {% if memberListRow.class %}{% for class in memberListRow.class %}{% if not loop.first %}&nbsp;{% endif %}<span class="galaxy-short-{{ class }} galaxy-short">{{ ShortStatus[class] }}</span>{% endfor %}{% endif %}</td>
-			<td class="ctr"><a href="#" data-action="dialog-pm" data-id="{{ userID }}" title="{{ LNG.write_message }}">{{ icon('mail', LNG.write_message) }}</a>{% if userID != selfId %} <a href="#" data-action="dialog-buddy" data-id="{{ userID }}" title="{{ LNG.sh_buddy_request|e('html_attr') }}">{{ icon('user-plus', LNG.sh_buddy_request) }}</a>{% endif %}</td>
-			<td>{{ memberListRow.rankName }}</td>
-			<td class="num points" data-sort="{{ memberListRow.points }}" data-points="{{ memberListRow.points }}">{{ memberListRow.points }}</td>
-			<td class="num mono" data-sort="{{ memberListRow.delta7 is null ? -1000000000000 : memberListRow.delta7 }}">{% if memberListRow.delta7 is null %}<span class="colorNeutral">-</span>{% else %}<span class="{{ memberListRow.delta7 > 0 ? 'colorPositive' : (memberListRow.delta7 < 0 ? 'colorNegative' : 'colorNeutral') }}">{{ memberListRow.delta7 > 0 ? '+' : '' }}{{ pretty_number(memberListRow.delta7) }}</span>{% endif %}</td>
-			<td class="num share-cell" data-sort="{{ memberListRow.share }}"><span class="share-bar" role="img" aria-label="{{ memberListRow.share|number_format(1, '.', '') }}%"><span class="share-bar__fill" style="width: {{ memberListRow.share }}%"></span></span> <span class="mono">{{ memberListRow.share|number_format(1, '.', '') }}%</span></td>
-			<td class="ctr mono" data-sort="{{ memberListRow.galaxy * 1000000 + memberListRow.system * 1000 + memberListRow.planet }}"><a href="{{ path('game_galaxy_show', {galaxy: memberListRow.galaxy, system: memberListRow.system}) }}" data-postion="{{ memberListRow.galaxy }}:{{ memberListRow.system }}:{{ memberListRow.planet }}">[{{ memberListRow.galaxy }}:{{ memberListRow.system }}:{{ memberListRow.planet }}]</a></td>
-			<td class="ctr registerTime mono" data-sort="{{ memberListRow.register_time }}" data-time="{{ memberListRow.register_time }}">{{ memberListRow.register_time }}</td>
-			<td class="ctr"{% if rights.ONLINESTATE %} data-sort="{% if memberListRow.onlinetime < 4 %}0{% elseif memberListRow.onlinetime <= 60 %}{{ memberListRow.onlinetime }}{% else %}999{% endif %}"{% endif %}>{% if rights.ONLINESTATE %}{% if memberListRow.onlinetime < 4 %}<span class="tag tag--pos">{{ LNG.al_memberlist_on }}</span>{% elseif memberListRow.onlinetime <= 60 %}<span class="tag tag--warn">{{ memberListRow.onlinetime }} {{ LNG.al_memberlist_min }}</span>{% else %}<span class="tag tag--neg">{{ LNG.al_memberlist_off }}</span>{% endif %}{% else %}-{% endif %}</td>
+			<td class="ctr" data-label="{{ LNG.al_num|e('html_attr') }}">{{ loop.index }}</td>
+			<td class="cell-title"><a href="#" data-action="dialog-playercard" data-id="{{ userID }}">{{ memberListRow.username }}</a> {% if memberListRow.class %}{% for class in memberListRow.class %}{% if not loop.first %}&nbsp;{% endif %}<span class="galaxy-short-{{ class }} galaxy-short">{{ ShortStatus[class] }}</span>{% endfor %}{% endif %}</td>
+			<td class="ctr act"><a href="#" data-action="dialog-pm" data-id="{{ userID }}" title="{{ LNG.write_message }}">{{ icon('mail', LNG.write_message) }}</a>{% if userID != selfId %} <a href="#" data-action="dialog-buddy" data-id="{{ userID }}" title="{{ LNG.sh_buddy_request|e('html_attr') }}">{{ icon('user-plus', LNG.sh_buddy_request) }}</a>{% endif %}</td>
+			<td data-label="{{ LNG.al_position|e('html_attr') }}">{{ memberListRow.rankName }}</td>
+			<td class="num points" data-label="{{ LNG.al_points|e('html_attr') }}" data-sort="{{ memberListRow.points }}" data-points="{{ memberListRow.points }}">{{ memberListRow.points }}</td>
+			<td class="num mono" data-label="{{ LNG.dq_al_delta7|e('html_attr') }}" data-sort="{{ memberListRow.delta7 is null ? -1000000000000 : memberListRow.delta7 }}">{% if memberListRow.delta7 is null %}<span class="colorNeutral">-</span>{% else %}<span class="{{ memberListRow.delta7 > 0 ? 'colorPositive' : (memberListRow.delta7 < 0 ? 'colorNegative' : 'colorNeutral') }}">{{ memberListRow.delta7 > 0 ? '+' : '' }}{{ pretty_number(memberListRow.delta7) }}</span>{% endif %}</td>
+			<td class="num share-cell" data-label="{{ LNG.dq_al_share|e('html_attr') }}" data-sort="{{ memberListRow.share }}"><span class="share-bar" role="img" aria-label="{{ memberListRow.share|number_format(1, '.', '') }}%"><span class="share-bar__fill" style="width: {{ memberListRow.share }}%"></span></span> <span class="mono">{{ memberListRow.share|number_format(1, '.', '') }}%</span></td>
+			<td class="ctr mono" data-label="{{ LNG.al_coords|e('html_attr') }}" data-sort="{{ memberListRow.galaxy * 1000000 + memberListRow.system * 1000 + memberListRow.planet }}"><a href="{{ path('game_galaxy_show', {galaxy: memberListRow.galaxy, system: memberListRow.system}) }}" data-postion="{{ memberListRow.galaxy }}:{{ memberListRow.system }}:{{ memberListRow.planet }}">[{{ memberListRow.galaxy }}:{{ memberListRow.system }}:{{ memberListRow.planet }}]</a></td>
+			<td class="ctr registerTime mono" data-label="{{ LNG.al_member_since|e('html_attr') }}" data-sort="{{ memberListRow.register_time }}" data-time="{{ memberListRow.register_time }}">{{ memberListRow.register_time }}</td>
+			<td class="ctr" data-label="{{ LNG.al_estate|e('html_attr') }}"{% if rights.ONLINESTATE %} data-sort="{% if memberListRow.onlinetime < 4 %}0{% elseif memberListRow.onlinetime <= 60 %}{{ memberListRow.onlinetime }}{% else %}999{% endif %}"{% endif %}>{% if rights.ONLINESTATE %}{% if memberListRow.onlinetime < 4 %}<span class="tag tag--pos">{{ LNG.al_memberlist_on }}</span>{% elseif memberListRow.onlinetime <= 60 %}<span class="tag tag--warn">{{ memberListRow.onlinetime }} {{ LNG.al_memberlist_min }}</span>{% else %}<span class="tag tag--neg">{{ LNG.al_memberlist_off }}</span>{% endif %}{% else %}-{% endif %}</td>
 		</tr>
 		{% endfor %}
 		</tbody>
