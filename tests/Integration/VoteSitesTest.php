@@ -295,12 +295,13 @@ final class VoteSitesTest extends GameTestCase
         $this->votes->click($site, (int) $user['id'], '127.0.0.1', self::NOW);
         $first = $this->tokenOf($site);
         // a second token for the same window (clicked before the first callback arrived)
+        $second = ($first[0] === 'b' ? 'c' : 'b') . substr($first, 1);
         $this->db->insert('INSERT INTO %%VOTE_LOG%% (`site_id`, `user_id`, `token`, `clicked_at`, `ip`) VALUES (:site, :user, :token, :now, :ip);', [
-            ':site' => $site['id'], ':user' => $user['id'], ':token' => ($first[0] === 'b' ? 'c' : 'b') . substr($first, 1), ':now' => self::NOW + 1, ':ip' => '127.0.0.1',
+            ':site' => $site['id'], ':user' => $user['id'], ':token' => $second, ':now' => self::NOW + 1, ':ip' => '127.0.0.1',
         ]);
 
         self::assertSame(VoteSites::CALLBACK_OK, $this->votes->callback($site, (string) $site['secret'], $first, self::NOW + 5));
-        self::assertSame(VoteSites::CALLBACK_COOLDOWN, $this->votes->callback($site, (string) $site['secret'], 'b' . substr($first, 1), self::NOW + 6));
+        self::assertSame(VoteSites::CALLBACK_COOLDOWN, $this->votes->callback($site, (string) $site['secret'], $second, self::NOW + 6));
         self::assertSame(1100.0, (float) $this->planetOf($user)['metal']);
     }
 
