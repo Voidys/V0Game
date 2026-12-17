@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use App\Routing\GameRoute;
 use App\Game\Core\MarketManager;
 use App\Game\Market\MarketOfferListing;
+use App\Game\Market\MarketOwnTrades;
 use App\Game\Market\MarketPurchase;
 use App\Game\Market\MarketRules;
 use App\Game\Market\MarketTradeHistory;
@@ -94,6 +95,8 @@ class MarketPlaceController extends AbstractGameController
             'referenceHistory'     => $this->recentReferenceHistory($resourceHistory),
             'resourceHistory'      => $resourceHistory,
             'fleetHistory'         => $history->fleetTrades(),
+            'ownTrades'            => (new MarketOwnTrades($this->db, $this->configs, $this->state, $rules))->trades(),
+            'ownTradesDays'        => MarketOwnTrades::DAYS,
             'ratio_metal'          => $this->viewHelpers()->prettyNumber($refrates['metal'], MarketManager::REFERENCE_DECIMALS),
             'ratio_crystal'        => $this->viewHelpers()->prettyNumber($refrates['crystal'], MarketManager::REFERENCE_DECIMALS),
             'ratio_deuterium'      => $this->viewHelpers()->prettyNumber($refrates['deuterium'], MarketManager::REFERENCE_DECIMALS),

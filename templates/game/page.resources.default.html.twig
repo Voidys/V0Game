@@ -8,6 +8,45 @@
 {% block pagehead %}{{ ui.page_head(LNG.lm_resources, 'database') }}{% endblock %}
 {% block content %}
 	{% if catchUpLine %}<p class="hint">{{ icon('rocket') }} {{ catchUpLine }}</p>{% endif %}
+	{% import 'game/macros.dataviz.html.twig' as dv %}
+	<section class="panel rs-summary">
+		{{ ui.panel_head(LNG.dv_res_summary, LNG.dv_res_summary_hint) }}
+		<div class="panel__body stack">
+			<div class="stats rs-tiles">
+				{% for resId, cls in {901: 'res-metal', 902: 'res-crystal', 903: 'res-deuterium'} %}
+					{% set tile = balanceTiles[resId] %}
+					<div class="stat rs-tile {{ cls }}">
+						<span class="stat__label">{{ LNG.tech[resId] }} &middot; {{ LNG.dv_res_per_hour }}</span>
+						<span class="stat__value {{ tile.perHour > 0 ? 'colorPositive' : (tile.perHour < 0 ? 'colorNegative' : '') }}">{{ tile.perHour > 0 ? '+' : '' }}{{ pretty_number(tile.perHour) }}</span>
+						<span class="meter{{ tile.fill >= 1 ? ' meter--danger' : (tile.fill >= 0.9 ? ' meter--warn' : '') }}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ (tile.fill * 100)|round }}" aria-label="{{ LNG.tech[resId]|e('html_attr') }}" style="--fill: {{ tile.fill }}"></span>
+						<span class="hint">{{ pretty_number(tile.stock) }} / {{ pretty_number(tile.max) }}</span>
+						<span class="hint">{{ LNG.rs_full_in }}:
+							{% if tile.fullIn is same as(0) %}<span class="colorNegative">{{ LNG.rs_full_now }}</span>
+							{% elseif tile.fullIn is null %}-
+							{% else %}{{ getRestTimeFormat(tile.fullIn, true) }}{% endif %}</span>
+					</div>
+				{% endfor %}
+				<div class="stat rs-tile res-energy">
+					<span class="stat__label">{{ LNG.tech[911] }}</span>
+					<span class="stat__value {{ energyState == 'deficit' ? 'colorNegative' : (energyState == 'surplus' ? 'colorPositive' : '') }}">{{ totalProduction[911] > 0 ? '+' : '' }}{{ pretty_number(totalProduction[911]) }}</span>
+					<span class="hint"><span class="tag {{ energyState == 'deficit' ? 'tag--neg' : (energyState == 'surplus' ? 'tag--pos' : 'tag--muted') }}">{{ LNG['dv_res_energy_' ~ energyState] }}</span></span>
+					<span class="hint">{{ pretty_number(balanceBars[911].produced) }} / {{ pretty_number(balanceBars[911].consumed) }}</span>
+				</div>
+			</div>
+			<div class="rs-bars">
+				{% for resId, cls in {901: 'res-metal', 902: 'res-crystal', 903: 'res-deuterium', 911: 'res-energy'} %}
+					{% set bar = balanceBars[resId] %}
+					<div class="rs-bar {{ cls }}">
+						<span class="rs-bar__label">{{ LNG.tech[resId] }}</span>
+						<div class="rs-bar__rows">
+							<div class="rs-bar__row">{{ dv.stack(bar.plus, LNG.dv_res_produced ~ ' ' ~ LNG.tech[resId]) }}<span class="rs-bar__num">{{ LNG.dv_res_produced }} {{ pretty_number(bar.produced) }}</span></div>
+							{% if bar.consumed > 0 %}<div class="rs-bar__row">{{ dv.stack(bar.minus, LNG.dv_res_consumed ~ ' ' ~ LNG.tech[resId], 'minus') }}<span class="rs-bar__num">{{ LNG.dv_res_consumed }} {{ pretty_number(bar.consumed) }}</span></div>{% endif %}
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		</div>
+	</section>
 	<form action="{{ path('game_resources_send') }}" method="post" class="prod-form">
 		<section class="panel panel--flush">
 		<header class="panel__head">

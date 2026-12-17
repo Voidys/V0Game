@@ -21,6 +21,7 @@ use App\Game\Enum\PlanetType;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\FormulaEvaluator;
+use App\Game\Core\ResourceBalance;
 use App\Game\Engagement\Events\EventModifiers;
 use App\Game\Engagement\Relics\RelicCatalog;
 use App\Game\Engagement\Relics\RelicPageData;
@@ -193,7 +194,8 @@ class ResourcesController extends AbstractGameController
             'energyShortage'               => $this->energyShortage($totalProduction, $config),
             'weeklyProduction'             => $this->periodProduction($totalProduction, 168),
             'storage'                      => $this->storageList(),
-            'fullIn'                       => $this->secondsUntilFull($totalProduction),
+            'fullIn'                       => $fullIn = $this->secondsUntilFull($totalProduction),
+            ...$this->balanceSummary($totalProduction, $basicProduction, $productionList, [$bonusProduction, $bonusProductionPositionBased, $relicProduction['rows'] ?? []], $fullIn),
             ...$this->processingTechs(),
             'metalBonusPercent'     => $metal_bonus_percent * 100,
             'crystalBonusPercent'   => $crystal_bonus_percent * 100,
@@ -202,6 +204,41 @@ class ResourcesController extends AbstractGameController
             'relicProduction'       => $relicProduction,
             'relics'                => $this->relicsContext(),
         ]);
+    }
+
+    /**
+     * Summary above the production table: stacked production/consumption bars per resource and one tile per resource
+     * (net per hour, stock against capacity, time until full) plus the energy balance, all from the numbers of the page.
+     *
+     * @param array<int, int|float> $total hourly net production by resource id (energy: balance)
+     * @param array<int, int|float> $basic basic income by resource id
+     * @param array<int, array{production: array<int, int|float>}> $productionList producer rows
+     * @param list<array<int, int|float>> $bonuses bonus amounts by resource id
+     * @param array<int, int|null> $fullIn seconds until full by resource id
+     * @return array{balanceBars: array<int, mixed>, balanceTiles: array<int, array<string, mixed>>, energyState: string}
+     */
+    private function balanceSummary(array $total, array $basic, array $productionList, array $bonuses, array $fullIn): array
+    {
+        $e = $this->elements();
+        $tiles = [];
+        foreach ([RESOURCE_METAL, RESOURCE_CRYSTAL, RESOURCE_DEUT] as $id) {
+            $column = $e->column($id);
+            $stock = (float) $this->state->PLANET[$column];
+            $capacity = (float) $this->state->PLANET[$column . '_max'];
+            $tiles[$id] = [
+                'perHour' => $total[$id],
+                'stock'   => $stock,
+                'max'     => $capacity,
+                'fill'    => $capacity > 0 ? round(min(1, $stock / $capacity), 3) : 0,
+                'fullIn'  => $fullIn[$id],
+            ];
+        }
+
+        return [
+            'balanceBars'  => ResourceBalance::bars($basic, $productionList, $bonuses),
+            'balanceTiles' => $tiles,
+            'energyState'  => ResourceBalance::energyState((float) $total[RESOURCE_ENERGY]),
+        ];
     }
 
     /**
@@ -493,7 +530,7 @@ class ResourcesController extends AbstractGameController
             $column = $this->elements()->column($resourceId);
             $free = (float) $this->state->PLANET[$column . '_max'] - (float) $this->state->PLANET[$column];
             $perHour = (float) $totalProduction[$resourceId];
-            $fullIn[$resourceId] = $free <= 0 ? 0 : ($perHour > 0 ? (int) ceil($free / $perHour * 3600) : null);
+            $fullIn[$resourceId] = ResourceBalance::fullInSeconds($free, $perHour);
         }
 
         return $fullIn;

@@ -1,0 +1,12 @@
+{#
+  Server-rendered stacked bars (CSS only, no script): one segment per source, widths in percent prepared in PHP
+  (ResourceBalance::bars). A segment's tooltip names its source.
+#}
+{% macro stack(segments, label, tone = 'plus') %}
+  <span class="dv-stack dv-stack--{{ tone }}" role="img" aria-label="{{ label|e('html_attr') }}">
+    {% for seg in segments %}
+      {% set name = seg.key == 'element' ? LNG.tech[seg.id] : (seg.key == 'basic' ? LNG.rs_basic_income : LNG.rs_ress_bonus) %}
+      <span class="dv-stack__seg" style="--w: {{ seg.pct }}%" title="{{ name|e('html_attr') }}: {{ pretty_number(seg.value, 1) }}"></span>
+    {% endfor %}
+  </span>
+{% endmacro %}

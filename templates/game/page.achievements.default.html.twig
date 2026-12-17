@@ -30,6 +30,12 @@
               <span class="badge badge--accent">{{ achievement.date }}</span>
             {% else %}
               <span class="ach-card__hint">{{ icon('lock', LNG.ach_locked) }}{{ LNG.Achievement_text[achievement.id]|striptags }}</span>
+              {% if achievement.progress %}
+                <span class="ach-card__progress">
+                  <span class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="{{ achievement.progress.target }}" aria-valuenow="{{ achievement.progress.current }}" aria-label="{{ LNG.Achievement_names[achievement.id]|e('html_attr') }}" style="--fill: {{ achievement.progress.ratio }}"></span>
+                  <span class="ach-card__count">{{ pretty_number(achievement.progress.current) }} / {{ pretty_number(achievement.progress.target) }}</span>
+                </span>
+              {% endif %}
             {% endif %}
           </span>
         </button>

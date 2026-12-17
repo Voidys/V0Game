@@ -341,6 +341,45 @@
 </section>
 
 </div>
+
+<section class="panel panel--flush market-own-trades">
+	{{ ui.panel_head(LNG.dv_market_my_trades) }}
+	<div class="panel__body"><p class="hint">{{ LNG.dv_market_my_trades_hint|replace({'%d': ownTradesDays}) }}</p></div>
+	<div class="table-scroll">
+	<table id="ownTradesList" class="market-list data">
+		<thead>
+			<tr>
+				<th>{{ LNG.tkb_datum }}</th>
+				<th>{{ LNG.dv_market_role }}</th>
+				<th>{{ LNG.dv_market_gave }}</th>
+				<th class="no-background no-border ctr">-></th>
+				<th>{{ LNG.dv_market_got }}</th>
+				<th class="num">{{ LNG.dv_market_result }}</th>
+			</tr>
+		</thead>
+		<tbody>
+		{% for row in ownTrades %}
+			{% set offerText = row.is_fleet ? row.fleet_str : pretty_number(row.offer_amount) ~ ' ' ~ row.offer_name %}
+			{% set costText = pretty_number(row.cost_amount) ~ ' ' ~ row.cost_name %}
+			<tr>
+				<td>{{ row.time }}</td>
+				<td>{{ row.role == 'sold' ? LNG.dv_market_sold : LNG.dv_market_bought }}</td>
+				<td>{{ row.role == 'sold' ? offerText : costText }}</td>
+				<td class="no-background no-border ctr">-></td>
+				<td>{{ row.role == 'sold' ? costText : offerText }}</td>
+				<td class="num">
+				{% if row.verdict %}
+					<span class="tag {{ row.verdict == 'better' ? 'tag--pos' : (row.verdict == 'worse' ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ LNG['dv_market_verdict_' ~ row.verdict] }} ({{ row.percent > 0 ? '+' : '' }}{{ pretty_number(row.percent, 1) }} %)</span>
+				{% else %}-{% endif %}
+				</td>
+			</tr>
+		{% else %}
+			<tr><td colspan="6" class="empty-state"><p>{{ LNG.dv_market_no_trades }}</p></td></tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	</div>
+</section>
 {% endblock %}
 {% block script %}{{ parent() }}
 {{ data_island('market-data', {confirmText: LNG.market_confirm_are_you_sure, unaffordableText: LNG.market_not_enough_stock}) }}

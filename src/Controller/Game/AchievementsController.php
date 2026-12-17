@@ -13,7 +13,8 @@
 
 namespace App\Controller\Game;
 
-use App\Game\Core\Achievement;
+use App\Game\Achievements\AchievementProgress;
+use App\Game\AdvancedStats\AdvancedStatsHandler;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -40,6 +41,9 @@ class AchievementsController extends AbstractGameController
             $unlocked[(int) $userAchievement['achievementID']] = (int) $userAchievement['date'];
         }
 
+        // counter based achievements: current counter value of the player against the threshold
+        $progress = (new AchievementProgress())->forUser(new AdvancedStatsHandler($this->db, $this->configs, $this->state), (int) $USER['id']);
+
         $achievements = [];
         foreach ($allAchievements as $achievement) {
             $id = (int) $achievement['id'];
@@ -50,6 +54,7 @@ class AchievementsController extends AbstractGameController
             $achievements[] = [
                 'id'       => $id,
                 'unlocked' => isset($unlocked[$id]),
+                'progress' => isset($unlocked[$id]) ? null : ($progress[$id] ?? null),
                 'date'     => $date > 0 ? $this->viewHelpers()->formatDate($LNG['php_dateformat'], $date, $USER['timezone']) : '',
             ];
         }
