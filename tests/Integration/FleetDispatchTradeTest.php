@@ -102,7 +102,14 @@ final class FleetDispatchTradeTest extends GameTestCase
     {
         $result = $this->dispatchTrade(['metal' => 100]);
 
-        $this->assertSame('game_fleet_table_show', $result['goto']);
+        $this->assertArrayNotHasKey('goto', $result, 'no automatic redirect: the result is a card');
+        $this->assertArrayNotHasKey('gotoinsec', $result);
+        foreach (['fleetId', 'startTs', 'endTs', 'hasReturn', 'target', 'cargo', 'targetMission', 'fleetStartTime', 'fleetEndTime', 'FleetList'] as $key) {
+            $this->assertArrayHasKey($key, $result);
+        }
+        $this->assertGreaterThan(0, $result['fleetId']);
+        $this->assertGreaterThan($result['startTs'], $result['endTs']);
+        $this->assertSame(100, $result['cargo']['metal']);
         $trade = $this->db->selectSingle('SELECT * FROM %%TRADES%% ORDER BY seller_fleet_id DESC LIMIT 1;');
         $this->fleetIds[] = (int) $trade['seller_fleet_id'];
         $this->assertEquals(100, $trade['resource_amount']);

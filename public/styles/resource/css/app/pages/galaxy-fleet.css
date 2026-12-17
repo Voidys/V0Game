@@ -272,4 +272,9 @@
   /* map content (derelict fields, pirate mothership) in the galaxy view */
   .galaxy-npc__hp { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
   .galaxy-npc__hp progress { inline-size: 9rem; max-inline-size: 100%; accent-color: var(--c-negative); }
+
+  /* fleet dispatch result card (page.fleetStep3): action row under the two panels */
+  .fleet-result__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block-start: var(--space-3); }
+  .fleet-result__actions .btn { display: inline-flex; align-items: center; gap: var(--space-1); text-decoration: none; }
+  .fleet-result__actions .inline-form { display: inline-flex; margin: 0; }
 }

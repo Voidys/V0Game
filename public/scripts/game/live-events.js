@@ -55,6 +55,14 @@ function buildRow(template, event, highlight) {
   const clock = row.querySelector('.statictimer');
   clock.dataset.time = String(event.arrival);
   clock.textContent = arrivalText(event.arrival);
+  const recall = row.querySelector('.event-list__recall');
+  if (recall && event.recallable) {
+    recall.querySelector('input[name="fleetID"]').value = String(event.id);
+    recall.hidden = false;
+    row.classList.add('has-recall');
+  } else {
+    recall?.remove();
+  }
   return row;
 }
 

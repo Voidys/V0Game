@@ -136,7 +136,7 @@
             </header>
             <ul class="event-list" id="hidden-div2" data-live-list>
                 {% for index, fleet in fleets %}
-                    <li{% if fleet.hostile or fleet.cssClass %} class="{{ fleet.cssClass }}{% if fleet.hostile %} event-list__hostile{% endif %}"{% endif %} data-event-key="{{ index }}">
+                    <li{% if fleet.hostile or fleet.cssClass or (fleet.recallable and not umode) %} class="{{ fleet.cssClass }}{% if fleet.hostile %} event-list__hostile{% endif %}{% if fleet.recallable and not umode %} has-recall{% endif %}"{% endif %} data-event-key="{{ index }}">
                         <span class="event-list__icon" aria-hidden="true">{{ icon(fleet.hostile ? 'triangle-alert' : 'rocket') }}</span>
                         <span class="event-list__text">
                             {% if fleet.hostile %}<span class="tag tag--neg">{{ LNG.ov_event_hostile }}</span> {% endif %}<span id="fleettext_{{ index }}">{{ fleet.text }}</span>
@@ -145,6 +145,12 @@
                             <span id="fleettime_{{ index }}" class="fleets" data-fleet-end-time="{{ fleet.returntime }}" data-fleet-time="{{ fleet.resttime }}">{{ getRestTimeFormat(fleet.resttime) }}</span>
                             <span data-time="{{ fleet.returntime }}" class="statictimer"></span>
                         </span>
+                        {% if fleet.recallable and not umode %}
+                        <form class="event-list__recall" action="{{ path('game_fleet_table_recall') }}" method="post">
+                            <input name="fleetID" value="{{ fleet.id }}" type="hidden"><input name="back" value="overview" type="hidden">
+                            <button type="submit" class="btn btn--small" title="{{ LNG.ff_overview_recall }}" aria-label="{{ LNG.ff_overview_recall }}" data-confirm="{{ LNG.ff_recall_confirm }}">{{ icon('undo-2') }}</button>
+                        </form>
+                        {% endif %}
                     </li>
                 {% else %}
                     <li class="empty">{{ LNG.ov_no_fleets }}</li>
@@ -164,6 +170,13 @@
                         <span class="fleets" data-fleet-end-time="" data-fleet-time=""></span>
                         <span class="statictimer" data-time=""></span>
                     </span>
+                    {# recall button of own recallable fleets, shown by live-events.js (not in vacation mode: no template form then) #}
+                    {% if not umode %}
+                    <form class="event-list__recall" action="{{ path('game_fleet_table_recall') }}" method="post" hidden>
+                        <input name="fleetID" value="" type="hidden"><input name="back" value="overview" type="hidden">
+                        <button type="submit" class="btn btn--small" title="{{ LNG.ff_overview_recall }}" aria-label="{{ LNG.ff_overview_recall }}" data-confirm="{{ LNG.ff_recall_confirm }}">{{ icon('undo-2') }}</button>
+                    </form>
+                    {% endif %}
                 </li>
             </template>
             <template id="live-event-empty"><li class="empty">{{ LNG.ov_no_fleets }}</li></template>

@@ -57,6 +57,7 @@ class FleetDispatch
     private mixed $fleetEndTime = 0;
     private mixed $fleetStayTime = 0;
     private mixed $StayDuration = 0;
+    private int $fleetId = 0;
     private mixed $config;
 
     public function __construct(
@@ -652,6 +653,7 @@ class FleetDispatch
             // sending an aggressive mission ends the returning-player protection of the sender
             $this->returningPlayers()->endProtection((int) $USER['universe'], (int) $USER['id']);
         }
+        $this->fleetId = (int) $id;
         $this->recordTradeOffer($id);
     }
 
@@ -723,8 +725,6 @@ class FleetDispatch
         $keyTarget = 'type_planet_short_' . $this->targetType;
         $targetTypeLetter = ' (' . $LNG[$keyTarget] . ')';
         return [
-            'goto'           => 'game_fleet_table_show',
-            'gotoinsec'      => 3,
             'targetMission'  => $this->targetMission,
             'distance'       => $this->distance,
             'consumption'    => $this->consumption,
@@ -734,6 +734,32 @@ class FleetDispatch
             'fleetEndTime'   => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->fleetEndTime, $USER['timezone']),
             'MaxFleetSpeed'  => $this->fleetMaxSpeed,
             'FleetList'      => $this->fleetArray,
+        ] + $this->resultCard();
+    }
+
+    /**
+     * Facts of the result card (absolute times, target, cargo): the controller turns them into countdowns and action links.
+     *
+     * @return array<string, mixed>
+     */
+    private function resultCard(): array
+    {
+        return [
+            'fleetId'   => $this->fleetId,
+            'startTs'   => (int) $this->fleetStartTime,
+            'endTs'     => (int) $this->fleetEndTime,
+            'hasReturn' => !in_array((int) $this->targetMission, [Mission::Station->value, Mission::Transfer->value], true),
+            'target'    => [
+                'galaxy' => (int) $this->targetGalaxy,
+                'system' => (int) $this->targetSystem,
+                'planet' => (int) $this->targetPlanet,
+                'type'   => (int) $this->targetType,
+            ],
+            'cargo' => [
+                'metal'     => (int) ($this->fleetResource[901] ?? 0),
+                'crystal'   => (int) ($this->fleetResource[902] ?? 0),
+                'deuterium' => (int) ($this->fleetResource[903] ?? 0),
+            ],
         ];
     }
 }

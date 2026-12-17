@@ -103,6 +103,11 @@
   .event-list li[class*="colorMission"] .event-list__icon { color: inherit; }
   .event-list li[class*="colorMission"] .event-list__time { color: var(--c-text); }
   .event-list li.empty { display: block; }
+  /* recall button of own recallable fleets (4th grid column) */
+  .event-list li.has-recall { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .event-list__recall { margin: 0; }
+  .event-list__recall .btn { padding-inline: var(--space-1); }
+  .event-list__recall .icon { inline-size: 0.95rem; block-size: 0.95rem; }
   .event-list li.event-list__hostile { border-inline-start-color: var(--c-negative); background: color-mix(in oklab, var(--c-negative) 10%, transparent); }
   .event-list__new { animation: event-flash 1.6s ease-out 2; }
   @keyframes event-flash { 50% { background: color-mix(in oklab, var(--c-negative) 35%, transparent); } }

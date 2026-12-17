@@ -3,13 +3,29 @@
 {% block title %}{{ LNG.lm_fleet }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.lm_fleet, 'send', LNG.fl_fleet_sended) }}{% endblock %}
 {% block content %}
-<div class="grid-2 fleet-split">
+<div class="grid-2 fleet-split fleet-result" data-fleet-result="{{ fleetId }}">
   <section class="panel">
     {{ ui.panel_head(LNG.fl_fleet_sended) }}
     <table class="data">
       <tr>
         <td>{{ LNG.fl_mission }}</td>
-        <td class="num">{{ LNG["type_mission_#{targetMission}"] }}</td>
+        <td class="num" data-field="mission">{{ LNG["type_mission_#{targetMission}"] }}</td>
+      </tr>
+      <tr>
+        <td>{{ LNG.fl_from }}</td>
+        <td class="num">{{ from }}</td>
+      </tr>
+      <tr>
+        <td>{{ LNG.fl_destiny }}</td>
+        <td class="num" data-field="target"><a href="{{ path('game_galaxy_show', {galaxy: target.galaxy, system: target.system}) }}">{{ destination }}</a></td>
+      </tr>
+      <tr>
+        <td>{{ LNG.fl_arrival_time }}</td>
+        <td class="num" data-field="arrival">{{ fleetStartTime }}<br><span class="hint">(<span class="countdown" data-time="{{ startRest }}">{{ getRestTimeFormat(startRest) }}</span>)</span></td>
+      </tr>
+      <tr>
+        <td>{{ LNG.fl_return_time }}</td>
+        <td class="num" data-field="return">{% if hasReturn %}{{ fleetEndTime }}<br><span class="hint">(<span class="countdown" data-time="{{ endRest }}">{{ getRestTimeFormat(endRest) }}</span>)</span>{% else %}-{% endif %}</td>
       </tr>
       <tr>
         <td>{{ LNG.fl_distance }}</td>
@@ -23,22 +39,6 @@
         <td>{{ LNG.fl_fuel_consumption }}</td>
         <td class="num">{{ pretty_number(consumption) }}</td>
       </tr>
-      <tr>
-        <td>{{ LNG.fl_from }}</td>
-        <td class="num">{{ from }}</td>
-      </tr>
-      <tr>
-        <td>{{ LNG.fl_destiny }}</td>
-        <td class="num">{{ destination }}</td>
-      </tr>
-      <tr>
-        <td>{{ LNG.fl_arrival_time }}</td>
-        <td class="num">{{ fleetStartTime }}</td>
-      </tr>
-      <tr>
-        <td>{{ LNG.fl_return_time }}</td>
-        <td class="num">{{ fleetEndTime }}</td>
-      </tr>
     </table>
   </section>
   <section class="panel">
@@ -50,7 +50,29 @@
         <td class="num">{{ pretty_number(ShipCount) }}</td>
       </tr>
       {% endfor %}
+      {% if cargo.metal or cargo.crystal or cargo.deuterium %}
+      <tr><th colspan="2">{{ LNG.ff_cargo }}</th></tr>
+      {% for resource, id in {metal: 901, crystal: 902, deuterium: 903} %}
+      {% if cargo[resource] > 0 %}
+      <tr data-cargo="{{ resource }}">
+        <td>{{ LNG.tech[id] }}</td>
+        <td class="num">{{ pretty_number(cargo[resource]) }}</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+      {% endif %}
     </table>
   </section>
+</div>
+<div class="fleet-result__actions" data-fleet-result-actions>
+  {% if againQuery %}<a class="btn btn--primary" href="{{ path('game_fleet_step1_show', againQuery) }}" data-action="again">{{ icon('refresh-cw') }} {{ LNG.ff_send_again }}</a>{% endif %}
+  <a class="btn" href="{{ path('game_galaxy_show', {galaxy: target.galaxy, system: target.system}) }}" data-action="galaxy">{{ icon('globe') }} {{ LNG.ff_back_galaxy }}</a>
+  <a class="btn" href="{{ path('game_fleet_table_show') }}" data-action="overview">{{ icon('rocket') }} {{ LNG.ff_fleet_overview }}</a>
+  {% if canRecall %}
+  <form action="{{ path('game_fleet_table_recall') }}" method="post" class="inline-form">
+    <input name="fleetID" value="{{ fleetId }}" type="hidden">
+    <button type="submit" class="btn btn--danger" data-action="recall" data-confirm="{{ LNG.ff_recall_confirm }}">{{ icon('undo-2') }} {{ LNG.ff_recall }}</button>
+  </form>
+  {% endif %}
 </div>
 {% endblock %}

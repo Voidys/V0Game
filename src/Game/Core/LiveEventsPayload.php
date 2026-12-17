@@ -25,18 +25,19 @@ final class LiveEventsPayload
             $isHostile = (bool) ($row['hostile'] ?? false);
             $hostile += $isHostile ? 1 : 0;
             $events[] = [
-                'key'       => (string) $key,
-                'id'        => (int) ($row['id'] ?? 0),
-                'mission'   => (int) ($row['mission'] ?? 0),
-                'class'     => (string) ($row['cssClass'] ?? ''),
-                'own'       => (bool) ($row['own'] ?? false),
-                'hostile'   => $isHostile,
-                'returning' => (bool) ($row['returning'] ?? false),
-                'origin'    => $row['origin'] ?? null,
-                'target'    => $row['target'] ?? null,
-                'arrival'   => (int) ($row['returntime'] ?? 0),
-                'rest'      => (int) ($row['resttime'] ?? 0),
-                'text'      => self::plainText((string) ($row['text'] ?? '')),
+                'key'        => (string) $key,
+                'id'         => (int) ($row['id'] ?? 0),
+                'mission'    => (int) ($row['mission'] ?? 0),
+                'class'      => (string) ($row['cssClass'] ?? ''),
+                'own'        => (bool) ($row['own'] ?? false),
+                'hostile'    => $isHostile,
+                'returning'  => (bool) ($row['returning'] ?? false),
+                'recallable' => (bool) ($row['recallable'] ?? false),
+                'origin'     => $row['origin'] ?? null,
+                'target'     => $row['target'] ?? null,
+                'arrival'    => (int) ($row['returntime'] ?? 0),
+                'rest'       => (int) ($row['resttime'] ?? 0),
+                'text'       => self::plainText((string) ($row['text'] ?? '')),
             ];
         }
 

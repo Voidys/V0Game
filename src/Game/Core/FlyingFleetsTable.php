@@ -241,13 +241,14 @@ class FlyingFleetsTable
             // someone else's fleet heading for one of the viewer's planets with a hostile mission (attack, ACS attack, spy, destroy, missile)
             'hostile' => $FleetState == 0 && $fleetRow['owner'] != $this->userId && $fleetRow['target_owner'] == $this->userId && in_array((int) $fleetRow['mission'], [1, 2, 6, 9, 10], true),
             // structured facts for the live event feed (LiveEventsPayload)
-            'id'        => (int) $fleetRow['id'],
-            'mission'   => (int) $fleetRow['mission'],
-            'returning' => $FleetState == 1,
-            'own'       => $fleetRow['owner'] == $this->userId,
-            'cssClass'  => preg_match('/^<span class="([A-Za-z0-9_ -]*)">/', $EventString, $m) ? $m[1] : '',
-            'origin'    => $this->eventEndpoint($fleetRow, 'start', 'own_planetname'),
-            'target'    => $this->eventEndpoint($fleetRow, 'end', 'target_planetname'),
+            'id'         => (int) $fleetRow['id'],
+            'mission'    => (int) $fleetRow['mission'],
+            'returning'  => $FleetState == 1,
+            'own'        => $fleetRow['owner'] == $this->userId,
+            'recallable' => $this->isRecallable($fleetRow, $FleetState),
+            'cssClass'   => preg_match('/^<span class="([A-Za-z0-9_ -]*)">/', $EventString, $m) ? $m[1] : '',
+            'origin'     => $this->eventEndpoint($fleetRow, 'start', 'own_planetname'),
+            'target'     => $this->eventEndpoint($fleetRow, 'end', 'target_planetname'),
         ];
     }
 
@@ -812,6 +813,24 @@ class FlyingFleetsTable
             'type'   => (int) $fleetRow[$prefix . '_type'],
             'name'   => (string) ($fleetRow[$nameKey] ?? ''),
         ];
+    }
+
+    /**
+     * Whether the viewer can recall this event's fleet right now (the rule of FleetLauncher::sendFleetBack() and the fleet table): own fleet,
+     * not on its way home, not cancel-locked (expedition), no missile, and not an outward flight whose arrival is due; never in the phalanx.
+     *
+     * @param array<mixed> $fleetRow
+     */
+    private function isRecallable(array $fleetRow, int $FleetState): bool
+    {
+        if ($this->IsPhalanx || $FleetState == 1 || $fleetRow['owner'] != $this->userId) {
+            return false;
+        }
+        if ($fleetRow['status'] == FLEET_RETURN || (int) $fleetRow['cannotCancel'] !== 0 || $fleetRow['mission'] == Mission::Missile->value) {
+            return false;
+        }
+
+        return !($fleetRow['status'] == FLEET_OUTWARD && $fleetRow['arrival_time'] <= $this->state->runtime->timestamp);
     }
 
     /** Records a fleet seen by a phalanx scan in phalanx_fleets. */

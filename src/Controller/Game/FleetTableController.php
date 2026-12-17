@@ -462,7 +462,7 @@ class FleetTableController extends AbstractGameController
     }
 
     /**
-     * Recalls the player's fleet (request fleetID; ignored in vacation mode) and shows the fleet page.
+     * Recalls the player's fleet (request fleetID; ignored in vacation mode, back=overview returns to the overview) and shows the fleet page.
      */
     #[GameRoute('game', 'game/fleet/recall', 'fleetTable', 'recall', ['GET', 'POST'])]
     public function recall(): Response
@@ -474,6 +474,10 @@ class FleetTableController extends AbstractGameController
         $fleetID = $this->input()->int('fleetID');
         if (!empty($fleetID) && !IsVacationMode($this->state->USER)) {
             $this->fleetFunctions()->sendFleetBack($this->state->USER, $fleetID);
+        }
+        // recalled from the overview event list: back to the overview
+        if ($this->input()->string('back') === 'overview') {
+            return $this->redirectToRoute('game_overview_show');
         }
 
         return $this->fleetTablePage([]);
