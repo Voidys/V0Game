@@ -21,7 +21,10 @@
 			<button id="fleetMBtn" class="marketOption selected">{{ LNG.market_tab_fleets }}</button>
 		{% endif %}
 		</div>
-		<p>{{ LNG.market_info_description }}</p>
+		<details class="market-info" data-remember-details="market-info">
+			<summary>{{ LNG.dv_market_info_summary }}</summary>
+			<p>{{ LNG.dv_market_info_body }}</p>
+		</details>
 	</div>
 </section>
 
@@ -114,7 +117,7 @@
 <div id="resourceMarketBox" class="stack" hidden>
 <section class="panel panel--flush">{{ ui.panel_head(LNG.market_tab_resources) }}
 <div class="table-scroll">
-<table id="tradeList" class="market-list data" data-sortable>
+<table id="tradeList" class="market-list data table--stack" data-sortable>
 	<thead>
 		<tr>
 			<th class="num">{{ LNG.market_p_cost_amount }}</th>
@@ -132,7 +135,7 @@
 	<tbody>
 
 	{% set hasOffers0 = false %}{% for FlyingFleetRow in FlyingFleetList %}{% if FlyingFleetRow.type == 0 %}{% set hasOffers0 = true %}{% endif %}{% endfor %}
-	{% if not hasOffers0 %}<tr><td colspan="10" class="empty-state"><p>{{ LNG.market_no_offers }}</p></td></tr>{% endif %}
+	{% if not hasOffers0 %}<tr><td colspan="10" class="empty-state-cell"><div class="empty-state">{{ icon('store') }}<p>{{ LNG.market_no_offers }}</p><a href="{{ path('game_fleet_table_show', {target_mission: createMission}) }}">{{ LNG.market_create_offer }}</a></div></td></tr>{% endif %}
 	{% for FlyingFleetRow in FlyingFleetList %}
 	{% if FlyingFleetRow.type == 0 %}
 	<tr class='{% if FlyingFleetRow.diplo == 5 %}
@@ -141,8 +144,8 @@
 		 trade-ally
 		  {% endif %}
 	{% if FlyingFleetRow.possible_to_buy != true %} trade-disallowed {% endif %}'>
-		<td class="num offered-resource-amount">{{ pretty_number(FlyingFleetRow.offer_resource_amount) }}</td>
-		<td class="ctr market-res-type offered-resource-{{ FlyingFleetRow.offer_resource_id }}" data-resource-id="{{ FlyingFleetRow.offer_resource_id }}">
+		<td class="cell-title num offered-resource-amount" data-label="{{ LNG.market_p_cost_amount|e('html_attr') }}">{{ pretty_number(FlyingFleetRow.offer_resource_amount) }}</td>
+		<td class="ctr market-res-type offered-resource-{{ FlyingFleetRow.offer_resource_id }}" data-resource-id="{{ FlyingFleetRow.offer_resource_id }}" data-label="{{ LNG.market_p_offer_type|e('html_attr') }}">
 			{% if FlyingFleetRow.offer_resource_id == 1 %}
 			<img class="market-res-icon" src="{{ theme_asset('images/metal.gif') }}" alt=""/>
 			{% elseif FlyingFleetRow.offer_resource_id == 2 %}
@@ -153,8 +156,8 @@
 			{{ FlyingFleetRow.offer_resource }}
 		</td>
 		<td class="no-background no-border ctr">-></td>
-		<td class="num wanted-resource-amount">{{ pretty_number(FlyingFleetRow.wanted_resource_amount) }}</td>
-		<td class="ctr market-res-type wanted-resource-{{ FlyingFleetRow.wanted_resource_id }}" data-resource-id="{{ FlyingFleetRow.wanted_resource_id }}">
+		<td class="num wanted-resource-amount" data-label="{{ LNG.market_p_cost_amount|e('html_attr') }}">{{ pretty_number(FlyingFleetRow.wanted_resource_amount) }}</td>
+		<td class="ctr market-res-type wanted-resource-{{ FlyingFleetRow.wanted_resource_id }}" data-resource-id="{{ FlyingFleetRow.wanted_resource_id }}" data-label="{{ LNG.market_p_cost_type|e('html_attr') }}">
 			{% if FlyingFleetRow.wanted_resource_id == 1 %}
 			<img class="market-res-icon" src="{{ theme_asset('images/metal.gif') }}" alt=""/>
 			{% elseif FlyingFleetRow.wanted_resource_id == 2 %}
@@ -164,11 +167,11 @@
 			{% endif %}
 			{{ FlyingFleetRow.wanted_resource }}
 		</td>
-		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}">{{ FlyingFleetRow.fleet_ratio }}{% if FlyingFleetRow.value_vs_ref is not null %}<br><span class="tag {{ FlyingFleetRow.value_vs_ref > 0 ? 'tag--pos' : (FlyingFleetRow.value_vs_ref < 0 ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ FlyingFleetRow.value_vs_ref > 0 ? '+' : '' }}{{ pretty_number(FlyingFleetRow.value_vs_ref, 1) }} %</span>{% endif %}</td>
-		<td class="num" data-time="{{ FlyingFleetRow.end }}">{{ getRestTimeFormat(FlyingFleetRow.end) }}</td>
-		<td class="num LC" hidden data-seconds="{{ FlyingFleetRow.to_lc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_lc_duration) }}</td>
-		<td class="num HC" data-seconds="{{ FlyingFleetRow.to_hc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_hc_duration) }}</td>
-		<td class="act">
+		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}" data-label="{{ LNG.market_p_ratio|e('html_attr') }}">{{ FlyingFleetRow.fleet_ratio }}{% if FlyingFleetRow.value_vs_ref is not null %}<br><span class="tag {{ FlyingFleetRow.value_vs_ref > 0 ? 'tag--pos' : (FlyingFleetRow.value_vs_ref < 0 ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ FlyingFleetRow.value_vs_ref > 0 ? '+' : '' }}{{ pretty_number(FlyingFleetRow.value_vs_ref, 1) }} %</span>{% endif %}</td>
+		<td class="num" data-time="{{ FlyingFleetRow.end }}" data-label="{{ LNG.market_p_end|e('html_attr') }}">{{ getRestTimeFormat(FlyingFleetRow.end) }}</td>
+		<td class="num LC" hidden data-seconds="{{ FlyingFleetRow.to_lc_duration }}" data-label="{{ LNG.market_p_to_duration|e('html_attr') }}">{{ pretty_fly_time(FlyingFleetRow.to_lc_duration) }}</td>
+		<td class="num HC" data-seconds="{{ FlyingFleetRow.to_hc_duration }}" data-label="{{ LNG.market_p_to_duration|e('html_attr') }}">{{ pretty_fly_time(FlyingFleetRow.to_hc_duration) }}</td>
+		<td class="act" data-label="{{ LNG.market_p_buy|e('html_attr') }}">
 			{% if FlyingFleetRow.possible_to_buy == true %}
 			<form class="market_form" action="{{ path('game_market_place_buy') }}" method="post">
 				<input name="fleetID" value="{{ FlyingFleetRow.id }}" type="hidden">
@@ -190,7 +193,7 @@
 
 <section class="panel panel--flush">
 <div class="table-scroll">
-<table id="resourceHistoryList" class="market-list data" data-sortable>
+<table id="resourceHistoryList" class="market-list data table--stack" data-sortable>
 	<thead>
 		<tr>
 			<th>{{ LNG.tkb_datum }}</th>
@@ -204,9 +207,9 @@
 	<tbody>
 		{% for row in resourceHistory %}
 		<tr>
-			<td data-seconds="{{ row.time_unix }}">{{ row.time }}</td>
-			<td class="num">{{ pretty_number(row.offer_amount) }}</td>
-			<td class="ctr market-res-type" data-resource-id="{{ row.offer_type }}">
+			<td data-seconds="{{ row.time_unix }}" class="cell-title" data-label="{{ LNG.tkb_datum|e('html_attr') }}">{{ row.time }}</td>
+			<td class="num" data-label="{{ LNG.market_p_cost_amount|e('html_attr') }}">{{ pretty_number(row.offer_amount) }}</td>
+			<td class="ctr market-res-type" data-resource-id="{{ row.offer_type }}" data-label="{{ LNG.market_p_offer_type|e('html_attr') }}">
 				{% if row.offer_type == 1 %}
 				<img class="market-res-icon" src="{{ theme_asset('images/metal.gif') }}" alt=""/>
 				{% elseif row.offer_type == 2 %}
@@ -217,8 +220,8 @@
 				{{ row.offer_name }}
 			</td>
 			<td class="no-background no-border ctr">-></td>
-			<td class="num">{{ pretty_number(row.cost_amount) }}</td>
-			<td class="ctr market-res-type" data-resource-id="{{ row.cost_type }}">
+			<td class="num" data-label="{{ LNG.market_p_cost_amount|e('html_attr') }}">{{ pretty_number(row.cost_amount) }}</td>
+			<td class="ctr market-res-type" data-resource-id="{{ row.cost_type }}" data-label="{{ LNG.market_p_cost_type|e('html_attr') }}">
 				{% if row.cost_type == 1 %}
 				<img class="market-res-icon" src="{{ theme_asset('images/metal.gif') }}" alt=""/>
 				{% elseif row.cost_type == 2 %}
@@ -239,7 +242,7 @@
 <div id="fleetMarketBox" class="stack" hidden>
 <section class="panel panel--flush">{{ ui.panel_head(LNG.market_tab_fleets) }}
 <div class="table-scroll">
-<table id="tradeFleetList" class="market-list data" data-sortable>
+<table id="tradeFleetList" class="market-list data table--stack" data-sortable>
 	<thead>
 		<tr>
 			<th>{{ LNG['market_fleet'] }}</th>
@@ -257,7 +260,7 @@
 	<tbody>
 
 	{% set hasOffers1 = false %}{% for FlyingFleetRow in FlyingFleetList %}{% if FlyingFleetRow.type == 1 %}{% set hasOffers1 = true %}{% endif %}{% endfor %}
-	{% if not hasOffers1 %}<tr><td colspan="10" class="empty-state"><p>{{ LNG.market_no_offers }}</p></td></tr>{% endif %}
+	{% if not hasOffers1 %}<tr><td colspan="10" class="empty-state-cell"><div class="empty-state">{{ icon('store') }}<p>{{ LNG.market_no_offers }}</p><a href="{{ path('game_fleet_table_show', {target_mission: createMission}) }}">{{ LNG.market_create_offer }}</a></div></td></tr>{% endif %}
 	{% for FlyingFleetRow in FlyingFleetList %}
 	{% if FlyingFleetRow.type == 1 %}
 	<tr class='{% if FlyingFleetRow.diplo == 5 %}
@@ -266,10 +269,10 @@
 		 trade-ally
 		  {% endif %}
 	{% if FlyingFleetRow.possible_to_buy != true %} trade-disallowed {% endif %}'>
-		<td>{{ FlyingFleetRow.fleet }}</td>
+		<td class="cell-title">{{ FlyingFleetRow.fleet }}</td>
 		<td class="no-background no-border ctr">-></td>
-		<td class="num wanted-resource-amount">{{ pretty_number(FlyingFleetRow.wanted_resource_amount) }}</td>
-		<td class="ctr market-res-type wanted-resource-{{ FlyingFleetRow.wanted_resource_id }}" data-resource-id="{{ FlyingFleetRow.wanted_resource_id }}">
+		<td class="num wanted-resource-amount" data-label="{{ LNG.market_p_cost_amount|e('html_attr') }}">{{ pretty_number(FlyingFleetRow.wanted_resource_amount) }}</td>
+		<td class="ctr market-res-type wanted-resource-{{ FlyingFleetRow.wanted_resource_id }}" data-resource-id="{{ FlyingFleetRow.wanted_resource_id }}" data-label="{{ LNG.market_p_cost_type|e('html_attr') }}">
 			{% if FlyingFleetRow.wanted_resource_id == 1 %}
 			<img class="market-res-icon" src="{{ theme_asset('images/metal.gif') }}" alt=""/>
 			{% elseif FlyingFleetRow.wanted_resource_id == 2 %}
@@ -279,12 +282,12 @@
 			{% endif %}
 			{{ FlyingFleetRow.wanted_resource }}
 		</td>
-		<td class="num" data-seconds="{{ FlyingFleetRow.from_duration }}">{{ pretty_fly_time(FlyingFleetRow.from_duration) }}</td>
-		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}">{{ FlyingFleetRow.fleet_ratio }}{% if FlyingFleetRow.value_vs_ref is not null %}<br><span class="tag {{ FlyingFleetRow.value_vs_ref > 0 ? 'tag--pos' : (FlyingFleetRow.value_vs_ref < 0 ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ FlyingFleetRow.value_vs_ref > 0 ? '+' : '' }}{{ pretty_number(FlyingFleetRow.value_vs_ref, 1) }} %</span>{% endif %}</td>
-		<td class="num" data-time="{{ FlyingFleetRow.end }}">{{ getRestTimeFormat(FlyingFleetRow.end) }}</td>
-		<td class="num LC" hidden data-seconds="{{ FlyingFleetRow.to_lc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_lc_duration) }}</td>
-		<td class="num HC" data-seconds="{{ FlyingFleetRow.to_hc_duration }}">{{ pretty_fly_time(FlyingFleetRow.to_hc_duration) }}</td>
-		<td class="act">
+		<td class="num" data-seconds="{{ FlyingFleetRow.from_duration }}" data-label="{{ LNG.market_p_from_duration|e('html_attr') }}">{{ pretty_fly_time(FlyingFleetRow.from_duration) }}</td>
+		<td class="num ratio" data-offer-deut="{{ FlyingFleetRow.offer_deut }}" data-ask-deut="{{ FlyingFleetRow.ask_deut }}" data-label="{{ LNG.market_p_ratio|e('html_attr') }}">{{ FlyingFleetRow.fleet_ratio }}{% if FlyingFleetRow.value_vs_ref is not null %}<br><span class="tag {{ FlyingFleetRow.value_vs_ref > 0 ? 'tag--pos' : (FlyingFleetRow.value_vs_ref < 0 ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ FlyingFleetRow.value_vs_ref > 0 ? '+' : '' }}{{ pretty_number(FlyingFleetRow.value_vs_ref, 1) }} %</span>{% endif %}</td>
+		<td class="num" data-time="{{ FlyingFleetRow.end }}" data-label="{{ LNG.market_p_end|e('html_attr') }}">{{ getRestTimeFormat(FlyingFleetRow.end) }}</td>
+		<td class="num LC" hidden data-seconds="{{ FlyingFleetRow.to_lc_duration }}" data-label="{{ LNG.market_p_to_duration|e('html_attr') }}">{{ pretty_fly_time(FlyingFleetRow.to_lc_duration) }}</td>
+		<td class="num HC" data-seconds="{{ FlyingFleetRow.to_hc_duration }}" data-label="{{ LNG.market_p_to_duration|e('html_attr') }}">{{ pretty_fly_time(FlyingFleetRow.to_hc_duration) }}</td>
+		<td class="act" data-label="{{ LNG.market_p_buy|e('html_attr') }}">
 			{% if FlyingFleetRow.possible_to_buy == true %}
 			<form class="market_form" action="{{ path('game_market_place_buy') }}" method="post">
 				<input name="fleetID" value="{{ FlyingFleetRow.id }}" type="hidden">
@@ -306,7 +309,7 @@
 
 <section class="panel panel--flush">
 <div class="table-scroll">
-<table id="fleetHistoryList" class="market-list data" data-sortable>
+<table id="fleetHistoryList" class="market-list data table--stack" data-sortable>
 	<thead>
 		<tr>
 			<th>{{ LNG.tkb_datum }}</th>
@@ -319,11 +322,11 @@
 	<tbody>
 		{% for row in fleetHistory %}
 		<tr>
-			<td data-seconds="{{ row.time_unix }}">{{ row.time }}</td>
-			<td>{{ row.fleet_str }}</td>
+			<td data-seconds="{{ row.time_unix }}" class="cell-title" data-label="{{ LNG.tkb_datum|e('html_attr') }}">{{ row.time }}</td>
+			<td data-label="{{ LNG.market_fleet|e('html_attr') }}">{{ row.fleet_str }}</td>
 			<td class="no-background no-border ctr">-></td>
-			<td class="num">{{ pretty_number(row.cost_amount) }}</td>
-			<td class="ctr market-res-type" data-resource-id="{{ row.cost_type }}">
+			<td class="num" data-label="{{ LNG.market_p_cost_amount|e('html_attr') }}">{{ pretty_number(row.cost_amount) }}</td>
+			<td class="ctr market-res-type" data-resource-id="{{ row.cost_type }}" data-label="{{ LNG.market_p_cost_type|e('html_attr') }}">
 				{% if row.cost_type == 1 %}
 				<img class="market-res-icon" src="{{ theme_asset('images/metal.gif') }}" alt=""/>
 				{% elseif row.cost_type == 2 %}
@@ -346,7 +349,7 @@
 	{{ ui.panel_head(LNG.dv_market_my_trades) }}
 	<div class="panel__body"><p class="hint">{{ LNG.dv_market_my_trades_hint|replace({'%d': ownTradesDays}) }}</p></div>
 	<div class="table-scroll">
-	<table id="ownTradesList" class="market-list data">
+	<table id="ownTradesList" class="market-list data table--stack">
 		<thead>
 			<tr>
 				<th>{{ LNG.tkb_datum }}</th>
@@ -362,12 +365,12 @@
 			{% set offerText = row.is_fleet ? row.fleet_str : pretty_number(row.offer_amount) ~ ' ' ~ row.offer_name %}
 			{% set costText = pretty_number(row.cost_amount) ~ ' ' ~ row.cost_name %}
 			<tr>
-				<td>{{ row.time }}</td>
-				<td>{{ row.role == 'sold' ? LNG.dv_market_sold : LNG.dv_market_bought }}</td>
-				<td>{{ row.role == 'sold' ? offerText : costText }}</td>
+				<td class="cell-title" data-label="{{ LNG.tkb_datum|e('html_attr') }}">{{ row.time }}</td>
+				<td data-label="{{ LNG.dv_market_role|e('html_attr') }}">{{ row.role == 'sold' ? LNG.dv_market_sold : LNG.dv_market_bought }}</td>
+				<td data-label="{{ LNG.dv_market_gave|e('html_attr') }}">{{ row.role == 'sold' ? offerText : costText }}</td>
 				<td class="no-background no-border ctr">-></td>
-				<td>{{ row.role == 'sold' ? costText : offerText }}</td>
-				<td class="num">
+				<td data-label="{{ LNG.dv_market_got|e('html_attr') }}">{{ row.role == 'sold' ? costText : offerText }}</td>
+				<td class="num" data-label="{{ LNG.dv_market_result|e('html_attr') }}">
 				{% if row.verdict %}
 					<span class="tag {{ row.verdict == 'better' ? 'tag--pos' : (row.verdict == 'worse' ? 'tag--neg' : 'tag--muted') }}" title="{{ LNG.market_quality_hint|e('html_attr') }}">{{ LNG['dv_market_verdict_' ~ row.verdict] }} ({{ row.percent > 0 ? '+' : '' }}{{ pretty_number(row.percent, 1) }} %)</span>
 				{% else %}-{% endif %}

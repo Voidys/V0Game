@@ -337,6 +337,12 @@ const initMarketBoxes = () => {
 };
 
 onPage(import.meta.url, () => {
+  // the explanation block remembers whether it was opened
+  for (const details of qsa('details[data-remember-details]')) {
+    const key = 'details:' + details.dataset.rememberDetails;
+    details.open = localStorage.getItem(key) === '1';
+    details.addEventListener('toggle', () => localStorage.setItem(key, details.open ? '1' : '0'));
+  }
   workingReferenceRatios = null;
   const timer = setVisibleInterval(refreshTimes, 1000);
   refreshTimes();
