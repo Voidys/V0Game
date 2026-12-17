@@ -1714,3 +1714,6 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 - Marketplace: explanation in a remembered "How the marketplace works" `<details>` (stray bullets gone), empty offer lists show the `empty-state` with "Create offer" and drop their header, all five market tables stack on phones.
 - Farm list stacks into cards on phones (	able--stack, yield column kept).
 - `tools/ci/long-methods-check.php`: 50 lines is now a guideline (warnings, GitHub annotations in CI) instead of a rule; only bodies over 100 lines fail (`[guideline] [hardLimit]` args).
+
+## 216. Security audit fixes (deepseek audit 2026-12-17)
+- Admin universe scope: non-admin staff are pinned to their own universe on every admin request (\/uniN/\ prefix, \?uni=\ and a stale stored emulated universe ignored); expedition deck/ships pages ignore request \uniID\; canned replies are scoped to the staff universe, global ones admin-only; Multi-IP marking only for groups (and member pairs) of the emulated universe (\AdminUniverseScopeTest\).

@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\Response;
 class ExpeditionShipsController extends AbstractAdminController
 {
     /**
-     * Selection of ships that an expedition can find (request: uniID, default emulated).
+     * Selection of ships that an expedition can find (always the emulated universe).
      */
     #[GameRoute('admin', 'admin/expedition/ships', 'expeditionShips')]
     public function show(): Response
@@ -42,7 +42,7 @@ class ExpeditionShipsController extends AbstractAdminController
     {
         $LNG = $this->state->LNG;
         try {
-            $universe = $this->input()->int('uniID', (int) $this->universe()->getEmulated());
+            $universe = (int) $this->universe()->getEmulated();
             $this->expeditionShips()->saveConfigForUniverse($universe, $this->submittedShips());
 
             return $this->renderShips($LNG['adm_exp_ships_saved'], 'success');
@@ -51,11 +51,11 @@ class ExpeditionShipsController extends AbstractAdminController
         }
     }
 
-    /** the page of the universe `uniID` (default: the emulated one), with an optional result message */
+    /** the page of the emulated universe, with an optional result message */
     private function renderShips(string $message = '', string $messageType = ''): Response
     {
         $LNG = $this->state->LNG;
-        $universe = $this->input()->int('uniID', (int) $this->universe()->getEmulated());
+        $universe = (int) $this->universe()->getEmulated();
 
         $shipConfig = $this->expeditionShips()->getConfigForUniverse($universe);
 

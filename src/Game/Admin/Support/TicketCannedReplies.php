@@ -41,8 +41,19 @@ final class TicketCannedReplies
     /**
      * Creates (id 0) or updates a reply. Returns false when the title or body is empty or the reply to update does not exist.
      */
-    public function save(int $id, int $universe, string $lang, string $title, string $body): bool
+    public function save(int $id, int $universe, string $lang, string $title, string $body, ?int $actingUniverse = null, bool $mayEditGlobal = true): bool
     {
+        if ($actingUniverse !== null) {
+            // staff may only touch replies of their universe; global ones (universe 0) only admins
+            $global = $universe === 0;
+            if ($global ? !$mayEditGlobal : $universe !== $actingUniverse) {
+                return false;
+            }
+            if ($id !== 0 && !$this->mayChange($id, $actingUniverse, $mayEditGlobal)) {
+                return false;
+            }
+        }
+
         $title = mb_substr(trim($title), 0, self::MAX_TITLE);
         $lang = preg_replace('/[^a-z_A-Z-]/', '', $lang) ?? '';
 
@@ -74,10 +85,10 @@ final class TicketCannedReplies
         return true;
     }
 
-    /** Deletes a reply; true when it existed. */
-    public function delete(int $id): bool
+    /** Deletes a reply (within the acting universe, global ones only if allowed); true when it existed. */
+    public function delete(int $id, ?int $actingUniverse = null, bool $mayEditGlobal = true): bool
     {
-        if (!$this->exists($id)) {
+        if (!$this->exists($id) || ($actingUniverse !== null && !$this->mayChange($id, $actingUniverse, $mayEditGlobal))) {
             return false;
         }
 
@@ -96,6 +107,16 @@ final class TicketCannedReplies
         $row = $this->db->selectSingle('SELECT * FROM %%TICKETS_CANNED%% WHERE `id` = :id;', [':id' => $id]);
 
         return $row ?: null;
+    }
+
+    private function mayChange(int $id, int $actingUniverse, bool $mayEditGlobal): bool
+    {
+        $row = $this->find($id);
+        if ($row === null) {
+            return false;
+        }
+
+        return (int) $row['universe'] === 0 ? $mayEditGlobal : (int) $row['universe'] === $actingUniverse;
     }
 
     private function exists(int $id): bool

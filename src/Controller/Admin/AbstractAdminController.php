@@ -53,9 +53,16 @@ abstract class AbstractAdminController implements GameControllerInterface
             throw EndOfRequest::withResponse((new LoginController())->withGameServicesOf($this)->show());
         }
 
-        $uni = $this->input()->int('uni');
-        if ($USER['authlevel'] == AuthLevel::Admin->value && !empty($uni)) {
-            $this->universe()->setEmulated($uni);
+        if ($USER['authlevel'] != AuthLevel::Admin->value) {
+            // only admins work in another universe: ignore a /uniN/ path prefix and a stale stored emulated universe
+            if ((int) $this->universe()->getEmulated() !== (int) $USER['universe']) {
+                $this->universe()->setEmulated((int) $USER['universe']);
+            }
+        } else {
+            $uni = $this->input()->int('uni');
+            if (!empty($uni)) {
+                $this->universe()->setEmulated($uni);
+            }
         }
 
         $this->construct();

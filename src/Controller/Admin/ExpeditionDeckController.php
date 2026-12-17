@@ -27,7 +27,7 @@ use Symfony\Component\HttpFoundation\Response;
 class ExpeditionDeckController extends AbstractAdminController
 {
     /**
-     * Expedition event deck of a universe (request: uniID, default emulated).
+     * Expedition event deck of a universe (always the emulated universe).
      * Shows the deck cards with computed statistics (card counts and percentages per type).
      */
     #[GameRoute('admin', 'admin/expedition/deck', 'expeditionDeck')]
@@ -36,13 +36,13 @@ class ExpeditionDeckController extends AbstractAdminController
         return $this->renderDeck();
     }
 
-    /** POST: saves the submitted deck (JSON) of the universe `uniID` and shows the deck with the result message. */
+    /** POST: saves the submitted deck (JSON) of the emulated universe and shows the deck with the result message. */
     #[GameRoute('admin', 'admin/expedition/deck', 'expeditionDeck', 'update', ['POST'])]
     public function update(): Response
     {
         $LNG = $this->state->LNG;
         try {
-            $this->updateDeckConfig($this->input()->int('uniID', (int) $this->universe()->getEmulated()));
+            $this->updateDeckConfig((int) $this->universe()->getEmulated());
 
             return $this->renderDeck($LNG['exp_deck_save_success'], 'success');
         } catch (Exception $e) {
@@ -50,10 +50,10 @@ class ExpeditionDeckController extends AbstractAdminController
         }
     }
 
-    /** the deck page of the universe `uniID` (default: the emulated one), with an optional result message */
+    /** the deck page of the emulated universe, with an optional result message */
     private function renderDeck(string $message = '', string $messageType = ''): Response
     {
-        $universe = $this->input()->int('uniID', (int) $this->universe()->getEmulated());
+        $universe = (int) $this->universe()->getEmulated();
 
         $deckConfig = $this->getDeckConfig($universe);
         $deckStats = $this->calculateDeckStats($deckConfig);

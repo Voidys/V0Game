@@ -17,6 +17,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Game\Enum\AuthLevel;
 use App\Game\Enum\MessageType;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
@@ -136,6 +137,8 @@ class SupportController extends AbstractAdminController
             $this->input()->string('lang'),
             $this->input()->string('title', '', true),
             $this->input()->string('body', '', true),
+            (int) $this->universe()->getEmulated(),
+            $this->state->USER['authlevel'] == AuthLevel::Admin->value,
         );
 
         return $this->redirectToRoute('admin_support_canned');
@@ -145,7 +148,11 @@ class SupportController extends AbstractAdminController
     #[GameRoute('admin', 'admin/support/canned/delete', 'support', 'canned_delete', ['POST'])]
     public function cannedDelete(): Response
     {
-        $this->canned->delete($this->input()->int('id'));
+        $this->canned->delete(
+            $this->input()->int('id'),
+            (int) $this->universe()->getEmulated(),
+            $this->state->USER['authlevel'] == AuthLevel::Admin->value,
+        );
 
         return $this->redirectToRoute('admin_support_canned');
     }

@@ -50,9 +50,17 @@ class MultiIPController extends AbstractAdminController
         $id = $this->input()->int('id');
         $allowed = $this->input()->string('action') === 'known' ? 1 : 0;
 
+        $sql = "SELECT * FROM %%MULTI%% WHERE `multiID` = :multiID AND `universe` = :universe;";
+        $group = $db->selectSingle($sql, [
+            ':multiID'  => $id,
+            ':universe' => $this->universe()->getEmulated(),
+        ]);
+        if (empty($group)) {
+            return $this->redirectToRoute('admin_multi_ip_show');
+        }
+
         if (!$this->input()->has('userID')) {
-            $sql = "SELECT * FROM %%MULTI%% WHERE `multiID` = :multiID;";
-            $old = $db->selectSingle($sql, [':multiID' => $id]);
+            $old = $group;
 
             $sql = "UPDATE %%MULTI%% SET `allowed` = :allowed WHERE `multiID` = :multiID;";
             $db->update($sql, [
@@ -66,6 +74,9 @@ class MultiIPController extends AbstractAdminController
                 ':multiID' => $id,
                 ':userID'  => $userID,
             ]);
+            if (empty($old)) {
+                return $this->redirectToRoute('admin_multi_ip_show');
+            }
 
             $sql = "UPDATE %%MULTI_TO_USERS%% SET `allowed` = :allowed WHERE `multiID` = :multiID AND userID = :userID;";
             $db->update($sql, [
