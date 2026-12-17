@@ -82,3 +82,7 @@ board_guest_register: 注册
 rl_board_err_self_vote: 不能给自己的帖子或评论投票。
 rl_board_err_vote_cap: 今日投票次数已达上限，请明天再试。
 rl_board_err_write_cap: 今日发帖和评论次数已达上限，请明天再试。
+exp_title: "Download my data"
+exp_intro: "Download all personal data of your account (account, players, planets, messages, tickets, notes, buddies, login and IP data, device hashes, sanctions and more) as a JSON file (GDPR Art. 15 and 20). Password hashes and access keys are not included. One download is possible every 10 minutes."
+exp_button: "Download data"
+exp_rate_limited: "You have just created an export. Please wait 10 minutes before downloading your data again."

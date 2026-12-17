@@ -83,3 +83,7 @@ board_guest_register: Registrieren
 rl_board_err_self_vote: "Du kannst nicht für deinen eigenen Beitrag oder Kommentar abstimmen."
 rl_board_err_vote_cap: "Tageslimit für Stimmen erreicht. Versuche es morgen wieder."
 rl_board_err_write_cap: "Tageslimit für Beiträge und Kommentare erreicht. Versuche es morgen wieder."
+exp_title: "Meine Daten herunterladen"
+exp_intro: "Hier kannst du alle personenbezogenen Daten deines Accounts (Account, Spieler, Planeten, Nachrichten, Tickets, Notizen, Freunde, Login- und IP-Daten, Geräte-Hashes, Sanktionen und mehr) als JSON-Datei herunterladen (Art. 15 und 20 DSGVO). Passwort-Hashes und Zugangsschlüssel sind nicht enthalten. Möglich ist ein Download alle 10 Minuten."
+exp_button: "Daten herunterladen"
+exp_rate_limited: "Du hast gerade erst einen Export erstellt. Bitte warte 10 Minuten, bevor du erneut Daten herunterlädst."

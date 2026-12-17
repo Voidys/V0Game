@@ -37,6 +37,11 @@ framework:
             policy: sliding_window
             limit: 10
             interval: '1 hour'
+        # personal data export of the account settings (App\Account\DataExportLimit): one per 10 minutes and account
+        data_export:
+            policy: sliding_window
+            limit: 1
+            interval: '10 minutes'
         admin_elevation:
             policy: sliding_window
             limit: 5

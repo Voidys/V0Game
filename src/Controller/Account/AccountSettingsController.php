@@ -8,6 +8,8 @@
 
 namespace App\Controller\Account;
 
+use App\Account\DataExport;
+use App\Account\DataExportLimit;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\Theme;
 use App\Routing\GameRoute;
@@ -32,6 +34,8 @@ class AccountSettingsController extends AbstractAccountController
 
     private SocialSettings $socialSettings;
     private SocialAccounts $social;
+    private DataExport $dataExport;
+    private DataExportLimit $dataExportLimit;
 
     /** Container (setter) injection of the social login settings and links. */
     #[Required]
@@ -39,6 +43,14 @@ class AccountSettingsController extends AbstractAccountController
     {
         $this->socialSettings = $socialSettings;
         $this->social = $social;
+    }
+
+    /** Container (setter) injection of the personal data export and its rate limit. */
+    #[Required]
+    public function setExportServices(DataExport $dataExport, DataExportLimit $dataExportLimit): void
+    {
+        $this->dataExport = $dataExport;
+        $this->dataExportLimit = $dataExportLimit;
     }
 
     /**
@@ -76,6 +88,7 @@ class AccountSettingsController extends AbstractAccountController
             'timezone'     => $ACCOUNT['timezone'],
             'toplink'      => $this->router->generate('account_account_show'),
             'topname'      => $LNG->format('Back'),
+            'exportUrl'    => $this->router->generate('account_account_settings_export_data'),
             'social'       => $this->socialConnections((int) $ACCOUNT['id']),
             'socialNotice' => self::SOCIAL_NOTICES[$this->input()->string('social')] ?? null,
         ];
@@ -332,6 +345,38 @@ class AccountSettingsController extends AbstractAccountController
 
         $subject = $LNG->formatIn(['mail', 'subject', 'mail_changed'], $config->game_name);
         $this->mailer()->send($this->state->ACCOUNT['email_2'], $this->state->ACCOUNT['accountname'], $subject, $MailContent);
+    }
+
+    /**
+     * "Download my data" (Art. 15/20 GDPR): the personal data of the logged-in account as one JSON file
+     * (attachment `v0game-data-<date>.json`). One export per 10 minutes and account; a spent limit gives the message page.
+     */
+    #[GameRoute('account', 'account/settings/export', 'accountSettings', 'exportData', ['POST'])]
+    public function exportData(): Response
+    {
+        $LNG = $this->state->LNG;
+        $LNG->includeData(['PUBLIC', 'INGAME', 'ACCOUNT']);
+        $accountId = (int) $this->state->ACCOUNT['id'];
+        if (!$this->dataExportLimit->allow($accountId)) {
+            $this->assign($this->settingsPageVariables());
+
+            return $this->messageResponse($LNG['exp_rate_limited'], [[
+                'label' => $LNG['sys_back'],
+                'url'   => $this->router->generate('account_account_settings_show'),
+            ]]);
+        }
+
+        $now = $this->state->runtime->timestamp;
+        $json = json_encode(
+            $this->dataExport->build($accountId, $now),
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR,
+        );
+
+        return new Response($json, 200, [
+            'Content-Type'        => 'application/json; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="v0game-data-' . gmdate('Y-m-d', $now) . '.json"',
+            'Cache-Control'       => 'no-store',
+        ]);
     }
 
     /**

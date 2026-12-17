@@ -60,6 +60,12 @@
   </section>
   {% endif %}
 
+  <section class="panel acc-form-panel acc-export" id="data-export">
+    <h2 class="acc-social__title">{{ LNG.exp_title }}</h2>
+    <p class="acc-social__intro">{{ LNG.exp_intro }}</p>
+    <form action="{{ exportUrl }}" method="post" data-turbo="false">{{ csrf_field() }}<button type="submit" class="btn btn--primary">{{ icon('hard-drive-download') }} {{ LNG.exp_button }}</button></form>
+  </section>
+
   <section class="panel acc-form-panel acc-danger">
     <form action="{{ path('account_account_settings_toggle_delete') }}" method="post">
       <input class="btn btn--danger" name="delete" type="submit" value="{% if delete %}{{ LNG.op_stop_dlte_account }}{% else %}{{ LNG.op_dlte_account }}{% endif %}">

@@ -82,3 +82,7 @@ board_guest_register: Magrehistro
 rl_board_err_self_vote: Hindi mo puwedeng i-vote ang sarili mong post o comment.
 rl_board_err_vote_cap: Naabot na ang araw-araw na limit ng vote. Subukan ulit bukas.
 rl_board_err_write_cap: Naabot na ang araw-araw na limit ng mga post at comment. Subukan ulit bukas.
+exp_title: "Download my data"
+exp_intro: "Download all personal data of your account (account, players, planets, messages, tickets, notes, buddies, login and IP data, device hashes, sanctions and more) as a JSON file (GDPR Art. 15 and 20). Password hashes and access keys are not included. One download is possible every 10 minutes."
+exp_button: "Download data"
+exp_rate_limited: "You have just created an export. Please wait 10 minutes before downloading your data again."
