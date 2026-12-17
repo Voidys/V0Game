@@ -68,16 +68,10 @@ class OverviewController extends AbstractGameController
         $this->addOverviewScripts();
 
         return $this->render('game/page.overview.default.html.twig', [
-            'umode'                => $USER['urlaubs_modus'],
-            'rankInfo'             => $rankInfo,
-            'recentNews'           => $this->recentNews(),
-            'planetname'           => $PLANET['name'],
-            'planetimage'          => $PLANET['image'],
-            'planet_style'         => $PLANET['planet_style'],
-            'galaxy'               => $PLANET['galaxy'],
-            'system'               => $PLANET['system'],
-            'planet'               => $PLANET['planet'],
-            'planet_type'          => $PLANET['planet_type'],
+            'umode'      => $USER['urlaubs_modus'],
+            'rankInfo'   => $rankInfo,
+            'recentNews' => $this->recentNews(),
+            ...$this->planetIdentity($PLANET),
             'username'             => $USER['username'],
             'userid'               => $USER['id'],
             'buildInfo'            => $buildInfo,
@@ -102,6 +96,25 @@ class OverviewController extends AbstractGameController
             'outlawTime'           => $outlawTime,
             'eventBanner'          => $this->universeEvents()->banner((int) $config->uni, $this->state->runtime->timestamp, $LNG),
         ]);
+    }
+
+    /**
+     * Name, picture, style and position of the shown planet for the overview header and hero.
+     *
+     * @param array<string, mixed> $planet current planet row
+     * @return array<string, mixed>
+     */
+    private function planetIdentity(array $planet): array
+    {
+        return [
+            'planetname'   => $planet['name'],
+            'planetimage'  => $planet['image'],
+            'planet_style' => $planet['planet_style'],
+            'galaxy'       => $planet['galaxy'],
+            'system'       => $planet['system'],
+            'planet'       => $planet['planet'],
+            'planet_type'  => $planet['planet_type'],
+        ];
     }
 
     /**
