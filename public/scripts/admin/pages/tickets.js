@@ -1,12 +1,23 @@
 import { onPage } from '../../app/page.js';
 
-/** Ticket list: the category select hides the rows of the open tickets table that belong to other categories. */
+/**
+ * Ticket reply form: the canned reply picker (`select[data-canned-picker=<textarea id>]`) appends the `data-body` of the
+ * chosen option to the textarea, then resets itself.
+ */
 onPage(import.meta.url, () => {
-  document.getElementById('categoryID')?.addEventListener('change', (event) => {
-    const category = event.target.value;
-    for (const row of document.querySelectorAll('#openTickets tr')) {
-      const other = category != 0 && row.dataset.category != null && row.dataset.category != category;
-      row.style.display = other ? 'none' : '';
+  const picker = document.querySelector('[data-canned-picker]');
+  if (!picker) {
+    return undefined;
+  }
+  const onChange = () => {
+    const option = picker.selectedOptions[0];
+    const target = document.getElementById(picker.dataset.cannedPicker);
+    if (target && option?.dataset.body) {
+      target.value = target.value ? `${target.value}\n${option.dataset.body}` : option.dataset.body;
+      target.focus();
     }
-  });
+    picker.value = '';
+  };
+  picker.addEventListener('change', onChange);
+  return () => picker.removeEventListener('change', onChange);
 });

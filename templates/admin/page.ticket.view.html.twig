@@ -1,6 +1,6 @@
+{% import 'admin/TicketHelpers.macros.html.twig' as th %}
 {% include 'admin/overall_header.html.twig' %}
-<form action="{{ path('admin_support_send') }}" method="post" id="form" class="stack">
-  <input type="hidden" name="id" value="{{ ticketID }}">
+<div class="stack">
   <div class="page-actions"><a class="button btn--small" href="{{ path('admin_support_show') }}">{{ icon('arrow-left') }}{{ LNG.ti_overview }}</a></div>
 
   {% for answerID, answerRow in answerList %}
@@ -15,41 +15,73 @@
     <div class="card__body">
       <dl class="kv">
         <dt>{{ LNG.ti_category }}</dt><dd>{{ categoryList[answerRow.categoryID] }}</dd>
-        <dt>{{ LNG.ti_create }}</dt><dd>{{ answerRow.time }} {{ LNG.ti_from }} <strong>{{ answerRow.ownerName }}</strong></dd>
+        <dt>{{ LNG.ti_create }}</dt><dd>{{ answerRow.time }} {{ LNG.ti_from }} <strong>{{ th.player(ticketOwner, answerRow.ownerName) }}</strong></dd>
+        <dt>{{ LNG.tkt_assignee }}</dt><dd>{% if assignedTo %}<strong>{{ assigneeName }}</strong>{% else %}<span class="muted">{{ LNG.tkt_unassigned }}</span>{% endif %}</dd>
       </dl>
       <hr>
       <p>{{ answerRow.message|nl2br }}</p>
     </div>
+    <footer class="card__foot">
+      <form action="{{ path('admin_support_assign') }}" method="post" class="toolbar">
+        <input type="hidden" name="id" value="{{ ticketID }}">
+        <button type="submit" name="assignee" value="me" class="btn--small"{% if assignedMine %} disabled{% endif %}>{{ icon('user-check') }}{{ LNG.tkt_claim }}</button>
+        {% if assignedTo %}<button type="submit" name="assignee" value="none" class="btn--small">{{ icon('user-minus') }}{{ LNG.tkt_release }}</button>{% endif %}
+        <label for="tkt-assign-to" class="muted small">{{ LNG.tkt_assign_to }}</label>
+        <select id="tkt-assign-to" name="assignee">
+          {% for staffID, staffName in staff %}<option value="{{ staffID }}"{% if assignedTo == staffID %} selected{% endif %}>{{ staffName }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn--small">{{ icon('user-plus') }}{{ LNG.tkt_assign_submit }}</button>
+      </form>
+    </footer>
   </section>
   {% else %}
-  <section class="card">
+  <section class="card{% if answerRow.internal %} card--note{% endif %}"{% if answerRow.internal %} data-internal-note{% endif %}>
     <header class="card__head">
-      <h2 class="card__title">{{ icon('message-square-text') }}{{ answerRow.ownerName }}</h2>
+      <h2 class="card__title">{{ icon(answerRow.internal ? 'lock' : 'message-square-text') }}{{ answerRow.ownerName }}{% if answerRow.internal %} <span class="badge badge--warn">{{ LNG.tkt_internal_badge }}</span>{% endif %}</h2>
       <div class="card__actions"><span class="muted small">{{ LNG.ti_responded }}{{ answerRow.time }}</span></div>
     </header>
     <div class="card__body">
-      <p class="muted small"><strong>{{ LNG.ti_subject }}:</strong> {{ answerRow.subject }}</p>
+      {% if not answerRow.internal %}<p class="muted small"><strong>{{ LNG.ti_subject }}:</strong> {{ answerRow.subject }}</p>{% endif %}
       <p>{{ answerRow.message|nl2br }}</p>
     </div>
   </section>
   {% endif %}
   {% endfor %}
 
-  <section class="card">
-    <header class="card__head"><h2 class="card__title">{{ icon('send') }}{{ LNG.ti_answer }}</h2></header>
-    <div class="card__body">
-      <div class="form-grid">
-        <div class="field-row">
-          <label for="message">{{ LNG.ti_message }}</label>
-          <div class="field-control"><textarea required id="message" name="message" rows="6"></textarea></div>
-        </div>
-        <div class="field-row">
-          <label for="change_status">{% if ticket_status < 2 %}{{ LNG.ti_close }}{% else %}{{ LNG.ti_open }}{% endif %}</label>
-          <div class="field-control"><input type="checkbox" id="change_status" name="change_status" value="1"></div>
+  <form action="{{ path('admin_support_send') }}" method="post" id="form">
+    <input type="hidden" name="id" value="{{ ticketID }}">
+    <section class="card">
+      <header class="card__head"><h2 class="card__title">{{ icon('send') }}{{ LNG.ti_answer }}</h2></header>
+      <div class="card__body">
+        <div class="form-grid">
+          {% if canned %}
+          <div class="field-row">
+            <label for="tkt-canned">{{ LNG.tkt_canned_pick }}</label>
+            <div class="field-control">
+              <select id="tkt-canned" data-canned-picker="message">
+                <option value="">-</option>
+                {% for reply in canned %}<option value="{{ reply.id }}" data-body="{{ reply.body }}">{{ reply.title }}{% if reply.lang %} [{{ reply.lang }}]{% endif %}</option>{% endfor %}
+              </select>
+            </div>
+          </div>
+          {% endif %}
+          <div class="field-row">
+            <label for="message">{{ LNG.ti_message }}</label>
+            <div class="field-control"><textarea required id="message" name="message" rows="6"></textarea></div>
+          </div>
+          <div class="field-row">
+            <label for="internal">{{ LNG.tkt_internal_note }}</label>
+            <div class="field-control"><input type="checkbox" id="internal" name="internal" value="1"> <span class="muted small">{{ LNG.tkt_internal_hint }}</span></div>
+          </div>
+          <div class="field-row">
+            <label for="change_status">{% if ticket_status < 2 %}{{ LNG.ti_close }}{% else %}{{ LNG.ti_open }}{% endif %}</label>
+            <div class="field-control"><input type="checkbox" id="change_status" name="change_status" value="1"></div>
+          </div>
         </div>
       </div>
-    </div>
-    <footer class="card__foot"><button type="submit" class="btn--primary">{{ icon('send') }}{{ LNG.ti_submit }}</button></footer>
-  </section>
-</form>
+      <footer class="card__foot"><button type="submit" class="btn--primary">{{ icon('send') }}{{ LNG.ti_submit }}</button></footer>
+    </section>
+  </form>
+</div>
+<script type="module" src="./scripts/admin/pages/tickets.js?v={{ asset_version }}"></script>
 {% include 'admin/overall_footer.html.twig' %}

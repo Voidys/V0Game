@@ -1,37 +1,43 @@
-{% import '_macros/forms.html.twig' as forms -%}
+{% import 'admin/TicketHelpers.macros.html.twig' as th %}
 {% include 'admin/overall_header.html.twig' %}
-{% macro rows(ticketList, withCategory, closed, LNG) %}
-  {% for TicketID, TicketInfo in ticketList %}
-    {% if (closed and TicketInfo.status == 2) or (not closed and TicketInfo.status < 2) %}
-    <tr{% if withCategory %} data-category="{{ TicketInfo.categoryID }}"{% endif %}>
-      <td class="num"><a href="{{ path('admin_support_view', {id: TicketID}) }}">#{{ TicketID }}</a></td>
-      <td>{{ TicketInfo.username }}</td>
-      <td><a href="{{ path('admin_support_view', {id: TicketID}) }}">{{ TicketInfo.subject }}</a></td>
-      <td class="num">{{ TicketInfo.answer - 1 }}</td>
-      <td class="nowrap">{{ TicketInfo.time }}</td>
-      <td>
-        {% if TicketInfo.status == 0 %}<span class="badge badge--ok">{{ LNG.ti_status_open }}</span>
-        {% elseif TicketInfo.status == 1 %}<span class="badge badge--warn">{{ LNG.ti_status_answer }}</span>
-        {% else %}<span class="badge badge--muted">{{ LNG.ti_status_closed }}</span>{% endif %}
-      </td>
-    </tr>
-    {% endif %}
-  {% endfor %}
-{% endmacro %}
-{% import _self as t %}
-{% set openCount = ticketList|filter(row => row.status < 2)|length %}
-{% set closedCount = ticketList|length - openCount %}
 <div class="stack">
+  {{ th.tabs(tab, LNG) }}
+
+  <form method="get" action="{{ path('admin_support_show') }}" class="card">
+    <div class="card__body">
+      <div class="toolbar toolbar--fit">
+        <div class="field field--sm"><label for="tkt-status">{{ LNG.ti_status }}</label>
+          <select id="tkt-status" name="status">
+            <option value="open"{% if filter.status == 'open' %} selected{% endif %}>{{ LNG.tkt_status_open }}</option>
+            <option value="closed"{% if filter.status == 'closed' %} selected{% endif %}>{{ LNG.tkt_status_closed }}</option>
+            <option value="all"{% if filter.status == 'all' %} selected{% endif %}>{{ LNG.tkt_status_all }}</option>
+          </select>
+        </div>
+        <div class="field field--sm"><label for="tkt-category">{{ LNG.ti_category }}</label>
+          <select id="tkt-category" name="category">
+            <option value="0">{{ LNG.adm_ti_all }}</option>
+            {% for categoryID, categoryName in categories %}<option value="{{ categoryID }}"{% if filter.category == categoryID %} selected{% endif %}>{{ categoryName }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field field--sm"><label for="tkt-assignee">{{ LNG.tkt_assignee }}</label>
+          <select id="tkt-assignee" name="assignee">
+            <option value="any">{{ LNG.tkt_assignee_any }}</option>
+            <option value="me"{% if filter.assignee == 'me' %} selected{% endif %}>{{ LNG.tkt_assignee_me }}</option>
+            <option value="none"{% if filter.assignee == 'none' %} selected{% endif %}>{{ LNG.tkt_assignee_none }}</option>
+            {% for staffID, staffName in staff %}<option value="{{ staffID }}"{% if filter.assignee == staffID %} selected{% endif %}>{{ staffName }}</option>{% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.tkt_filter_apply }}</button>
+      </div>
+    </div>
+  </form>
+
   <section class="card card--flush">
     <header class="card__head">
-      <h2 class="card__title">{{ icon('ticket') }}{{ LNG.adm_c_tickets_open }} <span class="badge badge--muted">{{ openCount }}</span></h2>
-      <div class="card__actions">
-        <label for="categoryID" class="muted small">{{ LNG.ti_category }}</label>
-        <select id="categoryID">{{ forms.html_options({'options': categories}) }}</select>
-      </div>
+      <h2 class="card__title">{{ icon('ticket') }}{{ LNG.adm_c_tickets_open }} <span class="badge badge--muted">{{ ticketList|length }}</span></h2>
     </header>
-    {% if openCount == 0 %}<div class="card__body"><div class="empty">{{ icon('ticket') }}<p>{{ LNG.adm_c_tickets_none }}</p></div></div>{% endif %}
-    <div class="card__body"{% if openCount == 0 %} hidden{% endif %}>
+    {% if ticketList is empty %}<div class="card__body"><div class="empty">{{ icon('ticket') }}<p>{{ LNG.adm_c_tickets_none }}</p></div></div>{% else %}
+    <div class="card__body">
       <div class="table-wrap">
         <table class="data data--compact" id="openTickets">
           <thead>
@@ -39,37 +45,37 @@
               <th class="num">{{ LNG.ti_id }}</th>
               <th>{{ LNG.ti_username }}</th>
               <th>{{ LNG.ti_subject }}</th>
+              <th>{{ LNG.ti_category }}</th>
               <th class="num">{{ LNG.ti_answers }}</th>
+              <th>{{ LNG.tkt_assignee }}</th>
+              <th>{{ LNG.tkt_age }}</th>
               <th>{{ LNG.ti_date }}</th>
               <th>{{ LNG.ti_status }}</th>
             </tr>
           </thead>
-          <tbody>{{ t.rows(ticketList, true, false, LNG) }}</tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <details class="card card--flush disclosure">
-    <summary class="card__head"><h2 class="card__title">{{ icon('circle-check') }}{{ LNG.ti_status_closed }} <span class="badge badge--muted">{{ closedCount }}</span></h2></summary>
-    <div class="card__body">
-      <div class="table-wrap">
-        <table class="data data--compact" data-sortable>
-          <thead>
+          <tbody>
+            {% for TicketID, TicketInfo in ticketList %}
             <tr>
-              <th class="num">{{ LNG.ti_id }}</th>
-              <th>{{ LNG.ti_username }}</th>
-              <th>{{ LNG.ti_subject }}</th>
-              <th class="num">{{ LNG.ti_answers }}</th>
-              <th>{{ LNG.ti_date }}</th>
-              <th>{{ LNG.ti_status }}</th>
+              <td class="num"><a href="{{ path('admin_support_view', {id: TicketID}) }}">#{{ TicketID }}</a></td>
+              <td>{{ th.player(TicketInfo.ownerID, TicketInfo.username) }}</td>
+              <td><a href="{{ path('admin_support_view', {id: TicketID}) }}">{{ TicketInfo.subject }}</a>{% if TicketInfo.notes > 0 %} <span class="badge badge--muted" title="{{ LNG.tkt_internal_badge|e('html_attr') }}">{{ icon('lock') }}{{ TicketInfo.notes }}</span>{% endif %}</td>
+              <td>{{ categories[TicketInfo.categoryID] ?? TicketInfo.categoryID }}</td>
+              <td class="num">{{ max(0, TicketInfo.answer - 1) }}</td>
+              <td>{% if TicketInfo.assigned_to %}{{ TicketInfo.assignee_name }}{% else %}<span class="muted">{{ LNG.tkt_unassigned }}</span>{% endif %}</td>
+              <td class="nowrap">{% if TicketInfo.age is not null %}{{ th.age(TicketInfo.age) }}{% endif %}</td>
+              <td class="nowrap">{{ TicketInfo.time }}</td>
+              <td>
+                {% if TicketInfo.status == 0 %}<span class="badge badge--ok">{{ LNG.ti_status_open }}</span>
+                {% elseif TicketInfo.status == 1 %}<span class="badge badge--warn">{{ LNG.ti_status_answer }}</span>
+                {% else %}<span class="badge badge--muted">{{ LNG.ti_status_closed }}</span>{% endif %}
+              </td>
             </tr>
-          </thead>
-          <tbody>{{ t.rows(ticketList, false, true, LNG) }}</tbody>
+            {% endfor %}
+          </tbody>
         </table>
       </div>
     </div>
-  </details>
+    {% endif %}
+  </section>
 </div>
-<script type="module" src="./scripts/admin/pages/tickets.js?v={{ asset_version }}"></script>
 {% include 'admin/overall_footer.html.twig' %}

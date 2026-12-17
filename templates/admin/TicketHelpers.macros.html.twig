@@ -1,0 +1,22 @@
+{# support desk helpers #}
+
+{# Link from a ticket to its player. The single place that decides where the player name points to (the account page today). #}
+{% macro player(id, name) %}
+  {% if id > 0 %}<a href="{{ path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% else %}{{ name }}{% endif %}
+{% endmacro %}
+
+{# compact age ("3d 4h", "2h 5m", "7m") of a number of seconds #}
+{% macro age(seconds) %}
+  {%- set d = (seconds / 86400)|round(0, 'floor') -%}
+  {%- set h = ((seconds % 86400) / 3600)|round(0, 'floor') -%}
+  {%- set m = ((seconds % 3600) / 60)|round(0, 'floor') -%}
+  {%- if d > 0 %}{{ d }}d {{ h }}h{% elseif h > 0 %}{{ h }}h {{ m }}m{% else %}{{ m }}m{% endif -%}
+{% endmacro %}
+
+{# tab navigation of the support page; `tab` is tickets|canned #}
+{% macro tabs(tab, LNG) %}
+  <nav class="tabs">
+    <a href="{{ path('admin_support_show') }}"{% if tab == 'tickets' %} aria-current="page"{% endif %}>{{ icon('ticket') }}{{ LNG.tkt_tab_tickets }}</a>
+    <a href="{{ path('admin_support_canned') }}"{% if tab == 'canned' %} aria-current="page"{% endif %}>{{ icon('message-square-text') }}{{ LNG.tkt_tab_canned }}</a>
+  </nav>
+{% endmacro %}

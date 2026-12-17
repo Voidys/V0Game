@@ -1,0 +1,78 @@
+{% import 'admin/TicketHelpers.macros.html.twig' as th %}
+{% include 'admin/overall_header.html.twig' %}
+<div class="stack">
+  {{ th.tabs(tab, LNG) }}
+
+  <section class="card card--flush">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('message-square-text') }}{{ LNG.tkt_tab_canned }} <span class="badge badge--muted">{{ replies|length }}</span></h2>
+    </header>
+    {% if replies is empty %}<div class="card__body"><div class="empty">{{ icon('message-square-text') }}<p>{{ LNG.tkt_canned_none }}</p></div></div>{% else %}
+    <div class="card__body">
+      <div class="table-wrap">
+        <table class="data data--compact">
+          <thead>
+            <tr>
+              <th>{{ LNG.tkt_canned_title }}</th>
+              <th>{{ LNG.tkt_canned_lang }}</th>
+              <th>{{ LNG.tkt_canned_scope }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for reply in replies %}
+            <tr>
+              <td>{{ reply.title }}</td>
+              <td>{{ reply.lang ?: LNG.tkt_canned_lang_any }}</td>
+              <td>{% if reply.universe == 0 %}{{ LNG.tkt_scope_global }}{% else %}#{{ reply.universe }}{% endif %}</td>
+              <td class="actions nowrap">
+                <a class="button btn--small" href="{{ path('admin_support_canned', {edit: reply.id}) }}" title="{{ LNG.adm_edit|e('html_attr') }}" aria-label="{{ LNG.adm_edit|e('html_attr') }}">{{ icon('pencil') }}</a>
+                <form method="post" action="{{ path('admin_support_canned_delete') }}" class="inline-form">
+                  <input type="hidden" name="id" value="{{ reply.id }}">
+                  <button type="submit" class="btn--small btn--danger" data-confirm-danger data-confirm="{{ LNG.tkt_canned_confirm|e('html_attr') }}" title="{{ LNG.tkt_canned_delete|e('html_attr') }}" aria-label="{{ LNG.tkt_canned_delete|e('html_attr') }}">{{ icon('trash-2') }}</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <form method="post" action="{{ path('admin_support_canned_save') }}" class="card">
+    <input type="hidden" name="id" value="{{ edit ? edit.id : 0 }}">
+    <header class="card__head"><h2 class="card__title">{{ icon('plus') }}{{ edit ? LNG.tkt_canned_edit : LNG.tkt_canned_new }}</h2></header>
+    <div class="card__body">
+      <div class="form-grid">
+        <div class="field-row">
+          <label for="tkt-c-title">{{ LNG.tkt_canned_title }}</label>
+          <div class="field-control"><input id="tkt-c-title" name="title" type="text" maxlength="100" required value="{{ edit ? edit.title : '' }}"></div>
+        </div>
+        <div class="field-row">
+          <label for="tkt-c-lang">{{ LNG.tkt_canned_lang }}</label>
+          <div class="field-control">
+            <select id="tkt-c-lang" name="lang">
+              <option value="">{{ LNG.tkt_canned_lang_any }}</option>
+              {% for code, langName in langs %}<option value="{{ code }}"{% if edit and edit.lang == code %} selected{% endif %}>{{ langName }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <label for="tkt-c-global">{{ LNG.tkt_canned_global }}</label>
+          <div class="field-control"><input id="tkt-c-global" name="global" type="checkbox" value="1"{% if edit and edit.universe == 0 %} checked{% endif %}></div>
+        </div>
+        <div class="field-row">
+          <label for="tkt-c-body">{{ LNG.tkt_canned_body }}</label>
+          <div class="field-control"><textarea id="tkt-c-body" name="body" rows="8" required>{{ edit ? edit.body : '' }}</textarea></div>
+        </div>
+      </div>
+    </div>
+    <footer class="card__foot">
+      <button type="submit" class="btn--primary">{{ icon('save') }}{{ LNG.tkt_canned_save }}</button>
+      {% if edit %}<a class="button" href="{{ path('admin_support_canned') }}">{{ LNG.tkt_canned_new }}</a>{% endif %}
+    </footer>
+  </form>
+</div>
+{% include 'admin/overall_footer.html.twig' %}

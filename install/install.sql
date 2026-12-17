@@ -969,9 +969,11 @@ CREATE TABLE `%PREFIX%ticket` (
   `categoryID` tinyint(1) unsigned NOT NULL,
   `subject` varchar(255) NOT NULL,
   `status` tinyint(1) unsigned NOT NULL DEFAULT '0',
+  `assigned_to` int(10) unsigned NULL DEFAULT NULL,
   `time` int(10) unsigned NOT NULL,
   PRIMARY KEY (`ticketID`),
   KEY `ownerID` (`ownerID`),
+  KEY `assigned_to` (`assigned_to`),
   KEY `universe` (`universe`,`status`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -983,7 +985,9 @@ CREATE TABLE `%PREFIX%ticket_answer` (
   `time` int(10) unsigned NOT NULL,
   `subject` varchar(255) NOT NULL,
   `message` mediumtext NOT NULL,
-  PRIMARY KEY (`answerID`)
+  `internal` tinyint(1) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`answerID`),
+  KEY `ticketID` (`ticketID`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE `%PREFIX%ticket_category` (
@@ -2506,3 +2510,14 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%eng_season_daily_rank` (
   KEY `season_category_day` (`season_id`, `category`, `day`, `standing_rank`),
   KEY `user` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%ticket_canned` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `universe` tinyint(3) unsigned NOT NULL DEFAULT 0,
+  `lang` varchar(8) NOT NULL DEFAULT '',
+  `title` varchar(100) NOT NULL,
+  `body` mediumtext NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `universe` (`universe`, `lang`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

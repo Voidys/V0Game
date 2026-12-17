@@ -46,18 +46,7 @@ class TicketController extends AbstractGameController
     {
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
-        $db = $this->db;
-
-        $sql = 'SELECT t.*, COUNT(a.`ticketID`) as answer
-            FROM %%TICKETS%% t
-            INNER JOIN %%TICKETS_ANSWER%% a USING (`ticketID`)
-            WHERE t.`ownerID` = :userID 
-            GROUP BY a.`ticketID` 
-            ORDER BY t.`ticketID` DESC;';
-
-        $ticketResult = $db->select($sql, [
-            ':userID' => $USER['id'],
-        ]);
+        $ticketResult = $this->ticketObj->playerList((int) $USER['id']);
 
         $ticketList = [];
 
@@ -227,19 +216,10 @@ class TicketController extends AbstractGameController
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
 
-        $db = $this->db;
-
         $ticketID = $this->input()->int('id');
 
-        $sql = 'SELECT a.*, t.`categoryID`, t.`status` 
-            FROM %%TICKETS_ANSWER%% a 
-            INNER JOIN %%TICKETS%% t USING(`ticketID`) 
-            WHERE a.`ticketID` = :ticketID AND t.`ownerID` = :ownerID AND t.`categoryID` != 9
-            ORDER BY a.`answerID`;';
-        $answerResult = $db->select($sql, [
-            ':ticketID' => $ticketID,
-            ':ownerID'  => $USER['id'],
-        ]);
+        // staff-only notes are filtered out by SupportTickets::playerThread()
+        $answerResult = $this->ticketObj->playerThread($ticketID, (int) $USER['id']);
 
         $answerList = [];
 

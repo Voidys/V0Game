@@ -134,3 +134,4 @@
 .fields--tight.fields--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 79.99rem) { .cols.giveaway-top { grid-template-columns: minmax(0, 1fr); } }
 .fields--tight .field { grid-template-columns: minmax(0, 1fr); }
+.admin .card--note { border-color: color-mix(in oklab, var(--c-warning) 45%, var(--c-border)); background: color-mix(in oklab, var(--c-warning) 9%, var(--c-bg-2)); }

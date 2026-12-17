@@ -98,6 +98,7 @@ $dbTableNames = [
     'TICKETS'                   => $prefix . 'ticket',
     'TICKETS_ANSWER'            => $prefix . 'ticket_answer',
     'TICKETS_CATEGORY'          => $prefix . 'ticket_category',
+    'TICKETS_CANNED'            => $prefix . 'ticket_canned',
     'TOPKB'                     => $prefix . 'topkb',
     'TOPKB_USERS'               => $prefix . 'users_to_topkb',
     'TRADES'                    => $prefix . 'trades',
