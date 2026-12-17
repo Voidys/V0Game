@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Game\Admin\SensitiveAccess;
 use App\Game\Core\Universe;
 use App\Game\Privacy\RetentionPolicy;
 use App\Routing\GameRoute;
@@ -28,10 +29,12 @@ class AnalyticsController extends AbstractAdminController
         [$userSelect, $usercount, $bancount] = $this->playerLists($ORDER, $ORDER2);
 
         $perPage = 50;
-        $total = (int) $this->db->selectSingle('SELECT COUNT(*) AS cnt FROM %%USERS_ANALYTICS%% AS ac LEFT JOIN %%USERS%% AS u ON u.`id` = ac.`userID` WHERE u.`universe` = :uni;', [':uni' => $this->universe()->getEmulated()], 'cnt');
+        // the page log of a player is only listed after a logged reveal (reason or reference, 30 minutes)
+        $granted = $this->sensitiveAccess()->grantedTargets(SensitiveAccess::TYPE_PAGE_LOG);
+        $total = $this->visitCount($granted);
         $pages = max(1, (int) ceil($total / $perPage));
         $page = min($pages, max(1, $this->input()->int('side', 1)));
-        $analytics = $this->visits(($page - 1) * $perPage, $perPage);
+        $analytics = $this->visits($granted, ($page - 1) * $perPage, $perPage);
 
         return $this->render('admin/Analytics.html.twig', [
             'UserSelect'      => array_map(static fn(string $options) => new Markup($options, 'UTF-8'), $userSelect),
@@ -43,7 +46,69 @@ class AnalyticsController extends AbstractAdminController
             'pages'           => $pages,
             'pageUrl'         => $this->router->generate('admin_analytics_show') . '?side=',
             'bo_select_title' => $LNG['bo_select_title'],
+            'granted'         => $granted,
+            'trackedPlayers'  => $this->trackedPlayers(),
         ]);
+    }
+
+    /**
+     * POST target (an analysed player), reason, ref_type, ref_id: opens the page log of the player for 30 minutes (reason
+     * of 10 characters or a reference of the player, written to the admin audit), then shows the page.
+     */
+    #[GameRoute('admin', 'admin/analytics/reveal', 'analytics', 'reveal', ['POST'])]
+    public function reveal(): Response
+    {
+        $target = $this->input()->int('target');
+        $tracked = $this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :id AND `universe` = :uni AND `enable_analytics` = 1;', [
+            ':id'  => $target,
+            ':uni' => $this->universe()->getEmulated(),
+        ], 'id');
+        if (empty($tracked) || !$this->mayActOn($target)) {
+            return $this->denyResponse();
+        }
+        $result = $this->sensitiveAccess()->requireReason(
+            SensitiveAccess::TYPE_PAGE_LOG,
+            $target,
+            (string) $this->input()->rawString('reason'),
+            $this->input()->string('ref_type'),
+            $this->input()->int('ref_id'),
+        );
+        if (!$result['ok']) {
+            return $this->messageResponse($this->state->LNG[$result['error']], $this->router->generate('admin_analytics_show'));
+        }
+
+        return $this->redirectToRoute('admin_analytics_show');
+    }
+
+    /**
+     * The analysed players of the emulated universe the acting admin may open the page log of.
+     *
+     * @return list<array{id: int, name: string}>
+     */
+    private function trackedPlayers(): array
+    {
+        $players = [];
+        foreach ($this->db->select('SELECT `id`, `username` FROM %%USERS%% WHERE `enable_analytics` = 1 AND `universe` = :uni ORDER BY `username`;', [':uni' => $this->universe()->getEmulated()]) as $row) {
+            if ($this->mayActOn((int) $row['id'])) {
+                $players[] = ['id' => (int) $row['id'], 'name' => (string) $row['username']];
+            }
+        }
+
+        return $players;
+    }
+
+    /**
+     * Number of recorded visits of the players with an open page log grant.
+     *
+     * @param list<int> $granted
+     */
+    private function visitCount(array $granted): int
+    {
+        if ($granted === []) {
+            return 0;
+        }
+
+        return (int) $this->db->selectSingle('SELECT COUNT(*) AS cnt FROM %%USERS_ANALYTICS%% AS ac LEFT JOIN %%USERS%% AS u ON u.`id` = ac.`userID` WHERE u.`universe` = :uni AND ac.`userID` IN (' . implode(',', array_map('intval', $granted)) . ');', [':uni' => $this->universe()->getEmulated()], 'cnt');
     }
 
     /**
@@ -157,18 +222,22 @@ class AnalyticsController extends AbstractAdminController
     /**
      * The recorded visits of the emulated universe (player, alliance, time, URL), newest first.
      *
+     * @param list<int> $granted players whose page log is open (nothing is listed without one)
      * @return array<int, array<string, mixed>> one page of visits
      */
-    private function visits(int $offset, int $limit): array
+    private function visits(array $granted, int $offset, int $limit): array
     {
         $LNG = $this->state->LNG;
         $db = $this->db;
+        if ($granted === []) {
+            return [];
+        }
 
         $sql = 'SELECT ac.`userID`, u.`username`, a.`ally_name`, ac.`onlinetime`, ac.`url`
         FROM %%USERS_ANALYTICS%% AS ac
         LEFT JOIN %%USERS%% AS u ON u.`id` = ac.`userID`
         LEFT JOIN %%ALLIANCE%% AS a ON a.`id` = u.`ally_id`
-        WHERE u.`universe` = :uni ORDER BY `onlinetime` DESC LIMIT ' . $offset . ', ' . $limit . ';';
+        WHERE u.`universe` = :uni AND ac.`userID` IN (' . implode(',', array_map('intval', $granted)) . ') ORDER BY `onlinetime` DESC LIMIT ' . $offset . ', ' . $limit . ';';
 
         $analytics = $db->select($sql, [
             ':uni' => $this->universe()->getEmulated(),

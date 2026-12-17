@@ -97,6 +97,12 @@ trait GameUtilities
         return $this->gameUtility(\App\Game\Admin\AdminAudit::class);
     }
 
+    /** purpose-bound, logged access to raw IPs, the page log and private messages */
+    protected function sensitiveAccess(): \App\Game\Admin\SensitiveAccess
+    {
+        return $this->gameUtility(\App\Game\Admin\SensitiveAccess::class);
+    }
+
     /** issues and lifts sanctions (warnings, bans, restrictions) */
     protected function sanctions(): \App\Game\Sanctions\SanctionService
     {

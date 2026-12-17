@@ -17,6 +17,9 @@
 
 namespace App\Controller\Admin;
 
+use App\Game\Admin\AdminAudit;
+use App\Game\Admin\SensitiveAccess;
+use App\Game\Enum\AuthLevel;
 use App\Game\Enum\MessageType;
 use Doctrine\DBAL\Query\QueryBuilder;
 use App\Routing\GameRoute;
@@ -52,7 +55,14 @@ class MessageListController extends AbstractAdminController
         $dateStart = array_filter($dateStart, 'is_numeric');
         $dateEnd = array_filter($dateEnd, 'is_numeric');
 
-        $filter = $this->messageFilter($type, $this->dateFilter($dateStart, $dateEnd), $sender, $receiver);
+        // default: only messages that belong to an open case; the full browser needs admin rights and a logged reveal
+        $full = $this->input()->string('mode') === 'full';
+        $player = $this->input()->int('player');
+        if ($full && ($refused = $this->fullModeGate($player)) !== null) {
+            return $refused;
+        }
+
+        $filter = $this->messageFilter($type, $this->dateFilter($dateStart, $dateEnd), $sender, $receiver, $full ? $player : 0);
 
         $MessageCount = $this->countMessages($filter, $sender, $receiver);
 
@@ -72,6 +82,88 @@ class MessageListController extends AbstractAdminController
             'sender'      => $sender,
             'receiver'    => $receiver,
             'Selected'    => 0,
+            'full'        => $full,
+            'player'      => $player,
+            'locked'      => false,
+            'isAdmin'     => (int) $this->state->USER['authlevel'] === AuthLevel::Admin->value,
+        ]);
+    }
+
+    /**
+     * POST target (player id), reason, ref_type, ref_id: opens the full message browser for one player for 30 minutes
+     * (admins only; reason of 10 characters or a reference of the player, written to the admin audit).
+     */
+    #[GameRoute('admin', 'admin/messages/reveal', 'messageList', 'reveal', ['POST'])]
+    public function reveal(): Response
+    {
+        $target = $this->input()->int('target');
+        $exists = $this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `id` = :id AND `universe` = :uni;', [
+            ':id'  => $target,
+            ':uni' => $this->universe()->getEmulated(),
+        ], 'id');
+        if ((int) $this->state->USER['authlevel'] !== AuthLevel::Admin->value || empty($exists) || !$this->mayActOn($target, true)) {
+            return $this->denyResponse();
+        }
+        $result = $this->sensitiveAccess()->requireReason(
+            SensitiveAccess::TYPE_MESSAGES,
+            $target,
+            (string) $this->input()->rawString('reason'),
+            $this->input()->string('ref_type'),
+            $this->input()->int('ref_id'),
+        );
+        if (!$result['ok']) {
+            return $this->messageResponse($this->state->LNG[$result['error']], $this->router->generate('admin_message_list_show', ['mode' => 'full']));
+        }
+
+        return $this->redirectToRoute('admin_message_list_show', [
+            'mode'   => 'full',
+            'player' => $target,
+        ]);
+    }
+
+    /**
+     * Gate of the full mode: admins only (403), a live reveal grant for the player (else the reveal form); a pass writes
+     * one audit row per read.
+     *
+     * @return Response|null the refusal, null when the read may go on
+     */
+    private function fullModeGate(int $player): ?Response
+    {
+        if ((int) $this->state->USER['authlevel'] !== AuthLevel::Admin->value) {
+            return $this->denyResponse();
+        }
+        if (!$this->sensitiveAccess()->hasGrant(SensitiveAccess::TYPE_MESSAGES, $player)) {
+            return $this->lockedResponse($player);
+        }
+        $this->adminAudit()->record(AdminAudit::VIEW_MESSAGES, $player, [
+            'page'     => $this->input()->int('side', 1),
+            'type'     => $this->input()->int('type', MessageType::All->value),
+            'sender'   => $this->input()->string('sender', '', UTF8_SUPPORT),
+            'receiver' => $this->input()->string('receiver', '', UTF8_SUPPORT),
+        ]);
+
+        return null;
+    }
+
+    /** The full mode without a live grant: only the reveal form is shown. */
+    private function lockedResponse(int $player): Response
+    {
+        return $this->render('admin/MessageList.html.twig', [
+            'categories'  => [],
+            'maxPage'     => 1,
+            'page'        => 1,
+            'messageList' => [],
+            'type'        => MessageType::All->value,
+            'dateStart'   => [],
+            'dateEnd'     => [],
+            'sender'      => '',
+            'receiver'    => '',
+            'Selected'    => 0,
+            'full'        => true,
+            'player'      => $player,
+            'locked'      => true,
+            'isAdmin'     => true,
+            'refs'        => $player > 0 ? $this->sensitiveAccess()->references($player) : [],
         ]);
     }
 
@@ -111,9 +203,10 @@ class MessageListController extends AbstractAdminController
      * @param array<mixed> $dateFilter
      * @return \Closure(QueryBuilder): QueryBuilder
      */
-    private function messageFilter(mixed $type, ?array $dateFilter, mixed $sender, mixed $receiver): \Closure
+    private function messageFilter(mixed $type, ?array $dateFilter, mixed $sender, mixed $receiver, int $player = 0): \Closure
     {
-        $filter = function (QueryBuilder $qb) use ($type, $dateFilter, $sender, $receiver): QueryBuilder {
+        $filter = function (QueryBuilder $qb) use ($type, $dateFilter, $sender, $receiver, $player): QueryBuilder {
+            $this->scopeCondition($qb, $player);
             if ($type != MessageType::All->value) {
                 $qb->andWhere('m.`message_type` = :type')->setParameter('type', $type);
             }
@@ -144,6 +237,26 @@ class MessageListController extends AbstractAdminController
         };
 
         return $filter;
+    }
+
+    /**
+     * Scope of the list: the messages of one player in the full mode, otherwise only the messages that belong to an open
+     * case, i.e. the two parties are the pair of an open abuse review or one of them owns a ticket that is not closed.
+     */
+    private function scopeCondition(QueryBuilder $qb, int $player): void
+    {
+        if ($player > 0) {
+            $qb->andWhere('(um.`user_id` = :scopePlayer OR m.`message_sender` = :scopePlayer)')->setParameter('scopePlayer', $player);
+
+            return;
+        }
+        $reviews = $this->db->table('ABUSE_REVIEWS');
+        $tickets = $this->db->table('TICKETS');
+        $qb->andWhere(
+            "(EXISTS (SELECT 1 FROM $reviews ar WHERE ar.`status` = 'open' AND ar.`universe` = m.`message_universe`
+                AND ((ar.`user_a` = um.`user_id` AND ar.`user_b` = m.`message_sender`) OR (ar.`user_b` = um.`user_id` AND ar.`user_a` = m.`message_sender`)))
+            OR EXISTS (SELECT 1 FROM $tickets t WHERE t.`status` <> 2 AND t.`ownerID` IN (um.`user_id`, m.`message_sender`)))",
+        );
     }
 
     /**

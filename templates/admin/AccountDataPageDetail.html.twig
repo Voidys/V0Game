@@ -121,6 +121,10 @@
     </section>
   </div>
 
+  {% if not ipRevealed %}
+    {% include 'admin/SensitiveReveal.html.twig' with {action: path('admin_account_data_reveal', {id_u: id}), title: LNG.acc_reveal_ip_title, hint: LNG.acc_reveal_ip_hint, targetId: id, refs: ipRefs} only %}
+  {% endif %}
+
   <section class="card card--flush" id="ac-ranking">
     <header class="card__head"><h2 class="card__title">{{ icon('chart-column') }}{{ LNG.ac_user_ranking }}</h2></header>
     <div class="table-wrap">

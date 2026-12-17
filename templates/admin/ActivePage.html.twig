@@ -26,7 +26,8 @@
               <td>{{ account.accountname }}</td>
               <td class="nowrap">{{ account.date }}</td>
               <td>{{ account.email }}</td>
-              <td class="mono">{{ account.ip }}</td>
+              <td class="mono">{{ account.ip }}{% if not account.revealed and account.ip %}
+                <form action="{{ path('admin_active_reveal') }}" method="post" class="toolbar toolbar--fit">{{ csrf_field() }}<input type="hidden" name="id" value="{{ account.validationID }}"><input type="text" name="reason" minlength="10" maxlength="200" placeholder="{{ LNG.acc_reason_placeholder|e('html_attr') }}" aria-label="{{ LNG.acc_reason|e('html_attr') }}" required><button type="submit" class="btn--small">{{ icon('eye') }}{{ LNG.acc_reveal }}</button></form>{% endif %}</td>
               <td class="actions">
                 <a href="#" class="button btn--small" data-validation-id="{{ account.validationID }}" data-activate-url="{{ path('admin_active_activate') }}">{{ icon('user-check') }}{{ LNG.ap_aktivieren }}</a>
                 <a data-method="post" href="{{ path('admin_active_delete', {id: account.validationID}) }}" class="button btn--small btn--danger" title="{{ LNG.ap_del }}" data-confirm-danger data-confirm="{{ (LNG.ap_sicher ~ account.accountname ~ ' ' ~ LNG.ap_entfernen)|e('html_attr') }}" aria-label="{{ LNG.ap_del }}">{{ icon('trash-2') }}</a>

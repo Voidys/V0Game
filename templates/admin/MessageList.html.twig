@@ -17,8 +17,19 @@
 {% endmacro %}
 {% import _self as ui %}
 {% set cols = Selected == 100 ? 6 : 5 %}
+<div class="stack">
+  <nav class="toolbar" aria-label="{{ LNG.acc_msg_mode }}">
+    <a class="button btn--small{{ not full ? ' btn--primary' : '' }}" href="{{ path('admin_message_list_show') }}">{{ LNG.acc_msg_mode_reported }}</a>
+    {% if isAdmin %}<a class="button btn--small{{ full ? ' btn--primary' : '' }}" href="{{ path('admin_message_list_show', {mode: 'full'}) }}">{{ LNG.acc_msg_mode_full }}</a>{% endif %}
+    <span class="muted small">{{ full ? LNG.acc_msg_full_hint : LNG.acc_msg_reported_hint }}</span>
+  </nav>
+{% if locked %}
+  {% include 'admin/SensitiveReveal.html.twig' with {action: path('admin_message_list_reveal'), title: LNG.acc_reveal_msg_title, hint: LNG.acc_reveal_msg_hint, targetInput: true, refs: refs|default([]), targetId: player} only %}
+</div>
+{% else %}
 <form action="{{ path('admin_message_list_show') }}" method="get" id="form" class="stack">
   <input type="hidden" name="side" value="{{ page }}" id="side">
+  {% if full %}<input type="hidden" name="mode" value="full"><input type="hidden" name="player" value="{{ player }}">{% endif %}
   <section class="card">
     <div class="card__body">
       <div class="toolbar">
@@ -98,5 +109,7 @@
     {% endif %}
   </section>
 </form>
+</div>
+{% endif %}
 <script type="module" src="./scripts/admin/messageList.js?v={{ asset_version }}"></script>
 {% include 'admin/overall_footer.html.twig' %}

@@ -714,6 +714,8 @@ class SearchController extends AbstractAdminController
                 $WhileResult['onlinetime'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $WhileResult['onlinetime'], $USER['timezone']);
             }
             $WhileResult['register_time'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $WhileResult['register_time'], $USER['timezone']);
+            // raw IPs only after a logged reveal (account data page)
+            $WhileResult['user_lastip'] = $this->sensitiveAccess()->ipFor((int) $WhileResult['id'], (string) $WhileResult['user_lastip']);
             $WhileResult['authlevel'] = $LNG['se_rank'][$WhileResult['authlevel']];
             $WhileResult['bana'] = $WhileResult['bana'] == '1' ? $banned : $no;
             $WhileResult['urlaubs_modus'] = $WhileResult['urlaubs_modus'] == '1' ? $vacation : $no;

@@ -37,6 +37,10 @@
     {{ a.userlist(LNG, LNG.an_analyzed_list, 'userban', 'analyse_name', UserSelect.ListBan, 'order2', 'analysedUsersSubmit', LNG.an_btn_disable, LNG.an_total_analyzed, bancount, bo_select_title, path('admin_analytics_untrack')) }}
   </div>
 
+  {% if trackedPlayers|length > 0 %}
+    {% include 'admin/SensitiveReveal.html.twig' with {action: path('admin_analytics_reveal'), title: LNG.acc_reveal_log_title, hint: LNG.acc_reveal_log_hint, targetOptions: trackedPlayers} only %}
+  {% endif %}
+
   <section class="card card--flush">
     <header class="card__head">
       <h2 class="card__title">{{ icon('activity') }}{{ LNG.adm_analytics }} <span class="badge badge--muted">{{ total }}</span></h2>
@@ -85,7 +89,7 @@
     </footer>
     {% endif %}
     {% else %}
-    <div class="card__body"><div class="empty">{{ icon('activity') }}<p>{{ LNG.adm_c_no_results }}</p></div></div>
+    <div class="card__body"><div class="empty">{{ icon('activity') }}<p>{{ granted|length > 0 ? LNG.adm_c_no_results : LNG.acc_log_locked }}</p></div></div>
     {% endif %}
   </section>
 </div>

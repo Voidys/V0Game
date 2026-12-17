@@ -1,0 +1,43 @@
+{# Reveal form of a sensitive view: reason (min 10 characters) or a reference of the player. Params: action, title, hint, targetId or targetOptions ([{id, name}]), refs ([{type, id}]), hidden (name => value) #}
+<form action="{{ action }}" method="post" class="card">
+  {{ csrf_field() }}
+  {% for name, value in hidden|default({}) %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+  <header class="card__head"><h2 class="card__title">{{ icon('eye') }}{{ title }}</h2></header>
+  <div class="card__body form-grid">
+    <p class="muted small">{{ hint }}</p>
+    {% if targetOptions is defined %}
+    <div class="field-row">
+      <label for="acc-target">{{ LNG.acc_player }}</label>
+      <div class="field-control">
+        <select id="acc-target" name="target" required>
+          {% for o in targetOptions %}<option value="{{ o.id }}">{{ o.name }} (ID: {{ o.id }})</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+    {% elseif targetInput|default(false) %}
+    <div class="field-row">
+      <label for="acc-target">{{ LNG.acc_player_id }}</label>
+      <div class="field-control"><input id="acc-target" type="number" name="target" min="1" value="{{ targetId|default(0) > 0 ? targetId : '' }}" required></div>
+    </div>
+    {% else %}
+    <input type="hidden" name="target" value="{{ targetId }}">
+    {% endif %}
+    <div class="field-row">
+      <label for="acc-reason">{{ LNG.acc_reason }}</label>
+      <div class="field-control"><input id="acc-reason" type="text" name="reason" maxlength="200" minlength="10" placeholder="{{ LNG.acc_reason_placeholder }}"></div>
+    </div>
+    <div class="toolbar toolbar--fit">
+      <div class="field field--md"><label for="acc-ref-type">{{ LNG.acc_reference }}</label>
+        <select id="acc-ref-type" name="ref_type">
+          <option value="">{{ LNG.acc_ref_none }}</option>
+          {% for r in ['review', 'ticket', 'sanction'] %}<option value="{{ r }}">{{ attribute(LNG, 'acc_ref_' ~ r) }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field field--sm"><label for="acc-ref-id">{{ LNG.acc_reference_id }}</label><input id="acc-ref-id" type="number" name="ref_id" min="1"></div>
+      <button type="submit" class="btn--primary">{{ icon('eye') }}{{ LNG.acc_reveal }}</button>
+    </div>
+    {% if refs|default([])|length > 0 %}
+    <p class="muted small">{{ LNG.acc_refs_available }}: {% for r in refs %}{{ attribute(LNG, 'acc_ref_' ~ r.type) }} #{{ r.id }}{{ not loop.last ? ', ' : '' }}{% endfor %}</p>
+    {% endif %}
+  </div>
+</form>

@@ -17,6 +17,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Game\Admin\SensitiveAccess;
 use App\Game\Enum\PlanetType;
 use App\Routing\GameRoute;
 use App\Game\Core\Universe;
@@ -52,6 +53,47 @@ class AccountDataController extends AbstractAdminController
     }
 
     /**
+     * POST target, reason, ref_type, ref_id: reveals the raw IPs of the player for 30 minutes (reason of 10 characters or
+     * a reference of the player, written to the admin audit), then shows the detail page again.
+     */
+    #[GameRoute('admin', 'admin/accounts/{id_u}/reveal', 'accountData', 'reveal', ['POST'], ['id_u' => '\d+'])]
+    public function reveal(): Response
+    {
+        $id = $this->input()->int('id_u');
+        if ($this->visibleLevel($id) === null) {
+            return $this->denyResponse();
+        }
+        $result = $this->sensitiveAccess()->requireReason(
+            SensitiveAccess::TYPE_IP,
+            $id,
+            (string) $this->input()->rawString('reason'),
+            $this->input()->string('ref_type'),
+            $this->input()->int('ref_id'),
+        );
+        if (!$result['ok']) {
+            return $this->messageResponse($this->state->LNG[$result['error']], $this->router->generate('admin_account_data_detail', ['id_u' => $id]));
+        }
+
+        return $this->redirectToRoute('admin_account_data_detail', ['id_u' => $id]);
+    }
+
+    /** Authlevel of a player of the emulated universe the acting admin may see (own level or lower), null otherwise. */
+    private function visibleLevel(int $id): ?int
+    {
+        $level = $this->db->selectSingle(
+            'SELECT `authlevel` FROM %%USERS%% WHERE `id` = :id AND `universe` = :universe AND `authlevel` <= :level;',
+            [
+                ':id'       => $id,
+                ':universe' => $this->universe()->getEmulated(),
+                ':level'    => $this->state->USER['authlevel'],
+            ],
+            'authlevel',
+        );
+
+        return $level === null || $level === false ? null : (int) $level;
+    }
+
+    /**
      * Detail page of one player: collects the template variables of the sections (account, ban, statistics, alliance,
      * planets) in the order the queries always ran and renders them. An unknown id ends in a message.
      */
@@ -81,6 +123,8 @@ class AccountDataController extends AbstractAdminController
             'canedit'            => $this->viewHelpers()->allowedTo('ShowQuickEditorPage'),
             'canAccountOverview' => $this->viewHelpers()->allowedTo('ShowAccountOverviewPage'),
             'ipcheck'            => $LNG['one_is_yes_1'],
+            'ipRevealed'         => $this->sensitiveAccess()->hasGrant(SensitiveAccess::TYPE_IP, (int) $id_u),
+            'ipRefs'             => $this->sensitiveAccess()->references((int) $id_u),
             'Metal'              => $LNG['tech'][901],
             'Crystal'            => $LNG['tech'][902],
             'Deuterium'          => $LNG['tech'][903],
@@ -142,8 +186,8 @@ class AccountDataController extends AbstractAdminController
         $accountname = $UserQuery['accountname'];
         $id = $UserQuery['id'];
         $nombre = $UserQuery['username'];
-        $ip = $UserQuery['ip_at_reg'];
-        $ip2 = $UserQuery['user_lastip'];
+        $ip = $this->sensitiveAccess()->ipFor((int) $UserQuery['id'], (string) $UserQuery['ip_at_reg']);
+        $ip2 = $this->sensitiveAccess()->ipFor((int) $UserQuery['id'], (string) $UserQuery['user_lastip']);
         $id_p = $UserQuery['id_planet'];
         $g = $UserQuery['galaxy'];
         $s = $UserQuery['system'];

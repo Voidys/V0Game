@@ -18,6 +18,7 @@
 namespace App\Controller\Admin;
 
 use App\Controller\Shared\ActivatesPendingAccounts;
+use App\Game\Admin\SensitiveAccess;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -61,6 +62,26 @@ class ActiveController extends AbstractAdminController
     }
 
     /**
+     * POST id (validation id), reason: reveals the raw IP of one pending activation for 30 minutes (reason of 10
+     * characters; audited as reveal_ip with target 0 and the activation id in the details), then shows the list.
+     */
+    #[GameRoute('admin', 'admin/active/reveal', 'active', 'reveal', ['POST'])]
+    public function reveal(): Response
+    {
+        $id = $this->input()->int('id');
+        $exists = $this->db->selectSingle('SELECT `validationID` FROM %%ACCOUNTS_VALID%% WHERE `validationID` = :id;', [':id' => $id], 'validationID');
+        if (empty($exists)) {
+            return $this->denyResponse();
+        }
+        $result = $this->sensitiveAccess()->requireReason(SensitiveAccess::TYPE_VALID_IP, $id, (string) $this->input()->rawString('reason'));
+        if (!$result['ok']) {
+            return $this->messageResponse($this->state->LNG[$result['error']], $this->router->generate('admin_active_show'));
+        }
+
+        return $this->redirectToRoute('admin_active_show');
+    }
+
+    /**
      * Pending (not yet verified) registrations from ACCOUNTS_VALID with their registration date in the admin's timezone.
      */
     #[GameRoute('admin', 'admin/active', 'active')]
@@ -74,6 +95,8 @@ class ActiveController extends AbstractAdminController
         $accounts = $db->select($sql);
         foreach ($accounts as &$account) {
             $account['date'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $account['date'], $USER['timezone']);
+            $account['revealed'] = $this->sensitiveAccess()->hasGrant(SensitiveAccess::TYPE_VALID_IP, (int) $account['validationID']);
+            $account['ip'] = $account['revealed'] ? $account['ip'] : $this->sensitiveAccess()->maskIp((string) $account['ip']);
         }
 
         return $this->render('admin/ActivePage.html.twig', [
