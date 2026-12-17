@@ -127,6 +127,12 @@ class BuddyListController extends AbstractGameController
         if ($id == $USER['id']) {
             return $this->messageResponse($LNG['bu_cannot_request_yourself']);
         }
+        if ($this->state->sitting !== null || $this->sittings()->interactionBlocked((int) $USER['id'], $id, $this->state->runtime->timestamp)) {
+            return $this->messageResponse($LNG['sit_blocked_message']);
+        }
+        if (($restricted = $this->sanctionGuard()->refusal((int) $USER['id'], \App\Game\Sanctions\Sanction::RESTRICT_MESSAGES)) !== null) {
+            return $this->messageResponse($restricted);
+        }
         $blocked = $this->playerLookup()->get_block_status($USER['id'], $id);
         $blockedInverted = $this->playerLookup()->get_block_status($id, $USER['id']);
         if ($blocked['block_dm'] == 1 || $blockedInverted['block_dm'] == 1) {

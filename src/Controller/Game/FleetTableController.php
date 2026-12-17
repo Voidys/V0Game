@@ -260,6 +260,12 @@ class FleetTableController extends AbstractGameController
         if (count($invitedUsers) > self::MAX_ACS_INVITEES) {
             return $LNG['fl_acs_full'];
         }
+        if ($this->state->sitting !== null || $this->sittings()->interactionBlocked((int) $USER['id'], $newUserID, $this->state->runtime->timestamp)) {
+            return $LNG['sit_blocked_message'];
+        }
+        if (($restricted = $this->sanctionGuard()->refusal((int) $USER['id'], \App\Game\Sanctions\Sanction::RESTRICT_MESSAGES)) !== null) {
+            return $restricted;
+        }
         if (!$this->rateLimits->allowPrivateMessage((int) $USER['id'])) {
             return $LNG['mg_rate_limited'];
         }

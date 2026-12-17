@@ -150,6 +150,13 @@ class FleetMissileController extends AbstractGameController
             $error = $LNG['fl_in_vacation_player'];
         }
 
+        if (
+            $this->state->sitting !== null
+            || $this->sittings()->interactionBlocked((int) $this->state->USER['id'], (int) $target['id_owner'], $this->state->runtime->timestamp)
+        ) {
+            $error = $LNG['sit_blocked_fleet'];
+        }
+
         if ($error == "" && $target['id_owner'] == $this->state->USER['id']) {
             $error = $LNG['ma_own_planet'];
         }

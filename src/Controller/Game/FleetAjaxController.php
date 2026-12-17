@@ -114,6 +114,13 @@ class FleetAjaxController extends AbstractGameController
             $this->sendData(601, $LNG['fa_planet_not_exist']);
         }
 
+        if (
+            $this->state->sitting !== null
+            || $this->sittings()->interactionBlocked((int) $this->state->USER['id'], (int) ($targetData['id_owner'] ?? 0), $this->state->runtime->timestamp)
+        ) {
+            $this->sendData(619, $LNG['sit_blocked_fleet']);
+        }
+
         if ($targetMission == Mission::Spy->value || $targetMission == Mission::Missile->value) {
             $this->checkAttackRestrictions($targetMission, $targetData, $confirmed);
         }
@@ -502,7 +509,9 @@ class FleetAjaxController extends AbstractGameController
 
         $this->sendShortcutFleet($fleetArray, $targetMission, $planetID, $targetData, $fleetResource, [$fleetStartTime, $fleetStayTime, $fleetEndTime], $consumption);
         // spying (or any aggressive shortcut) ends the returning-player protection of the sender
-        $this->returningPlayers()->endProtection((int) $this->state->USER['universe'], (int) $this->state->USER['id']);
+        if (in_array((int) $targetMission, \App\Game\Engagement\Returning\ReturningPlayers::AGGRESSIVE, true)) {
+            $this->returningPlayers()->endProtection((int) $this->state->USER['universe'], (int) $this->state->USER['id']);
+        }
 
         $this->sendData(600, $this->sendingMessage($fleetArray, $targetData, $shipID));
     }
