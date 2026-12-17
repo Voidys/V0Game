@@ -14,7 +14,7 @@
   {% for multiID, multiEntry in multiGroups %}
     <section class="card card--flush {% if multiEntry.allAllowed %}allAllowed{% endif %} {% if multiEntry.allBanned %}allBanned{% endif %} {% if multiEntry.allAllowed or multiEntry.allBanned %}hidden{% endif %}">
       <header class="card__head">
-        <h2 class="card__title">{{ icon('network') }}<span class="mono">{{ multiEntry.multi_ip }}</span></h2>
+        <h2 class="card__title">{{ icon('network') }}<span>{{ LNG.pip_same_connection }}</span> <span class="mono muted">{{ multiEntry.fingerprint ?: '-' }}</span>{% if multiEntry.hosting %} <span class="badge badge--muted">{{ LNG.pip_hosting }}</span>{% endif %}</h2>
         <div class="card__actions">
           <span class="muted small">{{ multiEntry.lastActivity }}</span>
           <span class="badge badge--muted">{{ multiEntry.users|length }}</span>
@@ -55,7 +55,7 @@
                 <td>{{ User.email }}</td>
                 <td class="nowrap">{{ User.register_time }}</td>
                 <td class="nowrap">{{ User.onlinetime }}</td>
-                <td class="mono">{{ User.user_lastip }}</td>
+                <td>{% if User.link == 'connection' %}{{ LNG.pip_same_connection }}{% elseif User.link == 'network' %}{{ LNG.pip_same_network }}{% else %}<span class="muted">{{ LNG.pip_other }}</span>{% endif %} <span class="mono muted">{{ User.fingerprint ?: '-' }}</span></td>
                 <td class="nowrap">{{ User.lastActivity }}</td>
               </tr>
               {% endfor %}

@@ -3,7 +3,7 @@
 namespace App\Game\Core;
 
 /**
- * Collusion check between two accounts: same last IP, same multi group (MULTI_TO_USERS), same device (USER_DEVICES) and, optionally, the social
+ * Collusion check between two accounts: same pseudonymous IP hash (users.user_ip_hash), same multi group (MULTI_TO_USERS), same device (USER_DEVICES) and, optionally, the social
  * links same alliance and buddies. Used by the rebuild protection and the bash war exemption.
  *
  * Collaborators: Database (USERS, MULTI_TO_USERS, USER_DEVICES, BUDDY).
@@ -24,7 +24,7 @@ class AccountLinks
         }
 
         $users = [];
-        foreach ($this->db->select('SELECT `id`, `user_lastip`, `ally_id` FROM %%USERS%% WHERE `id` IN (:a, :b);', [
+        foreach ($this->db->select('SELECT `id`, `user_ip_hash`, `user_ip_epoch`, `ally_id` FROM %%USERS%% WHERE `id` IN (:a, :b);', [
             ':a' => $a,
             ':b' => $b,
         ]) as $row) {
@@ -34,8 +34,9 @@ class AccountLinks
             return false;
         }
 
-        $ip = (string) $users[$a]['user_lastip'];
-        if ($ip !== '' && $ip === (string) $users[$b]['user_lastip']) {
+        // same connection: same pseudonymous IP hash made in the same pepper epoch (never the raw address)
+        $ip = (string) $users[$a]['user_ip_hash'];
+        if ($ip !== '' && $ip === (string) $users[$b]['user_ip_hash'] && $users[$a]['user_ip_epoch'] == $users[$b]['user_ip_epoch']) {
             return true;
         }
 

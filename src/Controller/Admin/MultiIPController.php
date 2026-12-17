@@ -88,6 +88,28 @@ class MultiIPController extends AbstractAdminController
     }
 
     /**
+     * Replaces the player's hash columns by `link` (connection|network|other: how the player's last address relates to
+     * the group's, compared by hash within the same epoch) and a short `fingerprint`; the raw address is not shown here.
+     *
+     * @param array<string, mixed> $user the user row with user_ip_hash, user_net_hash, user_ip_epoch
+     * @param array<string, mixed> $group the `multi` row
+     * @return array<string, mixed>
+     */
+    private function pseudonymousLink(array $user, array $group): array
+    {
+        $sameEpoch = $group['ip_hash'] !== '' && (int) $user['user_ip_epoch'] === (int) $group['ip_epoch'];
+        $user['link'] = match (true) {
+            $sameEpoch && $user['user_ip_hash'] === $group['ip_hash']   => 'connection',
+            $sameEpoch && $user['user_net_hash'] === $group['net_hash'] => 'network',
+            default                                                     => 'other',
+        };
+        $user['fingerprint'] = substr((string) $user['user_ip_hash'], 0, 8);
+        unset($user['user_ip_hash'], $user['user_net_hash']);
+
+        return $user;
+    }
+
+    /**
      * The IP groups of the emulated universe that still have users: IP, last activity and per user the dates, mail and
      * flags; `allAllowed` / `allBanned` summarize the group.
      *
@@ -102,7 +124,7 @@ class MultiIPController extends AbstractAdminController
         $multis = $db->select($sql, [':universe' => $this->universe()->getEmulated()]);
         $IPs = [];
         foreach ($multis as $multiEntry) {
-            $sql = "SELECT u.`id`, u.`username`, a.`email`, u.`register_time`, u.`onlinetime`, u.`user_lastip`, mu.`lastActivity`, mu.`allowed`, u.`bana`
+            $sql = "SELECT u.`id`, u.`username`, a.`email`, u.`register_time`, u.`onlinetime`, u.`user_ip_hash`, u.`user_net_hash`, u.`user_ip_epoch`, mu.`lastActivity`, mu.`allowed`, u.`bana`
             FROM %%USERS%% AS u
             JOIN %%MULTI_TO_USERS%% AS mu ON mu.userID = u.id
             JOIN %%ACCOUNTS_TO_USERS%% AS atu ON atu.user_id = u.id
@@ -117,7 +139,8 @@ class MultiIPController extends AbstractAdminController
             }
 
             $IPs[$multiEntry['multiID']] = [];
-            $IPs[$multiEntry['multiID']]['multi_ip'] = $multiEntry['multi_ip'];
+            $IPs[$multiEntry['multiID']]['fingerprint'] = substr((string) $multiEntry['ip_hash'], 0, 8);
+            $IPs[$multiEntry['multiID']]['hosting'] = (int) $multiEntry['hosting'] === 1;
             $IPs[$multiEntry['multiID']]['lastActivity'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $multiEntry['lastActivity']);
             $IPs[$multiEntry['multiID']]['allowed'] = $multiEntry['allowed'];
             $IPs[$multiEntry['multiID']]['allAllowed'] = $multiEntry['allowed'];
@@ -129,6 +152,7 @@ class MultiIPController extends AbstractAdminController
                 $multiUser['onlinetime'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $multiUser['onlinetime']);
                 $multiUser['lastActivity'] = $this->viewHelpers()->formatDate($LNG['php_tdformat'], $multiUser['lastActivity']);
 
+                $multiUser = $this->pseudonymousLink($multiUser, $multiEntry);
                 $IPs[$multiEntry['multiID']]['allAllowed'] &= $multiUser['allowed'] == 1;
                 $IPs[$multiEntry['multiID']]['allBanned'] &= $multiUser['bana'] == 1;
                 $IPs[$multiEntry['multiID']]['users'][$multiUser['id']] = $multiUser;

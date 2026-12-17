@@ -18,9 +18,10 @@ use App\Game\Model\ElementCatalog;
  * (marketplace.metDeutRatio / crysDeutRatio, defaults 3.0 and 2.0): 1 metal = 1, 1 crystal = metDeut / crysDeut,
  * 1 deuterium = metDeut. With the defaults that is 1 : 1.5 : 3.
  *
- * Linked accounts: two players count as linked when they share the same non-empty users.user_lastip or a multi group
- * (multi_to_users); a group both players were marked as known/allowed in is reported as "known". A shared /24 IPv4 (or
- * /64 IPv6) prefix of user_lastip with different addresses is only a weaker "same subnet" marker (`subnet`).
+ * Linked accounts: two players count as linked when they share the same pseudonymous connection hash (users.user_ip_hash, same pepper epoch, see IpPseudonymizer) or a multi
+ * group (multi_to_users); a group both players were marked as known/allowed in is reported as "known". The same /24 IPv4
+ * (or /64 IPv6) network hash (user_net_hash) with different connections is only a weaker "same subnet" marker (`subnet`).
+ * The VPN / hosting flag was evaluated against the raw address when the session was saved (users.user_ip_hosting).
  *
  * Device marker (`device`): the two players share a device_hash in USER_DEVICES (strong, like the IP); without that table
  * there is no device data and the flag stays off.
@@ -67,7 +68,6 @@ final class AbuseReportQuery
     public function __construct(
         private readonly Database        $db,
         private readonly ?ElementCatalog $elements = null,
-        private readonly HostingRanges   $hosting  = new HostingRanges(),
     ) {}
 
     /**
@@ -490,7 +490,7 @@ final class AbuseReportQuery
      * Loads names, last IPs, multi groups and device hashes of the given users for compare().
      *
      * @param list<int> $ids
-     * @return array{names: array<int, string>, ips: array<int, string>, groups: array<int, array<int, bool>>, devices: array<int, array<string, true>>} multi groups per user (id => allowed), device hashes per user
+     * @return array{names: array<int, string>, ips: array<int, string>, nets: array<int, string>, hosting: array<int, bool>, groups: array<int, array<int, bool>>, devices: array<int, array<string, true>>} multi groups per user (id => allowed), device hashes per user
      */
     private function linkData(array $ids, int $universe): array
     {
@@ -498,6 +498,8 @@ final class AbuseReportQuery
         $data = [
             'names'   => [],
             'ips'     => [],
+            'nets'    => [],
+            'hosting' => [],
             'groups'  => [],
             'devices' => [],
         ];
@@ -506,9 +508,13 @@ final class AbuseReportQuery
         }
 
         $in = implode(',', $ids);
-        foreach ($this->db->select("SELECT `id`, `username`, `user_lastip` FROM %%USERS%% WHERE `id` IN ($in);") as $row) {
+        foreach ($this->db->select("SELECT `id`, `username`, `user_ip_hash`, `user_net_hash`, `user_ip_epoch`, `user_ip_hosting` FROM %%USERS%% WHERE `id` IN ($in);") as $row) {
             $data['names'][(int) $row['id']] = (string) $row['username'];
-            $data['ips'][(int) $row['id']] = (string) $row['user_lastip'];
+            // the pepper epoch is part of the key: hashes of different epochs never match
+            $epoch = (int) $row['user_ip_epoch'];
+            $data['ips'][(int) $row['id']] = $row['user_ip_hash'] === '' ? '' : $epoch . ':' . $row['user_ip_hash'];
+            $data['nets'][(int) $row['id']] = $row['user_net_hash'] === '' ? '' : $epoch . ':' . $row['user_net_hash'];
+            $data['hosting'][(int) $row['id']] = (int) $row['user_ip_hosting'] === 1;
         }
         foreach ($this->db->select(
             "SELECT mu.`userID`, mu.`multiID`, mu.`allowed` FROM %%MULTI_TO_USERS%% mu JOIN %%MULTI%% m ON m.`multiID` = mu.`multiID`
@@ -530,7 +536,7 @@ final class AbuseReportQuery
     /**
      * Checks which links (same IP, subnet, multi group, device) two users share, using the linkData() result.
      *
-     * @param array{names: array<int, string>, ips: array<int, string>, groups: array<int, array<int, bool>>, devices: array<int, array<string, true>>} $links
+     * @param array{names: array<int, string>, ips: array<int, string>, nets: array<int, string>, hosting: array<int, bool>, groups: array<int, array<int, bool>>, devices: array<int, array<string, true>>} $links
      * @return array{ip: bool, subnet: bool, multi: bool, multiKnown: bool, device: bool, hosting: bool}
      */
     private function compare(array $links, int $a, int $b): array
@@ -538,8 +544,8 @@ final class AbuseReportQuery
         $ipA = $links['ips'][$a] ?? '';
         $ipB = $links['ips'][$b] ?? '';
         $ip = $ipA !== '' && $ipA === $ipB;
-        $prefix = $this->subnetPrefix($ipA);
-        $subnet = !$ip && $prefix !== '' && $prefix === $this->subnetPrefix($ipB);
+        $netA = $links['nets'][$a] ?? '';
+        $subnet = !$ip && $netA !== '' && $netA === ($links['nets'][$b] ?? '');
         $shared = array_intersect_key($links['groups'][$a] ?? [], $links['groups'][$b] ?? []);
         $known = $shared !== [];
         foreach (array_keys($shared) as $multiId) {
@@ -549,7 +555,9 @@ final class AbuseReportQuery
         $device = array_intersect_key($links['devices'][$a] ?? [], $links['devices'][$b] ?? []) !== [];
 
         // a shared address (or both subnet members) inside a VPN / hosting range is only weak evidence
-        $hosting = ($ip && $this->hosting->contains($ipA)) || ($subnet && $this->hosting->contains($ipA) && $this->hosting->contains($ipB));
+        // (the flag was evaluated against the raw address when the session was saved)
+        $hostingA = $links['hosting'][$a] ?? false;
+        $hosting = ($ip || $subnet) && $hostingA && ($links['hosting'][$b] ?? false);
 
         return [
             'ip'         => $ip,
@@ -877,16 +885,5 @@ final class AbuseReportQuery
             'launches' => (int) $row['n'],
             'peak'     => $peak[(int) $row['owner']] ?? 0,
         ], $rows);
-    }
-
-    /** The /24 prefix of an IPv4 address or the /64 prefix of an IPv6 address as hex, '' when empty or not an address. */
-    private function subnetPrefix(string $ip): string
-    {
-        $packed = $ip === '' ? false : @inet_pton($ip);
-        if ($packed === false) {
-            return '';
-        }
-
-        return bin2hex(substr($packed, 0, strlen($packed) === 4 ? 3 : 8));
     }
 }

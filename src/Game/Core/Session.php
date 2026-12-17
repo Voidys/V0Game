@@ -39,6 +39,7 @@ class Session
     private ?SessionManager $manager = null;
     /** set by delete(): a destroyed session is not written back */
     private bool $destroyed = false;
+    private ?\App\Game\Privacy\IpPseudonymizer $pseudonymizer = null;
 
     /** @internal called by SessionManager */
     public function attach(SessionManager $manager, Database $db): static
@@ -249,16 +250,7 @@ class Session
 
         if ($this->data['userId'] != 0) {
             $this->noteReturn((int) $this->data['userId']);
-            $sql = 'UPDATE %%USERS%% SET
-            onlinetime	= :lastActivity,
-            user_lastip = :userAddress
-            WHERE id = :userId;';
-
-            $db->update($sql, [
-                ':userAddress'  => $userIpAddress,
-                ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
-                ':userId'       => $this->data['userId'],
-            ]);
+            $this->writeUserActivity($userIpAddress);
 
             // Remove multisessions
             if (PREVENT_MULTISESSIONS == true) {
@@ -388,6 +380,46 @@ class Session
         }
     }
 
+    /** Records online time, the last (raw, 90-day) address and its pseudonymous fingerprint on the user row. */
+    private function writeUserActivity(string $userIpAddress): void
+    {
+        $sql = 'UPDATE %%USERS%% SET
+        onlinetime	= :lastActivity,
+        user_lastip = :userAddress,
+        user_ip_hash = :ipHash,
+        user_net_hash = :netHash,
+        user_ip_epoch = :epoch,
+        user_ip_hosting = :hosting
+        WHERE id = :userId;';
+
+        $print = $this->ipFingerprint($userIpAddress);
+        $this->db->update($sql, [
+            ':userAddress'  => $userIpAddress,
+            ':ipHash'       => $print['ip_hash'],
+            ':netHash'      => $print['net_hash'],
+            ':epoch'        => $print['epoch'],
+            ':hosting'      => $print['hosting'],
+            ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
+            ':userId'       => $this->data['userId'],
+        ]);
+    }
+
+    /**
+     * The pseudonymous fingerprint of an address for the abuse tools: connection hash, network hash, pepper epoch and
+     * whether the address lies in a configured VPN / hosting range (evaluated here because it needs the raw address).
+     *
+     * @return array{ip_hash: string, net_hash: string, epoch: int, hosting: int}
+     */
+    private function ipFingerprint(string $ip): array
+    {
+        $this->pseudonymizer ??= new \App\Game\Privacy\IpPseudonymizer($this->db);
+        $print = $this->pseudonymizer->describe($ip);
+        $ranges = new \App\Game\Admin\AbuseReport\HostingRanges((string) ($this->manager->configs()->get((int) ($this->data['universe'] ?? ROOT_UNI))->sig_hosting_ranges ?? ''));
+        $print['hosting'] = $print['ip_hash'] !== '' && $ranges->contains($ip) ? 1 : 0;
+
+        return $print;
+    }
+
     private function getRequestPath()
     {
         return $this->manager->gameState()->runtime->httpRoot . (!empty($this->manager->gameState()->requestServer['QUERY_STRING']) ? '?' . $this->manager->gameState()->requestServer['QUERY_STRING'] : '');
@@ -403,15 +435,18 @@ class Session
 
         $db = $this->db;
         $userIpAddress = $this->manager->getClientIp();
-        if (isset($this->data['userId']) && $this->data['userId'] != 0 && isset($this->data['universe'])) {
-            // Check fpr MultiIP
+        $print = $this->ipFingerprint($userIpAddress);
+        if ($print['ip_hash'] !== '' && isset($this->data['userId']) && $this->data['userId'] != 0 && isset($this->data['universe'])) {
+            // Check fpr MultiIP (by the pseudonymous connection hash, never the raw address)
             $sql = "SELECT `id` FROM %%USERS%%
                 WHERE `onlinetime` > :lastActivity
-                AND `user_lastip` = :userAddress
+                AND `user_ip_hash` = :ipHash
+                AND `user_ip_epoch` = :epoch
                 AND `id` != :userId
                 AND `universe` = :universe;";
             $multis = $db->select($sql, [
-                ':userAddress'  => $userIpAddress,
+                ':ipHash'       => $print['ip_hash'],
+                ':epoch'        => $print['epoch'],
                 ':lastActivity' => $this->manager->gameState()->runtime->timestamp - TIME_24_HOURS,
                 ':userId'       => $this->data['userId'],
                 ':universe'     => $this->data['universe'],
@@ -421,11 +456,13 @@ class Session
                 $multis[] = ['id' => $this->data['userId']];
 
                 $sql = "SELECT * FROM %%MULTI%%
-                    WHERE `multi_ip` = :userAddress
+                    WHERE `ip_hash` = :ipHash
+                    AND `ip_epoch` = :epoch
                     AND `universe` = :universe;";
                 $multiEntry = $db->selectSingle($sql, [
-                    ':userAddress' => $userIpAddress,
-                    ':universe'    => $this->data['universe'],
+                    ':ipHash'   => $print['ip_hash'],
+                    ':epoch'    => $print['epoch'],
+                    ':universe' => $this->data['universe'],
                 ]);
 
                 if (empty($multiEntry)) {
@@ -433,9 +470,9 @@ class Session
                 }
 
                 if (empty($multiEntry)) {
-                    $this->createMultiGroup($multis, $userIpAddress);
+                    $this->createMultiGroup($multis, $print);
                 } else {
-                    $this->refreshMultiGroup($multiEntry, $multis, $userIpAddress);
+                    $this->refreshMultiGroup($multiEntry, $multis, $print);
                 }
             }
         }
@@ -473,20 +510,27 @@ class Session
     }
 
     /**
-     * Creates a new multi group for the ip (not allowed) with all the given users.
+     * Creates a new multi group for the connection (not allowed) with all the given users.
      *
      * @param list<array{id: int|string}> $multis the users that share the ip, including this session's user
+     * @param array{ip_hash: string, net_hash: string, epoch: int, hosting: int} $print pseudonymous fingerprint of the shared address
      */
-    private function createMultiGroup(array $multis, string $userIpAddress): void
+    private function createMultiGroup(array $multis, array $print): void
     {
         $db = $this->db;
         $sql = "INSERT INTO %%MULTI%% SET
-            `multi_ip` = :userAddress,
+            `ip_hash` = :ipHash,
+            `net_hash` = :netHash,
+            `ip_epoch` = :epoch,
+            `hosting` = :hosting,
             `lastActivity` = :lastActivity,
             `universe` = :universe,
             `allowed` = 0;";
         $db->insert($sql, [
-            ':userAddress'  => $userIpAddress,
+            ':ipHash'       => $print['ip_hash'],
+            ':netHash'      => $print['net_hash'],
+            ':epoch'        => $print['epoch'],
+            ':hosting'      => $print['hosting'],
             ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
             ':universe'     => $this->data['universe'],
         ]);
@@ -513,17 +557,24 @@ class Session
      *
      * @param array<string, mixed> $multiEntry the `multi` row
      * @param list<array{id: int|string}> $multis the users that share the ip, including this session's user
+     * @param array{ip_hash: string, net_hash: string, epoch: int, hosting: int} $print pseudonymous fingerprint of the shared address
      */
-    private function refreshMultiGroup(array $multiEntry, array $multis, string $userIpAddress): void
+    private function refreshMultiGroup(array $multiEntry, array $multis, array $print): void
     {
         $db = $this->db;
         $multiID = $multiEntry['multiID'];
         $sql = "UPDATE %%MULTI%% SET
-            `multi_ip` = :userAddress,
+            `ip_hash` = :ipHash,
+            `net_hash` = :netHash,
+            `ip_epoch` = :epoch,
+            `hosting` = :hosting,
             `lastActivity` = :lastActivity
             WHERE `multiID` = :multiID;";
         $db->update($sql, [
-            ':userAddress'  => $userIpAddress,
+            ':ipHash'       => $print['ip_hash'],
+            ':netHash'      => $print['net_hash'],
+            ':epoch'        => $print['epoch'],
+            ':hosting'      => $print['hosting'],
             ':lastActivity' => $this->manager->gameState()->runtime->timestamp,
             ':multiID'      => $multiID,
         ]);

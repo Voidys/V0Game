@@ -129,12 +129,12 @@ class DailyCronjob extends AbstractCronjobTask
     }
 
     /**
-     * Privacy: replaces `multi.multi_ip` with 'cleared' for entries whose last activity is older than one month.
+     * Privacy: the multi / abuse tables hold only pseudonymous IP hashes (IpPseudonymizer); this rotates the hash pepper
+     * every 90 days, which expires all older IP links. (The legacy raw `multi.multi_ip` is no longer written.)
      */
     public function eraseIPAdresses(): void
     {
-        $sql = "UPDATE %%MULTI%% SET multi_ip = 'cleared' WHERE lastActivity < :oneMonth;";
-        $this->db->update($sql, [':oneMonth' => $this->state->runtime->timestamp - TIME_1_MONTH]);
+        (new \App\Game\Privacy\IpPseudonymizer($this->db))->rotateIfDue($this->state->runtime->timestamp);
     }
 
     /**

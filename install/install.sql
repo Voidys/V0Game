@@ -610,10 +610,15 @@ CREATE TABLE `%PREFIX%messages_forbidden` (
 CREATE TABLE `%PREFIX%multi` (
   `multiID` int(11) NOT NULL AUTO_INCREMENT,
   `multi_ip` varchar(40) NOT NULL DEFAULT '',
+  `ip_hash` char(32) NOT NULL DEFAULT '',
+  `net_hash` char(32) NOT NULL DEFAULT '',
+  `ip_epoch` int(11) unsigned NOT NULL DEFAULT 0,
+  `hosting` tinyint(1) NOT NULL DEFAULT 0,
   `universe` tinyint(3) unsigned NOT NULL,
   `lastActivity` int(11) NOT NULL DEFAULT '0',
   `allowed` tinyint(1) NOT NULL DEFAULT '0',
-  PRIMARY KEY (`multiID`)
+  PRIMARY KEY (`multiID`),
+  KEY `ip_hash` (`universe`, `ip_epoch`, `ip_hash`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE `%PREFIX%multi_to_users` (
@@ -1024,6 +1029,10 @@ CREATE TABLE `%PREFIX%users` (
   `system` smallint(5) unsigned NOT NULL DEFAULT '0',
   `planet` tinyint(3) unsigned NOT NULL DEFAULT '0',
   `user_lastip` varchar(40) NOT NULL DEFAULT '',
+  `user_ip_hash` char(32) NOT NULL DEFAULT '',
+  `user_net_hash` char(32) NOT NULL DEFAULT '',
+  `user_ip_epoch` int(11) unsigned NOT NULL DEFAULT 0,
+  `user_ip_hosting` tinyint(1) NOT NULL DEFAULT 0,
   `ip_at_reg` varchar(40) NOT NULL DEFAULT '',
   `register_time` int(11) NOT NULL DEFAULT '0',
   `onlinetime` int(11) NOT NULL DEFAULT '0',
@@ -2485,7 +2494,7 @@ ALTER TABLE `%PREFIX%eng_season_scores` ADD KEY `user` (`user_id`);
 ALTER TABLE `%PREFIX%eng_season_pairs` ADD KEY `user` (`user_id`);
 ALTER TABLE `%PREFIX%eng_mothership_damage` ADD KEY `user` (`user_id`);
 ALTER TABLE `%PREFIX%eng_bounty_progress` ADD KEY `hunter` (`hunter_id`);
-ALTER TABLE `%PREFIX%users` ADD KEY `universe_ip_reg` (`universe`, `ip_at_reg`), ADD KEY `universe_ip_last` (`universe`, `user_lastip`);
+ALTER TABLE `%PREFIX%users` ADD KEY `universe_ip_reg` (`universe`, `ip_at_reg`), ADD KEY `universe_ip_last` (`universe`, `user_lastip`), ADD KEY `universe_ip_hash` (`universe`, `user_ip_epoch`, `user_ip_hash`), ADD KEY `universe_net_hash` (`universe`, `user_ip_epoch`, `user_net_hash`);
 
 CREATE TABLE IF NOT EXISTS `%PREFIX%eng_derelict_collect` (
   `user_id` int(11) unsigned NOT NULL,
@@ -2591,3 +2600,10 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%battle_pair_log` (
   KEY `universe_time` (`universe`, `time`),
   KEY `pair` (`attacker`, `defender`, `time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%ip_pepper` (
+  `epoch` int(11) unsigned NOT NULL,
+  `pepper` char(64) NOT NULL,
+  `created` int(11) unsigned NOT NULL,
+  PRIMARY KEY (`epoch`)
+) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

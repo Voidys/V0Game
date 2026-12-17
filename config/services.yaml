@@ -98,6 +98,7 @@ services:
         arguments:
             $cacheEnabled: '%app.config_cache%'
     App\Game\Core\UniverseRules: ~
+    App\Game\Privacy\IpPseudonymizer: ~
     App\Game\Core\DeviceLinks:
         arguments:
             $secret: '%kernel.secret%'

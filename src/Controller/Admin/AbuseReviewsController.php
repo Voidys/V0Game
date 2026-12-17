@@ -6,7 +6,6 @@ namespace App\Controller\Admin;
 
 use App\Game\Admin\AbuseReport\AbuseReportQuery;
 use App\Game\Admin\AbuseReport\AbuseReviewService;
-use App\Game\Admin\AbuseReport\HostingRanges;
 use App\Game\Core\Log;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
@@ -28,9 +27,7 @@ class AbuseReviewsController extends AbstractAdminController
 
     private function service(): AbuseReviewService
     {
-        $ranges = new HostingRanges((string) ($this->configs->get((int) $this->universe()->getEmulated())->sig_hosting_ranges ?? ''));
-
-        return new AbuseReviewService($this->db, new AbuseReportQuery($this->db, $this->elements(), $ranges));
+        return new AbuseReviewService($this->db, new AbuseReportQuery($this->db, $this->elements()));
     }
 
     /** The queue, optional filter `status` (open by default, `all`) and sort (`sort` score|pair|status|updated, `dir` asc|desc). */

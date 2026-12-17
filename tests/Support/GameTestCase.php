@@ -180,6 +180,15 @@ abstract class GameTestCase extends TestCase
         [$userId, $planetId] = $players->createPlayer($accountId, 1, $name, 'en', 1 + intdiv($n, 400) % 9, 1 + ($n % 400), 8);
 
         $this->createdPlayers[] = [(int) $accountId, (int) $userId];
+        if (isset($user['user_lastip']) && $user['user_lastip'] !== '') {
+            // the abuse tools compare the pseudonymous hashes, which the session writes next to user_lastip
+            $print = (new \App\Game\Privacy\IpPseudonymizer($this->db))->describe((string) $user['user_lastip']);
+            $user += [
+                'user_ip_hash'  => $print['ip_hash'],
+                'user_net_hash' => $print['net_hash'],
+                'user_ip_epoch' => $print['epoch'],
+            ];
+        }
         foreach ([
             'users'   => [$user, $userId],
             'planets' => [$planet, $planetId],

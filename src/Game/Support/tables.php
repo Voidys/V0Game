@@ -82,6 +82,7 @@ $dbTableNames = [
     'MESSAGES_FORBIDDEN'        => $prefix . 'messages_forbidden',
     'MULTI'                     => $prefix . 'multi',
     'MULTI_TO_USERS'            => $prefix . 'multi_to_users',
+    'IP_PEPPER'                 => $prefix . 'ip_pepper',
     'PHALANX_FLEETS'            => $prefix . 'phalanx_fleets',
     'PHALANX_LOG'               => $prefix . 'phalanx_log',
     'PIRATE_BASES'              => $prefix . 'pirate_bases',

@@ -301,22 +301,26 @@ final class FairPlaySignalsTest extends GameTestCase
         $this->assertGreaterThanOrEqual(90000, $rows[0]['volume']);
     }
 
-    public function testHostingRangesLowerTheIpWeight(): void
+    public function testHostingFlagLowersTheIpWeight(): void
     {
+        // the hosting flag is evaluated against the raw address when the session is saved (users.user_ip_hosting)
         $a = $this->player(['user_lastip' => '10.77.5.5']);
         $b = $this->player(['user_lastip' => '10.77.5.5']);
         $this->transport($a, $b, 100000);
-        $plain = new AbuseReviewService($this->db, new AbuseReportQuery($this->db, $this->elements()));
-        $vpn = new AbuseReviewService($this->db, new AbuseReportQuery($this->db, $this->elements(), new HostingRanges("# a VPN provider\n10.77.0.0/16\n2001:db8::/32")));
+        $service = new AbuseReviewService($this->db, new AbuseReportQuery($this->db, $this->elements()));
 
-        $this->assertSame(60, $this->scoreOf($plain, $a, $b));
-        $links = (new AbuseReportQuery($this->db, $this->elements(), new HostingRanges('10.77.0.0/16')))->pairLinks(1, $a, $b);
+        $this->assertSame(60, $this->scoreOf($service, $a, $b));
+        $this->assertFalse((new AbuseReportQuery($this->db, $this->elements()))->pairLinks(1, $a, $b)['hosting']);
+        $this->db->update('UPDATE %%USERS%% SET `user_ip_hosting` = 1 WHERE `id` IN (:a, :b);', [
+            ':a' => $a,
+            ':b' => $b,
+        ]);
+        $links = (new AbuseReportQuery($this->db, $this->elements()))->pairLinks(1, $a, $b);
         $this->assertTrue($links['ip']);
         $this->assertTrue($links['hosting']);
-        $this->assertFalse((new AbuseReportQuery($this->db, $this->elements(), new HostingRanges('10.78.0.0/16')))->pairLinks(1, $a, $b)['hosting']);
         $this->db->delete('DELETE FROM %%ABUSE_REVIEWS%%;');
         // shared IP in a hosting range counts 10 instead of 30: 10 + 30 transfer
-        $this->assertSame(40, $this->scoreOf($vpn, $a, $b));
+        $this->assertSame(40, $this->scoreOf($service, $a, $b));
     }
 
     private function scoreOf(AbuseReviewService $service, int $a, int $b): int

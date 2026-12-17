@@ -6,7 +6,6 @@ namespace App\Controller\Admin;
 
 use App\Game\Admin\AbuseReport\AbuseReportQuery;
 use App\Game\Admin\AbuseReport\FairPlaySignals;
-use App\Game\Admin\AbuseReport\HostingRanges;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -28,8 +27,7 @@ class AbuseReportController extends AbstractAdminController
         $days = $this->input()->int('days', AbuseReportQuery::DEFAULT_DAYS);
 
         $universe = (int) $this->universe()->getEmulated();
-        $ranges = new HostingRanges((string) ($this->configs->get($universe)->sig_hosting_ranges ?? ''));
-        $report = (new AbuseReportQuery($this->db, $this->elements(), $ranges))->report($universe, $days, $now);
+        $report = (new AbuseReportQuery($this->db, $this->elements()))->report($universe, $days, $now);
 
         $date = fn(int $time): string => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $time, $this->state->USER['timezone'] ?? null);
         foreach (['transfers', 'trades'] as $section) {
