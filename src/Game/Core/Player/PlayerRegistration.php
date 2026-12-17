@@ -376,7 +376,9 @@ class PlayerRegistration
             `build_rank` = :rank,
             `defs_rank`	 = :rank,
             `fleet_rank` = :rank,
-            `total_rank` = :rank;";
+            `total_rank` = :rank,
+            `honor_rank` = :rank,
+            `units_rank` = :rank;";
 
         $db->insert($sql, [
             ':universe' => $universe,
