@@ -32,6 +32,7 @@ $dbTableNames = [
     'ADVANCED_STATS_HISTORY'    => $prefix . 'advanced_stats_history',
     'ADVANCED_STATS_UNIVERSE'   => $prefix . 'advanced_stats_universe',
     'AKS'                       => $prefix . 'aks',
+    'BATTLE_PAIR_LOG'           => $prefix . 'battle_pair_log',
     'ALLIANCE'                  => $prefix . 'alliance',
     'ALLIANCE_RANK'             => $prefix . 'alliance_ranks',
     'ALLIANCE_PAGES'            => $prefix . 'alliance_pages',

@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Game\Admin\AbuseReport\AbuseReportQuery;
 use App\Game\Admin\AbuseReport\AbuseReviewService;
+use App\Game\Admin\AbuseReport\HostingRanges;
 use App\Game\Core\Log;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,7 +28,9 @@ class AbuseReviewsController extends AbstractAdminController
 
     private function service(): AbuseReviewService
     {
-        return new AbuseReviewService($this->db, new AbuseReportQuery($this->db, $this->elements()));
+        $ranges = new HostingRanges((string) ($this->configs->get((int) $this->universe()->getEmulated())->sig_hosting_ranges ?? ''));
+
+        return new AbuseReviewService($this->db, new AbuseReportQuery($this->db, $this->elements(), $ranges));
     }
 
     /** The queue, optional filter `status` (open by default, `all`) and sort (`sort` score|pair|status|updated, `dir` asc|desc). */
@@ -66,7 +69,7 @@ class AbuseReviewsController extends AbstractAdminController
         $now = $this->state->runtime->timestamp;
         $evidence = $this->service()->evidence($uni, (int) $review['user_a'], (int) $review['user_b'], $now);
         $date = fn(int $time): string => $this->viewHelpers()->formatDate($this->state->LNG['php_tdformat'], $time, $this->state->USER['timezone'] ?? null);
-        foreach (['transfers', 'trades'] as $section) {
+        foreach (['transfers', 'trades', 'push', 'volume'] as $section) {
             foreach ($evidence[$section] as &$row) {
                 $row['lastDate'] = $date((int) $row['last']);
             }

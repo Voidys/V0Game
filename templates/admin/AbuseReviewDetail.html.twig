@@ -76,6 +76,71 @@
   </section>
 
   <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('swords') }}{{ LNG.sig_push }}</h2></header>
+    <div class="card__body">
+      {% if evidence.links.hosting %}<p class="muted small">{{ LNG.sig_link_hosting_info }}</p>{% endif %}
+      {% if evidence.push %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.sig_victim }}</th><th>{{ LNG.sig_attacker }}</th><th class="num">{{ LNG.sig_fights }}</th><th class="num">{{ LNG.sig_crash }}</th><th class="num">{{ LNG.sig_moonshots }}</th><th class="num">{{ LNG.sig_victim_lost }}</th><th class="num">{{ LNG.sig_attacker_lost }}</th><th class="num">{{ LNG.sig_recycled }}</th><th>{{ LNG.abuse_last }}</th></tr></thead>
+        <tbody>{% for row in evidence.push %}<tr>
+          <td>{{ _self.player(row.giver, row.giverName) }}</td><td>{{ _self.player(row.receiver, row.receiverName) }}</td>
+          <td class="num">{{ row.fights }}</td><td class="num">{{ row.crash }}</td><td class="num">{{ row.moonShots }}</td>
+          <td class="num">{{ pretty_number(row.victimLost) }}</td><td class="num">{{ pretty_number(row.attackerLost) }}</td>
+          <td class="num">{{ row.recycled }}</td><td class="nowrap">{{ row.lastDate }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('swords') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('users') }}{{ LNG.sig_young }}</h2></header>
+    <div class="card__body">
+      {% if evidence.young %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.abuse_giver }}</th><th>{{ LNG.abuse_receiver }}</th><th class="num">{{ LNG.sig_giver_age }}</th><th class="num">{{ LNG.sig_receiver_age }}</th><th class="num">{{ LNG.abuse_value }}</th><th class="num">{{ LNG.sig_share }}</th></tr></thead>
+        <tbody>{% for row in evidence.young %}<tr>
+          <td>{{ _self.player(row.giver, row.giverName) }}</td><td>{{ _self.player(row.receiver, row.receiverName) }}</td>
+          <td class="num">{{ row.giverDays }}</td><td class="num">{{ row.receiverDays }}</td>
+          <td class="num">{{ pretty_number(row.value) }}</td><td class="num">{{ (row.share * 100)|round }} %</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('users') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('network') }}{{ LNG.sig_chains }}</h2></header>
+    <div class="card__body">
+      {% if evidence.chains %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.sig_chain }}</th><th class="num">{{ LNG.sig_leg_ab }}</th><th class="num">{{ LNG.sig_leg_bc }}</th><th class="num">{{ LNG.sig_acs }}</th><th class="num">{{ LNG.sig_depot }}</th></tr></thead>
+        <tbody>{% for row in evidence.chains %}<tr>
+          <td>{{ _self.player(row.a, row.aName) }} &rarr; {{ _self.player(row.b, row.bName) }} &rarr; {{ _self.player(row.c, row.cName) }}</td>
+          <td class="num">{{ pretty_number(row.legAB) }}</td><td class="num">{{ pretty_number(row.legBC) }}</td>
+          <td class="num">{{ row.acs }}</td><td class="num">{{ row.depot }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('network') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('chart-column') }}{{ LNG.sig_volume }}</h2></header>
+    <div class="card__body">
+      {% if evidence.volume %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.abuse_giver }}</th><th>{{ LNG.abuse_receiver }}</th><th class="num">{{ LNG.abuse_count }}</th><th class="num">{{ LNG.abuse_value }}</th><th>{{ LNG.abuse_last }}</th></tr></thead>
+        <tbody>{% for row in evidence.volume %}<tr>
+          <td>{{ _self.player(row.giver, row.giverName) }}</td><td>{{ _self.player(row.receiver, row.receiverName) }}</td>
+          <td class="num">{{ row.count }}</td><td class="num"><strong>{{ pretty_number(row.volume) }}</strong></td><td class="nowrap">{{ row.lastDate }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('chart-column') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  <section class="card">
     <header class="card__head"><h2 class="card__title">{{ icon('network') }}{{ LNG.abuse_review_cluster }}</h2></header>
     <div class="card__body">
       {% if evidence.cluster %}

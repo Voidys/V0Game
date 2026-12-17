@@ -167,6 +167,13 @@ final class UniAttacksFields
                 'min'       => 1,
                 'max'       => 100,
             ],
+            'sig_hosting_ranges' => [
+                'type'      => ConfigFieldSchema::TYPE_TEXTAREA,
+                'cols'      => 60,
+                'rows'      => 4,
+                'transform' => 'string',
+                'default'   => '',
+            ],
         ];
     }
 }

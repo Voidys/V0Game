@@ -64,7 +64,11 @@ final class AbuseReportQuery
     /** @var string|null|false prefixed device table name, null = does not exist, false = not looked up yet */
     private string|false|null $deviceTable = false;
 
-    public function __construct(private readonly Database $db, private readonly ?ElementCatalog $elements = null) {}
+    public function __construct(
+        private readonly Database        $db,
+        private readonly ?ElementCatalog $elements = null,
+        private readonly HostingRanges   $hosting  = new HostingRanges(),
+    ) {}
 
     /**
      * Builds the abuse report of a universe for the last $days days (transfers, trades, protections, graph).
@@ -78,7 +82,8 @@ final class AbuseReportQuery
      *     protections: list<array<string, mixed>>,
      *     recalls: list<array<string, mixed>>,
      *     graph: list<array<string, mixed>>,
-     *     activity: list<array<string, mixed>>
+     *     activity: list<array<string, mixed>>,
+     *     fairplay: array{push: list<array<string, mixed>>, young: list<array<string, mixed>>, chains: list<array<string, mixed>>, volume: list<array<string, mixed>>}
      * }
      */
     public function report(int $universe, int $days, int $now): array
@@ -86,6 +91,8 @@ final class AbuseReportQuery
         $days = max(1, min(self::MAX_DAYS, $days));
         $since = $now - $days * 86400;
         $weights = $this->weights($universe);
+        $graphSince = $now - self::GRAPH_DAYS * 86400;
+        $edges = $this->tradeEdges($universe, $graphSince, $weights, false);
 
         return [
             'days'        => $days,
@@ -95,15 +102,32 @@ final class AbuseReportQuery
             'trades'      => $this->trades($universe, $since, $weights),
             'protections' => $this->protections($universe, $since, $weights),
             'recalls'     => $this->recalls($universe, $since),
-            'graph'       => $this->tradeGraph($universe, $now - self::GRAPH_DAYS * 86400, $weights),
+            'graph'       => $this->tradeGraph($universe, $graphSince, $weights, $edges),
             'activity'    => $this->activity($universe, $now),
+            'fairplay'    => (new FairPlaySignals($this->db, fn(string $ships): float => $this->shipValue($ships, $weights)))->collect(
+                $universe,
+                $graphSince,
+                $now,
+                $weights,
+                $edges,
+                fn(array $rows, string $keyA, string $keyB): array => $this->withLinks($rows, $keyA, $keyB, $universe),
+                fn(int $x, int $y): bool => $this->linked($universe, $x, $y),
+            ),
         ];
+    }
+
+    /** Whether two players share an IP, a device or a multi group that is not marked as known (a strong link). */
+    private function linked(int $universe, int $a, int $b): bool
+    {
+        $links = $this->pairLinks($universe, $a, $b);
+
+        return $links['ip'] || $links['device'] || ($links['multi'] && !$links['multiKnown']);
     }
 
     /**
      * Link markers between two players (same flags as the report rows) plus their names.
      *
-     * @return array{ip: bool, subnet: bool, multi: bool, multiKnown: bool, device: bool, names: array<int, string>}
+     * @return array{ip: bool, subnet: bool, multi: bool, multiKnown: bool, device: bool, hosting: bool, names: array<int, string>}
      */
     public function pairLinks(int $universe, int $a, int $b): array
     {
@@ -507,7 +531,7 @@ final class AbuseReportQuery
      * Checks which links (same IP, subnet, multi group, device) two users share, using the linkData() result.
      *
      * @param array{names: array<int, string>, ips: array<int, string>, groups: array<int, array<int, bool>>, devices: array<int, array<string, true>>} $links
-     * @return array{ip: bool, subnet: bool, multi: bool, multiKnown: bool, device: bool}
+     * @return array{ip: bool, subnet: bool, multi: bool, multiKnown: bool, device: bool, hosting: bool}
      */
     private function compare(array $links, int $a, int $b): array
     {
@@ -524,12 +548,16 @@ final class AbuseReportQuery
 
         $device = array_intersect_key($links['devices'][$a] ?? [], $links['devices'][$b] ?? []) !== [];
 
+        // a shared address (or both subnet members) inside a VPN / hosting range is only weak evidence
+        $hosting = ($ip && $this->hosting->contains($ipA)) || ($subnet && $this->hosting->contains($ipA) && $this->hosting->contains($ipB));
+
         return [
             'ip'         => $ip,
             'subnet'     => $subnet,
             'multi'      => $shared !== [],
             'multiKnown' => $known,
             'device'     => $device,
+            'hosting'    => $hosting,
         ];
     }
 
@@ -560,11 +588,12 @@ final class AbuseReportQuery
      * players; connected components of at least two players are clusters, biggest total value first.
      *
      * @param array{metal: float, crystal: float, deuterium: float} $weights
+     * @param array<int, array<int, array{0: int, 1: float, 2: float}>> $voluntary edges without attack loot (tradeEdges() with $withLoot = false)
      * @return list<array<string, mixed>> members (id, name, link flags), value, flows, top (most one-sided edge)
      */
-    private function tradeGraph(int $universe, int $since, array $weights): array
+    private function tradeGraph(int $universe, int $since, array $weights, array $voluntary): array
     {
-        $edges = $this->tradeEdges($universe, $since, $weights);
+        $edges = $this->tradeEdges($universe, $since, $weights, true, $voluntary);
         $clusters = $this->strongClusters($edges);
 
         return $this->describeClusters($clusters, $universe);
@@ -575,14 +604,16 @@ final class AbuseReportQuery
      * market trades and attack loot (see tradeGraph()).
      *
      * @param array{metal: float, crystal: float, deuterium: float} $weights
+     * @param bool $withLoot add the attack loot edges (the cluster graph); without them the edges are voluntary flows only
+     * @param array<int, array<int, array{0: int, 1: float, 2: float}>>|null $voluntary already built edges without loot to add the loot to
      *
      * @return array<int, array<int, array{0: int, 1: float, 2: float}>>
      */
-    private function tradeEdges(int $universe, int $since, array $weights): array
+    private function tradeEdges(int $universe, int $since, array $weights, bool $withLoot = true, ?array $voluntary = null): array
     {
         $limit = self::GRAPH_MAX_SOURCE_ROWS;
         // edge[lo][hi] = [flows, value lo -> hi, value hi -> lo]
-        $edges = [];
+        $edges = $voluntary ?? [];
         $add = static function (int $from, int $to, int $count, float $value) use (&$edges): void {
             if ($from === $to || $from <= 0 || $to <= 0) {
                 return;
@@ -596,21 +627,25 @@ final class AbuseReportQuery
             $edges[$lo][$hi] = $edge;
         };
 
-        foreach ($this->transferFlow($universe, $since, $weights, $limit) as $from => $targets) {
-            foreach ($targets as $to => [$count, $value]) {
-                $add($from, $to, $count, $value);
+        if ($voluntary === null) {
+            foreach ($this->transferFlow($universe, $since, $weights, $limit) as $from => $targets) {
+                foreach ($targets as $to => [$count, $value]) {
+                    $add($from, $to, $count, $value);
+                }
+            }
+
+            foreach ($this->marketTradeRows($universe, $since, $weights, $limit) as $row) {
+                // the seller gave the offered resources, the buyer the wanted ones
+                $add((int) $row['seller'], (int) $row['buyer'], (int) $row['n'], (float) $row['offered']);
+                $add((int) $row['buyer'], (int) $row['seller'], 0, (float) $row['wanted']);
             }
         }
 
-        foreach ($this->marketTradeRows($universe, $since, $weights, $limit) as $row) {
-            // the seller gave the offered resources, the buyer the wanted ones
-            $add((int) $row['seller'], (int) $row['buyer'], (int) $row['n'], (float) $row['offered']);
-            $add((int) $row['buyer'], (int) $row['seller'], 0, (float) $row['wanted']);
-        }
-
         // loot: the attacker takes resources from the target
-        foreach ($this->lootRows($universe, $since, $weights, $limit) as $row) {
-            $add((int) $row['target_owner'], (int) $row['owner'], (int) $row['n'], (float) $row['v']);
+        if ($withLoot) {
+            foreach ($this->lootRows($universe, $since, $weights, $limit) as $row) {
+                $add((int) $row['target_owner'], (int) $row['owner'], (int) $row['n'], (float) $row['v']);
+            }
         }
 
         return $edges;

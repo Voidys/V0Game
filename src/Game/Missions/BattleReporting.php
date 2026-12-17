@@ -56,6 +56,7 @@ trait BattleReporting
         $userAttack = $setup->userAttack;
         $userDefend = $setup->userDefend;
 
+        $this->logBattlePair($combatResult, $reportID, $debris);
         $i = 0;
         $universe = $this->_fleet['universe'];
         $topkb = $this->checkForTopKB($units, $universe);
@@ -88,6 +89,37 @@ trait BattleReporting
         }
 
         return $topkb;
+    }
+
+    /**
+     * Writes the loss value of both sides and the debris of the fight (lead attacker against the target owner) into
+     * battle_pair_log, the data behind the abuse review's crash-fleet / debris-pushing signal. Read-only evidence, it
+     * never triggers anything.
+     *
+     * @param array<int, int|float> $debris new debris by resource
+     */
+    private function logBattlePair(BattleResult $combatResult, string $reportID, array $debris): void
+    {
+        $this->db->insert(
+            'INSERT INTO %%BATTLE_PAIR_LOG%% SET `universe` = :universe, `report_id` = :rid, `time` = :time, `attacker` = :attacker,
+            `defender` = :defender, `attacker_lost` = :attackerLost, `defender_lost` = :defenderLost, `attacker_ships` = :ships,
+            `debris_metal` = :metal, `debris_crystal` = :crystal, `galaxy` = :galaxy, `system` = :system, `planet` = :planet;',
+            [
+                ':universe'     => $this->_fleet['universe'],
+                ':rid'          => $reportID,
+                ':time'         => $this->_fleet['arrival_time'],
+                ':attacker'     => $this->_fleet['owner'],
+                ':defender'     => $this->_fleet['target_owner'],
+                ':attackerLost' => $combatResult->losses->attackerValue,
+                ':defenderLost' => $combatResult->losses->defenderValue,
+                ':ships'        => $this->_fleet['ship_amount'],
+                ':metal'        => $debris[RESOURCE_METAL] ?? 0,
+                ':crystal'      => $debris[RESOURCE_CRYSTAL] ?? 0,
+                ':galaxy'       => $this->_fleet['end_galaxy'],
+                ':system'       => $this->_fleet['end_system'],
+                ':planet'       => $this->_fleet['end_planet'],
+            ],
+        );
     }
 
     /**
