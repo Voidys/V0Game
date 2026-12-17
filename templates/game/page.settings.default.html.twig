@@ -732,8 +732,13 @@
 			<input name="vacation" type="submit" class="btn--danger" value="{{ LNG.op_activate_vacation_mode }}" data-confirm="{{ LNG.op_activate_vacation_mode_confirm|e('html_attr') }}"> <img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="inline tooltip" data-tooltip-content="{{ LNG.op_activate_vacation_mode_descrip }}">
 		</form>
 		{% endif %}
+	</div>
+	<div class="panel__body stack danger-zone danger-zone--delete" id="danger-delete">
+		<h3>{{ LNG.t0_delete_title }}</h3>
+		<p class="hint">{{ LNG.t0_delete_hint }}</p>
+		<p class="hint">{{ LNG.op_dlte_account_descrip }}</p>
 		<form action="{{ path('game_settings_toggle_delete') }}" method="post" class="control-group">
-			<input name="delete" type="submit" class="btn--danger" value="{% if delete %}{{ LNG.op_stop_dlte_account }}{% else %}{{ LNG.op_dlte_account }}{% endif %}"{% if not delete %} data-confirm-danger data-confirm="{{ LNG.op_dlte_account_confirm|e('html_attr') }}"{% endif %} > <img src="./styles/resource/images/admin/i.webp" width="16" height="16" alt="" class="inline tooltip" data-tooltip-content="{{ LNG.op_dlte_account_descrip }}">
+			<input name="delete" type="submit" class="btn--danger" value="{% if delete %}{{ LNG.op_stop_dlte_account }}{% else %}{{ LNG.op_dlte_account }}{% endif %}"{% if not delete %} data-confirm-danger data-confirm="{{ LNG.t0_delete_confirm|e('html_attr') }}"{% endif %}>
 		</form>
 	</div>
 </section>

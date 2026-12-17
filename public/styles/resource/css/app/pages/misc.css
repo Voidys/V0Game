@@ -165,6 +165,10 @@
   #settings-form .theme-preview { display: block; margin-block-start: var(--space-2); max-inline-size: 100%; block-size: auto; border: 2px solid var(--c-accent); border-radius: var(--r); }
   .danger-zone { align-items: center; gap: var(--space-4); }
   .danger-zone form { margin: 0; }
+  /* account deletion: its own block below vacation mode, set apart by a red edge */
+  .danger-zone--delete { align-items: stretch; border-block-start: 2px solid var(--c-negative); margin-block-start: var(--space-4); }
+  .danger-zone--delete h3 { margin: 0; color: var(--c-negative); }
+  .danger-zone--delete .hint { margin: 0; }
 
   /* records: skip offscreen record sections until they come near the viewport */
   .records-page > .panel { content-visibility: auto; contain-intrinsic-block-size: auto 18rem; }
@@ -175,27 +179,6 @@
 
   /* ------------------------------------------------------------------ player card */
   .ach-icons + .empty { padding: 0; }
-  /* server-rendered sparklines and composition bars (player card, statistics, game overview) */
-  .spark-card { display: grid; gap: var(--space-4); min-inline-size: 0; }
-  @media (min-width: 60rem) { .spark-card--split { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; } }
-  .spark-trend, .spark-composition-wrap { display: grid; gap: var(--space-1); min-inline-size: 0; align-content: start; }
-  .spark-trend__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0; font-size: var(--fs-sm); }
-  .spark-card__label { margin: 0; color: var(--c-muted); font-size: var(--fs-sm); }
-  .sparkline { display: block; inline-size: 100%; max-inline-size: 24rem; block-size: 3.25rem; overflow: visible; }
-  .sparkline__line { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .sparkline__own { fill: none; stroke: var(--c-muted); stroke-width: 1.25; stroke-dasharray: 3 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .spark-own { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--c-muted); font-size: var(--fs-xs); }
-  .spark-own__swatch { inline-size: 1rem; block-size: 0; border-block-start: 1.5px dashed var(--c-muted); flex: none; }
-  .spark-composition { display: grid; gap: var(--space-2); min-inline-size: 0; }
-  .spark-bar { display: flex; overflow: hidden; block-size: 0.65rem; border: 1px solid var(--c-border); border-radius: 999px; background: var(--c-bg-2); }
-  .spark-bar__seg { block-size: 100%; min-inline-size: 2px; }
-  .spark-bar__seg--build, .spark-legend__dot--build { background: var(--c-positive); }
-  .spark-bar__seg--tech, .spark-legend__dot--tech { background: #b28cff; }
-  .spark-bar__seg--fleet, .spark-legend__dot--fleet { background: var(--c-negative); }
-  .spark-bar__seg--defence, .spark-legend__dot--defence { background: var(--c-warning); }
-  .spark-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; color: var(--c-muted); font-size: var(--fs-xs); }
-  .spark-legend li { display: inline-flex; align-items: center; gap: var(--space-1); }
-  .spark-legend__dot { inline-size: 0.55rem; block-size: 0.55rem; border-radius: 50%; flex: none; }
 
   /* ------------------------------------------------------------------ api page, market */
   .api-docs :is(code, pre) { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -101,7 +101,7 @@
 	{% set costLabel = phalanxCost is divisible by(1000) ? (phalanxCost // 1000) ~ 'k' : pretty_number(phalanxCost) %}
 	{% set rescanUrl = path('game_phalanx_show', {galaxy: galaxy, system: system, planet: planet, planettype: 1, _csrf: csrf_token()}) %}
 	{% set headerActions %}
-		<a class="btn btn--sm" href="{{ rescanUrl }}" data-phalanx-rescan data-url="{{ rescanUrl }}">{{ icon('refresh-cw') }}<span>Rescan (-{{ costLabel }} Deut)</span></a>
+		<a class="btn btn--sm" href="{{ rescanUrl }}" data-phalanx-rescan data-url="{{ rescanUrl }}">{{ icon('refresh-cw') }}<span>{{ LNG.format('t0_rescan', costLabel) }}</span></a>
 	{% endset %}
 	{{ ui.panel_head(LNG.px_scan_position ~ ' [' ~ galaxy ~ ':' ~ system ~ ':' ~ planet ~ '] (' ~ name ~ ')', headerActions) }}
 	<div class="panel__head"><h2>{{ LNG.px_fleet_movement }}</h2><span>{{ LNG.ov_server_time }}: <span class="servertime">{{ servertime }}</span></span></div>

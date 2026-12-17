@@ -69,6 +69,7 @@ function sanitizeTooltip(html, allowForms = false) {
         else if (isForm && tag === 'FORM' && (name === 'action' || (name === 'method' && /^(post|get)$/i.test(value)))) clean.setAttribute(name, value);
         else if (isForm && tag === 'INPUT' && (name === 'name' || name === 'value' || (name === 'type' && value === 'hidden'))) clean.setAttribute(name, value);
         else if (isForm && tag === 'BUTTON' && name === 'type' && /^(submit|button)$/.test(value)) clean.setAttribute(name, value);
+        else if (isForm && tag === 'BUTTON' && (name === 'data-confirm' || name === 'data-confirm-danger')) clean.setAttribute(name, value);
       }
       if (tag === 'A') {
         if (clean.hasAttribute('href') && node.getAttribute('target') === '_blank') clean.setAttribute('target', '_blank');

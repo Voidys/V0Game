@@ -53,7 +53,7 @@
                   <input type="hidden" name="cmd" value="remove">
                   <input type="hidden" name="listid" value="{{ loop.index }}">
                 {% endif %}
-                <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
+                <button type="submit" class="btn--danger btn--small build-queue__cancel" data-confirm-danger data-confirm="{{ LNG.format(loop.first ? 't0_cancel_running_confirm' : 't0_cancel_queued_confirm', LNG.tech[ID], List.level)|e('html_attr') }}" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}">{{ icon('x') }}</button>
               </form>
             </div>
           {% endif %}

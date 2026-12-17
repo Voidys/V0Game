@@ -95,7 +95,7 @@
                 <form action='{{ path('game_buildings_command') }}' method='post' class='build_form'>
                   <input type='hidden' name='cmd' value='destroy'>
                   <input type='hidden' name='building' value='{{ ID }}'>
-                  <button type='submit' class='build_submit onlist'>{{ LNG.bd_dismantle }}</button>
+                  <button type='submit' class='build_submit onlist' data-confirm-danger data-confirm="{{ LNG.format('t0_dismantle_confirm', LNG.tech[ID], Element.levelToDestroy - 1, getRestTimeFormat(Element.destroyTime))|e('html_attr') }}">{{ LNG.bd_dismantle }}</button>
                 </form>
               </td>
             </tr>
