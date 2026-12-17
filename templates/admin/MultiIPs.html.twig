@@ -51,7 +51,7 @@
                   {% endif %}
                 </td>
                 <td class="num">{{ ID }}</td>
-                <td><a href="{{ path('admin_account_data_detail', {id_u: ID}) }}">{{ User.username }}</a></td>
+                <td><a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: ID}) : path('admin_account_data_detail', {id_u: ID}) }}">{{ User.username }}</a></td>
                 <td>{{ User.email }}</td>
                 <td class="nowrap">{{ User.register_time }}</td>
                 <td class="nowrap">{{ User.onlinetime }}</td>

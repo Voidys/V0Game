@@ -476,6 +476,11 @@ class PlayerDeletion
         $db->delete($sql, [
             ':userId' => $userId,
         ]);
+
+        // the game team's notes about the player are deleted with the player
+        $db->delete('DELETE FROM %%STAFF_NOTES%% WHERE `user_id` = :userId;', [
+            ':userId' => $userId,
+        ]);
     }
 
     /**

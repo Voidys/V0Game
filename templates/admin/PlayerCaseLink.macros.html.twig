@@ -1,0 +1,4 @@
+{# one place that links a player name to the case file (account data page when the viewer lacks the case file right) #}
+{% macro player(id, name) %}
+  {% if id > 0 %}<a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: id}) : path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% else %}{{ name }}{% endif %}
+{% endmacro %}

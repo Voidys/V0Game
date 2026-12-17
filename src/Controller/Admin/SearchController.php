@@ -636,7 +636,7 @@ class SearchController extends AbstractAdminController
             'empty'      => false,
             'columns'    => $columns,
             'rows'       => $rows,
-            'hasActions' => $canInfo || $canEditPlanet || ($Table === 'USERS' && $this->viewHelpers()->allowedTo('ShowAccountOverviewPage')) || ($isAdmin && in_array($Table, ['USERS', 'PLANETS'], true)),
+            'hasActions' => $canInfo || $canEditPlanet || ($Table === 'USERS' && ($this->viewHelpers()->allowedTo('ShowAccountOverviewPage') || $this->viewHelpers()->allowedTo('ShowPlayerCasePage'))) || ($isAdmin && in_array($Table, ['USERS', 'PLANETS'], true)),
             'total'      => (int) $CountQuery['total'],
             'name'       => $SName,
             'page'       => (int) $Page,
@@ -737,6 +737,33 @@ class SearchController extends AbstractAdminController
     }
 
     /**
+     * Link-out actions of a player result row: the case file and the account overview (each when the right is held).
+     *
+     * @return list<array<string, string>>
+     */
+    private function playerLinkActions(int $userId): array
+    {
+        $LNG = $this->state->LNG;
+        $actions = [];
+        if ($this->viewHelpers()->allowedTo('ShowPlayerCasePage')) {
+            $actions[] = [
+                'type'  => 'case',
+                'href'  => $this->router->generate('admin_player_case_detail', ['id' => $userId]),
+                'label' => $LNG['case_open'],
+            ];
+        }
+        if ($this->viewHelpers()->allowedTo('ShowAccountOverviewPage')) {
+            $actions[] = [
+                'type'  => 'account',
+                'href'  => $this->router->generate('admin_account_overview_show', ['user' => $userId]),
+                'label' => $LNG['unv_account_all_universes'],
+            ];
+        }
+
+        return $actions;
+    }
+
+    /**
      * Action links of one result row: edit (quick editor) for players/planets the admin may edit and delete links for
      * players (not self, not the root user) and planets (ADM only).
      *
@@ -748,14 +775,7 @@ class SearchController extends AbstractAdminController
         $USER = $this->state->USER;
         $LNG = $this->state->LNG;
 
-        $actions = [];
-        if ($Table === 'USERS' && $this->viewHelpers()->allowedTo('ShowAccountOverviewPage')) {
-            $actions[] = [
-                'type'  => 'account',
-                'href'  => $this->router->generate('admin_account_overview_show', ['user' => $WhileResult['id']]),
-                'label' => $LNG['unv_account_all_universes'],
-            ];
-        }
+        $actions = $Table === 'USERS' ? $this->playerLinkActions((int) $WhileResult['id']) : [];
         if ($canInfo) {
             $actions[] = [
                 'type'  => 'edit',

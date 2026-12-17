@@ -35,8 +35,8 @@
             <tr>
               <td class="num"><strong>{{ r.score }}</strong></td>
               <td>
-                <a href="{{ path('admin_account_data_detail', {id_u: r.user_a}) }}">{{ r.nameA }}</a> /
-                <a href="{{ path('admin_account_data_detail', {id_u: r.user_b}) }}">{{ r.nameB }}</a>
+                <a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: r.user_a}) : path('admin_account_data_detail', {id_u: r.user_a}) }}">{{ r.nameA }}</a> /
+                <a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: r.user_b}) : path('admin_account_data_detail', {id_u: r.user_b}) }}">{{ r.nameB }}</a>
               </td>
               <td>{{ sig.chips(r.signals) }}</td>
               <td>{{ sig.status(r.status) }}</td>

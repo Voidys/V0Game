@@ -59,7 +59,7 @@
             {% for Users in analytics %}
             <tr>
               <td class="num">{{ Users.userID }}</td>
-              <td><a href="{{ path('admin_account_data_detail', {id_u: Users.userID}) }}">{{ Users.username }}</a></td>
+              <td><a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: Users.userID}) : path('admin_account_data_detail', {id_u: Users.userID}) }}">{{ Users.username }}</a></td>
               <td>{{ Users.ally_name }}</td>
               <td class="nowrap">{{ Users.onlinetime }}</td>
               <td class="mono">{{ Users.url }}</td>

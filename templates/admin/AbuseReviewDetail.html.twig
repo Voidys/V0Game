@@ -1,6 +1,6 @@
 {% include 'admin/overall_header.html.twig' %}
 {% import 'admin/AbuseReviewSignals.macros.html.twig' as sig %}
-{% macro player(id, name) %}<a href="{{ path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% endmacro %}
+{% macro player(id, name) %}<a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: id}) : path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% endmacro %}
 <div class="stack">
   <section class="card">
     <header class="card__head">

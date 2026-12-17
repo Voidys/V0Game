@@ -49,6 +49,7 @@ class AdminAudit
     public const SANCTION_WARN = 'sanction_warn';
     public const SANCTION_RESTRICT = 'sanction_restrict';
     public const SANCTION_LIFT = 'sanction_lift';
+    public const NOTE_DELETE = 'note_delete';
 
     /** all action keys, for the filter dropdown */
     public const ACTIONS = [
@@ -57,7 +58,7 @@ class AdminAudit
         self::MASS_MESSAGE, self::FLEET_RECALL, self::FLEET_RECALL_ALL, self::FLEET_LOCK, self::FLEET_UNLOCK_ALL,
         self::UNIVERSE_CREATE, self::UNIVERSE_DELETE, self::UNIVERSE_RESET, self::TICKET_REPLY, self::TICKET_CLOSE,
         self::ACCOUNT_SWAP, self::SCHEDULE_CREATE, self::SCHEDULE_CANCEL, self::SCHEDULE_EXECUTE,
-        self::SANCTION_WARN, self::SANCTION_RESTRICT, self::SANCTION_LIFT,
+        self::SANCTION_WARN, self::SANCTION_RESTRICT, self::SANCTION_LIFT, self::NOTE_DELETE,
     ];
 
     public function __construct(

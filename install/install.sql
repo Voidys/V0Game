@@ -2601,9 +2601,25 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%battle_pair_log` (
   KEY `pair` (`attacker`, `defender`, `time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- pseudonymous IP matching (migration 1796700900): HMAC pepper per epoch
 CREATE TABLE IF NOT EXISTS `%PREFIX%ip_pepper` (
   `epoch` int(11) unsigned NOT NULL,
   `pepper` char(64) NOT NULL,
   `created` int(11) unsigned NOT NULL,
   PRIMARY KEY (`epoch`)
+) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%staff_notes` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `universe` tinyint(3) unsigned NOT NULL,
+  `user_id` int(10) unsigned NOT NULL,
+  `author_id` int(10) unsigned NOT NULL,
+  `created` int(10) unsigned NOT NULL,
+  `edited` int(10) unsigned NULL DEFAULT NULL,
+  `body` varchar(2000) NOT NULL,
+  `ref_type` varchar(16) NULL DEFAULT NULL,
+  `ref_id` int(10) unsigned NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `user_created` (`user_id`, `created`),
+  KEY `author_id` (`author_id`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

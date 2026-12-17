@@ -1,0 +1,35 @@
+{% include 'admin/overall_header.html.twig' %}
+<div class="stack">
+  <form action="{{ path('admin_player_case_show') }}" method="get" class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('search') }}{{ LNG.case_search_title }}</h2></header>
+    <div class="card__body">
+      <div class="field-control">
+        <input type="search" name="q" value="{{ q }}" placeholder="{{ LNG.case_search_hint }}" aria-label="{{ LNG.case_search_title }}" autocomplete="off" autofocus>
+        <button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.san_search_button }}</button>
+      </div>
+    </div>
+  </form>
+  {% if q %}
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('users') }}{{ LNG.case_search_results }}</h2><div class="card__actions"><span class="badge badge--muted">{{ rows|length }}</span></div></header>
+    <div class="card__body">
+      {% if rows %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th class="num">{{ LNG.san_col_id }}</th><th>{{ LNG.san_col_name }}</th><th>{{ LNG.case_last_active }}</th><th>{{ LNG.san_col_state }}</th><th class="actions"></th></tr></thead>
+        <tbody>{% for row in rows %}<tr>
+          <td class="num">{{ row.id }}</td>
+          <td><a href="{{ path('admin_player_case_detail', {id: row.id}) }}">{{ row.username }}</a></td>
+          <td class="nowrap">{{ row.last }}</td>
+          <td>{% if row.bana %}<span class="badge badge--danger">{{ LNG.ac_banned }}</span>{% endif %}</td>
+          <td class="actions"><a class="btn btn--small" href="{{ path('admin_player_case_detail', {id: row.id}) }}">{{ icon('folder-open') }}{{ LNG.case_open }}</a></td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% if rows|length >= limit %}<p class="muted small">{{ LNG.format('case_search_capped', limit) }}</p>{% endif %}
+      {% else %}
+      <div class="empty">{{ icon('search-x') }}<p>{{ LNG.case_search_none }}</p></div>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% include 'admin/overall_footer.html.twig' %}

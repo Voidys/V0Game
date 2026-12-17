@@ -44,6 +44,7 @@ final class AdminShell
                 ['search', 'search=moon', 'adm_tab_moons', 'ShowSearchPage', 'admin_search_show'],
                 ['search', 'search=p_connect', 'mu_active_planets', 'ShowSearchPage', 'admin_search_show'],
                 ['search', '', 'mu_search_page', 'ShowSearchPage', 'admin_search_show'],
+                ['playerCase', '', 'case_menu', 'ShowPlayerCasePage', 'admin_player_case_show'],
             ]],
             ['adm_nav_accounts', 'id-card', [
                 ['accountData', '', 'mu_info_account_page', 'ShowAccountDataPage', 'admin_account_data_show'],

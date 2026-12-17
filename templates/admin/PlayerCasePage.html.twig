@@ -1,0 +1,279 @@
+{% include 'admin/overall_header.html.twig' %}
+{% import 'admin/PlayerCaseLink.macros.html.twig' as pc %}
+{% macro more(flag, days) %}{% if flag %}<p><a href="{{ path('admin_abuse_report_show', {days: days}) }}">{{ LNG.case_more }}</a></p>{% endif %}{% endmacro %}
+{% set caseUrl = path('admin_player_case_detail', {id: p.id}) %}
+<div class="stack">
+  <section class="card">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('folder-open') }}{{ p.username }} <span class="muted small">#{{ p.id }}</span></h2>
+      <div class="card__actions">
+        {% if p.bana %}<span class="badge badge--danger">{{ LNG.ac_banned }}{% if p.banaday < 2147483647 %} · {{ p.bannedUntil }}{% endif %}</span>{% endif %}
+        {% if p.urlaubs_modus %}<span class="badge badge--warn">{{ LNG.ac_on_vacation }}</span>{% endif %}
+        {% for type in p.restrictions %}<span class="badge badge--warn">{{ LNG['san_type_' ~ type] }}</span>{% endfor %}
+        {% if p.muted and 'mute_chat' not in p.restrictions %}<span class="badge badge--warn">{{ LNG.san_type_mute_chat }}</span>{% endif %}
+        {% if p.strikes %}<span class="badge badge--warn">{{ LNG.san_strikes }}: {{ p.strikes }}</span>{% endif %}
+        {% if p.openReviews %}<span class="badge badge--danger">{{ LNG.case_open_reviews }}: {{ p.openReviews }} · {{ LNG.abuse_review_score }} {{ p.topScore }}</span>{% endif %}
+      </div>
+    </header>
+    <div class="card__body">
+      <dl class="kv">
+        <dt>{{ LNG.input_id_account }}</dt><dd>{{ p.accountname ?? '-' }}{% if p.account_id %} (#{{ p.account_id }}){% endif %}</dd>
+        <dt>{{ LNG.case_universe }}</dt><dd>{{ p.universe }}</dd>
+        <dt>{{ LNG.ac_auth_level }}</dt><dd>{{ p.level }}</dd>
+        <dt>{{ LNG.case_registered }}</dt><dd>{{ p.registered }}</dd>
+        <dt>{{ LNG.case_last_active }}</dt><dd>{{ p.lastActive }}</dd>
+      </dl>
+      <div class="quick-links">
+        {% if can.accountOverview and p.account_id %}<a class="quick-link" href="{{ path('admin_account_overview_detail', {accountId: p.account_id}) }}">{{ icon('id-card') }}<span>{{ LNG.unv_account_all_universes }}</span></a>{% endif %}
+        {% if can.accountData %}<a class="quick-link" href="{{ path('admin_account_data_detail', {id_u: p.id}) }}">{{ icon('info') }}<span>{{ LNG.mu_info_account_page }}</span></a>{% endif %}
+        {% if can.editor %}<a class="quick-link" href="{{ path('admin_account_editor_show', {id: p.id}) }}">{{ icon('pencil') }}<span>{{ LNG.adm_tab_editor }}</span></a>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="{{ LNG.case_tabs }}">
+    {% for t in tabs %}<a href="{{ path('admin_player_case_detail', {id: p.id, tab: t}) }}"{% if t == tab %} aria-current="page"{% endif %}>{{ LNG['case_tab_' ~ t] }}</a>{% endfor %}
+  </nav>
+
+  {% if tab == 'overview' %}
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('link') }}{{ LNG.case_linked }}</h2><div class="card__actions"><span class="badge badge--muted">{{ linked|length }}</span></div></header>
+    <div class="card__body">
+      {% if linked %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.san_col_name }}</th><th>{{ LNG.case_link_reason }}</th><th>{{ LNG.san_col_state }}</th></tr></thead>
+        <tbody>{% for l in linked %}<tr>
+          <td>{{ pc.player(l.id, l.name) }}</td>
+          <td>
+            {% if l.connection %}<span class="badge badge--danger">{{ LNG.case_link_connection }}</span>{% endif %}
+            {% if l.device %}<span class="badge badge--danger">{{ LNG.abuse_link_device }}</span>{% endif %}
+            {% if l.group %}<span class="badge {{ l.groupKnown ? 'badge--muted' : 'badge--warn' }}">{{ l.groupKnown ? LNG.abuse_link_multi_known : LNG.abuse_link_multi }}</span>{% endif %}
+            {% if l.network %}<span class="badge badge--muted">{{ LNG.case_link_network }}</span>{% endif %}
+          </td>
+          <td>{% if l.banned %}<span class="badge badge--danger">{{ LNG.ac_banned }}</span>{% endif %}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('link-2-off') }}<p>{{ LNG.case_linked_none }}</p></div>{% endif %}
+    </div>
+  </section>
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('shield-alert') }}{{ LNG.case_open_reviews }}</h2><div class="card__actions"><span class="badge badge--muted">{{ reviews|length }}</span></div></header>
+    <div class="card__body">
+      {% if reviews %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th class="num">{{ LNG.abuse_review_score }}</th><th>{{ LNG.abuse_review_pair }}</th><th>{{ LNG.abuse_review_updated }}</th><th class="actions"></th></tr></thead>
+        <tbody>{% for r in reviews %}<tr>
+          <td class="num"><strong>{{ r.score }}</strong></td>
+          <td>{{ pc.player(r.user_a, r.nameA) }} / {{ pc.player(r.user_b, r.nameB) }}</td>
+          <td class="nowrap">{{ r.updatedDate }}</td>
+          <td class="actions">{% if can.reviews %}<a class="btn btn--small" href="{{ path('admin_abuse_reviews_detail', {id: r.id}) }}">{{ icon('eye') }}{{ LNG.abuse_review_open }}</a>{% endif %}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('shield-check') }}<p>{{ LNG.abuse_review_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  {% elseif tab == 'sanctions' %}
+  <section class="card">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('history') }}{{ LNG.san_history }}</h2>
+      <div class="card__actions">
+        {% if can.sanction %}
+        <form action="{{ path('admin_ban_players_act') }}" method="post">
+          {{ csrf_field() }}
+          <input type="hidden" name="panel" value="1">
+          <button type="submit" name="ban_id" value="{{ p.id }}" class="btn--primary">{{ icon('ban') }}{{ LNG.san_open_form }}</button>
+        </form>
+        {% endif %}
+      </div>
+    </header>
+    <div class="card__body">{% include 'admin/SanctionHistory.html.twig' with {history: history} only %}</div>
+  </section>
+
+  {% elseif tab == 'notes' %}
+  <form action="{{ path('admin_player_case_note_add', {id: p.id}) }}" method="post" class="card">
+    {{ csrf_field() }}
+    <header class="card__head"><h2 class="card__title">{{ icon('notebook-pen') }}{{ LNG.case_note_add }}</h2></header>
+    <div class="card__body form-grid">
+      <div class="field-row">
+        <label for="case-note">{{ LNG.case_note_text }}</label>
+        <div class="field-control"><textarea id="case-note" name="note" rows="3" maxlength="2000" required></textarea></div>
+      </div>
+      <div class="toolbar toolbar--fit">
+        <div class="field field--md"><label for="case-ref-type">{{ LNG.case_note_ref }}</label>
+          <select id="case-ref-type" name="ref_type">
+            <option value="">{{ LNG.case_ref_none }}</option>
+            {% for r in refTypes %}<option value="{{ r }}">{{ LNG['case_ref_' ~ r] }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="field field--sm"><label for="case-ref-id">{{ LNG.case_note_ref_id }}</label><input id="case-ref-id" type="number" name="ref_id" min="1"></div>
+        <button type="submit" class="btn--primary">{{ icon('plus') }}{{ LNG.case_note_save }}</button>
+      </div>
+      <p class="muted small">{{ LNG.format('case_note_help', editWindow) }}</p>
+    </div>
+  </form>
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('notebook') }}{{ LNG.case_tab_notes }}</h2><div class="card__actions"><span class="badge badge--muted">{{ noteTotal }}</span></div></header>
+    <div class="card__body stack">
+      {% for n in notes %}
+      <article class="card" id="note-{{ n.id }}">
+        <div class="card__body">
+          <p class="muted small">
+            {{ n.createdDate }} &middot; {{ n.author_name ?: ('#' ~ n.author_id) }}
+            {% if n.editedDate %}&middot; {{ LNG.case_note_edited }} {{ n.editedDate }}{% endif %}
+            {% if n.ref_type %}&middot; {{ LNG['case_ref_' ~ n.ref_type] }}
+              {% if n.ref_type == 'review' and can.reviews %}<a href="{{ path('admin_abuse_reviews_detail', {id: n.ref_id}) }}">#{{ n.ref_id }}</a>
+              {% elseif n.ref_type == 'ticket' and can.tickets %}<a href="{{ path('admin_support_view', {id: n.ref_id}) }}">#{{ n.ref_id }}</a>
+              {% else %}#{{ n.ref_id }}{% endif %}
+            {% endif %}
+          </p>
+          <p>{{ n.body|nl2br }}</p>
+          {% if n.canEdit %}
+          <form action="{{ path('admin_player_case_note_edit', {id: p.id, noteId: n.id}) }}" method="post" class="stack">
+            {{ csrf_field() }}
+            <div class="field-control"><textarea name="note" rows="2" maxlength="2000" required aria-label="{{ LNG.case_note_text|e('html_attr') }}">{{ n.body }}</textarea></div>
+            <div class="toolbar"><button type="submit" class="btn">{{ icon('save') }}{{ LNG.case_note_edit }}</button></div>
+          </form>
+          {% endif %}
+          {% if can.deleteNotes %}
+          <form action="{{ path('admin_player_case_note_delete', {id: p.id, noteId: n.id}) }}" method="post">
+            {{ csrf_field() }}
+            <button type="submit" class="btn btn--small btn--danger" data-confirm="{{ LNG.case_note_delete_confirm|e('html_attr') }}">{{ icon('trash-2') }}{{ LNG.button_delete }}</button>
+          </form>
+          {% endif %}
+        </div>
+      </article>
+      {% else %}
+      <div class="empty">{{ icon('notebook') }}<p>{{ LNG.case_note_none }}</p></div>
+      {% endfor %}
+      {% if notesMore %}<a href="{{ path('admin_player_case_detail', {id: p.id, tab: 'notes', all: 1}) }}">{{ LNG.case_more }}</a>{% endif %}
+    </div>
+  </section>
+
+  {% elseif tab == 'tickets' %}
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('ticket') }}{{ LNG.case_tickets }}</h2><div class="card__actions"><span class="badge badge--muted">{{ ticketRows.total }}</span></div></header>
+    <div class="card__body">
+      {% if ticketRows.rows %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th class="num">{{ LNG.ti_id }}</th><th>{{ LNG.ti_subject }}</th><th>{{ LNG.ti_status }}</th><th>{{ LNG.case_last_activity }}</th></tr></thead>
+        <tbody>{% for t in ticketRows.rows %}<tr>
+          <td class="num">{% if can.tickets %}<a href="{{ path('admin_support_view', {id: t.ticketID}) }}">#{{ t.ticketID }}</a>{% else %}#{{ t.ticketID }}{% endif %}</td>
+          <td>{{ t.subject }}{% if t.sanction_id %} <span class="badge badge--warn">{{ LNG.san_appeal_ticket }}</span>{% endif %}</td>
+          <td>{% if t.status == 0 %}<span class="badge badge--ok">{{ LNG.ti_status_open }}</span>{% elseif t.status == 1 %}<span class="badge badge--warn">{{ LNG.ti_status_answer }}</span>{% else %}<span class="badge badge--muted">{{ LNG.ti_status_closed }}</span>{% endif %}</td>
+          <td class="nowrap">{{ t.lastDate }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% if ticketRows.total > ticketRows.rows|length and can.tickets %}<p><a href="{{ path('admin_support_show', {status: 'all'}) }}">{{ LNG.case_more }}</a></p>{% endif %}
+      {% else %}<div class="empty">{{ icon('ticket') }}<p>{{ LNG.case_tickets_none }}</p></div>{% endif %}
+    </div>
+  </section>
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('flag') }}{{ LNG.case_player_reports }}</h2><div class="card__actions"><span class="badge badge--muted">{{ reportRows.total }}</span></div></header>
+    <div class="card__body">
+      {% if reportRows.rows %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.log_time }}</th><th>{{ LNG.case_report_comment }}</th><th>{{ LNG.case_report_info }}</th></tr></thead>
+        <tbody>{% for r in reportRows.rows %}<tr><td class="nowrap">{{ r.date }}</td><td>{{ r.comment }}</td><td class="muted small">{{ r.info }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% if reportRows.total > reportRows.rows|length %}<p><a href="{{ path('admin_comments_show', {q: p.username}) }}">{{ LNG.case_more }}</a></p>{% endif %}
+      {% else %}<div class="empty">{{ icon('flag') }}<p>{{ LNG.case_reports_none }}</p></div>{% endif %}
+    </div>
+  </section>
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('messages-square') }}{{ LNG.case_chat_reports }}</h2><div class="card__actions"><span class="badge badge--muted">{{ chatRows.total }}</span></div></header>
+    <div class="card__body">
+      {% if chatRows.rows %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.log_time }}</th><th>{{ LNG.case_chat_role }}</th><th>{{ LNG.case_chat_message }}</th><th>{{ LNG.case_chat_reason }}</th><th>{{ LNG.san_col_state }}</th></tr></thead>
+        <tbody>{% for r in chatRows.rows %}<tr>
+          <td class="nowrap">{{ r.date }}</td>
+          <td>{% if r.about %}<span class="badge badge--warn">{{ LNG.case_chat_about }}</span>{% else %}<span class="badge badge--muted">{{ LNG.case_chat_by }}</span> {{ r.author }}{% endif %}</td>
+          <td>{{ r.message }}</td>
+          <td>{{ r.reason }}{% if r.comment %}<span class="muted small"> - {{ r.comment }}</span>{% endif %}</td>
+          <td>{{ r.status }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {% if chatRows.total > chatRows.rows|length %}<p><a href="{{ path('admin_chat_show') }}">{{ LNG.case_more }}</a></p>{% endif %}
+      {% else %}<div class="empty">{{ icon('messages-square') }}<p>{{ LNG.case_reports_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  {% elseif tab == 'economy' %}
+  <form action="{{ caseUrl }}" method="get" class="card">
+    <div class="card__body">
+      <input type="hidden" name="tab" value="economy">
+      <div class="toolbar toolbar--fit">
+        <div class="field field--sm"><label for="eco-days">{{ LNG.abuse_days }}</label><input id="eco-days" type="number" name="days" min="1" max="{{ maxDays }}" value="{{ days }}"></div>
+        <button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.aud_filter_submit }}</button>
+        <a href="{{ path('admin_abuse_report_show', {days: days}) }}">{{ LNG.case_more }}</a>
+      </div>
+      <p class="muted small">{{ LNG.case_economy_info }}</p>
+    </div>
+  </form>
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('arrow-left-right') }}{{ LNG.abuse_transfers }}</h2></header>
+    <div class="card__body">
+      {% if eco.transfers %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.abuse_from }}</th><th>{{ LNG.abuse_to }}</th><th class="num">{{ LNG.abuse_count }}</th><th class="num">{{ LNG.abuse_sent }}</th><th class="num">{{ LNG.abuse_back }}</th><th class="num">{{ LNG.abuse_net }}</th><th>{{ LNG.abuse_last }}</th></tr></thead>
+        <tbody>{% for row in eco.transfers %}<tr>
+          <td>{{ pc.player(row.from, row.fromName) }}</td><td>{{ pc.player(row.to, row.toName) }}</td>
+          <td class="num">{{ row.count }}</td><td class="num">{{ pretty_number(row.sent) }}</td><td class="num">{{ pretty_number(row.back) }}</td>
+          <td class="num"><strong>{{ pretty_number(row.net) }}</strong></td><td class="nowrap">{{ row.lastDate }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {{ _self.more(eco.more.transfers, days) }}
+      {% else %}<div class="empty">{{ icon('arrow-left-right') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('shuffle') }}{{ LNG.abuse_trades }}</h2></header>
+    <div class="card__body">
+      {% if eco.trades %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.abuse_giver }}</th><th>{{ LNG.abuse_receiver }}</th><th class="num">{{ LNG.abuse_count }}</th><th class="num">{{ LNG.abuse_net }}</th><th class="num">{{ LNG.abuse_ratio }}</th><th>{{ LNG.abuse_last }}</th></tr></thead>
+        <tbody>{% for row in eco.trades %}<tr>
+          <td>{{ pc.player(row.giver, row.giverName) }}</td><td>{{ pc.player(row.receiver, row.receiverName) }}</td>
+          <td class="num">{{ row.count }}</td><td class="num">{{ pretty_number(row.net) }}</td>
+          <td class="num">{% if row.ratio is null %}n/a{% else %}{{ row.ratio|number_format(2) }}{% endif %}{% if row.outlier %} <span class="badge badge--warn">{{ LNG.abuse_outlier }}</span>{% endif %}</td>
+          <td class="nowrap">{{ row.lastDate }}</td>
+        </tr>{% endfor %}</tbody>
+      </table></div>
+      {{ _self.more(eco.more.trades, days) }}
+      {% else %}<div class="empty">{{ icon('shuffle') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('chart-no-axes-column') }}{{ LNG.case_economy_other }}</h2></header>
+    <div class="card__body">
+      {% if eco.push or eco.volume or eco.recalls or eco.graph %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.case_economy_kind }}</th><th>{{ LNG.abuse_review_pair }}</th><th class="num">{{ LNG.abuse_count }}</th><th class="num">{{ LNG.abuse_value }}</th></tr></thead>
+        <tbody>
+          {% for row in eco.push %}<tr><td>{{ LNG.case_economy_push }}</td><td>{{ pc.player(row.giver, row.giverName) }} &rarr; {{ pc.player(row.receiver, row.receiverName) }}</td><td class="num">{{ row.fights }}</td><td class="num">{{ pretty_number(row.victimLost) }}</td></tr>{% endfor %}
+          {% for row in eco.volume %}<tr><td>{{ LNG.case_economy_volume }}</td><td>{{ pc.player(row.giver, row.giverName) }} &rarr; {{ pc.player(row.receiver, row.receiverName) }}</td><td class="num">{{ row.count }}</td><td class="num">{{ pretty_number(row.volume) }}</td></tr>{% endfor %}
+          {% for row in eco.recalls %}<tr><td>{{ LNG.case_economy_recall }}</td><td>{{ pc.player(row.owner, row.owner_name) }} &rarr; {{ pc.player(row.target_owner, row.target_owner_name) }}</td><td class="num">1</td><td class="num">{{ row.late }} s</td></tr>{% endfor %}
+          {% for cluster in eco.graph %}<tr><td>{{ LNG.case_economy_cluster }}</td><td>{% for m in cluster.members %}{{ pc.player(m.id, m.name) }}{% if not loop.last %}, {% endif %}{% endfor %}</td><td class="num">{{ cluster.flows }}</td><td class="num">{{ pretty_number(cluster.value) }}</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+      {% else %}<div class="empty">{{ icon('chart-no-axes-column') }}<p>{{ LNG.abuse_none }}</p></div>{% endif %}
+    </div>
+  </section>
+
+  {% elseif tab == 'audit' %}
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('scroll-text') }}{{ LNG.aud_title }}</h2></header>
+    <div class="card__body">
+      {% if auditRows %}
+      <div class="table-wrap"><table class="data data--compact">
+        <thead><tr><th>{{ LNG.log_time }}</th><th>{{ LNG.log_admin }}</th><th>{{ LNG.aud_col_action }}</th><th>{{ LNG.aud_col_reason }}</th><th>{{ LNG.aud_col_details }}</th></tr></thead>
+        <tbody>{% for r in auditRows %}<tr><td class="nowrap">{{ r.time }}</td><td>{{ r.admin }}</td><td>{{ r.action }}</td><td>{{ r.reason }}</td><td>{{ r.details }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      {% if auditMore %}<p><a href="{{ path('admin_log_audit', {target: p.id}) }}">{{ LNG.case_more }}</a></p>{% endif %}
+      {% else %}<div class="empty">{{ icon('scroll-text') }}<p>{{ LNG.log_no_data }}</p></div>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% include 'admin/overall_footer.html.twig' %}

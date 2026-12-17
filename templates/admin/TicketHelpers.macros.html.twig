@@ -1,8 +1,8 @@
 {# support desk helpers #}
 
-{# Link from a ticket to its player. The single place that decides where the player name points to (the account page today). #}
+{# Link from a ticket to its player. The single place that decides where the player name points to (the case file, the account page without that right). #}
 {% macro player(id, name) %}
-  {% if id > 0 %}<a href="{{ path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% else %}{{ name }}{% endif %}
+  {% if id > 0 %}<a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: id}) : path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% else %}{{ name }}{% endif %}
 {% endmacro %}
 
 {# compact age ("3d 4h", "2h 5m", "7m") of a number of seconds #}

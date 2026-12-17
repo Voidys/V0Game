@@ -38,7 +38,7 @@
           <button type="submit" name="do" value="delete" class="btn btn--danger">{{ icon('trash-2') }}{{ LNG.chat_admin_delete }}</button>
           <button type="submit" name="do" value="dismiss" class="btn">{{ icon('x') }}{{ LNG.chat_admin_dismiss }}</button>
           <span class="toolbar__spacer"></span>
-          <a class="btn" href="{{ path('admin_account_editor_tab', {tab: 'personal', id: m.user_id}) }}">{{ icon('user') }}{{ LNG.chat_admin_player }}</a>
+          <a class="btn" href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: m.user_id}) : path('admin_account_editor_tab', {tab: 'personal', id: m.user_id}) }}">{{ icon('user') }}{{ LNG.chat_admin_player }}</a>
           <a class="btn" href="{{ path('admin_ban_players') }}">{{ icon('ban') }}{{ LNG.chat_admin_ban }}</a>
         </form>
       </div>
@@ -77,7 +77,7 @@
             {% for r in rows %}
             <tr{% if r.deleted %} class="is-muted"{% endif %}>
               <td class="nowrap">{{ r.date }}</td>
-              <td>{% if r.ally_tag %}[{{ r.ally_tag }}] {% endif %}<a href="{{ path('admin_account_editor_tab', {tab: 'personal', id: r.user_id}) }}">{{ r.username }}</a></td>
+              <td>{% if r.ally_tag %}[{{ r.ally_tag }}] {% endif %}<a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: r.user_id}) : path('admin_account_editor_tab', {tab: 'personal', id: r.user_id}) }}">{{ r.username }}</a></td>
               <td>
                 {% if r.deleted %}<del>{{ r.message }}</del> <span class="badge badge--muted">{{ LNG.chat_admin_deleted }}</span>
                   <span class="muted small">{{ r.deleted_by_name ?: '-' }}, {{ r.deletedDate }}</span>

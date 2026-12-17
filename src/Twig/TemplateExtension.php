@@ -76,6 +76,7 @@ final class TemplateExtension extends AbstractExtension implements GlobalsInterf
             'display_number'    => $this->viewHelpers->displayNumber(...),
             'millions_number'   => $this->viewHelpers->millionsNumber(...),
             'isModuleAvailable' => $this->viewHelpers->isModuleAvailable(...),
+            'allowed_to'        => $this->viewHelpers->allowedTo(...),
         ];
     }
 

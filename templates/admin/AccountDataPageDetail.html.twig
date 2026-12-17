@@ -95,7 +95,7 @@
         <dl class="kv">
           <dt>{{ LNG.input_id_account }}</dt><dd>{{ account_id }}{% if canAccountOverview %} <a href="{{ path('admin_account_overview_detail', {accountId: account_id}) }}">{{ icon('id-card') }}{{ LNG.unv_account_all_universes }}</a>{% endif %}</dd>
           <dt>{{ LNG.ac_name }} ({{ LNG.input_id_account }})</dt><dd>{{ accountname }}</dd>
-          <dt>{{ LNG.input_id_user }}</dt><dd>{{ id }}</dd>
+          <dt>{{ LNG.input_id_user }}</dt><dd>{{ id }}{% if allowed_to('ShowPlayerCasePage') %} <a href="{{ path('admin_player_case_detail', {id: id}) }}">{{ icon('folder-open') }}{{ LNG.case_open }}</a>{% endif %}</dd>
           <dt>{{ LNG.ac_name }}</dt><dd>{{ nombre }}</dd>
           <dt>{{ LNG.ac_auth_level }}</dt><dd>{{ nivel }}</dd>
           <dt>{{ LNG.ac_on_vacation }}</dt><dd>{{ vacas }}</dd>

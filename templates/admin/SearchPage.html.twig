@@ -89,6 +89,8 @@
                       {% for action in row.actions %}
                         {% if action.type == 'edit' %}
                           <button type="button" class="btn--small" data-open-edit data-edit-url="{{ path('admin_quick_editor_show', {edit: action.edit, id: action.id}) }}" title="{{ action.label }}">{{ icon('pencil') }}<span class="visually-hidden">{{ action.label }}</span></button>
+                        {% elseif action.type == 'case' %}
+                          <a class="button btn--small" href="{{ action.href }}" title="{{ action.label }}">{{ icon('folder-open') }}<span class="visually-hidden">{{ action.label }}</span></a>
                         {% elseif action.type == 'account' %}
                           <a class="button btn--small" href="{{ action.href }}" title="{{ action.label }}">{{ icon('id-card') }}<span class="visually-hidden">{{ action.label }}</span></a>
                         {% else %}

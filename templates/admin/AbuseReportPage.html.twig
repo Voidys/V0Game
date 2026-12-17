@@ -1,5 +1,5 @@
 {% include 'admin/overall_header.html.twig' %}
-{% macro player(id, name) %}<a href="{{ path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% endmacro %}
+{% macro player(id, name) %}<a href="{{ allowed_to('ShowPlayerCasePage') ? path('admin_player_case_detail', {id: id}) : path('admin_account_data_detail', {id_u: id}) }}">{{ name }}</a>{% endmacro %}
 {% macro links(row) %}
   {% if row.ip %}<span class="badge badge--danger">{{ LNG.abuse_link_ip }}</span>{% endif %}
   {% if row.device %}<span class="badge badge--danger">{{ LNG.abuse_link_device }}</span>{% endif %}
