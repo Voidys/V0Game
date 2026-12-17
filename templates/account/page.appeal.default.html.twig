@@ -1,0 +1,27 @@
+{% extends layout_template %}
+{% block title %}{{ LNG.san_appeal_title }}{{ parent() }}{% endblock %}
+{% block content %}
+  <section class="panel acc-message">
+    <h1 class="acc-title">{{ LNG.san_appeal_title }}</h1>
+    {% if not sanction %}
+      <p>{{ LNG.san_appeal_not_found }}</p>
+      <p><a href="./">{{ LNG.lo_continue }}</a></p>
+    {% else %}
+      <p>{{ LNG['san_type_' ~ sanction.type] }} · {{ LNG['san_cat_' ~ sanction.category] }}</p>
+      <p>{{ LNG.san_col_reason }}: {{ sanction.public_reason ?: LNG.san_no_reason }}</p>
+      <p>{{ LNG.san_col_until }}: {{ until }}</p>
+      {% if error %}<p class="notice notice--danger">{{ error }}</p>{% endif %}
+      {% if sent %}
+        <p class="notice notice--success">{{ LNG.san_appeal_sent }}</p>
+      {% elseif appealed %}
+        <p>{{ LNG.san_appeal_received }}</p>
+      {% else %}
+        <p>{{ LNG.san_appeal_intro }}</p>
+        <form action="{{ path('account_appeal_send') }}" method="post" class="stack">
+          <textarea required name="message" id="message" rows="6" maxlength="5000" aria-label="{{ LNG.ti_message }}"></textarea>
+          <button type="submit" class="btn">{{ LNG.san_appeal_submit }}</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </section>
+{% endblock %}

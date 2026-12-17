@@ -70,6 +70,14 @@ final class SanctionsTest extends GameTestCase
         return new SanctionGuard($this->db, $this->configs, $this->state);
     }
 
+    /** The ticket limiters live in the cache and outlive the rolled back test data: start every test with a full budget. */
+    private function resetTicketLimits(int $id): void
+    {
+        foreach (['limiter.ticket_hour', 'limiter.ticket_day'] as $limiter) {
+            self::container()->get($limiter)->create((string) $id)->reset();
+        }
+    }
+
     private function now(): int
     {
         return $this->state->runtime->timestamp;
@@ -300,6 +308,7 @@ final class SanctionsTest extends GameTestCase
         $second = $this->service()->issue($uid, Sanction::WARNING, 'other', 'warned', '', null, 'staff', null, true, false);
         $this->assertSame(1, (int) $this->loadUser($uid)['bana']);
 
+        $this->resetTicketLimits($uid);
         $this->call(AppealController::class, 'send', ['id' => $first, 'message' => 'I did nothing']);
         $this->call(AppealController::class, 'send', ['id' => $first, 'message' => 'a second try']);
 
@@ -317,6 +326,43 @@ final class SanctionsTest extends GameTestCase
         $history = (new SanctionHistory($this->db, $this->configs, $this->state))->forPlayer($uid);
         $byId = array_column($history, 'appeal_ticket', 'id');
         $this->assertSame((int) $tickets[0]['ticketID'], (int) $byId[$first]);
+    }
+
+    public function testAccountBannedUserFilesExactlyOneAppealWithoutEnteringAUniverse(): void
+    {
+        [$user] = $this->createPlayer();
+        $uid = (int) $user['id'];
+        $accountId = (int) $this->db->selectSingle('SELECT account_id FROM %%ACCOUNTS_TO_USERS%% WHERE user_id = :u;', [':u' => $uid], 'account_id');
+        $this->service()->banAccount($accountId, 'multi', 'multi accounts', '', $this->now() + 3600, 'staff', true, 1);
+        $this->state->ACCOUNT = $this->db->selectSingle('SELECT * FROM %%ACCOUNTS%% WHERE `id` = :id;', [':id' => $accountId]) + [
+            'timezone'     => 'UTC',
+            'signalColors' => [],
+            'colors'       => [],
+        ];
+
+        $this->resetTicketLimits($accountId);
+        $send = function (string $message): ?\Symfony\Component\HttpFoundation\Response {
+            $controller = (new \App\Controller\Account\AppealController())->withGameServices($this->db, $this->configs, $this->state);
+            $controller->setRouter(self::container()->get('router'));
+            $controller->setSecurityServices(self::container()->get(AuthRateLimits::class), self::container()->get(CanonicalUrl::class));
+            $controller->setAppealLimits(self::container()->get(AuthRateLimits::class));
+            $this->state->requestPost = $this->state->requestInput = ['message' => $message];
+            try {
+                return $controller->send();
+            } catch (EndOfRequest) {
+                return null;
+            }
+        };
+
+        $first = $send('I was not multi-accounting');
+        $this->assertStringContainsString($this->state->LNG['san_appeal_sent'], (string) $first?->getContent());
+        $second = $send('a second try');
+        $this->assertStringContainsString($this->state->LNG['san_appeal_received'], (string) $second?->getContent());
+
+        $tickets = $this->db->select('SELECT t.* FROM %%TICKETS%% t INNER JOIN %%SANCTIONS%% s ON s.`id` = t.`sanction_id` WHERE s.`account_id` = :a;', [':a' => $accountId]);
+        $this->assertCount(1, $tickets);
+        $this->assertSame($uid, (int) $tickets[0]['ownerID']);
+        $this->assertCount(1, (new SupportTickets($this->db, $this->configs, $this->state))->playerThread((int) $tickets[0]['ticketID'], $uid));
     }
 
     public function testEverySanctionSendsANoticeAndWritesAnAuditRow(): void

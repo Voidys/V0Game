@@ -38,6 +38,24 @@ class SanctionAppeals
     }
 
     /**
+     * The running account-level ban sanction an account appeals against: the one that ends last (the first player's row
+     * when several share the end), so every post of the account targets the same sanction and its unique ticket.
+     *
+     * @return array<string, mixed>|null sanction row with the banned player's `username`
+     */
+    public function accountSanction(int $accountId): ?array
+    {
+        $row = $this->db->selectSingle(
+            'SELECT s.*, u.`username` FROM %%SANCTIONS%% s INNER JOIN %%USERS%% u ON u.`id` = s.`user_id`
+             WHERE s.`account_id` = :account AND s.`type` = \'ban\' AND s.`lifted_at` IS NULL AND s.`ends` > :now
+             ORDER BY s.`ends` DESC, s.`id` ASC LIMIT 1;',
+            [':account' => $accountId, ':now' => $this->state->runtime->timestamp],
+        );
+
+        return empty($row) ? null : $row;
+    }
+
+    /**
      * Opens the appeal ticket of a sanction of the player with his message.
      *
      * @return int|string the ticket id, or the refusal: `not_found` (no such sanction of the player) or `exists` (already appealed)

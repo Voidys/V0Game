@@ -500,16 +500,18 @@ final class GameBootstrap
         }
         $this->state->ACCOUNT['signalColors'] = $this->playerLookup()->player_signal_colors();
         $this->state->ACCOUNT['colors'] = $this->playerLookup()->player_colors();
-        if ($this->state->ACCOUNT['bana'] == 1) {
+        // the appeal page stays open for a banned account (one appeal per account sanction)
+        if ($this->state->ACCOUNT['bana'] == 1 && $this->state->request?->attributes->get('_page') !== 'appeal') {
             $sql = 'SELECT theme FROM %%ACCOUNTS_BANNED%% WHERE account_id = :account_id ORDER BY longer DESC, id DESC LIMIT 1';
             $reason = $db->selectSingle($sql, [
                 ':account_id' => $this->state->ACCOUNT['id'],
             ], 'theme');
 
-            (new ShowErrorPage())->withGameServices($this->db, $this->configs, $this->state)->showError("<font size=\"6px\">" . $LNG['css_account_banned_message'] . "</font><br><br>"
+            (new ShowErrorPage())->withGameServices($this->db, $this->configs, $this->state)->showError(new \Twig\Markup("<font size=\"6px\">" . $LNG['css_account_banned_message'] . "</font><br><br>"
             . $this->bannedExpireText($LNG, $this->viewHelpers()->formatDate($LNG['php_tdformat'], $this->state->ACCOUNT['banaday'], $this->state->ACCOUNT['timezone']), $this->configs->get()->forum_url) . "<br><br>"
             . $LNG->format('css_account_banned_reason', $reason) . "<br><br>"
-            . $LNG['css_goto_homeside'], false);
+            . '<a href="./account/appeal">' . $LNG['san_appeal_link'] . '</a><br><br>'
+            . $LNG['css_goto_homeside'], 'UTF-8'), false);
         }
 
         return $LNG;
