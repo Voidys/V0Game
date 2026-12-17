@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Game\Core\Universe;
+use App\Game\Privacy\RetentionPolicy;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 use App\Twig\GameEscaping;
@@ -62,8 +63,9 @@ class AnalyticsController extends AbstractAdminController
             if (empty($target) || !$this->mayActOn($userId)) {
                 $this->deny();
             }
-            $sql = 'UPDATE %%USERS%% SET `enable_analytics` = 1 WHERE `id` = :userID;';
+            $sql = 'UPDATE %%USERS%% SET `analytics_since` = IF(`enable_analytics` = 1, `analytics_since`, :now), `enable_analytics` = 1 WHERE `id` = :userID;';
             $db->update($sql, [
+                ':now'    => $this->state->runtime->timestamp,
                 ':userID' => $userId,
             ]);
         }
@@ -81,7 +83,7 @@ class AnalyticsController extends AbstractAdminController
         $db = $this->db;
 
         if (isset($this->state->requestPost['analyse_name'])) {
-            $sql = 'UPDATE %%USERS%% SET `enable_analytics` = 0 WHERE `id` = :userID;';
+            $sql = 'UPDATE %%USERS%% SET `enable_analytics` = 0, `analytics_since` = 0 WHERE `id` = :userID;';
             $db->update($sql, [
                 ':userID' => $this->state->requestPost['analyse_name'],
             ]);
@@ -125,7 +127,7 @@ class AnalyticsController extends AbstractAdminController
 
         $userListBan = $db->fetchAll(
             $db->qb()
-                ->select('`username`', '`id`', '`enable_analytics`')
+                ->select('`username`', '`id`', '`enable_analytics`', '`analytics_since`')
                 ->from($db->table('USERS'))
                 ->where('`enable_analytics` = 1')
                 ->andWhere('`universe` = :uni')
@@ -133,11 +135,23 @@ class AnalyticsController extends AbstractAdminController
                 ->orderBy($ORDER2, 'ASC'),
         );
         foreach ($userListBan as $b) {
-            $userSelect['ListBan'] .= '<option value="' . $b['id'] . '">' . GameEscaping::escape((string) $b['username'], 'UTF-8') . '&nbsp;&nbsp;(ID:&nbsp;' . $b['id'] . ')</option>';
+            $userSelect['ListBan'] .= '<option value="' . $b['id'] . '">' . GameEscaping::escape((string) $b['username'], 'UTF-8') . '&nbsp;&nbsp;(ID:&nbsp;' . $b['id'] . ')' . $this->daysLeftLabel((int) $b['analytics_since']) . '</option>';
             $bancount++;
         }
 
         return [$userSelect, $usercount, $bancount];
+    }
+
+    /**
+     * "(N days left)" of a tracked player's page log (it expires after the retention period), empty when the expiry is off.
+     */
+    private function daysLeftLabel(int $since): string
+    {
+        $config = $this->configs->get(ROOT_UNI);
+        $policy = new RetentionPolicy($this->db, static fn(string $key): ?string => isset($config->$key) ? (string) $config->$key : null);
+        $left = $policy->analyticsDaysLeft($since, $this->state->runtime->timestamp);
+
+        return $left === null ? '' : '&nbsp;(' . GameEscaping::escape(sprintf((string) $this->state->LNG['ret_days_left'], $left), 'UTF-8') . ')';
     }
 
     /**

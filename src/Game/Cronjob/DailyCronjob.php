@@ -51,6 +51,7 @@ class DailyCronjob extends AbstractCronjobTask
         $this->purgeDevices();
         $this->purgeVoteLog();
         $this->purgeChat();
+        $this->purgeRetention();
         $this->cleanAccountsValid();
         $this->expireAllianceTreaties();
         $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkEmperorAchievements());
@@ -115,6 +116,18 @@ class DailyCronjob extends AbstractCronjobTask
     }
 
     /**
+    /**
+     * Privacy: one RetentionPolicy::purge() per data class (multi-IP data, page log, abuse reviews, stale IPs, admin log, ban records), periods from the global settings.
+     */
+    public function purgeRetention(): void
+    {
+        $config = $this->configs->get(ROOT_UNI);
+        $policy = new \App\Game\Privacy\RetentionPolicy($this->db, static fn(string $key): ?string => isset($config->$key) ? (string) $config->$key : null);
+        foreach ($policy::classKeys() as $class) {
+            $policy->purge($class, $this->state->runtime->timestamp);
+        }
+    }
+
      * Privacy: replaces `multi.multi_ip` with 'cleared' for entries whose last activity is older than one month.
      */
     public function eraseIPAdresses(): void

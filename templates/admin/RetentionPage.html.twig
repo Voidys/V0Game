@@ -1,0 +1,41 @@
+{% include 'admin/overall_header.html.twig' %}
+<div class="stack">
+  <section class="card card--flush">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('shield-check') }}{{ LNG.ret_title }}</h2>
+      <div class="card__actions"><a class="button btn--small" href="{{ settingsUrl }}#section-retention">{{ icon('sliders-horizontal') }}{{ LNG.ret_edit_settings }}</a></div>
+    </header>
+    <div class="card__body">
+      <p class="muted">{{ LNG.ret_intro }}</p>
+      <div class="table-wrap">
+        <table class="data data--compact" id="retention-table">
+          <thead>
+            <tr>
+              <th>{{ LNG.ret_col_data }}</th>
+              <th>{{ LNG.ret_col_purpose }}</th>
+              <th>{{ LNG.ret_col_action }}</th>
+              <th class="num">{{ LNG.ret_col_period }}</th>
+              <th>{{ LNG.ret_col_setting }}</th>
+              <th class="num">{{ LNG.ret_col_stored }}</th>
+              <th class="num">{{ LNG.ret_col_due }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in classes %}
+            <tr>
+              <td>{{ LNG[('ret_data_' ~ row.key)] }}{% if row.tables %}<br><span class="muted small mono">{{ row.tables }}</span>{% endif %}</td>
+              <td>{{ LNG[('ret_purpose_' ~ row.key)] }}</td>
+              <td>{{ row.action == 'anonymise' ? LNG.ret_action_anonymise : LNG.ret_action_delete }}</td>
+              <td class="num nowrap">{% if row.days == 0 %}<span class="badge badge--muted">{{ LNG.ret_off }}</span>{% else %}{{ row.days }} {{ LNG.ret_days }}{% endif %}</td>
+              <td>{% if row.setting %}<span class="mono small">{{ row.setting }}</span>{% else %}<span class="muted small">{{ LNG.ret_fixed }}</span>{% endif %} <span class="muted small">({{ LNG[('ret_cron_' ~ row.cron)] }})</span></td>
+              <td class="num">{{ row.stored }}</td>
+              <td class="num">{{ row.due is null ? '–' : row.due }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+{% include 'admin/overall_footer.html.twig' %}

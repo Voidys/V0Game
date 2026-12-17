@@ -1070,6 +1070,7 @@ CREATE TABLE `%PREFIX%users` (
   `outlaw_time` int(11) unsigned NOT NULL DEFAULT 0,
   `wreckfield_cooldown_until` int(11) unsigned NOT NULL DEFAULT 0,
   `chat_muted_until` int(11) unsigned NOT NULL DEFAULT 0,
+  `analytics_since` int(11) unsigned NOT NULL DEFAULT 0,
   `fleets_moving_since` int(11) unsigned NOT NULL DEFAULT 0,
   `market_sales` int(11) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),

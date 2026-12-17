@@ -104,6 +104,7 @@ final class AdminShell
             ['mu_dump', 'hard-drive-download', [['dump', '', 'mu_dump', 'ShowDumpPage', 'admin_dump_show']]],
             ['mu_md5_encripter', 'key-round', [['passEncripter', '', 'mu_md5_encripter', 'ShowPassEncripterPage', 'admin_pass_encripter_show']]],
             ['rp_header', 'shuffle', [['reshuffle', '', 'rp_header', 'ShowReshufflePage', 'admin_reshuffle_show']]],
+            ['ret_menu', 'timer', [['retention', '', 'ret_menu', 'ShowRetentionPage', 'admin_retention_show']]],
         ],
     ];
 

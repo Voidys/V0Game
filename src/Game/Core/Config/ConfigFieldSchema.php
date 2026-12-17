@@ -101,6 +101,7 @@ class ConfigFieldSchema
             (new Schema\BasicUserSettingsFields())->fields($LNG),
             (new Schema\BasicMessagesFields())->fields($LNG),
             (new Schema\BasicProofOfWorkFields())->fields($LNG),
+            (new Schema\BasicRetentionFields())->fields($LNG),
             (new Schema\BasicDisclaimerFields())->fields($LNG),
             (new Schema\BasicLegalFields())->fields($LNG),
             (new Schema\BasicStatisticsFields())->fields($LNG),
