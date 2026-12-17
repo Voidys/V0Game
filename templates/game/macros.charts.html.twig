@@ -36,3 +36,27 @@
     </div>
   {% endif %}
 {% endmacro %}
+
+{# Rank history (rank 1 at the top): chart = SparkPayload.rank from PlayerCharts. #}
+{% macro rankline(rank, label, caption) %}
+  {% if rank.hasData %}
+    <div class="rank-spark">
+      <p class="spark-card__label">{{ caption }} <strong class="mono {{ rank.improved > 0 ? 'colorPositive' : (rank.improved < 0 ? 'colorNegative' : 'colorNeutral') }}">{{ rank.first|round }} &rarr; {{ rank.last|round }}</strong></p>
+      <svg class="sparkline" viewBox="0 0 160 36" preserveAspectRatio="none" role="img" aria-label="{{ label|e('html_attr') }}">
+        <title>{{ label }}</title>
+        <polyline class="sparkline__line" points="{{ rank.points }}"/>
+      </svg>
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{# Stacked mini bars of the points categories per snapshot (history = SparkPayload.history, oldest left). #}
+{% macro history(history, labels, label) %}
+  {% if history is not empty %}
+    <div class="spark-history" role="img" aria-label="{{ label|e('html_attr') }}">
+      {% for bar in history %}
+        <span class="spark-history__bar">{% for item in bar %}{% if item.pct > 0 %}<span class="spark-bar__seg spark-bar__seg--{{ item.key }}" style="height: {{ item.pct }}%" title="{{ labels[item.key] ?? item.key }} {{ item.pct|number_format(1, '.', '') }}%"></span>{% endif %}{% endfor %}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endmacro %}

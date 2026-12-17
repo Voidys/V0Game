@@ -1,4 +1,5 @@
 {% import '_macros/ui.html.twig' as ui -%}
+{% import 'game/macros.charts.html.twig' as charts -%}
 {% extends layout_template %}
 {% block title %}{{ LNG.season_title }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.season_title, 'trophy', LNG.season_intro) }}{% endblock %}
@@ -39,6 +40,15 @@
 				{% set rankText = seasonOwn.rankDelta > 0 ? '+' ~ seasonOwn.rankDelta : (seasonOwn.rankDelta < 0 ? seasonOwn.rankDelta ~ '' : '0') %}
 				{% set scoreText = (seasonOwn.scoreDelta > 0 ? '+' : '') ~ pretty_number(seasonOwn.scoreDelta, 1) %}
 				<p class="hint season-delta">{{ LNG.format('season_daily_delta', rankText, scoreText) }}</p>
+			{% endif %}
+			{% if seasonTrend %}
+			<div class="season-trend">
+				{{ charts.rankline(seasonTrend.rank, LNG.format('dq_season_rank_aria', seasonTrend.days), LNG.dq_season_rank) }}
+				<div class="rank-spark">
+					<p class="spark-card__label">{{ LNG.dq_season_score }} <strong class="mono">{{ pretty_number(seasonTrend.score.first) }} &rarr; {{ pretty_number(seasonTrend.score.last) }}</strong></p>
+					<svg class="sparkline" viewBox="0 0 160 36" preserveAspectRatio="none" role="img" aria-label="{{ LNG.format('dq_season_score_aria', seasonTrend.days)|e('html_attr') }}"><title>{{ LNG.format('dq_season_score_aria', seasonTrend.days) }}</title><polyline class="sparkline__line" points="{{ seasonTrend.score.points }}"/></svg>
+				</div>
+			</div>
 			{% endif %}
 		{% else %}<p class="hint">{{ LNG.season_own_none }}</p>{% endif %}
 	</div>

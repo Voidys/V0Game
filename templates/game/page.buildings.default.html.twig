@@ -50,11 +50,11 @@
         {% elseif not RoomIsOk %}
           <span class="reason">{{ LNG.bd_no_more_fields }}</span>
         {% elseif not Element.buyable %}
-          {{ b.missing(Element) }}
+          {{ b.missing(Element) }}{{ b.afford(Element.afford, TIMEZONESTRING) }}
         {% elseif (isBusy.research and (ID == 6 or ID == 31)) or (isBusy.shipyard and (ID == 15 or ID == 21)) or (isBusy.repairdock and (ID == 35)) %}
           <span class="reason">{{ LNG.bd_working }}</span>
         {% else %}
-          {% set canBuild = true %}
+          {% set canBuild = true %}{{ b.afford(Element.afford, TIMEZONESTRING) }}
         {% endif %}
       {% endset %}
 

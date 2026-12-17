@@ -370,4 +370,10 @@
 @layer pages {
   .card__order .hangar-upto { display: flex; flex: 1 1 100%; align-items: center; gap: var(--space-2); margin: 0; }
   .card__order .hangar-preview { flex: 1 1 100%; margin: 0; font-family: var(--font-mono); }
+
+  /* "affordable in" hint on cards and queue entries (data quick wins) */
+  .afford { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); color: var(--c-muted); font-size: var(--fs-xs); }
+  .afford .icon { inline-size: 0.9em; block-size: 0.9em; }
+  .afford--never { color: var(--c-negative); }
+  .build-queue__item > .afford { grid-column: 1 / -1; }
 }

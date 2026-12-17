@@ -76,9 +76,7 @@
 
 {# Not affordable: the "buildable in" countdown when it can be computed, storage overflow warning when cost > storage, otherwise "missing resources". #}
 {% macro missing(Element) %}
-  {% if Element.timetobuild is defined and Element.timetobuild > 0 %}
-    <span class="hint">{{ LNG.whenbuildable }}: <span class="buildcountdown bold" timestamp="{{ Element.timetobuild }}"></span></span>
-  {% elseif Element.timetobuild is defined and Element.timetobuild < 0 %}
+  {% if Element.timetobuild is defined and Element.timetobuild < 0 %}
     {% set mask = -Element.timetobuild %}
     {% set over = [] %}
     {% if (mask % 2) >= 1 %}{% set over = over|merge([LNG.tech[901]]) %}{% endif %}
@@ -87,6 +85,18 @@
     <span class="reason reason--bad">{{ icon('triangle-alert') }} {{ LNG.format('bd_exceeds_storage', over|join(', ')) }}</span>
   {% else %}
     <span class="reason reason--bad">{{ LNG.bd_remaining }}</span>
+  {% endif %}
+{% endmacro %}
+
+{# "Affordable in 1h 20m (≈ 14:32)" from the current hourly production, or "not with current production"; nothing when the price is covered. payload = Element.afford / queue entry afford. #}
+{% macro afford(payload, tz = 'UTC') %}
+  {% import _self as b %}
+  {% if payload %}
+    {% if payload.seconds is null %}
+      <span class="afford afford--never">{{ icon('clock') }} {{ LNG.dq_afford_never }}</span>
+    {% else %}
+      <span class="afford">{{ icon('clock') }} {{ LNG.dq_afford_in }} <b class="buildcountdown" timestamp="{{ payload.seconds }}"></b> <small>&asymp; {{ b.clock('now'|date('U') + payload.seconds, tz) }}</small></span>
+    {% endif %}
   {% endif %}
 {% endmacro %}
 

@@ -245,6 +245,42 @@ class AllianceMemberLists
             ];
         }
 
+        return $this->withTrends($memberList);
+    }
+
+    /**
+     * Adds the 7-day points change (`delta7`, null without history) and the share of the list's points in percent
+     * (`share`) to the member rows. One bounded query on the members' total-points snapshots.
+     *
+     * @param array<int|string, array<string, mixed>> $memberList rows by user id
+     * @return array<int|string, array<string, mixed>>
+     */
+    private function withTrends(array $memberList): array
+    {
+        if ($memberList === []) {
+            return $memberList;
+        }
+
+        $now = $this->state->runtime->timestamp;
+        $ids = implode(',', array_map('intval', array_keys($memberList)));
+        $history = $this->db->select(
+            'SELECT `id_owner`, `timestamp`, `total_points` FROM %%STATPOINTS_HISTORY%%
+             WHERE `id_owner` IN (' . $ids . ') AND `stat_type` = :type AND `timestamp` >= :since AND `timestamp` <= :now;',
+            [
+                ':type'  => STATS_PLAYERS,
+                ':since' => $now - MemberTrends::WEEK - 3 * 86400,
+                ':now'   => $now,
+            ],
+        );
+        $points = array_map(static fn(array $row): float => (float) $row['points'], $memberList);
+        $deltas = MemberTrends::weekDeltas($history, $points, $now);
+        $shares = MemberTrends::shares($points);
+        foreach ($memberList as $id => &$row) {
+            $row['delta7'] = $deltas[$id] ?? null;
+            $row['share'] = $shares[$id] ?? 0.0;
+        }
+        unset($row);
+
         return $memberList;
     }
 

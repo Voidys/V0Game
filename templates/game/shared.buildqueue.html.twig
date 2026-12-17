@@ -4,6 +4,7 @@
   queuePage = 'buildings' | 'research'. buildlist.js / research.js drive #progressbar and #time of the active entry.
 #}
 {% import '_macros/ui.html.twig' as ui %}
+{% import 'game/macros.buildcard.html.twig' as bc %}
 {% set queueLength = Queue|length %}
 {% if queueSlots > 0 %}
   <section class="panel">
@@ -27,6 +28,7 @@
               </span>
               <span class="build-queue__end{% if loop.first %} timer{% endif %}" data-time="{{ List.endtime }}" data-umode="{{ umode }}">{% if umode == 0 %}{{ List.display }}{% else %}{{ LNG.bd_paused }}{% endif %}</span>
             </span>
+            {% if List.afford is defined and List.afford %}{{ bc.afford(List.afford, TIMEZONESTRING) }}{% endif %}
           </div>
           {% if umode == 0 %}
             <div class="build-queue__action control-group">

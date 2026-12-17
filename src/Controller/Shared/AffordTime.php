@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Controller\Shared;
 
+use App\Game\Core\AffordEta;
 use App\Game\Enum\PlanetType;
+use App\Game\Model\Planet;
+use App\Game\Model\User;
 
 /**
  * Wait-time maths shared by the building, research and hangar pages: hourly production of the current planet and the
@@ -85,5 +88,45 @@ trait AffordTime
         }
 
         return $mask;
+    }
+
+    /**
+     * "Affordable in" payload of a build card (see AffordEta::describe()); null when nothing is missing or the missing
+     * amount exceeds the storage (the storage warning covers that case).
+     *
+     * @param array<int, int|float> $costOverflow resources still missing
+     * @param array<int, int|float> $production hourly production per resource
+     * @return array{seconds: int|null}|null
+     */
+    private function affordPayload(array $costOverflow, array $production, int|float $timetobuild): ?array
+    {
+        if ($timetobuild < 0) {
+            return null;
+        }
+
+        return AffordEta::describe($costOverflow, $production, $this->state->PLANET['planet_type'] != PlanetType::Moon->value);
+    }
+
+    /**
+     * Adds the "affordable in" payload (key `afford`) to the queue entries that are not paid yet (every entry after the
+     * first; demolitions and entries of other planets are skipped).
+     *
+     * @param list<array<string, mixed>> $queue queue entries (element, level, destroy, planet)
+     * @return list<array<string, mixed>>
+     */
+    private function queueAffordability(array $queue, User $user, Planet $planet, object $config): array
+    {
+        $production = $this->hourlyProduction($config);
+        foreach ($queue as $index => $entry) {
+            if ($index === 0 || !empty($entry['destroy']) || !empty($entry['planet'])) {
+                continue;
+            }
+            $element = (int) $entry['element'];
+            $cost = $this->buildFunctions()->elementPriceFor($user, $planet, $element, false, (int) $entry['level']);
+            $missing = $this->buildFunctions()->restPriceFor($user, $planet, $element, $cost);
+            $queue[$index]['afford'] = $this->affordPayload($missing, $production, $this->timeToAfford($missing, $production, $cost));
+        }
+
+        return $queue;
     }
 }

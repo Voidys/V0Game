@@ -64,9 +64,9 @@
 					{% elseif IsFullQueue %}
 						<span class="reason">{{ LNG.bd_researclist_full }}</span>
 					{% elseif not Element.buyable %}
-						{{ b.missing(Element) }}
+						{{ b.missing(Element) }}{{ b.afford(Element.afford, TIMEZONESTRING) }}
 					{% else %}
-						{% set canBuild = true %}
+						{% set canBuild = true %}{{ b.afford(Element.afford, TIMEZONESTRING) }}
 					{% endif %}
 				{% endset %}
 

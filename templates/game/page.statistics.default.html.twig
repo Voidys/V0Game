@@ -22,10 +22,12 @@
 		<div class="spark-trend">
 			<p class="spark-trend__meta"><span class="hint">{{ LNG.format('pl_points_days', ownSparkline.days) }}</span><strong class="mono {{ ownSparkline.change > 0 ? 'colorPositive' : (ownSparkline.change < 0 ? 'colorNegative' : 'colorNeutral') }}">{{ LNG.format('pl_points_change', changeText, ownSparkline.days) }}</strong><a class="hint" href="{{ path('game_player_card_show', {id: CUser_id}) }}">{{ LNG.pl_points_open_card }}</a></p>
 			{{ charts.sparkline(ownSparkline, LNG.format('pl_points_history_aria', ownSparkline.days)) }}
+			{{ charts.rankline(ownSparkline.rank, LNG.format('dq_rank_history_aria', ownSparkline.days), LNG.dq_rank_history) }}
 		</div>
 		<div class="spark-composition-wrap">
 			<p class="spark-card__label">{{ LNG.pl_points_composition }}</p>
 			{{ charts.composition(ownSparkline.composition, statsLabels, LNG.pl_points_composition) }}
+			{% if ownSparkline.history %}<p class="spark-card__label">{{ LNG.dq_composition_history }}</p>{{ charts.history(ownSparkline.history, statsLabels, LNG.dq_composition_history) }}{% endif %}
 		</div>
 	</div>
 </section>

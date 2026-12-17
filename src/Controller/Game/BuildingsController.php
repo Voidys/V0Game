@@ -460,6 +460,7 @@ class BuildingsController extends AbstractGameController
         $queueData = $this->getQueueData();
         $Queue = $queueData['queue'];
         $QueueCount = count($Queue);
+        $Queue = $this->queueAffordability($Queue, $this->models()->user($this->state->USER), $this->models()->planet($this->state->PLANET), $config);
 
         $CanBuildElement = isVacationMode($this->state->USER)
             || $config->max_elements_build == 0
@@ -760,6 +761,7 @@ class BuildingsController extends AbstractGameController
             'levelToBuild'     => $levelToBuild,
             'levelToDestroy'   => $levelToDestroy,
             'timetobuild'      => $timetobuild,
+            'afford'           => $this->affordPayload($costOverflow, $production, $timetobuild),
             'requirements'     => $requirementsList,
             'filterClass'      => $filterClass,
             'fade'             => $fade,

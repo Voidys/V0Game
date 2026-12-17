@@ -112,6 +112,7 @@ class PlayerCardController extends AbstractGameController
             foreach (['total_rank', 'tech_rank', 'build_rank', 'defs_rank', 'fleet_rank'] as $key) {
                 $context[$key] = '-';
             }
+            $context['pointsChart']['rank']['hasData'] = false;
         }
 
         return $context;

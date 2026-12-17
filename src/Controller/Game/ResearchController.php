@@ -586,6 +586,7 @@ class ResearchController extends AbstractGameController
         $TechQueue = $queueData['queue'];
         $QueueCount = count($TechQueue);
         $config = $this->configs->get();
+        $TechQueue = $this->queueAffordability($TechQueue, $this->models()->user($this->state->USER), $this->models()->planet($this->state->PLANET), $config);
 
         $ResearchList = $this->researchList($queueData, $QueueCount, $catchupFactor, $config);
 
@@ -735,6 +736,7 @@ class ResearchController extends AbstractGameController
             'buyable'          => $buyable,
             'levelToBuild'     => $levelToBuild,
             'timetobuild'      => $timetobuild,
+            'afford'           => $this->affordPayload($costOverflow, $production, $timetobuild),
             'requirements'     => $requirementsList,
             'fade'             => $fade,
             'max_useful_level' => $max_useful_level,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Game;
 
+use App\Game\Core\Player\SparkShapes;
 use App\Game\Engagement\Seasons\Seasons;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
@@ -62,8 +63,34 @@ class SeasonController extends AbstractGameController
             'seasonRemaining' => $season === null ? 0 : max(0, (int) $season['ends_at'] - $this->state->runtime->timestamp),
             'seasonRows'      => $rows,
             'seasonOwn'       => $own,
+            'seasonTrend'     => $this->ownTrend($seasons, $season, $active, $userId),
             'seasonArchive'   => $this->buildArchive($seasons, $universe),
         ]);
+    }
+
+    /**
+     * Own daily rank and score lines of the running season in the active category (null while there are fewer than two
+     * recorded days).
+     *
+     * @param array<string, mixed>|null $season running season row
+     * @return array{rank: array{hasData: bool, points: string, first: float, last: float, improved: float}, score: array{hasData: bool, points: string, first: float, last: float}, days: int}|null
+     */
+    private function ownTrend(Seasons $seasons, ?array $season, string $category, int $userId): ?array
+    {
+        if ($season === null || $category === '') {
+            return null;
+        }
+        $series = $seasons->dailySeries((int) $season['id'], $userId, $category);
+        $rank = SparkShapes::rankLine(array_column($series, 'rank'));
+        if (!$rank['hasData']) {
+            return null;
+        }
+
+        return [
+            'rank'  => $rank,
+            'score' => SparkShapes::line(array_column($series, 'score')),
+            'days'  => count($series),
+        ];
     }
 
     /**

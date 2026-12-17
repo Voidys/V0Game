@@ -11,6 +11,8 @@ use App\Game\Core\GameUtilities;
 /**
  * Builds the chart data (points history of a player or an alliance) shown in the player card and alliance
  * pages. Collaborators: ProtectionRules (spy tech visibility), ViewHelpers (date formatting).
+ *
+ * @phpstan-type SparkPayload array{hasData: bool, width: int, height: int, points: string, ownPoints: string, hasOwn: bool, days: int, change: float, latestTotal: float, composition: list<array{key: string, value: float, pct: float}>, rank: array{hasData: bool, points: string, first: float, last: float, improved: float}, history: list<list<array{key: string, pct: float}>>}
  */
 class PlayerCharts
 {
@@ -58,7 +60,7 @@ class PlayerCharts
      * @param int $targetUserId player shown
      * @param array<string, mixed> $USER viewing user row
      * @param int $timespan seconds of history
-     * @return array{hasData: bool, width: int, height: int, points: string, ownPoints: string, hasOwn: bool, days: int, change: float, latestTotal: float, composition: list<array{key: string, value: float, pct: float}>}
+     * @return SparkPayload
      */
     public function getSparkline(int $targetUserId, array $USER, int $timespan = TIME_1_MONTH): array
     {
@@ -73,7 +75,7 @@ class PlayerCharts
      * @param array<string, list<mixed>> $series point series from getChartPoints()
      * @param bool $withOwn whether the viewer's comparison line may be included
      * @param int $timespan seconds of history
-     * @return array{hasData: bool, width: int, height: int, points: string, ownPoints: string, hasOwn: bool, days: int, change: float, latestTotal: float, composition: list<array{key: string, value: float, pct: float}>}
+     * @return SparkPayload
      */
     public function getSeriesSparkline(array $series, bool $withOwn, int $timespan = TIME_1_WEEK * 2): array
     {
@@ -86,7 +88,7 @@ class PlayerCharts
      * @param array<string, list<mixed>> $series point series from getChartPoints()
      * @param bool $withOwnLine whether the viewer comparison line may be shown
      * @param int $timespan seconds of history
-     * @return array{hasData: bool, width: int, height: int, points: string, ownPoints: string, hasOwn: bool, days: int, change: float, latestTotal: float, composition: list<array{key: string, value: float, pct: float}>}
+     * @return SparkPayload
      */
     private function buildSparkline(array $series, bool $withOwnLine, int $timespan): array
     {
@@ -95,6 +97,8 @@ class PlayerCharts
             'hasData'     => false, 'width' => 160, 'height' => 36, 'points' => '', 'ownPoints' => '',
             'hasOwn'      => false, 'days' => (int) round($timespan / TIME_24_HOURS), 'change' => 0.0,
             'latestTotal' => 0.0, 'composition' => [],
+            'rank'        => SparkShapes::rankLine([]),
+            'history'     => [],
         ];
         if ($count < 2) {
             return $empty;
@@ -115,6 +119,8 @@ class PlayerCharts
             'change'      => round((float) ($series['total'][$last] ?? 0) - (float) ($series['total'][0] ?? 0), 2),
             'latestTotal' => $latestTotal,
             'composition' => $this->sparklineComposition($series, $last, $latestTotal),
+            'rank'        => SparkShapes::rankLine($series['rank'] ?? []),
+            'history'     => SparkShapes::compositionHistory($series),
         ]);
     }
 
@@ -215,6 +221,7 @@ class PlayerCharts
             'fleet'     => [],
             'defence'   => [],
             'ownTotal'  => [],
+            'rank'      => [],
         ];
         $isSelf = $targetUserId == $USER['id'];
         $ownByTimestamp = $isSelf ? [] : $this->ownRowsAt($statpoints, $USER);
@@ -235,6 +242,7 @@ class PlayerCharts
             $points['defence'][] = $allowFleetDef ? $row['defs_points'] : 0;
             $points['fleet'][] = $allowFleetDef ? $row['fleet_points'] : 0;
             $points['total'][] = $row['total_points'];
+            $points['rank'][] = (int) $row['total_rank'];
 
             $points['ownTotal'][] = $isSelf
                 ? $row['total_points']

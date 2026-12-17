@@ -268,6 +268,32 @@ final class Seasons extends EngagementFeature
     }
 
     /**
+     * The player's recorded daily standings of one season category (one indexed lookup on the primary key), oldest first.
+     *
+     * @return list<array{day: int, rank: int, score: float}>
+     */
+    public function dailySeries(int $seasonId, int $userId, string $category, int $limit = 60): array
+    {
+        $rows = $this->db->select(
+            'SELECT `day`, `standing_rank`, `standing_score` FROM %%ENG_SEASON_DAILY_RANK%%
+             WHERE `season_id` = :season AND `user_id` = :user AND `category` = :category
+             ORDER BY `day` DESC LIMIT ' . max(1, $limit) . ';',
+            [':season' => $seasonId, ':user' => $userId, ':category' => $category],
+        );
+
+        $series = [];
+        foreach (array_reverse($rows) as $row) {
+            $series[] = [
+                'day'   => (int) $row['day'],
+                'rank'  => (int) $row['standing_rank'],
+                'score' => (float) $row['standing_score'],
+            ];
+        }
+
+        return $series;
+    }
+
+    /**
      * Stores today's standing once per season/user/category (idempotent), skipping closed seasons.
      *
      * @param array{score: float, rank: int} $standing

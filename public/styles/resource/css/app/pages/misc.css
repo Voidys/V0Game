@@ -203,4 +203,13 @@
   .notes-tools input[type="search"] { flex: 1 1 14rem; min-inline-size: 0; }
   .notes-tools select { flex: none; }
   @media (pointer: coarse) { .search-recent__item, .search-recent__clear { min-block-size: 2.5rem; } }
+
+  /* rank sparkline, composition-over-time bars and season trend lines (data quick wins) */
+  .rank-spark { display: grid; gap: var(--space-1); min-inline-size: 0; }
+  .rank-spark .spark-card__label { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: baseline; }
+  .spark-history { display: flex; align-items: stretch; gap: 3px; block-size: 3.25rem; max-inline-size: 24rem; }
+  .spark-history__bar { display: flex; flex: 1 1 0; flex-direction: column-reverse; min-inline-size: 0; overflow: hidden; border-radius: 2px; background: var(--c-bg-2); }
+  .spark-history__bar > .spark-bar__seg { inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 1px; }
+  .season-trend { display: grid; gap: var(--space-4); margin-block-start: var(--space-3); }
+  @media (min-width: 40rem) { .season-trend { grid-template-columns: repeat(2, minmax(0, 24rem)); } }
 }
