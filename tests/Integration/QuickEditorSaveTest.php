@@ -142,4 +142,28 @@ final class QuickEditorSaveTest extends GameTestCase
         $this->assertSame(8, (int) $after['computer_tech']);
         $this->assertSame(1, (int) $after['spy_tech']);
     }
+
+    public function testPasswordResetEndsSessionsApiTokensAndOpenResetLinks(): void
+    {
+        [$admin] = $this->createPlayer(['authlevel' => AuthLevel::Admin->value]);
+        [$target] = $this->createPlayer();
+        $uid = (int) $target['id'];
+        $accountId = (int) $this->db->selectSingle('SELECT `account_id` FROM %%ACCOUNTS_TO_USERS%% WHERE `user_id` = :u;', [':u' => $uid], 'account_id');
+        $now = $this->state->runtime->timestamp;
+        $this->db->insert('INSERT INTO %%SESSION%% (`sessionID`, `userID`, `accountID`, `lastonline`, `created`, `userIP`) VALUES (:s, :u, :a, :t, :t, :ip);', [
+            ':s' => 'quickeditorsession', ':u' => $uid, ':a' => $accountId, ':t' => $now, ':ip' => '127.0.0.1',
+        ]);
+        $this->db->insert('INSERT INTO %%API_TOKENS%% (`user_id`, `universe`, `name`, `token_hash`, `scopes`, `created_at`) VALUES (:u, 1, :n, :h, :sc, :t);', [
+            ':u' => $uid, ':n' => 'reset', ':h' => hash('sha256', 'resettoken'), ':sc' => 'reports', ':t' => $now,
+        ]);
+        $this->db->insert('INSERT INTO %%LOSTPASSWORD%% (`accountID`, `key`, `time`, `hasChanged`, `fromIP`) VALUES (:a, :h, :t, 0, :ip);', [
+            ':a' => $accountId, ':t' => $now, ':h' => 'openresetlink', ':ip' => '127.0.0.1',
+        ]);
+
+        $this->save('player', $uid, ['password' => 'newsecret', 'name' => $target['username']], $admin);
+
+        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%SESSION%% WHERE `accountID` = :a;', [':a' => $accountId], 'c'));
+        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%API_TOKENS%% WHERE `user_id` = :u AND `revoked` = 0;', [':u' => $uid], 'c'));
+        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%LOSTPASSWORD%% WHERE `accountID` = :a AND `hasChanged` = 0;', [':a' => $accountId], 'c'));
+    }
 }

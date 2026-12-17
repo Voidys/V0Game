@@ -71,8 +71,9 @@ final class PlayerCaseFileTest extends GameTestCase
         $id = (int) $notes->add(1, $uid, $adminId, 'watch the transports', 'bogus', 5);
         $row = $notes->find($id, $uid);
         $this->assertNull($row['ref_type'], 'an unknown reference type is dropped');
-        $ticket = (int) $notes->add(1, $uid, $adminId, 'see ticket', StaffNotes::REF_TICKET, 7);
-        $this->assertSame(['ticket', 7], [$notes->find($ticket, $uid)['ref_type'], (int) $notes->find($ticket, $uid)['ref_id']]);
+        $ticketId = $this->insertTicket($uid);
+        $ticket = (int) $notes->add(1, $uid, $adminId, 'see ticket', StaffNotes::REF_TICKET, $ticketId);
+        $this->assertSame(['ticket', $ticketId], [$notes->find($ticket, $uid)['ref_type'], (int) $notes->find($ticket, $uid)['ref_id']]);
 
         $this->assertFalse($notes->edit($id, $uid, (int) $other['id'], 'hijack'), 'only the author edits');
         $this->assertTrue($notes->edit($id, $uid, $adminId, 'watch the transports closely'));
@@ -218,5 +219,63 @@ final class PlayerCaseFileTest extends GameTestCase
             $this->construct();
         })->call($this->controller());
         $this->addToAssertionCount(1);
+    }
+
+    private function insertTicket(int $ownerId, int $universe = 1): int
+    {
+        $this->db->insert('INSERT INTO %%TICKETS%% SET `universe` = :u, `ownerID` = :o, `categoryID` = 1, `subject` = :s, `time` = :t;', [
+            ':u' => $universe, ':o' => $ownerId, ':s' => 'subject', ':t' => $this->state->runtime->timestamp,
+        ]);
+
+        return (int) $this->db->lastInsertId();
+    }
+
+    public function testNoteReferencesHaveToConcernThePlayerInTheUniverse(): void
+    {
+        [$player] = $this->createPlayer();
+        [$other] = $this->createPlayer();
+        $uid = (int) $player['id'];
+        $adminId = (int) $this->admin['id'];
+        $notes = $this->notes();
+        $now = $this->state->runtime->timestamp;
+
+        $foreignTicket = $this->insertTicket((int) $other['id']);
+        $otherUniverseTicket = $this->insertTicket($uid, 2);
+        $this->db->insert('INSERT INTO %%SANCTIONS%% SET `universe` = 1, `user_id` = :u, `type` = :t, `created` = :c;', [
+            ':u' => $other['id'],
+            ':t' => 'warning',
+            ':c' => $now,
+        ]);
+        $foreignSanction = (int) $this->db->lastInsertId();
+        $this->db->insert('INSERT INTO %%SANCTIONS%% SET `universe` = 1, `user_id` = :u, `type` = :t, `created` = :c;', [
+            ':u' => $uid,
+            ':t' => 'warning',
+            ':c' => $now,
+        ]);
+        $ownSanction = (int) $this->db->lastInsertId();
+        $this->db->insert('INSERT INTO %%ABUSE_REVIEWS%% SET `universe` = 1, `user_a` = :a, `user_b` = :b, `signals` = :s, `created_at` = :t, `updated_at` = :t;', [
+            ':a' => $other['id'], ':b' => $adminId, ':s' => '[]', ':t' => $now,
+        ]);
+        $foreignReview = (int) $this->db->lastInsertId();
+        $this->db->insert('INSERT INTO %%ABUSE_REVIEWS%% SET `universe` = 1, `user_a` = :a, `user_b` = :b, `signals` = :s, `created_at` = :t, `updated_at` = :t;', [
+            ':a' => $adminId, ':b' => $uid, ':s' => '[]', ':t' => $now,
+        ]);
+        $ownReview = (int) $this->db->lastInsertId();
+
+        foreach ([
+            [StaffNotes::REF_TICKET, $foreignTicket],
+            [StaffNotes::REF_TICKET, $otherUniverseTicket],
+            [StaffNotes::REF_TICKET, 999999],
+            [StaffNotes::REF_SANCTION, $foreignSanction],
+            [StaffNotes::REF_REVIEW, $foreignReview],
+            [StaffNotes::REF_REPORT, 999999],
+        ] as [$type, $refId]) {
+            $id = (int) $notes->add(1, $uid, $adminId, 'bad ref', $type, $refId);
+            $this->assertNull($notes->find($id, $uid)['ref_type'], $type . ' #' . $refId . ' is dropped');
+        }
+        $id = (int) $notes->add(1, $uid, $adminId, 'good', StaffNotes::REF_SANCTION, $ownSanction);
+        $this->assertSame(['sanction', $ownSanction], [$notes->find($id, $uid)['ref_type'], (int) $notes->find($id, $uid)['ref_id']]);
+        $id = (int) $notes->add(1, $uid, $adminId, 'good', StaffNotes::REF_REVIEW, $ownReview);
+        $this->assertSame(['review', $ownReview], [$notes->find($id, $uid)['ref_type'], (int) $notes->find($id, $uid)['ref_id']]);
     }
 }

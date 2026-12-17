@@ -50,10 +50,19 @@ final class SittingService
      */
     public function grant(int $ownerAccount, int $playerId, string $sitterName, int $delayHours, int $hours, string $note, int $now): int
     {
+        // checks and insert run under row locks (player, then sitter account), so parallel grants cannot double-book
+        $work = fn(): int => $this->grantLocked($ownerAccount, $playerId, $sitterName, $delayHours, $hours, $note, $now);
+
+        return (int) ($this->db->inTransaction() ? $work() : $this->db->transactional($work));
+    }
+
+    /** The body of grant(): has to run inside a transaction, it locks the player row and the sitter account row first. */
+    private function grantLocked(int $ownerAccount, int $playerId, string $sitterName, int $delayHours, int $hours, string $note, int $now): int
+    {
         $player = $this->db->selectSingle(
             'SELECT u.`id`, u.`universe`, u.`authlevel` FROM %%USERS%% u
              INNER JOIN %%ACCOUNTS_TO_USERS%% atu ON atu.`user_id` = u.`id` AND atu.`account_id` = :a AND atu.`end_time` = 0
-             WHERE u.`id` = :p;',
+             WHERE u.`id` = :p FOR UPDATE OF u;',
             [':a' => $ownerAccount, ':p' => $playerId],
         );
         if (!is_array($player) || $player === []) {
@@ -96,7 +105,7 @@ final class SittingService
      */
     private function sitterAccount(string $name, int $ownerAccount, int $now): int
     {
-        $sitter = $this->db->selectSingle('SELECT `id`, `authlevel`, `bana`, `banaday` FROM %%ACCOUNTS%% WHERE `accountname` = :n;', [':n' => trim($name)]);
+        $sitter = $this->db->selectSingle('SELECT `id`, `authlevel`, `bana`, `banaday` FROM %%ACCOUNTS%% WHERE `accountname` = :n FOR UPDATE;', [':n' => trim($name)]);
         if (!is_array($sitter) || $sitter === []) {
             throw new SittingException('sit_err_sitter_unknown');
         }

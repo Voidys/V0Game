@@ -350,8 +350,9 @@ class RaportController extends AbstractGameController
 
         $attackers = explode(",", $reportData['attacker']);
         $defenders = explode(",", $reportData['defender']);
-        $isAttacker = in_array((string) $USER['id'], $attackers, true);
-        $isDefender = in_array((string) $USER['id'], $defenders, true);
+        // guests (id 0) are no participants, 0 is the NPC defender of pirate base reports
+        $isAttacker = $USER['id'] > 0 && in_array((string) $USER['id'], $attackers, true);
+        $isDefender = $USER['id'] > 0 && in_array((string) $USER['id'], $defenders, true);
         // the player's own simulation (marked `sim:<id>` in the attacker column) opens in full, as the defender's view
         if ($reportData['attacker'] === 'sim:' . $USER['id']) {
             $isAttacker = true;

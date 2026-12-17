@@ -36,7 +36,8 @@ class StaffNotes
     ) {}
 
     /**
-     * Adds a note. Empty text is refused; an unknown reference type or a reference without id is dropped.
+     * Adds a note. Empty text is refused; an unknown reference type, a reference without id or one that does not concern the
+     * player in this universe (review, ticket, sanction, chat report) is dropped.
      *
      * @return int|null the note id, null when the text is empty
      */
@@ -47,6 +48,10 @@ class StaffNotes
             return null;
         }
         if (!in_array($refType, self::REF_TYPES, true) || $refId === null || $refId <= 0) {
+            $refType = null;
+            $refId = null;
+        }
+        if ($refType !== null && !$this->referenceBelongsTo($universe, $userId, $refType, (int) $refId)) {
             $refType = null;
             $refId = null;
         }
@@ -65,6 +70,24 @@ class StaffNotes
         );
 
         return (int) $this->db->lastInsertId();
+    }
+
+    /** Does the review, ticket, sanction or chat report exist in the universe and concern the player? */
+    private function referenceBelongsTo(int $universe, int $userId, string $type, int $refId): bool
+    {
+        $queries = [
+            self::REF_REVIEW   => 'SELECT 1 AS ok FROM %%ABUSE_REVIEWS%% WHERE `id` = :id AND `universe` = :universe AND (`user_a` = :user OR `user_b` = :user);',
+            self::REF_TICKET   => 'SELECT 1 AS ok FROM %%TICKETS%% WHERE `ticketID` = :id AND `universe` = :universe AND `ownerID` = :user;',
+            self::REF_SANCTION => 'SELECT 1 AS ok FROM %%SANCTIONS%% WHERE `id` = :id AND `universe` = :universe AND `user_id` = :user;',
+            self::REF_REPORT   => 'SELECT 1 AS ok FROM %%CHAT_REPORTS%% r INNER JOIN %%CHAT_MESSAGES%% m ON m.`id` = r.`message_id`
+                WHERE r.`id` = :id AND m.`universe` = :universe AND (m.`user_id` = :user OR r.`reporter_id` = :user);',
+        ];
+
+        return (bool) $this->db->selectSingle($queries[$type], [
+            ':id'       => $refId,
+            ':universe' => $universe,
+            ':user'     => $userId,
+        ], 'ok');
     }
 
     /**

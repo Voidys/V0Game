@@ -7,6 +7,7 @@ namespace App\Tests\Integration;
 use App\Account\SittingSections;
 use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
+use App\Game\Core\DatabaseConfig;
 use App\Game\Core\Player\PlayerDeletion;
 use App\Game\Core\Singleton;
 use App\Game\Privacy\RetentionPolicy;
@@ -493,5 +494,45 @@ final class SittingTest extends GameTestCase
 
         $this->assertNull($this->registry->find($id));
         $this->assertSame([], $this->registry->log($id));
+    }
+
+    public function testGrantChecksAndInsertRunInsideOneTransactionWithRowLocks(): void
+    {
+        [$owner, $player] = $this->player();
+        [, , $sitterName] = $this->player();
+        // the fixture rows have to be visible to the service's own transaction (START TRANSACTION commits the test one)
+        $this->db->commit();
+
+        $spy = new Database(self::container()->get(DatabaseConfig::class), $this->state, self::container()->get('doctrine.dbal.default_connection'), true);
+        $this->state->queryLog = null;
+        $id = (new SittingService($spy, $this->configs, $this->state))->grant($owner, $player, $sitterName, 0, 24, '', self::NOW);
+
+        $this->assertGreaterThan(0, $id);
+        /** @var list<array{sql: string}> $log */
+        $log = $this->state->queryLog ?? [];
+        $sql = array_map(static fn(array $q): string => trim($q['sql']), $log);
+        $this->assertNotSame([], $sql);
+        $position = static function (string $needle) use ($sql): int {
+            foreach ($sql as $i => $statement) {
+                if (str_contains($statement, $needle)) {
+                    return $i;
+                }
+            }
+
+            return -1;
+        };
+        $start = $position('START TRANSACTION');
+        $playerLock = $position('FOR UPDATE OF u');
+        $sitterLock = $position('FROM uni1_accounts WHERE `accountname`');
+        $lastCheck = $position('FROM uni1_sittings');
+        $insert = $position('INSERT INTO uni1_sittings');
+        $commit = $position('COMMIT');
+        $this->assertGreaterThanOrEqual(0, $start, 'grant opens a transaction');
+        $this->assertGreaterThan($start, $playerLock, 'the player row is locked first');
+        $this->assertGreaterThan($playerLock, $sitterLock, 'the sitter account is locked next');
+        $this->assertStringContainsString('FOR UPDATE', $sql[$sitterLock]);
+        $this->assertGreaterThan($sitterLock, $lastCheck, 'the overlap checks run after the locks');
+        $this->assertGreaterThan($lastCheck, $insert);
+        $this->assertGreaterThan($insert, $commit, 'the insert commits last');
     }
 }

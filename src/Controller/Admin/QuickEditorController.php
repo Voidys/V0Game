@@ -19,6 +19,7 @@ namespace App\Controller\Admin;
 
 use App\Game\Enum\AuthLevel;
 use App\Routing\GameRoute;
+use App\Security\CredentialRevocation;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\Database;
 use App\Game\Core\Log;
@@ -423,6 +424,20 @@ class QuickEditorController extends AbstractAdminController
                 ':universe' => $this->universe()->getEmulated(),
             ],
         );
+
+        $accountId = (int) $this->db->selectSingle(
+            'SELECT au.account_id FROM %%ACCOUNTS_TO_USERS%% au INNER JOIN %%USERS%% u ON u.id = au.user_id WHERE au.user_id = :userID AND u.universe = :universe;',
+            [':userID' => $id, ':universe' => $this->universe()->getEmulated()],
+            'account_id',
+        );
+        if ($accountId <= 0) {
+            return;
+        }
+
+        // the reset ends open reset links, every session and the API tokens, push subscriptions and social links of the account
+        $this->db->update('UPDATE %%LOSTPASSWORD%% SET hasChanged = 1 WHERE accountID = :accountID AND hasChanged = 0;', [':accountID' => $accountId]);
+        $this->sessions()->revokeAccountSessions($accountId);
+        (new CredentialRevocation($this->db))->revokeAllOfAccount($accountId);
     }
 
     /**

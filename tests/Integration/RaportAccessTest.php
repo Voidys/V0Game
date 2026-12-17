@@ -58,4 +58,13 @@ final class RaportAccessTest extends GameTestCase
         $this->assertSame([true, true], $this->access($player, 'sim:' . $player['id'], ''));
         $this->assertFalse($this->access($other, 'sim:' . $player['id'], '')[0]);
     }
+
+    public function testGuestIsNoParticipantOfAPirateBaseReport(): void
+    {
+        [$stranger] = $this->createPlayer();
+        $guest = ['id' => 0, 'authlevel' => AuthLevel::User->value];
+
+        $this->assertSame([false, false], $this->access($guest, (string) $stranger['id'], '0'));
+        $this->assertSame([false, false], $this->access($guest, '0', '0'));
+    }
 }
