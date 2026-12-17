@@ -143,6 +143,7 @@ class BanController extends AbstractAdminController
             ':user_id'  => $id,
             ':universe' => $this->universe()->getEmulated(),
         ]);
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::UNBAN, $id, ['name' => $bannedUser['username'] ?? '']);
         return $this->messageResponse($LNG['bo_the_player2'] . $bannedUser['username'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
     }
 
@@ -187,6 +188,10 @@ class BanController extends AbstractAdminController
                     WHERE `id` = :account_id;";
             $db->update($sql, [
                 ':account_id' => $id,
+            ]);
+            $this->adminAudit()->record(\App\Game\Admin\AdminAudit::UNBAN_ACCOUNT, null, [
+                'account' => $id,
+                'name'    => $bannedAccount['accountname'] ?? '',
             ]);
             return $this->messageResponse($LNG['bo_the_player2'] . $bannedAccount['accountname'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
         }
@@ -447,6 +452,11 @@ class BanController extends AbstractAdminController
             $planetDummy = [];
             $this->vacationMode()->enable_vmode($bannedUser, $planetDummy, true);
         }
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::BAN, (int) $id, [
+            'name'     => $Name,
+            'until'    => $BannedUntil,
+            'vacation' => isset($this->state->requestPost['vacat']),
+        ], $reas);
 
         return $this->messageResponse($LNG['bo_the_player'] . $Name . $LNG['bo_banned'], $this->router->generate('admin_ban_show'));
     }
@@ -517,6 +527,12 @@ class BanController extends AbstractAdminController
 
         $this->flagBannedAccount($id, $users, $BannedUntil);
         $this->sessions()->revokeAccountSessions((int) $id);
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::BAN_ACCOUNT, null, [
+            'account' => (int) $id,
+            'name'    => $Name,
+            'until'   => $BannedUntil,
+            'players' => array_map('intval', array_column($users, 'id')),
+        ], $reas);
 
         return $this->messageResponse($LNG['bo_the_player'] . $Name . $LNG['bo_banned'], $this->router->generate('admin_ban_show'));
     }

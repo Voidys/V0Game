@@ -58,6 +58,11 @@ class UserCreator extends CreatorTab
             $UserAuth,
         );
 
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::CREATE_USER, (int) $player[0], [
+            'name'      => $UserName,
+            'planet'    => (int) $player[1],
+            'authlevel' => (int) $UserAuth,
+        ]);
         $this->responder->message($LNG->format('new_user_success', $player[0], $player[1]), 'admin/creator/user', 5, true);
     }
 

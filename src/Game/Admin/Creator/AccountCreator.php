@@ -53,6 +53,11 @@ class AccountCreator extends CreatorTab
             $authlevel,
         );
 
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::CREATE_ACCOUNT, null, [
+            'account'   => (int) $id,
+            'name'      => $accountName,
+            'authlevel' => (int) $authlevel,
+        ]);
         $this->responder->message($LNG->format('new_account_success', $id), 'admin/creator/account', 5, true);
     }
 

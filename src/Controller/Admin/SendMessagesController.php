@@ -78,6 +78,14 @@ class SendMessagesController extends AbstractAdminController
                 return new Response($LNG['ma_no_recipients']);
             }
 
+            $this->adminAudit()->record(\App\Game\Admin\AdminAudit::MASS_MESSAGE, null, [
+                'subject'  => $Subject,
+                'mode'     => $Mode,
+                'universe' => $universe,
+                'lang'     => $Lang,
+                'length'   => mb_strlen($Message),
+            ]);
+
             return new Response($LNG['ma_message_sended']);
         }
 

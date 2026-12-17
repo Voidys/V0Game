@@ -68,6 +68,10 @@ class ResetController extends AbstractAdminController
             $this->resetResources($dbcol);
             $this->resetGeneral();
         });
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::UNIVERSE_RESET, null, [
+            'universe' => (int) $this->universe()->getEmulated(),
+            'options'  => array_keys(array_filter($this->state->requestPost ?? [])),
+        ]);
 
         return $this->messageResponse($this->state->LNG['re_reset_excess'], $this->router->generate('admin_reset_show'), 3);
     }

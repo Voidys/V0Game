@@ -13,6 +13,7 @@ class TestDataCreator extends CreatorTab
         $LNG = $this->state->LNG;
         if ($this->state->requestPost) {
             $this->createTestUser();
+            $this->adminAudit()->record(\App\Game\Admin\AdminAudit::CREATE_TESTDATA, null, []);
             $this->responder->message($LNG['test_data_success'], 'admin/creator', 3, true);
         }
         $this->responder->assign([

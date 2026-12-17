@@ -61,6 +61,10 @@ class FlyingFleetController extends AbstractAdminController
                 ':id'       => $id,
                 ':universe' => $this->universe()->getEmulated(),
             ]);
+            $this->adminAudit()->record(\App\Game\Admin\AdminAudit::FLEET_LOCK, null, [
+                'fleet' => $id,
+                'lock'  => $lock != 0,
+            ]);
         }
 
         return $this->show();
@@ -81,6 +85,7 @@ class FlyingFleetController extends AbstractAdminController
             $params[':level'] = (int) $USER['authlevel'];
         }
         $this->db->update("UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL WHERE `fleetID` IN (SELECT `id` FROM %%FLEETS%% WHERE `universe` = :universe" . $ownerFilter . ");", $params);
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::FLEET_UNLOCK_ALL, null, []);
 
         return $this->show();
     }
@@ -232,6 +237,7 @@ class FlyingFleetController extends AbstractAdminController
         }
 
         $this->fleetFunctions()->sendFleetBack($USER, $fleetID);
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::FLEET_RECALL, (int) $USER['id'], ['fleet' => $fleetID]);
     }
 
     /**
@@ -248,6 +254,7 @@ class FlyingFleetController extends AbstractAdminController
                 continue;
             }
             $this->recallFleet($fleet);
+            $this->adminAudit()->record(\App\Game\Admin\AdminAudit::FLEET_RECALL_ALL, (int) $fleet['owner'], ['fleet' => (int) $fleet['id']]);
         }
     }
 

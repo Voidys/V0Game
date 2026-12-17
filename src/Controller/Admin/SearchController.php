@@ -156,9 +156,11 @@ class SearchController extends AbstractAdminController
         if (!empty($inUniverse) && !$this->mayActOn($targetId)) {
             return $this->denyResponse();
         }
+        $deletedName = (string) $this->db->selectSingle('SELECT `username` FROM %%USERS%% WHERE `id` = :id;', [':id' => $targetId], 'username');
         if (empty($inUniverse) || !$this->playerDeletion()->deletePlayer($targetId)) {
             return $this->messageResponse($LNG['se_delete_not_found'], $back, 2);
         }
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::DELETE_USER, $targetId, ['name' => $deletedName]);
 
         return $this->messageResponse($LNG['se_delete_succes_p'], $back, 2);
     }
@@ -189,7 +191,14 @@ class SearchController extends AbstractAdminController
         if (empty($deletable) || (int) $planetUniverse !== (int) $this->universe()->getEmulated()) {
             return $this->messageResponse($LNG['se_delete_not_found'], $back, 2);
         }
+        $planet = $this->db->selectSingle('SELECT `id_owner`, `name`, `galaxy`, `system`, `planet`, `planet_type` FROM %%PLANETS%% WHERE `id` = :id;', [':id' => $planetId]);
         $this->planetManager()->deletePlanet($planetId);
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::DELETE_PLANET, (int) ($planet['id_owner'] ?? 0), [
+            'planet' => $planetId,
+            'name'   => $planet['name'] ?? '',
+            'coords' => ($planet['galaxy'] ?? 0) . ':' . ($planet['system'] ?? 0) . ':' . ($planet['planet'] ?? 0),
+            'type'   => (int) ($planet['planet_type'] ?? 0),
+        ]);
 
         return $this->messageResponse($LNG['se_delete_succes_p'], $back, 2);
     }

@@ -17,6 +17,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Game\Admin\AdminAudit;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 use App\Game\Core\StoredData;
@@ -464,5 +465,118 @@ class LogController extends AbstractAdminController
             ];
         }
         return $this->renderList($LogArray, 'alliance', 'log_target_alliance');
+    }
+
+    /**
+     * The unified audit trail (mode 9): staff actions with acting admin, target player, action and details. Filters
+     * (GET): `admin` and `target` (player id or exact name), `action` (an AdminAudit action key); paged with `side`.
+     */
+    #[GameRoute('admin', 'admin/logs/audit', 'log', 'audit')]
+    public function audit(): Response
+    {
+        $LNG = $this->state->LNG;
+        $universe = $this->universe()->getEmulated();
+        $adminFilter = trim($this->input()->string('admin'));
+        $targetFilter = trim($this->input()->string('target'));
+        $action = $this->input()->string('action');
+        if (!in_array($action, AdminAudit::ACTIONS, true)) {
+            $action = '';
+        }
+        $adminId = $this->resolveUserFilter($adminFilter, $universe);
+        $targetId = $this->resolveUserFilter($targetFilter, $universe);
+
+        $audit = $this->adminAudit();
+        $total = $audit->count($universe, $adminId, $targetId, $action);
+        $pages = max(1, (int) ceil($total / self::PER_PAGE));
+        $page = min($pages, max(1, $this->input()->int('side', 1)));
+
+        $rows = $this->auditRows($audit->search($universe, $adminId, $targetId, $action, self::PER_PAGE, ($page - 1) * self::PER_PAGE));
+        $actions = [];
+        foreach (AdminAudit::ACTIONS as $key) {
+            $actions[$key] = $LNG['aud_action_' . $key] ?? $key;
+        }
+        $query = array_filter([
+            'admin'  => $adminFilter,
+            'target' => $targetFilter,
+            'action' => $action,
+        ], static fn($v) => $v !== '');
+
+        return $this->render('admin/LogAudit.html.twig', [
+            'rows'    => $rows,
+            'total'   => $total,
+            'page'    => $page,
+            'pages'   => $pages,
+            'pageUrl' => $this->router->generate('admin_log_audit', $query) . ($query ? '&' : '?') . 'side=',
+            'filters' => ['admin' => $adminFilter, 'target' => $targetFilter, 'action' => $action],
+            'actions' => $actions,
+        ]);
+    }
+
+    /**
+     * Display rows of audit log entries: action label, readable details and formatted time.
+     *
+     * @param list<array<string, mixed>> $entries rows of AdminAudit::search()
+     * @return list<array<string, mixed>>
+     */
+    private function auditRows(array $entries): array
+    {
+        $LNG = $this->state->LNG;
+        $USER = $this->state->USER;
+        $rows = [];
+        foreach ($entries as $row) {
+            $rows[] = [
+                'id'       => $row['id'],
+                'admin'    => $row['admin_username'],
+                'adminId'  => (int) $row['admin'],
+                'target'   => $row['target_username'],
+                'targetId' => (int) $row['target'],
+                'action'   => $LNG['aud_action_' . $row['action']] ?? $row['action'],
+                'reason'   => $row['reason'],
+                'details'  => $this->auditDetails(StoredData::tryDecode($row['data'])),
+                'time'     => $this->viewHelpers()->formatDate($LNG['php_tdformat'], $row['time'], $USER['timezone']),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * Turns a typed player filter (id or exact name) into a player id: null for an empty filter, -1 (matches nothing)
+     * for an unknown name.
+     */
+    private function resolveUserFilter(string $value, int $universe): ?int
+    {
+        if ($value === '') {
+            return null;
+        }
+        if (ctype_digit($value)) {
+            return (int) $value;
+        }
+        $id = $this->db->selectSingle('SELECT `id` FROM %%USERS%% WHERE `username` = :name ORDER BY `universe` = :universe DESC LIMIT 1;', [
+            ':name'     => $value,
+            ':universe' => $universe,
+        ], 'id');
+
+        return $id ? (int) $id : -1;
+    }
+
+    /**
+     * Flattens the stored details of an audit row into one readable line ("key: value, key: value").
+     *
+     * @param array<mixed> $details
+     */
+    private function auditDetails(array $details): string
+    {
+        $parts = [];
+        foreach ($details as $key => $value) {
+            if (is_array($value)) {
+                $value = implode(' ', array_map(static fn($v) => is_scalar($v) ? (string) $v : json_encode($v), $value));
+            } elseif (is_bool($value)) {
+                $value = $value ? '1' : '0';
+            }
+            $parts[] = $key . ': ' . $value;
+        }
+
+        return implode(', ', $parts);
     }
 }

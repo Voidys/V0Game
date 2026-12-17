@@ -489,8 +489,12 @@ CREATE TABLE `%PREFIX%log` (
   `time` int(11) unsigned NOT NULL,
   `data` text NOT NULL,
   `universe` tinyint(3) NOT NULL,
+  `action` varchar(32) NOT NULL DEFAULT '',
+  `reason` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`),
-  KEY `mode` (`mode`)
+  KEY `mode` (`mode`),
+  KEY `admin` (`admin`),
+  KEY `target` (`target`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE `%PREFIX%honor_fights` (

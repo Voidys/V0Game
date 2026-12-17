@@ -145,6 +145,7 @@ class UniverseController extends AbstractAdminController
         // Drop deleted uni from the in-request cache so remaining
         // count matches DB (mirrors create always reloading).
         $this->universe()->remove($universe);
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::UNIVERSE_DELETE, null, ['universe' => (int) $universe], '', $this->universe()->current());
 
         if (count($this->universe()->availableUniverses()) === 1) {
             // Transition multi-uni URL layout -> single-uni.
@@ -320,6 +321,11 @@ class UniverseController extends AbstractAdminController
             null,
             AuthLevel::Admin->value,
         );
+
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::UNIVERSE_CREATE, (int) $userID, [
+            'universe' => $newUniverse,
+            'planet'   => (int) $planetID,
+        ], '', $newUniverse);
 
         if ($universeCount === 1) {
             // Hack The Session

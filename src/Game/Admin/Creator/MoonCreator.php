@@ -70,6 +70,10 @@ class MoonCreator extends CreatorTab
         );
 
         if ($moonId > 0) { // createMoon() returns 0 when the planet already has a moon
+            $this->adminAudit()->record(\App\Game\Admin\AdminAudit::CREATE_MOON, (int) $MoonPlanet['id_owner'], [
+                'moon'   => (int) $moonId,
+                'coords' => $MoonPlanet['galaxy'] . ':' . $MoonPlanet['system'] . ':' . $MoonPlanet['planet'],
+            ]);
             $this->responder->message($LNG['mo_moon_added'], 'admin/creator/moon', 3, true);
         } else {
             $this->responder->message($LNG['mo_moon_unavaible'], 'admin/creator/moon', 3, true);

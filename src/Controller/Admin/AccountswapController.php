@@ -85,6 +85,10 @@ class AccountswapController extends AbstractAdminController
         $revocation = new \App\Security\CredentialRevocation($db);
         $revocation->revokeOfPlayer((int) $user1);
         $revocation->revokeOfPlayer((int) $user2);
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::ACCOUNT_SWAP, (int) $user1, [
+            'other_player' => (int) $user2,
+            'accounts'     => [(int) $acc1['account_id'], (int) $acc2['account_id']],
+        ]);
 
         return $this->messageResponse($LNG['ac_swap_success'], $this->router->generate('admin_account_swap_show'));
     }

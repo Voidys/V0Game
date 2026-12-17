@@ -1,5 +1,5 @@
 {% include 'admin/overall_header.html.twig' %}
-{% set categories = {planet: LNG.log_planet, player: LNG.log_player, settings: LNG.log_settings, alliance: LNG.log_alliance, present: LNG.log_present} %}
+{% set categories = {planet: LNG.log_planet, player: LNG.log_player, settings: LNG.log_settings, alliance: LNG.log_alliance, present: LNG.log_present, audit: LNG.aud_title} %}
 <div class="stack">
   <nav class="tabs" aria-label="{{ LNG.log_cat }}">
     {% for kind, label in categories %}<a href="{{ path('admin_log_' ~ kind) }}"{% if kind == logKind %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}

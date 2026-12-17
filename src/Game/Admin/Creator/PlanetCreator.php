@@ -79,6 +79,10 @@ class PlanetCreator extends CreatorTab
 
         $this->applyPlanetOptions($planetId, $field_max, $name);
 
+        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::CREATE_PLANET, (int) $ISUser['id'], [
+            'planet' => (int) $planetId,
+            'coords' => $Galaxy . ':' . $System . ':' . $Planet,
+        ]);
         $this->responder->message($LNG['po_complete_succes'], 'admin/creator/planet', 3, true);
     }
 

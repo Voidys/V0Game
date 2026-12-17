@@ -91,6 +91,12 @@ trait GameUtilities
         return $this->gameUtility(\App\Game\Core\Player\PlayerRegistration::class);
     }
 
+    /** unified admin audit trail (bans, deletions, mass messages, ...) */
+    protected function adminAudit(): \App\Game\Admin\AdminAudit
+    {
+        return $this->gameUtility(\App\Game\Admin\AdminAudit::class);
+    }
+
     protected function playerDeletion(): \App\Game\Core\Player\PlayerDeletion
     {
         return $this->gameUtility(\App\Game\Core\Player\PlayerDeletion::class);
