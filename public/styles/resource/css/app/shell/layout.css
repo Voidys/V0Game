@@ -65,7 +65,7 @@
   text-align: center;
 }
 .count.is-accent { background: var(--theme-accent); border-color: var(--theme-accent); color: var(--theme-accent-ink); }
-.count.is-warn { border-color: var(--theme-warn); color: var(--theme-warn); }
+.count.is-warn { border-color: var(--status-warning); color: var(--status-warning); }
 .sidebar-backdrop { display: none; }
 
 .content {
@@ -165,7 +165,7 @@
 .pl-flag .icon { inline-size: 0.8rem; block-size: 0.8rem; }
 .pl-flag.is-run { color: var(--theme-accent); }
 .pl-flag.is-idle { color: var(--theme-warn, var(--theme-muted)); }
-.pl-flag.is-full { color: var(--theme-neg); }
+.pl-flag.is-full { color: var(--status-problem); }
 .pl-moon {
   position: absolute;
   z-index: 1;

@@ -56,7 +56,6 @@ class OverviewController extends AbstractGameController
         $LNG = $this->state->LNG;
         $PLANET = $this->state->PLANET;
         $USER = $this->state->USER;
-
         $AllPlanets = $this->otherPlanets($USER, $PLANET);
         $Moon = $this->moonOf($PLANET, $USER);
         $buildInfo = $this->buildInfo($PLANET, $USER);
@@ -85,6 +84,7 @@ class OverviewController extends AbstractGameController
             'overviewDigest'       => $this->overviewDigest($buildInfo, $fleets),
             'Moon'                 => $Moon,
             'fleets'               => $fleets,
+            'emptyEmpire'          => $this->isEmptyEmpire($fleets, $AllPlanets, $buildInfo, $PLANET),
             'AllPlanets'           => $AllPlanets,
             'AdminsOnline'         => $AdminsOnline,
             'planet_diameter'      => $this->viewHelpers()->prettyNumber($PLANET['diameter']),
@@ -102,6 +102,19 @@ class OverviewController extends AbstractGameController
             'outlawTime'           => $outlawTime,
             'eventBanner'          => $this->universeEvents()->banner((int) $config->uni, $this->state->runtime->timestamp, $LNG),
         ]);
+    }
+
+    /**
+     * A fresh account: one planet, no fleet movements, nothing queued and no metal mine yet (the overview then points to the Buildings page).
+     *
+     * @param array<int|string, mixed> $fleets flying fleets
+     * @param array<int|string, mixed> $otherPlanets the other planets of the player
+     * @param array<string, mixed> $buildInfo current planet queues
+     * @param array<string, mixed> $planet current planet row
+     */
+    private function isEmptyEmpire(array $fleets, array $otherPlanets, array $buildInfo, array $planet): bool
+    {
+        return $fleets === [] && $otherPlanets === [] && empty($buildInfo['buildings']) && (int) ($planet['metal_mine'] ?? 0) === 0;
     }
 
     /**

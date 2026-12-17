@@ -145,7 +145,7 @@
     {% if MessageList is not empty %}<div class="panel__head">{{ _self.bulkbar(MessID, page, maxPage, fav, MessageList, hasSpyReports, spyReportsCollapsed) }}</div>{% endif %}
     <div class="mail-list">
     {% if MessageList is empty %}
-      <div class="empty">{{ icon('mail') }}<p>{{ MessID == -1 ? LNG.mg_pick_category : LNG.mg_no_messages }}</p></div>
+      <div class="empty-state">{{ icon('mail') }}<p>{{ MessID == -1 ? LNG.mg_pick_category : LNG.mg_no_messages }}</p><a href="{{ path('game_messages_write') }}">{{ LNG.ux_empty_messages_write }}</a></div>
     {% endif %}
     {% set currentGroup = null %}
     {% for Message in MessageList %}

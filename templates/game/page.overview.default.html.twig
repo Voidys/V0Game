@@ -13,6 +13,10 @@
 {%- else -%}{{ theme_asset('planeten/varianten/v3_voronoi/' ~ image ~ '_v3_voronoi.webp') }}
 {%- endif -%}
 {% endmacro %}
+{# empty event list: one next step (a fresh empire builds a metal mine first, everybody else sends a fleet) #}
+{% macro noEvents(emptyEmpire) -%}
+<div class="empty-state empty-state--inline">{{ icon(emptyEmpire ? 'hammer' : 'rocket') }}<p>{{ LNG.ov_no_fleets }}</p>{% if emptyEmpire %}<a href="{{ path('game_buildings_show') }}">{{ LNG.ux_empty_events_build }}</a>{% else %}<a href="{{ path('game_fleet_table_show') }}">{{ LNG.ux_empty_events_fleet }}</a>{% endif %}</div>
+{%- endmacro %}
 {% block pagehead %}
 {% set headActions %}
 <a class="btn" href="#" data-dialog="{{ path('game_overview_actions') }}" data-dialog-width="400" title="{{ LNG.ov_planetmenu }}">{{ icon('pencil') }}<span>{{ LNG.ov_planet_rename }}</span></a>
@@ -31,36 +35,45 @@
     {% set fieldFill = planet_field_max > 0 ? min(planet_field_current / planet_field_max, 1) : 0 %}
 
     {% include 'game/engagement/_overview.html.twig' %}
-    <section class="panel hero" data-coords="{{ galaxy }}:{{ system }}:{{ planet }}">
-        <div class="hero-orbit">
-            {% if Moon %}<span class="orbit-ring" aria-hidden="true"></span>{% endif %}
-            <img class="hero-art" src="{{ _self.art(planetimage, planet_style, enablePlanetStyles != 0) }}" width="200" height="200" alt="{{ planetname }}">
-            {% if Moon %}
-                <a class="orbit-moon" href="{{ path('game_overview_show', {cp: Moon.id, re: 0}) }}" title="{{ Moon.name }} ({% if Moon.planet_type == 3 %}{{ LNG.ov_moon }}{% else %}{{ LNG.ov_planet }}{% endif %})">
-                    <img src="{{ _self.art(Moon.image, Moon.planet_style, enablePlanetStyles != 0) }}"{{ _self.srcset(_self.art(Moon.image, Moon.planet_style, enablePlanetStyles != 0), 100) }} width="100" height="100" alt="{{ Moon.name }} {% if Moon.planet_type == 3 %}({{ LNG.fcm_moon }}){% else %}({{ LNG.fcm_planet }}){% endif %}">
-                    <span class="orbit-label">{{ Moon.name }}</span>
-                </a>
-            {% endif %}
-        </div>
-        <div class="hero-body">
-            <dl class="stats">
-                <div class="stat"><dt class="stat__label">{{ LNG.ov_diameter }}</dt><dd class="stat__value">{{ planet_diameter }} {{ LNG.ov_distance_unit }}</dd></div>
-                <div class="stat"><dt class="stat__label">{{ LNG.ov_temperature }}</dt><dd class="stat__value"><a class="tooltip_sticky" data-tooltip-content="{{ LNG.ov_aprox }} {{ planet_temp_min }}{{ LNG.ov_temp_unit }} {{ LNG.ov_to }} {{ planet_temp_max }}{{ LNG.ov_temp_unit }}">{{ planet_temp_max }}{{ LNG.ov_temp_unit }}</a></dd></div>
-                <div class="stat"><dt class="stat__label">{{ LNG.ov_fields }}</dt><dd class="stat__value"><a title="{{ LNG.ov_developed_fields }}">{{ planet_field_current }}</a> / <a title="{{ LNG.ov_max_developed_fields }}">{{ planet_field_max }}</a></dd></div>
-                <div class="stat"><dt class="stat__label">{{ LNG.ov_position }}</dt><dd class="stat__value"><a href="{{ path('game_galaxy_show', {galaxy: galaxy, system: system}) }}">[{{ galaxy }}:{{ system }}:{{ planet }}]</a></dd></div>
-                <div class="stat stat--wide"><dt class="stat__label">{{ LNG.ov_points }}</dt><dd class="stat__value stat__value--text">{% if rankInfo %}{{ LNG.format('ov_userrank_info', rankInfo.points, LNG.ov_place, rankInfo.rank, rankInfo.rank, LNG.ov_of, rankInfo.usersCount) }}{% else %}-{% endif %}</dd></div>
-            </dl>
-            <div class="meter{% if planet_field_current > planet_field_max %} meter--danger{% elseif fieldFill > 0.9 %} meter--warn{% endif %}" style="--fill: {{ fieldFill|number_format(3, '.', '') }}" title="{{ planet_field_current }} / {{ planet_field_max }} {{ LNG.ov_fields }}"></div>
-        </div>
-    </section>
-
     {% set digestHealth = overviewDigest.health|default({}) %}
+    {# attention first: one strip of health chips, each linking to the page that fixes it (status palette: theme-contract.css) #}
+    <section class="attention" aria-label="{{ LNG.ov_digest_health }}">
+        <ul class="digest-chips">
+            {% set energy = digestHealth.energyDeficit|default(0) %}
+            {% set storage = digestHealth.storageFull|default(0) %}
+            {% set builders = digestHealth.idleBuilders|default(0) %}
+            {% set shipyards = digestHealth.idleShipyards|default(0) %}
+            {% set wrecks = digestHealth.wreckfields|default(0) %}
+            {% set allGood = not (energy or storage or builders or shipyards or wrecks or digestHealth.hostile is not null) %}
+            {% if allGood %}<li><span class="digest-chip is-good">{{ icon('circle-check') }}<span>{{ LNG.ux_all_good }}</span></span></li>{% endif %}
+            {% if digestHealth.hostile is not null %}
+                <li><a class="digest-chip is-problem" href="{{ path('game_fleet_table_show') }}">{{ icon('triangle-alert') }}<span>{{ LNG.ov_digest_hostile }}</span><b class="mono fleets" data-fleet-time="{{ digestHealth.hostile }}">{{ getRestTimeFormat(digestHealth.hostile) }}</b></a></li>
+            {% endif %}
+            {% if energy %}<li><a class="digest-chip{% if energy %} is-problem{% endif %}" href="{{ path('game_resources_show') }}"><span>{{ LNG.ov_digest_energy }}</span><b class="mono">{{ energy }}</b></a></li>{% endif %}
+            {% if storage %}<li><a class="digest-chip{% if storage %} is-problem{% endif %}" href="{{ path('game_buildings_show') }}"><span>{{ LNG.ov_digest_storage }}</span><b class="mono">{{ storage }}</b></a></li>{% endif %}
+            {% if builders %}<li><a class="digest-chip{% if builders %} is-warning{% endif %}" href="{{ path('game_buildings_show') }}"><span>{{ LNG.ov_digest_builders }}</span><b class="mono">{{ builders }}</b></a></li>{% endif %}
+            {% if shipyards %}<li><a class="digest-chip{% if shipyards %} is-warning{% endif %}" href="{{ path('game_shipyard_show', {kind: 'shipyard'}) }}"><span>{{ LNG.ov_digest_shipyards }}</span><b class="mono">{{ shipyards }}</b></a></li>{% endif %}
+            {% if wrecks %}<li><a class="digest-chip{% if wrecks %} is-warning{% endif %}" href="{{ path('game_repairdock_show') }}"><span>{{ LNG.ov_digest_wreckfields }}</span><b class="mono">{{ wrecks }}</b></a></li>{% endif %}
+            {% if resourceTable is defined %}
+                {% for resId in [901, 902, 903] %}
+                    {% set res = resourceTable[resId]|default(null) %}
+                    {% if res and res.max is defined and res.current is defined and res.current < res.max and res.production|default(0) > 0 %}
+                        {% set eta = (res.max - res.current) * 3600 / res.production %}
+                        <li><a class="digest-chip{% if eta <= 3600 %} is-warning{% endif %}" href="{{ path('game_buildings_show') }}"><span>{{ LNG.tech[resId] }} {{ LNG.ov_digest_full_in }}</span><b class="mono">{{ getRestTimeFormat(eta, true) }}</b></a></li>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+            {% if digestHealth.own is not null %}
+                <li><a class="digest-chip" href="{{ path('game_fleet_table_show') }}">{{ icon('rocket') }}<span>{{ LNG.ov_digest_own }}</span><b class="mono fleets" data-fleet-time="{{ digestHealth.own }}">{{ getRestTimeFormat(digestHealth.own) }}</b></a></li>
+            {% endif %}
+        </ul>
+    </section>
     <section class="panel overview-digest" aria-labelledby="overview-digest-title">
         <header class="panel__head">
             <h2 id="overview-digest-title">{{ LNG.ov_digest_title }}</h2>
             <a class="hint" href="{{ path('game_queues_show') }}">{{ LNG.lm_queues }}</a>
         </header>
-        <div class="panel__body digest-grid">
+        <div class="panel__body">
             <div class="digest-upcoming">
                 {% if overviewDigest.upcoming|default([]) %}
                     <ul class="digest-list">
@@ -76,31 +89,6 @@
                 {% else %}
                     <p class="hint muted">{{ LNG.ov_digest_none }}</p>
                 {% endif %}
-            </div>
-            <div class="digest-health">
-                <p class="digest-health__title">{{ LNG.ov_digest_health }}</p>
-                <ul class="digest-chips">
-                    <li class="digest-chip{% if digestHealth.energyDeficit|default(0) %} is-warn{% endif %}"><span>{{ LNG.ov_digest_energy }}</span><b class="mono">{{ digestHealth.energyDeficit|default(0) }}</b></li>
-                    <li class="digest-chip{% if digestHealth.storageFull|default(0) %} is-warn{% endif %}"><span>{{ LNG.ov_digest_storage }}</span><b class="mono">{{ digestHealth.storageFull|default(0) }}</b></li>
-                    <li class="digest-chip"><span>{{ LNG.ov_digest_builders }}</span><b class="mono">{{ digestHealth.idleBuilders|default(0) }}</b></li>
-                    <li class="digest-chip"><span>{{ LNG.ov_digest_shipyards }}</span><b class="mono">{{ digestHealth.idleShipyards|default(0) }}</b></li>
-                    <li class="digest-chip{% if digestHealth.wreckfields|default(0) %} is-warn{% endif %}"><span>{{ LNG.ov_digest_wreckfields }}</span><b class="mono">{{ digestHealth.wreckfields|default(0) }}</b></li>
-                    {% if resourceTable is defined %}
-                        {% for resId in [901, 902, 903] %}
-                            {% set res = resourceTable[resId]|default(null) %}
-                            {% if res and res.max is defined and res.current is defined and res.current < res.max and res.production|default(0) > 0 %}
-                                {% set eta = (res.max - res.current) * 3600 / res.production %}
-                                <li class="digest-chip{% if eta <= 3600 %} is-warn{% endif %}"><span>{{ LNG.tech[resId] }} {{ LNG.ov_digest_full_in }}</span><b class="mono">{{ getRestTimeFormat(eta, true) }}</b></li>
-                            {% endif %}
-                        {% endfor %}
-                    {% endif %}
-                    {% if digestHealth.hostile is not null %}
-                        <li class="digest-chip is-warn">{{ icon('triangle-alert') }}<span>{{ LNG.ov_digest_hostile }}</span><b class="mono fleets" data-fleet-time="{{ digestHealth.hostile }}">{{ getRestTimeFormat(digestHealth.hostile) }}</b></li>
-                    {% endif %}
-                    {% if digestHealth.own is not null %}
-                        <li class="digest-chip">{{ icon('rocket') }}<span>{{ LNG.ov_digest_own }}</span><b class="mono fleets" data-fleet-time="{{ digestHealth.own }}">{{ getRestTimeFormat(digestHealth.own) }}</b></li>
-                    {% endif %}
-                </ul>
             </div>
         </div>
     </section>
@@ -128,7 +116,7 @@
         {% include 'game/shared.tutorial.html.twig' %}
     </div>
 
-    <div class="grid-3 overview-activity">
+    <div class="grid-2 overview-activity">
         <section class="panel overview-events{% if hostileCount %} is-hostile{% endif %}" id="events-accordion" data-events-url="{{ path('game_events_show') }}" data-hostile-label="{{ LNG.ov_event_hostile }}">
             <header class="panel__head">
                 <h2><span data-live-alert{% if not hostileCount %} hidden{% endif %}>{{ icon('triangle-alert') }} </span>{{ LNG.ov_events }}</h2>
@@ -153,7 +141,7 @@
                         {% endif %}
                     </li>
                 {% else %}
-                    <li class="empty">{{ LNG.ov_no_fleets }}</li>
+                    <li class="empty">{{ _self.noEvents(emptyEmpire|default(false)) }}</li>
                 {% endfor %}
             </ul>
             {# row skeletons of public/scripts/game/live-events.js (filled with textContent) #}
@@ -179,7 +167,7 @@
                     {% endif %}
                 </li>
             </template>
-            <template id="live-event-empty"><li class="empty">{{ LNG.ov_no_fleets }}</li></template>
+            <template id="live-event-empty"><li class="empty">{{ _self.noEvents(emptyEmpire|default(false)) }}</li></template>
         </section>
 
         <section class="panel">
@@ -197,28 +185,51 @@
                 {% endif %}
             </dl>
         </section>
-
-        <section class="panel overview-info">
-            {{ ui.panel_head(LNG.lm_info) }}
-            <div class="panel__body">
-                <dl class="kv">
-                    <dt>{{ LNG.ov_server_time }}</dt>
-                    <dd class="mono"><span class="servertime">{{ servertime }}</span></dd>
-                    {% if outlawTime %}
-                        <dt class="colorNegative">{{ LNG.ov_outlaw }}</dt>
-                        <dd class="colorNegative">{{ outlawTime }}</dd>
-                    {% endif %}
-                    {% if isCatchUp %}
-                        <dt>%</dt>
-                        <dd>{{ catchUp }} %</dd>
-                    {% endif %}
-                    <dt>{{ LNG.ov_admins_online|trim|trim(':')|trim }}</dt>
-                    <dd>{% for ID, Name in AdminsOnline %}<a class="colorPositive" href="#" data-action="dialog-pm" data-id="{{ ID }}">{{ Name }}</a> &bull; {% endfor %}<a class="colorPositive" href="{{ path('game_ticket_show') }}">{{ LNG.ov_ticketbot }}</a></dd>
-                </dl>
-                <p>{{ LNG.ov_rulesnotify }}&nbsp;<a href="{{ path('login_rules') }}" data-dialog data-dialog-width="820" class="rules-link">[{{ LNG.ov_rules }}]</a></p>
-            </div>
-        </section>
     </div>
+
+    <section class="panel hero" data-coords="{{ galaxy }}:{{ system }}:{{ planet }}">
+        <div class="hero-orbit">
+            {% if Moon %}<span class="orbit-ring" aria-hidden="true"></span>{% endif %}
+            <img class="hero-art" src="{{ _self.art(planetimage, planet_style, enablePlanetStyles != 0) }}" width="200" height="200" alt="{{ planetname }}">
+            {% if Moon %}
+                <a class="orbit-moon" href="{{ path('game_overview_show', {cp: Moon.id, re: 0}) }}" title="{{ Moon.name }} ({% if Moon.planet_type == 3 %}{{ LNG.ov_moon }}{% else %}{{ LNG.ov_planet }}{% endif %})">
+                    <img src="{{ _self.art(Moon.image, Moon.planet_style, enablePlanetStyles != 0) }}"{{ _self.srcset(_self.art(Moon.image, Moon.planet_style, enablePlanetStyles != 0), 100) }} width="100" height="100" alt="{{ Moon.name }} {% if Moon.planet_type == 3 %}({{ LNG.fcm_moon }}){% else %}({{ LNG.fcm_planet }}){% endif %}">
+                    <span class="orbit-label">{{ Moon.name }}</span>
+                </a>
+            {% endif %}
+        </div>
+        <div class="hero-body">
+            <dl class="stats">
+                <div class="stat"><dt class="stat__label">{{ LNG.ov_diameter }}</dt><dd class="stat__value">{{ planet_diameter }} {{ LNG.ov_distance_unit }}</dd></div>
+                <div class="stat"><dt class="stat__label">{{ LNG.ov_temperature }}</dt><dd class="stat__value"><a class="tooltip_sticky" data-tooltip-content="{{ LNG.ov_aprox }} {{ planet_temp_min }}{{ LNG.ov_temp_unit }} {{ LNG.ov_to }} {{ planet_temp_max }}{{ LNG.ov_temp_unit }}">{{ planet_temp_max }}{{ LNG.ov_temp_unit }}</a></dd></div>
+                <div class="stat"><dt class="stat__label">{{ LNG.ov_fields }}</dt><dd class="stat__value"><a title="{{ LNG.ov_developed_fields }}">{{ planet_field_current }}</a> / <a title="{{ LNG.ov_max_developed_fields }}">{{ planet_field_max }}</a></dd></div>
+                <div class="stat"><dt class="stat__label">{{ LNG.ov_position }}</dt><dd class="stat__value"><a href="{{ path('game_galaxy_show', {galaxy: galaxy, system: system}) }}">[{{ galaxy }}:{{ system }}:{{ planet }}]</a></dd></div>
+                <div class="stat stat--wide"><dt class="stat__label">{{ LNG.ov_points }}</dt><dd class="stat__value stat__value--text">{% if rankInfo %}{{ LNG.format('ov_userrank_info', rankInfo.points, LNG.ov_place, rankInfo.rank, rankInfo.rank, LNG.ov_of, rankInfo.usersCount) }}{% else %}-{% endif %}</dd></div>
+            </dl>
+            <div class="meter{% if planet_field_current > planet_field_max %} meter--danger{% elseif fieldFill > 0.9 %} meter--warn{% endif %}" style="--fill: {{ fieldFill|number_format(3, '.', '') }}" title="{{ planet_field_current }} / {{ planet_field_max }} {{ LNG.ov_fields }}"></div>
+        </div>
+    </section>
+
+    <section class="panel overview-info">
+        {{ ui.panel_head(LNG.lm_info) }}
+        <div class="panel__body">
+            <dl class="kv">
+                <dt>{{ LNG.ov_server_time }}</dt>
+                <dd class="mono"><span class="servertime">{{ servertime }}</span></dd>
+                {% if outlawTime %}
+                    <dt class="colorNegative">{{ LNG.ov_outlaw }}</dt>
+                    <dd class="colorNegative">{{ outlawTime }}</dd>
+                {% endif %}
+                {% if isCatchUp %}
+                    <dt>%</dt>
+                    <dd>{{ catchUp }} %</dd>
+                {% endif %}
+                <dt>{{ LNG.ov_admins_online|trim|trim(':')|trim }}</dt>
+                <dd>{% for ID, Name in AdminsOnline %}<a class="colorPositive" href="#" data-action="dialog-pm" data-id="{{ ID }}">{{ Name }}</a> &bull; {% endfor %}<a class="colorPositive" href="{{ path('game_ticket_show') }}">{{ LNG.ov_ticketbot }}</a></dd>
+            </dl>
+            <p>{{ LNG.ov_rulesnotify }}&nbsp;<a href="{{ path('login_rules') }}" data-dialog data-dialog-width="820" class="rules-link">[{{ LNG.ov_rules }}]</a></p>
+        </div>
+    </section>
 
     {% if AllPlanets or Moon %}
         <section class="panel overview-planets">

@@ -192,7 +192,9 @@
     </div>
   </section>
 
-  <section class="panel">
+  {# legend, own totals and the local data import/export: folded away (closed by default, open state kept by scripts/game/galaxy.js) #}
+  <details class="panel galaxy-tools" id="galaxy-tools">
+    <summary class="panel__head"><h2>{{ LNG.ux_galaxy_tools }}</h2><span class="hint">{{ LNG.ux_galaxy_tools_hint }}</span></summary>
     <div class="panel__body galaxy-legend">
       <span class="galaxy-legend__item"><span class="tag tag--pos colorPositive">{{ LNG.gl_pos }}</span> {{ LNG.gl_colonizable }}</span>
       <span class="galaxy-legend__item"><span class="tag tag--neg colorNegative">{{ LNG.gl_pos }}</span> {{ LNG.gl_not_colonizable }}</span>
@@ -219,7 +221,7 @@
       <button type="button" id="gala_exportcsv">{{ LNG.gl_sync_export_csv }}</button>
       <button type="button" id="gala_reset">{{ LNG.gl_sync_reset }}</button>
     </footer>
-  </section>
+  </details>
 
   {# system data for the galaxy sync (scripts/game/galaxy.js); the rows become the position-keyed map and get a timepoint there #}
   {% set systemRows = [] %}

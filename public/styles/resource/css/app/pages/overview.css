@@ -7,7 +7,7 @@
     padding: var(--space-5) var(--pad);
   }
   /* overview digest: upcoming completions + health chips (OverviewController::overviewDigest) */
-  .overview-digest .digest-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-4) var(--space-6); align-items: start; }
+  .overview-digest .digest-upcoming { min-inline-size: 0; }
   .digest-upcoming, .digest-health { min-inline-size: 0; }
   .digest-list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
   .digest-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-2) var(--space-3); padding-block: var(--space-1); border-block-end: 1px solid var(--c-border); font-size: var(--fs-sm); }
@@ -20,10 +20,18 @@
   .digest-place { font-size: var(--fs-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 9rem; }
   .digest-health__title { margin: 0 0 var(--space-2); color: var(--c-muted); font-size: var(--fs-sm); }
   .digest-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-  .digest-chip { display: inline-flex; align-items: baseline; gap: var(--space-2); padding: 0.25rem 0.55rem; border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-bg-2); color: var(--c-muted); font-size: var(--fs-xs); }
+  .digest-chip { display: inline-flex; align-items: baseline; gap: var(--space-2); padding: 0.25rem 0.55rem; border: 1px solid var(--c-border); border-radius: var(--r); background: var(--c-bg-2); color: var(--c-muted); font-size: var(--fs-xs); text-decoration: none; }
   .digest-chip b { color: var(--c-text); font-size: var(--fs-sm); }
-  .digest-chip.is-warn { border-color: color-mix(in oklab, var(--c-warning) 55%, var(--c-border)); }
-  .digest-chip.is-warn b { color: var(--c-warning); }
+  a.digest-chip:is(:hover, :focus-visible) { border-color: var(--c-border-strong); color: var(--c-text); }
+  /* status palette (theme-contract.css): problem = red, warning = amber; zero/ok chips stay neutral */
+  .digest-chip.is-problem { border-color: color-mix(in oklab, var(--status-problem) 55%, var(--c-border)); background: var(--status-problem-bg); }
+  .digest-chip.is-problem b { color: var(--status-problem); }
+  .digest-chip.is-warning { border-color: color-mix(in oklab, var(--status-warning) 55%, var(--c-border)); background: var(--status-warning-bg); }
+  .digest-chip.is-warning b { color: var(--status-warning); }
+  .digest-chip.is-good { border-color: color-mix(in oklab, var(--status-good) 45%, var(--c-border)); background: var(--status-good-bg); color: var(--status-good); }
+  /* attention strip: first thing on the Overview, one wrapping row of chips (each links to the fix) */
+  .attention { margin-block-end: var(--gap); }
+  .attention .digest-chip { min-block-size: 2.5rem; align-items: center; padding-inline: 0.75rem; }
   .digest-chip .icon { inline-size: 0.85rem; block-size: 0.85rem; vertical-align: -0.15em; }
   @media (max-width: 60rem) {
     .overview-digest .digest-grid { grid-template-columns: minmax(0, 1fr); }

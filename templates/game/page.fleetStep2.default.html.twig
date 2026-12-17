@@ -183,7 +183,7 @@
   </div>
   {% endif %}
   <div class="panel fleet-dock">
-    <footer class="panel__foot" id="submit"><span class="reason reason--bad" id="send-notice" role="alert" hidden></span><a class="btn-back" href="{{ path('game_fleet_step1_show', backQuery) }}">{{ icon('arrow-left') }}{{ LNG.sys_back }}</a><input value="{{ LNG.fl_send_fleet }}" type="submit" data-action="send-fleet" class="btn-send"></footer>
+    <footer class="panel__foot" id="submit"><span class="reason reason--bad" id="send-notice" role="alert" hidden></span><a class="btn-back" href="{{ path('game_fleet_step1_show', backQuery) }}">{{ icon('arrow-left') }}{{ LNG.sys_back }}</a><input value="{{ LNG.fl_send_fleet }}" type="submit" data-action="send-fleet" class="btn-send btn--primary"></footer>
     <footer class="panel__foot" id="wait" style="display:none;">{{ LNG.fl_sending }}</footer>
   </div>
 </form>

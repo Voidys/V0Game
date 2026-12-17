@@ -591,6 +591,10 @@ const collapseFreeRuns = () => {
 const bindView = () => {
   recordRecent();
   collapseFreeRuns();
+  // legend / totals / import-export fold: closed by default, the open state is remembered per universe
+  const tools = document.getElementById('galaxy-tools');
+  tools.open = galaxyStore.get('tools', false) === true;
+  tools.addEventListener('toggle', () => galaxyStore.set('tools', tools.open));
   document.getElementById('gala_upload').addEventListener('change', onImportChange);
   document.getElementById('gala_exportjson').addEventListener('click', exportJson);
   document.getElementById('gala_exportcsv').addEventListener('click', exportCsv);

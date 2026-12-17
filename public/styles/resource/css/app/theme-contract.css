@@ -49,6 +49,18 @@
     --tint: color-mix(in oklab, var(--theme-accent) 13%, transparent);
     --tint-neg: color-mix(in oklab, var(--theme-neg) 10%, transparent);
 
+    /* status palette (one meaning everywhere: top bar resource state, overview health chips, notices, queue flags).
+       problem = red (act now: storage full, energy deficit, hostile fleet), warning = amber (act soon: storage > 90 %,
+       idle builders, wreckfield), good = green (done/ok), neutral = muted (no state). Derived from the theme signals
+       --theme-neg/-warn/-pos, so all themes inherit it; use these tokens, never raw signal colours, for state. */
+    --status-problem: var(--theme-neg);
+    --status-warning: var(--theme-warn);
+    --status-good: var(--theme-pos);
+    --status-neutral: var(--theme-muted);
+    --status-problem-bg: color-mix(in oklab, var(--status-problem) 12%, transparent);
+    --status-warning-bg: color-mix(in oklab, var(--status-warning) 12%, transparent);
+    --status-good-bg: color-mix(in oklab, var(--status-good) 12%, transparent);
+
     /* shared tokens of base.css / content.css */
     --c-bg: var(--theme-bg);
     --c-bg-2: var(--theme-bg-2);

@@ -76,10 +76,10 @@
   .spy-report-indicator.spy-report-old::after { background: var(--c-negative); }
 
   /* local galaxy memo: what changed since the previous saved snapshot of this system */
-  .galaxy-memo > summary { cursor: pointer; list-style: none; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-  .galaxy-memo > summary::-webkit-details-marker { display: none; }
-  .galaxy-memo > summary::after { content: "▸"; margin-inline-start: auto; color: var(--c-muted); }
-  .galaxy-memo[open] > summary::after { content: "▾"; }
+  .galaxy-tools > summary, .galaxy-memo > summary { cursor: pointer; list-style: none; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+  .galaxy-tools > summary::-webkit-details-marker, .galaxy-memo > summary::-webkit-details-marker { display: none; }
+  .galaxy-tools > summary::after, .galaxy-memo > summary::after { content: "▸"; margin-inline-start: auto; color: var(--c-muted); }
+  .galaxy-tools[open] > summary::after, .galaxy-memo[open] > summary::after { content: "▾"; }
   .galaxy-memo__list { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-2) var(--pad) var(--space-3); list-style: none; color: var(--c-muted); font-size: var(--fs-sm); }
   .galaxy-memo__list li { overflow-wrap: anywhere; }
 

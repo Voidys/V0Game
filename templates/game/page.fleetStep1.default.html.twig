@@ -208,7 +208,7 @@
 	</table>
 	</section>
 	{% endif %}
-	<div class="panel fleet-dock"><footer class="panel__foot"><a class="btn-back" href="{{ path('game_fleet_table_show', backQuery) }}#{{ backHash }}">{{ icon('arrow-left') }}{{ LNG.sys_back }}</a><input type="submit" value="{{ LNG.fl_continue }}"></footer></div>
+	<div class="panel fleet-dock"><footer class="panel__foot"><a class="btn-back" href="{{ path('game_fleet_table_show', backQuery) }}#{{ backHash }}">{{ icon('arrow-left') }}{{ LNG.sys_back }}</a><input type="submit" class="btn--primary" value="{{ LNG.fl_continue }}"></footer></div>
 </form>
 <form id="tpl-form" data-on-submit="tpl-save" hidden></form>
 {% endblock %}

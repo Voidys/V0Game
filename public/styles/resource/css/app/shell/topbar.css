@@ -195,7 +195,7 @@ kbd {
 .resource__rate.neg { color: var(--theme-neg); }
 .resource__body > .resource__max { display: none; } /* capacity: tooltip; the node stays for ticker.js */
 .resource__value .resource__max { color: var(--theme-muted); font-size: var(--fs-xs); font-weight: 400; }
-.resource .res_current_warn { color: var(--theme-warn); }
+.resource .res_current_warn { color: var(--status-warning); }
 .resource__bar {
   position: absolute;
   inset-inline: var(--space-4);
@@ -209,11 +209,11 @@ kbd {
   inset-block: 0;
   inset-inline-start: 0;
   inline-size: var(--fill, 0%);
-  background: var(--theme-accent);
+  background: var(--status-neutral);
   transition: inline-size var(--t-slow) var(--ease-out);
 }
-.resource__bar.is-warn::after { background: var(--theme-warn); }
-.resource__bar.is-full::after { background: var(--theme-neg); }
+.resource__bar.is-warn::after { background: var(--status-warning); }
+.resource__bar.is-full::after { background: var(--status-problem); }
 
 .topbar-tools { display: flex; align-items: center; gap: var(--space-2); }
 /* sitting session ("Sitting for X, ends in ..."): visible while somebody else plays the account's player */

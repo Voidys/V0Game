@@ -84,7 +84,7 @@
 		</tbody>
 	</table>
 	{% else %}
-	<p class="empty">{{ LNG.bu_no_buddys }}</p>
+	<div class="empty-state">{{ icon('users') }}<p>{{ LNG.bu_no_buddys }}</p><a href="{{ path('game_search_show') }}">{{ LNG.ux_empty_buddy_find }}</a></div>
 	{% endif %}
 </section>
 {% endblock %}

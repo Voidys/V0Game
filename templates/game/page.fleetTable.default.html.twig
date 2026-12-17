@@ -114,7 +114,7 @@
         </tr>
           {% else %}
         <tr>
-          <td colspan="10"><div class="empty-state empty-state--inline">{{ icon('rocket') }}<p>{{ LNG.fl_no_fleets }}</p></div></td>
+          <td colspan="10"><div class="empty-state empty-state--inline">{{ icon('rocket') }}<p>{{ LNG.fl_no_fleets }}</p><a href="#fleet-form">{{ LNG.ux_empty_fleet_send }}</a></div></td>
         </tr>
       {% endfor %}
       {% if maxFleetSlots == activeFleetSlots %}
@@ -221,6 +221,10 @@
       </td></tr>
     </table>
     </section>
+    {# the one primary action of the view, directly below the ship list (sticky on small screens) #}
+    {% if maxFleetSlots != activeFleetSlots %}
+    <div class="panel fleet-dock"><footer class="panel__foot"><input type="submit" class="btn--primary" value="{{ LNG.fl_continue }}"></footer></div>
+    {% endif %}
     <section class="panel panel--flush">
     {{ ui.panel_head(LNG.fl_resources) }}
     <table>
@@ -250,9 +254,6 @@
       </tr>
     </table>
     </section>
-    {% if maxFleetSlots != activeFleetSlots %}
-    <div class="panel fleet-dock"><footer class="panel__foot"><input type="submit" value="{{ LNG.fl_continue }}"></footer></div>
-    {% endif %}
     </div>
   </form>
 
