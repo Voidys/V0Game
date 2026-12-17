@@ -8,6 +8,9 @@ use App\Game\Admin\AbuseReport\AbuseReviewService;
 /**
  * Hourly refresh of the anti-multi / push-trade review queue: scores the candidate pairs of every universe and
  * inserts/updates/re-opens reviews at or above the universe setting abuse_review_threshold (default 50).
+ *
+ * Human review only (Art. 22 GDPR): this job writes review rows and prunes the pair log, nothing else. It never bans,
+ * mutes, restricts, sanctions or messages a player; only a staff member decides (guarded by NoAutomatedSanctionsTest).
  */
 class AbuseReviewCronjob extends AbstractCronjobTask
 {

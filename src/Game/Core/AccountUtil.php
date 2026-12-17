@@ -117,7 +117,7 @@ class AccountUtil
     }
 
     /**
-     * Deletes an account with its players and bans; returns false when the account does not exist.
+     * Deletes an account with its players (bans and sanctions stay as records of legal claims); returns false when the account does not exist.
      *
      * @param int $accountId
      * @return bool
@@ -152,10 +152,21 @@ class AccountUtil
             ':accountId' => $accountId,
         ]);
 
-        $sql = 'DELETE FROM %%ACCOUNTS_BANNED%% WHERE `account_id` = :accountId;';
-        $db->delete($sql, [
-            ':accountId' => $accountId,
-        ]);
+        $this->deleteAccountRecords($accountId);
+
+        return true;
+    }
+
+    /**
+     * The account's own records besides the account row: social logins,
+     * board votes (deleted) and posts/comments (anonymous tombstones), lost-password requests and sessions. Ban and
+     * sanction records stay on purpose (legal claims, Art. 17(3)(e) GDPR; own retention period).
+     */
+    private function deleteAccountRecords(int $accountId): void
+    {
+        $db = $this->db;
+
+        // accounts_banned and sanctions stay on purpose (legal claims, Art. 17(3)(e) GDPR; own retention period)
 
         // links to social login providers
         $sql = 'DELETE FROM %%ACCOUNTS_SOCIAL%% WHERE `account_id` = :accountId;';
@@ -163,14 +174,17 @@ class AccountUtil
             ':accountId' => $accountId,
         ]);
 
-        // account-level leftovers (board posts are kept as public content)
+        // board: votes are deleted, posts and comments become anonymous "deleted" tombstones (replies of others stay readable)
+        $db->delete('DELETE FROM %%BOARD_VOTES%% WHERE `account_id` = :accountId;', [':accountId' => $accountId]);
+        $db->update('UPDATE %%BOARD_POSTS%% SET `account_id` = 0, `deleted` = 1, `pinned` = 0, `title` = \'\', `body` = \'\' WHERE `account_id` = :accountId;', [':accountId' => $accountId]);
+        $db->update('UPDATE %%BOARD_COMMENTS%% SET `account_id` = 0, `deleted` = 1, `body` = \'\' WHERE `account_id` = :accountId;', [':accountId' => $accountId]);
+
+        // account-level leftovers
         foreach (['LOSTPASSWORD' => 'accountID', 'SESSION' => 'accountID'] as $table => $column) {
             $db->delete('DELETE FROM %%' . $table . '%% WHERE `' . $column . '` = :accountId;', [
                 ':accountId' => $accountId,
             ]);
         }
-
-        return true;
     }
 
     /**

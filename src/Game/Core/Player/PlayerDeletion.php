@@ -16,6 +16,46 @@ use App\Game\Core\GameUtilities;
 class PlayerDeletion
 {
     use GameUtilities;
+    /** Tables with plain per-player rows, deleted by their user columns (table key => columns). */
+    private const PER_USER_TABLES = [
+        'USERS_BLOCKLIST'         => ['blocking_user', 'blocked_user'],
+        'ALLIANCE_REQUEST'        => ['userID'],
+        'USERS_COMMENTS'          => ['user_id'],
+        'USERS_ANALYTICS'         => ['userID'],
+        'USERS_TO_ACHIEVEMENTS'   => ['userID'],
+        'USERS_TO_ACS'            => ['userID'],
+        'USERS_TUTORIAL'          => ['userID'],
+        'USERS_TUTORIAL_GOAL'     => ['userID'],
+        'EXPEDITION_USER_DECK'    => ['user_id'],
+        'MULTI_TO_USERS'          => ['userID'],
+        'SHORTCUTS'               => ['ownerID'],
+        'SESSION'                 => ['userID'],
+        'RECORDS'                 => ['userID'],
+        'ADVANCED_STATS_UNIVERSE' => ['userId'],
+        'PHALANX_LOG'             => ['owner', 'target'],
+        'ENG_COSMETICS'           => ['user_id'],
+        'ENG_SEASON_SCORES'       => ['user_id'],
+        'ENG_SEASON_PAIRS'        => ['user_id', 'opponent_id'],
+        'ENG_SEASON_DAILY'        => ['user_id'],
+        'ENG_MOTHERSHIP_DAMAGE'   => ['user_id'],
+        'ENG_STORIES'             => ['user_id'],
+        'ENG_DERELICT_COLLECT'    => ['user_id'],
+        'ENG_CONTRACTS'           => ['user_id'],
+        'ENG_RETURNS'             => ['user_id'],
+        'ENG_CATCHUP'             => ['user_id'],
+        'ENG_SEASON_DAILY_RANK'   => ['user_id'],
+        'USER_DEVICES'            => ['user_id'],
+        'HONOR_FIGHTS'            => ['attacker', 'defender'],
+        'BATTLE_PAIR_LOG'         => ['attacker', 'defender'],
+        'ABUSE_REVIEWS'           => ['user_a', 'user_b'],
+        'CHAT_MESSAGES'           => ['user_id'],
+        'VOTE_LOG'                => ['user_id'],
+        'FLEET_TEMPLATES'         => ['user_id'],
+        'NOTIFICATION_WATCH'      => ['user_id'],
+        'BOT_RELATIONS'           => ['player_id', 'bot_id'],
+        'ACTIVITY_BUCKETS'        => ['user_id'],
+        'TIMING_DAILY'            => ['user_id'],
+    ];
 
     public function __construct(
         protected Database       $db,
@@ -168,6 +208,8 @@ class PlayerDeletion
         ]);
 
         $db->delete('DELETE FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
+        $db->delete('DELETE FROM %%ALLIANCE_PAGES%% WHERE `alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
+        $db->delete('DELETE FROM %%ALLIANCE_TARGETS%% WHERE `alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
 
         $sql = 'DELETE FROM %%ALLIANCE_RANK%% WHERE `allianceID` = :allianceId;';
         $db->delete($sql, [
@@ -211,6 +253,12 @@ class PlayerDeletion
     public function removeFromBuddy(int $userId): void
     {
         $db = $this->db;
+        // the request texts hang on the buddy rows (same id)
+        $sql = 'DELETE r FROM %%BUDDY_REQUEST%% r INNER JOIN %%BUDDY%% b ON b.`id` = r.`id` WHERE b.`owner` = :userId OR b.`sender` = :userId;';
+        $db->delete($sql, [
+            ':userId' => $userId,
+        ]);
+
         $sql = 'DELETE FROM %%BUDDY%% WHERE `owner` = :userId OR `sender` = :userId;';
         $db->delete($sql, [
             ':userId' => $userId,
@@ -249,6 +297,8 @@ class PlayerDeletion
         $this->deleteMarketOffersAndFleets($userId);
 
         $this->deleteMessageCopies($userId);
+
+        $this->anonymiseSharedRecords($userId);
 
         $this->deleteSecondaryPlayerData($userId);
 
@@ -410,8 +460,10 @@ class PlayerDeletion
      * Deletes per-player secondary data: blocklist, comments, analytics, achievements, tutorials, sessions,
      * records, phalanx log, support tickets with answers and notes.
      *
-     * Kept on purpose: users_banned (public ban list), users_to_topkb and topkb/raports (battle reports and hall
-     * of fame, other players are part of them), log/log_fleets (audit).
+     * Kept on purpose (Art. 17(3)(e) GDPR, legal claims / accountability; coverage table in
+     * tests/Integration/PlayerDeletionCoverageTest.php): users_banned, accounts_banned and sanctions (ban and
+     * sanction records, purged by their own retention period), users_to_topkb and raports (battle reports and hall
+     * of fame, other players are part of them), log (admin audit, ids only), log_fleets (names are blanked).
      *
      * @param int $userId
      */
@@ -419,34 +471,7 @@ class PlayerDeletion
     {
         $db = $this->db;
 
-        $perUserTables = [
-            'USERS_BLOCKLIST'         => ['blocking_user', 'blocked_user'],
-            'ALLIANCE_REQUEST'        => ['userID'],
-            'USERS_COMMENTS'          => ['user_id'],
-            'USERS_ANALYTICS'         => ['userID'],
-            'USERS_TO_ACHIEVEMENTS'   => ['userID'],
-            'USERS_TO_ACS'            => ['userID'],
-            'USERS_TUTORIAL'          => ['userID'],
-            'USERS_TUTORIAL_GOAL'     => ['userID'],
-            'EXPEDITION_USER_DECK'    => ['user_id'],
-            'MULTI_TO_USERS'          => ['userID'],
-            'SHORTCUTS'               => ['ownerID'],
-            'SESSION'                 => ['userID'],
-            'RECORDS'                 => ['userID'],
-            'ADVANCED_STATS_UNIVERSE' => ['userId'],
-            'PHALANX_LOG'             => ['owner', 'target'],
-            'ENG_COSMETICS'           => ['user_id'],
-            'ENG_SEASON_SCORES'       => ['user_id'],
-            'ENG_SEASON_PAIRS'        => ['user_id', 'opponent_id'],
-            'ENG_SEASON_DAILY'        => ['user_id'],
-            'ENG_MOTHERSHIP_DAMAGE'   => ['user_id'],
-            'ENG_STORIES'             => ['user_id'],
-            'ENG_DERELICT_COLLECT'    => ['user_id'],
-            'ENG_CONTRACTS'           => ['user_id'],
-            'ENG_RETURNS'             => ['user_id'],
-            'ENG_CATCHUP'             => ['user_id'],
-        ];
-        foreach ($perUserTables as $table => $columns) {
+        foreach (self::PER_USER_TABLES as $table => $columns) {
             $delete = $db->qb()->delete($db->table($table))->setParameter('userId', $userId);
             foreach ($columns as $column) {
                 $delete->orWhere('`' . $column . '` = :userId');
@@ -454,7 +479,43 @@ class PlayerDeletion
             $db->execute($delete);
         }
 
+        // multi-IP groups nobody belongs to anymore (they only carry IP hashes)
+        $db->delete('DELETE FROM %%MULTI%% WHERE `multiID` NOT IN (SELECT `multiID` FROM %%MULTI_TO_USERS%%);');
+
+
         $this->deleteSupportData($userId);
+    }
+
+    /**
+     * Anonymises what the player left in records that other players or the staff keep: the sender id and name of
+     * messages in the recipients' inboxes, the player's names in the fleet log, the player's id as author/editor of
+     * staff notes, alliance pages and targets, as reviewer of abuse reviews and as moderator of chat messages. Chat
+     * reports by the player or about the player's messages are deleted. The content of the other parties stays.
+     */
+    private function anonymiseSharedRecords(int $userId): void
+    {
+        $db = $this->db;
+        $params = [':userId' => $userId];
+
+        // a message sent by the player stays in the recipients' inboxes without the sender id and name
+        $db->update('UPDATE %%MESSAGES%% SET `message_sender` = 0, `message_from` = \'\' WHERE `message_sender` = :userId;', $params);
+
+        $db->delete('DELETE r FROM %%CHAT_REPORTS%% r LEFT JOIN %%CHAT_MESSAGES%% m ON m.`id` = r.`message_id`
+            WHERE r.`reporter_id` = :userId OR m.`user_id` = :userId;', $params);
+        $db->update('UPDATE %%CHAT_REPORTS%% SET `handled_by` = NULL WHERE `handled_by` = :userId;', $params);
+        $db->update('UPDATE %%CHAT_MESSAGES%% SET `deleted_by` = NULL WHERE `deleted_by` = :userId;', $params);
+
+        $db->update('UPDATE %%STAFF_NOTES%% SET `author_id` = 0 WHERE `author_id` = :userId;', $params);
+        $db->update('UPDATE %%ENG_ALLIANCE_GOALS%% SET `created_by` = 0 WHERE `created_by` = :userId;', $params);
+        $db->update('UPDATE %%TICKETS_ANSWER%% SET `ownerID` = 0, `ownerName` = \'\' WHERE `ownerID` = :userId;', $params);
+        $db->update('UPDATE %%ABUSE_REVIEWS%% SET `reviewed_by` = NULL WHERE `reviewed_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_PAGES%% SET `updated_by` = 0 WHERE `updated_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_TARGETS%% SET `added_by` = 0 WHERE `added_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_TARGETS%% SET `claimed_by` = NULL, `claimed_until` = NULL WHERE `claimed_by` = :userId;', $params);
+
+        // the fleet log keeps the movements (audit of fleet abuse) but not the player names
+        $db->update('UPDATE %%LOG_FLEETS%% SET `owner_name` = \'\' WHERE `owner` = :userId;', $params);
+        $db->update('UPDATE %%LOG_FLEETS%% SET `target_owner_name` = \'\' WHERE `target_owner` = :userId;', $params);
     }
 
     /** Deletes the player's support tickets with answers and his notes. */
@@ -479,6 +540,14 @@ class PlayerDeletion
 
         // the game team's notes about the player are deleted with the player
         $db->delete('DELETE FROM %%STAFF_NOTES%% WHERE `user_id` = :userId;', [
+            ':userId' => $userId,
+        ]);
+
+        // activity buckets and daily timing aggregates (fair-play signals)
+        $db->delete('DELETE FROM %%ACTIVITY_BUCKETS%% WHERE `user_id` = :userId;', [
+            ':userId' => $userId,
+        ]);
+        $db->delete('DELETE FROM %%TIMING_DAILY%% WHERE `user_id` = :userId;', [
             ':userId' => $userId,
         ]);
     }
