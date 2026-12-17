@@ -377,3 +377,71 @@
   .afford--never { color: var(--c-negative); }
   .build-queue__item > .afford { grid-column: 1 / -1; }
 }
+
+/* ------------------------------------------------------------------ package P7: shortfall line, hangar queue rows, density list (data-density="list" on main.content, set by scripts/game/density.js) */
+@layer pages {
+  .reason.shortfall { cursor: help; }
+  .hangar-upto-all { display: inline-flex; align-items: center; gap: var(--space-2); margin-inline-end: var(--space-3); font-size: var(--fs-sm); color: var(--c-muted); white-space: nowrap; }
+  .page-head__actions { flex-wrap: wrap; justify-content: flex-end; }
+  .density-toggle .icon { inline-size: 1.125rem; block-size: 1.125rem; }
+  .card__lvl-list { display: none; }
+
+  /* hangar / defense queue: one row per entry, the same strip as the building queue */
+  .ship-queue__list { margin: 0; }
+  .ship-queue__list .build-queue__name .lvl { font-family: var(--font-mono); }
+  .ship-queue__list .build-queue__action button { opacity: 1; }
+
+  /* list density: one row per item - picture, name + level, costs, time, action */
+  main.content[data-density="list"] .build-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); row-gap: var(--space-2); }
+  main.content[data-density="list"] .build-grid > .card {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-3);
+    margin-block-end: 0;
+    padding: var(--space-2) var(--pad);
+  }
+  main.content[data-density="list"] .card__art { aspect-ratio: 1; inline-size: 3rem; block-size: 3rem; border: 1px solid var(--c-border); border-radius: var(--r); }
+  main.content[data-density="list"] .card__art .card__level,
+  main.content[data-density="list"] .card__art::after { display: none; }
+  main.content[data-density="list"] .card__lvl-list { display: inline; margin-inline-start: var(--space-2); font: 600 var(--fs-xs) / 1 var(--font-mono); color: var(--c-accent); white-space: nowrap; }
+  main.content[data-density="list"] .build-grid > .card > .card__body {
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-1) var(--space-4);
+    padding: 0;
+  }
+  main.content[data-density="list"] .card__body > .card__head { grid-column: 1; padding: 0; }
+  main.content[data-density="list"] .card__owned { white-space: nowrap; }
+  main.content[data-density="list"] .card__desc,
+  main.content[data-density="list"] .card__tools,
+  main.content[data-density="list"] .card__foot .when small,
+  main.content[data-density="list"] .card__mid .hint,
+  main.content[data-density="list"] .card__mid .tag--info,
+  main.content[data-density="list"] .hangar-upto { display: none; }
+  main.content[data-density="list"] .card__body > .card__mid { grid-column: 1 / -1; grid-row: 2; padding: 0; }
+  main.content[data-density="list"] .card__mid > :not(.card__reqs, .card__time) { display: none; }
+  main.content[data-density="list"] .card__mid:not(:has(.card__reqs, .card__time)) { display: none; }
+  main.content[data-density="list"] .card__body > .card__costs { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); padding: 0; }
+  main.content[data-density="list"] .cost-grid { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  main.content[data-density="list"] .cost-grid > div { display: flex; align-items: center; gap: var(--space-1); padding: 0; background: transparent; }
+  main.content[data-density="list"] .cost-grid .is-short dd small { display: inline; margin-inline-start: var(--space-1); }
+  main.content[data-density="list"] .card__foot { flex-wrap: nowrap; justify-content: flex-end; gap: var(--space-3); padding: 0; border: 0; }
+  main.content[data-density="list"] .card__foot .when { text-align: end; white-space: nowrap; }
+  main.content[data-density="list"] .card__foot .build_submit { min-inline-size: 7rem; }
+  main.content[data-density="list"] .card__order { flex-wrap: wrap; flex: 0 1 22rem; }
+  @media (max-width: 40rem) {
+    main.content[data-density="list"] .build-grid > .card { grid-template-columns: 2.5rem minmax(0, 1fr); padding: var(--space-2) var(--space-3); row-gap: var(--space-2); }
+    main.content[data-density="list"] .card__art { inline-size: 2.5rem; block-size: 2.5rem; }
+    main.content[data-density="list"] .build-grid > .card > .card__body { grid-template-columns: minmax(0, 1fr); }
+    main.content[data-density="list"] .card__body > .card__costs,
+    main.content[data-density="list"] .card__body > .card__head,
+    main.content[data-density="list"] .card__body > .card__mid { grid-column: 1; grid-row: auto; }
+    main.content[data-density="list"] .card__foot { grid-column: 1 / -1; justify-content: space-between; }
+    main.content[data-density="list"] .card__foot .build_submit { inline-size: auto; flex: 1 1 auto; }
+    main.content[data-density="list"] .card__order { flex: 1 1 100%; }
+  }
+}

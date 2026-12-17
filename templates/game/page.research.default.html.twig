@@ -3,7 +3,7 @@
 {% block title %}{{ LNG.lm_research }}{{ parent() }}{% endblock %}
 {% block pagehead %}
   {% set meta = isCatchUp ? catchUp ~ ' %' : null %}
-  {{ b.pagehead(LNG.lm_research, 'flask-conical', meta) }}
+  {{ b.pagehead(LNG.lm_research, 'flask-conical', meta, b.density()) }}
 {% endblock %}
 {% block content %}
 	{% set hasBetterLab = bestLabPlanet is not null and bestLabPlanet.level > currentLabLevel %}
@@ -108,6 +108,7 @@
 		{% endfor %}
 	</div>
   {{ tooltip_templates() }}
+	<script type="module" src="./scripts/game/density.js?v={{ asset_version }}"></script>
 	{% if Queue %}
 		<script type="module" src="./scripts/game/research.js"></script>
 	{% endif %}

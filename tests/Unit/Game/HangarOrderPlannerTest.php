@@ -32,4 +32,19 @@ final class HangarOrderPlannerTest extends TestCase
     {
         $this->assertSame(9.0, HangarOrderPlanner::upTo(10.7, 1, 0));
     }
+
+    public function testCancelRefundIsTheCostTimesTheShare(): void
+    {
+        $this->assertEqualsWithDelta([901 => 3000.0, 902 => 1200.0], HangarOrderPlanner::refund([
+            901 => 5000,
+            902 => 2000,
+            903 => 0,
+        ], 0.6), 1e-9);
+    }
+
+    public function testCancelRefundOfNothingIsEmpty(): void
+    {
+        $this->assertSame([], HangarOrderPlanner::refund([], 0.6));
+        $this->assertSame([], HangarOrderPlanner::refund([901 => 100], 0.0));
+    }
 }

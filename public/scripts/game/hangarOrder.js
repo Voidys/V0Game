@@ -203,6 +203,37 @@ function renderPresets() {
     });
 }
 
+const UPTO_KEY = 'v0game_hangar_upto_all';
+
+/** The global "build up to total" toggle of the page header: remembered, and applied to every card's (hidden) per-card checkbox. */
+function setupUptoAll() {
+    const all = document.getElementById('hangar-upto-all');
+    if (!all) {
+        return;
+    }
+    try {
+        all.checked = window.localStorage.getItem(UPTO_KEY) === '1';
+    } catch {
+        all.checked = false;
+    }
+    const apply = () => {
+        qsa('[data-hangar-upto]').forEach((box) => {
+            box.checked = all.checked;
+        });
+        qsa('[data-hangar-order]').forEach(update);
+        updateSummary();
+    };
+    all.addEventListener('change', () => {
+        try {
+            window.localStorage.setItem(UPTO_KEY, all.checked ? '1' : '0');
+        } catch {
+            // storage unavailable: the toggle still works for this page
+        }
+        apply();
+    });
+    apply();
+}
+
 /** Prefills Solar Satellites (#input_212) when ?prefill_212=N is present in the URL query. */
 function applyQueryPrefill() {
     const prefill = Math.floor(Number(new URLSearchParams(window.location.search).get('prefill_212')) || 0);
@@ -239,6 +270,8 @@ onPage(import.meta.url, () => {
             updateSummary();
         });
     });
+
+    setupUptoAll();
 
     const saveBtn = document.getElementById('hangar-preset-save');
     if (saveBtn) {

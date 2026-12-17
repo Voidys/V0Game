@@ -4,7 +4,8 @@
 {% block title %}{% if mode == "defense" %}{{ LNG.lm_defenses }}{% else %}{{ LNG.lm_shipshard }}{% endif %}{{ parent() }}{% endblock %}
 {% block pagehead %}
 	{% set pname = b.planetname(planetList|default([]))|trim %}
-	{{ b.pagehead(mode == 'defense' ? LNG.lm_defenses : LNG.lm_shipshard, mode == 'defense' ? 'shield' : 'rocket', pname ?: null) }}
+	{% set hangarTools %}<label class="hangar-upto-all" title="{{ LNG.hq_upto|e('html_attr') }}"><input type="checkbox" id="hangar-upto-all"> {{ LNG.bp_upto_all }}</label>{{ b.density() }}{% endset %}
+	{{ b.pagehead(mode == 'defense' ? LNG.lm_defenses : LNG.lm_shipshard, mode == 'defense' ? 'shield' : 'rocket', pname ?: null, hangarTools) }}
 {% endblock %}
 {% block content %}
 	{% if not hasShipyard %}<div class="infobox">{{ icon('rocket') }}<span>{{ LNG.bd_shipyard_required }}</span></div>{% endif %}
@@ -16,29 +17,12 @@
 	{% if BuildList %}
 		<section class="panel">
 			{{ ui.panel_head(LNG.ui_queue) }}
-			{% if umode == 0 %}
-				<div class="panel__body stack stack--tight ship-queue">
-					<div id="bx" class="z ship-queue__now"></div>
-					<form action="{{ path('game_shipyard_order', {kind: mode == 'defense' ? 'defense' : 'shipyard'}) }}" method="post" data-keep-scroll class="ship ship-queue__form">
-						<input type="hidden" name="action" value="delete">
-						<select name="auftr[]" id="auftr" multiple class="shipl"><option>&nbsp;</option></select>
-						<p class="hint">{{ LNG.bd_cancel_warning }}</p>
-						<div class="form-actions"><input class="z" type="submit" value="{{ LNG.bd_cancel_send }}"></div>
-					</form>
-					<span id="timeleft" data-umode="{{ umode }}"></span>
-					<span id="queue-done" class="build-queue__total" data-template="{{ LNG.ui_queue_done }}"></span>
-				</div>
-			{% else %}
-				<div class="panel__body stack stack--tight ship-queue">
-					<div id="bxumode" class="zumode ship-queue__now"></div>
-					<form action="{{ path('game_shipyard_order', {kind: mode == 'defense' ? 'defense' : 'shipyard'}) }}" method="post" class="shipumode ship-queue__form">
-						<input type="hidden" name="action" value="delete">
-						<select name="auftrumode[]" id="auftrumode" multiple class="shipl"><option>&nbsp;</option></select>
-						<div class="form-actions"><input class="z" value="{{ LNG['bd_paused'] }}" readonly></div>
-					</form>
-					<span id="timeleft" data-umode="{{ umode }}"></span>
-				</div>
-			{% endif %}
+			{# one row per queue entry, built by shipyard.js from the data island (live counts); each row has its own cancel form #}
+			<div class="panel__body stack stack--tight ship-queue">
+				<ol id="ship-queue-list" class="build-queue queue-strip ship-queue__list" aria-label="{{ LNG.ui_queue }}" data-umode="{{ umode }}" data-action="{{ path('game_shipyard_order', {kind: mode == 'defense' ? 'defense' : 'shipyard'}) }}"></ol>
+				<span id="timeleft" data-umode="{{ umode }}" hidden></span>
+				{% if umode == 0 %}<span id="queue-done" class="build-queue__total" data-template="{{ LNG.ui_queue_done }}"></span>{% else %}<span class="build-queue__total">{{ LNG.bd_paused }}</span>{% endif %}
+			</div>
 		</section>
 	{% endif %}
 
@@ -115,7 +99,7 @@
 						<input type="button" value="{{ LNG.bd_max_ships }}" data-hangar-max title="{{ LNG.bd_max_ships_long }}: {{ pretty_number(Element.maxBuildable) }}">
 					</span>
 					<input class="b colorPositive" type="submit" value="{{ LNG.bd_build_ships }}">
-					<label class="hint hangar-upto"><input type="checkbox" name="orderModeUpto[]" value="{{ ID }}" data-hangar-upto> {{ LNG.hq_upto }}</label>
+					<label class="hint hangar-upto" hidden><input type="checkbox" name="orderModeUpto[]" value="{{ ID }}" data-hangar-upto> {{ LNG.hq_upto }}</label>
 					<p class="hint hangar-preview" data-hangar-preview hidden></p>
 				</div>
 			{% else %}
@@ -145,6 +129,7 @@
 	</div>
 	</form>
   {{ tooltip_templates() }}
+	<script type="module" src="./scripts/game/density.js?v={{ asset_version }}"></script>
 	{# data islands in the body: Turbo replaces the body, the head only merges #}
 	{{ data_island('hangar-order-data', {
 		kind: hangarKind,
@@ -160,7 +145,20 @@
 		}
 	}) }}
 	{% if BuildList %}
-	{{ data_island('shipyard-data', {data: BuildList, bdOperating: LNG.bd_operating, bdAvailable: LNG.bd_available}) }}
+	{% set queueImages = [] %}
+	{% for q in BuildList.Queue %}{% set queueImages = queueImages|merge([{id: q[3], url: theme_asset('gebaeude/' ~ q[3] ~ '.gif')}]) %}{% endfor %}
+	{{ data_island('shipyard-data', {
+		data: BuildList,
+		bdOperating: LNG.bd_operating,
+		bdAvailable: LNG.bd_available,
+		queueUi: {
+			images: queueImages,
+			iconX: '' ~ icon('x'),
+			cancelLabel: LNG.bd_cancel,
+			confirm: LNG.bp_queue_cancel_confirm,
+			resNames: {901: LNG.tech[901], 902: LNG.tech[902], 903: LNG.tech[903]}
+		}
+	}) }}
 	<script type="module" src="./scripts/game/shipyard.js?v={{ asset_version }}"></script>
 	{% endif %}
 {% endblock %}

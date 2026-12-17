@@ -473,11 +473,20 @@ class ShipyardController extends AbstractGameController
                 $elementInQueue[$Element[self::QUEUE_ELEMENT_ID]] = true;
                 $ElementTime = $this->buildFunctions()->getBuildingTime($USER, $this->state->PLANET, $Element[self::QUEUE_ELEMENT_ID]);
                 $QueueTime += $ElementTime * $Element[self::QUEUE_AMMOUNT];
-                $Shipyard[] = [$LNG['tech'][$Element[self::QUEUE_ELEMENT_ID]], $Element[self::QUEUE_AMMOUNT], $ElementTime, $Element[self::QUEUE_ELEMENT_ID]];
+                // 5th field: what cancelling the entry gives back (the page scales it with the live count of the running entry)
+                $entryCost = $this->buildFunctions()->getElementPrice($USER, $this->state->PLANET, $Element[self::QUEUE_ELEMENT_ID], false, (int) $Element[self::QUEUE_AMMOUNT]);
+                $Shipyard[] = [
+                    $LNG['tech'][$Element[self::QUEUE_ELEMENT_ID]],
+                    $Element[self::QUEUE_AMMOUNT],
+                    $ElementTime,
+                    $Element[self::QUEUE_ELEMENT_ID],
+                    HangarOrderPlanner::refund($entryCost, FACTOR_CANCEL_SHIPYARD),
+                ];
             }
 
             $buildList = [
                 'Queue'                => $Shipyard,
+                'refundPercent'        => (int) round(FACTOR_CANCEL_SHIPYARD * 100),
                 'b_hangar_id_plus'     => $this->state->PLANET['b_hangar'],
                 'queue_time'           => max($QueueTime - $this->state->PLANET['b_hangar'], 0),
                 'pretty_time_b_hangar' => $this->viewHelpers()->prettyTime(max($QueueTime - $this->state->PLANET['b_hangar'], 0)),

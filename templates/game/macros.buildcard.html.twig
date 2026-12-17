@@ -4,10 +4,10 @@
   built by the caller ({% set x %}...{% endset %} blocks are Markup, so they are not escaped twice).
 #}
 
-{# Page head on the shared ui.page_head block; meta = "planet · 12 / 163 fields". #}
-{% macro pagehead(title, iconName, meta = null) %}
+{# Page head on the shared ui.page_head block; meta = "planet · 12 / 163 fields"; actions = Markup in the header's right corner. #}
+{% macro pagehead(title, iconName, meta = null, actions = null) %}
   {% import '_macros/ui.html.twig' as ui %}
-  {{ ui.page_head(title, iconName, meta) }}
+  {{ ui.page_head(title, iconName, meta, actions) }}
 {% endmacro %}
 
 {# Name of the current planet / moon from the shell's planetList (empty string when unknown). #}
@@ -84,7 +84,20 @@
     {% if ((mask // 4) % 2) >= 1 %}{% set over = over|merge([LNG.tech[903]]) %}{% endif %}
     <span class="reason reason--bad">{{ icon('triangle-alert') }} {{ LNG.format('bd_exceeds_storage', over|join(', ')) }}</span>
   {% else %}
-    <span class="reason reason--bad">{{ LNG.bd_remaining }}</span>
+    {# shortfall per resource ("Missing 12.4K Metal · 3.1K Crystal"), exact amounts in the tooltip #}
+    {% set parts = [] %}
+    {% set exact = [] %}
+    {% for RessID, lack in Element.costOverflow|default([]) %}
+      {% if lack > 0 %}
+        {% set parts = parts|merge([compact_number(lack) ~ ' ' ~ LNG.tech[RessID]]) %}
+        {% set exact = exact|merge([pretty_number(lack) ~ ' ' ~ LNG.tech[RessID]]) %}
+      {% endif %}
+    {% endfor %}
+    {% if parts %}
+      <span class="reason reason--bad shortfall" title="{{ exact|join(' · ') }}">{{ LNG.bd_missing }} {{ parts|join(' · ') }}</span>
+    {% else %}
+      <span class="reason reason--bad">{{ LNG.bd_remaining }}</span>
+    {% endif %}
   {% endif %}
 {% endmacro %}
 
@@ -120,7 +133,7 @@
     <div class="card__body">
       <div class="card__head">
         <div class="card__title">
-          <h3><a href="#" class="info-link" data-action="dialog-info" data-id="{{ ID }}" title="{{ LNG.tt_requirements }} / {{ LNG.fcm_info }}">{{ LNG.tech[ID] }}</a>{% if o.sub is defined %} {{ o.sub }}{% endif %}</h3>
+          <h3><a href="#" class="info-link" data-action="dialog-info" data-id="{{ ID }}" title="{{ LNG.tt_requirements }} / {{ LNG.fcm_info }}">{{ LNG.tech[ID] }}</a>{% if o.chip is not defined and o.level is defined and o.level is not null %}<span class="card__lvl-list">{{ LNG.tt_lv_short|trim }} {{ o.level }}{% if o.queued|default(false) %} &rarr; {{ o.levelTo }}{% endif %}</span>{% endif %}{% if o.sub is defined %} {{ o.sub }}{% endif %}</h3>
           {% if o.watch is defined %}{{ o.watch }}{% endif %}
         </div>
         {% if (o.desc is not defined or o.desc) %}<p class="card__desc">{{ LNG.shortDescription[ID] }}</p>{% endif %}
@@ -138,4 +151,12 @@
       {{ o.action|default('') }}
     </footer>{% endif %}
   </article>
+{% endmacro %}
+
+{# Cards / list switch for the page header (scripts/game/density.js sets the mode on the closest [data-density-scope], remembers it in localStorage). #}
+{% macro density() %}
+  <span class="segmented density-toggle" role="group" aria-label="{{ LNG.bp_density }}" data-density-toggle>
+    <button type="button" data-density="cards" aria-pressed="true" title="{{ LNG.bp_density_cards }}" aria-label="{{ LNG.bp_density_cards }}">{{ icon('layout-dashboard') }}</button>
+    <button type="button" data-density="list" aria-pressed="false" title="{{ LNG.bp_density_list }}" aria-label="{{ LNG.bp_density_list }}">{{ icon('list') }}</button>
+  </span>
 {% endmacro %}

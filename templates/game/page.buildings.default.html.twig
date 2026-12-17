@@ -4,7 +4,7 @@
 {% block pagehead %}
   {% set pname = b.planetname(planetList|default([]))|trim %}
   {% set meta = (pname ? pname ~ ' · ' : '') ~ planet_field_current ~ ' / ' ~ planet_field_max ~ ' ' ~ LNG.ov_fields ~ (isCatchUp ? ' · ' ~ catchUp ~ ' %' : '') %}
-  {{ b.pagehead(LNG.lm_buildings, 'building-2', meta) }}
+  {{ b.pagehead(LNG.lm_buildings, 'building-2', meta, b.density()) }}
 {% endblock %}
 {% block content %}
   {% include 'game/shared.buildqueue.html.twig' with {queuePage: 'buildings'} %}
@@ -127,4 +127,5 @@
     {% endfor %}
   </div>
   {{ tooltip_templates() }}
+  <script type="module" src="./scripts/game/density.js?v={{ asset_version }}"></script>
 {% endblock %}

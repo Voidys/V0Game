@@ -9,6 +9,10 @@
 {%- else -%}{{ theme_asset('planeten/varianten/v3_voronoi/' ~ image ~ '_v3_voronoi.webp') }}
 {%- endif -%}
 {% endmacro %}
+{# big number in the one compact format (K/M/B per language), the exact value as tooltip #}
+{% macro n(value) -%}
+<span class="num-compact" title="{{ pretty_number(value) }}">{{ compact_number(value) }}</span>
+{%- endmacro %}
 {% macro left(seconds, umode) -%}
 {%- if umode -%}{{ getRestTimeFormat(seconds) }}{%- else -%}<span class="countdown mono" data-time="{{ seconds }}"></span>{%- endif -%}
 {%- endmacro %}
@@ -139,9 +143,9 @@
     </tr>
     <tr>
       <td>{{ LNG.ov_points }} ({{ LNG.lv_planet|trim }})</td>
-      <td class="num">{{ pretty_number(array_sum(empireList.points)) }}</td>
+      <td class="num">{{ _self.n(array_sum(empireList.points)) }}</td>
         {% for planetID, points in empireList.points %}
-          <td class="num">{{ pretty_number(points) }}</td>
+          <td class="num">{{ _self.n(points) }}</td>
         {% endfor %}
     </tr>
     <tr class="group">
@@ -159,10 +163,10 @@
                data-tooltip-content="{{ include('game/tooltip.element.html.twig', {id: elementID})|e('html_attr') }}">{{ LNG.tech[elementID] }}</a>
         </td>
         <td class="num">
-          {{ pretty_number(array_sum(resourceArray)) }}
+          {{ _self.n(array_sum(resourceArray)) }}
           {% if elementID in [901, 902, 903] %}
             <span class="empire-opt empire-opt--prod"><br><span class="colorPositive">
-              {{ pretty_number(array_sum(empireList.resourcePerHour[elementID])) }} /h
+              {{ _self.n(array_sum(empireList.resourcePerHour[elementID])) }} /h
             </span></span>
             {% set fullHours = empireList.resourceFull[elementID]|default([])|filter(h => h is not null) %}
             {% set minFull = fullHours ? min(fullHours) : null %}
@@ -182,7 +186,7 @@
         </td>
         {% for planetID, resource in resourceArray %}
           <td class="num">
-            {{ pretty_number(resource) }}
+            {{ _self.n(resource) }}
             {% if elementID in [901, 902, 903] %}
               {% if empireList.planet_type[planetID] == 1 %}
                 <span class="empire-opt empire-opt--prod"><br><span {% if empireList.resourceProductionPercent[elementID][planetID] < 10 %}
@@ -190,7 +194,7 @@
                   {% else %}
                     class="colorPositive"
                   {% endif %}>
-                  {{ pretty_number(empireList.resourcePerHour[elementID][planetID]) }} /h
+                  {{ _self.n(empireList.resourcePerHour[elementID][planetID]) }} /h
                 </span></span>
                 {% set full = empireList.resourceFull[elementID][planetID] ?? null %}
                 <span class="empire-opt empire-opt--full"><br><span {% if full is null %}class="colorNeutral"{% elseif full > 23 %}class="colorPositive"
@@ -290,9 +294,9 @@
                data-tooltip-content="{{ include('game/tooltip.element.html.twig', {id: elementID})|e('html_attr') }}">{{ LNG.tech[elementID] }}</a>
         </td>
         <td class="num">
-          {{ pretty_number(array_sum(fleetArray)) }}
+          {{ _self.n(array_sum(fleetArray)) }}
           {% if array_sum(empireList.currentShipyard[elementID])!=0 %}
-            <span class="colorNeutral"> ⬆ {{ pretty_number(array_sum(empireList.currentShipyard[elementID])) }}</span>
+            <span class="colorNeutral"> ⬆ {{ _self.n(array_sum(empireList.currentShipyard[elementID])) }}</span>
           {% endif %}
           {% if array_sum(empireList.currentFlying[elementID])!=0 %}
             <span class="colorNeutral"><br>✈ {{ pretty_number(array_sum(empireList.currentFlying[elementID])) }}</span>
@@ -300,9 +304,9 @@
         </td>
         {% for planetID, fleet in fleetArray %}
           <td class="num">
-            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(fleet) }}</span>
+            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ _self.n(fleet) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
-              <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
+              <span class="colorNeutral"> ⬆ {{ _self.n(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}
             {% if empireList.currentFlying[elementID][planetID]!=0 %}
               <span class="colorNeutral"><br>✈ {{ pretty_number(empireList.currentFlying[elementID][planetID]) }}</span>
@@ -320,16 +324,16 @@
                data-tooltip-content="{{ include('game/tooltip.element.html.twig', {id: elementID})|e('html_attr') }}">{{ LNG.tech[elementID] }}</a>
         </td>
         <td class="num">
-          {{ pretty_number(array_sum(defenceArray)) }}
+          {{ _self.n(array_sum(defenceArray)) }}
           {% if array_sum(empireList.currentShipyard[elementID])!=0 %}
-            <span class="colorNeutral"> ⬆ {{ pretty_number(array_sum(empireList.currentShipyard[elementID])) }}</span>
+            <span class="colorNeutral"> ⬆ {{ _self.n(array_sum(empireList.currentShipyard[elementID])) }}</span>
           {% endif %}
         </td>
         {% for planetID, defence in defenceArray %}
           <td class="num">
-            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(defence) }}</span>
+            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ _self.n(defence) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
-              <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
+              <span class="colorNeutral"> ⬆ {{ _self.n(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}
           </td>
         {% endfor %}
@@ -344,9 +348,9 @@
                data-tooltip-content="{{ include('game/tooltip.element.html.twig', {id: elementID})|e('html_attr') }}">{{ LNG.tech[elementID] }}</a>
         </td>
         <td class="num">
-          {{ pretty_number(array_sum(missileArray)) }}
+          {{ _self.n(array_sum(missileArray)) }}
           {% if array_sum(empireList.currentShipyard[elementID])!=0 %}
-            <span class="colorNeutral"> ⬆ {{ pretty_number(array_sum(empireList.currentShipyard[elementID])) }}</span>
+            <span class="colorNeutral"> ⬆ {{ _self.n(array_sum(empireList.currentShipyard[elementID])) }}</span>
           {% endif %}
           {% if array_sum(empireList.currentFlying[elementID])!=0 %}
             <span class="colorNeutral"><br>✈ {{ pretty_number(array_sum(empireList.currentFlying[elementID])) }}</span>
@@ -354,9 +358,9 @@
         </td>
         {% for planetID, missile in missileArray %}
           <td class="num">
-            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ pretty_number(missile) }}</span>
+            <span class="empire-lv {{ empireList.buildable[elementID][planetID] ? 'is-buildable' : 'is-unbuildable' }}">{{ _self.n(missile) }}</span>
             {% if empireList.currentShipyard[elementID][planetID]!=0 %}
-              <span class="colorNeutral"> ⬆ {{ pretty_number(empireList.currentShipyard[elementID][planetID]) }}</span>
+              <span class="colorNeutral"> ⬆ {{ _self.n(empireList.currentShipyard[elementID][planetID]) }}</span>
             {% endif %}
             {% if empireList.currentFlying[elementID][planetID]!=0 %}
               <span class="colorNeutral"><br>✈ {{ pretty_number(empireList.currentFlying[elementID][planetID]) }}</span>

@@ -11,17 +11,16 @@ import { onPage } from '../app/page.js';
 let data = {};
 let bdOperating = '';
 let bdAvailable = '';
+let queueUi = {};
+let refundPercent = 0;
 
 let umode = false;
 let queueSnapshot = [];
 let initialHanger = 0;
 let initialAvailable = {};
 let lastQueueLength = null;
-let lastFirstCount = null;
 let lastCompletedById = {};
 let ShipyardInterval = null;
-let Shipyard = [];
-let Amount = null;
 
 /** Seconds since the page was rendered (server time based); 0 in vacation mode, where nothing is produced. */
 function pageElapsedSeconds() {
@@ -34,7 +33,7 @@ function pageElapsedSeconds() {
 /** Takes the queue snapshot from the data island, reads the units already available from the page, renders once and starts the 1 s refresh (not in vacation mode). */
 function ShipyardInit() {
     queueSnapshot = data.Queue.map(function (item) {
-        return [item[0], item[1], item[2], item[3]];
+        return [item[0], item[1], item[2], item[3], item[4] ?? {}];
     });
     initialHanger = data.b_hangar_id_plus;
     let timeleft = qs('#timeleft');
@@ -53,7 +52,7 @@ function ShipyardInit() {
     }
 
     BuildlistShipyard();
-    if (document.getElementById('auftr') && !umode) {
+    if (document.getElementById('ship-queue-list') && !umode) {
         ShipyardInterval = setVisibleInterval(BuildlistShipyard, 1000);
     }
 }
@@ -64,7 +63,7 @@ function ShipyardInit() {
  * Replays the hangar queue from the page-load state plus the work done since then (seconds), so hidden-tab ticks cannot
  * freeze or skip finished units.
  * @param {number} work production seconds available (initial progress + elapsed time)
- * @returns {{remaining: Array, completedById: Object}} entries left as [name, count, unitTime, elementId, secondsLeftForCurrentUnit],
+ * @returns {{remaining: Array, completedById: Object}} entries left as [name, count, unitTime, elementId, secondsLeftForCurrentUnit, refund by resource id for cancelling the entry now],
  *          and the number of units finished per element id
  */
 function consumeQueue(work) {
@@ -94,20 +93,30 @@ function consumeQueue(work) {
         if (finished > 0) {
             completedById[elementId] = (completedById[elementId] || 0) + finished;
         }
-        remaining.push([name, count - finished, unitTime, elementId, unitTime - spentOnCurrent]);
+        remaining.push([name, count - finished, unitTime, elementId, unitTime - spentOnCurrent, scaleRefund(queueSnapshot[i][4], (count - finished) / count)]);
         for (let j = i + 1; j < queueSnapshot.length; j++) {
             remaining.push([
                 queueSnapshot[j][0],
                 queueSnapshot[j][1],
                 queueSnapshot[j][2],
                 queueSnapshot[j][3],
-                queueSnapshot[j][2]
+                queueSnapshot[j][2],
+                scaleRefund(queueSnapshot[j][4], 1)
             ]);
         }
         break;
     }
 
     return { remaining: remaining, completedById: completedById };
+}
+
+/** Refund map (resource id => amount) times a share, for the running entry whose count shrinks while units finish. */
+function scaleRefund(refund, share) {
+    const scaled = {};
+    Object.keys(refund || {}).forEach(function (id) {
+        scaled[id] = Number(refund[id]) * share;
+    });
+    return scaled;
 }
 
 /** Updates the "(available: n)" label of each unit type that finished new units (initial count + completed since page load). */
@@ -144,35 +153,121 @@ function showQueueDone(remaining) {
     line.textContent = line.dataset.template.replace('%at%', clock).replace('%in%', getRestTimeFormat(seconds, true));
 }
 
-/** One refresh: replays the queue for the elapsed time, updates available counts, the queue list and the remaining time of the current batch; shows the ready text and stops when the queue is empty. */
+/** "12,400 Metal · 3,100 Crystal" for a refund map (whole units, empty resources left out). */
+function refundText(refund) {
+    return Object.keys(refund).map(function (id) {
+        return [id, Math.floor(refund[id] + 1e-9)];
+    }).filter(function (pair) {
+        return pair[1] > 0;
+    }).map(function (pair) {
+        return pretty_number(pair[1]) + ' ' + (queueUi.resNames[pair[0]] ?? pair[0]);
+    }).join(' · ');
+}
+
+/** The confirmation question of the cancel button of one queue entry ([name, count, unitTime, id, secondsLeft, refund]). */
+function confirmText(entry) {
+    return queueUi.confirm
+        .replace('%n%', pretty_number(entry[1]))
+        .replace('%name%', entry[0])
+        .replace('%pct%', String(refundPercent))
+        .replace('%refund%', refundText(entry[5]));
+}
+
+/** Duration the entry still needs: the running one with the current unit's remaining seconds, the others complete. */
+function entrySeconds(entry, index) {
+    return index === 0 ? (entry[1] - 1) * entry[2] + entry[4] : entry[1] * entry[2];
+}
+
+/** One queue row: picture, "name x count", remaining time and its own cancel form (position in auftr[]). */
+function buildRow(entry, index, list) {
+    const li = document.createElement('li');
+    li.className = 'build-queue__item' + (index === 0 ? ' is-active' : '');
+    const img = document.createElement('img');
+    img.className = 'build-queue__img';
+    img.src = (queueUi.images.find(function (item) {
+        return String(item.id) === String(entry[3]);
+    }) ?? {}).url ?? '';
+    img.alt = '';
+    img.width = 40;
+    img.height = 40;
+    const main = document.createElement('div');
+    main.className = 'build-queue__main';
+    const name = document.createElement('span');
+    name.className = 'build-queue__name';
+    name.append(document.createTextNode(entry[0] + ' '));
+    const count = document.createElement('span');
+    count.className = 'lvl';
+    name.append(count);
+    const meta = document.createElement('span');
+    meta.className = 'build-queue__meta';
+    const time = document.createElement('span');
+    time.className = 'build-queue__time';
+    meta.append(time);
+    main.append(name, meta);
+    li.append(img, main);
+    if (list.dataset.umode !== '1') {
+        const box = document.createElement('div');
+        box.className = 'build-queue__action control-group';
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = list.dataset.action;
+        form.className = 'build_form';
+        form.dataset.keepScroll = '';
+        [['action', 'delete'], ['auftr[]', String(index)]].forEach(function (pair) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = pair[0];
+            input.value = pair[1];
+            form.append(input);
+        });
+        const button = document.createElement('button');
+        button.type = 'submit';
+        button.className = 'btn--danger btn--small build-queue__cancel';
+        button.dataset.confirmDanger = '';
+        button.title = queueUi.cancelLabel;
+        button.setAttribute('aria-label', queueUi.cancelLabel);
+        button.innerHTML = queueUi.iconX;
+        form.append(button);
+        box.append(form);
+        li.append(box);
+    }
+    return li;
+}
+
+/** Fills the live parts of a row: count, remaining time and the cancel confirmation. */
+function fillRow(li, entry, index) {
+    li.querySelector('.lvl').textContent = '× ' + pretty_number(entry[1]);
+    li.querySelector('.build-queue__time').textContent = getRestTimeFormat(entrySeconds(entry, index));
+    const button = li.querySelector('.build-queue__cancel');
+    if (button) {
+        button.dataset.confirm = confirmText(entry);
+    }
+}
+
+/** Rebuilds all queue rows. */
+function renderRows(list, remaining) {
+    list.replaceChildren();
+    remaining.forEach(function (entry, index) {
+        const li = buildRow(entry, index, list);
+        fillRow(li, entry, index);
+        list.append(li);
+    });
+}
+
+/** One refresh: replays the queue for the elapsed time, updates available counts and the queue rows; shows the ready text and stops when the queue is empty. */
 function BuildlistShipyard() {
     let state = consumeQueue(initialHanger + pageElapsedSeconds());
-    let listId = document.getElementById('auftr') ? 'auftr' : 'auftrumode';
-    let boxId = document.getElementById('auftr') ? 'bx' : 'bxumode';
-
-    Shipyard = [];
-    for (let i = 0; i < state.remaining.length; i++) {
-        Shipyard.push([
-            state.remaining[i][0],
-            state.remaining[i][1],
-            state.remaining[i][2],
-            state.remaining[i][3]
-        ]);
-    }
+    const list = document.getElementById('ship-queue-list');
 
     updateAvailableCounts(state.completedById);
 
     if (state.remaining.length === 0) {
-        let emptyBox = document.getElementById(boxId);
-        if (emptyBox) {
-            emptyBox.innerHTML = env.ready;
-        }
-        let emptyList = document.getElementById(listId);
-        if (emptyList) {
-            while (emptyList.length > 0) {
-                emptyList.options[emptyList.length - 1] = null;
-            }
-            emptyList.options[0] = new Option(env.ready);
+        if (list) {
+            const li = document.createElement('li');
+            li.className = 'build-queue__item build-queue__item--free';
+            li.innerHTML = '<span class="empty"></span>';
+            li.firstChild.textContent = env.ready;
+            list.replaceChildren(li);
         }
         if (ShipyardInterval) {
             clearVisibleInterval(ShipyardInterval);
@@ -181,59 +276,28 @@ function BuildlistShipyard() {
         return;
     }
 
-    // exact integer part as BigInt (large queue counts keep every digit, like the former bcmath)
-    const digits = /^-?\d+/.exec(String(state.remaining[0][1]).trim());
-    Amount = digits ? BigInt(digits[0]) : 0n;
-    if (lastQueueLength !== state.remaining.length) {
-        ShipyardList();
-        lastQueueLength = state.remaining.length;
-        lastFirstCount = state.remaining[0][1];
-    } else if (lastFirstCount !== state.remaining[0][1]) {
-        let list = document.getElementById(listId);
-        if (list && list.options[0]) {
-            list.options[0].innerHTML = Amount.toString() + ' ' + Shipyard[0][0] + ' ' + bdOperating;
+    if (list) {
+        if (lastQueueLength !== state.remaining.length) {
+            renderRows(list, state.remaining);
+            lastQueueLength = state.remaining.length;
+        } else {
+            fillRow(list.firstElementChild, state.remaining[0], 0);
         }
-        lastFirstCount = state.remaining[0][1];
     }
 
     showQueueDone(state.remaining);
-
-    let box = document.getElementById(boxId);
-    if (box) {
-        box.innerHTML = state.remaining[0][0] + ' ' + getRestTimeFormat(state.remaining[0][4]);
-    }
-}
-
-/** Rebuilds the queue <select> (first entry shows the live count of the current batch). */
-function ShipyardList() {
-    let list = document.getElementById('auftr') || document.getElementById('auftrumode');
-    if (!list) {
-        return;
-    }
-    while (list.length > 0) {
-        list.options[list.length - 1] = null;
-    }
-    for (let iv = 0; iv < Shipyard.length; iv++) {
-        if (iv == 0) {
-            list.options[iv] = new Option(Amount.toString() + ' ' + Shipyard[iv][0] + ' ' + bdOperating, iv);
-        } else {
-            list.options[iv] = new Option(Shipyard[iv][1] + ' ' + Shipyard[iv][0] + ' ' + bdOperating, iv);
-        }
-    }
 }
 
 onPage(import.meta.url, function () {
-    ({ data, bdOperating, bdAvailable } = pageData('shipyard-data'));
+    ({ data, bdOperating, bdAvailable, queueUi } = pageData('shipyard-data'));
+    refundPercent = data.refundPercent ?? 0;
     umode = false;
     queueSnapshot = [];
     initialHanger = 0;
     initialAvailable = {};
     lastQueueLength = null;
-    lastFirstCount = null;
     lastCompletedById = {};
     ShipyardInterval = null;
-    Shipyard = [];
-    Amount = null;
     ShipyardInit();
     const timerInterval = setVisibleInterval(function () {
         qsa('.timer').forEach(function (el) {

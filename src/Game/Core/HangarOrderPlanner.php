@@ -15,4 +15,23 @@ final class HangarOrderPlanner
 
         return $cap === null ? $missing : min($missing, max($cap, 0));
     }
+
+    /**
+     * Resources handed back when a queue entry is cancelled: its cost times the refund share (not rounded: the pages floor
+     * it for display), resources without a positive amount left out.
+     *
+     * @param array<int, int|float> $entryCost cost of the whole entry by resource id
+     * @return array<int, float> refunded amount by resource id
+     */
+    public static function refund(array $entryCost, float $factor): array
+    {
+        $refund = [];
+        foreach ($entryCost as $resourceId => $amount) {
+            if ($amount * $factor > 0) {
+                $refund[(int) $resourceId] = (float) ($amount * $factor);
+            }
+        }
+
+        return $refund;
+    }
 }
