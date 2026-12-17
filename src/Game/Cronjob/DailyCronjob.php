@@ -117,7 +117,6 @@ class DailyCronjob extends AbstractCronjobTask
     }
 
     /**
-    /**
      * Privacy: one RetentionPolicy::purge() per data class (multi-IP data, page log, abuse reviews, stale IPs, admin log, ban records), periods from the global settings.
      */
     public function purgeRetention(): void
@@ -129,6 +128,7 @@ class DailyCronjob extends AbstractCronjobTask
         }
     }
 
+    /**
      * Privacy: replaces `multi.multi_ip` with 'cleared' for entries whose last activity is older than one month.
      */
     public function eraseIPAdresses(): void
