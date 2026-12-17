@@ -66,6 +66,44 @@
     </a>
   </div>
 
+  {% if healthGrid is not null %}
+  <section class="card card--flush">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('activity') }}{{ LNG.unv_health_title }}</h2>
+      <div class="card__actions"><span class="muted small">{{ LNG.unv_health_hint }}</span></div>
+    </header>
+    <div class="card__body">
+      <div class="table-wrap">
+        <table class="data data--compact" id="unv-health-grid">
+          <thead><tr>
+            <th>{{ LNG.log_universe }}</th>
+            <th class="num">{{ LNG.unv_health_online }}</th>
+            <th class="num">{{ LNG.unv_health_active24 }}</th>
+            <th class="num">{{ LNG.unv_health_active7 }}</th>
+            <th class="num">{{ LNG.unv_health_reg24 }}</th>
+            <th class="num">{{ LNG.unv_health_reg7 }}</th>
+            <th class="num">{{ LNG.unv_health_tickets }}</th>
+            <th class="num">{{ LNG.unv_health_reviews }}</th>
+            <th class="num">{{ LNG.unv_health_fleets }}</th>
+            <th class="num">{{ LNG.unv_health_cron_lag }}</th>
+          </tr></thead>
+          <tbody>
+            {% for row in healthGrid %}
+            <tr>
+              <td><a href="{{ path('admin_overview_show') ~ '?uni=' ~ row.universe }}">{{ row.name }}</a> <span class="muted small">#{{ row.universe }}</span>{% if row.status != 0 %} <span class="badge badge--muted">{{ LNG.unv_health_closed }}</span>{% endif %}</td>
+              {% for key in ['online', 'active24', 'active7', 'reg24', 'reg7', 'tickets', 'reviews', 'fleets'] %}
+              <td class="num">{% if key in row.flags %}<span class="badge badge--warn" title="{{ LNG.unv_health_deviates|e('html_attr') }}">{{ icon('triangle-alert') }}{{ pretty_number(row.figures[key]) }}</span>{% else %}{{ pretty_number(row.figures[key]) }}{% endif %}</td>
+              {% endfor %}
+              <td class="num">{% if row.cronLag > 300 %}<span class="badge badge--warn">{{ icon('triangle-alert') }}{{ row.cronLag // 60 }} min</span>{% else %}{{ row.cronLag > 0 ? row.cronLag ~ ' s' : '-' }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <div class="cols cols--wide-left">
     <section class="card">
       <header class="card__head"><h2 class="card__title">{{ icon('layout-dashboard') }}{{ LNG.adm_dash_quick }}</h2></header>

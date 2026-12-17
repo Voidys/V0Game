@@ -4,7 +4,7 @@
   {% set helpKey = 'se_' ~ fieldName ~ '_info' %}
   {% set helpText = array_key_exists('tooltip', fieldConfig) ? fieldConfig.tooltip : (LNG.has(helpKey) ? LNG[helpKey] : '') %}
   <div class="field-row" data-field="{{ fieldName }}">
-    <label for="{{ fieldName }}">{{ LNG[('se_' ~ fieldName)] }}</label>
+    <label for="{{ fieldName }}">{{ LNG[('se_' ~ fieldName)] }}{% if differing is defined and differing[fieldName] is defined %} <span class="badge badge--warn" title="{{ LNG.format('unv_cfg_default', differing[fieldName])|e('html_attr') }}">{{ LNG.unv_cfg_changed }}</span>{% endif %}</label>
     <div class="field-control">
       {% if fieldConfig.type == 'text' or fieldConfig.type == 'float' %}
         <input id="{{ fieldName }}" name="{{ fieldName }}" value="{{ configValues[fieldName] }}" type="{{ fieldConfig.secret|default(false) ? 'password' : 'text' }}"{% if fieldConfig.secret|default(false) %} autocomplete="new-password" placeholder="{{ configValues['_hint_' ~ fieldName]|default('') }}"{% endif %}{% if fieldConfig.type == 'float' %} inputmode="decimal"{% endif %}{% if array_key_exists('maxlength', fieldConfig) %} maxlength="{{ fieldConfig.maxlength }}"{% endif %}>

@@ -50,6 +50,7 @@ final class AdminShell
                 ['accountEditor', '', 'adm_tab_editor', 'ShowAccountEditorPage', 'admin_account_editor_show'],
                 ['creator', '', 'adm_tab_create', 'ShowCreatorPage', 'admin_creator_show'],
                 ['accountswap', '', 'adm_tab_swap', 'ShowAccountswapPage', 'admin_account_swap_show'],
+                ['accountOverview', '', 'unv_account_overview', 'ShowAccountOverviewPage', 'admin_account_overview_show'],
             ]],
             ['adm_nav_moderation', 'shield-check', [
                 ['ban', '', 'adm_tab_bans', 'ShowBanPage', 'admin_ban_show'],
@@ -64,6 +65,7 @@ final class AdminShell
             ['adm_nav_messages', 'messages-square', [
                 ['messageList', '', 'mu_mess_list', 'ShowMessageListPage', 'admin_message_list_show'],
                 ['sendMessages', '', 'mu_global_message', 'ShowSendMessagesPage', 'admin_send_messages_show'],
+                ['scheduledAnnouncements', '', 'unv_sched_menu', 'ShowScheduledAnnouncementsPage', 'admin_scheduled_announcements_show'],
             ]],
             ['mu_flying_fleets', 'send', [['flyingFleet', '', 'mu_flying_fleets', 'ShowFlyingFleetPage', 'admin_flying_fleet_show']]],
         ],
@@ -102,13 +104,12 @@ final class AdminShell
             ['mu_cronjob', 'calendar-clock', [['cronjob', '', 'mu_cronjob', 'ShowCronjobPage', 'admin_cronjob_show']]],
             ['adm_nav_maintenance', 'wrench', [['maintenance', '', 'adm_nav_maintenance', 'ShowClearCachePage|ShowStatUpdatePage', 'admin_maintenance_show']]],
             ['mu_dump', 'hard-drive-download', [['dump', '', 'mu_dump', 'ShowDumpPage', 'admin_dump_show']]],
+            ['ret_menu', 'timer', [['retention', '', 'ret_menu', 'ShowRetentionPage', 'admin_retention_show']]],
             ['mu_md5_encripter', 'key-round', [['passEncripter', '', 'mu_md5_encripter', 'ShowPassEncripterPage', 'admin_pass_encripter_show']]],
             ['rp_header', 'shuffle', [['reshuffle', '', 'rp_header', 'ShowReshufflePage', 'admin_reshuffle_show']]],
-            ['ret_menu', 'timer', [['retention', '', 'ret_menu', 'ShowRetentionPage', 'admin_retention_show']]],
         ],
     ];
 
-    /** pages that ask for confirmation before they run (label key of the question) */
     /**
      * The rights the menu uses by menu group, each once, with the label key of its page (the label of the entry, or of
      * the tab when the entry has several tabs with different rights): the rows of the rights editor. Entries that accept
@@ -139,6 +140,7 @@ final class AdminShell
         return $groups;
     }
 
+    /** pages that ask for confirmation before they run (label key of the question) */
     private const CONFIRM = [];
 
     /** action pages without a menu entry of their own, shown under the entry of the given page */

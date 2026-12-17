@@ -9,7 +9,7 @@
   {% include 'game/main.topnav.html.twig' %}
 </header>
 
-{% if hasAdminAccess or (noobInterface and tutorial) or hasRebuildProtection or uni_status == 1 or uni_status == 2 or delete or vacation %}
+{% if hasAdminAccess or (noobInterface and tutorial) or hasRebuildProtection or uni_status == 1 or uni_status == 2 or delete or vacation or maintenanceBanner %}
 <div class="notices">
   {% if hasAdminAccess %}
     <div class="globalWarning">
@@ -29,6 +29,10 @@
       <span>{{ LNG.rebuild_proteciton_mode }} <a id="drop-rebuild-protection" href="#" data-url="{{ path('game_rebuild_protection_ajax_show') }}">{{ LNG.rebuild_proteciton_link }}</a>
         <span class="countdown" data-time="{{ rebuildProtectionUntil }}"></span></span>
     </div>
+  {% endif %}
+  {% if maintenanceBanner %}
+    {# scheduled maintenance (admin: scheduled announcements): countdown to the start, ticked by timers.js #}
+    <div class="infobox" role="status">{{ icon('wrench') }}<span>{{ LNG.unv_maintenance_soon }} <span class="countdown" data-time="{{ maintenanceBanner.remaining }}"></span>{% if maintenanceBanner.reason %} &ndash; {{ maintenanceBanner.reason }}{% endif %}</span></div>
   {% endif %}
   {% if uni_status == 1 or uni_status == 2 %}
     <div class="infobox">{{ icon('triangle-alert') }}<span>{{ LNG.ov_closed }}</span></div>

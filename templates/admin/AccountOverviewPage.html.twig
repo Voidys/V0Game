@@ -1,0 +1,43 @@
+{% include 'admin/overall_header.html.twig' %}
+<div class="stack">
+  <form action="{{ path('admin_account_overview_show') }}" method="get" class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('id-card') }}{{ LNG.unv_account_overview }}</h2></header>
+    <div class="card__body stack">
+      <p class="muted">{{ LNG.unv_account_search_intro }}</p>
+      <div class="fields">
+        <div class="field">
+          <label for="unv-q">{{ LNG.unv_account_search }}</label>
+          <input type="search" id="unv-q" name="q" value="{{ q }}" maxlength="64" autocomplete="off">
+        </div>
+      </div>
+    </div>
+    <footer class="card__foot"><button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.se_search }}</button></footer>
+  </form>
+  {% if q != '' %}
+  <section class="card card--flush">
+    <header class="card__head"><h2 class="card__title">{{ icon('list') }}{{ LNG.unv_account_results }}</h2><div class="card__actions"><span class="badge badge--muted">{{ accounts|length }}</span></div></header>
+    <div class="card__body">
+      {% if accounts %}
+      <div class="table-wrap">
+        <table class="data data--compact">
+          <thead><tr><th class="num">{{ LNG.input_id_account }}</th><th>{{ LNG.ac_name }}</th><th>{{ LNG.unv_account_email }}</th><th class="actions"></th></tr></thead>
+          <tbody>
+            {% for a in accounts %}
+            <tr>
+              <td class="num">{{ a.id }}</td>
+              <td>{{ a.accountname }}</td>
+              <td class="mono small">{{ a.email }}</td>
+              <td class="actions"><a class="btn btn--small" href="{{ path('admin_account_overview_detail', {accountId: a.id}) }}">{{ icon('eye') }}{{ LNG.unv_account_open }}</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted">{{ LNG.unv_account_none }}</p>
+      {% endif %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% include 'admin/overall_footer.html.twig' %}

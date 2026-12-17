@@ -53,6 +53,7 @@ class DailyCronjob extends AbstractCronjobTask
         $this->purgeChat();
         $this->purgeRetention();
         $this->cleanAccountsValid();
+        (new \App\Game\Admin\Health\UniverseHealth($this->db, $this->configs, $this->state))->snapshot($universes, $this->state->runtime->timestamp);
         $this->expireAllianceTreaties();
         $this->achievementGuard()->run(fn() => $this->miscAchievements()->checkEmperorAchievements());
     }

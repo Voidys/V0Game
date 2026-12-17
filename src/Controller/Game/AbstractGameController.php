@@ -266,6 +266,8 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             'commitShort'       => $commitShort,
             'vacation'          => $vacation === false ? false : new \Twig\Markup((string) $vacation, 'UTF-8'),
             'delete'            => $deletion === false ? false : new \Twig\Markup((string) $deletion, 'UTF-8'),
+            'maintenanceBanner' => (new \App\Game\Admin\Scheduling\ScheduledAnnouncements($this->db, $this->configs, $this->state))
+                ->banner((int) $this->state->USER['universe'], $this->state->runtime->timestamp),
             ...$this->planetNavigation($config, $themeSettings, $resourceTable, $avatar),
             'communityNav'  => $this->communityNav(!empty($tutorialDetails['id'] ?? null)),
             'tutorial'      => !$tutorialDetails || empty($tutorialDetails) ? false : $tutorialDetails,
@@ -474,6 +476,10 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         $PlanetSelect = [];
 
         if ($this->state->USER['bana'] == 1) {
+            // a banned player may still open the appeal page of his sanction (without the planet list)
+            if ($this->state->request?->attributes->get('_page') === 'appeal') {
+                return [];
+            }
             throw new EndOfRequest($LNG['banned_message']);
         }
 

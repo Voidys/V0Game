@@ -29,7 +29,17 @@
     <div class="settings__panes stack">
       {% for categoryName, fields in configSchema %}
         <section class="card" id="section-{{ categoryName }}">
-          <header class="card__head"><h2 class="card__title">{{ LNG[('se_' ~ categoryName)] }}</h2></header>
+          <header class="card__head">
+            <h2 class="card__title">{{ LNG[('se_' ~ categoryName)] }}</h2>
+            {% if settingsScope is defined %}
+            <div class="card__actions">
+              {% if settingsScope == 'global' %}<span class="badge badge--muted" title="{{ LNG.unv_cfg_global_hint|e('html_attr') }}">{{ icon('globe') }}{{ LNG.unv_cfg_global }}</span>{% else %}<span class="badge badge--ok" title="{{ LNG.unv_cfg_universe_hint|e('html_attr') }}">{{ icon('orbit') }}{{ LNG.unv_cfg_universe }}</span>{% endif %}
+            </div>
+            {% endif %}
+          </header>
+          {% if otherDiffering[categoryName] is defined %}
+          <div class="card__body"><p class="muted small">{{ icon('info') }} {{ LNG.unv_cfg_others }} {{ otherDiffering[categoryName] }}</p></div>
+          {% endif %}
           <div class="card__body form-grid form-grid--cols">
             {% for fieldName, fieldConfig in fields %}
               {% include 'admin/ConfigFieldInclude.html.twig' with {'fieldName': fieldName, 'fieldConfig': fieldConfig} %}

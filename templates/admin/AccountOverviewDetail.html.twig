@@ -1,0 +1,61 @@
+{% include 'admin/overall_header.html.twig' %}
+<div class="stack">
+  <section class="card">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('id-card') }}{{ LNG.unv_account_overview }}: {{ account.name }}</h2>
+      <div class="card__actions"><a class="button btn--small" href="{{ path('admin_account_overview_show') }}">{{ icon('search') }}{{ LNG.unv_account_search }}</a></div>
+    </header>
+    <div class="card__body">
+      <dl class="kv">
+        <dt>{{ LNG.input_id_account }}</dt><dd>{{ account.id }}</dd>
+        <dt>{{ LNG.ac_name }}</dt><dd>{{ account.name }}</dd>
+        <dt>{{ LNG.unv_account_email }}</dt><dd class="mono">{{ account.email }}</dd>
+        <dt>{{ LNG.ac_register_time }}</dt><dd>{{ account.registered }}</dd>
+        <dt>{{ LNG.unv_account_last_login }}</dt><dd>{{ account.lastLogin }}</dd>
+        <dt>{{ LNG.ac_banned }}</dt><dd>{% if account.banned %}<span class="badge badge--danger">{{ LNG.ac_banned }}</span> {{ account.bannedUntil }}{% else %}-{% endif %}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="card card--flush">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('users') }}{{ LNG.unv_account_players }}</h2>
+      <div class="card__actions"><span class="badge badge--muted">{{ players|length }}</span></div>
+    </header>
+    <div class="card__body">
+      {% if players %}
+      <div class="table-wrap">
+        <table class="data data--compact" id="unv-account-players">
+          <thead><tr>
+            <th>{{ LNG.log_universe }}</th>
+            <th>{{ LNG.ac_name }}</th>
+            <th class="num">{{ LNG.ac_total_points }}</th>
+            <th class="num">{{ LNG.ac_ranking }}</th>
+            <th>{{ LNG.ac_act_time }}</th>
+            <th>{{ LNG.ac_on_vacation }}</th>
+            <th>{{ LNG.ac_banned }}</th>
+            <th class="actions"></th>
+          </tr></thead>
+          <tbody>
+            {% for p in players %}
+            <tr>
+              <td>{{ p.uniName }} <span class="muted small">#{{ p.universe }}</span></td>
+              <td>{{ p.username }} <span class="muted small">(ID {{ p.id }})</span></td>
+              <td class="num">{{ pretty_number(p.points) }}</td>
+              <td class="num">{{ p.rank > 0 ? p.rank : '-' }}</td>
+              <td class="nowrap">{{ p.lastActiveText }}</td>
+              <td>{% if p.vacation %}<span class="badge badge--warn">{{ LNG.ac_on_vacation }}</span>{% else %}-{% endif %}</td>
+              <td>{% if p.banned %}<span class="badge badge--danger">{{ LNG.ac_banned }}</span> <span class="muted small">{{ p.banUntilText }}</span>{% else %}-{% endif %}</td>
+              <td class="actions">{% if p.canOpen %}<a class="btn btn--small" href="{{ path('admin_account_data_detail', {id_u: p.id}) ~ '?uni=' ~ p.universe }}">{{ icon('eye') }}{{ LNG.unv_account_open_player }}</a>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted">{{ LNG.unv_account_no_players }}</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% include 'admin/overall_footer.html.twig' %}

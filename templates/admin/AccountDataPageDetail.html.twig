@@ -83,7 +83,7 @@
       </header>
       <div class="card__body">
         <dl class="kv">
-          <dt>{{ LNG.input_id_account }}</dt><dd>{{ account_id }}</dd>
+          <dt>{{ LNG.input_id_account }}</dt><dd>{{ account_id }}{% if canAccountOverview %} <a href="{{ path('admin_account_overview_detail', {accountId: account_id}) }}">{{ icon('id-card') }}{{ LNG.unv_account_all_universes }}</a>{% endif %}</dd>
           <dt>{{ LNG.ac_name }} ({{ LNG.input_id_account }})</dt><dd>{{ accountname }}</dd>
           <dt>{{ LNG.input_id_user }}</dt><dd>{{ id }}</dd>
           <dt>{{ LNG.ac_name }}</dt><dd>{{ nombre }}</dd>

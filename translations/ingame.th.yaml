@@ -2429,3 +2429,4 @@ chat_err_limit: "รายชื่อที่บล็อกของคุณ
 chat_err_report_limit: "คุณมีรายงานที่ยังค้างอยู่มากเกินไป รอให้จัดการเสร็จก่อน"
 chat_err_session: "เซสชันหมดอายุ โหลดหน้าใหม่ด้วย"
 ui_scroll_top: "กลับไปด้านบน"
+unv_maintenance_soon: "Scheduled maintenance starts in"

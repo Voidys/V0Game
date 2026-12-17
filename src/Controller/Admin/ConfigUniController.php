@@ -61,7 +61,8 @@ class ConfigUniController extends AbstractAdminController
         $configValues = ConfigFieldProcessor::prepareTemplateData($config, $schema);
 
         // Selector Options + Config Values
-        return $this->render('admin/ConfigUni.html.twig', [
+        return $this->render('admin/ConfigUni.html.twig', $this->differenceVars($schema) + [
+            'settingsScope'     => 'universe',
             'configValues'      => $configValues,
             'configSchema'      => $schema->getSchema(),
             'flightTimePreview' => [
@@ -72,6 +73,36 @@ class ConfigUniController extends AbstractAdminController
                 'minDuration'      => MIN_FLEET_TIME,
             ],
         ]);
+    }
+
+    /**
+     * Read-only info of the form: the fields of the emulated universe that are off their default (`differing`) and,
+     * per section, the other universes with non-default values (`otherDiffering`, text).
+     *
+     * @return array{differing: array<string, string>, otherDiffering: array<string, string>}
+     */
+    private function differenceVars(ConfigFieldSchema $schema): array
+    {
+        $emulated = (int) $this->universe()->getEmulated();
+        $differences = new \App\Game\Core\Config\ConfigDifferences($this->configs);
+        $differing = [];
+        foreach ($schema->getSchema() as $fields) {
+            $differing += $differences->differingFields($emulated, $fields);
+        }
+        $universeNames = [];
+        foreach ($this->universe()->availableUniverses() as $uni) {
+            $universeNames[(int) $uni] = (string) ($this->configs->get((int) $uni)->uni_name ?? ('#' . $uni));
+        }
+        $otherDiffering = [];
+        foreach ($differences->otherUniverses($schema->getSchema(), array_keys($universeNames), $emulated) as $category => $perUniverse) {
+            $otherDiffering[$category] = implode(', ', array_map(
+                static fn(int $uni, int $count): string => $universeNames[$uni] . ' (' . $count . ')',
+                array_keys($perUniverse),
+                $perUniverse,
+            ));
+        }
+
+        return ['differing' => $differing, 'otherDiffering' => $otherDiffering];
     }
 
     /**

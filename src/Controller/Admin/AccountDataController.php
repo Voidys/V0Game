@@ -77,12 +77,13 @@ class AccountDataController extends AbstractAdminController
         $planetVars = $this->planetVars($id_u);
 
         return $this->render('admin/AccountDataPageDetail.html.twig', $planetVars + $allianceVars + $statVars + $accountVars + $banVars + [
-            'canedit'   => $this->viewHelpers()->allowedTo('ShowQuickEditorPage'),
-            'ipcheck'   => $LNG['one_is_yes_1'],
-            'Metal'     => $LNG['tech'][901],
-            'Crystal'   => $LNG['tech'][902],
-            'Deuterium' => $LNG['tech'][903],
-            'Energy'    => $LNG['tech'][911],
+            'canedit'            => $this->viewHelpers()->allowedTo('ShowQuickEditorPage'),
+            'canAccountOverview' => $this->viewHelpers()->allowedTo('ShowAccountOverviewPage'),
+            'ipcheck'            => $LNG['one_is_yes_1'],
+            'Metal'              => $LNG['tech'][901],
+            'Crystal'            => $LNG['tech'][902],
+            'Deuterium'          => $LNG['tech'][903],
+            'Energy'             => $LNG['tech'][911],
         ]);
     }
 

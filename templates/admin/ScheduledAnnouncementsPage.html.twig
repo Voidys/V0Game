@@ -1,0 +1,116 @@
+{% include 'admin/overall_header.html.twig' %}
+{% macro universe_picker(universes, id) %}
+  <div class="field">
+    <label>{{ LNG.unv_sched_universes }}</label>
+    <div class="stack">
+      {% for uni, name in universes %}
+      <label class="check"><input type="checkbox" name="universes[]" value="{{ uni }}"> {{ name }}</label>
+      {% endfor %}
+      <span class="muted small">{{ LNG.unv_sched_universes_hint }}</span>
+    </div>
+  </div>
+{% endmacro %}
+<div class="stack">
+  {% if result == 'created' %}<div class="notice notice--ok" role="status">{{ icon('check') }}<div>{{ LNG.unv_sched_created }}</div></div>{% endif %}
+  {% if result == 'cancelled' %}<div class="notice notice--info" role="status">{{ icon('info') }}<div>{{ LNG.unv_sched_cancelled }}</div></div>{% endif %}
+  {% if result == 'invalid' %}<div class="notice notice--danger" role="alert">{{ icon('triangle-alert') }}<div>{{ LNG.unv_sched_invalid }}</div></div>{% endif %}
+
+  <section class="card card--flush">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('calendar-clock') }}{{ LNG.unv_sched_title }}</h2>
+      <div class="card__actions"><span class="muted small">{{ LNG.unv_sched_now }}: {{ now }}</span></div>
+    </header>
+    <div class="card__body">
+      {% if rows %}
+      <div class="table-wrap">
+        <table class="data data--compact" id="unv-sched-table">
+          <thead><tr>
+            <th>{{ LNG.unv_sched_type }}</th>
+            <th>{{ LNG.unv_sched_text }}</th>
+            <th>{{ LNG.unv_sched_universes }}</th>
+            <th>{{ LNG.unv_sched_start }}</th>
+            <th>{{ LNG.unv_sched_end }}</th>
+            <th>{{ LNG.unv_sched_status }}</th>
+            <th>{{ LNG.unv_sched_by }}</th>
+            <th class="actions"></th>
+          </tr></thead>
+          <tbody>
+            {% for r in rows %}
+            <tr>
+              <td>{{ attribute(LNG, 'unv_sched_type_' ~ r.type) }}</td>
+              <td>{{ r.title }}</td>
+              <td>{{ r.universes }}</td>
+              <td class="nowrap">{{ r.start }}</td>
+              <td class="nowrap">{{ r.end }}</td>
+              <td><span class="badge {{ r.status == 'done' ? 'badge--ok' : (r.status == 'active' ? 'badge--warn' : 'badge--muted') }}">{{ attribute(LNG, 'unv_sched_status_' ~ r.status) }}</span></td>
+              <td>{{ r.creator }}</td>
+              <td class="actions">
+                {% if r.cancel %}
+                <form action="{{ path('admin_scheduled_announcements_cancel', {id: r.id}) }}" method="post">
+                  {{ csrf_field() }}
+                  <button type="submit" class="btn--small btn--danger" data-confirm-danger data-confirm="{{ LNG.unv_sched_confirm_cancel|e('html_attr') }}">{{ icon('x') }}{{ LNG.unv_sched_cancel }}</button>
+                </form>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted">{{ LNG.unv_sched_empty }}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <div class="cols">
+    <form action="{{ path('admin_scheduled_announcements_create') }}" method="post" class="card">
+      {{ csrf_field() }}
+      <input type="hidden" name="type" value="message">
+      <header class="card__head"><h2 class="card__title">{{ icon('megaphone') }}{{ LNG.unv_sched_new_message }}</h2></header>
+      <div class="card__body stack">
+        <div class="fields">
+          <div class="field"><label for="unv-m-start">{{ LNG.unv_sched_start }}</label><input type="datetime-local" id="unv-m-start" name="start" required></div>
+          <div class="field"><label for="unv-m-subject">{{ LNG.ma_subject }}</label><input type="text" id="unv-m-subject" name="subject" maxlength="80" required></div>
+          <div class="field"><label for="unv-m-text">{{ LNG.ma_message }}</label><textarea id="unv-m-text" name="text" rows="6" maxlength="5000" required></textarea></div>
+          {{ _self.universe_picker(universes, 'm') }}
+        </div>
+      </div>
+      <footer class="card__foot"><button type="submit" class="btn--primary">{{ icon('calendar-plus') }}{{ LNG.unv_sched_create }}</button></footer>
+    </form>
+
+    <form action="{{ path('admin_scheduled_announcements_create') }}" method="post" class="card">
+      {{ csrf_field() }}
+      <input type="hidden" name="type" value="news">
+      <header class="card__head"><h2 class="card__title">{{ icon('newspaper') }}{{ LNG.unv_sched_new_news }}</h2></header>
+      <div class="card__body stack">
+        <div class="fields">
+          <div class="field"><label for="unv-n-start">{{ LNG.unv_sched_publish_at }}</label><input type="datetime-local" id="unv-n-start" name="start" required></div>
+          <div class="field"><label for="unv-n-title">{{ LNG.unv_sched_news_title }}</label><input type="text" id="unv-n-title" name="title" maxlength="160" required></div>
+          <div class="field"><label for="unv-n-summary">{{ LNG.unv_sched_news_summary }}</label><input type="text" id="unv-n-summary" name="summary" maxlength="300"></div>
+          <div class="field"><label for="unv-n-text">{{ LNG.ma_message }}</label><textarea id="unv-n-text" name="text" rows="6" maxlength="20000" required></textarea></div>
+        </div>
+        <p class="muted small">{{ LNG.unv_sched_news_global }}</p>
+      </div>
+      <footer class="card__foot"><button type="submit" class="btn--primary">{{ icon('calendar-plus') }}{{ LNG.unv_sched_create }}</button></footer>
+    </form>
+
+    <form action="{{ path('admin_scheduled_announcements_create') }}" method="post" class="card">
+      {{ csrf_field() }}
+      <input type="hidden" name="type" value="maintenance">
+      <header class="card__head"><h2 class="card__title">{{ icon('wrench') }}{{ LNG.unv_sched_new_maintenance }}</h2></header>
+      <div class="card__body stack">
+        <div class="fields">
+          <div class="field"><label for="unv-x-start">{{ LNG.unv_sched_start }}</label><input type="datetime-local" id="unv-x-start" name="start" required></div>
+          <div class="field"><label for="unv-x-end">{{ LNG.unv_sched_end }}</label><input type="datetime-local" id="unv-x-end" name="end" required></div>
+          <div class="field"><label for="unv-x-lead">{{ LNG.unv_sched_lead }}</label><input type="number" id="unv-x-lead" name="lead" value="{{ lead }}" min="{{ leadMin }}" max="{{ leadMax }}"></div>
+          <div class="field"><label for="unv-x-reason">{{ LNG.unv_sched_reason }}</label><input type="text" id="unv-x-reason" name="reason" maxlength="200"></div>
+          {{ _self.universe_picker(universes, 'x') }}
+        </div>
+        <p class="muted small">{{ LNG.unv_sched_maintenance_hint }}</p>
+      </div>
+      <footer class="card__foot"><button type="submit" class="btn--primary">{{ icon('calendar-plus') }}{{ LNG.unv_sched_create }}</button></footer>
+    </form>
+  </div>
+</div>
+{% include 'admin/overall_footer.html.twig' %}

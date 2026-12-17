@@ -43,6 +43,12 @@ class AdminAudit
     public const TICKET_REPLY = 'ticket_reply';
     public const TICKET_CLOSE = 'ticket_close';
     public const ACCOUNT_SWAP = 'account_swap';
+    public const SCHEDULE_CREATE = 'schedule_create';
+    public const SCHEDULE_CANCEL = 'schedule_cancel';
+    public const SCHEDULE_EXECUTE = 'schedule_execute';
+    public const SANCTION_WARN = 'sanction_warn';
+    public const SANCTION_RESTRICT = 'sanction_restrict';
+    public const SANCTION_LIFT = 'sanction_lift';
 
     /** all action keys, for the filter dropdown */
     public const ACTIONS = [
@@ -50,7 +56,8 @@ class AdminAudit
         self::CREATE_PLANET, self::CREATE_MOON, self::CREATE_TESTDATA, self::DELETE_USER, self::DELETE_PLANET,
         self::MASS_MESSAGE, self::FLEET_RECALL, self::FLEET_RECALL_ALL, self::FLEET_LOCK, self::FLEET_UNLOCK_ALL,
         self::UNIVERSE_CREATE, self::UNIVERSE_DELETE, self::UNIVERSE_RESET, self::TICKET_REPLY, self::TICKET_CLOSE,
-        self::ACCOUNT_SWAP,
+        self::ACCOUNT_SWAP, self::SCHEDULE_CREATE, self::SCHEDULE_CANCEL, self::SCHEDULE_EXECUTE,
+        self::SANCTION_WARN, self::SANCTION_RESTRICT, self::SANCTION_LIFT,
     ];
 
     public function __construct(

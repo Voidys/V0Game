@@ -636,7 +636,7 @@ class SearchController extends AbstractAdminController
             'empty'      => false,
             'columns'    => $columns,
             'rows'       => $rows,
-            'hasActions' => $canInfo || $canEditPlanet || ($isAdmin && in_array($Table, ['USERS', 'PLANETS'], true)),
+            'hasActions' => $canInfo || $canEditPlanet || ($Table === 'USERS' && $this->viewHelpers()->allowedTo('ShowAccountOverviewPage')) || ($isAdmin && in_array($Table, ['USERS', 'PLANETS'], true)),
             'total'      => (int) $CountQuery['total'],
             'name'       => $SName,
             'page'       => (int) $Page,
@@ -749,6 +749,13 @@ class SearchController extends AbstractAdminController
         $LNG = $this->state->LNG;
 
         $actions = [];
+        if ($Table === 'USERS' && $this->viewHelpers()->allowedTo('ShowAccountOverviewPage')) {
+            $actions[] = [
+                'type'  => 'account',
+                'href'  => $this->router->generate('admin_account_overview_show', ['user' => $WhileResult['id']]),
+                'label' => $LNG['unv_account_all_universes'],
+            ];
+        }
         if ($canInfo) {
             $actions[] = [
                 'type'  => 'edit',
