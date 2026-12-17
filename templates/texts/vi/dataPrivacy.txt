@@ -31,13 +31,18 @@
 <h2>Chơi công bằng và phòng chống lạm dụng</h2>
 <p>Để giữ trò chơi công bằng và thực thi quy định (ví dụ cấm đa tài khoản và ép giá qua tài khoản), chúng tôi xử lý:</p>
 <ul>
-<li>địa chỉ IP của các phiên và lần đăng nhập đang hoạt động, được so sánh giữa các tài khoản để phát hiện nhiều tài khoản cùng chơi từ một kết nối,</li>
-<li>bản ghi phiên (ID phiên, địa chỉ IP, hoạt động gần nhất), bị xóa sau khi phiên hết hạn,</li>
-<li>ghi chú của đội ngũ trò chơi về từng tài khoản, và hồ sơ các lệnh cấm kèm lý do và thời hạn,</li>
-<li>nếu có nghi ngờ cụ thể về vi phạm quy định của một tài khoản, một bản ghi các trang mà tài khoản đó yêu cầu cùng thời điểm từng yêu cầu. Bản ghi này bị xóa khi việc điều tra kết thúc.</li>
+<li><strong>Địa chỉ IP và thiết bị:</strong> địa chỉ IP của các phiên đang hoạt động và các lần đăng nhập chỉ được so sánh giữa các tài khoản dưới dạng giá trị băm có khóa (HMAC) của địa chỉ và của mạng chứa nó; khóa bí mật được thay mỗi 90 ngày, nên các giá trị băm cũ hơn không còn đối chiếu được nữa. Địa chỉ IP gốc khi đăng ký và lần đăng nhập gần nhất được giữ trên tài khoản {retention_ip_days} ngày rồi bị xóa. Giá trị băm của cookie thiết bị (xem "Cookie và bộ nhớ cục bộ") phục vụ cùng mục đích. Tùy chọn, một địa chỉ IP có thể được kiểm tra cục bộ với danh sách các dải địa chỉ lưu trữ web và VPN; không có dữ liệu nào được gửi cho bên thứ ba để làm việc này.</li>
+<li><strong>Bản ghi phiên</strong> (ID phiên, địa chỉ IP, hoạt động gần nhất), bị xóa sau khi phiên hết hạn.</li>
+<li><strong>Giao dịch giữa các tài khoản:</strong> chúng tôi tự động phân tích các chuyến vận chuyển, trao đổi, đề nghị trên chợ, các trận chiến (gồm cả tổn thất và bãi đổ nát) và chuỗi chuyển giao giá trị giữa các tài khoản để phát hiện việc đẩy tài nguyên giữa tài khoản (account pushing).</li>
+<li><strong>Mẫu hoạt động:</strong> các khung hoạt động thô 5 phút (tài khoản hoạt động khi nào, không phải đã làm gì) và tổng hợp hằng ngày về thời điểm thực hiện hành động. Các yêu cầu riêng lẻ không được lưu cho mục đích này. Các khung được giữ {retention_activity_days} ngày, các bản tổng hợp hằng ngày được giữ {retention_timing_days} ngày.</li>
+<li><strong>Nhật ký trang khi có nghi ngờ:</strong> nếu có nghi ngờ cụ thể về việc vi phạm quy tắc đối với một tài khoản, một bản ghi các trang mà tài khoản đó đã yêu cầu cùng thời điểm của từng yêu cầu. Nó tự động kết thúc sau {retention_analytics_days} ngày và sau đó bị xóa.</li>
+<li><strong>Trông hộ tài khoản (sitting):</strong> nếu bạn dùng tính năng sitting, các hành động của người trông hộ được ghi lại và hiển thị cho chủ tài khoản. Các lần sitting được giữ {retention_sitting_days} ngày.</li>
+<li><strong>Hồ sơ của đội ngũ trò chơi:</strong> ghi chú về từng tài khoản, nhóm tài khoản bị nghi có liên quan với nhau, hồ sơ xem xét, các biện pháp xử lý (cảnh cáo, hạn chế và cấm, với lý do được hiển thị cho người liên quan và, đối với lệnh cấm, trong danh sách cấm công khai) và nhật ký kiểm toán các hành động của quản trị viên.</li>
 </ul>
+<p>Các phân tích trên tạo ra điểm nghi ngờ. Đó chỉ là một chỉ dẫn cho đội ngũ trò chơi: một thành viên của đội xem xét tài khoản và quyết định có làm gì hay không. Đội ngũ chỉ có thể đọc dữ liệu nhạy cảm (địa chỉ IP, nhật ký trang, tin nhắn riêng) sau khi nêu một lý do có ghi chép; mỗi lần truy cập như vậy đều được ghi lại. Phiếu hỗ trợ cũng có thể chứa các ghi chú nội bộ của đội ngũ mà bạn không nhìn thấy.</p>
+<p>Nếu bạn bị áp dụng biện pháp xử lý, bạn sẽ nhận được thông báo kèm lý do và có thể khiếu nại bằng cách tạo phiếu khiếu nại.</p>
 <p>Khi bạn đăng ký, chúng tôi kiểm tra tên miền email của bạn với một danh sách công khai các nhà cung cấp email dùng một lần. Danh sách được tải xuống máy chủ của chúng tôi và địa chỉ của bạn không được gửi đi đâu cả.</p>
-<p>Căn cứ pháp lý là Điều 6(1)(f) GDPR (lợi ích hợp pháp của chúng tôi, và của tất cả người chơi, trong việc giữ trò chơi công bằng và ngăn chặn lạm dụng). Các biện pháp như cấm tài khoản do thành viên đội ngũ trò chơi quyết định, không phải bởi một quy trình tự động.</p>
+<p>Căn cứ pháp lý là Điều 6(1)(f) GDPR. Lợi ích hợp pháp của chúng tôi, và của tất cả người chơi khác, là một trò chơi công bằng và việc ngăn chặn lạm dụng. Chúng tôi đã cân nhắc điều này với lợi ích của bạn: dữ liệu chỉ được dùng cho mục đích này, phần lớn được so sánh ở dạng đã giả danh hóa, bị xóa sau thời gian ngắn và được đánh giá bởi những người có quyền truy cập được ghi chép. Các biện pháp xử lý do thành viên đội ngũ trò chơi quyết định, không phải bởi một quy trình tự động.</p>
 
 <h2>Email</h2>
 <p>Chúng tôi gửi email tới địa chỉ bạn đã đăng ký khi cần để vận hành tài khoản: kích hoạt tài khoản, đặt lại mật khẩu, xác nhận thay đổi địa chỉ email, cảnh báo trước khi tài khoản không hoạt động bị xóa, và thông báo quan trọng về trò chơi (ví dụ việc mở một vũ trụ mới). Căn cứ pháp lý là Điều 6(1)(b) GDPR. Chúng tôi không gửi bản tin hay quảng cáo.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Người chơi không hoạt động trong {inactive_days} ngày sẽ bị xóa tự động. Nếu trò chơi gửi email cảnh báo, bạn sẽ nhận được một email trước khi xóa.</li>
 <!--/inactive--><li>Tài khoản không có người chơi nào sẽ bị xóa sau 30 ngày không hoạt động.</li>
 <li>Tệp nhật ký máy chủ: không quá 7 ngày, xem "Truy cập trang web".</li>
+<li>Địa chỉ IP gốc trên tài khoản (đăng ký và đăng nhập gần nhất): {retention_ip_days} ngày. Giá trị băm thiết bị: 90 ngày sau lần truy cập gần nhất.</li>
+<li>Khung hoạt động: {retention_activity_days} ngày. Tổng hợp hằng ngày về thời điểm hành động: {retention_timing_days} ngày. Nhật ký trang khi có nghi ngờ: {retention_analytics_days} ngày.</li>
+<li>Nhóm tài khoản bị nghi có liên quan với nhau: {retention_multi_days} ngày. Hồ sơ xem xét: {retention_reviews_days} ngày nếu không phát hiện vi phạm, {retention_reviews_confirmed_days} ngày nếu vi phạm được xác nhận.</li>
+<li>Hồ sơ xử lý (cảnh cáo, hạn chế, cấm): {retention_bans_days} ngày sau khi biện pháp xử lý kết thúc, vì chúng tôi có thể cần đến để xác lập, thực hiện hoặc bảo vệ các yêu cầu pháp lý. Nhật ký kiểm toán quản trị: {retention_log_days} ngày.</li>
+<li>Các lần sitting tài khoản: {retention_sitting_days} ngày.</li>
+<li>Thời hạn 0 ngày nghĩa là không áp dụng việc xóa tự động đối với loại dữ liệu đó; khi đó dữ liệu bị xóa theo yêu cầu hoặc khi tài khoản bị xóa, trừ khi chúng tôi phải giữ lại.</li>
 <li>Dữ liệu chúng tôi phải giữ vì lý do pháp lý, hoặc cần để thiết lập, thực thi hay bảo vệ các yêu cầu pháp lý, sẽ bị hạn chế thay vì xóa và chỉ được giữ trong thời gian cần thiết.</li>
 <li>Bản sao lưu cơ sở dữ liệu chứa dữ liệu tại thời điểm sao lưu. Chúng được giữ trong thời gian có hạn và được thay thế theo vòng luân phiên.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Quyền của bạn</h2>
 <p>Bạn có các quyền sau đối với dữ liệu cá nhân của mình:</p>
 <ul>
-<li>truy cập dữ liệu của bạn và nhận một bản sao (Điều 15 GDPR),</li>
+<li>truy cập dữ liệu của bạn và nhận một bản sao (Điều 15 GDPR). Bạn có thể tự tải xuống dữ liệu cá nhân của mình trong phần cài đặt tài khoản; cũng có thể gửi yêu cầu qua email,</li>
 <li>sửa dữ liệu không chính xác (Điều 16 GDPR),</li>
 <li>xóa (Điều 17 GDPR) và hạn chế xử lý (Điều 18 GDPR),</li>
-<li>di chuyển dữ liệu theo định dạng có cấu trúc, thông dụng và đọc được bằng máy (Điều 20 GDPR),</li>
+<li>di chuyển dữ liệu theo định dạng có cấu trúc, thông dụng và đọc được bằng máy (Điều 20 GDPR), mà chức năng tải xuống trong phần cài đặt tài khoản cung cấp,</li>
 <li>rút lại sự đồng ý bạn đã cho, có hiệu lực từ thời điểm đó trở đi (Điều 7(3) GDPR).</li>
 </ul>
 <p><strong>Quyền phản đối (Điều 21 GDPR):</strong> khi chúng tôi xử lý dữ liệu của bạn dựa trên Điều 6(1)(f) GDPR, bạn có quyền phản đối bất cứ lúc nào, dựa trên lý do liên quan đến hoàn cảnh cụ thể của bạn. Khi đó chúng tôi sẽ dừng xử lý, trừ khi chúng tôi chứng minh được có căn cứ hợp pháp thuyết phục vượt trội lợi ích, quyền và tự do của bạn, hoặc việc xử lý nhằm thiết lập, thực thi hay bảo vệ các yêu cầu pháp lý.</p>
 <p>Để thực hiện các quyền của bạn, hãy liên hệ với chúng tôi qua thông tin tại <a href="{contacts_url}">trang liên hệ</a><!--mail--> hoặc qua email tại {contact_mail}<!--/mail-->. Bạn cũng có quyền khiếu nại lên cơ quan giám sát bảo vệ dữ liệu, đặc biệt ở quốc gia thành viên EU nơi bạn cư trú, làm việc, hoặc nơi xảy ra vi phạm được cho là (Điều 77 GDPR).</p>
 
 <h2>Quyết định tự động và bảo mật</h2>
-<p>Chúng tôi không đưa ra quyết định chỉ dựa trên xử lý tự động, kể cả lập hồ sơ, tạo ra hệ quả pháp lý hoặc ảnh hưởng đáng kể tới bạn (Điều 22 GDPR). Mọi kết nối tới trang web này đều được mã hóa (TLS), mật khẩu chỉ được lưu dưới dạng băm, và quyền truy cập dữ liệu cá nhân chỉ giới hạn trong các thành viên đội ngũ trò chơi cần đến nó.</p>
+<p>Chúng tôi không đưa ra quyết định chỉ dựa trên xử lý tự động, kể cả lập hồ sơ, tạo ra hệ quả pháp lý hoặc ảnh hưởng đáng kể tới bạn (Điều 22 GDPR). Các phân tích tự động được mô tả trong mục "Chơi công bằng" chỉ tạo ra điểm nghi ngờ do một thành viên đội ngũ trò chơi xem xét. Các biện pháp xử lý như cảnh cáo, hạn chế hoặc cấm luôn do con người quyết định. Mọi kết nối tới trang web này đều được mã hóa (TLS), mật khẩu chỉ được lưu dưới dạng băm, và quyền truy cập dữ liệu cá nhân chỉ giới hạn trong các thành viên đội ngũ trò chơi cần đến nó.</p>
 
 <h2>Thay đổi</h2>
 <p>Chúng tôi cập nhật chính sách bảo mật này khi trang web hoặc yêu cầu pháp lý thay đổi. Phiên bản được công bố trên trang này có hiệu lực.</p>

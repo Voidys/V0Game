@@ -31,13 +31,18 @@
 <h2>Fair play i ochrona przed nadużyciami</h2>
 <p>Aby gra była uczciwa i aby egzekwować zasady (na przykład zakaz multikont i wypychania kont), przetwarzamy:</p>
 <ul>
-<li>adresy IP aktywnych sesji i logowań, porównywane między kontami w celu wykrycia kilku kont granych z tego samego połączenia,</li>
-<li>wpisy sesji (identyfikator sesji, adres IP, ostatnia aktywność), usuwane po wygaśnięciu sesji,</li>
-<li>notatki zespołu gry o poszczególnych kontach oraz zapisy banów z ich powodem i czasem trwania,</li>
-<li>jeśli istnieje konkretne podejrzenie naruszenia zasad na jednym koncie, zapis stron żądanych przez to konto wraz z czasem każdego żądania. Ten zapis jest usuwany po zakończeniu postępowania.</li>
+<li><strong>Adresy IP i urządzenia:</strong> adresy IP aktywnych sesji i logowań są porównywane między kontami wyłącznie jako hashe z kluczem (HMAC) adresu i jego sieci; tajny klucz jest wymieniany co 90 dni, więc starszych hashy nie da się już dopasować. Jawne adresy IP z rejestracji i ostatniego logowania pozostają przy koncie przez {retention_ip_days} dni, a następnie są usuwane. Temu samemu celowi służy hash pliku cookie urządzenia (zob. „Pliki cookie i pamięć lokalna”). Opcjonalnie adres IP może być sprawdzany lokalnie na liście zakresów adresów hostingowych i VPN; w tym celu żadne dane nie są wysyłane osobom trzecim.</li>
+<li><strong>Wpisy sesji</strong> (identyfikator sesji, adres IP, ostatnia aktywność), usuwane po wygaśnięciu sesji.</li>
+<li><strong>Transakcje między kontami:</strong> automatycznie analizujemy transporty, wymiany, oferty rynkowe, walki (w tym straty i pola zniszczeń) oraz łańcuchy przekazywania wartości między kontami, aby wykrywać pushing kont.</li>
+<li><strong>Wzorzec aktywności:</strong> zgrubne przedziały aktywności po 5 minut (kiedy konto było aktywne, a nie co robiło) oraz dobowe zestawienia czasu akcji. Pojedyncze żądania nie są w tym celu zapisywane. Przedziały są przechowywane przez {retention_activity_days} dni, zestawienia dobowe przez {retention_timing_days} dni.</li>
+<li><strong>Dziennik stron w razie podejrzenia:</strong> jeśli istnieje konkretne podejrzenie naruszenia zasad w przypadku pojedynczego konta, zapis stron żądanych przez to konto wraz z czasem każdego żądania. Kończy się automatycznie po {retention_analytics_days} dniach i jest następnie usuwany.</li>
+<li><strong>Sitting konta:</strong> jeśli korzystasz z funkcji sittingu, działania sittera są rejestrowane i pokazywane właścicielowi konta. Sittingi są przechowywane przez {retention_sitting_days} dni.</li>
+<li><strong>Zapisy zespołu gry:</strong> notatki o poszczególnych kontach, grupy kont podejrzewanych o powiązanie, zapisy weryfikacji, sankcje (ostrzeżenia, ograniczenia i bany, z uzasadnieniem pokazanym osobie, której dotyczą, a w przypadku banów także na publicznej liście banów) oraz ścieżka audytu działań administratorów.</li>
 </ul>
+<p>Powyższe analizy dają wskaźnik podejrzenia. Jest to jedynie wskazówka dla zespołu gry: członek zespołu sprawdza konto i decyduje, czy cokolwiek się wydarzy. Zespół może odczytać dane wrażliwe (adresy IP, dziennik stron, wiadomości prywatne) dopiero po podaniu udokumentowanego powodu; każdy taki dostęp jest rejestrowany. Zgłoszenia do wsparcia mogą też zawierać wewnętrzne notatki zespołu, które nie są Ci pokazywane.</p>
+<p>Jeśli zostanie na Ciebie nałożona sankcja, otrzymasz powiadomienie z uzasadnieniem i możesz się od niej odwołać, tworząc zgłoszenie odwoławcze.</p>
 <p>Podczas rejestracji sprawdzamy domenę Twojego adresu e-mail z publiczną listą jednorazowych dostawców poczty. Lista jest pobierana na nasz serwer, a Twój adres nigdzie nie jest wysyłany.</p>
-<p>Podstawą prawną jest art. 6 ust. 1 lit. f RODO (nasz prawnie uzasadniony interes, a także interes wszystkich graczy, w uczciwej grze i zapobieganiu nadużyciom). Działania, takie jak bany, podejmują członkowie zespołu gry, a nie proces automatyczny.</p>
+<p>Podstawą prawną jest art. 6 ust. 1 lit. f RODO. Naszym prawnie uzasadnionym interesem, tak jak wszystkich pozostałych graczy, jest uczciwa gra i zapobieganie nadużyciom. Wyważyliśmy go względem Twoich interesów: dane są wykorzystywane wyłącznie w tym celu, są porównywane głównie w formie spseudonimizowanej, są usuwane po krótkich okresach i są oceniane przez osoby z udokumentowanym dostępem. Sankcje ustalają członkowie zespołu gry, a nie proces automatyczny.</p>
 
 <h2>E-maile</h2>
 <p>Wysyłamy e-maile na adres, który podałeś przy rejestracji, gdy są one potrzebne do prowadzenia konta: aktywacja konta, reset hasła, potwierdzenie zmiany adresu e-mail, ostrzeżenia przed usunięciem nieaktywnego konta oraz ważne informacje o grze (na przykład start nowego wszechświata). Podstawą prawną jest art. 6 ust. 1 lit. b RODO. Nie wysyłamy newsletterów ani reklam.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Gracze, którzy nie byli aktywni przez {inactive_days} dni, są usuwani automatycznie. Jeśli gra wysyła e-maile ostrzegawcze, otrzymasz jeden przed usunięciem.</li>
 <!--/inactive--><li>Konta bez żadnego gracza są usuwane po 30 dniach bez aktywności.</li>
 <li>Pliki dziennika serwera: nie dłużej niż 7 dni, zob. „Odwiedzanie strony”.</li>
+<li>Jawne adresy IP przy koncie (rejestracja i ostatnie logowanie): {retention_ip_days} dni. Hashe urządzeń: 90 dni po ostatniej wizycie.</li>
+<li>Przedziały aktywności: {retention_activity_days} dni. Dobowe zestawienia czasu akcji: {retention_timing_days} dni. Dziennik stron w razie podejrzenia: {retention_analytics_days} dni.</li>
+<li>Grupy kont podejrzewanych o powiązanie: {retention_multi_days} dni. Zapisy weryfikacji: {retention_reviews_days} dni, jeśli nie stwierdzono naruszenia, {retention_reviews_confirmed_days} dni, jeśli je potwierdzono.</li>
+<li>Zapisy sankcji (ostrzeżenia, ograniczenia, bany): {retention_bans_days} dni po zakończeniu sankcji, ponieważ możemy ich potrzebować do ustalenia, dochodzenia lub obrony roszczeń. Ścieżka audytu administratorów: {retention_log_days} dni.</li>
+<li>Sittingi kont: {retention_sitting_days} dni.</li>
+<li>Okres 0 dni oznacza, że dla danego rodzaju danych nie obowiązuje automatyczne usuwanie; są one wtedy usuwane na żądanie lub wraz z usunięciem konta, chyba że musimy je zachować.</li>
 <li>Dane, które musimy zachować z przyczyn prawnych lub potrzebujemy do ustalenia, dochodzenia lub obrony roszczeń, są ograniczane zamiast usuwania i przechowywane tylko tak długo, jak jest to konieczne.</li>
 <li>Kopie zapasowe bazy danych zawierają dane z chwili wykonania kopii. Są przechowywane przez ograniczony czas i cyklicznie zastępowane.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Twoje prawa</h2>
 <p>Przysługują Ci następujące prawa dotyczące Twoich danych osobowych:</p>
 <ul>
-<li>dostęp do Twoich danych i ich kopia (art. 15 RODO),</li>
+<li>dostęp do Twoich danych i ich kopia (art. 15 RODO). Swoje dane osobowe możesz pobrać samodzielnie w ustawieniach konta; możliwe jest także zgłoszenie e-mailem,</li>
 <li>sprostowanie nieprawidłowych danych (art. 16 RODO),</li>
 <li>usunięcie (art. 17 RODO) i ograniczenie przetwarzania (art. 18 RODO),</li>
-<li>przenoszenie danych w ustrukturyzowanym, powszechnie używanym formacie nadającym się do odczytu maszynowego (art. 20 RODO),</li>
+<li>przenoszenie danych w ustrukturyzowanym, powszechnie używanym formacie nadającym się do odczytu maszynowego (art. 20 RODO), który zapewnia pobieranie w ustawieniach konta,</li>
 <li>wycofanie udzielonej zgody, ze skutkiem na przyszłość (art. 7 ust. 3 RODO).</li>
 </ul>
 <p><strong>Prawo sprzeciwu (art. 21 RODO):</strong> jeśli przetwarzamy Twoje dane na podstawie art. 6 ust. 1 lit. f RODO, masz prawo w każdym czasie wnieść sprzeciw z przyczyn związanych z Twoją szczególną sytuacją. Wtedy przestajemy przetwarzać dane, chyba że wykażemy istnienie ważnych prawnie uzasadnionych podstaw, nadrzędnych wobec Twoich interesów, praw i wolności, lub przetwarzanie służy ustaleniu, dochodzeniu lub obronie roszczeń.</p>
 <p>Aby skorzystać z przysługujących Ci praw, skontaktuj się z nami, korzystając z danych na <a href="{contacts_url}">stronie kontaktowej</a><!--mail--> lub e-mailem pod adresem {contact_mail}<!--/mail-->. Masz też prawo wnieść skargę do organu nadzorczego ds. ochrony danych, w szczególności w państwie członkowskim UE, w którym mieszkasz, pracujesz lub doszło do naruszenia (art. 77 RODO).</p>
 
 <h2>Decyzje zautomatyzowane i bezpieczeństwo</h2>
-<p>Nie podejmujemy decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu, które wywoływałyby wobec Ciebie skutki prawne lub podobnie istotnie na Ciebie wpływały (art. 22 RODO). Wszystkie połączenia z tą stroną są szyfrowane (TLS), hasła są przechowywane wyłącznie jako hashe, a dostęp do danych osobowych ma tylko ta część zespołu gry, która go potrzebuje.</p>
+<p>Nie podejmujemy decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu, które wywoływałyby wobec Ciebie skutki prawne lub podobnie istotnie na Ciebie wpływały (art. 22 RODO). Zautomatyzowane analizy opisane w części „Fair play” dają jedynie wskaźnik podejrzenia, który weryfikuje członek zespołu gry. Sankcje, takie jak ostrzeżenia, ograniczenia lub bany, zawsze ustalają ludzie. Wszystkie połączenia z tą stroną są szyfrowane (TLS), hasła są przechowywane wyłącznie jako hashe, a dostęp do danych osobowych ma tylko ta część zespołu gry, która go potrzebuje.</p>
 
 <h2>Zmiany</h2>
 <p>Aktualizujemy tę politykę prywatności, gdy zmienia się strona lub wymogi prawne. Obowiązuje wersja opublikowana na tej stronie.</p>

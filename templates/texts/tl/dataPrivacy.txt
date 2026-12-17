@@ -31,13 +31,18 @@
 <h2>Patas na laro at proteksyon laban sa abuso</h2>
 <p>Para mapanatiling patas ang laro at maipatupad ang mga tuntunin (halimbawa ang pagbabawal sa multi-account at account pushing), pinoproseso namin ang:</p>
 <ul>
-<li>mga IP address ng aktibong session at login, na pinaghahambing sa pagitan ng mga account para matukoy ang maraming account na nilalaro mula sa iisang koneksyon,</li>
-<li>mga talaan ng session (session ID, IP address, huling aktibidad), na binubura pagkatapos mag-expire ang session,</li>
-<li>mga note ng game team tungkol sa mga indibidwal na account, at mga talaan ng ban kasama ang dahilan at tagal nito,</li>
-<li>kung may tiyak na hinala ng paglabag sa mga tuntunin para sa iisang account, isang talaan ng mga page na hiniling ng account na iyon kasama ang oras ng bawat request. Binubura ang talaang ito kapag tapos na ang imbestigasyon.</li>
+<li><strong>Mga IP address at device:</strong> ang mga IP address ng mga aktibong session at login ay inihahambing sa pagitan ng mga account bilang mga keyed hash (HMAC) lang ng address at ng network nito; pinapalitan ang lihim na susi kada 90 araw, kaya hindi na maitutugma ang mas lumang mga hash. Ang mga plain na IP address sa pagpaparehistro at sa huling login ay nananatili sa account nang {retention_ip_days} araw at saka inaalis. Ang hash ng device cookie (tingnan ang "Mga cookie at local storage") ay may parehong layunin. Opsyonal, maaaring i-check nang lokal ang isang IP address laban sa listahan ng mga saklaw ng address ng hosting at VPN; walang datos na ipinapadala sa third party para dito.</li>
+<li><strong>Mga talaan ng session</strong> (session ID, IP address, huling aktibidad), na binubura pagkatapos mag-expire ang session.</li>
+<li><strong>Mga transaksyon sa pagitan ng mga account:</strong> awtomatiko naming sinusuri ang mga transport, kalakalan, alok sa market, laban (kasama ang mga nawala at debris field), at mga hanay ng paglilipat ng halaga sa pagitan ng mga account, para matukoy ang account pushing.</li>
+<li><strong>Pattern ng aktibidad:</strong> magaspang na 5-minutong time slot ng aktibidad (kung kailan aktibo ang isang account, hindi kung ano ang ginawa nito) at mga arawang pinagsama-samang datos ng timing ng mga aksyon. Hindi iniimbak ang mga indibidwal na request para dito. Ang mga time slot ay iniingatan nang {retention_activity_days} araw, ang mga arawang pinagsama-sama nang {retention_timing_days} araw.</li>
+<li><strong>Page log kapag may hinala:</strong> kung may konkretong hinala ng paglabag sa mga patakaran para sa isang account, isang talaan ng mga pahinang hiniling ng account na iyon kasama ang oras ng bawat request. Awtomatiko itong nagtatapos pagkatapos ng {retention_analytics_days} araw at saka binubura.</li>
+<li><strong>Account sitting:</strong> kung ginagamit mo ang sitting feature, nila-log ang mga aksyon ng sitter at ipinapakita sa may-ari ng account. Ang mga sitting ay iniingatan nang {retention_sitting_days} araw.</li>
+<li><strong>Mga talaan ng game team:</strong> mga tala sa mga indibidwal na account, mga grupo ng account na pinaghihinalaang magkakaugnay, mga talaan ng pagsusuri, mga parusa (babala, restriksyon, at ban, na may dahilang ipinapakita sa taong sangkot at, para sa mga ban, sa pampublikong listahan ng ban) at isang audit trail ng mga aksyon ng admin.</li>
 </ul>
+<p>Gumagawa ang mga pagsusuri sa itaas ng suspicion score. Isa lamang itong indikasyon para sa game team: tinitingnan ng isang miyembro ng team ang account at nagpapasya kung may gagawin. Mababasa lang ng team ang sensitibong datos (mga IP address, ang page log, mga pribadong mensahe) matapos magbigay ng dokumentadong dahilan; nila-log ang bawat ganitong access. Ang mga support ticket ay maaari ding maglaman ng mga internal na tala ng team na hindi ipinapakita sa iyo.</p>
+<p>Kung may parusang ipataw sa iyo, makakatanggap ka ng abiso na may dahilan at maaari kang umapela rito sa pamamagitan ng paglikha ng appeal ticket.</p>
 <p>Kapag nagparehistro ka, sinusuri namin ang domain ng email address mo laban sa pampublikong listahan ng mga disposable email provider. Dina-download ang listahan sa server namin, at hindi ipinapadala ang address mo kahit saan.</p>
-<p>Ang legal na batayan ay Art. 6(1)(f) GDPR (ang lehitimong interes namin, at ng lahat ng manlalaro, sa patas na laro at sa pagpigil ng abuso). Ang mga hakbang gaya ng ban ay pinagpapasyahan ng mga miyembro ng game team, hindi ng awtomatikong proseso.</p>
+<p>Ang legal na batayan ay Art. 6(1)(f) GDPR. Ang lehitimong interes namin, at ng lahat ng iba pang manlalaro, ay ang patas na laro at ang pagpigil ng abuso. Tinimbang namin ito laban sa mga interes mo: ang datos ay ginagamit lang para sa layuning ito, kadalasang inihahambing sa pseudonymised na anyo, binubura pagkatapos ng maiikling panahon, at sinusuri ng mga taong may dokumentadong access. Ang mga parusa ay pinagpapasyahan ng mga miyembro ng game team, hindi ng awtomatikong proseso.</p>
 
 <h2>Mga email</h2>
 <p>Nagpapadala kami ng email sa address na ginamit mo sa registration kapag kailangan ito para patakbuhin ang account mo: pag-activate ng account, pag-reset ng password, pagkumpirma ng pagbabago ng email address, mga babala bago burahin ang isang inactive na account, at mahahalagang abiso tungkol sa laro (halimbawa ang pagsisimula ng bagong universe). Ang legal na batayan ay Art. 6(1)(b) GDPR. Hindi kami nagpapadala ng newsletter o advertising.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Awtomatikong binubura ang mga manlalarong hindi naging aktibo sa loob ng {inactive_days} araw. Kung nagpapadala ng babalang email ang laro, makakatanggap ka nito bago ang pagbura.</li>
 <!--/inactive--><li>Binubura ang mga account na walang kahit isang manlalaro pagkalipas ng 30 araw na walang aktibidad.</li>
 <li>Mga server log file: hindi lalampas sa 7 araw, tingnan ang "Pagbisita sa website".</li>
+<li>Mga plain na IP address sa account (pagpaparehistro at huling login): {retention_ip_days} araw. Mga device hash: 90 araw pagkatapos ng huling pagbisita.</li>
+<li>Mga time slot ng aktibidad: {retention_activity_days} araw. Mga arawang pinagsama-sama ng timing ng aksyon: {retention_timing_days} araw. Page log kapag may hinala: {retention_analytics_days} araw.</li>
+<li>Mga grupo ng account na pinaghihinalaang magkakaugnay: {retention_multi_days} araw. Mga talaan ng pagsusuri: {retention_reviews_days} araw kung walang nakitang paglabag, {retention_reviews_confirmed_days} araw kung may nakumpirma.</li>
+<li>Mga talaan ng parusa (babala, restriksyon, ban): {retention_bans_days} araw pagkatapos magtapos ang parusa, dahil maaaring kailanganin namin ang mga ito para magtatag, magsagawa, o ipagtanggol ang mga legal na paghahabol. Admin audit trail: {retention_log_days} araw.</li>
+<li>Mga account sitting: {retention_sitting_days} araw.</li>
+<li>Ang panahong 0 araw ay nangangahulugang walang awtomatikong pagbura para sa uri ng datos na iyon; binubura ito kapag hiniling o kapag binura ang account, maliban kung kailangan naming itago.</li>
 <li>Ang datos na kailangan naming itago dahil sa legal na dahilan, o para magtatag, gamitin o ipagtanggol ang mga legal na claim, ay nililimitahan sa halip na burahin at itinatago lang hangga't kailangan.</li>
 <li>Naglalaman ang mga backup ng database ng datos noong ginawa ang backup. Itinatago ang mga ito sa limitadong panahon at pinapalitan nang paikot.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Iyong mga karapatan</h2>
 <p>Mayroon kang mga sumusunod na karapatan tungkol sa iyong personal na datos:</p>
 <ul>
-<li>access sa datos mo at kopya nito (Art. 15 GDPR),</li>
+<li>access sa datos mo at kopya nito (Art. 15 GDPR). Maaari mong i-download mismo ang iyong personal na datos sa mga setting ng account; posible rin ang kahilingan sa pamamagitan ng email,</li>
 <li>rectification ng maling datos (Art. 16 GDPR),</li>
 <li>erasure (Art. 17 GDPR) at restriction ng pagproseso (Art. 18 GDPR),</li>
-<li>data portability sa istrukturado, karaniwang ginagamit, at machine-readable na format (Art. 20 GDPR),</li>
+<li>data portability sa istrukturado, karaniwang ginagamit, at machine-readable na format (Art. 20 GDPR), na ibinibigay ng download sa mga setting ng account,</li>
 <li>pagbawi ng pahintulot na ibinigay mo, na may bisa para sa hinaharap (Art. 7(3) GDPR).</li>
 </ul>
 <p><strong>Karapatang tumutol (Art. 21 GDPR):</strong> kapag pinoproseso namin ang datos mo batay sa Art. 6(1)(f) GDPR, may karapatan kang tumutol anumang oras, sa mga dahilang may kinalaman sa partikular mong sitwasyon. Ititigil namin ang pagproseso maliban kung mapatutunayan naming may mga mapipilit na lehitimong dahilan na nakahihigit sa iyong mga interes, karapatan at kalayaan, o kung ang pagproseso ay para sa pagtatatag, paggamit o pagtatanggol ng mga legal na claim.</p>
 <p>Para gamitin ang iyong mga karapatan, makipag-ugnayan sa amin gamit ang mga detalye sa <a href="{contacts_url}">contact page</a><!--mail--> o sa pamamagitan ng email sa {contact_mail}<!--/mail-->. May karapatan ka ring magsampa ng reklamo sa supervisory authority para sa proteksyon ng datos, lalo na sa EU member state kung saan ka nakatira, nagtatrabaho, o kung saan naganap ang diumano'y paglabag (Art. 77 GDPR).</p>
 
 <h2>Mga automated na desisyon at seguridad</h2>
-<p>Hindi kami gumagawa ng desisyong batay lang sa awtomatikong pagproseso, kabilang ang profiling, na may legal na epekto sa iyo o katulad na makabuluhang nakaaapekto sa iyo (Art. 22 GDPR). Lahat ng koneksyon sa website na ito ay naka-encrypt (TLS), nakaimbak lang bilang hash ang mga password, at limitado sa mga miyembro ng game team na nangangailangan nito ang access sa personal na datos.</p>
+<p>Hindi kami gumagawa ng desisyong batay lang sa awtomatikong pagproseso, kabilang ang profiling, na may legal na epekto sa iyo o katulad na makabuluhang nakaaapekto sa iyo (Art. 22 GDPR). Ang mga awtomatikong pagsusuring inilalarawan sa ilalim ng "Patas na laro" ay gumagawa lamang ng suspicion score na sinusuri ng isang miyembro ng game team. Ang mga parusa gaya ng babala, restriksyon, o ban ay laging pinagpapasyahan ng mga tao. Lahat ng koneksyon sa website na ito ay naka-encrypt (TLS), nakaimbak lang bilang hash ang mga password, at limitado sa mga miyembro ng game team na nangangailangan nito ang access sa personal na datos.</p>
 
 <h2>Mga pagbabago</h2>
 <p>Ina-update namin ang privacy policy na ito kapag nagbago ang website o ang mga legal na kinakailangan. Ang bersyong nakalathala sa page na ito ang may bisa.</p>

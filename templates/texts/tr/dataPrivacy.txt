@@ -31,13 +31,18 @@
 <h2>Adil oyun ve kötüye kullanıma karşı koruma</h2>
 <p>Oyunu adil tutmak ve kuralları uygulamak için (örneğin multi hesap ve hesap itme yasağı), şunları işleriz:</p>
 <ul>
-<li>aktif oturumların ve girişlerin IP adresleri; aynı bağlantıdan oynanan birden çok hesabı tespit etmek için hesaplar arasında karşılaştırılır,</li>
-<li>oturum kayıtları (oturum kimliği, IP adresi, son etkinlik); oturum sona erdikten sonra silinir,</li>
-<li>oyun ekibinin bireysel hesaplar hakkındaki notları ve yasakların nedeni ve süresiyle kayıtları,</li>
-<li>tek bir hesap için kurallara aykırılığa dair somut bir şüphe varsa, o hesabın istediği sayfaların ve her isteğin zamanının kaydı. Bu kayıt, inceleme tamamlandığında silinir.</li>
+<li><strong>IP adresleri ve cihazlar:</strong> etkin oturumların ve girişlerin IP adresleri, hesaplar arasında yalnızca adresin ve ağının anahtarlı hash'leri (HMAC) olarak karşılaştırılır; gizli anahtar her 90 günde bir değiştirilir, bu nedenle eski hash'ler artık eşleştirilemez. Kayıt sırasındaki ve son girişteki düz IP adresleri hesapta {retention_ip_days} gün kalır ve sonra kaldırılır. Cihaz çerezinin hash'i de (bkz. "Çerezler ve yerel depolama") aynı amaca hizmet eder. İsteğe bağlı olarak bir IP adresi, barındırma ve VPN adres aralıklarından oluşan bir listeye karşı yerel olarak kontrol edilebilir; bunun için üçüncü bir tarafa veri gönderilmez.</li>
+<li><strong>Oturum kayıtları</strong> (oturum kimliği, IP adresi, son etkinlik); oturum sona erdikten sonra silinir.</li>
+<li><strong>Hesaplar arası işlemler:</strong> hesap itmeyi (account pushing) tespit etmek için hesaplar arasındaki nakliyeleri, takasları, pazar tekliflerini, savaşları (kayıplar ve enkaz alanları dahil) ve değer aktarım zincirlerini otomatik olarak analiz ederiz.</li>
+<li><strong>Etkinlik düzeni:</strong> 5 dakikalık kaba etkinlik zaman dilimleri (bir hesabın ne zaman etkin olduğu, ne yaptığı değil) ve eylemlerin zamanlamasının günlük toplamları. Bunun için tek tek istekler saklanmaz. Zaman dilimleri {retention_activity_days} gün, günlük toplamlar {retention_timing_days} gün saklanır.</li>
+<li><strong>Şüphe durumunda sayfa kaydı:</strong> tek bir hesap için kuralların ihlal edildiğine dair somut bir şüphe varsa, o hesabın istediği sayfaların her isteğin zamanıyla birlikte kaydı. {retention_analytics_days} gün sonra otomatik olarak sona erer ve silinir.</li>
+<li><strong>Hesap bakımı (sitting):</strong> sitting özelliğini kullanırsan, sitter'ın eylemleri kaydedilir ve hesap sahibine gösterilir. Sitting kayıtları {retention_sitting_days} gün saklanır.</li>
+<li><strong>Oyun ekibinin kayıtları:</strong> tek tek hesaplara ilişkin notlar, bağlantılı olduğundan şüphelenilen hesap grupları, inceleme kayıtları, yaptırımlar (uyarılar, kısıtlamalar ve yasaklar; gerekçe ilgili kişiye ve yasaklarda herkese açık yasak listesinde gösterilir) ve yönetici eylemlerinin denetim izi.</li>
 </ul>
+<p>Yukarıdaki analizler bir şüphe puanı üretir. Bu yalnızca oyun ekibi için bir göstergedir: ekipten bir üye hesaba bakar ve herhangi bir işlem yapılıp yapılmayacağına karar verir. Ekip, hassas verileri (IP adresleri, sayfa kaydı, özel mesajlar) ancak belgelenmiş bir gerekçe belirttikten sonra okuyabilir; bu tür her erişim kaydedilir. Destek talepleri, sana gösterilmeyen ekibin dahili notlarını da içerebilir.</p>
+<p>Hakkında bir yaptırım uygulanırsa, gerekçeyle birlikte bir bildirim alırsın ve bir itiraz talebi oluşturarak buna itiraz edebilirsin.</p>
 <p>Kaydolduğunda e-posta adresinin alan adını, kamuya açık tek kullanımlık e-posta sağlayıcıları listesiyle karşılaştırırız. Liste sunucumuza indirilir ve adresin hiçbir yere gönderilmez.</p>
-<p>Hukuki dayanak GDPR'ın 6(1)(f) maddesidir (adil bir oyun ve kötüye kullanımın önlenmesi konusunda hem bizim hem de tüm oyuncuların meşru menfaati). Yasak gibi önlemlere otomatik bir süreç değil, oyun ekibinin üyeleri karar verir.</p>
+<p>Hukuki dayanak GDPR'ın 6(1)(f) maddesidir. Bizim ve diğer tüm oyuncuların meşru menfaati, adil bir oyun ve kötüye kullanımın önlenmesidir. Bunu senin menfaatlerinle tarttık: veriler yalnızca bu amaç için kullanılır, çoğunlukla takma adlandırılmış biçimde karşılaştırılır, kısa sürelerin ardından silinir ve belgelenmiş erişime sahip kişilerce değerlendirilir. Yaptırımlara otomatik bir süreç değil, oyun ekibinin üyeleri karar verir.</p>
 
 <h2>E-postalar</h2>
 <p>Hesabını yürütmek için gerektiğinde, kayıt olurken verdiğin adrese e-posta göndeririz: hesap etkinleştirme, şifre sıfırlama, e-posta adresi değişikliğinin onaylanması, etkin olmayan bir hesap silinmeden önce uyarılar ve oyunla ilgili önemli duyurular (örneğin yeni bir evrenin başlaması). Hukuki dayanak GDPR'ın 6(1)(b) maddesidir. Bülten veya reklam göndermeyiz.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>{inactive_days} gün etkin olmayan oyuncular otomatik olarak silinir. Oyun uyarı e-postaları gönderiyorsa, silinmeden önce bir tane alırsın.</li>
 <!--/inactive--><li>Hiçbir oyuncusu olmayan hesaplar, 30 gün etkinlik olmadan silinir.</li>
 <li>Sunucu günlük dosyaları: en fazla 7 gün, bkz. "Web sitesini ziyaret etme".</li>
+<li>Hesaptaki düz IP adresleri (kayıt ve son giriş): {retention_ip_days} gün. Cihaz hash'leri: son ziyaretten sonra 90 gün.</li>
+<li>Etkinlik zaman dilimleri: {retention_activity_days} gün. Eylem zamanlamasının günlük toplamları: {retention_timing_days} gün. Şüphe durumunda sayfa kaydı: {retention_analytics_days} gün.</li>
+<li>Bağlantılı olduğundan şüphelenilen hesap grupları: {retention_multi_days} gün. İnceleme kayıtları: ihlal bulunmadıysa {retention_reviews_days} gün, ihlal doğrulandıysa {retention_reviews_confirmed_days} gün.</li>
+<li>Yaptırım kayıtları (uyarılar, kısıtlamalar, yasaklar): hukuki taleplerin tespiti, kullanılması veya savunulması için gerekebileceğinden yaptırımın bitiminden sonra {retention_bans_days} gün. Yönetici denetim izi: {retention_log_days} gün.</li>
+<li>Hesap sitting kayıtları: {retention_sitting_days} gün.</li>
+<li>0 günlük bir süre, o veri türü için otomatik silme uygulanmadığı anlamına gelir; bu durumda veriler, saklamak zorunda olmadıkça talep üzerine veya hesap silindiğinde silinir.</li>
 <li>Yasal nedenlerle tutmak zorunda olduğumuz veya yasal talepleri kurmak, kullanmak veya savunmak için ihtiyaç duyduğumuz veriler silinmek yerine kısıtlanır ve yalnızca gerektiği kadar saklanır.</li>
 <li>Veritabanı yedekleri, yedeğin alındığı andaki verileri içerir. Sınırlı bir süre saklanır ve sırayla yenilenir.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Hakların</h2>
 <p>Kişisel verilerinle ilgili olarak aşağıdaki haklara sahipsin:</p>
 <ul>
-<li>verilerine ve bunların bir kopyasına erişim (GDPR'ın 15. maddesi),</li>
+<li>verilerine ve bunların bir kopyasına erişim (GDPR'ın 15. maddesi). Kişisel verilerini hesap ayarlarından kendin indirebilirsin; e-posta ile talepte bulunmak da mümkündür,</li>
 <li>yanlış verilerin düzeltilmesi (GDPR'ın 16. maddesi),</li>
 <li>silme (GDPR'ın 17. maddesi) ve işlemenin kısıtlanması (GDPR'ın 18. maddesi),</li>
-<li>verilerin yapılandırılmış, yaygın olarak kullanılan, makine tarafından okunabilir bir biçimde taşınabilirliği (GDPR'ın 20. maddesi),</li>
+<li>verilerin yapılandırılmış, yaygın olarak kullanılan, makine tarafından okunabilir bir biçimde taşınabilirliği (GDPR'ın 20. maddesi); hesap ayarlarındaki indirme bunu sağlar,</li>
 <li>verdiğin bir rızanın, ileriye dönük etkili olmak üzere geri alınması (GDPR'ın 7(3) maddesi).</li>
 </ul>
 <p><strong>İtiraz hakkı (GDPR'ın 21. maddesi):</strong> verilerini GDPR'ın 6(1)(f) maddesine dayanarak işlediğimizde, özel durumunla ilgili nedenlerle istediği zaman itiraz etme hakkına sahipsin. Bu durumda, verilerinin çıkarlarının, haklarının ve özgürlüklerinin önüne geçen zorlayıcı meşru nedenleri göstermezsek veya işleme yasal taleplerin kurulması, kullanılması ya da savunulması için gerekli değilse, işlemeyi durdururuz.</p>
 <p>Haklarını kullanmak için <a href="{contacts_url}">iletişim sayfasındaki</a><!--mail--> bilgileri kullanarak veya {contact_mail}<!--/mail--> adresine e-posta göndererek bizimle iletişime geç. Ayrıca, özellikle yaşadığın, çalıştığın veya ihlalin iddia edildiği AB üye devletindeki veri koruma denetim makamına şikâyette bulunma hakkına sahipsin (GDPR'ın 77. maddesi).</p>
 
 <h2>Otomatik kararlar ve güvenlik</h2>
-<p>Yalnızca profilleme dahil otomatik işlemeye dayanan ve senin için hukuki sonuç doğuran veya sana benzer şekilde önemli ölçüde etki eden kararlar almayız (GDPR'ın 22. maddesi). Bu web sitesine yapılan tüm bağlantılar şifrelenir (TLS), şifreler yalnızca hash olarak saklanır ve kişisel verilere erişim, ihtiyacı olan oyun ekibi üyeleriyle sınırlıdır.</p>
+<p>Yalnızca profilleme dahil otomatik işlemeye dayanan ve senin için hukuki sonuç doğuran veya sana benzer şekilde önemli ölçüde etki eden kararlar almayız (GDPR'ın 22. maddesi). "Adil oyun" başlığı altında açıklanan otomatik analizler yalnızca bir oyun ekibi üyesinin incelediği bir şüphe puanı üretir. Uyarılar, kısıtlamalar veya yasaklar gibi yaptırımlara her zaman insanlar karar verir. Bu web sitesine yapılan tüm bağlantılar şifrelenir (TLS), şifreler yalnızca hash olarak saklanır ve kişisel verilere erişim, ihtiyacı olan oyun ekibi üyeleriyle sınırlıdır.</p>
 
 <h2>Değişiklikler</h2>
 <p>Web sitesi veya yasal gereklilikler değiştiğinde bu gizlilik politikasını güncelleriz. Bu sayfada yayımlanan sürüm geçerlidir.</p>

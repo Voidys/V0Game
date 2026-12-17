@@ -31,13 +31,18 @@
 <h2>Juego limpio y protección contra abusos</h2>
 <p>Para mantener el juego justo y hacer cumplir las reglas (por ejemplo, la prohibición de tener varias cuentas y de la presión sobre cuentas), tratamos:</p>
 <ul>
-<li>direcciones IP de las sesiones activas e inicios de sesión, comparadas entre cuentas para detectar varias cuentas jugadas desde la misma conexión,</li>
-<li>registros de sesión (ID de sesión, dirección IP, última actividad), que se eliminan cuando la sesión caduca,</li>
-<li>notas del equipo del juego sobre cuentas individuales, y registros de sanciones con su motivo y duración,</li>
-<li>si existe una sospecha concreta de infracción de las reglas por parte de una sola cuenta, un registro de las páginas solicitadas por esa cuenta con la hora de cada solicitud. Este registro se elimina una vez concluida la investigación.</li>
+<li><strong>Direcciones IP y dispositivos:</strong> las direcciones IP de las sesiones activas y de los inicios de sesión solo se comparan entre cuentas como hashes con clave (HMAC) de la dirección y de su red; la clave secreta se sustituye cada 90 días, por lo que los hashes antiguos ya no pueden cotejarse. Las direcciones IP en claro del registro y del último inicio de sesión permanecen en la cuenta durante {retention_ip_days} días y después se eliminan. Un hash de la cookie del dispositivo (véase «Cookies y almacenamiento local») cumple la misma finalidad. Opcionalmente, una dirección IP puede comprobarse de forma local con una lista de rangos de direcciones de hosting y VPN; para ello no se envían datos a ningún tercero.</li>
+<li><strong>Registros de sesión</strong> (ID de sesión, dirección IP, última actividad), que se eliminan cuando la sesión caduca.</li>
+<li><strong>Transacciones entre cuentas:</strong> analizamos automáticamente transportes, intercambios, ofertas del mercado, combates (incluidas las pérdidas y los campos de escombros) y cadenas de transferencias de valor entre cuentas, para detectar el pushing de cuentas.</li>
+<li><strong>Patrón de actividad:</strong> franjas de actividad aproximadas de 5 minutos (cuándo estuvo activa una cuenta, no qué hizo) y agregados diarios de la temporización de las acciones. Para ello no se guardan solicitudes individuales. Las franjas se conservan {retention_activity_days} días y los agregados diarios {retention_timing_days} días.</li>
+<li><strong>Registro de páginas en caso de sospecha:</strong> si existe una sospecha concreta de infracción de las normas en una cuenta concreta, un registro de las páginas solicitadas por esa cuenta con la hora de cada solicitud. Termina automáticamente tras {retention_analytics_days} días y después se elimina.</li>
+<li><strong>Cuidado de cuenta (sitting):</strong> si usas la función de sitting, las acciones del sitter se registran y se muestran al titular de la cuenta. Los sittings se conservan {retention_sitting_days} días.</li>
+<li><strong>Registros del equipo del juego:</strong> notas sobre cuentas individuales, grupos de cuentas sospechosas de estar vinculadas, registros de revisión, sanciones (advertencias, restricciones y bloqueos, con el motivo comunicado a la persona afectada y, en el caso de los bloqueos, en la lista pública de bloqueos) y un registro de auditoría de las acciones de administración.</li>
 </ul>
+<p>Los análisis anteriores generan una puntuación de sospecha. Es solo un indicio para el equipo del juego: un miembro del equipo examina la cuenta y decide si se hace algo. El equipo solo puede leer datos sensibles (direcciones IP, el registro de páginas, mensajes privados) tras indicar un motivo documentado; cada acceso de este tipo queda registrado. Los tickets de soporte también pueden contener notas internas del equipo que no se te muestran.</p>
+<p>Si se te impone una sanción, recibes un aviso con el motivo y puedes recurrirla creando un ticket de apelación.</p>
 <p>Al registrarte, comprobamos el dominio de tu dirección de correo electrónico con una lista pública de proveedores de correo desechables. La lista se descarga a nuestro servidor, y tu dirección no se envía a ningún sitio.</p>
-<p>La base jurídica es el art. 6, apartado 1, letra f), RGPD (nuestro interés legítimo, y el de todos los jugadores, en un juego justo y en la prevención de abusos). Las medidas como las sanciones las deciden miembros del equipo del juego, no un proceso automatizado.</p>
+<p>La base jurídica es el art. 6, apartado 1, letra f), RGPD. Nuestro interés legítimo, y el de todos los demás jugadores, es un juego justo y la prevención de abusos. Lo hemos ponderado frente a tus intereses: los datos solo se usan con este fin, se comparan mayormente de forma seudonimizada, se eliminan tras plazos breves y son evaluados por personas con acceso documentado. Las sanciones las deciden miembros del equipo del juego, no un proceso automatizado.</p>
 
 <h2>Correos electrónicos</h2>
 <p>Enviamos correos electrónicos a la dirección con la que te registraste cuando son necesarios para gestionar tu cuenta: activación de la cuenta, restablecimiento de la contraseña, confirmación de un cambio de dirección de correo electrónico, avisos antes de eliminar una cuenta inactiva, y avisos importantes sobre el juego (por ejemplo, el inicio de un nuevo universo). La base jurídica es el art. 6, apartado 1, letra b), RGPD. No enviamos boletines ni publicidad.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Los jugadores que no han estado activos durante {inactive_days} días se eliminan automáticamente. Cuando el juego envía correos de aviso, recibes uno antes de la eliminación.</li>
 <!--/inactive--><li>Las cuentas sin ningún jugador se eliminan tras 30 días sin actividad.</li>
 <li>Archivos de registro del servidor: no más de 7 días, véase «Visita del sitio web».</li>
+<li>Direcciones IP en claro de la cuenta (registro y último inicio de sesión): {retention_ip_days} días. Hashes de dispositivo: 90 días tras la última visita.</li>
+<li>Franjas de actividad: {retention_activity_days} días. Agregados diarios de la temporización de acciones: {retention_timing_days} días. Registro de páginas en caso de sospecha: {retention_analytics_days} días.</li>
+<li>Grupos de cuentas sospechosas de estar vinculadas: {retention_multi_days} días. Registros de revisión: {retention_reviews_days} días si no se encontró ninguna infracción, {retention_reviews_confirmed_days} días si se confirmó una.</li>
+<li>Registros de sanciones (advertencias, restricciones, bloqueos): {retention_bans_days} días tras el fin de la sanción, ya que podemos necesitarlos para formular, ejercer o defender reclamaciones. Registro de auditoría de administración: {retention_log_days} días.</li>
+<li>Sittings de cuenta: {retention_sitting_days} días.</li>
+<li>Un plazo de 0 días significa que no se aplica ninguna eliminación automática a ese tipo de datos; entonces se eliminan a petición o al eliminar la cuenta, salvo que debamos conservarlos.</li>
 <li>Los datos que debemos conservar por motivos legales, o que necesitamos para ejercer o defender reclamaciones legales, se limitan en lugar de eliminarse y se conservan solo durante el tiempo necesario.</li>
 <li>Las copias de seguridad de la base de datos contienen los datos en el momento de la copia. Se conservan durante un tiempo limitado y se sustituyen de forma rotativa.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Tus derechos</h2>
 <p>Tienes los siguientes derechos sobre tus datos personales:</p>
 <ul>
-<li>acceso a tus datos y copia de los mismos (art. 15 RGPD),</li>
+<li>acceso a tus datos y copia de los mismos (art. 15 RGPD). Puedes descargar tú mismo tus datos personales en los ajustes de la cuenta; también es posible solicitarlo por correo electrónico,</li>
 <li>rectificación de datos incorrectos (art. 16 RGPD),</li>
 <li>supresión (art. 17 RGPD) y limitación del tratamiento (art. 18 RGPD),</li>
-<li>portabilidad de los datos en un formato estructurado, de uso común y lectura mecánica (art. 20 RGPD),</li>
+<li>portabilidad de los datos en un formato estructurado, de uso común y lectura mecánica (art. 20 RGPD), que ofrece la descarga en los ajustes de la cuenta,</li>
 <li>retirada de un consentimiento dado, con efecto para el futuro (art. 7, apartado 3, RGPD).</li>
 </ul>
 <p><strong>Derecho de oposición (art. 21 RGPD):</strong> cuando tratamos tus datos sobre la base del art. 6, apartado 1, letra f), RGPD, tienes derecho a oponerte en cualquier momento, por motivos relacionados con tu situación particular. Dejaremos entonces de tratarlos, salvo que acreditemos motivos legítimos imperiosos que prevalezcan sobre tus intereses, derechos y libertades, o que el tratamiento sirva para la formulación, el ejercicio o la defensa de reclamaciones.</p>
 <p>Para ejercer tus derechos, contáctanos a través de los datos de la <a href="{contacts_url}">página de contacto</a><!--mail--> o por correo electrónico a {contact_mail}<!--/mail-->. También tienes derecho a presentar una reclamación ante una autoridad de control en materia de protección de datos, en particular en el Estado miembro de la UE en el que tengas tu residencia habitual, tu lugar de trabajo o el lugar de la presunta infracción (art. 77 RGPD).</p>
 
 <h2>Decisiones automatizadas y seguridad</h2>
-<p>No tomamos decisiones basadas únicamente en un tratamiento automatizado, incluida la elaboración de perfiles, que produzcan efectos jurídicos sobre ti o que te afecten significativamente de modo similar (art. 22 RGPD). Todas las conexiones a este sitio web están cifradas (TLS), las contraseñas se almacenan solo como hash y el acceso a los datos personales se limita a los miembros del equipo del juego que lo necesitan.</p>
+<p>No tomamos decisiones basadas únicamente en un tratamiento automatizado, incluida la elaboración de perfiles, que produzcan efectos jurídicos sobre ti o que te afecten significativamente de modo similar (art. 22 RGPD). Los análisis automatizados descritos en «Juego limpio» solo generan una puntuación de sospecha que revisa un miembro del equipo del juego. Las sanciones como advertencias, restricciones o bloqueos siempre las deciden personas. Todas las conexiones a este sitio web están cifradas (TLS), las contraseñas se almacenan solo como hash y el acceso a los datos personales se limita a los miembros del equipo del juego que lo necesitan.</p>
 
 <h2>Cambios</h2>
 <p>Actualizamos esta política de privacidad cuando cambian el sitio web o los requisitos legales. Se aplica la versión publicada en esta página.</p>

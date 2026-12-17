@@ -29,15 +29,20 @@
 <p>Wenn Sie die Kommunikationsfunktionen nutzen, speichern wir deren Inhalt zusammen mit Absender, Empfängern und Zeitpunkt: private und Allianznachrichten, Buddy-Anfragen, Notizen, Support-Tickets<!--board--> sowie Beiträge, Kommentare und Bewertungen im Board<!--/board-->. Das geschieht, damit diese Funktionen funktionieren (Art. 6 Abs. 1 lit. b DSGVO). Moderatoren können Support-Tickets lesen und, bei Verdacht auf einen Regelverstoß, die gemeldeten Inhalte.<!--messages--> Nachrichten werden nach {message_days} Tagen automatisch gelöscht.<!--/messages--></p>
 
 <h2>Fairplay und Schutz vor Missbrauch</h2>
-<p>Damit das Spiel fair bleibt und die Regeln durchgesetzt werden können (etwa das Verbot von Multi-Accounts und Pushing), verarbeiten wir:</p>
+<p>Damit das Spiel fair bleibt und die Regeln durchgesetzt werden können (etwa das Verbot von Multi-Accounts und Pushing), verarbeiten wir folgende Daten:</p>
 <ul>
-<li>IP-Adressen aktiver Sitzungen und Logins, die zwischen Konten abgeglichen werden, um mehrere Konten an demselben Anschluss zu erkennen,</li>
-<li>Sitzungsdaten (Sitzungs-ID, IP-Adresse, letzte Aktivität), die nach Ablauf der Sitzung gelöscht werden,</li>
-<li>Notizen des Spielteams zu einzelnen Konten sowie Sperren mit Grund und Dauer,</li>
-<li>bei konkretem Verdacht auf einen Regelverstoß eines einzelnen Kontos eine Aufzeichnung der von diesem Konto aufgerufenen Seiten mit Zeitpunkt. Sie wird nach Abschluss der Prüfung gelöscht.</li>
+<li><strong>IP-Adressen und Geräte:</strong> IP-Adressen aktiver Sitzungen und Logins werden zwischen Konten nur als Hashes mit Schlüssel (HMAC) der Adresse und ihres Netzes verglichen; der geheime Schlüssel wird alle 90 Tage ersetzt, ältere Hashes lassen sich danach nicht mehr zuordnen. Die Klartext-IP-Adressen bei der Registrierung und beim letzten Login bleiben {retention_ip_days} Tage am Konto gespeichert und werden dann entfernt. Der gleichen Erkennung dient ein Hash des Geräte-Cookies (siehe „Cookies und lokaler Speicher“). Optional kann eine IP-Adresse lokal mit einer Liste von Hosting- und VPN-Adressbereichen abgeglichen werden; dabei werden keine Daten an Dritte übermittelt.</li>
+<li><strong>Sitzungsdaten</strong> (Sitzungs-ID, IP-Adresse, letzte Aktivität), die nach Ablauf der Sitzung gelöscht werden.</li>
+<li><strong>Transaktionen zwischen Konten:</strong> wir analysieren automatisch Transporte, Handel, Marktangebote, Kämpfe (einschließlich Verluste und Trümmerfelder) und Ketten von Wertübertragungen zwischen Konten, um Pushing zu erkennen.</li>
+<li><strong>Aktivitätsmuster:</strong> grobe Aktivitätszeitfenster von 5 Minuten (wann ein Konto aktiv war, nicht was es getan hat) und tägliche Zusammenfassungen des Zeitverhaltens von Aktionen. Einzelne Anfragen werden dafür nicht gespeichert. Die Zeitfenster werden {retention_activity_days} Tage aufbewahrt, die Tageswerte {retention_timing_days} Tage.</li>
+<li><strong>Seitenprotokoll bei Verdacht:</strong> bei konkretem Verdacht auf einen Regelverstoß eines einzelnen Kontos eine Aufzeichnung der von diesem Konto aufgerufenen Seiten mit Zeitpunkt jeder Anfrage. Sie endet automatisch nach {retention_analytics_days} Tagen und wird dann gelöscht.</li>
+<li><strong>Account-Sitting:</strong> wenn Sie die Sitting-Funktion nutzen, werden die Aktionen des Sitters protokolliert und dem Kontoinhaber angezeigt. Sittings werden {retention_sitting_days} Tage aufbewahrt.</li>
+<li><strong>Aufzeichnungen des Spielteams:</strong> Notizen zu einzelnen Konten, Gruppen mutmaßlich verbundener Konten, Prüfvorgänge, Sanktionen (Verwarnungen, Einschränkungen und Sperren, mit Begründung für die betroffene Person und bei Sperren in der öffentlichen Sperrliste) und ein Protokoll der Admin-Aktionen.</li>
 </ul>
+<p>Die genannten Analysen erzeugen einen Verdachtswert. Er ist nur ein Hinweis für das Spielteam: Ein Teammitglied prüft das Konto und entscheidet, ob etwas geschieht. Sensible Daten (IP-Adressen, Seitenprotokoll, private Nachrichten) kann das Team nur nach Angabe eines dokumentierten Grundes einsehen; jeder solche Zugriff wird protokolliert. Support-Tickets können außerdem interne Notizen des Teams enthalten, die Ihnen nicht angezeigt werden.</p>
+<p>Wird gegen Sie eine Sanktion verhängt, erhalten Sie eine Mitteilung mit der Begründung und können per Einspruchs-Ticket Widerspruch einlegen.</p>
 <p>Bei der Registrierung prüfen wir die Domain Ihrer E-Mail-Adresse anhand einer öffentlichen Liste von Wegwerf-Mail-Anbietern. Die Liste wird auf unseren Server geladen, Ihre Adresse wird dabei nicht übermittelt.</p>
-<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (das berechtigte Interesse von uns und allen Spielern an einem fairen Spiel und an der Verhinderung von Missbrauch). Maßnahmen wie Sperren entscheiden Mitglieder des Spielteams, nicht ein automatisiertes Verfahren.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse, und das aller anderen Spieler, ist ein faires Spiel und die Verhinderung von Missbrauch. Wir haben dies gegen Ihre Interessen abgewogen: Die Daten werden nur zu diesem Zweck genutzt, überwiegend pseudonymisiert verglichen, nach kurzen Fristen gelöscht und von Personen mit dokumentiertem Zugriff ausgewertet. Sanktionen entscheiden Mitglieder des Spielteams, nicht ein automatisiertes Verfahren.</p>
 
 <h2>E-Mails</h2>
 <p>Wir senden E-Mails an Ihre registrierte Adresse, wenn sie für Ihr Konto nötig sind: Aktivierung des Kontos, Zurücksetzen des Passworts, Bestätigung einer neuen E-Mail-Adresse, Hinweise vor der Löschung eines inaktiven Kontos und wichtige Mitteilungen zum Spiel (etwa der Start eines neuen Universums). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Wir versenden keine Newsletter und keine Werbung.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Spieler, die {inactive_days} Tage nicht aktiv waren, werden automatisch gelöscht. Sofern das Spiel Warn-E-Mails versendet, erhalten Sie vorher eine.</li>
 <!--/inactive--><li>Konten ohne Spieler werden nach 30 Tagen ohne Aktivität gelöscht.</li>
 <li>Server-Logdateien: höchstens 7 Tage, siehe „Aufruf der Website“.</li>
+<li>IP-Adressen im Klartext am Konto (Registrierung und letzter Login): {retention_ip_days} Tage. Geräte-Hashes: 90 Tage nach dem letzten Besuch.</li>
+<li>Aktivitätszeitfenster: {retention_activity_days} Tage. Tageswerte des Zeitverhaltens: {retention_timing_days} Tage. Seitenprotokoll bei Verdacht: {retention_analytics_days} Tage.</li>
+<li>Gruppen mutmaßlich verbundener Konten: {retention_multi_days} Tage. Prüfvorgänge: {retention_reviews_days} Tage, wenn kein Verstoß festgestellt wurde, {retention_reviews_confirmed_days} Tage, wenn einer bestätigt wurde.</li>
+<li>Sanktionsaufzeichnungen (Verwarnungen, Einschränkungen, Sperren): {retention_bans_days} Tage nach Ende der Sanktion, da wir sie zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen benötigen können. Protokoll der Admin-Aktionen: {retention_log_days} Tage.</li>
+<li>Account-Sittings: {retention_sitting_days} Tage.</li>
+<li>Eine Frist von 0 Tagen bedeutet, dass für diese Datenart keine automatische Löschung gilt; sie wird dann auf Anfrage oder mit der Löschung des Kontos gelöscht, sofern wir sie nicht aufbewahren müssen.</li>
 <li>Daten, die wir aus rechtlichen Gründen aufbewahren müssen oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen benötigen, werden statt gelöscht in der Verarbeitung eingeschränkt und nur so lange wie nötig aufbewahrt.</li>
 <li>Datenbanksicherungen enthalten den Stand zum Zeitpunkt der Sicherung. Sie werden für begrenzte Zeit aufbewahrt und im Wechsel ersetzt.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Ihre Rechte</h2>
 <p>Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:</p>
 <ul>
-<li>Auskunft über Ihre Daten und eine Kopie davon (Art. 15 DSGVO),</li>
+<li>Auskunft über Ihre Daten und eine Kopie davon (Art. 15 DSGVO). Ihre personenbezogenen Daten können Sie selbst in den Kontoeinstellungen herunterladen; eine Anfrage per E-Mail ist ebenfalls möglich,</li>
 <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO),</li>
 <li>Löschung (Art. 17 DSGVO) und Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
-<li>Datenübertragbarkeit in einem strukturierten, gängigen und maschinenlesbaren Format (Art. 20 DSGVO),</li>
+<li>Datenübertragbarkeit in einem strukturierten, gängigen und maschinenlesbaren Format (Art. 20 DSGVO), das der Download in den Kontoeinstellungen liefert,</li>
 <li>Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).</li>
 </ul>
 <p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit wir Ihre Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Wir beenden die Verarbeitung dann, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
 <p>Zur Ausübung Ihrer Rechte wenden Sie sich an die Kontaktdaten auf der <a href="{contacts_url}">Kontaktseite</a><!--mail--> oder per E-Mail an {contact_mail}<!--/mail-->. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem EU-Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes (Art. 77 DSGVO).</p>
 
 <h2>Automatisierte Entscheidungen und Sicherheit</h2>
-<p>Wir treffen keine ausschließlich auf automatisierter Verarbeitung beruhenden Entscheidungen einschließlich Profiling, die Ihnen gegenüber rechtliche Wirkung entfalten oder Sie in ähnlicher Weise erheblich beeinträchtigen (Art. 22 DSGVO). Alle Verbindungen zu dieser Website sind verschlüsselt (TLS), Passwörter werden nur als Hash gespeichert, und auf personenbezogene Daten haben nur die Mitglieder des Spielteams Zugriff, die sie benötigen.</p>
+<p>Wir treffen keine ausschließlich auf automatisierter Verarbeitung beruhenden Entscheidungen einschließlich Profiling, die Ihnen gegenüber rechtliche Wirkung entfalten oder Sie in ähnlicher Weise erheblich beeinträchtigen (Art. 22 DSGVO). Die unter „Fairplay“ beschriebenen automatischen Analysen erzeugen nur einen Verdachtswert, den ein Mitglied des Spielteams prüft. Sanktionen wie Verwarnungen, Einschränkungen oder Sperren entscheiden stets Menschen. Alle Verbindungen zu dieser Website sind verschlüsselt (TLS), Passwörter werden nur als Hash gespeichert, und auf personenbezogene Daten haben nur die Mitglieder des Spielteams Zugriff, die sie benötigen.</p>
 
 <h2>Änderungen</h2>
 <p>Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die rechtlichen Vorgaben ändern. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.</p>

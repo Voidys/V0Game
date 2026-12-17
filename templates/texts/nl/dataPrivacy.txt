@@ -31,13 +31,18 @@
 <h2>Fair play en bescherming tegen misbruik</h2>
 <p>Om het spel eerlijk te houden en de regels te handhaven (bijvoorbeeld het verbod op multiaccounts en het pushen van accounts), verwerken we:</p>
 <ul>
-<li>IP-adressen van actieve sessies en logins, die tussen accounts worden vergeleken om meerdere accounts te detecteren die vanaf dezelfde verbinding worden gespeeld,</li>
-<li>sessiegegevens (sessie-ID, IP-adres, laatste activiteit), die worden verwijderd nadat de sessie is verlopen,</li>
-<li>notities van het spelteam over individuele accounts, en registraties van bans met reden en duur,</li>
-<li>bij een concreet vermoeden van een overtreding van de regels voor één account: een registratie van de pagina's die dat account heeft opgevraagd, met het tijdstip van elk verzoek. Deze registratie wordt verwijderd zodra het onderzoek is afgerond.</li>
+<li><strong>IP-adressen en apparaten:</strong> IP-adressen van actieve sessies en inlogmomenten worden alleen als gesleutelde hashes (HMAC) van het adres en van het bijbehorende netwerk tussen accounts vergeleken; de geheime sleutel wordt elke 90 dagen vervangen, zodat oudere hashes niet meer kunnen worden gekoppeld. De leesbare IP-adressen bij de registratie en bij de laatste login blijven {retention_ip_days} dagen bij het account staan en worden daarna verwijderd. Een hash van de apparaatcookie (zie "Cookies en lokale opslag") dient hetzelfde doel. Optioneel kan een IP-adres lokaal worden gecontroleerd aan de hand van een lijst met adresbereiken van hostingproviders en VPN's; hiervoor worden geen gegevens naar derden verstuurd.</li>
+<li><strong>Sessiegegevens</strong> (sessie-ID, IP-adres, laatste activiteit), die worden verwijderd nadat de sessie is verlopen.</li>
+<li><strong>Transacties tussen accounts:</strong> we analyseren automatisch transporten, ruilhandel, marktaanbiedingen, gevechten (inclusief verliezen en puinvelden) en ketens van waardeoverdrachten tussen accounts, om account-pushing op te sporen.</li>
+<li><strong>Activiteitspatroon:</strong> grove activiteitsblokken van 5 minuten (wanneer een account actief was, niet wat het deed) en dagelijkse aggregaten van het tijdstip van acties. Afzonderlijke verzoeken worden hiervoor niet opgeslagen. Activiteitsblokken worden {retention_activity_days} dagen bewaard, de dagelijkse aggregaten {retention_timing_days} dagen.</li>
+<li><strong>Paginalogboek bij verdenking:</strong> bij een concrete verdenking van een regelovertreding voor één account, een registratie van de pagina's die dat account heeft opgevraagd met het tijdstip van elk verzoek. Deze eindigt automatisch na {retention_analytics_days} dagen en wordt dan verwijderd.</li>
+<li><strong>Account-sitting:</strong> als je de sittingfunctie gebruikt, worden de acties van de sitter vastgelegd en aan de accounthouder getoond. Sittings worden {retention_sitting_days} dagen bewaard.</li>
+<li><strong>Registraties van het spelteam:</strong> notities over afzonderlijke accounts, groepen accounts die verdacht worden van onderlinge koppeling, beoordelingsregistraties, sancties (waarschuwingen, beperkingen en bans, met de reden die aan de betrokkene wordt getoond en, bij bans, in de openbare banlijst) en een auditlog van beheerdersacties.</li>
 </ul>
+<p>De bovenstaande analyses leveren een verdenkingsscore op. Dit is slechts een indicatie voor het spelteam: een teamlid bekijkt het account en beslist of er iets gebeurt. Het team kan gevoelige gegevens (IP-adressen, het paginalogboek, privéberichten) alleen inzien na het opgeven van een gedocumenteerde reden; elke dergelijke toegang wordt vastgelegd. Supporttickets kunnen ook interne notities van het team bevatten die niet aan jou worden getoond.</p>
+<p>Als je een sanctie krijgt opgelegd, ontvang je een bericht met de reden en kun je er bezwaar tegen maken door een bezwaarticket aan te maken.</p>
 <p>Bij registratie controleren we het domein van je e-mailadres aan de hand van een openbare lijst van aanbieders van wegwerpmailadressen. De lijst wordt naar onze server gedownload en je adres wordt nergens naartoe verzonden.</p>
-<p>De rechtsgrond is art. 6, lid 1, onder f AVG (ons gerechtvaardigd belang, en dat van alle spelers, bij een eerlijk spel en het voorkomen van misbruik). Maatregelen zoals bans worden besloten door leden van het spelteam, niet door een geautomatiseerd proces.</p>
+<p>De rechtsgrond is art. 6, lid 1, onder f AVG. Ons gerechtvaardigd belang, en dat van alle andere spelers, is een eerlijk spel en het voorkomen van misbruik. We hebben dit afgewogen tegen jouw belangen: de gegevens worden alleen voor dit doel gebruikt, worden grotendeels in gepseudonimiseerde vorm vergeleken, worden na korte termijnen verwijderd en worden beoordeeld door personen met gedocumenteerde toegang. Sancties worden besloten door leden van het spelteam, niet door een geautomatiseerd proces.</p>
 
 <h2>E-mails</h2>
 <p>We sturen e-mails naar het adres waarmee je je hebt geregistreerd wanneer ze nodig zijn om je account te laten werken: activering van je account, het opnieuw instellen van je wachtwoord, bevestiging van een wijziging van je e-mailadres, waarschuwingen voordat een inactief account wordt verwijderd, en belangrijke mededelingen over het spel (bijvoorbeeld de start van een nieuw universum). De rechtsgrond is art. 6, lid 1, onder b AVG. We versturen geen nieuwsbrieven of reclame.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Spelers die {inactive_days} dagen niet actief zijn geweest, worden automatisch verwijderd. Waar het spel waarschuwingsmails verstuurt, ontvang je er een vóór de verwijdering.</li>
 <!--/inactive--><li>Accounts zonder speler worden na 30 dagen zonder activiteit verwijderd.</li>
 <li>Serverlogbestanden: niet langer dan 7 dagen, zie "Bezoek aan de website".</li>
+<li>Leesbare IP-adressen bij het account (registratie en laatste login): {retention_ip_days} dagen. Apparaathashes: 90 dagen na het laatste bezoek.</li>
+<li>Activiteitsblokken: {retention_activity_days} dagen. Dagelijkse aggregaten van het tijdstip van acties: {retention_timing_days} dagen. Paginalogboek bij verdenking: {retention_analytics_days} dagen.</li>
+<li>Groepen accounts die verdacht worden van onderlinge koppeling: {retention_multi_days} dagen. Beoordelingsregistraties: {retention_reviews_days} dagen als er geen overtreding is vastgesteld, {retention_reviews_confirmed_days} dagen als die wel is bevestigd.</li>
+<li>Sanctieregistraties (waarschuwingen, beperkingen, bans): {retention_bans_days} dagen nadat de sanctie is beëindigd, omdat we ze nodig kunnen hebben voor de vaststelling, uitoefening of verdediging van rechtsvorderingen. Auditlog van beheerdersacties: {retention_log_days} dagen.</li>
+<li>Account-sittings: {retention_sitting_days} dagen.</li>
+<li>Een termijn van 0 dagen betekent dat voor dat soort gegevens geen automatische verwijdering geldt; ze worden dan op verzoek of bij verwijdering van het account verwijderd, tenzij we ze moeten bewaren.</li>
 <li>Gegevens die we om wettelijke redenen moeten bewaren, of nodig hebben om rechtsvorderingen vast te stellen, uit te oefenen of te verdedigen, worden beperkt in plaats van verwijderd en alleen bewaard zolang als nodig is.</li>
 <li>Databaseback-ups bevatten de gegevens op het moment van de back-up. Ze worden beperkte tijd bewaard en roulerend vervangen.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Je rechten</h2>
 <p>Je hebt de volgende rechten met betrekking tot je persoonsgegevens:</p>
 <ul>
-<li>inzage in je gegevens en een kopie ervan (art. 15 AVG),</li>
+<li>inzage in je gegevens en een kopie ervan (art. 15 AVG). Je kunt je persoonsgegevens zelf downloaden in de accountinstellingen; een verzoek per e-mail is ook mogelijk,</li>
 <li>rectificatie van onjuiste gegevens (art. 16 AVG),</li>
 <li>wissing (art. 17 AVG) en beperking van de verwerking (art. 18 AVG),</li>
-<li>overdraagbaarheid van gegevens in een gestructureerd, gangbaar en machineleesbaar formaat (art. 20 AVG),</li>
+<li>overdraagbaarheid van gegevens in een gestructureerd, gangbaar en machineleesbaar formaat (art. 20 AVG), die de download in de accountinstellingen biedt,</li>
 <li>intrekking van een gegeven toestemming, met werking voor de toekomst (art. 7, lid 3 AVG).</li>
 </ul>
 <p><strong>Recht van bezwaar (art. 21 AVG):</strong> wanneer we je gegevens verwerken op basis van art. 6, lid 1, onder f AVG, heb je het recht om op elk moment bezwaar te maken, om redenen die verband houden met je specifieke situatie. We stoppen de verwerking dan, tenzij we dwingende gerechtvaardigde gronden kunnen aantonen die zwaarder wegen dan jouw belangen, rechten en vrijheden, of de verwerking dient voor de vaststelling, uitoefening of verdediging van rechtsvorderingen.</p>
 <p>Neem voor de uitoefening van je rechten contact met ons op via de gegevens op de <a href="{contacts_url}">contactpagina</a><!--mail--> of per e-mail op {contact_mail}<!--/mail-->. Je hebt ook het recht om een klacht in te dienen bij een toezichthoudende autoriteit voor gegevensbescherming, in het bijzonder in de EU-lidstaat van je woonplaats, je werkplek of de plaats van de vermeende inbreuk (art. 77 AVG).</p>
 
 <h2>Geautomatiseerde besluitvorming en beveiliging</h2>
-<p>We nemen geen besluiten die uitsluitend gebaseerd zijn op geautomatiseerde verwerking, waaronder profilering, en die rechtsgevolgen voor je hebben of je anderszins in aanmerkelijke mate treffen (art. 22 AVG). Alle verbindingen met deze website zijn versleuteld (TLS), wachtwoorden worden alleen als hash opgeslagen en de toegang tot persoonsgegevens is beperkt tot de leden van het spelteam die die nodig hebben.</p>
+<p>We nemen geen besluiten die uitsluitend gebaseerd zijn op geautomatiseerde verwerking, waaronder profilering, en die rechtsgevolgen voor je hebben of je anderszins in aanmerkelijke mate treffen (art. 22 AVG). De geautomatiseerde analyses die onder "Fair play" zijn beschreven, leveren alleen een verdenkingsscore op die door een lid van het spelteam wordt beoordeeld. Sancties zoals waarschuwingen, beperkingen of bans worden altijd door mensen besloten. Alle verbindingen met deze website zijn versleuteld (TLS), wachtwoorden worden alleen als hash opgeslagen en de toegang tot persoonsgegevens is beperkt tot de leden van het spelteam die die nodig hebben.</p>
 
 <h2>Wijzigingen</h2>
 <p>We werken dit privacybeleid bij wanneer de website of de wettelijke vereisten veranderen. De versie die op deze pagina is gepubliceerd, is van toepassing.</p>

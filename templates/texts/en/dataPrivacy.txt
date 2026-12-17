@@ -29,15 +29,20 @@
 <p>When you use the communication features, we store their content together with the sender, the recipients and the time: private and alliance messages, buddy requests, notes, support tickets<!--board-->, and posts, comments and votes on the board<!--/board-->. This is done so that the features work (Art. 6(1)(b) GDPR). Moderators can read support tickets and, if a breach of the rules is suspected, the reported content.<!--messages--> Messages are deleted automatically after {message_days} days.<!--/messages--></p>
 
 <h2>Fair play and protection against abuse</h2>
-<p>To keep the game fair and to enforce the rules (for example the ban on multi-accounting and account pushing), we process:</p>
+<p>To keep the game fair and to enforce the rules (for example the ban on multi-accounting and account pushing), we process the following data:</p>
 <ul>
-<li>IP addresses of active sessions and logins, compared between accounts to detect several accounts played from the same connection,</li>
-<li>session records (session ID, IP address, last activity), which are deleted after the session expires,</li>
-<li>notes by the game team on individual accounts, and records of bans with their reason and duration,</li>
-<li>if there is a concrete suspicion of a breach of the rules for a single account, a record of the pages requested by that account with the time of each request. This record is deleted once the investigation is complete.</li>
+<li><strong>IP addresses and devices:</strong> IP addresses of active sessions and logins are compared between accounts only as keyed hashes (HMAC) of the address and of its network; the secret key is replaced every 90 days, so older hashes can no longer be matched. The plain IP addresses at registration and at the last login stay on the account for {retention_ip_days} days and are then removed. A hash of the device cookie (see "Cookies and local storage") serves the same purpose. Optionally, an IP address can be checked locally against a list of hosting and VPN address ranges; no data is sent to a third party for this.</li>
+<li><strong>Session records</strong> (session ID, IP address, last activity), which are deleted after the session expires.</li>
+<li><strong>Transactions between accounts:</strong> we automatically analyse transports, trades, market offers, fights (including losses and debris fields) and chains of value transfers between accounts, to detect account pushing.</li>
+<li><strong>Activity pattern:</strong> coarse activity time slots of 5 minutes (when an account was active, not what it did) and daily aggregates of the timing of actions. Individual requests are not stored for this. Time slots are kept for {retention_activity_days} days, the daily aggregates for {retention_timing_days} days.</li>
+<li><strong>Page log on suspicion:</strong> if there is a concrete suspicion of a breach of the rules for a single account, a record of the pages requested by that account with the time of each request. It ends automatically after {retention_analytics_days} days and is then deleted.</li>
+<li><strong>Account sitting:</strong> if you use the sitting feature, the actions of the sitter are logged and shown to the account owner. Sittings are kept for {retention_sitting_days} days.</li>
+<li><strong>Records of the game team:</strong> notes on individual accounts, groups of accounts suspected to be linked, review records, sanctions (warnings, restrictions and bans, with the reason shown to the person concerned and, for bans, in the public ban list) and an audit trail of admin actions.</li>
 </ul>
+<p>The analyses above produce a suspicion score. It is only an indication for the game team: a member of the team looks at the account and decides whether anything happens. The team can read sensitive data (IP addresses, the page log, private messages) only after stating a documented reason; every such access is logged. Support tickets may also contain internal notes of the team that are not shown to you.</p>
+<p>If a sanction is imposed on you, you receive a notice with the reason and can appeal against it by creating an appeal ticket.</p>
 <p>When you register, we check the domain of your email address against a public list of disposable email providers. The list is downloaded to our server, and your address is not sent anywhere.</p>
-<p>The legal basis is Art. 6(1)(f) GDPR (our legitimate interest, and that of all players, in a fair game and in preventing abuse). Measures such as bans are decided by members of the game team, not by an automated process.</p>
+<p>The legal basis is Art. 6(1)(f) GDPR. Our legitimate interest, and that of all other players, is a fair game and the prevention of abuse. We have weighed this against your interests: the data is used only for this purpose, is mostly compared in pseudonymised form, is deleted after short periods, and is evaluated by people with documented access. Sanctions are decided by members of the game team, not by an automated process.</p>
 
 <h2>Emails</h2>
 <p>We send emails to the address you registered with when they are needed to run your account: activation of your account, resetting your password, confirming a change of your email address, warnings before an inactive account is deleted, and important notices about the game (for example the start of a new universe). The legal basis is Art. 6(1)(b) GDPR. We do not send newsletters or advertising.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Players who have not been active for {inactive_days} days are deleted automatically. Where the game sends warning emails, you receive one before the deletion.</li>
 <!--/inactive--><li>Accounts without any player are deleted after 30 days without activity.</li>
 <li>Server log files: no longer than 7 days, see "Visiting the website".</li>
+<li>Plain IP addresses on the account (registration and last login): {retention_ip_days} days. Device hashes: 90 days after the last visit.</li>
+<li>Activity time slots: {retention_activity_days} days. Daily aggregates of action timing: {retention_timing_days} days. Page log on suspicion: {retention_analytics_days} days.</li>
+<li>Groups of accounts suspected to be linked: {retention_multi_days} days. Review records: {retention_reviews_days} days if no breach was found, {retention_reviews_confirmed_days} days if one was confirmed.</li>
+<li>Sanction records (warnings, restrictions, bans): {retention_bans_days} days after the sanction ends, as we may need them to establish, exercise or defend legal claims. Admin audit trail: {retention_log_days} days.</li>
+<li>Account sittings: {retention_sitting_days} days.</li>
+<li>A period of 0 days means that no automatic deletion applies to that kind of data; it is then deleted on request or when the account is deleted, unless we must keep it.</li>
 <li>Data we must keep for legal reasons, or need to establish, exercise or defend legal claims, is restricted instead of deleted and kept only as long as necessary.</li>
 <li>Database backups contain the data at the time of the backup. They are kept for a limited time and replaced in rotation.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Your rights</h2>
 <p>You have the following rights regarding your personal data:</p>
 <ul>
-<li>access to your data and a copy of it (Art. 15 GDPR),</li>
+<li>access to your data and a copy of it (Art. 15 GDPR). You can download your personal data yourself in the account settings; a request by email is also possible,</li>
 <li>rectification of incorrect data (Art. 16 GDPR),</li>
 <li>erasure (Art. 17 GDPR) and restriction of processing (Art. 18 GDPR),</li>
-<li>data portability in a structured, commonly used, machine-readable format (Art. 20 GDPR),</li>
+<li>data portability in a structured, commonly used, machine-readable format (Art. 20 GDPR), which the download in the account settings provides,</li>
 <li>withdrawal of a consent you have given, with effect for the future (Art. 7(3) GDPR).</li>
 </ul>
 <p><strong>Right to object (Art. 21 GDPR):</strong> where we process your data on the basis of Art. 6(1)(f) GDPR, you have the right to object at any time, on grounds relating to your particular situation. We will then stop the processing unless we can demonstrate compelling legitimate grounds that override your interests, rights and freedoms, or the processing serves the establishment, exercise or defence of legal claims.</p>
 <p>To exercise your rights, contact us using the details on the <a href="{contacts_url}">contact page</a><!--mail--> or by email at {contact_mail}<!--/mail-->. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the EU member state of your residence, your place of work or the place of the alleged infringement (Art. 77 GDPR).</p>
 
 <h2>Automated decisions and security</h2>
-<p>We do not make decisions based solely on automated processing, including profiling, that produce legal effects for you or similarly significantly affect you (Art. 22 GDPR). All connections to this website are encrypted (TLS), passwords are stored only as hashes, and access to personal data is limited to the members of the game team who need it.</p>
+<p>We do not make decisions based solely on automated processing, including profiling, that produce legal effects for you or similarly significantly affect you (Art. 22 GDPR). The automated analyses described under "Fair play" only produce a suspicion score that is reviewed by a member of the game team. Sanctions such as warnings, restrictions or bans are always decided by people. All connections to this website are encrypted (TLS), passwords are stored only as hashes, and access to personal data is limited to the members of the game team who need it.</p>
 
 <h2>Changes</h2>
 <p>We update this privacy policy when the website or the legal requirements change. The version published on this page applies.</p>

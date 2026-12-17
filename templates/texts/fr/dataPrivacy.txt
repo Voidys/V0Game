@@ -31,13 +31,18 @@
 <h2>Fair-play et protection contre les abus</h2>
 <p>Pour garantir l'équité du jeu et faire respecter les règles (par exemple l'interdiction du multi-compte et du push de compte), nous traitons :</p>
 <ul>
-<li>les adresses IP des sessions actives et des connexions, comparées entre les comptes pour détecter plusieurs comptes joués depuis la même connexion,</li>
-<li>les enregistrements de session (identifiant de session, adresse IP, dernière activité), supprimés à l'expiration de la session,</li>
-<li>les notes de l'équipe du jeu sur des comptes individuels, et les enregistrements des sanctions avec leur motif et leur durée,</li>
-<li>en cas de soupçon concret d'infraction aux règles pour un compte unique, un relevé des pages demandées par ce compte avec l'heure de chaque demande. Ce relevé est supprimé une fois l'enquête terminée.</li>
+<li><strong>Adresses IP et appareils :</strong> les adresses IP des sessions actives et des connexions ne sont comparées entre les comptes que sous forme de hachages à clé (HMAC) de l'adresse et de son réseau ; la clé secrète est remplacée tous les 90 jours, de sorte que les anciens hachages ne peuvent plus être rapprochés. Les adresses IP en clair lors de l'inscription et de la dernière connexion restent sur le compte pendant {retention_ip_days} jours, puis sont supprimées. Un hachage du cookie d'appareil (voir « Cookies et stockage local ») sert au même objectif. Facultativement, une adresse IP peut être vérifiée localement par rapport à une liste de plages d'adresses d'hébergeurs et de VPN ; aucune donnée n'est envoyée à un tiers pour cela.</li>
+<li><strong>Enregistrements de session</strong> (identifiant de session, adresse IP, dernière activité), supprimés à l'expiration de la session.</li>
+<li><strong>Transactions entre comptes :</strong> nous analysons automatiquement les transports, échanges, offres du marché, combats (y compris les pertes et les champs de débris) et chaînes de transferts de valeur entre comptes, afin de détecter le push de compte.</li>
+<li><strong>Schéma d'activité :</strong> des créneaux d'activité grossiers de 5 minutes (quand un compte était actif, pas ce qu'il a fait) et des agrégats quotidiens du moment des actions. Les requêtes individuelles ne sont pas conservées à cette fin. Les créneaux sont conservés {retention_activity_days} jours, les agrégats quotidiens {retention_timing_days} jours.</li>
+<li><strong>Relevé des pages en cas de soupçon :</strong> en cas de soupçon concret d'infraction aux règles pour un compte unique, un relevé des pages demandées par ce compte avec l'heure de chaque requête. Il prend fin automatiquement après {retention_analytics_days} jours et est ensuite supprimé.</li>
+<li><strong>Gardiennage de compte (sitting) :</strong> si tu utilises la fonction de sitting, les actions du sitter sont consignées et affichées au propriétaire du compte. Les sittings sont conservés {retention_sitting_days} jours.</li>
+<li><strong>Enregistrements de l'équipe du jeu :</strong> notes sur des comptes individuels, groupes de comptes soupçonnés d'être liés, comptes rendus d'examen, sanctions (avertissements, restrictions et bannissements, avec le motif communiqué à la personne concernée et, pour les bannissements, dans la liste publique des bannis) et un journal d'audit des actions des administrateurs.</li>
 </ul>
+<p>Les analyses ci-dessus produisent un score de suspicion. Il ne s'agit que d'une indication pour l'équipe du jeu : un membre de l'équipe examine le compte et décide si une suite est donnée. L'équipe ne peut consulter les données sensibles (adresses IP, relevé des pages, messages privés) qu'après avoir indiqué un motif documenté ; chaque accès de ce type est consigné. Les tickets d'assistance peuvent aussi contenir des notes internes de l'équipe qui ne te sont pas montrées.</p>
+<p>Si une sanction t'est infligée, tu reçois une notification avec le motif et tu peux la contester en créant un ticket de recours.</p>
 <p>Lors de ton inscription, nous vérifions le domaine de ton adresse e-mail par rapport à une liste publique de fournisseurs d'adresses jetables. Cette liste est téléchargée sur notre serveur, et ton adresse n'est envoyée nulle part.</p>
-<p>La base juridique est l'art. 6, paragraphe 1, point f), RGPD (notre intérêt légitime, ainsi que celui de tous les joueurs, à un jeu équitable et à la prévention des abus). Les mesures telles que les sanctions sont décidées par les membres de l'équipe du jeu, et non par un processus automatisé.</p>
+<p>La base juridique est l'art. 6, paragraphe 1, point f), RGPD. Notre intérêt légitime, ainsi que celui de tous les autres joueurs, est un jeu équitable et la prévention des abus. Nous l'avons mis en balance avec tes intérêts : les données ne sont utilisées qu'à cette fin, sont le plus souvent comparées sous forme pseudonymisée, sont supprimées après de courtes périodes et sont évaluées par des personnes disposant d'un accès documenté. Les sanctions sont décidées par des membres de l'équipe du jeu, et non par un processus automatisé.</p>
 
 <h2>E-mails</h2>
 <p>Nous envoyons des e-mails à l'adresse avec laquelle tu t'es inscrit lorsqu'ils sont nécessaires au fonctionnement de ton compte : activation du compte, réinitialisation du mot de passe, confirmation d'un changement d'adresse e-mail, avertissements avant la suppression d'un compte inactif, et informations importantes sur le jeu (par exemple le lancement d'un nouvel univers). La base juridique est l'art. 6, paragraphe 1, point b), RGPD. Nous n'envoyons ni newsletter ni publicité.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Les joueurs qui n'ont pas été actifs pendant {inactive_days} jours sont supprimés automatiquement. Lorsque le jeu envoie des e-mails d'avertissement, tu en reçois un avant la suppression.</li>
 <!--/inactive--><li>Les comptes sans aucun joueur sont supprimés après 30 jours d'inactivité.</li>
 <li>Fichiers journaux du serveur : pas plus de 7 jours, voir « Consultation du site web ».</li>
+<li>Adresses IP en clair sur le compte (inscription et dernière connexion) : {retention_ip_days} jours. Hachages d'appareil : 90 jours après la dernière visite.</li>
+<li>Créneaux d'activité : {retention_activity_days} jours. Agrégats quotidiens du moment des actions : {retention_timing_days} jours. Relevé des pages en cas de soupçon : {retention_analytics_days} jours.</li>
+<li>Groupes de comptes soupçonnés d'être liés : {retention_multi_days} jours. Comptes rendus d'examen : {retention_reviews_days} jours si aucune infraction n'a été constatée, {retention_reviews_confirmed_days} jours si elle a été confirmée.</li>
+<li>Enregistrements de sanctions (avertissements, restrictions, bannissements) : {retention_bans_days} jours après la fin de la sanction, car nous pouvons en avoir besoin pour établir, exercer ou défendre des droits en justice. Journal d'audit des administrateurs : {retention_log_days} jours.</li>
+<li>Sittings de compte : {retention_sitting_days} jours.</li>
+<li>Une durée de 0 jour signifie qu'aucune suppression automatique ne s'applique à ce type de données ; elles sont alors supprimées sur demande ou à la suppression du compte, sauf si nous devons les conserver.</li>
 <li>Les données que nous devons conserver pour des raisons légales, ou pour établir, exercer ou défendre des droits en justice, sont limitées au lieu d'être supprimées, et ne sont conservées que le temps nécessaire.</li>
 <li>Les sauvegardes de la base de données contiennent les données au moment de la sauvegarde. Elles sont conservées pendant une durée limitée et remplacées en rotation.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Tes droits</h2>
 <p>Tu disposes des droits suivants concernant tes données personnelles :</p>
 <ul>
-<li>accès à tes données et copie de celles-ci (art. 15 RGPD),</li>
+<li>accès à tes données et copie de celles-ci (art. 15 RGPD). Tu peux télécharger toi-même tes données personnelles dans les paramètres du compte ; une demande par e-mail est également possible,</li>
 <li>rectification des données inexactes (art. 16 RGPD),</li>
 <li>effacement (art. 17 RGPD) et limitation du traitement (art. 18 RGPD),</li>
-<li>portabilité des données dans un format structuré, couramment utilisé et lisible par machine (art. 20 RGPD),</li>
+<li>portabilité des données dans un format structuré, couramment utilisé et lisible par machine (art. 20 RGPD), que fournit le téléchargement dans les paramètres du compte,</li>
 <li>retrait d'un consentement donné, avec effet pour l'avenir (art. 7, paragraphe 3, RGPD).</li>
 </ul>
 <p><strong>Droit d'opposition (art. 21 RGPD) :</strong> lorsque nous traitons tes données sur la base de l'art. 6, paragraphe 1, point f), RGPD, tu as le droit de t'opposer à tout moment, pour des raisons tenant à ta situation particulière. Nous cessons alors le traitement, sauf si nous démontrons qu'il existe des motifs légitimes et impérieux qui prévalent sur tes intérêts, tes droits et tes libertés, ou si le traitement est nécessaire à la constatation, à l'exercice ou à la défense de droits en justice.</p>
 <p>Pour exercer tes droits, contacte-nous à l'aide des coordonnées de la <a href="{contacts_url}">page de contact</a><!--mail--> ou par e-mail à {contact_mail}<!--/mail-->. Tu as également le droit d'introduire une réclamation auprès d'une autorité de contrôle de la protection des données, notamment dans l'État membre de l'UE où tu résides habituellement, où se trouve ton lieu de travail ou du lieu de la violation présumée (art. 77 RGPD).</p>
 
 <h2>Décisions automatisées et sécurité</h2>
-<p>Nous ne prenons aucune décision fondée exclusivement sur un traitement automatisé, y compris le profilage, produisant des effets juridiques te concernant ou t'affectant de manière significative de façon similaire (art. 22 RGPD). Toutes les connexions à ce site web sont chiffrées (TLS), les mots de passe ne sont stockés que sous forme de hachage, et l'accès aux données personnelles est limité aux membres de l'équipe du jeu qui en ont besoin.</p>
+<p>Nous ne prenons aucune décision fondée exclusivement sur un traitement automatisé, y compris le profilage, produisant des effets juridiques te concernant ou t'affectant de manière significative de façon similaire (art. 22 RGPD). Les analyses automatisées décrites sous « Fair-play » ne produisent qu'un score de suspicion, examiné par un membre de l'équipe du jeu. Les sanctions telles que les avertissements, restrictions ou bannissements sont toujours décidées par des personnes. Toutes les connexions à ce site web sont chiffrées (TLS), les mots de passe ne sont stockés que sous forme de hachage, et l'accès aux données personnelles est limité aux membres de l'équipe du jeu qui en ont besoin.</p>
 
 <h2>Modifications</h2>
 <p>Nous mettons à jour cette politique de confidentialité lorsque le site web ou les exigences légales évoluent. La version publiée sur cette page fait foi.</p>

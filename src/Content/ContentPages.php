@@ -263,7 +263,7 @@ final class ContentPages
 
     /**
      * Retention periods in days for the privacy policy: {retention_multi_days}, {retention_analytics_days}, {retention_reviews_days}
-     * (dismissed), {retention_reviews_confirmed_days}, {retention_ip_days}, {retention_log_days}, {retention_bans_days}. 0 = no automatic deletion.
+     * (dismissed), {retention_reviews_confirmed_days}, {retention_ip_days}, {retention_log_days}, {retention_bans_days}, {retention_activity_days}, {retention_timing_days}, {retention_sitting_days}. 0 = no automatic deletion.
      *
      * @return array<string, string>
      */
@@ -278,6 +278,9 @@ final class ContentPages
             'ip'                => 'ip',
             'log'               => 'log',
             'bans'              => 'bans',
+            'activity'          => 'activity',
+            'timing'            => 'timing',
+            'sitting'           => 'sitting',
         ];
         $placeholders = [];
         foreach ($map as $name => $class) {

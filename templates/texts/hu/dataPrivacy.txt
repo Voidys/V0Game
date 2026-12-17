@@ -31,13 +31,18 @@
 <h2>Tisztességes játék és védelem a visszaélések ellen</h2>
 <p>A játék tisztességességének megőrzéséhez és a szabályok betartatásához (például a többszörös fiókok és a fióktolás tilalma) ezeket kezeljük:</p>
 <ul>
-<li>az aktív munkamenetek és bejelentkezések IP-címei, amelyeket a fiókok között összevetünk, hogy felismerjük az ugyanarról a kapcsolatról játszott több fiókot,</li>
-<li>munkamenet-bejegyzések (munkamenet-azonosító, IP-cím, utolsó aktivitás), amelyeket a munkamenet lejárta után törlünk,</li>
-<li>a játékcsapat jegyzetei egyes fiókokról, valamint a kitiltások nyilvántartása az indokkal és az időtartammal,</li>
-<li>ha egy fiókkal kapcsolatban konkrét szabályszegés-gyanú merül fel, az adott fiók által kért oldalak nyilvántartása az egyes kérések idejével. Ezt a nyilvántartást a vizsgálat befejezése után töröljük.</li>
+<li><strong>IP-címek és eszközök:</strong> az aktív munkamenetek és bejelentkezések IP-címeit a fiókok között csak a cím és hálózata kulcsolt hash-eiként (HMAC) hasonlítjuk össze; a titkos kulcsot 90 naponta lecseréljük, így a régebbi hash-ek már nem párosíthatók. A regisztrációkori és az utolsó bejelentkezéskori sima IP-címek {retention_ip_days} napig maradnak a fiókon, majd eltávolításra kerülnek. Ugyanezt a célt szolgálja az eszközsüti hash-e (lásd „Sütik és helyi tárolás”). Opcionálisan egy IP-cím helyben ellenőrizhető tárhely- és VPN-címtartományok listája alapján; ehhez nem küldünk adatot harmadik félnek.</li>
+<li><strong>Munkamenet-bejegyzések</strong> (munkamenet-azonosító, IP-cím, utolsó aktivitás), amelyeket a munkamenet lejárta után törlünk.</li>
+<li><strong>Fiókok közötti tranzakciók:</strong> automatikusan elemezzük a fiókok közötti szállításokat, cseréket, piaci ajánlatokat, csatákat (a veszteségeket és rommezőket is beleértve) és értékátruházási láncokat, hogy felismerjük a fiókpusholást.</li>
+<li><strong>Aktivitási minta:</strong> durva, 5 perces aktivitási idősávok (mikor volt aktív egy fiók, nem az, hogy mit csinált) és a műveletek időzítésének napi összesítései. Egyedi kéréseket ehhez nem tárolunk. Az idősávokat {retention_activity_days} napig, a napi összesítéseket {retention_timing_days} napig őrizzük.</li>
+<li><strong>Oldalnapló gyanú esetén:</strong> ha egy adott fiók esetében konkrét gyanú merül fel a szabályok megsértésére, az adott fiók által lekért oldalak naplója az egyes kérések időpontjával. Automatikusan {retention_analytics_days} nap után véget ér, majd törlődik.</li>
+<li><strong>Fiókfelügyelet (sitting):</strong> ha használod a sitting funkciót, a sitter műveleteit naplózzuk, és megjelenítjük a fiók tulajdonosának. A sittingeket {retention_sitting_days} napig őrizzük.</li>
+<li><strong>A játékcsapat nyilvántartásai:</strong> jegyzetek egyes fiókokról, összefüggéssel gyanúsított fiókcsoportok, felülvizsgálati bejegyzések, szankciók (figyelmeztetések, korlátozások és kitiltások, az érintettnek megjelenített indoklással, kitiltás esetén a nyilvános kitiltási listán is) és az adminisztrátori műveletek auditnaplója.</li>
 </ul>
+<p>A fenti elemzések gyanúpontszámot állítanak elő. Ez csupán jelzés a játékcsapat számára: a csapat egyik tagja megvizsgálja a fiókot, és eldönti, történik-e valami. A csapat az érzékeny adatokat (IP-címek, oldalnapló, privát üzenetek) csak dokumentált indok megadása után olvashatja; minden ilyen hozzáférést naplózunk. A támogatási jegyek a csapat belső jegyzeteit is tartalmazhatják, amelyeket neked nem jelenítünk meg.</p>
+<p>Ha szankciót szabnak ki rád, értesítést kapsz az indoklással, és fellebbezési jegy létrehozásával fellebbezhetsz ellene.</p>
 <p>Regisztrációkor az e-mail-címed domainjét összevetjük az eldobható e-mail-szolgáltatók nyilvános listájával. A listát a szerverünkre töltjük le, és a címedet sehová nem küldjük el.</p>
-<p>A jogalap a GDPR 6. cikk (1) bekezdés f) pontja (a mi és az összes játékos jogos érdeke a tisztességes játékhoz és a visszaélések megelőzéséhez). Az olyan intézkedésekről, mint a kitiltások, a játékcsapat tagjai döntenek, nem automatizált folyamat.</p>
+<p>A jogalap a GDPR 6. cikk (1) bekezdés f) pontja. A mi és az összes többi játékos jogos érdeke a tisztességes játék és a visszaélések megelőzése. Ezt mérlegeltük a te érdekeiddel szemben: az adatokat kizárólag erre a célra használjuk, többnyire álnevesített formában hasonlítjuk össze, rövid határidők után töröljük, és dokumentált hozzáféréssel rendelkező személyek értékelik. A szankciókról a játékcsapat tagjai döntenek, nem automatizált folyamat.</p>
 
 <h2>E-mailek</h2>
 <p>E-maileket küldünk arra a címre, amellyel regisztráltál, ha a fiókod működtetéséhez szükségesek: a fiókod aktiválása, a jelszavad visszaállítása, az e-mail-címed módosításának megerősítése, figyelmeztetések egy inaktív fiók törlése előtt, valamint fontos tudnivalók a játékról (például egy új univerzum indulása). A jogalap a GDPR 6. cikk (1) bekezdés b) pontja. Nem küldünk hírlevelet és reklámot.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Azokat a játékosokat, akik {inactive_days} napig nem voltak aktívak, automatikusan töröljük. Ahol a játék figyelmeztető e-maileket küld, a törlés előtt kapsz egyet.</li>
 <!--/inactive--><li>A játékos nélküli fiókokat 30 nap aktivitás nélkül töröljük.</li>
 <li>A szerver naplófájljai: legfeljebb 7 napig, lásd: „A weboldal látogatása”.</li>
+<li>Sima IP-címek a fiókon (regisztráció és utolsó bejelentkezés): {retention_ip_days} nap. Eszköz-hash-ek: az utolsó látogatás után 90 nap.</li>
+<li>Aktivitási idősávok: {retention_activity_days} nap. A műveletek időzítésének napi összesítései: {retention_timing_days} nap. Oldalnapló gyanú esetén: {retention_analytics_days} nap.</li>
+<li>Összefüggéssel gyanúsított fiókcsoportok: {retention_multi_days} nap. Felülvizsgálati bejegyzések: {retention_reviews_days} nap, ha nem találtak szabálysértést, {retention_reviews_confirmed_days} nap, ha igazoltak egyet.</li>
+<li>Szankciós bejegyzések (figyelmeztetések, korlátozások, kitiltások): a szankció megszűnése után {retention_bans_days} nap, mivel jogi igények előterjesztéséhez, érvényesítéséhez vagy védelméhez szükségünk lehet rájuk. Adminisztrátori auditnapló: {retention_log_days} nap.</li>
+<li>Fiókfelügyeletek (sittingek): {retention_sitting_days} nap.</li>
+<li>A 0 napos időtartam azt jelenti, hogy az adott adattípusra nem vonatkozik automatikus törlés; ilyenkor kérésre vagy a fiók törlésekor töröljük, kivéve, ha meg kell őriznünk.</li>
 <li>Azokat az adatokat, amelyeket jogi okokból meg kell őriznünk, vagy jogi igények előterjesztéséhez, érvényesítéséhez vagy védelméhez van szükségünk, törlés helyett korlátozzuk, és csak addig tároljuk, amíg szükséges.</li>
 <li>Az adatbázis-mentések a mentés időpontjában meglévő adatokat tartalmazzák. Korlátozott ideig őrizzük őket, és körforgásban cseréljük.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>A jogaid</h2>
 <p>A személyes adataiddal kapcsolatban a következő jogaid vannak:</p>
 <ul>
-<li>hozzáférés az adataidhoz és másolat kérése róluk (GDPR 15. cikk),</li>
+<li>hozzáférés az adataidhoz és másolat kérése róluk (GDPR 15. cikk). Személyes adataidat magad is letöltheted a fiókbeállításokban; e-mailben benyújtott kérés is lehetséges,</li>
 <li>a helytelen adatok helyesbítése (GDPR 16. cikk),</li>
 <li>törlés (GDPR 17. cikk) és az adatkezelés korlátozása (GDPR 18. cikk),</li>
-<li>adathordozhatóság strukturált, széles körben használt, géppel olvasható formátumban (GDPR 20. cikk),</li>
+<li>adathordozhatóság strukturált, széles körben használt, géppel olvasható formátumban (GDPR 20. cikk), amelyet a fiókbeállításokban elérhető letöltés biztosít,</li>
 <li>az általad megadott hozzájárulás visszavonása, a jövőre nézve hatályosan (GDPR 7. cikk (3) bekezdés).</li>
 </ul>
 <p><strong>Tiltakozáshoz való jog (GDPR 21. cikk):</strong> ahol az adataidat a GDPR 6. cikk (1) bekezdés f) pontja alapján kezeljük, bármikor jogod van tiltakozni, a sajátos helyzetedből adódó okokból. Ilyenkor leállítjuk az adatkezelést, kivéve, ha olyan kényszerítő erejű jogos okokat tudunk igazolni, amelyek elsőbbséget élveznek az érdekeiddel, jogaiddal és szabadságaiddal szemben, vagy az adatkezelés jogi igények előterjesztését, érvényesítését vagy védelmét szolgálja.</p>
 <p>A jogaid gyakorlásához vedd fel velünk a kapcsolatot a <a href="{contacts_url}">kapcsolat oldalon</a> megadott elérhetőségeken<!--mail--> vagy e-mailben a következő címen: {contact_mail}<!--/mail-->. Jogod van panaszt tenni egy adatvédelmi felügyeleti hatóságnál is, különösen a lakóhelyed, a munkahelyed vagy a feltételezett jogsértés helye szerinti uniós tagállamban (GDPR 77. cikk).</p>
 
 <h2>Automatizált döntések és biztonság</h2>
-<p>Nem hozunk kizárólag automatizált adatkezelésen, ideértve a profilalkotást is, alapuló olyan döntéseket, amelyek rád nézve joghatással járnak, vagy hasonlóan jelentős módon érintenek (GDPR 22. cikk). A weboldal minden kapcsolata titkosított (TLS), a jelszavakat csak hash-ként tároljuk, és a személyes adatokhoz való hozzáférés a játékcsapat azon tagjaira korlátozódik, akiknek szükségük van rá.</p>
+<p>Nem hozunk kizárólag automatizált adatkezelésen, ideértve a profilalkotást is, alapuló olyan döntéseket, amelyek rád nézve joghatással járnak, vagy hasonlóan jelentős módon érintenek (GDPR 22. cikk). A „Tisztességes játék” alatt leírt automatizált elemzések csak gyanúpontszámot állítanak elő, amelyet a játékcsapat egyik tagja felülvizsgál. Az olyan szankciókról, mint a figyelmeztetések, korlátozások vagy kitiltások, mindig emberek döntenek. A weboldal minden kapcsolata titkosított (TLS), a jelszavakat csak hash-ként tároljuk, és a személyes adatokhoz való hozzáférés a játékcsapat azon tagjaira korlátozódik, akiknek szükségük van rá.</p>
 
 <h2>Változások</h2>
 <p>Ezt az adatvédelmi nyilatkozatot akkor frissítjük, ha a weboldal vagy a jogi követelmények megváltoznak. Az ezen az oldalon közzétett változat érvényes.</p>

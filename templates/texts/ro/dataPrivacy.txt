@@ -31,13 +31,18 @@
 <h2>Joc corect și protecție împotriva abuzurilor</h2>
 <p>Ca să păstrăm jocul corect și să aplicăm regulile (de exemplu interdicția multiconturilor și a account pushing-ului), prelucrăm:</p>
 <ul>
-<li>adresele IP ale sesiunilor și conectărilor active, comparate între conturi ca să detectăm mai multe conturi jucate de pe aceeași conexiune,</li>
-<li>înregistrările sesiunilor (ID de sesiune, adresă IP, ultima activitate), care se șterg după expirarea sesiunii,</li>
-<li>notițele echipei jocului despre conturi individuale și înregistrările banurilor, cu motivul și durata lor,</li>
-<li>dacă există o suspiciune concretă de încălcare a regulilor pentru un anumit cont, o evidență a paginilor solicitate de acel cont, cu ora fiecărei cereri. Această evidență se șterge după încheierea investigației.</li>
+<li><strong>Adrese IP și dispozitive:</strong> adresele IP ale sesiunilor active și ale autentificărilor sunt comparate între conturi numai sub formă de hash-uri cu cheie (HMAC) ale adresei și ale rețelei acesteia; cheia secretă este înlocuită la fiecare 90 de zile, astfel încât hash-urile mai vechi nu mai pot fi corelate. Adresele IP în clar de la înregistrare și de la ultima autentificare rămân în cont {retention_ip_days} zile și apoi sunt eliminate. Un hash al cookie-ului de dispozitiv (vezi „Cookie-uri și stocare locală”) servește aceluiași scop. Opțional, o adresă IP poate fi verificată local în raport cu o listă de intervale de adrese de găzduire și VPN; pentru aceasta nu se trimit date către terți.</li>
+<li><strong>Înregistrările sesiunilor</strong> (ID de sesiune, adresă IP, ultima activitate), care se șterg după expirarea sesiunii.</li>
+<li><strong>Tranzacții între conturi:</strong> analizăm automat transporturile, schimburile, ofertele de pe piață, luptele (inclusiv pierderile și câmpurile de resturi) și lanțurile de transferuri de valoare între conturi, pentru a detecta account pushing-ul.</li>
+<li><strong>Tipar de activitate:</strong> intervale de activitate aproximative de 5 minute (când a fost activ un cont, nu ce a făcut) și agregate zilnice ale momentului acțiunilor. Cererile individuale nu sunt stocate în acest scop. Intervalele sunt păstrate {retention_activity_days} zile, agregatele zilnice {retention_timing_days} zile.</li>
+<li><strong>Jurnal de pagini în caz de suspiciune:</strong> dacă există o suspiciune concretă de încălcare a regulilor pentru un singur cont, o înregistrare a paginilor solicitate de acel cont, cu momentul fiecărei cereri. Se încheie automat după {retention_analytics_days} zile și apoi este ștearsă.</li>
+<li><strong>Sitting de cont:</strong> dacă folosești funcția de sitting, acțiunile sitter-ului sunt înregistrate și afișate proprietarului contului. Sitting-urile sunt păstrate {retention_sitting_days} zile.</li>
+<li><strong>Înregistrările echipei jocului:</strong> note despre conturi individuale, grupuri de conturi suspectate că sunt legate, înregistrări de verificare, sancțiuni (avertismente, restricții și banuri, cu motivul afișat persoanei vizate și, în cazul banurilor, în lista publică de banuri) și un jurnal de audit al acțiunilor administratorilor.</li>
 </ul>
+<p>Analizele de mai sus produc un scor de suspiciune. Este doar o indicație pentru echipa jocului: un membru al echipei examinează contul și decide dacă se întâmplă ceva. Echipa poate citi date sensibile (adrese IP, jurnalul de pagini, mesaje private) numai după ce indică un motiv documentat; fiecare astfel de acces este înregistrat. Tichetele de asistență pot conține și note interne ale echipei care nu îți sunt afișate.</p>
+<p>Dacă ți se aplică o sancțiune, primești o notificare cu motivul și o poți contesta creând un tichet de contestație.</p>
 <p>La înregistrare, verificăm domeniul adresei tale de e-mail într-o listă publică de furnizori de e-mail de unică folosință. Lista este descărcată pe serverul nostru, iar adresa ta nu este trimisă nicăieri.</p>
-<p>Temeiul legal este art. 6 alin. (1) lit. (f) GDPR (interesul nostru legitim, și al tuturor jucătorilor, pentru un joc corect și pentru prevenirea abuzurilor). Măsuri precum banurile sunt decise de membri ai echipei jocului, nu printr-un proces automat.</p>
+<p>Temeiul legal este art. 6 alin. (1) lit. (f) GDPR. Interesul nostru legitim, și al tuturor celorlalți jucători, este un joc corect și prevenirea abuzurilor. L-am cântărit în raport cu interesele tale: datele sunt folosite numai în acest scop, sunt comparate în mare parte în formă pseudonimizată, sunt șterse după perioade scurte și sunt evaluate de persoane cu acces documentat. Sancțiunile sunt decise de membri ai echipei jocului, nu printr-un proces automat.</p>
 
 <h2>E-mailuri</h2>
 <p>Trimitem e-mailuri la adresa cu care te-ai înregistrat atunci când sunt necesare pentru administrarea contului tău: activarea contului, resetarea parolei, confirmarea schimbării adresei de e-mail, avertizări înainte de ștergerea unui cont inactiv și anunțuri importante despre joc (de exemplu startul unui univers nou). Temeiul legal este art. 6 alin. (1) lit. (b) GDPR. Nu trimitem newslettere sau reclame.</p>
@@ -66,6 +71,12 @@
 <!--inactive--><li>Jucătorii care nu au fost activi timp de {inactive_days} zile sunt șterși automat. Acolo unde jocul trimite e-mailuri de avertizare, primești unul înainte de ștergere.</li>
 <!--/inactive--><li>Conturile fără niciun jucător se șterg după 30 de zile fără activitate.</li>
 <li>Fișierele de jurnal ale serverului: cel mult 7 zile, vezi „Vizitarea site-ului”.</li>
+<li>Adrese IP în clar în cont (înregistrare și ultima autentificare): {retention_ip_days} zile. Hash-uri de dispozitiv: 90 de zile după ultima vizită.</li>
+<li>Intervale de activitate: {retention_activity_days} zile. Agregate zilnice ale momentului acțiunilor: {retention_timing_days} zile. Jurnal de pagini în caz de suspiciune: {retention_analytics_days} zile.</li>
+<li>Grupuri de conturi suspectate că sunt legate: {retention_multi_days} zile. Înregistrări de verificare: {retention_reviews_days} zile dacă nu s-a constatat nicio încălcare, {retention_reviews_confirmed_days} zile dacă una a fost confirmată.</li>
+<li>Înregistrări de sancțiuni (avertismente, restricții, banuri): {retention_bans_days} zile după încheierea sancțiunii, deoarece ne pot fi necesare pentru constatarea, exercitarea sau apărarea unor drepturi în instanță. Jurnal de audit al administratorilor: {retention_log_days} zile.</li>
+<li>Sitting-uri de cont: {retention_sitting_days} zile.</li>
+<li>O perioadă de 0 zile înseamnă că pentru acel tip de date nu se aplică nicio ștergere automată; datele sunt atunci șterse la cerere sau la ștergerea contului, cu excepția cazului în care trebuie să le păstrăm.</li>
 <li>Datele pe care trebuie să le păstrăm din motive legale sau de care avem nevoie pentru a constata, exercita sau apăra pretenții legale sunt restricționate în loc să fie șterse și sunt păstrate doar cât este necesar.</li>
 <li>Copiile de rezervă ale bazei de date conțin datele de la momentul copiei. Se păstrează un timp limitat și sunt înlocuite prin rotație.</li>
 </ul>
@@ -73,17 +84,17 @@
 <h2>Drepturile tale</h2>
 <p>Ai următoarele drepturi cu privire la datele tale cu caracter personal:</p>
 <ul>
-<li>accesul la datele tale și o copie a lor (art. 15 GDPR),</li>
+<li>accesul la datele tale și o copie a lor (art. 15 GDPR). Îți poți descărca singur datele cu caracter personal din setările contului; este posibilă și o cerere prin e-mail,</li>
 <li>rectificarea datelor incorecte (art. 16 GDPR),</li>
 <li>ștergerea (art. 17 GDPR) și restricționarea prelucrării (art. 18 GDPR),</li>
-<li>portabilitatea datelor într-un format structurat, utilizat în mod curent și care poate fi citit automat (art. 20 GDPR),</li>
+<li>portabilitatea datelor într-un format structurat, utilizat în mod curent și care poate fi citit automat (art. 20 GDPR), pe care îl oferă descărcarea din setările contului,</li>
 <li>retragerea unui consimțământ dat, cu efect pentru viitor (art. 7 alin. (3) GDPR).</li>
 </ul>
 <p><strong>Dreptul la opoziție (art. 21 GDPR):</strong> atunci când îți prelucrăm datele pe baza art. 6 alin. (1) lit. (f) GDPR, ai dreptul să te opui în orice moment, din motive legate de situația ta particulară. Atunci vom înceta prelucrarea, cu excepția cazului în care putem demonstra motive legitime și imperioase care prevalează asupra intereselor, drepturilor și libertăților tale sau dacă prelucrarea servește la constatarea, exercitarea sau apărarea unor pretenții legale.</p>
 <p>Ca să îți exerciți drepturile, contactează-ne folosind datele de pe <a href="{contacts_url}">pagina de contact</a><!--mail--> sau prin e-mail la {contact_mail}<!--/mail-->. Ai, de asemenea, dreptul să depui o plângere la o autoritate de supraveghere a protecției datelor, în special în statul membru UE în care locuiești, în care lucrezi sau în care a avut loc presupusa încălcare (art. 77 GDPR).</p>
 
 <h2>Decizii automatizate și securitate</h2>
-<p>Nu luăm decizii bazate exclusiv pe prelucrare automată, inclusiv crearea de profiluri, care produc efecte juridice asupra ta sau te afectează în mod similar într-o măsură semnificativă (art. 22 GDPR). Toate conexiunile către acest site sunt criptate (TLS), parolele sunt stocate doar ca hash-uri, iar accesul la datele cu caracter personal este limitat la membrii echipei jocului care au nevoie de el.</p>
+<p>Nu luăm decizii bazate exclusiv pe prelucrare automată, inclusiv crearea de profiluri, care produc efecte juridice asupra ta sau te afectează în mod similar într-o măsură semnificativă (art. 22 GDPR). Analizele automate descrise la „Joc corect” produc doar un scor de suspiciune, care este verificat de un membru al echipei jocului. Sancțiuni precum avertismentele, restricțiile sau banurile sunt decise întotdeauna de oameni. Toate conexiunile către acest site sunt criptate (TLS), parolele sunt stocate doar ca hash-uri, iar accesul la datele cu caracter personal este limitat la membrii echipei jocului care au nevoie de el.</p>
 
 <h2>Modificări</h2>
 <p>Actualizăm această politică de confidențialitate când se schimbă site-ul sau cerințele legale. Se aplică versiunea publicată pe această pagină.</p>
