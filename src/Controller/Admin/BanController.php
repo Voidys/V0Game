@@ -17,22 +17,26 @@
 
 namespace App\Controller\Admin;
 
-use App\Game\Core\Universe;
+use App\Game\Sanctions\Sanction;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
-use App\Twig\GameEscaping;
-use Twig\Markup;
 
-/** Bans and unbans players and login accounts. */
+/** Sanctions of players and login accounts: warnings, bans, restrictions and chat mutes, and lifting them. */
 class BanController extends AbstractAdminController
 {
+    /** most rows of the search result and of the list of running bans */
+    private const LIST_LIMIT = 50;
+
     /**
-     * Ban management menu: players or login accounts. The pages are `admin/bans/players` and `admin/bans/accounts`: GET shows the
-     * lists (order/order2: id or name sort of the lists, view=bana: only banned), POST handles the ban forms: panel / panel_change
-     * (show the ban form of ban_id or unban_id), bannow (ban), unban. Ban data: ban_id, ban_name, why (reason), days/hour/mins/secs
-     * (duration in addition to a still running ban), permanent (until 2147483647), vacat (also put the player(s) in vacation mode).
-     * Writes USERS_BANNED / ACCOUNTS_BANNED and the `bana`/`banaday` flags; an account ban also bans the account's players in the
-     * emulated universe. Unbanning resets the flags. Player id 1 and targets above the admin's authlevel are not offered.
+     * Sanction menu: players or login accounts. The pages are `admin/bans/players` and `admin/bans/accounts`: GET shows
+     * the search (q: name or id) and the list of banned targets, POST handles the forms: panel / panel_change (show the
+     * sanction form of ban_id or of the banned target), bannow (issue), unban_id (lift the running bans). Form data:
+     * type (ban, warning, restrict_trade, restrict_transport, restrict_messages, mute_chat), category, why (public reason),
+     * internal_note, days/hour/mins/secs (duration; for a ban in addition to a still running ban), permanent, vacat
+     * (vacation mode, bans only), all_universes (account bans: the account and the players of every universe, otherwise
+     * only the account's players of the emulated universe). Every sanction is a new `sanctions` row (history is kept),
+     * bans are mirrored into USERS_BANNED / ACCOUNTS_BANNED and the `bana`/`banaday` flags; lifting ends the running rows.
+     * Player id 1 and targets above the admin's authlevel are not offered.
      */
     #[GameRoute('admin', 'admin/bans', 'ban')]
     public function show(): Response
@@ -40,330 +44,257 @@ class BanController extends AbstractAdminController
         return $this->render('admin/BanPage.html.twig');
     }
 
-    /** The player lists. */
+    /** The player search and the banned players. */
     #[GameRoute('admin', 'admin/bans/players', 'ban', 'players')]
     public function players(): Response
     {
-        return $this->showUserBans($this->onlyBanned());
+        return $this->showBans(false);
     }
 
-    /** POST: the ban forms of the player lists. */
+    /** POST: the sanction forms of the player page. */
     #[GameRoute('admin', 'admin/bans/players', 'ban', 'playersAct', ['POST'])]
     public function playersAct(): Response
     {
-        return $this->showUserBans($this->onlyBanned());
+        return $this->showBans(false);
     }
 
-    /** The account lists. */
+    /** The account search and the banned accounts. */
     #[GameRoute('admin', 'admin/bans/accounts', 'ban', 'accounts')]
     public function accounts(): Response
     {
-        return $this->showAccountBans($this->onlyBanned());
+        return $this->showBans(true);
     }
 
-    /** POST: the ban forms of the account lists. */
+    /** POST: the sanction forms of the account page. */
     #[GameRoute('admin', 'admin/bans/accounts', 'ban', 'accountsAct', ['POST'])]
     public function accountsAct(): Response
     {
-        return $this->showAccountBans($this->onlyBanned());
-    }
-
-    /** "view=bana" restricts the left list to the players that are already banned */
-    private function onlyBanned(): bool
-    {
-        return ($this->state->requestQuery['view'] ?? '') == 'bana';
+        return $this->showBans(true);
     }
 
     /**
-     * Mode `user`: builds both player lists, then handles the posted action (show the ban form, ban, unban) for the
-     * selected player and renders the page. Ban/unban answer with a message page.
+     * Handles the posted action for the selected target (show the form, issue, lift) or renders the search page.
+     * Issuing and lifting answer with a message page.
      */
-    private function showUserBans(bool $onlyBanned): Response
+    private function showBans(bool $account): Response
     {
-        $db = $this->db;
-        $LNG = $this->state->LNG;
+        $post = $this->state->requestPost;
+        $id = $this->targetId();
+        $target = $id > 0 ? ($account ? $this->accountRow($id) : $this->playerRow($id)) : null;
 
-        [$userSelect['List'], $users] = $this->playerOptionList($onlyBanned);
-
-        [$userSelect['ListBan'], $banned] = $this->bannedPlayerOptionList();
-
-        $id = $this->input()->int('ban_id');
-        if (isset($this->state->requestPost['panel_change']) || isset($this->state->requestPost['unban_id'])) {
-            $id = $this->input()->int('unban_id');
-        }
-        $sql = "SELECT b.`theme`, b.`longer`, u.`id`, u.`urlaubs_modus`, u.`banaday`, u.`username`
-                FROM %%USERS%% as u 
-                LEFT JOIN %%USERS_BANNED%% as b ON b.`user_id` = u.`id`
-                WHERE u.`id` = :user_id AND u.`universe` = :universe;";
-        $bannedUser = $db->SelectSingle($sql, [
-            ':user_id'  => $id,
-            ':universe' => $this->universe()->getEmulated(),
-        ]);
-
-        if ($this->isBanPost() && !$this->mayActOn((int) $id)) {
+        if ($this->isBanPost() && !($account ? $this->mayActOnAccount($id) : $this->mayActOn($id))) {
             $this->deny();
         }
 
-        if (!empty($bannedUser) && (isset($this->state->requestPost['panel']) || isset($this->state->requestPost['panel_change']))) {
-            if (isset($this->state->requestPost['panel_change'])) {
-                $vacation = ($bannedUser['urlaubs_modus'] == 1) ? true : false;
-                $perma = ($bannedUser['banaday'] == 2147483647) ? true : false;
-            } else {
-                $vacation = true;
-                $perma = false;
-            }
-            $this->assignBanPanel($bannedUser, $id, $bannedUser['username'], 'user_id', $perma, $vacation);
-        } elseif (!empty($bannedUser) && isset($this->state->requestPost['bannow']) && $bannedUser['id'] != 1) {
-            return $this->banPlayer($bannedUser);
-        } elseif (isset($this->state->requestPost['unban_id'])) {
-            return $this->unbanPlayer($bannedUser);
+        $form = null;
+        if ($target !== null && (isset($post['panel']) || isset($post['panel_change']))) {
+            $form = $this->sanctionForm($target, $account, isset($post['panel_change']));
+        } elseif ($target !== null && isset($post['bannow']) && $id != 1) {
+            return $account ? $this->issueAccountSanction($target) : $this->issuePlayerSanction($target);
+        } elseif ($target !== null && isset($post['unban_id'])) {
+            return $account ? $this->liftAccountBan($target) : $this->liftPlayerBan($target);
         }
-        return $this->render('admin/BanPageUser.html.twig', [
-            'UserSelect'      => array_map(static fn(string $options) => new Markup($options, 'UTF-8'), $userSelect),
-            'usercount'       => $users,
-            'bancount'        => $banned,
-            'bo_select_title' => $LNG['bo_select_title'],
+
+        $q = $this->input()->rawString('q');
+
+        return $this->render($account ? 'admin/BanPageAccount.html.twig' : 'admin/BanPageUser.html.twig', [
+            'ban'        => ['mode' => $account ? 'account' : 'user', 'q' => $q],
+            'results'    => $q === '' ? [] : $this->search($account, $q),
+            'banned'     => $this->bannedList($account),
+            'form'       => $form,
+            'types'      => Sanction::TYPES,
+            'categories' => Sanction::CATEGORIES,
         ]);
     }
 
-    /**
-     * Lifts the ban of the player posted as `unban_id` and answers with a confirmation message.
-     *
-     * @param mixed $bannedUser the player row looked up for the posted id
-     */
-    private function unbanPlayer(mixed $bannedUser): Response
+    /** The posted target: ban_id of the search results, unban_id of the banned list (also used by the "change" button). */
+    private function targetId(): int
     {
-        $db = $this->db;
-        $LNG = $this->state->LNG;
-        $id = $this->input()->int('unban_id');
-
-        $sql = "UPDATE %%USERS%% SET `bana` = 0, `banaday` = 0 
-                    WHERE `id` = :user_id AND `universe` = :universe;";
-        $db->update($sql, [
-            ':user_id'  => $id,
-            ':universe' => $this->universe()->getEmulated(),
-        ]);
-        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::UNBAN, $id, ['name' => $bannedUser['username'] ?? '']);
-        return $this->messageResponse($LNG['bo_the_player2'] . $bannedUser['username'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
-    }
-
-    /**
-     * Mode `account`: same as showUserBans() for login accounts (no universe filter, an account ban cascades to the
-     * account's players).
-     */
-    private function showAccountBans(bool $onlyBanned): Response
-    {
-        $db = $this->db;
-        $LNG = $this->state->LNG;
-
-        [$accountSelect['List'], $accounts] = $this->accountOptionList($onlyBanned);
-
-        [$accountSelect['ListBan'], $banned] = $this->bannedAccountOptionList();
-
-        $id = $this->input()->int('ban_id');
+        $input = $this->input();
         if (isset($this->state->requestPost['panel_change']) || isset($this->state->requestPost['unban_id'])) {
-            $id = $this->input()->int('unban_id');
-        }
-        $sql = "SELECT b.`theme`, b.`longer`, a.`id`, a.`banaday`, a.`accountname` 
-                FROM %%ACCOUNTS%% as a 
-                LEFT JOIN %%ACCOUNTS_BANNED%% as b ON b.`account_id` = a.`id`
-                WHERE a.`id` = :account_id;";
-        $bannedAccount = $db->SelectSingle($sql, [
-            ':account_id' => $id,
-        ]);
-
-        if ($this->isBanPost() && !$this->mayActOnAccount((int) $id)) {
-            $this->deny();
+            return $input->int('unban_id') ?: $input->int('panel_change');
         }
 
-        if (!empty($bannedAccount) && (isset($this->state->requestPost['panel']) || isset($this->state->requestPost['panel_change']))) {
-            $perma = isset($this->state->requestPost['panel_change']) ? ($bannedAccount['banaday'] == 2147483647) : false;
-            $this->assignBanPanel($bannedAccount, $id, $bannedAccount['accountname'], 'account_id', $perma, true);
-        } elseif (!empty($bannedAccount) && isset($this->state->requestPost['bannow']) && $bannedAccount['id'] != 1) {
-            return $this->banAccount($bannedAccount);
-        } elseif (isset($this->state->requestPost['unban_id'])) {
-            $id = $this->input()->int('unban_id');
-
-            $sql = "UPDATE %%ACCOUNTS%% SET `bana` = 0, `banaday` = 0 
-                    WHERE `id` = :account_id;";
-            $db->update($sql, [
-                ':account_id' => $id,
-            ]);
-            $this->adminAudit()->record(\App\Game\Admin\AdminAudit::UNBAN_ACCOUNT, null, [
-                'account' => $id,
-                'name'    => $bannedAccount['accountname'] ?? '',
-            ]);
-            return $this->messageResponse($LNG['bo_the_player2'] . $bannedAccount['accountname'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
-        }
-        return $this->render('admin/BanPageAccount.html.twig', [
-            'accountSelect'   => array_map(static fn(string $options) => new Markup($options, 'UTF-8'), $accountSelect),
-            'accountCount'    => $accounts,
-            'bancount'        => $banned,
-            'bo_select_title' => $LNG['bo_select_title'],
-        ]);
+        return $input->int('ban_id');
     }
 
     /**
-     * Left list of the player ban page: <option> HTML of all players the admin may ban (not id 1, authlevel up to the
-     * admin's), sorted by the `order` query value (id or name), optionally only the banned ones.
-     *
-     * @return array{0: string, 1: int} option markup and number of players
+     * @return array<string, mixed>|null the player of the emulated universe with his ban flags
      */
-    private function playerOptionList(bool $onlyBanned): array
+    private function playerRow(int $id): ?array
     {
-        $db = $this->db;
-        $LNG = $this->state->LNG;
-        $USER = $this->state->USER;
-
-        $ORDER = ($this->state->requestQuery['order'] ?? '') == 'id' ? "id" : "username";
-        // $ORDER is one of two fixed column names, never the raw request value
-        $qb = $db->qb()
-            ->select('`username`', '`id`', '`bana`')
-            ->from($db->table('USERS'))
-            ->where('`id` != 1')
-            ->andWhere('`authlevel` <= :authlevel')
-            ->andWhere('`universe` = :universe')
-            ->setParameter('authlevel', $USER['authlevel'])
-            ->setParameter('universe', $this->universe()->getEmulated())
-            ->orderBy($ORDER, 'ASC');
-        if ($onlyBanned) {
-            $qb->andWhere("`bana` = '1'");
-        }
-        $html = '';
-        $count = 0;
-        foreach ($db->fetchAll($qb) as $user) {
-            $html .= '<option value="' . $user['id'] . '">' . GameEscaping::escape((string) $user['username'], 'UTF-8') . '&nbsp;&nbsp;(ID:&nbsp;' . $user['id'] . ')' . (($user['bana'] == '1') ? $LNG['bo_characters_suus'] : '') . '</option>';
-            $count++;
-        }
-        return [$html, $count];
-    }
-
-    /**
-     * Right list of the player ban page: all banned players of the emulated universe, sorted by `order2` (id or name).
-     *
-     * @return array{0: string, 1: int} option markup and number of banned players
-     */
-    private function bannedPlayerOptionList(): array
-    {
-        $db = $this->db;
-        $ORDER2 = ($this->state->requestQuery['order2'] ?? '') == 'id' ? "id" : "username";
-
-        $html = '';
-        $count = 0;
-        $userListBan = $db->fetchAll(
-            $db->qb()
-                ->select('`username`', '`id`')
-                ->from($db->table('USERS'))
-                ->where("`bana` = '1'")
-                ->andWhere('`universe` = :universe')
-                ->setParameter('universe', $this->universe()->getEmulated())
-                ->orderBy($ORDER2, 'ASC'),
+        $row = $this->db->selectSingle(
+            'SELECT `id`, `username`, `urlaubs_modus`, `bana`, `banaday` FROM %%USERS%% WHERE `id` = :id AND `universe` = :universe;',
+            [':id' => $id, ':universe' => $this->universe()->getEmulated()],
         );
-        foreach ($userListBan as $user) {
-            $html .= '<option value="' . $user['id'] . '">' . GameEscaping::escape((string) $user['username'], 'UTF-8') . '&nbsp;&nbsp;(ID:&nbsp;' . $user['id'] . ')</option>';
-            $count++;
-        }
-        return [$html, $count];
+
+        return empty($row) ? null : $row;
     }
 
     /**
-     * Left list of the account ban page (see playerOptionList()); accounts are not tied to a universe.
-     *
-     * @return array{0: string, 1: int} option markup and number of accounts
+     * @return array<string, mixed>|null the account with its ban flags (`username` = account name)
      */
-    private function accountOptionList(bool $onlyBanned): array
+    private function accountRow(int $id): ?array
     {
-        $db = $this->db;
-        $LNG = $this->state->LNG;
-        $USER = $this->state->USER;
+        $row = $this->db->selectSingle('SELECT `id`, `accountname` AS `username`, `bana`, `banaday` FROM %%ACCOUNTS%% WHERE `id` = :id;', [':id' => $id]);
 
-        $ORDER = ($this->state->requestQuery['order'] ?? '') == 'id' ? "id" : "accountname";
-        $qb = $db->qb()
-            ->select('`accountname`', '`id`', '`bana`')
-            ->from($db->table('ACCOUNTS'))
-            ->where('`id` != 1')
-            ->andWhere('`authlevel` <= :authlevel')
-            ->setParameter('authlevel', $USER['authlevel'])
-            ->orderBy($ORDER, 'ASC');
-        if ($onlyBanned) {
-            $qb->andWhere("`bana` = '1'");
-        }
-        $html = '';
-        $count = 0;
-        foreach ($db->fetchAll($qb) as $account) {
-            $html .= '<option value="' . $account['id'] . '">' . GameEscaping::escape((string) $account['accountname'], 'UTF-8') . '&nbsp;&nbsp;(ID:&nbsp;' . $account['id'] . ')' . (($account['bana'] == '1') ? $LNG['bo_characters_suus'] : '') . '</option>';
-            $count++;
-        }
-        return [$html, $count];
+        return empty($row) ? null : $row;
     }
 
     /**
-     * Right list of the account ban page: all banned accounts, sorted by `order2` (id or name).
+     * Search by name (part of it) or id, never player 1 or targets above the admin's authlevel.
      *
-     * @return array{0: string, 1: int} option markup and number of banned accounts
+     * @return list<array<string, mixed>> id, name, until (end of a running ban or 0), strikes
      */
-    private function bannedAccountOptionList(): array
+    private function search(bool $account, string $q): array
     {
-        $db = $this->db;
-        $ORDER2 = ($this->state->requestQuery['order2'] ?? '') == 'id' ? "id" : "accountname";
-
-        $html = '';
-        $count = 0;
-        $accountListBan = $db->fetchAll(
-            $db->qb()
-                ->select('`accountname`', '`id`')
-                ->from($db->table('ACCOUNTS'))
-                ->where("`bana` = '1'")
-                ->orderBy($ORDER2, 'ASC'),
-        );
-        foreach ($accountListBan as $account) {
-            $html .= '<option value="' . $account['id'] . '">' . GameEscaping::escape((string) $account['accountname'], 'UTF-8') . '&nbsp;&nbsp;(ID:&nbsp;' . $account['id'] . ')</option>';
-            $count++;
-        }
-        return [$html, $count];
-    }
-
-    /**
-     * Assigns the ban form variables (title, current reason and end of a running ban) for a player or an account.
-     *
-     * @param array<string, mixed>  $row       the USERS/ACCOUNTS row joined with the ban record (theme, longer, banaday)
-     * @param mixed  $id        selected id (assigned as `$idKey`)
-     * @param string $idKey     template variable of the id: `user_id` or `account_id`
-     */
-    private function assignBanPanel(array $row, mixed $id, string $name, string $idKey, bool $perma, bool $vacation): void
-    {
-        $LNG = $this->state->LNG;
-
-        if ($row['banaday'] <= $this->state->runtime->timestamp) {
-            $title = $LNG['bo_bbb_title_1'];
-            $changedate = $LNG['bo_bbb_title_2'];
-            $changedate_advert = '';
-            $reas = '';
-            $timesus = '';
+        $like = '%' . addcslashes($q, '%_\\') . '%';
+        $params = [
+            ':like'  => $like,
+            ':id'    => ctype_digit($q) ? (int) $q : 0,
+            ':level' => $this->state->USER['authlevel'],
+        ];
+        if ($account) {
+            $sql = 'SELECT `id`, `accountname` AS `name`, `banaday` FROM %%ACCOUNTS%% WHERE `id` != 1 AND `authlevel` <= :level AND (`accountname` LIKE :like OR `id` = :id) ORDER BY `accountname` LIMIT ' . self::LIST_LIMIT . ';';
         } else {
-            $title = $LNG['bo_bbb_title_3'];
-            $changedate = $LNG['bo_bbb_title_6'];
-            $changedate_advert = $LNG['bo_bbb_title_4'];
-            $reas = $row['theme'];
-            $timesus
-                = '<div class="field-row"><span class="field-label">' . $LNG['bo_bbb_title_5'] . '</span>'
-                . '<div class="field-control"><strong>' . date($LNG['php_tdformat'], $row['longer']) . '</strong></div></div>';
+            $sql = 'SELECT `id`, `username` AS `name`, `banaday` FROM %%USERS%% WHERE `id` != 1 AND `authlevel` <= :level AND `universe` = :universe AND (`username` LIKE :like OR `id` = :id) ORDER BY `username` LIMIT ' . self::LIST_LIMIT . ';';
+            $params[':universe'] = $this->universe()->getEmulated();
         }
 
-        $this->assign([
-            $idKey              => $id,
-            'name'              => $name,
-            'bantitle'          => $title,
-            'changedate'        => $changedate,
-            'reas'              => $reas,
-            'changedate_advert' => $changedate_advert,
-            'timesus'           => new Markup($timesus, 'UTF-8'),
-            'perma'             => $perma,
-            'vacation'          => $vacation,
-        ]);
+        return $this->decorateTargets($this->db->select($sql, $params), $account);
     }
 
-    /** Does the request carry one of the ban form actions (panel, ban, unban)? */
+    /**
+     * The targets with a running ban (newest end first).
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function bannedList(bool $account): array
+    {
+        $now = $this->state->runtime->timestamp;
+        $sql = $account
+            ? 'SELECT `id`, `accountname` AS `name`, `banaday` FROM %%ACCOUNTS%% WHERE `bana` = 1 AND `banaday` > :now ORDER BY `banaday` DESC LIMIT ' . self::LIST_LIMIT . ';'
+            : 'SELECT `id`, `username` AS `name`, `banaday` FROM %%USERS%% WHERE `bana` = 1 AND `banaday` > :now AND `universe` = :universe ORDER BY `banaday` DESC LIMIT ' . self::LIST_LIMIT . ';';
+        $params = $account ? [':now' => $now] : [
+            ':now'      => $now,
+            ':universe' => $this->universe()->getEmulated(),
+        ];
+
+        return $this->decorateTargets($this->db->select($sql, $params), $account);
+    }
+
+    /**
+     * Adds the readable end of a running ban and the strike count to search and list rows.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return list<array<string, mixed>>
+     */
+    private function decorateTargets(array $rows, bool $account): array
+    {
+        $strikes = $account ? [] : $this->sanctionHistory()->strikesFor(array_map('intval', array_column($rows, 'id')));
+        foreach ($rows as &$row) {
+            $banned = (int) $row['banaday'] > $this->state->runtime->timestamp;
+            $row['banned'] = $banned;
+            $row['until'] = $banned ? $this->when((int) $row['banaday']) : '';
+            $row['strikes'] = (int) ($strikes[$row['id']] ?? 0);
+        }
+
+        return $rows;
+    }
+
+    /** A time for the admin: formatted in his timezone, "permanent" for the never-ending marker. */
+    private function when(int $time): string
+    {
+        $LNG = $this->state->LNG;
+
+        return $time >= Sanction::PERMANENT ? $LNG['san_notice_permanent'] : $this->viewHelpers()->formatDate($LNG['php_tdformat'], $time, $this->state->USER['timezone']);
+    }
+
+    /**
+     * Data of the sanction form: target, running ban (reason and end), strikes and the history of the target.
+     *
+     * @param array<string, mixed> $target player or account row
+     * @return array<string, mixed>
+     */
+    private function sanctionForm(array $target, bool $account, bool $change): array
+    {
+        $now = $this->state->runtime->timestamp;
+        $running = $this->runningBan($account, (int) $target['id']);
+        $changing = $change && $running !== null;
+
+        return [
+            'id'      => (int) $target['id'],
+            'name'    => $target['username'],
+            'account' => $account,
+            'running' => $running === null ? null : [
+                'reason' => $running['theme'],
+                'until'  => $this->when((int) $running['longer']),
+            ],
+            'reason'   => $changing ? $running['theme'] : '',
+            'perma'    => $changing && (int) $running['longer'] >= Sanction::PERMANENT,
+            'vacation' => $account ? true : ($changing ? (int) ($target['urlaubs_modus'] ?? 0) === 1 : true),
+            'strikes'  => $account ? 0 : $this->sanctionHistory()->strikes((int) $target['id']),
+            'history'  => $account ? $this->accountHistory((int) $target['id']) : $this->playerHistory((int) $target['id']),
+            'now'      => $now,
+        ];
+    }
+
+    /**
+     * The running ban record of a player or account that ends last.
+     *
+     * @return array<string, mixed>|null theme, longer
+     */
+    private function runningBan(bool $account, int $id): ?array
+    {
+        $sql = $account
+            ? 'SELECT `theme`, `longer` FROM %%ACCOUNTS_BANNED%% WHERE `account_id` = :id AND `longer` > :now ORDER BY `longer` DESC, `id` DESC LIMIT 1;'
+            : 'SELECT `theme`, `longer` FROM %%USERS_BANNED%% WHERE `user_id` = :id AND `longer` > :now ORDER BY `longer` DESC, `id` DESC LIMIT 1;';
+        $row = $this->db->selectSingle($sql, [
+            ':id'  => $id,
+            ':now' => $this->state->runtime->timestamp,
+        ]);
+
+        return empty($row) ? null : $row;
+    }
+
+    /**
+     * The sanction history of a player prepared for the table: staff see the internal note and the author.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function playerHistory(int $userId): array
+    {
+        return $this->sanctionHistory()->forAdmin($userId, fn(int $time): string => $this->when($time));
+    }
+    /**
+     * The account-level bans of an account (ACCOUNTS_BANNED), newest first, in the same shape as playerHistory().
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function accountHistory(int $accountId): array
+    {
+        $now = $this->state->runtime->timestamp;
+        $rows = [];
+        foreach ($this->db->select('SELECT * FROM %%ACCOUNTS_BANNED%% WHERE `account_id` = :id ORDER BY `time` DESC, `id` DESC;', [':id' => $accountId]) as $row) {
+            $rows[] = [
+                'id'       => (int) $row['id'],
+                'type'     => Sanction::BAN,
+                'category' => '',
+                'reason'   => $row['theme'],
+                'note'     => '',
+                'author'   => $row['author'],
+                'created'  => $this->when((int) $row['time']),
+                'until'    => $this->when((int) $row['longer']),
+                'running'  => (int) $row['longer'] > $now,
+                'lifted'   => '',
+                'appeal'   => 0,
+            ];
+        }
+
+        return $rows;
+    }
+
+    /** Does the request carry one of the sanction form actions (panel, issue, lift)? */
     private function isBanPost(): bool
     {
         $post = $this->state->requestPost;
@@ -371,7 +302,7 @@ class BanController extends AbstractAdminController
         return isset($post['panel']) || isset($post['panel_change']) || isset($post['bannow']) || isset($post['unban_id']);
     }
 
-    /** May the acting admin ban/unban the account: every player of it must be one they may act on (never themselves, user 1 or an equal/higher level). */
+    /** May the acting admin sanction the account: every player of it must be one they may act on (never themselves, user 1 or an equal/higher level). */
     private function mayActOnAccount(int $accountId): bool
     {
         $users = $this->db->select('SELECT `user_id` FROM %%ACCOUNTS_TO_USERS%% WHERE `account_id` = :id;', [':id' => $accountId]);
@@ -385,279 +316,131 @@ class BanController extends AbstractAdminController
     }
 
     /**
-     * Reads the posted ban form: target id, name, reason and the resulting end timestamp (permanent = 2147483647; else
-     * now + the posted days/hours/minutes/seconds plus the rest of a still running, non-permanent ban).
+     * Reads the posted sanction form: type, category, public reason, internal note and the end timestamp (permanent =
+     * 2147483647; else now + the posted days/hours/minutes/seconds; a ban also gets the rest of a still running,
+     * non-permanent ban added = extension). Warnings have no end.
      *
-     * @param array<string, mixed> $row the current ban row of the target (longer, banaday)
-     * @return array{id: mixed, name: string, reason: string, until: int, admin: string}
+     * @param int $runningUntil end of the running ban of the target (0 = none)
+     * @return array{type: string, category: string, reason: string, note: string, until: ?int}
      */
-    private function readBanForm(array $row): array
+    private function readSanctionForm(int $runningUntil): array
     {
-        $id = $row['id'];
-        $Name = $this->input()->string('ban_name', '', true);
-        $reas = $this->input()->string('why', '', true);
-        $days = $this->input()->int('days');
-        $hour = $this->input()->int('hour');
-        $mins = $this->input()->int('mins');
-        $secs = $this->input()->int('secs');
-        $BanTime = $days * 86400 + $hour * 3600 + $mins * 60 + $secs;
-
-        if ($row['longer'] > $this->state->runtime->timestamp && $row['banaday'] != 2147483647) {
-            $BanTime += ($row['longer'] - $this->state->runtime->timestamp);
+        $type = $this->input()->string('type', Sanction::BAN);
+        $type = in_array($type, Sanction::TYPES, true) ? $type : Sanction::BAN;
+        $now = $this->state->runtime->timestamp;
+        $time = $this->input()->int('days') * 86400 + $this->input()->int('hour') * 3600 + $this->input()->int('mins') * 60 + $this->input()->int('secs');
+        if ($type === Sanction::BAN && $runningUntil > $now && $runningUntil < Sanction::PERMANENT) {
+            $time += $runningUntil - $now;
         }
-
-        if (isset($this->state->requestPost['permanent'])) {
-            $BannedUntil = 2147483647;
-        } else {
-            $BannedUntil = ($BanTime + $this->state->runtime->timestamp) < $this->state->runtime->timestamp ? $this->state->runtime->timestamp : $this->state->runtime->timestamp + $BanTime;
-        }
+        $until = match (true) {
+            $type === Sanction::WARNING                   => null,
+            isset($this->state->requestPost['permanent']) => Sanction::PERMANENT,
+            default                                       => $now + max(0, $time),
+        };
 
         return [
-            'id'     => $id,
-            'name'   => $Name,
-            'reason' => $reas,
-            'until'  => $BannedUntil,
-            'admin'  => $this->state->USER['username'],
+            'type'     => $type,
+            'category' => $this->input()->string('category', 'other'),
+            'reason'   => $this->input()->string('why', '', true),
+            'note'     => $this->input()->string('internal_note', '', true),
+            'until'    => $until,
         ];
     }
 
-    /**
-     * Bans one player: updates or inserts the USERS_BANNED record, sets the `bana`/`banaday` flags and optionally puts
-     * the player in vacation mode (`vacat`). Answers with a confirmation message.
-     *
-     * @param array<mixed> $bannedUser
-     */
-    private function banPlayer(array $bannedUser): Response
+    /** A sanction with an end needs a duration or "permanent". */
+    private function durationMissing(array $form): bool
     {
-        $db = $this->db;
+        return $form['until'] !== null && $form['until'] <= $this->state->runtime->timestamp;
+    }
+
+    /**
+     * Issues the posted sanction against a player: ban (with optional vacation mode), warning, restriction or chat mute.
+     *
+     * @param array<string, mixed> $player the player row
+     */
+    private function issuePlayerSanction(array $player): Response
+    {
         $LNG = $this->state->LNG;
-        $form = $this->readBanForm($bannedUser);
-        $id = $form['id'];
-        $Name = $form['name'];
-        $reas = $form['reason'];
-        $admin = $form['admin'];
-        $BannedUntil = $form['until'];
-        $mail = ""; //$ACCOUNT['email'];
+        $form = $this->readSanctionForm((int) $player['banaday']);
+        if ($this->durationMissing($form)) {
+            return $this->messageResponse($LNG['san_error_duration'], $this->router->generate('admin_ban_players'));
+        }
 
-        $this->storeUserBanRecord($bannedUser, $id, $Name, $reas, $admin, $BannedUntil, $mail);
-
-        $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
-                    WHERE `id` = :user_id AND `universe` = :universe;";
-        $db->update($sql, [
-            ':bannedUntil' => $BannedUntil,
-            ':user_id'     => $id,
-            ':universe'    => $this->universe()->getEmulated(),
-        ]);
-        if (isset($this->state->requestPost['vacat'])) {
+        $this->sanctions()->issue(
+            (int) $player['id'],
+            $form['type'],
+            $form['category'],
+            $form['reason'],
+            $form['note'],
+            $form['until'],
+            (string) $this->state->USER['username'],
+        );
+        if ($form['type'] === Sanction::BAN && isset($this->state->requestPost['vacat'])) {
             $planetDummy = [];
-            $this->vacationMode()->enable_vmode($bannedUser, $planetDummy, true);
+            $this->vacationMode()->enable_vmode($player, $planetDummy, true);
         }
-        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::BAN, (int) $id, [
-            'name'     => $Name,
-            'until'    => $BannedUntil,
-            'vacation' => isset($this->state->requestPost['vacat']),
-        ], $reas);
 
-        return $this->messageResponse($LNG['bo_the_player'] . $Name . $LNG['bo_banned'], $this->router->generate('admin_ban_show'));
+        return $this->messageResponse($LNG->format('san_issued', $LNG['san_type_' . $form['type']], $player['username']), $this->router->generate('admin_ban_show'));
     }
 
     /**
-     * Updates the running USERS_BANNED record of a player or inserts a new one.
+     * Issues the posted sanction against an account: only bans are possible (the account's players get the same ban as
+     * sanction rows); all_universes decides between "account and all its players" and "its players of this universe".
      *
-     * @param array<mixed> $bannedUser the player row joined with its ban (banaday)
+     * @param array<string, mixed> $account the account row (`username` = account name)
      */
-    private function storeUserBanRecord(array $bannedUser, mixed $id, mixed $Name, mixed $reas, mixed $admin, mixed $BannedUntil, string $mail): void
+    private function issueAccountSanction(array $account): Response
     {
-        $db = $this->db;
-
-        if ($bannedUser['banaday'] > $this->state->runtime->timestamp) {
-            $sql = "UPDATE %%USERS_BANNED%% SET `theme` = :reas, `time` = :time, 
-                        `longer` = :longer, `author` = :author, `email` = :mail
-                        WHERE `user_id` = :user_id AND `universe` = :universe;";
-            $db->update($sql, [
-                ':reas'     => $reas,
-                ':time'     => $this->state->runtime->timestamp,
-                ':longer'   => $BannedUntil,
-                ':author'   => $admin,
-                ':mail'     => $mail,
-                ':user_id'  => $id,
-                ':universe' => $this->universe()->getEmulated(),
-            ]);
-        } else {
-            $sql = "INSERT INTO %%USERS_BANNED%% SET `user_id` = :user_id, `who` = :name, `theme` = :reas, `time` = :time, 
-                        `longer` = :longer, `author` = :author, `universe` = :universe, `email` = :mail;";
-            $db->insert($sql, [
-                ':user_id'  => $id,
-                ':name'     => $Name,
-                ':reas'     => $reas,
-                ':time'     => $this->state->runtime->timestamp,
-                ':longer'   => $BannedUntil,
-                ':author'   => $admin,
-                ':universe' => $this->universe()->getEmulated(),
-                ':mail'     => $mail,
-            ]);
-        }
-    }
-
-    /**
-     * Bans a login account and every player linked to it (ACCOUNTS_BANNED + one USERS_BANNED record per player of the
-     * emulated universe, flags on both tables, optional vacation mode per player). Ends with a confirmation message.
-     *
-     * @param array<mixed> $bannedAccount
-     */
-    private function banAccount(array $bannedAccount): Response
-    {
-        $db = $this->db;
         $LNG = $this->state->LNG;
-        $form = $this->readBanForm($bannedAccount);
-        $id = $form['id'];
-        $Name = $form['name'];
-        $reas = $form['reason'];
-        $admin = $form['admin'];
-        $BannedUntil = $form['until'];
-        $mail = "";//$ACCOUNT['email'];
-
-        $sql = "SELECT au.user_id AS id, u.username, u.universe 
-                    FROM %%ACCOUNTS_TO_USERS%% au 
-                    JOIN %%USERS%% u ON u.`id` = au.`user_id` 
-                    WHERE au.`account_id` = :account_id;";
-        $users = $db->select($sql, [':account_id' => $id]);
-
-        $this->storeAccountBanRecords($bannedAccount, $users, $id, $Name, $reas, $admin, $BannedUntil, $mail);
-
-        $this->flagBannedAccount($id, $users, $BannedUntil);
-        $this->sessions()->revokeAccountSessions((int) $id);
-        $this->adminAudit()->record(\App\Game\Admin\AdminAudit::BAN_ACCOUNT, null, [
-            'account' => (int) $id,
-            'name'    => $Name,
-            'until'   => $BannedUntil,
-            'players' => array_map('intval', array_column($users, 'id')),
-        ], $reas);
-
-        return $this->messageResponse($LNG['bo_the_player'] . $Name . $LNG['bo_banned'], $this->router->generate('admin_ban_show'));
-    }
-
-    /**
-     * Writes the ban records of an account ban: update of the running ban or insert of a new one in ACCOUNTS_BANNED and
-     * one USERS_BANNED record per linked player of the emulated universe.
-     *
-     * @param array<mixed> $bannedAccount the account row joined with its ban (banaday)
-     * @param array<mixed> $users linked players (id, username)
-     */
-    private function storeAccountBanRecords(array $bannedAccount, array $users, mixed $id, mixed $Name, mixed $reas, mixed $admin, mixed $BannedUntil, string $mail): void
-    {
-        $db = $this->db;
-
-        if ($bannedAccount['banaday'] > $this->state->runtime->timestamp) {
-            $sql = "UPDATE %%ACCOUNTS_BANNED%% SET `theme` = :reas, `time` = :time, 
-                        `longer` = :longer, `author` = :author, `email` = :mail
-                        WHERE account_id = :account_id;";
-            $db->update($sql, [
-                ':reas'       => $reas,
-                ':time'       => $this->state->runtime->timestamp,
-                ':longer'     => $BannedUntil,
-                ':author'     => $admin,
-                ':mail'       => $mail,
-                ':account_id' => $id,
-            ]);
-
-            $this->updateLinkedUserBans($users, $reas, $admin, $BannedUntil, $mail);
-        } else {
-            $sql = "INSERT INTO %%ACCOUNTS_BANNED%% SET `account_id` = :account_id, `who` = :name, `theme` = :reas, `time` = :time, 
-                        `longer` = :longer, `author` = :author, `email` = :mail;";
-            $db->insert($sql, [
-                ':account_id' => $id,
-                ':name'       => $Name,
-                ':reas'       => $reas,
-                ':time'       => $this->state->runtime->timestamp,
-                ':longer'     => $BannedUntil,
-                ':author'     => $admin,
-                ':mail'       => $mail,
-            ]);
-
-            $this->insertLinkedUserBans($users, $reas, $admin, $BannedUntil, $mail);
+        $form = $this->readSanctionForm((int) $account['banaday']);
+        if ($this->durationMissing($form)) {
+            return $this->messageResponse($LNG['san_error_duration'], $this->router->generate('admin_ban_accounts'));
         }
-    }
 
-    /**
-     * Updates the running USERS_BANNED record of every linked player.
-     *
-     * @param array<mixed> $users linked players (id, universe)
-     */
-    private function updateLinkedUserBans(array $users, mixed $reas, mixed $admin, mixed $BannedUntil, string $mail): void
-    {
-        $db = $this->db;
-
-        foreach ($users as $user) {
-            $sql = "UPDATE %%USERS_BANNED%% SET `theme` = :reas, `time` = :time, 
-                        `longer` = :longer, `author` = :author, `email` = :mail
-                        WHERE `user_id` = :user_id AND `universe` = :universe;";
-            $db->update($sql, [
-                ':reas'     => $reas,
-                ':time'     => $this->state->runtime->timestamp,
-                ':longer'   => $BannedUntil,
-                ':author'   => $admin,
-                ':mail'     => $mail,
-                ':user_id'  => $user['id'],
-                ':universe' => $user['universe'],
-            ]);
-        }
-    }
-
-    /**
-     * Inserts a new USERS_BANNED record for every linked player.
-     *
-     * @param array<mixed> $users linked players (id, username, universe)
-     */
-    private function insertLinkedUserBans(array $users, mixed $reas, mixed $admin, mixed $BannedUntil, string $mail): void
-    {
-        $db = $this->db;
-
-        foreach ($users as $user) {
-            $sql = "INSERT INTO %%USERS_BANNED%% SET `user_id` = :user_id, `who` = :name, `theme` = :reas, `time` = :time, 
-                        `longer` = :longer, `author` = :author, `universe` = :universe, `email` = :mail;";
-            $db->insert($sql, [
-                ':user_id'  => $user['id'],
-                ':name'     => $user['username'],
-                ':reas'     => $reas,
-                ':time'     => $this->state->runtime->timestamp,
-                ':longer'   => $BannedUntil,
-                ':author'   => $admin,
-                ':universe' => $user['universe'],
-                ':mail'     => $mail,
-            ]);
-        }
-    }
-
-    /**
-     * Sets the `bana`/`banaday` flags on the account and its players and, with `vacat`, puts each player in vacation
-     * mode.
-     *
-     * @param array<mixed> $users linked players (id, username)
-     */
-    private function flagBannedAccount(mixed $id, array $users, mixed $BannedUntil): void
-    {
-        $db = $this->db;
-
-        $sql = "UPDATE %%ACCOUNTS%% SET `bana` = 1, `banaday` = :bannedUntil 
-                    WHERE `id` = :account_id;";
-        $db->update($sql, [
-            ':bannedUntil' => $BannedUntil,
-            ':account_id'  => $id,
-        ]);
-
-        foreach ($users as $user) {
-            $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
-                        WHERE `id` = :user_id AND `universe` = :universe;";
-            $db->update($sql, [
-                ':bannedUntil' => $BannedUntil,
-                ':user_id'     => $user['id'],
-                ':universe'    => $user['universe'],
-            ]);
-            if (isset($this->state->requestPost['vacat'])) {
+        $users = $this->sanctions()->banAccount(
+            (int) $account['id'],
+            $form['category'],
+            $form['reason'],
+            $form['note'],
+            $form['until'],
+            (string) $this->state->USER['username'],
+            isset($this->state->requestPost['all_universes']),
+            (int) $this->universe()->getEmulated(),
+        );
+        if (isset($this->state->requestPost['vacat'])) {
+            foreach ($users as $user) {
                 $planetDummy = [];
                 $this->vacationMode()->enable_vmode($user, $planetDummy, true);
             }
         }
+        $this->sessions()->revokeAccountSessions((int) $account['id']);
+
+        return $this->messageResponse($LNG['bo_the_player'] . $account['username'] . $LNG['bo_banned'], $this->router->generate('admin_ban_show'));
+    }
+
+    /**
+     * Lifts the running bans of the player (they end now and stay in the history) and answers with a confirmation message.
+     *
+     * @param array<string, mixed> $player the player row
+     */
+    private function liftPlayerBan(array $player): Response
+    {
+        $LNG = $this->state->LNG;
+        $this->sanctions()->unbanPlayer((int) $player['id'], (string) $this->state->USER['username']);
+
+        return $this->messageResponse($LNG['bo_the_player2'] . $player['username'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
+    }
+
+    /**
+     * Lifts the running bans of the account and of the players that were banned with it.
+     *
+     * @param array<string, mixed> $account the account row (`username` = account name)
+     */
+    private function liftAccountBan(array $account): Response
+    {
+        $LNG = $this->state->LNG;
+        $this->sanctions()->unbanAccount((int) $account['id'], (string) $this->state->USER['username']);
+
+        return $this->messageResponse($LNG['bo_the_player2'] . $account['username'] . $LNG['bo_unbanned'], $this->router->generate('admin_ban_show'));
     }
 }

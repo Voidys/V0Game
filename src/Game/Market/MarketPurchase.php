@@ -49,13 +49,9 @@ class MarketPurchase
 
         $this->lockBuyer();
 
-        $vmode = $this->rules->checkVmode();
-        if (!$vmode['buyable']) {
-            return $vmode['reason'];
-        }
-        $checkResult = $this->rules->checkSlots($this->state->USER);
-        if ($checkResult['result'] < 0) {
-            return $checkResult['message'];
+        $buyerRefusal = $this->buyerRefusal();
+        if ($buyerRefusal !== null) {
+            return $buyerRefusal;
         }
 
         $fleetResult = $this->loadOffer($FleetID);
@@ -92,6 +88,26 @@ class MarketPurchase
         $LC = $fleetArray[202] ?? 0;
         $HC = $fleetArray[203] ?? 0;
         return $LNG->format('market_p_msg_sent', $LC, $HC);
+    }
+
+    /**
+     * Why the buyer may not buy at all: a trade restriction (sanction), vacation mode or no free fleet slot.
+     *
+     * @return string|null the translated refusal, null when the buyer may go on
+     */
+    private function buyerRefusal(): ?string
+    {
+        $restricted = $this->sanctionGuard()->refusal((int) $this->state->USER['id'], \App\Game\Sanctions\Sanction::RESTRICT_TRADE);
+        if ($restricted !== null) {
+            return $restricted;
+        }
+        $vmode = $this->rules->checkVmode();
+        if (!$vmode['buyable']) {
+            return $vmode['reason'];
+        }
+        $checkResult = $this->rules->checkSlots($this->state->USER);
+
+        return $checkResult['result'] < 0 ? $checkResult['message'] : null;
     }
 
     /**

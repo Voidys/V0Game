@@ -1,45 +1,86 @@
-{# shared by BanPageUser / BanPageAccount: expects ban = {mode, id, nameLabel, list, listBan, total, totalLabel, bannedLabel} #}
-{% import 'admin/AdminPicker.macros.html.twig' as picker %}
+{# shared by BanPageUser / BanPageAccount: expects ban = {mode, q}, results, banned (target rows), form (sanction form or null), types, categories #}
 {% set banRoute = ban.mode == 'user' ? 'admin_ban_players' : 'admin_ban_accounts' %}
+{% set isAccount = ban.mode == 'account' %}
 <div class="stack">
   <nav class="tabs tabs--scroll">
-    <a href="{{ path('admin_ban_accounts') }}"{% if ban.mode == 'account' %} aria-current="page"{% endif %}>{{ icon('id-card') }}{{ LNG.adm_ban_accounts }}</a>
-    <a href="{{ path('admin_ban_players') }}"{% if ban.mode == 'user' %} aria-current="page"{% endif %}>{{ icon('user') }}{{ LNG.adm_ban_users }}</a>
+    <a href="{{ path('admin_ban_accounts') }}"{% if isAccount %} aria-current="page"{% endif %}>{{ icon('id-card') }}{{ LNG.adm_ban_accounts }}</a>
+    <a href="{{ path('admin_ban_players') }}"{% if not isAccount %} aria-current="page"{% endif %}>{{ icon('user') }}{{ LNG.adm_ban_users }}</a>
   </nav>
 
-  {% if name is defined and name is not null %}
-    <form action="" method="post" name="countt" class="card card--danger" data-track-dirty>
-      <input type="hidden" name="ban_id" value="{{ ban.id }}">
+  {% if form %}
+    <form action="{{ path(banRoute) }}" method="post" class="card card--danger" data-track-dirty data-sanction-form>
+      <input type="hidden" name="ban_id" value="{{ form.id }}">
       <header class="card__head">
-        <h2 class="card__title">{{ icon('ban') }}{{ bantitle|striptags }}: {{ name }}</h2>
-        {% if changedate_advert %}<div class="card__actions"><span class="badge badge--danger">{{ LNG.bo_characters_suus }}</span></div>{% endif %}
+        <h2 class="card__title">{{ icon('ban') }}{{ LNG.san_form_title }}: {{ form.name }}</h2>
+        <div class="card__actions">
+          {% if form.running %}<span class="badge badge--danger">{{ LNG.bo_characters_suus }}</span>{% endif %}
+          {% if not isAccount %}<span class="badge {{ form.strikes ? 'badge--warn' : 'badge--muted' }}">{{ LNG.san_strikes }}: {{ form.strikes }}</span>{% endif %}
+        </div>
       </header>
       <div class="card__body form-grid">
+        {% if form.running %}
+          <div class="field-row">
+            <span class="field-label">{{ LNG.san_running_ban }}</span>
+            <div class="field-control"><strong>{{ form.running.until }}</strong> · {{ form.running.reason }}</div>
+            <div class="field-help">{{ LNG.bo_bbb_title_4 }}</div>
+          </div>
+        {% endif %}
         <div class="field-row">
-          <label for="ban-name">{{ ban.nameLabel }}</label>
-          <div class="field-control"><input id="ban-name" name="ban_name" type="text" value="{{ name }}" readonly></div>
+          <label for="san-type">{{ LNG.san_type }}</label>
+          <div class="field-control">
+            <select id="san-type" name="type" {% if isAccount %}disabled{% endif %}>
+              {% for type in types %}
+                {% if not isAccount or type == 'ban' %}<option value="{{ type }}"{% if type == 'ban' %} selected{% endif %}>{{ LNG['san_type_' ~ type] }}</option>{% endif %}
+              {% endfor %}
+            </select>
+            {% if isAccount %}<input type="hidden" name="type" value="ban">{% endif %}
+          </div>
         </div>
         <div class="field-row">
-          <label for="ban-why">{{ LNG.bo_reason }}</label>
+          <label for="san-category">{{ LNG.san_category }}</label>
           <div class="field-control">
-            <textarea id="ban-why" name="why" maxlength="500" rows="5" data-count-chars="#result2" data-count-max="500">{{ reas }}</textarea>
+            <select id="san-category" name="category" data-sanction-category="#ban-why">
+              {% for category in categories %}
+                <option value="{{ category }}" data-template="{{ LNG['san_tpl_' ~ category] }}"{% if category == 'other' %} selected{% endif %}>{{ LNG['san_cat_' ~ category] }}</option>
+              {% endfor %}
+            </select>
           </div>
-          <div class="field-help">{{ LNG.bo_characters_1 }}: <span id="result2">{{ 500 - (reas|length) }}</span></div>
+          <div class="field-help">{{ LNG.san_category_help }}</div>
         </div>
-        {{ timesus }}
         <div class="field-row">
-          <span class="field-label">{{ changedate }}</span>
+          <label for="ban-why">{{ LNG.san_public_reason }}</label>
           <div class="field-control">
-            <label class="check"><input name="permanent" type="checkbox"{% if perma %} checked="checked"{% endif %}>{{ LNG.bo_permanent }}</label>
+            <textarea id="ban-why" name="why" maxlength="500" rows="5" data-count-chars="#result2" data-count-max="500">{{ form.reason }}</textarea>
           </div>
-          {% if changedate_advert %}<div class="field-help">{{ LNG.bo_bbb_title_4 }}</div>{% endif %}
+          <div class="field-help">{{ LNG.san_public_reason_help }} {{ LNG.bo_characters_1 }}: <span id="result2">{{ 500 - (form.reason|length) }}</span></div>
+        </div>
+        <div class="field-row">
+          <label for="san-note">{{ LNG.san_internal_note }}</label>
+          <div class="field-control"><textarea id="san-note" name="internal_note" maxlength="1000" rows="3"></textarea></div>
+          <div class="field-help">{{ LNG.san_internal_note_help }}</div>
+        </div>
+        <div class="field-row">
+          <span class="field-label">{{ LNG.san_duration }}</span>
+          <div class="field-control">
+            <label class="check"><input name="permanent" type="checkbox"{% if form.perma %} checked="checked"{% endif %}>{{ LNG.bo_permanent }}</label>
+          </div>
+          <div class="field-help">{{ LNG.san_duration_help }}</div>
         </div>
         <div class="field-row">
           <span class="field-label">{{ LNG.bo_vacaations }}</span>
           <div class="field-control">
-            <label class="check"><input name="vacat" type="checkbox"{% if vacation %} checked="checked"{% endif %}>{{ LNG.bo_vacation_mode }}</label>
+            <label class="check"><input name="vacat" type="checkbox"{% if form.vacation %} checked="checked"{% endif %}>{{ LNG.bo_vacation_mode }}</label>
           </div>
         </div>
+        {% if isAccount %}
+          <div class="field-row">
+            <span class="field-label">{{ LNG.san_all_universes }}</span>
+            <div class="field-control">
+              <label class="check"><input name="all_universes" type="checkbox" checked="checked">{{ LNG.san_all_universes_label }}</label>
+            </div>
+            <div class="field-help">{{ LNG.san_all_universes_help }}</div>
+          </div>
+        {% endif %}
       </div>
       <div class="card__body">
         <h3 class="field-label">{{ LNG.adm_ban_duration }}</h3>
@@ -51,53 +92,87 @@
         </div>
       </div>
       <footer class="card__foot">
-        <button type="submit" name="bannow" value="{{ LNG.button_submit }}" class="btn--danger" data-confirm-danger data-confirm="">{{ icon('ban') }}{{ LNG.bo_ban }}</button>
-        <button type="submit" name="cancel" value="{{ LNG.button_cancel }}" formnovalidate>{{ LNG.button_cancel }}</button>
+        <button type="submit" name="bannow" value="1" class="btn--danger" data-confirm-danger data-confirm="">{{ icon('ban') }}{{ LNG.san_issue }}</button>
+        <a class="btn" href="{{ path(banRoute) }}">{{ LNG.button_cancel }}</a>
       </footer>
     </form>
+
+    <section class="card">
+      <header class="card__head"><h2 class="card__title">{{ icon('history') }}{{ LNG.san_history }}</h2></header>
+      <div class="card__body">
+        {% include 'admin/SanctionHistory.html.twig' with {history: form.history} only %}
+      </div>
+    </section>
   {% endif %}
 
   <div class="cols">
-    <form action="" method="POST" name="{{ ban.mode == 'user' ? 'users' : 'account' }}" class="card">
-      <header class="card__head">
-        <h2 class="card__title">{{ icon('ban') }}{{ LNG.bo_ban_player }}</h2>
-        <div class="card__actions small">
-          <a href="{{ path(banRoute) }}">{{ LNG.bo_order_username|trim('[] ') }}</a>
-          <a href="{{ path(banRoute, {order: 'id'}) }}">{{ LNG.bo_order_id|trim('[] ') }}</a>
-          <a href="{{ path(banRoute, {view: 'bana'}) }}">{{ LNG.bo_order_banned|trim('[] ') }}</a>
+    <section class="card">
+      <header class="card__head"><h2 class="card__title">{{ icon('search') }}{{ LNG.san_search_title }}</h2></header>
+      <form action="{{ path(banRoute) }}" method="get" class="card__body stack">
+        <div class="field-control">
+          <input type="search" name="q" value="{{ ban.q }}" placeholder="{{ isAccount ? LNG.san_search_account : LNG.san_search_player }}" aria-label="{{ LNG.san_search_title }}" autocomplete="off" autofocus>
+          <button type="submit" class="btn--primary">{{ icon('search') }}{{ LNG.san_search_button }}</button>
         </div>
-      </header>
-      <div class="card__body stack">
-        {{ picker.filter('ban_id', LNG.button_filter) }}
-        <select name="ban_id" size="14">
-          {{ ban.list }}
-        </select>
-      </div>
-      <footer class="card__foot">
-        <button type="submit" name="panel" value="{{ LNG.bo_ban }}" class="btn--primary">{{ icon('ban') }}{{ LNG.bo_ban }}</button>
-        <span class="muted small">{{ ban.totalLabel }}<strong>{{ ban.total }}</strong></span>
-      </footer>
-    </form>
+      </form>
+      {% if ban.q %}
+        <form action="{{ path(banRoute) }}" method="post" class="card__body">
+          <input type="hidden" name="panel" value="1">
+          {% if results %}
+            <div class="table-wrap">
+              <table class="data data--compact">
+                <thead><tr><th class="num">{{ LNG.san_col_id }}</th><th>{{ LNG.san_col_name }}</th><th>{{ LNG.san_col_state }}</th><th></th></tr></thead>
+                <tbody>
+                  {% for row in results %}
+                  <tr>
+                    <td class="num">{{ row.id }}</td>
+                    <td>{{ row.name }}</td>
+                    <td>
+                      {% if row.banned %}<span class="badge badge--danger">{{ LNG.bo_characters_suus }} · {{ row.until }}</span>{% endif %}
+                      {% if row.strikes %}<span class="badge badge--warn">{{ LNG.san_strikes }}: {{ row.strikes }}</span>{% endif %}
+                    </td>
+                    <td class="num"><button type="submit" name="ban_id" value="{{ row.id }}" class="btn--primary">{{ icon('ban') }}{{ LNG.san_open_form }}</button></td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="empty empty--inline">{{ icon('search') }}<p>{{ LNG.san_search_none }}</p></div>
+          {% endif %}
+        </form>
+      {% endif %}
+    </section>
 
-    <form action="" method="POST" name="{{ ban.mode }}ban" class="card">
+    <section class="card">
       <header class="card__head">
         <h2 class="card__title">{{ icon('shield-check') }}{{ LNG.bo_unban_player }}</h2>
-        <div class="card__actions small">
-          <a href="{{ path(banRoute) }}">{{ LNG.bo_order_username|trim('[] ') }}</a>
-          <a href="{{ path(banRoute, {order2: 'id'}) }}">{{ LNG.bo_order_id|trim('[] ') }}</a>
-        </div>
+        <div class="card__actions"><span class="badge badge--muted">{{ banned|length }}</span></div>
       </header>
-      <div class="card__body stack">
-        {{ picker.filter('unban_id', LNG.button_filter) }}
-        <select name="unban_id" size="14">
-          {{ ban.listBan }}
-        </select>
-      </div>
-      <footer class="card__foot">
-        <button type="submit" value="{{ LNG.bo_unban }}" data-confirm-danger data-confirm="">{{ icon('shield-check') }}{{ LNG.bo_unban }}</button>
-        <button type="submit" name="panel_change" value="{{ LNG.bo_ban_change }}">{{ icon('pencil') }}{{ LNG.bo_ban_change }}</button>
-        <span class="muted small">{{ ban.bannedLabel }}<strong>{{ ban.bancount }}</strong></span>
-      </footer>
-    </form>
+      <form action="{{ path(banRoute) }}" method="post" class="card__body">
+        {% if banned %}
+          <div class="table-wrap">
+            <table class="data data--compact">
+              <thead><tr><th class="num">{{ LNG.san_col_id }}</th><th>{{ LNG.san_col_name }}</th><th>{{ LNG.san_col_until }}</th><th></th></tr></thead>
+              <tbody>
+                {% for row in banned %}
+                <tr>
+                  <td class="num">{{ row.id }}</td>
+                  <td>{{ row.name }}</td>
+                  <td class="nowrap">{{ row.until }}</td>
+                  <td class="num">
+                    <button type="submit" name="panel_change" value="{{ row.id }}">{{ icon('pencil') }}{{ LNG.bo_ban_change }}</button>
+                    <button type="submit" name="unban_id" value="{{ row.id }}" data-confirm-danger data-confirm="">{{ icon('shield-check') }}{{ LNG.bo_unban }}</button>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty empty--inline">{{ icon('shield-check') }}<p>{{ LNG.san_none_banned }}</p></div>
+        {% endif %}
+      </form>
+    </section>
   </div>
 </div>
+<script type="module" src="./scripts/admin/pages/sanction.js?v={{ asset_version }}"></script>

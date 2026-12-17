@@ -97,6 +97,30 @@ trait GameUtilities
         return $this->gameUtility(\App\Game\Admin\AdminAudit::class);
     }
 
+    /** issues and lifts sanctions (warnings, bans, restrictions) */
+    protected function sanctions(): \App\Game\Sanctions\SanctionService
+    {
+        return $this->gameUtility(\App\Game\Sanctions\SanctionService::class);
+    }
+
+    /** per request lookup of the running restrictions of a player */
+    protected function sanctionGuard(): \App\Game\Sanctions\SanctionGuard
+    {
+        return $this->gameUtility(\App\Game\Sanctions\SanctionGuard::class);
+    }
+
+    /** sanction history and strikes of a player */
+    protected function sanctionHistory(): \App\Game\Sanctions\SanctionHistory
+    {
+        return $this->gameUtility(\App\Game\Sanctions\SanctionHistory::class);
+    }
+
+    /** appeal tickets of sanctions */
+    protected function sanctionAppeals(): \App\Game\Sanctions\SanctionAppeals
+    {
+        return $this->gameUtility(\App\Game\Sanctions\SanctionAppeals::class);
+    }
+
     protected function playerDeletion(): \App\Game\Core\Player\PlayerDeletion
     {
         return $this->gameUtility(\App\Game\Core\Player\PlayerDeletion::class);

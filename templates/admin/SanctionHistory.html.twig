@@ -1,0 +1,32 @@
+{# shared by the sanction form and the account data page: expects history = rows of BanController::playerHistory() (id, type, category, reason, note, author, created, until, running, lifted, appeal) #}
+{% if history %}
+  <div class="table-wrap">
+    <table class="data data--compact">
+      <thead><tr>
+        <th>{{ LNG.san_col_created }}</th><th>{{ LNG.san_col_type }}</th><th>{{ LNG.san_col_category }}</th><th>{{ LNG.san_col_until }}</th>
+        <th>{{ LNG.san_col_reason }}</th><th>{{ LNG.san_col_note }}</th><th>{{ LNG.san_col_author }}</th><th>{{ LNG.san_col_state }}</th>
+      </tr></thead>
+      <tbody>
+        {% for row in history %}
+        <tr>
+          <td class="nowrap">{{ row.created }}</td>
+          <td>{{ LNG['san_type_' ~ row.type] }}</td>
+          <td>{{ row.category ? LNG['san_cat_' ~ row.category] : '-' }}</td>
+          <td class="nowrap">{{ row.until ?: '-' }}</td>
+          <td>{{ row.reason }}</td>
+          <td class="muted small">{{ row.note }}</td>
+          <td>{{ row.author }}</td>
+          <td>
+            {% if row.lifted %}<span class="badge badge--muted">{{ LNG.san_state_lifted }}</span> <span class="small">{{ row.lifted }}</span>
+            {% elseif row.running %}<span class="badge badge--danger">{{ LNG.san_state_running }}</span>
+            {% else %}<span class="badge badge--muted">{{ LNG.san_state_ended }}</span>{% endif %}
+            {% if row.appeal %}<a class="badge badge--warn" href="{{ path('admin_support_view', {id: row.appeal}) }}">{{ LNG.san_appeal_ticket }} #{{ row.appeal }}</a>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty empty--inline">{{ icon('shield-check') }}<p>{{ LNG.san_history_empty }}</p></div>
+{% endif %}

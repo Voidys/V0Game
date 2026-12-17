@@ -1,0 +1,45 @@
+{% import '_macros/ui.html.twig' as ui %}
+{% extends layout_template %}
+{% block title %}{{ LNG.san_appeal_title }}{{ parent() }}{% endblock %}
+{% block pagehead %}
+{{ ui.page_head(LNG.san_appeal_title, 'life-buoy', LNG['san_type_' ~ sanction.type] ~ ' #' ~ sanction.id) }}
+{% endblock %}
+{% block content %}
+<div class="stack form-page">
+<section class="panel">
+	{{ ui.panel_head(LNG.san_appeal_sanction) }}
+	<table class="form-table">
+		<tr><td>{{ LNG.san_col_type }}</td><td>{{ LNG['san_type_' ~ sanction.type] }}</td></tr>
+		<tr><td>{{ LNG.san_col_category }}</td><td>{{ LNG['san_cat_' ~ sanction.category] }}</td></tr>
+		<tr><td>{{ LNG.san_col_reason }}</td><td>{{ sanction.reason ?: LNG.san_no_reason }}</td></tr>
+		<tr><td>{{ LNG.san_col_created }}</td><td>{{ sanction.created }}</td></tr>
+		{% if sanction.until %}<tr><td>{{ LNG.san_col_until }}</td><td>{{ sanction.until }}</td></tr>{% endif %}
+	</table>
+</section>
+{% for answer in answers %}
+<section class="panel">
+	<header class="panel__head"><h2>{{ answer.ownerName }}</h2><time class="mono">{{ answer.time }}</time></header>
+	<div class="panel__body">{{ answer.message|nl2br }}</div>
+</section>
+{% endfor %}
+{% if closed %}
+<section class="panel"><div class="panel__body">{{ LNG.san_appeal_closed }}</div></section>
+{% else %}
+<form action="{{ path('game_appeal_send', {id: sanction.id}) }}" method="post">
+<section class="panel">
+	{{ ui.panel_head(hasTicket ? LNG.ti_answer : LNG.san_appeal_title) }}
+	<div class="panel__body"><p>{{ hasTicket ? LNG.san_appeal_reply_hint : LNG.san_appeal_intro }}</p></div>
+	<table class="form-table">
+		<tr>
+			<td><label for="message">{{ LNG.ti_message }}</label></td>
+			<td><textarea required id="message" name="message" class="ticket-message"></textarea></td>
+		</tr>
+		<tr>
+			<td colspan="2" class="form-actions"><input type="submit" value="{{ hasTicket ? LNG.ti_submit : LNG.san_appeal_submit }}"></td>
+		</tr>
+	</table>
+</section>
+</form>
+{% endif %}
+</div>
+{% endblock %}

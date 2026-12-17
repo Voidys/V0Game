@@ -26,6 +26,7 @@ use App\Game\Core\MarketManager;
 use App\Game\Messages\MessageComposer;
 use App\Game\Messages\MessageListing;
 use App\Game\Messages\MessageMailbox;
+use App\Game\Sanctions\Sanction;
 
 /**
  * Message center: category list, paged message list (grouped, favourites, search), mark/delete actions, and the write and forward popups.
@@ -154,6 +155,10 @@ class MessagesController extends AbstractGameController
             return $this->jsonResponse($LNG['mg_error']);
         }
 
+        if (($restricted = $this->sanctionGuard()->refusal((int) $this->state->USER['id'], Sanction::RESTRICT_MESSAGES)) !== null) {
+            return $this->jsonResponse($restricted);
+        }
+
         if (!$this->rateLimits->allowPrivateMessage((int) $this->state->USER['id'])) {
             return $this->jsonResponse($LNG['mg_rate_limited']);
         }
@@ -196,6 +201,9 @@ class MessagesController extends AbstractGameController
         }
         if ($composer->textTooLong((string) $text)) {
             return $this->jsonResponse(sprintf($LNG['mg_text_too_long'], MessageComposer::MAX_TEXT_LENGTH));
+        }
+        if (($restricted = $this->sanctionGuard()->refusal((int) $this->state->USER['id'], Sanction::RESTRICT_MESSAGES)) !== null) {
+            return $this->jsonResponse($restricted);
         }
         if (!$this->rateLimits->allowPrivateMessage((int) $this->state->USER['id'])) {
             return $this->jsonResponse($LNG['mg_rate_limited']);

@@ -98,6 +98,7 @@ $dbTableNames = [
     'SYSTEM'                    => $prefix . 'system',
     'SCHEDULED_ANNOUNCEMENTS'   => $prefix . 'scheduled_announcements',
     'UNI_HEALTH_DAILY'          => $prefix . 'uni_health_daily',
+    'SANCTIONS'                 => $prefix . 'sanctions',
     'TICKETS'                   => $prefix . 'ticket',
     'TICKETS_ANSWER'            => $prefix . 'ticket_answer',
     'TICKETS_CATEGORY'          => $prefix . 'ticket_category',

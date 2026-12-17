@@ -20,6 +20,7 @@ namespace App\Controller\Admin;
 use App\Game\Enum\PlanetType;
 use App\Routing\GameRoute;
 use App\Game\Core\Universe;
+use App\Game\Sanctions\Sanction;
 use Symfony\Component\HttpFoundation\Response;
 use App\Twig\GameEscaping;
 use Twig\Markup;
@@ -200,8 +201,9 @@ class AccountDataController extends AbstractAdminController
         if ($UserQuery['bana'] != 0) {
             $mas = 1;
 
+            // the ban that runs longest (a player has one record per ban and extension)
             $sql = "SELECT `theme`, `time`, `longer`, `author` FROM %%USERS_BANNED%%
-            WHERE `user_id` = :user_id;";
+            WHERE `user_id` = :user_id ORDER BY `longer` DESC, `id` DESC LIMIT 1;";
             $BannedQuery = $db->selectSingle($sql, [
                 ':user_id' => $id,
             ]);
@@ -218,6 +220,11 @@ class AccountDataController extends AbstractAdminController
             'sus_longer' => $sus_longer,
             'sus_reason' => $sus_reason,
             'sus_author' => $sus_author,
+            // the complete sanction history (every ban, extension, warning and restriction) and the strike count
+            'sanctionHistory' => $this->sanctionHistory()->forAdmin((int) $id, fn(int $time): string => $time >= Sanction::PERMANENT
+                ? $LNG['san_notice_permanent']
+                : $this->viewHelpers()->formatDate($LNG['php_tdformat'], $time, $this->state->USER['timezone'])),
+            'sanctionStrikes' => $this->sanctionHistory()->strikes((int) $id),
         ];
     }
 

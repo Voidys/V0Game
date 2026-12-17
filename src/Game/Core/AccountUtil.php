@@ -393,12 +393,13 @@ class AccountUtil
             ':mail'     => $mail,
         ]);
 
-        $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil 
+        $sql = "UPDATE %%USERS%% SET `bana` = 1, `banaday` = :bannedUntil
             WHERE `id` = :user_id AND `universe` = :universe;";
         $db->update($sql, [
             ':bannedUntil' => $banTime,
             ':user_id'     => $user['id'],
             ':universe'    => $user['universe'],
         ]);
+        $this->sanctions()->recordBanHistory((int) $user['id'], (int) $user['universe'], $banReason, $admin, $banTime);
     }
 }

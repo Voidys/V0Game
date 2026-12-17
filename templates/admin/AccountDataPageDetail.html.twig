@@ -73,6 +73,16 @@
     </section>
   {% endif %}
 
+  <section class="card">
+    <header class="card__head">
+      <h2 class="card__title">{{ icon('history') }}{{ LNG.san_history }}</h2>
+      <div class="card__actions"><span class="badge {{ sanctionStrikes ? 'badge--warn' : 'badge--muted' }}">{{ LNG.san_strikes }}: {{ sanctionStrikes }}</span></div>
+    </header>
+    <div class="card__body">
+      {% include 'admin/SanctionHistory.html.twig' with {history: sanctionHistory} only %}
+    </div>
+  </section>
+
   <div class="cols">
     <section class="card">
       <header class="card__head">

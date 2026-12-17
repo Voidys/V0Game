@@ -971,10 +971,12 @@ CREATE TABLE `%PREFIX%ticket` (
   `subject` varchar(255) NOT NULL,
   `status` tinyint(1) unsigned NOT NULL DEFAULT '0',
   `assigned_to` int(10) unsigned NULL DEFAULT NULL,
+  `sanction_id` int(10) unsigned NULL DEFAULT NULL,
   `time` int(10) unsigned NOT NULL,
   PRIMARY KEY (`ticketID`),
   KEY `ownerID` (`ownerID`),
   KEY `assigned_to` (`assigned_to`),
+  UNIQUE KEY `sanction_id` (`sanction_id`),
   KEY `universe` (`universe`,`status`)
 ) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -2570,3 +2572,23 @@ CREATE TABLE IF NOT EXISTS `%PREFIX%battle_pair_log` (
   KEY `universe_time` (`universe`, `time`),
   KEY `pair` (`attacker`, `defender`, `time`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `%PREFIX%sanctions` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `universe` tinyint(3) unsigned NOT NULL,
+  `user_id` int(10) unsigned NOT NULL,
+  `account_id` int(10) unsigned NULL DEFAULT NULL,
+  `type` varchar(24) NOT NULL,
+  `category` varchar(16) NOT NULL DEFAULT 'other',
+  `public_reason` varchar(500) NOT NULL DEFAULT '',
+  `internal_note` varchar(1000) NOT NULL DEFAULT '',
+  `author` varchar(64) NOT NULL DEFAULT '',
+  `created` int(10) unsigned NOT NULL,
+  `ends` int(10) unsigned NULL DEFAULT NULL,
+  `lifted_at` int(10) unsigned NULL DEFAULT NULL,
+  `lifted_by` varchar(64) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `user_type` (`user_id`, `type`, `ends`),
+  KEY `account_id` (`account_id`),
+  KEY `universe` (`universe`, `created`)
+) ENGINE = InnoDB DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

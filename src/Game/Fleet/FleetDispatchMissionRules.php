@@ -46,6 +46,26 @@ trait FleetDispatchMissionRules
         }
         $this->checkHostileRules();
         $this->checkHoldRules();
+        $this->checkSanctionRestrictions();
+    }
+
+    /** Sanctions: a trade restriction blocks market offers (mission Trade), a transport restriction blocks transports, holds and transfers to other players. */
+    private function checkSanctionRestrictions(): void
+    {
+        $userId = (int) $this->state->USER['id'];
+        $type = null;
+        if ($this->targetMission == Mission::Trade->value) {
+            $type = \App\Game\Sanctions\Sanction::RESTRICT_TRADE;
+        } elseif (
+            in_array($this->targetMission, [Mission::Transport->value, Mission::Hold->value, Mission::Transfer->value])
+            && (int) ($this->targetPlayerData['id'] ?? 0) !== $userId
+        ) {
+            $type = \App\Game\Sanctions\Sanction::RESTRICT_TRANSPORT;
+        }
+        $refusal = $type === null ? null : $this->sanctionGuard()->refusal($userId, $type);
+        if ($refusal !== null) {
+            $this->refuse($refusal, 'game_fleet_table_show');
+        }
     }
 
     /** Hold and transfer need the same alliance or a buddy; hold is limited by the number of fleets and players already holding at the target. */

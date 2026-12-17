@@ -324,7 +324,8 @@ final class GameBootstrap
         $reason = null;
         $banned = $this->state->USER['bana'] == 1;
         if ($banned) {
-            $sql = 'SELECT theme FROM %%USERS_BANNED%% WHERE user_id = :user_id';
+            // the longest running record counts (a re-ban or extension adds a record, nothing is overwritten)
+            $sql = 'SELECT theme FROM %%USERS_BANNED%% WHERE user_id = :user_id ORDER BY longer DESC, id DESC LIMIT 1';
             $reason = $db->selectSingle($sql, [
                 ':user_id' => $this->state->USER['id'],
             ], 'theme');
@@ -335,13 +336,13 @@ final class GameBootstrap
             if ($accountRow !== null && (int) $accountRow['bana'] === 1 && (int) $accountRow['banaday'] > $this->state->runtime->timestamp) {
                 $banned = true;
                 $banUntil = (int) $accountRow['banaday'];
-                $reason = $db->selectSingle('SELECT `theme` FROM %%ACCOUNTS_BANNED%% WHERE `account_id` = :accountId;', [':accountId' => $accountRow['id']], 'theme');
+                $reason = $db->selectSingle('SELECT `theme` FROM %%ACCOUNTS_BANNED%% WHERE `account_id` = :accountId ORDER BY `longer` DESC, `id` DESC LIMIT 1;', [':accountId' => $accountRow['id']], 'theme');
                 if ($reason === false) {
                     $reason = null;
                 }
             } elseif ($accountRow === null) {
                 $account = $db->selectSingle(
-                    'SELECT a.`banaday`, b.`theme` FROM %%ACCOUNTS%% a LEFT JOIN %%ACCOUNTS_BANNED%% b ON b.`account_id` = a.`id` WHERE a.`id` = :accountId AND a.`bana` = 1 AND a.`banaday` > :now;',
+                    'SELECT a.`banaday`, b.`theme` FROM %%ACCOUNTS%% a LEFT JOIN %%ACCOUNTS_BANNED%% b ON b.`account_id` = a.`id` WHERE a.`id` = :accountId AND a.`bana` = 1 AND a.`banaday` > :now ORDER BY b.`longer` DESC, b.`id` DESC LIMIT 1;',
                     [
                         ':accountId' => $this->auth->accountId(),
                         ':now'       => $this->state->runtime->timestamp,
@@ -355,13 +356,29 @@ final class GameBootstrap
             }
         }
 
+        // a banned player may still open the appeal page of his sanction (one appeal ticket per sanction)
+        if ($banned && $this->state->request?->attributes->get('_page') === 'appeal') {
+            return;
+        }
         if ($banned) {
             $this->completeLeanData();
-            (new ShowErrorPage())->withGameServices($this->db, $this->configs, $this->state)->showError("<font size=\"6px\">" . $LNG['css_account_banned_message'] . "</font><br><br>"
+            (new ShowErrorPage())->withGameServices($this->db, $this->configs, $this->state)->showError(new \Twig\Markup("<font size=\"6px\">" . $LNG['css_account_banned_message'] . "</font><br><br>"
             . $this->bannedExpireText($LNG, $this->viewHelpers()->formatDate($LNG['php_tdformat'], $banUntil, $this->state->USER['timezone']), $config->forum_url) . "<br><br>"
             . $LNG->format('css_account_banned_reason', $reason) . "<br><br>"
-            . $LNG['css_goto_homeside'], false);
+            . $this->bannedAppealLink($LNG) . $LNG['css_goto_homeside'], 'UTF-8'), false);
         }
+    }
+
+    /** "Appeal against this ban" link of the ban screen (empty when the running ban has no sanction record). */
+    private function bannedAppealLink(Language $LNG): string
+    {
+        $id = $this->db->selectSingle(
+            'SELECT `id` FROM %%SANCTIONS%% WHERE `user_id` = :user AND `type` = \'ban\' AND `lifted_at` IS NULL AND `ends` > :now ORDER BY `ends` DESC, `id` DESC LIMIT 1;',
+            [':user' => $this->state->USER['id'], ':now' => $this->state->runtime->timestamp],
+            'id',
+        );
+
+        return $id ? '<a href="./game/appeal/' . (int) $id . '">' . $LNG['san_appeal_link'] . '</a><br><br>' : '';
     }
 
     /**
@@ -484,7 +501,7 @@ final class GameBootstrap
         $this->state->ACCOUNT['signalColors'] = $this->playerLookup()->player_signal_colors();
         $this->state->ACCOUNT['colors'] = $this->playerLookup()->player_colors();
         if ($this->state->ACCOUNT['bana'] == 1) {
-            $sql = 'SELECT theme FROM %%ACCOUNTS_BANNED%% WHERE id = :account_id';
+            $sql = 'SELECT theme FROM %%ACCOUNTS_BANNED%% WHERE account_id = :account_id ORDER BY longer DESC, id DESC LIMIT 1';
             $reason = $db->selectSingle($sql, [
                 ':account_id' => $this->state->ACCOUNT['id'],
             ], 'theme');
