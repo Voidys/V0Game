@@ -81,6 +81,7 @@ final class PlayerDeletionCoverageTest extends GameTestCase
         'abuse_reviews'           => ['user_a', 'user_b'],
         'chat_messages'           => ['user_id'],
         'vote_log'                => ['user_id'],
+        'expedition_log'          => ['user_id'],
         'fleet_templates'         => ['user_id'],
         'notification_watch'      => ['user_id'],
         'bot_relations'           => ['player_id', 'bot_id'],

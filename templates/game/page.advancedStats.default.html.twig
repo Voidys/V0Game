@@ -1,4 +1,5 @@
 {% import '_macros/ui.html.twig' as ui -%}
+{% import 'game/macros.battlestats.html.twig' as bs -%}
 {% extends layout_template %}
 {% block title %}{{ LNG.advancedStats }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.advancedStats, 'activity', LNG.as_intro) }}{% endblock %}
@@ -41,6 +42,84 @@
   </div>
 </section>
 {% endif %}
+<section class="panel" id="my-battles">
+  {{ ui.panel_head(LNG.dw_battles_title) }}
+  <div class="panel__body stack">
+    <p class="hint">{{ LNG.dw_battles_intro }}</p>
+    {% if battles.total > 0 %}
+      {{ bs.weekly(battles.weeks, battles.max, LNG) }}
+      <h3 class="bs-subhead">{{ LNG.dw_battles_recent }}</h3>
+      <div class="table-scroll">
+        <table class="data bs-battles table--stack">
+          <thead>
+            <tr>
+              <th>{{ LNG.dw_battles_col_date }}</th>
+              <th>{{ LNG.dw_battles_col_opponent }}</th>
+              <th>{{ LNG.dw_battles_col_result }}</th>
+              <th class="num">{{ LNG.dw_battles_col_own }}</th>
+              <th class="num">{{ LNG.dw_battles_col_enemy }}</th>
+              <th class="num">{{ LNG.dw_battles_col_loot }}</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for battle in battles.recent %}
+            <tr>
+              <td class="cell-title"><a href="{{ path('game_raport_show', {raport: battle.rid}) }}">{{ battle.date }}</a></td>
+              <td data-label="{{ LNG.dw_battles_col_opponent|e('html_attr') }}">{{ battle.opponent ?: LNG.dw_battles_npc }}</td>
+              <td data-label="{{ LNG.dw_battles_col_result|e('html_attr') }}"><span class="tag {{ battle.result == 'win' ? 'tag--pos' : (battle.result == 'loss' ? 'tag--neg' : 'tag--warn') }}">{{ LNG['dw_battles_' ~ battle.result] }}</span></td>
+              <td class="num" data-label="{{ LNG.dw_battles_col_own|e('html_attr') }}">{{ pretty_number(battle.own) }}</td>
+              <td class="num" data-label="{{ LNG.dw_battles_col_enemy|e('html_attr') }}">{{ pretty_number(battle.enemy) }}</td>
+              <td class="num" data-label="{{ LNG.dw_battles_col_loot|e('html_attr') }}">{{ pretty_number(battle.loot) }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty">{{ LNG.dw_battles_none }}</p>
+    {% endif %}
+  </div>
+</section>
+<section class="panel" id="my-expeditions">
+  {{ ui.panel_head(LNG.dw_expo_title) }}
+  <div class="panel__body stack">
+    <p class="hint">{{ LNG.dw_expo_intro }}</p>
+    {% if expeditions.count > 0 %}
+      <p class="as-tile__meta">{{ LNG.format('dw_expo_runs', expeditions.count) }} &middot; {{ LNG.tech[901] }} <b class="mono">{{ pretty_number(expeditions.totals.metal) }}</b> &middot; {{ LNG.tech[902] }} <b class="mono">{{ pretty_number(expeditions.totals.crystal) }}</b> &middot; {{ LNG.tech[903] }} <b class="mono">{{ pretty_number(expeditions.totals.deuterium) }}</b> &middot; {{ LNG.dw_expo_col_ships }} <b class="mono">{{ expeditions.totals.ships > 0 ? '+' : '' }}{{ pretty_number(expeditions.totals.ships) }}</b></p>
+      {{ bs.distribution(expeditions.outcomes, LNG) }}
+      <div class="table-scroll">
+        <table class="data bs-expeditions table--stack">
+          <thead>
+            <tr>
+              <th>{{ LNG.dw_expo_col_date }}</th>
+              <th>{{ LNG.dw_expo_col_outcome }}</th>
+              <th>{{ LNG.dw_expo_col_size }}</th>
+              <th class="num">{{ LNG.tech[901] }}</th>
+              <th class="num">{{ LNG.tech[902] }}</th>
+              <th class="num">{{ LNG.tech[903] }}</th>
+              <th class="num">{{ LNG.dw_expo_col_ships }}</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for run in expeditions.recent %}
+            <tr>
+              <td class="cell-title">{{ run.date }}</td>
+              <td data-label="{{ LNG.dw_expo_col_outcome|e('html_attr') }}"><span class="bs-outcome"><span class="as-dot bs-seg--{{ run.outcome }}" aria-hidden="true"></span>{{ LNG['dw_expo_outcome_' ~ run.outcome] }}</span></td>
+              <td data-label="{{ LNG.dw_expo_col_size|e('html_attr') }}">{{ LNG['dw_expo_size_' ~ run.sizeClass] }}</td>
+              <td class="num" data-label="{{ LNG.tech[901]|e('html_attr') }}">{{ pretty_number(run.metal) }}</td>
+              <td class="num" data-label="{{ LNG.tech[902]|e('html_attr') }}">{{ pretty_number(run.crystal) }}</td>
+              <td class="num" data-label="{{ LNG.tech[903]|e('html_attr') }}">{{ pretty_number(run.deuterium) }}</td>
+              <td data-label="{{ LNG.dw_expo_col_ships|e('html_attr') }}" class="num {{ run.ships > 0 ? 'colorPositive' : (run.ships < 0 ? 'colorNegative' : '') }}">{{ run.ships > 0 ? '+' : '' }}{{ pretty_number(run.ships) }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty">{{ LNG.dw_expo_none }}</p>
+    {% endif %}
+  </div>
+</section>
 {% set groups = [
   {key: 'expo', label: LNG.expedition, rows: expo},
   {key: 'build', label: LNG.build, rows: build},

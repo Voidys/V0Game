@@ -50,6 +50,7 @@ class DailyCronjob extends AbstractCronjobTask
         $this->eraseIPAdresses();
         $this->purgeDevices();
         $this->purgeVoteLog();
+        $this->purgeExpeditionLog();
         $this->purgeChat();
         $this->purgeRetention();
         $this->cleanAccountsValid();
@@ -106,6 +107,14 @@ class DailyCronjob extends AbstractCronjobTask
     public function purgeVoteLog(): void
     {
         (new \App\Community\VoteSites($this->db))->purge($this->state->runtime->timestamp);
+    }
+
+    /**
+     * Privacy: deletes the own expedition log rows (outcome, yield per run) older than 30 days.
+     */
+    public function purgeExpeditionLog(): void
+    {
+        (new \App\Game\Missions\Expedition\ExpeditionLog($this->db))->purge($this->state->runtime->timestamp);
     }
 
     /**

@@ -27,6 +27,8 @@ use App\Game\Engagement\Relics\RelicDrops;
 use App\Game\Engagement\Stories\ExpeditionStories;
 use App\Game\Missions\Expedition\ExpeditionCombatEvent;
 use App\Game\Missions\Expedition\ExpeditionContext;
+use App\Game\Missions\Expedition\ExpeditionFleetValue;
+use App\Game\Missions\Expedition\ExpeditionLog;
 use App\Game\Missions\Expedition\ExpeditionResourceEvent;
 use App\Game\Missions\Expedition\ExpeditionShipEvent;
 use App\Game\Missions\Expedition\ExpeditionSize;
@@ -301,6 +303,7 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $fleetArray = $this->fleetFunctions()->unserialize($this->_fleet['ships']);
 
         $Message = $this->reportHeader();
+        $logBefore = $this->expeditionSnapshot();
 
         // an active expedition story (map content) that ends here replaces the card draw
         $stories = new ExpeditionStories($this->db, $this->configs, $this->state);
@@ -338,8 +341,58 @@ class MissionCaseExpedition extends MissionFunctions implements MissionInterface
         $Message .= $this->optionalReportLines($stories, $story === null && $eventType !== 'BlackHole');
 
         $this->sendReport($Message);
+        $this->recordExpeditionOutcome($logBefore, $eventType);
         $this->setState(FLEET_RETURN);
         $this->SaveFleet();
+    }
+
+    /**
+     * The fleet's cargo, ship count and size class before the event, for the own expedition log.
+     *
+     * @return array{metal: float, crystal: float, deuterium: float, ships: int, class: int}
+     */
+    private function expeditionSnapshot(): array
+    {
+        $points = 0.0;
+        $reference = 0.0;
+        $this->achievementGuard()->run(function () use (&$points, &$reference): void {
+            $points = (float) (new ExpeditionFleetValue($this->db, $this->configs, $this->state))->pointsAndCapacity($this->_fleet)[0];
+            $reference = (float) $this->fleetFunctions()->calculateMaxFactor($this->_fleet['universe']);
+        });
+
+        return [
+            'metal'     => (float) $this->_fleet['resource_metal'],
+            'crystal'   => (float) $this->_fleet['resource_crystal'],
+            'deuterium' => (float) $this->_fleet['resource_deuterium'],
+            'ships'     => (int) $this->_fleet['ship_amount'],
+            'class'     => ExpeditionLog::sizeClass($points, $reference),
+        ];
+    }
+
+    /**
+     * Writes the resolved expedition (outcome, resources and ships gained or lost against the snapshot) to the owner's
+     * expedition log. Only records, never changes the outcome; guarded so a log problem cannot break the expedition.
+     *
+     * @param array{metal: float, crystal: float, deuterium: float, ships: int, class: int} $before
+     */
+    private function recordExpeditionOutcome(array $before, string $eventType): void
+    {
+        $this->achievementGuard()->run(function () use ($before, $eventType): void {
+            $ships = $this->kill == 1 ? -$before['ships'] : (int) $this->_fleet['ship_amount'] - $before['ships'];
+            (new ExpeditionLog($this->db))->record(
+                (int) $this->_fleet['owner'],
+                (int) $this->_fleet['universe'],
+                (int) $this->_fleet['stay_time'],
+                ExpeditionLog::outcomeOf($eventType),
+                [
+                    'metal'     => (float) $this->_fleet['resource_metal'] - $before['metal'],
+                    'crystal'   => (float) $this->_fleet['resource_crystal'] - $before['crystal'],
+                    'deuterium' => (float) $this->_fleet['resource_deuterium'] - $before['deuterium'],
+                ],
+                $ships,
+                $before['class'],
+            );
+        });
     }
 
     /** Sends the expedition report to the owner and counts the expedition in the advanced stats and the engagement hook. */

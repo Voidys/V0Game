@@ -14,6 +14,8 @@
 namespace App\Controller\Game;
 
 use App\Game\AdvancedStats\AdvancedStatsHandler;
+use App\Game\Core\PlayerBattleSummary;
+use App\Game\Missions\Expedition\ExpeditionLog;
 use App\Routing\GameRoute;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -62,8 +64,57 @@ class AdvancedStatsController extends AbstractGameController
 
         return $this->render(
             'game/page.advancedStats.default.html.twig',
-            $this->groupStats($advancedStats, $statsHandler) + ['summary' => $this->summary($advancedStats, $statsHandler)],
+            $this->groupStats($advancedStats, $statsHandler) + [
+                'summary'     => $this->summary($advancedStats, $statsHandler),
+                'battles'     => $this->battles(),
+                'expeditions' => $this->expeditions(),
+            ],
         );
+    }
+
+    /**
+     * "My battles" (own combat reports of the last eight weeks): weekly sums for the chart and the newest battles with dates
+     * in the player's time zone.
+     *
+     * @return array<string, mixed>
+     */
+    private function battles(): array
+    {
+        $now = $this->state->runtime->timestamp;
+        $summary = (new PlayerBattleSummary($this->db))->summary((int) $this->state->USER['id'], $now);
+        foreach ($summary['weeks'] as &$week) {
+            $week['label'] = $this->date('php_dateformat', $week['start']);
+        }
+        unset($week);
+        foreach ($summary['recent'] as &$battle) {
+            $battle['date'] = $this->viewHelpers()->formatDate('d.m. H:i', $battle['time'], $this->state->USER['timezone']);
+        }
+        unset($battle);
+
+        return $summary;
+    }
+
+    /**
+     * The player's expedition log of the last 30 days (outcome distribution, totals, newest runs) with dates in the player's
+     * time zone.
+     *
+     * @return array<string, mixed>
+     */
+    private function expeditions(): array
+    {
+        $summary = (new ExpeditionLog($this->db))->summary((int) $this->state->USER['id'], $this->state->runtime->timestamp);
+        foreach ($summary['recent'] as &$run) {
+            $run['date'] = $this->viewHelpers()->formatDate('d.m. H:i', $run['time'], $this->state->USER['timezone']);
+        }
+        unset($run);
+
+        return $summary;
+    }
+
+    /** A timestamp formatted with a language date format key in the player's time zone. */
+    private function date(string $formatKey, int $time): string
+    {
+        return $this->viewHelpers()->formatDate($this->state->LNG[$formatKey], $time, $this->state->USER['timezone']);
     }
 
     /**

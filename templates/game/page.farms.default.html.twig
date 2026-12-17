@@ -13,13 +13,13 @@
 </form>
 <section class="panel panel--flush">
 	{% if rows %}
-	{% set columns = {coords: LNG.farm_col_coords, player: LNG.farm_col_player, state: LNG.farm_col_state, age: LNG.farm_col_age, loot: LNG.farm_col_loot, defense: LNG.farm_col_defense, fleet: LNG.farm_col_fleet, cargos: LNG.farm_col_cargos, distance: LNG.fl_distance} %}
+	{% set columns = {coords: LNG.farm_col_coords, player: LNG.farm_col_player, state: LNG.farm_col_state, age: LNG.farm_col_age, loot: LNG.farm_col_loot, yield: LNG.dw_farm_col_yield, defense: LNG.farm_col_defense, fleet: LNG.farm_col_fleet, cargos: LNG.farm_col_cargos, distance: LNG.fl_distance} %}
 	<div class="table-scroll">
 	<table class="data">
 		<thead>
 			<tr>
 				{% for key, label in columns %}
-				<th{% if key in ['loot', 'defense', 'fleet', 'cargos', 'distance', 'age'] %} class="num"{% endif %}{% if sort == key %} aria-sort="{{ dir == 'asc' ? 'ascending' : 'descending' }}"{% endif %}>
+				<th{% if key in ['loot', 'yield', 'defense', 'fleet', 'cargos', 'distance', 'age'] %} class="num"{% endif %}{% if sort == key %} aria-sort="{{ dir == 'asc' ? 'ascending' : 'descending' }}"{% endif %}>
 					<a href="{{ path('game_farms_show', {sort: key, dir: (sort == key and dir == 'desc') ? 'asc' : 'desc', inactive: filter.inactive ? 1 : null, max_defense: filter.max_defense ?: null, max_age: filter.max_age ?: null}) }}">{{ label }}{% if sort == key %} {{ dir == 'asc' ? '&#9650;'|raw : '&#9660;'|raw }}{% endif %}</a>
 				</th>
 				{% endfor %}
@@ -42,6 +42,7 @@
 				<td>{% if row.state == 'i' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_seven }}">{{ LNG.gl_short_inactive }}</span>{% elseif row.state == 'I' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_twentyeight }}">{{ LNG.gl_short_long_inactive }}</span>{% endif %}</td>
 				<td class="num">{% if row.age >= 86400 %}{{ row.age // 86400 }}d {% endif %}{{ (row.age % 86400) // 3600 }}h {{ (row.age % 3600) // 60 }}m</td>
 				<td class="num" title="{{ LNG.tech[901] }} {{ pretty_number(row.loot.metal) }} / {{ LNG.tech[902] }} {{ pretty_number(row.loot.crystal) }} / {{ LNG.tech[903] }} {{ pretty_number(row.loot.deuterium) }}">{{ pretty_number(row.lootTotal) }}</td>
+				<td class="num farm-yield">{% if row.yield %}<span class="farm-yield__value {{ row.yield.net > 0 ? 'colorPositive' : (row.yield.net < 0 ? 'colorNegative' : 'colorNeutral') }}" title="{{ LNG.format('dw_farm_yield_title', row.yield.raids, pretty_number(row.yield.loot), pretty_number(row.yield.fuel)) }}">{{ row.yield.net > 0 ? '+' : '' }}{{ pretty_number(row.yield.net) }}</span><span class="farm-yield__bar{{ row.yield.net < 0 ? ' farm-yield__bar--neg' : '' }}" aria-hidden="true"><span style="width: {{ row.yield.bar }}%"></span></span>{% else %}<span class="muted" title="{{ LNG.dw_farm_yield_none }}">&ndash;</span>{% endif %}</td>
 				<td class="num">{{ pretty_number(row.defenseValue) }}</td>
 				<td class="num">{{ pretty_number(row.fleetValue) }}</td>
 				<td class="num" title="{{ pretty_number(row.small) }} {{ LNG.spy_small_transporter }}">{{ pretty_number(row.large) }}</td>

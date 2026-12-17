@@ -277,4 +277,10 @@
   .fleet-result__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block-start: var(--space-3); }
   .fleet-result__actions .btn { display: inline-flex; align-items: center; gap: var(--space-1); text-decoration: none; }
   .fleet-result__actions .inline-form { display: inline-flex; margin: 0; }
+
+  /* farm list: yield of the last 30 days per target (dw_ package) */
+  .farm-yield__value { display: block; white-space: nowrap; }
+  .farm-yield__bar { display: block; inline-size: 100%; min-inline-size: 3rem; block-size: 0.25rem; margin-block-start: 2px; overflow: hidden; border-radius: 999px; background: color-mix(in oklab, var(--c-border) 55%, transparent); }
+  .farm-yield__bar > span { display: block; block-size: 100%; background: var(--c-positive); }
+  .farm-yield__bar--neg > span { background: var(--c-negative); }
 }

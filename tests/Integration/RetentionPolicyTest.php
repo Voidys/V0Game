@@ -226,7 +226,7 @@ final class RetentionPolicyTest extends GameTestCase
             $rows[$row['key']] = $row;
         }
 
-        $this->assertSame(['multi', 'analytics', 'reviews_dismissed', 'reviews_confirmed', 'ip', 'log', 'bans', 'activity', 'timing', 'sitting', 'devices', 'chat', 'votes', 'fleets', 'honor', 'msgs'], array_keys($rows));
+        $this->assertSame(['multi', 'analytics', 'reviews_dismissed', 'reviews_confirmed', 'ip', 'log', 'bans', 'activity', 'timing', 'sitting', 'devices', 'chat', 'votes', 'expeditions', 'fleets', 'honor', 'msgs'], array_keys($rows));
         $this->assertGreaterThanOrEqual(1, $rows['log']['due']);
         $this->assertGreaterThanOrEqual($rows['log']['due'], $rows['log']['stored']);
         $this->assertSame(90, $rows['devices']['days']);

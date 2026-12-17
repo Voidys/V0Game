@@ -50,6 +50,7 @@ class PlayerDeletion
         'ABUSE_REVIEWS'           => ['user_a', 'user_b'],
         'CHAT_MESSAGES'           => ['user_id'],
         'VOTE_LOG'                => ['user_id'],
+        'EXPEDITION_LOG'          => ['user_id'],
         'FLEET_TEMPLATES'         => ['user_id'],
         'NOTIFICATION_WATCH'      => ['user_id'],
         'BOT_RELATIONS'           => ['player_id', 'bot_id'],

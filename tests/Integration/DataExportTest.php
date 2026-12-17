@@ -87,7 +87,7 @@ final class DataExportTest extends GameTestCase
         $this->assertCount(1, $export['players']);
 
         $player = $export['players'][0];
-        foreach (['player', 'research', 'settings', 'planets', 'messages', 'tickets', 'notes', 'buddies', 'alliance', 'achievements', 'sanctions', 'login_data', 'devices', 'votes', 'chat_messages'] as $key) {
+        foreach (['player', 'research', 'settings', 'planets', 'messages', 'tickets', 'notes', 'buddies', 'alliance', 'achievements', 'sanctions', 'login_data', 'devices', 'votes', 'expedition_log', 'chat_messages'] as $key) {
             $this->assertArrayHasKey($key, $player, $key);
         }
         $this->assertNotEmpty($player['planets']);

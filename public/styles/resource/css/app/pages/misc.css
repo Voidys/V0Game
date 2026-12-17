@@ -212,4 +212,35 @@
   .spark-history__bar > .spark-bar__seg { inline-size: 100%; block-size: auto; min-inline-size: 0; min-block-size: 1px; }
   .season-trend { display: grid; gap: var(--space-4); margin-block-start: var(--space-3); }
   @media (min-width: 40rem) { .season-trend { grid-template-columns: repeat(2, minmax(0, 24rem)); } }
+
+  /* advanced statistics: my battles (weekly sums, newest battles) and the expedition log (dw_ package) */
+  .bs-subhead { margin: var(--space-2) 0 0; font-size: var(--fs-sm); }
+  .bs-weekly td, .bs-weekly th { white-space: nowrap; }
+  .bs-weekly .as-dot { margin-inline-end: var(--space-1); }
+  .bs-empty { color: var(--c-muted); }
+  .bs-value { display: block; }
+  .bs-bar { display: block; inline-size: 100%; min-inline-size: 4rem; block-size: 0.3rem; overflow: hidden; border-radius: 999px; background: color-mix(in oklab, var(--c-border) 55%, transparent); }
+  .bs-bar > span { display: block; block-size: 100%; min-inline-size: 0; background: var(--c-accent); }
+  .bs-bar--own > span, .bs-dot--own { background: var(--c-negative); }
+  .bs-bar--enemy > span, .bs-dot--enemy { background: var(--c-positive); }
+  .bs-bar--loot > span, .bs-dot--loot { background: var(--c-accent); }
+  .bs-bar--debris > span, .bs-dot--debris { background: var(--c-warning); }
+  .bs-seg--res { background: var(--c-positive); }
+  .bs-seg--ships { background: var(--c-info); }
+  .bs-seg--story { background: var(--c-accent); }
+  .bs-seg--fast { background: color-mix(in oklab, var(--c-positive) 55%, var(--c-warning)); }
+  .bs-seg--slow { background: var(--c-warning); }
+  .bs-seg--nothing { background: var(--c-muted); }
+  .bs-seg--pirates { background: var(--c-negative); }
+  .bs-seg--aliens { background: color-mix(in oklab, var(--c-negative) 60%, var(--c-info)); }
+  .bs-seg--black_hole { background: color-mix(in oklab, var(--c-text) 70%, var(--c-bg)); }
+  .bs-distribution { display: grid; gap: var(--space-2); }
+  .bs-distribution .spark-bar { block-size: 0.9rem; }
+  .bs-outcome { display: inline-flex; align-items: center; gap: var(--space-2); }
+  @media (max-width: 40rem) {
+    .content table.bs-weekly tr.bs-empty { display: none; }
+    .bs-weekly .bs-bar { min-inline-size: 0; }
+    .bs-weekly td.num { align-items: center; }
+    .bs-weekly .bs-value { margin-inline-start: auto; }
+  }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Game;
 
+use App\Game\Core\FarmYield;
 use App\Game\Core\SpyReportAnalysis;
 use App\Game\Core\SpyReportTools;
 use App\Game\Enum\Mission;
@@ -23,7 +24,7 @@ class FarmListController extends AbstractGameController
     /** rows per page */
     public const PAGE_SIZE = 200;
 
-    private const SORTS = ['coords', 'player', 'state', 'age', 'loot', 'defense', 'fleet', 'cargos', 'distance'];
+    private const SORTS = ['coords', 'player', 'state', 'age', 'loot', 'yield', 'defense', 'fleet', 'cargos', 'distance'];
 
     /**
      * The farm list. Request (GET): sort (one of SORTS, default loot), dir (asc|desc), inactive (1 = only inactive players), max_defense
@@ -45,6 +46,7 @@ class FarmListController extends AbstractGameController
         ];
 
         $rows = array_values(array_filter($this->farmRows($filter), fn(array $row): bool => $this->passes($row, $filter)));
+        $rows = $this->withYield($rows);
         usort($rows, fn(array $a, array $b): int => ($dir === 'asc' ? 1 : -1) * ($a['sort'][$sort] <=> $b['sort'][$sort]));
         $total = count($rows);
         $pages = max(1, (int) ceil($total / self::PAGE_SIZE));
@@ -63,6 +65,31 @@ class FarmListController extends AbstractGameController
             'pages'    => $pages,
             'total'    => $total,
         ]);
+    }
+
+    /**
+     * Adds the 30 day yield (loot minus fuel of the player's own attacks, see FarmYield) to every row: `yield` is null when
+     * the player did not attack the target in the window, `bar` is the share of the best absolute net (for the mini bar) and
+     * the sort key `yield` the net value (0 without raids).
+     *
+     * @param list<array<string, mixed>> $rows
+     * @return list<array<string, mixed>>
+     */
+    private function withYield(array $rows): array
+    {
+        $yield = (new FarmYield($this->db))->forTargets((int) $this->state->USER['id'], array_column($rows, 'planetId'), $this->state->runtime->timestamp);
+        $max = 0.0;
+        foreach ($yield as $entry) {
+            $max = max($max, abs($entry['net']));
+        }
+        foreach ($rows as &$row) {
+            $entry = $yield[$row['planetId']] ?? null;
+            $row['yield'] = $entry === null ? null : $entry + ['bar' => $max > 0 ? round(abs($entry['net']) / $max * 100, 1) : 0.0];
+            $row['sort']['yield'] = $entry['net'] ?? 0.0;
+        }
+        unset($row);
+
+        return $rows;
     }
 
     /**

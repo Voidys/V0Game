@@ -8,6 +8,7 @@ use App\Community\ChatRetention;
 use App\Community\VoteSites;
 use App\Game\Core\Database;
 use App\Game\Core\DeviceLinks;
+use App\Game\Missions\Expedition\ExpeditionLog;
 
 /**
  * Central retention policy of the personal data the fair-play tools keep: one definition per data class (tables, what
@@ -181,6 +182,11 @@ final class RetentionPolicy
             'days'  => VoteSites::LOG_RETENTION / 86400,
             'cron'  => 'daily',
             'count' => 'SELECT COUNT(*) AS cnt FROM %%VOTE_LOG%%',
+        ],
+        'expeditions' => [
+            'days'  => ExpeditionLog::RETENTION_DAYS,
+            'cron'  => 'daily',
+            'count' => 'SELECT COUNT(*) AS cnt FROM %%EXPEDITION_LOG%%',
         ],
         'fleets' => [
             'setting' => 'del_oldstuff',

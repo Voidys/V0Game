@@ -46,6 +46,7 @@ final class PlayerSections implements DataExportSection
             'login_data'         => $this->loginData($id, $player['profile']),
             'devices'            => $this->db->select('SELECT `device_hash`, `first_seen`, `last_seen` FROM %%USER_DEVICES%% WHERE `user_id` = :u;', [':u' => $id]),
             'votes'              => $this->db->select('SELECT `site_id`, `clicked_at`, `verified_at`, `rewarded_at`, `ip` FROM %%VOTE_LOG%% WHERE `user_id` = :u ORDER BY `id`;', [':u' => $id]),
+            'expedition_log'     => $this->db->select('SELECT `time`, `outcome`, `metal`, `crystal`, `deuterium`, `ships`, `size_class` FROM %%EXPEDITION_LOG%% WHERE `user_id` = :u ORDER BY `id`;', [':u' => $id]),
             'chat_messages'      => $this->db->select('SELECT `channel`, `message`, `original_message`, `created_at`, `deleted` FROM %%CHAT_MESSAGES%% WHERE `user_id` = :u ORDER BY `id`;', [':u' => $id]),
             'api_tokens'         => $this->db->select('SELECT `name`, `scopes`, `created_at`, `last_used_at`, `revoked` FROM %%API_TOKENS%% WHERE `user_id` = :u;', [':u' => $id]),
             'push_subscriptions' => $this->db->select('SELECT `created_at`, `last_used_at` FROM %%PUSH_SUBSCRIPTIONS%% WHERE `user_id` = :u;', [':u' => $id]),
