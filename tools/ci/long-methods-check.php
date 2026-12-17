@@ -1,10 +1,15 @@
 <?php
 /**
- * Lists functions/methods whose body is longer than the limit (default 50 lines, token based) and exits with code 1 if there are any.
+ * Lists functions/methods whose body is longer than the guideline (default 50 lines, token based) as warnings and fails
+ * (exit 1) only for bodies over the hard limit (default 100 lines). The guideline is an orientation, not a rule: split
+ * when it makes the code clearer, not to satisfy the counter. Inside GitHub Actions the warnings become annotations.
  * Pure data methods (body is a single `return [ ... ];`) are skipped: splitting a definition list helps nobody.
- * Usage: php tools/ci/long-methods-check.php <dir|file> [maxLines]
+ * Usage: php tools/ci/long-methods-check.php <dir|file> [guideline] [hardLimit]
  */
-$max = (int) ($argv[2] ?? 50);
+$soft = (int) ($argv[2] ?? 50);
+$hard = (int) ($argv[3] ?? 100);
+$github = getenv('GITHUB_ACTIONS') === 'true';
+$warned = 0;
 $found = 0;
 $it = is_file($argv[1]) ? [new SplFileInfo($argv[1])] : new RecursiveIteratorIterator(new RecursiveDirectoryIterator($argv[1]));
 foreach ($it as $f) {
@@ -35,7 +40,15 @@ foreach ($it as $f) {
         }
         $isData = $body !== [] && is_array($body[0]) && $body[0][0] === T_RETURN && end($body) === ';'
             && in_array($body[1] ?? null, ['['], true) && count(array_filter($body, fn ($x) => $x === ';')) === 1;
-        if ($len > $max && !$isData) { echo "$len {$f}::$name:$startLine\n"; $found++; }
+        if ($len <= $soft || $isData) continue;
+        if ($len > $hard) {
+            echo "ERROR $len {$f}::$name:$startLine (over the hard limit of $hard lines)\n";
+            $found++;
+            continue;
+        }
+        echo $github ? "::warning file={$f},line=$startLine::$name has $len lines (guideline $soft)\n" : "warning $len {$f}::$name:$startLine\n";
+        $warned++;
     }
 }
+echo "long methods: $warned over the $soft-line guideline, $found over the $hard-line limit\n";
 exit($found > 0 ? 1 : 0);
