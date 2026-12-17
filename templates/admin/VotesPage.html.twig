@@ -46,11 +46,60 @@
         <div class="field-row">
           <label for="vt-verification">{{ LNG.vt_verification }}</label>
           <div class="field-control">
-            <select id="vt-verification" name="verification">
+            <select id="vt-verification" name="verification" data-switch-rows>
               <option value="none"{% if site.verification == 'none' %} selected{% endif %}>{{ LNG.vt_verify_none }}</option>
               <option value="postback"{% if site.verification == 'postback' %} selected{% endif %}>{{ LNG.vt_verify_postback }}</option>
+              <option value="hmac"{% if site.verification == 'hmac' %} selected{% endif %}>{{ LNG.vt_verify_hmac }}</option>
             </select>
             <p class="field-help">{{ LNG.vt_verification_help }}</p>
+          </div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-secret">{{ LNG.vt_hm_secret }}</label>
+          <div class="field-control">
+            <input type="password" id="vt-hm-secret" name="hm_secret" maxlength="200" autocomplete="off" placeholder="{{ hmacSecret }}">
+            <p class="field-help">{{ LNG.vt_hm_secret_help }}</p>
+          </div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-payload">{{ LNG.vt_hm_payload }}</label>
+          <div class="field-control">
+            <input type="text" id="vt-hm-payload" name="hm_payload" maxlength="255" value="{{ site.hmac.payload }}">
+            <p class="field-help">{{ LNG.vt_hm_payload_help }}</p>
+          </div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-algo">{{ LNG.vt_hm_algo }}</label>
+          <div class="field-control">
+            <select id="vt-hm-algo" name="hm_algo">
+              {% for algo in ['sha1', 'sha256', 'sha512'] %}<option value="{{ algo }}"{% if site.hmac.algo == algo %} selected{% endif %}>{{ algo }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-sig">{{ LNG.vt_hm_sig_param }}</label>
+          <div class="field-control"><input type="text" id="vt-hm-sig" name="hm_sig_param" maxlength="64" value="{{ site.hmac.sig_param }}"></div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-player">{{ LNG.vt_hm_player_param }}</label>
+          <div class="field-control"><input type="text" id="vt-hm-player" name="hm_player_param" maxlength="64" value="{{ site.hmac.player_param }}"></div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-time">{{ LNG.vt_hm_time_param }}</label>
+          <div class="field-control">
+            <input type="text" id="vt-hm-time" name="hm_time_param" maxlength="64" value="{{ site.hmac.time_param }}">
+            <p class="field-help">{{ LNG.vt_hm_time_param_help }}</p>
+          </div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-skew">{{ LNG.vt_hm_skew }}</label>
+          <div class="field-control"><input type="number" id="vt-hm-skew" name="hm_skew" min="0" max="86400" value="{{ site.hmac.skew }}"></div>
+        </div>
+        <div class="field-row{% if site.verification != 'hmac' %} hidden{% endif %}" data-show-for="hmac">
+          <label for="vt-hm-required">{{ LNG.vt_hm_required }}</label>
+          <div class="field-control">
+            <textarea id="vt-hm-required" name="hm_required" rows="3" maxlength="2000">{{ hmacRules }}</textarea>
+            <p class="field-help">{{ LNG.vt_hm_required_help }}</p>
           </div>
         </div>
         <div class="field-row">
@@ -80,6 +129,19 @@
       <dl class="kv">
         <dt>{{ LNG.vt_postback_url }}</dt><dd><code>{{ postbackUrl }}</code></dd>
         <dt>{{ LNG.vt_secret }}</dt><dd><code>{{ site.secret }}</code></dd>
+      </dl>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if hmacUrl and site.verification == 'hmac' %}
+  <section class="card">
+    <header class="card__head"><h2 class="card__title">{{ icon('key-round') }}{{ LNG.vt_hmac }}</h2></header>
+    <div class="card__body">
+      <p class="field-help">{{ LNG.vt_hmac_help }}</p>
+      <dl class="kv">
+        <dt>{{ LNG.vt_postback_url }}</dt><dd><code>{{ hmacUrl }}</code></dd>
+        <dt>{{ LNG.vt_secret }}</dt><dd><code>{{ hmacSecret }}</code></dd>
       </dl>
     </div>
   </section>
@@ -114,7 +176,7 @@
             {% for row in voteSites %}
             <tr>
               <td><a href="{{ path('admin_votes_edit', {id: row.id}) }}">{{ row.name }}</a></td>
-              <td>{{ row.verification == 'postback' ? LNG.vt_verify_postback : LNG.vt_verify_none }}</td>
+              <td>{{ row.verification == 'postback' ? LNG.vt_verify_postback : (row.verification == 'hmac' ? LNG.vt_verify_hmac : LNG.vt_verify_none) }}</td>
               <td class="num">{{ row.cooldown_hours }}</td>
               <td>{% for resource, amount in row.rewards %}{% if amount > 0 %}{{ LNG['vt_res_' ~ resource] }}: {{ pretty_number(amount) }}<br>{% endif %}{% endfor %}</td>
               <td class="num">{{ row.totals.clicks }}</td>

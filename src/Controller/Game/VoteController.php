@@ -58,7 +58,7 @@ class VoteController extends AbstractGameController
                 'name'     => $site['name'],
                 'image'    => $site['image_url'],
                 'rewards'  => $rewards,
-                'postback' => $site['verification'] === VoteSites::VERIFY_POSTBACK,
+                'postback' => $site['verification'] !== VoteSites::VERIFY_NONE,
                 'ready'    => $remaining === 0,
                 'hours'    => intdiv((int) ceil($remaining / 60), 60),
                 'minutes'  => (int) ceil($remaining / 60) % 60,

@@ -19,6 +19,7 @@
  *   [data-count-chars]      textarea: writes its length (or, with data-count-max, the characters left)
  *                           into the element given by the selector value
  *   [data-toggle-rows]      checkbox: shows/hides the elements matching the selector (class "hidden")
+ *   select[data-switch-rows]  shows the [data-show-for] rows of its form whose value list contains the selected option (class "hidden" on the others)
  *   [data-reveal]           link: reveals (and focuses) the element given by the selector, hides itself
  *   select[data-filter-select] and friends: see filterSelect.js
  *   form[data-ajax-dialog]  background POST with the answer in the dialog: see ajaxForm.js
@@ -209,6 +210,11 @@ function formHelpers() {
     if (control.hasAttribute('data-autosubmit')) control.form.requestSubmit();
     if (control instanceof HTMLInputElement && control.hasAttribute('data-check-all')) {
       control.form.querySelectorAll('input[type=checkbox]').forEach((box) => { box.checked = control.checked; });
+    }
+    if (control instanceof HTMLSelectElement && control.hasAttribute('data-switch-rows') && control.form) {
+      control.form.querySelectorAll('[data-show-for]').forEach((row) => {
+        row.classList.toggle('hidden', !row.dataset.showFor.split(' ').includes(control.value));
+      });
     }
     if (control instanceof HTMLInputElement && control.dataset.toggleRows) {
       const rows = document.querySelectorAll(control.dataset.toggleRows);

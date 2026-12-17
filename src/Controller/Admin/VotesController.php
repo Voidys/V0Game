@@ -65,10 +65,12 @@ class VotesController extends AbstractAdminController
             return $this->redirectToRoute('admin_votes_show');
         }
 
-        [$values, $errors] = $this->votes->validate($post);
+        [$values, $errors] = $this->votes->validate($post, $existing);
         if ($errors !== []) {
             $site = array_merge($existing ?? $this->emptySite(), $values, ['id' => $id]);
             $site['rewards'] = json_decode((string) $values['reward'], true);
+            $site['hmac'] = VoteSites::hmacConfig($values['verify_config']);
+            $site['hmac']['secret'] = (string) ($existing['hmac']['secret'] ?? '');
 
             return $this->renderEditor($site, $errors);
         }
@@ -102,11 +104,12 @@ class VotesController extends AbstractAdminController
         return [
             'id'     => 0, 'name' => '', 'vote_url' => '', 'image_url' => '', 'cooldown_hours' => 24, 'verification' => VoteSites::VERIFY_NONE,
             'active' => 1, 'sort' => 0, 'secret' => '', 'rewards' => array_fill_keys(array_keys(VoteSites::RESOURCES), 0),
+            'hmac'   => VoteSites::hmacConfig(null),
         ];
     }
 
     /**
-     * The site form; for a stored site with postback verification it also shows the callback URL with the secret.
+     * The site form; for a stored site with postback verification it also shows the callback URL with the secret, with hmac verification the callback URL and the start of the secret.
      *
      * @param array<string, mixed> $site
      * @param list<string> $errors LNG keys of the validation errors
@@ -115,7 +118,7 @@ class VotesController extends AbstractAdminController
     {
         $LNG = $this->state->LNG;
         $runtime = $this->state->runtime;
-        $postbackUrl = $site['id'] > 0 && $site['secret'] !== ''
+        $postbackUrl = $site['id'] > 0 && $site['secret'] !== '' && $site['verification'] === VoteSites::VERIFY_POSTBACK
             ? $runtime->protocol . $runtime->httpHost . '/vote/callback/' . $site['id'] . '?secret=' . $site['secret'] . '&token={token}'
             : '';
 
@@ -125,6 +128,9 @@ class VotesController extends AbstractAdminController
             'voteErrors'  => array_map(static fn(string $key): string => $LNG[$key], $errors),
             'voteSaved'   => $saved,
             'postbackUrl' => $postbackUrl,
+            'hmacUrl'     => $site['id'] > 0 ? $runtime->protocol . $runtime->httpHost . '/vote/callback/' . $site['id'] : '',
+            'hmacSecret'  => $site['hmac']['secret'] === '' ? '' : mb_substr($site['hmac']['secret'], 0, 4) . '…',
+            'hmacRules'   => implode("\n", array_map(static fn(string $name, array $values): string => $name . '=' . implode('|', $values), array_keys($site['hmac']['required']), $site['hmac']['required'])),
             'resources'   => array_keys(VoteSites::RESOURCES),
         ]);
     }
