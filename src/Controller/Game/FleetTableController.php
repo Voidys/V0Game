@@ -868,6 +868,9 @@ class FleetTableController extends AbstractGameController
         foreach ($this->state->USER['PLANETS'] as $planet) {
             $watchKey = $e->find((int) $planet['watch_id'])?->column;
 
+            if ($watchKey === null) {
+                continue;
+            }
             if ($planet['watch_id'] > 0 && $planet['watch_id'] < 100) {
                 $keys[] = 'p.' . $watchKey;
                 $ids[] = $planet['id'];

@@ -77,7 +77,7 @@ class FarmListController extends AbstractGameController
      */
     private function withYield(array $rows): array
     {
-        $yield = (new FarmYield($this->db))->forTargets((int) $this->state->USER['id'], array_column($rows, 'planetId'), $this->state->runtime->timestamp);
+        $yield = (new FarmYield($this->db))->forTargets((int) $this->state->USER['id'], $this->universe()->current(), array_column($rows, 'planetId'), $this->state->runtime->timestamp);
         $max = 0.0;
         foreach ($yield as $entry) {
             $max = max($max, abs($entry['net']));

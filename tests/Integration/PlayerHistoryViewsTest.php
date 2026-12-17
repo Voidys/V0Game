@@ -152,16 +152,30 @@ final class PlayerHistoryViewsTest extends GameTestCase
         ]);
         $this->fleetLog($base + 7, $idb, $target, [':fuel' => 999, ':m' => 999]);
         $this->fleetLog($base + 8, $ida, $other, [':fuel' => 50, ':d' => 20]);
+        // moon destruction loot counts, pirate base loot (end_id is a pirate base id) and other universes do not
+        $this->fleetLog($base + 9, $ida, $target, [
+            ':fuel'    => 10,
+            ':m'       => 90,
+            ':mission' => Mission::Destruction->value,
+        ]);
+        $this->fleetLog($base + 10, $ida, $target, [
+            ':fuel'    => 999,
+            ':m'       => 999,
+            ':mission' => Mission::PiratebaseAttack->value,
+        ]);
+        $this->db->update('UPDATE %%LOG_FLEETS%% SET `universe` = 2 WHERE `id` = :id;', [':id' => $base + 7]);
+        $this->fleetLog($base + 11, $ida, $target, [':fuel' => 999, ':m' => 999]);
+        $this->db->update('UPDATE %%LOG_FLEETS%% SET `universe` = 2 WHERE `id` = :id;', [':id' => $base + 11]);
 
-        $yield = (new FarmYield($this->db))->forTargets($ida, [$target, $other, 880003], self::NOW);
+        $yield = (new FarmYield($this->db))->forTargets($ida, 1, [$target, $other, 880003], self::NOW);
 
         $this->assertSame([$target, $other], array_keys($yield));
-        $this->assertSame(2, $yield[$target]['raids']);
-        $this->assertEqualsWithDelta(1500.0, $yield[$target]['loot'], 0.001);
-        $this->assertEqualsWithDelta(300.0, $yield[$target]['fuel'], 0.001);
-        $this->assertEqualsWithDelta(1200.0, $yield[$target]['net'], 0.001);
+        $this->assertSame(3, $yield[$target]['raids']);
+        $this->assertEqualsWithDelta(1590.0, $yield[$target]['loot'], 0.001);
+        $this->assertEqualsWithDelta(310.0, $yield[$target]['fuel'], 0.001);
+        $this->assertEqualsWithDelta(1280.0, $yield[$target]['net'], 0.001);
         $this->assertEqualsWithDelta(-30.0, $yield[$other]['net'], 0.001, 'a raid that cost more fuel than it brought is negative');
-        $this->assertSame([], (new FarmYield($this->db))->forTargets($ida, [], self::NOW));
+        $this->assertSame([], (new FarmYield($this->db))->forTargets($ida, 1, [], self::NOW));
     }
 
     public function testExpeditionLogRecordsSummarisesAndPurges(): void

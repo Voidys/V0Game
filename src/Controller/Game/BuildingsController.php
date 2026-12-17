@@ -404,18 +404,24 @@ class BuildingsController extends AbstractGameController
     }
 
     /**
-     * Stores the element watched by the cargo calculator on the planet (request: watch = element id, 0 clears) and redirects back to the
+     * Stores the element watched by the cargo calculator on the planet (request: watch = element id, 0 clears; POST only) and redirects back to the
      * page; null when the request has no `watch`.
      */
     private function watchRedirect(): ?Response
     {
-        if ($this->input()->string('watch') === '') {
+        // a state change: POST only (the watch stars are data-method="post" links), a GET with `watch` is just the page
+        if ($this->input()->string('watch') === '' || ($this->state->requestServer['REQUEST_METHOD'] ?? '') !== 'POST') {
             return null;
+        }
+        $watch = max(0, $this->input()->int('watch'));
+        // only an element of this page's table can be watched, anything else clears the watch
+        if ($watch < 1 || $watch > 99 || $this->elements()->find($watch) === null) {
+            $watch = 0;
         }
         $this->db->update(
             'UPDATE %%PLANETS%% SET watch_id = :watch_id WHERE id = :planetId;',
             [
-                ':watch_id' => max(0, $this->input()->int('watch')),
+                ':watch_id' => $watch,
                 ':planetId' => $this->state->PLANET['id'],
             ],
         );
