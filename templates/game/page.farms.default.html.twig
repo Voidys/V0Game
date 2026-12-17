@@ -15,7 +15,7 @@
 	{% if rows %}
 	{% set columns = {coords: LNG.farm_col_coords, player: LNG.farm_col_player, state: LNG.farm_col_state, age: LNG.farm_col_age, loot: LNG.farm_col_loot, yield: LNG.dw_farm_col_yield, defense: LNG.farm_col_defense, fleet: LNG.farm_col_fleet, cargos: LNG.farm_col_cargos, distance: LNG.fl_distance} %}
 	<div class="table-scroll">
-	<table class="data">
+	<table class="data table--stack">
 		<thead>
 			<tr>
 				{% for key, label in columns %}
@@ -32,21 +32,21 @@
 			{% set mission = target.planet_type < 4 ? 1 : 20 %}
 			{% set coordsQuery = {galaxy: target.galaxy, system: target.system, planet: target.planet, planettype: target.planet_type} %}
 			<tr>
-				<td>
+				<td class="cell-title">
 					<a href="{{ path('game_galaxy_show', {galaxy: target.galaxy, system: target.system}) }}">[{{ target.galaxy }}:{{ target.system }}:{{ target.planet }}]</a>{% if target.planet_type == 3 %} ({{ LNG.fcm_moon }}){% endif %}
 					{% if row.enRoute %}
 					<span class="tag tag--info" title="{{ LNG['type_mission_' ~ row.enRoute.mission] }}{% if row.enRoute.count > 1 %} (&times;{{ row.enRoute.count }}){% endif %}">{{ icon(row.enRoute.mission in [6, 21] ? 'scan-eye' : 'swords') }} <span class="farm-eta" data-eta="{{ row.enRoute.remaining }}">{{ '%02d:%02d:%02d'|format(row.enRoute.remaining // 3600, (row.enRoute.remaining % 3600) // 60, row.enRoute.remaining % 60) }}</span></span>
 					{% endif %}
 				</td>
-				<td>{{ row.player }}{% if row.woke %} <span class="tag tag--neg" title="{{ LNG.farm_woke_title }}">{{ LNG.farm_woke }}</span>{% endif %}</td>
-				<td>{% if row.state == 'i' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_seven }}">{{ LNG.gl_short_inactive }}</span>{% elseif row.state == 'I' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_twentyeight }}">{{ LNG.gl_short_long_inactive }}</span>{% endif %}</td>
-				<td class="num">{% if row.age >= 86400 %}{{ row.age // 86400 }}d {% endif %}{{ (row.age % 86400) // 3600 }}h {{ (row.age % 3600) // 60 }}m</td>
-				<td class="num" title="{{ LNG.tech[901] }} {{ pretty_number(row.loot.metal) }} / {{ LNG.tech[902] }} {{ pretty_number(row.loot.crystal) }} / {{ LNG.tech[903] }} {{ pretty_number(row.loot.deuterium) }}">{{ pretty_number(row.lootTotal) }}</td>
-				<td class="num farm-yield">{% if row.yield %}<span class="farm-yield__value {{ row.yield.net > 0 ? 'colorPositive' : (row.yield.net < 0 ? 'colorNegative' : 'colorNeutral') }}" title="{{ LNG.format('dw_farm_yield_title', row.yield.raids, pretty_number(row.yield.loot), pretty_number(row.yield.fuel)) }}">{{ row.yield.net > 0 ? '+' : '' }}{{ pretty_number(row.yield.net) }}</span><span class="farm-yield__bar{{ row.yield.net < 0 ? ' farm-yield__bar--neg' : '' }}" aria-hidden="true"><span style="width: {{ row.yield.bar }}%"></span></span>{% else %}<span class="muted" title="{{ LNG.dw_farm_yield_none }}">&ndash;</span>{% endif %}</td>
-				<td class="num">{{ pretty_number(row.defenseValue) }}</td>
-				<td class="num">{{ pretty_number(row.fleetValue) }}</td>
-				<td class="num" title="{{ pretty_number(row.small) }} {{ LNG.spy_small_transporter }}">{{ pretty_number(row.large) }}</td>
-				<td class="num">{{ pretty_number(row.distance) }}</td>
+				<td data-label="{{ LNG.farm_col_player|e('html_attr') }}">{{ row.player }}{% if row.woke %} <span class="tag tag--neg" title="{{ LNG.farm_woke_title }}">{{ LNG.farm_woke }}</span>{% endif %}</td>
+				<td data-label="{{ LNG.farm_col_state|e('html_attr') }}">{% if row.state == 'i' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_seven }}">{{ LNG.gl_short_inactive }}</span>{% elseif row.state == 'I' %}<span class="tag tag--muted" title="{{ LNG.gl_inactive_twentyeight }}">{{ LNG.gl_short_long_inactive }}</span>{% endif %}</td>
+				<td class="num" data-label="{{ LNG.farm_col_age|e('html_attr') }}">{% if row.age >= 86400 %}{{ row.age // 86400 }}d {% endif %}{{ (row.age % 86400) // 3600 }}h {{ (row.age % 3600) // 60 }}m</td>
+				<td class="num" data-label="{{ LNG.farm_col_loot|e('html_attr') }}" title="{{ LNG.tech[901] }} {{ pretty_number(row.loot.metal) }} / {{ LNG.tech[902] }} {{ pretty_number(row.loot.crystal) }} / {{ LNG.tech[903] }} {{ pretty_number(row.loot.deuterium) }}">{{ pretty_number(row.lootTotal) }}</td>
+				<td class="num farm-yield" data-label="{{ LNG.dw_farm_col_yield|e('html_attr') }}">{% if row.yield %}<span class="farm-yield__value {{ row.yield.net > 0 ? 'colorPositive' : (row.yield.net < 0 ? 'colorNegative' : 'colorNeutral') }}" title="{{ LNG.format('dw_farm_yield_title', row.yield.raids, pretty_number(row.yield.loot), pretty_number(row.yield.fuel)) }}">{{ row.yield.net > 0 ? '+' : '' }}{{ pretty_number(row.yield.net) }}</span><span class="farm-yield__bar{{ row.yield.net < 0 ? ' farm-yield__bar--neg' : '' }}" aria-hidden="true"><span style="width: {{ row.yield.bar }}%"></span></span>{% else %}<span class="muted" title="{{ LNG.dw_farm_yield_none }}">&ndash;</span>{% endif %}</td>
+				<td class="num" data-label="{{ LNG.farm_col_defense|e('html_attr') }}">{{ pretty_number(row.defenseValue) }}</td>
+				<td class="num" data-label="{{ LNG.farm_col_fleet|e('html_attr') }}">{{ pretty_number(row.fleetValue) }}</td>
+				<td class="num" data-label="{{ LNG.farm_col_cargos|e('html_attr') }}" title="{{ pretty_number(row.small) }} {{ LNG.spy_small_transporter }}">{{ pretty_number(row.large) }}</td>
+				<td class="num" data-label="{{ LNG.fl_distance|e('html_attr') }}">{{ pretty_number(row.distance) }}</td>
 				<td class="act">
 					<a class="button" href="{{ path('game_fleet_step1_show') }}?galaxy={{ target.galaxy }}&amp;system={{ target.system }}&amp;planet={{ target.planet }}&amp;planettype={{ target.planet_type }}&amp;target_mission={{ mission }}&amp;ships=203:{{ row.large }}&amp;direct=1" title="{{ LNG.spy_tools_attack }} — {{ pretty_number(row.large) }} {{ LNG.spy_large_transporter }}">{{ icon('swords') }} {{ LNG.spy_large_transporter }}</a>
 					<a class="button" href="{{ path('game_fleet_step1_show') }}?galaxy={{ target.galaxy }}&amp;system={{ target.system }}&amp;planet={{ target.planet }}&amp;planettype={{ target.planet_type }}&amp;target_mission={{ mission }}&amp;ships=202:{{ row.small }}&amp;direct=1" title="{{ LNG.spy_tools_attack }} — {{ pretty_number(row.small) }} {{ LNG.spy_small_transporter }}">{{ icon('swords') }} {{ LNG.spy_small_transporter }}</a>
