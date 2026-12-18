@@ -507,6 +507,27 @@ final class BotBehavioursTest extends GameTestCase
         $this->assertSame(6, (int) $ctx->planets[(int) $home['id']][$resource[210]], 'probes stay');
     }
 
+    public function testWithoutTheStationModuleTheFleetStaysOffTheMoon(): void
+    {
+        [$bot, $home] = $this->bot();
+        $this->extraPlanet((int) $bot['id'], (int) $home['system'], (int) $home['planet'], 3, []);
+        $this->module(MODULE_MISSION_STATION, 0);
+        $ctx = $this->ctx($bot, BotSettings::fromValues(['moons' => true]));
+        self::container()->get(BotLogistics::class)->fleetSave($ctx, $this->settings(['fleetsave_chance' => 100]), 3 * 3600, 'test', null, true);
+
+        $this->assertSame(0, (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%FLEETS%% WHERE owner = :u AND mission = :m;', [
+            ':u' => $bot['id'],
+            ':m' => Mission::Station->value,
+        ], 'c'));
+    }
+
+    /** Switches a game module of universe 1 for this test (the config object is shared by every BotActions built afterwards). */
+    private function module(int $id, int $state): void
+    {
+        $config = $this->configs->get(1);
+        $config->moduls = [$id => $state] + (array) $config->moduls;
+    }
+
     public function testRecyclersHarvestRichDebrisThatBeatsTheFuel(): void
     {
         $resource = $this->elements()->columnMap();
@@ -643,6 +664,12 @@ final class BotBehavioursTest extends GameTestCase
         $helperCtx = $this->ctx($helper, $knobs);
         $this->assertNotNull($envelope->refusal($helperCtx, (int) $human['id'], Mission::Attack->value), 'a second attack is refused');
         $this->assertNull($envelope->refusal($helperCtx, (int) $human['id'], Mission::Acs->value, $group), 'joining the group is the same attack');
+
+        // with the ACS module off neither the leader plans a group nor the helper joins the open one
+        $this->module(MODULE_MISSION_ACS, 0);
+        $this->assertSame('no ACS', $acs->plan($this->ctx($leader, $knobs), $report, $t, 0.1, time())['reason']);
+        $this->assertSame(0, $acs->join($this->ctx($helper, $knobs), $this->db->selectSingle('SELECT * FROM %%BOT_PLAYERS%% WHERE user_id = :u;', [':u' => $helper['id']]), time()));
+        $this->module(MODULE_MISSION_ACS, 1);
 
         $this->assertSame(1, $acs->join($helperCtx, $this->db->selectSingle('SELECT * FROM %%BOT_PLAYERS%% WHERE user_id = :u;', [':u' => $helper['id']]), time()));
         $joined = $this->db->selectSingle('SELECT mission, `group`, arrival_time FROM %%FLEETS%% WHERE owner = :u;', [':u' => $helper['id']]);
