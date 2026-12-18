@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     # bcrypt, cost 13: the format of {prefix}accounts.password (AccountUtil::cryptPassword())
     password_hashers:

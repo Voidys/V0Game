@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
     # the game templates rely on lenient variable access (undefined -> null)
