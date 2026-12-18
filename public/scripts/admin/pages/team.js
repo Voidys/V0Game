@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Team editor: add, delete and reorder rows of #team-form. Row markup comes from
  * <template id="team-row-template">; buttons are marked data-team-add / -up / -down / -delete, the
  * counter data-team-count and the empty hint data-team-empty. Changes are announced as an "input"

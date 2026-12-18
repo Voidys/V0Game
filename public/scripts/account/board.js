@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * Board (/account/board): voting via fetch, thread collapse, inline reply/edit forms,
  * (delete confirmations are data-confirm buttons, asked by ../app/actions.js). Native ES module, no dependencies; set up by an onPage init (Turbo replaces the board elements, the listeners and the open form go with them).

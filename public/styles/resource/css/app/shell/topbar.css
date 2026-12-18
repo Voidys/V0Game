@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * Game shell (UI 2026): sticky top bar (planet switcher, resources, tools), side nav, Empire rail, footer, attack alert,
  * notices, login notice. Unlayered on purpose; colours, radius, spacing and motion only from the tokens of

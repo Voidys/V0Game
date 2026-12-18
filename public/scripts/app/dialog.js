@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Modal windows on the native <dialog> element, in the page's own document (no iframes, no popup
  * windows): the modal inherits the page's stylesheets, so it follows the player's theme.
  *

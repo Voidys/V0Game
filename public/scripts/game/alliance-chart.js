@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 // Alliance points chart (alliance home and info pages). Data: <script id="alliance-chart-data">
 // (shared.alliance.chart.html.twig). Many member lines cross each other, so the tooltip lists only the points
 // near the cursor ("nearby" mode) instead of every member at that time. Chart.js (charts.js) is imported on demand,

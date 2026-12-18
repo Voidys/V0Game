@@ -1,4 +1,11 @@
 <?php
+
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /**
  * Lists functions/methods whose body is longer than the guideline (default 50 lines, token based) as warnings and fails
  * (exit 1) only for bodies over the hard limit (default 100 lines). The guideline is an orientation, not a rule: split

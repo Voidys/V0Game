@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Page-wide behaviours: warning banners, planet selector, list filters, missile destruction,
  * number input selection, scroll preservation and the automated-click report.
  */

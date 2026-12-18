@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Turns a PHPUnit JUnit report into GitHub Actions error annotations, so failing tests are visible on the
  * run page (and through the public API) without opening the job log.
  *

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Bots, providers tab: "test connection" buttons (.js-test) post the provider row's key, model and URL to
  * the providers test route (config.testUrl) and show the result next to the button. Texts
  * (testing/ok/failed) and the CSRF field come from the JSON island #bots-config.

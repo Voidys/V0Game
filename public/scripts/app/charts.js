@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 // Shared Chart.js setup for the game's charts (empire, alliance). Chart.js itself is the reduced build in
 // ../lib/chart.js (rebuild: tools/chartjs/build.sh). Charts take their text and grid colours from the theme.
 import { Chart, Interaction, getRelativePosition } from '../lib/chart.js';

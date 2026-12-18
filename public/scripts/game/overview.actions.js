@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Rename / delete planet (overview actions modal, Dialog.PlanetAction): the tabs, and the two buttons
  * (data-action="rename-planet" / "delete-planet", the route in data-url). The main planet's id and the overview URL come from
  * #overview-actions-data.

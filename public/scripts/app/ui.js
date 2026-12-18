@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Small UI widgets and page-wide behaviours (formerly base.js, jQuery UI and tablesorter):
  * coordinates tabs, sortable tables, autocomplete, shell chrome and page behaviours.
  */

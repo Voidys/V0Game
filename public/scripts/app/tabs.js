@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Generic tabs (ARIA tablist): every `[data-tabs]` root holds `.tabs__tab` buttons (data-tab="key", aria-controls)
  * and `.tabs__panel` sections (data-tab="key"). Click or Arrow Left/Right/Home/End switches; the last tab is
  * remembered per root in localStorage under `tabs:<data-tabs value>`, and a URL hash `#tab-<key>` wins over it.

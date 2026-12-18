@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Makes the player name unique per universe: adds a UNIQUE index `uniq_universe_username` on (universe, username) to the
  * users table, so two players can never end up with the same name (rename races, registration races); the application
  * checks the name first and turns a duplicate-key error of this index into the usual "name exists" message.

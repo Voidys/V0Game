@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * LYRA section of the game settings (templates/game/page.settings.default.html.twig, loaded only when LYRA is on):
  * choosing a preset ticks the category boxes, changing a box switches the preset select to "custom" or to the preset
  * whose mask matches. Data island "lyra-presets": {presets: {name: mask}, bits: {category key: bit}}.

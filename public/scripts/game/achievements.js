@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /** Achievements page: the filter chips ([data-filter]) set data-ach-filter on the list, CSS does the hiding. */
 import { qsa, on } from '../app/core.js';
 

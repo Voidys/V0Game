@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 // Concurrent logged-in players for the database concurrency test (see tools/loadtest/README.md).
 // Every session logs in as lt_<n>, picks an universe player and then hammers in-game pages; some actions dispatch
 // fleets through the real 3-step form flow. Plain HTTP with a cookie jar, no dependencies (Node 18+).

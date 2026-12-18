@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * Relics section of the resources page (templates/game/engagement/_relics.html.twig): slot cards, set bonuses, planet
  * totals, account storage grid, compare card, picker dialog. Layer "components". Icons are SVG masks (mask-image set inline by the template) so

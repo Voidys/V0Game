@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * Public site (start page, register, news, halls, rules, legal pages; the board through account/layout.site):
  * the in-game V0Game world outside the game. Same tokens as the game (app/base.css → app/theme-contract.css →

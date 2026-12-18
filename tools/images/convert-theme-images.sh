@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# V0Game — https://www.voidverse.net
+# Author: Abraxis <dev@voidverse.net>
+# Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
 #
 # Converts the shipped theme images to WebP source files and deletes the originals.
 #

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Settings page: the "reset" button next to each colour picker puts the factory colour
  * (the input's basecolor attribute) back. Collapsible sections are the built-in "toggle-rows" action.
  * The page code runs in onPage.

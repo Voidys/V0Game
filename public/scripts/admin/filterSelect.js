@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Live filter for <select> lists (replaces the old filterlist.js). The select is named, the controls
  * point at it by name inside the same form:
  *

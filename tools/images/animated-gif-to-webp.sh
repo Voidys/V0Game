@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# V0Game — https://www.voidverse.net
+# Author: Abraxis <dev@voidverse.net>
+# Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
 # Writes an animated WebP next to every GIF that has none (foo.gif -> foo.webp; frame timing, size and loop kept).
 # app:images:webp skips animated images, so this covers them. Needs ffmpeg with libwebp_anim.
 # The templates serve the WebP through <picture> and keep the GIF as fallback (theme_picture_sources in TemplateExtension).

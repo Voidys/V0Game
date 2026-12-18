@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 namespace App\Game\Core\ServerInfo;
 
 /** Small formatting and probing helpers of the server information (durations, byte sizes, host and extension checks). */

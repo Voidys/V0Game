@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 // Empire page: collapsible row groups and the two score charts (points history on a log scale; score change
 // per interval as bars + line on two aligned axes). Data: <script id="empire-chart-data"> (EmpireController).
 import { on, cookie, getJSON } from '../app/core.js';

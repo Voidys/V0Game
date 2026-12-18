@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Battle Report Statistics Visualization
  * Renders interactive statistics from the Rust battle engine report data.
  * Shows full FleetId/Player drill-down: source fleet → target fleet → ship table.

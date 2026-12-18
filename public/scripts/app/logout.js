@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Logout notice (game and account area): back to the start page after five seconds. When the template has
  * #seconds, the countdown is shown there. The redirect is a full page load (the session is gone).
  */

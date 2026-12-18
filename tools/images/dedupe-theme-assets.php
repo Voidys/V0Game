@@ -2,6 +2,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Moves theme images that are byte-identical in several themes into the shared folder.
  *
  *   php tools/images/dedupe-theme-assets.php [--apply]

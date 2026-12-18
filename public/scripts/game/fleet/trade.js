@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 import { qsa, pretty_number } from '../../app/core.js';
 
 const TRADE_KEYS = { 1: 'metal', 2: 'crystal', 3: 'deuterium' };

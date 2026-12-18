@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Time displays: server clock (.servertime), countdowns (.countdown[data-time], .buildcountdown[timestamp]),
  * static durations (.statictime[timestamp]), arrival clocks (.statictimer[data-time]) and the missile
  * flight time (#irakFlyTime). All derive from absolute server time, so hidden tabs can skip ticks.

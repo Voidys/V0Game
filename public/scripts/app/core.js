@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Core helpers of the game UI (native ES module, no dependencies): DOM, HTTP, cookies, number and
  * time formatting, visibility-aware intervals. Modules import what they need; nothing is published on
  * window (templates have no inline handlers).

@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 import { onPage } from '../app/page.js';
 import { qsa, pageData, now, getRestTimeFormat, getFormatedDate, pretty_number } from '../app/core.js';
 import { env } from '../app/env.js';

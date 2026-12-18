@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Native popovers ([popover] with a [popovertarget] invoker): positioned below their invoker, aligned to its right
  * edge. Browsers with CSS anchor positioning get unique anchor names set from here (overlays.css does the rest);
  * the others get top/left measured and set on click, beforetoggle and toggle.

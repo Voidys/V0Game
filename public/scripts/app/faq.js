@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * FAQ page script (templates/game/page.questions.*.html.twig). Two modes, picked by the markup:
  *  - index ([data-faq-index]): live search over titles AND body text with highlighted hits, result count in an
  *    aria-live status, "no results" state, "/" focuses the search, Esc clears it, the query lives in the URL (?q=)

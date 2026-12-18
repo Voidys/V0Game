@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Live resource counters of the top bar (formerly topnav.js). The layout lists the resources in the data
  * island #resource-tickers ({tickers: [{available, limit, production, valueElem}]}), initResourceTickers()
  * registers one shared one-second task for all entries; elements are matched by data-ticker="current_<name>"

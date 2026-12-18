@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Proof-of-work solver of the bot check (native ES module, no dependencies; runs in the Web Worker pow-worker.js,
  * or on the main thread when no worker is available). Finds the number N with sha256(salt + N) == challenge,
  * N in 0..maxnumber, using crypto.subtle (needs a secure context, i.e. https or localhost).

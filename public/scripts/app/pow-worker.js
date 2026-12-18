@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Web Worker of the bot check: receives the challenge ({salt, challenge, maxnumber}), answers {number} or {error}.
  * Module worker, loaded from our own origin (CSP script-src 'self').
  */

@@ -1,4 +1,7 @@
 #!/bin/sh
+# V0Game — https://www.voidverse.net
+# Author: Abraxis <dev@voidverse.net>
+# Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
 # Builds, tests and checks the Rust battle engine in a pinned container, so nothing but Docker is needed on the host.
 #
 #   sh tools/battlerust/build.sh [build]   release build, copies the library to bin/libbattlerust.so, prints its sha256

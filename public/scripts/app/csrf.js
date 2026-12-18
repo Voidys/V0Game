@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * CSRF protection of the front end (native ES module, no dependencies). The server puts the session's
  * token into <meta name="csrf-token"> (Twig csrf_meta()); this module makes every state-changing
  * request carry it, so templates and page scripts need no per-form code:

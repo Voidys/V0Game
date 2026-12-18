@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /** Installer: the language select in the top bar reloads the page with ?lang=<code>. */
 document.addEventListener('change', (event) => {
   const select = event.target;

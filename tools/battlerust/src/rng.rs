@@ -1,3 +1,7 @@
+// V0Game — https://www.voidverse.net
+// Author: Abraxis <dev@voidverse.net>
+// Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+
 //! PHP's `mt_rand()` / `rand()`, bit for bit.
 //!
 //! PHP (>= 7.1) implements `mt_rand()` with the reference MT19937 generator (`MT_RAND_MT19937` mode), seeded by

@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * Game content components that are owned by the app and not touched by the classic themes: forms, controls and
  * tables of the content area (production table, market, fleet inputs, message toolbar, advanced stats).

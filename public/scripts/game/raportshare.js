@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 import { on } from '../app/core.js';
 
 /** Copy-link button of a report: copies the public report URL (clipboard API, prompt as fallback). */

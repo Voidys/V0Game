@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Page configuration for the non-game areas (admin, account, login). The layout renders the values the
  * scripts need into <script type="application/json" id="page-config"> in the body (no inline JavaScript, so the page
  * works under a strict Content-Security-Policy); publishEnv() (app/env.js) turns it into the globals the

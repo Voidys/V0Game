@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Lightweight rich text editor (no dependencies). Enhances <textarea data-rte="rich|basic">:
  * toolbar + contenteditable area, the textarea stays the form field and is kept in sync.
  *

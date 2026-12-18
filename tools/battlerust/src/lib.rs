@@ -1,3 +1,7 @@
+// V0Game — https://www.voidverse.net
+// Author: Abraxis <dev@voidverse.net>
+// Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+
 //! battlerust: the V0Game battle engine as a C library.
 //!
 //! A port of the PHP engine `BattleEngineSteemNova` that reproduces its results bit for bit when given the same seed

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Alliance pages: member list formatting (points, registration date), the rank selects of the member
  * administration, the application answer buttons and the "new rank" dialog.
  * Markup: select.rankSelect (change), data-action="set-field", data-action="dialog-show" (built-in);

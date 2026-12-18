@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 namespace App\Controller\Shared;
 
 /** Ban list data shared by the public and the in-game ban list (newest first, paged; request: side). */

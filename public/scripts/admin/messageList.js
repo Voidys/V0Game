@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Admin message list: pager links submit the list form, sender/receiver fields autocomplete user names (GET
  * `admin/autocomplete?term=`, JSON), and the "toggle" link shows or hides the message text of its row.
  */

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Start page: language select, menu toggle (narrow screens), universe start countdowns, universe
  * based form urls, screenshot lightbox (lightbox.js), auto-submitting selects ([data-autosubmit]), browser time zone
  * preselection on the register form. Native ES module; the configuration comes from the JSON island

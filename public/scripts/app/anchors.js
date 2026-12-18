@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * In-page links (href="#id"). The layouts set <base href> to the site/universe root, so the browser resolves "#id"
  * against that and leaves the page (e.g. the admin settings jump list went to the start page). This scrolls to the
  * target on the current page instead, updates the address bar and moves focus there. Links whose click was already

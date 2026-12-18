@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Strips private data from stored Rust combat reports. Until now the start state of a report (`rounds[0]`) carried the
  * complete users row (last IP, registration IP, Discord hook, queues, ...) and the complete fleet row of every
  * participant, readable in the page source by every participant of the fight. The report pages only need the owner's

@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 import { qs, qsa, now, arrivalClock, getRestTimeFormat, getJSON, setVisibleInterval, clearVisibleInterval } from '../app/core.js';
 import { onPage } from '../app/page.js';
 import { env } from '../app/env.js';

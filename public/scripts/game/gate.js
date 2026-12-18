@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Jump gate (information dialog): "max" fills a ship type's amount, the jump button sends the fleet.
  * Markup: data-action="gate-max" data-id="<ship id>" / data-action="gate-submit" data-url="<jump route>".
  */

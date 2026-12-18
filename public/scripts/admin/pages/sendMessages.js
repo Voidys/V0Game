@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Global message: live recipient summary and character counter, and the background send. Texts come from
  * the form's data attributes (data-empty-text, data-confirm-text); the answer of the server is shown in
  * the dialog and closing it reloads the page.

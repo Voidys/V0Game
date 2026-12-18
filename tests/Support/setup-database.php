@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Child process of tests/bootstrap.php: (re)creates the schema of the dedicated test database from
  * install/install.sql + install/migrations (marked applied) + default config + universe 1, the same
  * build tasks as the installer (App\Runtime\InstallService::runBuildTask). Refuses any database whose name

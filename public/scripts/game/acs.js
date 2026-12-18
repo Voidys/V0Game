@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Fleet table, ACS group box: "change" next to the group name asks for a new name and saves it
  * (data-action="acs-rename", data-url / data-fleet / data-prompt / data-name on the link), and
  * the invitee username field uses the shared autocomplete widget backed by game_messages_load_user.

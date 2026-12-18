@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Tooltips for elements with data-tooltip-content (HTML) or data-tooltip-ref (the id suffix of a <template id="tt-...">
  * that holds the HTML, shipped once per page by the tooltip_templates() Twig function). ".tooltip" follows the pointer,
  * ".tooltip_sticky" is anchored to its trigger so its content (links, buttons) can be used: it opens on

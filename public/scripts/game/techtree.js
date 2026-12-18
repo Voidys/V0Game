@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Tech tree: tabs per category, SVG connectors between the cards, hover/focus highlighting of the whole
  * requirement chain (ancestors) and the unlocks (descendants), click to pin, detail panel below the graph.
  * Data: the `techtree-data` island (nodes with requirements, labels); the cards are rendered by the template.

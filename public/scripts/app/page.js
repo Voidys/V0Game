@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Page lifecycle with Turbo Drive (../lib/turbo.js, Hotwire Turbo 8): links and forms of an area swap the <body>
  * instead of reloading, so an ES module runs only ONCE per tab, while pages come and go. Code that touches the page
  * therefore registers an init function here instead of running at module load:

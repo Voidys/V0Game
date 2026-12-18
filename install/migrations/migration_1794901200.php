@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Masks secrets in old admin log rows. The basic config form logged the old and new value of every field (log mode 3), so
  * `smtp_pass`, `recaptcha_priv_key` and the Discord hooks (`discord_logs_hook`, `discord_exceptions_hook`,
  * `discord_tickets_hook`) sit in clear text in `log.data`. Each non-empty value is replaced by the hint the config form

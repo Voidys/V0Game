@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Makes the planet position unique: replaces the plain index `universe` of the planets table with a UNIQUE index on
  * (universe, galaxy, system, planet, planet_type), so two colony fleets arriving in the same second can never create two
  * planets (or a planet and a moon) at one position. Destroyed planets keep their row (and so their position) until they are

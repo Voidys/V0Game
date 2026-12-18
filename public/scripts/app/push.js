@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Web Push in the settings page (native ES module): registers the service worker (public/sw.js), subscribes or
  * unsubscribes this browser on the toggle button and sends the test notification. Markup: [data-push-box] with the
  * URLs and texts as data attributes, [data-push-toggle], [data-push-status], [data-push-test-box] with [data-push-test].

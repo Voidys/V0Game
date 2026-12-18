@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Image lightbox for the screenshot gallery (own modal, not the generic text dialog). Links `a.gallery` open their
  * full-size `href` in a near full-viewport <dialog class="lightbox">: dark backdrop, close button, Esc, backdrop click,
  * previous/next buttons, arrow keys and swipe within the gallery, "n / total" caption. <dialog>.showModal() traps the focus;

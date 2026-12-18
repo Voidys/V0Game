@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * LYRA, the adjutant (box at the top of the empire rail, templates/game/lyra.panel.html.twig). Data island
  * "lyra-config": {idleUrl, idleAfter (seconds), face, status}. The server renders the items (facts with live countdowns
  * from timers.js, links), the return briefing and the history; this module handles the per-item dismiss, the briefing

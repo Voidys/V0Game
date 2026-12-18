@@ -1,3 +1,7 @@
+// V0Game — https://www.voidverse.net
+// Author: Abraxis <dev@voidverse.net>
+// Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+
 //! Result JSON in the "Rust round log" format the combat report stores and renders.
 //!
 //! Written by hand: the key order is fixed (fleets and unit types in input order, statistics in report order, maps

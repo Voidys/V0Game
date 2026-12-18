@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /* Page group "build" (buildings, research, hangar, defense, repair dock, info dialogs, tech tree, alliance depot):
    page-specific blocks only, built on ui.css. Layer "pages". */
 @layer pages {

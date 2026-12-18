@@ -1,3 +1,7 @@
+// V0Game — https://www.voidverse.net
+// Author: Abraxis <dev@voidverse.net>
+// Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+
 //! The fight itself: a port of `BattleEngineSteemNova` (per-ship simulation).
 //!
 //! Rules, exactly as the PHP engine plays them (and in the same order of random draws):

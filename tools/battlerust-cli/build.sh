@@ -1,4 +1,7 @@
 #!/bin/sh
+# V0Game — https://www.voidverse.net
+# Author: Abraxis <dev@voidverse.net>
+# Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
 # Builds bin/battlerust (the standalone launcher for bin/libbattlerust.so) without a local compiler:
 # compiles battlerust-cli.c in a throwaway Ubuntu 20.04 container. A binary only runs on systems whose glibc is at
 # least as new as the one it was built against: Ubuntu 20.04 (glibc 2.31) keeps the launcher usable on every

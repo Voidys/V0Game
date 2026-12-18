@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * V0Game service worker (served from the site root so its scope covers every universe directory).
  * It only handles Web Push: show the notification the server sent and open/focus the game when it is clicked.

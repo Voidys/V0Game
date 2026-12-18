@@ -1,5 +1,11 @@
 <?php
 
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 // no strict_types on purpose: native functions must coerce null/numeric strings exactly like the former eval() code did
 
 namespace App\Game\Core;

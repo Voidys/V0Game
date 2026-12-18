@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Relics section (templates/game/engagement/_relics.html.twig): client-side filter and sort of the storage grid, a
  * compare card for the selected relic and a picker dialog per slot. Without JS the server-rendered forms in every
  * tile keep working. All nodes come from clones of the server markup or textContent (no innerHTML).

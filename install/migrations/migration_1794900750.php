@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Makes the e-mail address of an account unique: adds a UNIQUE index `uniq_accounts_email` on accounts.email next to the
  * plain index `idx_userids`, so two parallel verification links (or registrations) can never create two accounts with one
  * address. The registration and verification code additionally serialise with a lock; the index is the last line of defence.

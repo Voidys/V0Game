@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Forms that post in the background and report the server's answer in the modal dialog.
  *
  *   <form data-ajax-dialog="{{ path('admin_reshuffle_send') }}">  submit goes to that URL via fetch(POST,

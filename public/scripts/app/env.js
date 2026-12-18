@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Page environment: server clock, language strings and flags the shared modules need. Game layout (in the body, re-read on every Turbo render):
  * <script type="application/json" id="game-env"> (templates/game/layout.base.html.twig); admin and account
  * layouts: id="page-config" (page/config.js calls publishEnv() with it). No inline JavaScript, so the page

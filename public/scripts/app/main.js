@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Entry module of the game UI. Loads the native core (no jQuery), starts Turbo Drive (./page.js: links and forms swap
  * the body instead of reloading) and registers the page-wide widgets, which run on every page.
  *

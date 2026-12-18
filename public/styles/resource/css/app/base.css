@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * V0Game UI base: design tokens, a light reset, form controls, tables and the shared components
  * (modal, tooltip, notify, tabs, autocomplete, sortable tables). Shared by all areas.

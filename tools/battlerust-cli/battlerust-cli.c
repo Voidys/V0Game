@@ -1,4 +1,10 @@
 /*
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/*
  * battlerust-cli: runs the Rust battle engine (bin/libbattlerust.so) as a standalone process.
  *
  * Reads the battle JSON from stdin, calls fight_battle_rounds() of the library that sits next to this

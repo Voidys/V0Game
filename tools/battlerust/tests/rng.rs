@@ -1,3 +1,7 @@
+// V0Game — https://www.voidverse.net
+// Author: Abraxis <dev@voidverse.net>
+// Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+
 //! The generator against sequences produced by PHP 8.4 itself:
 //! `php -r 'mt_srand($seed); for ($i = 0; $i < 8; $i++) echo mt_rand(), ",";'` and friends.
 

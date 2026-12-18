@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * In-game chat widget (module MODULE_CHAT; native ES module, lazily loaded with its stylesheet by app/main.js on first
  * open or when the saved state is open on desktop). Plain HTTP polling, no push: panel open and tab visible = every 4 s
  * (messages of the open channel plus the unread counts), panel closed = no polling, tab hidden = no polling, after

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Bot check of the public forms (registration, lost password): self-hosted proof of work, no interaction and no
  * third party. A form with data-pow="<challenge url>" gets its challenge once it becomes visible or focused; a Web
  * Worker (main thread as fallback) hashes sha256(salt + N) until it matches, the solution goes into the hidden field

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Player card dialog: the two block checkboxes (no trade / no messages) save their state right away.
  * Markup: data-action="player-block" data-id="<player id>" data-url="<block route>".
  */

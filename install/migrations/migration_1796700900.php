@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Pseudonymous IP matching: adds the hash columns (ip_hash, net_hash, ip_epoch, hosting) to `multi` and (user_ip_hash,
  * user_net_hash, user_ip_epoch, user_ip_hosting) to `users`, the pepper table `ip_pepper`, backfills the hashes from the
  * raw addresses that are still stored (first pepper = epoch 1, created here with random_bytes) and finally blanks

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Shell chrome behaviours: mobile sidebar drawer, PWA install prompt, user menu,
  * soft-keyboard tab bar handling, floating action buttons, scroll-to-top, active section tab and topbar sizing.
  */

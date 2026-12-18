@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# V0Game — https://www.voidverse.net
+# Author: Abraxis <dev@voidverse.net>
+# Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
 # One load test run: reset to a clean state, seed, run the sessions, collect the InnoDB / game.log numbers.
 # Usage (from the repo root): tools/loadtest/run.sh <label> [players=60] [sessions=60] [duration=180] [flights=600]
 # Results go to $OUT (default: tools/loadtest/results, gitignored by the caller's choice) as <label>.*

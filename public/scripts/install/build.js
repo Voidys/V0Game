@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Installer, "build the database": runs the tasks of the list one request each
  * (`<data-build-url>&task=<name>`, JSON {ok, message}) and ticks them off; starts by itself and continues when all are done.
  */

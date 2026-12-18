@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Sortable tables: click a header cell to sort the table body by that column (formerly tablesorter).
  */
 import { qsa } from '../core.js';

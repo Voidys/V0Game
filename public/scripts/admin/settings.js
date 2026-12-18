@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Settings pages with many sections ([data-settings], templates/admin/ConfigSections.html.twig): the section list next
  * to the form shows one section at a time instead of one very long page.
  *

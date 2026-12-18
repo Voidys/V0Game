@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Cookie notice (templates/shared/cookie_notice.html.twig, config key cookie_consent). The choice lives in the
  * first-party cookie "cookie_consent" ("all" or "necessary", one year). Optional features (anything beyond the
  * technically necessary cookies) must check hasConsent('all') before storing or loading anything.

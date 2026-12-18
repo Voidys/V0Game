@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 import { dezInt } from '../../app/core.js';
 
 /** Distance along a ring (linear distance below half of `max`, else the way around), in steps. */

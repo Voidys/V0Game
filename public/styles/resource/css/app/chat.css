@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * In-game chat (module MODULE_CHAT): the fixed button (desktop), the panel (full-screen on phones) and its messages.
  * Layer "components"; colours, radius, spacing and motion only from the tokens of theme-contract.css.

@@ -1,4 +1,11 @@
 <?php
+
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /**
  * Lists classes without a class docblock and "complex" functions without a docblock in a directory tree.
  * complex = body >= 15 lines, or >= 4 branch points, or a public/protected method with a body > 5 lines.

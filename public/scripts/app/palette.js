@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Command palette: a <dialog> built here (no markup needed). Opened by Ctrl/Cmd+K, "/" and [data-action="palette"]
  * (see shortcuts.js). Entries: pages from the side navigation, planets ([data-planet-goto]) and galaxy coordinates
  * typed as "1:42" or "1:42:8" (opens /game/galaxy/{galaxy}/{system}).

@@ -1,4 +1,7 @@
 #!/bin/sh
+# V0Game — https://www.voidverse.net
+# Author: Abraxis <dev@voidverse.net>
+# Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
 # Builds public/scripts/lib/chart.js: Chart.js reduced to the parts the game uses (tools/chartjs/entry.js),
 # bundled and minified as one ES module. Needs Node.js (npx); installs into a throwaway directory.
 #

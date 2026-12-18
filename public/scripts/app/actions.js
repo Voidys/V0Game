@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Declarative page behaviour without inline handlers (the Content-Security-Policy forbids on*="" attributes
  * and javascript: links). Markup names an action, a page module registers what it does:
  *

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Admin area behaviour (native module, no jQuery). The shared UI modules (dialog, tooltips, timers,
  * sortable tables, sidebar drawer) are booted by ../app/main.js; this adds:
  *

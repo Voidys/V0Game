@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Resources page: "Ramp up" / "Shut down" set every production selector (prod[<id>], 0..10 in steps of 10 %)
  * to 100 % resp. 0 % and submit the normal settings form.
  */

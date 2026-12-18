@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 import { qs, qsa, on, post, serialize, pageData } from '../app/core.js';
 import { registerActions } from '../app/actions.js';
 import { Dialog } from '../app/dialog.js';

@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Universe settings page: (1) the three expedition resource sliders that always add up to their maximum,
  * (2) the flight time preview below the distance settings. Data from the JSON island #config-uni-data
  * ({preview: {speedFactor, shipSpeed, gameSpeed, fleetSpeedFactor, minDuration}, text: {...messages}}).

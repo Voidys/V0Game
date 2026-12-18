@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Fixed game constants (module ids, element ids, fleet states, limits, ...), compile-time `const`
  * declarations loaded by Composer (autoload.files). Request-dependent values (URLs, timestamp, version)
  * are defined by App\Runtime\GameBootstrap::defineRequestConstants().

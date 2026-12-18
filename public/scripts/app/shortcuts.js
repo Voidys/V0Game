@@ -1,4 +1,10 @@
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Global keyboard shortcuts and the shortcut sheet (a <dialog> built here, opened by "?" and
  * [data-action="shortcuts"]): Ctrl/Cmd+K and "/" open the command palette, "g" then "o" / "e" / "b" / "r" / "s" / "d" / "g" / "f" /
  * "m" / "a" / "," follows the overview / empire / buildings / research / shipyard / defense / galaxy / fleet / messages / alliance / settings

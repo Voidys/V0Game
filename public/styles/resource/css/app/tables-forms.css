@@ -1,3 +1,9 @@
+/**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
 /*
  * Game content: tables and forms. Layout only (width, spacing, alignment, control sizes); colours, borders and
  * backgrounds stay with the player's theme. Sits in the "components" layer, so these rules win over the themes

@@ -1,6 +1,12 @@
 <?php
 
 /**
+ * V0Game — https://www.voidverse.net
+ * Author: Abraxis <dev@voidverse.net>
+ * Built on pr0game, SteemNova and 2Moons; see LICENSE and README credits.
+ */
+
+/**
  * Splits the shared admin rights: Comments (now "Player reports"), Analytics and Config Planets used to be gated on the
  * multi-IP right (ShowMultiIPPage), Chat and Abuse reviews on the abuse report right (ShowAbuseReportPage). Every page now
  * has a right of its own, so staff that holds an old right gets the new page rights it used to imply (nobody loses access).
