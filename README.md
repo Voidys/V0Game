@@ -331,6 +331,10 @@ developers and everyone before them. This update (Symfony and Twig port, new int
 was made with the help of Claude. Codeberg does not allow AI-assisted coding, so the project lives on GitHub.
 — *Abraxis* · **[www.voidverse.net](https://www.voidverse.net)**
 
+Prefer to play instead of hosting your own? The game runs at the address above, but **voidverse.net is not an open
+source project**: it is a privately run server using this software. Only what you download here (V0Game, AGPL v3) is
+open source.
+
 ## License and credits
 
 [AGPL v3](LICENSE). V0Game is a fork of pr0game, a fork of SteemNova, a fork of [2Moons](https://github.com/jkroepke/2Moons).
