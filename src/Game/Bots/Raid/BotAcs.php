@@ -49,7 +49,7 @@ class BotAcs
      */
     public function plan(BotActions $ctx, array $report, array $target, float $minRatio, int $now): array
     {
-        if (!$ctx->bot->botAcs || (int) $ctx->user['ally_id'] < 1 || !empty($target['is_bot'])) {
+        if (!$ctx->bot->botAcs || !$ctx->modules->acs() || (int) $ctx->user['ally_id'] < 1 || !empty($target['is_bot'])) {
             return ['ok' => false, 'reason' => 'no ACS'];
         }
         $helpers = $this->helpers($ctx, $now);
@@ -185,7 +185,7 @@ class BotAcs
      */
     public function join(BotActions $ctx, array $bot, int $now): int
     {
-        if (!$ctx->bot->botAcs) {
+        if (!$ctx->bot->botAcs || !$ctx->modules->acs()) {
             return 0;
         }
         $me = (int) $ctx->user['id'];

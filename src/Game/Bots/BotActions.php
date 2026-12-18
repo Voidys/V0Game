@@ -36,6 +36,8 @@ class BotActions
     public int $reservedSlots = 0;
     /** Bot knobs of the universe, overlaid with the bot's own preset and aggression (see BotEngine). */
     public BotSettings $bot;
+    /** Game modules of the universe: every subsystem checks here before it plans (see BotModules). */
+    public BotModules $modules;
 
     public function __construct(
         int                             $universe,
@@ -47,6 +49,7 @@ class BotActions
         $this->universe = $universe;
         $this->config = $configs->get($universe);
         $this->bot = BotSettings::fromConfig($this->config);
+        $this->modules = BotModules::fromConfig($this->config);
         $this->eco = $this->resourceUpdate();
     }
 
@@ -278,7 +281,7 @@ class BotActions
         $e = $this->elements();
         $planet = &$this->planets[$planetId];
 
-        if (!$this->canStartBuilding($planet)) {
+        if (!$this->modules->buildings() || !$this->canStartBuilding($planet)) {
             return null;
         }
         $level = $this->buildableLevel($planet, $element);
@@ -339,7 +342,7 @@ class BotActions
         $e = $this->elements();
         $planet = &$this->planets[$planetId];
 
-        if (!$this->isResearchQueueEmpty() || $this->labInConstruction()) {
+        if (!$this->modules->research() || !$this->isResearchQueueEmpty() || $this->labInConstruction()) {
             return null;
         }
         $level = $this->researchLevel($planet, $element);
@@ -398,8 +401,9 @@ class BotActions
     {
         $e = $this->elements();
 
+        $fleet = in_array($element, $e->ids('fleet'));
         if (
-            !in_array($element, array_merge($e->ids('fleet'), $e->ids('defense')))
+            !($fleet ? $this->modules->shipyard() : in_array($element, $e->ids('defense')) && $this->modules->defense())
             || !$this->buildFunctions()->isEnabled($element)
             || !$this->buildFunctions()->isTechnologieAccessible($this->user, $planet, $element)
         ) {
@@ -600,7 +604,7 @@ class BotActions
     /** Expedition module on in the universe, a free fleet slot and the expedition limit not reached. */
     public function canSendExpedition(): bool
     {
-        return $this->viewHelpers()->isModuleAvailable(MODULE_MISSION_EXPEDITION, $this->universe)
+        return $this->modules->expeditions()
             && $this->freeFleetSlots(true) > 0
             && $this->fleetFunctions()->getCurrentFleets($this->user['id'], Mission::Expedition->value, true) < $this->fleetFunctions()->getExpeditionLimit($this->user);
     }
@@ -608,7 +612,7 @@ class BotActions
     /** Colony module on, a free fleet slot, below the maximum planet count and no colonization fleet already flying. */
     public function canColonize(): bool
     {
-        if (!$this->viewHelpers()->isModuleAvailable(MODULE_MISSION_COLONY, $this->universe) || $this->freeFleetSlots() < 1) {
+        if (!$this->modules->colonies() || $this->freeFleetSlots() < 1) {
             return false;
         }
 

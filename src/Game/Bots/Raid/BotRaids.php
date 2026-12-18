@@ -5,6 +5,7 @@ namespace App\Game\Bots\Raid;
 use App\Game\Enum\Mission;
 use App\Game\Bots\BotActions;
 use App\Game\Bots\BotLog;
+use App\Game\Bots\BotModules;
 use App\Game\Bots\BotRelations;
 use App\Game\Core\ConfigRegistry;
 use App\Game\Core\Database;
@@ -53,10 +54,12 @@ class BotRaids
         private readonly BotRelations     $relations,
     ) {}
 
-    /** Whether raids are on in the universe (`bots_raids_enabled`). */
+    /** Whether raids are on in the universe: the knob `bots_raids_enabled` and the attack and spy modules (BotModules::raids()). */
     public function enabled(int $universe): bool
     {
-        return !empty($this->configs->get($universe)->bots_raids_enabled);
+        $config = $this->configs->get($universe);
+
+        return !empty($config->bots_raids_enabled) && BotModules::fromConfig($config)->raids();
     }
 
     /**

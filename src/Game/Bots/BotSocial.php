@@ -66,13 +66,15 @@ class BotSocial
             return;
         }
 
-        $steps = [
-            'threats'  => fn() => $this->messaging->stepThreats($ctx),
-            'reply'    => fn() => $this->messaging->stepReply($ctx),
+        // a step whose module is off is not even started (no queries): messages, buddy list, alliances; chat checks its own module
+        $modules = BotModules::fromConfig($this->configs->get($universe));
+        $steps = array_filter([
+            'threats'  => $modules->messages() ? fn() => $this->messaging->stepThreats($ctx) : null,
+            'reply'    => $modules->messages() ? fn() => $this->messaging->stepReply($ctx) : null,
             'chat'     => fn() => $this->chat->stepChat($ctx),
-            'buddy'    => fn() => $this->stepBuddy($ctx),
-            'alliance' => fn() => $this->alliance->stepAlliance($ctx),
-        ];
+            'buddy'    => $modules->buddies() ? fn() => $this->stepBuddy($ctx) : null,
+            'alliance' => $modules->alliance() ? fn() => $this->alliance->stepAlliance($ctx) : null,
+        ]);
         foreach ($steps as $name => $step) {
             try {
                 $step();

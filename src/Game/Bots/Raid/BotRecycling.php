@@ -48,7 +48,7 @@ class BotRecycling
      */
     public function play(BotActions $ctx, array $s, array &$personality, int $now): int
     {
-        if (!$ctx->bot->recycling || $now - (int) ($personality['_rec'] ?? 0) < self::COOLDOWN || $ctx->freeFleetSlots() < 1) {
+        if (!$ctx->bot->recycling || !$ctx->modules->recycling() || $now - (int) ($personality['_rec'] ?? 0) < self::COOLDOWN || $ctx->freeFleetSlots() < 1) {
             return 0;
         }
         $personality['_rec'] = $now;

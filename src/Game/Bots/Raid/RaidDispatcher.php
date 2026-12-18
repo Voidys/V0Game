@@ -210,7 +210,7 @@ class RaidDispatcher
     public function sendMissiles(BotActions $ctx, array &$planet, int $count, int $primaryTarget, int $targetPlanetId, int $targetUserId): array
     {
         $e = $this->elements();
-        if (!$this->viewHelpers()->isModuleAvailable(MODULE_MISSILEATTACK)) {
+        if (!$ctx->modules->missiles()) {
             return $this->missileRefused('missile attacks are off');
         }
         $refusal = $this->refusal($ctx, $planet, [INTERPLANETARY_MISSILE => $count], Mission::Missile->value, $targetPlanetId, $targetUserId);

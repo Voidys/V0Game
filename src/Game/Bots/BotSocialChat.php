@@ -65,7 +65,7 @@ class BotSocialChat
     {
         $uni = (int) $ctx['uni'];
         $config = $this->configs->get($uni);
-        if (!BotSettings::fromConfig($config)->chatMentions || !$this->viewHelpers()->isModuleAvailable(MODULE_CHAT, $uni)) {
+        if (!BotSettings::fromConfig($config)->chatMentions || !BotModules::fromConfig($config)->chat()) {
             return false;
         }
         $settings = ChatSettings::fromConfig($config);

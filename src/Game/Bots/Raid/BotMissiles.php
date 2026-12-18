@@ -43,7 +43,7 @@ class BotMissiles
      */
     public function strike(BotActions $ctx, array $report, array $target, array $settings, array &$mem, int $now): ?string
     {
-        if (!$ctx->bot->missiles || $report['defense'] === null || $report['defense'] === [] || !empty($target['is_bot'])) {
+        if (!$ctx->bot->missiles || !$ctx->modules->missiles() || $report['defense'] === null || $report['defense'] === [] || !empty($target['is_bot'])) {
             return null;
         }
         $origin = $this->launchBase($ctx, $target);

@@ -300,8 +300,13 @@ class BotBrain
             };
             $name = $ctx->planetLabel($planet);
 
-            $this->buildingCandidates($out, $ctx, $planet, $pid, $name, $penalty, $wf);
-            $this->researchCandidates($out, $ctx, $planet, $pid, $name, $penalty, $wf, $skill, $settings);
+            // a module switched off is skipped here, before any price or requirement is computed
+            if ($ctx->modules->buildings()) {
+                $this->buildingCandidates($out, $ctx, $planet, $pid, $name, $penalty, $wf);
+            }
+            if ($ctx->modules->research()) {
+                $this->researchCandidates($out, $ctx, $planet, $pid, $name, $penalty, $wf, $skill, $settings);
+            }
             $this->unitCandidates($out, $ctx, $planet, $pid, $name, $penalty, $wf, $skill, $colonyOk, $settings);
         }
 
@@ -402,6 +407,16 @@ class BotBrain
         return [$score, $cat];
     }
 
+    /** Shipyard without shipyard and defense modules, lab without research: no use left, the resources go elsewhere. */
+    private function buildingUseful(BotModules $modules, int $el): bool
+    {
+        return match ($el) {
+            21      => $modules->shipyard() || $modules->defense(),
+            31      => $modules->research(),
+            default => true,
+        };
+    }
+
     /**
      * Building candidates of one planet (when a build slot is free): every buildable element with its score, weighted
      * by the bot's category weights and discounted by the time to afford it.
@@ -425,7 +440,7 @@ class BotBrain
             $ref = max($metal, $crystal + 2, $deut + 4);
             $free = (int) $this->planetQueries()->calculateMaxPlanetFields($planet) - (int) $planet['field_current'];
 
-            foreach (array_merge(self::BUILDINGS, $ctx->bot->missiles ? [SILO] : []) as $el) {
+            foreach (array_merge(self::BUILDINGS, $ctx->bot->missiles && $ctx->modules->missiles() ? [SILO] : []) as $el) {
                 $level = $ctx->buildableLevel($planet, $el);
                 if ($level === null) {
                     continue;
@@ -433,6 +448,9 @@ class BotBrain
                 $cost = $this->buildFunctions()->getElementPrice($user, $planet, $el, false, $level);
 
                 $scored = $this->buildingScore($el, $planet, $level, $bal, $metal, $crystal, $deut, $ref, $free);
+                if ($scored !== null && !$this->buildingUseful($ctx->modules, $el)) {
+                    continue;
+                }
                 if ($scored === null) {
                     continue;
                 }
@@ -497,11 +515,17 @@ class BotBrain
      */
     private function researchBoost(BotActions $ctx, int $el, array $settings): float
     {
-        $raids = !empty($settings['raid_enabled']) && (int) ($settings['raid_chance'] ?? 0) >= 30;
-        $flies = $raids || (int) ($settings['expedition_chance'] ?? 0) >= 10;
+        $m = $ctx->modules;
+        $raids = $m->raids() && !empty($settings['raid_enabled']) && (int) ($settings['raid_chance'] ?? 0) >= 30;
+        $flies = $raids || ($m->expeditions() && (int) ($settings['expedition_chance'] ?? 0) >= 10);
+        // combat techs only pay off where fights happen: against players, missiles or on expeditions
+        if ($el >= 109 && $el <= 111 && !$m->hostile() && !$m->missiles() && !$m->expeditions()) {
+            return 0.2;
+        }
 
         return match ($el) {
-            124      => $this->planetPositions()->currentPlanetCount($ctx->user) >= $this->planetPositions()->maxPlanetCount($ctx->user) ? 1.8 : 0.6,
+            124 => !$m->colonies() && !$m->expeditions() ? 0.1
+                : ($this->planetPositions()->currentPlanetCount($ctx->user) >= $this->planetPositions()->maxPlanetCount($ctx->user) ? 1.8 : 0.6),
             108      => $this->fleetFunctions()->getMaxFleetSlots($ctx->user) <= 2 + (int) ($settings['expedition_slots'] ?? 0) ? 1.6 : 1.0,
             106      => $raids ? 1.7 : 1.0,
             115, 117 => $flies ? 1.3 : 1.0,
@@ -524,9 +548,11 @@ class BotBrain
         $e = $this->elements();
         $lv = static fn(int $id): int => (int) $planet[$e->column($id)];
 
-        if ($ctx->canQueueUnits($planet)) {
+        $m = $ctx->modules;
+        if (($m->shipyard() || $m->defense()) && $ctx->canQueueUnits($planet)) {
             $cargo = $this->cargoNeed($ctx);
-            $war = $this->warFactor($ctx);
+            // warships fight players (attack / ACS) and expedition encounters; with neither they are dead weight
+            $war = $m->hostile() ? $this->warFactor($ctx) : ($m->expeditions() ? 0.4 : 0.0);
             $ships = [
                 202 => 52 * 6 / (6 + $lv(202) + $lv(203)) * $cargo,
                 203 => 42 * 4 / (4 + $lv(203)) * $cargo,
@@ -543,7 +569,7 @@ class BotBrain
                     $ships[$id] = $base * (1 + $skill) * 10 / (10 + $lv($id)) * $war;
                 }
             }
-            if ($ctx->bot->missiles && $lv(SILO) >= 4 && (int) $ctx->user[$e->column(117)] > 0) {
+            if ($ctx->bot->missiles && $m->missiles() && $lv(SILO) >= 4 && (int) $ctx->user[$e->column(117)] > 0) {
                 $ships[INTERPLANETARY_MISSILE] = 16 * 10 / (10 + $lv(INTERPLANETARY_MISSILE));
             }
             if ($colonyOk && $lv(208) == 0) {
@@ -553,11 +579,14 @@ class BotBrain
             if ($bal < 0 && $lv(SHIP_SOLSAT) < 400) {
                 $ships[SHIP_SOLSAT] = 45; // solar satellites close an energy deficit without a building slot
             }
-            foreach ($ships as $el => $score) {
-                $this->addUnits($out, $ctx, $planet, $pid, $el, $score, 'ship', 'ships', $wf('ships'), $penalty, $name);
+            foreach ($m->shipyard() ? $ships : [] as $el => $score) {
+                if ($m->unitUseful($el)) {
+                    $this->addUnits($out, $ctx, $planet, $pid, $el, $score, 'ship', 'ships', $wf('ships'), $penalty, $name);
+                }
             }
 
-            foreach (self::DEFENSE as $el => [$base, $cap]) {
+            // defense only pays off where a planet can be hit: by fleets or by missiles
+            foreach ($m->defense() && ($m->hostile() || $m->missiles()) ? self::DEFENSE : [] as $el => [$base, $cap]) {
                 $score = $base * $cap / ($cap + $lv($el));
                 $this->addUnits($out, $ctx, $planet, $pid, $el, $score, 'defense', 'defense', $wf('defense'), $penalty, $name);
             }
@@ -572,7 +601,7 @@ class BotBrain
     public function warFactor(BotActions $ctx): float
     {
         $aggression = $ctx->bot->aggression;
-        if ($aggression <= 50 || empty($ctx->config->bots_raids_enabled) || $ctx->bot->shipWeightPercent < 1) {
+        if ($aggression <= 50 || empty($ctx->config->bots_raids_enabled) || !$ctx->modules->raids() || $ctx->bot->shipWeightPercent < 1) {
             return 1.0;
         }
         $phase = min(1.0, max(0.25, (float) ($ctx->user['total_points'] ?? 0) / 150000));

@@ -47,7 +47,7 @@ class BotLogistics
     {
         $e = $this->elements();
         $target = $ctx->planets[$goal['planet']] ?? null;
-        if (!in_array($goal['type'] ?? 'build', ['build', 'research'], true) || $target === null || count($ctx->planets) < 2 || $ctx->freeFleetSlots() < 1) {
+        if (!$ctx->modules->transport() || !in_array($goal['type'] ?? 'build', ['build', 'research'], true) || $target === null || count($ctx->planets) < 2 || $ctx->freeFleetSlots() < 1) {
             return null;
         }
         $missing = $this->missing($ctx, $target, $goal['cost']);
@@ -176,11 +176,12 @@ class BotLogistics
         if (!$force && (mt_rand(1, 100) > (int) $s['fleetsave_chance'] || $offline < $ctx->bot->fleetsaveMinOfflineMinutes * 60)) {
             return 0;
         }
-        $sent = $ctx->bot->moons ? $this->stationOnMoons($ctx, $only, $reason) : 0;
+        $sent = $ctx->bot->moons && $ctx->modules->station() ? $this->stationOnMoons($ctx, $only, $reason) : 0;
         if (!$this->hasFleet($ctx)) {
             return $sent;
         }
-        if (count($ctx->planets) < 2) {
+        // transports between own planets are the usual save; without the transport module an expedition takes over
+        if (count($ctx->planets) < 2 || !$ctx->modules->transport()) {
             return $sent + $this->expeditionSave($ctx, $offline, $reason);
         }
         foreach ($only ?? array_keys($ctx->planets) as $id) {
@@ -492,6 +493,9 @@ class BotLogistics
      */
     public function threats(BotActions $ctx, array $s, array &$personality, int $now): int
     {
+        if (!$ctx->modules->fleetsCanHit()) {
+            return 0; // nobody can attack: skip both fleet queries
+        }
         $acted = 0;
         foreach ($this->overviewThreats($ctx, $now) as $row) {
             $seen = $personality['_fs']['seen'] ?? [];
