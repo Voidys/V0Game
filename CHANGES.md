@@ -1785,3 +1785,8 @@ egistration\ lock and activation also checks \email_2\ (\AccountLoginMethodReaut
 - Settings/forms: `fitEncoded()` bounds the input before its character loop; operation `target_time` parsing rejects overlong strings; search escapes LIKE wildcards; the info page hides the apply button for non-recruiting alliances.
 - Sos: raising checks membership, response insert ignores duplicates. Notifications: GameUtilities builds NotificationDispatcher with the correct constructor and a base URL from `httpPath`/`DEFAULT_URI`; German invite text argument order fixed.
 - Bots: `openAlliances` respects `ally_recruiting`; bot acceptance clears invitations. Tests updated for cooldowns, permission, bot refusal, early-close reward rule and daily caps.
+
+
+## 225. Release 1.26.22
+- `install/VERSION` 1.26.22 (tag `v1.26.22`): alliance hub (steps 223–224), new migration `1798000000` (runs automatically on the first request after replacing the files; fresh installs get the same schema from `install/install.sql`).
+- Verified: fresh CLI installation on an empty database (`app:install`, all build tasks incl. images, admin login, alliance pages, settings, admin config) and the upgrade path from 1.26.21 (`/install/?mode=upgrade` with migration password → revision 1798000000, same 153 tables as a fresh install, new columns and AllianceCronjob present).
