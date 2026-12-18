@@ -136,7 +136,7 @@ cd /var/www/v0game && while true; do php bin/console app:fleets:run --quiet; sle
 
 ### Updating
 
-**Coming from 1.26.19 or older:** the game now needs **PHP 8.5**. Switch the PHP version of the site and of the cron
+**Coming from 1.26.20 or older:** the game now needs **PHP 8.5**. Switch the PHP version of the site and of the cron
 job (e.g. `/usr/bin/php8.5`) in the hosting panel first, then update. With an older PHP the site shows an upgrade
 notice instead of the game, and the cron command stops with a hint. The admin home page warns before a future update
 that needs a newer PHP.
