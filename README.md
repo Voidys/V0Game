@@ -25,7 +25,8 @@ in alliances.
 V0Game is a space strategy game in the style of the classic browser games. You host it yourself, on ordinary web space
 or your own server, and decide the speed, the rules and who may join. It is a fork of
 [pr0game](https://codeberg.org/pr0game/pr0game) (which grew out of 2Moons and SteemNova); the game rules are unchanged,
-everything around them is new. Developed by **Abraxis** <dev@voidverse.net>.
+everything around them is new. Developed by **Abraxis** <dev@voidverse.net> as his contribution towards a modern
+successor of 2Moons, SteemNova and pr0game.
 
 ## Screenshots
 
@@ -334,9 +335,10 @@ developers and everyone before them. This update (Symfony and Twig port, new int
 was made with the help of coding agents. Codeberg does not allow AI-assisted coding, so the project lives on GitHub.
 Author: Abraxis <dev@voidverse.net> · **[www.voidverse.net](https://www.voidverse.net)**
 
-Prefer to play instead of hosting your own? The game runs at the address above, but **voidverse.net is not an open
-source project**: it is a privately run server using this software. Only what you download here (V0Game, AGPL v3) is
-open source.
+Prefer to play instead of hosting your own? [www.voidverse.net](https://www.voidverse.net) is Abraxis' private,
+closed-source project (*VoidVerse*), a separate game: **it is not V0Game** and **it is not an open source project**.
+V0Game is his contribution of a modern successor to 2Moons, SteemNova and pr0game; only what you download here
+(V0Game, AGPL v3) is open source.
 
 ## License and credits
 
