@@ -351,10 +351,10 @@ trait GameUtilities
         return $this->gameUtility(\App\Game\Engagement\Events\UniverseEvents::class);
     }
 
-    /** LYRA, the text-only adjutant (shell variable, idle remarks, reactions to the player's actions) */
-    protected function lyra(): \App\Game\Lyra\Lyra
+    /** L0RA, the text-only adjutant (shell variable, idle remarks, reactions to the player's actions) */
+    protected function l0ra(): \App\Game\L0ra\L0ra
     {
-        return $this->gameUtility(\App\Game\Lyra\Lyra::class);
+        return $this->gameUtility(\App\Game\L0ra\L0ra::class);
     }
 
     /** relic bonuses of a planet (factors are 1.0 and no query runs while the relics are off) */

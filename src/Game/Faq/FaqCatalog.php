@@ -19,7 +19,7 @@ final class FaqCatalog
 {
     /**
      * Slugs of the articles that have no `slug` in the translation file (`<category>/<article>` => slug); a `slug` in the file wins.
-     * Link targets (help icons, tutorial, LYRA) use these names, so they keep working while the content is being moved.
+     * Link targets (help icons, tutorial, L0RA) use these names, so they keep working while the content is being moved.
      */
     public const DEFAULT_SLUGS = [
         '1/1'  => 'first-steps', '1/2' => 'where-to-find-what', '1/3' => 'tutorial-and-achievements', '1/4' => 'other-players-and-bots',

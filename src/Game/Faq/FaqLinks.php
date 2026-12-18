@@ -12,7 +12,7 @@ namespace App\Game\Faq;
 
 /**
  * The one place that says which FAQ article explains what: game pages (help icon in the page header), tutorial steps,
- * LYRA topics and the first-week checklist. Values are article slugs (see FaqCatalog); a slug that is missing or hidden
+ * L0RA topics and the first-week checklist. Values are article slugs (see FaqCatalog); a slug that is missing or hidden
  * in the universe simply yields no link.
  */
 final class FaqLinks
@@ -83,11 +83,11 @@ final class FaqLinks
     ];
 
     /**
-     * LYRA topic => slug of the article behind her tip.
+     * L0RA topic => slug of the article behind her tip.
      *
      * @var array<string, string>
      */
-    public const LYRA = [
+    public const L0RA = [
         'storage'              => 'storage-and-protection', 'storage_soon' => 'storage-and-protection',
         'energy'               => 'energy',
         'tip_buildings_idle'   => 'constructing-buildings', 'tip_research_idle' => 'research', 'tip_shipyard_idle' => 'technologies',

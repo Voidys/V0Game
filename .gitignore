@@ -62,5 +62,5 @@ composer.phar
 # local-only documentation (the admin guide lives in README.md)
 /docs/
 
-# LYRA voice generation (ElevenLabs scripts from the main project), local only
-/tools/lyra-voice/
+# L0RA voice generation (ElevenLabs scripts from the main project), local only
+/tools/l0ra-voice/

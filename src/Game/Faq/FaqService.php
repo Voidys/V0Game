@@ -106,10 +106,10 @@ final class FaqService
         return $slug !== null && $this->resolve($slug) !== null ? $slug : null;
     }
 
-    /** Slug of the article for a LYRA topic, null when unmapped or not available. */
-    public function lyraSlug(string $topic): ?string
+    /** Slug of the article for a L0RA topic, null when unmapped or not available. */
+    public function l0raSlug(string $topic): ?string
     {
-        $slug = FaqLinks::LYRA[$topic] ?? null;
+        $slug = FaqLinks::L0RA[$topic] ?? null;
 
         return $slug !== null && $this->resolve($slug) !== null ? $slug : null;
     }

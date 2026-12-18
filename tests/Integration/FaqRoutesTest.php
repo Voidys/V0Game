@@ -99,10 +99,10 @@ final class FaqRoutesTest extends GameTestCase
         $this->assertStringContainsString('data-faq-start', $html);
     }
 
-    public function testLyraPanelShowsTheHelpLinkOfAnItem(): void
+    public function testL0raPanelShowsTheHelpLinkOfAnItem(): void
     {
         $this->controller('x');
-        $html = self::container()->get('twig')->render('game/lyra.panel.html.twig', ['lyra' => [
+        $html = self::container()->get('twig')->render('game/l0ra.panel.html.twig', ['l0ra' => [
             'items' => [['topic' => 'storage', 'category' => 'economy', 'kind' => 'info', 'text' => 'Full.', 'face' => 'o_o', 'link' => null, 'countdown' => null,
                 'help'           => [
                     'url'   => '/game/faq/storage-and-protection',
@@ -110,6 +110,6 @@ final class FaqRoutesTest extends GameTestCase
                 ]]],
             'settingsUrl' => '/game/settings', 'idleUrl' => '/x', 'idleAfter' => 0, 'face' => 'o_o', 'history' => [],
         ]]);
-        $this->assertStringContainsString('<a class="lyra-link lyra-link--help" href="/game/faq/storage-and-protection">Learn more</a>', $html);
+        $this->assertStringContainsString('<a class="l0ra-link l0ra-link--help" href="/game/faq/storage-and-protection">Learn more</a>', $html);
     }
 }

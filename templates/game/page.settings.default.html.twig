@@ -19,7 +19,7 @@
 		</div>
 	</section>
 	{% endif %}
-	{% if lyraOn and lyraSettings is defined %}{% set lyraBits = {} %}{% for group in lyraSettings.groups %}{% for cat in group %}{% set lyraBits = lyraBits|merge({(cat.key): cat.bit}) %}{% endfor %}{% endfor %}<script type="application/json" id="lyra-presets">{{ {presets: lyraSettings.presets, bits: lyraBits}|json_script }}</script>{% endif %}
+	{% if l0raOn and l0raSettings is defined %}{% set l0raBits = {} %}{% for group in l0raSettings.groups %}{% for cat in group %}{% set l0raBits = l0raBits|merge({(cat.key): cat.bit}) %}{% endfor %}{% endfor %}<script type="application/json" id="l0ra-presets">{{ {presets: l0raSettings.presets, bits: l0raBits}|json_script }}</script>{% endif %}
 	<div class="tabs settings-tabs stack" data-tabs="settings">
 	<div class="toolbar settings-search">
 		<input type="search" id="settings-filter" class="settings-filter" placeholder="{{ LNG.sh_search|default('Search') }}…" aria-label="{{ LNG.sh_search|default('Search') }}">
@@ -71,7 +71,7 @@
 		</tbody>
 	</table>
 	</section>
-	<section class="panel panel--flush tabs__panel" role="tabpanel" id="settings-panel-general" aria-labelledby="settings-tab-general" data-tab="general" tabindex="0"{% if lyraOn and lyraSettings is defined %} data-lazy-script="./scripts/game/lyra-settings.js?v={{ asset_version }}"{% endif %} hidden>
+	<section class="panel panel--flush tabs__panel" role="tabpanel" id="settings-panel-general" aria-labelledby="settings-tab-general" data-tab="general" tabindex="0"{% if l0raOn and l0raSettings is defined %} data-lazy-script="./scripts/game/l0ra-settings.js?v={{ asset_version }}"{% endif %} hidden>
 	{{ ui.panel_head(LNG.op_general_settings) }}
 	<table class="form-table">
 		<tbody>
@@ -155,30 +155,30 @@
 					<td><label for="set_colonyWarn">{{ LNG.colonyWarn }}</label></td>
 					<td><input id="set_colonyWarn" name="colonyWarn" type="checkbox" value="1" {% if colonyWarn == 1 %}checked="checked" {% endif %}></td>
 				</tr>
-				{% if lyraOn and lyraSettings is defined %}
+				{% if l0raOn and l0raSettings is defined %}
 				<tr>
-					<th colspan="2">LYRA</th>
+					<th colspan="2">L0RA</th>
 				</tr>
 				<tr>
-					<td><label for="set_lyraPreset">{{ LNG.lyra_ui_preset_label }}</label></td>
+					<td><label for="set_l0raPreset">{{ LNG.l0ra_ui_preset_label }}</label></td>
 					<td>
-						<input type="hidden" name="lyraForm" value="1">
-						<select id="set_lyraPreset" name="lyraPreset" data-lyra-preset>
+						<input type="hidden" name="l0raForm" value="1">
+						<select id="set_l0raPreset" name="l0raPreset" data-l0ra-preset>
 							{% for name in ['off', 'informative', 'balanced', 'chatty', 'everything', 'custom'] %}
-								<option value="{{ name }}"{% if lyraSettings.preset == name %} selected{% endif %}>{{ LNG['lyra_ui_preset_' ~ name] }}</option>
+								<option value="{{ name }}"{% if l0raSettings.preset == name %} selected{% endif %}>{{ LNG['l0ra_ui_preset_' ~ name] }}</option>
 							{% endfor %}
 						</select>
 					</td>
 				</tr>
 				{% for group in ['info', 'chatter'] %}
 				<tr>
-					<td>{{ LNG['lyra_ui_group_' ~ group] }}</td>
+					<td>{{ LNG['l0ra_ui_group_' ~ group] }}</td>
 					<td>
-						<div class="lyra-cats">
-							{% for cat in lyraSettings.groups[group] %}
-								<label class="lyra-cat" for="set_lyraCat_{{ cat.key }}">
-									<input id="set_lyraCat_{{ cat.key }}" name="lyraCat[]" type="checkbox" value="{{ cat.key }}" data-lyra-cat{% if cat.checked %} checked{% endif %}>
-									<span><strong>{{ LNG['lyra_ui_cat_' ~ cat.key] }}</strong> <small class="muted">{{ LNG['lyra_ui_cat_' ~ cat.key ~ '_help'] }}</small></span>
+						<div class="l0ra-cats">
+							{% for cat in l0raSettings.groups[group] %}
+								<label class="l0ra-cat" for="set_l0raCat_{{ cat.key }}">
+									<input id="set_l0raCat_{{ cat.key }}" name="l0raCat[]" type="checkbox" value="{{ cat.key }}" data-l0ra-cat{% if cat.checked %} checked{% endif %}>
+									<span><strong>{{ LNG['l0ra_ui_cat_' ~ cat.key] }}</strong> <small class="muted">{{ LNG['l0ra_ui_cat_' ~ cat.key ~ '_help'] }}</small></span>
 								</label>
 							{% endfor %}
 						</div>
@@ -186,11 +186,11 @@
 				</tr>
 				{% endfor %}
 				<tr>
-					<td><label for="set_lyraGap">{{ LNG.lyra_ui_gap_label }}</label><br><small>{{ LNG.lyra_ui_gap_help }}</small></td>
+					<td><label for="set_l0raGap">{{ LNG.l0ra_ui_gap_label }}</label><br><small>{{ LNG.l0ra_ui_gap_help }}</small></td>
 					<td>
-						<select id="set_lyraGap" name="lyraGap">
-							{% for minutes in lyraSettings.gaps %}
-								<option value="{{ minutes }}"{% if lyraSettings.gap == minutes %} selected{% endif %}>{{ LNG.lyra_ui_minutes|replace({'%1$s': minutes}) }}</option>
+						<select id="set_l0raGap" name="l0raGap">
+							{% for minutes in l0raSettings.gaps %}
+								<option value="{{ minutes }}"{% if l0raSettings.gap == minutes %} selected{% endif %}>{{ LNG.l0ra_ui_minutes|replace({'%1$s': minutes}) }}</option>
 							{% endfor %}
 						</select>
 					</td>

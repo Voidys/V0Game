@@ -1019,11 +1019,11 @@ questions:
   '13':
     category: "Werkzeuge und Community"
     '1':
-      title: "LYRA, deine Adjutantin"
+      title: "L0RA, deine Adjutantin"
       body: |-
-        <p>LYRA ist eine reine Text-Adjutantin, die dein Imperium kommentiert. Sie erscheint in einem kleinen Panel auf der Seite, auf der du gerade bist, warnt dich vor eintreffenden Angriffen und Scans, meldet Kämpfe und abgeschlossene Arbeiten und macht hin und wieder eine Bemerkung.</p>
+        <p>L0RA ist eine reine Text-Adjutantin, die dein Imperium kommentiert. Sie erscheint in einem kleinen Panel auf der Seite, auf der du gerade bist, warnt dich vor eintreffenden Angriffen und Scans, meldet Kämpfe und abgeschlossene Arbeiten und macht hin und wieder eine Bemerkung.</p>
         <h2 id="origin">Woher sie kommt</h2>
-        <p>LYRA ist zu Gast aus <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, einem Weltraum-Strategiespiel vom selben Entwickler. Dort hat sie als Archiv-Migrationsroutine angefangen und Witze erzählt, weil die Leute Witze lesen und niemand ihre Warnmeldungen. Jetzt passt sie auch auf dein Imperium auf.</p>
+        <p>L0RA ist zu Gast aus <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, einem Weltraum-Strategiespiel vom selben Entwickler. Dort hat sie als Archiv-Migrationsroutine angefangen und Witze erzählt, weil die Leute Witze lesen und niemand ihre Warnmeldungen. Jetzt passt sie auch auf dein Imperium auf.</p>
         <h2 id="messages">Was sie dir sagt</h2>
         <p>Ihre Nachrichten gibt es in Kategorien:</p>
         <ul>
@@ -1034,8 +1034,8 @@ questions:
         <h2 id="briefing">Rückkehr-Briefing</h2>
         <p>Wenn du nach einigen Stunden Abwesenheit zurückkommst, fasst sie zusammen, was passiert ist: Angriffe, Kämpfe, zurückgekehrte Expeditionen, zurückgekehrte Flotten, fertige Gebäude und Forschungen und ungefähr, wie viele Rohstoffe produziert wurden.</p>
         <h2 id="settings">Lauter oder leiser stellen</h2>
-        <p>Du steuerst sie in den Einstellungen unter LYRA. Wähle eine Voreinstellung (Aus, Nur Infos, Ausgewogen, Gesprächig, Alles) oder hake die Kategorien selbst an. Ausgewogen ist die Standardeinstellung. Lege die Mindestzeit zwischen Plauderbemerkungen fest, von 2 bis 60 Minuten (standardmäßig 10). Meldungen über dein Imperium werden durch diese Zeit nie zurückgehalten.</p>
-        <p>Das Team kann LYRA für das ganze Universum abschalten, dann wird sie nicht angezeigt.</p>
+        <p>Du steuerst sie in den Einstellungen unter L0RA. Wähle eine Voreinstellung (Aus, Nur Infos, Ausgewogen, Gesprächig, Alles) oder hake die Kategorien selbst an. Ausgewogen ist die Standardeinstellung. Lege die Mindestzeit zwischen Plauderbemerkungen fest, von 2 bis 60 Minuten (standardmäßig 10). Meldungen über dein Imperium werden durch diese Zeit nie zurückgehalten.</p>
+        <p>Das Team kann L0RA für das ganze Universum abschalten, dann wird sie nicht angezeigt.</p>
     '2':
       title: "Farmliste"
       body: |-

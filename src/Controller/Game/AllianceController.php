@@ -320,7 +320,7 @@ class AllianceController extends AbstractGameController
         } catch (AllianceException $exit) {
             return $this->exitWith($exit);
         }
-        $this->lyra()->react('alliance_created');
+        $this->l0ra()->react('alliance_created');
 
         return $this->messageResponse(AllianceText::html($LNG, 'al_created', $label), [[
             'label' => $LNG['sys_forward'],

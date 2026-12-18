@@ -1019,11 +1019,11 @@ questions:
   '13':
     category: "Narzędzia i społeczność"
     '1':
-      title: "LYRA, twoja adiutantka"
+      title: "L0RA, twoja adiutantka"
       body: |-
-        <p>LYRA to adiutantka działająca wyłącznie tekstem, która komentuje twoje imperium. Pojawia się w małym panelu na stronie, na której jesteś, ostrzega przed nadlatującymi atakami i skanami, relacjonuje walki i zakończone prace oraz od czasu do czasu rzuca uwagę.</p>
+        <p>L0RA to adiutantka działająca wyłącznie tekstem, która komentuje twoje imperium. Pojawia się w małym panelu na stronie, na której jesteś, ostrzega przed nadlatującymi atakami i skanami, relacjonuje walki i zakończone prace oraz od czasu do czasu rzuca uwagę.</p>
         <h2 id="origin">Skąd pochodzi</h2>
-        <p>LYRA jest gościem z <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, kosmicznej strategii od tego samego twórcy. Zaczynała tam jako procedura migracji archiwum i zaczęła opowiadać żarty, bo ludzie czytają żarty, a jej ostrzeżeń nikt. Teraz pilnuje też twojego imperium.</p>
+        <p>L0RA jest gościem z <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, kosmicznej strategii od tego samego twórcy. Zaczynała tam jako procedura migracji archiwum i zaczęła opowiadać żarty, bo ludzie czytają żarty, a jej ostrzeżeń nikt. Teraz pilnuje też twojego imperium.</p>
         <h2 id="messages">Co ci mówi</h2>
         <p>Jej wiadomości mają kategorie:</p>
         <ul>
@@ -1034,7 +1034,7 @@ questions:
         <h2 id="briefing">Raport po powrocie</h2>
         <p>Gdy wracasz po kilku godzinach nieobecności, streszcza, co się działo: ataki, walki, ekspedycje, które wróciły, floty, które się zjawiły, ukończone budynki i badania oraz mniej więcej ile surowców zostało wyprodukowanych.</p>
         <h2 id="settings">Jak ją przygłuszyć albo podkręcić</h2>
-        <p>Sterujesz nią w Opcjach w sekcji LYRA. Wybierz gotowe Ustawienie (Wyłączone, Tylko informacje, Zrównoważone, Gadatliwe, Wszystko) albo zaznacz kategorie samodzielnie. Domyślnie jest Zrównoważone. Ustaw Przerwę w gadaniu, czyli minimalny czas między uwagami z grupy Gadanie, od 2 do 60 minut (domyślnie 10). Komunikaty o twoim imperium nigdy nie są wstrzymywane przez tę przerwę.</p>
+        <p>Sterujesz nią w Opcjach w sekcji L0RA. Wybierz gotowe Ustawienie (Wyłączone, Tylko informacje, Zrównoważone, Gadatliwe, Wszystko) albo zaznacz kategorie samodzielnie. Domyślnie jest Zrównoważone. Ustaw Przerwę w gadaniu, czyli minimalny czas między uwagami z grupy Gadanie, od 2 do 60 minut (domyślnie 10). Komunikaty o twoim imperium nigdy nie są wstrzymywane przez tę przerwę.</p>
         <p>Zespół może wyłączyć LYRĘ w całym wszechświecie; wtedy nie jest pokazywana.</p>
     '2':
       title: "Lista farm"

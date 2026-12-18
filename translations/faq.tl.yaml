@@ -1019,11 +1019,11 @@ questions:
   '13':
     category: "Mga tool at komunidad"
     '1':
-      title: "LYRA, ang adjutant mo"
+      title: "L0RA, ang adjutant mo"
       body: |-
-        <p>Si LYRA ay text-only na adjutant na nagkokomento sa imperyo mo. Lumalabas siya sa maliit na panel sa pahinang kinaroroonan mo, binabalaan ka tungkol sa mga papasok na atake at scan, nag-uulat ng mga laban at natapos na gawain, at paminsan-minsan ay may sinasabi.</p>
+        <p>Si L0RA ay text-only na adjutant na nagkokomento sa imperyo mo. Lumalabas siya sa maliit na panel sa pahinang kinaroroonan mo, binabalaan ka tungkol sa mga papasok na atake at scan, nag-uulat ng mga laban at natapos na gawain, at paminsan-minsan ay may sinasabi.</p>
         <h2 id="origin">Saan siya galing</h2>
-        <p>Bisita si LYRA mula sa <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, isang space strategy game ng parehong developer. Doon, nagsimula siya bilang archive migration routine at nagsimulang magbiro kasi binabasa ng mga tao ang biro, pero walang nagbabasa ng mga babala niya. Ngayon, binabantayan na rin niya ang imperyo mo.</p>
+        <p>Bisita si L0RA mula sa <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, isang space strategy game ng parehong developer. Doon, nagsimula siya bilang archive migration routine at nagsimulang magbiro kasi binabasa ng mga tao ang biro, pero walang nagbabasa ng mga babala niya. Ngayon, binabantayan na rin niya ang imperyo mo.</p>
         <h2 id="messages">Ano ang sinasabi niya</h2>
         <p>May mga kategorya ang mga mensahe niya:</p>
         <ul>
@@ -1034,8 +1034,8 @@ questions:
         <h2 id="briefing">Briefing pagbalik</h2>
         <p>Kapag bumalik ka pagkatapos ng ilang oras na pagkawala, ibubuod niya ang nangyari: mga atake, laban, nakabalik na expedition, nakabalik na fleet, natapos na gusali at research, at mga kung gaano karaming resources ang nagawa.</p>
         <h2 id="settings">Pagpapalakas o pagpapahina sa kanya</h2>
-        <p>Ikaw ang kumokontrol sa kanya sa Mga Opsyon sa ilalim ng LYRA. Pumili ng "Preset" (Off, Impormasyon lang, Balanse, Madaldal, Lahat) o i-tick mo mismo ang mga kategorya. Balanse ang default. Piliin ang pinakamaikling pagitan ng mga komento sa "Pahinga sa daldal", mula 2 hanggang 60 minuto (10 bilang default). Hindi kailanman naaantala ng pagitang iyon ang mga report tungkol sa imperyo mo.</p>
-        <p>Puwedeng i-off ng team si LYRA para sa buong universe, at hindi na siya ipapakita.</p>
+        <p>Ikaw ang kumokontrol sa kanya sa Mga Opsyon sa ilalim ng L0RA. Pumili ng "Preset" (Off, Impormasyon lang, Balanse, Madaldal, Lahat) o i-tick mo mismo ang mga kategorya. Balanse ang default. Piliin ang pinakamaikling pagitan ng mga komento sa "Pahinga sa daldal", mula 2 hanggang 60 minuto (10 bilang default). Hindi kailanman naaantala ng pagitang iyon ang mga report tungkol sa imperyo mo.</p>
+        <p>Puwedeng i-off ng team si L0RA para sa buong universe, at hindi na siya ipapakita.</p>
     '2':
       title: "Farm list"
       body: |-

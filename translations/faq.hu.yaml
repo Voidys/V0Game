@@ -1030,11 +1030,11 @@ questions:
   '13':
     category: "Eszközök és közösség"
     '1':
-      title: "LYRA, a segédtiszted"
+      title: "L0RA, a segédtiszted"
       body: |-
-        <p>A LYRA szöveges segédtiszt, aki a birodalmadról kommentál. Megjelenik egy kis panelben az aktuális oldalon, figyelmeztet a bejövő támadásokra és felderítésekre, jelenti a csatákat és a befejezett munkát, és időnként megjegyzést tesz.</p>
+        <p>A L0RA szöveges segédtiszt, aki a birodalmadról kommentál. Megjelenik egy kis panelben az aktuális oldalon, figyelmeztet a bejövő támadásokra és felderítésekre, jelenti a csatákat és a befejezett munkát, és időnként megjegyzést tesz.</p>
         <h2 id="origin">Honnan jött</h2>
-        <p>LYRA vendégként érkezett a <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a> világából, ami ugyanannak a fejlesztőnek az űrstratégiai játéka. Ott archívum-migrációs rutinként kezdte, és azért kezdett viccelni, mert az emberek a vicceket elolvassák, a figyelmeztetéseit viszont senki. Most a te birodalmadra is figyel.</p>
+        <p>L0RA vendégként érkezett a <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a> világából, ami ugyanannak a fejlesztőnek az űrstratégiai játéka. Ott archívum-migrációs rutinként kezdte, és azért kezdett viccelni, mert az emberek a vicceket elolvassák, a figyelmeztetéseit viszont senki. Most a te birodalmadra is figyel.</p>
         <h2 id="messages">Mit mond neked</h2>
         <p>Üzenetei kategóriákba sorolva érkeznek:</p>
         <ul>
@@ -1045,7 +1045,7 @@ questions:
         <h2 id="briefing">Visszatérési összefoglaló</h2>
         <p>Amikor néhány órás távollét után visszatérsz, összefoglalja, mi történt: támadások, csaták, hazatért expedíciók, visszaérkezett flották, elkészült épületek és kutatások, és nagyjából mennyi nyersanyag termelődött.</p>
         <h2 id="settings">Hogyan halkítsd vagy hangosítsd</h2>
-        <p>Te irányítod a Beállításokban, a LYRA alatt. Válassz Előbeállítást (Ki, Csak tájékoztató, Kiegyensúlyozott, Szószátyár, Minden), vagy jelöld be a kategóriákat magad (ez az Egyéni). Az alapérték a Kiegyensúlyozott. A Csevegési szünetnél add meg a Csevegő megjegyzések közötti minimális időt 2 és 60 perc között (alapból 10). A birodalmadra vonatkozó jelentéseket ez az idő soha nem tartja vissza.</p>
+        <p>Te irányítod a Beállításokban, a L0RA alatt. Válassz Előbeállítást (Ki, Csak tájékoztató, Kiegyensúlyozott, Szószátyár, Minden), vagy jelöld be a kategóriákat magad (ez az Egyéni). Az alapérték a Kiegyensúlyozott. A Csevegési szünetnél add meg a Csevegő megjegyzések közötti minimális időt 2 és 60 perc között (alapból 10). A birodalmadra vonatkozó jelentéseket ez az idő soha nem tartja vissza.</p>
         <p>A csapat az egész univerzumra kikapcsolhatja a LYRÁT, és akkor nem jelenik meg.</p>
     '2':
       title: "Farmlista"

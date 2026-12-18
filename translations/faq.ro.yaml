@@ -1030,11 +1030,11 @@ questions:
   '13':
     category: "Instrumente și comunitate"
     '1':
-      title: "LYRA, adjutanta ta"
+      title: "L0RA, adjutanta ta"
       body: |-
-        <p>LYRA este o adjutantă doar cu text care comentează imperiul tău. Apare într-un mic panou pe pagina pe care te afli, te avertizează despre atacurile și scanările care sosesc, raportează bătălii și lucrări terminate și, din când în când, face o remarcă.</p>
+        <p>L0RA este o adjutantă doar cu text care comentează imperiul tău. Apare într-un mic panou pe pagina pe care te afli, te avertizează despre atacurile și scanările care sosesc, raportează bătălii și lucrări terminate și, din când în când, face o remarcă.</p>
         <h2 id="origin">De unde vine</h2>
-        <p>LYRA e o invitată din <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un joc de strategie spațială de la același dezvoltator. Acolo a început ca rutină de migrare a arhivei și a început să spună glume pentru că oamenii citesc glumele, iar avertismentele ei nu le citea nimeni. Acum are grijă și de imperiul tău.</p>
+        <p>L0RA e o invitată din <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un joc de strategie spațială de la același dezvoltator. Acolo a început ca rutină de migrare a arhivei și a început să spună glume pentru că oamenii citesc glumele, iar avertismentele ei nu le citea nimeni. Acum are grijă și de imperiul tău.</p>
         <h2 id="messages">Ce îți spune</h2>
         <p>Mesajele ei vin pe categorii:</p>
         <ul>
@@ -1045,8 +1045,8 @@ questions:
         <h2 id="briefing">Raport la întoarcere</h2>
         <p>Când te întorci după câteva ore de absență, ea rezumă ce s-a întâmplat: atacuri, lupte, expediții care s-au întors, flote revenite, clădiri și cercetări terminate și cam câte resurse s-au produs.</p>
         <h2 id="settings">Cum o reglezi</h2>
-        <p>O controlezi în Opțiuni, sub LYRA. Alege o Presetare (Oprit, Doar informații, Echilibrat, Vorbăreț, Tot) sau bifează categoriile tu, ceea ce dă „Personalizat”. Echilibrat este implicit. Pauza între mesaje este de la 2 la 60 de minute (10 implicit) și se aplică palavrelor. Rapoartele despre imperiu nu sunt niciodată reținute.</p>
-        <p>Echipa poate opri LYRA pentru tot universul, caz în care nu mai este afișată.</p>
+        <p>O controlezi în Opțiuni, sub L0RA. Alege o Presetare (Oprit, Doar informații, Echilibrat, Vorbăreț, Tot) sau bifează categoriile tu, ceea ce dă „Personalizat”. Echilibrat este implicit. Pauza între mesaje este de la 2 la 60 de minute (10 implicit) și se aplică palavrelor. Rapoartele despre imperiu nu sunt niciodată reținute.</p>
+        <p>Echipa poate opri L0RA pentru tot universul, caz în care nu mai este afișată.</p>
     '2':
       title: "Lista de farm"
       body: |-

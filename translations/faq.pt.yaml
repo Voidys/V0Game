@@ -1030,11 +1030,11 @@ questions:
   '13':
     category: "Ferramentas e comunidade"
     '1':
-      title: "LYRA, a tua adjunta"
+      title: "L0RA, a tua adjunta"
       body: |-
-        <p>A LYRA é uma adjunta só de texto que comenta o teu império. Aparece num pequeno painel na página em que estás, avisa sobre ataques e espionagens a chegar, relata combates e trabalhos concluídos e, de vez em quando, faz uma observação.</p>
+        <p>A L0RA é uma adjunta só de texto que comenta o teu império. Aparece num pequeno painel na página em que estás, avisa sobre ataques e espionagens a chegar, relata combates e trabalhos concluídos e, de vez em quando, faz uma observação.</p>
         <h2 id="origin">De onde ela vem</h2>
-        <p>A LYRA é uma convidada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, um jogo de estratégia espacial do mesmo programador. Lá começou como uma rotina de migração de arquivos e passou a contar piadas porque as pessoas leem piadas e ninguém lia os avisos dela. Agora também fica de olho no teu império.</p>
+        <p>A L0RA é uma convidada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, um jogo de estratégia espacial do mesmo programador. Lá começou como uma rotina de migração de arquivos e passou a contar piadas porque as pessoas leem piadas e ninguém lia os avisos dela. Agora também fica de olho no teu império.</p>
         <h2 id="messages">O que ela te conta</h2>
         <p>As mensagens dela vêm em categorias:</p>
         <ul>
@@ -1045,8 +1045,8 @@ questions:
         <h2 id="briefing">Resumo do regresso</h2>
         <p>Quando voltas depois de algumas horas fora, ela resume o que aconteceu: ataques, combates, expedições que regressaram, frotas de volta, edifícios e investigações concluídos e, aproximadamente, quantos recursos foram produzidos.</p>
         <h2 id="settings">Aumentar ou baixar o volume dela</h2>
-        <p>Controlas a LYRA nas Opções, em LYRA. Escolhe uma Predefinição (Desligado, Só informativo, Equilibrado, Faladora, Tudo) ou assinala tu as categorias. Equilibrado é a predefinição. Escolhe a Pausa da conversa, o tempo mínimo entre as observações de conversa, de 2 a 60 minutos (10 por predefinição). Os avisos sobre o teu império nunca são retidos por esse tempo.</p>
-        <p>A equipa pode desativar a LYRA para o universo inteiro, e nesse caso ela não é mostrada.</p>
+        <p>Controlas a L0RA nas Opções, em L0RA. Escolhe uma Predefinição (Desligado, Só informativo, Equilibrado, Faladora, Tudo) ou assinala tu as categorias. Equilibrado é a predefinição. Escolhe a Pausa da conversa, o tempo mínimo entre as observações de conversa, de 2 a 60 minutos (10 por predefinição). Os avisos sobre o teu império nunca são retidos por esse tempo.</p>
+        <p>A equipa pode desativar a L0RA para o universo inteiro, e nesse caso ela não é mostrada.</p>
     '2':
       title: "Lista de farm"
       body: |-

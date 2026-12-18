@@ -1790,3 +1790,7 @@ egistration\ lock and activation also checks \email_2\ (\AccountLoginMethodReaut
 ## 225. Release 1.26.22
 - `install/VERSION` 1.26.22 (tag `v1.26.22`): alliance hub (steps 223–224), new migration `1798000000` (runs automatically on the first request after replacing the files; fresh installs get the same schema from `install/install.sql`).
 - Verified: fresh CLI installation on an empty database (`app:install`, all build tasks incl. images, admin login, alliance pages, settings, admin config) and the upgrade path from 1.26.21 (`/install/?mode=upgrade` with migration password → revision 1798000000, same 153 tables as a fresh install, new columns and AllianceCronjob present).
+
+
+## 226. L0RA
+- The text adjutant is now L0RA, the twin of LYRA (LYRA remains a character of voidverse.net). Renamed every identifier, route, template, JS/CSS asset, translation domain and FAQ slug (`l0ra`), universe setting (`l0ra_enabled`) and users_settings columns (`l0ra_categories`, `l0ra_gap`, `l0ra_state`). Migration `1798000100` renames the columns and the universe setting on existing installations (keeping the configured value when the new key was seeded before); fresh installs get the new names from `install.sql`. Verified with a fresh CLI install and the web upgrader from 1.26.22.

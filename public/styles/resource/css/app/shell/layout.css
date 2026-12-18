@@ -228,11 +228,11 @@
 .footer-base a { color: var(--theme-muted); text-decoration: none; transition: color var(--t-fast) var(--ease); }
 .footer-base a:hover { color: var(--theme-text); }
 
-/* LYRA, the adjutant: first box of the rail (templates/game/lyra.panel.html.twig, scripts/game/lyra.js) */
-.rail > .lyra { margin-block-end: var(--space-4); }
-.lyra .panel__head h2 { display: flex; align-items: center; gap: var(--space-2); }
-.lyra--active { border-color: color-mix(in oklab, var(--theme-accent) 40%, var(--theme-line)); }
-.lyra-face {
+/* L0RA, the adjutant: first box of the rail (templates/game/l0ra.panel.html.twig, scripts/game/l0ra.js) */
+.rail > .l0ra { margin-block-end: var(--space-4); }
+.l0ra .panel__head h2 { display: flex; align-items: center; gap: var(--space-2); }
+.l0ra--active { border-color: color-mix(in oklab, var(--theme-accent) 40%, var(--theme-line)); }
+.l0ra-face {
   display: inline-block;
   min-inline-size: 3ch;
   color: var(--theme-accent);
@@ -242,9 +242,9 @@
   text-transform: none;
   white-space: pre;
 }
-.lyra-face.is-changing { animation: lyra-mood var(--t-med) var(--ease); }
-.lyra-tools { display: flex; align-items: center; gap: var(--space-1); }
-.lyra-tool {
+.l0ra-face.is-changing { animation: l0ra-mood var(--t-med) var(--ease); }
+.l0ra-tools { display: flex; align-items: center; gap: var(--space-1); }
+.l0ra-tool {
   display: inline-grid;
   place-items: center;
   inline-size: 1.5rem;
@@ -256,22 +256,22 @@
   color: var(--theme-muted);
   cursor: pointer;
 }
-.lyra-tool:hover, .lyra-tool[aria-expanded="true"] { background: var(--theme-raised); color: var(--theme-text); }
-.lyra-tool .icon { inline-size: 0.95rem; block-size: 0.95rem; }
-.lyra-items { margin: 0; padding: 0; list-style: none; }
-.lyra-item { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3) var(--pad); }
-.lyra-item + .lyra-item { border-block-start: 1px solid var(--theme-line); }
-.lyra-item > .icon { flex: none; inline-size: 1rem; block-size: 1rem; margin-block-start: 0.15rem; color: var(--theme-accent); }
-.lyra-text { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--fs-sm); line-height: 1.45; overflow-wrap: anywhere; }
-.lyra-item--info .lyra-text { color: var(--theme-text); }
-.lyra-item--chatter > .icon { color: var(--theme-muted); }
-.lyra-item--chatter .lyra-text { color: var(--theme-muted); font-style: italic; }
-.lyra-item.is-changing { animation: lyra-fade var(--t-med) var(--ease); }
-.lyra-count { color: var(--theme-warn); font-family: var(--font-mono); font-size: var(--fs-xs); white-space: nowrap; }
-.lyra-link { display: inline-block; margin-inline-start: var(--space-1); color: var(--theme-accent); font-size: var(--fs-xs); font-weight: 600; text-decoration: none; }
-.lyra-link:hover { text-decoration: underline; }
-.lyra-status { margin: 0; padding: var(--space-3) var(--pad); color: var(--theme-muted); font-size: var(--fs-sm); line-height: 1.45; }
-.lyra-dismiss {
+.l0ra-tool:hover, .l0ra-tool[aria-expanded="true"] { background: var(--theme-raised); color: var(--theme-text); }
+.l0ra-tool .icon { inline-size: 0.95rem; block-size: 0.95rem; }
+.l0ra-items { margin: 0; padding: 0; list-style: none; }
+.l0ra-item { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3) var(--pad); }
+.l0ra-item + .l0ra-item { border-block-start: 1px solid var(--theme-line); }
+.l0ra-item > .icon { flex: none; inline-size: 1rem; block-size: 1rem; margin-block-start: 0.15rem; color: var(--theme-accent); }
+.l0ra-text { flex: 1; min-inline-size: 0; margin: 0; font-size: var(--fs-sm); line-height: 1.45; overflow-wrap: anywhere; }
+.l0ra-item--info .l0ra-text { color: var(--theme-text); }
+.l0ra-item--chatter > .icon { color: var(--theme-muted); }
+.l0ra-item--chatter .l0ra-text { color: var(--theme-muted); font-style: italic; }
+.l0ra-item.is-changing { animation: l0ra-fade var(--t-med) var(--ease); }
+.l0ra-count { color: var(--theme-warn); font-family: var(--font-mono); font-size: var(--fs-xs); white-space: nowrap; }
+.l0ra-link { display: inline-block; margin-inline-start: var(--space-1); color: var(--theme-accent); font-size: var(--fs-xs); font-weight: 600; text-decoration: none; }
+.l0ra-link:hover { text-decoration: underline; }
+.l0ra-status { margin: 0; padding: var(--space-3) var(--pad); color: var(--theme-muted); font-size: var(--fs-sm); line-height: 1.45; }
+.l0ra-dismiss {
   flex: none;
   display: inline-grid;
   place-items: center;
@@ -284,14 +284,14 @@
   color: var(--theme-muted);
   cursor: pointer;
 }
-.lyra-dismiss:hover { background: var(--theme-raised); color: var(--theme-text); }
-.lyra-dismiss .icon { inline-size: 0.85rem; block-size: 0.85rem; }
-.lyra-briefing { padding: var(--space-3) var(--pad); background: var(--tint); border-block-end: 1px solid var(--theme-line); }
-.lyra-briefing h3 { margin: 0 0 var(--space-2); color: var(--theme-muted); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.lyra-briefing ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); }
-.lyra-briefing li { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--fs-sm); line-height: 1.4; }
-.lyra-briefing li > .icon { flex: none; inline-size: 0.95rem; block-size: 0.95rem; margin-block-start: 0.15rem; color: var(--theme-accent); }
-.lyra-gotit {
+.l0ra-dismiss:hover { background: var(--theme-raised); color: var(--theme-text); }
+.l0ra-dismiss .icon { inline-size: 0.85rem; block-size: 0.85rem; }
+.l0ra-briefing { padding: var(--space-3) var(--pad); background: var(--tint); border-block-end: 1px solid var(--theme-line); }
+.l0ra-briefing h3 { margin: 0 0 var(--space-2); color: var(--theme-muted); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.l0ra-briefing ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-1); }
+.l0ra-briefing li { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--fs-sm); line-height: 1.4; }
+.l0ra-briefing li > .icon { flex: none; inline-size: 0.95rem; block-size: 0.95rem; margin-block-start: 0.15rem; color: var(--theme-accent); }
+.l0ra-gotit {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -304,20 +304,20 @@
   font-size: var(--fs-xs);
   cursor: pointer;
 }
-.lyra-gotit:hover { background: var(--theme-raised); }
-.lyra-gotit .icon { inline-size: 0.8rem; block-size: 0.8rem; }
-.lyra-history { border-block-start: 1px solid var(--theme-line); padding: var(--space-2) var(--pad); }
-.lyra-history[hidden] { display: none; }
-.lyra-history ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
-.lyra-history li { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--fs-xs); line-height: 1.4; color: var(--theme-muted); }
-.lyra-hist-time { flex: none; }
-.lyra-history p { margin: 0; font-size: var(--fs-xs); }
-@keyframes lyra-mood { 40% { opacity: 0.2; translate: 0 -2px; } }
-@keyframes lyra-fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .lyra-face, .lyra-item { animation: none !important; } }
+.l0ra-gotit:hover { background: var(--theme-raised); }
+.l0ra-gotit .icon { inline-size: 0.8rem; block-size: 0.8rem; }
+.l0ra-history { border-block-start: 1px solid var(--theme-line); padding: var(--space-2) var(--pad); }
+.l0ra-history[hidden] { display: none; }
+.l0ra-history ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+.l0ra-history li { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--fs-xs); line-height: 1.4; color: var(--theme-muted); }
+.l0ra-hist-time { flex: none; }
+.l0ra-history p { margin: 0; font-size: var(--fs-xs); }
+@keyframes l0ra-mood { 40% { opacity: 0.2; translate: 0 -2px; } }
+@keyframes l0ra-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .l0ra-face, .l0ra-item { animation: none !important; } }
 
-/* LYRA section of the game settings: category checkboxes, one per line with a muted help text */
-.lyra-cats { display: grid; gap: var(--space-2); }
-.lyra-cat { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
-.lyra-cat input { flex: none; margin-block-start: 0.2rem; }
-.lyra-cat small { display: block; }
+/* L0RA section of the game settings: category checkboxes, one per line with a muted help text */
+.l0ra-cats { display: grid; gap: var(--space-2); }
+.l0ra-cat { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
+.l0ra-cat input { flex: none; margin-block-start: 0.2rem; }
+.l0ra-cat small { display: block; }

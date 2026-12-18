@@ -1,0 +1,71 @@
+{# L0RA, the adjutant: a text-only box at the top of the empire rail (shell var `l0ra`, null/undefined = feature off for this player).
+   Items (max 3: facts first, at most one chatter line), return briefing, history; behaviour in public/scripts/game/l0ra.js (reads #l0ra-config). #}
+{% macro link(link) %}{% if link %}<a class="l0ra-link" href="{{ link.url }}">{{ link.label }}</a>{% endif %}{% endmacro %}
+{% macro help(help) %}{% if help %}<a class="l0ra-link l0ra-link--help" href="{{ help.url }}">{{ help.label }}</a>{% endif %}{% endmacro %}
+{% if l0ra is defined and l0ra is not null %}
+  {% set items = l0ra.items|default([]) %}
+  {% set briefing = l0ra.briefing|default(null) %}
+  {% set history = l0ra.history|default([]) %}
+  {% set active = items|length > 0 or briefing %}
+  {% set l0raFace = (items[0].face|default(l0ra.face|default('o_o')))|slice(0, 3) %}
+  {% set statusKey = 'l0ra_ui_status_' ~ random(1, 8) %}
+  {% set statusText = LNG[statusKey]|default(statusKey) %}
+  {% if statusText == statusKey %}{% set statusText = '' %}{% endif %}
+  {% set gotKey = 'l0ra_ui_got_it' %}
+  {% set gotText = LNG[gotKey]|default(gotKey) %}
+  {% if gotText == gotKey %}{% set gotText = LNG.l0ra_ui_dismiss %}{% endif %}
+  {% set catIcons = {threats: 'shield-alert', combat: 'swords', fleets: 'rocket', economy: 'zap', construction: 'hammer', empire: 'globe', community: 'users', briefing: 'package'} %}
+  <section class="panel l0ra{{ active ? ' l0ra--active' : '' }}" data-l0ra aria-label="{{ LNG.l0ra_ui_title|default('L0RA') }}">
+    <header class="panel__head">
+      <h2><span class="l0ra-face mono" data-l0ra-face aria-hidden="true">{{ l0raFace }}</span> {{ LNG.l0ra_ui_name }}</h2>
+      <span class="l0ra-tools">
+        <button type="button" class="l0ra-tool" data-l0ra-history-toggle aria-expanded="false" aria-controls="l0ra-history" aria-label="{{ LNG.l0ra_ui_history }}" data-tip="{{ LNG.l0ra_ui_history }}">{{ icon('history') }}</button>
+        <a class="l0ra-tool" href="{{ l0ra.settingsUrl }}" data-tip="{{ LNG.l0ra_ui_settings_link }}" aria-label="{{ LNG.l0ra_ui_settings_link }}">{{ icon('settings') }}</a>
+      </span>
+    </header>
+    {% if briefing %}
+      <div class="l0ra-briefing" data-l0ra-briefing>
+        <h3>{{ briefing.title|default(LNG.l0ra_ui_briefing_title) }}</h3>
+        <ul>
+          {% for row in briefing.rows|default([]) %}
+            <li>{{ icon(row.icon|default('info')) }}<span>{{ row.text }} {{ _self.link(row.link) }}</span></li>
+          {% endfor %}
+        </ul>
+        <button type="button" class="l0ra-gotit" data-l0ra-briefing-dismiss>{{ icon('check') }}{{ gotText }}</button>
+      </div>
+    {% endif %}
+    <ul class="l0ra-items" data-l0ra-items>
+      {% for item in items %}
+        <li class="l0ra-item l0ra-item--{{ item.kind|default('info') }}" data-l0ra-item data-topic="{{ item.topic }}">
+          {{ icon(item.kind == 'chatter' ? 'message-circle' : catIcons[item.category]|default('info')) }}
+          <p class="l0ra-text">{{ item.text }}
+            {% if item.countdown is not null and item.countdown > 0 %}<span class="l0ra-count">{{ LNG.l0ra_ui_in|replace({'%1$s': '<span class="countdown" data-time="' ~ item.countdown ~ '"></span>'})|raw }}</span>{% endif %}
+            {{ _self.link(item.link) }}
+            {{ _self.help(item.help|default(null)) }}
+          </p>
+          <button type="button" class="l0ra-dismiss" data-l0ra-dismiss aria-label="{{ LNG.l0ra_ui_dismiss }}" data-tip="{{ LNG.l0ra_ui_dismiss }}">{{ icon('x') }}</button>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="l0ra-status" data-l0ra-status{% if active %} hidden{% endif %}>{{ statusText }}</p>
+    <div class="l0ra-history" id="l0ra-history" data-l0ra-history hidden>
+      {% if history %}
+        <ol>
+          {% for entry in history %}
+            <li><span class="l0ra-hist-text">{{ entry.text }}</span> <time class="l0ra-hist-time mono muted" data-at="{{ entry.at }}"></time></li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="muted">{{ LNG.l0ra_ui_history_empty }}</p>
+      {% endif %}
+    </div>
+    <template data-l0ra-chatter>
+      <li class="l0ra-item l0ra-item--chatter" data-l0ra-item>
+        {{ icon('message-circle') }}
+        <p class="l0ra-text"></p>
+        <button type="button" class="l0ra-dismiss" data-l0ra-dismiss aria-label="{{ LNG.l0ra_ui_dismiss }}" data-tip="{{ LNG.l0ra_ui_dismiss }}">{{ icon('x') }}</button>
+      </li>
+    </template>
+    <script type="application/json" id="l0ra-config">{{ {idleUrl: l0ra.idleUrl|default(''), idleAfter: l0ra.idleAfter|default(0), face: 'o_o', status: statusText}|json_script }}</script>
+  </section>
+{% endif %}

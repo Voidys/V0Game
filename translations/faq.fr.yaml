@@ -1019,11 +1019,11 @@ questions:
   '13':
     category: "Outils et communauté"
     '1':
-      title: "LYRA, ton adjudante"
+      title: "L0RA, ton adjudante"
       body: |-
-        <p>LYRA est une adjudante en texte seul qui commente ton empire. Elle apparaît dans un petit panneau sur la page où tu te trouves, te prévient des attaques et des scans entrants, signale les batailles et les travaux terminés, et de temps en temps fait une remarque.</p>
+        <p>L0RA est une adjudante en texte seul qui commente ton empire. Elle apparaît dans un petit panneau sur la page où tu te trouves, te prévient des attaques et des scans entrants, signale les batailles et les travaux terminés, et de temps en temps fait une remarque.</p>
         <h2 id="origin">D'où elle vient</h2>
-        <p>LYRA est une invitée venue de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un jeu de stratégie spatiale du même développeur. Là-bas, elle a commencé comme routine de migration d'archives et s'est mise à faire des blagues, parce que les gens lisent les blagues et personne ne lisait ses alertes. Maintenant, elle veille aussi sur ton empire.</p>
+        <p>L0RA est une invitée venue de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un jeu de stratégie spatiale du même développeur. Là-bas, elle a commencé comme routine de migration d'archives et s'est mise à faire des blagues, parce que les gens lisent les blagues et personne ne lisait ses alertes. Maintenant, elle veille aussi sur ton empire.</p>
         <h2 id="messages">Ce qu'elle te dit</h2>
         <p>Ses messages sont classés par catégories :</p>
         <ul>
@@ -1034,8 +1034,8 @@ questions:
         <h2 id="briefing">Bilan de retour</h2>
         <p>Quand tu reviens après quelques heures d'absence, elle résume ce qui s'est passé : attaques, batailles, expéditions de retour, flottes rentrées, bâtiments et recherches terminés, et à peu près la quantité de ressources produites.</p>
         <h2 id="settings">La monter ou la baisser</h2>
-        <p>Tu la règles dans les Options, sous LYRA. Choisis un Préréglage (Désactivé, Infos seulement, Équilibré, Bavard, Tout) ou coche les catégories toi-même, ce qui donne « Personnalisé ». Équilibré est le réglage par défaut. La Pause entre deux messages va de 2 à 60 minutes (10 par défaut) et s'applique au bavardage. Les rapports d'empire ne sont jamais retardés.</p>
-        <p>L'équipe peut désactiver LYRA pour tout l'univers, et alors elle n'est pas affichée.</p>
+        <p>Tu la règles dans les Options, sous L0RA. Choisis un Préréglage (Désactivé, Infos seulement, Équilibré, Bavard, Tout) ou coche les catégories toi-même, ce qui donne « Personnalisé ». Équilibré est le réglage par défaut. La Pause entre deux messages va de 2 à 60 minutes (10 par défaut) et s'applique au bavardage. Les rapports d'empire ne sont jamais retardés.</p>
+        <p>L'équipe peut désactiver L0RA pour tout l'univers, et alors elle n'est pas affichée.</p>
     '2':
       title: "Liste de farm"
       body: |-

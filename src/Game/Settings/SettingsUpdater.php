@@ -16,7 +16,7 @@ use App\Game\Core\GameUtilities;
 use App\Game\Core\NumberAbbreviation;
 use App\Game\Core\Singleton;
 use App\Game\Core\Theme;
-use App\Game\Lyra\LyraCategories;
+use App\Game\L0ra\L0raCategories;
 
 /**
  * Saves the player's settings form (game/settings, POST): reads and validates the posted values, renames the player
@@ -335,10 +335,10 @@ class SettingsUpdater
         if (!in_array((int) $values['rapidfireDisplay'], [0, 1, 2, 3], true)) {
             $values['rapidfireDisplay'] = 1;
         }
-        if ($this->input()->int('lyraForm') === 1) {
-            // LYRA: the mask is built from the ticked categories (the preset select is only a helper of the form)
-            $values['lyra_categories'] = LyraCategories::maskOf($this->input()->stringList('lyraCat'));
-            $values['lyra_gap'] = LyraCategories::cleanGap($this->input()->int('lyraGap', LyraCategories::DEFAULT_GAP));
+        if ($this->input()->int('l0raForm') === 1) {
+            // L0RA: the mask is built from the ticked categories (the preset select is only a helper of the form)
+            $values['l0ra_categories'] = L0raCategories::maskOf($this->input()->stringList('l0raCat'));
+            $values['l0ra_gap'] = L0raCategories::cleanGap($this->input()->int('l0raGap', L0raCategories::DEFAULT_GAP));
         }
         $imageThemeInput = $this->input()->string('imageTheme');
         if ($imageThemeInput === '') {

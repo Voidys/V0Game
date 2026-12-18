@@ -302,8 +302,8 @@ ins_feat_expedition_stories: 'Expedíciós történetek'
 ins_feat_expedition_stories_info: 'Ritka jelek egy rövid expedíciós küldetésre vezetik a játékost, nagyobb jutalommal.'
 ins_feat_relics: 'Ereklyék'
 ins_feat_relics_info: 'Az expedíciók ereklyéket találhatnak (közönségestől episzódikusig, szetthatásokkal), amelyeket a játékosok bolygóikra helyeznek kis bónuszokért.'
-ins_feat_lyra: 'LYRA'
-ins_feat_lyra_info: 'Szöveges segédtiszt, aki figyelmeztet a támadásokra és szkennelésekre, és kommentálja a birodalmat. A játékosok a beállításokban halkíthatják.'
+ins_feat_l0ra: 'L0RA'
+ins_feat_l0ra_info: 'Szöveges segédtiszt, aki figyelmeztet a támadásokra és szkennelésekre, és kommentálja a birodalmat. A játékosok a beállításokban halkíthatják.'
 ins_progress: "%1. lépés / %2"
 ins_step_setup: "Játék és admin"
 ins_step_options: "Opciók"

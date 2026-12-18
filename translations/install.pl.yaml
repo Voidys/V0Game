@@ -272,8 +272,8 @@ ins_feat_expedition_stories: 'Historie wypraw'
 ins_feat_expedition_stories_info: 'Rzadkie sygnały prowadzą gracza przez krótki quest wyprawy z większą nagrodą.'
 ins_feat_relics: 'Relikty'
 ins_feat_relics_info: 'Wyprawy mogą znaleźć relikty (od pospolitych do epickich, z bonusami zestawów), które gracze montują na planetach dla małych wzmocnień.'
-ins_feat_lyra: 'LYRA'
-ins_feat_lyra_info: 'Adiutantka tylko tekstowa, która ostrzega przed atakami i skanami i komentuje imperium. Gracze mogą ją ściszyć w swoich ustawieniach.'
+ins_feat_l0ra: 'L0RA'
+ins_feat_l0ra_info: 'Adiutantka tylko tekstowa, która ostrzega przed atakami i skanami i komentuje imperium. Gracze mogą ją ściszyć w swoich ustawieniach.'
 ins_progress: "Krok %1 z %2"
 ins_step_setup: "Gra i admin"
 ins_step_options: "Opcje"

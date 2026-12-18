@@ -1019,11 +1019,11 @@ questions:
   '13':
     category: "Công cụ và cộng đồng"
     '1':
-      title: "LYRA, trợ lý của bạn"
+      title: "L0RA, trợ lý của bạn"
       body: |-
-        <p>LYRA là một trợ lý chỉ có văn bản, bình luận về đế chế của bạn. Cô xuất hiện trong một bảng nhỏ trên trang bạn đang xem, cảnh báo về các cuộc tấn công và quét đang tới, báo cáo các trận chiến và công việc đã hoàn thành, và thỉnh thoảng buông một câu nhận xét.</p>
+        <p>L0RA là một trợ lý chỉ có văn bản, bình luận về đế chế của bạn. Cô xuất hiện trong một bảng nhỏ trên trang bạn đang xem, cảnh báo về các cuộc tấn công và quét đang tới, báo cáo các trận chiến và công việc đã hoàn thành, và thỉnh thoảng buông một câu nhận xét.</p>
         <h2 id="origin">Cô ấy đến từ đâu</h2>
-        <p>LYRA là khách đến từ <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, một game chiến thuật không gian của cùng nhà phát triển. Ở đó cô bắt đầu là một trình di chuyển kho lưu trữ, rồi chuyển sang kể chuyện cười vì người ta đọc chuyện cười chứ chẳng ai đọc cảnh báo của cô. Giờ cô cũng để mắt tới đế chế của bạn.</p>
+        <p>L0RA là khách đến từ <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, một game chiến thuật không gian của cùng nhà phát triển. Ở đó cô bắt đầu là một trình di chuyển kho lưu trữ, rồi chuyển sang kể chuyện cười vì người ta đọc chuyện cười chứ chẳng ai đọc cảnh báo của cô. Giờ cô cũng để mắt tới đế chế của bạn.</p>
         <h2 id="messages">Cô nói với bạn điều gì</h2>
         <p>Tin nhắn của cô chia thành các nhóm:</p>
         <ul>
@@ -1034,8 +1034,8 @@ questions:
         <h2 id="briefing">Tóm tắt khi quay lại</h2>
         <p>Khi bạn quay lại sau vài giờ vắng mặt, cô tóm tắt những gì đã xảy ra: các cuộc tấn công, trận chiến, thám hiểm đã về, hạm đội đã về nhà, công trình và nghiên cứu đã xong, và khoảng bao nhiêu tài nguyên đã được sản xuất.</p>
         <h2 id="settings">Tăng hoặc giảm độ nói của cô</h2>
-        <p>Bạn điều khiển cô trong Tùy chọn, mục LYRA. Chọn một Mẫu (Tắt, Chỉ thông tin, Cân bằng, Nói nhiều, Tất cả) hoặc tự chọn các nhóm. Cân bằng là mặc định. Giãn cách tán gẫu là thời gian tối thiểu giữa các câu tán gẫu, từ 2 đến 60 phút (mặc định 10 phút). Các báo cáo về đế chế của bạn không bao giờ bị hoãn vì khoảng thời gian đó.</p>
-        <p>Đội ngũ có thể tắt LYRA cho toàn bộ vũ trụ, và khi đó cô không hiển thị.</p>
+        <p>Bạn điều khiển cô trong Tùy chọn, mục L0RA. Chọn một Mẫu (Tắt, Chỉ thông tin, Cân bằng, Nói nhiều, Tất cả) hoặc tự chọn các nhóm. Cân bằng là mặc định. Giãn cách tán gẫu là thời gian tối thiểu giữa các câu tán gẫu, từ 2 đến 60 phút (mặc định 10 phút). Các báo cáo về đế chế của bạn không bao giờ bị hoãn vì khoảng thời gian đó.</p>
+        <p>Đội ngũ có thể tắt L0RA cho toàn bộ vũ trụ, và khi đó cô không hiển thị.</p>
     '2':
       title: "Danh sách farm"
       body: |-

@@ -1070,13 +1070,13 @@ questions:
     category: "Tools and community"
     icon: "wrench"
     '1':
-      title: "LYRA, your adjutant"
-      slug: "lyra"
-      requires: "lyra_enabled"
+      title: "L0RA, your adjutant"
+      slug: "l0ra"
+      requires: "l0ra_enabled"
       body: |-
-        <p>LYRA is a text-only adjutant who comments on your empire. She appears in a small panel on the page you are on, warns you about incoming attacks and scans, reports battles and finished work, and now and then makes a remark.</p>
+        <p>L0RA is a text-only adjutant who comments on your empire. She appears in a small panel on the page you are on, warns you about incoming attacks and scans, reports battles and finished work, and now and then makes a remark.</p>
         <h2 id="origin">Where she comes from</h2>
-        <p>LYRA is a guest from <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, a space strategy game by the same developer. She started out there as an archive migration routine and began telling jokes because people read jokes and nobody read her warning flags. Now she keeps an eye on your empire, too.</p>
+        <p>L0RA is a guest from <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, a space strategy game by the same developer. She started out there as an archive migration routine and began telling jokes because people read jokes and nobody read her warning flags. Now she keeps an eye on your empire, too.</p>
         <h2 id="messages">What she tells you</h2>
         <p>Her messages come in categories:</p>
         <ul>
@@ -1087,8 +1087,8 @@ questions:
         <h2 id="briefing">Return briefing</h2>
         <p>When you come back after a few hours away, she summarizes what happened: attacks, battles, expeditions back, fleets returned, finished buildings and research and about how many resources were produced.</p>
         <h2 id="settings">Turning her up or down</h2>
-        <p>You control her in Options under LYRA. Pick a preset (Off, Informative only, Balanced, Chatty, Everything) or tick the categories yourself. Balanced is the default. Choose the minimum time between chatter remarks, from 2 to 60 minutes (10 by default). Reports about your empire are never held back by that time.</p>
-        <p>The team can switch LYRA off for the whole universe, and then she is not shown.</p>
+        <p>You control her in Options under L0RA. Pick a preset (Off, Informative only, Balanced, Chatty, Everything) or tick the categories yourself. Balanced is the default. Choose the minimum time between chatter remarks, from 2 to 60 minutes (10 by default). Reports about your empire are never held back by that time.</p>
+        <p>The team can switch L0RA off for the whole universe, and then she is not shown.</p>
     '2':
       title: "Farm list"
       slug: "farm-list"

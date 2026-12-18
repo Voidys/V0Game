@@ -44,7 +44,7 @@ class FleetStep3Controller extends AbstractGameController
         try {
             $dispatch = new FleetDispatch($this->db, $this->configs, $this->state, $this->fleetCaps);
             $variables = $dispatch->dispatch();
-            $this->lyra()->launched($dispatch->sentMission(), $dispatch->sentTarget());
+            $this->l0ra()->launched($dispatch->sentMission(), $dispatch->sentTarget());
         } catch (FleetDispatchRefused $refused) {
             if ($refused->fleetPageCode !== null) {
                 return $this->redirectResponse($this->fleetFunctions()->fleetPageUrl($refused->fleetPageCode));

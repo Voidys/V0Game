@@ -1030,11 +1030,11 @@ questions:
   '13':
     category: "Strumenti e community"
     '1':
-      title: "LYRA, la tua aiutante"
+      title: "L0RA, la tua aiutante"
       body: |-
-        <p>LYRA è un'aiutante solo testuale che commenta il tuo impero. Compare in un piccolo pannello nella pagina su cui ti trovi, ti avvisa degli attacchi e delle scansioni in arrivo, riferisce battaglie e lavori completati, e ogni tanto fa un'osservazione.</p>
+        <p>L0RA è un'aiutante solo testuale che commenta il tuo impero. Compare in un piccolo pannello nella pagina su cui ti trovi, ti avvisa degli attacchi e delle scansioni in arrivo, riferisce battaglie e lavori completati, e ogni tanto fa un'osservazione.</p>
         <h2 id="origin">Da dove viene</h2>
-        <p>LYRA è un'ospite di <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un gioco di strategia spaziale dello stesso sviluppatore. Lì è nata come routine di migrazione dell'archivio e ha iniziato a fare battute perché la gente legge le battute e nessuno leggeva i suoi avvisi. Ora tiene d'occhio anche il tuo impero.</p>
+        <p>L0RA è un'ospite di <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un gioco di strategia spaziale dello stesso sviluppatore. Lì è nata come routine di migrazione dell'archivio e ha iniziato a fare battute perché la gente legge le battute e nessuno leggeva i suoi avvisi. Ora tiene d'occhio anche il tuo impero.</p>
         <h2 id="messages">Cosa ti dice</h2>
         <p>I suoi messaggi arrivano per categorie:</p>
         <ul>
@@ -1045,7 +1045,7 @@ questions:
         <h2 id="briefing">Resoconto al ritorno</h2>
         <p>Quando torni dopo alcune ore di assenza, riassume cosa è successo: attacchi, battaglie, spedizioni rientrate, flotte tornate, edifici e ricerche completati e più o meno quante risorse sono state prodotte.</p>
         <h2 id="settings">Regolarla su o giù</h2>
-        <p>La controlli tu nelle Opzioni, alla voce LYRA. Scegli un preset (Spento, Solo info, Bilanciato, Chiacchierone, Tutto) oppure spunta tu le categorie. Bilanciato è il default. Imposta la "Pausa tra i messaggi", il tempo minimo tra le chiacchiere, da 2 a 60 minuti (10 di default). I rapporti sul tuo impero non vengono mai trattenuti da questa pausa.</p>
+        <p>La controlli tu nelle Opzioni, alla voce L0RA. Scegli un preset (Spento, Solo info, Bilanciato, Chiacchierone, Tutto) oppure spunta tu le categorie. Bilanciato è il default. Imposta la "Pausa tra i messaggi", il tempo minimo tra le chiacchiere, da 2 a 60 minuti (10 di default). I rapporti sul tuo impero non vengono mai trattenuti da questa pausa.</p>
         <p>Il team può disattivarla per tutto l'universo, e in quel caso non viene mostrata.</p>
     '2':
       title: "Lista farm"

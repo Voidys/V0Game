@@ -276,8 +276,8 @@ ins_feat_expedition_stories: 'Histórias de expedição'
 ins_feat_expedition_stories_info: 'Sinais raros levam o jogador por uma missão curta de expedição com uma recompensa maior.'
 ins_feat_relics: 'Relíquias'
 ins_feat_relics_info: 'Expedições podem encontrar relíquias (de comum a épica, com bônus de conjunto) que os jogadores encaixam em seus planetas para pequenos impulsos.'
-ins_feat_lyra: 'LYRA'
-ins_feat_lyra_info: 'Uma ajudante só de texto que avisa sobre ataques e escaneamentos e comenta o império. Os jogadores podem diminuir a LYRA nas configurações.'
+ins_feat_l0ra: 'L0RA'
+ins_feat_l0ra_info: 'Uma ajudante só de texto que avisa sobre ataques e escaneamentos e comenta o império. Os jogadores podem diminuir a L0RA nas configurações.'
 ins_progress: "Passo %1 de %2"
 ins_step_setup: "Jogo e admin"
 ins_step_options: "Opções"

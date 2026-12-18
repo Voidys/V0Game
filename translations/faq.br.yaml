@@ -1030,11 +1030,11 @@ questions:
   '13':
     category: "Ferramentas e comunidade"
     '1':
-      title: "LYRA, sua ajudante"
+      title: "L0RA, sua ajudante"
       body: |-
-        <p>LYRA é uma ajudante só de texto que comenta o seu império. Ela aparece em um pequeno painel na página em que você está, avisa sobre ataques e espionagens chegando, relata batalhas e trabalhos concluídos e, de vez em quando, faz um comentário.</p>
+        <p>L0RA é uma ajudante só de texto que comenta o seu império. Ela aparece em um pequeno painel na página em que você está, avisa sobre ataques e espionagens chegando, relata batalhas e trabalhos concluídos e, de vez em quando, faz um comentário.</p>
         <h2 id="origin">De onde ela vem</h2>
-        <p>LYRA é uma convidada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, um jogo de estratégia espacial do mesmo desenvolvedor. Lá ela começou como uma rotina de migração de arquivos e passou a contar piadas porque as pessoas leem piadas e ninguém lia os alertas dela. Agora ela também fica de olho no seu império.</p>
+        <p>L0RA é uma convidada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, um jogo de estratégia espacial do mesmo desenvolvedor. Lá ela começou como uma rotina de migração de arquivos e passou a contar piadas porque as pessoas leem piadas e ninguém lia os alertas dela. Agora ela também fica de olho no seu império.</p>
         <h2 id="messages">O que ela diz</h2>
         <p>As mensagens dela vêm em categorias:</p>
         <ul>
@@ -1045,8 +1045,8 @@ questions:
         <h2 id="briefing">Resumo da volta</h2>
         <p>Quando você volta depois de algumas horas fora, ela resume o que aconteceu: ataques, batalhas, expedições que voltaram, frotas retornadas, edifícios e pesquisas concluídos e, aproximadamente, quantos recursos foram produzidos.</p>
         <h2 id="settings">Aumentando ou diminuindo a voz dela</h2>
-        <p>Você controla a LYRA em Opções, em LYRA. Escolha uma predefinição (Desligado, Só informativo, Equilibrado, Tagarela, Tudo) ou marque as categorias você mesmo. Equilibrado é o padrão. Defina a "Pausa do papo", o tempo mínimo entre os comentários de papo furado, de 2 a 60 minutos (10 por padrão). Os avisos sobre o seu império nunca são segurados por essa pausa.</p>
-        <p>A equipe pode desligar a LYRA para o universo inteiro, e aí ela não é mostrada.</p>
+        <p>Você controla a L0RA em Opções, em L0RA. Escolha uma predefinição (Desligado, Só informativo, Equilibrado, Tagarela, Tudo) ou marque as categorias você mesmo. Equilibrado é o padrão. Defina a "Pausa do papo", o tempo mínimo entre os comentários de papo furado, de 2 a 60 minutos (10 por padrão). Os avisos sobre o seu império nunca são segurados por essa pausa.</p>
+        <p>A equipe pode desligar a L0RA para o universo inteiro, e aí ela não é mostrada.</p>
     '2':
       title: "Lista de farm"
       body: |-

@@ -37,9 +37,9 @@ final class FaqServiceTest extends GameTestCase
 
     public function testEveryMappedSlugResolvesWhenItsFeatureIsOn(): void
     {
-        $this->setUniverseConfig(['lyra_enabled' => 1]);
+        $this->setUniverseConfig(['l0ra_enabled' => 1]);
         $faq = $this->service();
-        $slugs = [...array_column(FaqLinks::ROUTES, 0), ...FaqLinks::TUTORIAL, ...FaqLinks::LYRA, ...FaqLinks::CHECKLIST];
+        $slugs = [...array_column(FaqLinks::ROUTES, 0), ...FaqLinks::TUTORIAL, ...FaqLinks::L0RA, ...FaqLinks::CHECKLIST];
         $gated = ['universe-events', 'contracts', 'seasons', 'cosmetics', 'bounties', 'alliance-goals', 'player-api', 'voting'];
         $missing = array_filter(array_unique($slugs), fn(string $slug): bool => $faq->resolve($slug) === null && !in_array($slug, $gated, true));
         $this->assertSame([], array_values($missing), 'mapped articles must exist (gated ones may be hidden)');
@@ -92,8 +92,8 @@ final class FaqServiceTest extends GameTestCase
         $this->assertNull($faq->helpFor('game_overview_show'));
         $this->assertSame('first-week', $faq->tutorialSlug('step0'));
         $this->assertNull($faq->tutorialSlug('step99'));
-        $this->assertSame('storage-and-protection', $faq->lyraSlug('storage'));
-        $this->assertNull($faq->lyraSlug('night'));
+        $this->assertSame('storage-and-protection', $faq->l0raSlug('storage'));
+        $this->assertNull($faq->l0raSlug('night'));
     }
 
     public function testChecklistReflectsMainPlanetAccountAndAlliance(): void

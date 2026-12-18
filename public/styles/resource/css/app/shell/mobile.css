@@ -50,10 +50,10 @@
   .shell { grid-template-columns: minmax(0, 1fr); }
   .shell > .footer { grid-column: 1 / -1; border-inline-start: 0; }
   .content { grid-column: 1; padding: var(--space-4); }
-  .rail { grid-column: 1; padding-inline: var(--space-4); } /* phones: the planet switcher is in the top bar; the rail only carries the LYRA box, and only while she has items or a briefing */
-  .rail > .panel:not(.lyra), .rail:not(:has(.lyra--active)) { display: none; }
-  .shell > .rail { grid-row: 1; padding-block: var(--space-3) 0; } /* LYRA first, above the page; the page moves down one row */
-  .shell:has(> .rail .lyra--active) > .content { grid-row: 2; }
+  .rail { grid-column: 1; padding-inline: var(--space-4); } /* phones: the planet switcher is in the top bar; the rail only carries the L0RA box, and only while she has items or a briefing */
+  .rail > .panel:not(.l0ra), .rail:not(:has(.l0ra--active)) { display: none; }
+  .shell > .rail { grid-row: 1; padding-block: var(--space-3) 0; } /* L0RA first, above the page; the page moves down one row */
+  .shell:has(> .rail .l0ra--active) > .content { grid-row: 2; }
   .shell > .footer { grid-row: 3; }
   .nav-account { display: grid; }
   .sidenav {

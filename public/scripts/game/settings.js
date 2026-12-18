@@ -177,7 +177,7 @@ function initSettingsFilter() {
   });
 }
 
-/** Loads a panel's script the first time that hidden settings panel is shown (LYRA controls, push box). */
+/** Loads a panel's script the first time that hidden settings panel is shown (L0RA controls, push box). */
 function initLazyPanels() {
   const panels = [...document.querySelectorAll('.settings-tabs .tabs__panel[data-lazy-script]')];
   if (panels.length === 0) return () => {};

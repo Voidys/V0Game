@@ -547,7 +547,7 @@ class BuildingsController extends AbstractGameController
         switch ($command) {
             case 'cancel':
                 if ($this->cancelBuildingFromQueue()) {
-                    $this->lyra()->react('cancelled');
+                    $this->l0ra()->react('cancelled');
                 }
 
                 return true;

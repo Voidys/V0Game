@@ -2342,10 +2342,10 @@ rp_confirm: "重新分配本宇宙的所有行星？此操作無法復原。"
 se_battlehall_delay: "戰鬥大廳延遲"
 se_battlehall_delay_info: "戰鬥結束後，經過多少小時才會顯示在戰鬥大廳（預設 6）"
 
-# lyra
-se_lyra: "LYRA"
-se_lyra_enabled: "啟用 LYRA"
-se_lyra_enabled_info: "純文字副官，評論帝國動態：攻擊、掃描、戰鬥、提示和偶爾的隨口一說。玩家可在自己的設定中調低或關閉她。關閉後：她會被隱藏。"
+# l0ra
+se_l0ra: "L0RA"
+se_l0ra_enabled: "啟用 L0RA"
+se_l0ra_enabled_info: "純文字副官，評論帝國動態：攻擊、掃描、戰鬥、提示和偶爾的隨口一說。玩家可在自己的設定中調低或關閉她。關閉後：她會被隱藏。"
 bot_provider_note_openai: "僅限付費,依用量計費。搭配 mini 模型很便宜。"
 bot_provider_note_claude: "僅限付費,依用量計費。"
 bot_provider_note_deepseek: "僅限付費,每個 token 非常便宜。"

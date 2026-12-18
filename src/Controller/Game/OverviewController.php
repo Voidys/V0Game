@@ -559,7 +559,7 @@ class OverviewController extends AbstractGameController
                     ':planetID' => $PLANET['id'],
                 ]);
 
-                $this->lyra()->react('planet_renamed');
+                $this->l0ra()->react('planet_renamed');
 
                 return $this->jsonResponse(['message' => $LNG['ov_newname_done'], 'error' => false]);
             }
@@ -633,7 +633,7 @@ class OverviewController extends AbstractGameController
             $session = $this->sessions()->load();
             $session->planetId = $this->state->USER['id_planet'];
             $session->save();
-            $this->lyra()->react('planet_abandoned');
+            $this->l0ra()->react('planet_abandoned');
             return $this->jsonResponse(['ok' => true, 'message' => $LNG['ov_planet_abandoned']]);
         }
     }

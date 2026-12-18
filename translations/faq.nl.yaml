@@ -1019,11 +1019,11 @@ questions:
   '13':
     category: "Hulpmiddelen en community"
     '1':
-      title: "LYRA, je adjudant"
+      title: "L0RA, je adjudant"
       body: |-
-        <p>LYRA is een adjudant die alleen tekst gebruikt en je rijk becommentarieert. Ze verschijnt in een klein paneel op de pagina waar je bent, waarschuwt je voor inkomende aanvallen en scans, meldt gevechten en afgeronde werkzaamheden, en maakt af en toe een opmerking.</p>
+        <p>L0RA is een adjudant die alleen tekst gebruikt en je rijk becommentarieert. Ze verschijnt in een klein paneel op de pagina waar je bent, waarschuwt je voor inkomende aanvallen en scans, meldt gevechten en afgeronde werkzaamheden, en maakt af en toe een opmerking.</p>
         <h2 id="origin">Waar ze vandaan komt</h2>
-        <p>LYRA is te gast uit <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, een ruimtestrategiespel van dezelfde ontwikkelaar. Daar begon ze als archiefmigratieroutine en ging ze grappen maken, omdat mensen grappen wel lezen en haar waarschuwingen niet. Nu houdt ze ook jouw rijk in de gaten.</p>
+        <p>L0RA is te gast uit <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, een ruimtestrategiespel van dezelfde ontwikkelaar. Daar begon ze als archiefmigratieroutine en ging ze grappen maken, omdat mensen grappen wel lezen en haar waarschuwingen niet. Nu houdt ze ook jouw rijk in de gaten.</p>
         <h2 id="messages">Wat ze je vertelt</h2>
         <p>Haar berichten komen in categorieën:</p>
         <ul>
@@ -1034,8 +1034,8 @@ questions:
         <h2 id="briefing">Terugkeerbriefing</h2>
         <p>Wanneer je na een paar uur weg terugkomt, vat ze samen wat er is gebeurd: aanvallen, gevechten, expedities die terug zijn, vloten die zijn teruggekeerd, afgeronde gebouwen en onderzoeken, en ongeveer hoeveel grondstoffen er zijn geproduceerd.</p>
         <h2 id="settings">Haar harder of zachter zetten</h2>
-        <p>Je regelt haar in Opties onder LYRA. Kies een voorinstelling (Uit, Alleen informatief, Gebalanceerd, Spraakzaam, Alles) of vink de categorieën zelf aan. Gebalanceerd is de standaard. Stel de Babbelpauze in, de minimale tijd tussen opmerkingen uit het Gebabbel, van 2 tot 60 minuten (standaard 10). Meldingen over je rijk worden nooit door die pauze tegengehouden.</p>
-        <p>Het team kan LYRA voor het hele universum uitschakelen; dan wordt ze niet getoond.</p>
+        <p>Je regelt haar in Opties onder L0RA. Kies een voorinstelling (Uit, Alleen informatief, Gebalanceerd, Spraakzaam, Alles) of vink de categorieën zelf aan. Gebalanceerd is de standaard. Stel de Babbelpauze in, de minimale tijd tussen opmerkingen uit het Gebabbel, van 2 tot 60 minuten (standaard 10). Meldingen over je rijk worden nooit door die pauze tegengehouden.</p>
+        <p>Het team kan L0RA voor het hele universum uitschakelen; dan wordt ze niet getoond.</p>
     '2':
       title: "Farmlijst"
       body: |-

@@ -1019,11 +1019,11 @@ questions:
   '13':
     category: "Herramientas y comunidad"
     '1':
-      title: "LYRA, tu ayudante"
+      title: "L0RA, tu ayudante"
       body: |-
-        <p>LYRA es un ayudante solo de texto que comenta tu imperio. Aparece en un pequeño panel de la página en la que estás, te avisa de los ataques y escaneos entrantes, informa de las batallas y de los trabajos terminados y, de vez en cuando, hace un comentario.</p>
+        <p>L0RA es un ayudante solo de texto que comenta tu imperio. Aparece en un pequeño panel de la página en la que estás, te avisa de los ataques y escaneos entrantes, informa de las batallas y de los trabajos terminados y, de vez en cuando, hace un comentario.</p>
         <h2 id="origin">De dónde viene</h2>
-        <p>LYRA es una invitada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un juego de estrategia espacial del mismo desarrollador. Allí empezó como una rutina de migración de archivos y se puso a contar chistes porque la gente lee los chistes y nadie leía sus avisos. Ahora también vigila tu imperio.</p>
+        <p>L0RA es una invitada de <a href="https://voidverse.net" target="_blank" rel="noopener">VoidVerse</a>, un juego de estrategia espacial del mismo desarrollador. Allí empezó como una rutina de migración de archivos y se puso a contar chistes porque la gente lee los chistes y nadie leía sus avisos. Ahora también vigila tu imperio.</p>
         <h2 id="messages">Lo que te cuenta</h2>
         <p>Sus mensajes llegan por categorías:</p>
         <ul>
@@ -1034,8 +1034,8 @@ questions:
         <h2 id="briefing">Resumen al volver</h2>
         <p>Cuando vuelves tras unas horas fuera, resume lo ocurrido: ataques, batallas, expediciones que regresan, flotas de vuelta, edificios e investigaciones terminados y más o menos cuántos recursos se produjeron.</p>
         <h2 id="settings">Subirla o bajarla</h2>
-        <p>La controlas en Opciones, en LYRA. Elige un preajuste (Apagado, Solo informativo, Equilibrado, Parlanchín, Todo) o marca tú mismo las categorías. Equilibrado es la opción por defecto. Elige la Pausa de charla, el tiempo mínimo entre comentarios de charla, de 2 a 60 minutos (10 por defecto). Los informes sobre tu imperio nunca se retienen por ese tiempo.</p>
-        <p>El equipo puede desactivar LYRA para todo el universo, y entonces no se muestra.</p>
+        <p>La controlas en Opciones, en L0RA. Elige un preajuste (Apagado, Solo informativo, Equilibrado, Parlanchín, Todo) o marca tú mismo las categorías. Equilibrado es la opción por defecto. Elige la Pausa de charla, el tiempo mínimo entre comentarios de charla, de 2 a 60 minutos (10 por defecto). Los informes sobre tu imperio nunca se retienen por ese tiempo.</p>
+        <p>El equipo puede desactivar L0RA para todo el universo, y entonces no se muestra.</p>
     '2':
       title: "Lista de farmeo"
       body: |-
