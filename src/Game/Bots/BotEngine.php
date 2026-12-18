@@ -96,7 +96,12 @@ class BotEngine
         }
 
         $this->useUniverse($universe);
-        $this->processFleetEvents($universe);
+        try {
+            $this->processFleetEvents($universe);
+        } catch (Throwable $e) {
+            // housekeeping only: page requests and the cron run the same events, the bots still play this tick
+            error_log('BotEngine fleet events: ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());
+        }
 
         $bots = $db->select(
             'SELECT * FROM %%BOT_PLAYERS%% WHERE universe = :universe AND next_tick <= :now ORDER BY next_tick ASC LIMIT :limit;',

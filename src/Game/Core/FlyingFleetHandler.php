@@ -106,19 +106,22 @@ class FlyingFleetHandler
     /**
      * Releases event locks that a killed worker left behind: claims older than STALE_LOCK_SECONDS (`lock_time`). Rows
      * without `lock_time` (admin locks) are never touched. Safe against a slow live batch: runEvent() only runs an
-     * event whose lock still carries its own token, so a reclaimed event is skipped there.
+     * event whose lock still carries its own token, so a reclaimed event is skipped there. A deadlock with a parallel claim
+     * (page request, cron, bot tick) is retried like the claim itself (Database::transactional()).
      *
      * @return int number of released events
      */
     public function reclaimStaleLocks(int $universe): int
     {
-        $this->db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL
-            WHERE `lock` IS NOT NULL AND `lock_time` IS NOT NULL AND `lock_time` < :limit AND `universe` = :universe;', [
-            ':limit'    => $this->state->runtime->timestamp - self::STALE_LOCK_SECONDS,
-            ':universe' => $universe,
-        ]);
+        return $this->db->transactional(function () use ($universe): int {
+            $this->db->update('UPDATE %%FLEETS_EVENT%% SET `lock` = NULL, `lock_time` = NULL
+                WHERE `lock` IS NOT NULL AND `lock_time` IS NOT NULL AND `lock_time` < :limit AND `universe` = :universe;', [
+                ':limit'    => $this->state->runtime->timestamp - self::STALE_LOCK_SECONDS,
+                ':universe' => $universe,
+            ]);
 
-        return $this->db->rowCount();
+            return $this->db->rowCount();
+        });
     }
 
     /**
