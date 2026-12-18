@@ -18,7 +18,7 @@ in alliances.
 [![Last commit](https://img.shields.io/github/last-commit/Voidys/V0Game)](https://github.com/Voidys/V0Game/commits/main)
 
 [**Install**](#quick-start) · [**Download**](https://github.com/Voidys/V0Game/releases/latest) ·
-[Changelog](CHANGES.md) · [Report a bug](https://github.com/Voidys/V0Game/issues)
+[Changelog](CHANGES.md) · [Forum](https://board.voidverse.net) · [Report a bug](https://github.com/Voidys/V0Game/issues)
 
 </div>
 
