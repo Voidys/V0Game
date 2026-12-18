@@ -25,7 +25,7 @@ in alliances.
 V0Game is a space strategy game in the style of the classic browser games. You host it yourself, on ordinary web space
 or your own server, and decide the speed, the rules and who may join. It is a fork of
 [pr0game](https://codeberg.org/pr0game/pr0game) (which grew out of 2Moons and SteemNova); the game rules are unchanged,
-everything around them is new. Developed by **Abraxis**.
+everything around them is new. Developed by **Abraxis** <dev@voidverse.net>.
 
 ## Screenshots
 
@@ -329,7 +329,7 @@ New to the code? Start with the [code tour](CONTRIBUTING.md). Issues and pull re
 Thanks to everyone who worked on the earlier versions of this game: the pr0game dev team, the 2Moons and SteemNova
 developers and everyone before them. This update (Symfony and Twig port, new interface, bug fixes, performance work)
 was made with the help of Claude. Codeberg does not allow AI-assisted coding, so the project lives on GitHub.
-— *Abraxis* · **[www.voidverse.net](https://www.voidverse.net)**
+Author: Abraxis <dev@voidverse.net> · **[www.voidverse.net](https://www.voidverse.net)**
 
 Prefer to play instead of hosting your own? The game runs at the address above, but **voidverse.net is not an open
 source project**: it is a privately run server using this software. Only what you download here (V0Game, AGPL v3) is
@@ -343,7 +343,7 @@ open source.
 - Code © 2018 @steemnova, MIT License.
 - Code © 2018-2020 @IntinteDAO, MIT License (f66f0bf9f2d502f9cc3932e7f05e4795b3622ce6); from 07.05.2020 AGPLv3.
 - Code © 2022-2026 the pr0game dev team and community ([codeberg.org/pr0game/pr0game](https://codeberg.org/pr0game/pr0game)), AGPLv3.
-- Code © 2026 Abraxis and the V0Game contributors, AGPLv3.
+- Code © 2026 Abraxis <dev@voidverse.net> and the V0Game contributors, AGPLv3.
 
 Credits: 2026 V0Game – Abraxis · 2022-2026 pr0game – pr0game dev team and community · 2018-2020 SteemNova – @steemnova,
 @IntinteDAO · 2009-2019 2Moons – jkroepke · 2008-2014 XGProyecto – lucky · 2008-2009 XNova 0.9a – XNova Group ·

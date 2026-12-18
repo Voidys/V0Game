@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
 # V0Game installer for the command line.
+# Author: Abraxis <dev@voidverse.net>
 #
 # Download, read, then run (please do not pipe it into a shell):
 #

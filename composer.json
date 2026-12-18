@@ -16,6 +16,12 @@
         {
             "name": "V0Game contributors",
             "homepage": "https://github.com/Voidys/V0Game"
+        },
+        {
+            "name": "Abraxis",
+            "email": "dev@voidverse.net",
+            "homepage": "https://www.voidverse.net",
+            "role": "Developer"
         }
     ],
     "support": {

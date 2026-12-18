@@ -2,6 +2,8 @@
 
 A map of the code base for people who fork V0Game or start working on it.
 
+Author: Abraxis <dev@voidverse.net> · [www.voidverse.net](https://www.voidverse.net)
+
 ## Where things live
 
 | Folder | What is in it |
