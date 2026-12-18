@@ -67,7 +67,8 @@ class FleetMath
             $speed = $base_speed * (1 + (0.1 * $Player->level(COMBUSTION_TECH)));
         }
 
-        return $speed;
+        // truncated like the former implicit int conversion; the epsilon absorbs float noise (12750.000000000002, 12749.999999999998)
+        return (int) floor($speed + 1e-6);
     }
 
     /**
