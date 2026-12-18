@@ -35,6 +35,7 @@ parameters:
     app.attacks_per_day: 0
     app.board_votes_per_day: 200
     app.board_writes_per_day: 50
+    app.board_reports_per_day: 20
     app.alliance_applications_per_day: 10
     app.table_prefix: '%env(TABLE_PREFIX)%'
     # minimum level of the framework logger (it writes to the PHP error log = var/log/game.log). The Symfony runtime sets

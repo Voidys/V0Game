@@ -159,8 +159,9 @@ class AccountUtil
 
     /**
      * The account's own records besides the account row: sittings (granted or performed, with logs), social logins,
-     * board votes (deleted) and posts/comments (anonymous tombstones), lost-password requests and sessions. Ban and
-     * sanction records stay on purpose (legal claims, Art. 17(3)(e) GDPR; own retention period).
+     * board votes/saves/reports (deleted), staff references in remaining board reports/logs (anonymised) and
+     * posts/comments (anonymous tombstones), lost-password requests and sessions. Ban and sanction records stay on
+     * purpose (legal claims, Art. 17(3)(e) GDPR; own retention period).
      */
     private function deleteAccountRecords(int $accountId): void
     {
@@ -184,8 +185,13 @@ class AccountUtil
             ':accountId' => $accountId,
         ]);
 
-        // board: votes are deleted, posts and comments become anonymous "deleted" tombstones (replies of others stay readable)
+        // board: votes, saves and own reports are deleted; posts and comments become anonymous "deleted" tombstones
+        // (replies of others stay readable); staff references in remaining reports/logs become anonymous
         $db->delete('DELETE FROM %%BOARD_VOTES%% WHERE `account_id` = :accountId;', [':accountId' => $accountId]);
+        $db->delete('DELETE FROM %%BOARD_SAVES%% WHERE `account_id` = :accountId;', [':accountId' => $accountId]);
+        $db->delete('DELETE FROM %%BOARD_REPORTS%% WHERE `reporter_id` = :accountId;', [':accountId' => $accountId]);
+        $db->update('UPDATE %%BOARD_REPORTS%% SET `handled_by` = 0 WHERE `handled_by` = :accountId;', [':accountId' => $accountId]);
+        $db->update('UPDATE %%BOARD_MOD_LOG%% SET `moderator_id` = 0 WHERE `moderator_id` = :accountId;', [':accountId' => $accountId]);
         $db->update('UPDATE %%BOARD_POSTS%% SET `account_id` = 0, `deleted` = 1, `pinned` = 0, `title` = \'\', `body` = \'\' WHERE `account_id` = :accountId;', [':accountId' => $accountId]);
         $db->update('UPDATE %%BOARD_COMMENTS%% SET `account_id` = 0, `deleted` = 1, `body` = \'\' WHERE `account_id` = :accountId;', [':accountId' => $accountId]);
 

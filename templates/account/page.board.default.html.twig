@@ -4,11 +4,16 @@
 <div class="board" data-board data-csrf="{{ csrf }}" data-vote-url="{{ path('account_board_vote') }}">
   <div class="board__head">
     <h1 class="acc-title">{{ icon('messages-square') }}{{ LNG.lm_board }}</h1>
-    {% if isGuest %}
-      <a class="btn btn--primary" href="./">{{ icon('log-in') }}{{ LNG.board_guest_login }}</a>
-    {% else %}
-      <a class="btn btn--primary" href="{{ path('account_board_submit') }}">{{ icon('plus') }}{{ LNG.board_create }}</a>
-    {% endif %}
+    <div class="board-head-actions">
+      {% if isMod and modUrl %}
+        <a class="btn" href="{{ modUrl }}">{{ icon('shield') }}{{ LNG.board_moderation }}{% if modReports > 0 %} <span class="board-count">{{ modReports }}</span>{% endif %}</a>
+      {% endif %}
+      {% if isGuest %}
+        <a class="btn btn--primary" href="./">{{ icon('log-in') }}{{ LNG.board_guest_login }}</a>
+      {% else %}
+        <a class="btn btn--primary" href="{{ path('account_board_submit') }}">{{ icon('plus') }}{{ LNG.board_create }}</a>
+      {% endif %}
+    </div>
   </div>
   {% if isGuest %}{% include 'account/board.guest_hint.html.twig' %}{% endif %}
 
@@ -21,11 +26,25 @@
         <a class="board-tab board-tab--sub{% if per.active %} is-active{% endif %}" href="{{ per.url|e }}">{{ attribute(LNG, 'board_period_' ~ per.key) }}</a>
       {% endfor %}
     </nav>
-    <nav class="board-chips" aria-label="{{ LNG.board_flair }}">
-      {% for chip in chips %}
-        <a class="board-chip{% if chip.active %} is-active{% endif %}" href="{{ chip.url|e }}">{% if chip.key == '' %}{{ LNG.board_flair_all }}{% else %}{{ attribute(LNG, 'board_flair_' ~ chip.key) }}{% endif %}</a>
-      {% endfor %}
-    </nav>
+    <div class="board-filter-row">
+      <nav class="board-chips" aria-label="{{ LNG.board_flair }}">
+        {% for chip in chips %}
+          <a class="board-chip{% if chip.active %} is-active{% endif %}" href="{{ chip.url|e }}">{% if chip.key == '' %}{{ LNG.board_flair_all }}{% else %}{{ attribute(LNG, 'board_flair_' ~ chip.key) }}{% endif %}</a>
+        {% endfor %}
+        {% if savedUrl %}
+          <a class="board-chip board-chip--saved{% if savedOnly %} is-active{% endif %}" href="{{ savedUrl|e }}">{{ icon('bookmark') }}{{ LNG.board_saved }}</a>
+        {% endif %}
+      </nav>
+      <form class="board-search" method="get" action="{{ searchUrl|e('html_attr') }}">
+        {% if sort != 'hot' %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+        {% if sort == 'top' and period == 'week' %}<input type="hidden" name="t" value="week">{% endif %}
+        {% if flair != '' %}<input type="hidden" name="flair" value="{{ flair }}">{% endif %}
+        {% if savedOnly %}<input type="hidden" name="saved" value="1">{% endif %}
+        <input type="search" name="q" value="{{ query|e('html_attr') }}" maxlength="100" placeholder="{{ LNG.board_search_placeholder|e('html_attr') }}" aria-label="{{ LNG.board_search|e('html_attr') }}">
+        <button class="btn" type="submit">{{ icon('search') }}{{ LNG.board_search_submit }}</button>
+        {% if query != '' %}<a class="btn" href="{{ clearSearchUrl|e }}">{{ LNG.board_clear }}</a>{% endif %}
+      </form>
+    </div>
   </div>
 
   {% if posts %}
@@ -45,7 +64,7 @@
           {% if p.locked %}<span class="board-meta">{{ icon('lock') }}</span>{% endif %}
         </div>
         <div class="board-meta">
-          {{ LNG.board_by }} <strong>{{ p.author|e }}</strong> &middot; <time title="{{ p.date|e }}">{{ p.ago|e }}</time>
+          {{ LNG.board_by }} <strong>{{ p.author|e }}</strong>{% if p.role != '' %} <span class="board-role board-role--{{ p.role }}">{{ attribute(LNG, 'board_role_' ~ p.role) }}</span>{% endif %} &middot; <time title="{{ p.date|e }}">{{ p.ago|e }}</time>
         </div>
       </div>
       <a class="board-row__comments" href="{{ p.url|e }}#comments" title="{{ LNG.board_comments }}">{{ icon('message-circle') }}{{ p.comments }}</a>
@@ -60,7 +79,7 @@
   </nav>
   {% endif %}
   {% else %}
-  <p class="panel board-empty">{{ LNG.board_empty }}</p>
+  <p class="panel board-empty">{% if query != '' %}{{ LNG.board_no_results }}{% elseif savedOnly %}{{ LNG.board_saved_empty }}{% else %}{{ LNG.board_empty }}{% endif %}</p>
   {% endif %}
 </div>
 <script type="module" src="./scripts/account/board.js?v={{ asset_version }}"></script>

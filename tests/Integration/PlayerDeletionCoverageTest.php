@@ -145,6 +145,10 @@ final class PlayerDeletionCoverageTest extends GameTestCase
         'board_posts.account_id'                => 'account deletion, see account test',
         'board_comments.account_id'             => 'account deletion, see account test',
         'board_votes.account_id'                => 'account deletion, see account test',
+        'board_saves.account_id'                => 'account deletion, see account test',
+        'board_reports.reporter_id'             => 'account deletion, see account test',
+        'board_reports.handled_by'              => 'account deletion, see account test',
+        'board_mod_log.moderator_id'            => 'account deletion, see account test',
         'lostpassword.accountID'                => 'account deletion, see account test',
         'session.accountID'                     => 'account deletion, see account test',
         'notes.owner'                           => 'deleted (DELETE_ROWS)',
@@ -458,6 +462,25 @@ final class PlayerDeletionCoverageTest extends GameTestCase
             'target_id'   => $post,
             'value'       => 1,
         ]);
+        $this->insertFilled('board_saves', ['account_id' => $accountId, 'post_id' => $post]);
+        $this->insertFilled('board_reports', [
+            'post_id'     => $post,
+            'target_type' => 1,
+            'target_id'   => $post,
+            'reporter_id' => $accountId,
+        ]);
+        $otherReport = $this->insertFilled('board_reports', [
+            'post_id'     => $post,
+            'target_type' => 1,
+            'target_id'   => $post,
+            'reporter_id' => $otherAccount,
+            'handled_by'  => $accountId,
+        ]);
+        $this->insertFilled('board_mod_log', [
+            'moderator_id' => $accountId,
+            'action'       => 'delete_post',
+            'post_id'      => $post,
+        ]);
 
         $this->assertTrue((new AccountUtil($this->db, $this->configs, $this->state))->deleteAccount($accountId));
 
@@ -469,10 +492,15 @@ final class PlayerDeletionCoverageTest extends GameTestCase
             'lostpassword'      => 'accountID',
             'session'           => 'accountID',
             'board_votes'       => 'account_id',
+            'board_saves'       => 'account_id',
+            'board_reports'     => 'reporter_id',
+            'board_mod_log'     => 'moderator_id',
         ] as $table => $column) {
             $this->assertSame(0, $this->rows($table, $column, $accountId), "$table still holds the account");
         }
         $this->assertSame(1, $this->rows('board_votes', 'account_id', $otherAccount), 'votes of others stay');
+        $reportRow = $this->db->selectSingle('SELECT handled_by FROM `' . $this->prefix() . 'board_reports` WHERE id = :i;', [':i' => $otherReport], 'handled_by');
+        $this->assertSame(0, (int) $reportRow, 'staff reference in a remaining report is anonymised');
         $this->assertSame(0, $this->rows('board_posts', 'account_id', $accountId));
         $this->assertSame(0, $this->rows('board_comments', 'account_id', $accountId));
         $postRow = $this->db->selectSingle('SELECT title, body, deleted, pinned FROM `' . $this->prefix() . 'board_posts` WHERE id = :i;', [':i' => $post]);

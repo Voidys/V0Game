@@ -155,6 +155,11 @@ framework:
             policy: sliding_window
             limit: '%app.board_writes_per_day%'
             interval: '1 day'
+        # board reports filed by one account per day (AuthRateLimits::allowBoardReport)
+        board_reports:
+            policy: sliding_window
+            limit: '%app.board_reports_per_day%'
+            interval: '1 day'
 
     # Note that the session will be started ONLY if you read or write from it.
     # The game session (App\Game\Core\SessionManager) lives in this session ("obj" attribute).

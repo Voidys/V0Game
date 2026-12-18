@@ -1,0 +1,73 @@
+{% extends layout_template %}
+{% block title %}{{ LNG.board_moderation }}{{ parent() }}{% endblock %}
+{% block content %}
+<div class="board">
+  <p class="board-back"><a href="{{ path('account_board_show') }}">{{ icon('arrow-left') }}{{ LNG.lm_board }}</a></p>
+  <div class="board__head">
+    <h1 class="acc-title">{{ icon('shield') }}{{ LNG.board_moderation }}</h1>
+  </div>
+
+  <section class="panel board-mod-panel">
+    <div class="panel__head"><h2>{{ LNG.board_reports_open }} <span class="board-count">{{ reports|length }}</span></h2></div>
+    {% if reports %}
+    <ul class="board-report-list">
+      {% for r in reports %}
+      <li class="board-report-row">
+        <div class="board-report-row__head">
+          <span class="board-badge board-badge--{{ r.type == 2 ? 'question' : 'bug' }}">{{ r.type == 2 ? LNG.board_report_target_comment : LNG.board_report_target_post }}</span>
+          <span class="board-meta">{{ LNG.board_report_reason }}: <strong>{{ attribute(LNG, 'board_report_reason_' ~ r.reason) }}</strong></span>
+          <span class="board-meta">{{ LNG.board_report_by }} {{ r.reporter|e }} &middot; {{ r.ago|e }}</span>
+        </div>
+        {% if r.comment != '' %}<p class="board-report-row__note">{{ r.comment|e }}</p>{% endif %}
+        <div class="board-report-row__target">
+          {% if r.missing %}
+            <span class="board-meta">{{ LNG.board_report_missing }}</span>
+          {% else %}
+            <a href="{{ r.url|e }}">{% if r.targetTitle != '' %}{{ r.targetTitle|e }}{% else %}{{ r.excerpt|e }}{% endif %}</a>
+            <span class="board-meta">— {{ r.author|e }}</span>
+            {% if r.targetTitle != '' %}<p class="board-report-row__excerpt">{{ r.excerpt|e }}</p>{% endif %}
+          {% endif %}
+        </div>
+        <div class="board-actions">
+          <form action="{{ path('account_board_handle_report') }}" method="post">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="id" value="{{ r.id }}">
+            <input type="hidden" name="action" value="dismiss">
+            <button class="board-action" type="submit">{{ icon('x') }}{{ LNG.board_mod_dismiss }}</button>
+          </form>
+          {% if not r.missing %}
+          <form action="{{ path('account_board_handle_report') }}" method="post">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="id" value="{{ r.id }}">
+            <input type="hidden" name="action" value="action">
+            <button class="board-action board-action--mod" type="submit" data-confirm-danger data-confirm="{{ LNG.board_confirm_delete|e('html_attr') }}">{{ icon('trash-2') }}{{ LNG.board_mod_action }}</button>
+          </form>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="board-empty">{{ LNG.board_no_reports }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel board-mod-panel">
+    <div class="panel__head"><h2>{{ LNG.board_mod_log }}</h2></div>
+    {% if actions %}
+    <ol class="board-mod-log">
+      {% for a in actions %}
+      <li>
+        <span class="board-meta">{{ a.ago|e }}</span>
+        <span>{{ attribute(LNG, 'board_modlog_' ~ a.action) }}</span>
+        <span class="board-meta">{{ LNG.board_by }} {{ a.moderator|e }}</span>
+        {% if a.url != '' %}<a class="board-meta" href="{{ a.url|e }}">{{ LNG.board_open_target }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="board-empty">{{ LNG.board_mod_log_empty }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

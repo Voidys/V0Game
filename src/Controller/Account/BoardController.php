@@ -11,8 +11,9 @@ use App\Content\HtmlContent;
 
 /**
  * Built-in community board (reddit style), cross universe: identity is the account.
- * /account/board           list (sort=hot|new|top, t=all|week, flair=, p=)
+ * /account/board           list (sort=hot|new|top|active, t=all|week, flair=, q=, saved=1, p=)
  * /account/board/{id}      post with threaded comments (csort=best|new)
+ * /account/board/moderation  moderator queue (open reports, recent actions)
  * Write actions are POST + CSRF token; voting answers JSON.
  * Visitors without login may read (list and post view, account stub with id 0); every other mode
  * sends them to the login.
@@ -20,11 +21,18 @@ use App\Content\HtmlContent;
 class BoardController extends AbstractAccountController
 {
     private const FLAIRS = ['general', 'guide', 'question', 'suggestion', 'bug', 'offtopic'];
+    private const SORTS = ['hot', 'new', 'top', 'active'];
+    private const REPORT_REASONS = ['spam', 'abuse', 'offtopic', 'other'];
     private const PER_PAGE = 25;
     private const POST_COOLDOWN = 60;
     private const COMMENT_COOLDOWN = 15;
     private const MAX_COMMENTS = 1500;
     private const MAX_BODY = 60000;
+    private const MAX_SEARCH = 100;
+    private const MAX_LINKS = 5;
+    private const NEW_ACCOUNT_LINK_SECONDS = 86400;
+    private const DUPLICATE_WINDOW = 86400;
+    private const REPORT_LIMIT = 100;
 
     private const GUEST_MODES = ['', 'show', 'post'];
 
@@ -59,13 +67,20 @@ class BoardController extends AbstractAccountController
     #[GameRoute('account', 'account/board', 'board')]
     public function show(): Response
     {
-        $sort = in_array($this->input()->string('sort', 'hot'), ['hot', 'new', 'top'], true) ? $this->input()->string('sort', 'hot') : 'hot';
+        $sort = $this->input()->string('sort', 'hot');
+        $sort = in_array($sort, self::SORTS, true) ? $sort : 'hot';
         $period = $this->input()->string('t', 'all') === 'week' ? 'week' : 'all';
         $flair = $this->input()->string('flair');
         $flair = in_array($flair, self::FLAIRS, true) ? $flair : '';
+        $query = trim($this->input()->string('q', '', true));
+        if (mb_strlen($query) > self::MAX_SEARCH) {
+            $query = mb_substr($query, 0, self::MAX_SEARCH);
+        }
+        $me = $this->accountId();
+        $savedOnly = $me > 0 && $this->input()->string('saved') === '1';
         $page = max(1, $this->input()->int('p', 1));
         $now = $this->now();
-        $filter = $this->postFilter($sort, $period, $flair, $now);
+        $filter = $this->postFilter($sort, $period, $flair, $query, $savedOnly, $me, $now);
         $order = $this->postOrder($sort);
 
         $total = (int) $this->db->fetchValue(
@@ -79,40 +94,66 @@ class BoardController extends AbstractAccountController
 
         $posts = $this->postRows($rows);
 
-        [$tabs, $periods, $chips] = $this->listControls($sort, $period, $flair);
-        $state = ['sort' => $sort, 't' => $period, 'flair' => $flair];
+        [$tabs, $periods, $chips] = $this->listControls($sort, $period, $flair, $query, $savedOnly);
+        $state = [
+            'sort'  => $sort,
+            't'     => $period,
+            'flair' => $flair,
+            'q'     => $query,
+            'saved' => $savedOnly ? '1' : '',
+        ];
+        $isMod = $this->isMod();
 
         return $this->render('account/page.board.default.html.twig', [
-            'toplink' => $this->router->generate('account_account_show'),
-            'topname' => $this->state->LNG['Back'],
-            'posts'   => $posts,
-            'tabs'    => $tabs,
-            'periods' => $periods,
-            'chips'   => $chips,
-            'total'   => $total,
-            'pageNo'  => $page,
-            'pages'   => $pages,
-            'prevUrl' => $page > 1 ? $this->listUrl($state, ['p' => $page - 1]) : '',
-            'nextUrl' => $page < $pages ? $this->listUrl($state, ['p' => $page + 1]) : '',
-            'csrf'    => $this->csrf(),
-            'isMod'   => $this->isMod(),
-            'isGuest' => $this->isGuest(),
+            'toplink'        => $this->router->generate('account_account_show'),
+            'topname'        => $this->state->LNG['Back'],
+            'posts'          => $posts,
+            'tabs'           => $tabs,
+            'periods'        => $periods,
+            'chips'          => $chips,
+            'total'          => $total,
+            'pageNo'         => $page,
+            'pages'          => $pages,
+            'prevUrl'        => $page > 1 ? $this->listUrl($state, ['p' => $page - 1]) : '',
+            'nextUrl'        => $page < $pages ? $this->listUrl($state, ['p' => $page + 1]) : '',
+            'csrf'           => $this->csrf(),
+            'isMod'          => $isMod,
+            'isGuest'        => $this->isGuest(),
+            'query'          => $query,
+            'sort'           => $sort,
+            'period'         => $period,
+            'flair'          => $flair,
+            'savedOnly'      => $savedOnly,
+            'savedUrl'       => $me > 0 ? $this->listUrl($state, ['saved' => $savedOnly ? '' : '1']) : '',
+            'searchUrl'      => $this->boardUrl(),
+            'clearSearchUrl' => $this->listUrl($state, ['q' => '']),
+            'modReports'     => $isMod ? $this->openReportCount() : 0,
+            'modUrl'         => $isMod ? $this->router->generate('account_board_moderation') : '',
         ]);
     }
 
     /**
-     * Builds the condition adder shared by the count and the page query: not deleted, optional flair and, for "top",
-     * the week range.
+     * Builds the condition adder shared by the count and the page query: not deleted, optional flair, search text,
+     * saved threads and, for "top", the week range. LIKE wildcards in the search text are escaped.
      *
      * @return \Closure(\Doctrine\DBAL\Query\QueryBuilder): \Doctrine\DBAL\Query\QueryBuilder
      */
-    private function postFilter(string $sort, string $period, string $flair, int $now): \Closure
+    private function postFilter(string $sort, string $period, string $flair, string $query, bool $savedOnly, int $me, int $now): \Closure
     {
-        // optional filters (flair, "top of the week"), shared by the count and the page query
-        $filter = static function (\Doctrine\DBAL\Query\QueryBuilder $qb) use ($flair, $sort, $period, $now): \Doctrine\DBAL\Query\QueryBuilder {
+        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $query);
+        $savedTable = $this->db->table('BOARD_SAVES');
+        // optional filters shared by the count and the page query
+        $filter = static function (\Doctrine\DBAL\Query\QueryBuilder $qb) use ($flair, $sort, $period, $now, $query, $escaped, $savedOnly, $me, $savedTable): \Doctrine\DBAL\Query\QueryBuilder {
             $qb->where('p.deleted = 0');
             if ($flair !== '') {
                 $qb->andWhere('p.flair = :flair')->setParameter('flair', $flair);
+            }
+            if ($query !== '') {
+                $qb->andWhere('(p.title LIKE :q OR p.body LIKE :q)')->setParameter('q', '%' . $escaped . '%');
+            }
+            if ($savedOnly && $me > 0) {
+                $qb->andWhere('p.id IN (SELECT s.post_id FROM ' . $savedTable . ' s WHERE s.account_id = :saved_me)')
+                    ->setParameter('saved_me', $me);
             }
             if ($sort === 'top' && $period === 'week') {
                 $qb->andWhere('p.created_at >= :since')->setParameter('since', $now - 7 * 86400);
@@ -125,15 +166,16 @@ class BoardController extends AbstractAccountController
     }
 
     /**
-     * SQL ORDER BY expression of the sort mode (one of three fixed expressions, never request input): new, top, or
-     * "hot" (pinned first, then score decayed by age).
+     * SQL ORDER BY expression of the sort mode (one of four fixed expressions, never request input): new, top,
+     * active (latest comment first) or "hot" (pinned first, then score decayed by age).
      */
     private function postOrder(string $sort): string
     {
         return match ($sort) {
-            'new'   => 'p.pinned DESC, p.created_at DESC',
-            'top'   => 'p.score DESC, p.created_at DESC',
-            default => 'p.pinned DESC, (SIGN(p.score) * LOG10(GREATEST(ABS(p.score), 1)) + p.created_at / 45000) DESC',
+            'new'    => 'p.pinned DESC, p.created_at DESC',
+            'top'    => 'p.score DESC, p.created_at DESC',
+            'active' => 'p.pinned DESC, p.last_activity DESC',
+            default  => 'p.pinned DESC, (SIGN(p.score) * LOG10(GREATEST(ABS(p.score), 1)) + p.created_at / 45000) DESC',
         };
     }
 
@@ -149,7 +191,7 @@ class BoardController extends AbstractAccountController
         return $this->db->fetchAll(
             $filter(
                 $this->db->qb()
-                    ->select('p.id', 'p.flair', 'p.title', 'p.score', 'p.comment_count', 'p.pinned', 'p.locked', 'p.created_at', 'a.accountname', 'v.value AS myvote')
+                    ->select('p.id', 'p.flair', 'p.title', 'p.score', 'p.comment_count', 'p.pinned', 'p.locked', 'p.created_at', 'p.last_activity', 'a.accountname', 'a.authlevel', 'v.value AS myvote')
                     ->from($this->db->table('BOARD_POSTS'), 'p')
                     ->leftJoin('p', $this->db->table('ACCOUNTS'), 'a', 'a.id = p.account_id')
                     ->leftJoin('p', $this->db->table('BOARD_VOTES'), 'v', 'v.account_id = :me AND v.target_type = 1 AND v.target_id = p.id')
@@ -181,6 +223,7 @@ class BoardController extends AbstractAccountController
                 'pinned'   => (bool) $row['pinned'],
                 'locked'   => (bool) $row['locked'],
                 'author'   => $this->authorName($row['accountname']),
+                'role'     => $this->authorRole((int) ($row['authlevel'] ?? 0)),
                 'ago'      => $this->ago((int) $row['created_at']),
                 'date'     => $this->fullDate((int) $row['created_at']),
                 'myvote'   => (int) ($row['myvote'] ?? 0),
@@ -195,11 +238,17 @@ class BoardController extends AbstractAccountController
      *
      * @return array{0: list<array>, 1: list<array>, 2: list<array>} tabs, periods, chips
      */
-    private function listControls(string $sort, string $period, string $flair): array
+    private function listControls(string $sort, string $period, string $flair, string $query = '', bool $savedOnly = false): array
     {
-        $state = ['sort' => $sort, 't' => $period, 'flair' => $flair];
+        $state = [
+            'sort'  => $sort,
+            't'     => $period,
+            'flair' => $flair,
+            'q'     => $query,
+            'saved' => $savedOnly ? '1' : '',
+        ];
         $tabs = [];
-        foreach (['hot', 'new', 'top'] as $key) {
+        foreach (self::SORTS as $key) {
             $tabs[] = [
                 'key'    => $key,
                 'url'    => $this->listUrl($state, ['sort' => $key]),
@@ -253,17 +302,20 @@ class BoardController extends AbstractAccountController
         $postView = $this->buildPostView($post, $id, $me, $isMod);
 
         return $this->render('account/page.board.post.html.twig', [
-            'toplink'    => $this->boardUrl(),
-            'topname'    => $this->state->LNG['Back'],
-            'post'       => $postView,
-            'comments'   => $this->loadComments($id, $csort, $me, $isMod),
-            'csort'      => $csort,
-            'csortBest'  => $this->postUrl($id, ['csort' => 'best']),
-            'csortNew'   => $this->postUrl($id, ['csort' => 'new']),
-            'canComment' => !$deleted && !$post['locked'] && !$this->isGuest(),
-            'csrf'       => $this->csrf(),
-            'isMod'      => $isMod,
-            'isGuest'    => $this->isGuest(),
+            'toplink'       => $this->boardUrl(),
+            'topname'       => $this->state->LNG['Back'],
+            'post'          => $postView,
+            'comments'      => $this->loadComments($id, $csort, $me, $isMod),
+            'csort'         => $csort,
+            'csortBest'     => $this->postUrl($id, ['csort' => 'best']),
+            'csortNew'      => $this->postUrl($id, ['csort' => 'new']),
+            'canComment'    => !$deleted && !$post['locked'] && !$this->isGuest(),
+            'csrf'          => $this->csrf(),
+            'isMod'         => $isMod,
+            'isGuest'       => $this->isGuest(),
+            'reportReasons' => self::REPORT_REASONS,
+            'modReports'    => $isMod ? $this->openReportCount() : 0,
+            'modUrl'        => $isMod ? $this->router->generate('account_board_moderation') : '',
         ]);
     }
 
@@ -284,6 +336,12 @@ class BoardController extends AbstractAccountController
             'value',
         ) ?: 0);
 
+        $saved = $me > 0 && (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%BOARD_SAVES%% WHERE account_id = :me AND post_id = :id;',
+            [':me' => $me, ':id' => $id],
+            'c',
+        ) > 0;
+
         return [
             'id'        => $id,
             'title'     => $deleted ? '' : $post['title'],
@@ -295,12 +353,15 @@ class BoardController extends AbstractAccountController
             'locked'    => (bool) $post['locked'],
             'deleted'   => $deleted,
             'author'    => $this->authorName($post['accountname']),
+            'role'      => $this->authorRole((int) ($post['authlevel'] ?? 0)),
             'ago'       => $this->ago((int) $post['created_at']),
             'date'      => $this->fullDate((int) $post['created_at']),
             'edited'    => (int) $post['edited_at'] > 0 ? $this->fullDate((int) $post['edited_at']) : '',
             'myvote'    => $vote,
-            'canEdit'   => $own && !$deleted,
+            'saved'     => $saved,
+            'canEdit'   => $own && !$deleted && !$post['locked'],
             'canDelete' => ($own || $isMod) && !$deleted,
+            'canReport' => !$deleted && $me > 0 && !$own,
         ];
     }
 
@@ -335,6 +396,9 @@ class BoardController extends AbstractAccountController
         if ($post === null || (bool) $post['deleted'] || (int) $post['account_id'] !== $this->accountId()) {
             return $this->fail($this->state->LNG['board_not_allowed']);
         }
+        if ($post['locked']) {
+            return $this->fail($this->state->LNG['board_err_locked'], $this->postUrl((int) $post['id']));
+        }
 
         return $this->render('account/page.board.submit.html.twig', [
             'toplink' => $this->postUrl((int) $post['id']),
@@ -367,20 +431,24 @@ class BoardController extends AbstractAccountController
         $now = $this->now();
         $me = $this->accountId();
 
+        $submitUrl = $this->router->generate('account_board_submit');
+        if ($data['error'] !== null) {
+            return $this->fail($data['error'], $submitUrl);
+        }
+        if (($blocked = $this->guardWrite($me, $data['body'], $submitUrl, true)) !== null) {
+            return $blocked;
+        }
         $last = (int) $this->db->selectSingle(
             'SELECT MAX(created_at) AS t FROM %%BOARD_POSTS%% WHERE account_id = :me;',
             [':me' => $me],
             't',
         );
         if ($last > $now - self::POST_COOLDOWN) {
-            return $this->fail($this->state->LNG->format('board_err_rate_post', self::POST_COOLDOWN - ($now - $last)), $this->router->generate('account_board_submit'));
-        }
-        if ($data['error'] !== null) {
-            return $this->fail($data['error'], $this->router->generate('account_board_submit'));
+            return $this->fail($this->state->LNG->format('board_err_rate_post', self::POST_COOLDOWN - ($now - $last)), $submitUrl);
         }
 
         if (!$this->rateLimits->allowBoardWrite($me)) {
-            return $this->fail($this->state->LNG['rl_board_err_write_cap'], $this->router->generate('account_board_submit'));
+            return $this->fail($this->state->LNG['rl_board_err_write_cap'], $submitUrl);
         }
 
         $this->db->insert(
@@ -412,9 +480,15 @@ class BoardController extends AbstractAccountController
         if ($post === null || (bool) $post['deleted'] || (int) $post['account_id'] !== $this->accountId()) {
             return $this->fail($this->state->LNG['board_not_allowed']);
         }
+        if ($post['locked']) {
+            return $this->fail($this->state->LNG['board_err_locked'], $this->postUrl($id));
+        }
         $data = $this->readPostForm();
         if ($data['error'] !== null) {
             return $this->fail($data['error'], $this->router->generate('account_board_edit_post', ['id' => $id]));
+        }
+        if (($blocked = $this->guardWrite($this->accountId(), $data['body'], $this->postUrl($id), false)) !== null) {
+            return $blocked;
         }
 
         $this->db->update(
@@ -453,10 +527,10 @@ class BoardController extends AbstractAccountController
         }
         if ($parentId > 0) {
             $parent = $this->db->selectSingle(
-                'SELECT post_id FROM %%BOARD_COMMENTS%% WHERE id = :id;',
+                'SELECT post_id, deleted FROM %%BOARD_COMMENTS%% WHERE id = :id;',
                 [':id' => $parentId],
             );
-            if (!$parent || (int) $parent['post_id'] !== $postId) {
+            if (!$parent || (int) $parent['post_id'] !== $postId || (bool) $parent['deleted']) {
                 return $this->fail($this->state->LNG['board_not_found'], $back);
             }
         }
@@ -467,6 +541,9 @@ class BoardController extends AbstractAccountController
         }
         $now = $this->now();
         $me = $this->accountId();
+        if (($blocked = $this->guardWrite($me, $body, $back, true)) !== null) {
+            return $blocked;
+        }
         $last = (int) $this->db->selectSingle(
             'SELECT MAX(created_at) AS t FROM %%BOARD_COMMENTS%% WHERE account_id = :me;',
             [':me' => $me],
@@ -535,6 +612,9 @@ class BoardController extends AbstractAccountController
         if ($body === null) {
             return $this->fail($this->state->LNG['board_err_body'], $back);
         }
+        if (($blocked = $this->guardWrite($this->accountId(), $body, $back, false)) !== null) {
+            return $blocked;
+        }
         $this->db->update(
             'UPDATE %%BOARD_COMMENTS%% SET body = :body, edited_at = :now WHERE id = :id;',
             [':body' => $body, ':now' => $this->now(), ':id' => $id],
@@ -565,11 +645,19 @@ class BoardController extends AbstractAccountController
                 return $this->fail($this->state->LNG['board_not_allowed']);
             }
             if (!$comment['deleted']) {
-                $this->db->update('UPDATE %%BOARD_COMMENTS%% SET deleted = 1 WHERE id = :id;', [':id' => $id]);
-                $this->db->update(
-                    'UPDATE %%BOARD_POSTS%% SET comment_count = GREATEST(comment_count - 1, 0) WHERE id = :id;',
-                    [':id' => (int) $comment['post_id']],
-                );
+                $changed = $this->db->updateRows('BOARD_COMMENTS', ['deleted' => 1], [
+                    'id'      => $id,
+                    'deleted' => 0,
+                ]);
+                if ($changed > 0) {
+                    $this->db->update(
+                        'UPDATE %%BOARD_POSTS%% SET comment_count = GREATEST(comment_count - 1, 0) WHERE id = :id;',
+                        [':id' => (int) $comment['post_id']],
+                    );
+                    if ($this->isMod() && (int) $comment['account_id'] !== $me) {
+                        $this->logModeration('delete_comment', 2, $id, (int) $comment['post_id']);
+                    }
+                }
             }
             return $this->redirectToRoute('account_board_post', [
                 'id'        => (int) $comment['post_id'],
@@ -581,7 +669,13 @@ class BoardController extends AbstractAccountController
         if ($post === null || ((int) $post['account_id'] !== $me && !$this->isMod())) {
             return $this->fail($this->state->LNG['board_not_allowed']);
         }
-        $this->db->update('UPDATE %%BOARD_POSTS%% SET deleted = 1, pinned = 0 WHERE id = :id;', [':id' => $id]);
+        $changed = $this->db->updateRows('BOARD_POSTS', ['deleted' => 1, 'pinned' => 0], [
+            'id'      => $id,
+            'deleted' => 0,
+        ]);
+        if ($changed > 0 && $this->isMod() && (int) $post['account_id'] !== $me) {
+            $this->logModeration('delete_post', 1, $id, $id);
+        }
         return $this->redirectToRoute('account_board_post', ['id' => $id]);
     }
 
@@ -608,8 +702,211 @@ class BoardController extends AbstractAccountController
         if ($column === null || $this->loadPost($id) === null) {
             return $this->fail($this->state->LNG['board_not_found']);
         }
+        $action = $this->input()->string('action');
         $this->db->updateRows('BOARD_POSTS', [$column[0] => $column[1]], ['id' => $id]);
+        $this->logModeration($action, 1, $id, $id);
         return $this->redirectToRoute('account_board_post', ['id' => $id]);
+    }
+
+    /**
+     * Toggles a bookmark of a post for the logged-in account (POST only, CSRF) and returns to the post.
+     */
+    #[GameRoute('account', 'account/board/{id}/bookmark', 'board', 'bookmark', ['POST'], ['id' => '\d+'])]
+    public function bookmark(): Response
+    {
+        if ($denied = $this->requirePost()) {
+            return $denied;
+        }
+        if ($this->isGuest()) {
+            return $this->fail($this->state->LNG['board_guest_hint'], './');
+        }
+        $id = $this->input()->int('id');
+        $post = $this->loadPost($id);
+        if ($post === null || (bool) $post['deleted']) {
+            return $this->fail($this->state->LNG['board_not_found']);
+        }
+        $me = $this->accountId();
+        $exists = (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%BOARD_SAVES%% WHERE account_id = :me AND post_id = :post;',
+            [':me' => $me, ':post' => $id],
+            'c',
+        ) > 0;
+        if ($exists) {
+            $this->db->delete('DELETE FROM %%BOARD_SAVES%% WHERE account_id = :me AND post_id = :post;', [
+                ':me'   => $me,
+                ':post' => $id,
+            ]);
+        } else {
+            $this->db->insert(
+                'INSERT INTO %%BOARD_SAVES%% SET account_id = :me, post_id = :post, created_at = :now;',
+                [':me' => $me, ':post' => $id, ':now' => $this->now()],
+            );
+        }
+
+        return $this->redirectToRoute('account_board_post', ['id' => $id]);
+    }
+
+    /**
+     * Files a report against a post or comment (POST only, CSRF). Refuses own and deleted targets, duplicate open
+     * reports of the same reporter and the daily report cap; stores a plain-text note and returns to the target post.
+     */
+    #[GameRoute('account', 'account/board/report', 'board', 'report', ['POST'])]
+    public function report(): Response
+    {
+        if ($denied = $this->requirePost()) {
+            return $denied;
+        }
+        if ($this->isGuest()) {
+            return $this->fail($this->state->LNG['board_guest_hint'], './');
+        }
+        $me = $this->accountId();
+        $type = $this->input()->string('type', 'post') === 'comment' ? 2 : 1;
+        $id = $this->input()->int('id');
+        $reason = $this->input()->string('reason', 'other');
+        $reason = in_array($reason, self::REPORT_REASONS, true) ? $reason : 'other';
+        $comment = $this->input()->post()['comment'] ?? '';
+        $comment = is_string($comment) ? mb_substr(trim(strip_tags($comment)), 0, 500, 'UTF-8') : '';
+
+        $target = $this->loadReportTarget($type, $id);
+        if ($target === null || $target['deleted']) {
+            return $this->fail($this->state->LNG['board_not_found']);
+        }
+        $back = $this->postUrl($target['post_id']) . ($type === 2 ? '#c' . $id : '');
+        if ((int) $target['account_id'] === $me) {
+            return $this->fail($this->state->LNG['board_err_report_self'], $back);
+        }
+        $duplicate = (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%BOARD_REPORTS%% WHERE reporter_id = :me AND target_type = :t AND target_id = :id AND status = 0;',
+            [':me' => $me, ':t' => $type, ':id' => $id],
+            'c',
+        ) > 0;
+        if ($duplicate) {
+            return $this->fail($this->state->LNG['board_err_report_exists'], $back);
+        }
+        if (!$this->rateLimits->allowBoardReport($me)) {
+            return $this->fail($this->state->LNG['board_err_report_cap'], $back);
+        }
+        $this->db->insert(
+            'INSERT INTO %%BOARD_REPORTS%% SET post_id = :post, target_type = :t, target_id = :id, reporter_id = :me,
+                reason = :reason, comment = :comment, status = 0, created_at = :now;',
+            [
+                ':post'    => $target['post_id'],
+                ':t'       => $type,
+                ':id'      => $id,
+                ':me'      => $me,
+                ':reason'  => $reason,
+                ':comment' => $comment,
+                ':now'     => $this->now(),
+            ],
+        );
+
+        return $this->fail($this->state->LNG['board_report_sent'], $this->postUrl($target['post_id']) . ($type === 2 ? '#c' . $id : ''));
+    }
+
+    /**
+     * Moderator queue: open reports with target excerpts and the recent moderator action log.
+     */
+    #[GameRoute('account', 'account/board/moderation', 'board', 'moderation')]
+    public function moderation(): Response
+    {
+        if (!$this->isMod()) {
+            return $this->fail($this->state->LNG['board_not_allowed']);
+        }
+        $rows = $this->db->select(
+            'SELECT r.*, a.accountname AS reporter FROM %%BOARD_REPORTS%% r
+             LEFT JOIN %%ACCOUNTS%% a ON a.id = r.reporter_id
+             WHERE r.status = 0 ORDER BY r.created_at ASC, r.id ASC LIMIT ' . self::REPORT_LIMIT . ';',
+        );
+        $reports = [];
+        foreach ($rows as $row) {
+            $target = $this->loadReportTarget((int) $row['target_type'], (int) $row['target_id']);
+            $reports[] = [
+                'id'          => (int) $row['id'],
+                'type'        => (int) $row['target_type'],
+                'reason'      => $row['reason'],
+                'comment'     => $row['comment'],
+                'reporter'    => $this->authorName($row['reporter']),
+                'ago'         => $this->ago((int) $row['created_at']),
+                'postId'      => (int) $row['post_id'],
+                'targetId'    => (int) $row['target_id'],
+                'url'         => $this->postUrl((int) $row['post_id']) . ((int) $row['target_type'] === 2 ? '#c' . (int) $row['target_id'] : ''),
+                'excerpt'     => $target === null ? '' : $this->content()->excerpt($target['body'], 160),
+                'targetTitle' => $target === null ? '' : ($target['title'] ?? ''),
+                'author'      => $target === null ? '' : $this->authorName($target['accountname'] ?? ''),
+                'missing'     => $target === null || $target['deleted'],
+            ];
+        }
+        $log = $this->db->select(
+            'SELECT l.*, a.accountname FROM %%BOARD_MOD_LOG%% l LEFT JOIN %%ACCOUNTS%% a ON a.id = l.moderator_id
+             ORDER BY l.id DESC LIMIT 30;',
+        );
+        $actions = [];
+        foreach ($log as $row) {
+            $actions[] = [
+                'moderator' => $this->authorName($row['accountname']),
+                'action'    => (string) $row['action'],
+                'ago'       => $this->ago((int) $row['created_at']),
+                'url'       => (int) $row['post_id'] > 0 ? $this->postUrl((int) $row['post_id']) : '',
+            ];
+        }
+
+        return $this->render('account/page.board.moderation.html.twig', [
+            'toplink'       => $this->boardUrl(),
+            'topname'       => $this->state->LNG['Back'],
+            'reports'       => $reports,
+            'actions'       => $actions,
+            'reportReasons' => self::REPORT_REASONS,
+            'csrf'          => $this->csrf(),
+            'isMod'         => true,
+        ]);
+    }
+
+    /**
+     * Handles one open report (POST only, CSRF, moderators only): dismiss it, or soft-delete the target and mark the
+     * report and its duplicates as actioned. All moderator actions are written to the board_mod_log audit table.
+     */
+    #[GameRoute('account', 'account/board/report/handle', 'board', 'handleReport', ['POST'])]
+    public function handleReport(): Response
+    {
+        if ($denied = $this->requirePost()) {
+            return $denied;
+        }
+        if (!$this->isMod()) {
+            return $this->fail($this->state->LNG['board_not_allowed']);
+        }
+        $id = $this->input()->int('id');
+        $action = $this->input()->string('action');
+        if (!in_array($action, ['dismiss', 'action'], true)) {
+            return $this->fail($this->state->LNG['board_not_found']);
+        }
+        $report = $this->db->selectSingle('SELECT * FROM %%BOARD_REPORTS%% WHERE id = :id;', [':id' => $id]);
+        if ($report === null || (int) $report['status'] !== 0) {
+            return $this->fail($this->state->LNG['board_not_found']);
+        }
+        $me = $this->accountId();
+        $now = $this->now();
+        if ($action === 'action') {
+            $this->softDeleteTarget((int) $report['target_type'], (int) $report['target_id'], $me);
+            $this->db->update(
+                'UPDATE %%BOARD_REPORTS%% SET status = 2, handled_by = :me, handled_at = :now
+                 WHERE target_type = :t AND target_id = :id AND status = 0;',
+                [
+                    ':me'  => $me,
+                    ':now' => $now,
+                    ':t'   => (int) $report['target_type'],
+                    ':id'  => (int) $report['target_id'],
+                ],
+            );
+            $this->logModeration('report_action', (int) $report['target_type'], (int) $report['target_id'], (int) $report['post_id'], $id);
+        } else {
+            $this->db->update(
+                'UPDATE %%BOARD_REPORTS%% SET status = 1, handled_by = :me, handled_at = :now WHERE id = :id;',
+                [':me' => $me, ':now' => $now, ':id' => $id],
+            );
+            $this->logModeration('report_dismiss', (int) $report['target_type'], (int) $report['target_id'], (int) $report['post_id'], $id);
+        }
+
+        return $this->redirectToRoute('account_board_moderation');
     }
 
     /**
@@ -842,7 +1139,7 @@ class BoardController extends AbstractAccountController
             return null;
         }
         $row = $this->db->selectSingle(
-            'SELECT p.*, a.accountname FROM %%BOARD_POSTS%% p LEFT JOIN %%ACCOUNTS%% a ON a.id = p.account_id WHERE p.id = :id;',
+            'SELECT p.*, a.accountname, a.authlevel FROM %%BOARD_POSTS%% p LEFT JOIN %%ACCOUNTS%% a ON a.id = p.account_id WHERE p.id = :id;',
             [':id' => $id],
         );
 
@@ -857,7 +1154,7 @@ class BoardController extends AbstractAccountController
     private function loadComments(int $postId, string $csort, int $me, bool $isMod): array
     {
         $rows = $this->db->select(
-            'SELECT c.*, a.accountname, v.value AS myvote FROM %%BOARD_COMMENTS%% c
+            'SELECT c.*, a.accountname, a.authlevel, v.value AS myvote FROM %%BOARD_COMMENTS%% c
              LEFT JOIN %%ACCOUNTS%% a ON a.id = c.account_id
              LEFT JOIN %%BOARD_VOTES%% v ON v.account_id = :me AND v.target_type = 2 AND v.target_id = c.id
              WHERE c.post_id = :post ORDER BY c.id LIMIT ' . self::MAX_COMMENTS . ';',
@@ -912,18 +1209,204 @@ class BoardController extends AbstractAccountController
             'score'     => (int) $row['score'],
             'deleted'   => $deleted,
             'author'    => $deleted ? '' : $this->authorName($row['accountname']),
+            'role'      => $deleted ? '' : $this->authorRole((int) ($row['authlevel'] ?? 0)),
             'ago'       => $this->ago((int) $row['created_at']),
             'date'      => $this->fullDate((int) $row['created_at']),
             'edited'    => (int) $row['edited_at'] > 0,
             'myvote'    => (int) ($row['myvote'] ?? 0),
             'canEdit'   => $own && !$deleted,
             'canDelete' => ($own || $isMod) && !$deleted,
+            'canReport' => !$deleted && $me > 0 && !$own,
         ];
     }
 
     private function authorName(?string $name): string
     {
         return $name !== null && $name !== '' ? $name : $this->state->LNG['board_deleted_user'];
+    }
+
+    /** Staff badge key of an account level (empty for normal players). */
+    private function authorRole(int $authlevel): string
+    {
+        return match (true) {
+            $authlevel >= AuthLevel::Admin->value     => 'admin',
+            $authlevel >= AuthLevel::Operator->value  => 'operator',
+            $authlevel >= AuthLevel::Moderator->value => 'mod',
+            default                                   => '',
+        };
+    }
+
+    /** Number of open board reports (moderator queue badge). */
+    private function openReportCount(): int
+    {
+        return (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%BOARD_REPORTS%% WHERE status = 0;', [], 'c');
+    }
+
+    /**
+     * Abuse gate shared by post and comment creation/editing: banned accounts are refused, bodies with too many
+     * links are rejected, fresh accounts may not post links yet and (for new writes) identical text within 24 h is refused.
+     *
+     * @return Response|null message page when blocked, null when allowed
+     */
+    private function guardWrite(int $accountId, string $body, string $back, bool $checkDuplicate): ?Response
+    {
+        if ($this->isAccountBanned($accountId)) {
+            return $this->fail($this->state->LNG['board_err_banned'], $back);
+        }
+        $links = preg_match_all('/<a\s[^>]*href=/i', $body);
+        if ($links > self::MAX_LINKS) {
+            return $this->fail($this->state->LNG['board_err_links'], $back);
+        }
+        if ($links > 0 && $this->isNewAccount($accountId)) {
+            return $this->fail($this->state->LNG['board_err_new_links'], $back);
+        }
+        if ($checkDuplicate && $this->hasRecentDuplicate($accountId, $body)) {
+            return $this->fail($this->state->LNG['board_err_duplicate'], $back);
+        }
+
+        return null;
+    }
+
+    /** True when the login account has a running account ban. */
+    private function isAccountBanned(int $accountId): bool
+    {
+        $now = $this->now();
+        $row = $this->db->selectSingle('SELECT `bana`, `banaday` FROM %%ACCOUNTS%% WHERE `id` = :id;', [':id' => $accountId]);
+        if ($row && (int) $row['bana'] === 1 && (int) $row['banaday'] > $now) {
+            return true;
+        }
+
+        return (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%ACCOUNTS_BANNED%% WHERE `account_id` = :id AND `longer` > :now;',
+            [':id' => $accountId, ':now' => $now],
+            'c',
+        ) > 0;
+    }
+
+    /** True when the account was registered less than a day ago (missing rows count as old). */
+    private function isNewAccount(int $accountId): bool
+    {
+        $registered = (int) $this->db->selectSingle(
+            'SELECT `register_time` FROM %%ACCOUNTS%% WHERE `id` = :id;',
+            [':id' => $accountId],
+            'register_time',
+        );
+
+        return $registered > 0 && $this->now() - $registered < self::NEW_ACCOUNT_LINK_SECONDS;
+    }
+
+    /** True when the same account posted the same plain text as a post or comment within the duplicate window. */
+    private function hasRecentDuplicate(int $accountId, string $body): bool
+    {
+        $fingerprint = $this->contentFingerprint($body);
+        if ($fingerprint === '') {
+            return false;
+        }
+        $since = $this->now() - self::DUPLICATE_WINDOW;
+        foreach (['BOARD_POSTS', 'BOARD_COMMENTS'] as $table) {
+            $rows = $this->db->select(
+                'SELECT `body` FROM %%' . $table . '%% WHERE `account_id` = :me AND `created_at` >= :since ORDER BY `id` DESC LIMIT 50;',
+                [':me' => $accountId, ':since' => $since],
+            );
+            foreach ($rows as $row) {
+                if (hash_equals($fingerprint, $this->contentFingerprint((string) $row['body']))) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /** Plain-text fingerprint of a sanitized board body (tags, case and whitespace do not matter). */
+    private function contentFingerprint(string $html): string
+    {
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $text = mb_strtolower(trim(preg_replace('/\s+/u', ' ', $text) ?? ''));
+        if ($text === '') {
+            return '';
+        }
+
+        return hash('sha256', $text);
+    }
+
+    /**
+     * Post or comment a report refers to, with post_id, author, body and deleted flag; null when it is gone.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function loadReportTarget(int $type, int $id): ?array
+    {
+        if ($id < 1) {
+            return null;
+        }
+        if ($type === 2) {
+            $row = $this->db->selectSingle(
+                'SELECT c.`id`, c.`post_id`, c.`account_id`, c.`body`, c.`deleted`, a.`accountname`
+                 FROM %%BOARD_COMMENTS%% c LEFT JOIN %%ACCOUNTS%% a ON a.`id` = c.`account_id` WHERE c.`id` = :id;',
+                [':id' => $id],
+            );
+            if ($row) {
+                $row['title'] = '';
+            }
+
+            return $row ?: null;
+        }
+        $row = $this->db->selectSingle(
+            'SELECT p.`id`, p.`id` AS `post_id`, p.`account_id`, p.`body`, p.`title`, p.`deleted`, a.`accountname`
+             FROM %%BOARD_POSTS%% p LEFT JOIN %%ACCOUNTS%% a ON a.`id` = p.`account_id` WHERE p.`id` = :id;',
+            [':id' => $id],
+        );
+
+        return $row ?: null;
+    }
+
+    /** Soft-deletes a post or comment for a moderator report action and adjusts the post counter once. */
+    private function softDeleteTarget(int $type, int $id, int $moderatorId): void
+    {
+        if ($type === 2) {
+            $comment = $this->db->selectSingle('SELECT `post_id`, `account_id` FROM %%BOARD_COMMENTS%% WHERE `id` = :id;', [':id' => $id]);
+            if ($comment === null) {
+                return;
+            }
+            $changed = $this->db->updateRows('BOARD_COMMENTS', ['deleted' => 1], [
+                'id'      => $id,
+                'deleted' => 0,
+            ]);
+            if ($changed > 0) {
+                $this->db->update(
+                    'UPDATE %%BOARD_POSTS%% SET comment_count = GREATEST(comment_count - 1, 0) WHERE id = :id;',
+                    [':id' => (int) $comment['post_id']],
+                );
+            }
+
+            return;
+        }
+        $post = $this->loadPost($id);
+        if ($post !== null) {
+            $this->db->updateRows('BOARD_POSTS', ['deleted' => 1, 'pinned' => 0], [
+                'id'      => $id,
+                'deleted' => 0,
+            ]);
+        }
+    }
+
+    /** Writes one board moderation audit row (who did what to which target/post/report, when). */
+    private function logModeration(string $action, int $targetType, int $targetId, int $postId, int $reportId = 0): void
+    {
+        $this->db->insert(
+            'INSERT INTO %%BOARD_MOD_LOG%% SET `moderator_id` = :mod, `action` = :action, `target_type` = :tt,
+                `target_id` = :ti, `post_id` = :post, `report_id` = :report, `created_at` = :now;',
+            [
+                ':mod'    => $this->accountId(),
+                ':action' => mb_substr($action, 0, 24),
+                ':tt'     => $targetType,
+                ':ti'     => $targetId,
+                ':post'   => $postId,
+                ':report' => $reportId,
+                ':now'    => $this->now(),
+            ],
+        );
     }
 
     /**

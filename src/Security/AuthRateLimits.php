@@ -30,6 +30,8 @@ final class AuthRateLimits
         private readonly RateLimiterFactoryInterface $boardVotes,
         #[Autowire(service: 'limiter.board_writes')]
         private readonly RateLimiterFactoryInterface $boardWrites,
+        #[Autowire(service: 'limiter.board_reports')]
+        private readonly RateLimiterFactoryInterface $boardReports,
         #[Autowire(service: 'limiter.ticket_hour')]
         private readonly RateLimiterFactoryInterface $ticketHour,
         #[Autowire(service: 'limiter.ticket_day')]
@@ -72,6 +74,12 @@ final class AuthRateLimits
     public function allowBoardWrite(int $accountId): bool
     {
         return $this->boardWrites->create((string) $accountId)->consume()->isAccepted();
+    }
+
+    /** Board reports filed per account and day (app.board_reports_per_day); one count per created report. */
+    public function allowBoardReport(int $accountId): bool
+    {
+        return $this->boardReports->create((string) $accountId)->consume()->isAccepted();
     }
 
     /** New support tickets (not answers) per account: 3 per hour and 10 per day; one count per created ticket. */

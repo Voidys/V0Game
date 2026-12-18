@@ -2,7 +2,12 @@
 {% block title %}{{ post.deleted ? LNG.board_deleted : post.title|e }}{{ parent() }}{% endblock %}
 {% block content %}
 <div class="board" data-board data-csrf="{{ csrf }}" data-vote-url="{{ path('account_board_vote') }}">
-  <p><a href="{{ path('account_board_show') }}">{{ icon('arrow-left') }}{{ LNG.lm_board }}</a></p>
+  <p class="board-back">
+    <a href="{{ path('account_board_show') }}">{{ icon('arrow-left') }}{{ LNG.lm_board }}</a>
+    {% if isMod and modUrl %}
+      <a class="board-mod-link" href="{{ modUrl }}">{{ icon('shield') }}{{ LNG.board_moderation }}{% if modReports > 0 %} <span class="board-count">{{ modReports }}</span>{% endif %}</a>
+    {% endif %}
+  </p>
 
   <article class="panel board-post">
     <div class="board-vote" data-vote data-type="post" data-id="{{ post.id }}" data-value="{{ post.myvote }}">
@@ -18,12 +23,18 @@
         {% if post.locked %}<span class="board-meta" title="{{ LNG.board_locked }}">{{ icon('lock') }}</span>{% endif %}
       </h1>
       <div class="board-meta">
-        {{ LNG.board_by }} <strong>{{ post.author|e }}</strong> &middot; <time title="{{ post.date|e }}">{{ post.ago|e }}</time>
+        {{ LNG.board_by }} <strong>{{ post.author|e }}</strong>{% if post.role != '' %} <span class="board-role board-role--{{ post.role }}">{{ attribute(LNG, 'board_role_' ~ post.role) }}</span>{% endif %} &middot; <time title="{{ post.date|e }}">{{ post.ago|e }}</time>
         {% if post.edited %}&middot; <span title="{{ post.edited|e }}">{{ LNG.board_edited }}</span>{% endif %}
       </div>
       {% if not post.deleted %}<div class="rich-text board-post__body">{{ post.body }}</div>{% endif %}
 
       <div class="board-actions">
+        {% if not isGuest and not post.deleted %}
+        <form action="{{ path('account_board_bookmark', {id: post.id}) }}" method="post">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button class="board-action{% if post.saved %} is-on{% endif %}" type="submit">{{ icon('bookmark') }}{{ post.saved ? LNG.board_unsave : LNG.board_bookmark }}</button>
+        </form>
+        {% endif %}
         {% if post.canEdit %}<a class="board-action" href="{{ path('account_board_edit_post', {id: post.id}) }}">{{ icon('pencil') }}{{ LNG.board_edit }}</a>{% endif %}
         {% if post.canDelete %}
         <form action="{{ path('account_board_delete') }}" method="post">
@@ -31,6 +42,20 @@
           <input type="hidden" name="type" value="post"><input type="hidden" name="id" value="{{ post.id }}">
           <button data-confirm-danger data-confirm="{{ LNG.board_confirm_delete|e('html_attr') }}" class="board-action" type="submit">{{ icon('trash-2') }}{{ LNG.board_delete }}</button>
         </form>
+        {% endif %}
+        {% if post.canReport %}
+        <details class="board-report">
+          <summary class="board-action">{{ icon('flag') }}{{ LNG.board_report }}</summary>
+          <form class="board-report__form" action="{{ path('account_board_report') }}" method="post">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="type" value="post"><input type="hidden" name="id" value="{{ post.id }}">
+            <label>{{ LNG.board_report_reason }}
+              <select name="reason">{% for reason in reportReasons %}<option value="{{ reason }}">{{ attribute(LNG, 'board_report_reason_' ~ reason) }}</option>{% endfor %}</select>
+            </label>
+            <input type="text" name="comment" maxlength="500" placeholder="{{ LNG.board_report_comment|e('html_attr') }}">
+            <button class="btn" type="submit">{{ LNG.board_report_submit }}</button>
+          </form>
+        </details>
         {% endif %}
         {% if isMod and not post.deleted %}
           {% for act in [post.pinned ? 'unpin' : 'pin', post.locked ? 'unlock' : 'lock'] %}
@@ -77,7 +102,7 @@
       <div class="board-comment__main">
         <div class="board-meta">
           <button type="button" class="board-collapse" data-collapse aria-expanded="true" title="{{ LNG.board_collapse }}">[&minus;]</button>
-          {% if c.deleted %}<em>{{ LNG.board_deleted }}</em>{% else %}<strong>{{ c.author|e }}</strong>{% endif %}
+          {% if c.deleted %}<em>{{ LNG.board_deleted }}</em>{% else %}<strong>{{ c.author|e }}</strong>{% if c.role != '' %} <span class="board-role board-role--{{ c.role }}">{{ attribute(LNG, 'board_role_' ~ c.role) }}</span>{% endif %}{% endif %}
           &middot; <time title="{{ c.date|e }}">{{ c.ago|e }}</time>{% if c.edited %} &middot; {{ LNG.board_edited }}{% endif %}
         </div>
         <div class="board-comment__content">
@@ -91,6 +116,20 @@
               <input type="hidden" name="type" value="comment"><input type="hidden" name="id" value="{{ c.id }}">
               <button data-confirm-danger data-confirm="{{ LNG.board_confirm_delete|e('html_attr') }}" class="board-action" type="submit">{{ icon('trash-2') }}{{ LNG.board_delete }}</button>
             </form>
+            {% endif %}
+            {% if c.canReport %}
+            <details class="board-report">
+              <summary class="board-action">{{ icon('flag') }}{{ LNG.board_report }}</summary>
+              <form class="board-report__form" action="{{ path('account_board_report') }}" method="post">
+                <input type="hidden" name="csrf" value="{{ csrf }}">
+                <input type="hidden" name="type" value="comment"><input type="hidden" name="id" value="{{ c.id }}">
+                <label>{{ LNG.board_report_reason }}
+                  <select name="reason">{% for reason in reportReasons %}<option value="{{ reason }}">{{ attribute(LNG, 'board_report_reason_' ~ reason) }}</option>{% endfor %}</select>
+                </label>
+                <input type="text" name="comment" maxlength="500" placeholder="{{ LNG.board_report_comment|e('html_attr') }}">
+                <button class="btn" type="submit">{{ LNG.board_report_submit }}</button>
+              </form>
+            </details>
             {% endif %}
           </div>
         </div>
