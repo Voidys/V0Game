@@ -104,6 +104,6 @@ final class PlayerEngagementExtension extends AbstractExtension
         }
         $mayManage = !empty($repository->rightsOf($user, $alliance)['ADMIN']);
 
-        return $goals->panel($universe, $alliance, $mayManage, $this->state->runtime->timestamp);
+        return $goals->panel($universe, $alliance, $mayManage, $this->state->runtime->timestamp, (int) $user['id']);
     }
 }

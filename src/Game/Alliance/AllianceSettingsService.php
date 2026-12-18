@@ -22,6 +22,12 @@ class AllianceSettingsService
 {
     use GameUtilities;
 
+    /** allowed crest icons (Lucide names available in the sprite) */
+    public const CRESTS = ['shield', 'rocket', 'star', 'swords', 'crosshair', 'moon', 'orbit', 'radar', 'compass', 'flag', 'skull', 'zap'];
+
+    /** allowed crest accent keys (CSS classes in the theme) */
+    public const CREST_COLORS = ['accent', 'sky', 'violet', 'amber', 'rose', 'slate'];
+
     public function __construct(
         protected Database       $db,
         protected ConfigRegistry $configs,
@@ -100,6 +106,18 @@ class AllianceSettingsService
         $alliance['ally_request_min_points'] = max(0, (int) $input['request_min_points']);
         $alliance['ally_stats'] = (int) ((int) $input['stats'] === 1);
         $alliance['ally_diplo'] = (int) ((int) $input['diplo'] === 1);
+        $alliance['ally_tagline'] = self::fitEncoded((string) ($input['tagline'] ?? ''), 160);
+        $alliance['ally_recruiting'] = (int) ((int) ($input['recruiting'] ?? 0) === 1);
+        $alliance['ally_newbie_friendly'] = (int) ((int) ($input['newbie_friendly'] ?? 0) === 1);
+        $style = (int) ($input['style'] ?? 0);
+        $alliance['ally_style'] = in_array($style, [0, 1, 2, 3], true) ? $style : 0;
+        $language = (string) ($input['language'] ?? '');
+        $alliance['ally_language'] = preg_match('/^[a-z]{2}$/', $language) === 1 ? $language : '';
+        $crest = (string) ($input['crest'] ?? 'shield');
+        $alliance['ally_crest'] = in_array($crest, self::CRESTS, true) ? $crest : 'shield';
+        $color = (string) ($input['crest_color'] ?? 'accent');
+        $alliance['ally_crest_color'] = in_array($color, self::CREST_COLORS, true) ? $color : 'accent';
+        $alliance['ally_apply_questions'] = self::fitEncoded((string) ($input['apply_questions'] ?? ''), 600);
         // the chat slow mode is the leader's alone: the controller passes it only for him, and only listed values count
         $slow = $input['chat_slowmode'] ?? null;
         if ($slow !== null && in_array((int) $slow, Chat::ALLIANCE_SLOWMODES, true)) {
@@ -138,6 +156,14 @@ class AllianceSettingsService
 			ally_request_min_points = :AllianceRequestMinPoints,
 			ally_stats = :AllianceStats,
 			ally_diplo = :AllianceDiplo,
+			ally_tagline = :AllyTagline,
+			ally_recruiting = :AllyRecruiting,
+			ally_newbie_friendly = :AllyNewbieFriendly,
+			ally_style = :AllyStyle,
+			ally_language = :AllyLanguage,
+			ally_crest = :AllyCrest,
+			ally_crest_color = :AllyCrestColor,
+			ally_apply_questions = :AllyApplyQuestions,
 			chat_slowmode = :ChatSlowmode
 			WHERE id = :AllianceID;";
 
@@ -152,6 +178,14 @@ class AllianceSettingsService
             ':AllianceRequestMinPoints' => $alliance['ally_request_min_points'],
             ':AllianceStats'            => $alliance['ally_stats'],
             ':AllianceDiplo'            => $alliance['ally_diplo'],
+            ':AllyTagline'              => $alliance['ally_tagline'] ?? '',
+            ':AllyRecruiting'           => (int) ($alliance['ally_recruiting'] ?? 1),
+            ':AllyNewbieFriendly'       => (int) ($alliance['ally_newbie_friendly'] ?? 0),
+            ':AllyStyle'                => (int) ($alliance['ally_style'] ?? 0),
+            ':AllyLanguage'             => $alliance['ally_language'] ?? '',
+            ':AllyCrest'                => $alliance['ally_crest'] ?? 'shield',
+            ':AllyCrestColor'           => $alliance['ally_crest_color'] ?? 'accent',
+            ':AllyApplyQuestions'       => $alliance['ally_apply_questions'] ?? '',
             ':ChatSlowmode'             => (int) ($alliance['chat_slowmode'] ?? 0),
             ':AllianceID'               => $alliance['id'],
             ':text'                     => $input['text'],

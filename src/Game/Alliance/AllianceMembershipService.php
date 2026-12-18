@@ -191,6 +191,7 @@ class AllianceMembershipService
         ]);
 
         $this->repository->recountMembers($alliance['id']);
+        $this->afterMemberRemoved((int) $alliance['id'], (int) $USER['id']);
     }
 
     /**
@@ -251,6 +252,7 @@ class AllianceMembershipService
         ]);
 
         $this->repository->recountMembers($alliance['id']);
+        $this->afterMemberRemoved((int) $alliance['id'], (int) $id);
     }
 
     /**
@@ -352,9 +354,61 @@ class AllianceMembershipService
         $db->delete("DELETE FROM %%ALLIANCE%% WHERE id = :AllianceID;", $params);
         $db->delete("DELETE FROM %%ALLIANCE_REQUEST%% WHERE allianceId = :AllianceID;", $params);
         $db->delete("DELETE FROM %%ALLIANCE_RANK%% WHERE allianceID = :AllianceID;", $params);
+        $db->delete("DELETE FROM %%ENG_ALLIANCE_GOAL_CONTRIB%% WHERE goal_id IN (SELECT id FROM %%ENG_ALLIANCE_GOALS%% WHERE alliance_id = :AllianceID);", $params);
         $db->delete("DELETE FROM %%ENG_ALLIANCE_GOALS%% WHERE alliance_id = :AllianceID;", $params);
         $db->delete("DELETE FROM %%DIPLO%% WHERE owner_1 = :AllianceID OR owner_2 = :AllianceID;", $params);
+        $this->forgetAllianceData((int) $alliance['id']);
 
         return true;
+    }
+
+    /**
+     * Cleans up the per-member alliance data after leaving or being kicked (mentor pairs, open sign-ups and aid
+     * requests, SOS responses). The member's onboarding tasks stay under the old alliance id and only apply again
+     * after a rejoin; they are removed with the alliance or the player.
+     */
+    private function afterMemberRemoved(int $allianceId, int $userId): void
+    {
+        $db = $this->db;
+        $params = [':a' => $allianceId, ':u' => $userId];
+        (new AllianceGrowthService($db, $this->configs, $this->state))->memberLeft($allianceId, $userId);
+        $db->delete(
+            'DELETE s FROM %%ALLIANCE_OPERATION_SIGNUPS%% s INNER JOIN %%ALLIANCE_OPERATIONS%% o ON o.id = s.operation_id
+             WHERE s.user_id = :u AND o.alliance_id = :a;',
+            $params,
+        );
+        $db->delete('DELETE FROM %%ALLIANCE_MEMBER_TASKS%% WHERE `user_id` = :u AND `alliance_id` = :a2;', [
+            ':u'  => $userId,
+            ':a2' => $allianceId,
+        ]);
+        $db->update(
+            'UPDATE %%ALLIANCE_AID%% SET `status` = 3 WHERE `alliance_id` = :a AND `user_id` = :u AND `status` IN (0, 1);',
+            $params,
+        );
+        $db->delete(
+            'DELETE r FROM %%ALLIANCE_SOS_RESPONSES%% r INNER JOIN %%ALLIANCE_SOS%% s ON s.id = r.sos_id
+             WHERE r.user_id = :u AND s.alliance_id = :a;',
+            $params,
+        );
+    }
+
+    /**
+     * Deletes all alliance-owned hub rows when the alliance is disbanded or dissolved.
+     */
+    private function forgetAllianceData(int $allianceId): void
+    {
+        $db = $this->db;
+        $params = [':a' => $allianceId];
+        $db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE `alliance_id` = :a;', $params);
+        $db->delete('DELETE FROM %%ALLIANCE_SOS_RESPONSES%% WHERE `sos_id` IN (SELECT `id` FROM %%ALLIANCE_SOS%% WHERE `alliance_id` = :a2);', [':a2' => $allianceId]);
+        $db->delete('DELETE FROM %%ALLIANCE_SOS%% WHERE `alliance_id` = :a;', $params);
+        $db->delete('DELETE FROM %%ALLIANCE_OPERATION_SIGNUPS%% WHERE `operation_id` IN (SELECT `id` FROM %%ALLIANCE_OPERATIONS%% WHERE `alliance_id` = :a2);', [':a2' => $allianceId]);
+        $db->delete('DELETE FROM %%ALLIANCE_OPERATIONS%% WHERE `alliance_id` = :a;', $params);
+        $db->delete('DELETE FROM %%ALLIANCE_AID%% WHERE `alliance_id` = :a;', $params);
+        $db->delete('DELETE FROM %%ALLIANCE_TREASURY_LOG%% WHERE `alliance_id` = :a;', $params);
+        $db->delete('DELETE FROM %%ALLIANCE_PROJECTS%% WHERE `alliance_id` = :a;', $params);
+        $db->delete('DELETE FROM %%ALLIANCE_CONTRIBUTIONS%% WHERE `alliance_id` = :a;', $params);
+        $db->delete('DELETE FROM %%ALLIANCE_FLEET_TEMPLATES%% WHERE `alliance_id` = :a;', $params);
+        (new AllianceGrowthService($db, $this->configs, $this->state))->forgetAlliance($allianceId);
     }
 }

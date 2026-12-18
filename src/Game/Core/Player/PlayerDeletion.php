@@ -24,44 +24,53 @@ class PlayerDeletion
     use GameUtilities;
     /** Tables with plain per-player rows, deleted by their user columns (table key => columns). */
     private const PER_USER_TABLES = [
-        'USERS_BLOCKLIST'         => ['blocking_user', 'blocked_user'],
-        'ALLIANCE_REQUEST'        => ['userID'],
-        'USERS_COMMENTS'          => ['user_id'],
-        'USERS_ANALYTICS'         => ['userID'],
-        'USERS_TO_ACHIEVEMENTS'   => ['userID'],
-        'USERS_TO_ACS'            => ['userID'],
-        'USERS_TUTORIAL'          => ['userID'],
-        'USERS_TUTORIAL_GOAL'     => ['userID'],
-        'EXPEDITION_USER_DECK'    => ['user_id'],
-        'MULTI_TO_USERS'          => ['userID'],
-        'SHORTCUTS'               => ['ownerID'],
-        'SESSION'                 => ['userID'],
-        'RECORDS'                 => ['userID'],
-        'ADVANCED_STATS_UNIVERSE' => ['userId'],
-        'PHALANX_LOG'             => ['owner', 'target'],
-        'ENG_COSMETICS'           => ['user_id'],
-        'ENG_SEASON_SCORES'       => ['user_id'],
-        'ENG_SEASON_PAIRS'        => ['user_id', 'opponent_id'],
-        'ENG_SEASON_DAILY'        => ['user_id'],
-        'ENG_MOTHERSHIP_DAMAGE'   => ['user_id'],
-        'ENG_STORIES'             => ['user_id'],
-        'ENG_DERELICT_COLLECT'    => ['user_id'],
-        'ENG_CONTRACTS'           => ['user_id'],
-        'ENG_RETURNS'             => ['user_id'],
-        'ENG_CATCHUP'             => ['user_id'],
-        'ENG_SEASON_DAILY_RANK'   => ['user_id'],
-        'USER_DEVICES'            => ['user_id'],
-        'HONOR_FIGHTS'            => ['attacker', 'defender'],
-        'BATTLE_PAIR_LOG'         => ['attacker', 'defender'],
-        'ABUSE_REVIEWS'           => ['user_a', 'user_b'],
-        'CHAT_MESSAGES'           => ['user_id'],
-        'VOTE_LOG'                => ['user_id'],
-        'EXPEDITION_LOG'          => ['user_id'],
-        'FLEET_TEMPLATES'         => ['user_id'],
-        'NOTIFICATION_WATCH'      => ['user_id'],
-        'BOT_RELATIONS'           => ['player_id', 'bot_id'],
-        'ACTIVITY_BUCKETS'        => ['user_id'],
-        'TIMING_DAILY'            => ['user_id'],
+        'USERS_BLOCKLIST'            => ['blocking_user', 'blocked_user'],
+        'ALLIANCE_REQUEST'           => ['userID'],
+        'USERS_COMMENTS'             => ['user_id'],
+        'USERS_ANALYTICS'            => ['userID'],
+        'USERS_TO_ACHIEVEMENTS'      => ['userID'],
+        'USERS_TO_ACS'               => ['userID'],
+        'USERS_TUTORIAL'             => ['userID'],
+        'USERS_TUTORIAL_GOAL'        => ['userID'],
+        'EXPEDITION_USER_DECK'       => ['user_id'],
+        'MULTI_TO_USERS'             => ['userID'],
+        'SHORTCUTS'                  => ['ownerID'],
+        'SESSION'                    => ['userID'],
+        'RECORDS'                    => ['userID'],
+        'ADVANCED_STATS_UNIVERSE'    => ['userId'],
+        'PHALANX_LOG'                => ['owner', 'target'],
+        'ENG_COSMETICS'              => ['user_id'],
+        'ENG_SEASON_SCORES'          => ['user_id'],
+        'ENG_SEASON_PAIRS'           => ['user_id', 'opponent_id'],
+        'ENG_SEASON_DAILY'           => ['user_id'],
+        'ENG_MOTHERSHIP_DAMAGE'      => ['user_id'],
+        'ENG_STORIES'                => ['user_id'],
+        'ENG_DERELICT_COLLECT'       => ['user_id'],
+        'ENG_CONTRACTS'              => ['user_id'],
+        'ENG_RETURNS'                => ['user_id'],
+        'ENG_CATCHUP'                => ['user_id'],
+        'ENG_SEASON_DAILY_RANK'      => ['user_id'],
+        'USER_DEVICES'               => ['user_id'],
+        'HONOR_FIGHTS'               => ['attacker', 'defender'],
+        'BATTLE_PAIR_LOG'            => ['attacker', 'defender'],
+        'ABUSE_REVIEWS'              => ['user_a', 'user_b'],
+        'CHAT_MESSAGES'              => ['user_id'],
+        'VOTE_LOG'                   => ['user_id'],
+        'EXPEDITION_LOG'             => ['user_id'],
+        'FLEET_TEMPLATES'            => ['user_id'],
+        'NOTIFICATION_WATCH'         => ['user_id'],
+        'BOT_RELATIONS'              => ['player_id', 'bot_id'],
+        'ACTIVITY_BUCKETS'           => ['user_id'],
+        'TIMING_DAILY'               => ['user_id'],
+        'ALLIANCE_INVITATIONS'       => ['user_id'],
+        'ALLIANCE_OPERATION_SIGNUPS' => ['user_id'],
+        'ALLIANCE_SOS'               => ['user_id'],
+        'ALLIANCE_SOS_RESPONSES'     => ['user_id'],
+        'ALLIANCE_AID'               => ['user_id'],
+        'ALLIANCE_CONTRIBUTIONS'     => ['user_id'],
+        'ALLIANCE_MEMBER_TASKS'      => ['user_id'],
+        'ALLIANCE_MENTORS'           => ['mentor_id', 'apprentice_id'],
+        'ENG_ALLIANCE_GOAL_CONTRIB'  => ['user_id'],
     ];
 
     public function __construct(
@@ -214,9 +223,16 @@ class PlayerDeletion
             ':allianceId' => $allianceId,
         ]);
 
+        $db->delete('DELETE FROM %%ENG_ALLIANCE_GOAL_CONTRIB%% WHERE `goal_id` IN (SELECT `id` FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :allianceId2);', [':allianceId2' => $allianceId]);
         $db->delete('DELETE FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
         $db->delete('DELETE FROM %%ALLIANCE_PAGES%% WHERE `alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
         $db->delete('DELETE FROM %%ALLIANCE_TARGETS%% WHERE `alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
+        $db->delete('DELETE r FROM %%ALLIANCE_SOS_RESPONSES%% r INNER JOIN %%ALLIANCE_SOS%% s ON s.`id` = r.`sos_id` WHERE s.`alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
+        $db->delete('DELETE s FROM %%ALLIANCE_OPERATION_SIGNUPS%% s INNER JOIN %%ALLIANCE_OPERATIONS%% o ON o.`id` = s.`operation_id` WHERE o.`alliance_id` = :allianceId;', [':allianceId' => $allianceId]);
+        foreach (['ALLIANCE_INVITATIONS', 'ALLIANCE_SOS', 'ALLIANCE_OPERATIONS', 'ALLIANCE_AID', 'ALLIANCE_TREASURY_LOG',
+            'ALLIANCE_PROJECTS', 'ALLIANCE_CONTRIBUTIONS', 'ALLIANCE_FLEET_TEMPLATES', 'ALLIANCE_MENTORS', 'ALLIANCE_MEMBER_TASKS'] as $table) {
+            $db->delete("DELETE FROM %%$table%% WHERE `alliance_id` = :allianceId;", [':allianceId' => $allianceId]);
+        }
 
         $sql = 'DELETE FROM %%ALLIANCE_RANK%% WHERE `allianceID` = :allianceId;';
         $db->delete($sql, [
@@ -517,6 +533,14 @@ class PlayerDeletion
 
         $db->update('UPDATE %%STAFF_NOTES%% SET `author_id` = 0 WHERE `author_id` = :userId;', $params);
         $db->update('UPDATE %%ENG_ALLIANCE_GOALS%% SET `created_by` = 0 WHERE `created_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_INVITATIONS%% SET `invited_by` = 0 WHERE `invited_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_OPERATIONS%% SET `created_by` = 0 WHERE `created_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_OPERATIONS%% SET `closed_by` = 0 WHERE `closed_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_AID%% SET `helper_id` = 0 WHERE `helper_id` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_TREASURY_LOG%% SET `user_id` = 0 WHERE `user_id` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_TREASURY_LOG%% SET `target_user_id` = 0 WHERE `target_user_id` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_PROJECTS%% SET `purchased_by` = 0 WHERE `purchased_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_FLEET_TEMPLATES%% SET `created_by` = 0 WHERE `created_by` = :userId;', $params);
         $db->update('UPDATE %%TICKETS_ANSWER%% SET `ownerID` = 0, `ownerName` = \'\' WHERE `ownerID` = :userId;', $params);
         $db->update('UPDATE %%ABUSE_REVIEWS%% SET `reviewed_by` = NULL WHERE `reviewed_by` = :userId;', $params);
         $db->update('UPDATE %%ALLIANCE_PAGES%% SET `updated_by` = 0 WHERE `updated_by` = :userId;', $params);

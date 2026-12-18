@@ -3,6 +3,9 @@
 {% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
 {% block pagehead %}
 {% set actions %}
+	<a class="btn" href="{{ path('game_alliance_growth') }}">{{ icon('user-plus') }} {{ LNG.al_growth_title }}</a>
+	{% if opsEnabled %}<a class="btn" href="{{ path('game_alliance_operations') }}">{{ icon('swords') }} {{ LNG.al_operations_title }}</a>{% endif %}
+	{% if aidEnabled or treasuryEnabled %}<a class="btn" href="{{ path('game_alliance_quartermaster') }}">{{ icon('package') }} {{ LNG.al_quartermaster_title }}</a>{% endif %}
 	<a class="btn" href="{{ path('game_alliance_targets') }}">{{ icon('crosshair') }} {{ LNG.alt_targets }}</a>
 	<a class="btn" href="{{ path('game_alliance_acs') }}">{{ icon('swords') }} {{ LNG.alt_acs }}</a>
 	{% if rights.ACTIVITY %}<a class="btn" href="{{ path('game_alliance_activity') }}">{{ icon('activity') }} {{ LNG.alt_activity }}</a>{% endif %}
@@ -11,7 +14,7 @@
 	{% if rights.ROUNDMAIL %}<a class="btn" href="{{ path('game_alliance_circular') }}" data-dialog="" data-dialog-width="650">{{ icon('megaphone') }} {{ LNG.al_send_circular_message }}</a>{% endif %}
 	{% if rights.ADMIN or rights.DIPLOMATIC or rights.RANKS or rights.MANAGEUSERS %}<a class="btn btn--primary" href="{{ path('game_alliance_admin') }}">{{ icon('settings') }} {{ LNG.al_manage_alliance }}</a>{% endif %}
 {% endset %}
-{{ ui.page_head('[' ~ ally_tag ~ '] ' ~ ally_name, 'users', LNG.al_your_ally, actions) }}
+{{ ui.page_head('[' ~ ally_tag ~ '] ' ~ ally_name, profile.crest, LNG.al_your_ally, actions) }}
 {% endblock %}
 {% block content %}
 {% set fightRows = [
@@ -24,13 +27,79 @@
 	[LNG.pl_dermetal, show ? dermetal : '-'],
 	[LNG.pl_dercrystal, show ? dercrystal : '-'],
 ] %}
+{% if pulse %}
+<section class="panel">
+	{{ ui.panel_head(LNG.al_pulse_title, pulse|length) }}
+	<div class="panel__body">
+		<ul class="stack">
+		{% for item in pulse %}
+			<li class="toolbar">
+				<a class="tag{% if item.tone == 'urgent' %} tag--neg{% elseif item.tone == 'warn' %} tag--warn{% else %} tag--pos{% endif %}" href="{{ path(item.route, item.params|merge(item.fragment ? {'_fragment': item.fragment} : {})) }}">{{ icon(item.icon) }}{{ item.text }}</a>
+			</li>
+		{% endfor %}
+		</ul>
+	</div>
+</section>
+{% endif %}
+{% if sosList %}
+<section class="panel" id="sos">
+	{{ ui.panel_head(LNG.al_sos_title, sosList|length) }}
+	<div class="panel__body stack">
+	{% for beacon in sosList %}
+		<div class="toolbar">
+			<span class="tag tag--neg">{{ icon('triangle-alert') }} {{ LNG.al_sos_title }}</span>
+			<span>{{ beacon.defender }} <span class="mono">[{{ beacon.galaxy }}:{{ beacon.system }}:{{ beacon.planet }}]</span> · {{ beacon.responses }} {{ LNG.al_sos_responses }}</span>
+			<span class="timer mono" data-time="{{ beacon.arrival_at - now }}">{{ beacon.arrival_at - now }}</span>
+			<span class="toolbar__spacer"></span>
+			<form action="{{ path('game_alliance_sos_respond', {id: beacon.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm{% if not beacon.responding %} btn--primary{% endif %}">{{ icon('shield') }} {{ beacon.responding ? LNG.al_sos_responding : LNG.al_sos_respond }}</button></form>
+		</div>
+	{% endfor %}
+	</div>
+</section>
+{% endif %}
+{% if checklist and not checklist.complete %}
+<section class="panel" id="onboarding">
+	{{ ui.panel_head(LNG.al_onboarding_title, checklist.done ~ ' / ' ~ checklist.total) }}
+	<div class="panel__body stack">
+		<ul class="stack">
+		{% for task in checklist.tasks %}
+			<li class="toolbar">
+				<span>{{ icon(task.done ? 'circle-check' : 'circle') }} {{ attribute(LNG, 'al_task_' ~ task.key) }}</span>
+				<span class="toolbar__spacer"></span>
+				{% if task.done %}<span class="tag tag--pos">{{ LNG.al_task_done }}</span>
+				{% elseif task.manual %}
+				<form action="{{ path('game_alliance_growth_task') }}" method="post" class="inline"><input type="hidden" name="task" value="{{ task.key }}"><button type="submit" class="btn btn-sm">{{ LNG.al_task_mark }}</button></form>
+				{% elseif task.key == 'operation' and opsEnabled %}<a class="btn btn-sm" href="{{ path('game_alliance_operations') }}">{{ LNG.al_operations_title }}</a>
+				{% else %}<a class="btn btn-sm" href="{{ path('game_alliance_growth') }}">{{ LNG.al_growth_title }}</a>{% endif %}
+			</li>
+		{% endfor %}
+		</ul>
+	</div>
+</section>
+{% endif %}
+{% if mentorPair %}
+<section class="panel">
+	{{ ui.panel_head(LNG.al_mentor_title) }}
+	<div class="panel__body">
+		{% if mentorPair.apprentice_id == selfId %}
+			<p>{{ LNG.al_mentor_your }}: {{ mentorPair.mentor }}</p>
+		{% else %}
+			<p>{{ LNG.al_mentor_apprentice }}: {{ mentorPair.apprentice }}</p>
+		{% endif %}
+		<p class="hint"><a href="{{ path('game_alliance_growth') }}">{{ LNG.al_growth_title }}</a></p>
+	</div>
+</section>
+{% endif %}
+<div id="alliance-goal">
 {% include 'game/engagement/_alliance_goal.html.twig' %}
+</div>
 <div class="grid-2">
 	<div class="stack">
 		<section class="panel">
 			{{ ui.panel_head(LNG.al_ally_information) }}
 			<div class="panel__body bbcode ally-description">
 				{% if ally_image %}<img class="alliance-image" src="{{ ally_image }}" alt="{{ ally_tag }}">{% endif %}
+				{% if ally_tagline %}<p class="ally-tagline">{{ ally_tagline }}</p>{% endif %}
 				{% if ally_description %}{{ ally_description }}{% else %}<span class="hint">{{ LNG.al_description_message }}</span>{% endif %}
 			</div>
 		</section>
@@ -44,9 +113,19 @@
 			{{ ui.panel_head(LNG.al_ally_info_name) }}
 			<div class="panel__body">
 				<div class="stats">
-					<div class="stat"><span class="stat__label">{{ LNG.al_ally_info_tag }}</span><span class="stat__value">{{ ally_tag }}</span></div>
+					<div class="stat"><span class="stat__label">{{ LNG.al_ally_info_tag }}</span><span class="stat__value">{{ icon(profile.crest) }} {{ ally_tag }}</span></div>
 					<div class="stat"><span class="stat__label">{{ LNG.al_ally_info_members }}</span><span class="stat__value">{{ ally_members }} / {{ ally_max_members }}</span></div>
+					<div class="stat"><span class="stat__label">{{ LNG.al_renown }}</span><span class="stat__value">{{ LNG.format('al_renown_level', renown.level) }}</span></div>
+					{% if wallet %}<div class="stat"><span class="stat__label">{{ LNG.al_treasury }}</span><span class="stat__value">{{ pretty_number(wallet.metal) }} / {{ pretty_number(wallet.crystal) }} / {{ pretty_number(wallet.deuterium) }}</span></div>{% endif %}
 				</div>
+				{% if profile.newbieFriendly or profile.recruiting or profile.style > 0 or profile.language %}
+				<p class="hint">
+					{% if profile.recruiting %}<span class="tag tag--pos">{{ LNG.al_recruiting }}</span>{% endif %}
+					{% if profile.newbieFriendly %}<span class="tag tag--pos">{{ LNG.al_newbie_friendly }}</span>{% endif %}
+					{% if profile.language %}<span class="tag">{{ profile.language|upper }}</span>{% endif %}
+					{% if profile.style > 0 %}<span class="tag">{{ attribute(LNG, 'al_style_' ~ profile.style) }}</span>{% endif %}
+				</p>
+				{% endif %}
 				<dl class="kv">
 					<dt>{{ LNG.al_rank }}</dt><dd>{{ rankName }}</dd>
 					{% if rights.SEEAPPLY and applyCount > 0 %}<dt>{{ LNG.al_requests }}</dt><dd><a href="{{ path('game_alliance_admin_manage_apply') }}">{{ requests }}</a></dd>{% endif %}
@@ -115,6 +194,18 @@
 <section class="panel">
 	{{ ui.panel_head(LNG.al_leave_alliance) }}
 	<div class="panel__body"><a data-method="post" href="{{ path('game_alliance_close') }}" data-confirm-danger data-confirm="{{ LNG.al_leave_ally|e('html_attr') }}"><button type="button" class="btn--danger">{{ LNG.al_leave_alliance }}</button></a></div>
+</section>
+{% endif %}
+{% if leaderboard %}
+<section class="panel">
+	{{ ui.panel_head(LNG.al_leaderboard_title) }}
+	<div class="panel__body">
+		<ol class="stack">
+		{% for entry in leaderboard %}
+			<li><strong>{{ entry.username }}</strong> <span class="tag">{{ icon('medal') }} {{ attribute(LNG, entry.title) }}</span> <span class="mono">{{ pretty_number(entry.points) }}</span></li>
+		{% endfor %}
+		</ol>
+	</div>
 </section>
 {% endif %}
 {% include 'game/engagement/_alliance_wars.html.twig' %}

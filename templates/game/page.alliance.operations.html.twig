@@ -1,0 +1,128 @@
+{% extends layout_template %}
+{% import '_macros/ui.html.twig' as ui %}
+{% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
+{% block pagehead %}
+{% set actions %}{% include 'game/shared.alliance.toolsNav.html.twig' %}{% endset %}
+{{ ui.page_head(LNG.al_operations_title, 'swords', LNG.al_operations_info, actions) }}
+{% endblock %}
+{% block content %}
+{% if not enabled %}
+<section class="panel"><p class="empty">{{ LNG.al_operations_disabled }}</p></section>
+{% else %}
+<section class="panel">
+	{{ ui.panel_head(LNG.al_op_new, LNG.format('al_op_active_count', activeCount, maxActive)) }}
+	{% if activeCount < maxActive %}
+	<form class="panel__body" action="{{ path('game_alliance_operation_create') }}" method="post">
+		<div class="row">
+			<label>{{ LNG.al_op_type }}
+				<select name="type">
+					{% for type in types %}<option value="{{ type }}">{{ attribute(LNG, 'al_op_type_' ~ type) }}</option>{% endfor %}
+				</select>
+			</label>
+			<label>{{ LNG.al_op_title }} <input type="text" name="title" maxlength="100" required></label>
+			<label>{{ LNG.al_galaxy }} <input type="text" class="num" inputmode="numeric" name="galaxy" value="1" required></label>
+			<label>{{ LNG.al_system }} <input type="text" class="num" inputmode="numeric" name="system" value="1" required></label>
+			<label>{{ LNG.al_planet }} <input type="number" inputmode="numeric" name="planet" min="1" max="{{ maxPlanets }}" value="1" required></label>
+			<label>{{ LNG.al_op_planetype }}
+				<select name="planet_type">
+					<option value="1">{{ LNG.al_op_planet }}</option>
+					<option value="3">{{ LNG.al_op_moon }}</option>
+				</select>
+			</label>
+			<label>{{ LNG.al_op_time }} <input type="datetime-local" name="target_at" required></label>
+		</div>
+		<div class="row">
+			<label class="control-wide">{{ LNG.al_op_note }} <textarea name="note" rows="2" maxlength="1000"></textarea></label>
+			<button type="submit" class="btn btn--primary">{{ icon('plus') }} {{ LNG.al_op_create }}</button>
+		</div>
+	</form>
+	{% else %}
+	<p class="hint panel__body">{{ LNG.al_op_cap_reached }}</p>
+	{% endif %}
+</section>
+{% for op in open %}
+<section class="panel" id="op-{{ op.id }}">
+	<header class="panel__head">
+		<h2>{{ icon('swords') }} {{ op.title }} <span class="tag">{{ attribute(LNG, 'al_op_type_' ~ op.type) }}</span></h2>
+		<span class="hint">{{ LNG.al_op_by }} {{ op.creator|default('?') }}</span>
+	</header>
+	<div class="panel__body stack">
+		<dl class="kv">
+			<dt>{{ LNG.alt_targets }}</dt><dd class="mono"><a href="{{ path('game_galaxy_show', {galaxy: op.galaxy, system: op.system}) }}">[{{ op.galaxy }}:{{ op.system }}:{{ op.planet }}]</a> {{ op.planet_type == 3 ? LNG.al_op_moon : LNG.al_op_planet }}</dd>
+			<dt>{{ LNG.al_op_time }}</dt><dd><span class="registerTime" data-time="{{ op.target_time }}">{{ op.target_time }}</span> <span class="countdown mono" data-time="{{ op.remaining }}"></span></dd>
+			{% if op.note %}<dt>{{ LNG.al_op_note }}</dt><dd>{{ op.note }}</dd>{% endif %}
+		</dl>
+		<div class="table-scroll">
+		<table class="data">
+			<thead><tr><th>{{ LNG.al_member }}</th><th>{{ LNG.al_op_role }}</th><th class="ctr">{{ LNG.al_op_ready }}</th><th>{{ LNG.al_op_note }}</th><th class="act"></th></tr></thead>
+			<tbody>
+			{% for s in op.signups %}
+			<tr>
+				<td>{{ s.username }}</td>
+				<td>{{ attribute(LNG, 'al_op_role_' ~ s.role) }}</td>
+				<td class="ctr">{% if s.ready %}<span class="tag tag--pos">{{ LNG.al_op_ready_yes }}</span>{% else %}<span class="tag tag--warn">{{ LNG.al_op_ready_no }}</span>{% endif %}</td>
+				<td>{{ s.note }}</td>
+				<td class="act">
+					{% if s.is_self %}
+					<form action="{{ path('game_alliance_operation_leave', {id: op.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm">{{ LNG.al_op_leave }}</button></form>
+					{% endif %}
+				</td>
+			</tr>
+			{% else %}
+			<tr><td colspan="5" class="empty">{{ LNG.al_op_no_signups }}</td></tr>
+			{% endfor %}
+			</tbody>
+		</table>
+		</div>
+		<form action="{{ path('game_alliance_operation_signup', {id: op.id}) }}" method="post" class="row">
+			<label>{{ LNG.al_op_role }}
+				<select name="role">
+					{% for role in roles %}<option value="{{ role }}">{{ attribute(LNG, 'al_op_role_' ~ role) }}</option>{% endfor %}
+				</select>
+			</label>
+			<label><input type="checkbox" name="ready" value="1"> {{ LNG.al_op_ready_yes }}</label>
+			<label class="control-wide">{{ LNG.al_op_signup_note }} <input type="text" name="note" maxlength="200"></label>
+			<button type="submit" class="btn btn--primary">{{ LNG.al_op_signup }}</button>
+		</form>
+		{% if op.created_by == selfId or canAdmin %}
+		<div class="row">
+			<form action="{{ path('game_alliance_operation_close', {id: op.id}) }}" method="post" class="row">
+				<label class="control-wide">{{ LNG.al_op_debrief }} <input type="text" name="debrief" maxlength="1000"></label>
+				<button type="submit" class="btn btn--primary">{{ icon('check') }} {{ LNG.al_op_close }}</button>
+			</form>
+			<form action="{{ path('game_alliance_operation_cancel', {id: op.id}) }}" method="post" class="inline">
+				<input type="hidden" name="reason" value="">
+				<button type="submit" class="btn btn--danger" data-confirm-danger data-confirm="{{ LNG.al_op_cancel_confirm|e('html_attr') }}">{{ icon('x') }} {{ LNG.al_op_cancel }}</button>
+			</form>
+		</div>
+		{% endif %}
+	</div>
+</section>
+{% else %}
+<section class="panel"><p class="empty">{{ LNG.al_op_none }}</p></section>
+{% endfor %}
+{% if history %}
+<section class="panel panel--flush">
+	{{ ui.panel_head(LNG.al_op_history, history|length) }}
+	<table class="data">
+		<thead><tr><th>{{ LNG.al_op_title }}</th><th>{{ LNG.al_op_type }}</th><th>{{ LNG.alt_targets }}</th><th>{{ LNG.al_op_planetype }}</th><th>{{ LNG.al_op_debrief }}</th><th>{{ LNG.al_op_status }}</th></tr></thead>
+		<tbody>
+		{% for op in history %}
+		<tr>
+			<td>{{ op.title }} <span class="hint">{{ op.creator|default('?') }}</span></td>
+			<td>{{ attribute(LNG, 'al_op_type_' ~ op.type) }}</td>
+			<td class="mono">[{{ op.galaxy }}:{{ op.system }}:{{ op.planet }}]</td>
+			<td class="mono"><span class="registerTime" data-time="{{ op.target_time }}">{{ op.target_time }}</span></td>
+			<td>{{ op.debrief }}</td>
+			<td>{% if op.status == 1 %}<span class="tag tag--pos">{{ LNG.al_op_status_done }}</span>{% else %}<span class="tag tag--muted">{{ LNG.al_op_status_cancelled }}</span>{% endif %}</td>
+		</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}
+{% block script %}{{ parent() }}
+<script type="module" src="./scripts/game/alliance.js?v={{ asset_version }}"></script>
+{% endblock %}

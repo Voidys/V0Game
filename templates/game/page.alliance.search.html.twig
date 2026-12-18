@@ -1,5 +1,6 @@
 {% import '_macros/community.html.twig' as c -%}
 {% import '_macros/ui.html.twig' as ui %}
+{% import '_macros/forms.html.twig' as forms %}
 {% extends layout_template %}
 {% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
 {% block pagehead %}
@@ -8,37 +9,55 @@
 {% endblock %}
 {% block content %}
 <form class="panel" action="{{ path('game_alliance_search') }}" method="get">
-	<table class="form-table">
-		<tr>
-			<td><label for="searchtext">{{ LNG.al_find_text }}</label></td>
-			<td><input type="text" id="searchtext" name="searchtext" value="{{ searchText }}"></td>
-		</tr>
-		<tr>
-			<td colspan="2" class="form-actions"><input type="submit" value="{{ LNG.al_find_submit }}"></td>
-		</tr>
-	</table>
+	<div class="panel__body">
+		<div class="row">
+			<label>{{ LNG.al_find_text }} <input type="text" name="searchtext" value="{{ searchText }}"></label>
+			<label>{{ LNG.al_filter_language }}
+				{{ forms.html_options({'name': 'language', 'options': {(''): LNG.al_filter_any}|merge(languages), 'selected': filters.language}) }}
+			</label>
+			<label>{{ LNG.al_filter_style }}
+				{{ forms.html_options({'name': 'style', 'options': {'0': LNG.al_filter_any, '1': LNG.al_style_1, '2': LNG.al_style_2, '3': LNG.al_style_3}, 'selected': filters.style}) }}
+			</label>
+		</div>
+		<div class="row">
+			<label><input type="checkbox" name="recruiting" value="1"{% if filters.recruiting %} checked{% endif %}> {{ LNG.al_filter_recruiting }}</label>
+			<label><input type="checkbox" name="open" value="1"{% if filters.open %} checked{% endif %}> {{ LNG.al_filter_open }}</label>
+			<label><input type="checkbox" name="newbie" value="1"{% if filters.newbie %} checked{% endif %}> {{ LNG.al_filter_newbie }}</label>
+			<button type="submit" class="btn btn--primary">{{ icon('filter') }} {{ LNG.al_find_submit }}</button>
+		</div>
+	</div>
 </form>
 <section class="panel panel--flush">
 	{{ ui.panel_head(searchText ? LNG.al_find_results : LNG.al_find_browse, searchList|length) }}
 	{% if searchList is not empty %}
+	<div class="table-scroll">
 	<table class="data">
 		<thead><tr>
 			<th>{{ LNG.al_ally_info_tag }}</th>
 			<th>{{ LNG.al_ally_info_name }}</th>
 			<th class="num">{{ LNG.al_ally_info_members }}</th>
+			<th class="num">{{ LNG.al_filter_active }}</th>
+			<th>{{ LNG.al_filter_profile }}</th>
 			<th class="ctr">{{ LNG.al_manage_requests }}</th>
 		</tr></thead>
 		<tbody>
-		{% for seachRow in searchList %}
+		{% for row in searchList %}
 		<tr>
-			<td><a href="{{ path('game_alliance_apply', {id: seachRow.id}) }}">{{ seachRow.tag }}</a></td>
-			<td><a href="{{ path('game_alliance_apply', {id: seachRow.id}) }}">{{ seachRow.name }}</a></td>
-			<td class="num"><a href="{{ path('game_alliance_apply', {id: seachRow.id}) }}">{{ seachRow.members }} / {{ seachRow.maxMembers }}</a></td>
-			<td class="ctr">{% if seachRow.open %}<span class="tag tag--pos">{{ LNG.al_requests_allowed }}</span>{% else %}<span class="tag tag--neg">{{ LNG.al_requests_not_allowed }}</span>{% endif %}</td>
+			<td><a class="ally-crest ally-crest--{{ row.crestColor }}" href="{{ path('game_alliance_apply', {id: row.id}) }}">{{ icon(row.crest) }} {{ row.tag }}</a></td>
+			<td><a href="{{ path('game_alliance_apply', {id: row.id}) }}">{{ row.name }}</a>{% if row.tagline %}<br><small class="hint">{{ row.tagline }}</small>{% endif %}
+				{% if row.newbieFriendly %}<span class="tag tag--pos">{{ LNG.al_newbie_friendly }}</span>{% endif %}
+				{% if row.language %}<span class="tag">{{ row.language|upper }}</span>{% endif %}
+				{% if row.style > 0 %}<span class="tag">{{ attribute(LNG, 'al_style_' ~ row.style) }}</span>{% endif %}
+			</td>
+			<td class="num"><a href="{{ path('game_alliance_apply', {id: row.id}) }}">{{ row.members }} / {{ row.maxMembers }}</a></td>
+			<td class="num mono">{{ row.activePct }}%</td>
+			<td>{% if row.minPoints > 0 %}<span class="hint">{{ LNG.al_filter_min_points }} {{ pretty_number(row.minPoints) }}</span>{% endif %}</td>
+			<td class="ctr">{% if row.open and row.recruiting %}<span class="tag tag--pos">{{ LNG.al_requests_allowed }}</span>{% elseif row.recruiting %}<span class="tag tag--warn">{{ LNG.al_invite_only }}</span>{% else %}<span class="tag tag--neg">{{ LNG.al_not_recruiting }}</span>{% endif %}</td>
 		</tr>
 		{% endfor %}
 		</tbody>
 	</table>
+	</div>
 	{% else %}
 	<div class="empty"><p>{{ searchText ? LNG.al_find_no_alliances : LNG.al_find_none_yet }}</p>{% if not searchText %}<a href="{{ path('game_alliance_create') }}">{{ LNG.al_alliance_make }}</a>{% endif %}</div>
 	{% endif %}

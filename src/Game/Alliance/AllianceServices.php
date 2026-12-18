@@ -91,4 +91,49 @@ class AllianceServices
     {
         return $this->instances[AlliancePages::class] ??= new AlliancePages($this->db, $this->configs, $this->state, $this->repository(), $this->statistics(), $this->diplomacy(), $this->memberLists());
     }
+
+    public function invitations(): AllianceInvitationService
+    {
+        return $this->instances[AllianceInvitationService::class] ??= new AllianceInvitationService($this->db, $this->configs, $this->state, $this->repository());
+    }
+
+    public function sos(): AllianceSosService
+    {
+        return $this->instances[AllianceSosService::class] ??= new AllianceSosService($this->db, $this->configs, $this->state);
+    }
+
+    public function operations(): AllianceOperationsService
+    {
+        return $this->instances[AllianceOperationsService::class] ??= new AllianceOperationsService($this->db, $this->configs, $this->state);
+    }
+
+    public function growth(): AllianceGrowthService
+    {
+        return $this->instances[AllianceGrowthService::class] ??= new AllianceGrowthService($this->db, $this->configs, $this->state);
+    }
+
+    public function aid(): AllianceAidService
+    {
+        return $this->instances[AllianceAidService::class] ??= new AllianceAidService($this->db, $this->configs, $this->state);
+    }
+
+    public function treasury(): AllianceTreasuryService
+    {
+        return $this->instances[AllianceTreasuryService::class] ??= new AllianceTreasuryService($this->db, $this->configs, $this->state);
+    }
+
+    public function renown(): AllianceRenownService
+    {
+        return $this->instances[AllianceRenownService::class] ??= new AllianceRenownService($this->db, $this->configs, $this->state);
+    }
+
+    public function library(): AllianceLibraryService
+    {
+        return $this->instances[AllianceLibraryService::class] ??= new AllianceLibraryService($this->db, $this->configs, $this->state);
+    }
+
+    public function pulse(): AlliancePulseService
+    {
+        return $this->instances[AlliancePulseService::class] ??= new AlliancePulseService($this->db, $this->configs, $this->state);
+    }
 }

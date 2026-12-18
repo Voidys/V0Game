@@ -155,6 +155,14 @@
   /* ---------------------------------------------------------------- alliance */
   .alliance-image { display: block; max-inline-size: 100%; block-size: auto; margin-block-end: var(--space-3); border-radius: var(--r); }
   .ally-description { overflow-wrap: anywhere; overflow-x: auto; }
+  .ally-tagline { font-weight: 600; margin-block: 0 var(--space-3); }
+  .ally-crest { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .ally-crest svg { color: var(--c-accent); }
+  .ally-crest--sky svg { color: var(--c-blue); }
+  .ally-crest--violet svg { color: var(--c-link); }
+  .ally-crest--amber svg { color: var(--c-warning); }
+  .ally-crest--rose svg { color: var(--c-negative); }
+  .ally-crest--slate svg { color: var(--c-muted); }
   .panel__body > .stats + .kv { margin-block-start: var(--space-4); }
   .panel__body > .kv + .kv, .panel__body > .hint { margin-block-start: var(--space-3); }
   .panel__body > textarea { inline-size: 100%; }

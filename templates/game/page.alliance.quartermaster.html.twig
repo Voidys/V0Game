@@ -1,0 +1,180 @@
+{% extends layout_template %}
+{% import '_macros/ui.html.twig' as ui %}
+{% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
+{% block pagehead %}
+{% set actions %}{% include 'game/shared.alliance.toolsNav.html.twig' %}{% endset %}
+{{ ui.page_head(LNG.al_quartermaster_title, 'package', LNG.al_quartermaster_info, actions) }}
+{% endblock %}
+{% block content %}
+{% if aidEnabled %}
+<section class="panel" id="aid">
+	{{ ui.panel_head(LNG.al_aid_title) }}
+	<div class="panel__body stack">
+		<form action="{{ path('game_alliance_aid_create') }}" method="post" class="row">
+			<label>{{ LNG.al_aid_planet }}
+				<select name="planet" required>
+					{% for p in planets %}<option value="{{ p.id }}">[{{ p.galaxy }}:{{ p.system }}:{{ p.planet }}] {{ p.name }}</option>{% endfor %}
+				</select>
+			</label>
+			<label>{{ LNG.al_aid_resource }}
+				<select name="resource">
+					{% for resource in resources %}<option value="{{ resource }}">{{ attribute(LNG, 'al_resource_' ~ resource) }}</option>{% endfor %}
+				</select>
+			</label>
+			<label>{{ LNG.al_aid_amount }} <input type="number" class="num" inputmode="numeric" name="amount" min="1000" max="{{ maxAmount }}" value="10000" required></label>
+			<label class="control-wide">{{ LNG.al_aid_note }} <input type="text" name="note" maxlength="200"></label>
+			<button type="submit" class="btn btn--primary">{{ icon('plus') }} {{ LNG.al_aid_ask }}</button>
+		</form>
+		<p class="hint">{{ LNG.format('al_aid_limit', pretty_number(maxAmount)) }}</p>
+		{% if board.active %}
+		<div class="table-scroll">
+		<table class="data">
+			<thead><tr><th>{{ LNG.al_aid_requester }}</th><th>{{ LNG.al_aid_resource }}</th><th class="num">{{ LNG.al_aid_amount }}</th><th>{{ LNG.alt_targets }}</th><th>{{ LNG.al_aid_note }}</th><th>{{ LNG.al_aid_status }}</th><th class="act"></th></tr></thead>
+			<tbody>
+			{% for r in board.active %}
+			<tr>
+				<td>{{ r.requester }}</td>
+				<td>{{ attribute(LNG, 'al_resource_' ~ r.resource) }}</td>
+				<td class="num mono">{{ pretty_number(r.amount) }}</td>
+				<td class="mono"><a href="{{ path('game_galaxy_show', {galaxy: r.galaxy, system: r.system}) }}">[{{ r.galaxy }}:{{ r.system }}:{{ r.planet }}]</a></td>
+				<td>{{ r.note }}{% if r.helper %}<br><span class="hint">{{ LNG.al_aid_helper }}: {{ r.helper }}</span>{% endif %}</td>
+				<td>{% if r.status == 0 %}<span class="tag tag--pos">{{ LNG.al_aid_open }}</span>{% else %}<span class="tag tag--warn">{{ LNG.al_aid_pledged }}</span>{% endif %}</td>
+				<td class="act">
+					{% if r.can_help %}
+					<form action="{{ path('game_alliance_aid_help', {id: r.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm btn--primary">{{ icon('send') }} {{ LNG.al_aid_help }}</button></form>
+					{% endif %}
+					{% if r.is_owner %}
+					<form action="{{ path('game_alliance_aid_confirm', {id: r.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm">{{ icon('check') }} {{ LNG.al_aid_confirm }}</button></form>
+					<form action="{{ path('game_alliance_aid_cancel', {id: r.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm btn--danger" data-confirm-danger data-confirm="{{ LNG.al_aid_cancel_confirm|e('html_attr') }}">{{ icon('x') }} {{ LNG.al_aid_cancel }}</button></form>
+					{% if r.status == 1 %}
+					<form action="{{ path('game_alliance_aid_reopen', {id: r.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm">{{ LNG.al_aid_reopen }}</button></form>
+					{% endif %}
+					{% endif %}
+				</td>
+			</tr>
+			{% endfor %}
+			</tbody>
+		</table>
+		</div>
+		{% else %}
+		<p class="empty">{{ LNG.al_aid_none }}</p>
+		{% endif %}
+		{% if board.history %}
+		<details>
+			<summary>{{ LNG.al_aid_history }}</summary>
+			<table class="data">
+				<thead><tr><th>{{ LNG.al_aid_requester }}</th><th>{{ LNG.al_aid_resource }}</th><th class="num">{{ LNG.al_aid_amount }}</th><th>{{ LNG.al_aid_status }}</th></tr></thead>
+				<tbody>
+				{% for r in board.history %}
+				<tr>
+					<td>{{ r.requester }}</td>
+					<td>{{ attribute(LNG, 'al_resource_' ~ r.resource) }}</td>
+					<td class="num mono">{{ pretty_number(r.amount) }}</td>
+					<td>{{ attribute(LNG, 'al_aid_status_' ~ r.status) }}</td>
+				</tr>
+				{% endfor %}
+				</tbody>
+			</table>
+		</details>
+		{% endif %}
+	</div>
+</section>
+{% endif %}
+{% if treasuryEnabled %}
+<section class="panel" id="treasury">
+	{{ ui.panel_head(LNG.al_treasury_title) }}
+	<div class="panel__body stack">
+		<div class="stats">
+			<div class="stat"><span class="stat__label">{{ LNG.tech[901] }}</span><span class="stat__value">{{ pretty_number(wallet.metal) }}</span></div>
+			<div class="stat"><span class="stat__label">{{ LNG.tech[902] }}</span><span class="stat__value">{{ pretty_number(wallet.crystal) }}</span></div>
+			<div class="stat"><span class="stat__label">{{ LNG.tech[903] }}</span><span class="stat__value">{{ pretty_number(wallet.deuterium) }}</span></div>
+		</div>
+		<form action="{{ path('game_alliance_treasury_donate') }}" method="post" class="row">
+			<label>{{ LNG.al_aid_planet }}
+				<select name="planet" required>
+					{% for p in planets %}<option value="{{ p.id }}">[{{ p.galaxy }}:{{ p.system }}:{{ p.planet }}] {{ p.name }}</option>{% endfor %}
+				</select>
+			</label>
+			<label>{{ LNG.tech[901] }} <input type="number" class="num" inputmode="numeric" name="metal" min="0" value="0"></label>
+			<label>{{ LNG.tech[902] }} <input type="number" class="num" inputmode="numeric" name="crystal" min="0" value="0"></label>
+			<label>{{ LNG.tech[903] }} <input type="number" class="num" inputmode="numeric" name="deuterium" min="0" value="0"></label>
+			<button type="submit" class="btn btn--primary">{{ icon('gift') }} {{ LNG.al_treasury_donate }}</button>
+		</form>
+		<p class="hint">{{ LNG.al_treasury_donate_hint }}</p>
+	</div>
+</section>
+<section class="panel">
+	{{ ui.panel_head(LNG.al_projects_title) }}
+	<div class="panel__body stack">
+		{% for project in projects %}
+		<div class="toolbar">
+			<span><strong>{{ attribute(LNG, 'al_project_' ~ project.key) }}</strong><br><span class="hint">{{ attribute(LNG, 'al_project_desc_' ~ project.key) }}</span></span>
+			<span class="hint">{{ pretty_number(project.metal) }} / {{ pretty_number(project.crystal) }} / {{ pretty_number(project.deuterium) }}</span>
+			<span class="toolbar__spacer"></span>
+			{% if project.owned %}
+				<span class="tag tag--pos">{{ LNG.al_project_owned }}</span>
+			{% elseif canManage %}
+				<form action="{{ path('game_alliance_treasury_project') }}" method="post" class="inline"><input type="hidden" name="project" value="{{ project.key }}"><button type="submit" class="btn btn-sm btn--primary">{{ LNG.al_project_buy }}</button></form>
+			{% endif %}
+		</div>
+		{% endfor %}
+		{% if canManage %}
+		<form action="{{ path('game_alliance_treasury_relief') }}" method="post" class="row">
+			<label>{{ LNG.al_relief_member }}
+				<select name="member" required>
+					{% for m in members %}<option value="{{ m.id }}">{{ m.username }}</option>{% endfor %}
+				</select>
+			</label>
+			<label>{{ LNG.tech[901] }} <input type="number" class="num" inputmode="numeric" name="metal" min="0" max="{{ reliefCap }}" value="0"></label>
+			<label>{{ LNG.tech[902] }} <input type="number" class="num" inputmode="numeric" name="crystal" min="0" max="{{ reliefCap }}" value="0"></label>
+			<label>{{ LNG.tech[903] }} <input type="number" class="num" inputmode="numeric" name="deuterium" min="0" max="{{ reliefCap }}" value="0"></label>
+			<button type="submit" class="btn btn--primary">{{ icon('life-buoy') }} {{ LNG.al_relief_send }}</button>
+		</form>
+		<p class="hint">{{ LNG.format('al_relief_hint', pretty_number(reliefCap)) }}</p>
+		{% endif %}
+	</div>
+</section>
+<section class="panel panel--flush">
+	{{ ui.panel_head(LNG.al_leaderboard_title) }}
+	{% if leaderboard %}
+	<table class="data">
+		<thead><tr><th>{{ LNG.al_member }}</th><th>{{ LNG.al_title }}</th><th class="num">{{ LNG.al_points }}</th></tr></thead>
+		<tbody>
+		{% for entry in leaderboard %}
+		<tr><td>{{ entry.username }}</td><td>{{ attribute(LNG, entry.title) }}</td><td class="num mono">{{ pretty_number(entry.points) }}</td></tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	{% else %}
+	<p class="empty">{{ LNG.al_leaderboard_empty }}</p>
+	{% endif %}
+</section>
+<section class="panel panel--flush">
+	{{ ui.panel_head(LNG.al_ledger_title, ledger|length) }}
+	{% if ledger %}
+	<div class="table-scroll">
+	<table class="data">
+		<thead><tr><th>{{ LNG.al_ledger_kind }}</th><th>{{ LNG.al_member }}</th><th class="num">{{ LNG.tech[901] }}</th><th class="num">{{ LNG.tech[902] }}</th><th class="num">{{ LNG.tech[903] }}</th><th>{{ LNG.al_ledger_note }}</th></tr></thead>
+		<tbody>
+		{% for l in ledger %}
+		<tr>
+			<td>{{ attribute(LNG, 'al_ledger_' ~ l.kind) }} <span class="hint registerTime" data-time="{{ l.created_at }}">{{ l.created_at }}</span></td>
+			<td>{{ l.actor|default('-') }}</td>
+			<td class="num mono">{{ l.metal > 0 ? '+' : '' }}{{ pretty_number(l.metal) }}</td>
+			<td class="num mono">{{ l.crystal > 0 ? '+' : '' }}{{ pretty_number(l.crystal) }}</td>
+			<td class="num mono">{{ l.deuterium > 0 ? '+' : '' }}{{ pretty_number(l.deuterium) }}</td>
+			<td>{% if l.note %}{{ attribute(LNG, 'al_project_' ~ l.note) }}{% endif %}</td>
+		</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	</div>
+	{% else %}
+	<p class="empty">{{ LNG.al_ledger_empty }}</p>
+	{% endif %}
+</section>
+{% endif %}
+{% endblock %}
+{% block script %}{{ parent() }}
+<script type="module" src="./scripts/game/alliance.js?v={{ asset_version }}"></script>
+{% endblock %}

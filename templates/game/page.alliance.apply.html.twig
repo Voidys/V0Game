@@ -7,8 +7,14 @@
 <table class="form-table">
 	<tr>
 		<td><label for="message">{{ LNG.al_message }}</label></td>
-		<td><textarea name="text" rows="20" id="message">{{ applytext }}</textarea></td>
+		<td><textarea name="text" rows="12" id="message">{{ applytext }}</textarea></td>
 	</tr>
+	{% for question in questions %}
+	<tr>
+		<td><label for="answer{{ loop.index }}">{{ question }}</label></td>
+		<td><textarea name="answer{{ loop.index }}" rows="4" id="answer{{ loop.index }}"></textarea></td>
+	</tr>
+	{% endfor %}
 	<tr>
 		<td colspan="2" class="form-actions"><input type="submit" value="{{ LNG.al_applyform_send }}"></td>
 	</tr>

@@ -120,6 +120,11 @@ class SettingsUpdater
         'notify_pm'                    => ['notifyPM', 0],
         'notify_circular'              => ['notifyCircular', 0],
         'notify_acs_invite'            => ['notifyAcsInvite', 0],
+        'notify_alliance_sos'          => ['notifyAllianceSos', 1],
+        'notify_alliance_ops'          => ['notifyAllianceOps', 0],
+        'notify_alliance_invite'       => ['notifyAllianceInvite', 1],
+        'notify_alliance_goals'        => ['notifyAllianceGoals', 0],
+        'notify_alliance_team'         => ['notifyAllianceTeam', 0],
         'number_format'                => ['numberFormat', 0],
     ];
 

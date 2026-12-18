@@ -50,58 +50,67 @@ final class PlayerDeletionCoverageTest extends GameTestCase
 {
     /** Rows deleted with the player: table => columns that hold a user id (a row per column is created). */
     private const DELETE_ROWS = [
-        'users_blocklist'         => ['blocking_user', 'blocked_user'],
-        'alliance_request'        => ['userID'],
-        'users_comments'          => ['user_id'],
-        'users_analytics'         => ['userID'],
-        'users_to_achievements'   => ['userID'],
-        'users_to_acs'            => ['userID'],
-        'users_tutorial'          => ['userID'],
-        'users_tutorial_goal'     => ['userID'],
-        'expedition_user_deck'    => ['user_id'],
-        'multi_to_users'          => ['userID'],
-        'shortcuts'               => ['ownerID'],
-        'session'                 => ['userID'],
-        'records'                 => ['userID'],
-        'advanced_stats'          => ['userId'],
-        'advanced_stats_history'  => ['userId'],
-        'advanced_stats_universe' => ['userId'],
-        'phalanx_log'             => ['owner', 'target'],
-        'eng_cosmetics'           => ['user_id'],
-        'eng_season_scores'       => ['user_id'],
-        'eng_season_pairs'        => ['user_id', 'opponent_id'],
-        'eng_season_daily'        => ['user_id'],
-        'eng_season_daily_rank'   => ['user_id'],
-        'eng_mothership_damage'   => ['user_id'],
-        'eng_stories'             => ['user_id'],
-        'eng_derelict_collect'    => ['user_id'],
-        'eng_contracts'           => ['user_id'],
-        'eng_returns'             => ['user_id'],
-        'eng_catchup'             => ['user_id'],
-        'eng_relics'              => ['user_id'],
-        'eng_relic_wallet'        => ['user_id'],
-        'eng_relic_log'           => ['user_id'],
-        'user_devices'            => ['user_id'],
-        'honor_fights'            => ['attacker', 'defender'],
-        'battle_pair_log'         => ['attacker', 'defender'],
-        'abuse_reviews'           => ['user_a', 'user_b'],
-        'chat_messages'           => ['user_id'],
-        'vote_log'                => ['user_id'],
-        'expedition_log'          => ['user_id'],
-        'fleet_templates'         => ['user_id'],
-        'notification_watch'      => ['user_id'],
-        'bot_relations'           => ['player_id', 'bot_id'],
-        'activity_buckets'        => ['user_id'],
-        'timing_daily'            => ['user_id'],
-        'buddy'                   => ['owner', 'sender'],
-        'notes'                   => ['owner'],
-        'staff_notes'             => ['user_id'],
-        'ticket'                  => ['ownerID'],
-        'api_tokens'              => ['user_id'],
-        'push_subscriptions'      => ['user_id'],
-        'accounts_to_users'       => ['user_id'],
-        'fleets'                  => ['owner'],
-        'sittings'                => ['player_id'],
+        'users_blocklist'            => ['blocking_user', 'blocked_user'],
+        'alliance_request'           => ['userID'],
+        'users_comments'             => ['user_id'],
+        'users_analytics'            => ['userID'],
+        'users_to_achievements'      => ['userID'],
+        'users_to_acs'               => ['userID'],
+        'users_tutorial'             => ['userID'],
+        'users_tutorial_goal'        => ['userID'],
+        'expedition_user_deck'       => ['user_id'],
+        'multi_to_users'             => ['userID'],
+        'shortcuts'                  => ['ownerID'],
+        'session'                    => ['userID'],
+        'records'                    => ['userID'],
+        'advanced_stats'             => ['userId'],
+        'advanced_stats_history'     => ['userId'],
+        'advanced_stats_universe'    => ['userId'],
+        'phalanx_log'                => ['owner', 'target'],
+        'eng_cosmetics'              => ['user_id'],
+        'eng_season_scores'          => ['user_id'],
+        'eng_season_pairs'           => ['user_id', 'opponent_id'],
+        'eng_season_daily'           => ['user_id'],
+        'eng_season_daily_rank'      => ['user_id'],
+        'eng_mothership_damage'      => ['user_id'],
+        'eng_stories'                => ['user_id'],
+        'eng_derelict_collect'       => ['user_id'],
+        'eng_contracts'              => ['user_id'],
+        'eng_returns'                => ['user_id'],
+        'eng_catchup'                => ['user_id'],
+        'eng_relics'                 => ['user_id'],
+        'eng_relic_wallet'           => ['user_id'],
+        'eng_relic_log'              => ['user_id'],
+        'user_devices'               => ['user_id'],
+        'honor_fights'               => ['attacker', 'defender'],
+        'battle_pair_log'            => ['attacker', 'defender'],
+        'abuse_reviews'              => ['user_a', 'user_b'],
+        'chat_messages'              => ['user_id'],
+        'vote_log'                   => ['user_id'],
+        'expedition_log'             => ['user_id'],
+        'fleet_templates'            => ['user_id'],
+        'notification_watch'         => ['user_id'],
+        'bot_relations'              => ['player_id', 'bot_id'],
+        'activity_buckets'           => ['user_id'],
+        'timing_daily'               => ['user_id'],
+        'buddy'                      => ['owner', 'sender'],
+        'notes'                      => ['owner'],
+        'staff_notes'                => ['user_id'],
+        'ticket'                     => ['ownerID'],
+        'api_tokens'                 => ['user_id'],
+        'push_subscriptions'         => ['user_id'],
+        'accounts_to_users'          => ['user_id'],
+        'fleets'                     => ['owner'],
+        'sittings'                   => ['player_id'],
+        'alliance_invitations'       => ['user_id'],
+        'alliance_operation_signups' => ['user_id'],
+        'alliance_sos'               => ['user_id'],
+        'alliance_sos_responses'     => ['user_id'],
+        'alliance_aid'               => ['user_id'],
+        'alliance_contributions'     => ['user_id'],
+        'alliance_member_tasks'      => ['user_id'],
+        'alliance_mentors'           => ['mentor_id', 'apprentice_id'],
+        'eng_alliance_goal_contrib'  => ['user_id'],
     ];
 
     /** Extra column values some tables need to be reached by the deletion (stat_type = player). */
@@ -172,6 +181,12 @@ final class PlayerDeletionCoverageTest extends GameTestCase
         'raports.defender'                      => 'player names inside shared battle reports (retained)',
         'expedition_findable_ships.findable_by' => 'ship ids, not a player',
         'eng_alliance_goals.created_by'         => 'anonymised, see shared records test',
+        'alliance_invitations.invited_by'       => 'anonymised, see shared records test',
+        'alliance_operations.created_by'        => 'anonymised, see shared records test',
+        'alliance_operations.closed_by'         => 'anonymised, see shared records test',
+        'alliance_treasury_log.user_id'         => 'anonymised, see shared records test',
+        'alliance_projects.purchased_by'        => 'anonymised, see shared records test',
+        'alliance_fleet_templates.created_by'   => 'anonymised, see shared records test',
     ];
 
     private static int $unique = 0;
@@ -366,6 +381,30 @@ final class PlayerDeletionCoverageTest extends GameTestCase
             'message'   => 'staff answer',
         ]);
         $this->insertFilled('eng_alliance_goals', ['alliance_id' => 998, 'created_by' => $a]);
+        $invitation = $this->insertFilled('alliance_invitations', [
+            'alliance_id' => 998,
+            'user_id'     => $b,
+            'invited_by'  => $a,
+        ]);
+        $operation = $this->insertFilled('alliance_operations', [
+            'alliance_id' => 998,
+            'created_by'  => $a,
+            'closed_by'   => $a,
+        ]);
+        $treasuryLog = $this->insertFilled('alliance_treasury_log', [
+            'alliance_id' => 998,
+            'user_id'     => $a,
+        ]);
+        $project = $this->insertFilled('alliance_projects', [
+            'alliance_id'  => 998,
+            'project'      => 'command_post',
+            'purchased_by' => $a,
+        ]);
+        $sharedTemplate = $this->insertFilled('alliance_fleet_templates', [
+            'alliance_id' => 998,
+            'created_by'  => $a,
+            'name'        => 'tpl',
+        ]);
         $this->insertFilled('log_fleets', [
             'id'                => 9500001,
             'owner'             => $a,
@@ -406,6 +445,17 @@ final class PlayerDeletionCoverageTest extends GameTestCase
 
         $this->assertSame(0, $this->rows('staff_notes', 'author_id', $a));
         $this->assertSame(0, $this->rows('eng_alliance_goals', 'created_by', $a));
+        $invRow = $this->db->selectSingle('SELECT id, invited_by FROM `' . $this->prefix() . 'alliance_invitations` WHERE id = :i;', [':i' => $invitation]);
+        $this->assertSame(0, (int) $invRow['invited_by'], 'invitation inviter is anonymised');
+        $opRow = $this->db->selectSingle('SELECT created_by, closed_by FROM `' . $this->prefix() . 'alliance_operations` WHERE id = :i;', [':i' => $operation]);
+        $this->assertSame(0, (int) $opRow['created_by']);
+        $this->assertSame(0, (int) $opRow['closed_by']);
+        $logRow = $this->db->selectSingle('SELECT user_id FROM `' . $this->prefix() . 'alliance_treasury_log` WHERE id = :i;', [':i' => $treasuryLog]);
+        $this->assertSame(0, (int) $logRow['user_id']);
+        $projRow = $this->db->selectSingle('SELECT purchased_by FROM `' . $this->prefix() . 'alliance_projects` WHERE alliance_id = 998 AND project = \'command_post\';');
+        $this->assertSame(0, (int) $projRow['purchased_by']);
+        $tplRow = $this->db->selectSingle('SELECT created_by FROM `' . $this->prefix() . 'alliance_fleet_templates` WHERE id = :i;', [':i' => $sharedTemplate]);
+        $this->assertSame(0, (int) $tplRow['created_by']);
         $this->assertSame(1, $this->rows('staff_notes', 'id', $note), 'the staff note about b stays');
         $this->assertNull($this->db->selectSingle('SELECT reviewed_by FROM %%ABUSE_REVIEWS%% WHERE id = :i;', [':i' => $review], 'reviewed_by'));
         $this->assertSame(0, (int) $this->db->selectSingle('SELECT updated_by FROM %%ALLIANCE_PAGES%% WHERE id = :i;', [':i' => $page], 'updated_by'));

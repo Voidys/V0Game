@@ -244,9 +244,11 @@ trait GameUtilities
     }
 
     /** player notifications (Web Push, Discord): `notify($userId, $type, $title, $body, $url)` */
+    /** player notifications (Web Push, Discord): NotificationDispatcher takes database + state, not a config registry */
     protected function notifications(): \App\Game\Notifications\NotificationDispatcher
     {
-        return $this->gameUtility(\App\Game\Notifications\NotificationDispatcher::class);
+        return $this->gameUtilityInstances[\App\Game\Notifications\NotificationDispatcher::class]
+            ??= new \App\Game\Notifications\NotificationDispatcher($this->db, $this->state);
     }
 
     protected function viewHelpers(): ViewHelpers

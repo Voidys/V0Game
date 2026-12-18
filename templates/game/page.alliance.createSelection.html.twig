@@ -3,6 +3,31 @@
 {% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(LNG.al_alliance, 'users') }}{% endblock %}
 {% block content %}
+{% if invites %}
+<section class="panel">
+	{{ ui.panel_head(LNG.al_invites_title, invites|length) }}
+	<div class="panel__body stack">
+	{% for invite in invites %}
+		<article class="panel">
+			<div class="panel__body stack">
+				<h3>{{ icon(invite.ally_crest) }} [{{ invite.ally_tag }}] {{ invite.ally_name }} <span class="tag tag--pos">{{ LNG.al_invite_tag }}</span></h3>
+				{% if invite.ally_tagline %}<p>{{ invite.ally_tagline }}</p>{% endif %}
+				<p class="hint">{{ LNG.al_invite_from }} {{ invite.inviter|default('?') }} · <span class="registerTime" data-time="{{ invite.created_at }}">{{ invite.created_at }}</span></p>
+				{% if invite.message %}<p class="panel">{{ invite.message }}</p>{% endif %}
+				{% if invite.full %}
+					<p class="hint">{{ LNG.al_alliance_full }}</p>
+				{% else %}
+					<div class="toolbar">
+						<form action="{{ path('game_alliance_invite_accept', {id: invite.id}) }}" method="post" class="inline"><button type="submit" class="btn btn--primary">{{ icon('check') }} {{ LNG.al_invite_accept }}</button></form>
+						<form action="{{ path('game_alliance_invite_decline', {id: invite.id}) }}" method="post" class="inline"><button type="submit" class="btn">{{ icon('x') }} {{ LNG.al_invite_decline }}</button></form>
+					</div>
+				{% endif %}
+			</div>
+		</article>
+	{% endfor %}
+	</div>
+</section>
+{% endif %}
 <div class="grid-2 alliance-choice">
 	<section class="panel"><div class="panel__body"><a class="btn btn--primary" href="{{ path('game_alliance_create') }}">{{ icon('plus') }} {{ LNG.al_alliance_make }}</a></div></section>
 	<section class="panel"><div class="panel__body"><a class="btn" href="{{ path('game_alliance_search') }}">{{ icon('search') }} {{ LNG.al_alliance_search }}</a></div></section>

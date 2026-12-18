@@ -64,6 +64,9 @@ class AlliancePages
             'ally_description'   => isset($data['ally_description']) ? AllianceText::multiline($data['ally_description']) : '',
             'ally_id'            => $data['id'],
             'ally_image'         => AllianceText::httpUrlOrEmpty((string) $data['ally_image']),
+            'ally_tagline'       => isset($data['ally_tagline']) && $data['ally_tagline'] !== '' ? AllianceText::multiline($data['ally_tagline']) : '',
+            'profile'            => $this->profile($data),
+            'renown'             => (new AllianceRenownService($this->db, $this->configs, $this->state))->levelInfo((int) ($data['ally_renown'] ?? 0)),
             'ally_web'           => AllianceText::httpUrlOrEmpty((string) $data['ally_web']),
             'ally_member_scount' => $data['ally_members'],
             'ally_max_members'   => $data['ally_max_members'],
@@ -119,6 +122,10 @@ class AlliancePages
             'ally_max_members' => $data['ally_max_members'],
             'ally_name'        => $data['ally_name'],
             'ally_image'       => AllianceText::httpUrlOrEmpty((string) $data['ally_image']),
+            'ally_tagline'     => isset($data['ally_tagline']) && $data['ally_tagline'] !== '' ? AllianceText::multiline($data['ally_tagline']) : '',
+            'profile'          => $this->profile($data),
+            'renown'           => (new AllianceRenownService($this->db, $this->configs, $this->state))->levelInfo((int) ($data['ally_renown'] ?? 0)),
+            'wallet'           => $this->wallet($data),
             'ally_description' => isset($data['ally_description']) ? AllianceText::multiline($data['ally_description']) : '',
             'ally_text'        => isset($data['ally_text']) ? AllianceText::multiline($data['ally_text']) : '',
             'rankName'         => $this->memberLists->ownRankName($data),
@@ -141,5 +148,44 @@ class AlliancePages
             'show'             => $stats['show'],
             'chartData'        => $this->statistics->chart($data),
         ];
+    }
+
+    /**
+     * Public recruiting profile of an alliance: crest, style, language, recruiting state and newbie flag with
+     * defaults for rows of older installations.
+     *
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
+    private function profile(array $data): array
+    {
+        $crest = (string) ($data['ally_crest'] ?? 'shield');
+        $color = (string) ($data['ally_crest_color'] ?? 'accent');
+        $style = (int) ($data['ally_style'] ?? 0);
+
+        return [
+            'crest'          => in_array($crest, AllianceSettingsService::CRESTS, true) ? $crest : 'shield',
+            'crestColor'     => in_array($color, AllianceSettingsService::CREST_COLORS, true) ? $color : 'accent',
+            'style'          => $style,
+            'language'       => (string) ($data['ally_language'] ?? ''),
+            'recruiting'     => (int) ($data['ally_recruiting'] ?? 1) === 1,
+            'newbieFriendly' => (int) ($data['ally_newbie_friendly'] ?? 0) === 1,
+        ];
+    }
+
+    /**
+     * Treasury balance of the alliance when the treasury feature is on.
+     *
+     * @param array<string, mixed> $data
+     * @return array{metal: int, crystal: int, deuterium: int}|null
+     */
+    private function wallet(array $data): ?array
+    {
+        $treasury = new AllianceTreasuryService($this->db, $this->configs, $this->state);
+        if (!$treasury->enabled()) {
+            return null;
+        }
+
+        return $treasury->wallet((int) $data['id']);
     }
 }

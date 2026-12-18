@@ -70,9 +70,15 @@ class AllianceToolsController extends AbstractGameController
     /** @return array<string, bool> which tool the player may use, for the tool navigation of every page */
     private function nav(): array
     {
+        $config = $this->configs->get();
+
         return [
-            'activity' => (bool) $this->rights['ACTIVITY'],
-            'wikiEdit' => (bool) $this->rights['WIKI'],
+            'activity'      => (bool) $this->rights['ACTIVITY'],
+            'wikiEdit'      => (bool) $this->rights['WIKI'],
+            'operations'    => (bool) ($config->alliance_ops_enabled ?? true),
+            'quartermaster' => (bool) (($config->alliance_aid_enabled ?? true) || ($config->alliance_treasury_enabled ?? true)),
+            'library'       => (bool) ($config->alliance_templates_enabled ?? true),
+            'growth'        => true,
         ];
     }
 
@@ -97,7 +103,8 @@ class AllianceToolsController extends AbstractGameController
             'selfId'     => $this->userId(),
             'nav'        => $this->nav(),
             'noteLength' => AllianceTargetService::NOTE_LENGTH,
-            'claimHours' => [1, 2, 4, 8, 12, 24, 48, AllianceTargetService::MAX_CLAIM_HOURS],
+            'claimHours' => [1, 2, 4, 8, 12, 24, 48, AllianceTargetService::MAX_CLAIM_HOURS]
+                + ($this->alliance()->targets()->hasProject($this->allianceId(), 'watch_board') ? [7 => 168] : []),
             'now'        => $this->state->runtime->timestamp,
             'maxGalaxy'  => $this->configs->get()->max_galaxy,
             'maxSystem'  => $this->configs->get()->max_system,

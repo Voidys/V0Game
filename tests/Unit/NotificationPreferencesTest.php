@@ -68,6 +68,23 @@ final class NotificationPreferencesTest extends TestCase
         self::assertFalse(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_QUEUE_SHIPYARD));
     }
 
+    public function testAllianceNotificationTypesFollowTheirOwnPreferences(): void
+    {
+        $settings = [
+            'notify_alliance_sos'    => 1,
+            'notify_alliance_ops'    => 0,
+            'notify_alliance_invite' => 1,
+            'notify_alliance_goals'  => 0,
+            'notify_alliance_team'   => 1,
+        ];
+
+        self::assertTrue(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_ALLIANCE_SOS));
+        self::assertFalse(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_ALLIANCE_OPS));
+        self::assertTrue(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_ALLIANCE_INVITE));
+        self::assertFalse(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_ALLIANCE_GOALS));
+        self::assertTrue(NotificationDispatcher::wants($settings, NotificationDispatcher::TYPE_ALLIANCE_TEAM));
+    }
+
     public function testTestAndUnknownTypesIgnoreThePreferences(): void
     {
         self::assertTrue(NotificationDispatcher::wants([], NotificationDispatcher::TYPE_TEST));

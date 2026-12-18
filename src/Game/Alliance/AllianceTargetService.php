@@ -112,7 +112,8 @@ class AllianceTargetService
             [':id' => $allianceId],
             'c',
         );
-        if ($count >= self::MAX_TARGETS) {
+        // the watch_board project doubles the target list and the claim window
+        if ($count >= self::MAX_TARGETS + ($this->hasProject($allianceId, 'watch_board') ? 200 : 0)) {
             return self::FULL;
         }
 
@@ -161,7 +162,8 @@ class AllianceTargetService
             return self::TAKEN;
         }
 
-        $hours = max(1, min(self::MAX_CLAIM_HOURS, $hours));
+        $maxHours = $this->hasProject($allianceId, 'watch_board') ? 168 : self::MAX_CLAIM_HOURS;
+        $hours = max(1, min($maxHours, $hours));
         $this->db->update(
             'UPDATE %%ALLIANCE_TARGETS%% SET claimed_by = :user, claimed_until = :until WHERE id = :id AND alliance_id = :alliance;',
             [
@@ -232,6 +234,16 @@ class AllianceTargetService
         );
 
         return $row ?: null;
+    }
+
+    /** Whether the alliance owns a treasury project (used for the watch_board limits). */
+    public function hasProject(int $allianceId, string $project): bool
+    {
+        return (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%ALLIANCE_PROJECTS%% WHERE `alliance_id` = :a AND `project` = :p;',
+            [':a' => $allianceId, ':p' => $project],
+            'c',
+        ) > 0;
     }
 
     /** @param array<string, mixed> $row */

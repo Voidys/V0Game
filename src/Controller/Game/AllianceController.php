@@ -15,6 +15,7 @@
 
 namespace App\Controller\Game;
 
+use App\Game\Alliance\AllianceApplicationService;
 use App\Game\Alliance\AllianceException;
 use App\Game\Alliance\AllianceRights;
 use App\Game\Alliance\AllianceServices;
@@ -129,7 +130,9 @@ class AllianceController extends AbstractGameController
         } elseif ($this->hasApply) {
             return $this->applyWaitScreen();
         } else {
-            return $this->render('game/page.alliance.createSelection.html.twig');
+            return $this->render('game/page.alliance.createSelection.html.twig', [
+                'invites' => $this->alliance()->invitations()->pendingFor((int) $this->state->USER['id']),
+            ]);
         }
     }
 
@@ -172,10 +175,20 @@ class AllianceController extends AbstractGameController
         }
 
         $searchText = $this->input()->string('searchtext', '', UTF8_SUPPORT);
+        $filters = [
+            'recruiting' => $this->input()->bool('recruiting'),
+            'newbie'     => $this->input()->bool('newbie'),
+            'language'   => $this->input()->string('language'),
+            'style'      => $this->input()->int('style'),
+            'open'       => $this->input()->bool('open'),
+        ];
+        $applications = $this->alliance()->applications();
 
         return $this->render('game/page.alliance.search.html.twig', [
             'searchText' => $searchText,
-            'searchList' => $this->alliance()->applications()->search($searchText),
+            'filters'    => $filters,
+            'languages'  => $this->state->LNG->getAllowedLangs(false),
+            'searchList' => $applications->search($searchText, $filters),
         ]);
     }
 
@@ -206,13 +219,22 @@ class AllianceController extends AbstractGameController
 
         $text = $this->input()->string('text', '', true);
         $allianceId = $this->input()->int('id');
-        if (empty($text)) {
-            return $this->applicationForm($allianceId);
-        }
 
         try {
             $applications = $this->alliance()->applications();
-            $applications->applicationTarget($allianceId);
+            $target = $applications->applicationTarget($allianceId);
+            $questions = AllianceApplicationService::questionsFrom($target['ally_apply_questions'] ?? null);
+            $parts = $text !== '' ? [$text] : [];
+            foreach ($questions as $index => $question) {
+                $answer = $this->input()->string('answer' . ($index + 1), '', true);
+                if ($answer !== '') {
+                    $parts[] = htmlspecialchars($question, ENT_QUOTES | ENT_HTML5, 'UTF-8') . "\n" . $answer;
+                }
+            }
+            if ($parts === []) {
+                return $this->applicationForm($allianceId);
+            }
+            $text = implode("\n\n", $parts);
 
             if (!$this->rateLimits->allowAllianceApplication((int) $this->state->USER['id'])) {
                 throw AllianceException::message($LNG['al_apply_rate_limited'], $LNG['sys_forward'], 'game_alliance_show');
@@ -242,6 +264,7 @@ class AllianceController extends AbstractGameController
         return $this->render('game/page.alliance.apply.html.twig', [
             'allyid'           => $allianceId,
             'applytext'        => $allianceResult['ally_request'],
+            'questions'        => AllianceApplicationService::questionsFrom($allianceResult['ally_apply_questions'] ?? null),
             'al_write_request' => AllianceText::html($LNG, 'al_write_request', $allianceResult['ally_tag']),
         ]);
     }
@@ -321,6 +344,7 @@ class AllianceController extends AbstractGameController
         return null;
     }
 
+    /** Renders the alliance home with activity summary, wars, pulse, SOS beacons, onboarding and contribution leaderboard. */
     private function homeAlliance(): Response
     {
         // names and online state of the members only with the rights of the member list (same gate as there)
@@ -329,10 +353,25 @@ class AllianceController extends AbstractGameController
             : null;
 
         $wars = (new \App\Game\Engagement\Wars\AllianceWars($this->db, $this->configs, $this->state))->summaryFor((int) $this->allianceData['id'], (int) $this->state->USER['universe']);
+        $services = $this->alliance();
+        $userId = (int) $this->state->USER['id'];
+        $allianceId = (int) $this->allianceData['id'];
 
-        return $this->render('game/page.alliance.home.html.twig', $this->alliance()->pages()->home($this->allianceData) + [
-            'activity'     => $activity,
-            'allianceWars' => $wars,
+        return $this->render('game/page.alliance.home.html.twig', $services->pages()->home($this->allianceData) + [
+            'activity'         => $activity,
+            'allianceWars'     => $wars,
+            'pulse'            => $services->pulse()->items($this->allianceData, $this->state->USER, $this->rights),
+            'sosList'          => $services->sos()->active($allianceId, $userId),
+            'checklist'        => $services->growth()->checklist($userId, $allianceId),
+            'mentorPair'       => $services->growth()->activePairFor($userId, $allianceId),
+            'mentorOptIn'      => $services->growth()->isMentorOptIn($userId),
+            'leaderboard'      => $services->renown()->leaderboard($allianceId, false, 5),
+            'opsEnabled'       => $services->operations()->enabled(),
+            'aidEnabled'       => $services->aid()->enabled(),
+            'treasuryEnabled'  => $services->treasury()->enabled(),
+            'templatesEnabled' => $services->library()->enabled(),
+            'now'              => $this->state->runtime->timestamp,
+            'selfId'           => $userId,
         ]);
     }
 
@@ -464,6 +503,14 @@ class AllianceController extends AbstractGameController
             'chat_slowmode'      => $this->isLeader() && $this->input()->has('chat_slowmode') ? $this->input()->int('chat_slowmode') : null,
             'ally_tag'           => $this->input()->string('ally_tag', (string) $this->allianceData['ally_tag'], UTF8_SUPPORT),
             'ally_name'          => $this->input()->string('ally_name', (string) $this->allianceData['ally_name'], UTF8_SUPPORT),
+            'tagline'            => $this->input()->string('tagline', '', true),
+            'recruiting'         => $this->input()->int('recruiting'),
+            'newbie_friendly'    => $this->input()->int('newbie_friendly'),
+            'style'              => $this->input()->int('style'),
+            'language'           => $this->input()->string('language'),
+            'crest'              => $this->input()->string('crest'),
+            'crest_color'        => $this->input()->string('crest_color'),
+            'apply_questions'    => $this->input()->string('apply_questions', '', true),
             'text'               => $this->input()->string('text', '', true),
             'textMode'           => $textMode,
         ];
@@ -509,6 +556,17 @@ class AllianceController extends AbstractGameController
             'isLeader'                => $this->isLeader(),
             'chatSlowmodes'           => $this->slowmodeChoices(),
             'ally_chat_slowmode'      => (int) ($this->allianceData['chat_slowmode'] ?? 0),
+            'ally_tagline'            => (string) ($this->allianceData['ally_tagline'] ?? ''),
+            'ally_recruiting'         => (int) ($this->allianceData['ally_recruiting'] ?? 1),
+            'ally_newbie_friendly'    => (int) ($this->allianceData['ally_newbie_friendly'] ?? 0),
+            'ally_style'              => (int) ($this->allianceData['ally_style'] ?? 0),
+            'ally_language'           => (string) ($this->allianceData['ally_language'] ?? ''),
+            'ally_crest'              => (string) ($this->allianceData['ally_crest'] ?? 'shield'),
+            'ally_crest_color'        => (string) ($this->allianceData['ally_crest_color'] ?? 'accent'),
+            'ally_apply_questions'    => (string) ($this->allianceData['ally_apply_questions'] ?? ''),
+            'languages'               => $this->state->LNG->getAllowedLangs(false),
+            'crests'                  => \App\Game\Alliance\AllianceSettingsService::CRESTS,
+            'crestColors'             => \App\Game\Alliance\AllianceSettingsService::CREST_COLORS,
         ]);
     }
 

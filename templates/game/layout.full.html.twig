@@ -59,6 +59,9 @@
           <div class="alert__actions">
             <a class="alert__btn alert__btn--solid" href="{{ path('game_fleet_table_show', {cp: hostileAlert.planetId}) }}">{{ icon('send') }}{{ LNG.shell_attack_fleet }}</a>
             <a class="alert__btn" href="{{ path('game_overview_show') }}">{{ LNG.shell_attack_details }}</a>
+            {% if sosAvailable %}
+            <form action="{{ path('game_alliance_sos_raise') }}" method="post" class="inline"><input type="hidden" name="planet" value="{{ hostileAlert.planetId }}"><button type="submit" class="alert__btn">{{ icon('life-buoy') }}{{ LNG.al_sos_raise }}</button></form>
+            {% endif %}
           </div>
         </div>
       </details>

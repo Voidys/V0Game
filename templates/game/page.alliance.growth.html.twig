@@ -1,0 +1,113 @@
+{% extends layout_template %}
+{% import '_macros/ui.html.twig' as ui %}
+{% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
+{% block pagehead %}
+{% set actions %}{% include 'game/shared.alliance.toolsNav.html.twig' %}{% endset %}
+{{ ui.page_head(LNG.al_growth_title, 'user-plus', LNG.al_growth_info, actions) }}
+{% endblock %}
+{% block content %}
+<div class="grid-2">
+	<div class="stack">
+		<section class="panel" id="onboarding">
+			{{ ui.panel_head(LNG.al_onboarding_title, checklist.done ~ ' / ' ~ checklist.total) }}
+			<div class="panel__body stack">
+				<ul class="stack">
+				{% for task in checklist.tasks %}
+				<li class="toolbar">
+					<span>{{ icon(task.done ? 'circle-check' : 'circle') }} {{ attribute(LNG, 'al_task_' ~ task.key) }}</span>
+					<span class="toolbar__spacer"></span>
+					{% if task.done %}<span class="tag tag--pos">{{ LNG.al_task_done }}</span>
+					{% elseif task.manual %}
+					<form action="{{ path('game_alliance_growth_task') }}" method="post" class="inline"><input type="hidden" name="task" value="{{ task.key }}"><button type="submit" class="btn btn-sm">{{ LNG.al_task_mark }}</button></form>
+					{% else %}<span class="tag tag--muted">{{ LNG.al_task_auto }}</span>{% endif %}
+				</li>
+				{% endfor %}
+				</ul>
+				<p class="hint">{{ LNG.al_onboarding_hint }}</p>
+			</div>
+		</section>
+		<section class="panel">
+			{{ ui.panel_head(LNG.al_mentor_title) }}
+			<div class="panel__body stack">
+				<form action="{{ path('game_alliance_growth_opt_in') }}" method="post" class="row">
+					<label><input type="checkbox" name="optin" value="1"{% if mentorOptIn %} checked{% endif %}> {{ LNG.al_mentor_optin }}</label>
+					<button type="submit" class="btn">{{ LNG.al_mentor_save }}</button>
+				</form>
+				{% if pair %}
+				<div class="toolbar">
+					<span>
+						{% if pair.apprentice_id == selfId %}{{ LNG.al_mentor_your }}: <strong>{{ pair.mentor }}</strong>
+						{% else %}{{ LNG.al_mentor_apprentice }}: <strong>{{ pair.apprentice }}</strong>{% endif %}
+					</span>
+					<span class="toolbar__spacer"></span>
+					<form action="{{ path('game_alliance_growth_pair_end', {id: pair.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm btn--danger">{{ LNG.al_mentor_end }}</button></form>
+				</div>
+				{% elseif pool %}
+				<form action="{{ path('game_alliance_growth_mentor') }}" method="post" class="row">
+					<label>{{ LNG.al_mentor_choose }}
+						<select name="mentor" required>
+							{% for m in pool %}<option value="{{ m.id }}"{% if m.apprentices >= 3 %} disabled{% endif %}>{{ m.username }} ({{ m.apprentices }}/3)</option>{% endfor %}
+						</select>
+					</label>
+					<button type="submit" class="btn btn--primary">{{ LNG.al_mentor_request }}</button>
+				</form>
+				{% else %}
+				<p class="hint">{{ LNG.al_mentor_none }}</p>
+				{% endif %}
+				{% if pairs %}
+				<h3>{{ LNG.al_mentor_pairs }}</h3>
+				<table class="data">
+					<thead><tr><th>{{ LNG.al_mentor }}</th><th>{{ LNG.al_mentor_apprentice }}</th><th>{% if canAdmin or pair is not null %}<span class="sr-only">{{ LNG.al_op_leave }}</span>{% endif %}</th></tr></thead>
+					<tbody>
+					{% for p in pairs %}
+					<tr>
+						<td>{{ p.mentor }}</td>
+						<td>{{ p.apprentice }}</td>
+						<td class="act">
+							{% if canAdmin or p.mentor_id == selfId or p.apprentice_id == selfId %}
+							<form action="{{ path('game_alliance_growth_pair_end', {id: p.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm btn--danger">{{ LNG.al_mentor_end }}</button></form>
+							{% endif %}
+						</td>
+					</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+				{% endif %}
+			</div>
+		</section>
+	</div>
+	<div class="stack">
+		{% if canRecruit %}
+		<section class="panel" id="invitations">
+			{{ ui.panel_head(LNG.al_invites_title, invites|length) }}
+			<div class="panel__body stack">
+				<form action="{{ path('game_alliance_invite_send') }}" method="post" class="stack">
+					<label>{{ LNG.al_invite_username }} <input type="text" name="username" maxlength="60" required></label>
+					<label>{{ LNG.al_invite_note }} <textarea name="message" rows="3" maxlength="500"></textarea></label>
+					<button type="submit" class="btn btn--primary">{{ icon('send') }} {{ LNG.al_invite_send }}</button>
+				</form>
+				<p class="hint">{{ LNG.al_invite_hint }}</p>
+				{% if invites %}
+				<table class="data">
+					<thead><tr><th>{{ LNG.al_member }}</th><th>{{ LNG.al_invite_by }}</th><th>{{ LNG.al_invite_expires }}</th><th class="act"></th></tr></thead>
+					<tbody>
+					{% for inv in invites %}
+					<tr>
+						<td>{{ inv.invitee|default('?') }}</td>
+						<td>{{ inv.inviter|default('?') }}</td>
+						<td><span class="registerTime" data-time="{{ inv.expires_at }}">{{ inv.expires_at }}</span></td>
+						<td class="act"><form action="{{ path('game_alliance_invite_cancel', {id: inv.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm btn--danger">{{ icon('x') }} {{ LNG.al_invite_cancel }}</button></form></td>
+					</tr>
+					{% endfor %}
+					</tbody>
+				</table>
+				{% endif %}
+			</div>
+		</section>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}
+{% block script %}{{ parent() }}
+<script type="module" src="./scripts/game/alliance.js?v={{ asset_version }}"></script>
+{% endblock %}

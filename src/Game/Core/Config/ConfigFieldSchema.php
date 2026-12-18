@@ -175,6 +175,7 @@ class ConfigFieldSchema
             (new Schema\UniMapContentFields())->fields($LNG),
             (new Schema\UniRelicsFields())->fields($LNG),
             (new Schema\UniLyraFields())->fields($LNG),
+            (new Schema\UniAllianceFields())->fields($LNG),
         );
     }
 

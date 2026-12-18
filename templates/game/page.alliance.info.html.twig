@@ -22,6 +22,7 @@
 			{{ ui.panel_head(LNG.al_ally_information) }}
 			<div class="panel__body ally-description">
 				{% if ally_image %}<img class="alliance-image" src="{{ ally_image }}" alt="{{ ally_tag }}">{% endif %}
+				{% if ally_tagline %}<p class="ally-tagline">{{ ally_tagline }}</p>{% endif %}
 				{% if ally_description is not empty %}{{ ally_description }}{% else %}<span class="hint">{{ LNG.al_description_message }}</span>{% endif %}
 			</div>
 		</section>
@@ -47,7 +48,11 @@
 					<div class="stat"><span class="stat__label">{{ LNG.al_ally_info_members }}</span><span class="stat__value">{{ ally_member_scount }} / {{ ally_max_members }}</span></div>
 				</div>
 				<dl class="kv">
-					<dt>{{ LNG.al_ally_info_name }}</dt><dd>{{ ally_name }}</dd>
+					<dt>{{ LNG.al_ally_info_name }}</dt><dd>{{ icon(profile.crest) }} {{ ally_name }}</dd>
+					{% if profile.language %}<dt>{{ LNG.al_filter_language }}</dt><dd>{{ profile.language|upper }}</dd>{% endif %}
+					{% if profile.style > 0 %}<dt>{{ LNG.al_filter_style }}</dt><dd>{{ attribute(LNG, 'al_style_' ~ profile.style) }}</dd>{% endif %}
+					<dt>{{ LNG.al_filter_profile }}</dt><dd>{% if profile.newbieFriendly %}<span class="tag tag--pos">{{ LNG.al_newbie_friendly }}</span>{% endif %} {% if profile.recruiting %}<span class="tag tag--pos">{{ LNG.al_recruiting }}</span>{% else %}<span class="tag tag--neg">{{ LNG.al_not_recruiting }}</span>{% endif %}</dd>
+					<dt>{{ LNG.al_renown }}</dt><dd>{{ LNG.format('al_renown_level', renown.level) }} <span class="hint">{{ pretty_number(renown.renown) }} / {{ renown.next ? pretty_number(renown.next) : '∞' }}</span></dd>
 					{% if ally_web %}<dt>{{ LNG.al_web_text }}</dt><dd><a href="{{ ally_web }}">{{ ally_web }}</a></dd>{% endif %}
 				</dl>
 			</div>

@@ -88,7 +88,8 @@ class AllianceWikiService
         }
 
         $count = (int) $this->db->selectSingle('SELECT COUNT(*) AS c FROM %%ALLIANCE_PAGES%% WHERE alliance_id = :id;', [':id' => $allianceId], 'c');
-        if ($count >= self::MAX_PAGES) {
+        $limit = self::MAX_PAGES + ($this->hasProject($allianceId, 'archive_wing') ? 30 : 0);
+        if ($count >= $limit) {
             return -1;
         }
 
@@ -134,6 +135,16 @@ class AllianceWikiService
         );
 
         return $pageId;
+    }
+
+    /** Whether the alliance owns a treasury project (used for the archive_wing page limit). */
+    public function hasProject(int $allianceId, string $project): bool
+    {
+        return (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%ALLIANCE_PROJECTS%% WHERE `alliance_id` = :a AND `project` = :p;',
+            [':a' => $allianceId, ':p' => $project],
+            'c',
+        ) > 0;
     }
 
     /** Deletes a page of the alliance. */

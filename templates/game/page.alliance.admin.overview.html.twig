@@ -7,6 +7,10 @@
 {{ ui.page_head(LNG.al_manage_alliance, 'settings', '[' ~ ally_tag ~ '] ' ~ ally_name, actions) }}
 {% endblock %}
 {% block content %}
+{% set crestOptions = {} %}
+{% for c in crests %}{% set crestOptions = crestOptions|merge({(c): attribute(LNG, 'al_crest_' ~ c)}) %}{% endfor %}
+{% set colorOptions = {} %}
+{% for c in crestColors %}{% set colorOptions = colorOptions|merge({(c): attribute(LNG, 'al_color_' ~ c)}) %}{% endfor %}
 {% if rights.RANKS or rights.MANAGEUSERS or rights.DIPLOMATIC %}
 <section class="panel">
 	{{ ui.panel_head(LNG.al_manage_alliance) }}
@@ -15,6 +19,7 @@
 			{% if rights.RANKS %}<a class="btn" href="{{ path('game_alliance_admin_permissions') }}">{{ icon('shield-check') }} {{ LNG.al_manage_ranks }}</a>{% endif %}
 			{% if rights.MANAGEUSERS %}<a class="btn" href="{{ path('game_alliance_admin_members') }}">{{ icon('users') }} {{ LNG.al_manage_members }}</a>{% endif %}
 			{% if rights.DIPLOMATIC %}<a class="btn" href="{{ path('game_alliance_admin_diplomacy') }}">{{ icon('handshake') }} {{ LNG.al_manage_diplo }}</a>{% endif %}
+			{% if rights.SEEAPPLY and rights.MANAGEAPPLY %}<a class="btn" href="{{ path('game_alliance_growth') }}">{{ icon('user-plus') }} {{ LNG.al_invites_title }}</a>{% endif %}
 		</div>
 	</div>
 </section>
@@ -80,6 +85,38 @@
 	<tr>
 		<td><label for="f_request_min_points">{{ LNG.al_manage_request_min_points }}</label></td>
 		<td><input type="number" inputmode="numeric" min="0" id="f_request_min_points" name="request_min_points" value="{{ ally_request_min_points }}"></td>
+	</tr>
+	<tr>
+		<td><label for="f_tagline">{{ LNG.al_tagline }}</label></td>
+		<td><input type="text" class="control-wide" id="f_tagline" name="tagline" value="{{ ally_tagline }}" maxlength="160"></td>
+	</tr>
+	<tr>
+		<td><label for="f_recruiting">{{ LNG.al_recruiting }}</label></td>
+		<td>{{ forms.html_options({'id': 'f_recruiting', 'name': 'recruiting', 'options': {1: LNG.al_go_out_yes, 0: LNG.al_go_out_no}, 'selected': ally_recruiting}) }}<p class="hint">{{ LNG.al_recruiting_hint }}</p></td>
+	</tr>
+	<tr>
+		<td><label for="f_newbie">{{ LNG.al_newbie_friendly }}</label></td>
+		<td>{{ forms.html_options({'id': 'f_newbie', 'name': 'newbie_friendly', 'options': YesNoSelector, 'selected': ally_newbie_friendly}) }}</td>
+	</tr>
+	<tr>
+		<td><label for="f_style">{{ LNG.al_filter_style }}</label></td>
+		<td>{{ forms.html_options({'id': 'f_style', 'name': 'style', 'options': {'0': LNG.al_style_0, '1': LNG.al_style_1, '2': LNG.al_style_2, '3': LNG.al_style_3}, 'selected': ally_style}) }}</td>
+	</tr>
+	<tr>
+		<td><label for="f_language">{{ LNG.al_filter_language }}</label></td>
+		<td>{{ forms.html_options({'id': 'f_language', 'name': 'language', 'options': {(''): LNG.al_filter_any}|merge(languages), 'selected': ally_language}) }}</td>
+	</tr>
+	<tr>
+		<td><label for="f_crest">{{ LNG.al_crest }}</label></td>
+		<td>{{ forms.html_options({'id': 'f_crest', 'name': 'crest', 'options': crestOptions, 'selected': ally_crest}) }}</td>
+	</tr>
+	<tr>
+		<td><label for="f_crest_color">{{ LNG.al_crest_color }}</label></td>
+		<td>{{ forms.html_options({'id': 'f_crest_color', 'name': 'crest_color', 'options': colorOptions, 'selected': ally_crest_color}) }}</td>
+	</tr>
+	<tr>
+		<td><label for="f_apply_questions">{{ LNG.al_apply_questions }}</label></td>
+		<td><textarea id="f_apply_questions" name="apply_questions" rows="3" maxlength="600">{{ ally_apply_questions }}</textarea><p class="hint">{{ LNG.al_apply_questions_hint }}</p></td>
 	</tr>
 	{% if isLeader and chatEnabled %}
 	<tr>

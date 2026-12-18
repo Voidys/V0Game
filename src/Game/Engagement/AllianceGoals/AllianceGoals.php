@@ -31,12 +31,16 @@ final class AllianceGoals extends EngagementFeature
     public const KIND_EXPEDITIONS = 'expeditions';
     public const KIND_RECYCLED = 'recycled';
     public const KIND_DESTROYED = 'destroyed';
+    public const KIND_STOLEN = 'stolen';
+    public const KIND_WON = 'won';
 
-    /** kind => target unit per member and per `alliance_goals_min_per_member` (expeditions count 1, resources 10 000 / 25 000) */
+    /** kind => target unit per member and per `alliance_goals_min_per_member` (fights count 1, resources 10 000 / 25 000) */
     public const KINDS = [
         self::KIND_EXPEDITIONS => 1,
         self::KIND_RECYCLED    => 10000,
         self::KIND_DESTROYED   => 25000,
+        self::KIND_STOLEN      => 10000,
+        self::KIND_WON         => 1,
     ];
 
     /** Completed goals that give a badge. */
@@ -57,7 +61,7 @@ final class AllianceGoals extends EngagementFeature
     public function onExpedition(int $universe, int $userId, bool $qualifies, int $time): void
     {
         if ($qualifies) {
-            $this->advance($universe, $userId, self::KIND_EXPEDITIONS, 1);
+            $this->advance($universe, $userId, self::KIND_EXPEDITIONS, 1, $time);
         }
     }
 
@@ -65,8 +69,10 @@ final class AllianceGoals extends EngagementFeature
     public function onStat(int $universe, int $userId, AdvancedStatsEnum $key, int $value): void
     {
         $kind = match ($key->name) {
-            'RECYCLED_METAL', 'RECYCLED_CRYSTAL' => self::KIND_RECYCLED,
-            default                              => null,
+            'RECYCLED_METAL', 'RECYCLED_CRYSTAL'                 => self::KIND_RECYCLED,
+            'STOLEN_METAL', 'STOLEN_CRYSTAL', 'STOLEN_DEUTERIUM' => self::KIND_STOLEN,
+            'WONS'                                               => self::KIND_WON,
+            default                                              => null,
         };
         if ($kind !== null) {
             $this->advance($universe, $userId, $kind, $value);
@@ -138,13 +144,18 @@ final class AllianceGoals extends EngagementFeature
             'UPDATE %%ENG_ALLIANCE_GOALS%% SET `progress` = LEAST(`target`, `progress` + :amount) WHERE `id` = :id AND `completed_at` IS NULL;',
             [':amount' => $amount, ':id' => $goal],
         );
+        $this->db->insert(
+            'INSERT INTO %%ENG_ALLIANCE_GOAL_CONTRIB%% (`goal_id`, `user_id`, `amount`) VALUES (:goal, :user, :amount)
+             ON DUPLICATE KEY UPDATE `amount` = `amount` + VALUES(`amount`);',
+            [':goal' => $goal, ':user' => $userId, ':amount' => $amount],
+        );
         // only the statement that flips the goal to completed (row count 1) announces it
         $this->db->update(
             'UPDATE %%ENG_ALLIANCE_GOALS%% SET `completed_at` = :now WHERE `id` = :id AND `completed_at` IS NULL AND `progress` >= `target`;',
             [':now' => $now, ':id' => $goal],
         );
         if ($this->db->rowCount() === 1) {
-            $this->complete($universe, (int) $this->memberOf($userId)['ally_id'], $now);
+            $this->complete($universe, (int) $this->memberOf($userId)['ally_id'], $now, (int) $goal);
         }
     }
 
@@ -171,13 +182,14 @@ final class AllianceGoals extends EngagementFeature
      * A goal was reached: message to every member and the badge of the completed-goal count to the members who joined at
      * least 7 days ago.
      */
-    private function complete(int $universe, int $allyId, int $now): void
+    private function complete(int $universe, int $allyId, int $now, int $goalId = 0): void
     {
         $count = (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS anz FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :ally AND `completed_at` IS NOT NULL;',
             [':ally' => $allyId],
             'anz',
         );
+        $this->rewardContributors($allyId, $goalId, $now);
         $members = $this->db->select(
             'SELECT u.`id`, u.`ally_register_time`, us.`lang`, b.`user_id` AS bot FROM %%USERS%% u
             INNER JOIN %%USERS_SETTINGS%% us ON us.`user_id` = u.`id`
@@ -202,6 +214,40 @@ final class AllianceGoals extends EngagementFeature
             if (in_array($count, self::BADGE_COUNTS, true) && empty($member['bot']) && (int) $member['ally_register_time'] <= $now - self::BADGE_MIN_MEMBERSHIP) {
                 $cosmetics->grant((int) $member['id'], Cosmetics::KIND_BADGE, 'ally_goal_' . $count, 'alliance_goal');
             }
+        }
+        (new \App\Game\Alliance\AllianceNotifier($this->db, $this->configs, $this->state))->alliance(
+            $allyId,
+            \App\Game\Notifications\NotificationDispatcher::TYPE_ALLIANCE_GOALS,
+            'eng_ag_done_subject',
+            'eng_ag_done_text',
+            [$count],
+            [],
+            'game/alliance',
+        );
+    }
+
+    /**
+     * Awards contribution points (renown) to the members who filled a completed goal: proportional to their share of
+     * the target, between 1 and 20 points.
+     */
+    private function rewardContributors(int $allyId, int $goalId, int $now): void
+    {
+        if ($goalId <= 0) {
+            return;
+        }
+        $goal = $this->db->selectSingle(
+            'SELECT `target` FROM %%ENG_ALLIANCE_GOALS%% WHERE `id` = :id AND `alliance_id` = :ally;',
+            [':id' => $goalId, ':ally' => $allyId],
+        );
+        $target = max(1, (int) ($goal['target'] ?? 1));
+        $rows = $this->db->select(
+            'SELECT `user_id`, `amount` FROM %%ENG_ALLIANCE_GOAL_CONTRIB%% WHERE `goal_id` = :goal;',
+            [':goal' => $goalId],
+        );
+        $renown = new \App\Game\Alliance\AllianceRenownService($this->db, $this->configs, $this->state);
+        foreach ($rows as $row) {
+            $points = max(1, min(20, (int) floor((int) $row['amount'] * 20 / $target)));
+            $renown->award($allyId, (int) $row['user_id'], 'campaign', $points, $now);
         }
     }
 
@@ -262,10 +308,10 @@ final class AllianceGoals extends EngagementFeature
      * @param array<string, mixed> $alliance the alliance row (id, ally_members)
      * @return array<string, mixed>
      */
-    public function panel(int $universe, array $alliance, bool $mayManage, int $now): array
+    public function panel(int $universe, array $alliance, bool $mayManage, int $now, ?int $viewerId = null): array
     {
         $goal = $this->db->selectSingle(
-            'SELECT `kind`, `target`, `progress`, `completed_at` FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :ally AND `week` = :week;',
+            'SELECT `id`, `kind`, `target`, `progress`, `completed_at` FROM %%ENG_ALLIANCE_GOALS%% WHERE `alliance_id` = :ally AND `week` = :week;',
             [':ally' => $alliance['id'], ':week' => Week::key($now)],
         );
         $done = (int) $this->db->selectSingle(
@@ -281,6 +327,24 @@ final class AllianceGoals extends EngagementFeature
         $enoughMembers = $members >= max(1, (int) $this->setting($universe, 'alliance_goals_min_members', 3));
         $editable = empty($goal) || ((int) $goal['progress'] === 0 && $goal['completed_at'] === null);
 
+        $contributors = [];
+        $myContribution = 0;
+        if (!empty($goal)) {
+            $contributors = $this->db->select(
+                'SELECT c.user_id, c.amount, u.username FROM %%ENG_ALLIANCE_GOAL_CONTRIB%% c
+                 LEFT JOIN %%USERS%% u ON u.id = c.user_id
+                 WHERE c.goal_id = :goal ORDER BY c.amount DESC LIMIT 5;',
+                [':goal' => $goal['id']],
+            );
+            if ($viewerId !== null) {
+                $myContribution = (int) $this->db->selectSingle(
+                    'SELECT COALESCE(amount, 0) AS a FROM %%ENG_ALLIANCE_GOAL_CONTRIB%% WHERE goal_id = :goal AND user_id = :user;',
+                    [':goal' => $goal['id'], ':user' => $viewerId],
+                    'a',
+                );
+            }
+        }
+
         return [
             'goal' => empty($goal) ? null : [
                 'kind'      => $goal['kind'],
@@ -289,6 +353,8 @@ final class AllianceGoals extends EngagementFeature
                 'percent'   => (int) floor(100 * $goal['progress'] / max(1, $goal['target'])),
                 'completed' => $goal['completed_at'] !== null,
             ],
+            'contributors'   => $contributors,
+            'myContribution' => $myContribution,
             'completedCount' => $done,
             'canSet'         => $mayManage && $enoughMembers && $editable,
             'enoughMembers'  => $enoughMembers,

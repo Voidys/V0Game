@@ -2,7 +2,7 @@
 {% import '_macros/ui.html.twig' as ui %}
 {% set engGoal = eng_alliance_goal() %}
 {% if engGoal %}
-<section class="panel">
+<section class="panel" id="alliance-goal">
 	{{ ui.panel_head(LNG.eng_ag_title, LNG.format('eng_ag_completed', engGoal.completedCount)) }}
 	<div class="panel__body stack">
 		{% if engGoal.goal %}
@@ -13,6 +13,13 @@
 			<p class="hint">{{ LNG.format('eng_ag_need_members', engGoal.minMembers) }}</p>
 		{% else %}
 			<p class="hint">{{ LNG.eng_ag_none }}</p>
+		{% endif %}
+		{% if engGoal.contributors|default([]) %}
+		<div class="hint">
+			{{ LNG.eng_ag_contributors }}:
+			{% for c in engGoal.contributors %}{{ c.username }} <span class="mono">{{ pretty_number(c.amount) }}</span>{% if not loop.last %}, {% endif %}{% endfor %}
+			{% if engGoal.myContribution|default(0) > 0 %} · {{ LNG.eng_ag_your_share }} <span class="mono">{{ pretty_number(engGoal.myContribution) }}</span>{% endif %}
+		</div>
 		{% endif %}
 		{% if engGoal.canSet %}
 		<form action="{{ path('game_alliance_goal_set') }}" method="post" class="stack">

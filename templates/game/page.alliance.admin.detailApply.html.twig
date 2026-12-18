@@ -93,6 +93,9 @@
 				<dl class="kv">
 					<dt>{{ LNG.pl_name }}</dt><dd>{{ name }}</dd>
 					<dt>{{ LNG.pl_homeplanet }}</dt><dd>{{ homeplanet }} <a class="mono" href="{{ path('game_galaxy_show', {galaxy: galaxy, system: system}) }}">[{{ galaxy }}:{{ system }}:{{ planet }}]</a></dd>
+					{% if language %}<dt>{{ LNG.al_filter_language }}</dt><dd>{{ language }}</dd>{% endif %}
+					{% if timezone %}<dt>{{ LNG.op_timezone }}</dt><dd>{{ timezone }}</dd>{% endif %}
+					<dt>{{ LNG.al_apply_planets }}</dt><dd>{{ planets }}</dd>
 					<dt>{{ LNG.al_request_register_time }}</dt><dd>{{ register_time }}</dd>
 					<dt>{{ LNG.al_request_last_onlinetime }}</dt><dd>{{ onlinetime }}</dd>
 				</dl>

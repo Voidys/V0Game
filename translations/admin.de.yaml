@@ -2952,3 +2952,17 @@ ret_data_sitting: "Account-Sittings mit Aktionsprotokoll"
 ret_purpose_sitting: "Zeigt, welche Logins legitimer geteilter Zugriff waren und was ein Sitter getan hat; wird so lange nach dem Ende des Sittings gelöscht."
 ret_data_expeditions: "Expeditionsprotokoll"
 ret_purpose_expeditions: "Eigener Ausgang und Ertrag jeder Expedition, nur für den Spieler sichtbar; wird nach 30 Tagen gelöscht (fest)."
+
+se_alliance: 'Allianz-Helfer'
+se_alliance_info: 'Optionale Allianz-Werkzeuge: Einsatzraum, Hilfebörse und Schatzkammer, gemeinsame
+  Flottenvorlagen. Die Kernseiten (Profil, Einladungen, Eingewöhnung, Mentoren, SOS)
+  sind immer an.'
+se_alliance_ops_enabled: 'Einsatzraum'
+se_alliance_ops_enabled_info: 'Mitglieder planen gemeinsame Angriffe, Recycling, Aufklärung, Verteidigung und Konvois
+  mit Anmeldungen und Erinnerungen.'
+se_alliance_aid_enabled: 'Hilfebörse'
+se_alliance_aid_enabled_info: 'Mitglieder können um Ressourcen bitten und sich mit echten Transportflotten helfen.'
+se_alliance_treasury_enabled: 'Schatzkammer und Projekte'
+se_alliance_treasury_enabled_info: 'Gemeinsamer Ressourcenfonds, neutrale Allianzprojekte und Nothilfe-Pakete.'
+se_alliance_templates_enabled: 'Gemeinsame Flottenvorlagen'
+se_alliance_templates_enabled_info: 'Eine allianzweite Vorlagensammlung, aus der Mitglieder in ihre eigenen Vorlagen kopieren.'

@@ -1,0 +1,53 @@
+{% extends layout_template %}
+{% import '_macros/ui.html.twig' as ui %}
+{% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
+{% block pagehead %}
+{% set actions %}{% include 'game/shared.alliance.toolsNav.html.twig' %}{% endset %}
+{{ ui.page_head(LNG.al_library_title, 'layers', LNG.al_library_info, actions) }}
+{% endblock %}
+{% block content %}
+{% if not enabled %}
+<section class="panel"><p class="empty">{{ LNG.al_library_disabled }}</p></section>
+{% else %}
+<section class="panel">
+	{{ ui.panel_head(LNG.al_library_add, LNG.format('al_library_count', templates|length, maxTemplates)) }}
+	<form class="panel__body" action="{{ path('game_alliance_library_add') }}" method="post">
+		<p><label>{{ LNG.al_library_name }} <input type="text" name="name" maxlength="40" required></label></p>
+		<div class="row">
+			{% for shipId in shipIds %}
+			<label>{{ LNG.tech[shipId] }} <input type="number" class="num" inputmode="numeric" name="ship[{{ shipId }}]" min="0" max="1000000000" value="0"></label>
+			{% endfor %}
+		</div>
+		<p><button type="submit" class="btn btn--primary">{{ icon('plus') }} {{ LNG.al_library_save }}</button></p>
+	</form>
+</section>
+<section class="panel panel--flush">
+	{{ ui.panel_head(LNG.al_library_title, templates|length) }}
+	{% if templates %}
+	<table class="data">
+		<thead><tr><th>{{ LNG.al_library_name }}</th><th>{{ LNG.al_library_ships }}</th><th>{{ LNG.al_library_creator }}</th><th class="act"></th></tr></thead>
+		<tbody>
+		{% for t in templates %}
+		<tr>
+			<td>{{ t.name }}</td>
+			<td>{% for shipId, count in t.ships %}<span class="tag">{{ LNG.tech[shipId] }}: <span class="mono">{{ pretty_number(count) }}</span></span> {% else %}-{% endfor %}</td>
+			<td>{{ t.creator|default('?') }}</td>
+			<td class="act">
+				<form action="{{ path('game_alliance_library_copy', {id: t.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm">{{ icon('save') }} {{ LNG.al_library_copy }}</button></form>
+				{% if t.created_by == selfId or canAdmin %}
+				<form action="{{ path('game_alliance_library_delete', {id: t.id}) }}" method="post" class="inline"><button type="submit" class="btn btn-sm btn--danger" data-confirm-danger data-confirm="{{ LNG.al_library_delete_confirm|e('html_attr') }}">{{ icon('trash-2') }} {{ LNG.al_dlte }}</button></form>
+				{% endif %}
+			</td>
+		</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	{% else %}
+	<p class="empty">{{ LNG.al_library_empty }}</p>
+	{% endif %}
+</section>
+{% endif %}
+{% endblock %}
+{% block script %}{{ parent() }}
+<script type="module" src="./scripts/game/alliance.js?v={{ asset_version }}"></script>
+{% endblock %}

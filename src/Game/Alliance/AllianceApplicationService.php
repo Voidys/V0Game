@@ -35,48 +35,92 @@ class AllianceApplicationService
     ) {}
 
     /**
-     * Alliances of the current universe whose name contains the text (best matches first, max. 25). Without a text the
-     * biggest alliances are listed, so the page is browsable.
+     * Alliances of the current universe for the finder: filtered by the profile fields, optionally by a name/tag
+     * search text, with recruiting alliances and active ones first (max. 25).
      *
-     * @return list<array{id: mixed, tag: mixed, members: mixed, name: mixed, maxMembers: mixed, open: bool}>
+     * @param array<string, mixed> $filters recruiting, newbie, language, style, open (applications allowed)
+     * @return list<array<string, mixed>>
      */
-    public function search(string $searchText): array
+    public function search(string $searchText, array $filters = []): array
     {
-        $searchList = [];
-
-        if (empty($searchText)) {
-            $sql = "SELECT id, ally_name, ally_tag, ally_members, ally_max_members, ally_request_notallow
-				FROM %%ALLIANCE%%
-				WHERE ally_universe = :universe
-				ORDER BY ally_members DESC, ally_name ASC LIMIT 25;";
-            $searchResult = $this->db->select($sql, [':universe' => $this->universe()->current()]);
-        } else {
-            $sql = "SELECT id, ally_name, ally_tag, ally_members, ally_max_members, ally_request_notallow
-				FROM %%ALLIANCE%%
-				WHERE ally_universe = :universe AND ally_name LIKE :searchTextLike
-				ORDER BY (
-				  IF(ally_name = :searchTextEqual, 1, 0) + IF(ally_name LIKE :searchTextLike, 1, 0)
-				) DESC,ally_name ASC LIMIT 25;";
-
-            $searchResult = $this->db->select($sql, [
-                ':universe'        => $this->universe()->current(),
-                ':searchTextLike'  => '%' . $searchText . '%',
-                ':searchTextEqual' => $searchText,
-            ]);
+        $now = $this->state->runtime->timestamp;
+        $where = ['a.ally_universe = :universe'];
+        $params = [':universe' => $this->universe()->current(), ':week' => $now - 7 * 86400];
+        $order = 'a.ally_name ASC';
+        if ($searchText !== '') {
+            $where[] = '(a.ally_name LIKE :searchTextLike OR a.ally_tag LIKE :searchTextLike)';
+            $params[':searchTextLike'] = '%' . $searchText . '%';
+            $order = '(a.ally_name = :searchTextEqual) DESC, (a.ally_tag = :searchTextEqual2) DESC, a.ally_name ASC';
+            $params[':searchTextEqual'] = $searchText;
+            $params[':searchTextEqual2'] = $searchText;
         }
-
-        foreach ($searchResult as $searchRow) {
+        if (!empty($filters['recruiting'])) {
+            $where[] = 'a.ally_recruiting = 1';
+        }
+        if (!empty($filters['open'])) {
+            $where[] = 'a.ally_request_notallow = 0 AND a.ally_max_members > a.ally_members';
+        }
+        if (!empty($filters['newbie'])) {
+            $where[] = 'a.ally_newbie_friendly = 1';
+        }
+        if (!empty($filters['language']) && preg_match('/^[a-z]{2}$/', (string) $filters['language']) === 1) {
+            $where[] = 'a.ally_language = :language';
+            $params[':language'] = (string) $filters['language'];
+        }
+        if (!empty($filters['style']) && in_array((int) $filters['style'], [1, 2, 3], true)) {
+            $where[] = 'a.ally_style = :style';
+            $params[':style'] = (int) $filters['style'];
+        }
+        $sql = 'SELECT a.id, a.ally_name, a.ally_tag, a.ally_members, a.ally_max_members, a.ally_request_notallow,
+                       a.ally_tagline, a.ally_language, a.ally_style, a.ally_recruiting, a.ally_newbie_friendly,
+                       a.ally_crest, a.ally_crest_color, a.ally_request_min_points,
+                       (SELECT COUNT(*) FROM %%USERS%% u WHERE u.ally_id = a.id AND u.onlinetime >= :week) AS active_count
+                FROM %%ALLIANCE%% a
+                WHERE ' . implode(' AND ', $where) . '
+                ORDER BY a.ally_recruiting DESC, active_count DESC, ' . $order . ' LIMIT 25;';
+        $searchList = [];
+        foreach ($this->db->select($sql, $params) as $row) {
+            $members = (int) $row['ally_members'];
             $searchList[] = [
-                'id'         => $searchRow['id'],
-                'tag'        => $searchRow['ally_tag'],
-                'members'    => $searchRow['ally_members'],
-                'name'       => $searchRow['ally_name'],
-                'maxMembers' => $searchRow['ally_max_members'],
-                'open'       => (int) $searchRow['ally_request_notallow'] === 0 && (int) $searchRow['ally_members'] < (int) $searchRow['ally_max_members'],
+                'id'             => (int) $row['id'],
+                'tag'            => $row['ally_tag'],
+                'name'           => $row['ally_name'],
+                'members'        => $members,
+                'maxMembers'     => (int) $row['ally_max_members'],
+                'open'           => (int) $row['ally_request_notallow'] === 0 && $members < (int) $row['ally_max_members'],
+                'recruiting'     => (int) $row['ally_recruiting'] === 1,
+                'newbieFriendly' => (int) $row['ally_newbie_friendly'] === 1,
+                'style'          => (int) $row['ally_style'],
+                'language'       => (string) $row['ally_language'],
+                'tagline'        => (string) $row['ally_tagline'],
+                'minPoints'      => (int) $row['ally_request_min_points'],
+                'crest'          => (string) $row['ally_crest'],
+                'crestColor'     => (string) $row['ally_crest_color'],
+                'activePct'      => $members > 0 ? (int) round(100 * (int) $row['active_count'] / $members) : 0,
             ];
         }
 
         return $searchList;
+    }
+
+    /**
+     * The leader-defined application questions of an alliance: up to three non-empty lines, decoded to plain text
+     * for the form (Twig escapes them).
+     *
+     * @return list<string>
+     */
+    public static function questionsFrom(?string $encoded): array
+    {
+        $plain = html_entity_decode((string) $encoded, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $questions = [];
+        foreach (preg_split('/\R/', $plain) ?: [] as $line) {
+            $line = trim($line);
+            if ($line !== '') {
+                $questions[] = mb_substr($line, 0, 160);
+            }
+        }
+
+        return array_slice($questions, 0, 3);
     }
 
     /**
@@ -107,7 +151,8 @@ class AllianceApplicationService
     {
         $LNG = $this->state->LNG;
 
-        $sql = "SELECT ally_tag, ally_request, ally_request_notallow, ally_owner, ally_members, ally_max_members, ally_request_min_points
+        $sql = "SELECT ally_tag, ally_request, ally_request_notallow, ally_owner, ally_members, ally_max_members, ally_request_min_points,
+                ally_recruiting, ally_apply_questions
             FROM %%ALLIANCE%% WHERE id = :allianceId AND ally_universe = :universe;";
         $allianceResult = $this->db->selectSingle($sql, [
             ':allianceId' => $allianceId,
@@ -118,7 +163,7 @@ class AllianceApplicationService
             throw AllianceException::home();
         }
 
-        if ($allianceResult['ally_request_notallow'] == 1) {
+        if ($allianceResult['ally_request_notallow'] == 1 || (int) ($allianceResult['ally_recruiting'] ?? 1) === 0) {
             throw AllianceException::message($LNG['al_alliance_closed'], $LNG['sys_forward'], 'game_alliance_show');
         }
 
@@ -222,9 +267,10 @@ class AllianceApplicationService
      */
     public function find(array $alliance, int|string $applyId): ?array
     {
-        $sql = 'SELECT r.`applyID`, r.`time`, r.`text`, u.`id`, u.`register_time`, u.`onlinetime`
+        $sql = 'SELECT r.`applyID`, r.`time`, r.`text`, u.`id`, u.`register_time`, u.`onlinetime`, us.`lang`, us.`timezone`
             FROM %%ALLIANCE_REQUEST%% AS r
             LEFT JOIN %%USERS%% AS u ON r.userId = u.id
+            LEFT JOIN %%USERS_SETTINGS%% AS us ON us.user_id = u.id
             WHERE applyID = :applyID AND r.allianceId = :allianceId;';
 
         return $this->db->selectSingle($sql, [
@@ -395,9 +441,18 @@ class AllianceApplicationService
 
         $applyDetail['text'] = AllianceText::multiline($applyDetail['text']);
 
+        $planets = (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%PLANETS%% WHERE `id_owner` = :id AND `destruyed` = 0;',
+            [':id' => $targetUserId],
+            'c',
+        );
+
         return [
             'applyDetail'   => $applyDetail,
             'name'          => $player_data['username'],
+            'language'      => strtoupper((string) ($applyDetail['lang'] ?? '')),
+            'timezone'      => (string) ($applyDetail['timezone'] ?? ''),
+            'planets'       => $planets,
             'homeplanet'    => $player_data['planetname'],
             'galaxy'        => $player_data['galaxy'],
             'system'        => $player_data['system'],

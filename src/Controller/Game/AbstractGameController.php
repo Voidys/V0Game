@@ -278,6 +278,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
             ...$this->engagementNav($config),
             'lyra'         => $this->lyraShell(),
             'sittingBadge' => $this->sittingBadge(),
+            'sosAvailable' => !empty($this->state->USER['ally_id']),
         ];
     }
 

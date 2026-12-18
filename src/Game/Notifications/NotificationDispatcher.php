@@ -32,21 +32,31 @@ class NotificationDispatcher
     public const TYPE_PM = 'pm';
     public const TYPE_CIRCULAR = 'circular';
     public const TYPE_ACS_INVITE = 'acs_invite';
+    public const TYPE_ALLIANCE_SOS = 'alliance_sos';
+    public const TYPE_ALLIANCE_OPS = 'alliance_ops';
+    public const TYPE_ALLIANCE_INVITE = 'alliance_invite';
+    public const TYPE_ALLIANCE_GOALS = 'alliance_goals';
+    public const TYPE_ALLIANCE_TEAM = 'alliance_team';
     /** the settings page's test button: ignores the preferences */
     public const TYPE_TEST = 'test';
 
     /** type => users_settings column that switches it on; a type not listed here is sent whenever a channel exists */
     public const PREFERENCE_COLUMNS = [
-        self::TYPE_ATTACK         => 'notify_attack',
-        self::TYPE_SPY            => 'notify_spy',
-        self::TYPE_FLEET_RETURN   => 'notify_fleet_return',
-        self::TYPE_QUEUE_BUILD    => 'notify_queue_build',
-        self::TYPE_QUEUE_RESEARCH => 'notify_queue_research',
-        self::TYPE_QUEUE_SHIPYARD => 'notify_queue_shipyard',
-        self::TYPE_FARM_AWAKE     => 'notify_farm_awake',
-        self::TYPE_PM             => 'notify_pm',
-        self::TYPE_CIRCULAR       => 'notify_circular',
-        self::TYPE_ACS_INVITE     => 'notify_acs_invite',
+        self::TYPE_ATTACK          => 'notify_attack',
+        self::TYPE_SPY             => 'notify_spy',
+        self::TYPE_FLEET_RETURN    => 'notify_fleet_return',
+        self::TYPE_QUEUE_BUILD     => 'notify_queue_build',
+        self::TYPE_QUEUE_RESEARCH  => 'notify_queue_research',
+        self::TYPE_QUEUE_SHIPYARD  => 'notify_queue_shipyard',
+        self::TYPE_FARM_AWAKE      => 'notify_farm_awake',
+        self::TYPE_PM              => 'notify_pm',
+        self::TYPE_CIRCULAR        => 'notify_circular',
+        self::TYPE_ACS_INVITE      => 'notify_acs_invite',
+        self::TYPE_ALLIANCE_SOS    => 'notify_alliance_sos',
+        self::TYPE_ALLIANCE_OPS    => 'notify_alliance_ops',
+        self::TYPE_ALLIANCE_INVITE => 'notify_alliance_invite',
+        self::TYPE_ALLIANCE_GOALS  => 'notify_alliance_goals',
+        self::TYPE_ALLIANCE_TEAM   => 'notify_alliance_team',
     ];
 
     private readonly NotificationTransport $transport;

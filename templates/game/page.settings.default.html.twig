@@ -703,7 +703,7 @@
 				<tr>
 					<th colspan="2">{{ LNG.notif_events }}</th>
 				</tr>
-{% for field, label in {notifyAttack: 'notif_pref_attack', notifySpy: 'notif_pref_spy', notifyFleetReturn: 'notif_pref_fleet_return', notifyQueueBuild: 'notif_pref_queue_build', notifyQueueResearch: 'notif_pref_queue_research', notifyQueueShipyard: 'notif_pref_queue_shipyard', notifyFarmAwake: 'notif_pref_farm_awake', notifyPM: 'notif_pref_pm', notifyCircular: 'notif_pref_circular', notifyAcsInvite: 'notif_pref_acs_invite'} %}
+{% for field, label in {notifyAttack: 'notif_pref_attack', notifySpy: 'notif_pref_spy', notifyFleetReturn: 'notif_pref_fleet_return', notifyQueueBuild: 'notif_pref_queue_build', notifyQueueResearch: 'notif_pref_queue_research', notifyQueueShipyard: 'notif_pref_queue_shipyard', notifyFarmAwake: 'notif_pref_farm_awake', notifyPM: 'notif_pref_pm', notifyCircular: 'notif_pref_circular', notifyAcsInvite: 'notif_pref_acs_invite', notifyAllianceSos: 'notif_pref_alliance_sos', notifyAllianceOps: 'notif_pref_alliance_ops', notifyAllianceInvite: 'notif_pref_alliance_invite', notifyAllianceGoals: 'notif_pref_alliance_goals', notifyAllianceTeam: 'notif_pref_alliance_team'} %}
 				<tr>
 					<td><label for="set_{{ field }}">{{ LNG[label] }}</label></td>
 					<td><input id="set_{{ field }}" name="{{ field }}" type="checkbox" value="1" {% if notify[field] == 1 %}checked="checked" {% endif %}></td>
