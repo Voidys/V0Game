@@ -49,6 +49,9 @@ More in [`public/styles/resource/images/login/screens/`](public/styles/resource/
   phones, page changes without full reloads, Ctrl+K quick jump, eight themes, clean URLs (`/game/fleet`).
 - **Player tools:** push and Discord notifications, live event list, fleet templates, fleet save finder, raid planner
   and farm list, empire hub, combat reports with profit, a read-only API.
+- **Alliance hub:** recruiting profile and finder filters, invitations, onboarding checklist and mentors, an operations
+  room for joint strikes and convoys, an SOS beacon, an aid board, a shared treasury with projects and emergency relief,
+  renown and a contribution leaderboard, a shared fleet-template library and weekly goals with member contributions.
 - **Alliances and community:** shared target lists, ACS board, alliance wiki, optional in-game chat, a built-in board,
   news with scheduling, optional toplist voting.
 - **Admin panel:** a dashboard that flags what needs attention (open tickets, reviews, a missing cron job), health
@@ -328,7 +331,7 @@ New to the code? Start with the [code tour](CONTRIBUTING.md). Issues and pull re
 
 Thanks to everyone who worked on the earlier versions of this game: the pr0game dev team, the 2Moons and SteemNova
 developers and everyone before them. This update (Symfony and Twig port, new interface, bug fixes, performance work)
-was made with the help of Claude. Codeberg does not allow AI-assisted coding, so the project lives on GitHub.
+was made with the help of coding agents. Codeberg does not allow AI-assisted coding, so the project lives on GitHub.
 Author: Abraxis <dev@voidverse.net> · **[www.voidverse.net](https://www.voidverse.net)**
 
 Prefer to play instead of hosting your own? The game runs at the address above, but **voidverse.net is not an open
