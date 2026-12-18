@@ -432,7 +432,7 @@ al_memberlist_off: ออฟไลน์
 al_memberlist_on: ออนไลน์
 al_message: ข้อความ
 al_name: เปลี่ยนชื่อพันธมิตร
-al_name_required: โปรดใส่ชื่อพันธมิตร
+al_name_required: "ใส่ชื่อพันธมิตรก่อนนะ"
 al_link_too_long: ลิงก์ยาวเกินไป (สูงสุด 255 ตัวอักษร)
 al_name_tag_too_long: แท็กยาวได้สูงสุด 8 ตัวอักษร และชื่อสูงสุด 30
 al_new_apply: พันธมิตรของคุณได้รับ<a href="game/alliance/admin/applications">[ใบสมัคร]</a>จากผู้เล่น <a href="#" data-action="dialog-playercard" data-id="%s" data-name="%s"><b>%s</b></a>
@@ -488,7 +488,7 @@ al_saved: บันทึกแล้ว!
 al_send_circular_message: ส่งข้อความหมู่
 al_set_max_members: สมาชิกสูงสุด
 al_tag: เปลี่ยนแท็กพันธมิตร
-al_tag_required: โปรดใส่แท็กพันธมิตร
+al_tag_required: "ใส่แท็กพันธมิตรก่อนนะ"
 al_texts: ข้อความ
 al_the_alliance: พันธมิตร
 al_transfer_alliance: โอนพันธมิตร
@@ -586,14 +586,14 @@ bs_send: คำนวณ
 bs_share: แชร์
 bs_share_code: รหัสแชร์
 bs_share_copy_fail: คัดลอกไม่สำเร็จ
-bs_share_copy_prompt: 'โปรดคัดลอกรหัสแชร์เอง:'
+bs_share_copy_prompt: "คัดลอกรหัสแชร์เองนะ:"
 bs_share_error: สร้างรหัสแชร์ไม่ได้
 bs_share_success: คัดลอกรหัสแชร์ไปยังคลิปบอร์ดแล้ว
 bs_steal: 'ทรัพยากรของผู้ป้องกัน:'
 bs_steal_raport: 'ที่ต้องใช้เพื่อยึดทรัพยากร: %s %s หรือ %s %s'
 bs_swap: สลับฝ่าย
 bs_techno: เทคโนโลยี
-bs_wait: โปรดรอ 5 วินาทีก่อนจำลองครั้งต่อไป
+bs_wait: "รอ 5 วินาทีก่อนจำลองครั้งต่อไป"
 bu_accept: ยอมรับ
 bu_accepted_request_body: สวัสดี %s<br>%s ยอมรับคำขอเป็นเพื่อนของคุณแล้ว!
 bu_accepted_request_title: คำขอเป็นเพื่อนได้รับการยอมรับ!
@@ -719,22 +719,22 @@ fl_daily_cap_reached: ถึงขีดจำกัดกองเรือต�
 fl_daily_attack_cap_reached: ถึงขีดจำกัดการโจมตีต่อวันที่ %1$d แล้ว รีเซ็ตใน %2$dh %3$dmin
 fl_beginning: ต้นทาง
 fl_blocked: ' ไม่รับคำเชิญ'
-fl_acs_full: 'The combat group is full, no more players can be invited.'
-fl_bonus: โบนัส
+fl_acs_full: "กลุ่มรบเต็มแล้ว เชิญผู้เล่นเพิ่มไม่ได้อีก"
+fl_bonus: "โบนัส"
 fl_bonus_attack: อาวุธ
 fl_bonus_defensive: เกราะ
 fl_bonus_shield: โล่
 fl_cargo_capacity: ความจุบรรทุก
 fl_colonize_confirm: คุณมีดาวเคราะห์มากกว่าหนึ่งดวงในระบบนี้แล้ว ระบบที่แออัดดึงดูดผู้เล่นที่แข็งแกร่ง จะตั้งอาณานิคมต่อไหม?
 fl_continue: ต่อไป
-fl_debris_shortcut: (DF)
+fl_debris_shortcut: "(ซาก)"
 fl_departure: ออกเดินทาง
 fl_destiny: ปลายทาง
 fl_distance: ระยะทาง
 fl_dlte_shortcut: ลบ
 fl_dont_exist: ' ไม่มีอยู่'
 fl_empty_target: ไม่มีภารกิจที่ทำได้ เป้าหมายมีอยู่จริงไหม?
-fl_error: มีบางอย่างผิดพลาด โปรดลองอีกครั้ง
+fl_error: "มีอะไรผิดพลาด ลองอีกครั้งนะ"
 fl_error_empty_derbis: ไม่มีทุ่งเศษซากที่พิกัดนี้!
 fl_error_no_moon: ไม่มีดวงจันทร์ที่พิกัดนี้
 fl_error_not_avalible: ไม่มีอะไรที่พิกัดนี้
@@ -756,7 +756,7 @@ fl_hold_confirm_outlaw: การตรึงกำลังที่ %s จะ�
 fl_hold_max_fleets: มีกองเรือมุ่งหน้าไปพิกัดนี้มากเกินไปแล้ว จึงส่งกองเรือของคุณไม่ได้
 fl_hold_max_user: ถึงจำนวนผู้ป้องกันสูงสุดแล้ว จึงส่งกองเรือของคุณไม่ได้
 fl_hold_time: เวลาตรึงกำลัง
-fl_hold_time_not_exists: โปรดเลือกเวลาตรึงกำลังที่ถูกต้อง
+fl_hold_time_not_exists: "เลือกเวลาตรึงกำลังให้ถูกต้องด้วย"
 fl_hours: ชั่วโมง
 fl_in_vacation_player: ผู้เล่นอยู่ในโหมดพักร้อน
 fl_info_detail: รายละเอียด
@@ -769,7 +769,7 @@ fl_max_speed: ความเร็วสูงสุด
 fl_members_invited: ถูกเชิญแล้ว
 fl_mission: ภารกิจ
 fl_modify_sac_name: ชื่อ ACS
-fl_moon_shortcut: (M)
+fl_moon_shortcut: "(จัน)"
 fl_mt_fleet: ตลาดกองเรือ
 fl_mt_resources: ตลาดทรัพยากร
 fl_my_planets: ดาวเคราะห์ของฉัน
@@ -795,8 +795,8 @@ fl_objective: จบใน
 fl_only_planets_colonizable: ตั้งอาณานิคมได้เฉพาะดาวเคราะห์
 fl_onway: ขาไป
 fl_order: คำสั่ง
-fl_own_planet_error: มีบางอย่างผิดพลาด โปรดเลือกดาวเคราะห์ที่ต้องการส่งกองเรือออกไปอีกครั้ง
-fl_planet_shortcut: (P)
+fl_own_planet_error: "มีอะไรผิดพลาด เลือกดาวเคราะห์ที่จะส่งกองเรืออีกครั้งนะ"
+fl_planet_shortcut: "(ดาว)"
 fl_planets: ดาวเคราะห์
 fl_player: 'ผู้เล่น '
 fl_player_is_noob: ผู้เล่นอยู่ภายใต้การคุ้มครองมือใหม่
@@ -898,7 +898,7 @@ gl_no_spy_report: ยังไม่มีรายงานสอดแนม�
 gl_not_colonizable: ตั้งอาณานิคมไม่ได้!
 gl_objective: เป้าหมายหลัก
 gl_out_space: อวกาศลึก
-gl_phalanx: ฟาแลนซ์
+gl_phalanx: "เซนเซอร์ฟาแลนซ์"
 gl_planet: ดาวเคราะห์
 gl_planet_destroyed: ดาวเคราะห์ถูกทำลาย
 gl_player: ผู้เล่น
@@ -1065,7 +1065,7 @@ market_p_from_duration: บินจาก
 market_p_msg_more_ships_is_needed: คุณต้องมียานเพิ่มสำหรับข้อเสนอนี้
 market_p_msg_not_found: ข้อเสนอนั้นหายไปแล้ว
 market_p_msg_own_offer: คุณซื้อข้อเสนอของตัวเองไม่ได้
-market_p_msg_purchase_failed: การซื้อไม่สำเร็จ โปรดลองอีกครั้ง
+market_p_msg_purchase_failed: "ซื้อไม่สำเร็จ ลองอีกครั้งนะ"
 market_p_msg_resources_error: คุณมีทรัพยากรไม่พอ
 market_p_msg_too_far: ข้อเสนอนี้อยู่ไกลเกินไป การเดินทางจะใช้เวลานานกว่าที่ผู้ขายอนุญาต
 market_p_msg_sent: ส่งยานขนส่งเล็ก %s ลำ ยานขนส่งใหญ่ %s ลำ
@@ -1088,11 +1088,11 @@ mg_delete_marked: ลบข้อความที่ทำเครื่อ�
 mg_delete_type_all: ลบข้อความทั้งหมดของประเภทนี้
 mg_delete_unmarked: ลบข้อความที่ไม่ได้ทำเครื่องหมายของประเภทนี้
 mg_deleted: ลบข้อความแล้ว
-mg_empty_text: โปรดใส่ข้อความ
+mg_empty_text: "ใส่ข้อความก่อนนะ"
 mg_error: ไม่พบผู้รับ!
 mg_too_many_recipients: ส่งข้อความถึงผู้เล่นได้สูงสุด %d คนต่อครั้ง
 mg_text_too_long: ข้อความยาวเกินไป (สูงสุด %d ตัวอักษร)
-mg_rate_limited: คุณส่งข้อความเร็วเกินไป กรุณารอสักครู่
+mg_rate_limited: "ส่งข้อความเร็วไปหน่อย รอสักครู่ก่อนนะ"
 mg_favorite: ทำเครื่องหมายเป็นรายการโปรด
 mg_favorite_filter_off: แสดงทั้งหมด
 mg_favorite_filter_on: แสดงเฉพาะรายการโปรด
@@ -1245,7 +1245,7 @@ ov_closed: จักรวาลนี้ปิดอยู่ในขณะน
 ov_delete_planet: ลบดาวเคราะห์
 ov_developed_fields: ช่องที่ใช้แล้ว
 ov_diameter: เส้นผ่านศูนย์กลาง
-ov_distance_unit: กม.
+ov_distance_unit: "กม."
 ov_events: เหตุการณ์
 ov_fields: ช่อง
 ov_fleet: กองเรือ
@@ -1277,13 +1277,13 @@ ov_position: ตำแหน่ง
 ov_principal_planet_cant_abanone: คุณลบดาวเคราะห์บ้านของคุณไม่ได้!
 ov_rename_label: ชื่อใหม่
 ov_rules: กฎ
-ov_rulesnotify: โปรดปฏิบัติตาม
+ov_rulesnotify: "เล่นตามกฎด้วยนะ"
 ov_security_confirm: แน่ใจหรือไม่ว่าต้องการทำลาย %s?
 ov_security_request: คำถามความปลอดภัย
 ov_server_time: เวลาเซิร์ฟเวอร์
 ov_temp_unit: °C
 ov_temperature: อุณหภูมิ
-ov_ticketbot: ทิกเก็ตบอท
+ov_ticketbot: "ทิกเก็ตบอท"
 ov_to: ถึง
 ov_userrank_info: '%s (%s <a href="game/statistics?range=%d">%d</a> %s %s)'
 ov_wrong_name: ชื่อไม่ถูกต้อง!
@@ -1440,12 +1440,12 @@ stb_mid_ress: ทรัพยากรปานกลาง (น้อยกว�
 stb_mid_ress_tooltip: หากดาวเคราะห์มีทรัพยากรน้อยกว่าค่านี้ รายงานสอดแนมจะถูกทำเครื่องหมายส้มอ่อน (ปานกลาง)
 stb_small_time: ทรัพยากรต่อวินาทีน้อย (น้อยกว่า)
 stb_small_time_tooltip: ผลตอบแทนทรัพยากรต่อวินาทีที่ดีที่สุดที่เป็นไปได้ ปัดเป็นทศนิยมสองตำแหน่ง อัตราส่วนที่ต่ำกว่าค่านี้นับว่าแย่ (แดงอ่อน)
-stb_title: Scavengers Toolbox
+stb_title: "กล่องเครื่องมือนักเก็บกวาด"
 sys_back: กลับ
 sys_buildlist: คิวก่อสร้าง
 sys_buildlist_fail: การก่อสร้างล้มเหลว
 sys_catchup: 'โบนัสต้นทุนและเวลาก่อสร้าง: %01.2f'
-sys_catchup_short: 'โบนัส: %01.2f'
+sys_catchup_short: "โบนัส: %01.2f"
 sys_catchup_tooltip: 'โบนัสไล่ตาม: ลดเวลาและต้นทุน โดยอิงจากเลเวลสถิติสูงสุดของอาคาร/งานวิจัยนี้'
 sys_closed_game: 'ตอนนี้เกมปิดอยู่:'
 sys_forward: ถัดไป
@@ -1475,8 +1475,8 @@ ti_create_info: '<p>เมื่อสร้างทิกเก็ตขอค
 ti_date: วันที่
 ti_error_closed: ทิกเก็ตนี้ปิดไปแล้ว จึงตอบกลับไม่ได้
 ti_error_too_many_open: คุณมีคำร้องที่เปิดอยู่ %d รายการแล้ว รอจนกว่าจะปิดรายการใดรายการหนึ่งก่อนเปิดใหม่
-ti_error_rate_limited: คุณเปิดคำร้องเร็วเกินไป กรุณาลองใหม่ภายหลัง
-ti_error_no_subject: โปรดใส่หัวข้อ
+ti_error_rate_limited: "เปิดคำร้องเร็วไปหน่อย ลองใหม่ทีหลังนะ"
+ti_error_no_subject: "ใส่หัวข้อก่อนนะ"
 ti_from: โดย
 ti_header: ระบบช่วยเหลือ
 ti_id: ทิกเก็ต
@@ -1604,7 +1604,7 @@ ui_watch_missing: 'ขาด:'
 ui_watch_transport: ขนส่งมาที่นี่
 ui_watch_ready: พร้อมก่อสร้าง
 ui_message_tools: ค้นหา ตัวกรอง และการดำเนินการ
-ui_menu: เมนู
+ui_menu: "เมนู"
 ui_rank: อันดับ
 ui_queue: คิว
 ui_queue_free: ช่องว่าง
@@ -1615,7 +1615,7 @@ ui_full_in: "เต็มใน"
 ui_energy_used: "พลังงานที่ใช้"
 ui_points: คะแนน
 ui_close: ปิด
-ui_storage_full: "Storage full: production stopped"
+ui_storage_full: "คลังเต็ม: การผลิตหยุดแล้ว"
 ui_messages: ข้อความ
 ui_server_time: เวลาเซิร์ฟเวอร์
 ui_planet: ดาวเคราะห์
@@ -1661,7 +1661,7 @@ depot_err_max_stay: กองเรือจะมีเวลาตรึงก
 depot_err_deuterium: 'ดิวทีเรียมบนดาวดวงนี้ไม่พอ: ต้องการ %s'
 op_discord_hook_invalid: เว็บฮุก Discord ไม่ถูกต้อง อนุญาตเฉพาะ URL ที่ขึ้นต้นด้วย https://discord.com/api/webhooks/... เท่านั้น
 fl_push_guard: 'ถูกบล็อกการขนส่งนี้: ผู้เล่นเป้าหมายยังไม่ได้ส่งทรัพยากรมาให้ล่าสุด และมูลค่าสินค้าเกินขีดจำกัด'
-rl_too_many_requests: มีคำขอมากเกินไปในเวลาอันสั้น กรุณารอ %d วินาทีแล้วลองใหม่
+rl_too_many_requests: "คำขอเยอะเกินไปในเวลาสั้นๆ รอ %d วินาทีแล้วลองใหม่นะ"
 lm_vote: โหวต
 vt_head: โหวตให้เกม
 vt_intro: โหวตที่เว็บไซต์ด้านล่างเพื่อรับรางวัลที่ดาวเคราะห์หลักของคุณ แต่ละเว็บไซต์โหวตใหม่ได้หลังจากหมดระยะพัก
@@ -1768,7 +1768,7 @@ as_sub_first: "ครั้งแรก"
 op_notifications: "การแจ้งเตือน"
 rs_full_in: 'คลังเต็มใน'
 rs_full_now: 'เต็ม'
-fl_prepared_gone: "กองเรือนี้ไม่ได้เตรียมไว้แล้ว (หมดอายุ ถูกปล่อย หรือส่งไปแล้ว) กรุณาเริ่มใหม่"
+fl_prepared_gone: "กองเรือนี้ไม่ได้เตรียมไว้แล้ว (หมดอายุ ปล่อยแล้ว หรือส่งไปแล้ว) เริ่มใหม่นะ"
 gl_legend_activity: "ใช้งานใน 15 นาทีล่าสุด หลังจากนั้นแสดงเป็น (นาที) ถึง 60"
 st_rank_change: "การเปลี่ยนอันดับตั้งแต่การอัปเดตครั้งล่าสุด"
 st_prev_range: "100 อันดับก่อนหน้า"
@@ -1815,27 +1815,27 @@ ui_shortcuts_go_buildings: อาคาร
 ui_shortcuts_go_galaxy: กาแล็กซี
 ui_shortcuts_planets: ดาวเคราะห์ก่อนหน้า / ถัดไป
 ui_shortcuts_help: วิธีใช้นี้
-mg_not_delivered: "Not delivered to (they block messages): %s"
-al_already_member: "You are already a member of an alliance. Leave it first to found a new one."
-al_kicked: "Removed from the alliance"
-al_kicked_msg: "You have been removed from the alliance <b>%s</b>."
-al_disbanded: "Alliance disbanded"
-al_disbanded_msg: "The alliance <b>%s</b> has been disbanded. You are no longer a member."
-al_disbanded_applicant_msg: "The alliance <b>%s</b> has been disbanded, your application is void."
-al_disbanded_partner_msg: "The alliance <b>%s</b> has been disbanded. All treaties with it have ended."
-fa_no_debris: "No debris field to collect."
-fl_colonize_slot_taken: "There is already a planet at the target position."
-fl_choose_destination: "Choose destination"
-op_cant_activate_vacation_hostile: "You can't start vacation mode while hostile fleets are on their way to your planets."
-rec_staff_excluded: "Team members and banned players set no records, so your own levels can be higher."
-rec_hidden_holder: "hidden"
-rec_hidden_holder_info: "The record holder does not show their name in the records."
-rec_pending: "New record – counted at the next statistics update."
-rec_you: "You (not counted yet)"
+mg_not_delivered: "ส่งไม่ถึง (ผู้รับบล็อกข้อความ): %s"
+al_already_member: "คุณเป็นสมาชิกพันธมิตรอยู่แล้ว ออกก่อนถึงจะสร้างพันธมิตรใหม่ได้"
+al_kicked: "ถูกเตะออกจากพันธมิตรแล้ว"
+al_kicked_msg: "คุณถูกเตะออกจากพันธมิตร <b>%s</b> แล้ว"
+al_disbanded: "พันธมิตรถูกยุบแล้ว"
+al_disbanded_msg: "พันธมิตร <b>%s</b> ถูกยุบแล้ว คุณไม่ใช่สมาชิกอีกต่อไป"
+al_disbanded_applicant_msg: "พันธมิตร <b>%s</b> ถูกยุบแล้ว ใบสมัครของคุณเป็นโมฆะ"
+al_disbanded_partner_msg: "พันธมิตร <b>%s</b> ถูกยุบแล้ว สนธิสัญญาทั้งหมดกับพันธมิตรนี้สิ้นสุดลง"
+fa_no_debris: "ไม่มีทุ่งเศษซากให้เก็บ"
+fl_colonize_slot_taken: "ตำแหน่งเป้าหมายมีดาวเคราะห์อยู่แล้ว"
+fl_choose_destination: "เลือกจุดหมาย"
+op_cant_activate_vacation_hostile: "มีกองเรือศัตรูกำลังบินมาที่ดาวเคราะห์ของคุณ เปิดโหมดพักร้อนไม่ได้"
+rec_staff_excluded: "ทีมงานและผู้เล่นที่ถูกแบนไม่นับสถิติ ระดับของคุณจึงอาจสูงกว่าได้"
+rec_hidden_holder: "ซ่อนชื่อ"
+rec_hidden_holder_info: "เจ้าของสถิติเลือกที่จะไม่แสดงชื่อในสถิติ"
+rec_pending: "สถิติใหม่ – จะนับตอนอัปเดตสถิติครั้งถัดไป"
+rec_you: "คุณ (ยังไม่นับ)"
 lm_queues: "คิว"
 queues_idle: "ว่าง"
 queues_intro: "คิวก่อสร้าง อู่ต่อยาน และการวิจัยของทุกดาวและดวงจันทร์ในที่เดียว"
-chat_err_slow: "โหมดช้าเปิดอยู่: โปรดรออีก %s วินาที"
+chat_err_slow: "โหมดช้าเปิดอยู่: รออีก %s วินาทีนะ"
 chat_slow_hint: "โหมดช้า: ส่งได้หนึ่งข้อความทุก %s วินาที"
 # engagement: seasons and cosmetics
 lm_season: "ซีซัน"
@@ -1850,6 +1850,7 @@ season_score: "คะแนน"
 season_empty: "ยังไม่มีใครทำคะแนน"
 season_none: "ตอนนี้ไม่มีซีซันที่กำลังดำเนินอยู่"
 season_own: "อันดับของคุณ: %s ด้วย %s คะแนน"
+season_daily_delta: "เทียบกับสแนปชอตประจำวันครั้งก่อน: %s อันดับ, %s คะแนน"
 season_own_none: "คุณยังไม่มีคะแนนในหมวดนี้"
 season_archive: "ซีซันที่ผ่านมา"
 season_podium: "3 อันดับแรก"
@@ -2362,6 +2363,15 @@ notif_pref_queue_build: "ก่อสร้างเสร็จ"
 notif_pref_queue_research: "วิจัยเสร็จ"
 notif_pref_queue_shipyard: "คิวอู่ต่อยานเสร็จ"
 notif_pref_farm_awake: "เป้าหมายฟาร์มที่ไม่ได้ใช้งานกลับมาตื่น"
+notif_pref_pm: "ข้อความส่วนตัวใหม่"
+notif_pref_circular: "ข้อความหมู่พันธมิตร"
+notif_pref_acs_invite: "คำเชิญโจมตีร่วม ACS"
+notif_pm_title: "ข้อความส่วนตัวใหม่"
+notif_pm_body: "%s: %s"
+notif_circular_title: "ข้อความหมู่พันธมิตร"
+notif_circular_body: "%s: %s"
+notif_acs_invite_title: "คำเชิญ ACS"
+notif_acs_invite_body: "%s ชวนคุณเข้าร่วมโจมตี ACS"
 notif_farm_awake_title: "เป้าหมายฟาร์มตื่นแล้ว"
 notif_farm_awake_body: "%s ที่สอดแนมตอนไม่ได้ใช้งาน กลับมาใช้งานแล้ว"
 notif_attack_title: "กองเรือศัตรูกำลังมา"
@@ -2404,6 +2414,10 @@ chat_mute_confirm: "ปิดเสียงผู้เล่นนี้ใน
 chat_unread: "ข้อความที่ยังไม่ได้อ่าน"
 chat_new: "ข้อความใหม่จาก %s"
 chat_more: "เพิ่มเติม"
+chat_playercard: "การ์ดผู้เล่น"
+chat_send_pm: "ส่งข้อความ"
+chat_jump_latest: "ไปข้อความล่าสุด"
+chat_coord_fleet: "ส่งกองเรือไปที่"
 chat_block: "บล็อกผู้เล่น"
 chat_report: "รายงาน"
 chat_report_title: "รายงานข้อความ"
@@ -2429,172 +2443,265 @@ chat_err_limit: "รายชื่อที่บล็อกของคุณ
 chat_err_report_limit: "คุณมีรายงานที่ยังค้างอยู่มากเกินไป รอให้จัดการเสร็จก่อน"
 chat_err_session: "เซสชันหมดอายุ โหลดหน้าใหม่ด้วย"
 ui_scroll_top: "กลับไปด้านบน"
-unv_maintenance_soon: "Scheduled maintenance starts in"
-san_type_warning: "Warning"
-san_type_ban: "Ban"
-san_type_restrict_trade: "Trade restriction"
-san_type_restrict_transport: "Transport restriction"
-san_type_restrict_messages: "Message restriction"
-san_type_mute_chat: "Chat mute"
-san_cat_pushing: "Pushing"
-san_cat_multi: "Multi-accounting"
-san_cat_bashing: "Bashing"
-san_cat_bug_abuse: "Bug abuse"
-san_cat_insult: "Insults"
-san_cat_cheating: "Cheating"
-san_cat_other: "Other"
-san_no_reason: "No reason given."
-san_col_type: "Type"
-san_col_category: "Category"
-san_col_reason: "Reason"
-san_col_created: "Issued"
-san_col_until: "Until"
-san_notice_sender: "Game team"
-san_notice_subject: "Sanction: %s"
-san_notice_line_type: "Type: %s"
-san_notice_line_category: "Category: %s"
-san_notice_line_reason: "Reason: %s"
-san_notice_line_until: "Until: %s"
-san_notice_permanent: "permanent"
-san_notice_appeal: 'You can appeal against this sanction: <a href="./game/appeal/%d">open appeal</a>.'
-san_blocked_restrict_trade: "Your trading is restricted until %1$s. Reason: %2$s"
-san_blocked_restrict_transport: "Your transports to other players are restricted until %1$s. Reason: %2$s"
-san_blocked_restrict_messages: "Your private messages are restricted until %1$s. Reason: %2$s"
-san_appeal_link: "Appeal against this ban"
-san_appeal_title: "Appeal"
-san_appeal_sanction: "Sanction"
-san_appeal_intro: "Explain why you think this sanction is wrong. You can open one appeal per sanction; the game team answers here."
-san_appeal_reply_hint: "Your appeal is being handled. You can add further information below."
-san_appeal_submit: "Send appeal"
-san_appeal_closed: "This appeal has been closed."
-san_appeal_not_found: "This sanction does not exist."
-san_appeal_exists: "There already is an appeal for this sanction."
-san_appeal_subject: "Appeal: sanction #%d"
-san_appeal_sent: "Your appeal has been sent. The game team will review it."
-san_appeal_received: "Your appeal for this ban has been received and is being reviewed."
-sit_badge: "Sitting for %s - ends in %s"
-sit_blocked: "This is not possible while you sit for another player. A sitter may build, research, order ships and defence and change resource settings."
-sit_blocked_fleet: "No fleets can be sent while sitting, and a sitter's own player cannot send anything to the player he sits for."
-sit_blocked_trade: "No trade while sitting, and none between a sitter's own player and the player he sits for."
-sit_blocked_message: "While sitting, messages can only go to the owner's players, and a sitter's own player cannot write to the player he sits for."
-t0_collect_keep: "Keep per planet: %s"
-t0_rescan: "Rescan (-%s Deut)"
-t0_dismantle_confirm: "Demolish %1$s level %2$s? Duration: %3$s."
-t0_cancel_running_confirm: "Cancel %1$s level %2$s? The progress made so far is lost. The full cost is refunded."
-t0_cancel_queued_confirm: "Remove %1$s level %2$s from the queue? Nothing has been spent on it yet, so there is nothing to refund."
-t0_delete_title: "Delete account"
-t0_delete_hint: "This step affects your whole account. Once deleted, all planets, fleets and research are gone."
-t0_delete_confirm: "Really delete your account permanently? All planets, fleets and research are removed after at least 7 days. Until then you can cancel the deletion."
-nav_galaxy_recent: "Recent systems"
-nav_galaxy_free_positions: "%s free positions"
-nav_galaxy_open: "Open in galaxy"
-nav_msg_show_all_cats: "Show all categories"
-nav_msg_hide_empty_cats: "Hide empty categories"
-nav_notes_filter: "Filter by title"
-nav_notes_sort: "Sort order"
-nav_notes_sort_default: "Priority"
-nav_notes_sort_new: "Newest first"
-nav_notes_sort_old: "Oldest first"
-nav_notes_no_match: "No note matches the filter."
-nav_search_recent: "Recent searches"
-nav_search_clear: "Clear"
-ff_cargo: "Cargo"
-ff_send_again: "Send again to this target"
-ff_back_galaxy: "Back to galaxy system"
-ff_fleet_overview: "Fleet overview"
-ff_recall: "Recall"
-ff_recall_confirm: "Recall this fleet? It will turn around and fly home."
-ff_overview_recall: "Recall fleet"
-dq_afford_in: "Affordable in"
-dq_afford_never: "Not with current production"
-dq_al_delta7: "Δ 7 d"
-dq_al_share: "Share"
-dq_rank_history: "Rank history"
-dq_rank_history_aria: "Rank history of the last %d days, better rank higher"
-dq_composition_history: "Composition over time"
-dq_season_rank: "Daily rank"
-dq_season_rank_aria: "Own daily rank over %d days, better rank higher"
-dq_season_score: "Daily score"
-dq_season_score_aria: "Own daily score over %d days"
-dw_battles_title: "My battles"
-dw_battles_intro: "Combat reports you took part in over the last 8 weeks (older reports disappear with their messages). Losses are the value of the destroyed units."
-dw_battles_chart_aria: "Weekly own losses, enemy losses, loot and debris of the last 8 weeks"
-dw_battles_own: "Own losses"
-dw_battles_enemy: "Enemy losses"
-dw_battles_loot: "Loot"
-dw_battles_debris: "Debris created"
-dw_battles_week: "7 days from %s"
-dw_battles_count: "%d battles"
-dw_battles_none: "No battles in the last 8 weeks."
-dw_battles_recent: "Last battles"
-dw_battles_col_date: "Date"
-dw_battles_col_opponent: "Opponent"
-dw_battles_col_result: "Result"
-dw_battles_col_own: "Own loss"
-dw_battles_col_enemy: "Enemy loss"
-dw_battles_col_loot: "Loot"
-dw_battles_win: "Win"
-dw_battles_loss: "Loss"
-dw_battles_draw: "Draw"
-dw_battles_npc: "Expedition enemy"
-dw_expo_title: "Expeditions, last 30 days"
-dw_expo_intro: "Outcome and yield of your expeditions. Only you can see this log; it is deleted after 30 days."
-dw_expo_runs: "%d expeditions"
-dw_expo_outcome_res: "Resources found"
-dw_expo_outcome_ships: "Ships found"
-dw_expo_outcome_story: "Story"
-dw_expo_outcome_fast: "Faster return"
-dw_expo_outcome_slow: "Delayed return"
-dw_expo_outcome_nothing: "Nothing"
-dw_expo_outcome_pirates: "Pirates"
-dw_expo_outcome_aliens: "Aliens"
-dw_expo_outcome_black_hole: "Black hole"
-dw_expo_distribution_aria: "Outcome distribution of your expeditions"
-dw_expo_col_date: "Date"
-dw_expo_col_outcome: "Outcome"
-dw_expo_col_ships: "Ships"
-dw_expo_col_size: "Fleet size"
-dw_expo_size_1: "Small"
-dw_expo_size_2: "Medium"
-dw_expo_size_3: "Large"
-dw_expo_total: "Total"
-dw_expo_none: "No expedition logged yet. New expeditions appear here once they are resolved."
-dw_farm_col_yield: "Yield 30 d"
-dw_farm_yield_title: "%d raids in 30 days: loot %s, fuel %s"
-dw_farm_yield_none: "No raid on this target in the last 30 days"
-dw_battles_col_count: "Battles"
-bp_queue_cancel_confirm: "Cancel %n% × %name%? %pct% % of the cost comes back: %refund%."
-bp_density: "View"
-bp_density_cards: "Cards"
-bp_density_list: "List"
-bp_upto_all: "Build up to total"
-dv_market_my_trades: "My trades"
-dv_market_my_trades_hint: "Your completed deals of the last %d days (newest 50). The result compares what you received with what you gave at the current reference ratios."
-dv_market_role: "Deal"
-dv_market_gave: "You gave"
-dv_market_got: "You received"
-dv_market_result: "Result"
-dv_market_sold: "Sold"
-dv_market_bought: "Bought"
-dv_market_verdict_better: "Better"
-dv_market_verdict_worse: "Worse"
-dv_market_verdict_fair: "Fair"
-dv_market_no_trades: "No completed trades in this period."
-dv_res_summary: "Production summary"
-dv_res_summary_hint: "This planet, live values"
-dv_res_per_hour: "net per hour"
-dv_res_energy_surplus: "Surplus"
-dv_res_energy_deficit: "Deficit"
-dv_res_energy_even: "Balanced"
-dv_res_produced: "Produced"
-dv_res_consumed: "Consumed"
-ux_empty_events_build: "Build a metal mine"
-ux_empty_events_fleet: "Send a fleet"
-ux_empty_fleet_send: "Send a fleet"
-ux_empty_buddy_find: "Find players to add"
-ux_empty_messages_write: "Write a message"
-ux_galaxy_tools: "Legend, totals and data"
-ux_galaxy_tools_hint: "Legend, own totals, import / export"
-ux_all_good: "All good"
-dv_market_info_summary: "How the marketplace works"
-dv_market_info_body: "Left side: sale offers | Right side: asking price<br><br>&bull; Accepted offers cannot be canceled<br>&bull; Some offers cannot be accepted due to the push rule<br>&bull; The buyer pays the fuel for a purchased fleet"
+mg_expand_all: "ขยายทั้งหมด"
+mg_collapse_all: "ยุบทั้งหมด"
+mg_toggle_spy: "สลับ"
+hq_save_preset: "บันทึกพรีเซ็ต"
+hq_save_preset_title: "บันทึกจำนวนปัจจุบันเป็นพรีเซ็ต"
+hq_preset_name: "ชื่อพรีเซ็ต:"
+hq_preset_default: "พรีเซ็ต %d"
+hq_delete_preset: "ลบ %s"
+bs_load_fleet_from: "โหลดกองเรือจาก..."
+bs_select_placeholder: "-- เลือก --"
+rl_ui_filter_status: "สถานะ"
+rl_ui_unequipped: "ยังไม่ติดตั้ง"
+rl_ui_equipped_here: "ติดตั้งที่นี่"
+rl_ui_elsewhere: "ติดตั้งที่อื่น"
+rs_all_planets: "ทุกดาวเคราะห์"
+rs_all_up: "ทั้งหมด 100%"
+rs_all_down: "ทั้งหมด 0%"
+emp_collect_toggle_all: "เลือก / ยกเลิกทั้งหมด"
+bd_exceeds_storage: "เกินความจุคลัง (%s)"
+market_create_offer: "สร้างข้อเสนอ"
+market_filter_affordable: "เฉพาะที่ซื้อไหว"
+market_filter_allies: "เฉพาะพันธมิตร"
+ui_move_up: "เลื่อนขึ้น"
+ui_move_down: "เลื่อนลง"
+ph_intercept: "สกัดกั้น"
+ph_copy_timestamp: "คัดลอกเวลา %s"
+fl_speed_plan_title: "แผนความเร็ว"
+fl_speed_plan_hint: "เวลาและเชื้อเพลิงแต่ละระดับความเร็ว"
+fl_speed_plan_unaffordable: "ดิวทีเรียมไม่พอ"
+pl_points_history: "ประวัติคะแนน"
+pl_points_days: "%d วันล่าสุด"
+pl_points_change: "%s ใน %d วัน"
+pl_points_history_aria: "ประวัติคะแนน %d วันล่าสุด"
+pl_points_own: "คะแนนของคุณ"
+pl_points_composition: "องค์ประกอบคะแนนตอนนี้"
+pl_points_open_card: "เปิดการ์ดผู้เล่น"
+st_points_history: "ประวัติคะแนนของคุณ"
+ov_digest_title: "60 นาทีข้างหน้า"
+ov_digest_none: "ไม่มีอะไรจะเสร็จใน 60 นาทีข้างหน้า"
+ov_digest_building: "อาคาร"
+ov_digest_research: "วิจัย"
+ov_digest_shipyard: "อู่ต่อยาน"
+ov_digest_repair: "ซ่อมแซม"
+ov_digest_health: "สภาพจักรวรรดิ"
+ov_digest_energy: "พลังงานขาด"
+ov_digest_storage: "คลังเต็ม"
+ov_digest_builders: "คิวก่อสร้างว่าง"
+ov_digest_shipyards: "อู่ต่อยานว่าง"
+ov_digest_wreckfields: "ทุ่งซากเรือ"
+ov_digest_full_in: "เต็มในอีก"
+ov_digest_hostile: "ศัตรูถัดไป"
+ov_digest_own: "กองเรือถัดไป"
+rs_upgrade_title: "ผลตอบแทนอัปเกรดถัดไป"
+rs_upgrade_hint: "ต้นทุน เวลาก่อสร้าง การเปลี่ยนแปลงรายชั่วโมง และระยะคืนทุนของเลเวลถัดไป"
+rs_upgrade_building: "อาคาร"
+rs_upgrade_cost: "ต้นทุน"
+rs_upgrade_time: "เวลา"
+rs_upgrade_delta: "เปลี่ยนแปลง"
+rs_upgrade_payback: "คืนทุน"
+rs_upgrade_unaffordable: "ซื้อไม่ไหว"
+rs_upgrade_no_delta: "ไม่มีการเพิ่มทรัพยากร"
+ov_points_history: "ประวัติคะแนน"
+ov_open_interactive_chart: "เปิดกราฟแบบอินเทอร์แอกทีฟ"
+al_points_history: "ประวัติคะแนนพันธมิตร"
+al_points_history_hint: "แสดงตัวอย่างเฉพาะสมาชิกที่ใหญ่ที่สุด เปิดกราฟอินเทอร์แอกทีฟดูรายละเอียด"
+al_open_interactive_chart: "เปิดกราฟอินเทอร์แอกทีฟ"
+al_points_7d: "เปลี่ยนแปลง 7 วัน"
+al_points_share: "ส่วนแบ่ง"
+gl_memo_title: "เปลี่ยนแปลงตั้งแต่ซิงก์ครั้งล่าสุด"
+gl_memo_hint: "เทียบกับสแนปชอตที่บันทึกไว้ล่าสุดของระบบนี้ในเครื่อง"
+gl_memo_new: "เพิ่ม %s: %s"
+gl_memo_gone: "หายไป %s"
+gl_memo_moon: "%s ดวงจันทร์เปลี่ยน"
+gl_memo_owner: "%s เจ้าของ: %s"
+gl_memo_alliance: "%s พันธมิตร: %s"
+gl_memo_status: "%s สถานะ: %s"
+gl_memo_none: "ไม่มีการเปลี่ยนแปลงตั้งแต่สแนปชอตที่บันทึกไว้"
+market_insights: "ข้อมูลเชิงลึกข้อเสนอ"
+market_offer_counts: "ข้อเสนอที่เปิดอยู่ตามทรัพยากร"
+market_offered_short: "ขาย"
+market_wanted_short: "ต้องการ"
+market_quality_hint: "มูลค่าข้อเสนอเทียบกับทรัพยากรที่ขอ ตามอัตราอ้างอิงปัจจุบัน"
+market_recent_ratios: "อัตราแลกเปลี่ยนล่าสุด"
+market_recent_ratios_hint: "การค้าทรัพยากร 12 ครั้งล่าสุด ความสูงแท่งเทียบกับอัตราสูงสุดในช่วงนั้น"
+as_summary: "สรุปกิจกรรม"
+as_summary_activity: "ยานและการป้องกัน"
+as_summary_built_ships: "ยานที่สร้าง"
+as_summary_built_defense: "การป้องกันที่สร้าง"
+as_summary_lost_ships: "ยานที่เสีย"
+as_summary_repaired_ships: "ยานที่ซ่อม"
+as_summary_top_expo: "ผลสำรวจยอดนิยม"
+as_summary_empty: "ยังไม่มีบันทึกกิจกรรม"
+as_loading: "กำลังโหลด..."
+unv_maintenance_soon: "การบำรุงรักษาตามกำหนดเริ่มใน"
+san_type_warning: "คำเตือน"
+san_type_ban: "แบน"
+san_type_restrict_trade: "จำกัดการค้า"
+san_type_restrict_transport: "จำกัดการขนส่ง"
+san_type_restrict_messages: "จำกัดข้อความ"
+san_type_mute_chat: "ปิดปากในแชท"
+san_cat_pushing: "ป้อนทรัพยากร"
+san_cat_multi: "หลายบัญชี"
+san_cat_bashing: "โจมตีซ้ำ"
+san_cat_bug_abuse: "ใช้บั๊ก"
+san_cat_insult: "ดูหมิ่น"
+san_cat_cheating: "โกง"
+san_cat_other: "อื่นๆ"
+san_no_reason: "ไม่ได้ระบุเหตุผล"
+san_col_type: "ประเภท"
+san_col_category: "หมวด"
+san_col_reason: "เหตุผล"
+san_col_created: "ออกเมื่อ"
+san_col_until: "ถึง"
+san_notice_sender: "ทีมเกม"
+san_notice_subject: "บทลงโทษ: %s"
+san_notice_line_type: "ประเภท: %s"
+san_notice_line_category: "หมวด: %s"
+san_notice_line_reason: "เหตุผล: %s"
+san_notice_line_until: "ถึง: %s"
+san_notice_permanent: "ถาวร"
+san_notice_appeal: "คุณอุทธรณ์บทลงโทษนี้ได้: <a href=\"./game/appeal/%d\">เปิดอุทธรณ์</a>"
+san_blocked_restrict_trade: "การค้าของคุณถูกจำกัดจนถึง %1$s เหตุผล: %2$s"
+san_blocked_restrict_transport: "การขนส่งไปยังผู้เล่นอื่นของคุณถูกจำกัดจนถึง %1$s เหตุผล: %2$s"
+san_blocked_restrict_messages: "ข้อความส่วนตัวของคุณถูกจำกัดจนถึง %1$s เหตุผล: %2$s"
+san_appeal_link: "อุทธรณ์การแบนนี้"
+san_appeal_title: "อุทธรณ์"
+san_appeal_sanction: "บทลงโทษ"
+san_appeal_intro: "อธิบายว่าทำไมคุณคิดว่าบทลงโทษนี้ไม่ถูกต้อง อุทธรณ์ได้บทลงโทษละหนึ่งครั้ง ทีมเกมจะตอบที่นี่"
+san_appeal_reply_hint: "อุทธรณ์ของคุณกำลังถูกตรวจสอบ เพิ่มข้อมูลด้านล่างได้"
+san_appeal_submit: "ส่งอุทธรณ์"
+san_appeal_closed: "อุทธรณ์นี้ถูกปิดแล้ว"
+san_appeal_not_found: "ไม่มีบทลงโทษนี้"
+san_appeal_exists: "มีอุทธรณ์สำหรับบทลงโทษนี้อยู่แล้ว"
+san_appeal_subject: "อุทธรณ์: บทลงโทษ #%d"
+san_appeal_sent: "ส่งอุทธรณ์แล้ว ทีมเกมจะตรวจสอบ"
+san_appeal_received: "ได้รับอุทธรณ์การแบนของคุณแล้ว กำลังตรวจสอบ"
+sit_badge: "กำลังฝากบัญชี %s - เหลืออีก %s"
+sit_blocked: "ทำแบบนี้ไม่ได้ระหว่างฝากบัญชีให้คนอื่น ผู้รับฝากสร้างอาคาร วิจัย สั่งยานกับสิ่งป้องกัน และปรับการตั้งค่าทรัพยากรได้"
+sit_blocked_fleet: "ระหว่างฝากบัญชีส่งกองเรือไม่ได้ และผู้เล่นของผู้รับฝากส่งอะไรไปให้ผู้เล่นที่ถูกฝากก็ไม่ได้"
+sit_blocked_trade: "ระหว่างฝากบัญชีค้าไม่ได้ และระหว่างผู้เล่นของผู้รับฝากกับผู้เล่นที่ถูกฝากก็ไม่ได้"
+sit_blocked_message: "ระหว่างฝากบัญชีส่งข้อความได้เฉพาะถึงผู้เล่นของเจ้าของบัญชี และผู้เล่นของผู้รับฝากเขียนถึงผู้เล่นที่ถูกฝากไม่ได้"
+t0_collect_keep: "เก็บไว้ต่อดาวเคราะห์: %s"
+t0_rescan: "สแกนใหม่ (-%s ดิวทีเรียม)"
+t0_dismantle_confirm: "รื้อ %1$s เลเวล %2$s? ใช้เวลา: %3$s"
+t0_cancel_running_confirm: "ยกเลิก %1$s เลเวล %2$s? ความคืบหน้าที่ทำไว้จะหายไป ค่าใช้จ่ายคืนเต็มจำนวน"
+t0_cancel_queued_confirm: "เอา %1$s เลเวล %2$s ออกจากคิว? ยังไม่ได้ใช้ทรัพยากรอะไร จึงไม่มีอะไรต้องคืน"
+t0_delete_title: "ลบบัญชี"
+t0_delete_hint: "ขั้นนี้กระทบทั้งบัญชีของคุณ พอลบแล้ว ดาวเคราะห์ กองเรือ และงานวิจัยทั้งหมดจะหายไป"
+t0_delete_confirm: "ลบบัญชีถาวรจริงๆ ใช่ไหม? ดาวเคราะห์ กองเรือ และงานวิจัยทั้งหมดจะถูกลบหลังอย่างน้อย 7 วัน จนถึงตอนนั้นคุณยกเลิกการลบได้"
+nav_galaxy_recent: "ระบบที่เพิ่งดู"
+nav_galaxy_free_positions: "ตำแหน่งว่าง %s แห่ง"
+nav_galaxy_open: "เปิดในกาแล็กซี"
+nav_msg_show_all_cats: "แสดงทุกหมวด"
+nav_msg_hide_empty_cats: "ซ่อนหมวดที่ว่าง"
+nav_notes_filter: "กรองตามชื่อ"
+nav_notes_sort: "เรียงลำดับ"
+nav_notes_sort_default: "ความสำคัญ"
+nav_notes_sort_new: "ใหม่สุดก่อน"
+nav_notes_sort_old: "เก่าสุดก่อน"
+nav_notes_no_match: "ไม่มีโน้ตที่ตรงกับตัวกรอง"
+nav_search_recent: "ค้นหาล่าสุด"
+nav_search_clear: "ล้าง"
+ff_cargo: "สินค้า"
+ff_send_again: "ส่งไปเป้านี้อีกครั้ง"
+ff_back_galaxy: "กลับไปหน้ากาแล็กซี"
+ff_fleet_overview: "ภาพรวมกองเรือ"
+ff_recall: "เรียกกลับ"
+ff_recall_confirm: "เรียกกองเรือนี้กลับ? มันจะกลับลำบินกลับบ้าน"
+ff_overview_recall: "เรียกกองเรือกลับ"
+dq_afford_in: "ซื้อไหวในอีก"
+dq_afford_never: "ยังซื้อไม่ไหวด้วยการผลิตตอนนี้"
+dq_al_delta7: "Δ 7 วัน"
+dq_al_share: "ส่วนแบ่ง"
+dq_rank_history: "ประวัติอันดับ"
+dq_rank_history_aria: "ประวัติอันดับ %d วันล่าสุด อันดับดีอยู่สูงกว่า"
+dq_composition_history: "องค์ประกอบตามเวลา"
+dq_season_rank: "อันดับรายวัน"
+dq_season_rank_aria: "อันดับรายวันของตัวเองใน %d วัน อันดับดีอยู่สูงกว่า"
+dq_season_score: "คะแนนรายวัน"
+dq_season_score_aria: "คะแนนรายวันของตัวเองใน %d วัน"
+dw_battles_title: "การรบของฉัน"
+dw_battles_intro: "รายงานการรบที่คุณเข้าร่วมในช่วง 8 สัปดาห์ล่าสุด (รายงานเก่าจะหายไปพร้อมข้อความ) ความเสียหายคิดเป็นมูลค่าของหน่วยที่ถูกทำลาย"
+dw_battles_chart_aria: "ความเสียหายฝั่งเรา ฝั่งศัตรู ของที่ปล้นได้ และซากที่เกิดขึ้นรายสัปดาห์ใน 8 สัปดาห์ล่าสุด"
+dw_battles_own: "ฝั่งเราเสีย"
+dw_battles_enemy: "ฝั่งศัตรูเสีย"
+dw_battles_loot: "ของที่ปล้นได้"
+dw_battles_debris: "ซากที่発生"
+dw_battles_week: "7 วันตั้งแต่ %s"
+dw_battles_count: "%d การรบ"
+dw_battles_none: "ไม่มีการรบใน 8 สัปดาห์ล่าสุด"
+dw_battles_recent: "การรบล่าสุด"
+dw_battles_col_date: "วันที่"
+dw_battles_col_opponent: "คู่ต่อสู้"
+dw_battles_col_result: "ผล"
+dw_battles_col_own: "ฝั่งเราเสีย"
+dw_battles_col_enemy: "ฝั่งศัตรูเสีย"
+dw_battles_col_loot: "ของที่ปล้นได้"
+dw_battles_win: "ชนะ"
+dw_battles_loss: "แพ้"
+dw_battles_draw: "เสมอ"
+dw_battles_npc: "ศัตรูจากการสำรวจ"
+dw_expo_title: "การสำรวจ 30 วันล่าสุด"
+dw_expo_intro: "ผลและของที่ได้จากการสำรวจของคุณ มีแค่คุณที่เห็นบันทึกนี้ และจะถูกลบหลัง 30 วัน"
+dw_expo_runs: "%d ครั้งสำรวจ"
+dw_expo_outcome_res: "พบทรัพยากร"
+dw_expo_outcome_ships: "พบยาน"
+dw_expo_outcome_story: "เรื่องราว"
+dw_expo_outcome_fast: "กลับเร็วกว่าเดิม"
+dw_expo_outcome_slow: "กลับช้ากว่าเดิม"
+dw_expo_outcome_nothing: "ไม่ได้อะไรเลย"
+dw_expo_outcome_pirates: "โจรสลัด"
+dw_expo_outcome_aliens: "เอเลี่ยน"
+dw_expo_outcome_black_hole: "หลุมดำ"
+dw_expo_distribution_aria: "การกระจายผลการสำรวจของคุณ"
+dw_expo_col_date: "วันที่"
+dw_expo_col_outcome: "ผล"
+dw_expo_col_ships: "ยาน"
+dw_expo_col_size: "ขนาดกองเรือ"
+dw_expo_size_1: "เล็ก"
+dw_expo_size_2: "กลาง"
+dw_expo_size_3: "ใหญ่"
+dw_expo_total: "รวม"
+dw_expo_none: "ยังไม่มีบันทึกการสำรวจ การสำรวจใหม่จะโผล่ที่นี่หลังจบผล"
+dw_farm_col_yield: "ผลได้ 30 วัน"
+dw_farm_yield_title: "ปล้น %d ครั้งใน 30 วัน: ของที่ได้ %s, เชื้อเพลิง %s"
+dw_farm_yield_none: "ไม่ได้ปล้นเป้านี้ใน 30 วันล่าสุด"
+dw_battles_col_count: "การรบ"
+bp_queue_cancel_confirm: "ยกเลิก %n% × %name%? ได้คืน %pct% ของต้นทุน: %refund%"
+bp_density: "มุมมอง"
+bp_density_cards: "การ์ด"
+bp_density_list: "รายการ"
+bp_upto_all: "สร้างจนครบทั้งหมด"
+dv_market_my_trades: "การค้าของฉัน"
+dv_market_my_trades_hint: "ดีลที่คุณทำเสร็จใน %d วันล่าสุด (ใหม่สุด 50 รายการ) ผลลัพธ์เทียบสิ่งที่คุณได้กับสิ่งที่คุณให้ตามอัตราอ้างอิงปัจจุบัน"
+dv_market_role: "ดีล"
+dv_market_gave: "คุณให้"
+dv_market_got: "คุณได้"
+dv_market_result: "ผลลัพธ์"
+dv_market_sold: "ขายแล้ว"
+dv_market_bought: "ซื้อแล้ว"
+dv_market_verdict_better: "คุ้ม"
+dv_market_verdict_worse: "ขาดทุน"
+dv_market_verdict_fair: "พอดี"
+dv_market_no_trades: "ไม่มีดีลที่เสร็จในช่วงนี้"
+dv_res_summary: "สรุปการผลิต"
+dv_res_summary_hint: "ดาวเคราะห์นี้ ค่าปัจจุบัน"
+dv_res_per_hour: "สุทธิต่อชั่วโมง"
+dv_res_energy_surplus: "เกิน"
+dv_res_energy_deficit: "ขาด"
+dv_res_energy_even: "พอดี"
+dv_res_produced: "ผลิต"
+dv_res_consumed: "ใช้ไป"
+ux_empty_events_build: "สร้างเหมืองโลหะ"
+ux_empty_events_fleet: "ส่งกองเรือ"
+ux_empty_fleet_send: "ส่งกองเรือ"
+ux_empty_buddy_find: "หาเพื่อนมาเพิ่ม"
+ux_empty_messages_write: "เขียนข้อความ"
+ux_galaxy_tools: "สัญลักษณ์ ยอดรวม และข้อมูล"
+ux_galaxy_tools_hint: "สัญลักษณ์ ยอดรวมของตัวเอง นำเข้า / ส่งออก"
+ux_all_good: "ทุกอย่างโอเค"
+dv_market_info_summary: "ตลาดทำงานยังไง"
+dv_market_info_body: "ซ้าย: ข้อเสนอขาย | ขวา: ราคาที่ขอ<br><br>&bull; ข้อเสนอที่ตกลงแล้วยกเลิกไม่ได้<br>&bull; บางข้อเสนอรับไม่ได้เพราะกฎ pushing<br>&bull; ผู้ซื้อจ่ายเชื้อเพลิงสำหรับกองเรือที่ซื้อ"

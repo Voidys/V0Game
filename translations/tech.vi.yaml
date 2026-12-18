@@ -219,7 +219,7 @@ shortNames:
   '215': Tuần dương chiến đấu
   '216': Mặt Trăng Đen
   '217': Vận tải chiến đấu
-  '218': Avatar
+  '218': "Hóa thân"
   '219': Tái chế chiến đấu
   '220': Cự Thép
   '221': Lưỡi Bão
@@ -230,7 +230,7 @@ shortNames:
   '226': Vận tải chiến đấu khổng lồ
   '227': Tàu tái chế tối ưu
   '228': Tàu tái chế Omega
-  '229': Viper
+  '229': "Rắn độc"
   '230': Tàu đánh chặn
   '231': Behemoth
   '232': Titan Hư Không
@@ -310,7 +310,7 @@ tech:
   '215': Tuần dương chiến đấu
   '216': Mặt Trăng Đen
   '217': Vận tải chiến đấu
-  '218': Avatar
+  '218': "Hóa thân"
   '219': Tái chế chiến đấu
   '220': Cự Thép
   '221': Lưỡi Bão
@@ -321,7 +321,7 @@ tech:
   '226': Vận tải chiến đấu khổng lồ
   '227': Tàu tái chế tối ưu
   '228': Tàu tái chế Omega
-  '229': Viper
+  '229': "Rắn độc"
   '230': Tàu đánh chặn
   '231': Behemoth
   '232': Titan Hư Không

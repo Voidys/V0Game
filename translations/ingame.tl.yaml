@@ -1,13 +1,13 @@
 Account: Account
 Achievement_names:
   '1': Walang tulog at badtrip
-  '2': Perpetual motion
+  '2': "Walang tigil na galaw"
   '3': Karapat-dapat
   '4': Ano pang silbi ngayon?
   '5': Dahil kaya ko
-  '6': Minimum wage
-  '7': French Revolution
-  '8': Lasing na pag-save
+  '6': "Sahod na sakto lang"
+  '7': "Rebolusyong Pranses"
+  '8': "Lasing pa ring nag-save"
   '9': Hindi iyan buwan
   '10': Larong holen
   '11': TheLegend27
@@ -16,22 +16,22 @@ Achievement_names:
   '14': Sumpa ni Slippy
   '15': May LF pa ba tayo?
   '16': Pre, nasaan ang DF ko?!
-  '17': Overlord Defense!
-  '18': Frankfurt Central Station
+  '17': "Depensa ng Overlord!"
+  '18': "Gitnang Estasyon ng Frankfurt"
   '19': Makapal na balat 1
   '20': Makapal na balat 2
   '21': Makapal na balat 3
   '22': Makapal na balat 4
   '23': Makapal na balat 5
-  '24': Imma firin' mah laz0r
+  '24': "Puputukan ko na ang laz0r ko!"
   '25': Paglabag sa GDPR
   '26': Lahat para sa Achievements
-  '27': Big Brain Time
+  '27': "Oras ng Malaking Utak"
   '28': Alternatibong gameplay
-  '29': Communist Manifesto
-  '30': This is Sparta
+  '29': "Manifesto ng mga Komunista"
+  '30': "Sparta ito!"
   '31': Bakasyon na!
-  '32': Buccaneer!
+  '32': "Bukanero!"
   '33': Kaya kong tumigil kung gusto ko!
   '34': Nasa menu
   '35': Hindi iyan maganda!
@@ -39,29 +39,29 @@ Achievement_names:
   '37': Hindi ako ganoong klaseng babae
   '38': Cornag at Offz
   '39': Ang kahulugan ng buhay
-  '40': Columbus
+  '40': "Columbus"
   '41': Mapagbigay sa fleet slot
   '42': At least nakapasok ako sa Battle Hall
   '43': Nakapikit ang mata
   '44': Nangyayari sa lahat
-  '45': Locksmith
+  '45': "Seruhista"
   '46': Purong galit!
-  '47': Jack the Ripper
-  '48': Rip the Jacker
+  '47': "Jack the Ripper"
+  '48': "Rip ang Jacker"
   '49': Team Rocket, lumipad na naman
-  '50': Oopsie
+  '50': "Ay, sorry"
   '51': Walang pera para mag-browse
-  '52': Megalomania
-  '53': Einstein
+  '52': "Baliw sa kapangyarihan"
+  '53': "Einstein"
   '54': Manigong Bagong Taon!
   '55': Buhay na alamat
-  '56': 'Warp drive'
+  '56': "Warp drive"
   '57': 'Taga-mapa ng mga bituin'
   '58': 'Maraming alam'
   '59': 'Inhinyero ng lahat'
   '60': 'Ipon-ipon'
   '61': 'Sumasamba sa araw'
-  '62': 'Full house'
+  '62': "Puno ang bahay"
   '63': 'Magsasaka ng silo'
   '64': 'Imperyo ng minahan'
   '65': 'Teacher''s pet'
@@ -77,23 +77,23 @@ Achievement_names:
   '75': 'Janitor ng kalawakan'
   '76': 'Maninisid ng mga wasak'
   '77': 'Kagalang-galang'
-  '78': 'Wanted'
-  '79': 'Team player'
+  '78': "Hinahanap"
+  '79': "Miyembro ng team"
   '80': 'Nakita ko na lahat'
   '81': 'Matandang mandaragat'
   '82': 'Mangangaso ng alien'
   '83': 'Taga-hanap ng kayamanan'
   '84': 'Malayong biyahe'
-  '85': 'Leap day'
+  '85': "Araw ng leap"
   '86': 'Biyernes 13'
-  '87': 'High noon'
+  '87': "Tanghaling tapat"
   '88': 'Malaking tour'
-  '89': 'Graduate'
-  '90': 'Diplomat'
+  '89': "Nagtapos"
+  '90': "Diplomata"
   '91': 'Tagatala'
   '92': 'Kaibigan sa sulat'
   '93': 'Emperador ng galaxy'
-  '94': 'Armada'
+  '94': "Armada"
   '95': 'Panginoon ng kolonya'
   '96': 'Kumpletista'
 Achievement_text:
@@ -290,7 +290,7 @@ Advanced_Stats:
   stolen_metal: Metal na ninakaw
   used_fuel: Fuel na nagamit
   wons: Panalo
-advancedStats: Advanced Stats
+advancedStats: "Advanced na Stats"
 al_acept_request: Tanggapin
 al_actions: Mga Aksyon
 al_all_players: Lahat ng manlalaro
@@ -303,7 +303,7 @@ al_alliance_min_points: Kailangan mo ng hindi bababa sa %d puntos para mag-apply
 al_alliance_search: Maghanap ng mga Alliance
 al_ally_info_members: Mga Miyembro
 al_ally_info_name: Pangalan
-al_ally_info_tag: Tag
+al_ally_info_tag: "Tag"
 al_ally_information: Impormasyon ng alliance
 al_already_exists: May alliance nang tinatawag na <b>%s</b>. Pumili ng ibang pangalan.
 al_apply_accepted: Tinanggap ang application.
@@ -377,12 +377,12 @@ al_diplo_withdraw_confirm: Bawiin ang request ng pact na ito?
 al_diplo_withdraw_mes: Binawi ang request ng pact (%s) sa pagitan ng mga alliance na <b>%s</b> at <b>%s</b>.
 al_disolve_alliance: Buwagin ang alliance
 al_dlte: Burahin
-al_estate: Online
+al_estate: "Naka-online"
 al_find_alliances: Maghanap ng mga Alliance
 al_find_no_alliances: Walang nakitang alliance. Subukan ang ibang hanap.
 al_find_submit: Hanapin
 al_find_text: Hanapin ang
-al_founder_rank_text: Founder
+al_founder_rank_text: "Tagapagtatag"
 al_go_out_no: Hindi
 al_go_out_yes: Oo
 al_has_accepted: '</b> ay tinanggap ang application mo!<br>Mensahe: <br>'
@@ -405,7 +405,7 @@ al_make_submit: Gumawa
 al_manage_alliance: Pamahalaan ang Alliance
 al_manage_diplo: Diplomasya
 al_manage_founder_rank: Rank ng lider
-al_manage_image: Banner image
+al_manage_image: "Larawan ng banner"
 al_manage_members: Mga Miyembro
 al_manage_options: Mga Opsyon
 al_manage_ranks: Mga Rank
@@ -421,9 +421,9 @@ al_chat_slowmode_300: "5 minuto"
 al_manage_requests: Mga Application
 al_member: Pangalan
 al_member_since: Sumali
-al_memberlist_min: min
-al_memberlist_off: Offline
-al_memberlist_on: Online
+al_memberlist_min: "min"
+al_memberlist_off: "Naka-offline"
+al_memberlist_on: "Naka-online"
 al_message: Mensahe
 al_name: Palitan ang pangalan ng alliance
 al_name_required: Maglagay ng pangalan ng alliance.
@@ -441,7 +441,7 @@ al_num: ID
 al_ok: OK
 al_outside_text: Pampublikong deskripsyon
 al_points: Puntos
-al_position: Rank
+al_position: "Ranggo"
 al_rank: Rank mo
 al_rank_desc:
   ADMIN: Puwedeng mamahala ng alliance
@@ -459,11 +459,11 @@ al_rank_desc:
   TARGETS: "Puwedeng mamahala ng mga target"
   ACTIVITY: "Nakikita ang activity ng mga miyembro"
   WIKI: "Puwedeng mag-edit ng alliance notes"
-al_rank_diplo: Diplomat
+al_rank_diplo: "Diplomat"
 al_rank_name: Pangalan
 al_receiver: Tatanggap
 al_reply_to_request: Sumagot
-al_request: Application
+al_request: "Aplikasyon"
 al_request_confirmation_message: Naipadala ang application!<br> Makakatanggap ka ng mensahe kapag tinanggap o tinanggihan ito.
 al_request_date: Petsa ng application
 al_request_deleted: Binawi ang application mo na sumali sa alliance na <b>%s</b>.<br> Puwede ka nang magpadala ng bagong application o gumawa ng sarili mong alliance.
@@ -471,7 +471,7 @@ al_request_from: Request para sa <b>%s</b>
 al_request_last_onlinetime: Huling aktibidad
 al_request_list: Listahan ng request
 al_request_register_time: Nagparehistro
-al_request_text: Application form
+al_request_text: "Form ng aplikasyon"
 al_request_wait_message: Nakabinbin pa rin ang application mo na sumali sa <b>%s</b>.<br> Maghintay ng sagot, o bawiin ito at mag-apply sa iba.
 al_requests: Mga Request
 al_requests_allowed: Bukas
@@ -494,7 +494,7 @@ al_users_list_main: 'Mga pangunahing miyembro (kabuuan: %d) - %s'
 al_users_list_wing: 'Mga miyembro ng wing (kabuuan: %d) - %s'
 al_view_diplo: Ipakita ang diplomasya
 al_view_stats: Ipakita ang battle stats
-al_web_site: Homepage
+al_web_site: "Website"
 al_web_text: Website ng alliance
 al_write_request: Mag-apply na sumali sa alliance na <b>%s</b>
 al_you_was_acceted: 'Natanggap ka sa '
@@ -503,7 +503,7 @@ al_your_ally: Alliance mo
 al_your_request_title: Application mo
 banned_message: 'Na-ban ka. <!--discord_url-->Kung sa tingin mo ay pagkakamali ito, mag-message sa amin sa Discord: <a href="{discord_url}">{discord_url}</a><!--/discord_url-->'
 bd_actual_production: 'Kasalukuyang produksyon:'
-bd_available: 'Available: '
+bd_available: "Magagamit: "
 bd_build: Itayo
 bd_build_next_level: 'I-upgrade '
 bd_build_ships: Itayo
@@ -518,10 +518,10 @@ bd_deploy: I-deploy
 bd_deployable: 'Tapos na ang repair! Awtomatikong deployment sa loob ng:'
 bd_destroy_time: Tagal
 bd_dismantle: Gibain
-bd_jump_gate_action: Jump
-bd_lvl: Level
+bd_jump_gate_action: "Mag-jump"
+bd_lvl: "Level"
 bd_max_builds: 'Puno na ang queue mo: hanggang %d order lang.'
-bd_max_ships: max
+bd_max_ships: "max"
 bd_max_ships_long: Pinakamaraming unit na puwedeng itayo
 bd_max_ships_repair: Pinakamaraming unit na mababawi
 bd_maxlevel: Naabot na ang max level
@@ -564,7 +564,7 @@ bn_players_banned_list: Listahan ng mga na-ban na manlalaro
 bn_reason: Dahilan
 bn_until: Hanggang
 bn_writemail: Sumulat kay %s
-bs_acs_slot: ACS slot
+bs_acs_slot: "ACS slot"
 bs_add_acs_slot: Magdagdag ng ACS slot
 bs_atter: Umaatake
 bs_cancel: I-reset
@@ -578,7 +578,7 @@ bs_load_no_input: Walang inilagay na share code
 bs_reset: I-reset
 bs_send: Kalkulahin
 bs_share: Ibahagi
-bs_share_code: Share code
+bs_share_code: "Share code"
 bs_share_copy_fail: Nabigo ang pagkopya
 bs_share_copy_prompt: 'Kopyahin nang mano-mano ang share code:'
 bs_share_error: Hindi nagawa ang share code
@@ -601,14 +601,14 @@ bu_connected: Konektado
 bu_coords: Mga Coordinate
 bu_decline: Tanggihan
 bu_delete: Burahin
-bu_disconnected: Offline
-bu_minutes: ' min'
+bu_disconnected: "Naka-offline"
+bu_minutes: " min"
 bu_my_requests: Mga request ko
 bu_new_request_body: Hello %s,<br>gusto ni %s na maging kaibigan mo!
 bu_new_request_title: Bagong friend request
 bu_no_buddys: Wala ka pang kaibigan. Magpadala ng request mula sa profile ng isang manlalaro!
 bu_no_request: Walang request.
-bu_online: Online
+bu_online: "Naka-online"
 bu_partners: Mga Partner
 bu_player: Manlalaro
 bu_player_not_exist: Walang ganoong manlalaro.
@@ -677,7 +677,7 @@ fa_strong_player: Masyadong malakas ang manlalaro
 fa_vacation_mode: Nasa vacation mode ang manlalaro
 fa_vacation_mode_current: Nasa vacation mode ka
 fa_week_player: Masyadong mahina ang manlalaro
-fcm_info: Info
+fcm_info: "Info"
 fcm_mainplanet: Pangunahing Planeta
 fcm_moon: Buwan
 fcm_planet: Planeta
@@ -693,7 +693,7 @@ fl_acs_change_name: Maglagay ng bagong pangalan
 fl_acs_invitation_message: ' ay inimbitahan sa ACS.'
 fl_acs_invitation_title: ACS
 fl_acs_newname_alphanum: Titik at numero lang ang puwede sa pangalan ng ACS
-fl_acs_title: Alliance attack
+fl_acs_title: "Atake ng alliance"
 fl_add_to_attack: ' ay idinagdag sa atake.'
 fl_admin_attack: Hindi puwedeng atakihin ang mga admin.
 fl_all_resources: Lahat ng resource
@@ -713,15 +713,15 @@ fl_daily_cap_reached: Naabot na ang araw-araw na limit na %1$d na fleet. Magre-r
 fl_daily_attack_cap_reached: Naabot na ang araw-araw na limit na %1$d na atake. Magre-reset ito sa loob ng %2$dh %3$dmin.
 fl_beginning: Pinagmulan
 fl_blocked: ' ay hindi tumatanggap ng imbitasyon.'
-fl_acs_full: 'The combat group is full, no more players can be invited.'
-fl_bonus: Bonus
+fl_acs_full: "Puno na ang combat group, wala nang puwedeng i-invite na manlalaro."
+fl_bonus: "Bonus"
 fl_bonus_attack: Armas
-fl_bonus_defensive: Armor
+fl_bonus_defensive: "Armor"
 fl_bonus_shield: Kalasag
 fl_cargo_capacity: Kapasidad ng cargo
 fl_colonize_confirm: May higit sa isa ka nang planeta sa system na ito. Nakakaakit ng malalakas na manlalaro ang masisikip na system. Mag-colonize pa rin?
 fl_continue: Magpatuloy
-fl_debris_shortcut: (DF)
+fl_debris_shortcut: "(DF)"
 fl_departure: Pag-alis
 fl_destiny: Destinasyon
 fl_distance: Distansya
@@ -749,7 +749,7 @@ fl_fuel_consumption: Konsumo ng deuterium
 fl_hold_confirm_outlaw: Ang pag-hold sa %s ay gagawin kang outlaw sa loob ng 7 araw.
 fl_hold_max_fleets: Masyado nang maraming fleet ang papunta sa mga coordinate na ito, kaya hindi naipadala ang fleet mo.
 fl_hold_max_user: Naabot na ang maximum na bilang ng mga depensor, kaya hindi naipadala ang fleet mo.
-fl_hold_time: Hold time
+fl_hold_time: "Tagal ng hold"
 fl_hold_time_not_exists: Pumili ng valid na hold time.
 fl_hours: Oras
 fl_in_vacation_player: Nasa vacation mode ang manlalaro
@@ -758,14 +758,14 @@ fl_invalid_mission: Hindi posible ang mission na iyan dito.
 fl_invalid_target: Hindi valid ang target na iyan.
 fl_invite_members: Mag-imbita ng mga miyembro
 fl_market_type: Uri ng market
-fl_max: max
-fl_max_speed: Max Speed
+fl_max: "max"
+fl_max_speed: "Max speed"
 fl_members_invited: Naimbitahan
-fl_mission: Mission
+fl_mission: "Misyon"
 fl_modify_sac_name: Pangalan ng ACS
 fl_moon_shortcut: (B)
-fl_mt_fleet: Fleet market
-fl_mt_resources: Resource market
+fl_mt_fleet: "Fleet market"
+fl_mt_resources: "Resource market"
 fl_my_planets: Mga planeta ko
 fl_new_mission_title: 'Bagong mission: Pumili ng fleet'
 fl_no_colony: Walang kolonya
@@ -788,7 +788,7 @@ fl_number: ID
 fl_objective: Matatapos sa
 fl_only_planets_colonizable: Mga planeta lang ang puwedeng i-colonize.
 fl_onway: Papunta
-fl_order: Order
+fl_order: "Order"
 fl_own_planet_error: May nagkamali. Piliin ulit ang planetang pagmumulan ng fleet.
 fl_planet_shortcut: (P)
 fl_planets: Mga Planeta
@@ -801,7 +801,7 @@ fl_resources: I-load ang resource
 fl_resources_left: Available na kapasidad
 fl_return_time: Oras ng pagbalik
 fl_returning: Pabalik
-fl_sac_of_fleet: ACS fleet
+fl_sac_of_fleet: "Fleet ng ACS"
 fl_select_all_ships: Lahat ng barko
 fl_selected_resources: Mga napiling resource
 fl_send_back: Pabalikin
@@ -830,7 +830,7 @@ fl_transfer_alert_message: 'Babala!
 
   Ililipat ang fleet mo sa ibang manlalaro!'
 fl_vacation_mode_active: Aktibo ang vacation mode
-fl_visibility: Visibility
+fl_visibility: "Visibility"
 fl_visibility_all: Lahat
 fl_visibility_alliance: Alliance, mga partner sa pact at mga buddy
 fl_visibility_no_enemies: Lahat maliban sa mga kaaway
@@ -841,7 +841,7 @@ fm_add_filter: Magdagdag ng ship filter
 fm_all: Lahat
 fm_civil: Sibilyan
 fm_engines: Mga Makina
-fm_imperial: Imperial
+fm_imperial: "Imperial"
 fm_military: Militar
 fm_mining: Pagmimina
 fm_other: Iba pa
@@ -854,12 +854,12 @@ ft_charge: Rate ng merchant
 ft_count: Bilang
 ft_empty: Walang laman
 ft_head: Mga merchant fleet
-ft_max: max
+ft_max: "max"
 ft_total: Kabuuan
 general_colors: Pangkalahatang mga kulay
 gl_actions: Mga Aksyon
 gl_activity: (*)
-gl_activity_inactive: (%d min)
+gl_activity_inactive: "(%d min)"
 gl_all_defenses: Lahat ng depensa
 gl_alliance: Alliance
 gl_alliance_page: Page ng Alliance
@@ -868,17 +868,17 @@ gl_avaible_missiles: Mga Available na Missile
 gl_avaible_recyclers: Mga Recycler
 gl_avaible_spyprobes: Mga Spy Probe
 gl_banned: Na-ban / Suspendido
-gl_buddy_request: Friend request
+gl_buddy_request: "Friend request"
 gl_colonizable: Puwedeng i-colonize
-gl_debris_field: Debris Field
-gl_diameter: Diameter
+gl_debris_field: "Debris field"
+gl_diameter: "Diyametro"
 gl_features: Mga Katangian
 gl_fleets: Mga Fleet Slot
 gl_galaxy: Galaxy
 gl_in_the_rank: Manlalarong %s, rank %d
 gl_inactive_seven: 7 araw na inactive
 gl_inactive_twentyeight: 28 araw na inactive
-gl_legend: Legend
+gl_legend: "Paliwanag"
 gl_member: '%d Miyembro'
 gl_member_add: '%d Miyembro'
 gl_missil_flytime: Oras bago tumama
@@ -891,8 +891,8 @@ gl_no_deuterium_to_view_galaxy: Kulang ang deuterium para makita ang galaxy!
 gl_no_spy_report: Wala pang spy report para sa planetang ito.
 gl_not_colonizable: Hindi puwedeng i-colonize!
 gl_objective: Pangunahing Layunin
-gl_out_space: Deep space
-gl_phalanx: Phalanx
+gl_out_space: "Malalim na kalawakan"
+gl_phalanx: "Phalanx"
 gl_planet: Planeta
 gl_planet_destroyed: Nawasak ang planeta
 gl_player: Manlalaro
@@ -901,7 +901,7 @@ gl_playercard: Profile ng manlalaro
 gl_populed_planets: '%d populated na planeta'
 gl_pos: Pos.
 gl_resources: Mga Resource
-gl_see_on_stats: Stats
+gl_see_on_stats: "Stats"
 gl_short_ban: B
 gl_short_inactive: i
 gl_short_long_inactive: I
@@ -909,13 +909,13 @@ gl_short_newbie: N
 gl_short_strong: S
 gl_short_vacation: VM
 gl_show: Ipakita ang system
-gl_show_spy_report: Spy report
-gl_solar_system: System
+gl_show_spy_report: "Spy report"
+gl_solar_system: "System"
 gl_spy: Pag-espiya
-gl_spy_report_fresh: Spy report (< %dh)
+gl_spy_report_fresh: "Spy report (< %dh)"
 gl_spy_report_none: Walang spy report
-gl_spy_report_old: Spy report (> %dh)
-gl_spy_report_recent: Spy report (< %dh)
+gl_spy_report_old: "Spy report (> %dh)"
+gl_spy_report_recent: "Spy report (< %dh)"
 gl_strong_player: Malakas na manlalaro
 gl_sync: I-save ang data
 gl_sync_export_csv: I-export ang CSV
@@ -925,39 +925,39 @@ gl_sync_reset: I-reset ang data
 gl_temperature: Temperatura
 gl_to: hanggang
 gl_trade_space: Marketplace
-gl_vacation: Vacation mode
+gl_vacation: "Vacation mode"
 gl_week_player: Mahinang manlalaro
-honor_rank: Honor rank
-honor_rank_low_1: Bandit Emperor
-honor_rank_low_10: King of the Bandits
-honor_rank_low_20: Bandit Lord
-honor_rank_low_30: Bandit
-honor_rank_top_1: God Emperor
-honor_rank_top_10: Grand Emperor
-honor_rank_top_20: Emperor
-honor_rank_top_30: Starlord
+honor_rank: "Honor rank"
+honor_rank_low_1: "Emperador ng mga Bandido"
+honor_rank_low_10: "Hari ng mga Bandido"
+honor_rank_low_20: "Panginoon ng mga Bandido"
+honor_rank_low_30: "Bandido"
+honor_rank_top_1: "Diyos na Emperador"
+honor_rank_top_10: "Dakilang Emperador"
+honor_rank_top_20: "Emperador"
+honor_rank_top_30: "Panginoon ng mga Bituin"
 honorable_fights: Mga marangal na laban
 honorpoints: Honor points
 in_attack_pt: Lakas ng Atake
-in_base_speed: Base Speed
+in_base_speed: "Base na bilis"
 in_capacity: Kapasidad ng Cargo
 in_consumption: Konsumo ng Fuel
 in_destroy: Wasakin
-in_difference: Diff
+in_difference: "Diff"
 in_engine: Makina
 in_jump_gate_already_used: 'Nagcha-charge ang jump gate. Handa sa loob ng: '
 in_jump_gate_doesnt_have_one: Wala kang ibang jump gate na mapupuntahan.
 in_jump_gate_done: 'Matagumpay ang jump! Handa ulit ang jump gate sa loob ng: %s'
 in_jump_gate_error_data: Hindi valid ang mga coordinate ng jump!
 in_jump_gate_finish_moon: Destinasyon
-in_jump_gate_jump: Jump
+in_jump_gate_jump: "Jump"
 in_jump_gate_no_target: Walang available na target ng jump.
 in_jump_gate_not_ready_target: 'Nagcha-charge pa ang gate ng destinasyon. Handa sa loob ng '
 in_jump_gate_select_ships: 'Jump gate: pumili ng mga barko'
 in_jump_gate_start_moon: Pinagmulan
 in_jump_gate_wait_time: 'Posible ang susunod na jump sa loob ng:'
 in_level: Level
-in_missilesamount: Available
+in_missilesamount: "Magagamit"
 in_missilestype: Uri ng missile
 in_prod_p_hour: Kada oras
 in_rf_again: Rapidfire laban sa
@@ -965,16 +965,16 @@ in_rf_explanation: 'Rapid Fire: Sa bawat combat round, puwedeng magpaputok nang 
 in_rf_from: Rapidfire mula sa
 in_shield_pt: Lakas ng Kalasag
 in_storage: Imbakan
-in_struct_pt: Structural Integrity
+in_struct_pt: "Integridad ng istruktura"
 kontakt: Hi!<br>Ipinapakita ng page na ito ang mga taong nagpapatakbo, nagmo-moderate at nagde-develop ng proyektong ito.<br>May mga tanong o problema? Makipag-ugnayan sa amin.<br><br><!--discord_url-->Para sa mas magandang palitan namin at ng ibang manlalaro, nagpapatakbo kami ng Discord server. Makikita mo ito <a href="{discord_url}">dito</a> o sa menu.<br>Doon mo makikita ang pinakabagong balita at ang pinakamagagandang meme mula sa mga alliance ng universe.<br>Magtanong tungkol sa game mechanics at ibahagi ang mga ideya mo para sa hinaharap ng laro.<br><br><!--/discord_url-->Siyempre, sinasagot din namin ang mga tanong mo sa laro.<br>Pakitandaan na libangan lang namin ang paglalaro, kaya maaaring abutin ng ilang araw ang mga sagot.<br>
-lm_administration: Administration
+lm_administration: "Administrasyon"
 lm_alliance: Alliance
 lm_banned: Na-ban
 lm_battlesim: Simulator
 lm_buddylist: Mga Kaibigan
 lm_buildings: Mga Gusali
-lm_changelog: Changelog
-lm_dataPrivacy: Data Privacy
+lm_changelog: "Changelog"
+lm_dataPrivacy: "Patakaran sa privacy"
 lm_defenses: Mga Depensa
 lm_empire: Imperyo
 lm_faq: FAQ
@@ -982,9 +982,9 @@ lm_faq_wiki: "FAQ / Wiki"
 faq_help: "Tulong para sa paksang ito"
 faq_learn_more: "Alamin pa"
 lm_fleet: Fleet
-lm_fleettrader: Fleet Trader
+lm_fleettrader: "Fleet Trader"
 lm_galaxy: Galaxy
-lm_info: Info
+lm_info: "Info"
 lm_logout: Mag-logout
 lm_marketplace: Marketplace
 lm_messages: Mga Mensahe
@@ -993,14 +993,14 @@ lm_options: Mga Opsyon
 lm_overview: Overview
 lm_playercard: Profile ng Manlalaro
 lm_records: Mga Record
-lm_repairdock: Repair dock
+lm_repairdock: "Repair dock"
 lm_research: Research
 lm_resources: Mga Resource
 lm_rules: Mga Patakaran
 lm_search: Maghanap
 lm_shipshard: Hangar
-lm_statistics: Statistics
-lm_support: Support
+lm_statistics: "Estadistika"
+lm_support: "Support"
 lm_technology: Mga Teknolohiya
 lm_topkb: Battle Hall
 lo_continue: I-click para magpatuloy.
@@ -1065,7 +1065,7 @@ market_p_msg_too_far: Masyadong malayo ang alok na ito, mas matagal ang biyahe k
 market_p_msg_sent: Naipadala ang %s Light Cargo, %s Heavy Cargo
 market_p_msg_wrong_resource_type: Humihingi ang alok na ito ng hindi valid na resource.
 market_p_offer_type: Uri ng alok
-market_p_ratio: Ratio
+market_p_ratio: "Ratio"
 market_p_submit: Bilhin na!
 market_not_enough_stock: "Walang sapat na resources ang planetang ito para sa alok na ito."
 market_p_to_duration: Biyahe papunta
@@ -1101,7 +1101,7 @@ mg_no_subject: Walang paksa
 mg_no_user: Walang nakitang manlalaro
 mg_overview: Pamamahala ng Mensahe
 mg_open_all: Laging buksan ang kategoryang "Lahat ng mensahe"
-mg_page: Page
+mg_page: "Pahina"
 mg_read_all: Markahang nabasa na ang lahat ng mensahe
 mg_read_marked: Markahang nabasa na ang mga napiling mensahe
 mg_read_type_all: Markahang nabasa na ang lahat ng mensahe sa uri na ito
@@ -1129,7 +1129,7 @@ mg_type:
   '998': Mga Paborito
   '999': Maghanap ng mga mensahe
 negativ: Negatibo
-neutral: Neutral
+neutral: "Neutral"
 neutral_fights: Mga neutral na laban
 noob_interface: Naka-on ang beginner interface. Ito ay pinasimpleng bersyon ng laro para sa mabilis at madaling pagsisimula, at nabubuksan ang mga menu habang tinatapos mo ang tutorial. Puwede mo itong i-off anumang oras sa mga opsyon.
 nt_back: Bumalik
@@ -1143,10 +1143,10 @@ nt_important: Mataas
 nt_no_text: Walang teksto
 nt_limit_reached: Naabot mo na ang pinakamataas na bilang ng mga tala (%1$d). Magbura muna ng mga lumang tala.
 nt_no_title: Walang pamagat
-nt_normal: Normal
+nt_normal: "Normal"
 nt_note: Tala
 nt_notes: Mga Tala
-nt_priority: Priority
+nt_priority: "Priority"
 nt_reset: I-reset
 nt_save: I-save
 nt_size_note: Laki
@@ -1171,10 +1171,10 @@ op_change_mail_exist: Ginagamit na ang email address na %s.
 op_change_name_exist: May gumagamit na ng username na %s.
 op_change_name_pro_week: Isang beses lang kada 7 araw ang pagpalit ng username!
 op_collapse_spy_reports: Ipakitang naka-collapse bilang default ang mga spy report
-op_decimal_separator: Decimal separator
+op_decimal_separator: "Decimal separator"
 op_dlte_account: Burahin ang account
 op_dlte_account_descrip: Ganap na mabubura ang account mo pagkatapos ng hindi bababa sa 7 araw. Nakadepende ang eksaktong oras kung kailan tatakbo ang deletion job, kaya maaaring abutin ng ilang araw pa. Puwede mong kanselahin ang pagbura hangga't hindi pa ito naisasagawa, ibig sabihin hangga't makakapag-log in ka pa sa account.
-op_email_adress: Email address
+op_email_adress: "Email address"
 op_enable_planet_styles: Ipakita ang mga holo effect sa mga planetang mayroon nito
 op_end_vacation_mode: I-deactivate ang vacation mode
 op_galaxy_settings: Galaxy
@@ -1189,7 +1189,7 @@ op_missing_requirements_opacity: Gawing malabo ang mga item na kulang ang requir
 op_missing_resources_opacity: Gawing malabo ang mga item na hindi mo kayang bilhin
 op_need_pass_mail: Ilagay ang password mo para mapalitan ang email address mo.
 op_new_pass: Bagong password (min. 8 character)
-op_noob_interface: Beginner interface
+op_noob_interface: "Interface para sa baguhan"
 op_not_vaild_mail: Mukhang hindi valid ang email address na iyan.
 op_old_pass: Kasalukuyang password
 op_options_changed: Na-save ang mga setting.
@@ -1200,11 +1200,11 @@ op_options_vacation_activated: Naka-on ang vacation mode. Mag-enjoy sa pahinga m
 op_options_vacation_deactivated: Naka-off ang vacation mode. Welcome back!
 op_repeat_new_pass: Bagong password (ulitin)
 op_save_changes: I-save ang mga pagbabago
-op_shortcut: Shortcut
+op_shortcut: "Shortcut"
 op_show: Tingnan
 op_show_all_buildable_elements: Ipakita rin ang mga item na kulang ang requirement
 op_show_message_category: Dumiretso sa katugmang kategorya ng mensahe
-op_skin_example: Theme
+op_skin_example: "Tema"
 op_sort_abc: Alpabetikal
 op_sort_down: Pababa
 op_sort_kind: Pagkakasunod-sunod
@@ -1215,18 +1215,18 @@ op_sort_up: Pataas
 op_spy: Pag-espiya
 op_spy_probes_number: Mga Spy Probe kada mission
 op_spy_probes_number_descrip: Bilang ng mga probe na ipinapadala mula sa Galaxy view.
-op_spy_report: Spy report
+op_spy_report: "Spy report"
 op_spy_report_fresh_time: Sariwang spy report (berdeng tuldok), hanggang
 op_spy_report_fresh_time_tooltip: Ang mga spy report na mas bago sa ibinigay na bilang ng oras ay may berdeng tuldok sa galaxy view.
 op_spy_report_recent_time: Kamakailang spy report (dilaw na tuldok), hanggang
 op_spy_report_recent_time_tooltip: Ang mga spy report na mas bago sa ibinigay na bilang ng oras ay may dilaw na tuldok; ang mas luma ay may pulang tuldok.
 op_spy_report_time_invalid: Hindi valid ang mga oras ng spy report. Dapat hindi bababa sa 1 oras ang parehong halaga, at dapat mas mataas ang recent na halaga kaysa sa fresh na halaga.
 op_stop_dlte_account: Kanselahin ang pagbura ng account
-op_timezone: Time zone
+op_timezone: "Time zone"
 op_user_data: Datos ng user
 op_user_name_no_alphanumeric: Titik at numero lang ang puwede sa username mo!
-op_username: Username
-op_vacation_delete_mode: Danger Zone
+op_username: "Username"
+op_vacation_delete_mode: "Sona ng panganib"
 op_vacation_mode_active_message: 'Hindi madi-deactivate ang vacation mode hanggang: '
 op_write_message: Sumulat ng mensahe
 other: Iba pa
@@ -1238,7 +1238,7 @@ ov_checknews_show: Ipakita ang balita
 ov_closed: Sarado ang universe na ito sa ngayon!
 ov_delete_planet: Burahin ang planeta
 ov_developed_fields: Mga field na ginamit
-ov_diameter: Diameter
+ov_diameter: "Diyametro"
 ov_distance_unit: km
 ov_events: Mga Event
 ov_fields: Mga Field
@@ -1297,16 +1297,16 @@ pl_etc: 'Atbp '
 pl_fightdraw: Tabla
 pl_fightlose: Talo
 pl_fights: Mga Laban
-pl_fightstats: Fight Stats
+pl_fightstats: "Stats ng laban"
 pl_fightwon: Panalo
 pl_fleet: Fleet
 pl_fprocent: Porsyento
-pl_homeplanet: Home planet
+pl_homeplanet: "Home planet"
 pl_message: Mensahe
-pl_name: Username
+pl_name: "Username"
 pl_overview: Profile ng Manlalaro
 pl_points: Puntos
-pl_range: Rank
+pl_range: "Ranggo"
 pl_tech: Research
 pl_total: Kabuuan
 pl_totalfight: Kabuuang laban
@@ -1324,7 +1324,7 @@ rebuild_proteciton_link: I-deactivate ito nang maaga rito.
 rebuild_proteciton_mode: Nasa rebuilding protection ang account mo, na maaaring magprotekta sa iyo mula sa mga atake.
 rec_count: Dami
 rec_last_update_on: 'Huling update noong '
-rec_level: Level
+rec_level: "Level"
 rec_players: Manlalaro
 rec_time: Petsa/Oras
 recordsOptIn: Ipakita ang mga record mo sa lahat ng manlalaro
@@ -1333,7 +1333,7 @@ rs_amount: Dami
 rs_basic_income: Batayang Produksyon
 rs_calculate: I-save ang mga pagbabago
 rs_daily: Araw-araw na Produksyon
-rs_lvl: Level
+rs_lvl: "Level"
 rs_production_on_planet: Mga resource na nagawa sa "%s"
 rs_ramp_up: 'Gawing 100% lahat'
 rs_ress_bonus: Bonus (mula sa Research)
@@ -1345,7 +1345,7 @@ rs_weekly: Lingguhang Produksyon
 sh_alliance: Alliance
 sh_alliance_name: Pangalan ng Alliance
 sh_alliance_tag: Tag ng Alliance
-sh_buddy_request: Friend request
+sh_buddy_request: "Friend request"
 sh_coords: Posisyon
 sh_loading: (Naglo-load ...)
 sh_members: Mga Miyembro
@@ -1354,10 +1354,10 @@ sh_planet: Planeta
 sh_planet_name: Pangalan ng Planeta
 sh_player_name: Pangalan ng Manlalaro
 sh_points: Puntos
-sh_position: Rank
+sh_position: "Ranggo"
 sh_search: Hanapin
 sh_search_in_the_universe: Hanapin sa Universe
-sh_tag: Tag
+sh_tag: "Tag"
 sh_write_message: Pribadong Mensahe
 spec_mail_inactive_title: '%s - Paalala'
 spytech_playercard:
@@ -1368,17 +1368,17 @@ st_alliance: Alliance
 st_buildings: Mga Gusali
 st_defenses: Mga Depensa
 st_fleets: Fleet
-st_honor: Honor points
+st_honor: "Honor points"
 st_in_the_positions: sa mga rank
 st_members: Mga Miyembro
 st_per: ayon sa
 st_per_member: Kada Miyembro
 st_player: Manlalaro
 st_points: Puntos
-st_position: Rank
+st_position: "Ranggo"
 st_researh: Research
 st_show: Ipakita
-st_statistics: Statistics
+st_statistics: "Estadistika"
 st_units: Mga Unit
 st_updated: Na-update
 st_write_message: Pribadong Mensahe
@@ -1434,12 +1434,12 @@ stb_mid_ress: Katamtamang resource (mas mababa sa)
 stb_mid_ress_tooltip: Kung mas kaunti ang resource ng planeta kaysa sa halagang ito, minamarkahan ng light orange (katamtaman) ang spy report.
 stb_small_time: Kaunting resource kada segundo (mas mababa sa)
 stb_small_time_tooltip: Ang pinakamataas na posibleng kita ng resource kada segundo, naka-round sa dalawang decimal place. Ang ratio na mas mababa sa halagang ito ay itinuturing na masama (light red).
-stb_title: Scavengers Toolbox
+stb_title: "Toolbox ng mga Scavenger"
 sys_back: Bumalik
-sys_buildlist: Build queue
+sys_buildlist: "Pila ng build"
 sys_buildlist_fail: Nabigo ang pagtatayo
 sys_catchup: 'Bonus sa gastos at oras ng pagtatayo: %01.2f'
-sys_catchup_short: 'Bonus: %01.2f'
+sys_catchup_short: "Bonus: %01.2f"
 sys_catchup_tooltip: 'Catch-up bonus: mas maikling oras at mas mababang gastos, batay sa record level ng gusali/research na ito'
 sys_closed_game: 'Sarado muna ang laro:'
 sys_forward: Susunod
@@ -1447,12 +1447,12 @@ sys_game_is_setup: <h1>Tapos na ang pagrehistro!</h1><br><p>Inihahanda namin ang
 sys_module_inactive: Hindi aktibo ang module na ito
 sys_nomore_level: Wala kang %s na magigiba.
 sys_notenough_money: 'Kulang ang resource sa %s <a href="./game/buildings?cp=%d&amp;re=0">[%d:%d:%d]</a> para itayo ang %s. <br>Meron ka: %s %s, %s %s at %s %s. <br>Nagkakahalaga ito ng: %s %s, %s %s at %s %s.'
-sys_refferal_from: System
+sys_refferal_from: "System"
 sys_refferal_text: Ang manlalarong %s, na na-recruit mo, ay umabot sa %s puntos.
 sys_refferal_title: Bonus ng Manlalaro %s
-sys_techlist: Research queue
+sys_techlist: "Pila ng research"
 team: Ang team
-teamRole: Role
+teamRole: "Role"
 ti_admin_close: Sarado na ang ticket!
 ti_admin_open: Binuksan ang ticket!
 ti_answer: Tumugon
@@ -1468,7 +1468,7 @@ ti_error_too_many_open: May %d bukas ka nang ticket. Maghintay munang may magsar
 ti_error_rate_limited: Masyado kang mabilis magbukas ng ticket. Subukan ulit mamaya.
 ti_error_no_subject: Maglagay ng paksa.
 ti_from: ni
-ti_header: Support system
+ti_header: "Sistema ng suporta"
 ti_id: Ticket
 ti_message: Mensahe
 ti_msgtime: Oras ng pagpost ng mensahe
@@ -1478,7 +1478,7 @@ ti_open: Buksan ang Ticket
 ti_overview: Bumalik
 ti_read: Ticket na babasahin
 ti_responded: 'Sinagot ang ticket noong '
-ti_status: Status
+ti_status: "Status"
 ti_status_answer: Sagot
 ti_status_closed: Sarado
 ti_status_open: Bukas
@@ -1490,18 +1490,18 @@ tkb_datum: Petsa
 tkb_day: araw
 tkb_diplomacy: Diplomasya
 tkb_exclude: ibukod
-tkb_galaxy: Galaxy
+tkb_galaxy: "Galaxy"
 tkb_gewinner: <b>-Panalo-</b>
 tkb_gratz: 'Binabati ng buong team ang top 100 '
-tkb_legende: '<b>Legend: </b>'
+tkb_legende: "<b>Paliwanag: </b>"
 tkb_memorial: Mga Memorial
 tkb_month: buwan
 tkb_only: lang
 tkb_owners: Mga kasaling user
-tkb_platz: Rank
+tkb_platz: "Ranggo"
 tkb_self: "Aking mga laban"
 tkb_timeframe: Yugto ng panahon
-tkb_top: Battle Hall
+tkb_top: "Battle Hall"
 tkb_units: Mga Unit
 tkb_verlierer: <b>-Talo-</b>
 tkb_week: linggo
@@ -1511,31 +1511,31 @@ tn_vacation_mode_kick: '<br><br>TANDAAN: Awtomatikong nadi-deactivate ang vacati
 tn_vacation_mode_until: Nasa vacation mode ang account mo hanggang %s man lang.
 tr_exchange_done: Tapos na ang trade!
 tr_exchange_error: Hindi valid o hindi sapat ang dami ng resource
-tt_lvl: 'Level '
+tt_lvl: "Level"
 tt_lv_short: Lv
 tt_requirements: Mga Requirement
 tt_unlocks: Binubuksan
 tt_status_owned: Naitayo
-tt_status_available: Available
+tt_status_available: "Magagamit"
 tt_status_locked: Naka-lock
 tt_hint: Mag-hover o pumili ng teknolohiya para masubaybayan ang mga requirement nito (sa itaas) at ang mga binubuksan nito (sa ibaba). I-click para i-pin, Esc para i-clear.
 tt_foreign: Kailangan ng kategoryang ito, pero kabilang sa iba
 tt_none: wala
-tt_graph: Technology tree
+tt_graph: "Tech tree"
 type_mission_1: Atake
 type_mission_1_foreign: Dayuhang atake
 type_mission_1_own: Sariling atake
-type_mission_2: Alliance Attack
+type_mission_2: "Atake ng alliance"
 type_mission_2_foreign: Dayuhang ACS attack fleet
 type_mission_2_friend: Friendly na ACS attack fleet
 type_mission_2_own: Sariling ACS attack fleet
-type_mission_3: Transport
+type_mission_3: "Transport"
 type_mission_3_foreign: Dayuhang transport
 type_mission_3_own: Sariling transport
-type_mission_4: Deploy
+type_mission_4: "Deploy"
 type_mission_4_foreign: Dayuhang deployment
 type_mission_4_own: Sariling deployment
-type_mission_5: Hold
+type_mission_5: "Hold"
 type_mission_5_foreign: Dayuhang pag-hold
 type_mission_5_own: Sariling pag-hold
 type_mission_6: Espiya
@@ -1554,13 +1554,13 @@ type_mission_9_own: Sariling pagwasak
 type_mission_10: Atake ng missile
 type_mission_10_foreign: Dayuhang atake ng missile
 type_mission_10_own: Sariling atake ng missile
-type_mission_15: Expedition
+type_mission_15: "Expedition"
 type_mission_15_foreign: Dayuhang expedition
 type_mission_15_own: Sariling expedition
-type_mission_16: Trade
+type_mission_16: "Trade"
 type_mission_16_foreign: Dayuhang marketplace fleet
 type_mission_16_own: Sariling marketplace fleet
-type_mission_17: Transfer
+type_mission_17: "Transfer"
 type_mission_17_foreign: Dayuhang transfer
 type_mission_17_own: Sariling transfer
 type_mission_20: Atake
@@ -1569,7 +1569,7 @@ type_mission_22: Mag-recycle
 type_mission_return_foreign: Dayuhang pagbalik
 type_mission_return_own: Sariling pagbalik
 type_planet_1: Planeta
-type_planet_2: Debris Field
+type_planet_2: "Debris field"
 type_planet_3: Buwan
 type_planet_4: Base ng pirata
 type_planet_short_1: P
@@ -1577,13 +1577,13 @@ type_planet_short_2: D
 type_planet_short_3: B
 type_planet_short_4: Bp
 user_level_0: Manlalaro
-user_level_1: Moderator
-user_level_2: Operator
-user_level_3: Administrator
+user_level_1: "Moderator"
+user_level_2: "Operator"
+user_level_3: "Administrator"
 whenbuildable: Maitatayo sa loob ng
 write_message: Sumulat ng mensahe
 fl_cargo_options: Mga opsyon sa cargo
-fl_cargo_preset: Preset
+fl_cargo_preset: "Preset"
 fl_cargo_needed: kailangan
 fl_cargo_select: piliin
 fl_cargo_current_planet: Kasalukuyang planeta
@@ -1595,8 +1595,8 @@ ui_watch_transport: Ihatid dito
 ui_watch_ready: Handa nang itayo
 ui_message_tools: Paghahanap, mga filter at aksyon
 ui_menu: Menu
-ui_rank: Rank
-ui_queue: Queue
+ui_rank: "Ranggo"
+ui_queue: "Queue"
 ui_queue_free: libreng slot
 ui_planet_prev: "Nakaraang planeta"
 ui_planet_next: "Susunod na planeta"
@@ -1605,15 +1605,15 @@ ui_full_in: "Puno sa"
 ui_energy_used: "Nagamit na enerhiya"
 ui_points: Puntos
 ui_close: Isara
-ui_storage_full: "Storage full: production stopped"
+ui_storage_full: "Puno ang storage: huminto ang produksyon"
 ui_messages: Mga Mensahe
 ui_server_time: Oras ng server
 ui_planet: Planeta
 ui_nav_empire: Imperyo
-ui_nav_universe: Universe
-ui_nav_community: Community
+ui_nav_universe: "Universe"
+ui_nav_community: "Komunidad"
 ui_nav_help: Tulong
-ui_nav_personal: Personal
+ui_nav_personal: "Personal"
 ui_nav_rankings: 'Mga Ranggo'
 ui_nav_sections: 'Mga Seksyon'
 ui_user_menu: 'Menu ng account'
@@ -1622,14 +1622,14 @@ mg_action: Aksyon
 mg_message_type: Uri ng mensahe
 mg_to: Para kay
 tkb_unentschieden: <b>-Tabla-</b>
-source_code: Source code
+source_code: "Source code"
 teamMemberName: Pangalan
-teamMemberContact: Contact
+teamMemberContact: "Contact"
 teamMemberAbout: Tungkol
 teamEmpty: Wala pang naidagdag na miyembro ng team.
-lm_board: Board
+lm_board: "Board"
 bd_depot_action: Suplayan ang mga fleet
-depot_title: Alliance Depot
+depot_title: "Alliance Depot"
 depot_intro: Dito mo masusuplayan ang mga friendly na fleet na nakatigil sa planetang ito. Pinahahaba ng bawat suplay ang pananatili nila nang 1 hanggang %s oras (ang level ng depot mo) at gumagastos ng deuterium mula sa planetang ito. Hindi puwedeng lumampas sa %s oras ang natitirang pananatili ng isang fleet.
 depot_deuterium_stock: Deuterium sa planetang ito
 depot_empty: Walang friendly na fleet na nakatigil sa planetang ito.
@@ -1652,15 +1652,15 @@ depot_err_deuterium: 'Kulang ang deuterium sa planetang ito: kailangan ng %s.'
 op_discord_hook_invalid: Hindi wasto ang Discord webhook. Tanging https://discord.com/api/webhooks/... na URL lang ang pinapayagan.
 fl_push_guard: 'Hinarang ang transport na ito: hindi nagpadala kamakailan ng resources ang target na manlalaro at lampas sa limit ang halaga ng cargo.'
 rl_too_many_requests: Sobrang dami ng request sa maikling panahon. Maghintay ng %d segundo at subukan ulit.
-lm_vote: Vote
+lm_vote: "Vote"
 vt_head: Mag-vote para sa laro
 vt_intro: Mag-vote sa mga site sa ibaba at makakuha ng reward sa main planeta mo. Puwedeng i-vote ulit ang bawat site pagkatapos ng cooldown nito.
-vt_site: Site
-vt_reward: Reward
-vt_status: Status
+vt_site: "Site"
+vt_reward: "Reward"
+vt_status: "Status"
 vt_ready: Handa
 vt_wait: Sa susunod pa sa loob ng %d h %d min
-vt_button: Vote
+vt_button: "Vote"
 vt_none: Walang vote site sa ngayon.
 vt_postback_hint: Darating ang reward pagkatapos kumpirmahin ng site ang vote mo.
 vt_notice_rewarded: Salamat sa pag-vote! Idinagdag na ang reward sa main planeta mo.
@@ -1786,12 +1786,12 @@ shell_attack_fleet: Fleet
 shell_attack_details: Mga detalye
 shell_attack_hide: Itago ang babala
 shell_tagline: Open-source na space strategy sa iyong browser.
-shell_footer: Footer
+shell_footer: "Footer"
 shell_footer_game: Laro
 shell_footer_community: Komunidad
-shell_footer_legal: Legal
+shell_footer_legal: "Legal"
 shell_footer_credits: 'binuo mula sa gawa ng maraming open-source na proyekto'
-shell_imprint: Imprint
+shell_imprint: "Imprint"
 ui_palette_placeholder: Mga pahina, planeta, coordinates (hal. 1:42:8)…
 ui_palette_empty: Walang tugma
 ui_palette_pages: Mga pahina
@@ -1805,23 +1805,23 @@ ui_shortcuts_go_buildings: Mga Gusali
 ui_shortcuts_go_galaxy: Galaxy
 ui_shortcuts_planets: Nakaraan / susunod na planeta
 ui_shortcuts_help: Itong tulong
-mg_not_delivered: "Not delivered to (they block messages): %s"
-al_already_member: "You are already a member of an alliance. Leave it first to found a new one."
-al_kicked: "Removed from the alliance"
-al_kicked_msg: "You have been removed from the alliance <b>%s</b>."
-al_disbanded: "Alliance disbanded"
-al_disbanded_msg: "The alliance <b>%s</b> has been disbanded. You are no longer a member."
-al_disbanded_applicant_msg: "The alliance <b>%s</b> has been disbanded, your application is void."
-al_disbanded_partner_msg: "The alliance <b>%s</b> has been disbanded. All treaties with it have ended."
-fa_no_debris: "No debris field to collect."
-fl_colonize_slot_taken: "There is already a planet at the target position."
-fl_choose_destination: "Choose destination"
-op_cant_activate_vacation_hostile: "You can't start vacation mode while hostile fleets are on their way to your planets."
-rec_staff_excluded: "Team members and banned players set no records, so your own levels can be higher."
-rec_hidden_holder: "hidden"
-rec_hidden_holder_info: "The record holder does not show their name in the records."
-rec_pending: "New record – counted at the next statistics update."
-rec_you: "You (not counted yet)"
+mg_not_delivered: "Hindi naipadala (naka-block ang mensahe): %s"
+al_already_member: "Myembro ka na ng isang alliance. Umalis muna bago magtatag ng bago."
+al_kicked: "Inalis sa alliance"
+al_kicked_msg: "Inalis ka na sa alliance <b>%s</b>."
+al_disbanded: "Nabuwag ang alliance"
+al_disbanded_msg: "Nabuwag na ang alliance <b>%s</b>. Hindi ka na miyembro."
+al_disbanded_applicant_msg: "Nabuwag na ang alliance <b>%s</b>, wala nang bisa ang aplikasyon mo."
+al_disbanded_partner_msg: "Nabuwag na ang alliance <b>%s</b>. Natapos na lahat ng kasunduan dito."
+fa_no_debris: "Walang debris field na makokolekta."
+fl_colonize_slot_taken: "May planeta na sa target na posisyon."
+fl_choose_destination: "Pumili ng destinasyon"
+op_cant_activate_vacation_hostile: "Hindi ka puwedeng mag-vacation mode habang may hostile na fleet na papunta sa mga planeta mo."
+rec_staff_excluded: "Hindi nagtatakda ng record ang staff at mga na-ban na manlalaro, kaya mas mataas pa ang level mo."
+rec_hidden_holder: "nakatago"
+rec_hidden_holder_info: "Hindi ipinapakita ng record holder ang pangalan niya sa mga record."
+rec_pending: "Bagong record – isasama sa susunod na update ng estadistika."
+rec_you: "Ikaw (hindi pa kasama)"
 lm_queues: "Mga queue"
 queues_idle: "Walang laman"
 queues_intro: "Mga queue ng konstruksiyon, shipyard at research ng lahat ng planeta at buwan sa isang tingin."
@@ -1840,9 +1840,10 @@ season_score: "Puntos"
 season_empty: "Wala pang nakakakuha ng puntos."
 season_none: "Walang season na tumatakbo ngayon."
 season_own: "Ang ranggo mo: %s na may %s na puntos."
+season_daily_delta: "Mula sa huling daily snapshot: %s puwesto, %s puntos."
 season_own_none: "Wala ka pang puntos sa kategoryang ito."
 season_archive: "Mga nakaraang season"
-season_podium: "Nangungunang 3"
+season_podium: "Top 3"
 season_sender: "Season ranking"
 season_msg_subject: "Natapos ang Season %s"
 season_msg_text: "Tapos na ang Season %s. Sa kategoryang %s, ikaw ay pumuwesto sa #%s na may %s na puntos at nakatanggap ng badge."
@@ -2086,20 +2087,20 @@ rl_stat_research_time: "Oras ng pananaliksik"
 rl_stat_storage: "Storage"
 rl_stat_fuel: "Paggamit ng fuel"
 rl_stat_expedition: "Mga nahanap sa expedition"
-rl_slot_core: "Core Resonator"
+rl_slot_core: "Resonador ng ubod"
 rl_slot_lattice: "Fusion Lattice"
 rl_slot_assembler: "Nano-Assembler"
 rl_slot_vault: "Gravitic Vault"
-rl_rarity_common: "Common"
-rl_rarity_uncommon: "Uncommon"
-rl_rarity_rare: "Rare"
-rl_rarity_epic: "Epic"
-rl_set_deepcore: "Deep Core"
-rl_set_prism: "Prism Choir"
-rl_set_leviathan: "Leviathan Tide"
+rl_rarity_common: "Karaniwan"
+rl_rarity_uncommon: "Hindi karaniwan"
+rl_rarity_rare: "Bihira"
+rl_rarity_epic: "Epiko"
+rl_set_deepcore: "Malalim na ubod"
+rl_set_prism: "Koro ng Prisma"
+rl_set_leviathan: "Alon ng Leviathan"
 rl_set_harmonic: "Harmonic Grid"
-rl_set_architect: "Architect's Will"
-rl_set_wanderer: "Wanderer's Compass"
+rl_set_architect: "Kalooban ng Arkitekto"
+rl_set_wanderer: "Kompas ng Lagalag"
 rl_found: "Nakakuha ng relic: %s %s (%s set)."
 rl_found_full: "Puno na ang imbakan mo ng relic. Ginawang %d na relic dust ang isang %s na relic."
 rl_prod_row: "Mga Relic"
@@ -2225,13 +2226,13 @@ farm_max_age: "Max na edad ng report (oras)"
 farm_filter: "I-filter"
 farm_col_coords: "Mga Coordinate"
 farm_col_player: "Manlalaro"
-farm_col_state: "Activity"
+farm_col_state: "Aktibidad"
 farm_col_age: "Edad ng report"
-farm_col_loot: "Loot"
+farm_col_loot: "Samsam"
 farm_col_defense: "Depensa"
 farm_col_fleet: "Fleet"
 farm_col_cargos: "Mabigat na Cargo"
-farm_open_report: "Report"
+farm_open_report: "Ulat"
 farm_woke: "gising na"
 farm_woke_title: "Inactive noong ni-spy, pero nag-online na mula noon"
 farm_prev: "Nakaraang page"
@@ -2245,7 +2246,7 @@ emp_open: "Buksan"
 emp_collect_title: "Kolektahin ang resources"
 emp_collect_target: "Ipadala sa"
 emp_collect_keep: "Itirang deuterium kada planeta"
-emp_collect_preview: "Preview"
+emp_collect_preview: "Paunang tingin"
 emp_collect_preview_meta: "Mga transport papuntang %t, wala pang naipapadala"
 emp_collect_result_meta: "Mga transport papuntang %t"
 emp_collect_status: "Status"
@@ -2301,7 +2302,7 @@ alt_acs_participants: "Mga kalahok"
 alt_acs_committed: "Fleet na naipadala"
 alt_acs_invited: "Naimbitahan"
 alt_acs_empty: "Walang tumatakbong ACS group."
-alt_activity: "Activity"
+alt_activity: "Aktibidad"
 alt_activity_info: "Kailan huling nag-online ang mga miyembro, sa magaspang na hati."
 alt_bucket_now: "Online (wala pang 15 min)"
 alt_bucket_hour: "Wala pang 1 oras"
@@ -2336,13 +2337,13 @@ notif_push_off: "Hindi aktibo sa device na ito."
 notif_push_unsupported: "Hindi sinusuportahan ng browser na ito ang push notification."
 notif_push_denied: "Naka-block ang mga notification sa settings ng browser."
 notif_push_failed: "Hindi na-set up ang mga notification. Subukan ulit."
-notif_discord_webhook: "Discord webhook URL"
+notif_discord_webhook: "URL ng Discord webhook"
 notif_test_label: "Test"
 notif_test_button: "Magpadala ng test notification"
 notif_test_sent: "Naipadala ang test notification."
 notif_test_none: "Wala pang naka-set up na channel: i-enable muna ang browser notification o mag-save ng Discord webhook."
 notif_test_hint: "I-save muna ang settings mo para magamit ng test ang bagong webhook."
-notif_test_title: "Test notification"
+notif_test_title: "Test na notification"
 notif_test_body: "Gumagana ang mga notification."
 notif_events: "I-notify ako tungkol sa"
 notif_pref_attack: "Paparating na atake"
@@ -2352,6 +2353,15 @@ notif_pref_queue_build: "Tapos na ang gusali"
 notif_pref_queue_research: "Tapos na ang research"
 notif_pref_queue_shipyard: "Tapos na ang shipyard queue"
 notif_pref_farm_awake: "Nagising ang inactive na farm target"
+notif_pref_pm: "Bagong private message"
+notif_pref_circular: "Alliance circular message"
+notif_pref_acs_invite: "Imbitasyon sa ACS attack"
+notif_pm_title: "Bagong private message"
+notif_pm_body: "%s: %s"
+notif_circular_title: "Alliance circular"
+notif_circular_body: "%s: %s"
+notif_acs_invite_title: "Imbitasyon sa ACS"
+notif_acs_invite_body: "Inimbitahan ka ni %s sa isang ACS attack."
 notif_farm_awake_title: "Nagising ang farm target"
 notif_farm_awake_body: "Aktibo na ulit si %s, na na-spy bilang inactive."
 notif_attack_title: "Paparating na kalabang fleet"
@@ -2394,6 +2404,10 @@ chat_mute_confirm: "I-mute ang manlalarong ito sa chat nang 24 oras?"
 chat_unread: "mga hindi pa nababasang mensahe"
 chat_new: "Bagong mensahe mula kay %s"
 chat_more: "Marami pa"
+chat_playercard: "Player card"
+chat_send_pm: "Mag-send ng PM"
+chat_jump_latest: "Dumiretso sa pinakabago"
+chat_coord_fleet: "Magpadala ng fleet sa"
 chat_block: "I-block ang manlalaro"
 chat_report: "I-report"
 chat_report_title: "I-report ang mensahe"
@@ -2419,172 +2433,265 @@ chat_err_limit: "Puno na ang block list mo."
 chat_err_report_limit: "Sobrang dami mong bukas na report, hintayin munang maasikaso ang mga ito."
 chat_err_session: "Nag-expire ang session, paki-reload ang page."
 ui_scroll_top: "Balik sa itaas"
-unv_maintenance_soon: "Scheduled maintenance starts in"
-san_type_warning: "Warning"
+mg_expand_all: "Palawakin lahat"
+mg_collapse_all: "Isara lahat"
+mg_toggle_spy: "I-toggle"
+hq_save_preset: "I-save ang preset"
+hq_save_preset_title: "I-save ang kasalukuyang dami bilang preset"
+hq_preset_name: "Pangalan ng preset:"
+hq_preset_default: "Preset %d"
+hq_delete_preset: "Burahin ang %s"
+bs_load_fleet_from: "Mag-load ng fleet mula..."
+bs_select_placeholder: "-- Pumili --"
+rl_ui_filter_status: "Status"
+rl_ui_unequipped: "Hindi naka-equip"
+rl_ui_equipped_here: "Naka-equip dito"
+rl_ui_elsewhere: "Naka-equip sa iba"
+rs_all_planets: "Lahat ng planeta"
+rs_all_up: "Lahat 100%"
+rs_all_down: "Lahat 0%"
+emp_collect_toggle_all: "Piliin / Alisin ang lahat"
+bd_exceeds_storage: "Lampas sa storage capacity (%s)"
+market_create_offer: "Gumawa ng alok"
+market_filter_affordable: "Kaya lang bayaran"
+market_filter_allies: "Alyansa lang"
+ui_move_up: "Itaas"
+ui_move_down: "Ibaba"
+ph_intercept: "Harangin"
+ph_copy_timestamp: "Kopyahin ang timestamp %s"
+fl_speed_plan_title: "Plano ng bilis"
+fl_speed_plan_hint: "Oras at fuel bawat antas ng bilis"
+fl_speed_plan_unaffordable: "Kulang ang deuterium"
+pl_points_history: "History ng puntos"
+pl_points_days: "Nakaraang %d araw"
+pl_points_change: "%s sa %d araw"
+pl_points_history_aria: "History ng puntos sa nakaraang %d araw"
+pl_points_own: "Puntos mo"
+pl_points_composition: "Kasalukuyang komposisyon ng puntos"
+pl_points_open_card: "Buksan ang player card"
+st_points_history: "History ng puntos mo"
+ov_digest_title: "Susunod na 60 minuto"
+ov_digest_none: "Walang matatapos sa susunod na 60 minuto."
+ov_digest_building: "Gusali"
+ov_digest_research: "Research"
+ov_digest_shipyard: "Shipyard"
+ov_digest_repair: "Pag-aayos"
+ov_digest_health: "Kalusugan ng imperyo"
+ov_digest_energy: "Kulang ang enerhiya"
+ov_digest_storage: "Puno ang storage"
+ov_digest_builders: "Walang ginagawang build"
+ov_digest_shipyards: "Walang ginagawang shipyard"
+ov_digest_wreckfields: "Wreck fields"
+ov_digest_full_in: "mapupuno sa"
+ov_digest_hostile: "Susunod na hostile"
+ov_digest_own: "Susunod na fleet"
+rs_upgrade_title: "ROI ng susunod na upgrade"
+rs_upgrade_hint: "Gastos, oras ng pagtatayo, pagbabago kada oras at payback ng susunod na level"
+rs_upgrade_building: "Gusali"
+rs_upgrade_cost: "Gastos"
+rs_upgrade_time: "Oras"
+rs_upgrade_delta: "Pagbabago"
+rs_upgrade_payback: "Payback"
+rs_upgrade_unaffordable: "Hindi kayang bilhin"
+rs_upgrade_no_delta: "Walang dagdag na resource"
+ov_points_history: "History ng puntos"
+ov_open_interactive_chart: "Buksan ang interactive chart"
+al_points_history: "History ng puntos ng alliance"
+al_points_history_hint: "Preview lang ng pinakamalaking miyembro; buksan ang interactive chart para sa detalye"
+al_open_interactive_chart: "Buksan ang interactive chart"
+al_points_7d: "Pagbabago sa 7 araw"
+al_points_share: "Bahagi"
+gl_memo_title: "Nagbago mula sa huling sync"
+gl_memo_hint: "Lokal na paghahambing sa huling naka-save na snapshot ng system na ito"
+gl_memo_new: "%s bago: %s"
+gl_memo_gone: "nawala ang %s"
+gl_memo_moon: "%s nagbago ang buwan"
+gl_memo_owner: "%s may-ari: %s"
+gl_memo_alliance: "%s alliance: %s"
+gl_memo_status: "%s status: %s"
+gl_memo_none: "Walang pagbabago mula sa naka-save na snapshot."
+market_insights: "Insights sa alok"
+market_offer_counts: "Mga bukas na alok kada resource"
+market_offered_short: "alok"
+market_wanted_short: "hinahanap"
+market_quality_hint: "Halaga ng alok kumpara sa hinihinging resource sa kasalukuyang reference rate"
+market_recent_ratios: "Kamakailang trade ratio"
+market_recent_ratios_hint: "Huling 12 trade ng resource, taas ng bar kumpara sa pinakamalaking ratio sa slice"
+as_summary: "Buod ng aktibidad"
+as_summary_activity: "Mga barko at depensa"
+as_summary_built_ships: "Mga barkong natayo"
+as_summary_built_defense: "Depensang natayo"
+as_summary_lost_ships: "Mga barkong nawala"
+as_summary_repaired_ships: "Mga barkong naayos"
+as_summary_top_expo: "Pinakamagagandang resulta ng expedition"
+as_summary_empty: "Wala pang naitalang aktibidad."
+as_loading: "Naglo-load..."
+unv_maintenance_soon: "Magsisimula ang naka-iskedyul na maintenance sa"
+san_type_warning: "Babala"
 san_type_ban: "Ban"
-san_type_restrict_trade: "Trade restriction"
-san_type_restrict_transport: "Transport restriction"
-san_type_restrict_messages: "Message restriction"
-san_type_mute_chat: "Chat mute"
+san_type_restrict_trade: "Restriksyon sa kalakalan"
+san_type_restrict_transport: "Restriksyon sa transport"
+san_type_restrict_messages: "Restriksyon sa mensahe"
+san_type_mute_chat: "Naka-mute sa chat"
 san_cat_pushing: "Pushing"
-san_cat_multi: "Multi-accounting"
+san_cat_multi: "Maraming account"
 san_cat_bashing: "Bashing"
-san_cat_bug_abuse: "Bug abuse"
-san_cat_insult: "Insults"
-san_cat_cheating: "Cheating"
-san_cat_other: "Other"
-san_no_reason: "No reason given."
-san_col_type: "Type"
-san_col_category: "Category"
-san_col_reason: "Reason"
-san_col_created: "Issued"
-san_col_until: "Until"
+san_cat_bug_abuse: "Pag-abuso sa bug"
+san_cat_insult: "Panlalait"
+san_cat_cheating: "Pandaraya"
+san_cat_other: "Iba pa"
+san_no_reason: "Walang ibinigay na dahilan."
+san_col_type: "Uri"
+san_col_category: "Kategorya"
+san_col_reason: "Dahilan"
+san_col_created: "Inilabas"
+san_col_until: "Hanggang"
 san_notice_sender: "Game team"
-san_notice_subject: "Sanction: %s"
-san_notice_line_type: "Type: %s"
-san_notice_line_category: "Category: %s"
-san_notice_line_reason: "Reason: %s"
-san_notice_line_until: "Until: %s"
-san_notice_permanent: "permanent"
-san_notice_appeal: 'You can appeal against this sanction: <a href="./game/appeal/%d">open appeal</a>.'
-san_blocked_restrict_trade: "Your trading is restricted until %1$s. Reason: %2$s"
-san_blocked_restrict_transport: "Your transports to other players are restricted until %1$s. Reason: %2$s"
-san_blocked_restrict_messages: "Your private messages are restricted until %1$s. Reason: %2$s"
-san_appeal_link: "Appeal against this ban"
-san_appeal_title: "Appeal"
-san_appeal_sanction: "Sanction"
-san_appeal_intro: "Explain why you think this sanction is wrong. You can open one appeal per sanction; the game team answers here."
-san_appeal_reply_hint: "Your appeal is being handled. You can add further information below."
-san_appeal_submit: "Send appeal"
-san_appeal_closed: "This appeal has been closed."
-san_appeal_not_found: "This sanction does not exist."
-san_appeal_exists: "There already is an appeal for this sanction."
-san_appeal_subject: "Appeal: sanction #%d"
-san_appeal_sent: "Your appeal has been sent. The game team will review it."
-san_appeal_received: "Your appeal for this ban has been received and is being reviewed."
-sit_badge: "Sitting for %s - ends in %s"
-sit_blocked: "This is not possible while you sit for another player. A sitter may build, research, order ships and defence and change resource settings."
-sit_blocked_fleet: "No fleets can be sent while sitting, and a sitter's own player cannot send anything to the player he sits for."
-sit_blocked_trade: "No trade while sitting, and none between a sitter's own player and the player he sits for."
-sit_blocked_message: "While sitting, messages can only go to the owner's players, and a sitter's own player cannot write to the player he sits for."
-t0_collect_keep: "Keep per planet: %s"
-t0_rescan: "Rescan (-%s Deut)"
-t0_dismantle_confirm: "Demolish %1$s level %2$s? Duration: %3$s."
-t0_cancel_running_confirm: "Cancel %1$s level %2$s? The progress made so far is lost. The full cost is refunded."
-t0_cancel_queued_confirm: "Remove %1$s level %2$s from the queue? Nothing has been spent on it yet, so there is nothing to refund."
-t0_delete_title: "Delete account"
-t0_delete_hint: "This step affects your whole account. Once deleted, all planets, fleets and research are gone."
-t0_delete_confirm: "Really delete your account permanently? All planets, fleets and research are removed after at least 7 days. Until then you can cancel the deletion."
-nav_galaxy_recent: "Recent systems"
-nav_galaxy_free_positions: "%s free positions"
-nav_galaxy_open: "Open in galaxy"
-nav_msg_show_all_cats: "Show all categories"
-nav_msg_hide_empty_cats: "Hide empty categories"
-nav_notes_filter: "Filter by title"
-nav_notes_sort: "Sort order"
-nav_notes_sort_default: "Priority"
-nav_notes_sort_new: "Newest first"
-nav_notes_sort_old: "Oldest first"
-nav_notes_no_match: "No note matches the filter."
-nav_search_recent: "Recent searches"
-nav_search_clear: "Clear"
+san_notice_subject: "Parusa: %s"
+san_notice_line_type: "Uri: %s"
+san_notice_line_category: "Kategorya: %s"
+san_notice_line_reason: "Dahilan: %s"
+san_notice_line_until: "Hanggang: %s"
+san_notice_permanent: "permanente"
+san_notice_appeal: "Puwede mong i-apela ang parusang ito: <a href=\"./game/appeal/%d\">buksan ang apela</a>."
+san_blocked_restrict_trade: "Naka-restrict ang kalakalan mo hanggang %1$s. Dahilan: %2$s"
+san_blocked_restrict_transport: "Naka-restrict ang transport mo sa ibang manlalaro hanggang %1$s. Dahilan: %2$s"
+san_blocked_restrict_messages: "Naka-restrict ang mga private message mo hanggang %1$s. Dahilan: %2$s"
+san_appeal_link: "I-apela ang ban na ito"
+san_appeal_title: "Apela"
+san_appeal_sanction: "Parusa"
+san_appeal_intro: "Ipaliwanag kung bakit sa tingin mo mali ang parusang ito. Isang apela kada parusa; dito sasagot ang game team."
+san_appeal_reply_hint: "Pinoproseso na ang apela mo. Puwede kang magdagdag ng impormasyon sa ibaba."
+san_appeal_submit: "Ipadala ang apela"
+san_appeal_closed: "Sarado na ang apelang ito."
+san_appeal_not_found: "Wala ang parusang ito."
+san_appeal_exists: "May apela na para sa parusang ito."
+san_appeal_subject: "Apela: parusa #%d"
+san_appeal_sent: "Naipadala na ang apela mo. Susuriin ito ng game team."
+san_appeal_received: "Natanggap na ang apela mo sa ban na ito at sinusuri na."
+sit_badge: "Naka-sit para sa %s - matatapos sa %s"
+sit_blocked: "Hindi ito puwede habang nag-sisit ka para sa ibang manlalaro. Puwedeng mag-build, mag-research, mag-order ng barko at depensa at baguhin ang resource settings ang sitter."
+sit_blocked_fleet: "Hindi makapagpadala ng fleet habang nag-sisit, at hindi rin makapagpadala ang sariling player ng sitter sa player na ini-sit niya."
+sit_blocked_trade: "Walang trade habang nag-sisit, at wala ring trade sa pagitan ng sariling player ng sitter at ng player na ini-sit niya."
+sit_blocked_message: "Habang nag-sisit, sa mga player lang ng may-ari puwedeng magpadala ng mensahe, at hindi makakasulat ang sariling player ng sitter sa player na ini-sit niya."
+t0_collect_keep: "Itira kada planeta: %s"
+t0_rescan: "I-scan ulit (-%s deut)"
+t0_dismantle_confirm: "Giba na %1$s level %2$s? Tagal: %3$s."
+t0_cancel_running_confirm: "Kanselahin ang %1$s level %2$s? Mawawala ang progreso hanggang ngayon. Ibabalik ang buong gastos."
+t0_cancel_queued_confirm: "Alisin ang %1$s level %2$s sa queue? Wala pang nagastos dito, kaya wala ring ibabalik."
+t0_delete_title: "Burahin ang account"
+t0_delete_hint: "Apektado ng hakbang na ito ang buong account mo. Kapag nabura na, wala na lahat ng planeta, fleet at research."
+t0_delete_confirm: "Sigurado ka bang permanenteng buburahin ang account mo? Maaalis ang lahat ng planeta, fleet at research pagkatapos ng hindi bababa sa 7 araw. Hanggang doon puwede mong kanselahin ang pagbura."
+nav_galaxy_recent: "Kamakailang system"
+nav_galaxy_free_positions: "%s libreng posisyon"
+nav_galaxy_open: "Buksan sa galaxy"
+nav_msg_show_all_cats: "Ipakita lahat ng kategorya"
+nav_msg_hide_empty_cats: "Itago ang walang laman na kategorya"
+nav_notes_filter: "I-filter ayon sa pamagat"
+nav_notes_sort: "Ayos ng sort"
+nav_notes_sort_default: "Priyoridad"
+nav_notes_sort_new: "Pinakabago muna"
+nav_notes_sort_old: "Pinakaluma muna"
+nav_notes_no_match: "Walang note na tumutugma sa filter."
+nav_search_recent: "Kamakailang hinanap"
+nav_search_clear: "I-clear"
 ff_cargo: "Cargo"
-ff_send_again: "Send again to this target"
-ff_back_galaxy: "Back to galaxy system"
-ff_fleet_overview: "Fleet overview"
-ff_recall: "Recall"
-ff_recall_confirm: "Recall this fleet? It will turn around and fly home."
-ff_overview_recall: "Recall fleet"
-dq_afford_in: "Affordable in"
-dq_afford_never: "Not with current production"
-dq_al_delta7: "Δ 7 d"
-dq_al_share: "Share"
-dq_rank_history: "Rank history"
-dq_rank_history_aria: "Rank history of the last %d days, better rank higher"
-dq_composition_history: "Composition over time"
-dq_season_rank: "Daily rank"
-dq_season_rank_aria: "Own daily rank over %d days, better rank higher"
-dq_season_score: "Daily score"
-dq_season_score_aria: "Own daily score over %d days"
-dw_battles_title: "My battles"
-dw_battles_intro: "Combat reports you took part in over the last 8 weeks (older reports disappear with their messages). Losses are the value of the destroyed units."
-dw_battles_chart_aria: "Weekly own losses, enemy losses, loot and debris of the last 8 weeks"
-dw_battles_own: "Own losses"
-dw_battles_enemy: "Enemy losses"
+ff_send_again: "Ipadala ulit sa target na ito"
+ff_back_galaxy: "Balik sa system sa galaxy"
+ff_fleet_overview: "Overview ng fleet"
+ff_recall: "I-recall"
+ff_recall_confirm: "I-recall ang fleet na ito? Babalik ito at uuwi."
+ff_overview_recall: "I-recall ang fleet"
+dq_afford_in: "Kayang bilhin sa"
+dq_afford_never: "Hindi kaya sa kasalukuyang produksyon"
+dq_al_delta7: "Δ 7 a"
+dq_al_share: "Bahagi"
+dq_rank_history: "History ng ranggo"
+dq_rank_history_aria: "History ng ranggo sa nakaraang %d araw, mas mataas ang mas magandang ranggo"
+dq_composition_history: "Komposisyon sa paglipas ng panahon"
+dq_season_rank: "Ranggo araw-araw"
+dq_season_rank_aria: "Sariling ranggo araw-araw sa %d araw, mas mataas ang mas magandang ranggo"
+dq_season_score: "Puntos araw-araw"
+dq_season_score_aria: "Sariling puntos araw-araw sa %d araw"
+dw_battles_title: "Mga laban ko"
+dw_battles_intro: "Mga combat report na nasalihan mo sa nakaraang 8 linggo (nawawala ang mas lumang report kasama ng mensahe nito). Ang halaga ng nawala ay batay sa nawasak na unit."
+dw_battles_chart_aria: "Lingguhang pagkalugi natin, pagkalugi ng kalaban, loot at debris sa nakaraang 8 linggo"
+dw_battles_own: "Pagkalugi natin"
+dw_battles_enemy: "Pagkalugi ng kalaban"
 dw_battles_loot: "Loot"
-dw_battles_debris: "Debris created"
-dw_battles_week: "7 days from %s"
-dw_battles_count: "%d battles"
-dw_battles_none: "No battles in the last 8 weeks."
-dw_battles_recent: "Last battles"
-dw_battles_col_date: "Date"
-dw_battles_col_opponent: "Opponent"
-dw_battles_col_result: "Result"
-dw_battles_col_own: "Own loss"
-dw_battles_col_enemy: "Enemy loss"
+dw_battles_debris: "Debris na nabuo"
+dw_battles_week: "7 araw mula %s"
+dw_battles_count: "%d laban"
+dw_battles_none: "Walang laban sa nakaraang 8 linggo."
+dw_battles_recent: "Huling mga laban"
+dw_battles_col_date: "Petsa"
+dw_battles_col_opponent: "Kalaban"
+dw_battles_col_result: "Resulta"
+dw_battles_col_own: "Nawala sa atin"
+dw_battles_col_enemy: "Nawala sa kalaban"
 dw_battles_col_loot: "Loot"
-dw_battles_win: "Win"
-dw_battles_loss: "Loss"
-dw_battles_draw: "Draw"
-dw_battles_npc: "Expedition enemy"
-dw_expo_title: "Expeditions, last 30 days"
-dw_expo_intro: "Outcome and yield of your expeditions. Only you can see this log; it is deleted after 30 days."
-dw_expo_runs: "%d expeditions"
-dw_expo_outcome_res: "Resources found"
-dw_expo_outcome_ships: "Ships found"
-dw_expo_outcome_story: "Story"
-dw_expo_outcome_fast: "Faster return"
-dw_expo_outcome_slow: "Delayed return"
-dw_expo_outcome_nothing: "Nothing"
-dw_expo_outcome_pirates: "Pirates"
-dw_expo_outcome_aliens: "Aliens"
+dw_battles_win: "Panalo"
+dw_battles_loss: "Talo"
+dw_battles_draw: "Tabla"
+dw_battles_npc: "Kalaban sa expedition"
+dw_expo_title: "Mga expedition, nakaraang 30 araw"
+dw_expo_intro: "Resulta at ani ng mga expedition mo. Ikaw lang ang makakakita ng log na ito; mabubura ito pagkatapos ng 30 araw."
+dw_expo_runs: "%d expedition"
+dw_expo_outcome_res: "Nakuhang resource"
+dw_expo_outcome_ships: "Nakuhang barko"
+dw_expo_outcome_story: "Kuwento"
+dw_expo_outcome_fast: "Mas mabilis ang balik"
+dw_expo_outcome_slow: "Naantala ang balik"
+dw_expo_outcome_nothing: "Wala"
+dw_expo_outcome_pirates: "Pirata"
+dw_expo_outcome_aliens: "Alien"
 dw_expo_outcome_black_hole: "Black hole"
-dw_expo_distribution_aria: "Outcome distribution of your expeditions"
-dw_expo_col_date: "Date"
-dw_expo_col_outcome: "Outcome"
-dw_expo_col_ships: "Ships"
-dw_expo_col_size: "Fleet size"
-dw_expo_size_1: "Small"
-dw_expo_size_2: "Medium"
-dw_expo_size_3: "Large"
-dw_expo_total: "Total"
-dw_expo_none: "No expedition logged yet. New expeditions appear here once they are resolved."
-dw_farm_col_yield: "Yield 30 d"
-dw_farm_yield_title: "%d raids in 30 days: loot %s, fuel %s"
-dw_farm_yield_none: "No raid on this target in the last 30 days"
-dw_battles_col_count: "Battles"
-bp_queue_cancel_confirm: "Cancel %n% × %name%? %pct% % of the cost comes back: %refund%."
+dw_expo_distribution_aria: "Distribusyon ng resulta ng mga expedition mo"
+dw_expo_col_date: "Petsa"
+dw_expo_col_outcome: "Resulta"
+dw_expo_col_ships: "Mga barko"
+dw_expo_col_size: "Laki ng fleet"
+dw_expo_size_1: "Maliit"
+dw_expo_size_2: "Katamtaman"
+dw_expo_size_3: "Malaki"
+dw_expo_total: "Kabuuan"
+dw_expo_none: "Wala pang naka-log na expedition. Lalabas dito ang mga bagong expedition kapag may resulta na."
+dw_farm_col_yield: "Ani sa 30 a"
+dw_farm_yield_title: "%d raid sa 30 araw: loot %s, fuel %s"
+dw_farm_yield_none: "Walang raid sa target na ito sa nakaraang 30 araw"
+dw_battles_col_count: "Mga laban"
+bp_queue_cancel_confirm: "Kanselahin ang %n% × %name%? May babalik na %pct% ng gastos: %refund%."
 bp_density: "View"
 bp_density_cards: "Cards"
-bp_density_list: "List"
-bp_upto_all: "Build up to total"
-dv_market_my_trades: "My trades"
-dv_market_my_trades_hint: "Your completed deals of the last %d days (newest 50). The result compares what you received with what you gave at the current reference ratios."
+bp_density_list: "Lista"
+bp_upto_all: "Itayo hanggang kabuuan"
+dv_market_my_trades: "Mga trade ko"
+dv_market_my_trades_hint: "Mga natapos mong deal sa nakaraang %d araw (pinakabagong 50). Ikukumpara ang natanggap mo sa ibinigay mo sa kasalukuyang reference ratio."
 dv_market_role: "Deal"
-dv_market_gave: "You gave"
-dv_market_got: "You received"
-dv_market_result: "Result"
-dv_market_sold: "Sold"
-dv_market_bought: "Bought"
-dv_market_verdict_better: "Better"
-dv_market_verdict_worse: "Worse"
-dv_market_verdict_fair: "Fair"
-dv_market_no_trades: "No completed trades in this period."
-dv_res_summary: "Production summary"
-dv_res_summary_hint: "This planet, live values"
-dv_res_per_hour: "net per hour"
-dv_res_energy_surplus: "Surplus"
-dv_res_energy_deficit: "Deficit"
-dv_res_energy_even: "Balanced"
-dv_res_produced: "Produced"
-dv_res_consumed: "Consumed"
-ux_empty_events_build: "Build a metal mine"
-ux_empty_events_fleet: "Send a fleet"
-ux_empty_fleet_send: "Send a fleet"
-ux_empty_buddy_find: "Find players to add"
-ux_empty_messages_write: "Write a message"
-ux_galaxy_tools: "Legend, totals and data"
-ux_galaxy_tools_hint: "Legend, own totals, import / export"
-ux_all_good: "All good"
-dv_market_info_summary: "How the marketplace works"
-dv_market_info_body: "Left side: sale offers | Right side: asking price<br><br>&bull; Accepted offers cannot be canceled<br>&bull; Some offers cannot be accepted due to the push rule<br>&bull; The buyer pays the fuel for a purchased fleet"
+dv_market_gave: "Ibinigay mo"
+dv_market_got: "Natanggap mo"
+dv_market_result: "Resulta"
+dv_market_sold: "Naibenta"
+dv_market_bought: "Nabili"
+dv_market_verdict_better: "Sulit"
+dv_market_verdict_worse: "Lugi"
+dv_market_verdict_fair: "Patas"
+dv_market_no_trades: "Walang natapos na trade sa panahong ito."
+dv_res_summary: "Buod ng produksyon"
+dv_res_summary_hint: "Itong planeta, live na halaga"
+dv_res_per_hour: "net bawat oras"
+dv_res_energy_surplus: "Sobra"
+dv_res_energy_deficit: "Kulang"
+dv_res_energy_even: "Balanse"
+dv_res_produced: "Nagawa"
+dv_res_consumed: "Nagamit"
+ux_empty_events_build: "Magtayo ng metal mine"
+ux_empty_events_fleet: "Magpadala ng fleet"
+ux_empty_fleet_send: "Magpadala ng fleet"
+ux_empty_buddy_find: "Humanap ng kaibigan"
+ux_empty_messages_write: "Magsulat ng mensahe"
+ux_galaxy_tools: "Legend, kabuuan at data"
+ux_galaxy_tools_hint: "Legend, sariling kabuuan, import / export"
+ux_all_good: "Ayos lang lahat"
+dv_market_info_summary: "Paano gumagana ang marketplace"
+dv_market_info_body: "Kaliwa: mga alok na binebenta | Kanan: hinihinging halaga<br><br>&bull; Hindi na makakansela ang tinanggap na alok<br>&bull; May alok na hindi matanggap dahil sa push rule<br>&bull; Ang bumibili ang may bayad sa fuel ng biniling fleet"

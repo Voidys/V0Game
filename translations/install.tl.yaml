@@ -15,9 +15,9 @@ licence_accept: Tinatanggap mo ba ang mga tuntunin ng lisensya? Puwede mo lang i
 licence_desc: Pakibasa ang mga tuntunin ng lisensya sa ibaba. Gamitin ang scroll bar para makita ang buong dokumento.
 licence_head: Mga tuntunin ng lisensya
 licence_need_accept: Kailangan mong tanggapin ang mga tuntunin ng lisensya para magpatuloy sa installation.
-login: Login
-menu_install: Installation
-menu_upgrade: Upgrade
+login: "Mag-log in"
+menu_install: "Pag-install"
+menu_upgrade: "I-upgrade"
 reg_dir: Puwede bang sulatan ang folder &raquo;%s&laquo;?
 reg_file: Puwede bang sulatan ang file &raquo;%s&laquo;?
 reg_not_found: Hindi nahanap
@@ -35,7 +35,7 @@ step1_mysql_dbuser: Username ng database
 step1_mysql_migrationpass: Migration password ng database
 step1_mysql_migrationpass_info: Hihingiin ang password na ito kapag may kailangang baguhin o i-upgrade sa database para sa bagong bersyon ng laro.
 step1_mysql_port: Port ng database
-step1_mysql_prefix: 'Table prefix:'
+step1_mysql_prefix: "Prefix ng table:"
 step2_conf_op_fail: Hindi puwedeng sulatan ang config.php!
 step2_config_exists: Umiiral na ang config.php!
 step2_db_con_fail: Hindi makakonekta sa database. Tingnan ang mga detalye ng error sa ibaba.
@@ -45,15 +45,15 @@ step2_db_too_long: Hindi puwedeng lumampas sa 36 na character ang table prefix.
 step2_prefix_invalid: Mga letra, numero, at underscore lang ang puwede sa table prefix.
 step3_db_error: 'Hindi nagawa ang mga table ng database:'
 step3_head: Gumawa ng mga table ng database
-step4_admin_mail: 'Contact e-mail:'
+step4_admin_mail: "E-mail ng contact:"
 step4_admin_name: 'Username ng administrator:'
 step4_admin_name_desc: Maglagay ng username na 3 hanggang 20 character.
 step4_admin_pass: 'Password ng administrator:'
 step4_desc: Gagawa na ngayon ang installation wizard ng administrator account. Maglagay ng username, e-mail address at password.
 step4_head: Gumawa ng administrator
 step6_desc: Matagumpay mong na-install ang V0Game.
-step6_head: Congratulations!
-title_install: Installer
+step6_head: "Binabati kita!"
+title_install: "Installer"
 upgrade_available: May available na update sa database. Nasa revision %s ang database at puwede itong i-update sa revision %s.
 upgrade_back: Bumalik
 upgrade_intro_welcome: Maligayang pagdating sa database updater!
@@ -66,10 +66,10 @@ upgrade_success: Matagumpay ang update sa database. Nasa revision %s na ang data
 upgrade_title: Kailangan ng upgrade sa database!
 ins_step_licence: Lisensya
 ins_step_requirements: Mga kinakailangan
-ins_step_database: Database
+ins_step_database: "Database"
 ins_step_build: Mga table
 ins_step_game: Laro
-ins_step_admin: Administrator
+ins_step_admin: "Administrator"
 ins_step_done: Tapos
 ins_recheck: Suriin ulit
 ins_db_connection: Koneksyon
@@ -79,7 +79,7 @@ ins_db_no_host: Walang tinukoy na host ng database.
 ins_db_name_invalid: Mga letra, numero, _ at - lang ang puwede sa pangalan ng database (hanggang 64 na character).
 ins_check_input: Nasuri ang input
 ins_check_connect: Nakakonekta sa database server
-ins_check_database: Database »%s«
+ins_check_database: "Database »%s«"
 ins_db_missing: wala pa (lagyan ng tsek ang "gawin ang database" o gawin mo ito mismo)
 ins_db_create_fail: 'hindi nagawa:'
 ins_db_created: nagawa na
@@ -107,7 +107,7 @@ ins_credits_thanks: 'Salamat sa lahat ng coder at maintainer na bumuo at nagpana
 ins_licence_note: Libreng software sa ilalim ng GNU AGPL v3
 ins_task_images: I-optimize ang mga image (WebP)
 ins_db_help: Ang V0Game ay nag-iimbak ng lahat sa MySQL o MariaDB database. Makukuha mo ang mga value sa ibaba sa hosting panel mo (hanapin ang "Databases" o "MySQL"), o sa nag-set up ng server mo. Kung ikaw mismo ang nag-install ng MySQL, kadalasang gumagana ang mga default.
-ins_db_host: Database server
+ins_db_host: "Database server"
 ins_db_host_info: Halos palaging "localhost". May ibang host na nagbibigay ng pangalan gaya ng "db1.example.com".
 ins_db_name_info: Pangalan ng database para sa laro. Gawin muna ito sa hosting panel mo, o hayaang gawin ito ng installer (tingnan ang kahon sa ibaba).
 ins_db_advanced: Advanced (port, table prefix, migration password) - karaniwang hindi kailangan
@@ -130,26 +130,26 @@ ins_uni_name_invalid: Hanggang 60 na character lang ang puwede sa pangalan ng un
 ins_language: Default na wika
 ins_language_info: Wika para sa mga bagong bisita at sa administrator account mo.
 ins_language_invalid: Hindi kilalang wika.
-ins_timezone: Time zone
+ins_timezone: "Time zone"
 ins_timezone_info: Pinipili nang awtomatiko mula sa server mo. Ginagamit para sa ipinapakitang server time.
 ins_timezone_invalid: Hindi kilalang time zone.
 ins_group_speed: Bilis ng laro
 ins_speed_info: Gaano kabilis ang mga gusali, research, barko, fleet at produksyon. Ang Classic ang orihinal na bilis; ang mas mabibilis na preset ay bagay sa maliliit na komunidad at maikling round.
-ins_speed_classic: Classic
+ins_speed_classic: "Klasiko"
 ins_speed_classic_info: ang orihinal na bilis, tumatagal ng ilang buwan ang mga round
-ins_speed_fast: Fast
+ins_speed_fast: "Mabilis"
 ins_speed_fast_info: mga tatlong beses na mas mabilis, tumatagal ng ilang linggo ang mga round
-ins_speed_blitz: Blitz
+ins_speed_blitz: "Blitz"
 ins_speed_blitz_info: hanggang sampung beses na mas mabilis, tumatagal ng ilang araw ang mga round
 ins_speed_detail: Gusali/research %bx, fleet %fx, resources %rx
 ins_speed_invalid: Hindi kilalang speed preset.
 ins_group_players: Mga manlalaro
-ins_registration: Registration
+ins_registration: "Pagrerehistro"
 ins_registration_open: Bukas - sinuman ay puwedeng mag-sign up
 ins_registration_closed: Sarado - ikaw lang ang puwedeng gumawa ng account
 ins_registration_info: Piliin ang "sarado" habang inaayos mo pa ang lahat. Puwede mo itong buksan sa susunod sa Admin - Settings.
 ins_registration_invalid: Hindi kilalang setting ng registration.
-ins_bots: Computer players (bots)
+ins_bots: "Mga computer player (bots)"
 ins_bots_info: 0 hanggang 50. Naglalaro ang bots na parang tunay na manlalaro na may iba-ibang ugali, kaya hindi walang laman ang bagong universe. 0 = walang bots.
 ins_bots_invalid: Dapat nasa pagitan ng 0 at 50 ang bilang ng bots.
 ins_mail: Magpadala ng e-mail (registration, password reset)
@@ -174,14 +174,14 @@ ins_done_https_info: 'Naka-plain HTTP ka: naipapadala ang mga password nang wala
 ins_done_https_ok: Na-serve ang page na ito sa HTTPS - maayos.
 ins_done_settings: Baguhin ang mga setting sa susunod.
 ins_done_settings_info: 'Admin - Settings: pangalan ng laro, bilis, registration, e-mail (SMTP), bots at marami pang iba.'
-ins_done_bots: Bots.
+ins_done_bots: "Mga bot."
 ins_done_bots_info: Nagawa ang %d na bots. Kikilos sila kapag tumakbo ang cron job. Pamahalaan sila sa administration.
 ins_done_bots_failed: Nagawa ang administrator, pero hindi nagawa ang bots. Puwede mo silang idagdag sa susunod sa administration.
 ins_done_migrationpw: Isulat ang migration password mo (ipinapakita nang isang beses lang).
 ins_done_migrationpw_info: Kailangan mo ito para sa mga update ng laro. Nakaimbak din ito sa config/game.php.
 ins_done_docs: 'Dokumentasyon:'
 ins_done_to_admin: Pumunta sa administration
-ins_step_legal: Legal
+ins_step_legal: "Legal"
 ins_legal_desc: Piliin kung saan naka-host ang laro at paano magsisimula ang mga legal page at community board. Mababago mo ang lahat ng ito sa susunod sa admin area (Settings, Pages).
 ins_group_privacy: Rehiyon ng hosting
 ins_privacy_info: Tinutukoy ng rehiyon kung aling privacy policy ang gagamitin bilang default.
@@ -202,19 +202,19 @@ ins_board_info: Forum para sa mga manlalaro mo. Kapag naka-off, nakatago ang lah
 ins_legal_note: Mga template lang ang nagawang teksto. Bilang operator, ikaw ang responsable sa mga legal na teksto ng laro mo at dapat mo itong suriin.
 ins_legal_region_invalid: Pumili ng wastong rehiyon ng hosting.
 ins_legal_rules_invalid: Pumili kung paano dapat magsimula ang mga tuntunin.
-ins_step_mail: 'E-mail'
+ins_step_mail: "E-mail"
 ins_mail_desc: 'Opsyonal. Piliin kung paano magpapadala ng e-mail ang laro (registration, password reset). Maaari mong laktawan ito at i-set up mamaya sa Admin - Settings.'
 ins_mail_enable: 'Magpadala ng e-mail'
 ins_mail_method: 'Paraan'
-ins_mail_method_php: 'PHP mail() function'
-ins_mail_method_smtp: 'SMTP server'
+ins_mail_method_php: "PHP mail() function"
+ins_mail_method_smtp: "SMTP server"
 ins_mail_from: 'Address ng nagpapadala'
-ins_mail_host: 'SMTP host'
-ins_mail_port: 'SMTP port'
-ins_mail_enc: 'Encryption'
+ins_mail_host: "SMTP host"
+ins_mail_port: "SMTP port"
+ins_mail_enc: "Encryption"
 ins_mail_enc_none: 'Wala'
-ins_mail_user: 'SMTP user'
-ins_mail_pass: 'SMTP password'
+ins_mail_user: "SMTP user"
+ins_mail_pass: "SMTP password"
 ins_mail_pass_info: 'Hindi na ito ipapakita muli; ilagay ulit pagkatapos ng test mail.'
 ins_mail_save: 'I-save at magpatuloy'
 ins_mail_skip: 'Laktawan (mananatiling off ang mail)'
@@ -227,20 +227,20 @@ ins_mail_from_invalid: 'Maglagay ng wastong e-mail address ng nagpapadala.'
 ins_mail_host_required: 'Ilagay ang SMTP host.'
 ins_mail_port_invalid: 'Maglagay ng wastong port (1-65535).'
 ins_mail_test_invalid: 'Maglagay ng wastong e-mail address para sa test mail.'
-ins_mail_test_subject: 'V0Game test mail'
+ins_mail_test_subject: "V0Game test mail"
 ins_mail_test_body: 'Ito ay test mail mula sa installer ng V0Game. Gumagana ang mga setting ng mail mo.'
 ins_done_social: 'Social login (opsyonal).'
 ins_social_hint: 'Maaaring i-enable mamaya ang login gamit ang Discord, Google, GitHub o Facebook sa Admin - Social login.'
 ins_group_imprint: 'Imprint (opsyonal)'
 ins_imprint_info: 'Mga detalye ng contact para sa imprint page. Maaaring iwanang blangko ang dalawa at mababago mamaya sa Admin - Settings.'
 ins_imprint_eu_hint: 'Karaniwang kailangan ng mga operator sa EU ng imprint na may contact e-mail. Maaari mo itong laktawan ngayon, pero punan bago mag-public.'
-ins_imprint_mail: 'Contact e-mail'
+ins_imprint_mail: "E-mail ng contact"
 ins_imprint_address: 'Address para sa imprint'
 ins_imprint_mail_invalid: 'Maglagay ng wastong contact e-mail para sa imprint.'
 ins_more_settings: 'Higit pang settings'
 ins_update_check: 'Tingnan kung may update'
 ins_update_check_info: 'Tinatanong ng admin dashboard ang update server (GitHub) para sa pinakabagong release.'
-ins_discord_url: 'Discord invite link'
+ins_discord_url: "Discord invite link"
 ins_discord_url_info: 'Opsyonal, halimbawa https://discord.gg/serbermo.'
 ins_discord_url_invalid: 'Maglagay ng wastong Discord link na nagsisimula sa http:// o https://.'
 ins_mail_user_valid: 'Hingin ang e-mail activation'
@@ -296,7 +296,7 @@ ins_options_desc: "Optional ang lahat ng nasa page na ito at puwedeng baguhin ma
 ins_group_chat: "Chat"
 ins_chat_enable: "I-enable ang in-game chat"
 ins_chat_enable_info: "Puwedeng mag-usap ang mga manlalaro habang naglalaro. Naka-off bilang default."
-ins_chat_global: "Global channel"
+ins_chat_global: "Global na channel"
 ins_chat_global_info: "Public na channel na mababasa at masusulatan ng bawat manlalaro ng universe."
 ins_chat_links: "I-block ang mga link sa global channel"
 ins_chat_links_info: "Tinatanggihan ang mga mensaheng may web address, kaya walang spam at phishing. Ang word filter, mga pinapayagang domain at minimum na edad ng account ay ise-set mamaya sa Admin - Chat."

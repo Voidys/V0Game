@@ -15,8 +15,8 @@ forum: บอร์ด
 hof_empty: ยังไม่มีข้อมูลหอเกียรติยศ
 login_error_1: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง! เคล็ดลับ: โปรแกรมจัดการรหัสผ่านมักกรอกชื่อผู้ใช้ให้ แต่คุณต้องเข้าสู่ระบบด้วยอีเมล'
 login_error_2: บัญชีของคุณถูกเข้าสู่ระบบจากอุปกรณ์อื่น หรือที่อยู่ IP ของคุณเปลี่ยนไป
-login_error_3: เซสชันของคุณหมดอายุแล้ว โปรดเข้าสู่ระบบอีกครั้ง
-login_error_4: พยายามเข้าสู่ระบบบ่อยเกินไป โปรดรอ 15 นาทีแล้วลองใหม่
+login_error_3: "เซสชันหมดอายุแล้ว เข้าสู่ระบบอีกครั้งนะ"
+login_error_4: "พยายามเข้าสู่ระบบบ่อยไป รอ 15 นาทีแล้วลองใหม่นะ"
 loginButton: เข้าสู่ระบบ
 loginEmail: อีเมล
 loginHeader: เข้าสู่ระบบ
@@ -51,16 +51,16 @@ passwordValidMailSend: คุณจะได้รับอีเมลแจ้
 passwordValidMailTitle: รีเซ็ตรหัสผ่านสำหรับ %s
 players: ผู้เล่น
 points_amount: คะแนน / จำนวน
-powFailed: การตรวจสอบบอตอัตโนมัติล้มเหลวหรือหมดอายุ กรุณากลับไป รอสักครู่ แล้วส่งแบบฟอร์มอีกครั้ง
+powFailed: "ตรวจบอตอัตโนมัติไม่ผ่านหรือหมดอายุ กลับไปรอสักครู่แล้วส่งฟอร์มอีกครั้ง"
 powNoCrypto: เบราว์เซอร์ของคุณไม่สามารถทำการตรวจสอบบอตอัตโนมัติได้ (ต้องใช้การเชื่อมต่อ https ที่ปลอดภัย)
 powVerifying: กำลังตรวจสอบเบราว์เซอร์ …
 registerBack: กลับ
 registerDataPrivacyDesc: ฉันยอมรับ%s
 registerEmail: อีเมล
-registerEmailDesc: โปรดกรอกที่อยู่อีเมลของคุณ
+registerEmailDesc: "ใส่ที่อยู่อีเมลของคุณ"
 registerEmailReplay: กรอกอีเมลอีกครั้ง
 registerEmailReplayDesc: กรอกอีเมลอีกครั้งเพื่อยืนยัน
-registerErrorDataPrivacy: โปรดยอมรับนโยบายความเป็นส่วนตัวเพื่อดำเนินการต่อ
+registerErrorDataPrivacy: "ต้องยอมรับนโยบายความเป็นส่วนตัวก่อนนะ"
 registerErrorMailEmpty: โปรดกรอกที่อยู่อีเมล
 registerErrorMailExist: อีเมลนี้ถูกลงทะเบียนไปแล้ว
 registerErrorMailInvalid: ดูเหมือนนี่จะไม่ใช่อีเมลที่ถูกต้อง
@@ -157,12 +157,12 @@ loginRememberHint: "อย่าใช้บนคอมพิวเตอร์
 home_step_rules: "อ่าน%sก่อนเริ่มเล่น"
 socialContinueWith: "ดำเนินการต่อด้วย %s"
 socialOr: "หรือ"
-socialErrorState: "ไม่สามารถตรวจสอบการเข้าสู่ระบบได้ (คำขอหมดอายุหรือไม่ถูกต้อง) กรุณาเริ่มใหม่"
-socialErrorProvider: "ผู้ให้บริการไม่ได้ดำเนินการเข้าสู่ระบบให้เสร็จสิ้น กรุณาลองใหม่ภายหลัง"
+socialErrorState: "ตรวจสอบการเข้าสู่ระบบไม่ได้ (คำขอหมดอายุหรือไม่ถูกต้อง) เริ่มใหม่นะ"
+socialErrorProvider: "ผู้ให้บริการไม่ได้ทำให้การเข้าสู่ระบบเสร็จ ลองใหม่ทีหลังนะ"
 socialErrorCancelled: "ยกเลิกการเข้าสู่ระบบแล้ว"
-socialErrorNoEmail: "ผู้ให้บริการไม่ได้ส่งที่อยู่อีเมลที่ยืนยันแล้วมาให้ กรุณาสมัครด้วยอีเมลและรหัสผ่าน แล้วเชื่อมต่อบริการภายหลังในการตั้งค่าบัญชี"
+socialErrorNoEmail: "ผู้ให้บริการไม่ได้ส่งอีเมลที่ยืนยันแล้วมาให้ สมัครด้วยอีเมลกับรหัสผ่านก่อน แล้วค่อยเชื่อมบริการในการตั้งค่าบัญชี"
 socialErrorTaken: "บัญชีนี้ของผู้ให้บริการเชื่อมต่อกับบัญชีผู้เล่นอื่นอยู่แล้ว"
-socialErrorExpired: "ขั้นตอนนี้หมดอายุแล้ว กรุณาเริ่มเข้าสู่ระบบใหม่"
+socialErrorExpired: "ขั้นตอนนี้หมดอายุแล้ว เริ่มเข้าสู่ระบบใหม่นะ"
 socialLinkTitle: "เชื่อมโยงบัญชีของคุณ"
 socialLinkIntro: "มีบัญชีที่ใช้อีเมล %s อยู่แล้ว หากต้องการเชื่อมกับการเข้าสู่ระบบด้วย %s ให้กรอกรหัสผ่านของบัญชีนั้นหนึ่งครั้ง"
 socialLinkPassword: "รหัสผ่านของบัญชีที่มีอยู่"
@@ -178,8 +178,8 @@ socialConnected: "เชื่อมต่อแล้ว"
 socialConnectedAs: "เชื่อมต่อแล้ว (%s)"
 socialNotConnected: "ยังไม่เชื่อมต่อ"
 socialConnect: "เชื่อมต่อ"
-socialReauthFailed: "Enter your current password to connect a service."
-socialConnectPassword: "Current password"
+socialReauthFailed: "ใส่รหัสผ่านปัจจุบันของคุณก่อนเชื่อมต่อบริการ"
+socialConnectPassword: "รหัสผ่านปัจจุบัน"
 socialDisconnect: "ยกเลิกการเชื่อมต่อ"
 socialLinked: "เชื่อมต่อบริการกับบัญชีของคุณแล้ว"
 socialUnlinked: "ยกเลิกการเชื่อมต่อบริการแล้ว"
@@ -290,4 +290,4 @@ ur_mod_simulator: "เครื่องจำลองการต่อสู�
 ur_mod_tutorial: "บทแนะนำ"
 ur_mod_chat: "แชท"
 ur_mod_voting: "รางวัลโหวต"
-socialRecentLoginNeeded: "To change connected services, sign in again with your provider (your last sign-in is too long ago)."
+socialRecentLoginNeeded: "หากต้องการเปลี่ยนบริการที่เชื่อมต่อ ให้เข้าสู่ระบบผ่านผู้ให้บริการอีกครั้ง (คุณเข้าสู่ระบบล่าสุดนานเกินไป)"

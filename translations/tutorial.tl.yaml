@@ -3,7 +3,7 @@ tutorial_buttons_continue: Magpatuloy
 tutorial_buttons_finalize: Tapusin ang tutorial
 tutorial_buttons_skip: Laktawan
 tutorial_buttons_skipAll: Laktawan ang tutorial
-tutorial_buttons_skipAll_confirm: Laktawan ang natitirang bahagi ng tutorial? Hindi mo na ito mauulit.
+tutorial_buttons_skipAll_confirm: "Laktawan ang natitirang bahagi ng tutorial? Hindi mo na ito mauulit."
 tutorial_goal:
   mission:
     '1': Umatake sa ibang manlalaro
@@ -15,13 +15,13 @@ tutorial_goal:
     '1': Palitan ang pangalan ng planeta mo
     '2': Magpadala ng buddy request sa ibang manlalaro
     '3': Magpadala ng alliance application
-tutorial_goals_header: 'Mga Layunin:'
+tutorial_goals_header: "Mga layunin:"
 tutorial_goals_ignore: (huwag pansinin)
 tutorial_goto: "Pumunta sa pahina"
-tutorial_rewards_header: 'Mga Reward:'
+tutorial_rewards_header: "Mga reward:"
 tutorial_text:
-  step0: "Maligayang pagdating sa {game_name}!<br><br>\r\nIpapakita sa iyo ng maikling tutorial na ito ang mga pangunahing kaalaman.<br>\r\nMadalas kaming magbigay ng link sa wiki namin, dahil hindi lahat ay kasya sa isang tutorial. Mabubuksan mo ito anumang oras mula sa menu sa kaliwa.<br>\r\nMaaari mong laktawan ang tutorial kahit kailan mo gusto, pero hindi mo na ito mauulit pagkatapos.<br><br>\r\nSwerte, Imperator!"
-  step1: "Ang layunin mo: makakuha ng pinakamaraming puntos hangga't kaya mo. Isang puntos ang kikitain mo sa bawat 1,000 resource na ginastos mo, at ang pinakamagandang pinagmumulan ng resource ay ang sarili mong mga mine.<br>\r\nSimulan sa mga pangunahing supply mo: kailangan mo ng Metal at Crystal mula sa kani-kanilang mine, at Energy mula sa Solar Power Plant para patuloy silang tumakbo. Kapag kulang ang Energy, bababa sa 100% ang produksyon ng mga mine mo.<br>\r\nI-upgrade ang mga gusaling ito sa <b>Buildings</b> menu. I-click ang pangalan ng gusali para makita kung ano ang ibibigay ng susunod na level, at kung gaano karaming Energy ang gagamitin nito.<br><br>\r\nGusto pang matuto? Silipin ang <b>Wiki</b>: \r\n<a href=\"{wiki_url}/wiki/En/Rohstoffe\" target=\"_blank\">Mga Resource</a>"
+  step0: "Maligayang pagdating sa {game_name}!<br><br>\r\nIpapakita sa iyo ng maikling tutorial na ito ang mga pangunahing kaalaman.<br>\r\nMadalas kaming magbigay ng link sa wiki namin, dahil hindi lahat ay kasya sa isang tutorial. Mabubuksan mo ito anumang oras mula sa menu sa kaliwa.<br>\r\nMaaari mong laktawan ang tutorial kahit kailan mo gusto, pero hindi mo na ito mauulit pagkatapos.<br><br>\r\nGood luck, Imperator!"
+  step1: "Ang layunin mo: makakuha ng pinakamaraming puntos hangga't kaya mo. May 1 puntos ka sa bawat 1,000 resource na ginastos mo, at ang pinakamagandang pinagmumulan ng resource ay ang sarili mong mga mine.<br>\r\nSimulan sa mga pangunahing supply mo: kailangan mo ng Metal at Crystal mula sa kani-kanilang mine, at Energy mula sa Solar Power Plant para patuloy silang tumakbo. Kapag kulang ang Energy, bababa sa 100% ang produksyon ng mga mine mo.<br>\r\nI-upgrade ang mga gusaling ito sa <b>Buildings</b> menu. I-click ang pangalan ng gusali para makita kung ano ang ibibigay ng susunod na level, at kung gaano karaming Energy ang gagamitin nito.<br><br>\r\nGusto pang matuto? Silipin ang <b>Wiki</b>: \r\n<a href=\"{wiki_url}/wiki/En/Rohstoffe\" target=\"_blank\">Mga Resource</a>"
   step2: "Mas masaya ang maglaro nang magkakasama. Karamihan sa mga manlalaro ay nasa Discord namin, kung saan makakakuha ka ng sagot at makakahanap ng makakalarong kasama.<br>\r\nNahihirapan pa rin? Puwede ka ring magbukas ng support ticket dito."
   step3: "Isa pang paraan para makakuha ng resource ang pagsalakay sa mga planeta ng ibang manlalaro - at puwede rin itong mangyari sa iyo. Kaya itayo na ang una mong depensa!<br>\r\nKahit maliit na depensa ay pinoprotektahan ang produksyon mo sa magdamag.<br><br>\r\nHindi lang dami ang nagpapasya sa laban; mahalaga rin ang komposisyon ng umaatakeng fleet.<br>\r\nKailangang lampasan muna ng mga umaatake ang depensa mo bago sila makapandambong, at bawat barkong ipapadala nila ay nagbabawas ng kita nila at maaaring magpawala sa kanila ng mas maraming barko.<br>\r\nMagtayo ng depensa sa <b>Shipyard</b>, sa tab na <b>Defense</b>. Kailangan mo ng Shipyard (na nangangailangan naman ng Robot Factory) at kaunting Deuterium.<br><br>\r\nNarito ang kaukulang artikulo sa wiki: \r\n<a href=\"{wiki_url}/wiki/En/Verteidigung\" target=\"_blank\">Mga pasilidad sa depensa</a>"
   step4: "Panatilihing tuloy-tuloy ang supply mo sa pamamagitan ng pagpapalawak ng mga mine!<br>\r\nUmaakyat ang presyo ng mga gusali, barko, depensa at research habang tumatagal, kaya dapat lumago rin ang produksyon mo. Buksan ang Buildings ngayon at i-upgrade ang mga mine mo tuwing may sapat kang resource."
@@ -60,9 +60,9 @@ tutorial_text:
     href="{wiki_url}/wiki/En/Slippys_progame_flottensicherung_leitfaden"
     target="_blank">Fleet saving</a>
   step11: "Kapag nawasak ang mga fleet, nag-iiwan sila ng debris field na puwede mong anihin. Para dito, kailangan mo ng mga Recycler, na may cargo capacity na 20,000 bawat isa. Ang pagwasak sa malaking fleet ay puwedeng maging mapagkakakitaang pinagmumulan ng resource.<br><br>\r\nPuwede ka ring magpadala ng mga Recycler nang diretso mula sa Galaxy view sa pamamagitan ng pag-click sa debris field, sa halip na gamitin ang Fleet menu."
-  step12: "Congratulations, natapos mo na ang tutorial!<br><br>\r\nMarami pang maiaalok ang laro.<br>\r\nHalimbawa, may tatlong pangunahing istilo ng paglalaro, na magkakaiba rin sa oras na hinihingi nila:<br>\r\n<ul>\r\n<li>Miner: nagpapalawak ng mga mine sa maraming kolonya at pangunahing nagpapalipad ng mga transporter</li>\r\n<li>Fleeter: karamihan ng puntos ay nasa mga barkong pandigma, halos walang sariling produksyon at nabubuhay sa pagsalakay sa ibang manlalaro</li>\r\n<li>Comber: halo ng dalawa</li>\r\n</ul>\r\nMagiging mahalaga ang mga buwan sa mas huling bahagi ng laro, at sa ngayon ay dapat nakilala mo na ang Sensor Phalanx.<br><br>\r\nMay mga tanong pa? Basahin ang wiki o magtanong sa community sa Discord."
+  step12: "Binabati kita, natapos mo na ang tutorial!<br><br>\r\nMarami pang maiaalok ang laro.<br>\r\nHalimbawa, may tatlong pangunahing istilo ng paglalaro, na magkakaiba rin sa oras na hinihingi nila:<br>\r\n<ul>\r\n<li>Miner: nagpapalawak ng mga mine sa maraming kolonya at pangunahing nagpapalipad ng mga transporter</li>\r\n<li>Fleeter: karamihan ng puntos ay nasa mga barkong pandigma, halos walang sariling produksyon at nabubuhay sa pagsalakay sa ibang manlalaro</li>\r\n<li>Comber: halo ng dalawa</li>\r\n</ul>\r\nMagiging mahalaga ang mga buwan sa mas huling bahagi ng laro, at sa ngayon ay dapat nakilala mo na ang Sensor Phalanx.<br><br>\r\nMay mga tanong pa? Basahin ang wiki o magtanong sa community sa Discord."
   step12_u6: >-
-    Congratulations, natapos mo na ang tutorial!<br><br>
+    Binabati kita, natapos mo na ang tutorial!<br><br>
 
     Marami pang maiaalok ang laro.<br>
 

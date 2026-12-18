@@ -19,16 +19,16 @@ login_error_3: Nag-expire na ang session mo. Mag-log in ulit.
 login_error_4: Sobrang dami ng login attempt. Maghintay ng 15 minuto at subukan ulit.
 loginButton: Mag-log in
 loginEmail: Email
-loginHeader: Login
+loginHeader: "Mag-log in"
 loginInfo: Sa pag-log in, tinatanggap ko ang %s.
 loginPassword: Password
 loginRememberMe: 'Manatiling naka-login sa loob ng %d araw'
 loginServerDesc: Ang %s ay isang space strategy game kung saan daan-daang manlalaro ang nagpapaligsahan <strong>nang sabay-sabay</strong> para maging pinakamahusay. Karaniwang web browser lang ang kailangan mo.
 loginWelcome: Maligayang pagdating sa %s
 Lowest_longterm_points: Mga preregistered na account na may pinakakaunting puntos
-menu_banlist: Ban List
+menu_banlist: "Listahan ng ban"
 menu_battlehall: Battle Hall
-menu_disclamer: Contact
+menu_disclamer: "Makipag-ugnayan"
 menu_news: Balita
 menu_rules: Mga Patakaran
 military: Militar
@@ -89,12 +89,12 @@ registerUsernameDesc: 'Gumamit ng 3 hanggang 25 character: titik, numero, espasy
 registerWelcomePMSenderName: Administrator
 registerWelcomePMSubject: Maligayang pagdating
 registerWelcomePMText: Maligayang pagdating sa %s! Una, magtayo ng Solar Power Plant, dahil kailangan ng energy para makagawa ng resource. Buksan ang Buildings sa menu sa kaliwa at simulan sa Solar Power Plant.<br>Kapag may energy ka na, puwede ka nang magtayo ng mga mine. Manatili sa Buildings at magtayo ng Metal Mine, tapos Crystal Mine.<br><br>Para makagawa ng mga barko, kailangan mo ng Shipyard. Ipinapakita ng Technologies menu sa kaliwa kung ano ang kailangan para ma-unlock ito.<br>Kung may iba ka pang tanong, tingnan ang FAQ, ang wiki, o magbukas ng support ticket.<br><br>Masayang paggalugad sa universe mula sa buong team!
-siteTitleBanList: Ban List
+siteTitleBanList: "Listahan ng ban"
 siteTitleBattleHall: Battle Hall
-siteTitleDataPrivacy: Privacy Policy
-siteTitleDisclamer: Contact
+siteTitleDataPrivacy: "Patakaran sa privacy"
+siteTitleDisclamer: "Makipag-ugnayan"
 siteTitleHOF: Hall of Fame
-siteTitleIndex: Home
+siteTitleIndex: "Simula"
 siteTitleLostPassword: Nakalimutan ang password?
 siteTitleNews: Balita
 siteTitleRegister: Magrehistro
@@ -106,7 +106,7 @@ st_defenses: Depensa
 st_fleets: Fleet
 st_points: Puntos
 st_researh: Research
-theme: Theme
+theme: "Tema"
 universe: Universe
 vertifyAdminMessage: Na-activate na ang account na "%s".
 vertifyNoUserFound: Hindi valid na request.
@@ -178,8 +178,8 @@ socialConnected: "Nakakonekta"
 socialConnectedAs: "Nakakonekta (%s)"
 socialNotConnected: "Hindi nakakonekta"
 socialConnect: "Ikonekta"
-socialReauthFailed: "Enter your current password to connect a service."
-socialConnectPassword: "Current password"
+socialReauthFailed: "Ilagay ang kasalukuyang password mo para maka-connect ng service."
+socialConnectPassword: "Kasalukuyang password"
 socialDisconnect: "Idiskonekta"
 socialLinked: "Nakakonekta na ang serbisyo sa account mo."
 socialUnlinked: "Naidiskonekta na ang serbisyo."
@@ -218,7 +218,7 @@ ur_shape_galaxies: "Ayos ng galaxy"
 ur_shape_systems: "Ayos ng system"
 ur_shape_line: "Linya"
 ur_shape_ring: "Ring (umiikot pabalik)"
-ur_shape_sphere: "Sphere"
+ur_shape_sphere: "Bilog"
 ur_start_planets: "Mga planeta sa simula"
 ur_planets_per_tech: "Dagdag na planeta kada level ng Astrophysics"
 ur_max_colonies: "Maximum na karagdagang planeta"
@@ -290,4 +290,4 @@ ur_mod_simulator: "Battle simulator"
 ur_mod_tutorial: "Tutorial"
 ur_mod_chat: "Chat"
 ur_mod_voting: "Mga reward sa pagboto"
-socialRecentLoginNeeded: "To change connected services, sign in again with your provider (your last sign-in is too long ago)."
+socialRecentLoginNeeded: "Para baguhin ang mga naka-connect na service, mag-log in ulit gamit ang provider mo (masyado nang matagal ang huling login mo)."

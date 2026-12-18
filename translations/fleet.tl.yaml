@@ -4,10 +4,10 @@ battle_stats_damage_dead: Sobrang pinsala
 battle_stats_shield_hit: Tama sa kalasag
 battle_stats_ship_destroyed: Mga barkong nawasak
 battle_stats_shield_bounced: Pinsalang naitaboy
-battle_stats_rapid_fire_done: Rapid fire
+battle_stats_rapid_fire_done: "Mabilis na putok"
 battle_stats_explosion_triggered: Mga pagsabog
 battle_stats_stunned_done: Na-disable
-battle_stats_target: Target
+battle_stats_target: "Target"
 battle_stats_total: Kabuuan
 battle_stats_total_all_targets: Kabuuan (lahat ng target)
 battle_stats_total_all_fleets: Kabuuan (lahat ng fleet)
@@ -27,7 +27,7 @@ fleet_defs_1: Ang nagdedepensang fleet ay nagpapaputok na may lakas na
 fleet_defs_2: sa umaatake. Sinisipsip ng mga kalasag ng umaatake ang
 spy_best_planet: Pinakamagandang planeta
 spy_best_resources_per_second: Pinakamaraming resource kada segundo
-spy_energy: Energy
+spy_energy: "Enerhiya"
 spy_hazard_potential: Potensyal na panganib
 spy_large_transporter: Mabigat na Cargo
 spy_market_value: Halaga sa market
@@ -42,7 +42,7 @@ sys_adress_planet: '[%s:%s:%s]'
 sys_and: at
 sys_attack_attacker_pos: Umaatake
 sys_attack_defender_pos: Depensor
-sys_attack_round: Round
+sys_attack_round: "Round"
 cr_start: "Mga panimulang armada"
 cr_rounds: "Mga round"
 cr_debris: "Debris field"
@@ -65,8 +65,8 @@ sys_colo_badpos: >-
 sys_colo_maxcolo: >-
   Dumating ang fleet mo sa mga coordinate na %s. Hindi posibleng manirahan:
   hanggang %d planeta lang ang puwede mong magkaroon.
-sys_colo_mess_from: Colonization
-sys_colo_mess_report: Colonization report
+sys_colo_mess_from: "Kolonisasyon"
+sys_colo_mess_report: "Ulat ng kolonisasyon"
 sys_colo_notech: >-
   Dumating ang fleet mo sa mga coordinate na %s. Natuklasan ng mga settler na
   hindi angkop sa klima ang kanilang kagamitan at kailangan itong pagbutihin.
@@ -75,7 +75,7 @@ sys_colo_notfree: >-
   Dumating ang fleet mo sa mga coordinate na %s. Sa kasamaang-palad, natuklasan
   ng mga settler na may nakatira na sa planeta! Lubos na nawalan ng gana,
   bumalik sila.
-sys_debris: Debris field
+sys_debris: "Debris field"
 sys_def_rebuild: 'Naayos ang ilan sa mga depensa:'
 sys_defender_lostunits: 'Mga pagkalugi ng depensor:'
 sys_defender_won: Nanalo ang depensor sa laban!
@@ -340,7 +340,7 @@ sys_expe_nothing_9: >-
   Buti na lang, mahuhusay ang mga technician at napigilan ang pinakamasama.
   Gayunpaman, napakatagal ng repair kaya bumalik ang expedition nang walang
   nakamit.
-sys_expe_report: Expedition report
+sys_expe_report: "Ulat ng expedition"
 sys_expe_report_msg: 'Expedition report ng fleet ng %s %s sa %s:'
 sys_expe_time_fast_1: >-
   Isang hindi inaasahang feedback loop sa mga energy coil ng propulsion system
@@ -390,7 +390,7 @@ sys_fleet_return: Ang fleet mo ay bumabalik sa %s %s %s at naghahatid ng %s %s, 
 sys_fleet_won: >-
   Bumalik ang fleet mo mula sa atake sa %s %s papunta sa %s %s. Nakuha mo ang %s %s, %s %s, at %s %s.
 sys_gain: Kita
-sys_honorpoints_changed: 'Honor points:'
+sys_honorpoints_changed: "Honor points:"
 sys_irak_def: '%d missile ang naharang.'
 sys_irak_mess: Ang mga Interplanetary missile (%d) mula sa %s ay tumama sa %s <br><br>
 sys_irak_no_att: Lahat ng missile ay naharang.
@@ -400,11 +400,11 @@ sys_lost: Mga Pagkalugi
 sys_mess_attack_cancel: |-
   Nakansela ang laban sa %s %s.
   Hindi ito nakalkula ng server.
-sys_mess_attack_report: Attack report
+sys_mess_attack_report: "Ulat ng atake"
 sys_mess_fleetback: Pagbalik ng fleet
 sys_mess_piratebase_gone: 'Dumating ang fleet mo sa %s, pero wala na roon ang base ng pirata. Pauwi na ang fleet.'
-sys_mess_spy_activity: Counterintelligence report
-sys_mess_spy_control: Central Intelligence
+sys_mess_spy_activity: "Ulat ng counterintelligence"
+sys_mess_spy_control: "Central Intelligence"
 sys_mess_spy_destroyed: Nawasak ang mga spy probe mo!
 sys_mess_spy_ennemyfleet_1: May namataang mga spy probe ng kaaway mula sa planetang %s malapit sa %s.
 sys_mess_spy_ennemyfleet_3: May namataang mga spy probe ng kaaway mula sa buwang %s malapit sa %s.
@@ -412,18 +412,18 @@ sys_mess_spy_link: >-
   <a href="game/galaxy/%3$s/%4$s">%1$s (%2$s)
   [%3$s:%4$s:%5$s]</a>
 sys_mess_spy_lostproba: 'Ang tsansang matuklasan ang mga spy probe ay: %d%%'
-sys_mess_spy_qg: Spying department
+sys_mess_spy_qg: "Kagawaran ng espiya"
 sys_mess_spy_repair_order: Kasalukuyang inaayos ang mga barko sa repair dock.
-sys_mess_spy_report: Intelligence report
+sys_mess_spy_report: "Ulat ng intel"
 sys_mess_spy_report_details_1: Spy report mula sa planetang %1$s (%2$s) [%3$s:%4$s:%5$s] noong %6$s
 sys_mess_spy_report_details_3: Spy report mula sa buwang %1$s (%2$s) [%3$s:%4$s:%5$s] noong %6$s
 sys_mess_spy_report_details_4: Spy report mula sa %1$s (%2$s) [%3$s:%4$s:%5$s] noong %6$s
-sys_mess_tower: Fleet Command
-sys_mess_transport: Transport
+sys_mess_tower: "Kontrol ng fleet"
+sys_mess_transport: "Transport"
 sys_moonbuilt: >-
   Ang napakaraming libreng metal at crystal ay nagkakaakitan at bumubuo ng
   satellite sa paligid ng planeta!
-sys_moonproba: 'Moon Chance: '
+sys_moonproba: "Tsansa ng buwan: "
 sys_raport_amount_error: >-
   Walang napiling barko o depensa, o masyadong marami para sa simulation.
 sys_raport_lost_contact: >-
@@ -433,14 +433,14 @@ sys_recy_gotten: >-
   Nakolekta ng mga recycler mo ang %2$s %6$s at %3$s %7$s mula sa kabuuang %4$s
   %6$s at %5$s %7$s sa mga coordinate na %1$s.
 sys_recy_mess: Bumalik ang recycler fleet mo sa %s %s na may dalang %s %s, %s %s, at %s %s.
-sys_recy_report: 'Recycling report'
-sys_ship_armour: Armor
+sys_recy_report: "Ulat ng recycling"
+sys_ship_armour: "Armor"
 sys_ship_count: Dami
 sys_ship_repaired: Naayos
 sys_ship_shield: Kalasag
 sys_ship_type: Uri
-sys_ship_weapon: Firepower
-sys_spy_fleet: Fleet
+sys_ship_weapon: "Lakas ng putok"
+sys_spy_fleet: "Fleet"
 sys_stat_mess: >-
   Dumating ang fleet mo mula sa %s %s sa %s %s %s at naghatid ng %s %s, %s %s, at %s
   %s. %s
@@ -466,19 +466,19 @@ sys_wreckfield: >-
   orbit ng planeta sa loob ng ilang araw.
 sys_wreckfield_added: 'Idinagdag sa wreck field:'
 type_mission_1: Atake
-type_mission_2: Alliance Attack
-type_mission_3: Transport
+type_mission_2: "Atake ng alliance"
+type_mission_3: "Transport"
 type_mission_4: Istasyon
-type_mission_5: Hold
+type_mission_5: "Pagtatago"
 type_mission_6: Espiya
 type_mission_7: Mag-colonize
 type_mission_8: Mag-recycle
 type_mission_9: Wasakin
-type_mission_15: Expedition
-type_mission_16: Trade
-type_mission_17: Transfer
+type_mission_15: "Expedition"
+type_mission_16: "Kalakalan"
+type_mission_17: "Paglipat"
 type_planet_1: Planeta
-type_planet_2: Debris
+type_planet_2: "Debris"
 type_planet_3: Buwan
 type_planet_4: Base ng pirata
 type_planet_short_1: P
@@ -490,7 +490,7 @@ cr_actions: "Mga aksyon ng ulat"
 cr_attack_again: "Umatake muli"
 cr_simulate: "I-simulate"
 sys_expe_factor: "Factor %s"
-sys_irak_vacation: "The missiles were lost: the target player is in vacation mode."
+sys_irak_vacation: "Nawala ang mga missile: nasa vacation mode ang target na manlalaro."
 cr_value: "Halaga ng nawala"
 cr_value_who: "Manlalaro"
 cr_value_units: "Mga unit na nawala"
@@ -502,7 +502,21 @@ cr_simulate_again: "I-simulate ulit"
 cr_copy_link: "Kopyahin ang link"
 cr_link_copied: "Nakopya na ang link"
 cr_share_hint: "Kopyahin ang public link ng report na ito"
-spy_tools_head: "Raid planner"
+fl_ledger_title: "Aktibidad ng fleet (nakaraang 7 araw)"
+fl_ledger_hint: "Sariling paglulunsad mula sa huling 500 entry ng log"
+fl_ledger_period: "Panahon"
+fl_ledger_24h: "Nakaraang 24 oras"
+fl_ledger_7d: "Nakaraang 7 araw"
+fl_ledger_launches: "Mga paglulunsad"
+fl_ledger_attacks: "Mga atake"
+fl_ledger_fuel: "Fuel"
+fl_ledger_cargo: "Cargo"
+fl_ledger_loot: "Samsam"
+fl_ledger_canceled: "Kinansela"
+fl_ledger_top_target: "Pinakamadalas na target ng atake"
+fl_ledger_daily: "Paglulunsad bawat araw"
+fl_ledger_no_data: "Walang naitalang paglulunsad ng fleet sa nakaraang 7 araw."
+spy_tools_head: "Plano ng pagsalakay"
 spy_tools_loot: "Loot (kalahati ng stock)"
 spy_tools_cargos: "Cargo para sa buong loot"
 spy_tools_fuel: "Deuterium, balikang lipad gamit ang Mabigat na Cargo"

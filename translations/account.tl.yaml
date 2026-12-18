@@ -7,7 +7,7 @@ Other_universes: Iba pang Universe
 Play: Maglaro
 Playername: Pangalan ng manlalaro
 Register: Magrehistro
-Settings: Settings
+Settings: "Mga setting"
 Sitting_end: Katapusan ng sitting
 Sitting_request: Humiling ng sitting (hindi pa available)
 uni_status_regclosed_gameclosed: Sarado
@@ -28,14 +28,14 @@ board_sort_top: Nangunguna
 board_period_all: Lahat ng panahon
 board_period_week: Ngayong linggo
 board_csort_best: Pinakamahusay
-board_flair: Flair
+board_flair: "Flair"
 board_flair_all: Lahat
 board_flair_general: Pangkalahatan
 board_flair_guide: Gabay
 board_flair_question: Tanong
 board_flair_suggestion: Mungkahi
-board_flair_bug: Bug
-board_flair_offtopic: Off-topic
+board_flair_bug: "Bug"
+board_flair_offtopic: "Off-topic"
 board_upvote: I-upvote
 board_downvote: I-downvote
 board_pinned: Naka-pin
@@ -82,53 +82,53 @@ board_guest_register: Magrehistro
 rl_board_err_self_vote: Hindi mo puwedeng i-vote ang sarili mong post o comment.
 rl_board_err_vote_cap: Naabot na ang araw-araw na limit ng vote. Subukan ulit bukas.
 rl_board_err_write_cap: Naabot na ang araw-araw na limit ng mga post at comment. Subukan ulit bukas.
-exp_title: "Download my data"
-exp_intro: "Download all personal data of your account (account, players, planets, messages, tickets, notes, buddies, login and IP data, device hashes, sanctions and more) as a JSON file (GDPR Art. 15 and 20). Password hashes and access keys are not included. One download is possible every 10 minutes."
-exp_button: "Download data"
-exp_rate_limited: "You have just created an export. Please wait 10 minutes before downloading your data again."
-sit_title: "Account sitting"
-sit_intro: "Let another account play one of your players for a limited time, for example while you are away. The sitter can build, research and order ships and defence. Fleets, trade, messages to other players, settings, vacation mode and deletion stay locked, and every action is logged for you. You can revoke a sitting at any time."
-sit_for_title: "Sittings granted to you"
-sit_for_none: "Nobody has granted you a sitting."
-sit_grant_title: "Grant a sitting"
-sit_no_players: "You have no player that can be sat."
-sit_player: "Player"
-sit_owner: "Owner"
+exp_title: "I-download ang data ko"
+exp_intro: "I-download ang lahat ng personal na data ng account mo (account, players, mga planeta, mensahe, ticket, notes, buddies, login at IP data, device hash, mga parusa at iba pa) bilang JSON file (GDPR Art. 15 at 20). Hindi kasama ang password hash at access keys. Puwede lang mag-download isang beses bawat 10 minuto."
+exp_button: "I-download ang data"
+exp_rate_limited: "Kagagawa mo lang ng export. Maghintay ng 10 minuto bago mag-download ulit."
+sit_title: "Pagpapahiram ng account"
+sit_intro: "Payagan ang ibang account na maglaro ng isa sa mga player mo nang pansamantala, halimbawa kapag wala ka. Puwedeng mag-build, mag-research at mag-order ng barko at depensa ang sitter. Naka-lock ang mga fleet, trade, mensahe sa ibang player, settings, vacation mode at pag-delete, at bawat aksyon ay naka-log para sa iyo. Puwede mong i-revoke ang pagpapahiram anumang oras."
+sit_for_title: "Mga pagpapahiram na ibinigay sa iyo"
+sit_for_none: "Wala pang nagbigay sa iyo ng pagpapahiram ng account."
+sit_grant_title: "Magbigay ng pagpapahiram"
+sit_no_players: "Wala kang player na puwedeng i-sit."
+sit_player: "Manlalaro"
+sit_owner: "May-ari"
 sit_sitter: "Sitter"
-sit_sitter_name: "Account name of the sitter"
-sit_start_in: "Starts in (hours, 0 = now)"
-sit_duration: "Duration (hours, at most %d)"
-sit_note: "Note (optional)"
-sit_grant_button: "Grant sitting"
-sit_granted_title: "Sittings you granted"
-sit_none: "You have not granted a sitting yet."
-sit_from: "From"
-sit_until: "Until"
-sit_status: "Status"
-sit_status_planned: "planned"
-sit_status_running: "running"
-sit_status_ended: "ended"
-sit_status_revoked: "revoked"
-sit_enter: "Enter"
-sit_revoke: "Revoke"
-sit_revoke_confirm: "End this sitting now? The sitter loses access immediately."
-sit_log_link: "Log"
-sit_log_title: "Sitting log"
-sit_log_heading: "Sitting log: %s sat by %s"
-sit_log_period: "From %s until %s"
-sit_log_empty: "The sitter has not done anything yet."
-sit_col_time: "Time"
-sit_col_action: "Action"
-sit_back: "Back to sitting"
-sit_err_player: "That player does not belong to your account."
-sit_err_staff: "Sittings are not available for staff accounts."
-sit_err_sitter_unknown: "There is no account with that name."
-sit_err_sitter_self: "You cannot sit for yourself."
-sit_err_sitter_banned: "That account is banned and cannot be a sitter."
-sit_err_duration: "The duration must be at least one hour and at most the limit of the universe."
-sit_err_start: "A sitting can be planned at most 14 days ahead."
-sit_err_active: "This player already has a sitting at that time."
-sit_err_cooldown: "A new sitting for this player is only possible after the cooldown of the previous one."
-sit_err_sitter_busy: "That account already sits for another player of this universe at that time."
-sit_err_missing: "This sitting does not exist, has ended or is not yours."
-sit_err_not_running: "This sitting is not running."
+sit_sitter_name: "Pangalan ng account ng sitter"
+sit_start_in: "Magsisimula sa (oras, 0 = ngayon)"
+sit_duration: "Tagal (oras, hanggang %d)"
+sit_note: "Note (opsyonal)"
+sit_grant_button: "Magbigay ng pagpapahiram"
+sit_granted_title: "Mga pagpapahiram na ibinigay mo"
+sit_none: "Wala ka pang ibinigay na pagpapahiram."
+sit_from: "Mula"
+sit_until: "Hanggang"
+sit_status: "Katayuan"
+sit_status_planned: "nakaplano"
+sit_status_running: "tumatakbo"
+sit_status_ended: "tapos na"
+sit_status_revoked: "na-revoke"
+sit_enter: "Pumasok"
+sit_revoke: "I-revoke"
+sit_revoke_confirm: "Tapusin na ngayon ang pagpapahiram na ito? Mawawala agad ang access ng sitter."
+sit_log_link: "Talaan"
+sit_log_title: "Log ng pagpapahiram"
+sit_log_heading: "Log ng pagpapahiram: %s, in-sit ni %s"
+sit_log_period: "Mula %s hanggang %s"
+sit_log_empty: "Wala pang nagawa ang sitter."
+sit_col_time: "Oras"
+sit_col_action: "Aksyon"
+sit_back: "Bumalik sa pagpapahiram"
+sit_err_player: "Hindi kabilang ang player na iyon sa account mo."
+sit_err_staff: "Hindi puwede ang pagpapahiram sa mga staff account."
+sit_err_sitter_unknown: "Walang account na may ganoong pangalan."
+sit_err_sitter_self: "Hindi ka puwedeng mag-sit para sa sarili mo."
+sit_err_sitter_banned: "Naka-ban ang account na iyon at hindi puwedeng maging sitter."
+sit_err_duration: "Dapat hindi bababa sa isang oras at hindi lalampas sa limit ng universe ang tagal."
+sit_err_start: "Hanggang 14 na araw lang nang maaga puwedeng iplano ang pagpapahiram."
+sit_err_active: "May naka-schedule nang pagpapahiram ang player na ito sa oras na iyon."
+sit_err_cooldown: "Puwede lang magbigay ng bagong pagpapahiram para sa player na ito pagkatapos ng cooldown ng nauna."
+sit_err_sitter_busy: "Nag-sisit na ang account na iyon para sa ibang player ng universe na ito sa oras na iyon."
+sit_err_missing: "Wala ang pagpapahiram na ito, tapos na, o hindi sa iyo."
+sit_err_not_running: "Hindi pa tumatakbo ang pagpapahiram na ito."
