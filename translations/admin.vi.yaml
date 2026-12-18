@@ -1427,7 +1427,7 @@ adm_info_status_warn: Cảnh báo
 adm_info_status_fail: Thất bại
 adm_info_status_info: Thông tin
 adm_info_chk_php: Phiên bản PHP (8.4 trở lên)
-adm_info_chk_php_hint: Trò chơi cần PHP 8.4 trở lên.
+adm_info_chk_php_hint: Trò chơi cần PHP 8.5 trở lên.
 adm_info_chk_ext_required: Tiện ích mở rộng PHP bắt buộc
 adm_info_chk_ext_required_hint: Hãy cài các tiện ích còn thiếu, trò chơi sẽ không chạy nếu thiếu.
 adm_info_chk_ext_optional: Tiện ích mở rộng PHP tùy chọn

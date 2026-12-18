@@ -1427,7 +1427,7 @@ adm_info_status_warn: Waarschuwing
 adm_info_status_fail: Mislukt
 adm_info_status_info: "Info"
 adm_info_chk_php: PHP-versie (8.4 of nieuwer)
-adm_info_chk_php_hint: Het spel heeft PHP 8.4 of nieuwer nodig.
+adm_info_chk_php_hint: Het spel heeft PHP 8.5 of nieuwer nodig.
 adm_info_chk_ext_required: Vereiste PHP-extensies
 adm_info_chk_ext_required_hint: Installeer de ontbrekende extensies; het spel werkt er niet zonder.
 adm_info_chk_ext_optional: Optionele PHP-extensies

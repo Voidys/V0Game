@@ -11,7 +11,7 @@
 #   --out DIR  output directory (default: dist/ in the repository, gitignored)
 #
 # Result: dist/v0game-<version>.zip and dist/v0game-<version>.zip.sha256
-# Needs: git, tar, composer (or composer.phar), php 8.4, sha256sum, zip (or python3).
+# Needs: git, tar, composer (or composer.phar), php 8.5, sha256sum, zip (or python3).
 set -euo pipefail
 
 usage() { sed -n '3,15p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }

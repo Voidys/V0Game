@@ -1427,7 +1427,7 @@ adm_info_status_warn: Uyarı
 adm_info_status_fail: Başarısız
 adm_info_status_info: Bilgi
 adm_info_chk_php: PHP sürümü (8.4 veya daha yeni)
-adm_info_chk_php_hint: Oyun PHP 8.4 veya daha yenisini gerektirir.
+adm_info_chk_php_hint: Oyun PHP 8.5 veya daha yenisini gerektirir.
 adm_info_chk_ext_required: Gerekli PHP eklentileri
 adm_info_chk_ext_required_hint: Eksik eklentileri kur, oyun onlar olmadan çalışmaz.
 adm_info_chk_ext_optional: İsteğe bağlı PHP eklentileri

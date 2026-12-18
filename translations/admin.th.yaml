@@ -1427,7 +1427,7 @@ adm_info_status_warn: เตือน
 adm_info_status_fail: ไม่ผ่าน
 adm_info_status_info: ข้อมูล
 adm_info_chk_php: เวอร์ชัน PHP (8.4 ขึ้นไป)
-adm_info_chk_php_hint: เกมต้องใช้ PHP 8.4 ขึ้นไป
+adm_info_chk_php_hint: เกมต้องใช้ PHP 8.5 ขึ้นไป
 adm_info_chk_ext_required: ส่วนขยาย PHP ที่จำเป็น
 adm_info_chk_ext_required_hint: ติดตั้งส่วนขยายที่ขาดหาย เกมจะใช้งานไม่ได้หากไม่มี
 adm_info_chk_ext_optional: ส่วนขยาย PHP เสริม

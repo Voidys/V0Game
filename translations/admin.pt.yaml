@@ -1427,7 +1427,7 @@ adm_info_status_warn: Aviso
 adm_info_status_fail: Falhou
 adm_info_status_info: "Informação"
 adm_info_chk_php: Versão do PHP (8.4 ou superior)
-adm_info_chk_php_hint: O jogo precisa de PHP 8.4 ou superior.
+adm_info_chk_php_hint: O jogo precisa de PHP 8.5 ou superior.
 adm_info_chk_ext_required: Extensões PHP necessárias
 adm_info_chk_ext_required_hint: Instala as extensões em falta; o jogo não funciona sem elas.
 adm_info_chk_ext_optional: Extensões PHP opcionais

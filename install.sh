@@ -38,7 +38,7 @@ General
   --dir <path>            target directory (default: ./v0game)
   --version <tag|main>    release tag such as v1.26.0, or main (default: latest release, else main)
   --mode ddev|server      ddev   = try it locally with Docker + DDEV
-                          server = install on this machine (needs PHP 8.4, Composer, git)
+                          server = install on this machine (needs PHP 8.5, Composer, git)
                           without --mode a menu is shown
   --yes                   no questions; take values from the options below / the environment
   --dry-run               only print what would be done (requirement checks still run)
@@ -337,7 +337,7 @@ next_steps_server() {
     say "1. Web server: the document root must be the folder  $ABS_DIR/public"
     say "   (never the project folder: config and source code must not be reachable)."
     say "   nginx: example in $ABS_DIR/README.md (section nginx)   Apache: DocumentRoot $ABS_DIR/public, AllowOverride All"
-    say "   (public/.htaccess does the rewriting; PHP-FPM or mod_php with PHP 8.4)."
+    say "   (public/.htaccess does the rewriting; PHP-FPM or mod_php with PHP 8.5)."
     say "2. HTTPS: get a certificate (for example certbot --nginx / --apache) and serve the game over https."
     say "3. Cron: run  crontab -e  as the web server's user (or yours) and add"
     say "     * * * * * cd $ABS_DIR && php bin/console app:cron:run --quiet"
@@ -450,7 +450,7 @@ main() {
         say
         say "What do you want to do?"
         say "  1) Try it locally with DDEV (Docker needed; for testing on your own computer)"
-        say "  2) Install on this server (PHP 8.4, Composer, git, a database)"
+        say "  2) Install on this server (PHP 8.5, Composer, git, a database)"
         say "  3) Only check requirements"
         ask "Choose" 1
         case "$REPLY" in

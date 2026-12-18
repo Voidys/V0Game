@@ -1427,7 +1427,7 @@ adm_info_status_warn: Ostrzeżenie
 adm_info_status_fail: Niepowodzenie
 adm_info_status_info: "Informacje"
 adm_info_chk_php: Wersja PHP (8.4 lub nowsza)
-adm_info_chk_php_hint: Gra wymaga PHP 8.4 lub nowszego.
+adm_info_chk_php_hint: Gra wymaga PHP 8.5 lub nowszego.
 adm_info_chk_ext_required: Wymagane rozszerzenia PHP
 adm_info_chk_ext_required_hint: Zainstaluj brakujące rozszerzenia, gra nie będzie działać bez nich.
 adm_info_chk_ext_optional: Opcjonalne rozszerzenia PHP

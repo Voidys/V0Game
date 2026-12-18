@@ -1427,7 +1427,7 @@ adm_info_status_warn: 警告
 adm_info_status_fail: 失败
 adm_info_status_info: 信息
 adm_info_chk_php: PHP 版本（8.4 或更高）
-adm_info_chk_php_hint: 游戏需要 PHP 8.4 或更高版本。
+adm_info_chk_php_hint: 游戏需要 PHP 8.5 或更高版本。
 adm_info_chk_ext_required: 必需的 PHP 扩展
 adm_info_chk_ext_required_hint: 请安装缺少的扩展，否则游戏无法运行。
 adm_info_chk_ext_optional: 可选的 PHP 扩展
