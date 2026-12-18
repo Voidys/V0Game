@@ -100,12 +100,12 @@ Achievement_text:
   '1': 'Magpalapag ng 5 sa mga atake mo sa pagitan ng hatinggabi at 6 ng umaga sa iisang gabi nang walang napapanalunan.'
   '2': Walang tigil na may mga fleet kang gumagalaw sa loob ng 90 araw.
   '3': Nawala ang fleet mo habang naka-set sa "French" ang wika mo.
-  '4': I-research ang Ion Technology 10.
-  '5': I-research ang Graviton Research 2, dahil lang kaya mo.
+  '4': I-research ang Teknolohiya ng Ion 10.
+  '5': I-research ang Pananaliksik sa Graviton 2, dahil lang kaya mo.
   '6': Bumalik ang isa sa mga atake mo na 1 metal, 1 crystal at 1 deuterium lang ang dala.
   '7': Talunin ang fleet ng mga barkong pirata o alien na may kabuuang hindi bababa sa 10,000 barko. Atin ang kalawakan!
   '8': Sumipot sa Strammtisch (Martes, alas-8 ng gabi sa Discord).
-  '9': Itayo ang una mong Death Star.
+  '9': Itayo ang una mong Bituin ng Kamatayan.
   '10': Wasakin ang buwan ng isang manlalaro.
   '11': Maglaro nang 14 na araw sa mobile lang.
   '12': Nawasak ng black hole ang fleet mo sa una mong expedition.
@@ -113,17 +113,17 @@ Achievement_text:
   '14': Mawalan ng 10 fleet sa mga black hole. Gutom ang kawalan.
   '15': 'Mabigong makuha ang iyong unang buwan sa 10 laban na may pinakamataas na tsansa ng buwan.'
   '16': Mahigit 250 sa mga recycler mo ang bumalik na walang laman.
-  '17': Mag-queue ng hindi bababa sa 5000 Missile Launcher sa iisang build order.
+  '17': Mag-queue ng hindi bababa sa 5000 Lansungan ng Missile sa iisang build order.
   '18': Sunugin ang 5 milyong deuterium bilang fuel sa iisang planeta sa loob ng 24 oras.
-  '19': I-research ang Armour Technology 3.
-  '20': I-research ang Armour Technology 6.
-  '21': I-research ang Armour Technology 9.
-  '22': I-research ang Armour Technology 12.
-  '23': I-research ang Armour Technology 15.
-  '24': I-research ang Laser Technology 12.
+  '19': I-research ang Teknolohiya ng Baluti 3.
+  '20': I-research ang Teknolohiya ng Baluti 6.
+  '21': I-research ang Teknolohiya ng Baluti 9.
+  '22': I-research ang Teknolohiya ng Baluti 12.
+  '23': I-research ang Teknolohiya ng Baluti 15.
+  '24': I-research ang Teknolohiya ng Laser 12.
   '25': Mag-opt in sa Records.
   '26': Burahin ang planetang nagbibigay sa iyo ng pinakamaraming puntos (hindi bababa sa 100,000 puntos).
-  '27': I-research ang Intergalactic Research Network 1.
+  '27': I-research ang Ugnayan ng Pananaliksik sa Intergalactiko 1.
   '28': I-upgrade ang tatlong storage sa buwan sa hindi bababa sa level 3.
   '29': Kolektibisahin ang fleet ng manlalarong mas mataas ang score gamit ang 5-player ACS.
   '30': Pigilan nang mag-isa ang isang 5-player ACS.
@@ -144,11 +144,11 @@ Achievement_text:
   '45': Manalo sa atake laban sa manlalarong nasa top 5 sa depensa.
   '46': Mag-trigger ng bash protection sa pagpapaputok ng mga interplanetary missile.
   '47': Wasakin ang 5 buwan.
-  '48': Mawalan ng 5 Death Star sa pagtatangkang wasakin ang mga buwan. Aray.
+  '48': Mawalan ng 5 Bituin ng Kamatayan sa pagtatangkang wasakin ang mga buwan. Aray.
   '49': Gibain ang kolonya hindi pa katagalan matapos itong gawin.
   '50': "Mawala ang lahat ng solar satellite mo sa isang planetang may sapat na\r\n            energy para mag-research ng Graviton technology, nang hindi pa nare-research ang Graviton technology."
   '51': Ubusin ang lahat ng deuterium mo sa pag-browse ng galaxy view.
-  '52': Magtayo ng Death Star nang hindi muna nakapagtayo ng ibang combat ship (Light Fighter, Heavy Fighter, Cruiser, Battleship, Bomber, Destroyer o Battle Cruiser).
+  '52': Magtayo ng Bituin ng Kamatayan nang hindi muna nakapagtayo ng ibang combat ship (Light Fighter, Heavy Fighter, Krusero, Barkong Pandigma, Bombardero, Tagawasak o Krusero Pandigma).
   '53': Hawakan ang pinakamataas na level sa 5 research nang sabay-sabay.
   '54': I-time ang atake sa aktibong manlalaro para tumama sa 01/01 00:00:00.
   '55': Espesyal na Achievement
@@ -190,7 +190,7 @@ Achievement_text:
   '91': 'Gumawa ng 5 wiki page ng alyansa.'
   '92': 'Magkaroon ng 10 tinanggap na friend request.'
   '93': 'Maging numero 1 sa kabuuang ranking ng puntos sa 7 magkakasunod na araw.'
-  '94': 'Magkaroon ng 100 Death Star nang sabay sa isang planeta o buwan.'
+  '94': 'Magkaroon ng 100 Bituin ng Kamatayan nang sabay sa isang planeta o buwan.'
   '95': 'Okupahan ang bawat planet slot na pinapayagan ng astrophysics mo (hindi bababa sa 9), bawat planeta ay may hindi bababa sa 200 field.'
   '96': 'Magkaroon ng 50 pang achievement.'
 ach_filter_all: Lahat
@@ -204,7 +204,7 @@ admin_access_1: May pansamantala kang admin rights.
 admin_access_2: ' kung hindi agad kailangan.'
 admin_access_link: I-DISABLE ANG MGA PERMISSION
 Advanced_Stats:
-  destroy_moon_rips_lost: Mga Death Star na nawala sa pagtatangkang wasakin ang mga buwan
+  destroy_moon_rips_lost: Mga Bituin ng Kamatayan na nawala sa pagtatangkang wasakin ang mga buwan
   desunits: Kasali sa pagwasak ng unit
   desunits_real: Mga unit ng kaaway na nawasak
   dishonorable_fights: Mga walang dangal na laban
@@ -278,14 +278,14 @@ Advanced_Stats:
   alliance_pages_created: 'Mga ginawang wiki page ng alyansa'
   planets_created: Mga planetang na-colonize
   planets_deleted: Mga planetang iniwan
-  raided_crystal: Crystal na nadambong
+  raided_crystal: Kristal na nadambong
   raided_deuterium: Deuterium na nadambong
   raided_metal: Metal na nadambong
-  recycled_crystal: Crystal na na-recycle
+  recycled_crystal: Kristal na na-recycle
   recycled_metal: Metal na na-recycle
   acs_wins: 'Mga napanalunang ACS na atake bilang umaatake'
   set_sail_wins: Mga laban na napanalunan habang aktibo ang SetSail theme
-  stolen_crystal: Crystal na ninakaw
+  stolen_crystal: Kristal na ninakaw
   stolen_deuterium: Deuterium na ninakaw
   stolen_metal: Metal na ninakaw
   used_fuel: Fuel na nagamit
@@ -508,7 +508,7 @@ bd_build: Itayo
 bd_build_next_level: 'I-upgrade '
 bd_build_ships: Itayo
 bd_building_lab: Hindi puwedeng mag-research habang ina-upgrade ang research lab.
-bd_building_shipyard: Hindi puwedeng magtayo ng barko o depensa habang ina-upgrade ang Shipyard (o Nanite Factory).
+bd_building_shipyard: Hindi puwedeng magtayo ng barko o depensa habang ina-upgrade ang Pandayan ng Barko (o Pabrika ng Nanite).
 bd_buildlist_full: Puno na ang build queue.
 bd_cancel: Kanselahin
 bd_cancel_send: Kanselahin ang pagtatayo
@@ -547,7 +547,7 @@ bd_repairdock_time: Natitirang oras ng wreck field
 bd_repairing: Isinasagawa ang repair
 bd_requirements: Kulang ang mga kailangan
 bd_researclist_full: Puno na ang research queue.
-bd_shipyard_required: Magtayo muna ng Shipyard.
+bd_shipyard_required: Magtayo muna ng Pandayan ng Barko.
 bd_tech: Research
 bd_tech_next_level: 'I-research '
 bd_working: Abala
@@ -773,7 +773,7 @@ fl_no_expedition_slot: Walang libreng expedition slot.
 fl_no_more_slots: Walang libreng slot
 fl_no_noresource: Walang nakargang resource!
 fl_no_noresource_exchange: Walang inilagay na resource para sa palitan
-fl_no_probe_expos: Hindi puwedeng mga Spy Probe lang ang bumubuo ng expedition!
+fl_no_probe_expos: Hindi puwedeng mga Probe ng Espiya lang ang bumubuo ng expedition!
 fl_no_same_alliance: Dapat nasa alliance mo o sa listahan ng mga kaibigan mo ang target na manlalaro!
 fl_no_ships: Walang available na barko
 fl_no_shortcuts: Walang shortcut
@@ -845,7 +845,7 @@ fm_imperial: "Imperial"
 fm_military: Militar
 fm_mining: Pagmimina
 fm_other: Iba pa
-fm_recycler: Recycler
+fm_recycler: Tagapag-recycle
 fm_storage: Imbakan
 foreign_colors: Mga kulay ng iba
 found: 'Natagpuan '
@@ -865,8 +865,8 @@ gl_alliance: Alliance
 gl_alliance_page: Page ng Alliance
 gl_alliance_web_page: Website ng Alliance
 gl_avaible_missiles: Mga Available na Missile
-gl_avaible_recyclers: Mga Recycler
-gl_avaible_spyprobes: Mga Spy Probe
+gl_avaible_recyclers: Mga Tagapag-recycle
+gl_avaible_spyprobes: Mga Probe ng Espiya
 gl_banned: Na-ban / Suspendido
 gl_buddy_request: "Friend request"
 gl_colonizable: Puwedeng i-colonize
@@ -1213,7 +1213,7 @@ op_sort_normal: Pagkakasunod ng pag-colonize
 op_sort_planets_by: I-sort ang mga planeta ayon sa
 op_sort_up: Pataas
 op_spy: Pag-espiya
-op_spy_probes_number: Mga Spy Probe kada mission
+op_spy_probes_number: Mga Probe ng Espiya kada mission
 op_spy_probes_number_descrip: Bilang ng mga probe na ipinapadala mula sa Galaxy view.
 op_spy_report: "Spy report"
 op_spy_report_fresh_time: Sariwang spy report (berdeng tuldok), hanggang
@@ -1289,7 +1289,7 @@ pl_ally: Alliance
 pl_buddy: Kaibigan
 pl_builds: Mga Gusali
 pl_def: Depensa
-pl_dercrystal: Na-recycle na Crystal
+pl_dercrystal: Na-recycle na Kristal
 pl_dermetal: Na-recycle na Metal
 pl_destroy: Kasali si %s sa
 pl_destroy_real: Personal na kasali si %s sa
@@ -1361,9 +1361,9 @@ sh_tag: "Tag"
 sh_write_message: Pribadong Mensahe
 spec_mail_inactive_title: '%s - Paalala'
 spytech_playercard:
-  level2: Makikita mula sa Spy Technology 2!
-  level4: Makikita mula sa Spy Technology 4!
-  level6: Makikita mula sa Spy Technology 6!
+  level2: Makikita mula sa Teknolohiya ng Espiya 2!
+  level4: Makikita mula sa Teknolohiya ng Espiya 4!
+  level6: Makikita mula sa Teknolohiya ng Espiya 6!
 st_alliance: Alliance
 st_buildings: Mga Gusali
 st_defenses: Mga Depensa
@@ -1388,38 +1388,38 @@ stats:
   '203': Mabigat na Cargo
   '204': Magaan na Fighter
   '205': Mabigat na Fighter
-  '206': Cruiser
-  '207': Battleship
-  '208': Colony Ship
-  '209': Recycler
-  '210': Spy Probe
-  '211': Bomber
-  '212': Solar Satellite
-  '213': Destroyer
-  '214': Death Star
-  '215': Battle Cruiser
-  '216': Black Moon
-  '217': Battle Transporter
-  '218': Avatar
-  '219': Battle Recycler
-  '401': Missile Launcher
+  '206': Krusero
+  '207': Barkong Pandigma
+  '208': Barkong Kolonya
+  '209': Tagapag-recycle
+  '210': Probe ng Espiya
+  '211': Bombardero
+  '212': Satelayt na Solar
+  '213': Tagawasak
+  '214': Bituin ng Kamatayan
+  '215': Krusero Pandigma
+  '216': Itim na Buwan
+  '217': Transport na Pandigma
+  '218': Hulma
+  '219': Tagapag-recycle sa Laban
+  '401': Lansungan ng Missile
   '402': Magaang Laser Turret
   '403': Mabigat na Laser Turret
-  '404': Gauss Cannon
-  '405': Ion Cannon
-  '406': Plasma Cannon
+  '404': Kanyon ng Gauss
+  '405': Kanyon ng Ion
+  '406': Kanyon ng Plasma
   '407': Maliit na Shield Dome
   '408': Malaking Shield Dome
-  '409': Atmospheric Shield
-  '410': Graviton Cannon
-  '411': Orbital Defence Platform
-  '412': Bunker
-  '413': Titan Laser
-  '414': Decoy
-  '502': Interceptor
+  '409': Kalasag na Pang-atmospera
+  '410': Kanyon ng Graviton
+  '411': Plataporma ng Depensa sa Orbit
+  '412': Kuta
+  '413': Laser ng Titan
+  '414': Pain
+  '502': Tagaharang
   '503': Interplanetary Missile
   '901': Metal
-  '902': Crystal
+  '902': Kristal
   '903': Deuterium
 stb_activ: Naka-enable ang Detalyadong Spy Reports (Scavengers Toolbox)
 stb_big_ress: Saganang resource (mas mababa sa)
@@ -1629,7 +1629,7 @@ teamMemberAbout: Tungkol
 teamEmpty: Wala pang naidagdag na miyembro ng team.
 lm_board: "Board"
 bd_depot_action: Suplayan ang mga fleet
-depot_title: "Alliance Depot"
+depot_title: "Depot ng Alyansa"
 depot_intro: Dito mo masusuplayan ang mga friendly na fleet na nakatigil sa planetang ito. Pinahahaba ng bawat suplay ang pananatili nila nang 1 hanggang %s oras (ang level ng depot mo) at gumagastos ng deuterium mula sa planetang ito. Hindi puwedeng lumampas sa %s oras ang natitirang pananatili ng isang fleet.
 depot_deuterium_stock: Deuterium sa planetang ito
 depot_empty: Walang friendly na fleet na nakatigil sa planetang ito.
@@ -1644,7 +1644,7 @@ depot_supply: Suplayan
 depot_full: Naabot na ang pinakamahabang pananatili
 depot_done: 'Nasuplayan ang fleet: pinahaba ang pananatili nito nang %s oras kapalit ng %s deuterium.'
 depot_err_not_owner: Hindi sa iyo ang planetang ito.
-depot_err_no_depot: Walang Alliance Depot ang planetang ito.
+depot_err_no_depot: Walang Depot ng Alyansa ang planetang ito.
 depot_err_hours: Puwede mong suplayan ang isang fleet nang 1 hanggang %s oras nang minsanan (ang level ng depot mo).
 depot_err_fleet: Hindi na nakatigil ang fleet na ito sa planetang ito.
 depot_err_max_stay: Hanggang %s oras lang ang puwedeng matirang pananatili ng isang fleet. Pumili ng mas kaunting oras.
@@ -1773,7 +1773,7 @@ shell_switch_planet: Magpalit ng planeta
 shell_switch_to: Lumipat sa %s
 shell_build_running: "Tumatakbo ang konstruksiyon"
 shell_idle_build: "Walang laman ang building queue"
-shell_idle_shipyard: "Walang laman ang Shipyard"
+shell_idle_shipyard: "Walang laman ang Pandayan ng Barko"
 shell_moon_of: Buwan ng %s
 shell_fields: mga field
 shell_slots_tip: '%1 sa %2 na planet slot ang gamit'
@@ -2137,19 +2137,19 @@ op_rf_display_number_percent: "Numero at porsyento (hal. 5 (80%))"
 op_rf_display_percent_number: "Porsyento at numero (hal. 80% (5))"
 lv_energy_efficiency: "Episyensya ng energy"
 lv_energy_loss: "Pagkawala dahil sa kulang na energy"
-lv_satellites_needed: "Kailangang Solar Satellite"
+lv_satellites_needed: "Kailangang Satelayt na Solar"
 rs_efficiency: "Episyensya"
 rs_energy_shortage: "Kulang ang energy"
 rs_loss_daily: "Pagkawala kada araw"
 rs_loss_hourly: "Pagkawala kada oras"
 rs_loss_weekly: "Pagkawala kada linggo"
-rs_satellites_needed: "Kailangang Solar Satellite"
+rs_satellites_needed: "Kailangang Satelayt na Solar"
 rs_target_daily: "Produksyon kada araw kapag buo ang energy"
 rs_target_hourly: "Produksyon kada oras kapag buo ang energy"
 rs_target_weekly: "Produksyon kada linggo kapag buo ang energy"
 ui_shortcuts_go_empire: "Imperyo"
 ui_shortcuts_go_research: "Research"
-ui_shortcuts_go_shipyard: "Shipyard"
+ui_shortcuts_go_shipyard: "Pandayan ng Barko"
 ui_shortcuts_go_fleet: "Fleet"
 ui_shortcuts_go_messages: "Mga Mensahe"
 ui_nav_quick: "Mabilis na navigation"
@@ -2169,7 +2169,7 @@ gl_hl_buddies: "I-highlight ang mga kaibigan"
 gl_hl_clear: "Burahin ang mga marka"
 gl_mark_player: "Markahan ang manlalaro (palit ng kulay kapag kinlik)"
 gl_mark_alliance: "Markahan ang alliance (palit ng kulay kapag kinlik)"
-gl_recyclers_needed: "Recycler na kailangan para sa debris field na ito"
+gl_recyclers_needed: "Tagapag-recycle na kailangan para sa debris field na ito"
 gl_wreck_present: "May wreck field"
 fl_tpl_title: "Mga fleet template at fleet save"
 fl_tpl_save_current: "I-save ang kasalukuyang pinili bilang template"
@@ -2474,7 +2474,7 @@ ov_digest_title: "Susunod na 60 minuto"
 ov_digest_none: "Walang matatapos sa susunod na 60 minuto."
 ov_digest_building: "Gusali"
 ov_digest_research: "Research"
-ov_digest_shipyard: "Shipyard"
+ov_digest_shipyard: "Pandayan ng Barko"
 ov_digest_repair: "Pag-aayos"
 ov_digest_health: "Kalusugan ng imperyo"
 ov_digest_energy: "Kulang ang enerhiya"

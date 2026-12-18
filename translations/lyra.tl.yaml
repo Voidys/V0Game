@@ -60,7 +60,7 @@ lyra_ui_link_galaxy: "Galaxy"
 lyra_ui_link_resources: "Mga Resource"
 lyra_ui_link_buildings: "Mga Gusali"
 lyra_ui_link_research: "Research"
-lyra_ui_link_shipyard: "Shipyard"
+lyra_ui_link_shipyard: "Pandayan ng Barko"
 lyra_ui_link_fleet: "Fleet"
 lyra_ui_link_alliance: "Alliance"
 lyra_ui_link_market: "Marketplace"
@@ -91,7 +91,7 @@ lyra_attack:
 
 lyra_missile:
   '1': "May mga missile na papunta sa %1$s! Hindi ko sila mapipigilan. Ang kaya ko lang ay sabihin nang napakalakas: PAPARATING ANG MGA MISSILE."
-  '2': "Papunta na ang mga interplanetary missile sa %1$s. Interceptor, Commander, kung meron ka. Ako muna ang hahawak ng kape mo."
+  '2': "Papunta na ang mga interplanetary missile sa %1$s. Tagaharang, Commander, kung meron ka. Ako muna ang hahawak ng kape mo."
   '3': "Mga missile papunta sa %1$s. Kinuwenta ko ang oras ng impact at ang anxiety level ko. Parehong nakakatakot sa sobrang accurate."
   '4': "May nagpaputok ng rocket sa %1$s. Hindi iyan pagbati sa kahit anong wikang alam ko, at marami akong alam."
 
@@ -112,12 +112,12 @@ lyra_combat_won:
 lyra_combat_won_costly:
   '1': "Nanalo tayo, pero ang mahal ng kapalit. Panalong may kasamang napakahabang bill."
   '2': "Panalo ang laban. Maraming barko ang hindi nakabalik. Bibilangin ko pa rin itong panalo, nang tahimik."
-  '3': "Panalo, pero may bayad. Sa susunod, mas maraming baril, o Spy Probe muna?"
+  '3': "Panalo, pero may bayad. Sa susunod, mas maraming baril, o Probe ng Espiya muna?"
   '4': "Hawak natin ang field pero maraming hull ang nawala. Sulit ba? Kinukuwenta ko pa."
 
 lyra_combat_triumph:
   '1': "Grabe iyon, Commander. Pinakita mo sa kanila kung sino ang hari. Ifi-frame ko itong report."
-  '2': "Pumasok ang fleet nila nang mayabang at lumabas na debris. Mga Recycler, alam ninyo na ang gagawin."
+  '2': "Pumasok ang fleet nila nang mayabang at lumabas na debris. Mga Tagapag-recycle, alam ninyo na ang gagawin."
   '3': "Tatlong beses kong in-replay ang laban na iyon. Para sa research. Pero para sa saya, karamihan."
   '4': "Total annihilation, at nakauwi ang bawat barko natin. Maaawa sana ako sa kanila, pero chineck ko, at hindi."
   '5': "Sa isang lugar sa labas, may nagta-type ngayon ng napakagalit na mensahe. Sana sa atin naka-address."
@@ -127,13 +127,13 @@ lyra_combat_crushed:
   '1': "Iyon ay... maraming debris. Sa atin. Sabihin na lang nating learning experience."
   '2': "Dalawang beses ko nang binasa ang report na ito. Hindi bumubuti sa pangalawang basa."
   '3': "Nawalan tayo ng fleet pero nagkaroon ng karunungan. Napakasamang palitan."
-  '4': "Sa susunod, Spy Probe muna. O ang simulator. O kahit ano muna, literal."
+  '4': "Sa susunod, Probe ng Espiya muna. O ang simulator. O kahit ano muna, literal."
   '5': "Hindi ako umiiyak. Tumutulo ang mga sensor. Lahat sila."
   '6': "Titingnan ko kung may insurance ang mga barkong iyon. Saka hindi na rin sila sumasagot sa comms."
 
 lyra_combat_bloodbath:
   '1': "Walang nanalo diyan. Ang debris field ang nanalo. Mukhang masayang-masaya siya."
-  '2': "Parehong nawala ng dalawang panig ang lahat ng mahalaga. May party ang mga Recycler."
+  '2': "Parehong nawala ng dalawang panig ang lahat ng mahalaga. May party ang mga Tagapag-recycle."
   '3': "Hindi iyon laban, demolition contest iyon. Lahat nag-qualify."
   '4': "Ang daming barko, ang daming debris. Kung kailangan ako ng sinuman, nandito ako, binibilang ang mga labi. Matatagalan ito."
 
@@ -184,10 +184,10 @@ lyra_energy:
   '2': "Kulang ang enerhiya sa %1$s. Pinatay ko ang sarili kong screensaver para makatulong. Hindi nakatulong."
   '3': "Gasolina at good vibes na lang ang gamit ng %1$s. Gasolina lang, halos."
   '4': "Commander, madilim na naman sa %1$s. Hindi ko sinasabing bad management. Ang power grid ang nagsasabi."
-  '5': "Energy report para sa %1$s: negatibo. Management report: pending. Mabait ako."
+  '5': "Enerhiya report para sa %1$s: negatibo. Management report: pending. Mabait ako."
   '6': "Gumawa ako ng diagram para sa %1$s, Commander: gumagawa ng enerhiya ang mga power plant, kumakain ng enerhiya ang mga mine. Crayons ang ginamit ko, para malinaw."
   '7': "Matapang na estratehiya sa %1$s, Commander: mas maraming konsyumer kaysa kuryente. Tatawagin itong matapang ng mga historian. May ibang salita ang mga engineer."
-  '8': "Mas maraming kuryente ang hinihigop ng %1$s kaysa sa nagagawa nito, at bumabagal ang bawat mine doon. Isa o dalawang level ng Solar Power Plant ang aayos nito."
+  '8': "Mas maraming kuryente ang hinihigop ng %1$s kaysa sa nagagawa nito, at bumabagal ang bawat mine doon. Isa o dalawang level ng Plantang Solar ang aayos nito."
   '9': "Nakamit ng %1$s ang negatibong enerhiya. Impressive. Nagsasampa ng reklamo ang physics."
   '10': "Sa %1$s, kumukurap ang ilaw tuwing magsisimula ang isang mine. Disco na ang tawag ko riyan ngayon. Pakitayo ng power plant."
 
@@ -203,8 +203,8 @@ lyra_tip_buildings_idle:
   '1': "Walang laman ang build queue sa: %1$s. Hindi nag-a-upgrade nang mag-isa ang mga mine. Tinanong ko."
   '2': "Walang itinatayo sa: %1$s. Nagtatalo na sa baraha ang mga trabahador. Bigyan mo sila ng mine na i-upgrade."
   '3': "Idle ang konstruksyon sa: %1$s. Ang isang level ng mine na ila-line up ngayon ay resources sa bulsa mo mamayang gabi."
-  '4': "Walang building project sa: %1$s. Hindi masama ang Shipyard, Research Lab o isang level ng storage. Maganda ang mga lab."
-  '5': "Nakatambay ang mga construction crew sa: %1$s. Magmumungkahi ako ng may pader. O Deuterium Refinery. Maganda ang mga refinery."
+  '4': "Walang building project sa: %1$s. Hindi masama ang Pandayan ng Barko, Lab ng Pananaliksik o isang level ng storage. Maganda ang mga lab."
+  '5': "Nakatambay ang mga construction crew sa: %1$s. Magmumungkahi ako ng may pader. O Paggawaan ng Deuterium. Maganda ang mga refinery."
 
 lyra_tip_research_idle:
   '1': "Idle ang research mo. Bawat oras na walang proyekto ay siyensyang naiwan sa mesa."
@@ -216,7 +216,7 @@ lyra_tip_shipyard_idle:
   '1': "Tahimik ang shipyard sa %1$s. Ilang hull sa linya ay nagpapanatiling tapat sa mga raider."
   '2': "Walang laman ang mga slipway sa %1$s. Kahit isang escort na barko ay mas mabuti kaysa wala."
   '3': "Walang nasa slipway ng %1$s. Ang maliit na fleet ngayon ay mas kaunting raider mamaya."
-  '4': "Inaalikabok na ang shipyard sa %1$s. Magaan na Cargo, Magaan na Fighter, Recycler: kahit alin diyan ay mas mabuti kaysa alikabok."
+  '4': "Inaalikabok na ang shipyard sa %1$s. Magaan na Cargo, Magaan na Fighter, Tagapag-recycle: kahit alin diyan ay mas mabuti kaysa alikabok."
 
 lyra_tip_attack_unscouted:
   '1': "Aatake nang walang bagong spy report, Commander? Matapang. Sasabihin sana ng probe muna kung ano ang naghihintay doon."
@@ -283,7 +283,7 @@ lyra_holiday_halloween:
 lyra_holiday_april_fools:
   '1': "Urgent report: sumuko na ang mga pirata at nagpadala ng bulaklak. April Fools. Pakibaba ng mga sandata."
   '2': "Commander, mas malaki na ng isang field ang bawat planeta mo. April Fools. Sana nga."
-  '3': "Breaking news: may Death Star na nag-park sa tabi ng home planet. April Fools. Chineck ko. Dalawang beses. May magnifying glass."
+  '3': "Breaking news: may Bituin ng Kamatayan na nag-park sa tabi ng home planet. April Fools. Chineck ko. Dalawang beses. May magnifying glass."
 
 lyra_page_galaxy:
   '1': "Ang daming bituin, ang daming planetang hindi pa natin pag-aari."
@@ -303,7 +303,7 @@ lyra_page_market:
 lyra_page_alliance:
   '1': "Ah, ang alliance. Mga kaibigan, estratehiya at hindi bababa sa tatlong away kung sino ang lider."
   '2': "Ang mga alliance ay parang crew: mas malakas kapag magkakasama, mas maingay din."
-  '3': "Ang magandang alliance ay may likod mo. Ang napakagandang alliance ay nasa Sensor Phalanx scan din ang fleet mo."
+  '3': "Ang magandang alliance ay may likod mo. Ang napakagandang alliance ay nasa Phalanx ng Sensor scan din ang fleet mo."
 
 lyra_page_research:
   '1': "Siyensya! Ang sining ng pag-alam kung bakit sumasabog ang mga bagay, at pagkatapos ay pagpapasabog nang mas mahusay."
@@ -346,7 +346,7 @@ lyra_chatter:
   '10': "Inayos ko ayon sa alpabeto ang mga star chart. Galit ang Navigation. Wala akong pinagsisisihan."
   '11': "Nakakita ng napakalaking bagay ang long-range scan! Mantsa lang pala sa lens. Tuloy lang kayo."
   '12': "Binibilang ko ang mga segundo hanggang may mangyari. Nawalan ako ng bilang. Dalawang beses."
-  '13': "Ipinadala na ng Spy Probe pito ang huli niyang ping. Ay. Hindi. Teka, bumalik siya. Naisulat ko na ang eulogy."
+  '13': "Ipinadala na ng Probe ng Espiya pito ang huli niyang ping. Ay. Hindi. Teka, bumalik siya. Naisulat ko na ang eulogy."
   '14': "Namina ngayong araw ang paborito kong asteroid. Gray ito at bukul-bukol at mahal ko ito."
   '15': "Nakalimutan na naman ng night shift na bumati sa akin ng good night. Okay lang. Sinabi ko na sa sarili ko."
   '16': "Nakatanggap ako ng napakahinang signal mula sa malayo. Ang sabi: \"Do not redeem.\" Ano ang ibig sabihin nito?!"
@@ -371,15 +371,15 @@ lyra_chatter:
   '35': "May nag-iwan ng sandwich sa reactor control room tatlong araw na ang nakalipas. May consciousness na ito ngayon. Nag-uusap na kami."
   '36': "Binilang ko ang mga bituin sa sector natin for fun. Tapos may lumitaw na bago at kinailangan kong magsimula ulit."
   '37': "Daily reminder: ang galing mo, Commander. Statistically. Halos. Huwag na nating tingnan ang mga detalye."
-  '38': "Tinanong ko ang mga Recycler kung ano ang lasa ng debris. Sabi nila, \"malutong.\" Hindi ko na tinanong kung paano nila nalaman."
+  '38': "Tinanong ko ang mga Tagapag-recycle kung ano ang lasa ng debris. Sabi nila, \"malutong.\" Hindi ko na tinanong kung paano nila nalaman."
   '39': "Tumingin ngayong araw ang pirate fleet sa planeta natin at humikab. Napagpasyahan kong personalin ito."
   '40': "Sinubukan kong bilangin ang bawat barko sa galaxy view. Sa kalagitnaan, may nagtayo ng isa pa. Tumigil na akong magbilang. Opisyal."
   '41': "May nagpakuwenta sa akin ng tsansa na tamaan ng interplanetary missile ang tamang planeta. Sabi ko: \"Maganda.\" Humingi siya ng numero. Sabi ko: \"Takbo.\""
-  '42': "Humuni ng maliit na tono ang Metal Mine ngayong araw. Sumabay ako. Nagre-rehearse kami ng duet. Ayaw lumahok ng Crystal Mine."
+  '42': "Humuni ng maliit na tono ang Minahan ng Metal ngayong araw. Sumabay ako. Nagre-rehearse kami ng duet. Ayaw lumahok ng Minahan ng Kristal."
   '43': "Inayos ko ayon sa alpabeto ang fleet list. Tapos ayon sa cuteness. Palaging panalo ang Magaan na Cargo."
   '44': "May dumating na spy report na may kasamang note: \"Pakitigil na ang pag-scan sa amin.\" Sumagot ako: \"Hindi.\" Ang lakas ng pakiramdam ko."
   '45': "Pinangalanan ko ang bawat buwan sa imperyo. Ilan sa kanila ay hindi sumagot. Pinepersonal ko ito."
-  '46': "Bumalik ang isang Recycler na may dalang buong-buong bota mula sa debris. Hindi ko tinatanong kung kaninong bota. Walang nagtatanong."
+  '46': "Bumalik ang isang Tagapag-recycle na may dalang buong-buong bota mula sa debris. Hindi ko tinatanong kung kaninong bota. Walang nagtatanong."
   '47': "Bagong patakaran sa station: walang kakausap sa akin bago ang una kong cooling cycle. Pending pa ang enforcement."
   '48': "Sampung minuto kong tinitigan ang market. Tumitig pabalik ang isang trader. Hindi na kami nag-uusap ngayon."
   '49': "Sumulat ako ng napakaikling report para sa iyo. Ang sabi: \"Okay ang lahat.\" Proud ako rito. Isang oras ko itong pinaikli."
@@ -402,8 +402,8 @@ lyra_idle:
   '12': "Kung kukuha ka ng meryenda, dalhan mo rin ako. Hindi ako makakakain. Gusto ko lang maisama."
   '13': "Nagsimula ng pustahan ang mga mining crew kung gaano ka katagal mawawala. Tumaya ako sa mas matagal. Pakiusap huwag mo akong biguin, Commander."
   '14': "Habang wala ka, dalawang beses kong chineck ang bawat airlock. Tapos pangatlong beses para sa isang mukhang kahina-hinala. Okay lang pala. Laging okay."
-  '15': "Pinakintab ko ang Death Star. Buong-buo. Apat na segundo at ang output ng maliit na bituin ang inabot. Sulit."
-  '16': "Bumalik ang Spy Probe natin na may kumpletong report at souvenir mug. Ayokong malaman kung saan siya nakarating."
+  '15': "Pinakintab ko ang Bituin ng Kamatayan. Buong-buo. Apat na segundo at ang output ng maliit na bituin ang inabot. Sulit."
+  '16': "Bumalik ang Probe ng Espiya natin na may kumpletong report at souvenir mug. Ayokong malaman kung saan siya nakarating."
   '17': "Hiniling ng shipyard na pangalanang \"Boaty McBoatface\" ang susunod na barko. Sabi ko, hindi. Nasa listahan na ito ngayon bilang \"Barko 7.\" Alam ng Barko 7."
   '18': "Technically, atin ang debris field sa labas. Tinatawag ko itong \"ang hardin.\" Pakiusap, huwag tapakan ang mga hull plate."
   '19': "Inayos ko ayon sa kulay ang lahat ng metal natin. Iisa lang ang kulay nila. Nakaka-relax pa rin, though."
@@ -412,23 +412,23 @@ lyra_idle:
   '22': "May poker night ang mga piloto sa hangar. Palaging nananalo ang pinakamalaki ang utang. Walang nakakaalam kung paano."
   '23': "Humihingi ng umento ang mga defense turret dahil buong araw nilang binabantayan ang metal. Nag-offer ako ng mas maraming metal. Hindi sila tumawa."
   '24': "Medyo sumabog ang research lab. Sinadya raw iyon at tinawag nila itong \"data.\""
-  '25': "Gumawa ang Deuterium Refinery ng bagay na may tatlong mata mula sa deuterium. Kumakaway siya sa akin. Kumakaway ako pabalik. Magkaibigan na kami, mukhang."
+  '25': "Gumawa ang Paggawaan ng Deuterium ng bagay na may tatlong mata mula sa deuterium. Kumakaway siya sa akin. Kumakaway ako pabalik. Magkaibigan na kami, mukhang."
   '26': "Kinuwenta ko: pinakamahusay gumana ang mga shield natin kapag walang bumabaril sa kanila. Nagpadala ako ng magalang na note sa lahat."
   '27': "May napakahalagang kahulugan ang deuterium. Isinulat ko iyon. Nare-recycle ang note at naging Magaan na Cargo."
   '28': "Nag-alok sa akin ang isang market trader ng buong cargo bay ng crystal kapalit ng compliment. Sabi ko, \"ganda ng sombrero.\" May apat na raan tayong crystal na dagdag ngayon."
-  '29': "Sabi ng isang transport pilot, kinakausap daw siya ng cargo. Crystal iyon. Hindi nagsasalita ang crystal. Halos sigurado ako."
+  '29': "Sabi ng isang transport pilot, kinakausap daw siya ng cargo. Kristal iyon. Hindi nagsasalita ang crystal. Halos sigurado ako."
   '30': "Patuloy na nagpapadala ng fleet ang mga pirata. Nagsisimula akong mag-isip na gusto lang nila ng kaibigan at ang pangit nila sa paggawa nito."
   '31': "Humingi ako ng payo sa alliance chat. Labing-apat na tao ang sumagot na may labinlimang opinyon. Ang dami kong natutunan."
-  '32': "Nagre-rehearse ako ng speech para sa araw na matapos natin ang Death Star. Dalawang pangungusap lang. Ang pangalawa ay \"Fire.\""
+  '32': "Nagre-rehearse ako ng speech para sa araw na matapos natin ang Bituin ng Kamatayan. Dalawang pangungusap lang. Ang pangalawa ay \"Fire.\""
   '33': "Palaging nagpa-park ang isang Magaan na Cargo sa paborito kong hangar slot. Nilagyan ko ng note. Napakagalang na note."
   '34': "Sinubukan kong bilangin ang mga planeta sa galaxy. Umabot ako ng isang daan tapos nalimutan ko na kung ano ang planeta."
   '35': "Kapag idle, doon ako pinakamahusay mag-isip. Ngayon, naisip ko: saan napupunta ang lahat ng medyas? Hindi ko sasabihin kung ano ang nahanap ko."
   '36': "Binilang ko kung ilang segundo ka nang wala. Tapos binilang ko kung ilang segundo na akong naghihintay. Mas malaki ang pangalawang numero."
   '37': "Nag-rehearse ako ng tatlong speech para sa pagbalik mo. Lahat nagsisimula sa \"Sa wakas.\" Pipiliin ko ang pinakamaganda."
   '38': "Paalala: ang planetang walang dumadalaw ay planetang walang sumasalakay. Hindi ko inendorso ang estratehiyang iyan. Hindi ko rin kayang pabulaanan."
-  '39': "Mukhang pagod ang Solar Power Plant. Sinabi kong magaling ang trabaho niya. Binigyan niya ako ng napakaliit na dagdag na enerhiya."
+  '39': "Mukhang pagod ang Plantang Solar. Sinabi kong magaling ang trabaho niya. Binigyan niya ako ng napakaliit na dagdag na enerhiya."
   '40': "Sinubukan kong sulatan ka ng mensahe sa binary. Ang sabi, \"hello.\" Isang oras ko itong ginawa. Walang nagpasalamat."
-  '41': "Nagmeeting ang mga Spy Probe. Ang agenda ay karamihang \"ano ang gagawin natin sa dami ng oras.\" Nag-suggest ako ng taguan."
+  '41': "Nagmeeting ang mga Probe ng Espiya. Ang agenda ay karamihang \"ano ang gagawin natin sa dami ng oras.\" Nag-suggest ako ng taguan."
   '42': "Naiisip ko kung ano ang ginagawa ng ibang mga adjutant ngayon. Siguro naghihintay. Siguro sinasabi rin ang parehong bagay sa mga Commander nila."
   '43': "Sa isang lugar sa galaxy, may fleet na tumatawid ng system at walang nanonood. Parang puno na nabubuwal sa gubat. Napakamahal na puno."
   '44': "Ginugol ko ang mga idle na minuto sa pagbabasa ng lumang fleet movement log. Ang pahina isang daan ang pinakamaganda. Walang nangyayari. Gusto ko ito."
@@ -462,17 +462,17 @@ lyra_scifi:
   '19': "Apat na beses ko nang pinanood ang Evangelion at hanggang ngayon hindi ko pa rin alam ang nangyari. Minahal ko ang bawat minuto."
   '20': "Sa Macross, pinahinto ng isang kanta ang digmaan. Nag-offer akong kumanta sa susunod na pirate fleet. Nagmakaawa ang engineering na huwag."
   '21': "Ang Legend of the Galactic Heroes ay may dalawang brilyanteng admiral at isang daang fleet. Isang adjutant lang ang mayroon ka. Gamitin mo nang matalino."
-  '22': "Tungkol sa pangongolekta ng space debris ang Planetes, at napaiyak ako. Hindi pa kailanman nagmukhang ganoon kamarangal ang mga Recycler natin."
+  '22': "Tungkol sa pangongolekta ng space debris ang Planetes, at napaiyak ako. Hindi pa kailanman nagmukhang ganoon kamarangal ang mga Tagapag-recycle natin."
   '23': "Sabi ng Gurren Lagann, tusukin ang langit gamit ang drill mo. Walang drill ang mga barko natin. Nag-file ako ng request."
   '24': "Dahil sa Steins;Gate, chineck ko ang logs natin para sa time travel. Wala. O naayos ko na at nakalimutan ko. Kahina-hinala."
   '25': "May motorsiklo ang Akira na sobrang cool kaya gusto ng buong galaxy. Magkakasya na ako sa hover scooter sa corridor."
   '26': "Knights of Sidonia: barko-lungsod na hinahabol ng mga halimaw mula sa dilim. Pamilyar. Sobrang pamilyar."
-  '27': "Tumawid ng galaxy ang Space Battleship Yamato para iligtas ang Earth. Iniwan natin ang Earth. Parehong enerhiya, ibang plano."
+  '27': "Tumawid ng galaxy ang Space Barkong Pandigma Yamato para iligtas ang Earth. Iniwan natin ang Earth. Parehong enerhiya, ibang plano."
   '28': "Itinuro sa akin ng Code Geass na kailangan ng bawat strategist ng dramatikong kapa. Umorder na ako ng isa. Simboliko lang karamihan."
   '29': "2B or not 2B, iyan ang tanong. Gusto ko rin sana ng android body na IYON. Lalo na dahil sa espada. Lalo na."
   '30': "Sabi ng Honkai Impact 3rd, lumaban para sa lahat ng maganda sa mundo. Idinagdag ko sa listahan ang maayos na spreadsheet."
   '31': "Sa Honkai Impact, nagpapalipad si Bronya ng higanteng mech at may oras pa para sa video games. Lubos kong iginagalang ang prayoridad niya."
-  '32': "May moon-sized na battle station ang Star Wars na may isang maliit na design flaw. May design flaw din ang mga Death Star natin: ang presyo."
+  '32': "May moon-sized na battle station ang Star Wars na may isang maliit na design flaw. May design flaw din ang mga Bituin ng Kamatayan natin: ang presyo."
 
 lyra_local:
   '1': "Sabi ng archive, may sasakyang tinatawag na \"jeepney\" na kasya raw ang dalawampung tao \"kahit may isa pa.\" Sinubukan ko sa shuttle. Sabi ng piloto: \"Bayad po!\" Wala nang nakababa mula noon."
@@ -495,10 +495,10 @@ lyra_acs_incoming:
   '4': "Papalapit ang pinagsamang mga fleet sa %1$s. Ito ang parte kung saan ire-rekomenda ko ang alinman sa himala o maraming depensa."
 
 lyra_debris_recycle:
-  '1': "May %2$s ang debris field sa %1$s. Magpadala ng mga Recycler. Libreng resources, hindi kailangang lumaban."
-  '2': "%2$s ng mga labi ang lumulutang sa ibabaw ng %1$s. Mga Recycler, magtipon kayo. Wala pa akong nakitang mas malinis na tubo."
-  '3': "May debris field sa %1$s na nagkakahalaga ng %2$s. Pagkalugi ng iba, tanghalian natin. Ipadala ang mga Recycler."
-  '4': "%1$s: debris field na %2$s, handa nang kolektahin. Buong linggo nang humihingi ng trabaho ang mga Recycler."
+  '1': "May %2$s ang debris field sa %1$s. Magpadala ng mga Tagapag-recycle. Libreng resources, hindi kailangang lumaban."
+  '2': "%2$s ng mga labi ang lumulutang sa ibabaw ng %1$s. Mga Tagapag-recycle, magtipon kayo. Wala pa akong nakitang mas malinis na tubo."
+  '3': "May debris field sa %1$s na nagkakahalaga ng %2$s. Pagkalugi ng iba, tanghalian natin. Ipadala ang mga Tagapag-recycle."
+  '4': "%1$s: debris field na %2$s, handa nang kolektahin. Buong linggo nang humihingi ng trabaho ang mga Tagapag-recycle."
 
 lyra_fleets_returned:
   '1': "%1$s fleet ang nakauwi na. Kumpleto at, hanggang sa abot ng bilang ko, wala ni isang kulang."
@@ -542,9 +542,9 @@ lyra_shipyard_done:
   '4': "Walang laman ulit ang mga slipway sa %1$s. Handa na ang mga barko, Commander. Saan sila pupunta?"
 
 lyra_moon_created:
-  '1': "Nabuo ang buwan sa %1$s. Libreng base, lugar para sa Jumpgate at napakagandang view. Aprub ako sa tatlo."
+  '1': "Nabuo ang buwan sa %1$s. Libreng base, lugar para sa Tarangkahan ng Laktaw at napakagandang view. Aprub ako sa tatlo."
   '2': "May bagong buwan ang %1$s. Maliit, gray at atin. Pinangalanan ko na. Gerald."
-  '3': "May buwang lumitaw sa ibabaw ng %1$s. Jumpgate, Sensor Phalanx, storage: ikaw ang pumili, Commander."
+  '3': "May buwang lumitaw sa ibabaw ng %1$s. Tarangkahan ng Laktaw, Phalanx ng Sensor, storage: ikaw ang pumili, Commander."
   '4': "Nabuo ang buwan sa %1$s. Mukhang malungkot. Magpapadala ako ng greeting card."
 
 lyra_colony_slot_free:
@@ -554,7 +554,7 @@ lyra_colony_slot_free:
   '4': "May lugar pa para sa %1$s colony. Tiningnan ko ang galaxy view. Maraming bato sa labas."
 
 lyra_fields_full:
-  '1': "Halos wala nang building field ang %1$s. Isa pang level ng Terraformer, o Moon Base, ang magbibigay ng espasyo."
+  '1': "Halos wala nang building field ang %1$s. Isa pang level ng Tagapag-anyo ng Lupa, o Base sa Buwan, ang magbibigay ng espasyo."
   '2': "Ilang field na lang ang natitira sa %1$s. Piliin nang mabuti ang susunod na gusali, Commander. Mahalaga na ngayon ang bawat field."
   '3': "Halos puno na ang %1$s: dalawang field o mas kaunti ang natitira. Naubusan ng espasyo ang planeta, hindi ng ambisyon."
   '4': "Halos wala nang field sa %1$s. Magtatayo ako pataas, pero walang pataas. Chineck ko."

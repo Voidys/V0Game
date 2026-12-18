@@ -1,6 +1,6 @@
 ac_account_data: Accountgegevens
 ac_act_time: Datum laatste activiteit
-ac_ali_idid: 'ID:'
+ac_ali_idid: "ID:"
 ac_alliance: Alliantie
 ac_ally_ranking: Alliantiestatistieken
 ac_ally_web: Alliantiewebsite
@@ -8,7 +8,7 @@ ac_auth_level: Rang
 ac_banned: Geblokkeerd?
 ac_checkip_title: IP-controle
 ac_coords: Coördinaten
-ac_diameter: Diameter
+ac_diameter: "Diameter"
 ac_enter_user_id: Selecteer een speler
 ac_ext_text: Externe tekst
 ac_fields: Velden
@@ -54,8 +54,8 @@ ac_swap_success: Accounts succesvol gewisseld.
 ac_swap_title: Accounts wisselen
 ac_swap_user_a: Gebruiker A
 ac_swap_user_b: Gebruiker B
-ac_tag: TAG
-ac_temperature: Temp.
+ac_tag: "TAG"
+ac_temperature: "Temp."
 ac_time_destruyed: Datum van vernietiging
 ac_total_members: Aantal leden
 ac_total_points: 'Totaal:'
@@ -118,8 +118,8 @@ ad_levels: Niveau
 ad_number: ID
 ad_personal_name: Gebruikersnaam
 ad_personal_succes: Instellingen opgeslagen
-ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
-ad_name_exists: 'The name %s is already taken.'
+ad_name_invalid: "De naam %s bevat ongeldige tekens (toegestaan: letters, cijfers, spatie, _ . -)."
+ad_name_exists: "De naam %s is al in gebruik."
 ad_personal_title: Persoonlijke gegevens bewerken
 ad_personal_vacat: Vakantiemodus
 ad_pla_change_p: Planeetcoördinaten
@@ -168,7 +168,7 @@ ap_ip: IP
 ap_nicht_aktivierte: niet-geactiveerde gebruikers
 ap_nicht_aktivierte_user: Niet-geactiveerde gebruikers
 ap_sicher: 'Weet je zeker dat je wilt verwijderen '
-ap_status: Status
+ap_status: "Status"
 ap_username: Gebruikersnaam
 bo_accountname: Accountnaam
 bo_ban: Blokkeren
@@ -240,7 +240,7 @@ cronjob_nextTime: Volgende run
 cronjob_run: Uitvoeren
 cronjob_selectall: Alle
 cronName_cleaner: Oude gegevens verwijderen
-cronName_bots: Bots
+cronName_bots: "Bots"
 cronName_disposable_email_domains: Wegwerp-e-maildomeinen bijwerken
 cronName_fleets: Vlootgebeurtenissen
 cronName_daily: Dagelijkse taken
@@ -273,14 +273,14 @@ exp_deck_event_type: Gebeurtenistype
 exp_deck_example: 'Voorbeeld:'
 exp_deck_format_help: 'De configuratie van de kaartstapel is een JSON-array waarin elk item een kaarttype voorstelt met de volgende eigenschappen:'
 exp_deck_format_instructions: Opmaakinstructies
-exp_deck_percentage: Percentage
+exp_deck_percentage: "Percentage"
 exp_deck_save_success: Configuratie van de kaartstapel succesvol opgeslagen!
 exp_deck_size_desc: Gebeurtenisgrootte (Small, Medium, Big, None)
 exp_deck_size_label: grootte
 exp_deck_statistics: Huidige statistieken van de kaartstapel
 exp_deck_total: Totaal
 exp_deck_type_desc: Gebeurtenistype (Res, Ships, Pirates, Aliens, BlackHole, Fast, Slow, Nothing)
-exp_deck_type_label: type
+exp_deck_type_label: "type"
 exp_deck_warning: 'Let op: ongeldige JSON wordt geweigerd'
 exp_ships_description: Kies voor elk actief schip of expedities het kan vinden en welke schepen het kunnen vinden.
 exp_ships_findable: Vindbaar
@@ -322,9 +322,9 @@ log_admin: Beheerder
 log_alliance: Gewijzigde allianties
 log_cat: 'Kies een categorie:'
 log_disclamersettings: Juridische kennisgeving
-log_element: Element
+log_element: "Element"
 log_id: ID
-log_info: Info
+log_info: "Info"
 log_log: Logboek
 log_new: Na
 log_no_data: Er zijn geen gegevens in het logboek!
@@ -340,7 +340,7 @@ log_target_planet: Gewijzigde planeet
 log_target_universe: Gewijzigd instellingengedeelte
 log_target_user: Gewijzigde speler
 log_time: Tijd
-log_uni_short: Uni
+log_uni_short: "Uni"
 log_universe: Universum
 log_usettings: Universumconfiguratie
 log_view: Bekijken
@@ -371,7 +371,7 @@ ml_sender: Afzender
 ml_subject: Onderwerp
 ml_type: Berichttype
 ml_type_submit: Verzenden
-mo_diameter: Diameter
+mo_diameter: "Diameter"
 mo_fields_avaibles: Velden
 mo_moon: Maan
 mo_moon_added: Maan succesvol toegevoegd!
@@ -384,7 +384,7 @@ mod_change_active: Inschakelen
 mod_change_deactive: Uitschakelen
 mod_deactive: Inactief
 mod_info: Spelmodules
-mod_module: Modules
+mod_module: "Modules"
 modul_0: Alliantie
 modul_1: Opdracht — Aanvallen
 modul_2: Bouwen — Gebouwen
@@ -395,16 +395,16 @@ modul_6: Vriendenlijst
 modul_9: Vloot
 modul_10: Vloot — Gebeurtenishandler
 modul_11: Melkweg
-modul_12: Hall of Fame
+modul_12: "Hall of Fame"
 modul_13: Handelaar
-modul_14: Info
+modul_14: "Info"
 modul_15: Rijk
 modul_16: Berichten
 modul_17: Notities
-modul_19: Phalanx
+modul_19: "Phalanx"
 modul_20: Spelerkaart
 modul_21: Blokkadelijst
-modul_22: Records
+modul_22: "Records"
 modul_23: Grondstoffen
 modul_24: Opdracht — Spioneren
 modul_25: Statistieken
@@ -433,13 +433,13 @@ modul_49: Grondstoffen veiligstellen
 modul_50: Eruitgooien bij vakantiemodus
 modul_51: Eruitgooien van vrienden en alliantie
 modul_52: Stats.json
-modul_53: Tutorial
+modul_53: "Tutorial"
 modul_54: Tutorialbeloningen
 modul_55: Eerpunten
 modul_56: Piratenbasissen
 mu_active_planets: Actieve planeten
 mu_clear_cache: Cache wissen
-mu_connected: Online
+mu_connected: "Online"
 mu_cronjob: Cronjobs
 mu_dump: Databaseback-up
 mu_flying_fleets: Vloten onderweg
@@ -453,7 +453,7 @@ mu_manual_points_update: Punten bijwerken
 mu_md5_encripter: Wachtwoordhash
 mu_mess_list: Berichtenlijst
 mu_moderation_page: Rechten
-mu_module: Modules
+mu_module: "Modules"
 mu_mpu_confirmation: Punten worden automatisch bijgewerkt. Klik op OK om ze nu bij te werken.
 mu_multiip_page: Meerdere IP's
 mu_news: Nieuws
@@ -490,7 +490,7 @@ nws_news: Nieuws
 nws_title: Titel
 one_is_yes_0: Nee
 one_is_yes_1: Ja
-online_users: Online
+online_users: "Online"
 ow_default_uri_missing: 'Maillinks hebben DEFAULT_URI (.env.local) nodig: zolang dat niet is ingesteld, worden registratie- en wachtwoordresetmails niet verstuurd.'
 ow_app_secret_weak: 'APP_SECRET is een openbare standaardwaarde of te kort: iedereen kan inlogcookies vervalsen. Zet een nieuwe willekeurige waarde in .env.local (bijv. php -r ''echo bin2hex(random_bytes(32));'') en leeg var/cache.'
 ow_app_env_dev: 'De server draait in ontwikkelmodus (APP_ENV is niet prod of APP_DEBUG staat aan): foutdetails zijn zichtbaar en het spel is trager. Zet APP_ENV=prod en APP_DEBUG=0 in .env.local.'
@@ -500,7 +500,7 @@ ow_proyect_leader: Voormalig vlootadmiraal (projectleider 2Moons)
 ow_former_pr0game_crew: Voormalig pr0game-team
 ow_crew_dev: Ontwikkeling & noodgevallen
 ow_crew_mod: Moderatie
-ow_crew_community: Community
+ow_crew_community: "Community"
 ow_pr0game_contributors: Codebijdragers aan pr0game
 ow_special_thanks: Speciale dank
 ow_translator: Vertalers
@@ -530,7 +530,7 @@ qe_fields: Velden
 qe_fleet: Vloot
 qe_hpcoords: Coördinaten hoofdplaneet
 qe_id: ID
-qe_info: Info
+qe_info: "Info"
 qe_level: Niveau
 qe_owner: Eigenaar
 qe_password: Wachtwoord
@@ -665,14 +665,14 @@ se_disclamer_notice: Meer informatie
 se_disclamer_phone: Telefoonnummer
 se_discord_exceptions_hook: Uitzonderingen & waarschuwingen
 se_discord_hooks: Discord-webhooks
-se_discord_logs_hook: Logs
-se_discord_tickets_hook: Tickets
+se_discord_logs_hook: "Logs"
+se_discord_tickets_hook: "Tickets"
 se_dst: Zomertijd?
 se_dst_sel:
 - Nee
 - Ja
 - Automatisch
-se_email: E-mail
+se_email: "E-mail"
 se_end: Einddatum
 se_end_time: Eindtijd
 se_energy_basic_income: Basis energieproductie
@@ -727,7 +727,7 @@ se_input_authlevel: Rang
 se_input_connect: ' spelers online'
 se_input_d: D
 se_input_desc: Aflopend
-se_input_email: E-mail
+se_input_email: "E-mail"
 se_input_g: Melkweg
 se_input_have_moon: Maan?
 se_input_hay: 'Momenteel '
@@ -894,7 +894,7 @@ se_se_fleet_debris_percentage_info: Percentage van de vernietigde vloten dat na 
 se_search: Zoeken
 se_search_alliance_0: ID
 se_search_alliance_1: Naam
-se_search_alliance_2: TAG
+se_search_alliance_2: "TAG"
 se_search_alliance_3: Leider
 se_search_alliance_4: Opgericht
 se_search_alliance_5: Leden
@@ -919,7 +919,7 @@ se_search_planets_7: Heeft een maan?
 se_search_title: Geavanceerd zoeken
 se_search_users_0: ID
 se_search_users_1: Naam
-se_search_users_2: E-mail
+se_search_users_2: "E-mail"
 se_search_users_3: Laatste activiteit
 se_search_users_4: Registratiedatum
 se_search_users_5: Laatste IP
@@ -971,7 +971,7 @@ se_system_distance: Min. stelselafstand
 se_system_distance_factor: Stelselafstandsfactor
 se_system_distance_factor_info: 'Standaard: 95, berekening: stelselverschil × stelselafstandsfactor + min. stelselafstand'
 se_system_distance_info: 'Standaard: 2700, berekening: stelselverschil × stelselafstandsfactor + min. stelselafstand'
-se_tag: TAG
+se_tag: "TAG"
 se_temp: Graden
 se_time_of_page: Pagina aangemaakt
 se_timezone: Tijdzone universum
@@ -984,7 +984,7 @@ se_type_all: Normaal zoeken
 se_type_exact: Exact zoeken
 se_type_first: Begint met
 se_type_last: Eindigt op
-se_type_typee: Type
+se_type_typee: "Type"
 se_uni_name: Naam van het universum
 se_uni_status: Universumstatus
 se_uni_status_regclosed_gameclosed: Registratie en inloggen gesloten (bijv. onderhoud)
@@ -1008,7 +1008,7 @@ select_option: Kies...
 ships_title: Schepen
 sp_answer_message: 'Er is een reactie geplaatst op je ticket #%d!'
 sp_answer_message_title: 'Supportticket #%d'
-status: Status
+status: "Status"
 subject: Onderwerp
 test_data_amount: Aantal testspelers
 test_data_stage:
@@ -1019,7 +1019,7 @@ test_data_stage:
 test_data_stage_label: Fase
 test_data_success: Testdata succesvol aangemaakt
 test_data_title: Testspelerdata aanmaken
-text: Details
+text: "Details"
 time_days: Dagen
 time_hours: Uren
 time_minutes: Minuten
@@ -1035,8 +1035,8 @@ uvs_inactive: Inactief
 uvs_name: Naam
 uvs_new: Universum toevoegen
 uvs_off: Gesloten
-uvs_on: Open
-uvs_open: Status
+uvs_on: "Open"
+uvs_open: "Status"
 uvs_planets: Planeten
 uvs_players: Spelers
 uvs_reload: Opnieuw laden
@@ -1050,7 +1050,7 @@ adm_analytics: Analyse
 ad_system: Systeem
 adm_menu_filter: Menu filteren …
 adm_menu_empty: Geen menu-item gevonden
-adm_menu_toggle: Menu
+adm_menu_toggle: "Menu"
 adm_back_to_game: Terug naar het spel
 adm_drop_rights: Uitloggen
 adm_universe_switch: Universum
@@ -1058,7 +1058,7 @@ adm_dash_attention: Vereist aandacht
 adm_dash_all_good: Alles in orde – geen waarschuwingen.
 adm_dash_online: Spelers online (15 min)
 adm_dash_players: Spelers totaal
-adm_dash_tickets: Open tickets
+adm_dash_tickets: "Open tickets"
 adm_dash_fleets: Vloten onderweg
 adm_dash_quick: Snelle toegang
 adm_dash_system: Systeem
@@ -1073,7 +1073,7 @@ adm_update_up_to_date: "Up-to-date"
 adm_dash_version: Versie
 adm_dash_php: PHP
 adm_dash_uni_status: Universumstatus
-adm_dash_credits: Credits
+adm_dash_credits: "Credits"
 adm_dash_project: Projectpagina
 adm_confirm: Weet je het zeker?
 adm_dash_cron_locked: 'Cronjob vergrendeld (draait niet meer): %s'
@@ -1098,7 +1098,7 @@ adm_ae_wipe: Planeet resetten
 adm_ae_wipe_hint: De aangevinkte onderdelen worden van de planeet gewist. Dit kan niet ongedaan worden gemaakt.
 adm_as_confirm: Accounts van de twee geselecteerde spelers echt wisselen?
 adm_as_explain: De twee geselecteerde spelers wisselen van account (inloggegevens). Spelstand en planeten blijven bij elke speler; alleen de inloggegevens wisselen van eigenaar. Kies links speler A en rechts speler B.
-adm_ban_accounts: Accounts
+adm_ban_accounts: "Accounts"
 adm_ban_duration: Duur
 adm_ban_users: Spelers
 adm_continue: Doorgaan
@@ -1127,7 +1127,7 @@ adm_ma_recipients: Ontvangers
 adm_ml_from: van
 adm_ml_to: tot
 ac_detailed_planet_moon_info: Details van planeet en maan
-ad_max: (max. %d)
+ad_max: "(max. %d)"
 adm_password_info: Voer je wachtwoord in om je identiteit te bevestigen!
 button_des_se: alles selecteren/deselecteren
 er_dlte_all: Alles verwijderen
@@ -1135,7 +1135,7 @@ input_id_moon: Maan-ID
 input_text: 'Beschrijving:'
 mip_ip: IP
 adm_cfg_crystal_pct: Kristal %
-adm_cfg_deuterium_pct: Deuterium %
+adm_cfg_deuterium_pct: "Deuterium %"
 adm_cfg_fields_max: Velden max.
 adm_cfg_fields_min: Velden min.
 adm_cfg_metal_pct: Metaal %
@@ -1144,9 +1144,9 @@ adm_cfg_planet_props_hint: Temperatuur in °C, velden, productiebonus in %
 adm_cfg_temp_max: Temp. max.
 adm_cfg_temp_min: Temp. min.
 adm_comment_col: Opmerking
-adm_date_dd: dd
+adm_date_dd: "dd"
 adm_date_format: (dd-mm-jjjj)
-adm_date_mm: mm
+adm_date_mm: "mm"
 adm_date_yyyy: jjjj
 adm_exp_deck_err_card: 'Ongeldig kaartformaat: type, grootte of aantal ontbreekt'
 adm_exp_deck_err_count: 'Ongeldig aantal kaarten: mag niet negatief zijn'
@@ -1167,7 +1167,7 @@ adm_flight_preview: Voorbeeld vliegtijd
 adm_flight_preview_help: Vliegtijd van 1:1:1 naar het doel met scheepssnelheid 45.000 en vlootsnelheid 1; universumtype, melkwegtype, maximumwaarden, afstandsfactoren en minimumafstanden worden direct toegepast.
 adm_flight_ship_speed: Scheepssnelheid
 adm_flight_time: Vliegtijd
-adm_info_col: Info
+adm_info_col: "Info"
 adm_info_db_version: DB-versie
 adm_info_errorlog: Foutenlogboek
 adm_info_game: Spel
@@ -1177,7 +1177,7 @@ adm_info_memory_limit: Geheugenlimiet
 adm_info_mysql_client: MySQL-client
 adm_info_mysql_server: MySQL-server
 adm_info_php_version: PHP-versie
-adm_info_server: Server
+adm_info_server: "Server"
 adm_info_server_info: Serverinfo
 adm_info_text: Als tekst
 adm_info_timezone: Tijdzone (PHP/config/gebruiker)
@@ -1197,8 +1197,8 @@ adm_permission_error: Toegang geweigerd!
 adm_ti_all: Alle
 adm_ti_debug_errors: Debug/fouten
 adm_ti_user_tickets: Tickets van spelers
-adm_group_community: Community
-adm_nav_accounts: Accounts
+adm_group_community: "Community"
+adm_nav_accounts: "Accounts"
 adm_nav_expeditions: Expedities
 adm_nav_messages: Berichten
 adm_nav_moderation: Moderatie
@@ -1207,12 +1207,12 @@ adm_nav_settings: Instellingen
 adm_tab_bans: Blokkades
 adm_tab_card_deck: Kaartstapel
 adm_tab_create: Aanmaken
-adm_tab_editor: Editor
+adm_tab_editor: "Editor"
 adm_tab_findable_ships: Vindbare schepen
 adm_tab_moons: Manen
 adm_tab_planets: Planeten
 adm_tab_players: Spelers
-adm_tab_server: Server
+adm_tab_server: "Server"
 adm_tab_swap: Wisselen
 adm_tab_universe: Universum
 adm_maint_cache_text: Wist de spelcaches (talen, sjablonen, spelgegevens) en herberekent de cronjobtijden. Helpt wanneer wijzigingen in instellingen of teksten niet zichtbaar worden.
@@ -1245,14 +1245,14 @@ adm_maint_points_text: Herberekent direct de punten en de ranglijst. Anders gebe
 adm_nav_maintenance: Onderhoud
 adm_nav_content: Inhoud
 adm_tab_pages: Pagina's
-adm_tab_team: Team
+adm_tab_team: "Team"
 nws_back: Terug naar de lijst
 nws_view: Bekijken
 nws_summary: Samenvatting
 nws_summary_help: Optionele inleiding voor de nieuwslijst (max. 300 tekens). Leeg = uittreksel van de tekst.
 nws_publish_date: Publicatiedatum
 nws_publish_help: 'Een datum in de toekomst plant het nieuws in: het verschijnt dan automatisch.'
-nws_status: Status
+nws_status: "Status"
 nws_status_draft: Concept
 nws_status_published: Gepubliceerd
 nws_status_scheduled: Gepland
@@ -1267,7 +1267,7 @@ cms_page_contacts: Contact
 cms_page_dataPrivacy: Gegevensbescherming
 cms_page_rules: Regels
 cms_language: Taal
-cms_status: Status
+cms_status: "Status"
 cms_status_default: Standaard
 cms_status_edited: Bewerkt
 cms_last_edit: Laatste bewerking
@@ -1331,7 +1331,7 @@ bot_defaults_restored: Standaardprofielen teruggezet.
 bot_delete: Verwijderen
 bot_deleted: Verwijderd.
 bot_description: Beschrijving
-bot_detail: Detail
+bot_detail: "Detail"
 bot_disabled: uitgeschakeld
 bot_duplicate: Dupliceren
 bot_edit: Bewerken
@@ -1347,19 +1347,19 @@ bot_key_not_set: niet ingesteld
 bot_key_stored: opgeslagen
 bot_last_action: Laatste actie
 bot_last_test: Laatste test
-bot_list: Bots
+bot_list: "Bots"
 bot_llm_advice: LLM toestaan (namen en chat)
 bot_log: Recente acties
 bot_mistake_chance: Kans op fouten
 bot_mode: Botmodus
-bot_model: Model
+bot_model: "Model"
 bot_name: Naam
 bot_name_required: Vul een naam in.
 bot_new_profile: Nieuw profiel
 bot_next_tick: Volgende controle
 bot_none: Geen.
-bot_offline: offline
-bot_online: online
+bot_offline: "offline"
+bot_online: "online"
 bot_open_config: Universuminstellingen
 bot_pattern_shift: Patroonverschuiving
 bot_player: Speler
@@ -1379,7 +1379,7 @@ bot_session_minutes: Sessieduur
 bot_skill: Vaardigheid
 bot_skill_gain: Toename per dag
 bot_skill_max: Max.
-bot_skill_start: Start
+bot_skill_start: "Start"
 bot_spawn: Bots aanmaken
 bot_profile_mixed: "Gemengd (alle profielen)"
 bot_spawned: '%d bot(s) aangemaakt.'
@@ -1401,11 +1401,11 @@ bot_w_research: Onderzoek
 bot_w_ships: Schepen
 bot_w_storage: Opslag
 bot_weights: Gewichten
-adm_nav_bots: Bots
+adm_nav_bots: "Bots"
 adm_tab_bot_providers: LLM-aanbieders
 adm_tab_bot_profiles: Profielen
-adm_tab_bot_list: Bots
-se_bots: Bots
+adm_tab_bot_list: "Bots"
+se_bots: "Bots"
 se_bots_enabled: Bots inschakelen
 se_bots_enabled_info: Laat bots aan de serverkant in dit universum spelen. Ze worden elke minuut door de cronjob verwerkt.
 se_bots_llm_daily_limit: LLM-aanroepen per bot per dag
@@ -1422,10 +1422,10 @@ adm_info_summary_fail: '%s controle(s) mislukt, %s waarschuwing(en). Los eerst d
 adm_info_summary_warn: Geen mislukte controles, maar %s waarschuwing(en) vragen om aandacht.
 adm_info_summary_ok: Alle gezondheidscontroles zijn geslaagd.
 adm_info_health: Gezondheidscontroles
-adm_info_status_ok: OK
+adm_info_status_ok: "OK"
 adm_info_status_warn: Waarschuwing
 adm_info_status_fail: Mislukt
-adm_info_status_info: Info
+adm_info_status_info: "Info"
 adm_info_chk_php: PHP-versie (8.4 of nieuwer)
 adm_info_chk_php_hint: Het spel heeft PHP 8.4 of nieuwer nodig.
 adm_info_chk_ext_required: Vereiste PHP-extensies
@@ -1479,32 +1479,32 @@ adm_info_ext_curl: HTTP-verzoeken (Discord, externe API's)
 adm_info_ext_json: JSON coderen en decoderen
 adm_info_ext_ctype: Controle van tekentypen
 adm_info_ext_opcache: Slaat gecompileerde PHP-code op in de cache (snelheid)
-adm_info_ext_ffi: Foreign function interface (native code)
+adm_info_ext_ffi: "Foreign function interface (native code)"
 adm_info_ext_ds: Snelle datastructuren
 adm_info_ext_redis: Redis-sessies en -cache
 adm_info_ext_imap: Toegang tot mailboxen (IMAP)
-adm_info_database: Database
-adm_info_db_schema: Schema
+adm_info_database: "Database"
+adm_info_db_schema: "Schema"
 adm_info_db_size: Grootte
 adm_info_tables: tabellen
 adm_info_pending: Openstaande migraties
 adm_info_db_uptime: MySQL-uptime
 adm_info_threads: Verbonden threads
-adm_info_max: max
+adm_info_max: "max"
 adm_info_qps: Query's per seconde (gemiddeld)
 adm_info_queries: query's
 adm_info_slow: Trage query's
-adm_info_buffer_pool: InnoDB buffer pool
+adm_info_buffer_pool: "InnoDB buffer pool"
 adm_info_top_tables: Grootste tabellen
 adm_info_table: Tabel
 adm_info_rows: rijen
-adm_info_data: Data
-adm_info_index: Index
+adm_info_data: "Gegevens"
+adm_info_index: "Index"
 adm_info_game_stats: Spelstatistieken
 adm_info_universe: Universum
 adm_info_players: Spelers
-adm_info_accounts: Accounts
-adm_info_online: Online
+adm_info_accounts: "Accounts"
+adm_info_online: "Online"
 adm_info_planets: Planeten
 adm_info_moons: Manen
 adm_info_fleets: Vloten onderweg
@@ -1570,10 +1570,10 @@ se_bot_chatter: Bots chatten
 se_bot_chatter_info: 'Aan: bots antwoorden op privéberichten. Uit: berichten worden nog wel gelezen en geteld, maar er worden alleen gevechtsreacties verstuurd (na een aanval of overval op een speler die hen heeft geschreven). Bots schrijven nooit als eerste.'
 se_bots_chat_mentions: "Bots reageren op vermeldingen in de chat"
 se_bots_chat_mentions_info: "Aan: bots antwoorden wanneer een speler hun naam noemt in de globale chat of in de alliantiechat (hoogstens één regel per 15 minuten, slowmode, filters en mutes van de chat gelden). Uit: bots zwijgen in de chat."
-mu_hall_of_fame: Hall of Fame
+mu_hall_of_fame: "Hall of Fame"
 hof_head: Hall of Fame (universum)
 hof_view: Openbare pagina bekijken
-hof_status: Status
+hof_status: "Status"
 hof_has_data: Gegevens aanwezig
 hof_entries: Ranglijstregels
 hof_updated: Laatst bijgewerkt
@@ -1686,7 +1686,7 @@ vt_cooldown_help: Eén beloning per speler en site in dit tijdvenster, geteld va
 vt_reward: Beloning
 vt_res_901: Metaal
 vt_res_902: Kristal
-vt_res_903: Deuterium
+vt_res_903: "Deuterium"
 vt_verification: Verificatie
 vt_verify_none: Geen (beloning bij klikken)
 vt_verify_postback: Postback (beloning bij callback van de site)
@@ -1700,7 +1700,7 @@ vt_disable: Deactiveren
 vt_delete: Site verwijderen
 vt_renew_secret: Nieuw geheim genereren
 vt_renew_secret_help: 'Maakt de oude postback-URL ongeldig: werk deze bij op de stemsite.'
-vt_postback: Postback
+vt_postback: "Postback"
 vt_postback_url: Callback-URL
 vt_secret: Geheim
 vt_postback_help: Vul deze URL bij de stemsite in als callback/postback. Vervang {token} door de macro van de site voor de waarde die het in de stem-URL heeft ontvangen. GET en POST worden geaccepteerd; het geheim kan ook worden meegestuurd als header X-Vote-Secret.
@@ -1719,14 +1719,14 @@ vt_rewarded: Beloond
 vt_log: Recente stemmen
 vt_log_time: Tijd
 vt_log_player: Speler
-vt_log_status: Status
+vt_log_status: "Status"
 vt_log_ip: IP
 vt_log_empty: Nog geen stemmen.
 vt_status_rewarded: Beloond
 vt_status_verified: Geverifieerd, geen beloning
 vt_status_pending: Geklikt
-adm_nav_social: "Social login"
-se_social: "Social login"
+adm_nav_social: "Sociaal inloggen"
+se_social: "Sociaal inloggen"
 se_social_info: "Laat spelers inloggen of zich registreren met een bestaand Discord-, Facebook-, GitHub- of Google-account (OAuth2). Alle aanbieders staan standaard uit. Maak een app bij de aanbieder, registreer daar de hieronder getoonde callback-URL en vul hier client-ID en secret in."
 se_social_site_url_missing: "De basis-URL van het spel (DEFAULT_URI in .env.local) is niet ingesteld, dus er kan geen callback-URL worden gemaakt en de aanbieders blijven onbruikbaar."
 se_social_incomplete: "Ingeschakeld, maar client-ID of client secret ontbreekt: de inlogknop blijft verborgen."
@@ -1744,104 +1744,104 @@ se_social_facebook_help: "Meta for Developers: maak een app met de use case Face
 se_social_github_help: "GitHub Settings, Developer settings, OAuth Apps: New OAuth App, vul de callback-URL in als Authorization callback URL."
 se_social_google_help: "Google Cloud Console, API's en services, Inloggegevens: maak een OAuth-client-ID van het type Webapplicatie en voeg de callback-URL toe bij geautoriseerde redirect-URI's."
 se_social_scopes: "Gevraagde scopes: %s"
-se_del_user_automatic_on: "Auto-delete inactive players"
-se_del_user_automatic_on_info: "Switch for the automatic deletion of normal inactive players (not in vacation mode, not banned) after the number of days set above. Off: inactive players are never deleted automatically."
-se_del_user_vacation_on: "Auto-delete players in vacation mode"
-se_del_user_vacation_on_info: "Switch for the automatic deletion of players who are in vacation mode and have not logged in for the number of days below. Off: players in vacation mode are never deleted automatically."
-se_del_user_vacation: "Delete players in vacation mode after"
-se_del_user_vacation_info: "Days without a login after which a player in vacation mode is deleted. 0 = same number of days as for inactive players."
-se_del_user_banned_on: "Auto-delete banned players"
-se_del_user_banned_on_info: "Switch for the automatic deletion of banned players who have not logged in for the number of days below. Off: banned players are never deleted automatically (their ban stays)."
-se_del_user_banned: "Delete banned players after"
-se_del_user_banned_info: "Days without a login after which a banned player is deleted. 0 = same number of days as for inactive players."
-se_vmode_allow_incoming: "Vacation mode with hostile fleets inbound"
-se_vmode_allow_incoming_info: "On: players may enter vacation mode while foreign fleets are on their way to them (the attack bounces). Off: vacation mode is refused while foreign fleets with an attack, ACS attack, missile, destroy or spy mission are heading to one of the player's planets or moons."
-rp_fleets_error: "There are still fleets of or to players in flight!"
-abuse_reviews_menu: "Review queue"
-abuse_reviews_title: "Anti-multi / push-trade review queue"
-abuse_reviews_info: "Pairs are scored 0-100 from shared IP (30), shared device (30), multi group not marked known (20), same subnet (10), one-sided transfers (10-30), repeated skewed trades (10-20) and trade-graph cluster membership (15), refreshed hourly. Pairs from %s points are queued; a dismissed pair re-opens only when its score rises by 20 or more."
-abuse_review_all: "All"
+se_del_user_automatic_on: "Inactieve spelers automatisch verwijderen"
+se_del_user_automatic_on_info: "Schakelaar voor het automatisch verwijderen van normale inactieve spelers (niet in vakantiemodus, niet geblokkeerd) na het hierboven ingestelde aantal dagen. Uit: inactieve spelers worden nooit automatisch verwijderd."
+se_del_user_vacation_on: "Spelers in vakantiemodus automatisch verwijderen"
+se_del_user_vacation_on_info: "Schakelaar voor het automatisch verwijderen van spelers in vakantiemodus die het hieronder ingestelde aantal dagen niet hebben ingelogd. Uit: spelers in vakantiemodus worden nooit automatisch verwijderd."
+se_del_user_vacation: "Spelers in vakantiemodus verwijderen na"
+se_del_user_vacation_info: "Dagen zonder login waarna een speler in vakantiemodus wordt verwijderd. 0 = hetzelfde aantal dagen als voor inactieve spelers."
+se_del_user_banned_on: "Geblokkeerde spelers automatisch verwijderen"
+se_del_user_banned_on_info: "Schakelaar voor het automatisch verwijderen van geblokkeerde spelers die het hieronder ingestelde aantal dagen niet hebben ingelogd. Uit: geblokkeerde spelers worden nooit automatisch verwijderd (hun blokkade blijft bestaan)."
+se_del_user_banned: "Geblokkeerde spelers verwijderen na"
+se_del_user_banned_info: "Dagen zonder login waarna een geblokkeerde speler wordt verwijderd. 0 = hetzelfde aantal dagen als voor inactieve spelers."
+se_vmode_allow_incoming: "Vakantiemodus met vijandige vloten onderweg"
+se_vmode_allow_incoming_info: "Aan: spelers mogen de vakantiemodus ingaan terwijl vreemde vloten naar hen onderweg zijn (de aanval ketst af). Uit: de vakantiemodus wordt geweigerd zolang vreemde vloten met een aanval, ACS-aanval, raket, vernietigings- of spionagemissie naar een van de planeten of manen van de speler onderweg zijn."
+rp_fleets_error: "Er zijn nog vloten van of naar spelers onderweg!"
+abuse_reviews_menu: "Beoordelingswachtrij"
+abuse_reviews_title: "Beoordelingswachtrij voor anti-multi / duwhandel"
+abuse_reviews_info: "Paren krijgen een score van 0-100 op basis van gedeeld IP (30), gedeeld apparaat (30), multigroep niet als bekend gemarkeerd (20), hetzelfde subnet (10), eenzijdige overdrachten (10-30), herhaalde scheve handel (10-20) en lidmaatschap van een handelscluster (15), elk uur vernieuwd. Paren vanaf %s punten komen in de wachtrij; een afgewezen paar heropent alleen wanneer de score met 20 of meer stijgt."
+abuse_review_all: "Alle"
 abuse_review_status_open: "Open"
-abuse_review_status_dismissed: "Dismissed"
-abuse_review_status_confirmed: "Confirmed"
-abuse_review_status_actioned: "Actioned"
+abuse_review_status_dismissed: "Afgewezen"
+abuse_review_status_confirmed: "Bevestigd"
+abuse_review_status_actioned: "Afgehandeld"
 abuse_review_score: "Score"
-abuse_review_pair: "Pair"
-abuse_review_signals: "Signals"
+abuse_review_pair: "Paar"
+abuse_review_signals: "Signalen"
 abuse_review_status: "Status"
-abuse_review_updated: "Updated"
-abuse_review_reviewer: "Reviewed by"
-abuse_review_open: "Review"
-abuse_review_none: "No pairs in the queue."
-abuse_review_missing: "This review does not exist."
-abuse_review_sig_ip: "Same IP"
-abuse_review_sig_subnet: "Same subnet"
-abuse_review_sig_device: "Same device"
-abuse_review_sig_multi: "Multi group"
-abuse_review_sig_transfer: "One-sided transfers"
-abuse_review_sig_trades: "Skewed trades"
-abuse_review_sig_cluster: "Trade cluster"
-abuse_review_actions: "Review"
-abuse_review_note: "Note"
-abuse_review_save_note: "Save note"
-abuse_review_dismiss: "Dismiss"
-abuse_review_confirm: "Confirm"
-abuse_review_mark_actioned: "Mark as actioned"
-abuse_review_reopen: "Reopen"
-abuse_review_to_ban: "Ban page"
-abuse_review_to_multi: "Multi groups"
-abuse_review_back: "Back to the queue"
-abuse_review_cluster: "Value-flow cluster"
-abuse_review_window: "Evidence of the abuse report, last %s days."
-se_abuse_review_threshold: "Abuse review queue: score threshold"
-se_abuse_review_threshold_info: "Player pairs whose suspicion score (0-100) reaches this value are put into the abuse review queue (Moderation > Review queue). Default 50."
+abuse_review_updated: "Bijgewerkt"
+abuse_review_reviewer: "Beoordeeld door"
+abuse_review_open: "Beoordelen"
+abuse_review_none: "Geen paren in de wachtrij."
+abuse_review_missing: "Deze beoordeling bestaat niet."
+abuse_review_sig_ip: "Hetzelfde IP"
+abuse_review_sig_subnet: "Hetzelfde subnet"
+abuse_review_sig_device: "Hetzelfde apparaat"
+abuse_review_sig_multi: "Multigroep"
+abuse_review_sig_transfer: "Eenzijdige overdrachten"
+abuse_review_sig_trades: "Scheve handel"
+abuse_review_sig_cluster: "Handelscluster"
+abuse_review_actions: "Beoordelen"
+abuse_review_note: "Notitie"
+abuse_review_save_note: "Notitie opslaan"
+abuse_review_dismiss: "Afwijzen"
+abuse_review_confirm: "Bevestigen"
+abuse_review_mark_actioned: "Markeren als afgehandeld"
+abuse_review_reopen: "Heropenen"
+abuse_review_to_ban: "Blokkadepagina"
+abuse_review_to_multi: "Multigroepen"
+abuse_review_back: "Terug naar de wachtrij"
+abuse_review_cluster: "Waardestroomcluster"
+abuse_review_window: "Bewijs van het misbruikrapport, laatste %s dagen."
+se_abuse_review_threshold: "Beoordelingswachtrij misbruik: scoredrempel"
+se_abuse_review_threshold_info: "Paren spelers wier verdenkingsscore (0-100) deze waarde bereikt, komen in de beoordelingswachtrij voor misbruik (Moderatie > Beoordelingswachtrij). Standaard 50."
 chat_admin_menu: "Chat"
-chat_admin_history: "History"
-chat_admin_reports: "Open reports"
-chat_admin_info: "Chat history of the universe. Messages are kept for %s days, messages with an open report until they are handled."
-chat_admin_deleted: "deleted"
-chat_admin_reporter: "Reporter"
-chat_admin_reason: "Reason"
-chat_admin_comment: "Comment"
-chat_admin_context: "Context (5 messages before and after)"
-chat_admin_delete: "Delete"
-chat_admin_dismiss: "Dismiss"
-chat_admin_player: "Player"
-chat_admin_ban: "Ban page"
-chat_admin_no_reports: "No open reports."
-chat_admin_text: "Text"
-chat_admin_from: "From"
-chat_admin_to: "To"
+chat_admin_history: "Geschiedenis"
+chat_admin_reports: "Open rapporten"
+chat_admin_info: "Chatgeschiedenis van het universum. Berichten worden %s dagen bewaard, berichten met een open rapport tot ze zijn afgehandeld."
+chat_admin_deleted: "verwijderd"
+chat_admin_reporter: "Melder"
+chat_admin_reason: "Reden"
+chat_admin_comment: "Opmerking"
+chat_admin_context: "Context (5 berichten ervoor en erna)"
+chat_admin_delete: "Verwijderen"
+chat_admin_dismiss: "Afwijzen"
+chat_admin_player: "Speler"
+chat_admin_ban: "Blokkadepagina"
+chat_admin_no_reports: "Geen open rapporten."
+chat_admin_text: "Tekst"
+chat_admin_from: "Van"
+chat_admin_to: "Aan"
 chat_admin_alliance_id: "Alliance ID (empty = global)"
-chat_admin_deleted_only: "Deleted only"
-chat_admin_filter: "Filter"
-chat_admin_time: "Time"
-chat_admin_message: "Message"
-chat_admin_original: "Original text"
-chat_admin_restore: "Restore"
-chat_admin_older: "Older messages"
-chat_admin_none: "No messages found."
-chat_global: "Global"
-chat_alliance: "Alliance"
+chat_admin_deleted_only: "Alleen verwijderd"
+chat_admin_filter: "Filteren"
+chat_admin_time: "Tijd"
+chat_admin_message: "Bericht"
+chat_admin_original: "Originele tekst"
+chat_admin_restore: "Herstellen"
+chat_admin_older: "Oudere berichten"
+chat_admin_none: "Geen berichten gevonden."
+chat_global: "Globaal"
+chat_alliance: "Alliantie"
 chat_reason_spam: "Spam"
-chat_reason_insult: "Insult or harassment"
-chat_reason_cheating: "Cheating or advertising"
-chat_reason_other: "Other"
+chat_reason_insult: "Belediging of intimidatie"
+chat_reason_cheating: "Bedrog of reclame"
+chat_reason_other: "Overig"
 se_chat: "Chat"
-se_chat_global_enabled: "Global channel enabled"
-se_chat_global_enabled_info: "Off: only the alliance chat works; players without an alliance get no chat button."
-se_chat_block_links: "Block links in the global chat"
+se_chat_global_enabled: "Globaal kanaal ingeschakeld"
+se_chat_global_enabled_info: "Uit: alleen de alliantiechat werkt; spelers zonder alliantie krijgen geen chatknop."
+se_chat_block_links: "Links in de globale chat blokkeren"
 se_chat_block_links_info: "Messages with web addresses (http, www, domains) are rejected."
-se_chat_filter_words: "Blocked words of the global chat"
-se_chat_filter_words_info: "One word or pattern per line (* = any letters). Whole words, case-insensitive; matches are replaced by ***."
-se_chat_min_account_age_hours: "Global chat: minimum account age"
-se_chat_min_account_age_hours_info: "Hours since registration before a player may write in the global chat (default 24, 0 = off)."
-se_chat_min_points: "Global chat: minimum points"
-se_chat_min_points_info: "Points a player needs to write in the global chat (0 = off)."
+se_chat_filter_words: "Geblokkeerde woorden in de globale chat"
+se_chat_filter_words_info: "Eén woord of patroon per regel (* = willekeurige letters). Hele woorden, hoofdletterongevoelig; treffers worden vervangen door ***."
+se_chat_min_account_age_hours: "Globale chat: minimale accountleeftijd"
+se_chat_min_account_age_hours_info: "Uren sinds registratie voordat een speler in de globale chat mag schrijven (standaard 24, 0 = uit)."
+se_chat_min_points: "Globale chat: minimumaantal punten"
+se_chat_min_points_info: "Punten die een speler nodig heeft om in de globale chat te mogen schrijven (0 = uit)."
 se_chat_global_slowmode: "Globale chat: slowmode"
 se_chat_global_slowmode_info: "Seconden tussen twee globale berichten van dezelfde speler (0 = uit, maximaal 3600). Moderators zijn uitgezonderd."
-se_chat_allowed_domains: "Global chat: allowed domains"
-se_chat_allowed_domains_info: "One domain per line that may be written out although links are blocked (the host of this game is always allowed)."
+se_chat_allowed_domains: "Globale chat: toegestane domeinen"
+se_chat_allowed_domains_info: "Eén domein per regel dat mag worden geschreven hoewel links zijn geblokkeerd (de host van dit spel is altijd toegestaan)."
 ad_editor_achievements: "Prestaties"
 ad_ach_title: "Prestaties toekennen of intrekken"
 ad_ach_hint: "Voor prestaties die het spel zelf niet kan detecteren (bijv. stamtafel, mobiel, speciale prestatie). Elke wijziging wordt in het adminlogboek vastgelegd. Voer de speler-ID in, kies de prestatie en druk op Toekennen of Intrekken; de lijst eronder toont wat de speler heeft."
@@ -2067,7 +2067,7 @@ se_battle_feed_min_units_info: "Een gevecht wordt aangekondigd wanneer beide par
 se_battle_feed_show_coords: "Coördinaten tonen"
 se_battle_feed_show_coords_info: "Voegt de coördinaten van het gevecht toe aan de chatregel."
 # engagement: universumevents en inhaalbonus
-adm_nav_events: "Events"
+adm_nav_events: "Gebeurtenissen"
 ev_fx_expedition_find: "Expeditievondsten"
 ev_fx_fleet_speed: "Vlootsnelheid"
 ev_fx_trader_cost: "Handelaarskosten"
@@ -2222,8 +2222,8 @@ rl_adm_rarities_help: "Buitgewicht, aantal substats, rollband (aandeel van het s
 rl_adm_rarity: "Zeldzaamheid"
 rl_adm_weight: "Buitgewicht"
 rl_adm_subcount: "Substats"
-rl_adm_band_min: "Roll min %"
-rl_adm_band_max: "Roll max %"
+rl_adm_band_min: "Rolband min. %"
+rl_adm_band_max: "Rolband max. %"
 rl_adm_dust: "Stofwaarde"
 rl_adm_reforge_dust: "Stof herslijpen"
 rl_adm_reforge_factor: "Factor herslijpen"
@@ -2287,15 +2287,15 @@ adm_group_content: "Inhoud & evenementen"
 adm_group_setup: "Spel instellen"
 adm_settings_search: "Instelling zoeken …"
 adm_settings_none: "Geen instelling gevonden."
-adm_c_filter_reset: "Reset filter"
-adm_c_no_results: "No entries found."
+adm_c_filter_reset: "Filter resetten"
+adm_c_no_results: "Geen resultaten gevonden."
 adm_c_tickets_open: "Open tickets"
-adm_c_tickets_none: "No open tickets. New requests from players will show up here."
-adm_c_none_inactive: "All players are activated."
-adm_dash_reviews: "Open reviews"
-adm_dash_new_24h: "new in 24 h"
-adm_rank_save: "Save rank"
-rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
+adm_c_tickets_none: "Geen open tickets. Nieuwe verzoeken van spelers verschijnen hier."
+adm_c_none_inactive: "Alle spelers zijn geactiveerd."
+adm_dash_reviews: "Open beoordelingen"
+adm_dash_new_24h: "nieuw in 24 u"
+adm_rank_save: "Rang opslaan"
+rp_confirm: "Alle planeten van dit universum opnieuw verdelen? Dit kan niet ongedaan worden gemaakt."
 se_battlehall_delay: "Vertraging Gevechtshal"
 se_battlehall_delay_info: "Uren dat een gevecht verborgen blijft nadat het is afgelopen voordat het in de Gevechtshal verschijnt (standaard 6)"
 # lyra
@@ -2340,466 +2340,466 @@ bot_provider_note_ollama: "Zelf gehost, geen account en geen kosten. Voor chatan
 bot_cap_ollama: "Ollama (zelf gehost): beperkt door je hardware"
 bot_need_hardware: "hardware"
 bot_need_model_size: "Modelgrootte: chatantwoorden vragen om een capabel model (ongeveer 7B+, of kleine cloudmodellen zoals gpt-oss-20b, Mistral Small, DeepSeek); namen werken met elk model."
-bot_timeout: "Timeout (s)"
+bot_timeout: "Time-out (s)"
 se_bots_ai_disclosure: "AI-aanduiding bij bot-teksten"
 se_bots_ai_disclosure_info: "Bepaalt of spelers te horen krijgen dat een bot-tekst door een AI is geschreven. Standaard: gemarkeerd. Hosters in de EU moeten Gemarkeerd of Eerlijk aanhouden (EU AI Act, art. 50). Gemarkeerd: door de LLM geschreven teksten (antwoorden, reacties, sneren, alliantieaanvragen, chat) beginnen met een robot-icoon en de bot geeft op verzoek toe dat hij door een computer wordt aangestuurd. Eerlijk: geen icoon, maar de bot geeft het op verzoek toe en beweert nooit een mens te zijn. Menselijk: de bot blijft in zijn rol en verraadt nooit iets - alleen buiten de EU: de EU AI Act eist een aanduiding. Lokale terugvalteksten worden nooit gemarkeerd; bijnamen en planeetnamen zijn niet getroffen."
 se_bots_ai_disclosure_marked: "Gemarkeerd (robot-icoon, aanbevolen)"
 se_bots_ai_disclosure_honest: "Eerlijk (geen icoon, geeft het toe op verzoek)"
 se_bots_ai_disclosure_human: "Menselijk (blijft in zijn rol, alleen buiten de EU)"
-vt_verify_hmac: "Signed callback (HMAC)"
-vt_hm_secret: "HMAC secret"
-vt_hm_secret_help: "The secret the vote site gave you. Leave empty to keep the stored one."
-vt_hm_payload: "Payload template"
-vt_hm_payload_help: "{name} is replaced by the request parameter name. It must contain the player id parameter. Default: {player_id}|{game}|{event}|{timestamp}"
-vt_hm_algo: "Hash algorithm"
-vt_hm_sig_param: "Signature parameter"
-vt_hm_player_param: "Player id parameter"
-vt_hm_time_param: "Timestamp parameter"
-vt_hm_time_param_help: "Unix timestamp of the call; empty = no time check."
-vt_hm_skew: "Max clock skew (seconds)"
-vt_hm_required: "Required parameters"
-vt_hm_required_help: "One rule per line, name=value1|value2 (e.g. game=v0game, event=vote|checkin). All rules must match exactly."
-vt_hmac: "Signed callback"
-vt_hmac_help: "Enter this URL at the vote site as callback. The site appends its parameters (player id, game, event, timestamp, signature); players vote via the vote URL with {userId} in it."
-vt_error_hmac_secret: "The HMAC secret is required (max. 200 characters)."
-vt_error_hmac_param: "Parameter names may only contain letters, digits, underscore, dot and hyphen (max. 64)."
-vt_error_hmac_payload: "The payload template must contain the player id parameter, e.g. {player_id} (max. 255 characters)."
-vt_error_hmac_skew: "The clock skew must be between 0 and 86400 seconds."
-vt_error_hmac_rule: "Invalid required parameter rule: use name=value1|value2, one per line (max. 20, values up to 100 characters)."
-rgt_player_reports: "Player reports"
-rgt_login: "Admin login"
-rgt_logout: "Admin logout"
-rgt_quick_editor: "Quick editor (player and planet)"
-rgt_clear_cache: "Clear cache, clear log, migrations"
-rgt_stat_update: "Statistics update"
-rgt_autocomplete: "Name autocompletion"
+vt_verify_hmac: "Ondertekende callback (HMAC)"
+vt_hm_secret: "HMAC-geheim"
+vt_hm_secret_help: "Het geheim dat de stemsite je heeft gegeven. Laat leeg om het opgeslagen geheim te behouden."
+vt_hm_payload: "Payload-sjabloon"
+vt_hm_payload_help: "{name} wordt vervangen door de naam van de aanvraagparameter. Het moet de parameter voor het speler-ID bevatten. Standaard: {player_id}|{game}|{event}|{timestamp}"
+vt_hm_algo: "Hash-algoritme"
+vt_hm_sig_param: "Handtekeningparameter"
+vt_hm_player_param: "Speler-ID-parameter"
+vt_hm_time_param: "Tijdstempelparameter"
+vt_hm_time_param_help: "Unix-tijdstempel van de oproep; leeg = geen tijdcontrole."
+vt_hm_skew: "Max. klokverschuiving (seconden)"
+vt_hm_required: "Vereiste parameters"
+vt_hm_required_help: "Eén regel per invoer, naam=waarde1|waarde2 (bijv. game=v0game, event=vote|checkin). Alle regels moeten exact overeenkomen."
+vt_hmac: "Ondertekende callback"
+vt_hmac_help: "Vul deze URL bij de stemsite in als callback. De site voegt haar parameters toe (speler-ID, game, event, timestamp, handtekening); spelers stemmen via de stem-URL met {userId} erin."
+vt_error_hmac_secret: "Het HMAC-geheim is verplicht (max. 200 tekens)."
+vt_error_hmac_param: "Parameternamen mogen alleen letters, cijfers, onderstrepingsteken, punt en koppelteken bevatten (max. 64)."
+vt_error_hmac_payload: "Het payload-sjabloon moet de speler-ID-parameter bevatten, bijv. {player_id} (max. 255 tekens)."
+vt_error_hmac_skew: "De klokverschuiving moet tussen 0 en 86400 seconden liggen."
+vt_error_hmac_rule: "Ongeldige vereiste parameterregel: gebruik naam=waarde1|waarde2, één per regel (max. 20, waarden tot 100 tekens)."
+rgt_player_reports: "Spelersrapporten"
+rgt_login: "Beheerderslogin"
+rgt_logout: "Beheerdersuitlog"
+rgt_quick_editor: "Snelle editor (speler en planeet)"
+rgt_clear_cache: "Cache wissen, logboek wissen, migraties"
+rgt_stat_update: "Statistieken bijwerken"
+rgt_autocomplete: "Naam automatisch aanvullen"
 tkt_tab_tickets: "Tickets"
-tkt_tab_canned: "Canned replies"
+tkt_tab_canned: "Standaardantwoorden"
 tkt_status_open: "Open"
-tkt_status_closed: "Closed"
-tkt_status_all: "All"
-tkt_assignee: "Assigned to"
-tkt_assignee_any: "Anyone"
-tkt_assignee_me: "Me"
-tkt_assignee_none: "Unassigned"
-tkt_unassigned: "unassigned"
-tkt_filter_apply: "Filter"
-tkt_age: "Waiting"
-tkt_claim: "Claim"
-tkt_release: "Release"
-tkt_assign_to: "Assign to"
-tkt_assign_submit: "Assign"
-tkt_internal_note: "Internal note"
-tkt_internal_badge: "Internal note (staff only)"
-tkt_internal_hint: "Only visible to staff, the player is not notified."
-tkt_canned_pick: "Canned reply"
-tkt_canned_title: "Title"
-tkt_canned_body: "Text"
-tkt_canned_lang: "Language"
-tkt_canned_lang_any: "any"
-tkt_canned_scope: "Universe"
-tkt_scope_global: "all"
-tkt_canned_global: "Available in every universe"
-tkt_canned_new: "New canned reply"
-tkt_canned_edit: "Edit canned reply"
-tkt_canned_save: "Save"
-tkt_canned_delete: "Delete canned reply"
-tkt_canned_confirm: "Delete this canned reply?"
-tkt_canned_none: "No canned replies yet."
-aud_title: "Audit log"
-aud_filter_admin: "Acting admin"
-aud_filter_target: "Target player"
-aud_filter_action: "Action"
-aud_filter_hint: "ID or name"
-aud_filter_all: "All actions"
-aud_filter_submit: "Filter"
-aud_col_action: "Action"
-aud_col_target: "Player"
-aud_col_reason: "Reason"
+tkt_status_closed: "Gesloten"
+tkt_status_all: "Alle"
+tkt_assignee: "Toegewezen aan"
+tkt_assignee_any: "Iedereen"
+tkt_assignee_me: "Mij"
+tkt_assignee_none: "Niet toegewezen"
+tkt_unassigned: "niet toegewezen"
+tkt_filter_apply: "Filteren"
+tkt_age: "Wachttijd"
+tkt_claim: "Opeisen"
+tkt_release: "Vrijgeven"
+tkt_assign_to: "Toewijzen aan"
+tkt_assign_submit: "Toewijzen"
+tkt_internal_note: "Interne notitie"
+tkt_internal_badge: "Interne notitie (alleen beheerders)"
+tkt_internal_hint: "Alleen zichtbaar voor beheerders, de speler wordt niet op de hoogte gebracht."
+tkt_canned_pick: "Standaardantwoord"
+tkt_canned_title: "Titel"
+tkt_canned_body: "Tekst"
+tkt_canned_lang: "Taal"
+tkt_canned_lang_any: "alle"
+tkt_canned_scope: "Universum"
+tkt_scope_global: "alles"
+tkt_canned_global: "Beschikbaar in elk universum"
+tkt_canned_new: "Nieuw standaardantwoord"
+tkt_canned_edit: "Standaardantwoord bewerken"
+tkt_canned_save: "Opslaan"
+tkt_canned_delete: "Standaardantwoord verwijderen"
+tkt_canned_confirm: "Dit standaardantwoord verwijderen?"
+tkt_canned_none: "Nog geen standaardantwoorden."
+aud_title: "Auditlogboek"
+aud_filter_admin: "Handelende beheerder"
+aud_filter_target: "Doelspeler"
+aud_filter_action: "Actie"
+aud_filter_hint: "ID of naam"
+aud_filter_all: "Alle acties"
+aud_filter_submit: "Filteren"
+aud_col_action: "Actie"
+aud_col_target: "Speler"
+aud_col_reason: "Reden"
 aud_col_details: "Details"
-aud_action_ban: "Player banned"
-aud_action_unban: "Player unbanned"
-aud_action_ban_account: "Account banned"
-aud_action_unban_account: "Account unbanned"
-aud_action_create_account: "Account created"
-aud_action_create_user: "Player created"
-aud_action_create_planet: "Planet created"
-aud_action_create_moon: "Moon created"
-aud_action_create_testdata: "Test data created"
-aud_action_delete_user: "Player deleted"
-aud_action_delete_planet: "Planet deleted"
-aud_action_mass_message: "Mass message sent"
-aud_action_fleet_recall: "Fleet recalled"
-aud_action_fleet_recall_all: "Fleet recalled (all attacks)"
-aud_action_fleet_lock: "Fleet event locked/unlocked"
-aud_action_fleet_unlock_all: "All fleet events unlocked"
-aud_action_universe_create: "Universe created"
-aud_action_universe_delete: "Universe deleted"
-aud_action_universe_reset: "Universe reset"
-aud_action_ticket_reply: "Ticket answered"
-aud_action_ticket_close: "Ticket closed"
-aud_action_account_swap: "Accounts swapped"
-ret_menu: "Data retention"
-ret_title: "Data retention"
-ret_intro: "How long personal data is kept. The daily cronjob removes or anonymises what is older than the period. 0 days switches the automatic purge of a class off. Periods are set in the server settings, category Data retention."
-ret_edit_settings: "Edit periods"
-ret_col_data: "Data"
-ret_col_purpose: "Purpose"
-ret_col_action: "Action"
-ret_col_period: "Period"
-ret_col_setting: "Setting / job"
-ret_col_stored: "Rows stored"
-ret_col_due: "Due at next run"
-ret_action_delete: "Delete"
-ret_action_anonymise: "Anonymise"
-ret_off: "off"
-ret_days: "days"
-ret_fixed: "fixed in code"
-ret_cron_daily: "daily job"
-ret_cron_cleaner: "weekly cleaner"
-ret_days_left: "%d days left"
-ret_data_multi: "Multi-IP groups (IP, linked players)"
-ret_purpose_multi: "Detection of several accounts on one connection; deleted this long after the last activity (the IP itself is already cleared after one month)."
-ret_data_analytics: "Page log of tracked players"
-ret_purpose_analytics: "Investigation of a single account; the tracking switches itself off and the log is deleted after this period."
-ret_data_reviews_dismissed: "Abuse reviews, dismissed"
-ret_purpose_reviews_dismissed: "Human review queue of suspicious player pairs; dismissed cases are deleted this long after the decision."
-ret_data_reviews_confirmed: "Abuse reviews, confirmed or actioned"
-ret_purpose_reviews_confirmed: "Evidence of confirmed cases for appeals and repeat offences; deleted this long after the decision."
-ret_data_ip: "IP addresses on accounts and players"
-ret_purpose_ip: "Registration and last IP for security and multi-account checks; cleared once registration or last activity is older than the period."
-ret_data_log: "Admin action log"
-ret_purpose_log: "Accountability of staff actions; entries are deleted after the period."
-ret_data_bans: "Ban records"
-ret_purpose_bans: "History of sanctions for appeals and repeat offenders; deleted this long after the ban ended (permanent bans stay)."
-ret_data_devices: "Device links"
-ret_purpose_devices: "Hashed device ids to link accounts; deleted when not seen for 90 days (fixed)."
-ret_data_chat: "Chat messages"
-ret_purpose_chat: "In-game chat; older messages are deleted daily (fixed)."
-ret_data_votes: "Vote log"
-ret_purpose_votes: "Vote rewards and fraud checks including the voter IP; deleted after 90 days (fixed)."
-ret_data_fleets: "Fleet and phalanx logs"
-ret_purpose_fleets: "Abuse reports and support; deleted by the weekly cleaner after the setting del_oldstuff."
-ret_data_honor: "Honor fights"
-ret_purpose_honor: "Honor point limits per pair; deleted after 24 hours (fixed)."
-ret_data_msgs: "Player messages"
-ret_purpose_msgs: "In-game mail; deleted by the weekly cleaner after the setting message_delete_days (favorites stay)."
-se_retention: "Data retention"
-se_retention_info: "How long the fair-play tools keep personal data. 0 switches the automatic purge of that class off. The overview is under System, Data retention."
-se_ret_multi_days: "Multi-IP groups (days after last activity)"
-se_ret_multi_days_info: "Rows of the multi-IP tables whose last activity is older are deleted daily. Default 90."
-se_ret_analytics_days: "Page log of tracked players (days)"
-se_ret_analytics_days_info: "Tracking switches itself off this many days after it was enabled and the recorded visits are deleted. Default 30."
-se_ret_reviews_dismissed_days: "Abuse reviews, dismissed (days)"
-se_ret_reviews_dismissed_days_info: "Dismissed reviews are deleted this many days after the decision. Default 90."
-se_ret_reviews_confirmed_days: "Abuse reviews, confirmed or actioned (days)"
-se_ret_reviews_confirmed_days_info: "Confirmed and actioned reviews are deleted this many days after the decision. Default 365."
-se_ret_ip_days: "IP addresses of accounts and players (days)"
-se_ret_ip_days_info: "The registration IP and the last IP are cleared when the registration or the last activity is older. Default 90."
-se_ret_log_days: "Admin action log (days)"
-se_ret_log_days_info: "Log entries older than this are deleted. Default 730."
-se_ret_bans_days: "Ban records (days after the ban ended)"
-se_ret_bans_days_info: "Records of ended bans are deleted this many days after they ended. Permanent bans stay. Default 365."
-unv_account_overview: "Account overview (all universes)"
-unv_account_search_intro: "Find an account by account name, e-mail address, player name or #account id and see its players in every universe."
-unv_account_search: "Account name, e-mail, player or #id"
-unv_account_results: "Matching accounts"
+aud_action_ban: "Speler geblokkeerd"
+aud_action_unban: "Speler gedeblokkeerd"
+aud_action_ban_account: "Account geblokkeerd"
+aud_action_unban_account: "Account gedeblokkeerd"
+aud_action_create_account: "Account aangemaakt"
+aud_action_create_user: "Speler aangemaakt"
+aud_action_create_planet: "Planeet aangemaakt"
+aud_action_create_moon: "Maan aangemaakt"
+aud_action_create_testdata: "Testgegevens aangemaakt"
+aud_action_delete_user: "Speler verwijderd"
+aud_action_delete_planet: "Planeet verwijderd"
+aud_action_mass_message: "Massabericht verstuurd"
+aud_action_fleet_recall: "Vloot teruggeroepen"
+aud_action_fleet_recall_all: "Vloot teruggeroepen (alle aanvallen)"
+aud_action_fleet_lock: "Vlootgebeurtenis vergrendeld/ontgrendeld"
+aud_action_fleet_unlock_all: "Alle vlootgebeurtenissen ontgrendeld"
+aud_action_universe_create: "Universum aangemaakt"
+aud_action_universe_delete: "Universum verwijderd"
+aud_action_universe_reset: "Universum gereset"
+aud_action_ticket_reply: "Ticket beantwoord"
+aud_action_ticket_close: "Ticket gesloten"
+aud_action_account_swap: "Accounts gewisseld"
+ret_menu: "Gegevensbewaring"
+ret_title: "Gegevensbewaring"
+ret_intro: "Hoe lang persoonsgegevens worden bewaard. De dagelijkse cronjob verwijdert of anonimiseert wat ouder is dan de termijn. 0 dagen schakelt de automatische opschoning van een categorie uit. Termijnen stel je in bij de serverinstellingen, categorie Gegevensbewaring."
+ret_edit_settings: "Termijnen bewerken"
+ret_col_data: "Gegevens"
+ret_col_purpose: "Doel"
+ret_col_action: "Actie"
+ret_col_period: "Termijn"
+ret_col_setting: "Instelling / taak"
+ret_col_stored: "Opgeslagen rijen"
+ret_col_due: "Vervallen bij volgende run"
+ret_action_delete: "Verwijderen"
+ret_action_anonymise: "Anonimiseren"
+ret_off: "uit"
+ret_days: "dagen"
+ret_fixed: "vast in code"
+ret_cron_daily: "dagelijkse taak"
+ret_cron_cleaner: "wekelijkse opschoner"
+ret_days_left: "nog %d dagen"
+ret_data_multi: "Multi-IP-groepen (IP, gekoppelde spelers)"
+ret_purpose_multi: "Opsporing van meerdere accounts op één verbinding; zo lang na de laatste activiteit verwijderd (het IP zelf wordt al na één maand gewist)."
+ret_data_analytics: "Paginalogboek van gevolgde spelers"
+ret_purpose_analytics: "Onderzoek van één account; de tracking schakelt zichzelf uit en het logboek wordt na deze termijn verwijderd."
+ret_data_reviews_dismissed: "Afgewezen misbruikbeoordelingen"
+ret_purpose_reviews_dismissed: "Handmatige beoordelingswachtrij van verdachte paren spelers; afgewezen gevallen worden zo lang na de beslissing verwijderd."
+ret_data_reviews_confirmed: "Bevestigde of afgehandelde misbruikbeoordelingen"
+ret_purpose_reviews_confirmed: "Bewijs van bevestigde gevallen voor bezwaren en recidive; zo lang na de beslissing verwijderd."
+ret_data_ip: "IP-adressen bij accounts en spelers"
+ret_purpose_ip: "Registratie- en laatste IP voor beveiligings- en multaccountcontroles; gewist zodra registratie of laatste activiteit ouder is dan de termijn."
+ret_data_log: "Beheerdersactielogboek"
+ret_purpose_log: "Verantwoording van beheerdersacties; vermeldingen worden na de termijn verwijderd."
+ret_data_bans: "Blokkaderecords"
+ret_purpose_bans: "Geschiedenis van sancties voor bezwaren en recidivisten; zo lang na het einde van de blokkade verwijderd (permanente blokkades blijven)."
+ret_data_devices: "Apparaatkoppelingen"
+ret_purpose_devices: "Gehashte apparaat-ID's om accounts te koppelen; verwijderd wanneer 90 dagen niet gezien (vast)."
+ret_data_chat: "Chatberichten"
+ret_purpose_chat: "Chat in het spel; oudere berichten worden dagelijks verwijderd (vast)."
+ret_data_votes: "Stemlogboek"
+ret_purpose_votes: "Stembeloningen en fraudescontroles inclusief het IP van de stemmer; verwijderd na 90 dagen (vast)."
+ret_data_fleets: "Vloot- en falanxlogboeken"
+ret_purpose_fleets: "Misbruikrapporten en support; verwijderd door de wekelijkse opschoner na de instelling del_oldstuff."
+ret_data_honor: "Eergevechten"
+ret_purpose_honor: "Eerpuntenlimieten per paar; verwijderd na 24 uur (vast)."
+ret_data_msgs: "Spelersberichten"
+ret_purpose_msgs: "Spelmail; verwijderd door de wekelijkse opschoner na de instelling message_delete_days (favorieten blijven)."
+se_retention: "Gegevensbewaring"
+se_retention_info: "Hoe lang de fairplaytools persoonsgegevens bewaren. 0 schakelt de automatische opschoning van die categorie uit. Het overzicht staat onder Systeem, Gegevensbewaring."
+se_ret_multi_days: "Multi-IP-groepen (dagen na laatste activiteit)"
+se_ret_multi_days_info: "Rijen van de multi-IP-tabellen waarvan de laatste activiteit ouder is, worden dagelijks verwijderd. Standaard 90."
+se_ret_analytics_days: "Paginalogboek van gevolgde spelers (dagen)"
+se_ret_analytics_days_info: "De tracking schakelt zichzelf zoveel dagen na het inschakelen uit en de vastgelegde bezoeken worden verwijderd. Standaard 30."
+se_ret_reviews_dismissed_days: "Afgewezen misbruikbeoordelingen (dagen)"
+se_ret_reviews_dismissed_days_info: "Afgewezen beoordelingen worden zoveel dagen na de beslissing verwijderd. Standaard 90."
+se_ret_reviews_confirmed_days: "Bevestigde of afgehandelde misbruikbeoordelingen (dagen)"
+se_ret_reviews_confirmed_days_info: "Bevestigde en afgehandelde beoordelingen worden zoveel dagen na de beslissing verwijderd. Standaard 365."
+se_ret_ip_days: "IP-adressen van accounts en spelers (dagen)"
+se_ret_ip_days_info: "Het registratie-IP en het laatste IP worden gewist wanneer de registratie of de laatste activiteit ouder is. Standaard 90."
+se_ret_log_days: "Beheerdersactielogboek (dagen)"
+se_ret_log_days_info: "Logboekvermeldingen ouder dan dit worden verwijderd. Standaard 730."
+se_ret_bans_days: "Blokkaderecords (dagen na einde blokkade)"
+se_ret_bans_days_info: "Records van beëindigde blokkades worden zoveel dagen na hun einde verwijderd. Permanente blokkades blijven. Standaard 365."
+unv_account_overview: "Accountoverzicht (alle universa)"
+unv_account_search_intro: "Zoek een account op accountnaam, e-mailadres, spelernaam of #account-id en bekijk de spelers in elk universum."
+unv_account_search: "Accountnaam, e-mail, speler of #id"
+unv_account_results: "Overeenkomende accounts"
 unv_account_email: "E-mail"
-unv_account_open: "Open"
-unv_account_none: "No account found."
-unv_account_last_login: "Last login"
-unv_account_players: "Players of this account"
-unv_account_open_player: "Account data"
-unv_account_no_players: "This account has no players you may see."
-unv_account_all_universes: "All universes"
-unv_account_unknown: "Account not found."
-unv_health_title: "Universe health"
-unv_health_hint: "Highlighted: strongly off the 7-day median of the daily snapshots"
-unv_health_online: "Online now"
-unv_health_active24: "Active 24 h"
-unv_health_active7: "Active 7 d"
-unv_health_reg24: "Registrations 24 h"
-unv_health_reg7: "Registrations 7 d"
+unv_account_open: "Openen"
+unv_account_none: "Geen account gevonden."
+unv_account_last_login: "Laatste login"
+unv_account_players: "Spelers van dit account"
+unv_account_open_player: "Accountgegevens"
+unv_account_no_players: "Dit account heeft geen spelers die je mag zien."
+unv_account_all_universes: "Alle universa"
+unv_account_unknown: "Account niet gevonden."
+unv_health_title: "Universumgezondheid"
+unv_health_hint: "Gemarkeerd: wijkt sterk af van de 7-daagse mediaan van de dagelijkse momentopnamen"
+unv_health_online: "Nu online"
+unv_health_active24: "Actief 24 u"
+unv_health_active7: "Actief 7 d"
+unv_health_reg24: "Registraties 24 u"
+unv_health_reg7: "Registraties 7 d"
 unv_health_tickets: "Open tickets"
-unv_health_reviews: "Open reviews"
-unv_health_fleets: "Fleets in flight"
-unv_health_cron_lag: "Cron lag"
-unv_health_closed: "closed"
-unv_health_deviates: "Deviates strongly from the 7-day median"
-unv_sched_menu: "Scheduled announcements"
-unv_sched_title: "Scheduled announcements and maintenance"
-unv_sched_now: "Server time"
+unv_health_reviews: "Open beoordelingen"
+unv_health_fleets: "Vloten onderweg"
+unv_health_cron_lag: "Cronvertraging"
+unv_health_closed: "gesloten"
+unv_health_deviates: "Wijkt sterk af van de 7-daagse mediaan"
+unv_sched_menu: "Geplande aankondigingen"
+unv_sched_title: "Geplande aankondigingen en onderhoud"
+unv_sched_now: "Servertijd"
 unv_sched_type: "Type"
-unv_sched_text: "Subject / title"
-unv_sched_universes: "Universes"
-unv_sched_universes_hint: "None selected means all universes."
-unv_sched_start: "Start"
-unv_sched_end: "End"
+unv_sched_text: "Onderwerp / titel"
+unv_sched_universes: "Universa"
+unv_sched_universes_hint: "Geen selectie betekent alle universa."
+unv_sched_start: "Begin"
+unv_sched_end: "Einde"
 unv_sched_status: "Status"
-unv_sched_by: "Created by"
-unv_sched_cancel: "Cancel"
-unv_sched_confirm_cancel: "Cancel this entry? An active maintenance window ends now and the universe status is restored."
-unv_sched_empty: "Nothing scheduled."
-unv_sched_created: "Scheduled."
-unv_sched_cancelled: "Cancelled."
-unv_sched_invalid: "Not saved: check that the start lies in the future, the maintenance end lies after its start and the texts are filled in."
-unv_sched_all_universes: "All universes"
-unv_sched_type_message: "Message"
-unv_sched_type_news: "News"
-unv_sched_type_maintenance: "Maintenance"
-unv_sched_status_pending: "Pending"
-unv_sched_status_active: "Active"
-unv_sched_status_done: "Done"
-unv_sched_status_cancelled: "Cancelled"
-unv_sched_new_message: "Schedule an in-game message"
-unv_sched_new_news: "Schedule a news item"
-unv_sched_new_maintenance: "Schedule a maintenance window"
-unv_sched_create: "Schedule"
-unv_sched_publish_at: "Publish at"
-unv_sched_news_title: "Title"
-unv_sched_news_summary: "Summary"
-unv_sched_news_global: "News are global: the universe selection does not apply."
-unv_sched_lead: "Banner lead time (minutes)"
-unv_sched_reason: "Reason shown to players"
-unv_sched_maintenance_hint: "From the start the universe is closed for players; at the end its previous status is restored. Players see a countdown banner during the lead time. The cronjob checks every 5 minutes."
-unv_cfg_global: "global"
-unv_cfg_global_hint: "Applies to all universes"
-unv_cfg_universe: "per universe"
-unv_cfg_universe_hint: "Applies to the selected universe only"
-unv_cfg_others: "Other universes with non-default values in this section:"
-unv_cfg_changed: "changed"
-unv_cfg_default: "Default: %s"
-aud_action_schedule_create: "Announcement scheduled"
-aud_action_schedule_cancel: "Announcement cancelled"
-aud_action_schedule_execute: "Announcement executed"
-sig_push: "Crash fleet / debris push"
-sig_push_info: "Fights of the last %s days (fixed window) between the same attacker and victim, from the fight log. Crash fleet: the victim lost at least %s metal+crystal and the attacker at most %s of that, at least %s times. Moon shot: a fleet of at most %s ships made at least %s debris, at least that often (a moon chance for the victim). Recycled = fights whose debris field was harvested within 48 hours by the attacker or a linked account. Only fights since this feature was installed are known. Evidence only, nothing happens automatically."
-sig_victim: "Victim"
-sig_attacker: "Attacker"
-sig_fights: "Fights"
-sig_crash: "Crash fleets"
-sig_moonshots: "Moon shots"
-sig_victim_lost: "Victim lost"
-sig_attacker_lost: "Attacker lost"
-sig_recycled: "Recycled"
-sig_young: "Young account feeds old"
-sig_young_info: "Voluntary outflow (transports, holds, transfers, market) of the last %s days from an account registered at most %s days ago to one account that registered at least %s days earlier. Listed from %s metal units and %s of what the young account produced (outflow plus what it spent, 1000 per statistics point)."
-sig_giver_age: "Giver age (days)"
-sig_receiver_age: "Receiver age (days)"
-sig_share: "Share"
-sig_chains: "Relay chains (two hops)"
-sig_chains_info: "Chains A to B to C of the last %s days: both legs are one-sided voluntary flows (transports, holds, transfers, market) of at least %s metal units and B passes on at least %s of what it got. ACS and depot show how often the three flew in the same ACS group or had a fleet supplied by an alliance depot (a hold longer than a plain hold allows)."
-sig_chain: "Chain"
-sig_leg_ab: "A to B"
-sig_leg_bc: "B to C"
-sig_acs: "Joint ACS"
-sig_depot: "Depot supplies"
-sig_volume: "Market volume per pair"
-sig_volume_info: "Value traded between the same two players over all market offer types (resource and fleet offers) in the last %s days, from %s metal units. Catches many fair-looking trades that add up to a push."
-sig_hosting: "Shared VPN/hosting IP"
-sig_link_hosting: "VPN/hosting range (weak)"
-sig_link_hosting_info: "The shared address lies in a configured VPN / hosting range, so it only counts as weak evidence."
-se_sig_hosting_ranges: "VPN / hosting IP ranges (abuse review)"
-se_sig_hosting_ranges_info: "Optional offline list of VPN, hosting or CGNAT address ranges, one CIDR per line (IPv4 or IPv6, # starts a comment). A shared IP inside these ranges counts much less in the abuse review score. No external lookups are made."
-san_form_title: "Sanction"
-san_strikes: "Strikes"
-san_running_ban: "Running ban"
+unv_sched_by: "Aangemaakt door"
+unv_sched_cancel: "Annuleren"
+unv_sched_confirm_cancel: "Dit item annuleren? Een actief onderhoudsvenster eindigt nu en de universumstatus wordt hersteld."
+unv_sched_empty: "Niets gepland."
+unv_sched_created: "Gepland."
+unv_sched_cancelled: "Geannuleerd."
+unv_sched_invalid: "Niet opgeslagen: controleer dat het begin in de toekomst ligt, het einde van het onderhoud na het begin ligt en de teksten zijn ingevuld."
+unv_sched_all_universes: "Alle universa"
+unv_sched_type_message: "Bericht"
+unv_sched_type_news: "Nieuws"
+unv_sched_type_maintenance: "Onderhoud"
+unv_sched_status_pending: "In wacht"
+unv_sched_status_active: "Actief"
+unv_sched_status_done: "Voltooid"
+unv_sched_status_cancelled: "Geannuleerd"
+unv_sched_new_message: "Spelbericht inplannen"
+unv_sched_new_news: "Nieuwsbericht inplannen"
+unv_sched_new_maintenance: "Onderhoudsvenster inplannen"
+unv_sched_create: "Inplannen"
+unv_sched_publish_at: "Publiceren op"
+unv_sched_news_title: "Titel"
+unv_sched_news_summary: "Samenvatting"
+unv_sched_news_global: "Nieuws is globaal: de universumselectie geldt niet."
+unv_sched_lead: "Voorlooptijd van de banner (minuten)"
+unv_sched_reason: "Reden voor spelers"
+unv_sched_maintenance_hint: "Vanaf de start is het universum gesloten voor spelers; bij het einde wordt de vorige status hersteld. Spelers zien tijdens de voorlooptijd een aftellende banner. De cronjob controleert elke 5 minuten."
+unv_cfg_global: "globaal"
+unv_cfg_global_hint: "Geldt voor alle universa"
+unv_cfg_universe: "per universum"
+unv_cfg_universe_hint: "Geldt alleen voor het geselecteerde universum"
+unv_cfg_others: "Andere universa met afwijkende waarden in dit gedeelte:"
+unv_cfg_changed: "gewijzigd"
+unv_cfg_default: "Standaard: %s"
+aud_action_schedule_create: "Aankondiging ingepland"
+aud_action_schedule_cancel: "Aankondiging geannuleerd"
+aud_action_schedule_execute: "Aankondiging uitgevoerd"
+sig_push: "Crashvloot / puinduw"
+sig_push_info: "Gevechten van de laatste %s dagen (vast venster) tussen dezelfde aanvaller en slachtoffer, uit het gevechtslogboek. Crashvloot: het slachtoffer verloor minstens %s metaal+kristal en de aanvaller hooguit %s daarvan, minstens %s keer. Maanschot: een vloot van hooguit %s schepen maakte minstens %s puin, minstens zo vaak (een maankans voor het slachtoffer). Gerecycled = gevechten waarvan het puinveld binnen 48 uur door de aanvaller of een gekoppeld account is geoogst. Alleen gevechten sinds deze functie is geïnstalleerd zijn bekend. Alleen bewijs, er gebeurt niets automatisch."
+sig_victim: "Slachtoffer"
+sig_attacker: "Aanvaller"
+sig_fights: "Gevechten"
+sig_crash: "Crashvloten"
+sig_moonshots: "Maanschoten"
+sig_victim_lost: "Verlies slachtoffer"
+sig_attacker_lost: "Verlies aanvaller"
+sig_recycled: "Gerecycled"
+sig_young: "Jong account voedt oud account"
+sig_young_info: "Vrijwillige uitstroom (transporten, vasthoudacties, overdrachten, markt) van de laatste %s dagen van een account dat hooguit %s dagen geleden registreerde naar één account dat minstens %s dagen eerder registreerde. Getoond vanaf %s metaaleenheden en %s van wat het jonge account produceerde (uitstroom plus wat het uitgaf, 1000 per statistiekpunt)."
+sig_giver_age: "Leeftijd gever (dagen)"
+sig_receiver_age: "Leeftijd ontvanger (dagen)"
+sig_share: "Aandeel"
+sig_chains: "Doorgeefketens (twee schakels)"
+sig_chains_info: "Kettingen A naar B naar C van de laatste %s dagen: beide schakels zijn eenzijdige vrijwillige stromen (transporten, vasthoudacties, overdrachten, markt) van minstens %s metaaleenheden en B geeft minstens %s door van wat het ontving. ACS en depot tonen hoe vaak de drie in dezelfde ACS-groep vlogen of een vloot hadden geleverd door een alliantiedepot (een vasthoudactie langer dan een gewone vasthoudactie toestaat)."
+sig_chain: "Keten"
+sig_leg_ab: "A naar B"
+sig_leg_bc: "B naar C"
+sig_acs: "Gezamenlijke ACS"
+sig_depot: "Depotleveringen"
+sig_volume: "Marktvolume per paar"
+sig_volume_info: "Handelswaarde tussen dezelfde twee spelers over alle soorten marktaanbiedingen (grondstof- en vlootaanbiedingen) in de laatste %s dagen, vanaf %s metaaleenheden. Vangt veel schijnbaar eerlijke handel op die samen oploopt tot een push."
+sig_hosting: "Gedeeld VPN/hosting-IP"
+sig_link_hosting: "VPN/hostingbereik (zwak)"
+sig_link_hosting_info: "Het gedeelde adres ligt in een geconfigureerd VPN-/hostingbereik, dus het telt alleen als zwak bewijs."
+se_sig_hosting_ranges: "VPN-/hosting-IP-bereiken (misbruikbeoordeling)"
+se_sig_hosting_ranges_info: "Optionele offline lijst met VPN-, hosting- of CGNAT-adresbereiken, één CIDR per regel (IPv4 of IPv6, # begint een opmerking). Een gedeeld IP binnen deze bereiken telt veel minder zwaar in de score van de misbruikbeoordeling. Er worden geen externe opzoekingen gedaan."
+san_form_title: "Sanctie"
+san_strikes: "Strafpunten"
+san_running_ban: "Lopende blokkade"
 san_type: "Type"
-san_category: "Category"
-san_category_help: "Choosing a category inserts its default text into the public reason (only while the field is empty or still holds the previous default text)."
-san_public_reason: "Public reason"
-san_public_reason_help: "The player sees this text in the notice, on the ban screen and in the ban list."
-san_internal_note: "Internal note"
-san_internal_note_help: "Only visible to staff, never shown to the player or exported."
-san_duration: "End"
-san_duration_help: "Permanent, or the duration below. Warnings have no end. A new ban is added to a still running ban (extension)."
-san_all_universes: "Universes"
-san_all_universes_label: "Ban the account and its players in all universes"
-san_all_universes_help: "Unchecked: only the account's players in the current universe are banned."
-san_issue: "Issue sanction"
-san_history: "Sanction history"
-san_history_empty: "No sanctions yet."
-san_col_note: "Internal note"
-san_col_author: "By"
-san_col_state: "State"
+san_category: "Categorie"
+san_category_help: "Een categorie kiezen vult de standaardtekst in de openbare reden (alleen zolang het veld leeg is of nog de vorige standaardtekst bevat)."
+san_public_reason: "Openbare reden"
+san_public_reason_help: "De speler ziet deze tekst in de melding, op het blokkadescherm en in de blokkadelijst."
+san_internal_note: "Interne notitie"
+san_internal_note_help: "Alleen zichtbaar voor beheerders, nooit getoond aan de speler of geëxporteerd."
+san_duration: "Einde"
+san_duration_help: "Permanent, of de duur hieronder. Waarschuwingen hebben geen einde. Een nieuwe blokkade wordt toegevoegd aan een nog lopende blokkade (verlenging)."
+san_all_universes: "Universa"
+san_all_universes_label: "Het account en zijn spelers in alle universa blokkeren"
+san_all_universes_help: "Uitgevinkt: alleen de spelers van het account in het huidige universum worden geblokkeerd."
+san_issue: "Sanctie opleggen"
+san_history: "Sanctiegeschiedenis"
+san_history_empty: "Nog geen sancties."
+san_col_note: "Interne notitie"
+san_col_author: "Door"
+san_col_state: "Status"
 san_col_id: "ID"
-san_col_name: "Name"
-san_state_running: "Running"
-san_state_ended: "Ended"
-san_state_lifted: "Lifted"
-san_appeal_ticket: "Appeal"
-san_search_title: "Search"
-san_search_player: "Player name or ID"
-san_search_account: "Account name or ID"
-san_search_button: "Search"
-san_search_none: "Nobody found."
-san_open_form: "Sanction"
-san_none_banned: "Nobody is banned."
-san_issued: "%s issued: %s"
-san_error_duration: "Enter a duration or choose permanent."
-san_tpl_pushing: "You transferred resources or fleets to other accounts in a way that gives an unfair advantage (pushing)."
-san_tpl_multi: "Playing several accounts that interact with each other is not allowed (multi-accounting)."
-san_tpl_bashing: "You attacked the same player too often within a short time (bashing)."
-san_tpl_bug_abuse: "You exploited a bug in the game. Bugs must be reported, not used."
-san_tpl_insult: "Insulting other players is not tolerated."
-san_tpl_cheating: "You used unauthorized tools or methods to gain an advantage."
-san_tpl_other: "You violated the game rules."
-aud_action_sanction_warn: "Warning issued"
-aud_action_sanction_restrict: "Restriction issued"
-aud_action_sanction_lift: "Sanction lifted"
-pip_same_connection: "Same connection"
-pip_same_network: "Same network"
-pip_other: "Other connection"
+san_col_name: "Naam"
+san_state_running: "Lopend"
+san_state_ended: "Beëindigd"
+san_state_lifted: "Opgeheven"
+san_appeal_ticket: "Bezwaar"
+san_search_title: "Zoeken"
+san_search_player: "Spelernaam of ID"
+san_search_account: "Accountnaam of ID"
+san_search_button: "Zoeken"
+san_search_none: "Niemand gevonden."
+san_open_form: "Sanctie"
+san_none_banned: "Niemand is geblokkeerd."
+san_issued: "%s opgelegd: %s"
+san_error_duration: "Vul een duur in of kies permanent."
+san_tpl_pushing: "Je hebt grondstoffen of vloten overgedragen aan andere accounts op een manier die een oneerlijk voordeel geeft (pushing)."
+san_tpl_multi: "Meerdere accounts spelen die met elkaar samenwerken is niet toegestaan (multi-accounting)."
+san_tpl_bashing: "Je hebt dezelfde speler te vaak binnen korte tijd aangevallen (bashing)."
+san_tpl_bug_abuse: "Je hebt misbruik gemaakt van een bug in het spel. Bugs moeten worden gemeld, niet gebruikt."
+san_tpl_insult: "Beledigingen aan andere spelers worden niet getolereerd."
+san_tpl_cheating: "Je hebt ongeoorloofde hulpmiddelen of methoden gebruikt om een voordeel te behalen."
+san_tpl_other: "Je hebt de spelregels overtreden."
+aud_action_sanction_warn: "Waarschuwing opgelegd"
+aud_action_sanction_restrict: "Beperking opgelegd"
+aud_action_sanction_lift: "Sanctie opgeheven"
+pip_same_connection: "Zelfde verbinding"
+pip_same_network: "Zelfde netwerk"
+pip_other: "Andere verbinding"
 pip_hosting: "VPN/hosting"
-case_menu: "Player case file"
-case_open: "Case file"
-case_search_title: "Find a player"
-case_search_hint: "Player name or #id"
-case_search_results: "Players"
-case_search_none: "No player found."
-case_search_capped: "Only the first %s players are listed, narrow the search."
-case_last_active: "Last active"
-case_tabs: "Case file sections"
-case_tab_overview: "Overview"
-case_tab_sanctions: "Sanctions"
-case_tab_notes: "Staff notes"
-case_tab_tickets: "Tickets and reports"
-case_tab_economy: "Economy"
-case_tab_audit: "Audit trail"
-case_open_reviews: "Open reviews"
-case_universe: "Universe"
-case_registered: "Registered"
-case_linked: "Linked accounts"
-case_linked_none: "No linked accounts found."
-case_link_reason: "Reason"
-case_link_connection: "same connection"
-case_link_network: "same network (weaker)"
-case_note_add: "Add a staff note"
-case_note_text: "Note (internal, never shown to the player)"
-case_note_ref: "Refers to"
-case_ref_none: "Nothing"
-case_ref_review: "Abuse review"
+case_menu: "Spelerdossier"
+case_open: "Dossier"
+case_search_title: "Speler zoeken"
+case_search_hint: "Spelernaam of #id"
+case_search_results: "Spelers"
+case_search_none: "Geen speler gevonden."
+case_search_capped: "Alleen de eerste %s spelers worden getoond, beperk de zoekopdracht."
+case_last_active: "Laatst actief"
+case_tabs: "Dossieronderdelen"
+case_tab_overview: "Overzicht"
+case_tab_sanctions: "Sancties"
+case_tab_notes: "Beheerdersnotities"
+case_tab_tickets: "Tickets en rapporten"
+case_tab_economy: "Economie"
+case_tab_audit: "Auditspoor"
+case_open_reviews: "Open beoordelingen"
+case_universe: "Universum"
+case_registered: "Geregistreerd"
+case_linked: "Gekoppelde accounts"
+case_linked_none: "Geen gekoppelde accounts gevonden."
+case_link_reason: "Reden"
+case_link_connection: "zelfde verbinding"
+case_link_network: "zelfde netwerk (zwakker)"
+case_note_add: "Beheerdersnotitie toevoegen"
+case_note_text: "Notitie (intern, nooit getoond aan de speler)"
+case_note_ref: "Verwijst naar"
+case_ref_none: "Niets"
+case_ref_review: "Misbruikbeoordeling"
 case_ref_ticket: "Ticket"
-case_ref_sanction: "Sanction"
-case_ref_report: "Report"
-case_note_ref_id: "Reference id"
-case_note_save: "Add note"
-case_note_help: "Notes cannot be changed after the fact: the author may correct a note for %s minutes, only admins can delete one (and that is logged)."
-case_note_edited: "edited"
-case_note_edit: "Save correction"
-case_note_delete_confirm: "Delete this note? The deletion is logged."
-case_note_none: "No staff notes yet."
-case_more: "More"
+case_ref_sanction: "Sanctie"
+case_ref_report: "Rapport"
+case_note_ref_id: "Referentie-ID"
+case_note_save: "Notitie toevoegen"
+case_note_help: "Notities kunnen achteraf niet worden gewijzigd: de auteur mag een notitie %s minuten corrigeren, alleen beheerders kunnen er een verwijderen (en dat wordt gelogd)."
+case_note_edited: "bewerkt"
+case_note_edit: "Correctie opslaan"
+case_note_delete_confirm: "Deze notitie verwijderen? De verwijdering wordt gelogd."
+case_note_none: "Nog geen beheerdersnotities."
+case_more: "Meer"
 case_tickets: "Tickets"
-case_tickets_none: "No tickets."
-case_last_activity: "Last activity"
-case_player_reports: "Player reports"
-case_report_comment: "Report"
+case_tickets_none: "Geen tickets."
+case_last_activity: "Laatste activiteit"
+case_player_reports: "Spelersrapporten"
+case_report_comment: "Rapport"
 case_report_info: "Details"
-case_reports_none: "Nothing reported."
-case_chat_reports: "Chat reports"
-case_chat_role: "Role"
-case_chat_message: "Message"
-case_chat_reason: "Reason"
-case_chat_about: "about this player"
-case_chat_by: "filed by this player, message by"
-case_economy_info: "Only pairs, flows and clusters that involve this player (abuse report, top rows of the window)."
-case_economy_other: "Fair-play signals"
-case_economy_kind: "Signal"
-case_economy_push: "Crash fights / debris push"
-case_economy_volume: "High volume"
-case_economy_recall: "Late recall"
-case_economy_cluster: "Trade cluster"
-aud_action_note_delete: "Staff note deleted"
-tim_handover: "Handover pattern"
-tim_handover_info: "Pairs already in the abuse report or the review queue: over the last %s days (5-minute activity slots only, no requests) the two accounts are almost never active in the same slot, but one becomes active within %s minutes after the other stopped, at least %s times and in at least %s of the sessions of the less active account. Shown from an overlap of at most %s. Evidence only, nothing happens automatically."
-tim_col_handovers: "Handovers"
-tim_col_overlap: "Same-slot overlap"
-tim_col_sessions: "Sessions (A / B)"
-tim_regularity: "Inhuman regularity (single players)"
-tim_regularity_info: "Daily aggregates of the intervals between build, research, shipyard and fleet actions of the last %s days (no single requests are stored). A day counts from %s intervals when the coefficient of variation is at most %s, or at least %s of the intervals are below 1.5 s, or the continuous activity streak lasts at least %s hours. Listed from %s such days. Evidence only, nothing happens automatically."
-tim_col_days: "Days"
-tim_col_actions: "Intervals"
-tim_col_cv: "Lowest CV"
-tim_col_fast: "Max. fast share"
-tim_col_streak: "Longest streak (h)"
-se_tim_buckets: "Activity slots (fair play)"
-se_tim_buckets_info: "Stores which 5-minute slots a player was active in (no requests, no IP) for the handover signal of the abuse review. Deleted after the retention period. Default on."
-se_tim_timing: "Action timing aggregates (fair play)"
-se_tim_timing_info: "Stores per player and day only the mean, spread and share of fast intervals between build, research, shipyard and fleet actions, for the regularity signal of the abuse review. Deleted after the retention period. Default on."
-ret_data_activity: "Activity slots (5-minute buckets)"
-ret_purpose_activity: "Handover signal of the abuse review (two accounts that take turns); only the slot a player was active in is kept, deleted after the period."
-ret_data_timing: "Action timing aggregates"
-ret_purpose_timing: "Regularity signal of the abuse review; one row of aggregates per player and day, no single requests, deleted after the period."
-se_ret_activity_days: "Activity slots (days)"
-se_ret_activity_days_info: "Activity slots older than this are deleted daily. Default 30."
-se_ret_timing_days: "Action timing aggregates (days)"
-se_ret_timing_days_info: "Daily timing aggregates older than this are deleted. Default 30."
-acc_error_target: "Unknown player or data type."
-acc_error_reason: "Enter a reason of at least 10 characters or pick a review, ticket or sanction of this player."
-acc_error_reference: "That review, ticket or sanction does not belong to this player (or is closed)."
-acc_player: "Player"
-acc_player_id: "Player ID"
-acc_reason: "Reason"
-acc_reason_placeholder: "Why do you need this data? (min. 10 characters)"
-acc_reference: "Or reference"
-acc_reference_id: "Reference ID"
-acc_ref_none: "No reference"
-acc_ref_review: "Open review"
+case_reports_none: "Niets gemeld."
+case_chat_reports: "Chatrapporten"
+case_chat_role: "Rol"
+case_chat_message: "Bericht"
+case_chat_reason: "Reden"
+case_chat_about: "over deze speler"
+case_chat_by: "ingediend door deze speler, bericht van"
+case_economy_info: "Alleen paren, stromen en clusters waarbij deze speler betrokken is (misbruikrapport, bovenste rijen van het venster)."
+case_economy_other: "Fairplaysignalen"
+case_economy_kind: "Signaal"
+case_economy_push: "Crashgevechten / puinduw"
+case_economy_volume: "Hoog volume"
+case_economy_recall: "Late terugroeping"
+case_economy_cluster: "Handelscluster"
+aud_action_note_delete: "Beheerdersnotitie verwijderd"
+tim_handover: "Overnamepatroon"
+tim_handover_info: "Paren die al in het misbruikrapport of de beoordelingswachtrij staan: over de laatste %s dagen (alleen activiteitsslots van 5 minuten, geen verzoeken) zijn de twee accounts bijna nooit in hetzelfde slot actief, maar wordt het ene actief binnen %s minuten nadat het andere stopte, minstens %s keer en in minstens %s van de sessies van het minder actieve account. Getoond vanaf een overlap van hooguit %s. Alleen bewijs, er gebeurt niets automatisch."
+tim_col_handovers: "Overnames"
+tim_col_overlap: "Overlap in hetzelfde slot"
+tim_col_sessions: "Sessies (A / B)"
+tim_regularity: "Onmenselijke regelmaat (individuele spelers)"
+tim_regularity_info: "Dagelijkse aggregaten van de intervallen tussen bouw-, onderzoek-, scheepswerf- en vlootacties van de laatste %s dagen (er worden geen afzonderlijke verzoeken opgeslagen). Een dag telt vanaf %s intervallen wanneer de variatiecoëfficiënt hooguit %s is, of minstens %s van de intervallen onder 1,5 s ligt, of de ononderbroken activiteitenreeks minstens %s uur duurt. Getoond vanaf %s zulke dagen. Alleen bewijs, er gebeurt niets automatisch."
+tim_col_days: "Dagen"
+tim_col_actions: "Intervallen"
+tim_col_cv: "Laagste CV"
+tim_col_fast: "Max. snelaandeel"
+tim_col_streak: "Langste reeks (u)"
+se_tim_buckets: "Activiteitsslots (fairplay)"
+se_tim_buckets_info: "Slaat op in welke slots van 5 minuten een speler actief was (geen verzoeken, geen IP) voor het overnamepatroon van de misbruikbeoordeling. Verwijderd na de bewaartermijn. Standaard aan."
+se_tim_timing: "Actietijdaggregaten (fairplay)"
+se_tim_timing_info: "Slaat per speler en dag alleen het gemiddelde, de spreiding en het aandeel snelle intervallen tussen bouw-, onderzoek-, scheepswerf- en vlootacties op, voor het regelmatigheidssignaal van de misbruikbeoordeling. Verwijderd na de bewaartermijn. Standaard aan."
+ret_data_activity: "Activiteitsslots (blokken van 5 minuten)"
+ret_purpose_activity: "Overnamesignaal van de misbruikbeoordeling (twee accounts die elkaar afwisselen); alleen het slot waarin een speler actief was wordt bewaard, verwijderd na de termijn."
+ret_data_timing: "Actietijdaggregaten"
+ret_purpose_timing: "Regelmatigheidssignaal van de misbruikbeoordeling; één rij aggregaten per speler en dag, geen afzonderlijke verzoeken, verwijderd na de termijn."
+se_ret_activity_days: "Activiteitsslots (dagen)"
+se_ret_activity_days_info: "Activiteitsslots ouder dan dit worden dagelijks verwijderd. Standaard 30."
+se_ret_timing_days: "Actietijdaggregaten (dagen)"
+se_ret_timing_days_info: "Dagelijkse tijdaggregaten ouder dan dit worden verwijderd. Standaard 30."
+acc_error_target: "Onbekende speler of gegevenstype."
+acc_error_reason: "Vul een reden van minstens 10 tekens in of kies een beoordeling, ticket of sanctie van deze speler."
+acc_error_reference: "Die beoordeling, ticket of sanctie hoort niet bij deze speler (of is gesloten)."
+acc_player: "Speler"
+acc_player_id: "Speler-ID"
+acc_reason: "Reden"
+acc_reason_placeholder: "Waarom heb je deze gegevens nodig? (min. 10 tekens)"
+acc_reference: "Of referentie"
+acc_reference_id: "Referentie-ID"
+acc_ref_none: "Geen referentie"
+acc_ref_review: "Open beoordeling"
 acc_ref_ticket: "Open ticket"
-acc_ref_sanction: "Sanction"
-acc_reveal: "Reveal"
-acc_refs_available: "References of this player"
-acc_reveal_ip_title: "Reveal raw IP addresses"
-acc_reveal_ip_hint: "IP addresses are hidden by default. A reveal is logged with your reason and stays open for 30 minutes."
-acc_reveal_log_title: "Open a player's page log"
-acc_reveal_log_hint: "The page log is only shown after a reveal. It is logged with your reason and stays open for 30 minutes."
-acc_log_locked: "Page log hidden. Reveal a tracked player above to see the visits."
-acc_msg_mode: "Message list mode"
-acc_msg_mode_reported: "Case messages"
-acc_msg_mode_full: "Full (admin)"
-acc_msg_reported_hint: "Only messages between the two players of an open review or from owners of an open ticket."
-acc_msg_full_hint: "All messages of one player. Every read is logged."
-acc_reveal_msg_title: "Open all messages of a player"
-acc_reveal_msg_hint: "Private messages are shown only after a reveal with a reason. Admins only; every read is logged; the grant lasts 30 minutes."
-aud_action_reveal_ip: "Raw IP revealed"
-aud_action_read_page_log: "Page log opened"
-aud_action_read_messages: "Messages opened (reveal)"
-aud_action_view_messages: "Messages read (full mode)"
-sit_a_menu: "Sittings"
-sit_a_title: "Account sittings"
-sit_a_info: "Players handed to another account for a limited time (technical sitting). The sitter's actions are restricted and logged; logins during a sitting are legitimate shared access."
-sit_a_status_all: "All"
-sit_a_status_running: "Running"
-sit_a_status_planned: "Planned"
-sit_a_status_ended: "Ended"
-sit_a_status_revoked: "Revoked"
-sit_a_search: "Player, owner or sitter"
-sit_a_filter: "Filter"
-sit_a_player: "Player"
-sit_a_owner: "Owner account"
-sit_a_sitter: "Sitter account"
-sit_a_from: "From"
-sit_a_until: "Until"
+acc_ref_sanction: "Sanctie"
+acc_reveal: "Onthullen"
+acc_refs_available: "Referenties van deze speler"
+acc_reveal_ip_title: "Ruwe IP-adressen onthullen"
+acc_reveal_ip_hint: "IP-adressen zijn standaard verborgen. Een onthulling wordt met je reden gelogd en blijft 30 minuten open."
+acc_reveal_log_title: "Paginalogboek van een speler openen"
+acc_reveal_log_hint: "Het paginalogboek wordt pas na een onthulling getoond. Het wordt met je reden gelogd en blijft 30 minuten open."
+acc_log_locked: "Paginalogboek verborgen. Onthul hierboven een gevolgde speler om de bezoeken te zien."
+acc_msg_mode: "Modus berichtenlijst"
+acc_msg_mode_reported: "Dossierberichten"
+acc_msg_mode_full: "Volledig (beheerder)"
+acc_msg_reported_hint: "Alleen berichten tussen de twee spelers van een open beoordeling of van eigenaren van een open ticket."
+acc_msg_full_hint: "Alle berichten van één speler. Elke keer lezen wordt gelogd."
+acc_reveal_msg_title: "Alle berichten van een speler openen"
+acc_reveal_msg_hint: "Privéberichten worden pas na een onthulling met een reden getoond. Alleen beheerders; elke keer lezen wordt gelogd; de toestemming duurt 30 minuten."
+aud_action_reveal_ip: "Ruw IP onthuld"
+aud_action_read_page_log: "Paginalogboek geopend"
+aud_action_read_messages: "Berichten geopend (onthulling)"
+aud_action_view_messages: "Berichten gelezen (volledige modus)"
+sit_a_menu: "Waarnemingen"
+sit_a_title: "Accountwaarnemingen"
+sit_a_info: "Spelers die voor beperkte tijd aan een ander account zijn overgedragen (technische waarneming). De acties van de waarnemer zijn beperkt en worden gelogd; logins tijdens een waarneming gelden als legitieme gedeelde toegang."
+sit_a_status_all: "Alle"
+sit_a_status_running: "Lopend"
+sit_a_status_planned: "Gepland"
+sit_a_status_ended: "Beëindigd"
+sit_a_status_revoked: "Ingetrokken"
+sit_a_search: "Speler, eigenaar of waarnemer"
+sit_a_filter: "Filteren"
+sit_a_player: "Speler"
+sit_a_owner: "Eigenaarsaccount"
+sit_a_sitter: "Waarnemersaccount"
+sit_a_from: "Vanaf"
+sit_a_until: "Tot"
 sit_a_status: "Status"
-sit_a_actions: "Actions"
-sit_a_log: "Log"
-sit_a_none: "No sittings match."
-sit_a_missing: "This sitting does not exist in this universe."
-sit_a_detail_title: "Sitting #%d"
-sit_a_note: "Note"
-sit_a_back: "All sittings"
-sit_a_log_title: "Action log"
-sit_a_log_empty: "The sitter has not done anything."
-sit_a_col_time: "Time"
-sit_a_col_action: "Action"
-se_sitting_max_hours: "Sitting: maximum duration (hours)"
-se_sitting_max_hours_info: "Longest technical account sitting an owner may grant. Default 72."
-se_sitting_cooldown_hours: "Sitting: cooldown (hours)"
-se_sitting_cooldown_hours_info: "A player can be sat again only this long after a sitting ended. Default 168."
-se_ret_sitting_days: "Account sittings and their logs (days after the end)"
-se_ret_sitting_days_info: "Sittings and the sitter's action logs that ended longer ago are deleted daily. Default 90."
-ret_data_sitting: "Account sittings with action log"
-ret_purpose_sitting: "Shows which logins were legitimate shared access and what a sitter did; deleted this long after the sitting ended."
-ret_data_expeditions: "Expedition log"
-ret_purpose_expeditions: "Own outcome and yield of every expedition, shown to the player only; deleted after 30 days (fixed)."
+sit_a_actions: "Acties"
+sit_a_log: "Logboek"
+sit_a_none: "Geen waarnemingen gevonden."
+sit_a_missing: "Deze waarneming bestaat niet in dit universum."
+sit_a_detail_title: "Waarneming #%d"
+sit_a_note: "Notitie"
+sit_a_back: "Alle waarnemingen"
+sit_a_log_title: "Actielogboek"
+sit_a_log_empty: "De waarnemer heeft nog niets gedaan."
+sit_a_col_time: "Tijd"
+sit_a_col_action: "Actie"
+se_sitting_max_hours: "Waarneming: maximale duur (uren)"
+se_sitting_max_hours_info: "Langste technische accountwaarneming die een eigenaar mag toestaan. Standaard 72."
+se_sitting_cooldown_hours: "Waarneming: afkoeltijd (uren)"
+se_sitting_cooldown_hours_info: "Een speler kan pas weer worden waargenomen nadat deze tijd sinds een beëindigde waarneming is verstreken. Standaard 168."
+se_ret_sitting_days: "Accountwaarnemingen en hun logboeken (dagen na einde)"
+se_ret_sitting_days_info: "Waarnemingen en de actielogboeken van de waarnemer die langer geleden eindigden, worden dagelijks verwijderd. Standaard 90."
+ret_data_sitting: "Accountwaarnemingen met actielogboek"
+ret_purpose_sitting: "Toont welke logins legitieme gedeelde toegang waren en wat een waarnemer deed; zo lang na het einde van de waarneming verwijderd."
+ret_data_expeditions: "Expeditielogboek"
+ret_purpose_expeditions: "Eigen uitkomst en opbrengst van elke expeditie, alleen aan de speler getoond; verwijderd na 30 dagen (vast)."

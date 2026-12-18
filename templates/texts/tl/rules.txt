@@ -13,7 +13,7 @@ Ang hindi pagkuha ng pahintulot o pagbalewala sa patakaran ay maaaring humantong
 <h2>3.1 Trading at mga atake</h2>
 <p>Kung nais ng mga manlalarong magbenta o mamahagi ng resource sa ibang manlalaro, maaari nila itong gawin sa ratio na nasa pagitan ng 75%% at 125%% ng presyo sa market.</p>
 <p>Espesyal na kaso:<br>
-Kung hindi posibleng mamahagi ng mga nakuhang resource sa loob ng 24h na palugit pagkatapos ng mga atake gamit ang mga Death Star, karaniwang pinapayagan ito, pero dapat itong iulat sa mga moderator.</p>
+Kung hindi posibleng mamahagi ng mga nakuhang resource sa loob ng 24h na palugit pagkatapos ng mga atake gamit ang mga Bituin ng Kamatayan, karaniwang pinapayagan ito, pero dapat itong iulat sa mga moderator.</p>
 <details>
 	<summary>Mga halimbawa ng iregular na trading/atake (i-click para palawakin):</summary>
 	<ul>

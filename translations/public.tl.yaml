@@ -4,7 +4,7 @@ buttonRegister: Magrehistro
 buttonScreenshot: Mga Screenshot
 civil: Sibilyan
 colony: Kolonya
-deathstar: Death Star
+deathstar: Bituin ng Kamatayan
 destroyed_sats: Mga nasirang solar satellite
 disclamerLabelAddress: 'Address ng Laro:'
 disclamerLabelMail: 'Email ng Support:'
@@ -88,7 +88,7 @@ registerUsername: Username
 registerUsernameDesc: 'Gumamit ng 3 hanggang 25 character: titik, numero, espasyo, tuldok, gitling at underscore.'
 registerWelcomePMSenderName: Administrator
 registerWelcomePMSubject: Maligayang pagdating
-registerWelcomePMText: Maligayang pagdating sa %s! Una, magtayo ng Solar Power Plant, dahil kailangan ng energy para makagawa ng resource. Buksan ang Buildings sa menu sa kaliwa at simulan sa Solar Power Plant.<br>Kapag may energy ka na, puwede ka nang magtayo ng mga mine. Manatili sa Buildings at magtayo ng Metal Mine, tapos Crystal Mine.<br><br>Para makagawa ng mga barko, kailangan mo ng Shipyard. Ipinapakita ng Technologies menu sa kaliwa kung ano ang kailangan para ma-unlock ito.<br>Kung may iba ka pang tanong, tingnan ang FAQ, ang wiki, o magbukas ng support ticket.<br><br>Masayang paggalugad sa universe mula sa buong team!
+registerWelcomePMText: Maligayang pagdating sa %s! Una, magtayo ng Plantang Solar, dahil kailangan ng energy para makagawa ng resource. Buksan ang Buildings sa menu sa kaliwa at simulan sa Plantang Solar.<br>Kapag may energy ka na, puwede ka nang magtayo ng mga mine. Manatili sa Buildings at magtayo ng Minahan ng Metal, tapos Minahan ng Kristal.<br><br>Para makagawa ng mga barko, kailangan mo ng Pandayan ng Barko. Ipinapakita ng Technologies menu sa kaliwa kung ano ang kailangan para ma-unlock ito.<br>Kung may iba ka pang tanong, tingnan ang FAQ, ang wiki, o magbukas ng support ticket.<br><br>Masayang paggalugad sa universe mula sa buong team!
 siteTitleBanList: "Listahan ng ban"
 siteTitleBattleHall: Battle Hall
 siteTitleDataPrivacy: "Patakaran sa privacy"
@@ -100,7 +100,7 @@ siteTitleNews: Balita
 siteTitleRegister: Magrehistro
 siteTitleRules: Mga Patakaran
 siteTitleScreens: Mga Screenshot
-spy: Spy Probe
+spy: Probe ng Espiya
 st_buildings: Mga Gusali
 st_defenses: Depensa
 st_fleets: Fleet

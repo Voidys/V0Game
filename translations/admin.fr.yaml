@@ -1,7 +1,7 @@
 ac_account_data: Données Utilisateur
 ac_act_time: Date de la dernière activité
-ac_ali_idid: 'ID:'
-ac_alliance: Alliance
+ac_ali_idid: "ID :"
+ac_alliance: "Alliance"
 ac_ally_ranking: Statistiques Alliances
 ac_ally_web: Website Alliance
 ac_auth_level: Grade
@@ -20,7 +20,7 @@ ac_image: Logs Alliance
 ac_info_ally: Infos Alliance
 ac_int_text: Texte interne
 ac_last_ip: Dernière IP
-ac_leader: Leader
+ac_leader: "Chef"
 ac_leyend: '[ Légende ]'
 ac_moon: Lune
 ac_name: Nom
@@ -54,8 +54,8 @@ ac_swap_success: Les comptes ont été échangés avec succès.
 ac_swap_title: Échanger des comptes
 ac_swap_user_a: Utilisateur A
 ac_swap_user_b: Utilisateur B
-ac_tag: TAG
-ac_temperature: Temp.
+ac_tag: "Tag"
+ac_temperature: "Temp."
 ac_time_destruyed: Date de la Destruction Totale
 ac_total_members: Nombre de Membres
 ac_total_points: 'Total : '
@@ -105,7 +105,7 @@ ad_delete_defenses_success: Défenses supprimées avec succès !
 ad_delete_res_sucess: Ressources supprimées avec succès !
 ad_delete_ships_sucess: Vaisseaux supprimés avec succès !
 ad_delete_tech_success: Recherches supprimées avec succès !
-ad_editor_alliances: Alliance
+ad_editor_alliances: "Alliance"
 ad_editor_buildings: Bâtiments
 ad_editor_defenses: Défenses
 ad_editor_personal: Données peronnelles
@@ -118,8 +118,8 @@ ad_levels: Ajouter niveaux
 ad_number: ID
 ad_personal_name: Nom
 ad_personal_succes: Paramètres changés avec succès !
-ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
-ad_name_exists: 'The name %s is already taken.'
+ad_name_invalid: "Le nom %s contient des caractères invalides (autorisés : lettres, chiffres, espace, _ . -)."
+ad_name_exists: "Le nom %s est déjà utilisé."
 ad_personal_title: Editer Données personelles
 ad_personal_vacat: Mode Vacances ?
 ad_pla_change_p: Changer la position de cette planète
@@ -148,7 +148,7 @@ ad_ships_title: Editer Vaisseaux
 adm_absenden: Envoyer
 adm_cp_index: Accueil
 adm_cp_title: Administration
-adm_email: Email
+adm_email: "E-mail"
 adm_login: Connectez-vous
 adm_password: Mot de passe
 adm_username: Nom d'utilisateur
@@ -159,7 +159,7 @@ an_timestamp: Horodatage
 an_total_analyzed: Nombre de joueurs analysés
 an_user_list: Liste des joueurs
 ap_aktivieren: Activer
-ap_datum: Date
+ap_datum: "Date"
 ap_del: Supprimer
 ap_email: E-Mail
 ap_entfernen: ' à supprimer ?'
@@ -209,11 +209,11 @@ button_deselect: Déselectionnez
 button_filter: Filtrer
 button_reset: Redémarrer
 button_submit: Envoyer
-button_test: Test
-button_test_negative: Test failed
-button_test_positive: Test successful
+button_test: "Tester"
+button_test_negative: "Échec du test"
+button_test_positive: "Test réussi"
 cc_cache_clear: Cache vidé
-cronjob_class: class
+cronjob_class: "classe"
 cronjob_delete: Supprimer
 cronjob_desc: Ici suit l'entrée du temps d'invocation des Cronjobs. Les conditions sont et connectés, ce qui signifie que le Cronjobs ne fonctionnera que si toutes les conditions sont remplies. La sélection simultanée des valeurs individuelles "Wochentag" et "Tag" peut etre la cause que le Cronjobs s'exectue irréguliérement. Ici l'option "Alle" doit etre utilisé lorsque au moins une condition est séléctionnée.<br>"Alle" aura la priorité et remplacera les paramétres de la liste de sélection.
 cronjob_desc_class: Entrée de la classe a etre invoquée. Includes/classes/cronjobs/foo.class.php appeller "foo" doit etre entréé.
@@ -229,10 +229,10 @@ cronjob_error_hours: Aucune heure définie!
 cronjob_error_min: Aucune minutes définie!
 cronjob_error_month: Aucun mois défini!
 cronjob_error_name: Il n'avait pas de nom entrer
-cronjob_headline: Cronjob ID
+cronjob_headline: "ID du cronjob"
 cronjob_hours: Heure
 cronjob_lastTime: Dernière exécution
-cronjob_min: Minute
+cronjob_min: "Minute"
 cronjob_month: Mois
 cronjob_name: Nom
 cronjob_new: Creer un nouveau cronjob
@@ -240,7 +240,7 @@ cronjob_nextTime: Prochaine fois
 cronjob_run: Exécuter
 cronjob_selectall: Tous
 cronName_cleaner: Supprimer les anciennes données
-cronName_bots: Bots
+cronName_bots: "Bots"
 cronName_disposable_email_domains: Mettre à jour les domaines e-mail jetables
 cronName_fleets: Événements de flotte
 cronName_daily: Tâches journaliéres
@@ -258,7 +258,7 @@ du_not_tables_selected: Vous n'avez pas séléctioner de tables pour le backup!
 du_select_all_tables: Toutes les tables
 du_submit: Envoi
 du_success: 'Backup creer avec succes! Fichier: %s'
-email_reg: Email
+email_reg: "E-mail"
 email2_reg: Email (2éme fois)
 empty_account_field: Aucun ID de compte indiqué
 et_encript: Encrypter
@@ -267,7 +267,7 @@ et_pass: Mot de passe
 et_result: Résultat
 exp_deck_cards: Cartes
 exp_deck_count_desc: Nombre de cartes de ce type dans le jeu
-exp_deck_count_label: count
+exp_deck_count_label: "nombre"
 exp_deck_edit: Modifier la configuration du jeu de cartes
 exp_deck_event_type: Type d'événement
 exp_deck_example: 'Exemple:'
@@ -276,11 +276,11 @@ exp_deck_format_instructions: Instructions de formatage
 exp_deck_percentage: Pourcentage
 exp_deck_save_success: La configuration du jeu de cartes a été enregistrée avec succès !
 exp_deck_size_desc: Taille de l'événement (Small, Medium, Big, None)
-exp_deck_size_label: size
+exp_deck_size_label: "taille"
 exp_deck_statistics: Statistiques actuelles du jeu de cartes
-exp_deck_total: Total
+exp_deck_total: "Total"
 exp_deck_type_desc: Type d'événement (Res, Ships, Pirates, Aliens, BlackHole, Fast, Slow, Nothing)
-exp_deck_type_label: type
+exp_deck_type_label: "Type"
 exp_deck_warning: Attention : un JSON invalide sera rejeté
 exp_ships_description: Pour chaque vaisseau actif, choisissez si les expéditions peuvent le trouver et quels vaisseaux peuvent le trouver.
 exp_ships_findable: Trouvable
@@ -312,7 +312,7 @@ ga_selectplanettype: Sélectionne une planéte!
 ga_success: Succés!
 info_information: 'Soumettre les bugs à : <a href="%s" target="tracker">GitHub</a><br>Ou bien Il n''y a aucun support !'
 input_id: ID
-input_id_account: Account ID
+input_id_account: "ID du compte"
 input_id_ally: ID Alliance
 input_id_p_m: ID Planete ou Lune
 input_id_planet: ID Planete
@@ -322,9 +322,9 @@ log_admin: Administrateur
 log_alliance: Alliances traitées
 log_cat: 'Choisissez une catégorie pour vous inscrire:'
 log_disclamersettings: Contacts
-log_element: Element
+log_element: "Élément"
 log_id: ID
-log_info: Info
+log_info: "Infos"
 log_log: Connexion
 log_new: Après
 log_no_data: Il n'existe aucunes données à partir du journal available!
@@ -340,13 +340,13 @@ log_target_planet: Planètes modifiées
 log_target_universe: Zone de réglage modifiée
 log_target_user: Changement de joueurs
 log_time: Temps
-log_uni_short: Uni
+log_uni_short: "Univers"
 log_universe: Univers
 log_usettings: Configuration de l'Univers
 log_view: Voir
 ma_all: Tous
 ma_characters: Personnes
-ma_message: Message
+ma_message: "Message"
 ma_message_sended: Votre message a été envoyé !
 ma_mode: Comme d'expédition
 ma_modes:
@@ -361,7 +361,7 @@ ma_no_recipients: Aucun destinataire ne correspond au filtre, aucun e-mail n'a �
 message_a: 'Status du message:'
 message_t: 'Status du Ticket:'
 mip_known: Approuvé?
-ml_date: Date
+ml_date: "Date"
 ml_date_range: P;tériode
 ml_deleted: Message supprimé
 ml_id: '#ID'
@@ -384,8 +384,8 @@ mod_change_active: Activé
 mod_change_deactive: Désactivé
 mod_deactive: Inactif
 mod_info: Modules dans le Jeu
-mod_module: Modules
-modul_0: Alliance
+mod_module: "Modules"
+modul_0: "Alliance"
 modul_1: Mission - Attaquer
 modul_2: Construction - Bâtiments
 modul_3: Elaboration - Rerecherches
@@ -395,16 +395,16 @@ modul_6: Liste d'amis
 modul_9: Flottes
 modul_10: Flottes - Gestionnaire
 modul_11: Galaxie
-modul_12: Hall of Fame
+modul_12: "Temple de la renommée"
 modul_13: Marchand
-modul_14: Info
-modul_15: Empire
+modul_14: "Infos"
+modul_15: "Empire"
 modul_16: Actualités
-modul_17: Notes
+modul_17: "Notes"
 modul_19: Phalange
 modul_20: Profil
 modul_21: Piloris
-modul_22: Records
+modul_22: "Records"
 modul_23: Ressources
 modul_24: Mission - Espionner
 modul_25: Statistiques
@@ -443,9 +443,9 @@ mu_connected: En ligne
 mu_cronjob: Cronjobs
 mu_dump: Database Backup
 mu_flying_fleets: Flottes en vol
-mu_game_info: Information
+mu_game_info: "Informations"
 mu_general: Général
-mu_giveaway: Giveaways
+mu_giveaway: "Lots à gagner"
 mu_global_message: Message Global
 mu_info_account_page: Information sur le compte
 mu_logs: Admin-Log
@@ -523,7 +523,7 @@ qe_build: Construction
 qe_change: Changement
 qe_coords: Coordonées
 qe_count: Disponible
-qe_defensive: Defenses
+qe_defensive: "Défenses"
 qe_edit_planet_sucess: Planète %s [%d:%d:%d] édité avec succès!
 qe_edit_player_sucess: 'Joueur %s (ID: %d) édité avec succès!'
 qe_fields: Cases
@@ -535,7 +535,7 @@ qe_level: Niveau
 qe_owner: Propriétaire
 qe_password: Mot de passe
 qe_planetname: Planète
-qe_reset: Reset
+qe_reset: "Réinitialiser"
 qe_resources: Ressources
 qe_send: Soumettre
 qe_submit: Soumettre
@@ -595,7 +595,7 @@ se_adm_attack_info: Cochez la case si vous voulez que les administrateurs soient
 se_all_planet_pictures: Toutes les images planétaires.
 se_all_planet_pictures_info: Permet à tous les enchérisseurs planétaires sur toutes les positions
 se_alliance_create_min_points: Nombre minimum de points pour rejoindre une alliance.
-se_allys: Alliances
+se_allys: "Alliances"
 se_asc_desc: Croissant/Décroissant
 se_attacks: Paramètres d'attaque
 se_auth: Grade
@@ -664,9 +664,9 @@ se_disclamer_mail: Adresse E-mail
 se_disclamer_notice: Plus d'informations
 se_disclamer_phone: Numéros de téléphone
 se_discord_exceptions_hook: Exceptions et avertissements
-se_discord_hooks: Discord Webhooks
-se_discord_logs_hook: Logs
-se_discord_tickets_hook: Tickets
+se_discord_hooks: "Webhooks Discord"
+se_discord_logs_hook: "Journaux"
+se_discord_tickets_hook: "Tickets"
 se_dst: Heure d\été ?
 se_dst_sel:
 - Non
@@ -790,7 +790,7 @@ se_max_player_planets_info: Nombre maximum de colonies sans recherche
 se_max_system: Max Système solaire
 se_max_system_info: Nombre maximum de Système solaire dans l'univers
 se_message_delete_days: Purger les messages supprimés après X jours
-se_messages: Messages
+se_messages: "Messages"
 se_metal_basic_income: Production de base en Métal
 se_metal_start: Démarrer en métal
 se_metal_start_info: Indique combien de métal est présent sur la nouvelle planète.
@@ -821,7 +821,7 @@ se_overview_news_frame: Ativer actualités
 se_overview_news_frame_info: Si cette fonction est désactivée, les actualités seront supprimés de la Vue générale.
 se_overview_news_text: Actualités
 se_overview_news_text_info: Max 255 Caractères!
-se_pagees: Pages
+se_pagees: "Pages"
 se_per_hour: Par heure
 se_phalanx_range_factor: Facteur de portée des phalanges
 se_piratebase: Bases pirates
@@ -894,8 +894,8 @@ se_se_fleet_debris_percentage_info: Pourcentage des Flottes transformé en débr
 se_search: Chercher
 se_search_alliance_0: ID
 se_search_alliance_1: Nom
-se_search_alliance_2: TAG
-se_search_alliance_3: Leader
+se_search_alliance_2: "Tag"
+se_search_alliance_3: "Chef"
 se_search_alliance_4: Date de Création
 se_search_alliance_5: Nombre de Membres
 se_search_banned_0: ID
@@ -938,7 +938,7 @@ se_smail_path: Chemin pour envoyer un mail / Qmail
 se_smtp: Paramètres SMTP
 se_smtp_host: 'Hôte SMTP :'
 se_smtp_host_info: Tappez l'adresse de votre serveur SMTP ici.
-se_smtp_info: Entrez votre serveur SMTP ici. Cela permet au logiciel V0Game de communiquer avec vos joueurs à travers votre serveur SMTP.
+se_smtp_info: "Entrez ici votre serveur SMTP pour envoyer les e-mails du serveur {game_name} aux joueurs."
 se_smtp_pass: 'Mot de passe SMTP : '
 se_smtp_port: 'PORT SMTP :'
 se_smtp_port_info: 'Tapez le port de votre serveur SMTP ici ... <br> Le Port SMTP Standard est : 25'
@@ -971,7 +971,7 @@ se_system_distance: Distance minimale du système
 se_system_distance_factor: Facteur de distance du système
 se_system_distance_factor_info: 'Valeur par défaut : 95, Calcul : différence du système * facteur de distance du système + 2700'
 se_system_distance_info: Valeur par défaut : 2 700, Calcul : différence du système * facteur de distance du système + distance minimale du système
-se_tag: TAG
+se_tag: "Tag"
 se_temp: Degrés
 se_time_of_page: 'Page créée en '
 se_timezone: Fuseau Horaire
@@ -1008,7 +1008,7 @@ select_option: Sélectionnez ...
 ships_title: Vaisseaux
 sp_answer_message: 'Sur Votre ticket #%d une réponse a été postée!'
 sp_answer_message_title: 'Support Ticket #%d'
-status: Status
+status: "Statut"
 subject: Sujet
 test_data_amount: Montant utilisateur test
 test_data_stage:
@@ -1016,18 +1016,18 @@ test_data_stage:
 - Milieu de partie (cuirassé, 1 lune)
 - Jeu tardif (Battlecruiser, Phalanx)
 - Fin du jeu (Deathstar, Jumpgate)
-test_data_stage_label: Stage
+test_data_stage_label: "Étape"
 test_data_success: Données de test créées avec succès
 test_data_title: Créer des données utilisateur de test
 text: Détails
 time_days: Jours
 time_hours: Heures
-time_minutes: Minutes
+time_minutes: "Minutes"
 time_seconds: Secondes
 ul_sure_you_want_dlte: Etes-vous sûr de vouloir supprimer ?
 uni_reg: Univers
 user_reg: Nom
-uvs_actions: Actions
+uvs_actions: "Actions"
 uvs_back: Retour
 uvs_delete: Supprimer
 uvs_id: ID
@@ -1050,7 +1050,7 @@ adm_analytics: Analytique
 ad_system: Système
 adm_menu_filter: Filtrer le menu …
 adm_menu_empty: Aucune entrée de menu trouvée
-adm_menu_toggle: Menu
+adm_menu_toggle: "Menu"
 adm_back_to_game: Retour au jeu
 adm_drop_rights: Déconnexion
 adm_universe_switch: Univers
@@ -1070,7 +1070,7 @@ adm_update_howto: "Comment mettre à jour"
 adm_update_check_now: "Vérifier maintenant"
 adm_update_check: "Vérification des mises à jour"
 adm_update_up_to_date: "À jour"
-adm_dash_version: Version
+adm_dash_version: "Version"
 adm_dash_php: PHP
 adm_dash_uni_status: État de l'univers
 adm_dash_credits: Crédits
@@ -1083,10 +1083,10 @@ adm_dash_cron_help: "Comment configurer le cronjob"
 adm_dash_next_cron: Prochain cronjob
 adm_dash_cron_count: cronjobs actifs
 adm_unsaved_hint: Les modifications prennent effet une fois enregistrées.
-adm_sections: Sections
+adm_sections: "Sections"
 adm_skip: Aller au contenu
 adm_filter_page: Filtrer cette page …
-adm_actions: Actions
+adm_actions: "Actions"
 adm_ac_no_destroyed: Aucune planète n'a été détruite récemment.
 adm_ae_addremove_hint: Les valeurs sont ajoutées à la quantité actuelle (Ajouter) ou soustraites de celle-ci (Supprimer). Une valeur de 0 laisse l'entrée inchangée.
 adm_ae_confirm_remove: Soustraire vraiment les valeurs saisies de la quantité actuelle ?
@@ -1102,7 +1102,7 @@ adm_ban_accounts: Comptes
 adm_ban_duration: Durée
 adm_ban_users: Joueurs
 adm_continue: Continuer
-adm_coord_position: Position
+adm_coord_position: "Position"
 adm_cron_active: Actif
 adm_cron_click_disable: Cliquer pour désactiver
 adm_cron_click_enable: Cliquer pour activer
@@ -1118,7 +1118,7 @@ adm_giveaway_hint: Les montants sont ajoutés au stock actuel de chaque planète
 adm_reset_warning: Tout ce qui est coché ci-dessous est définitivement supprimé ou réinitialisé pour cet univers. Il n'y a ni sauvegarde ni annulation possible.
 adm_rights_edit: Modifier les permissions
 adm_rights_other: Autres
-adm_rights_page: Page
+adm_rights_page: "Page"
 adm_rights_pick: Choisissez le joueur dont vous voulez modifier les permissions.
 adm_uni_close: Fermer l'univers
 adm_uni_open: Ouvrir l'univers
@@ -1127,12 +1127,12 @@ adm_ma_recipients: Destinataires
 adm_ml_from: de
 adm_ml_to: à
 ac_detailed_planet_moon_info: Détails des Planètes et Lunes
-ad_max: (max. % d)
+ad_max: "(max. %d)"
 adm_password_info: S'il vous plaît entrer votre mot de passe pour la vérification du compte !
 button_des_se: Sélectionner / Désélectionner tout
 er_dlte_all: Supprimer Tout
 input_id_moon: ID Lune
-input_text: 'Description:'
+input_text: "Description :"
 mip_ip: IP
 adm_cfg_crystal_pct: Cristal %
 adm_cfg_deuterium_pct: Deutérium %
@@ -1146,7 +1146,7 @@ adm_cfg_temp_min: Temp. min.
 adm_comment_col: Commentaire
 adm_date_dd: jj
 adm_date_format: (jj.mm.aaaa)
-adm_date_mm: mm
+adm_date_mm: "mm"
 adm_date_yyyy: aaaa
 adm_exp_deck_err_card: 'Format de carte invalide : le type, la taille ou le nombre est manquant'
 adm_exp_deck_err_count: 'Nombre de cartes invalide : ne doit pas être négatif'
@@ -1154,7 +1154,7 @@ adm_exp_deck_err_empty: Le deck doit contenir au moins une carte
 adm_exp_deck_err_format: 'Format de deck invalide : doit être un tableau'
 adm_exp_deck_err_json: Format JSON invalide
 adm_exp_ships_saved: Configuration des vaisseaux enregistrée avec succès !
-adm_flight_distance: Distance
+adm_flight_distance: "Distance"
 adm_flight_err_dist_missing: Veuillez remplir toutes les valeurs de distance.
 adm_flight_err_format: Veuillez saisir au format galaxie:système:planète.
 adm_flight_err_galaxy_over: La galaxie dépasse max_galaxy.
@@ -1167,7 +1167,7 @@ adm_flight_preview: Aperçu du temps de vol
 adm_flight_preview_help: Temps de vol de 1:1:1 vers la cible avec une vitesse de vaisseau de 45 000 et une vitesse de flotte de 1 ; le type d'univers, le type de galaxie, les valeurs maximales, les facteurs de distance et les distances minimales sont appliqués en direct.
 adm_flight_ship_speed: Vitesse du vaisseau
 adm_flight_time: Temps de vol
-adm_info_col: Info
+adm_info_col: "Infos"
 adm_info_db_version: Version de la BDD
 adm_info_errorlog: Journal d'erreurs
 adm_info_game: Jeu
@@ -1192,7 +1192,7 @@ adm_ml_end_year: Année de fin
 adm_ml_start_day: Jour de début
 adm_ml_start_month: Mois de début
 adm_ml_start_year: Année de début
-adm_pagination: Pagination
+adm_pagination: "Pagination"
 adm_permission_error: Permission refusée !
 adm_ti_all: Tous
 adm_ti_debug_errors: Débogage/erreurs
@@ -1200,7 +1200,7 @@ adm_ti_user_tickets: Tickets des utilisateurs
 adm_group_community: Communauté
 adm_nav_accounts: Comptes
 adm_nav_expeditions: Expéditions
-adm_nav_messages: Messages
+adm_nav_messages: "Messages"
 adm_nav_moderation: Modération
 adm_nav_players: Joueurs
 adm_nav_settings: Paramètres
@@ -1242,9 +1242,9 @@ adm_maint_log_confirm: Vider var/log/game.log ? Cette action est irréversible.
 adm_maint_log_cleared: Le journal du jeu a été vidé.
 adm_maint_log_failed: Le journal du jeu n'a pas pu être vidé (fichier non accessible en écriture).
 adm_maint_points_text: Recalcule immédiatement les points et le classement. Sinon, cela se fait automatiquement via le cronjob des statistiques et peut prendre un moment avec beaucoup de joueurs.
-adm_nav_maintenance: Maintenance
+adm_nav_maintenance: "Maintenance"
 adm_nav_content: Contenu
-adm_tab_pages: Pages
+adm_tab_pages: "Pages"
 adm_tab_team: Équipe
 nws_back: Retour à la liste
 nws_view: Voir
@@ -1263,7 +1263,7 @@ nws_empty: Aucune actualité
 nws_saved: Actualité enregistrée.
 nws_deleted: Actualité supprimée.
 nws_error_empty: Le titre et le texte ne doivent pas être vides.
-cms_page_contacts: Contacts
+cms_page_contacts: "Contacts"
 cms_page_dataPrivacy: Protection des données
 cms_page_rules: Règles
 cms_language: Langue
@@ -1282,7 +1282,7 @@ cms_reset_done: Page rétablie au contenu par défaut.
 team_name: Nom
 team_position: Fonction
 team_contact: Contact (p. ex. Discord)
-team_description: Description
+team_description: "Description"
 team_add: Ajouter un membre
 team_delete: Retirer
 team_move_up: Monter
@@ -1291,10 +1291,10 @@ team_save: Enregistrer l'équipe
 team_saved: Équipe enregistrée.
 team_empty: Aucun membre d'équipe pour l'instant.
 team_hint: L'ordre des lignes est l'ordre sur la page publique de l'équipe. Les lignes sans nom sont supprimées à l'enregistrement.
-nws_image: Image
+nws_image: "Image"
 nws_image_remove: Retirer l'image
 nws_image_help: Facultatif, une image par actualité (JPEG, PNG, GIF ou WebP, max. 8 Mo). Convertie automatiquement en WebP.
-bot_action: Action
+bot_action: "Action"
 bot_actions_per_session: Actions par session
 bot_active: Actif
 bot_active_none: Aucun LLM (solutions locales uniquement)
@@ -1330,7 +1330,7 @@ bot_default: par défaut
 bot_defaults_restored: Profils par défaut restaurés.
 bot_delete: Supprimer
 bot_deleted: Supprimé.
-bot_description: Description
+bot_description: "Description"
 bot_detail: Détail
 bot_disabled: désactivé
 bot_duplicate: Dupliquer
@@ -1347,7 +1347,7 @@ bot_key_not_set: non définie
 bot_key_stored: enregistrée
 bot_last_action: Dernière action
 bot_last_test: Dernier test
-bot_list: Bots
+bot_list: "Bots"
 bot_llm_advice: Autoriser le LLM (noms et chat)
 bot_log: Actions récentes
 bot_mistake_chance: Probabilité d'erreur
@@ -1363,7 +1363,7 @@ bot_online: en ligne
 bot_open_config: Paramètres de l'univers
 bot_pattern_shift: Décalage du schéma
 bot_player: Joueur
-bot_points: Points
+bot_points: "Points"
 bot_profile: Profil
 bot_profile_default_locked: Les profils par défaut ne peuvent pas être supprimés.
 bot_profile_in_use: Ce profil est encore utilisé par des bots.
@@ -1374,7 +1374,7 @@ bot_randomness: Aléatoire
 bot_reply_chance: Probabilité de réponse (messages privés)
 bot_restore_defaults: Rétablir les valeurs par défaut
 bot_saved: Enregistré.
-bot_session: Session
+bot_session: "Session"
 bot_session_minutes: Durée de session
 bot_skill: Compétence
 bot_skill_gain: Gain par jour
@@ -1384,9 +1384,9 @@ bot_spawn: Créer des bots
 bot_profile_mixed: "Mixte (tous les profils)"
 bot_spawned: '%d bot(s) créé(s).'
 bot_summary: Résumé
-bot_summary_actions: actions
+bot_summary_actions: "actions"
 bot_summary_mistakes: erreurs
-bot_summary_session: session
+bot_summary_session: "session"
 bot_tab_profiles: Profils
 bot_tab_providers: Fournisseurs LLM
 bot_test: Tester la connexion
@@ -1396,16 +1396,16 @@ bot_universe: Univers
 bot_w_defense: Défense
 bot_w_energy: Énergie
 bot_w_facilities: Installations
-bot_w_mines: Mines
+bot_w_mines: "Mines"
 bot_w_research: Recherche
 bot_w_ships: Vaisseaux
 bot_w_storage: Stockage
 bot_weights: Pondérations
-adm_nav_bots: Bots
+adm_nav_bots: "Bots"
 adm_tab_bot_providers: Fournisseurs LLM
 adm_tab_bot_profiles: Profils
-adm_tab_bot_list: Bots
-se_bots: Bots
+adm_tab_bot_list: "Bots"
+se_bots: "Bots"
 se_bots_enabled: Activer les bots
 se_bots_enabled_info: Permet aux bots côté serveur de jouer dans cet univers. Ils sont traités par le cronjob une fois par minute.
 se_bots_llm_daily_limit: Appels LLM par bot et par jour
@@ -1422,10 +1422,10 @@ adm_info_summary_fail: '%s vérification(s) échouée(s), %s avertissement(s). C
 adm_info_summary_warn: Aucune vérification échouée, mais %s avertissement(s) méritent attention.
 adm_info_summary_ok: Toutes les vérifications d'état ont réussi.
 adm_info_health: Vérifications d'état
-adm_info_status_ok: OK
+adm_info_status_ok: "OK"
 adm_info_status_warn: Avertissement
 adm_info_status_fail: Échec
-adm_info_status_info: Info
+adm_info_status_info: "Infos"
 adm_info_chk_php: Version de PHP (8.4 ou plus récente)
 adm_info_chk_php_hint: Le jeu nécessite PHP 8.4 ou plus récent.
 adm_info_chk_ext_required: Extensions PHP requises
@@ -1486,20 +1486,20 @@ adm_info_ext_imap: Accès à la boîte mail (IMAP)
 adm_info_database: Base de données
 adm_info_db_schema: Schéma
 adm_info_db_size: Taille
-adm_info_tables: tables
+adm_info_tables: "Tables"
 adm_info_pending: Migrations en attente
 adm_info_db_uptime: Disponibilité de MySQL
 adm_info_threads: Threads connectés
-adm_info_max: max
+adm_info_max: "max"
 adm_info_qps: Requêtes par seconde (moyenne)
 adm_info_queries: requêtes
 adm_info_slow: Requêtes lentes
 adm_info_buffer_pool: Buffer pool InnoDB
 adm_info_top_tables: Plus grandes tables
-adm_info_table: Table
+adm_info_table: "Table"
 adm_info_rows: lignes
 adm_info_data: Données
-adm_info_index: Index
+adm_info_index: "Index"
 adm_info_game_stats: Statistiques du jeu
 adm_info_universe: Univers
 adm_info_players: Joueurs
@@ -1509,8 +1509,8 @@ adm_info_planets: Planètes
 adm_info_moons: Lunes
 adm_info_fleets: Flottes en vol
 adm_info_acs: Groupes de SAC
-adm_info_alliances: Alliances
-adm_info_messages: Messages
+adm_info_alliances: "Alliances"
+adm_info_messages: "Messages"
 adm_info_unread: non lus
 adm_info_activity: Activité et inscriptions
 adm_info_active: Joueurs actifs
@@ -1526,12 +1526,12 @@ adm_info_reports: Rapports de combat enregistrés
 adm_info_debris: Champs de débris avec contenu (métal / cristal)
 adm_info_resources: Ressources stockées sur les planètes
 adm_info_fleets_by_mission: Flottes par mission
-adm_info_mission: Mission
+adm_info_mission: "Mission"
 adm_info_no_fleets: Aucune flotte en vol.
 adm_info_reg_chart: Inscriptions, 30 derniers jours
 adm_info_no_registrations: Aucune inscription ces 30 derniers jours.
 adm_info_all_universes: Tous les univers
-adm_info_total: Total
+adm_info_total: "Total"
 adm_info_logs: Journaux et caches
 adm_info_game_log: Journal du jeu
 adm_info_errors_24h: Erreurs, dernières 24 h
@@ -1543,7 +1543,7 @@ adm_info_files: fichiers
 adm_info_last_errors: Dernières erreurs
 adm_info_no_errors: Aucune erreur dans la partie analysée du journal.
 adm_info_time: Heure du serveur
-adm_info_timezone_of: Source
+adm_info_timezone_of: "Source"
 adm_info_zone: Fuseau horaire
 adm_info_tz_php: PHP
 adm_info_tz_config: Configuration du jeu
@@ -1630,7 +1630,7 @@ abuse_trades: Échanges répétés sur le marché
 abuse_trades_info: Échanges de ressources entre les deux mêmes joueurs, au moins %s fois. Ratio = valeur donnée par le camp qui a le plus donné, divisée par celle de l'autre camp (1,00 = référence du marché) ; au-delà d'un écart de %s, la paire est signalée.
 abuse_giver: A le plus donné
 abuse_receiver: A le plus reçu
-abuse_ratio: Ratio
+abuse_ratio: "Ratio"
 abuse_outlier: aberrant
 abuse_protections: Protections de reconstruction accordées
 abuse_protections_info: Joueurs ayant reçu une protection de reconstruction sur la période. Les adversaires sont l'autre partie du rapport de combat de cet affrontement ; le butin est la valeur que leurs flottes y ont gagnée (les débris et la valeur détruite ne sont pas enregistrés).
@@ -1641,7 +1641,7 @@ abuse_loot: Butin de l'adversaire
 abuse_report: Rapport
 abuse_recalls: Rappels à l'arrivée ou après
 abuse_recalls_info: Flottes d'attaque, ACS et destruction rappelées alors que l'heure d'arrivée était déjà atteinte (schéma de rappel après arrivée).
-abuse_mission: Mission
+abuse_mission: "Mission"
 abuse_arrival: Arrivée
 abuse_recalled: Rappelée
 abuse_late: Après l'arrivée
@@ -1700,9 +1700,9 @@ vt_disable: Désactiver
 vt_delete: Supprimer le site
 vt_renew_secret: Générer un nouveau secret
 vt_renew_secret_help: 'Invalide l''ancienne URL de postback : mets-la à jour sur le site de vote.'
-vt_postback: Postback
+vt_postback: "Postback"
 vt_postback_url: URL de rappel
-vt_secret: Secret
+vt_secret: "Secret"
 vt_postback_help: Saisis cette URL sur le site de vote comme callback/postback. Remplace {token} par la macro du site pour la valeur reçue dans l'URL de vote. GET et POST sont acceptés ; le secret peut aussi être envoyé dans l'en-tête X-Vote-Secret.
 vt_saved: Enregistré.
 vt_deleted: Site de vote supprimé.
@@ -1744,104 +1744,104 @@ se_social_facebook_help: "Meta for Developers : crée une app avec le cas d'usag
 se_social_github_help: "GitHub Settings, Developer settings, OAuth Apps : New OAuth App, saisis l'URL de callback comme Authorization callback URL."
 se_social_google_help: "Google Cloud Console, API et services, Identifiants : crée un ID client OAuth de type Application Web et ajoute l'URL de callback dans les URI de redirection autorisés."
 se_social_scopes: "Scopes demandés : %s"
-se_del_user_automatic_on: "Auto-delete inactive players"
-se_del_user_automatic_on_info: "Switch for the automatic deletion of normal inactive players (not in vacation mode, not banned) after the number of days set above. Off: inactive players are never deleted automatically."
-se_del_user_vacation_on: "Auto-delete players in vacation mode"
-se_del_user_vacation_on_info: "Switch for the automatic deletion of players who are in vacation mode and have not logged in for the number of days below. Off: players in vacation mode are never deleted automatically."
-se_del_user_vacation: "Delete players in vacation mode after"
-se_del_user_vacation_info: "Days without a login after which a player in vacation mode is deleted. 0 = same number of days as for inactive players."
-se_del_user_banned_on: "Auto-delete banned players"
-se_del_user_banned_on_info: "Switch for the automatic deletion of banned players who have not logged in for the number of days below. Off: banned players are never deleted automatically (their ban stays)."
-se_del_user_banned: "Delete banned players after"
-se_del_user_banned_info: "Days without a login after which a banned player is deleted. 0 = same number of days as for inactive players."
-se_vmode_allow_incoming: "Vacation mode with hostile fleets inbound"
-se_vmode_allow_incoming_info: "On: players may enter vacation mode while foreign fleets are on their way to them (the attack bounces). Off: vacation mode is refused while foreign fleets with an attack, ACS attack, missile, destroy or spy mission are heading to one of the player's planets or moons."
-rp_fleets_error: "There are still fleets of or to players in flight!"
-abuse_reviews_menu: "Review queue"
-abuse_reviews_title: "Anti-multi / push-trade review queue"
-abuse_reviews_info: "Pairs are scored 0-100 from shared IP (30), shared device (30), multi group not marked known (20), same subnet (10), one-sided transfers (10-30), repeated skewed trades (10-20) and trade-graph cluster membership (15), refreshed hourly. Pairs from %s points are queued; a dismissed pair re-opens only when its score rises by 20 or more."
-abuse_review_all: "All"
-abuse_review_status_open: "Open"
-abuse_review_status_dismissed: "Dismissed"
-abuse_review_status_confirmed: "Confirmed"
-abuse_review_status_actioned: "Actioned"
+se_del_user_automatic_on: "Suppression automatique des joueurs inactifs"
+se_del_user_automatic_on_info: "Active la suppression automatique des joueurs inactifs ordinaires (pas en mode vacances, pas bannis) après le nombre de jours défini ci-dessus. Désactivé : les joueurs inactifs ne sont jamais supprimés automatiquement."
+se_del_user_vacation_on: "Suppression automatique des joueurs en mode vacances"
+se_del_user_vacation_on_info: "Active la suppression automatique des joueurs en mode vacances qui ne se sont pas connectés depuis le nombre de jours ci-dessous. Désactivé : les joueurs en mode vacances ne sont jamais supprimés automatiquement."
+se_del_user_vacation: "Supprimer les joueurs en mode vacances après"
+se_del_user_vacation_info: "Jours sans connexion après lesquels un joueur en mode vacances est supprimé. 0 = même nombre de jours que pour les joueurs inactifs."
+se_del_user_banned_on: "Suppression automatique des joueurs bannis"
+se_del_user_banned_on_info: "Active la suppression automatique des joueurs bannis qui ne se sont pas connectés depuis le nombre de jours ci-dessous. Désactivé : les joueurs bannis ne sont jamais supprimés automatiquement (leur bannissement est conservé)."
+se_del_user_banned: "Supprimer les joueurs bannis après"
+se_del_user_banned_info: "Jours sans connexion après lesquels un joueur banni est supprimé. 0 = même nombre de jours que pour les joueurs inactifs."
+se_vmode_allow_incoming: "Mode vacances avec flottes hostiles en approche"
+se_vmode_allow_incoming_info: "Activé : les joueurs peuvent passer en mode vacances alors que des flottes étrangères sont en route vers eux (l'attaque est renvoyée). Désactivé : le mode vacances est refusé tant que des flottes étrangères en mission d'attaque, d'attaque ACS, de missile, de destruction ou d'espionnage se dirigent vers une des planètes ou lunes du joueur."
+rp_fleets_error: "Il y a encore des flottes de joueurs ou vers des joueurs en vol !"
+abuse_reviews_menu: "File de révision"
+abuse_reviews_title: "File de révision anti-multi / push-trade"
+abuse_reviews_info: "Les paires sont notées de 0 à 100 à partir de l'IP partagée (30), de l'appareil partagé (30), d'un groupe multi non marqué connu (20), du même sous-réseau (10), des transferts à sens unique (10-30), des échanges déséquilibrés répétés (10-20) et de l'appartenance à un cluster de commerce (15), actualisé toutes les heures. Les paires à partir de %s points sont mises en file ; une paire rejetée ne se rouvre que si son score augmente de 20 ou plus."
+abuse_review_all: "Tous"
+abuse_review_status_open: "Ouvertes"
+abuse_review_status_dismissed: "Rejetées"
+abuse_review_status_confirmed: "Confirmées"
+abuse_review_status_actioned: "Traitées"
 abuse_review_score: "Score"
-abuse_review_pair: "Pair"
-abuse_review_signals: "Signals"
-abuse_review_status: "Status"
-abuse_review_updated: "Updated"
-abuse_review_reviewer: "Reviewed by"
-abuse_review_open: "Review"
-abuse_review_none: "No pairs in the queue."
-abuse_review_missing: "This review does not exist."
-abuse_review_sig_ip: "Same IP"
-abuse_review_sig_subnet: "Same subnet"
-abuse_review_sig_device: "Same device"
-abuse_review_sig_multi: "Multi group"
-abuse_review_sig_transfer: "One-sided transfers"
-abuse_review_sig_trades: "Skewed trades"
-abuse_review_sig_cluster: "Trade cluster"
-abuse_review_actions: "Review"
+abuse_review_pair: "Paire"
+abuse_review_signals: "Signaux"
+abuse_review_status: "Statut"
+abuse_review_updated: "Mis à jour"
+abuse_review_reviewer: "Révisé par"
+abuse_review_open: "Réviser"
+abuse_review_none: "Aucune paire dans la file."
+abuse_review_missing: "Cette révision n'existe pas."
+abuse_review_sig_ip: "Même IP"
+abuse_review_sig_subnet: "Même sous-réseau"
+abuse_review_sig_device: "Même appareil"
+abuse_review_sig_multi: "Groupe multi"
+abuse_review_sig_transfer: "Transferts unilatéraux"
+abuse_review_sig_trades: "Échanges déséquilibrés"
+abuse_review_sig_cluster: "Cluster de commerce"
+abuse_review_actions: "Révision"
 abuse_review_note: "Note"
-abuse_review_save_note: "Save note"
-abuse_review_dismiss: "Dismiss"
-abuse_review_confirm: "Confirm"
-abuse_review_mark_actioned: "Mark as actioned"
-abuse_review_reopen: "Reopen"
-abuse_review_to_ban: "Ban page"
-abuse_review_to_multi: "Multi groups"
-abuse_review_back: "Back to the queue"
-abuse_review_cluster: "Value-flow cluster"
-abuse_review_window: "Evidence of the abuse report, last %s days."
-se_abuse_review_threshold: "Abuse review queue: score threshold"
-se_abuse_review_threshold_info: "Player pairs whose suspicion score (0-100) reaches this value are put into the abuse review queue (Moderation > Review queue). Default 50."
+abuse_review_save_note: "Enregistrer la note"
+abuse_review_dismiss: "Rejeter"
+abuse_review_confirm: "Confirmer"
+abuse_review_mark_actioned: "Marquer comme traité"
+abuse_review_reopen: "Rouvrir"
+abuse_review_to_ban: "Page de bannissement"
+abuse_review_to_multi: "Groupes multi"
+abuse_review_back: "Retour à la file"
+abuse_review_cluster: "Cluster de circulation de valeur"
+abuse_review_window: "Éléments du rapport d'abus, derniers %s jours."
+se_abuse_review_threshold: "File de révision des abus : seuil de score"
+se_abuse_review_threshold_info: "Les paires de joueurs dont le score de suspicion (0-100) atteint cette valeur sont placées dans la file de révision des abus (Modération > File de révision). Par défaut 50."
 chat_admin_menu: "Chat"
-chat_admin_history: "History"
-chat_admin_reports: "Open reports"
-chat_admin_info: "Chat history of the universe. Messages are kept for %s days, messages with an open report until they are handled."
-chat_admin_deleted: "deleted"
-chat_admin_reporter: "Reporter"
-chat_admin_reason: "Reason"
-chat_admin_comment: "Comment"
-chat_admin_context: "Context (5 messages before and after)"
-chat_admin_delete: "Delete"
-chat_admin_dismiss: "Dismiss"
-chat_admin_player: "Player"
-chat_admin_ban: "Ban page"
-chat_admin_no_reports: "No open reports."
-chat_admin_text: "Text"
-chat_admin_from: "From"
-chat_admin_to: "To"
+chat_admin_history: "Historique"
+chat_admin_reports: "Signalements ouverts"
+chat_admin_info: "Historique du chat de l'univers. Les messages sont conservés %s jours, ceux avec un signalement ouvert jusqu'à ce qu'ils soient traités."
+chat_admin_deleted: "supprimé"
+chat_admin_reporter: "Signalé par"
+chat_admin_reason: "Raison"
+chat_admin_comment: "Commentaire"
+chat_admin_context: "Contexte (5 messages avant et après)"
+chat_admin_delete: "Supprimer"
+chat_admin_dismiss: "Rejeter"
+chat_admin_player: "Joueur"
+chat_admin_ban: "Page de bannissement"
+chat_admin_no_reports: "Aucun signalement ouvert."
+chat_admin_text: "Texte"
+chat_admin_from: "De"
+chat_admin_to: "À"
 chat_admin_alliance_id: "Alliance ID (empty = global)"
-chat_admin_deleted_only: "Deleted only"
-chat_admin_filter: "Filter"
-chat_admin_time: "Time"
+chat_admin_deleted_only: "Supprimés uniquement"
+chat_admin_filter: "Filtrer"
+chat_admin_time: "Heure"
 chat_admin_message: "Message"
-chat_admin_original: "Original text"
-chat_admin_restore: "Restore"
-chat_admin_older: "Older messages"
-chat_admin_none: "No messages found."
+chat_admin_original: "Texte original"
+chat_admin_restore: "Restaurer"
+chat_admin_older: "Messages plus anciens"
+chat_admin_none: "Aucun message trouvé."
 chat_global: "Global"
 chat_alliance: "Alliance"
 chat_reason_spam: "Spam"
-chat_reason_insult: "Insult or harassment"
-chat_reason_cheating: "Cheating or advertising"
-chat_reason_other: "Other"
+chat_reason_insult: "Insulte ou harcèlement"
+chat_reason_cheating: "Triche ou publicité"
+chat_reason_other: "Autre"
 se_chat: "Chat"
-se_chat_global_enabled: "Global channel enabled"
-se_chat_global_enabled_info: "Off: only the alliance chat works; players without an alliance get no chat button."
-se_chat_block_links: "Block links in the global chat"
+se_chat_global_enabled: "Canal global activé"
+se_chat_global_enabled_info: "Désactivé : seul le chat d'alliance fonctionne ; les joueurs sans alliance n'ont pas de bouton de chat."
+se_chat_block_links: "Bloquer les liens dans le chat global"
 se_chat_block_links_info: "Messages with web addresses (http, www, domains) are rejected."
-se_chat_filter_words: "Blocked words of the global chat"
-se_chat_filter_words_info: "One word or pattern per line (* = any letters). Whole words, case-insensitive; matches are replaced by ***."
-se_chat_min_account_age_hours: "Global chat: minimum account age"
-se_chat_min_account_age_hours_info: "Hours since registration before a player may write in the global chat (default 24, 0 = off)."
-se_chat_min_points: "Global chat: minimum points"
-se_chat_min_points_info: "Points a player needs to write in the global chat (0 = off)."
+se_chat_filter_words: "Mots bloqués du chat global"
+se_chat_filter_words_info: "Un mot ou motif par ligne (* = n'importe quelles lettres). Mots entiers, insensible à la casse ; les correspondances sont remplacées par ***."
+se_chat_min_account_age_hours: "Chat global : âge minimal du compte"
+se_chat_min_account_age_hours_info: "Heures depuis l'inscription avant qu'un joueur puisse écrire dans le chat global (par défaut 24, 0 = désactivé)."
+se_chat_min_points: "Chat global : points minimaux"
+se_chat_min_points_info: "Points nécessaires à un joueur pour écrire dans le chat global (0 = désactivé)."
 se_chat_global_slowmode: "Chat global : mode lent"
 se_chat_global_slowmode_info: "Secondes entre deux messages globaux du même joueur (0 = désactivé, 3600 au maximum). Les modérateurs sont exemptés."
-se_chat_allowed_domains: "Global chat: allowed domains"
-se_chat_allowed_domains_info: "One domain per line that may be written out although links are blocked (the host of this game is always allowed)."
+se_chat_allowed_domains: "Chat global : domaines autorisés"
+se_chat_allowed_domains_info: "Un domaine par ligne qui peut être écrit bien que les liens soient bloqués (l'hôte de ce jeu est toujours autorisé)."
 ad_editor_achievements: "Succès"
 ad_ach_title: "Attribuer ou retirer des succès"
 ad_ach_hint: "Pour les succès que le jeu ne peut pas détecter lui-même (p. ex. table des habitués, mobile, succès spécial). Chaque modification est écrite dans le journal admin. Saisis l'ID du joueur, choisis le succès et clique sur Attribuer ou Retirer ; la liste ci-dessous montre ce que le joueur possède."
@@ -2276,7 +2276,7 @@ ad_rel_dust: "Poussière de relique"
 ad_rel_dust_label: "Solde de poussière"
 ad_rel_list: "Reliques"
 ad_rel_none: "Ce joueur n'a aucune relique."
-ad_rel_stats: "Stats"
+ad_rel_stats: "Statistiques"
 ad_rel_planet: "Planète"
 ad_rel_locked: "verrouillée"
 ad_rel_remove: "Retirer la relique"
@@ -2296,15 +2296,15 @@ adm_group_content: "Contenus et événements"
 adm_group_setup: "Configuration du jeu"
 adm_settings_search: "Rechercher un réglage …"
 adm_settings_none: "Aucun réglage trouvé."
-adm_c_filter_reset: "Reset filter"
-adm_c_no_results: "No entries found."
-adm_c_tickets_open: "Open tickets"
-adm_c_tickets_none: "No open tickets. New requests from players will show up here."
-adm_c_none_inactive: "All players are activated."
-adm_dash_reviews: "Open reviews"
-adm_dash_new_24h: "new in 24 h"
-adm_rank_save: "Save rank"
-rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
+adm_c_filter_reset: "Réinitialiser le filtre"
+adm_c_no_results: "Aucune entrée trouvée."
+adm_c_tickets_open: "Tickets ouverts"
+adm_c_tickets_none: "Aucun ticket ouvert. Les nouvelles demandes des joueurs apparaîtront ici."
+adm_c_none_inactive: "Tous les joueurs sont activés."
+adm_dash_reviews: "Révisions ouvertes"
+adm_dash_new_24h: "nouveaux en 24 h"
+adm_rank_save: "Enregistrer le rang"
+rp_confirm: "Mélanger à nouveau toutes les planètes de cet univers ? Cette action est irréversible."
 se_battlehall_delay: "Délai du Battle Hall"
 se_battlehall_delay_info: "Heures pendant lesquelles un combat reste masqué après sa fin avant d'apparaître dans le Battle Hall (6 par défaut)"
 # lyra
@@ -2349,466 +2349,466 @@ bot_provider_note_ollama: "Auto-hébergé, sans compte et sans frais. Pour les r
 bot_cap_ollama: "Ollama (auto-hébergé) : limité par ton matériel"
 bot_need_hardware: "matériel"
 bot_need_model_size: "Taille du modèle : les réponses de chat demandent un modèle capable (environ 7B+, ou de petits modèles cloud comme gpt-oss-20b, Mistral Small, DeepSeek) ; les noms marchent avec n'importe quel modèle."
-bot_timeout: "Timeout (s)"
+bot_timeout: "Délai d'expiration (s)"
 se_bots_ai_disclosure: "Mention IA des textes de bots"
 se_bots_ai_disclosure_info: "Indique si les joueurs savent qu'un texte de bot a été écrit par une IA. Par défaut : marqué. Les hébergeurs dans l'UE doivent garder Marqué ou Honnête (EU AI Act, art. 50). Marqué : les textes écrits par le LLM (réponses, réactions, piques, candidatures d'alliance, chat) commencent par une icône de robot et le bot avoue être piloté par ordinateur si on lui demande. Honnête : pas d'icône, mais le bot l'avoue si on lui demande et ne prétend jamais être humain. Humain : le bot reste dans son rôle et ne se dévoile jamais - uniquement hors UE : l'EU AI Act exige une mention. Les textes locaux de secours ne sont jamais marqués ; pseudos et noms de planètes ne sont pas concernés."
 se_bots_ai_disclosure_marked: "Marqué (icône de robot, recommandé)"
 se_bots_ai_disclosure_honest: "Honnête (pas d'icône, avoue si on lui demande)"
 se_bots_ai_disclosure_human: "Humain (reste dans son rôle, uniquement hors UE)"
-vt_verify_hmac: "Signed callback (HMAC)"
-vt_hm_secret: "HMAC secret"
-vt_hm_secret_help: "The secret the vote site gave you. Leave empty to keep the stored one."
-vt_hm_payload: "Payload template"
-vt_hm_payload_help: "{name} is replaced by the request parameter name. It must contain the player id parameter. Default: {player_id}|{game}|{event}|{timestamp}"
-vt_hm_algo: "Hash algorithm"
-vt_hm_sig_param: "Signature parameter"
-vt_hm_player_param: "Player id parameter"
-vt_hm_time_param: "Timestamp parameter"
-vt_hm_time_param_help: "Unix timestamp of the call; empty = no time check."
-vt_hm_skew: "Max clock skew (seconds)"
-vt_hm_required: "Required parameters"
-vt_hm_required_help: "One rule per line, name=value1|value2 (e.g. game=v0game, event=vote|checkin). All rules must match exactly."
-vt_hmac: "Signed callback"
-vt_hmac_help: "Enter this URL at the vote site as callback. The site appends its parameters (player id, game, event, timestamp, signature); players vote via the vote URL with {userId} in it."
-vt_error_hmac_secret: "The HMAC secret is required (max. 200 characters)."
-vt_error_hmac_param: "Parameter names may only contain letters, digits, underscore, dot and hyphen (max. 64)."
-vt_error_hmac_payload: "The payload template must contain the player id parameter, e.g. {player_id} (max. 255 characters)."
-vt_error_hmac_skew: "The clock skew must be between 0 and 86400 seconds."
-vt_error_hmac_rule: "Invalid required parameter rule: use name=value1|value2, one per line (max. 20, values up to 100 characters)."
-rgt_player_reports: "Player reports"
-rgt_login: "Admin login"
-rgt_logout: "Admin logout"
-rgt_quick_editor: "Quick editor (player and planet)"
-rgt_clear_cache: "Clear cache, clear log, migrations"
-rgt_stat_update: "Statistics update"
-rgt_autocomplete: "Name autocompletion"
+vt_verify_hmac: "Rappel signé (HMAC)"
+vt_hm_secret: "Secret HMAC"
+vt_hm_secret_help: "Le secret fourni par le site de vote. Laisser vide pour conserver celui enregistré."
+vt_hm_payload: "Modèle de charge utile"
+vt_hm_payload_help: "{name} est remplacé par le nom du paramètre de la requête. Il doit contenir le paramètre de l'ID du joueur. Par défaut : {player_id}|{game}|{event}|{timestamp}"
+vt_hm_algo: "Algorithme de hachage"
+vt_hm_sig_param: "Paramètre de signature"
+vt_hm_player_param: "Paramètre d'ID du joueur"
+vt_hm_time_param: "Paramètre d'horodatage"
+vt_hm_time_param_help: "Horodatage Unix de l'appel ; vide = pas de vérification temporelle."
+vt_hm_skew: "Décalage d'horloge max (secondes)"
+vt_hm_required: "Paramètres requis"
+vt_hm_required_help: "Une règle par ligne, name=value1|value2 (p. ex. game=v0game, event=vote|checkin). Toutes les règles doivent correspondre exactement."
+vt_hmac: "Rappel signé"
+vt_hmac_help: "Saisissez cette URL sur le site de vote comme URL de rappel. Le site y ajoute ses paramètres (ID du joueur, jeu, événement, horodatage, signature) ; les joueurs votent via l'URL de vote contenant {userId}."
+vt_error_hmac_secret: "Le secret HMAC est requis (max. 200 caractères)."
+vt_error_hmac_param: "Les noms de paramètres ne peuvent contenir que des lettres, des chiffres, le tiret bas, le point et le tiret (max. 64)."
+vt_error_hmac_payload: "Le modèle de charge utile doit contenir le paramètre d'ID du joueur, p. ex. {player_id} (max. 255 caractères)."
+vt_error_hmac_skew: "Le décalage d'horloge doit être compris entre 0 et 86400 secondes."
+vt_error_hmac_rule: "Règle de paramètre requis invalide : utiliser name=value1|value2, une par ligne (max. 20, valeurs jusqu'à 100 caractères)."
+rgt_player_reports: "Signalements de joueurs"
+rgt_login: "Connexion admin"
+rgt_logout: "Déconnexion admin"
+rgt_quick_editor: "Éditeur rapide (joueur et planète)"
+rgt_clear_cache: "Vider le cache, vider le journal, migrations"
+rgt_stat_update: "Mise à jour des statistiques"
+rgt_autocomplete: "Autocomplétion des noms"
 tkt_tab_tickets: "Tickets"
-tkt_tab_canned: "Canned replies"
-tkt_status_open: "Open"
-tkt_status_closed: "Closed"
-tkt_status_all: "All"
-tkt_assignee: "Assigned to"
-tkt_assignee_any: "Anyone"
-tkt_assignee_me: "Me"
-tkt_assignee_none: "Unassigned"
-tkt_unassigned: "unassigned"
-tkt_filter_apply: "Filter"
-tkt_age: "Waiting"
-tkt_claim: "Claim"
-tkt_release: "Release"
-tkt_assign_to: "Assign to"
-tkt_assign_submit: "Assign"
-tkt_internal_note: "Internal note"
-tkt_internal_badge: "Internal note (staff only)"
-tkt_internal_hint: "Only visible to staff, the player is not notified."
-tkt_canned_pick: "Canned reply"
-tkt_canned_title: "Title"
-tkt_canned_body: "Text"
-tkt_canned_lang: "Language"
-tkt_canned_lang_any: "any"
-tkt_canned_scope: "Universe"
-tkt_scope_global: "all"
-tkt_canned_global: "Available in every universe"
-tkt_canned_new: "New canned reply"
-tkt_canned_edit: "Edit canned reply"
-tkt_canned_save: "Save"
-tkt_canned_delete: "Delete canned reply"
-tkt_canned_confirm: "Delete this canned reply?"
-tkt_canned_none: "No canned replies yet."
-aud_title: "Audit log"
-aud_filter_admin: "Acting admin"
-aud_filter_target: "Target player"
+tkt_tab_canned: "Réponses préenregistrées"
+tkt_status_open: "Ouvert"
+tkt_status_closed: "Fermé"
+tkt_status_all: "Tous"
+tkt_assignee: "Assigné à"
+tkt_assignee_any: "Quiconque"
+tkt_assignee_me: "Moi"
+tkt_assignee_none: "Non assigné"
+tkt_unassigned: "non assigné"
+tkt_filter_apply: "Filtrer"
+tkt_age: "En attente"
+tkt_claim: "Prendre en charge"
+tkt_release: "Libérer"
+tkt_assign_to: "Assigner à"
+tkt_assign_submit: "Assigner"
+tkt_internal_note: "Note interne"
+tkt_internal_badge: "Note interne (staff uniquement)"
+tkt_internal_hint: "Visible uniquement par le staff, le joueur n'est pas notifié."
+tkt_canned_pick: "Réponse préenregistrée"
+tkt_canned_title: "Titre"
+tkt_canned_body: "Texte"
+tkt_canned_lang: "Langue"
+tkt_canned_lang_any: "toutes"
+tkt_canned_scope: "Univers"
+tkt_scope_global: "tous"
+tkt_canned_global: "Disponible dans tous les univers"
+tkt_canned_new: "Nouvelle réponse préenregistrée"
+tkt_canned_edit: "Modifier la réponse préenregistrée"
+tkt_canned_save: "Enregistrer"
+tkt_canned_delete: "Supprimer la réponse préenregistrée"
+tkt_canned_confirm: "Supprimer cette réponse préenregistrée ?"
+tkt_canned_none: "Aucune réponse préenregistrée pour l'instant."
+aud_title: "Journal d'audit"
+aud_filter_admin: "Admin agissant"
+aud_filter_target: "Joueur cible"
 aud_filter_action: "Action"
-aud_filter_hint: "ID or name"
-aud_filter_all: "All actions"
-aud_filter_submit: "Filter"
+aud_filter_hint: "ID ou nom"
+aud_filter_all: "Toutes les actions"
+aud_filter_submit: "Filtrer"
 aud_col_action: "Action"
-aud_col_target: "Player"
-aud_col_reason: "Reason"
-aud_col_details: "Details"
-aud_action_ban: "Player banned"
-aud_action_unban: "Player unbanned"
-aud_action_ban_account: "Account banned"
-aud_action_unban_account: "Account unbanned"
-aud_action_create_account: "Account created"
-aud_action_create_user: "Player created"
-aud_action_create_planet: "Planet created"
-aud_action_create_moon: "Moon created"
-aud_action_create_testdata: "Test data created"
-aud_action_delete_user: "Player deleted"
-aud_action_delete_planet: "Planet deleted"
-aud_action_mass_message: "Mass message sent"
-aud_action_fleet_recall: "Fleet recalled"
-aud_action_fleet_recall_all: "Fleet recalled (all attacks)"
-aud_action_fleet_lock: "Fleet event locked/unlocked"
-aud_action_fleet_unlock_all: "All fleet events unlocked"
-aud_action_universe_create: "Universe created"
-aud_action_universe_delete: "Universe deleted"
-aud_action_universe_reset: "Universe reset"
-aud_action_ticket_reply: "Ticket answered"
-aud_action_ticket_close: "Ticket closed"
-aud_action_account_swap: "Accounts swapped"
-ret_menu: "Data retention"
-ret_title: "Data retention"
-ret_intro: "How long personal data is kept. The daily cronjob removes or anonymises what is older than the period. 0 days switches the automatic purge of a class off. Periods are set in the server settings, category Data retention."
-ret_edit_settings: "Edit periods"
-ret_col_data: "Data"
-ret_col_purpose: "Purpose"
+aud_col_target: "Joueur"
+aud_col_reason: "Raison"
+aud_col_details: "Détails"
+aud_action_ban: "Joueur banni"
+aud_action_unban: "Joueur débanni"
+aud_action_ban_account: "Compte banni"
+aud_action_unban_account: "Compte débanni"
+aud_action_create_account: "Compte créé"
+aud_action_create_user: "Joueur créé"
+aud_action_create_planet: "Planète créée"
+aud_action_create_moon: "Lune créée"
+aud_action_create_testdata: "Données de test créées"
+aud_action_delete_user: "Joueur supprimé"
+aud_action_delete_planet: "Planète supprimée"
+aud_action_mass_message: "Message de masse envoyé"
+aud_action_fleet_recall: "Flotte rappelée"
+aud_action_fleet_recall_all: "Flotte rappelée (toutes les attaques)"
+aud_action_fleet_lock: "Événement de flotte verrouillé/déverrouillé"
+aud_action_fleet_unlock_all: "Tous les événements de flotte déverrouillés"
+aud_action_universe_create: "Univers créé"
+aud_action_universe_delete: "Univers supprimé"
+aud_action_universe_reset: "Univers réinitialisé"
+aud_action_ticket_reply: "Ticket répondu"
+aud_action_ticket_close: "Ticket fermé"
+aud_action_account_swap: "Comptes échangés"
+ret_menu: "Conservation des données"
+ret_title: "Conservation des données"
+ret_intro: "Durée de conservation des données personnelles. Le cronjob quotidien supprime ou anonymise ce qui est plus ancien que la période. 0 jour désactive la purge automatique d'une classe. Les périodes se définissent dans les paramètres du serveur, catégorie Conservation des données."
+ret_edit_settings: "Modifier les périodes"
+ret_col_data: "Données"
+ret_col_purpose: "Finalité"
 ret_col_action: "Action"
-ret_col_period: "Period"
-ret_col_setting: "Setting / job"
-ret_col_stored: "Rows stored"
-ret_col_due: "Due at next run"
-ret_action_delete: "Delete"
-ret_action_anonymise: "Anonymise"
-ret_off: "off"
-ret_days: "days"
-ret_fixed: "fixed in code"
-ret_cron_daily: "daily job"
-ret_cron_cleaner: "weekly cleaner"
-ret_days_left: "%d days left"
-ret_data_multi: "Multi-IP groups (IP, linked players)"
-ret_purpose_multi: "Detection of several accounts on one connection; deleted this long after the last activity (the IP itself is already cleared after one month)."
-ret_data_analytics: "Page log of tracked players"
-ret_purpose_analytics: "Investigation of a single account; the tracking switches itself off and the log is deleted after this period."
-ret_data_reviews_dismissed: "Abuse reviews, dismissed"
-ret_purpose_reviews_dismissed: "Human review queue of suspicious player pairs; dismissed cases are deleted this long after the decision."
-ret_data_reviews_confirmed: "Abuse reviews, confirmed or actioned"
-ret_purpose_reviews_confirmed: "Evidence of confirmed cases for appeals and repeat offences; deleted this long after the decision."
-ret_data_ip: "IP addresses on accounts and players"
-ret_purpose_ip: "Registration and last IP for security and multi-account checks; cleared once registration or last activity is older than the period."
-ret_data_log: "Admin action log"
-ret_purpose_log: "Accountability of staff actions; entries are deleted after the period."
-ret_data_bans: "Ban records"
-ret_purpose_bans: "History of sanctions for appeals and repeat offenders; deleted this long after the ban ended (permanent bans stay)."
-ret_data_devices: "Device links"
-ret_purpose_devices: "Hashed device ids to link accounts; deleted when not seen for 90 days (fixed)."
-ret_data_chat: "Chat messages"
-ret_purpose_chat: "In-game chat; older messages are deleted daily (fixed)."
-ret_data_votes: "Vote log"
-ret_purpose_votes: "Vote rewards and fraud checks including the voter IP; deleted after 90 days (fixed)."
-ret_data_fleets: "Fleet and phalanx logs"
-ret_purpose_fleets: "Abuse reports and support; deleted by the weekly cleaner after the setting del_oldstuff."
-ret_data_honor: "Honor fights"
-ret_purpose_honor: "Honor point limits per pair; deleted after 24 hours (fixed)."
-ret_data_msgs: "Player messages"
-ret_purpose_msgs: "In-game mail; deleted by the weekly cleaner after the setting message_delete_days (favorites stay)."
-se_retention: "Data retention"
-se_retention_info: "How long the fair-play tools keep personal data. 0 switches the automatic purge of that class off. The overview is under System, Data retention."
-se_ret_multi_days: "Multi-IP groups (days after last activity)"
-se_ret_multi_days_info: "Rows of the multi-IP tables whose last activity is older are deleted daily. Default 90."
-se_ret_analytics_days: "Page log of tracked players (days)"
-se_ret_analytics_days_info: "Tracking switches itself off this many days after it was enabled and the recorded visits are deleted. Default 30."
-se_ret_reviews_dismissed_days: "Abuse reviews, dismissed (days)"
-se_ret_reviews_dismissed_days_info: "Dismissed reviews are deleted this many days after the decision. Default 90."
-se_ret_reviews_confirmed_days: "Abuse reviews, confirmed or actioned (days)"
-se_ret_reviews_confirmed_days_info: "Confirmed and actioned reviews are deleted this many days after the decision. Default 365."
-se_ret_ip_days: "IP addresses of accounts and players (days)"
-se_ret_ip_days_info: "The registration IP and the last IP are cleared when the registration or the last activity is older. Default 90."
-se_ret_log_days: "Admin action log (days)"
-se_ret_log_days_info: "Log entries older than this are deleted. Default 730."
-se_ret_bans_days: "Ban records (days after the ban ended)"
-se_ret_bans_days_info: "Records of ended bans are deleted this many days after they ended. Permanent bans stay. Default 365."
-unv_account_overview: "Account overview (all universes)"
-unv_account_search_intro: "Find an account by account name, e-mail address, player name or #account id and see its players in every universe."
-unv_account_search: "Account name, e-mail, player or #id"
-unv_account_results: "Matching accounts"
+ret_col_period: "Période"
+ret_col_setting: "Paramètre / tâche"
+ret_col_stored: "Lignes stockées"
+ret_col_due: "À traiter à la prochaine exécution"
+ret_action_delete: "Supprimer"
+ret_action_anonymise: "Anonymiser"
+ret_off: "désactivé"
+ret_days: "jours"
+ret_fixed: "fixe dans le code"
+ret_cron_daily: "tâche quotidienne"
+ret_cron_cleaner: "nettoyage hebdomadaire"
+ret_days_left: "%d jours restants"
+ret_data_multi: "Groupes multi-IP (IP, joueurs liés)"
+ret_purpose_multi: "Détection de plusieurs comptes sur une même connexion ; supprimé ce délai après la dernière activité (l'IP elle-même est déjà effacée après un mois)."
+ret_data_analytics: "Journal de pages des joueurs suivis"
+ret_purpose_analytics: "Investigation d'un compte ; le suivi se désactive de lui-même et le journal est supprimé après cette période."
+ret_data_reviews_dismissed: "Révisions d'abus, rejetées"
+ret_purpose_reviews_dismissed: "File de révision humaine des paires de joueurs suspectes ; les cas rejetés sont supprimés ce délai après la décision."
+ret_data_reviews_confirmed: "Révisions d'abus, confirmées ou traitées"
+ret_purpose_reviews_confirmed: "Éléments des cas confirmés pour les recours et les récidives ; supprimés ce délai après la décision."
+ret_data_ip: "Adresses IP des comptes et joueurs"
+ret_purpose_ip: "IP d'inscription et dernière IP pour la sécurité et les contrôles multi-comptes ; effacées lorsque l'inscription ou la dernière activité est plus ancienne que la période."
+ret_data_log: "Journal des actions d'administration"
+ret_purpose_log: "Traçabilité des actions du staff ; les entrées sont supprimées après la période."
+ret_data_bans: "Historique des bannissements"
+ret_purpose_bans: "Historique des sanctions pour les recours et les récidivistes ; supprimé ce délai après la fin du bannissement (les bannissements permanents restent)."
+ret_data_devices: "Liaisons d'appareils"
+ret_purpose_devices: "Empreintes d'identifiants d'appareils pour lier les comptes ; supprimées si non observées pendant 90 jours (fixe)."
+ret_data_chat: "Messages du chat"
+ret_purpose_chat: "Chat en jeu ; les messages plus anciens sont supprimés quotidiennement (fixe)."
+ret_data_votes: "Journal des votes"
+ret_purpose_votes: "Récompenses de vote et contrôles anti-fraude incluant l'IP du votant ; supprimé après 90 jours (fixe)."
+ret_data_fleets: "Journaux de flottes et de phalanges"
+ret_purpose_fleets: "Signalements d'abus et support ; supprimés par le nettoyage hebdomadaire après le paramètre del_oldstuff."
+ret_data_honor: "Combats d'honneur"
+ret_purpose_honor: "Limites de points d'honneur par paire ; supprimées après 24 heures (fixe)."
+ret_data_msgs: "Messages des joueurs"
+ret_purpose_msgs: "Messagerie en jeu ; supprimée par le nettoyage hebdomadaire après le paramètre message_delete_days (les favoris restent)."
+se_retention: "Conservation des données"
+se_retention_info: "Durée de conservation des données personnelles par les outils de fair-play. 0 désactive la purge automatique de cette classe. Vue d'ensemble sous Système, Conservation des données."
+se_ret_multi_days: "Groupes multi-IP (jours après la dernière activité)"
+se_ret_multi_days_info: "Les lignes des tables multi-IP dont la dernière activité est plus ancienne sont supprimées quotidiennement. Par défaut 90."
+se_ret_analytics_days: "Journal de pages des joueurs suivis (jours)"
+se_ret_analytics_days_info: "Le suivi se désactive de lui-même après ce nombre de jours et les visites enregistrées sont supprimées. Par défaut 30."
+se_ret_reviews_dismissed_days: "Révisions d'abus, rejetées (jours)"
+se_ret_reviews_dismissed_days_info: "Les révisions rejetées sont supprimées ce nombre de jours après la décision. Par défaut 90."
+se_ret_reviews_confirmed_days: "Révisions d'abus, confirmées ou traitées (jours)"
+se_ret_reviews_confirmed_days_info: "Les révisions confirmées et traitées sont supprimées ce nombre de jours après la décision. Par défaut 365."
+se_ret_ip_days: "Adresses IP des comptes et joueurs (jours)"
+se_ret_ip_days_info: "L'IP d'inscription et la dernière IP sont effacées lorsque l'inscription ou la dernière activité est plus ancienne. Par défaut 90."
+se_ret_log_days: "Journal des actions d'administration (jours)"
+se_ret_log_days_info: "Les entrées de journal plus anciennes sont supprimées. Par défaut 730."
+se_ret_bans_days: "Historique des bannissements (jours après la fin du bannissement)"
+se_ret_bans_days_info: "Les enregistrements de bannissements terminés sont supprimés ce nombre de jours après leur fin. Les bannissements permanents restent. Par défaut 365."
+unv_account_overview: "Vue d'ensemble des comptes (tous les univers)"
+unv_account_search_intro: "Trouver un compte par nom de compte, adresse e-mail, nom de joueur ou #id de compte et voir ses joueurs dans chaque univers."
+unv_account_search: "Nom du compte, e-mail, joueur ou #id"
+unv_account_results: "Comptes correspondants"
 unv_account_email: "E-mail"
-unv_account_open: "Open"
-unv_account_none: "No account found."
-unv_account_last_login: "Last login"
-unv_account_players: "Players of this account"
-unv_account_open_player: "Account data"
-unv_account_no_players: "This account has no players you may see."
-unv_account_all_universes: "All universes"
-unv_account_unknown: "Account not found."
-unv_health_title: "Universe health"
-unv_health_hint: "Highlighted: strongly off the 7-day median of the daily snapshots"
-unv_health_online: "Online now"
-unv_health_active24: "Active 24 h"
-unv_health_active7: "Active 7 d"
-unv_health_reg24: "Registrations 24 h"
-unv_health_reg7: "Registrations 7 d"
-unv_health_tickets: "Open tickets"
-unv_health_reviews: "Open reviews"
-unv_health_fleets: "Fleets in flight"
-unv_health_cron_lag: "Cron lag"
-unv_health_closed: "closed"
-unv_health_deviates: "Deviates strongly from the 7-day median"
-unv_sched_menu: "Scheduled announcements"
-unv_sched_title: "Scheduled announcements and maintenance"
-unv_sched_now: "Server time"
+unv_account_open: "Ouvrir"
+unv_account_none: "Aucun compte trouvé."
+unv_account_last_login: "Dernière connexion"
+unv_account_players: "Joueurs de ce compte"
+unv_account_open_player: "Données du compte"
+unv_account_no_players: "Ce compte n'a aucun joueur que vous pouvez voir."
+unv_account_all_universes: "Tous les univers"
+unv_account_unknown: "Compte introuvable."
+unv_health_title: "Santé de l'univers"
+unv_health_hint: "En surbrillance : nettement éloigné de la médiane sur 7 jours des instantanés quotidiens"
+unv_health_online: "En ligne maintenant"
+unv_health_active24: "Actifs 24 h"
+unv_health_active7: "Actifs 7 j"
+unv_health_reg24: "Inscriptions 24 h"
+unv_health_reg7: "Inscriptions 7 j"
+unv_health_tickets: "Tickets ouverts"
+unv_health_reviews: "Révisions ouvertes"
+unv_health_fleets: "Flottes en vol"
+unv_health_cron_lag: "Retard du cron"
+unv_health_closed: "fermé"
+unv_health_deviates: "S'écarte nettement de la médiane sur 7 jours"
+unv_sched_menu: "Annonces planifiées"
+unv_sched_title: "Annonces planifiées et maintenance"
+unv_sched_now: "Heure du serveur"
 unv_sched_type: "Type"
-unv_sched_text: "Subject / title"
-unv_sched_universes: "Universes"
-unv_sched_universes_hint: "None selected means all universes."
-unv_sched_start: "Start"
-unv_sched_end: "End"
-unv_sched_status: "Status"
-unv_sched_by: "Created by"
-unv_sched_cancel: "Cancel"
-unv_sched_confirm_cancel: "Cancel this entry? An active maintenance window ends now and the universe status is restored."
-unv_sched_empty: "Nothing scheduled."
-unv_sched_created: "Scheduled."
-unv_sched_cancelled: "Cancelled."
-unv_sched_invalid: "Not saved: check that the start lies in the future, the maintenance end lies after its start and the texts are filled in."
-unv_sched_all_universes: "All universes"
+unv_sched_text: "Sujet / titre"
+unv_sched_universes: "Univers"
+unv_sched_universes_hint: "Aucun sélectionné signifie tous les univers."
+unv_sched_start: "Début"
+unv_sched_end: "Fin"
+unv_sched_status: "Statut"
+unv_sched_by: "Créé par"
+unv_sched_cancel: "Annuler"
+unv_sched_confirm_cancel: "Annuler cette entrée ? Une fenêtre de maintenance active se termine maintenant et le statut de l'univers est restauré."
+unv_sched_empty: "Rien de planifié."
+unv_sched_created: "Planifié."
+unv_sched_cancelled: "Annulé."
+unv_sched_invalid: "Non enregistré : vérifiez que le début est dans le futur, que la fin de la maintenance est après son début et que les textes sont remplis."
+unv_sched_all_universes: "Tous les univers"
 unv_sched_type_message: "Message"
-unv_sched_type_news: "News"
+unv_sched_type_news: "Actualité"
 unv_sched_type_maintenance: "Maintenance"
-unv_sched_status_pending: "Pending"
+unv_sched_status_pending: "En attente"
 unv_sched_status_active: "Active"
-unv_sched_status_done: "Done"
-unv_sched_status_cancelled: "Cancelled"
-unv_sched_new_message: "Schedule an in-game message"
-unv_sched_new_news: "Schedule a news item"
-unv_sched_new_maintenance: "Schedule a maintenance window"
-unv_sched_create: "Schedule"
-unv_sched_publish_at: "Publish at"
-unv_sched_news_title: "Title"
-unv_sched_news_summary: "Summary"
-unv_sched_news_global: "News are global: the universe selection does not apply."
-unv_sched_lead: "Banner lead time (minutes)"
-unv_sched_reason: "Reason shown to players"
-unv_sched_maintenance_hint: "From the start the universe is closed for players; at the end its previous status is restored. Players see a countdown banner during the lead time. The cronjob checks every 5 minutes."
+unv_sched_status_done: "Terminé"
+unv_sched_status_cancelled: "Annulé"
+unv_sched_new_message: "Planifier un message en jeu"
+unv_sched_new_news: "Planifier une actualité"
+unv_sched_new_maintenance: "Planifier une fenêtre de maintenance"
+unv_sched_create: "Planifier"
+unv_sched_publish_at: "Publier à"
+unv_sched_news_title: "Titre"
+unv_sched_news_summary: "Résumé"
+unv_sched_news_global: "Les actualités sont globales : la sélection des univers ne s'applique pas."
+unv_sched_lead: "Délai d'affichage de la bannière (minutes)"
+unv_sched_reason: "Raison affichée aux joueurs"
+unv_sched_maintenance_hint: "Dès le début, l'univers est fermé aux joueurs ; à la fin, son statut précédent est restauré. Les joueurs voient une bannière de compte à rebours pendant le délai. Le cronjob vérifie toutes les 5 minutes."
 unv_cfg_global: "global"
-unv_cfg_global_hint: "Applies to all universes"
-unv_cfg_universe: "per universe"
-unv_cfg_universe_hint: "Applies to the selected universe only"
-unv_cfg_others: "Other universes with non-default values in this section:"
-unv_cfg_changed: "changed"
-unv_cfg_default: "Default: %s"
-aud_action_schedule_create: "Announcement scheduled"
-aud_action_schedule_cancel: "Announcement cancelled"
-aud_action_schedule_execute: "Announcement executed"
-sig_push: "Crash fleet / debris push"
-sig_push_info: "Fights of the last %s days (fixed window) between the same attacker and victim, from the fight log. Crash fleet: the victim lost at least %s metal+crystal and the attacker at most %s of that, at least %s times. Moon shot: a fleet of at most %s ships made at least %s debris, at least that often (a moon chance for the victim). Recycled = fights whose debris field was harvested within 48 hours by the attacker or a linked account. Only fights since this feature was installed are known. Evidence only, nothing happens automatically."
-sig_victim: "Victim"
-sig_attacker: "Attacker"
-sig_fights: "Fights"
-sig_crash: "Crash fleets"
-sig_moonshots: "Moon shots"
-sig_victim_lost: "Victim lost"
-sig_attacker_lost: "Attacker lost"
-sig_recycled: "Recycled"
-sig_young: "Young account feeds old"
-sig_young_info: "Voluntary outflow (transports, holds, transfers, market) of the last %s days from an account registered at most %s days ago to one account that registered at least %s days earlier. Listed from %s metal units and %s of what the young account produced (outflow plus what it spent, 1000 per statistics point)."
-sig_giver_age: "Giver age (days)"
-sig_receiver_age: "Receiver age (days)"
-sig_share: "Share"
-sig_chains: "Relay chains (two hops)"
-sig_chains_info: "Chains A to B to C of the last %s days: both legs are one-sided voluntary flows (transports, holds, transfers, market) of at least %s metal units and B passes on at least %s of what it got. ACS and depot show how often the three flew in the same ACS group or had a fleet supplied by an alliance depot (a hold longer than a plain hold allows)."
-sig_chain: "Chain"
-sig_leg_ab: "A to B"
-sig_leg_bc: "B to C"
-sig_acs: "Joint ACS"
-sig_depot: "Depot supplies"
-sig_volume: "Market volume per pair"
-sig_volume_info: "Value traded between the same two players over all market offer types (resource and fleet offers) in the last %s days, from %s metal units. Catches many fair-looking trades that add up to a push."
-sig_hosting: "Shared VPN/hosting IP"
-sig_link_hosting: "VPN/hosting range (weak)"
-sig_link_hosting_info: "The shared address lies in a configured VPN / hosting range, so it only counts as weak evidence."
-se_sig_hosting_ranges: "VPN / hosting IP ranges (abuse review)"
-se_sig_hosting_ranges_info: "Optional offline list of VPN, hosting or CGNAT address ranges, one CIDR per line (IPv4 or IPv6, # starts a comment). A shared IP inside these ranges counts much less in the abuse review score. No external lookups are made."
+unv_cfg_global_hint: "S'applique à tous les univers"
+unv_cfg_universe: "par univers"
+unv_cfg_universe_hint: "S'applique uniquement à l'univers sélectionné"
+unv_cfg_others: "Autres univers ayant des valeurs non par défaut dans cette section :"
+unv_cfg_changed: "modifié"
+unv_cfg_default: "Par défaut : %s"
+aud_action_schedule_create: "Annonce planifiée"
+aud_action_schedule_cancel: "Annonce annulée"
+aud_action_schedule_execute: "Annonce exécutée"
+sig_push: "Flotte écrasée / push de débris"
+sig_push_info: "Combats des %s derniers jours (fenêtre fixe) entre le même attaquant et la même victime, d'après le journal des combats. Flotte écrasée : la victime a perdu au moins %s de métal+cristal et l'attaquant au plus %s de cela, au moins %s fois. Tir de lune : une flotte d'au plus %s vaisseaux a produit au moins %s de débris, au moins aussi souvent (une chance de lune pour la victime). Recylé = combats dont le champ de débris a été récolté dans les 48 heures par l'attaquant ou un compte lié. Seuls les combats depuis l'installation de cette fonctionnalité sont connus. Preuve uniquement, rien ne se passe automatiquement."
+sig_victim: "Victime"
+sig_attacker: "Attaquant"
+sig_fights: "Combats"
+sig_crash: "Flottes écrasées"
+sig_moonshots: "Tirs de lune"
+sig_victim_lost: "Pertes de la victime"
+sig_attacker_lost: "Pertes de l'attaquant"
+sig_recycled: "Recyclé"
+sig_young: "Compte jeune qui alimente un ancien"
+sig_young_info: "Sortie volontaire (transports, prises, transferts, marché) des %s derniers jours d'un compte inscrit depuis au plus %s jours vers un compte inscrit au moins %s jours plus tôt. Listé à partir de %s unités de métal et de %s de ce que le compte jeune a produit (sortie plus ce qu'il a dépensé, 1000 par point de statistique)."
+sig_giver_age: "Âge du donneur (jours)"
+sig_receiver_age: "Âge du receveur (jours)"
+sig_share: "Part"
+sig_chains: "Chaînes de relais (deux sauts)"
+sig_chains_info: "Chaînes A vers B vers C des %s derniers jours : les deux segments sont des flux volontaires unilatéraux (transports, prises, transferts, marché) d'au moins %s unités de métal et B transmet au moins %s de ce qu'il a reçu. ACS et dépôt indiquent combien de fois les trois ont volé dans le même groupe ACS ou ont eu une flotte ravitaillée par un dépôt d'alliance (une prise plus longue que ne le permet une simple prise)."
+sig_chain: "Chaîne"
+sig_leg_ab: "A vers B"
+sig_leg_bc: "B vers C"
+sig_acs: "ACS conjoint"
+sig_depot: "Ravitaillements par dépôt"
+sig_volume: "Volume de marché par paire"
+sig_volume_info: "Valeur échangée entre les deux mêmes joueurs sur tous les types d'offres du marché (offres de ressources et de flottes) des %s derniers jours, à partir de %s unités de métal. Repère de nombreux échanges d'apparence loyale qui totalisent un push."
+sig_hosting: "IP partagée VPN/hébergement"
+sig_link_hosting: "Plage VPN/hébergement (faible)"
+sig_link_hosting_info: "L'adresse partagée se trouve dans une plage VPN / hébergement configurée, elle ne compte donc que comme preuve faible."
+se_sig_hosting_ranges: "Plages d'IP VPN / hébergement (révision des abus)"
+se_sig_hosting_ranges_info: "Liste hors ligne facultative de plages d'adresses VPN, d'hébergement ou CGNAT, un CIDR par ligne (IPv4 ou IPv6, # commence un commentaire). Une IP partagée dans ces plages compte beaucoup moins dans le score de révision des abus. Aucune recherche externe n'est effectuée."
 san_form_title: "Sanction"
-san_strikes: "Strikes"
-san_running_ban: "Running ban"
+san_strikes: "Avertissements"
+san_running_ban: "Bannissement en cours"
 san_type: "Type"
-san_category: "Category"
-san_category_help: "Choosing a category inserts its default text into the public reason (only while the field is empty or still holds the previous default text)."
-san_public_reason: "Public reason"
-san_public_reason_help: "The player sees this text in the notice, on the ban screen and in the ban list."
-san_internal_note: "Internal note"
-san_internal_note_help: "Only visible to staff, never shown to the player or exported."
-san_duration: "End"
-san_duration_help: "Permanent, or the duration below. Warnings have no end. A new ban is added to a still running ban (extension)."
-san_all_universes: "Universes"
-san_all_universes_label: "Ban the account and its players in all universes"
-san_all_universes_help: "Unchecked: only the account's players in the current universe are banned."
-san_issue: "Issue sanction"
-san_history: "Sanction history"
-san_history_empty: "No sanctions yet."
-san_col_note: "Internal note"
-san_col_author: "By"
-san_col_state: "State"
+san_category: "Catégorie"
+san_category_help: "Choisir une catégorie insère son texte par défaut dans la raison publique (uniquement tant que le champ est vide ou contient encore le texte par défaut précédent)."
+san_public_reason: "Raison publique"
+san_public_reason_help: "Le joueur voit ce texte dans la notification, sur l'écran de bannissement et dans la liste des bannissements."
+san_internal_note: "Note interne"
+san_internal_note_help: "Visible uniquement par le staff, jamais montré au joueur ni exporté."
+san_duration: "Fin"
+san_duration_help: "Permanent, ou la durée ci-dessous. Les avertissements n'ont pas de fin. Un nouveau bannissement s'ajoute à un bannissement en cours (prolongation)."
+san_all_universes: "Univers"
+san_all_universes_label: "Bannir le compte et ses joueurs dans tous les univers"
+san_all_universes_help: "Décoché : seuls les joueurs du compte dans l'univers actuel sont bannis."
+san_issue: "Prononcer une sanction"
+san_history: "Historique des sanctions"
+san_history_empty: "Aucune sanction pour l'instant."
+san_col_note: "Note interne"
+san_col_author: "Par"
+san_col_state: "État"
 san_col_id: "ID"
-san_col_name: "Name"
-san_state_running: "Running"
-san_state_ended: "Ended"
-san_state_lifted: "Lifted"
-san_appeal_ticket: "Appeal"
-san_search_title: "Search"
-san_search_player: "Player name or ID"
-san_search_account: "Account name or ID"
-san_search_button: "Search"
-san_search_none: "Nobody found."
+san_col_name: "Nom"
+san_state_running: "En cours"
+san_state_ended: "Terminé"
+san_state_lifted: "Levée"
+san_appeal_ticket: "Recours"
+san_search_title: "Recherche"
+san_search_player: "Nom ou ID du joueur"
+san_search_account: "Nom ou ID du compte"
+san_search_button: "Rechercher"
+san_search_none: "Aucune personne trouvée."
 san_open_form: "Sanction"
-san_none_banned: "Nobody is banned."
-san_issued: "%s issued: %s"
-san_error_duration: "Enter a duration or choose permanent."
-san_tpl_pushing: "You transferred resources or fleets to other accounts in a way that gives an unfair advantage (pushing)."
-san_tpl_multi: "Playing several accounts that interact with each other is not allowed (multi-accounting)."
-san_tpl_bashing: "You attacked the same player too often within a short time (bashing)."
-san_tpl_bug_abuse: "You exploited a bug in the game. Bugs must be reported, not used."
-san_tpl_insult: "Insulting other players is not tolerated."
-san_tpl_cheating: "You used unauthorized tools or methods to gain an advantage."
-san_tpl_other: "You violated the game rules."
-aud_action_sanction_warn: "Warning issued"
-aud_action_sanction_restrict: "Restriction issued"
-aud_action_sanction_lift: "Sanction lifted"
-pip_same_connection: "Same connection"
-pip_same_network: "Same network"
-pip_other: "Other connection"
-pip_hosting: "VPN/hosting"
-case_menu: "Player case file"
-case_open: "Case file"
-case_search_title: "Find a player"
-case_search_hint: "Player name or #id"
-case_search_results: "Players"
-case_search_none: "No player found."
-case_search_capped: "Only the first %s players are listed, narrow the search."
-case_last_active: "Last active"
-case_tabs: "Case file sections"
-case_tab_overview: "Overview"
+san_none_banned: "Personne n'est banni."
+san_issued: "%s prononcé : %s"
+san_error_duration: "Saisissez une durée ou choisissez permanent."
+san_tpl_pushing: "Vous avez transféré des ressources ou des flottes vers d'autres comptes d'une manière donnant un avantage déloyal (pushing)."
+san_tpl_multi: "Jouer plusieurs comptes qui interagissent entre eux est interdit (multi-comptes)."
+san_tpl_bashing: "Vous avez attaqué le même joueur trop souvent en peu de temps (bashing)."
+san_tpl_bug_abuse: "Vous avez exploité un bug du jeu. Les bugs doivent être signalés, pas utilisés."
+san_tpl_insult: "Insulter d'autres joueurs n'est pas toléré."
+san_tpl_cheating: "Vous avez utilisé des outils ou méthodes non autorisés pour obtenir un avantage."
+san_tpl_other: "Vous avez enfreint les règles du jeu."
+aud_action_sanction_warn: "Avertissement prononcé"
+aud_action_sanction_restrict: "Restriction prononcée"
+aud_action_sanction_lift: "Sanction levée"
+pip_same_connection: "Même connexion"
+pip_same_network: "Même réseau"
+pip_other: "Autre connexion"
+pip_hosting: "VPN/hébergement"
+case_menu: "Dossier de joueur"
+case_open: "Dossier"
+case_search_title: "Trouver un joueur"
+case_search_hint: "Nom du joueur ou #id"
+case_search_results: "Joueurs"
+case_search_none: "Aucun joueur trouvé."
+case_search_capped: "Seuls les %s premiers joueurs sont listés, affinez la recherche."
+case_last_active: "Dernière activité"
+case_tabs: "Sections du dossier"
+case_tab_overview: "Vue d'ensemble"
 case_tab_sanctions: "Sanctions"
-case_tab_notes: "Staff notes"
-case_tab_tickets: "Tickets and reports"
-case_tab_economy: "Economy"
-case_tab_audit: "Audit trail"
-case_open_reviews: "Open reviews"
-case_universe: "Universe"
-case_registered: "Registered"
-case_linked: "Linked accounts"
-case_linked_none: "No linked accounts found."
-case_link_reason: "Reason"
-case_link_connection: "same connection"
-case_link_network: "same network (weaker)"
-case_note_add: "Add a staff note"
-case_note_text: "Note (internal, never shown to the player)"
-case_note_ref: "Refers to"
-case_ref_none: "Nothing"
-case_ref_review: "Abuse review"
+case_tab_notes: "Notes du staff"
+case_tab_tickets: "Tickets et signalements"
+case_tab_economy: "Économie"
+case_tab_audit: "Piste d'audit"
+case_open_reviews: "Révisions ouvertes"
+case_universe: "Univers"
+case_registered: "Inscrit le"
+case_linked: "Comptes liés"
+case_linked_none: "Aucun compte lié trouvé."
+case_link_reason: "Raison"
+case_link_connection: "même connexion"
+case_link_network: "même réseau (plus faible)"
+case_note_add: "Ajouter une note du staff"
+case_note_text: "Note (interne, jamais montrée au joueur)"
+case_note_ref: "Se rapporte à"
+case_ref_none: "Rien"
+case_ref_review: "Révision d'abus"
 case_ref_ticket: "Ticket"
 case_ref_sanction: "Sanction"
-case_ref_report: "Report"
-case_note_ref_id: "Reference id"
-case_note_save: "Add note"
-case_note_help: "Notes cannot be changed after the fact: the author may correct a note for %s minutes, only admins can delete one (and that is logged)."
-case_note_edited: "edited"
-case_note_edit: "Save correction"
-case_note_delete_confirm: "Delete this note? The deletion is logged."
-case_note_none: "No staff notes yet."
-case_more: "More"
+case_ref_report: "Signalement"
+case_note_ref_id: "ID de référence"
+case_note_save: "Ajouter la note"
+case_note_help: "Les notes ne peuvent pas être modifiées après coup : l'auteur peut corriger une note pendant %s minutes, seuls les admins peuvent en supprimer une (et cela est journalisé)."
+case_note_edited: "modifiée"
+case_note_edit: "Enregistrer la correction"
+case_note_delete_confirm: "Supprimer cette note ? La suppression est journalisée."
+case_note_none: "Aucune note du staff pour l'instant."
+case_more: "Plus"
 case_tickets: "Tickets"
-case_tickets_none: "No tickets."
-case_last_activity: "Last activity"
-case_player_reports: "Player reports"
-case_report_comment: "Report"
-case_report_info: "Details"
-case_reports_none: "Nothing reported."
-case_chat_reports: "Chat reports"
-case_chat_role: "Role"
+case_tickets_none: "Aucun ticket."
+case_last_activity: "Dernière activité"
+case_player_reports: "Signalements de joueurs"
+case_report_comment: "Signalement"
+case_report_info: "Détails"
+case_reports_none: "Aucun signalement."
+case_chat_reports: "Signalements du chat"
+case_chat_role: "Rôle"
 case_chat_message: "Message"
-case_chat_reason: "Reason"
-case_chat_about: "about this player"
-case_chat_by: "filed by this player, message by"
-case_economy_info: "Only pairs, flows and clusters that involve this player (abuse report, top rows of the window)."
-case_economy_other: "Fair-play signals"
+case_chat_reason: "Raison"
+case_chat_about: "au sujet de ce joueur"
+case_chat_by: "déposé par ce joueur, message de"
+case_economy_info: "Uniquement les paires, flux et clusters impliquant ce joueur (rapport d'abus, premières lignes de la fenêtre)."
+case_economy_other: "Signaux de fair-play"
 case_economy_kind: "Signal"
-case_economy_push: "Crash fights / debris push"
-case_economy_volume: "High volume"
-case_economy_recall: "Late recall"
-case_economy_cluster: "Trade cluster"
-aud_action_note_delete: "Staff note deleted"
-tim_handover: "Handover pattern"
-tim_handover_info: "Pairs already in the abuse report or the review queue: over the last %s days (5-minute activity slots only, no requests) the two accounts are almost never active in the same slot, but one becomes active within %s minutes after the other stopped, at least %s times and in at least %s of the sessions of the less active account. Shown from an overlap of at most %s. Evidence only, nothing happens automatically."
-tim_col_handovers: "Handovers"
-tim_col_overlap: "Same-slot overlap"
+case_economy_push: "Combats écrasés / push de débris"
+case_economy_volume: "Volume élevé"
+case_economy_recall: "Rappel tardif"
+case_economy_cluster: "Cluster de commerce"
+aud_action_note_delete: "Note du staff supprimée"
+tim_handover: "Schéma de passation"
+tim_handover_info: "Paires déjà dans le rapport d'abus ou la file de révision : sur les %s derniers jours (créneaux d'activité de 5 minutes uniquement, aucune requête), les deux comptes ne sont presque jamais actifs dans le même créneau, mais l'un devient actif dans les %s minutes après l'arrêt de l'autre, au moins %s fois et dans au moins %s des sessions du compte le moins actif. Affiché à partir d'un chevauchement d'au plus %s. Preuve uniquement, rien ne se passe automatiquement."
+tim_col_handovers: "Passations"
+tim_col_overlap: "Chevauchement même créneau"
 tim_col_sessions: "Sessions (A / B)"
-tim_regularity: "Inhuman regularity (single players)"
-tim_regularity_info: "Daily aggregates of the intervals between build, research, shipyard and fleet actions of the last %s days (no single requests are stored). A day counts from %s intervals when the coefficient of variation is at most %s, or at least %s of the intervals are below 1.5 s, or the continuous activity streak lasts at least %s hours. Listed from %s such days. Evidence only, nothing happens automatically."
-tim_col_days: "Days"
-tim_col_actions: "Intervals"
-tim_col_cv: "Lowest CV"
-tim_col_fast: "Max. fast share"
-tim_col_streak: "Longest streak (h)"
-se_tim_buckets: "Activity slots (fair play)"
-se_tim_buckets_info: "Stores which 5-minute slots a player was active in (no requests, no IP) for the handover signal of the abuse review. Deleted after the retention period. Default on."
-se_tim_timing: "Action timing aggregates (fair play)"
-se_tim_timing_info: "Stores per player and day only the mean, spread and share of fast intervals between build, research, shipyard and fleet actions, for the regularity signal of the abuse review. Deleted after the retention period. Default on."
-ret_data_activity: "Activity slots (5-minute buckets)"
-ret_purpose_activity: "Handover signal of the abuse review (two accounts that take turns); only the slot a player was active in is kept, deleted after the period."
-ret_data_timing: "Action timing aggregates"
-ret_purpose_timing: "Regularity signal of the abuse review; one row of aggregates per player and day, no single requests, deleted after the period."
-se_ret_activity_days: "Activity slots (days)"
-se_ret_activity_days_info: "Activity slots older than this are deleted daily. Default 30."
-se_ret_timing_days: "Action timing aggregates (days)"
-se_ret_timing_days_info: "Daily timing aggregates older than this are deleted. Default 30."
-acc_error_target: "Unknown player or data type."
-acc_error_reason: "Enter a reason of at least 10 characters or pick a review, ticket or sanction of this player."
-acc_error_reference: "That review, ticket or sanction does not belong to this player (or is closed)."
-acc_player: "Player"
-acc_player_id: "Player ID"
-acc_reason: "Reason"
-acc_reason_placeholder: "Why do you need this data? (min. 10 characters)"
-acc_reference: "Or reference"
-acc_reference_id: "Reference ID"
-acc_ref_none: "No reference"
-acc_ref_review: "Open review"
-acc_ref_ticket: "Open ticket"
+tim_regularity: "Régularité inhumaine (joueurs seuls)"
+tim_regularity_info: "Agrégats quotidiens des intervalles entre actions de construction, de recherche, de chantier naval et de flotte des %s derniers jours (aucune requête individuelle n'est stockée). Un jour compte à partir de %s intervalles lorsque le coefficient de variation est d'au plus %s, ou qu'au moins %s des intervalles sont inférieurs à 1,5 s, ou que la série d'activité continue dure au moins %s heures. Listé à partir de %s jours de ce type. Preuve uniquement, rien ne se passe automatiquement."
+tim_col_days: "Jours"
+tim_col_actions: "Intervalles"
+tim_col_cv: "CV le plus bas"
+tim_col_fast: "Part rapide max."
+tim_col_streak: "Plus longue série (h)"
+se_tim_buckets: "Créneaux d'activité (fair-play)"
+se_tim_buckets_info: "Stocke les créneaux de 5 minutes pendant lesquels un joueur a été actif (aucune requête, aucune IP) pour le signal de passation de la révision des abus. Supprimé après la période de conservation. Activé par défaut."
+se_tim_timing: "Agrégats de mesures d'actions (fair-play)"
+se_tim_timing_info: "Stocke par joueur et par jour uniquement la moyenne, l'écart et la part des intervalles rapides entre actions de construction, de recherche, de chantier naval et de flotte, pour le signal de régularité de la révision des abus. Supprimé après la période de conservation. Activé par défaut."
+ret_data_activity: "Créneaux d'activité (tranches de 5 minutes)"
+ret_purpose_activity: "Signal de passation de la révision des abus (deux comptes qui agissent à tour de rôle) ; seul le créneau pendant lequel un joueur était actif est conservé, supprimé après la période."
+ret_data_timing: "Agrégats de mesures d'actions"
+ret_purpose_timing: "Signal de régularité de la révision des abus ; une ligne d'agrégats par joueur et par jour, aucune requête individuelle, supprimé après la période."
+se_ret_activity_days: "Créneaux d'activité (jours)"
+se_ret_activity_days_info: "Les créneaux d'activité plus anciens sont supprimés quotidiennement. Par défaut 30."
+se_ret_timing_days: "Agrégats de mesures d'actions (jours)"
+se_ret_timing_days_info: "Les agrégats quotidiens de mesures plus anciens sont supprimés. Par défaut 30."
+acc_error_target: "Joueur ou type de données inconnu."
+acc_error_reason: "Saisissez une raison d'au moins 10 caractères ou choisissez une révision, un ticket ou une sanction de ce joueur."
+acc_error_reference: "Cette révision, ce ticket ou cette sanction n'appartient pas à ce joueur (ou est clôturé)."
+acc_player: "Joueur"
+acc_player_id: "ID du joueur"
+acc_reason: "Raison"
+acc_reason_placeholder: "Pourquoi avez-vous besoin de ces données ? (min. 10 caractères)"
+acc_reference: "Ou référence"
+acc_reference_id: "ID de référence"
+acc_ref_none: "Aucune référence"
+acc_ref_review: "Révision ouverte"
+acc_ref_ticket: "Ticket ouvert"
 acc_ref_sanction: "Sanction"
-acc_reveal: "Reveal"
-acc_refs_available: "References of this player"
-acc_reveal_ip_title: "Reveal raw IP addresses"
-acc_reveal_ip_hint: "IP addresses are hidden by default. A reveal is logged with your reason and stays open for 30 minutes."
-acc_reveal_log_title: "Open a player's page log"
-acc_reveal_log_hint: "The page log is only shown after a reveal. It is logged with your reason and stays open for 30 minutes."
-acc_log_locked: "Page log hidden. Reveal a tracked player above to see the visits."
-acc_msg_mode: "Message list mode"
-acc_msg_mode_reported: "Case messages"
-acc_msg_mode_full: "Full (admin)"
-acc_msg_reported_hint: "Only messages between the two players of an open review or from owners of an open ticket."
-acc_msg_full_hint: "All messages of one player. Every read is logged."
-acc_reveal_msg_title: "Open all messages of a player"
-acc_reveal_msg_hint: "Private messages are shown only after a reveal with a reason. Admins only; every read is logged; the grant lasts 30 minutes."
-aud_action_reveal_ip: "Raw IP revealed"
-aud_action_read_page_log: "Page log opened"
-aud_action_read_messages: "Messages opened (reveal)"
-aud_action_view_messages: "Messages read (full mode)"
-sit_a_menu: "Sittings"
-sit_a_title: "Account sittings"
-sit_a_info: "Players handed to another account for a limited time (technical sitting). The sitter's actions are restricted and logged; logins during a sitting are legitimate shared access."
-sit_a_status_all: "All"
-sit_a_status_running: "Running"
-sit_a_status_planned: "Planned"
-sit_a_status_ended: "Ended"
-sit_a_status_revoked: "Revoked"
-sit_a_search: "Player, owner or sitter"
-sit_a_filter: "Filter"
-sit_a_player: "Player"
-sit_a_owner: "Owner account"
-sit_a_sitter: "Sitter account"
-sit_a_from: "From"
-sit_a_until: "Until"
-sit_a_status: "Status"
+acc_reveal: "Révéler"
+acc_refs_available: "Références de ce joueur"
+acc_reveal_ip_title: "Révéler les adresses IP brutes"
+acc_reveal_ip_hint: "Les adresses IP sont masquées par défaut. Une révélation est journalisée avec votre raison et reste ouverte pendant 30 minutes."
+acc_reveal_log_title: "Ouvrir le journal de pages d'un joueur"
+acc_reveal_log_hint: "Le journal de pages n'est montré qu'après une révélation. Elle est journalisée avec votre raison et reste ouverte pendant 30 minutes."
+acc_log_locked: "Journal de pages masqué. Révélez un joueur suivi ci-dessus pour voir les visites."
+acc_msg_mode: "Mode de liste des messages"
+acc_msg_mode_reported: "Messages du dossier"
+acc_msg_mode_full: "Complet (admin)"
+acc_msg_reported_hint: "Uniquement les messages entre les deux joueurs d'une révision ouverte ou des propriétaires d'un ticket ouvert."
+acc_msg_full_hint: "Tous les messages d'un joueur. Chaque lecture est journalisée."
+acc_reveal_msg_title: "Ouvrir tous les messages d'un joueur"
+acc_reveal_msg_hint: "Les messages privés ne sont montrés qu'après une révélation avec raison. Admins uniquement ; chaque lecture est journalisée ; l'autorisation dure 30 minutes."
+aud_action_reveal_ip: "IP brute révélée"
+aud_action_read_page_log: "Journal de pages ouvert"
+aud_action_read_messages: "Messages ouverts (révélation)"
+aud_action_view_messages: "Messages lus (mode complet)"
+sit_a_menu: "Gardes de compte"
+sit_a_title: "Gardes de compte"
+sit_a_info: "Joueurs confiés à un autre compte pour une durée limitée (garde technique). Les actions du remplaçant sont restreintes et journalisées ; les connexions pendant une garde sont un accès partagé légitime."
+sit_a_status_all: "Tous"
+sit_a_status_running: "En cours"
+sit_a_status_planned: "Planifiée"
+sit_a_status_ended: "Terminée"
+sit_a_status_revoked: "Révoquée"
+sit_a_search: "Joueur, propriétaire ou remplaçant"
+sit_a_filter: "Filtrer"
+sit_a_player: "Joueur"
+sit_a_owner: "Compte propriétaire"
+sit_a_sitter: "Compte remplaçant"
+sit_a_from: "Du"
+sit_a_until: "Au"
+sit_a_status: "Statut"
 sit_a_actions: "Actions"
-sit_a_log: "Log"
-sit_a_none: "No sittings match."
-sit_a_missing: "This sitting does not exist in this universe."
-sit_a_detail_title: "Sitting #%d"
+sit_a_log: "Journal"
+sit_a_none: "Aucune garde correspondante."
+sit_a_missing: "Cette garde n'existe pas dans cet univers."
+sit_a_detail_title: "Garde #%d"
 sit_a_note: "Note"
-sit_a_back: "All sittings"
-sit_a_log_title: "Action log"
-sit_a_log_empty: "The sitter has not done anything."
-sit_a_col_time: "Time"
+sit_a_back: "Toutes les gardes"
+sit_a_log_title: "Journal des actions"
+sit_a_log_empty: "Le remplaçant n'a rien fait."
+sit_a_col_time: "Heure"
 sit_a_col_action: "Action"
-se_sitting_max_hours: "Sitting: maximum duration (hours)"
-se_sitting_max_hours_info: "Longest technical account sitting an owner may grant. Default 72."
-se_sitting_cooldown_hours: "Sitting: cooldown (hours)"
-se_sitting_cooldown_hours_info: "A player can be sat again only this long after a sitting ended. Default 168."
-se_ret_sitting_days: "Account sittings and their logs (days after the end)"
-se_ret_sitting_days_info: "Sittings and the sitter's action logs that ended longer ago are deleted daily. Default 90."
-ret_data_sitting: "Account sittings with action log"
-ret_purpose_sitting: "Shows which logins were legitimate shared access and what a sitter did; deleted this long after the sitting ended."
-ret_data_expeditions: "Expedition log"
-ret_purpose_expeditions: "Own outcome and yield of every expedition, shown to the player only; deleted after 30 days (fixed)."
+se_sitting_max_hours: "Garde : durée maximale (heures)"
+se_sitting_max_hours_info: "Durée maximale d'une garde technique de compte qu'un propriétaire peut accorder. Par défaut 72."
+se_sitting_cooldown_hours: "Garde : délai de carence (heures)"
+se_sitting_cooldown_hours_info: "Un joueur ne peut être gardé de nouveau que ce délai après la fin d'une garde. Par défaut 168."
+se_ret_sitting_days: "Gardes de compte et leurs journaux (jours après la fin)"
+se_ret_sitting_days_info: "Les gardes et les journaux d'actions du remplaçant terminés depuis plus longtemps sont supprimés quotidiennement. Par défaut 90."
+ret_data_sitting: "Gardes de compte avec journal des actions"
+ret_purpose_sitting: "Montre quelles connexions étaient des accès partagés légitimes et ce qu'a fait un remplaçant ; supprimé ce délai après la fin de la garde."
+ret_data_expeditions: "Journal des expéditions"
+ret_purpose_expeditions: "Résultat et butin propres de chaque expédition, montrés au joueur uniquement ; supprimé après 30 jours (fixe)."

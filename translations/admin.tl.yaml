@@ -1,14 +1,14 @@
 ac_account_data: Mga detalye ng account
 ac_act_time: Petsa ng huling aktibidad
-ac_ali_idid: 'ID:'
-ac_alliance: Alliance
+ac_ali_idid: "ID:"
+ac_alliance: "Alyansa"
 ac_ally_ranking: Statistics ng alliance
 ac_ally_web: Website ng alliance
 ac_auth_level: Ranggo
 ac_banned: Naka-ban?
 ac_checkip_title: Pagsusuri ng IP
 ac_coords: Mga coordinate
-ac_diameter: Diameter
+ac_diameter: "Diyametro"
 ac_enter_user_id: Pumili ng manlalaro
 ac_ext_text: Panlabas na teksto
 ac_fields: Mga field
@@ -33,12 +33,12 @@ ac_no_text_sol: Walang teksto ng aplikasyon ang alliance na ito
 ac_note_k: <table><tr><th width=10%><font class="colorPositive">T+</font></th><th>Mahigit sa isang trilyon</th></tr><tr><th width=10%><font class="colorPositive">T</font></th><th>Trilyon o higit pa</th></tr><tr><th width=10%><font class="colorPositive">B</font></th><th>Bilyon o higit pa</th></tr><tr><th width=10%><font class="colorPositive">M</font></th><th>Milyon o higit pa</th></tr><tr><th width=10%><font class="colorPositive">K</font></th><th>Libo o higit pa</th></tr></table>
 ac_on_vacation: Naka-bakasyon?
 ac_points_count: Score | Bilang
-ac_ranking: Ranking
+ac_ranking: "Ranggo"
 ac_recent_destroyed_planets: Kamakailang nawasak na mga planeta
 ac_reg_ip: IP sa registration
 ac_register_ally_time: Itinatag
 ac_register_time: Nairehistro
-ac_research: Research
+ac_research: "I-research"
 ac_see_ranking: Tingnan ang statistics
 ac_select_id_num: Ilagay nang mano-mano ang ID (opsyonal)
 ac_sol_text: Teksto ng aplikasyon
@@ -52,10 +52,10 @@ ac_swap_no_entry: Walang nakitang account entry para sa isa o pareho sa mga user
 ac_swap_submit: Palitan
 ac_swap_success: Matagumpay na napalitan ang mga account.
 ac_swap_title: Palitan ang mga account
-ac_swap_user_a: User A
-ac_swap_user_b: User B
-ac_tag: TAG
-ac_temperature: Temp.
+ac_swap_user_a: "Gumagamit A"
+ac_swap_user_b: "Gumagamit B"
+ac_tag: "Tatak"
+ac_temperature: "Temperatura"
 ac_time_destruyed: Petsa ng pagkawasak
 ac_total_members: Bilang ng miyembro
 ac_total_points: 'Kabuuan:'
@@ -64,7 +64,7 @@ ac_user_system: Sistema ng manlalaro
 ac_username_doesnt: Hindi umiiral ang manlalaro!
 ac_view_image: Buksan ang image sa bagong window
 account_already_has_user: May manlalaro na ang account na ito sa universe na ito
-accountID: Account ID
+accountID: "ID ng account"
 ad_add_build_success: Matagumpay na naidagdag ang mga gusali!
 ad_add_defenses_success: Matagumpay na naidagdag ang mga depensa!
 ad_add_not_exist: Hindi umiiral ang ID!
@@ -83,7 +83,7 @@ ad_ally_tag: TAG ng alliance
 ad_ally_text1: Paglalarawan ng alliance
 ad_ally_text2: Panloob na teksto
 ad_ally_text3: Template ng aplikasyon
-ad_ally_title: Alliance
+ad_ally_title: "Alyansa"
 ad_ally_user_id: (Ilagay ang ID ng user)
 ad_authlevel_aa: '[Ipakita ang mga administrator]'
 ad_authlevel_auth: Ranggo
@@ -105,21 +105,21 @@ ad_delete_defenses_success: Matagumpay na naalis ang mga depensa!
 ad_delete_res_sucess: Matagumpay na naalis ang resources!
 ad_delete_ships_sucess: Matagumpay na naalis ang mga barko!
 ad_delete_tech_success: Matagumpay na naalis ang research!
-ad_editor_alliances: Alliance
+ad_editor_alliances: "Alyansa"
 ad_editor_buildings: Mga gusali
 ad_editor_defenses: Mga depensa
 ad_editor_personal: Personal na datos
 ad_editor_planets: Planeta at buwan
-ad_editor_researchs: Research
-ad_editor_resources: Resources
+ad_editor_researchs: "I-research"
+ad_editor_resources: "Mga Resource"
 ad_editor_ships: Mga barko
 ad_editor_title: Editor ng account
 ad_levels: Antas
 ad_number: ID
-ad_personal_name: Username
+ad_personal_name: "Pangalan ng user"
 ad_personal_succes: Na-save ang mga setting
-ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
-ad_name_exists: 'The name %s is already taken.'
+ad_name_invalid: "May invalid na character ang pangalang %s (puwede lang letters, digits, space, _ . -)."
+ad_name_exists: "Nakuha na ang pangalang %s."
 ad_personal_title: I-edit ang personal na datos
 ad_personal_vacat: Bakasyon mode
 ad_pla_change_p: Coordinate ng planeta
@@ -141,41 +141,41 @@ ad_pla_error_planets6: Nasa labas ng limitasyon ng universe ang mga coordinate n
 ad_pla_succes: Matagumpay na na-save ang mga pagbabago
 ad_pla_title: Mga planeta at buwan
 ad_pla_title_l: Kung may buwan, mababago rin ang mga coordinate nito
-ad_research: Research
-ad_research_title: Research
+ad_research: "I-research"
+ad_research_title: "I-research"
 ad_ships: Mga barko
 ad_ships_title: Mga barko
 adm_absenden: Ipadala
-adm_cp_index: Home
+adm_cp_index: "Simula"
 adm_cp_title: Admin Panel
-adm_email: Email
+adm_email: "Email"
 adm_login: Login
-adm_password: Password
-adm_username: Username
+adm_password: "Kontrasenyas"
+adm_username: "Pangalan ng user"
 an_analyzed_list: Mga na-analyze na manlalaro
 an_btn_disable: I-disable ang analysis at burahin ang data
 an_btn_enable: I-enable ang analysis
-an_timestamp: Timestamp
+an_timestamp: "Oras ng timestamp"
 an_total_analyzed: Bilang ng na-analyze na manlalaro
 an_user_list: Listahan ng manlalaro
 ap_aktivieren: I-activate
 ap_datum: Petsa
 ap_del: Burahin
-ap_email: Email
+ap_email: "Email"
 ap_entfernen: '?'
 ap_id: ID
 ap_ip: IP
 ap_nicht_aktivierte: hindi na-activate na user
 ap_nicht_aktivierte_user: Mga hindi na-activate na user
 ap_sicher: 'Sigurado ka bang gusto mong alisin '
-ap_status: Status
-ap_username: Username
+ap_status: "Katayuan"
+ap_username: "Pangalan ng user"
 bo_accountname: Pangalan ng account
-bo_ban: Ban
+bo_ban: "Pagbabawal"
 bo_ban_change: Palitan
 bo_ban_player: Ban / unban
 bo_banned: ' ay na-ban na.'
-bo_bbb_title_1: Ban system
+bo_bbb_title_1: "Sistema ng ban"
 bo_bbb_title_2: Mag-e-expire ang ban
 bo_bbb_title_3: Ban system • <font color="red">Naka-ban ang manlalarong ito</font>
 bo_bbb_title_4: Para paikliin ang natitirang ban, lagyan ng minus ang oras, halimbawa -5.<br>Kung permanenteng naka-ban ang manlalaro, papalitan ng positibong oras ang haba nito.
@@ -195,10 +195,10 @@ bo_total_accs: 'Kabuuang account: '
 bo_total_accs_banned: 'Mga naka-ban na account: '
 bo_total_banneds: 'Mga naka-ban na manlalaro: '
 bo_total_users: 'Kabuuang manlalaro: '
-bo_unban: Unban
+bo_unban: "I-unban"
 bo_unban_player: Listahan ng ban
 bo_unbanned: ' ay na-unban na.'
-bo_username: Username
+bo_username: "Pangalan ng user"
 bo_vacaations: Bakasyon mode
 bo_vacation_mode: Bakasyon mode
 buildings_title: Mga gusali
@@ -240,15 +240,15 @@ cronjob_nextTime: Susunod na takbo
 cronjob_run: Patakbuhin
 cronjob_selectall: Lahat
 cronName_cleaner: Burahin ang lumang data
-cronName_bots: Bots
+cronName_bots: "Mga bot"
 cronName_disposable_email_domains: I-update ang disposable na e-mail domain
 cronName_fleets: Mga fleet event
 cronName_daily: Mga araw-araw na gawain
 cronName_databasedump: Backup ng database
 cronName_inactive: Burahin ang mga inactive
 cronName_pirates: Gumawa ng pirate base
-cronName_referral: Referral Bonus
-cronName_statistic: Statistics
+cronName_referral: "Referral bonus"
+cronName_statistic: "Estadistika"
 cronName_statisticjson: I-export ang stats.json
 cronName_tracking: Ipadala ang global server statistics
 cs_time_between_updates: Oras sa pagitan ng mga update
@@ -258,12 +258,12 @@ du_not_tables_selected: Wala ka pang napiling table na ibabackup!
 du_select_all_tables: Lahat ng table
 du_submit: Ipadala
 du_success: 'Matagumpay na nagawa ang backup! File: %s'
-email_reg: Email
+email_reg: "Email"
 email2_reg: Kumpirmahin ang email
 empty_account_field: Walang ibinigay na account ID
 et_encript: Gumawa
 et_md5_encripter: MD5 generator
-et_pass: Password
+et_pass: "Kontrasenyas"
 et_result: Resulta
 exp_deck_cards: Mga card
 exp_deck_count_desc: Bilang ng mga card ng ganitong uri sa deck
@@ -293,7 +293,7 @@ ff_endtime: Balik
 ff_fleetid: ID
 ff_holdtime: Hawak hanggang
 ff_lock: I-lock
-ff_mission: Mission
+ff_mission: "Misyon"
 ff_no_fleets: Walang fleet na nasa biyahe sa ngayon
 ff_sendFleetBack: Ibalik
 ff_sendFleetsBack: Ibalik lahat ng atake
@@ -312,20 +312,20 @@ ga_selectplanettype: Pumili ng kahit isang uri ng planeta!
 ga_success: Tagumpay!
 info_information: Gamitin ang impormasyong ito kapag nag-uulat ng bug sa <a href="%s" target="tracker">GitHub issues</a>.<br>Hindi poproseso ang mga support request na walang impormasyong ito.
 input_id: ID
-input_id_account: Account ID
-input_id_ally: Alliance ID
+input_id_account: "ID ng account"
+input_id_ally: "Alliance ID (empty = global)"
 input_id_p_m: ID ng planeta o buwan
 input_id_planet: ID ng planeta
 input_id_user: ID ng manlalaro
 lang_reg: Wika
-log_admin: Administrator
+log_admin: "Administrador"
 log_alliance: Mga na-edit na alliance
 log_cat: 'Pumili ng kategorya:'
-log_disclamersettings: Legal notice
+log_disclamersettings: "Mga setting ng legal notice"
 log_element: Elemento
 log_id: ID
-log_info: Info
-log_log: Log
+log_info: "Impormasyon"
+log_log: "Talaan"
 log_new: Pagkatapos
 log_no_data: Walang data sa log!
 log_old: Bago
@@ -340,8 +340,8 @@ log_target_planet: Binagong planeta
 log_target_universe: Binagong seksyon ng setting
 log_target_user: Binagong manlalaro
 log_time: Oras
-log_uni_short: Uni
-log_universe: Universe
+log_uni_short: "Uni"
+log_universe: "Uniberso"
 log_usettings: Configuration ng universe
 log_view: Tingnan
 ma_all: Lahat
@@ -353,7 +353,7 @@ ma_modes:
 - In-game
 - Email
 - In-game at email
-ma_none: Global news
+ma_none: "Pangkalahatang balita"
 ma_send_global_message: Ipadala ang global na mensahe
 ma_subject: Paksa
 ma_subject_needed: Kailangan ng paksa!
@@ -371,12 +371,12 @@ ml_sender: Nagpadala
 ml_subject: Paksa
 ml_type: Uri ng mensahe
 ml_type_submit: Ipadala
-mo_diameter: Diameter
+mo_diameter: "Diyametro"
 mo_fields_avaibles: Mga field
 mo_moon: Buwan
 mo_moon_added: Matagumpay na naidagdag ang buwan!
 mo_moon_name: Pangalan ng buwan
-mo_moon_random: Random
+mo_moon_random: "Alisaga"
 mo_moon_unavaible: May buwan na ang planetang ito!
 mo_planet_doesnt_exist: Hindi umiiral ang manlalaro!
 mod_active: Aktibo
@@ -385,61 +385,61 @@ mod_change_deactive: I-disable
 mod_deactive: Hindi aktibo
 mod_info: Mga module ng laro
 mod_module: Mga module
-modul_0: Alliance
+modul_0: "Alyansa"
 modul_1: Mission — Atake
 modul_2: Konstruksyon — Mga gusali
 modul_3: Konstruksyon — Research
 modul_4: Konstruksyon — Mga fleet
 modul_5: Konstruksyon — Depensa
 modul_6: Listahan ng buddy
-modul_9: Fleet
-modul_10: Fleet — Event handler
-modul_11: Galaxy
-modul_12: Hall of Fame
-modul_13: Merchant
-modul_14: Info
+modul_9: "Plota"
+modul_10: "Fleet — event handler"
+modul_11: "Mga setting ng galaxy"
+modul_12: "Bulwagan ng Katanyagan"
+modul_13: "Mangangalakal"
+modul_14: "Impormasyon"
 modul_15: Imperyo
 modul_16: Mga mensahe
 modul_17: Mga note
-modul_19: Phalanx
+modul_19: "Phalanx"
 modul_20: Card ng manlalaro
 modul_21: Listahan ng ban
 modul_22: Mga record
-modul_23: Resources
+modul_23: "Mga Resource"
 modul_24: Mission — Espiya
-modul_25: Statistics
+modul_25: "Estadistika"
 modul_26: Paghahanap
 modul_27: Mga support ticket
 modul_28: Puno ng teknolohiya
 modul_29: Mission — Sirain
-modul_30: Mission — Expedition
+modul_30: "Misyon — Expedition"
 modul_32: Mission — I-recycle
-modul_33: Mission — Hold
-modul_34: Mission — Transport
+modul_33: "Misyon — Hold"
+modul_34: "Misyon — Transport"
 modul_35: Mission — Kolonya
-modul_36: Mission — Deploy
-modul_38: Scrap merchant
-modul_39: Battle simulator
-modul_40: Mission — Missile attack
+modul_36: "Misyon — Deploy"
+modul_38: "Mga setting ng scrap merchant"
+modul_39: "Simulator ng labanan"
+modul_40: "Misyon — Atake ng missile"
 modul_41: Mga shortcut ng fleet
-modul_42: Mission — ACS
-modul_43: Mission — Trade
-modul_44: Mission — Transfer
-modul_45: Market — Resources
-modul_46: Market — Fleet
+modul_42: "Misyon — ACS"
+modul_43: "Misyon — Trade"
+modul_44: "Misyon — Transfer"
+modul_45: "Merkado — Resources"
+modul_46: "Merkado — Plota"
 modul_47: Statistics na nakadepende sa spy tech
-modul_48: Repair dock
+modul_48: "Dock ng pag-aayos"
 modul_49: Ligtas na resources
 modul_50: Pag-kick sa bakasyon mode
 modul_51: Pag-kick sa buddy at alliance
 modul_52: Stats.json
-modul_53: Tutorial
+modul_53: "Tutorial"
 modul_54: Mga reward ng tutorial
-modul_55: Honor points
+modul_55: "Puntos ng karangalan"
 modul_56: Mga pirate base
 mu_active_planets: Aktibong planeta
 mu_clear_cache: I-clear ang cache
-mu_connected: Online
+mu_connected: "Naka-online"
 mu_cronjob: Mga cron job
 mu_dump: Backup ng database
 mu_flying_fleets: Mga fleet sa biyahe
@@ -450,7 +450,7 @@ mu_global_message: Global na mensahe
 mu_info_account_page: Impormasyon ng account
 mu_logs: Log ng admin
 mu_manual_points_update: I-update ang points
-mu_md5_encripter: Password hash
+mu_md5_encripter: "MD5 generator"
 mu_mess_list: Listahan ng mensahe
 mu_moderation_page: Mga pahintulot
 mu_module: Mga module
@@ -490,7 +490,7 @@ nws_news: Balita
 nws_title: Pamagat
 one_is_yes_0: Hindi
 one_is_yes_1: Oo
-online_users: Online
+online_users: "Naka-online"
 ow_default_uri_missing: 'Kailangan ng mga mail link ang DEFAULT_URI (.env.local): hangga''t hindi ito naitatakda, hindi naipapadala ang mga mail sa registration at password reset.'
 ow_app_secret_weak: 'Ang APP_SECRET ay pampublikong default o masyadong maikli: kahit sino ay makakapeke ng login cookies. Maglagay ng bagong random na value sa .env.local (hal. php -r ''echo bin2hex(random_bytes(32));'') at linisin ang var/cache.'
 ow_app_env_dev: 'Tumatakbo ang server sa development mode (hindi prod ang APP_ENV o naka-on ang APP_DEBUG): nakikita ang detalye ng error at mas mabagal ang laro. Itakda ang APP_ENV=prod at APP_DEBUG=0 sa .env.local.'
@@ -499,12 +499,12 @@ ow_file_detected: Nahanap ang file na %s. Para sa seguridad, burahin o palitan a
 ow_proyect_leader: Dating fleet admiral (project lead ng 2Moons)
 ow_former_pr0game_crew: Dating crew ng pr0game
 ow_crew_dev: Development at emergency
-ow_crew_mod: Moderation
+ow_crew_mod: "Pagmo-moderate"
 ow_crew_community: Komunidad
 ow_pr0game_contributors: Mga contributor sa code ng pr0game
 ow_special_thanks: Espesyal na pasasalamat
 ow_translator: Mga tagasalin
-pass_reg: Password
+pass_reg: "Kontrasenyas"
 pass2_reg: Kumpirmahin ang password
 player: Manlalaro
 po_add_moon: Magdagdag ng buwan
@@ -514,41 +514,41 @@ po_complete_all: Hindi wastong data o ginagamit na!
 po_complete_all2: Hindi wastong coordinate!
 po_complete_succes: Matagumpay na nagawa ang planeta
 po_fields_max: Mga field
-po_galaxy: Galaxy
+po_galaxy: "Mga setting ng galaxy"
 po_name_planet: Pangalan ng planeta
 po_planet: Mga planeta
-po_system: System
+po_system: "Sistema"
 qe_authattack: Proteksyon laban sa atake ng admin
 qe_build: Mga gusali
 qe_change: Palitan
 qe_coords: Mga coordinate
-qe_count: Available
+qe_count: "Magagamit"
 qe_defensive: Mga depensa
 qe_edit_planet_sucess: Matagumpay na na-edit ang planetang %s [%d:%d:%d]!
 qe_edit_player_sucess: 'Matagumpay na na-edit ang manlalarong %s (ID: %d)!'
 qe_fields: Mga field
-qe_fleet: Fleet
+qe_fleet: "Plota"
 qe_hpcoords: Mga home coordinate
 qe_id: ID
-qe_info: Info
+qe_info: "Impormasyon"
 qe_level: Antas
 qe_owner: May-ari
-qe_password: Password
+qe_password: "Kontrasenyas"
 qe_planetname: Planeta
 qe_reset: I-reset
-qe_resources: Resources
+qe_resources: "Mga Resource"
 qe_send: Ipadala
 qe_submit: Ipadala
-qe_tech: Research
+qe_tech: "I-research"
 qe_temp: Temperatura
-qe_username: Username
+qe_username: "Pangalan ng user"
 re_buildings_lu: I-reset ang mga gusali ng buwan
 re_buildings_pl: I-reset ang mga gusali
 re_buldings: Mga gusali
 re_defenses: I-reset ang mga depensa
 re_defenses_and_ships: Mga barko at depensa
 re_general: Pangkalahatan
-re_inve: Research
+re_inve: "I-research"
 re_investigations: I-reset ang research
 re_player_and_planets: Mga manlalaro at planeta
 re_reset_all: I-reset ang buong universe
@@ -570,11 +570,11 @@ re_reset_rw: I-reset ang mga battle report
 re_reset_statpoints: I-reset ang statistics
 re_reset_universe: I-reset ang Universe
 re_reset_universe_confirmation: Hindi na ito mababawi. Siguraduhing may backup ka ng database bago i-click ang OK.
-re_resources: Resources
+re_resources: "Mga Resource"
 re_resources_met_cry: I-reset lahat ng resources (metal/crystal/deuterium)
 re_ships: I-reset ang mga fleet
-researchs_title: Research
-resources_title: Resources
+researchs_title: "I-research"
+resources_title: "Mga Resource"
 rp_done: Matagumpay na na-reshuffle ang mga planeta
 rp_explain: Pagkatapos mong i-click ang Ipadala, maghintay hanggang lumabas ang pop-up. Puwedeng tumagal ng ilang segundo ang pag-reposition.
 rp_header: I-reshuffle ang mga planeta
@@ -615,7 +615,7 @@ se_update_check: "Pagsusuri ng update"
 se_update_check_info: "Nagtatanong sa GitHub (api.github.com) ng pinakabagong release kapag binuksan ang admin dashboard (hanggang isang beses kada 6 na oras) at nag-aanunsyo ng mga bagong bersyon. Walang data tungkol sa iyong server ang ipinapadala. I-off para walang outbound na request."
 se_cookie_consent: "Abiso sa cookie"
 se_cookie_consent_info: "Nagpapakita ng abiso sa cookie sa ibaba hanggang makapili ang bisita (\"Tanggapin lahat\" o \"Kinakailangan lang\"; isang taon na naka-save sa cookie na cookie_consent)."
-se_block_planet_creation: Block
+se_block_planet_creation: "I-block"
 se_board_enabled: I-enable ang community board
 se_board_enabled_info: 'Naka-off: nakatago ang lahat ng board link at hindi available ang board pages.'
 se_building_speed: Bilis ng pagtatayo
@@ -623,7 +623,7 @@ se_buildings: Mga setting ng gusali
 se_buildlist: Mga setting ng pila
 se_cascading_moon_chance: Cascading na tsansa ng buwan
 se_cascading_moon_chance_info: Dagdag na tsansa ng buwan na idinadagdag pagkatapos ng bawat nabigong pagtatangka sa maximum na tsansa. Para lang sa unang buwan sa isang account. 0 = naka-off
-se_catch_up: Catch-up mechanic
+se_catch_up: "Mekanika ng catch-up"
 se_catch_up_info: Binabawasan nang exponential ang oras ng pagtatayo at research hanggang 10 beses, depende sa agwat ng points sa unang manlalaro. Mula sa humigit-kumulang 90% ng points ng lider, walang bonus. Sa humigit-kumulang 54%, 2.5 ang factor; sa 27%, 5; at sa 11%, 7.5. Kino-convert ito sa saklaw na 1.0 hanggang 0.5.
 se_catchup_percent: Pinakamataas na catch-up bonus sa porsyento
 se_close_reason: Mensahe ng saradong server
@@ -635,11 +635,11 @@ se_cookie_advert: Kapag pinalitan ang pangalan ng cookie, mao-logout ang lahat.<
 se_cookie_name: Pangalan ng cookie
 se_crystal_basic_income: Batayang produksyon ng crystal
 se_crystal_start: Panimulang crystal
-se_crystal_start_info: Crystal na ibinibigay sa mga bagong manlalaro sa kanilang home planet.
+se_crystal_start_info: Kristal na ibinibigay sa mga bagong manlalaro sa kanilang home planet.
 se_days: Araw
 se_debris_moon: I-clear ang debris pagkatapos ng buwan
 se_debris_moon_info: Inaalis ang debris field pagkatapos magawa ang buwan.
-se_debug: Debug mode
+se_debug: "Mode ng debug"
 se_debug_info: Nagla-log ng SQL query at nagpapakita ng status bar na may bilang ng query at runtime para sa mga administrator.
 se_def_debris_percentage: Depensa na nagiging debris
 se_def_debris_percentage_info: Porsyento ng nawasak na depensa na nagiging debris pagkatapos ng atake.
@@ -659,20 +659,20 @@ se_deuterium_cost_galaxy_info: 'Gastos na deuterium bawat galaxy click (default:
 se_deuterium_start: Panimulang deuterium
 se_deuterium_start_info: Deuterium na ibinibigay sa mga bagong manlalaro sa kanilang home planet.
 se_disclaimer: Mga setting ng legal notice
-se_disclamer_address: Address
-se_disclamer_mail: Email address
+se_disclamer_address: "Tirahan"
+se_disclamer_mail: "Address ng email"
 se_disclamer_notice: Karagdagang impormasyon
 se_disclamer_phone: Numero ng telepono
 se_discord_exceptions_hook: Mga exception at babala
-se_discord_hooks: Discord Webhooks
+se_discord_hooks: "Mga Discord webhook"
 se_discord_logs_hook: Log
 se_discord_tickets_hook: Mga ticket
-se_dst: Daylight Saving Time?
+se_dst: "Daylight Saving Time?"
 se_dst_sel:
 - Hindi
 - Oo
 - Awtomatiko
-se_email: E-mail
+se_email: "Email"
 se_end: Petsa ng pagtatapos
 se_end_time: Oras ng pagtatapos
 se_energy_basic_income: Batayang produksyon ng enerhiya
@@ -687,12 +687,12 @@ se_expo_ress_met_chance: Tsansa ng metal mula sa expedition
 se_factor_university: Factor ng university
 se_factor_university_info: Porsyentong binabawasan ng bawat antas ng university ang oras ng research
 se_fields: Mga field
-se_filter_title: Filter
+se_filter_title: "I-filter"
 se_fleet_debris_percentage: Fleet na nagiging debris
 se_fleet_speed: Bilis ng fleet
 se_fleet_speed_info: 'Normal na bilis: 1'
 se_forum_url: Link ng forum
-se_galaxy: Galaxy
+se_galaxy: "Mga setting ng galaxy"
 se_galaxy_distance_factor: Factor ng distansya ng galaxy
 se_galaxy_distance_factor_info: 'Default: 20000, kalkulasyon: pagkakaiba ng galaxy × factor ng distansya ng galaxy'
 se_galaxy_parameters: Mga setting ng galaxy
@@ -727,8 +727,8 @@ se_input_authlevel: Ranggo
 se_input_connect: ' manlalarong online'
 se_input_d: D
 se_input_desc: Pababa
-se_input_email: E-mail
-se_input_g: Galaxy
+se_input_email: "Email"
+se_input_g: "Mga setting ng galaxy"
 se_input_have_moon: Buwan?
 se_input_hay: 'Kasalukuyan '
 se_input_inact: ' hindi aktibong manlalaro'
@@ -742,21 +742,21 @@ se_input_name: Pangalan
 se_input_p: Planeta
 se_input_planett: ' planeta'
 se_input_prop: May-ari
-se_input_register: Registration
-se_input_s: System
+se_input_register: "Pagrerehistro"
+se_input_s: "Sistema"
 se_input_submit: Maghanap
 se_input_susss: ' naka-ban'
 se_input_time: Oras
 se_input_userss: ' manlalaro'
 se_input_vacatii: ' manlalaro sa bakasyon'
 se_intro: Salita o keyword
-se_iter_planet_creation: Iterative (default)
+se_iter_planet_creation: "Iterative (default)"
 se_jumpgate_factor: Recharge ng jump gate
 se_jumpgate_factor_info: Factor na hahatian ang recharge time ng jump gate (default 1)
 se_lang: Wika
-se_limit: Limit
-se_line_galaxy: Linear galaxies (default)
-se_line_uni: Linear universe (default)
+se_limit: "Limitasyon"
+se_line_galaxy: "Linear na galaxy (default)"
+se_line_uni: "Linear na universe (default)"
 se_mail_active: I-enable ang email
 se_mail_sel:
 - PHP mail()
@@ -808,8 +808,8 @@ se_name: Pangalan
 se_news: Mga setting ng balita
 se_no_data: Walang data
 se_noob_inactives: Ilapat ang noob protection factor sa mga hindi aktibong manlalaro
-se_noob_protection: Noob protection
-se_noob_protection_multi: Noob protection factor
+se_noob_protection: "Proteksyon sa noob"
+se_noob_protection_multi: "Factor ng noob protection"
 se_noob_protection_multi_info: 'Puwede ka lang umatake ng mga manlalarong nasa loob ng points mo × factor na ito. Halimbawa sa 18: kung may 1,000 points ka, puwede kang umatake ng mga manlalarong may kulang sa 18,000 points. Ang manlalarong may 20,000 points ay puwedeng umatake kahit kanino hanggang 360,000 points, kaya nasa saklaw pa rin niya ang manlalarong may 50,000 points.'
 se_noob_protection_outlaw: Sistema ng outlaw
 se_noob_protection_outlaw_info: Pinapayagan ang mas mahihinang manlalaro na umatake ng mas malalakas. Nagiging outlaw ang umatake sa loob ng 7 araw at nawawala ang noob protection niya.
@@ -848,7 +848,7 @@ se_planets_act: Mga aktibong planeta
 se_planets_per_tech: Dagdag na planeta bawat antas ng astrophysics
 se_planets_per_tech_info: Dagdag na kolonyang nabubuksan bawat antas ng astrophysics
 se_prepare_text: Teksto ng paghahanda ng server
-se_random_planet_creation: Random
+se_random_planet_creation: "Alisaga"
 se_rank:
 - Manlalaro
 - Moderator
@@ -868,16 +868,16 @@ se_pow_max_number: Bot protection - hirap (pinakamataas na numero)
 se_pow_max_number_info: Sinusubukan ng browser ang mga hash hanggang sa numerong ito, kalahati nito sa karaniwan. Humigit-kumulang kalahating segundo hanggang isang segundo ang 100000. Mas maraming trabaho para sa bots ang mas mataas na halaga.
 se_pow_min_seconds: Bot protection - pinakamababang oras bago magsumite (segundo)
 se_pow_min_seconds_info: Tinatanggihan ang mga form na naisumite nang mas mabilis kaysa rito pagkatapos mag-load. Ang 0 ay nagdi-disable ng check.
-se_proofofwork: Bot protection
+se_proofofwork: "Proteksyon sa bot"
 se_proofofwork_info: Protektado ang registration at lost password ng maliit na kalkulasyon na sarili nang nilulutas ng browser, nang walang third party.
-se_rebuild_protection: Rebuild protection
+se_rebuild_protection: "Proteksyon sa rebuild"
 se_rebuild_protection_info: Pagkatapos ng malaking pagkalugi, makakakuha ang manlalaro ng rebuild protection laban sa karagdagang atake pagkalipas ng 6 na oras, tatagal ng 48 oras mula sa atake. Dapat masira ang 70% ng fleet o 80% ng transport capacity sa isang atake, at ang pagkalugi ay dapat hindi bababa sa noob-protection points × 1,000 sa unit o capacity. Puwedeng tapusin nang maaga ng manlalaro ang mode.
 se_redis_connection_url: URL ng koneksyon sa Redis
 se_redis_connection_url_info: redis[s]://[[username][:password]@][host][:port][/db-number]
-se_ref: Referral link
+se_ref: "Link ng referral"
 se_ref_active: I-enable ang referral link
 se_ref_active_info: Pinapayagan ng referral link ang mga manlalaro na mag-imbita ng kaibigan. May bonus ang na-recruit na manlalaro.
-se_ref_bonus: Referral bonus
+se_ref_bonus: "Bonus sa referral"
 se_ref_bonus_info: Dark Matter na natatanggap ng nagrefer na manlalaro bawat na-recruit na manlalaro.
 se_ref_max_referals: Pinakamaraming referral
 se_ref_max_referals_info: Pinakamaraming manlalarong puwedeng i-recruit ng isang user.
@@ -887,14 +887,14 @@ se_research_speed: Bilis ng research
 se_resource_multiplier: Bilis ng produksyon ng resources
 se_resource_multiplier_info: 'Normal na bilis: 1'
 se_ress_chance: Mga tsansa ng resources
-se_ring_galaxy: Ring galaxies
-se_ring_uni: Ring universe
+se_ring_galaxy: "Ring na galaxy"
+se_ring_uni: "Ring na universe"
 se_save_parameters: I-save
 se_se_fleet_debris_percentage_info: Porsyento ng nawasak na fleet na nagiging debris pagkatapos ng atake
 se_search: Maghanap
 se_search_alliance_0: ID
 se_search_alliance_1: Pangalan
-se_search_alliance_2: TAG
+se_search_alliance_2: "Tatak"
 se_search_alliance_3: Lider
 se_search_alliance_4: Itinatag
 se_search_alliance_5: Mga miyembro
@@ -912,14 +912,14 @@ se_search_planets_0: ID
 se_search_planets_1: Pangalan
 se_search_planets_2: May-ari
 se_search_planets_3: Huling aktibidad
-se_search_planets_4: Galaxy
-se_search_planets_5: System
+se_search_planets_4: "Mga setting ng galaxy"
+se_search_planets_5: "Sistema"
 se_search_planets_6: Planeta
 se_search_planets_7: May buwan?
 se_search_title: Advanced na paghahanap
 se_search_users_0: ID
 se_search_users_1: Pangalan
-se_search_users_2: E-mail
+se_search_users_2: "Email"
 se_search_users_3: Huling aktibidad
 se_search_users_4: Petsa ng registration
 se_search_users_5: Huling IP
@@ -929,7 +929,7 @@ se_search_users_8: Bakasyon?
 se_sendmail_inactive: I-enable ang mga paalalang email
 se_server_naame: Pangalan ng laro
 se_server_parameters: Mga setting ng universe
-se_session_handler: Session handler
+se_session_handler: "Tagapag-asikaso ng session"
 se_several_parameters: Iba pang setting
 se_shipyard_speed: Bilis ng shipyard
 se_silo_factor: Laki ng missile silo
@@ -951,8 +951,8 @@ se_smtp_ssl_sel:
 - SSL
 - TLS
 se_smtp_user: 'Username ng SMTP:'
-se_sphere_galaxy: Sphere galaxies
-se_sphere_uni: Sphere universe
+se_sphere_galaxy: "Sphere na galaxy"
+se_sphere_uni: "Sphere na universe"
 se_start: Petsa ng simula
 se_start_time: Oras ng simula
 se_stat: Bigyan ng 0 points ang mga administrator
@@ -962,16 +962,16 @@ se_stat_sel:
 - Oo
 - Itago ang mga admin
 se_stat_settings: Halaga ng 1 statistics point
-se_statistics: Statistics
+se_statistics: "Estadistika"
 se_statsjson_delay: Delay ng stats.json
 se_storage_multiplier: Multiplier ng resource storage
 se_suspended: Naka-ban
-se_system: System
+se_system: "Sistema"
 se_system_distance: Min. na distansya ng system
 se_system_distance_factor: Factor ng distansya ng system
 se_system_distance_factor_info: 'Default: 95, kalkulasyon: pagkakaiba ng system × factor ng distansya ng system + min. na distansya ng system'
 se_system_distance_info: 'Default: 2700, kalkulasyon: pagkakaiba ng system × factor ng distansya ng system + min. na distansya ng system'
-se_tag: TAG
+se_tag: "Tatak"
 se_temp: Digri
 se_time_of_page: Nalikha ang page
 se_timezone: Time zone ng universe
@@ -1007,15 +1007,15 @@ se_wreckfield_min_units: Pinakamababang nawasak na unit para sa wreck field
 select_option: Pumili...
 ships_title: Mga barko
 sp_answer_message: 'May sumagot na sa ticket mo #%d!'
-sp_answer_message_title: 'Support ticket #%d'
-status: Status
+sp_answer_message_title: "Ticket ng suporta #%d"
+status: "Katayuan"
 subject: Paksa
 test_data_amount: Bilang ng test user
 test_data_stage:
 - Simula (Spy probe)
-- Mid Game (Battleship, 1 Buwan)
+- Mid Game (Barkong Pandigma, 1 Buwan)
 - Late Game (Battlecruiser, Phalanx)
-- End Game (Death Star, Jump Gate)
+- End Game (Bituin ng Kamatayan, Jump Gate)
 test_data_stage_label: Yugto
 test_data_success: Matagumpay na nagawa ang test data
 test_data_title: Gumawa ng test user data
@@ -1025,7 +1025,7 @@ time_hours: Oras
 time_minutes: Minuto
 time_seconds: Segundo
 ul_sure_you_want_dlte: Sigurado ka bang gusto mong alisin ito?
-uni_reg: Universe
+uni_reg: "Uniberso"
 user_reg: Pangalan
 uvs_actions: Mga aksyon
 uvs_back: Bumalik
@@ -1036,7 +1036,7 @@ uvs_name: Pangalan
 uvs_new: Magdagdag ng universe
 uvs_off: Sarado
 uvs_on: Bukas
-uvs_open: Status
+uvs_open: "Katayuan"
 uvs_planets: Mga planeta
 uvs_players: Mga manlalaro
 uvs_reload: I-reload
@@ -1046,14 +1046,14 @@ vt_all: Lahat ng file
 vt_head: I-verify ang game files
 vt_info: Ipinapakita ng listahang ito ang mga file na iba sa orihinal.<br>Kung hindi mo binago ang laro mismo, palitan ang mga file na ito ng orihinal.
 adm_comments: Mga komento
-adm_analytics: Analytics
-ad_system: System
+adm_analytics: "Analitika"
+ad_system: "Sistema"
 adm_menu_filter: I-filter ang menu …
 adm_menu_empty: Walang nakitang entry sa menu
-adm_menu_toggle: Menu
+adm_menu_toggle: "Menu"
 adm_back_to_game: Bumalik sa laro
-adm_drop_rights: Logout
-adm_universe_switch: Universe
+adm_drop_rights: "Mag-logout"
+adm_universe_switch: "Uniberso"
 adm_dash_attention: Kailangan ng atensyon
 adm_dash_all_good: Maayos ang lahat – walang babala.
 adm_dash_online: Mga manlalarong online (15 min)
@@ -1061,7 +1061,7 @@ adm_dash_players: Kabuuang manlalaro
 adm_dash_tickets: Mga bukas na ticket
 adm_dash_fleets: Mga fleet sa biyahe
 adm_dash_quick: Mabilis na access
-adm_dash_system: System
+adm_dash_system: "Sistema"
 adm_update_available: "May available na update"
 adm_update_released: "inilabas noong"
 adm_update_you_run: "gamit mo ang"
@@ -1090,7 +1090,7 @@ adm_actions: Mga aksyon
 adm_ac_no_destroyed: Walang planetang nawasak kamakailan.
 adm_ae_addremove_hint: Idinadagdag ang mga value sa kasalukuyang halaga (Idagdag) o ibinabawas dito (Burahin). Ang value na 0 ay hindi nagbabago sa entry.
 adm_ae_confirm_remove: Talaga bang ibabawas ang mga inilagay na value sa kasalukuyang halaga?
-adm_ae_danger_zone: Danger zone
+adm_ae_danger_zone: "Sona ng panganib"
 adm_ae_group_planet: Planeta / buwan
 adm_ae_group_player: Manlalaro
 adm_ae_menu_hint: Pumili ng ieedit. Pinipili ang mga manlalaro sa pamamagitan ng player ID, ang mga planeta sa pamamagitan ng planet o moon ID.
@@ -1118,7 +1118,7 @@ adm_giveaway_hint: Idinadagdag ang mga halaga sa kasalukuyang stock ng bawat tum
 adm_reset_warning: Permanenteng mabubura o mare-reset para sa universe na ito ang lahat ng nakalagay ng tsek sa ibaba. Walang backup at walang undo.
 adm_rights_edit: I-edit ang mga pahintulot
 adm_rights_other: Iba pa
-adm_rights_page: Page
+adm_rights_page: "Pahina"
 adm_rights_pick: Piliin ang manlalarong gusto mong i-edit ang mga pahintulot.
 adm_uni_close: Isara ang universe
 adm_uni_open: Buksan ang universe
@@ -1127,27 +1127,27 @@ adm_ma_recipients: Mga tatanggap
 adm_ml_from: mula
 adm_ml_to: hanggang
 ac_detailed_planet_moon_info: Mga detalye ng planeta at buwan
-ad_max: (max. %d)
+ad_max: "(hanggang %d)"
 adm_password_info: Ilagay ang password mo para i-verify ang pagkakakilanlan mo!
 button_des_se: piliin/alisin ang lahat
 er_dlte_all: Burahin lahat
-input_id_moon: Moon ID
+input_id_moon: "ID ng buwan"
 input_text: 'Paglalarawan:'
 mip_ip: IP
-adm_cfg_crystal_pct: Crystal %
-adm_cfg_deuterium_pct: Deuterium %
+adm_cfg_crystal_pct: "Porsyento ng crystal"
+adm_cfg_deuterium_pct: "Porsyento ng deuterium"
 adm_cfg_fields_max: Max na field
 adm_cfg_fields_min: Min na field
-adm_cfg_metal_pct: Metal %
+adm_cfg_metal_pct: "Porsyento ng metal"
 adm_cfg_planet_props: Mga katangian ng planeta bawat posisyon
 adm_cfg_planet_props_hint: Temperatura sa °C, field, production bonus sa %
 adm_cfg_temp_max: Max na temp.
 adm_cfg_temp_min: Min na temp.
 adm_comment_col: Komento
-adm_date_dd: dd
-adm_date_format: (dd.mm.yyyy)
-adm_date_mm: mm
-adm_date_yyyy: yyyy
+adm_date_dd: "dd"
+adm_date_format: "(dd.mm.yyyy)"
+adm_date_mm: "mm"
+adm_date_yyyy: "yyyy"
 adm_exp_deck_err_card: 'Hindi wastong format ng card: kulang ang type, size o count'
 adm_exp_deck_err_count: 'Hindi wastong bilang ng card: hindi puwedeng negatibo'
 adm_exp_deck_err_empty: Dapat may kahit isang card ang deck
@@ -1167,20 +1167,20 @@ adm_flight_preview: Preview ng oras ng biyahe
 adm_flight_preview_help: Oras ng biyahe mula 1:1:1 papunta sa target na may ship speed 45,000 at fleet speed 1; ina-apply nang live ang uri ng universe, uri ng galaxy, max value, distance factor at minimum na distansya.
 adm_flight_ship_speed: Bilis ng barko
 adm_flight_time: Oras ng biyahe
-adm_info_col: Info
+adm_info_col: "Impormasyon"
 adm_info_db_version: Bersyon ng DB
-adm_info_errorlog: Error log
+adm_info_errorlog: "Log ng error"
 adm_info_game: Laro
 adm_info_game_address: Address ng laro
 adm_info_game_version: Bersyon ng laro
 adm_info_memory_limit: Limit ng memory
-adm_info_mysql_client: MySQL client
-adm_info_mysql_server: MySQL server
+adm_info_mysql_client: "Kliyenteng MySQL"
+adm_info_mysql_server: "Server ng MySQL"
 adm_info_php_version: Bersyon ng PHP
-adm_info_server: Server
+adm_info_server: "Server"
 adm_info_server_info: Impormasyon ng server
 adm_info_text: Bilang teksto
-adm_info_timezone: Time zone (PHP/config/user)
+adm_info_timezone: "Time zone (PHP/config/user)"
 adm_loading: Naglo-load …
 adm_log_not_found: Hindi nahanap sa log
 adm_mip_activity: Aktibidad
@@ -1192,7 +1192,7 @@ adm_ml_end_year: Huling taon
 adm_ml_start_day: Unang araw
 adm_ml_start_month: Unang buwan
 adm_ml_start_year: Unang taon
-adm_pagination: Pagination
+adm_pagination: "Paginasyon"
 adm_permission_error: Walang pahintulot!
 adm_ti_all: Lahat
 adm_ti_debug_errors: Debug/error
@@ -1201,20 +1201,20 @@ adm_group_community: Komunidad
 adm_nav_accounts: Mga account
 adm_nav_expeditions: Mga expedition
 adm_nav_messages: Mga mensahe
-adm_nav_moderation: Moderation
+adm_nav_moderation: "Pagmo-moderate"
 adm_nav_players: Mga manlalaro
 adm_nav_settings: Mga setting
 adm_tab_bans: Mga ban
 adm_tab_card_deck: Card Deck
 adm_tab_create: Gumawa
-adm_tab_editor: Editor
+adm_tab_editor: "Editor"
 adm_tab_findable_ships: Mga Puwedeng Matagpuang Barko
 adm_tab_moons: Mga buwan
 adm_tab_planets: Mga planeta
 adm_tab_players: Mga manlalaro
-adm_tab_server: Server
+adm_tab_server: "Server"
 adm_tab_swap: Palitan
-adm_tab_universe: Universe
+adm_tab_universe: "Uniberso"
 adm_maint_cache_text: Binubura ang mga game cache (mga wika, template, game data) at kinakalkula ulit ang oras ng mga cron job. Nakakatulong ito kapag hindi lumalabas ang mga pagbabago sa mga setting o teksto.
 adm_maint_log_head: Log ng laro
 adm_maint_log_text: Error log ng laro (var/log/game.log). Ang pag-clear ay nagbubura ng laman ng file; agad na nasusulatan ulit ang mga bagong error.
@@ -1223,8 +1223,8 @@ adm_migr_text: "Inilalapat ang mga pagbabago sa database na kasama ng update (ha
 adm_migr_current: "Kasalukuyang revision ng database"
 adm_migr_pending: "Mga nakabinbing migration"
 adm_migr_backup: "Gumawa muna ng backup ng database."
-adm_migr_revision: "Revision"
-adm_migr_file: "File"
+adm_migr_revision: "Rebisyon"
+adm_migr_file: "Talaksan"
 adm_migr_status: "Katayuan"
 adm_migr_ok: "Tapos na"
 adm_migr_failed: "Nabigo"
@@ -1242,18 +1242,18 @@ adm_maint_log_confirm: Burahin ang laman ng var/log/game.log? Hindi na ito mabab
 adm_maint_log_cleared: Na-clear na ang game log.
 adm_maint_log_failed: Hindi ma-clear ang game log (hindi puwedeng sulatan ang file).
 adm_maint_points_text: Agad na kinakalkula ulit ang points at ranking. Kung hindi, awtomatiko itong tumatakbo sa pamamagitan ng statistics cron job at puwedeng tumagal nang kaunti kapag maraming manlalaro.
-adm_nav_maintenance: Maintenance
+adm_nav_maintenance: "Pagpapanatili"
 adm_nav_content: Nilalaman
 adm_tab_pages: Mga page
-adm_tab_team: Team
+adm_tab_team: "Koponan"
 nws_back: Bumalik sa listahan
 nws_view: Tingnan
 nws_summary: Buod
 nws_summary_help: Opsyonal na teaser para sa listahan ng balita (max. 300 na character). Kapag walang laman = sipi ng teksto.
 nws_publish_date: Petsa ng paglalathala
 nws_publish_help: 'Ang petsa sa hinaharap ay nagsi-schedule ng balita: awtomatiko itong lalabas sa oras na iyon.'
-nws_status: Status
-nws_status_draft: Draft
+nws_status: "Katayuan"
+nws_status_draft: "Burador"
 nws_status_published: Nailathala
 nws_status_scheduled: Naka-iskedyul
 nws_pinned: Naka-pin
@@ -1264,11 +1264,11 @@ nws_saved: Na-save ang balita.
 nws_deleted: Nabura ang balita.
 nws_error_empty: Hindi puwedeng walang laman ang pamagat at teksto.
 cms_page_contacts: Mga contact
-cms_page_dataPrivacy: Data privacy
+cms_page_dataPrivacy: "Patakaran sa privacy"
 cms_page_rules: Mga tuntunin
 cms_language: Wika
-cms_status: Status
-cms_status_default: Default
+cms_status: "Katayuan"
+cms_status_default: "Karaniwan"
 cms_status_edited: Na-edit
 cms_last_edit: Huling pag-edit
 cms_title: Pamagat
@@ -1305,8 +1305,8 @@ bot_alliance_join_chance: Tsansang mag-apply sa bot alliance (bawat turn)
 bot_fleetsave_chance: Tsansang mag-fleetsave (pagtatapos ng session, mga banta)
 bot_saving_discipline: Disiplina sa pag-iipon (nag-iipon para sa layunin nito sa halip na bumili ng mura)
 bot_expedition_slots: Mga fleet slot na nananatiling bakante para sa expedition
-bot_api_key: API key
-bot_base_url: Base URL
+bot_api_key: "API key"
+bot_base_url: "Base URL"
 bot_buddy_accept_chance: Tsansang tanggapin ang buddy request
 bot_cancel: Kanselahin
 bot_chat_style: Hint sa istilo ng chat
@@ -1326,7 +1326,7 @@ bot_confirm_delete: Talaga bang burahin?
 bot_confirm_restore: I-reset ang mga default na profile sa orihinal nilang value?
 bot_csrf_error: Hindi wastong security token, paki-reload ang page.
 bot_days_zero_off: araw (0 = naka-off)
-bot_default: default
+bot_default: "default"
 bot_defaults_restored: Naibalik ang mga default na profile.
 bot_delete: Burahin
 bot_deleted: Nabura.
@@ -1341,7 +1341,7 @@ bot_expedition_chance: Tsansang mag-expedition bawat session
 bot_failed: Nabigo
 bot_hours_every: oras kada
 bot_invalid_url: Dapat magsimula ang base URL sa http:// o https://.
-bot_key: Key
+bot_key: "Susi"
 bot_key_keep: iwanang walang laman para manatili
 bot_key_not_set: hindi nakatakda
 bot_key_stored: naka-save
@@ -1352,33 +1352,33 @@ bot_llm_advice: Payagan ang LLM (mga pangalan at chat)
 bot_log: Mga kamakailang aksyon
 bot_mistake_chance: Tsansang magkamali
 bot_mode: Mode ng bot
-bot_model: Model
+bot_model: "Modelo"
 bot_name: Pangalan
 bot_name_required: Maglagay ng pangalan.
 bot_new_profile: Bagong profile
 bot_next_tick: Susunod na check
 bot_none: Wala.
-bot_offline: offline
-bot_online: online
+bot_offline: "offline"
+bot_online: "online"
 bot_open_config: Mga setting ng universe
 bot_pattern_shift: Pattern ng shift
 bot_player: Manlalaro
-bot_points: Points
-bot_profile: Profile
+bot_points: "Puntos"
+bot_profile: "Profile"
 bot_profile_default_locked: Hindi puwedeng burahin ang mga default na profile.
 bot_profile_in_use: Ginagamit pa rin ng mga bot ang profile na ito.
 bot_profile_missing: Hindi nahanap ang profile.
-bot_provider: Provider
+bot_provider: "Provider"
 bot_providers_info: 'Opsyonal ang LLM at ginagamit lang para sa panig-tao ng mga bot: mga nickname, persona, pangalan ng planeta at chat (mga sagot sa mensahe, alliance, buddy). Lokal na ginagawa palagi ang mga desisyon sa laro. Kapag walang aktibong provider, ginagamit ang built-in na name generator at mga nakahandang mensahe. Iwanang walang laman ang key field para manatili ang naka-save na key.'
-bot_randomness: Randomness
+bot_randomness: "Randomness"
 bot_reply_chance: Tsansang sumagot (pribadong mensahe)
 bot_restore_defaults: Ibalik ang default
 bot_saved: Na-save.
-bot_session: Session
+bot_session: "Session"
 bot_session_minutes: Haba ng session
-bot_skill: Skill
+bot_skill: "Skill"
 bot_skill_gain: Pagtaas bawat araw
-bot_skill_max: Max
+bot_skill_max: "Max"
 bot_skill_start: Simula
 bot_spawn: Gumawa ng bot
 bot_profile_mixed: "Halo-halo (lahat ng profile)"
@@ -1386,20 +1386,20 @@ bot_spawned: '%d bot ang nagawa.'
 bot_summary: Buod
 bot_summary_actions: mga aksyon
 bot_summary_mistakes: mga pagkakamali
-bot_summary_session: session
+bot_summary_session: "session"
 bot_tab_profiles: Mga profile
 bot_tab_providers: Mga LLM provider
 bot_test: Subukan ang koneksyon
 bot_testing: Sinusubukan...
 bot_time: Oras
-bot_universe: Universe
+bot_universe: "Uniberso"
 bot_w_defense: Depensa
 bot_w_energy: Enerhiya
 bot_w_facilities: Mga pasilidad
 bot_w_mines: Mga mina
-bot_w_research: Research
+bot_w_research: "I-research"
 bot_w_ships: Mga barko
-bot_w_storage: Storage
+bot_w_storage: "Imbakan"
 bot_weights: Mga timbang
 adm_nav_bots: Mga bot
 adm_tab_bot_providers: Mga LLM provider
@@ -1422,10 +1422,10 @@ adm_info_summary_fail: '%s check ang nabigo, %s babala. Ayusin muna ang mga nabi
 adm_info_summary_warn: Walang nabigong check, pero %s babala ang kailangang tingnan.
 adm_info_summary_ok: Pumasa ang lahat ng health check.
 adm_info_health: Mga health check
-adm_info_status_ok: OK
+adm_info_status_ok: "OK"
 adm_info_status_warn: Babala
 adm_info_status_fail: Nabigo
-adm_info_status_info: Info
+adm_info_status_info: "Impormasyon"
 adm_info_chk_php: Bersyon ng PHP (8.4 o mas bago)
 adm_info_chk_php_hint: Kailangan ng laro ang PHP 8.4 o mas bago.
 adm_info_chk_ext_required: Mga kinakailangang PHP extension
@@ -1434,17 +1434,17 @@ adm_info_chk_ext_optional: Mga opsyonal na PHP extension
 adm_info_chk_ext_optional_hint: Hindi kinakailangan, pero nagbibigay ang mga ito ng mas mabilis o dagdag na feature (tingnan ang listahan ng extension).
 adm_info_chk_opcache: OPcache
 adm_info_chk_opcache_hint: Naka-off ang OPcache. I-enable ito sa production, malaki ang naitutulong nito sa bilis ng PHP.
-adm_info_chk_environment: Environment (APP_ENV / debug)
+adm_info_chk_environment: "Environment (APP_ENV / debug)"
 adm_info_chk_environment_hint: Patakbuhin gamit ang APP_ENV=prod at naka-off ang debug sa public server.
 adm_info_chk_display_errors: display_errors
 adm_info_chk_display_errors_hint: Puwedeng mailantad ng error output sa mga page ang mga internal. Itakda ang display_errors=Off sa mga public server.
 adm_info_chk_writable: Mga directory na puwedeng sulatan
 adm_info_chk_writable_hint: Dapat makasulat sa mga directory na ito ang user ng web server (cache, log, session, upload).
-adm_info_chk_install_tool: Install tool
+adm_info_chk_install_tool: "Tool ng pag-install"
 adm_info_chk_install_tool_hint: Umiiral ang var/ENABLE_INSTALL_TOOL. Burahin ito kapag hindi ka nagi-install.
 adm_info_chk_migrations: Mga migration ng database
 adm_info_chk_migrations_hint: May nakabinbing migration. Ia-apply ang mga ito sa susunod na request sa laro; tingnan ang log kung nananatiling nakabinbin.
-adm_info_chk_battle_engine: Battle engine
+adm_info_chk_battle_engine: "Engine ng labanan"
 adm_info_chk_battle_engine_hint: Hindi magamit ang Rust engine (bin/battlerust, bin/libbattlerust.so, proc_open). Sa mas mabagal na PHP engine tatakbo ang mga laban.
 adm_info_chk_cron: Mga cron job
 adm_info_chk_cron_hint: Mukhang natigil o hindi tumatakbo ang cron. Tiyaking tumatakbo ang bin/console app:cron:run kada minuto at i-unlock ang mga natigil na job sa ilalim ng Cronjobs.
@@ -1452,19 +1452,19 @@ adm_info_chk_https: HTTPS
 adm_info_chk_https_hint: Hindi gumamit ng HTTPS ang request na ito. Walang encryption ang mga password at session na ipinapadala.
 adm_info_chk_mail: Pagpapadala ng mail
 adm_info_chk_mail_hint: Naka-disable o kulang ang mail (hindi darating ang mga activation mail at password reset). Tingnan ang mga setting.
-adm_info_chk_session: Session handler
+adm_info_chk_session: "Tagapag-asikaso ng session"
 adm_info_chk_session_hint: Tingnan ang session storage.
-adm_info_os: Operating system
-adm_info_hostname: Hostname
+adm_info_os: "Sistema ng pagpapatakbo"
+adm_info_hostname: "Pangalan ng host"
 adm_info_max_exec: Max na oras ng pagtakbo
 adm_info_upload_max: Limit ng upload (upload_max_filesize)
 adm_info_post_max: Limit ng POST (post_max_size)
-adm_info_realpath: Realpath cache
+adm_info_realpath: "Realpath cache"
 adm_info_peak: Pinakamataas na memory ng request na ito
 adm_info_cpu: CPU core
 adm_info_load: Average load (1 / 5 / 15 min)
 adm_info_uptime: Uptime ng system
-adm_info_disk: Disk (project)
+adm_info_disk: "Disk (proyekto)"
 adm_info_memory: Memory ng system
 adm_info_free_of: '%s bakante sa %s (%s %% ang nagamit)'
 adm_info_opcache_line: '%s sa %s ang nagamit, hit rate %s %%, %s script ang naka-cache'
@@ -1479,32 +1479,32 @@ adm_info_ext_curl: HTTP request (Discord, external API)
 adm_info_ext_json: JSON encoding at decoding
 adm_info_ext_ctype: Pagsusuri ng uri ng character
 adm_info_ext_opcache: Nagca-cache ng compiled na PHP code (bilis)
-adm_info_ext_ffi: Foreign function interface (native code)
+adm_info_ext_ffi: "Foreign function interface (native code)"
 adm_info_ext_ds: Mabilis na data structure
 adm_info_ext_redis: Session at cache ng Redis
 adm_info_ext_imap: Access sa mailbox (IMAP)
-adm_info_database: Database
-adm_info_db_schema: Schema
+adm_info_database: "Base ng datos"
+adm_info_db_schema: "Iskema"
 adm_info_db_size: Laki
 adm_info_tables: mga table
 adm_info_pending: Nakabinbing migration
 adm_info_db_uptime: Uptime ng MySQL
 adm_info_threads: Mga nakakonektang thread
-adm_info_max: max
+adm_info_max: "max"
 adm_info_qps: Mga query bawat segundo (average)
 adm_info_queries: mga query
 adm_info_slow: Mabagal na query
-adm_info_buffer_pool: InnoDB buffer pool
+adm_info_buffer_pool: "InnoDB buffer pool"
 adm_info_top_tables: Pinakamalaking table
-adm_info_table: Table
+adm_info_table: "Talahanayan"
 adm_info_rows: mga row
-adm_info_data: Data
-adm_info_index: Index
+adm_info_data: "Datos"
+adm_info_index: "Indeks"
 adm_info_game_stats: Statistics ng laro
-adm_info_universe: Universe
+adm_info_universe: "Uniberso"
 adm_info_players: Mga manlalaro
 adm_info_accounts: Mga account
-adm_info_online: Online
+adm_info_online: "Naka-online"
 adm_info_planets: Mga planeta
 adm_info_moons: Mga buwan
 adm_info_fleets: Mga fleet sa biyahe
@@ -1518,7 +1518,7 @@ adm_info_registrations: Mga bagong registration
 adm_info_banned: Mga naka-ban na manlalaro
 adm_info_vacation: Nasa bakasyon mode
 adm_info_bots: Mga bot na manlalaro
-adm_info_points_avg: Average points
+adm_info_points_avg: "Average na puntos"
 adm_info_points_top: Pinakamataas na points
 adm_info_last_stats: Huling update ng statistics
 adm_info_market: Mga bukas na alok sa market
@@ -1526,7 +1526,7 @@ adm_info_reports: Mga naka-save na battle report
 adm_info_debris: Mga debris field na may laman (metal / crystal)
 adm_info_resources: Mga resources na naka-save sa mga planeta
 adm_info_fleets_by_mission: Mga fleet ayon sa mission
-adm_info_mission: Mission
+adm_info_mission: "Misyon"
 adm_info_no_fleets: Walang fleet sa biyahe.
 adm_info_reg_chart: Mga registration, huling 30 araw
 adm_info_no_registrations: Walang registration sa huling 30 araw.
@@ -1544,7 +1544,7 @@ adm_info_last_errors: Pinakabagong error
 adm_info_no_errors: Walang error sa na-scan na bahagi ng log.
 adm_info_time: Oras ng server
 adm_info_timezone_of: Pinagmulan
-adm_info_zone: Time zone
+adm_info_zone: "Time zone"
 adm_info_tz_php: PHP
 adm_info_tz_config: Config ng laro
 adm_info_tz_user: Account mo
@@ -1554,7 +1554,7 @@ se_discord_url: URL ng Discord invite
 se_discord_url_info: Invite link ng Discord server mo (https://...). Ipinapakita sa menu, login page, mail at teksto. Kapag walang laman, nakatago ito.
 se_discord_widget_guild: ID ng Discord server (online widget)
 se_discord_widget_guild_info: ID ng Discord server mo (17-20 digit; Server Settings → Widget, dapat naka-on ang "Enable Server Widget"). Nagpapakita ng kahon na may bilang ng online sa start page, nire-refresh kada 5 minuto. Kapag walang laman, nakatago ito.
-se_wiki_url: Wiki URL
+se_wiki_url: "Wiki URL"
 se_wiki_url_info: Base URL ng external na wiki, walang trailing slash (https://...). Gawa mula rito ang mga wiki link sa FAQ, tutorial at tuntunin. Kapag walang laman, nakatago ang mga ito.
 se_donate_url: URL ng donasyon
 se_donate_url_info: Link para sa donasyon (https://...), ipinapakita sa menu. Kapag walang laman, nakatago ito.
@@ -1570,10 +1570,10 @@ se_bot_chatter: Nakikipag-chat ang mga bot
 se_bot_chatter_info: 'Naka-on: sinasagot ng mga bot ang pribadong mensahe. Naka-off: binabasa at binibilang pa rin ang mga mensahe, pero reaksyon sa labanan lang ang ipinapadala (pagkatapos ma-atake o ma-raid ang manlalarong sumulat sa kanila). Hindi kailanman unang sumusulat ang mga bot sa manlalaro.'
 se_bots_chat_mentions: "Sumasagot ang mga bot sa mga banggit sa chat"
 se_bots_chat_mentions_info: "Naka-on: sumasagot ang mga bot kapag binanggit ng isang manlalaro ang pangalan nila sa pandaigdigang chat o sa chat ng alyansa (hanggang isang linya kada 15 minuto; umiiral ang slow mode, mga filter at mute ng chat). Naka-off: tahimik ang mga bot sa chat."
-mu_hall_of_fame: Hall of Fame
-hof_head: Hall of Fame (universe)
+mu_hall_of_fame: "Bulwagan ng Katanyagan"
+hof_head: "Bulwagan ng Katanyagan (universe)"
 hof_view: Tingnan ang public page
-hof_status: Status
+hof_status: "Katayuan"
 hof_has_data: May data
 hof_entries: Mga entry sa ranking
 hof_updated: Huling na-update
@@ -1582,7 +1582,7 @@ hof_export: I-export ang JSON
 hof_clear: I-clear ang data
 hof_confirm_clear: Burahin ang data ng hall of fame ng universe na ito?
 hof_import: I-import ang JSON
-hof_file: JSON file
+hof_file: "File na JSON"
 hof_import_help: 'Format: hall-of-fame, bersyon 1 (max. 1 MB). Papalitan ang kasalukuyang data ng universe na ito.'
 hof_confirm_import: Palitan ang kasalukuyang data ng hall of fame ng universe na ito?
 hof_imported: Na-import ang hall of fame.
@@ -1620,7 +1620,7 @@ abuse_net: Net na halaga
 abuse_linked: Naka-link
 abuse_last: Huli
 abuse_link_ip: parehong IP
-abuse_link_multi: multi group
+abuse_link_multi: "multi group"
 abuse_link_multi_known: multi group (kilala)
 abuse_link_subnet: parehong subnet (mas mahina)
 abuse_thresholds: 'Mga threshold: nakalista ang pares ng transfer kapag mula %s metal unit sa isang direksyon na may pinakamarami %s ang pabalik; ang market pair ay mula %s trade, may flag kapag lumampas sa %s ang pagkakaiba. Ang walang row ay nangangahulugang walang umabot sa mga limit na ito (o walang laman ang mga log), hindi na walang nangyari.'
@@ -1630,24 +1630,24 @@ abuse_trades: Paulit-ulit na market trade
 abuse_trades_info: Mga resource trade sa pagitan ng parehong dalawang manlalaro, kahit man lang %s beses. Ratio = halagang ibinigay ng panig na mas maraming ibinigay, hinati sa kabilang panig (1.00 = nasa market reference); kapag lumampas sa %s ang pagkakaiba, may flag ang pares.
 abuse_giver: Mas maraming ibinigay
 abuse_receiver: Mas maraming natanggap
-abuse_ratio: Ratio
-abuse_outlier: outlier
+abuse_ratio: "Ratio"
+abuse_outlier: "outlier"
 abuse_protections: Mga ibinigay na rebuild protection
 abuse_protections_info: Mga manlalarong nakatanggap ng rebuild protection sa window. Ang mga kalaban ay ang kabilang panig ng combat report ng laban na iyon; ang loot ay ang halagang nakuha ng kanilang fleet doon (hindi naka-save ang debris at halaga ng nawasak).
 abuse_protected: Manlalarong may protection
 abuse_granted: Ibinigay
 abuse_opponents: Mga kalaban
 abuse_loot: Loot ng kalaban
-abuse_report: Report
+abuse_report: "Ulat"
 abuse_recalls: Mga recall sa o pagkatapos ng pagdating
 abuse_recalls_info: Mga attack, ACS at destroy fleet na na-recall nang naabot na ang oras ng pagdating (recall-after-arrival pattern).
-abuse_mission: Mission
+abuse_mission: "Misyon"
 abuse_arrival: Pagdating
 abuse_recalled: Na-recall
 abuse_late: Pagkatapos ng pagdating
 abuse_fought: lumaban
 abuse_mission_1: Atake
-abuse_mission_2: ACS attack
+abuse_mission_2: "Atake ng ACS"
 abuse_mission_9: Sirain
 abuse_missiles_skipped: 'Hindi bahagi ng ulat na ito ang mga paglulunsad ng missile laban sa laman ng silo: walang kasaysayan ng silo sa mga table na pagkukumparahan.'
 abuse_link_device: parehong device
@@ -1677,17 +1677,17 @@ vt_create_head: Bagong vote site
 vt_edit_head: I-edit ang vote site
 vt_back: Bumalik
 vt_name: Pangalan
-vt_vote_url: Vote URL
+vt_vote_url: "URL ng pagboto"
 vt_vote_url_help: Ang link na ipapadala sa mga manlalaro. Papalitan ang {token} (one-time token ng vote na ito) at {userId}.
 vt_image_url: Image URL (opsyonal)
 vt_image_url_help: Banner o logo na ipinapakita sa tabi ng site sa player page (https).
 vt_cooldown: Cooldown (oras)
 vt_cooldown_help: Isang reward bawat manlalaro at site sa loob ng time window na ito, binibilang mula sa huling reward.
-vt_reward: Reward
-vt_res_901: Metal
-vt_res_902: Crystal
-vt_res_903: Deuterium
-vt_verification: Verification
+vt_reward: "Gantimpala"
+vt_res_901: "Metal"
+vt_res_902: "Kristal"
+vt_res_903: "Deuterium"
+vt_verification: "Beripikasyon"
 vt_verify_none: Wala (reward sa pag-click)
 vt_verify_postback: Postback (reward sa callback ng site)
 vt_verification_help: Kapag walang verification, ibinibigay ang reward pag-click ng manlalaro sa vote button (cooldown lang). Sa postback, kailangang tawagin ng site ang callback URL.
@@ -1700,9 +1700,9 @@ vt_disable: I-deactivate
 vt_delete: Burahin ang site
 vt_renew_secret: Gumawa ng bagong secret
 vt_renew_secret_help: 'Hindi na valid ang lumang postback URL: i-update ito sa vote site.'
-vt_postback: Postback
-vt_postback_url: Callback URL
-vt_secret: Secret
+vt_postback: "Postback"
+vt_postback_url: "URL ng callback"
+vt_secret: "Secret"
 vt_postback_help: Ilagay ang URL na ito sa vote site bilang callback/postback. Palitan ang {token} ng macro ng site para sa value na natanggap nito sa vote URL. Tinatanggap ang GET at POST; puwede ring ipadala ang secret bilang header na X-Vote-Secret.
 vt_saved: Na-save.
 vt_deleted: Nabura ang vote site.
@@ -1719,7 +1719,7 @@ vt_rewarded: Nabigyan ng reward
 vt_log: Mga kamakailang vote
 vt_log_time: Oras
 vt_log_player: Manlalaro
-vt_log_status: Status
+vt_log_status: "Katayuan"
 vt_log_ip: IP
 vt_log_empty: Wala pang vote.
 vt_status_rewarded: Nabigyan ng reward
@@ -1736,7 +1736,7 @@ se_social_client_id: "Client ID"
 se_social_client_id_info: "Application (client) ID ng app sa provider."
 se_social_client_secret: "Client secret"
 se_social_client_secret_info: "Hindi na ito ipapakitang muli. Iwanang blangko para panatilihin ang naka-save na secret."
-se_social_callback: "Callback URL"
+se_social_callback: "URL ng callback"
 se_social_callback_info: "Irehistro nang eksakto ang address na ito bilang redirect / callback URL sa provider."
 se_social_create_app: "Gumawa ng app"
 se_social_discord_help: "Discord Developer Portal: New Application, pagkatapos OAuth2: idagdag ang redirect, kopyahin ang client ID at client secret."
@@ -1744,104 +1744,104 @@ se_social_facebook_help: "Meta for Developers: gumawa ng app na may use case na 
 se_social_github_help: "GitHub Settings, Developer settings, OAuth Apps: New OAuth App, ilagay ang callback URL bilang Authorization callback URL."
 se_social_google_help: "Google Cloud Console, APIs and Services, Credentials: gumawa ng OAuth client ID na uri ng Web application at idagdag ang callback URL sa authorized redirect URIs."
 se_social_scopes: "Mga hinihinging scope: %s"
-se_del_user_automatic_on: "Auto-delete inactive players"
-se_del_user_automatic_on_info: "Switch for the automatic deletion of normal inactive players (not in vacation mode, not banned) after the number of days set above. Off: inactive players are never deleted automatically."
-se_del_user_vacation_on: "Auto-delete players in vacation mode"
-se_del_user_vacation_on_info: "Switch for the automatic deletion of players who are in vacation mode and have not logged in for the number of days below. Off: players in vacation mode are never deleted automatically."
-se_del_user_vacation: "Delete players in vacation mode after"
-se_del_user_vacation_info: "Days without a login after which a player in vacation mode is deleted. 0 = same number of days as for inactive players."
-se_del_user_banned_on: "Auto-delete banned players"
-se_del_user_banned_on_info: "Switch for the automatic deletion of banned players who have not logged in for the number of days below. Off: banned players are never deleted automatically (their ban stays)."
-se_del_user_banned: "Delete banned players after"
-se_del_user_banned_info: "Days without a login after which a banned player is deleted. 0 = same number of days as for inactive players."
-se_vmode_allow_incoming: "Vacation mode with hostile fleets inbound"
-se_vmode_allow_incoming_info: "On: players may enter vacation mode while foreign fleets are on their way to them (the attack bounces). Off: vacation mode is refused while foreign fleets with an attack, ACS attack, missile, destroy or spy mission are heading to one of the player's planets or moons."
-rp_fleets_error: "There are still fleets of or to players in flight!"
-abuse_reviews_menu: "Review queue"
-abuse_reviews_title: "Anti-multi / push-trade review queue"
-abuse_reviews_info: "Pairs are scored 0-100 from shared IP (30), shared device (30), multi group not marked known (20), same subnet (10), one-sided transfers (10-30), repeated skewed trades (10-20) and trade-graph cluster membership (15), refreshed hourly. Pairs from %s points are queued; a dismissed pair re-opens only when its score rises by 20 or more."
-abuse_review_all: "All"
-abuse_review_status_open: "Open"
-abuse_review_status_dismissed: "Dismissed"
-abuse_review_status_confirmed: "Confirmed"
-abuse_review_status_actioned: "Actioned"
-abuse_review_score: "Score"
+se_del_user_automatic_on: "Auto-burahin ang inactive na manlalaro"
+se_del_user_automatic_on_info: "Naka-on: awtomatikong buburahin ang normal na inactive na manlalaro (hindi naka-vacation mode, hindi banned) pagkalampas ng bilang ng araw sa itaas. Naka-off: hindi kailanman awtomatikong buburahin ang inactive na manlalaro."
+se_del_user_vacation_on: "Auto-burahin ang manlalarong nasa vacation mode"
+se_del_user_vacation_on_info: "Naka-on: awtomatikong buburahin ang manlalarong nasa vacation mode at hindi nag-log in nang lampas sa bilang ng araw sa ibaba. Naka-off: hindi kailanman awtomatikong buburahin ang nasa vacation mode."
+se_del_user_vacation: "Burahin ang nasa vacation mode pagkatapos ng"
+se_del_user_vacation_info: "Ilang araw na walang login bago burahin ang nasa vacation mode. 0 = parehong bilang ng araw sa inactive na manlalaro."
+se_del_user_banned_on: "Auto-burahin ang banned na manlalaro"
+se_del_user_banned_on_info: "Naka-on: awtomatikong buburahin ang banned na manlalaro na hindi nag-log in nang lampas sa bilang ng araw sa ibaba. Naka-off: hindi kailanman awtomatikong buburahin ang banned na manlalaro (mananatili ang ban)."
+se_del_user_banned: "Burahin ang banned na manlalaro pagkatapos ng"
+se_del_user_banned_info: "Ilang araw na walang login bago burahin ang banned na manlalaro. 0 = parehong bilang ng araw sa inactive na manlalaro."
+se_vmode_allow_incoming: "Vacation mode habang may paparating na hostile fleet"
+se_vmode_allow_incoming_info: "Naka-on: puwedeng mag-vacation mode ang manlalaro habang may dayuhang fleet na papunta sa kanya (bumabalik ang atake). Naka-off: tinatanggihan ang vacation mode habang may dayuhang fleet na may attack, ACS attack, missile, destroy o spy mission na papunta sa planeta o buwan ng manlalaro."
+rp_fleets_error: "May mga fleet pa ng o papunta sa mga manlalaro na lumilipad!"
+abuse_reviews_menu: "Queue ng review"
+abuse_reviews_title: "Queue ng review sa anti-multi / push-trade"
+abuse_reviews_info: "Binibigyan ng score na 0-100 ang bawat pair mula sa shared IP (30), shared device (30), multi group na hindi pa kilala (20), parehong subnet (10), one-sided transfers (10-30), paulit-ulit na skewed trades (10-20) at membership sa trade-graph cluster (15), nire-refresh kada oras. Pumapasok sa queue ang pair mula sa %s puntos; muling bumubukas ang dismissed na pair kapag tumaas ng 20 o higit ang score nito."
+abuse_review_all: "Lahat"
+abuse_review_status_open: "Bukas"
+abuse_review_status_dismissed: "Na-dismiss"
+abuse_review_status_confirmed: "Kumpirmado"
+abuse_review_status_actioned: "Naaksyunan"
+abuse_review_score: "Puntos"
 abuse_review_pair: "Pair"
-abuse_review_signals: "Signals"
-abuse_review_status: "Status"
-abuse_review_updated: "Updated"
-abuse_review_reviewer: "Reviewed by"
-abuse_review_open: "Review"
-abuse_review_none: "No pairs in the queue."
-abuse_review_missing: "This review does not exist."
-abuse_review_sig_ip: "Same IP"
-abuse_review_sig_subnet: "Same subnet"
-abuse_review_sig_device: "Same device"
+abuse_review_signals: "Mga signal"
+abuse_review_status: "Katayuan"
+abuse_review_updated: "Na-update"
+abuse_review_reviewer: "Sinuri ni"
+abuse_review_open: "I-review"
+abuse_review_none: "Walang pair sa queue."
+abuse_review_missing: "Wala ang review na ito."
+abuse_review_sig_ip: "Parehong IP"
+abuse_review_sig_subnet: "Parehong subnet"
+abuse_review_sig_device: "Parehong device"
 abuse_review_sig_multi: "Multi group"
-abuse_review_sig_transfer: "One-sided transfers"
-abuse_review_sig_trades: "Skewed trades"
-abuse_review_sig_cluster: "Trade cluster"
-abuse_review_actions: "Review"
-abuse_review_note: "Note"
-abuse_review_save_note: "Save note"
-abuse_review_dismiss: "Dismiss"
-abuse_review_confirm: "Confirm"
-abuse_review_mark_actioned: "Mark as actioned"
-abuse_review_reopen: "Reopen"
-abuse_review_to_ban: "Ban page"
-abuse_review_to_multi: "Multi groups"
-abuse_review_back: "Back to the queue"
-abuse_review_cluster: "Value-flow cluster"
-abuse_review_window: "Evidence of the abuse report, last %s days."
-se_abuse_review_threshold: "Abuse review queue: score threshold"
-se_abuse_review_threshold_info: "Player pairs whose suspicion score (0-100) reaches this value are put into the abuse review queue (Moderation > Review queue). Default 50."
+abuse_review_sig_transfer: "One-sided na transfer"
+abuse_review_sig_trades: "Skewed na trade"
+abuse_review_sig_cluster: "Cluster ng trade"
+abuse_review_actions: "I-review"
+abuse_review_note: "Tala"
+abuse_review_save_note: "I-save ang note"
+abuse_review_dismiss: "Isara"
+abuse_review_confirm: "Kumpirmahin"
+abuse_review_mark_actioned: "Markahan na naaksyunan"
+abuse_review_reopen: "Buksan ulit"
+abuse_review_to_ban: "Pahina ng ban"
+abuse_review_to_multi: "Mga multi group"
+abuse_review_back: "Balik sa queue"
+abuse_review_cluster: "Cluster ng value-flow"
+abuse_review_window: "Ebidensya ng abuse report, nakaraang %s araw."
+se_abuse_review_threshold: "Abuse review queue: threshold ng score"
+se_abuse_review_threshold_info: "Ang pair ng manlalaro na ang suspicion score (0-100) ay umabot sa value na ito ay pumapasok sa abuse review queue (Moderation > Review queue). Default 50."
 chat_admin_menu: "Chat"
-chat_admin_history: "History"
-chat_admin_reports: "Open reports"
-chat_admin_info: "Chat history of the universe. Messages are kept for %s days, messages with an open report until they are handled."
-chat_admin_deleted: "deleted"
-chat_admin_reporter: "Reporter"
-chat_admin_reason: "Reason"
-chat_admin_comment: "Comment"
-chat_admin_context: "Context (5 messages before and after)"
-chat_admin_delete: "Delete"
-chat_admin_dismiss: "Dismiss"
-chat_admin_player: "Player"
-chat_admin_ban: "Ban page"
-chat_admin_no_reports: "No open reports."
-chat_admin_text: "Text"
-chat_admin_from: "From"
-chat_admin_to: "To"
+chat_admin_history: "Kasaysayan"
+chat_admin_reports: "Bukas na report"
+chat_admin_info: "Chat history ng universe. Kinikimot ang mensahe ng %s araw, ang may bukas na report ay hanggang maayos."
+chat_admin_deleted: "nabura"
+chat_admin_reporter: "Nag-report"
+chat_admin_reason: "Dahilan"
+chat_admin_comment: "Komento"
+chat_admin_context: "Context (5 mensahe bago at pagkatapos)"
+chat_admin_delete: "Burahin"
+chat_admin_dismiss: "Isara"
+chat_admin_player: "Manlalaro"
+chat_admin_ban: "Pahina ng ban"
+chat_admin_no_reports: "Walang bukas na report."
+chat_admin_text: "Teksto"
+chat_admin_from: "Mula"
+chat_admin_to: "Hanggang"
 chat_admin_alliance_id: "Alliance ID (empty = global)"
-chat_admin_deleted_only: "Deleted only"
-chat_admin_filter: "Filter"
-chat_admin_time: "Time"
-chat_admin_message: "Message"
-chat_admin_original: "Original text"
-chat_admin_restore: "Restore"
-chat_admin_older: "Older messages"
-chat_admin_none: "No messages found."
+chat_admin_deleted_only: "Nabura lang"
+chat_admin_filter: "I-filter"
+chat_admin_time: "Oras"
+chat_admin_message: "Mensahe"
+chat_admin_original: "Orihinal na teksto"
+chat_admin_restore: "I-restore"
+chat_admin_older: "Mas lumang mensahe"
+chat_admin_none: "Walang nahanap na mensahe."
 chat_global: "Global"
-chat_alliance: "Alliance"
+chat_alliance: "Alyansa"
 chat_reason_spam: "Spam"
-chat_reason_insult: "Insult or harassment"
-chat_reason_cheating: "Cheating or advertising"
-chat_reason_other: "Other"
+chat_reason_insult: "Pang-iinsulto o panliligalig"
+chat_reason_cheating: "Pandaraya o advertising"
+chat_reason_other: "Iba pa"
 se_chat: "Chat"
-se_chat_global_enabled: "Global channel enabled"
-se_chat_global_enabled_info: "Off: only the alliance chat works; players without an alliance get no chat button."
-se_chat_block_links: "Block links in the global chat"
+se_chat_global_enabled: "Naka-enable ang global channel"
+se_chat_global_enabled_info: "Naka-off: alliance chat lang ang gumagana; walang chat button ang manlalarong walang alliance."
+se_chat_block_links: "I-block ang links sa global chat"
 se_chat_block_links_info: "Messages with web addresses (http, www, domains) are rejected."
-se_chat_filter_words: "Blocked words of the global chat"
-se_chat_filter_words_info: "One word or pattern per line (* = any letters). Whole words, case-insensitive; matches are replaced by ***."
-se_chat_min_account_age_hours: "Global chat: minimum account age"
-se_chat_min_account_age_hours_info: "Hours since registration before a player may write in the global chat (default 24, 0 = off)."
-se_chat_min_points: "Global chat: minimum points"
-se_chat_min_points_info: "Points a player needs to write in the global chat (0 = off)."
+se_chat_filter_words: "Mga blocked na salita sa global chat"
+se_chat_filter_words_info: "Isang salita o pattern kada linya (* = kahit anong letters). Buong salita, hindi case-sensitive; mapapalitan ng *** ang match."
+se_chat_min_account_age_hours: "Global chat: pinakamababang edad ng account"
+se_chat_min_account_age_hours_info: "Ilang oras mula sa registration bago puwedeng sumulat sa global chat ang manlalaro (default 24, 0 = off)."
+se_chat_min_points: "Global chat: pinakamababang puntos"
+se_chat_min_points_info: "Puntos na kailangan ng manlalaro para sumulat sa global chat (0 = off)."
 se_chat_global_slowmode: "Global chat: slow mode"
 se_chat_global_slowmode_info: "Mga segundo sa pagitan ng dalawang global na mensahe ng parehong manlalaro (0 = naka-off, hanggang 3600 lang). Hindi sakop ang mga moderator."
-se_chat_allowed_domains: "Global chat: allowed domains"
-se_chat_allowed_domains_info: "One domain per line that may be written out although links are blocked (the host of this game is always allowed)."
+se_chat_allowed_domains: "Global chat: mga allowed na domain"
+se_chat_allowed_domains_info: "Isang domain kada linya na puwedeng isulat kahit naka-block ang links (laging allowed ang host ng larong ito)."
 ad_editor_achievements: "Mga achievement"
 ad_ach_title: "Magbigay o bawiin ang mga achievement"
 ad_ach_hint: "Para sa mga achievement na hindi matukoy ng laro mismo (hal. regulars' table, mobile, espesyal na achievement). Ang bawat pagbabago ay isinusulat sa admin log. Ilagay ang player ID, piliin ang achievement at pindutin ang Ibigay o Bawiin; ipinapakita ng listahan sa ibaba kung ano ang meron ang player."
@@ -2048,7 +2048,7 @@ se_bounty_duration_days: "Tagal"
 se_bounty_duration_days_info: "Mga araw bago mag-expire ang bukas na bounty (1-14). Ang natitira pagkatapos ng bayad ay ibinabalik sa pangunahing planeta ng naglagay."
 se_bounty_threshold_percent: "Kinakailangang bahagi ng fleet ng target"
 se_bounty_threshold_percent_info: "Kailangang sirain ng hunter ang kahit ganitong bahagi ng kasalukuyang halaga ng fleet ng target (at kahit taya na pinarami ng value ratio)."
-se_bounty_value_ratio: "Value ratio"
+se_bounty_value_ratio: "Ratio ng value"
 se_bounty_value_ratio_info: "Kinakailangang nawasak na halaga kada resource ng taya (1-5). Ginagawang mahal ang paglilipat ng resources sa sarili mong mga account."
 se_bounty_min_target_points: "Pinakamababang puntos ng target"
 se_bounty_min_target_points_info: "Hindi maaaring maging target ang mga manlalaro na nasa ilalim ng score na ito."
@@ -2124,7 +2124,7 @@ se_catchup_enabled: "Naka-enable ang boost para sa late na sumali"
 se_catchup_enabled_info: "Ang mga batang account na malayo sa karaniwan ay nakakakuha ng mine production bonus (metal, kristal, deuterium) na bumababa hanggang 0 sa boost period. Permanente itong nawawala kapag lumampas ang account sa threshold. Hindi ito nakukuha ng bot kailanman."
 se_catchup_bonus_percent: "Pinakamataas na bonus"
 se_catchup_bonus_percent_info: "Mine production bonus sa unang araw, sa porsiyento (0-100); bumababa nang linear hanggang 0."
-se_catchup_days: "Boost period"
+se_catchup_days: "Panahon ng boost"
 se_catchup_days_info: "Mga araw pagkatapos ng registration (1-60)."
 se_catchup_threshold_percent: "Threshold"
 se_catchup_threshold_percent_info: "Porsiyento ng karaniwang puntos ng mga manlalarong aktibo sa nakaraang 7 araw (1-100). Muling kinakalkula ang karaniwan isang beses sa isang araw."
@@ -2211,41 +2211,41 @@ se_relics_src_season: "Relic para sa mga nanalo sa season"
 se_relics_src_season_info: "Ang nanalo sa bawat season category (rank 1) ay makakakuha ng isang relic ng rarity sa ibaba."
 se_relics_src_season_rarity: "Relic ng season: rarity"
 se_relics_src_season_rarity_info: "Rarity ng relic para sa mga nanalo sa season."
-rl_adm_rarity_0: "Common"
-rl_adm_rarity_1: "Uncommon"
-rl_adm_rarity_2: "Rare"
-rl_adm_rarity_3: "Epic"
+rl_adm_rarity_0: "Karaniwan"
+rl_adm_rarity_1: "Hindi karaniwan"
+rl_adm_rarity_2: "Bihira"
+rl_adm_rarity_3: "Epiko"
 rl_adm_feature_off: "Naka-off ang mga relic para sa universe na ito. Walang epekto ang nasa ibaba hangga't hindi ito ina-enable sa"
 rl_adm_intro: "Ang catalog ng mga relic ng universe na ito. Ang mga value ay percent points at nililimitahan kapag na-save. Ang drop chance, laki ng imbakan, cooldown, power percent, pity at mga karagdagang source ay mga setting ng universe (category Relics)."
 rl_adm_saved: "Na-save na ang catalog ng relic."
 rl_adm_reset_done: "Na-reset na sa default ang catalog ng relic."
 rl_adm_slots: "Mga slot at pangunahing stat"
 rl_adm_slots_help: "Pinakamataas na pangunahing stat na maaaring i-roll ng relic ng slot na iyon sa itaas ng epic band. 0 = hindi maaaring maging pangunahing stat ng slot ang stat na ito. Ang slot na walang pangunahing stat ay hindi kailanman nadadrop."
-rl_adm_stat: "Stat"
+rl_adm_stat: "Estadistika"
 rl_adm_max: "Maximum"
 rl_adm_slot: "Slot"
 rl_adm_subs: "Substats"
 rl_adm_subs_help: "Pinakamataas na value ng substat at ang mga slot na maaaring mag-roll nito. 0 = hindi kailanman substat. Hindi kailanman nagiging pangunahing stat ng parehong relic ang isang substat."
-rl_adm_rarities: "Rarities"
+rl_adm_rarities: "Mga rarity"
 rl_adm_rarities_help: "Drop weight, bilang ng substats, roll band (bahagi ng maximum ng stat sa porsyento), dust value kapag na-dismantle, reforge dust cost at reforge resource factor."
 rl_adm_rarity: "Rarity"
-rl_adm_weight: "Drop weight"
+rl_adm_weight: "Timbang ng drop"
 rl_adm_subcount: "Substats"
 rl_adm_band_min: "Roll min %"
 rl_adm_band_max: "Roll max %"
-rl_adm_dust: "Dust value"
-rl_adm_reforge_dust: "Reforge dust"
-rl_adm_reforge_factor: "Reforge factor"
-rl_adm_reforge_base: "Reforge base price"
+rl_adm_dust: "Halaga ng dust"
+rl_adm_reforge_dust: "Dust para sa reforge"
+rl_adm_reforge_factor: "Factor ng reforge"
+rl_adm_reforge_base: "Base price ng reforge"
 rl_adm_reforge_base_help: "Metal, crystal, deuterium. Ang resource price ng reforge ay ito na pinarami ng rarity factor at ng bilis ng ekonomiya (resource multiplier / 2500)."
 rl_adm_sets: "Mga Set"
 rl_adm_sets_help: "Idinadagdag ang 4 piece bonus sa 2 piece bonus. Name key: translation key ng pangalan ng set. Hanggang 6 na linya kada bonus; walang laman na stat o value na 0 = hindi ginagamit ang linya. Maaaring magdagdag ng bagong set sa JSON sa ibaba."
 rl_adm_set: "Set"
 rl_adm_enabled: "Naka-enable"
-rl_adm_name_key: "Name key"
+rl_adm_name_key: "Key ng pangalan"
 rl_adm_bonus2: "2 piyesa"
 rl_adm_bonus4: "4 na piyesa"
-rl_adm_value: "Value"
+rl_adm_value: "Halaga"
 rl_adm_caps: "Cap kada stat"
 rl_adm_caps_help: "Ang pinakamarami na makukuha ng planeta sa isang stat mula sa relic at set nang magkasama, ilalapat pagkatapos ng power percent."
 rl_adm_cap: "Cap %"
@@ -2273,7 +2273,7 @@ ad_rel_show: "Ipakita"
 ad_rel_grant: "Magbigay ng relic"
 ad_rel_grant_help: "Ang relic ay ii-roll mula sa catalog (mga value sa loob ng rarity band). Hindi naaangkop ang limit ng imbakan at ang bad luck counter."
 ad_rel_dust: "Relic dust"
-ad_rel_dust_label: "Dust balance"
+ad_rel_dust_label: "Balanse ng dust"
 ad_rel_list: "Mga relic"
 ad_rel_none: "Walang relic ang manlalarong ito."
 ad_rel_stats: "Mga stat"
@@ -2296,15 +2296,15 @@ adm_group_content: "Nilalaman at mga event"
 adm_group_setup: "Pag-setup ng laro"
 adm_settings_search: "Maghanap ng setting …"
 adm_settings_none: "Walang nahanap na setting."
-adm_c_filter_reset: "Reset filter"
-adm_c_no_results: "No entries found."
-adm_c_tickets_open: "Open tickets"
-adm_c_tickets_none: "No open tickets. New requests from players will show up here."
-adm_c_none_inactive: "All players are activated."
-adm_dash_reviews: "Open reviews"
-adm_dash_new_24h: "new in 24 h"
-adm_rank_save: "Save rank"
-rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
+adm_c_filter_reset: "I-reset ang filter"
+adm_c_no_results: "Walang nahanap na entry."
+adm_c_tickets_open: "Mga bukas na ticket"
+adm_c_tickets_none: "Walang bukas na ticket. Lalabas dito ang bagong request mula sa mga manlalaro."
+adm_c_none_inactive: "Naka-activate na lahat ng manlalaro."
+adm_dash_reviews: "Bukas na review"
+adm_dash_new_24h: "bago sa 24 h"
+adm_rank_save: "I-save ang ranggo"
+rp_confirm: "I-reshuffle lahat ng planeta ng universe na ito? Hindi na ito maibabalik."
 se_battlehall_delay: "Delay ng Battle Hall"
 se_battlehall_delay_info: "Oras na nakatago ang isang laban pagkatapos matapos bago ito lumabas sa Battle Hall (default 6)"
 # lyra
@@ -2357,458 +2357,458 @@ se_bots_ai_disclosure_honest: "Tapat (walang icon, inaamin kapag tinanong)"
 se_bots_ai_disclosure_human: "Parang tao (nananatili sa karakter, sa labas lang ng EU)"
 vt_verify_hmac: "Signed callback (HMAC)"
 vt_hm_secret: "HMAC secret"
-vt_hm_secret_help: "The secret the vote site gave you. Leave empty to keep the stored one."
+vt_hm_secret_help: "Ang secret na binigay sa iyo ng vote site. Iwanang blangko para itago ang naka-store."
 vt_hm_payload: "Payload template"
-vt_hm_payload_help: "{name} is replaced by the request parameter name. It must contain the player id parameter. Default: {player_id}|{game}|{event}|{timestamp}"
+vt_hm_payload_help: "Mapapalitan ng pangalan ng request parameter ang {name}. Dapat may player id parameter. Default: {player_id}|{game}|{event}|{timestamp}"
 vt_hm_algo: "Hash algorithm"
 vt_hm_sig_param: "Signature parameter"
 vt_hm_player_param: "Player id parameter"
 vt_hm_time_param: "Timestamp parameter"
-vt_hm_time_param_help: "Unix timestamp of the call; empty = no time check."
-vt_hm_skew: "Max clock skew (seconds)"
-vt_hm_required: "Required parameters"
-vt_hm_required_help: "One rule per line, name=value1|value2 (e.g. game=v0game, event=vote|checkin). All rules must match exactly."
+vt_hm_time_param_help: "Unix timestamp ng call; blangko = walang time check."
+vt_hm_skew: "Max clock skew (segundo)"
+vt_hm_required: "Kinakailangang parameter"
+vt_hm_required_help: "Isang rule kada linya, name=value1|value2 (hal. game=v0game, event=vote|checkin). Dapat eksaktong tumugma lahat ng rule."
 vt_hmac: "Signed callback"
-vt_hmac_help: "Enter this URL at the vote site as callback. The site appends its parameters (player id, game, event, timestamp, signature); players vote via the vote URL with {userId} in it."
-vt_error_hmac_secret: "The HMAC secret is required (max. 200 characters)."
-vt_error_hmac_param: "Parameter names may only contain letters, digits, underscore, dot and hyphen (max. 64)."
-vt_error_hmac_payload: "The payload template must contain the player id parameter, e.g. {player_id} (max. 255 characters)."
-vt_error_hmac_skew: "The clock skew must be between 0 and 86400 seconds."
-vt_error_hmac_rule: "Invalid required parameter rule: use name=value1|value2, one per line (max. 20, values up to 100 characters)."
-rgt_player_reports: "Player reports"
-rgt_login: "Admin login"
-rgt_logout: "Admin logout"
-rgt_quick_editor: "Quick editor (player and planet)"
-rgt_clear_cache: "Clear cache, clear log, migrations"
-rgt_stat_update: "Statistics update"
-rgt_autocomplete: "Name autocompletion"
-tkt_tab_tickets: "Tickets"
-tkt_tab_canned: "Canned replies"
-tkt_status_open: "Open"
-tkt_status_closed: "Closed"
-tkt_status_all: "All"
-tkt_assignee: "Assigned to"
-tkt_assignee_any: "Anyone"
-tkt_assignee_me: "Me"
-tkt_assignee_none: "Unassigned"
-tkt_unassigned: "unassigned"
-tkt_filter_apply: "Filter"
-tkt_age: "Waiting"
-tkt_claim: "Claim"
-tkt_release: "Release"
-tkt_assign_to: "Assign to"
-tkt_assign_submit: "Assign"
-tkt_internal_note: "Internal note"
-tkt_internal_badge: "Internal note (staff only)"
-tkt_internal_hint: "Only visible to staff, the player is not notified."
-tkt_canned_pick: "Canned reply"
-tkt_canned_title: "Title"
-tkt_canned_body: "Text"
-tkt_canned_lang: "Language"
-tkt_canned_lang_any: "any"
-tkt_canned_scope: "Universe"
-tkt_scope_global: "all"
-tkt_canned_global: "Available in every universe"
-tkt_canned_new: "New canned reply"
-tkt_canned_edit: "Edit canned reply"
-tkt_canned_save: "Save"
-tkt_canned_delete: "Delete canned reply"
-tkt_canned_confirm: "Delete this canned reply?"
-tkt_canned_none: "No canned replies yet."
-aud_title: "Audit log"
-aud_filter_admin: "Acting admin"
-aud_filter_target: "Target player"
-aud_filter_action: "Action"
-aud_filter_hint: "ID or name"
-aud_filter_all: "All actions"
-aud_filter_submit: "Filter"
-aud_col_action: "Action"
-aud_col_target: "Player"
-aud_col_reason: "Reason"
-aud_col_details: "Details"
-aud_action_ban: "Player banned"
-aud_action_unban: "Player unbanned"
-aud_action_ban_account: "Account banned"
-aud_action_unban_account: "Account unbanned"
-aud_action_create_account: "Account created"
-aud_action_create_user: "Player created"
-aud_action_create_planet: "Planet created"
-aud_action_create_moon: "Moon created"
-aud_action_create_testdata: "Test data created"
-aud_action_delete_user: "Player deleted"
-aud_action_delete_planet: "Planet deleted"
-aud_action_mass_message: "Mass message sent"
-aud_action_fleet_recall: "Fleet recalled"
-aud_action_fleet_recall_all: "Fleet recalled (all attacks)"
-aud_action_fleet_lock: "Fleet event locked/unlocked"
-aud_action_fleet_unlock_all: "All fleet events unlocked"
-aud_action_universe_create: "Universe created"
-aud_action_universe_delete: "Universe deleted"
-aud_action_universe_reset: "Universe reset"
-aud_action_ticket_reply: "Ticket answered"
-aud_action_ticket_close: "Ticket closed"
-aud_action_account_swap: "Accounts swapped"
-ret_menu: "Data retention"
-ret_title: "Data retention"
-ret_intro: "How long personal data is kept. The daily cronjob removes or anonymises what is older than the period. 0 days switches the automatic purge of a class off. Periods are set in the server settings, category Data retention."
-ret_edit_settings: "Edit periods"
-ret_col_data: "Data"
-ret_col_purpose: "Purpose"
-ret_col_action: "Action"
-ret_col_period: "Period"
-ret_col_setting: "Setting / job"
-ret_col_stored: "Rows stored"
-ret_col_due: "Due at next run"
-ret_action_delete: "Delete"
-ret_action_anonymise: "Anonymise"
-ret_off: "off"
-ret_days: "days"
-ret_fixed: "fixed in code"
-ret_cron_daily: "daily job"
-ret_cron_cleaner: "weekly cleaner"
-ret_days_left: "%d days left"
-ret_data_multi: "Multi-IP groups (IP, linked players)"
-ret_purpose_multi: "Detection of several accounts on one connection; deleted this long after the last activity (the IP itself is already cleared after one month)."
-ret_data_analytics: "Page log of tracked players"
-ret_purpose_analytics: "Investigation of a single account; the tracking switches itself off and the log is deleted after this period."
-ret_data_reviews_dismissed: "Abuse reviews, dismissed"
-ret_purpose_reviews_dismissed: "Human review queue of suspicious player pairs; dismissed cases are deleted this long after the decision."
-ret_data_reviews_confirmed: "Abuse reviews, confirmed or actioned"
-ret_purpose_reviews_confirmed: "Evidence of confirmed cases for appeals and repeat offences; deleted this long after the decision."
-ret_data_ip: "IP addresses on accounts and players"
-ret_purpose_ip: "Registration and last IP for security and multi-account checks; cleared once registration or last activity is older than the period."
-ret_data_log: "Admin action log"
-ret_purpose_log: "Accountability of staff actions; entries are deleted after the period."
-ret_data_bans: "Ban records"
-ret_purpose_bans: "History of sanctions for appeals and repeat offenders; deleted this long after the ban ended (permanent bans stay)."
-ret_data_devices: "Device links"
-ret_purpose_devices: "Hashed device ids to link accounts; deleted when not seen for 90 days (fixed)."
-ret_data_chat: "Chat messages"
-ret_purpose_chat: "In-game chat; older messages are deleted daily (fixed)."
-ret_data_votes: "Vote log"
-ret_purpose_votes: "Vote rewards and fraud checks including the voter IP; deleted after 90 days (fixed)."
-ret_data_fleets: "Fleet and phalanx logs"
-ret_purpose_fleets: "Abuse reports and support; deleted by the weekly cleaner after the setting del_oldstuff."
-ret_data_honor: "Honor fights"
-ret_purpose_honor: "Honor point limits per pair; deleted after 24 hours (fixed)."
-ret_data_msgs: "Player messages"
-ret_purpose_msgs: "In-game mail; deleted by the weekly cleaner after the setting message_delete_days (favorites stay)."
-se_retention: "Data retention"
-se_retention_info: "How long the fair-play tools keep personal data. 0 switches the automatic purge of that class off. The overview is under System, Data retention."
-se_ret_multi_days: "Multi-IP groups (days after last activity)"
-se_ret_multi_days_info: "Rows of the multi-IP tables whose last activity is older are deleted daily. Default 90."
-se_ret_analytics_days: "Page log of tracked players (days)"
-se_ret_analytics_days_info: "Tracking switches itself off this many days after it was enabled and the recorded visits are deleted. Default 30."
-se_ret_reviews_dismissed_days: "Abuse reviews, dismissed (days)"
-se_ret_reviews_dismissed_days_info: "Dismissed reviews are deleted this many days after the decision. Default 90."
-se_ret_reviews_confirmed_days: "Abuse reviews, confirmed or actioned (days)"
-se_ret_reviews_confirmed_days_info: "Confirmed and actioned reviews are deleted this many days after the decision. Default 365."
-se_ret_ip_days: "IP addresses of accounts and players (days)"
-se_ret_ip_days_info: "The registration IP and the last IP are cleared when the registration or the last activity is older. Default 90."
-se_ret_log_days: "Admin action log (days)"
-se_ret_log_days_info: "Log entries older than this are deleted. Default 730."
-se_ret_bans_days: "Ban records (days after the ban ended)"
-se_ret_bans_days_info: "Records of ended bans are deleted this many days after they ended. Permanent bans stay. Default 365."
-unv_account_overview: "Account overview (all universes)"
-unv_account_search_intro: "Find an account by account name, e-mail address, player name or #account id and see its players in every universe."
-unv_account_search: "Account name, e-mail, player or #id"
-unv_account_results: "Matching accounts"
-unv_account_email: "E-mail"
-unv_account_open: "Open"
-unv_account_none: "No account found."
-unv_account_last_login: "Last login"
-unv_account_players: "Players of this account"
-unv_account_open_player: "Account data"
-unv_account_no_players: "This account has no players you may see."
-unv_account_all_universes: "All universes"
-unv_account_unknown: "Account not found."
-unv_health_title: "Universe health"
-unv_health_hint: "Highlighted: strongly off the 7-day median of the daily snapshots"
-unv_health_online: "Online now"
-unv_health_active24: "Active 24 h"
-unv_health_active7: "Active 7 d"
-unv_health_reg24: "Registrations 24 h"
-unv_health_reg7: "Registrations 7 d"
-unv_health_tickets: "Open tickets"
-unv_health_reviews: "Open reviews"
-unv_health_fleets: "Fleets in flight"
-unv_health_cron_lag: "Cron lag"
-unv_health_closed: "closed"
-unv_health_deviates: "Deviates strongly from the 7-day median"
-unv_sched_menu: "Scheduled announcements"
-unv_sched_title: "Scheduled announcements and maintenance"
-unv_sched_now: "Server time"
-unv_sched_type: "Type"
-unv_sched_text: "Subject / title"
-unv_sched_universes: "Universes"
-unv_sched_universes_hint: "None selected means all universes."
-unv_sched_start: "Start"
-unv_sched_end: "End"
-unv_sched_status: "Status"
-unv_sched_by: "Created by"
-unv_sched_cancel: "Cancel"
-unv_sched_confirm_cancel: "Cancel this entry? An active maintenance window ends now and the universe status is restored."
-unv_sched_empty: "Nothing scheduled."
-unv_sched_created: "Scheduled."
-unv_sched_cancelled: "Cancelled."
-unv_sched_invalid: "Not saved: check that the start lies in the future, the maintenance end lies after its start and the texts are filled in."
-unv_sched_all_universes: "All universes"
-unv_sched_type_message: "Message"
-unv_sched_type_news: "News"
-unv_sched_type_maintenance: "Maintenance"
-unv_sched_status_pending: "Pending"
-unv_sched_status_active: "Active"
-unv_sched_status_done: "Done"
-unv_sched_status_cancelled: "Cancelled"
-unv_sched_new_message: "Schedule an in-game message"
-unv_sched_new_news: "Schedule a news item"
-unv_sched_new_maintenance: "Schedule a maintenance window"
-unv_sched_create: "Schedule"
-unv_sched_publish_at: "Publish at"
-unv_sched_news_title: "Title"
-unv_sched_news_summary: "Summary"
-unv_sched_news_global: "News are global: the universe selection does not apply."
-unv_sched_lead: "Banner lead time (minutes)"
-unv_sched_reason: "Reason shown to players"
-unv_sched_maintenance_hint: "From the start the universe is closed for players; at the end its previous status is restored. Players see a countdown banner during the lead time. The cronjob checks every 5 minutes."
-unv_cfg_global: "global"
-unv_cfg_global_hint: "Applies to all universes"
-unv_cfg_universe: "per universe"
-unv_cfg_universe_hint: "Applies to the selected universe only"
-unv_cfg_others: "Other universes with non-default values in this section:"
-unv_cfg_changed: "changed"
-unv_cfg_default: "Default: %s"
-aud_action_schedule_create: "Announcement scheduled"
-aud_action_schedule_cancel: "Announcement cancelled"
-aud_action_schedule_execute: "Announcement executed"
-sig_push: "Crash fleet / debris push"
-sig_push_info: "Fights of the last %s days (fixed window) between the same attacker and victim, from the fight log. Crash fleet: the victim lost at least %s metal+crystal and the attacker at most %s of that, at least %s times. Moon shot: a fleet of at most %s ships made at least %s debris, at least that often (a moon chance for the victim). Recycled = fights whose debris field was harvested within 48 hours by the attacker or a linked account. Only fights since this feature was installed are known. Evidence only, nothing happens automatically."
-sig_victim: "Victim"
-sig_attacker: "Attacker"
-sig_fights: "Fights"
-sig_crash: "Crash fleets"
-sig_moonshots: "Moon shots"
-sig_victim_lost: "Victim lost"
-sig_attacker_lost: "Attacker lost"
-sig_recycled: "Recycled"
-sig_young: "Young account feeds old"
-sig_young_info: "Voluntary outflow (transports, holds, transfers, market) of the last %s days from an account registered at most %s days ago to one account that registered at least %s days earlier. Listed from %s metal units and %s of what the young account produced (outflow plus what it spent, 1000 per statistics point)."
-sig_giver_age: "Giver age (days)"
-sig_receiver_age: "Receiver age (days)"
-sig_share: "Share"
-sig_chains: "Relay chains (two hops)"
-sig_chains_info: "Chains A to B to C of the last %s days: both legs are one-sided voluntary flows (transports, holds, transfers, market) of at least %s metal units and B passes on at least %s of what it got. ACS and depot show how often the three flew in the same ACS group or had a fleet supplied by an alliance depot (a hold longer than a plain hold allows)."
-sig_chain: "Chain"
-sig_leg_ab: "A to B"
-sig_leg_bc: "B to C"
-sig_acs: "Joint ACS"
-sig_depot: "Depot supplies"
-sig_volume: "Market volume per pair"
-sig_volume_info: "Value traded between the same two players over all market offer types (resource and fleet offers) in the last %s days, from %s metal units. Catches many fair-looking trades that add up to a push."
-sig_hosting: "Shared VPN/hosting IP"
-sig_link_hosting: "VPN/hosting range (weak)"
-sig_link_hosting_info: "The shared address lies in a configured VPN / hosting range, so it only counts as weak evidence."
-se_sig_hosting_ranges: "VPN / hosting IP ranges (abuse review)"
-se_sig_hosting_ranges_info: "Optional offline list of VPN, hosting or CGNAT address ranges, one CIDR per line (IPv4 or IPv6, # starts a comment). A shared IP inside these ranges counts much less in the abuse review score. No external lookups are made."
-san_form_title: "Sanction"
-san_strikes: "Strikes"
-san_running_ban: "Running ban"
-san_type: "Type"
-san_category: "Category"
-san_category_help: "Choosing a category inserts its default text into the public reason (only while the field is empty or still holds the previous default text)."
-san_public_reason: "Public reason"
-san_public_reason_help: "The player sees this text in the notice, on the ban screen and in the ban list."
-san_internal_note: "Internal note"
-san_internal_note_help: "Only visible to staff, never shown to the player or exported."
-san_duration: "End"
-san_duration_help: "Permanent, or the duration below. Warnings have no end. A new ban is added to a still running ban (extension)."
-san_all_universes: "Universes"
-san_all_universes_label: "Ban the account and its players in all universes"
-san_all_universes_help: "Unchecked: only the account's players in the current universe are banned."
-san_issue: "Issue sanction"
-san_history: "Sanction history"
-san_history_empty: "No sanctions yet."
-san_col_note: "Internal note"
-san_col_author: "By"
-san_col_state: "State"
+vt_hmac_help: "Ilagay ang URL na ito sa vote site bilang callback. Idadagdag ng site ang mga parameter nito (player id, game, event, timestamp, signature); bumoboto ang mga manlalaro sa vote URL na may {userId}."
+vt_error_hmac_secret: "Kailangan ang HMAC secret (max. 200 character)."
+vt_error_hmac_param: "Letters, digits, underscore, dot at hyphen lang ang puwede sa pangalan ng parameter (max. 64)."
+vt_error_hmac_payload: "Dapat may player id parameter ang payload template, hal. {player_id} (max. 255 character)."
+vt_error_hmac_skew: "Dapat nasa 0 hanggang 86400 segundo ang clock skew."
+vt_error_hmac_rule: "Invalid ang required parameter rule: gamitin ang name=value1|value2, isa kada linya (max. 20, hanggang 100 character ang value)."
+rgt_player_reports: "Report ng manlalaro"
+rgt_login: "Login"
+rgt_logout: "Logout ng admin"
+rgt_quick_editor: "Quick editor (manlalaro at planeta)"
+rgt_clear_cache: "I-clear ang cache, log at migrations"
+rgt_stat_update: "Update ng istatistika"
+rgt_autocomplete: "Autocomplete ng pangalan"
+tkt_tab_tickets: "Mga ticket"
+tkt_tab_canned: "Mga nakahandang sagot"
+tkt_status_open: "Bukas"
+tkt_status_closed: "Sarado"
+tkt_status_all: "Lahat"
+tkt_assignee: "Nakatalaga sa"
+tkt_assignee_any: "Kahit sino"
+tkt_assignee_me: "Ako"
+tkt_assignee_none: "Walang nakatalaga"
+tkt_unassigned: "walang nakatalaga"
+tkt_filter_apply: "I-filter"
+tkt_age: "Naghihintay"
+tkt_claim: "Kunin"
+tkt_release: "I-release"
+tkt_assign_to: "Itala sa"
+tkt_assign_submit: "Itala"
+tkt_internal_note: "Internal na note"
+tkt_internal_badge: "Internal na note (staff lang)"
+tkt_internal_hint: "Staff lang ang nakakakita, hindi naaabiso ang manlalaro."
+tkt_canned_pick: "Nakahandang sagot"
+tkt_canned_title: "Pamagat"
+tkt_canned_body: "Teksto"
+tkt_canned_lang: "Wika"
+tkt_canned_lang_any: "kahit ano"
+tkt_canned_scope: "Uniberso"
+tkt_scope_global: "lahat"
+tkt_canned_global: "Available sa lahat ng universe"
+tkt_canned_new: "Bagong canned reply"
+tkt_canned_edit: "I-edit ang canned reply"
+tkt_canned_save: "I-save"
+tkt_canned_delete: "Burahin ang canned reply"
+tkt_canned_confirm: "Burahin ang canned reply na ito?"
+tkt_canned_none: "Wala pang canned reply."
+aud_title: "Log ng audit"
+aud_filter_admin: "Gumaganang admin"
+aud_filter_target: "Target na manlalaro"
+aud_filter_action: "Aksyon"
+aud_filter_hint: "ID o pangalan"
+aud_filter_all: "Lahat ng aksyon"
+aud_filter_submit: "I-filter"
+aud_col_action: "Aksyon"
+aud_col_target: "Manlalaro"
+aud_col_reason: "Dahilan"
+aud_col_details: "Detalye"
+aud_action_ban: "Na-ban ang manlalaro"
+aud_action_unban: "Na-unban ang manlalaro"
+aud_action_ban_account: "Na-ban ang account"
+aud_action_unban_account: "Na-unban ang account"
+aud_action_create_account: "Nagawa ang account"
+aud_action_create_user: "Nagawa ang manlalaro"
+aud_action_create_planet: "Nagawa ang planeta"
+aud_action_create_moon: "Nagawa ang buwan"
+aud_action_create_testdata: "Nagawa ang test data"
+aud_action_delete_user: "Nabura ang manlalaro"
+aud_action_delete_planet: "Nabura ang planeta"
+aud_action_mass_message: "Naipadala ang mass message"
+aud_action_fleet_recall: "Na-recall ang fleet"
+aud_action_fleet_recall_all: "Na-recall ang fleet (lahat ng atake)"
+aud_action_fleet_lock: "Naka-lock/unlock ang fleet event"
+aud_action_fleet_unlock_all: "Na-unlock lahat ng fleet event"
+aud_action_universe_create: "Nagawa ang universe"
+aud_action_universe_delete: "Nabura ang universe"
+aud_action_universe_reset: "Na-reset ang universe"
+aud_action_ticket_reply: "Nasagot ang ticket"
+aud_action_ticket_close: "Sarado ang ticket"
+aud_action_account_swap: "Napalitan ang mga account"
+ret_menu: "Pag-iingat ng data"
+ret_title: "Pag-iingat ng data"
+ret_intro: "Gaano katagal kinikimot ang personal na data. Binubura o ini-anonymize ng daily cronjob ang mas matanda kaysa sa period. 0 araw = naka-off ang automatic purge ng class na iyon. Naka-set ang period sa server settings, category Data retention."
+ret_edit_settings: "I-edit ang period"
+ret_col_data: "Datos"
+ret_col_purpose: "Layunin"
+ret_col_action: "Aksyon"
+ret_col_period: "Panahon"
+ret_col_setting: "Setting / trabaho"
+ret_col_stored: "Mga naka-store na row"
+ret_col_due: "Due sa susunod na run"
+ret_action_delete: "Burahin"
+ret_action_anonymise: "I-anonymize"
+ret_off: "naka-off"
+ret_days: "araw"
+ret_fixed: "fixed sa code"
+ret_cron_daily: "trabaho araw-araw"
+ret_cron_cleaner: "tagapaglinis linggo-linggo"
+ret_days_left: "%d araw na lang"
+ret_data_multi: "Multi-IP groups (IP, linked na manlalaro)"
+ret_purpose_multi: "Pag-detect ng ilang account sa iisang koneksyon; binubura pagkalampas ng period na ito mula sa huling activity (ang IP mismo ay na-clear na pagkalipas ng isang buwan)."
+ret_data_analytics: "Page log ng mga sinusubaybayang manlalaro"
+ret_purpose_analytics: "Pagsisiyasat sa isang account; kusang nag-o-off ang tracking at binubura ang log pagkatapos ng period na ito."
+ret_data_reviews_dismissed: "Abuse reviews, na-dismiss"
+ret_purpose_reviews_dismissed: "Human review queue ng mga kahina-hinalang pair; binubura ang dismissed na kaso pagkalampas ng period mula sa desisyon."
+ret_data_reviews_confirmed: "Abuse reviews, kumpirmado o naaksyunan"
+ret_purpose_reviews_confirmed: "Ebidensya para sa apela at paulit-ulit na paglabag; binubura pagkalampas ng period mula sa desisyon."
+ret_data_ip: "IP address sa account at manlalaro"
+ret_purpose_ip: "IP sa registration at huling IP para sa security at multi-account check; kinuklear kapag mas matanda sa period ang registration o huling activity."
+ret_data_log: "Log ng aksyon ng admin"
+ret_purpose_log: "Accountability ng staff actions; binubura ang entry pagkatapos ng period."
+ret_data_bans: "Mga record ng ban"
+ret_purpose_bans: "History ng parusa para sa apela at paulit-ulit na paglabag; binubura pagkalampas ng period mula nang matapos ang ban (nananatili ang permanent bans)."
+ret_data_devices: "Mga link ng device"
+ret_purpose_devices: "Hashed device ids para i-link ang accounts; binubura kapag hindi nakita sa 90 araw (fixed)."
+ret_data_chat: "Mga mensahe sa chat"
+ret_purpose_chat: "In-game chat; binubura araw-araw ang mas lumang mensahe (fixed)."
+ret_data_votes: "Log ng boto"
+ret_purpose_votes: "Vote rewards at fraud checks kasama ang voter IP; binubura pagkatapos ng 90 araw (fixed)."
+ret_data_fleets: "Fleet at phalanx logs"
+ret_purpose_fleets: "Abuse reports at support; binubura ng weekly cleaner ayon sa setting na del_oldstuff."
+ret_data_honor: "Mga marangal na laban"
+ret_purpose_honor: "Honor point limits kada pair; binubura pagkatapos ng 24 oras (fixed)."
+ret_data_msgs: "Mga mensahe ng manlalaro"
+ret_purpose_msgs: "In-game mail; binubura ng weekly cleaner ayon sa setting na message_delete_days (nananatili ang favorites)."
+se_retention: "Pag-iingat ng data"
+se_retention_info: "Gaano katagal kinikimot ng fair-play tools ang personal na data. 0 = naka-off ang automatic purge ng class na iyon. Nasa System > Data retention ang overview."
+se_ret_multi_days: "Multi-IP groups (araw mula sa huling activity)"
+se_ret_multi_days_info: "Binubura araw-araw ang row ng multi-IP tables na mas matanda ang huling activity. Default 90."
+se_ret_analytics_days: "Page log ng sinusubaybayang manlalaro (araw)"
+se_ret_analytics_days_info: "Kusang nag-o-off ang tracking pagkalipas ng ganitong araw mula nang i-enable ito at binubura ang naitalang visits. Default 30."
+se_ret_reviews_dismissed_days: "Abuse reviews, na-dismiss (araw)"
+se_ret_reviews_dismissed_days_info: "Binubura ang na-dismiss na review pagkalipas ng ganitong araw mula sa desisyon. Default 90."
+se_ret_reviews_confirmed_days: "Abuse reviews, kumpirmado o naaksyunan (araw)"
+se_ret_reviews_confirmed_days_info: "Binubura ang kumpirmado at naaksyunan na review pagkalipas ng ganitong araw mula sa desisyon. Default 365."
+se_ret_ip_days: "IP address ng account at manlalaro (araw)"
+se_ret_ip_days_info: "Kinuklear ang registration IP at huling IP kapag mas matanda ang registration o huling activity. Default 90."
+se_ret_log_days: "Admin action log (araw)"
+se_ret_log_days_info: "Binubura ang log entry na mas matanda dito. Default 730."
+se_ret_bans_days: "Ban records (araw mula nang matapos ang ban)"
+se_ret_bans_days_info: "Binubura ang record ng natapos na ban pagkalipas ng ganitong araw mula nang matapos. Nananatili ang permanent bans. Default 365."
+unv_account_overview: "Overview ng account (lahat ng universe)"
+unv_account_search_intro: "Hanapin ang account sa account name, email, pangalan ng manlalaro o #account id at tingnan ang mga manlalaro nito sa bawat universe."
+unv_account_search: "Account name, email, manlalaro o #id"
+unv_account_results: "Mga tumugmang account"
+unv_account_email: "Email"
+unv_account_open: "Buksan"
+unv_account_none: "Walang nahanap na account."
+unv_account_last_login: "Huling login"
+unv_account_players: "Mga manlalaro ng account na ito"
+unv_account_open_player: "Data ng account"
+unv_account_no_players: "Walang manlalaro ang account na ito na puwede mong makita."
+unv_account_all_universes: "Lahat ng universe"
+unv_account_unknown: "Walang nahanap na account."
+unv_health_title: "Kalusugan ng universe"
+unv_health_hint: "Naka-highlight: malayo sa 7-day median ng daily snapshots"
+unv_health_online: "Online ngayon"
+unv_health_active24: "Aktibo 24 h"
+unv_health_active7: "Aktibo 7 d"
+unv_health_reg24: "Nagrehistro 24 h"
+unv_health_reg7: "Nagrehistro 7 d"
+unv_health_tickets: "Mga bukas na ticket"
+unv_health_reviews: "Bukas na review"
+unv_health_fleets: "Mga fleet sa biyahe"
+unv_health_cron_lag: "Lag ng cron"
+unv_health_closed: "sarado"
+unv_health_deviates: "Malayo sa 7-day median"
+unv_sched_menu: "Naka-iskedyul na announcement"
+unv_sched_title: "Naka-iskedyul na announcement at maintenance"
+unv_sched_now: "Oras ng server"
+unv_sched_type: "Uri"
+unv_sched_text: "Paksa / pamagat"
+unv_sched_universes: "Mga Universe"
+unv_sched_universes_hint: "Kung walang napili, lahat ng universe."
+unv_sched_start: "Simula"
+unv_sched_end: "Katapusan"
+unv_sched_status: "Katayuan"
+unv_sched_by: "Ginawa ni"
+unv_sched_cancel: "Kanselahin"
+unv_sched_confirm_cancel: "Kanselahin ang entry na ito? Magtatapos agad ang aktibong maintenance window at maibabalik ang status ng universe."
+unv_sched_empty: "Walang naka-iskedyul."
+unv_sched_created: "Naka-iskedyul na."
+unv_sched_cancelled: "Nakansela na."
+unv_sched_invalid: "Hindi na-save: tiyakin na nasa hinaharap ang simula, pagkatapos ng simula ang dulo ng maintenance, at nakumpleto ang mga teksto."
+unv_sched_all_universes: "Lahat ng universe"
+unv_sched_type_message: "Mensahe"
+unv_sched_type_news: "Balita"
+unv_sched_type_maintenance: "Pagpapanatili"
+unv_sched_status_pending: "Nakabinbin"
+unv_sched_status_active: "Aktibo"
+unv_sched_status_done: "Tapos na"
+unv_sched_status_cancelled: "Nakansela"
+unv_sched_new_message: "Mag-iskedyul ng in-game na mensahe"
+unv_sched_new_news: "Mag-iskedyul ng news item"
+unv_sched_new_maintenance: "Mag-iskedyul ng maintenance window"
+unv_sched_create: "I-iskedyul"
+unv_sched_publish_at: "I-publish sa"
+unv_sched_news_title: "Pamagat"
+unv_sched_news_summary: "Buod"
+unv_sched_news_global: "Global ang balita: hindi applicable ang pagpili ng universe."
+unv_sched_lead: "Lead time ng banner (minuto)"
+unv_sched_reason: "Dahilan na ipapakita sa mga manlalaro"
+unv_sched_maintenance_hint: "Mula sa simula, sarado ang universe para sa mga manlalaro; sa dulo ibinabalik ang dating status. Makikita ng mga manlalaro ang countdown banner habang lead time. Sinusuri ng cronjob kada 5 minuto."
+unv_cfg_global: "pandaigdig"
+unv_cfg_global_hint: "Applicable sa lahat ng universe"
+unv_cfg_universe: "kada universe"
+unv_cfg_universe_hint: "Applicable lang sa napiling universe"
+unv_cfg_others: "Ibang universe na may non-default na value sa section na ito:"
+unv_cfg_changed: "nabago"
+unv_cfg_default: "Naka-default: %s"
+aud_action_schedule_create: "Naka-iskedyul ang announcement"
+aud_action_schedule_cancel: "Nakansela ang announcement"
+aud_action_schedule_execute: "Naipalabas ang announcement"
+sig_push: "Crash fleet / pag-push ng debris"
+sig_push_info: "Mga laban sa nakaraang %s araw (fixed window) sa pagitan ng parehong umaatake at biktima, mula sa fight log. Crash fleet: nawala sa biktima ang at least %s metal+crystal at sa umaatake ang pinakamaraming %s nito, at least %s beses. Moon shot: fleet na hanggang %s barko ang gumawa ng at least %s debris, at least ganoon karaming beses (moon chance para sa biktima). Recycled = laban na ang debris field ay na-harvest sa loob ng 48 oras ng umaatake o linked account. Alam lang ang mga laban mula nang i-install ang feature na ito. Ebidensya lang, walang nagiging awtomatiko."
+sig_victim: "Biktima"
+sig_attacker: "Umaatake"
+sig_fights: "Mga laban"
+sig_crash: "Mga crash fleet"
+sig_moonshots: "Mga moon shot"
+sig_victim_lost: "Nawala sa biktima"
+sig_attacker_lost: "Nawala sa umaatake"
+sig_recycled: "Na-recycle"
+sig_young: "Batang account na nagpapakain sa matanda"
+sig_young_info: "Voluntary outflow (transports, holds, transfers, market) sa nakaraang %s araw mula sa account na nagrehistro nang hanggang %s araw ang nakalipas papunta sa isang account na nagrehistro nang at least %s araw mas maaga. Nakalistang mula sa %s metal units at %s ng ginawa ng batang account (outflow plus ang ginastos, 1000 kada statistics point)."
+sig_giver_age: "Edad ng nagbibigay (araw)"
+sig_receiver_age: "Edad ng tumatanggap (araw)"
+sig_share: "Bahagi"
+sig_chains: "Relay chain (dalawang hop)"
+sig_chains_info: "Mga chain A hanggang B hanggang C sa nakaraang %s araw: one-sided voluntary flows (transports, holds, transfers, market) ang dalawang leg na at least %s metal units at ipinapasa ng B ang at least %s ng nakuha nito. Ipinapakita ng ACS at depot kung gaano kadalas lumipad ang tatlo sa iisang ACS group o may fleet na sinuplayan ng alliance depot (hold na mas mahaba kaysa plain hold)."
+sig_chain: "Kadena"
+sig_leg_ab: "A hanggang B"
+sig_leg_bc: "B hanggang C"
+sig_acs: "Magkasamang ACS"
+sig_depot: "Suplay ng depot"
+sig_volume: "Market volume kada pair"
+sig_volume_info: "Value na naikalakal sa pagitan ng parehong dalawang manlalaro sa lahat ng uri ng market offer (resource at fleet offers) sa nakaraang %s araw, mula sa %s metal units. Nahuhuli nito ang maraming mukhang patas na trade na kapag pinagsama ay pushing na."
+sig_hosting: "Shared na VPN/hosting IP"
+sig_link_hosting: "VPN/hosting range (mahina)"
+sig_link_hosting_info: "Nasa naka-configure na VPN / hosting range ang shared address, kaya weak evidence lang ito."
+se_sig_hosting_ranges: "Mga range ng VPN / hosting IP (abuse review)"
+se_sig_hosting_ranges_info: "Optional na offline list ng VPN, hosting o CGNAT address ranges, isang CIDR kada linya (IPv4 o IPv6, # = comment). Mas mababa ang bigat sa abuse review score ang shared IP sa loob ng ranges na ito. Walang external lookup."
+san_form_title: "Parusa"
+san_strikes: "Mga strike"
+san_running_ban: "Tumatakbong ban"
+san_type: "Uri"
+san_category: "Kategorya"
+san_category_help: "Ang pagpili ng kategorya ay naglalagay ng default na teksto sa public reason (habang blangko pa ang field o dati pang default text ang laman)."
+san_public_reason: "Pampublikong dahilan"
+san_public_reason_help: "Nakikita ng manlalaro ang tekstong ito sa notice, sa ban screen at sa ban list."
+san_internal_note: "Internal na note"
+san_internal_note_help: "Staff lang ang nakakakita, hindi kailanman ipinapakita sa manlalaro o inilalabas."
+san_duration: "Katapusan"
+san_duration_help: "Permanent, o ang duration sa ibaba. Walang dulo ang warnings. Idinadagdag ang bagong ban sa tumatakbong ban (extension)."
+san_all_universes: "Mga Universe"
+san_all_universes_label: "I-ban ang account at mga manlalaro nito sa lahat ng universe"
+san_all_universes_help: "Hindi naka-check: mga manlalaro lang ng account na ito sa kasalukuyang universe ang iba-ban."
+san_issue: "Maglabas ng parusa"
+san_history: "History ng parusa"
+san_history_empty: "Wala pang parusa."
+san_col_note: "Internal na note"
+san_col_author: "Ni"
+san_col_state: "Status"
 san_col_id: "ID"
-san_col_name: "Name"
-san_state_running: "Running"
-san_state_ended: "Ended"
-san_state_lifted: "Lifted"
-san_appeal_ticket: "Appeal"
-san_search_title: "Search"
-san_search_player: "Player name or ID"
-san_search_account: "Account name or ID"
-san_search_button: "Search"
-san_search_none: "Nobody found."
-san_open_form: "Sanction"
-san_none_banned: "Nobody is banned."
-san_issued: "%s issued: %s"
-san_error_duration: "Enter a duration or choose permanent."
-san_tpl_pushing: "You transferred resources or fleets to other accounts in a way that gives an unfair advantage (pushing)."
-san_tpl_multi: "Playing several accounts that interact with each other is not allowed (multi-accounting)."
-san_tpl_bashing: "You attacked the same player too often within a short time (bashing)."
-san_tpl_bug_abuse: "You exploited a bug in the game. Bugs must be reported, not used."
-san_tpl_insult: "Insulting other players is not tolerated."
-san_tpl_cheating: "You used unauthorized tools or methods to gain an advantage."
-san_tpl_other: "You violated the game rules."
-aud_action_sanction_warn: "Warning issued"
-aud_action_sanction_restrict: "Restriction issued"
-aud_action_sanction_lift: "Sanction lifted"
-pip_same_connection: "Same connection"
-pip_same_network: "Same network"
-pip_other: "Other connection"
-pip_hosting: "VPN/hosting"
-case_menu: "Player case file"
-case_open: "Case file"
-case_search_title: "Find a player"
-case_search_hint: "Player name or #id"
-case_search_results: "Players"
-case_search_none: "No player found."
-case_search_capped: "Only the first %s players are listed, narrow the search."
-case_last_active: "Last active"
-case_tabs: "Case file sections"
-case_tab_overview: "Overview"
-case_tab_sanctions: "Sanctions"
-case_tab_notes: "Staff notes"
-case_tab_tickets: "Tickets and reports"
-case_tab_economy: "Economy"
-case_tab_audit: "Audit trail"
-case_open_reviews: "Open reviews"
-case_universe: "Universe"
-case_registered: "Registered"
-case_linked: "Linked accounts"
-case_linked_none: "No linked accounts found."
-case_link_reason: "Reason"
-case_link_connection: "same connection"
-case_link_network: "same network (weaker)"
-case_note_add: "Add a staff note"
-case_note_text: "Note (internal, never shown to the player)"
-case_note_ref: "Refers to"
-case_ref_none: "Nothing"
-case_ref_review: "Abuse review"
+san_col_name: "Pangalan"
+san_state_running: "Tumatakbo"
+san_state_ended: "Tapos na"
+san_state_lifted: "Tinanggal"
+san_appeal_ticket: "Apela"
+san_search_title: "Maghanap"
+san_search_player: "Pangalan ng manlalaro o ID"
+san_search_account: "Account name o ID"
+san_search_button: "Maghanap"
+san_search_none: "Walang nahanap na tao."
+san_open_form: "Parusa"
+san_none_banned: "Walang naka-ban."
+san_issued: "%s naglabas: %s"
+san_error_duration: "Maglagay ng duration o piliin ang permanent."
+san_tpl_pushing: "Naglipat ka ng resources o fleets sa ibang accounts sa paraang nagbibigay ng hindi patas na kalamangan (pushing)."
+san_tpl_multi: "Hindi pinapayagan ang paglalaro ng ilang account na nakikipag-ugnayan sa isa't isa (multi-accounting)."
+san_tpl_bashing: "Paulit-ulit mong inatake ang parehong manlalaro sa maikling panahon (bashing)."
+san_tpl_bug_abuse: "Ginamit mo ang bug sa laro. Dapat ireport ang bug, hindi gamitin."
+san_tpl_insult: "Hindi tolerado ang panlalait sa ibang manlalaro."
+san_tpl_cheating: "Gumamit ka ng hindi awtorisadong tool o paraan para makakuha ng kalamangan."
+san_tpl_other: "Nilabag mo ang mga patakaran ng laro."
+aud_action_sanction_warn: "Naglabas ng babala"
+aud_action_sanction_restrict: "Naglabas ng restriksyon"
+aud_action_sanction_lift: "Tinanggal ang parusa"
+pip_same_connection: "Parehong koneksyon"
+pip_same_network: "Parehong network"
+pip_other: "Ibang koneksyon"
+pip_hosting: "VPN o hosting"
+case_menu: "Case file ng manlalaro"
+case_open: "File ng kaso"
+case_search_title: "Maghanap ng manlalaro"
+case_search_hint: "Pangalan ng manlalaro o #id"
+case_search_results: "Mga manlalaro"
+case_search_none: "Walang nahanap na manlalaro."
+case_search_capped: "Unang %s manlalaro lang ang nakalista, paliitin ang paghahanap."
+case_last_active: "Huling aktibo"
+case_tabs: "Mga section ng case file"
+case_tab_overview: "Pangkalahatang tanaw"
+case_tab_sanctions: "Mga parusa"
+case_tab_notes: "Mga note ng staff"
+case_tab_tickets: "Mga ticket at report"
+case_tab_economy: "Ekonomiya"
+case_tab_audit: "Trail ng audit"
+case_open_reviews: "Bukas na review"
+case_universe: "Uniberso"
+case_registered: "Nakarehistro"
+case_linked: "Mga naka-link na account"
+case_linked_none: "Walang nahanap na linked account."
+case_link_reason: "Dahilan"
+case_link_connection: "parehong koneksyon"
+case_link_network: "parehong network (mas mahina)"
+case_note_add: "Magdagdag ng staff note"
+case_note_text: "Note (internal, hindi ipinapakita sa manlalaro)"
+case_note_ref: "Tumutukoy sa"
+case_ref_none: "Wala"
+case_ref_review: "Review sa abuse"
 case_ref_ticket: "Ticket"
-case_ref_sanction: "Sanction"
-case_ref_report: "Report"
-case_note_ref_id: "Reference id"
-case_note_save: "Add note"
-case_note_help: "Notes cannot be changed after the fact: the author may correct a note for %s minutes, only admins can delete one (and that is logged)."
-case_note_edited: "edited"
-case_note_edit: "Save correction"
-case_note_delete_confirm: "Delete this note? The deletion is logged."
-case_note_none: "No staff notes yet."
-case_more: "More"
-case_tickets: "Tickets"
-case_tickets_none: "No tickets."
-case_last_activity: "Last activity"
-case_player_reports: "Player reports"
-case_report_comment: "Report"
-case_report_info: "Details"
-case_reports_none: "Nothing reported."
-case_chat_reports: "Chat reports"
-case_chat_role: "Role"
-case_chat_message: "Message"
-case_chat_reason: "Reason"
-case_chat_about: "about this player"
-case_chat_by: "filed by this player, message by"
-case_economy_info: "Only pairs, flows and clusters that involve this player (abuse report, top rows of the window)."
-case_economy_other: "Fair-play signals"
-case_economy_kind: "Signal"
-case_economy_push: "Crash fights / debris push"
-case_economy_volume: "High volume"
-case_economy_recall: "Late recall"
-case_economy_cluster: "Trade cluster"
-aud_action_note_delete: "Staff note deleted"
-tim_handover: "Handover pattern"
-tim_handover_info: "Pairs already in the abuse report or the review queue: over the last %s days (5-minute activity slots only, no requests) the two accounts are almost never active in the same slot, but one becomes active within %s minutes after the other stopped, at least %s times and in at least %s of the sessions of the less active account. Shown from an overlap of at most %s. Evidence only, nothing happens automatically."
-tim_col_handovers: "Handovers"
-tim_col_overlap: "Same-slot overlap"
-tim_col_sessions: "Sessions (A / B)"
-tim_regularity: "Inhuman regularity (single players)"
-tim_regularity_info: "Daily aggregates of the intervals between build, research, shipyard and fleet actions of the last %s days (no single requests are stored). A day counts from %s intervals when the coefficient of variation is at most %s, or at least %s of the intervals are below 1.5 s, or the continuous activity streak lasts at least %s hours. Listed from %s such days. Evidence only, nothing happens automatically."
-tim_col_days: "Days"
-tim_col_actions: "Intervals"
-tim_col_cv: "Lowest CV"
-tim_col_fast: "Max. fast share"
-tim_col_streak: "Longest streak (h)"
-se_tim_buckets: "Activity slots (fair play)"
-se_tim_buckets_info: "Stores which 5-minute slots a player was active in (no requests, no IP) for the handover signal of the abuse review. Deleted after the retention period. Default on."
-se_tim_timing: "Action timing aggregates (fair play)"
-se_tim_timing_info: "Stores per player and day only the mean, spread and share of fast intervals between build, research, shipyard and fleet actions, for the regularity signal of the abuse review. Deleted after the retention period. Default on."
-ret_data_activity: "Activity slots (5-minute buckets)"
-ret_purpose_activity: "Handover signal of the abuse review (two accounts that take turns); only the slot a player was active in is kept, deleted after the period."
-ret_data_timing: "Action timing aggregates"
-ret_purpose_timing: "Regularity signal of the abuse review; one row of aggregates per player and day, no single requests, deleted after the period."
-se_ret_activity_days: "Activity slots (days)"
-se_ret_activity_days_info: "Activity slots older than this are deleted daily. Default 30."
-se_ret_timing_days: "Action timing aggregates (days)"
-se_ret_timing_days_info: "Daily timing aggregates older than this are deleted. Default 30."
-acc_error_target: "Unknown player or data type."
-acc_error_reason: "Enter a reason of at least 10 characters or pick a review, ticket or sanction of this player."
-acc_error_reference: "That review, ticket or sanction does not belong to this player (or is closed)."
-acc_player: "Player"
-acc_player_id: "Player ID"
-acc_reason: "Reason"
-acc_reason_placeholder: "Why do you need this data? (min. 10 characters)"
-acc_reference: "Or reference"
-acc_reference_id: "Reference ID"
-acc_ref_none: "No reference"
-acc_ref_review: "Open review"
-acc_ref_ticket: "Open ticket"
-acc_ref_sanction: "Sanction"
-acc_reveal: "Reveal"
-acc_refs_available: "References of this player"
-acc_reveal_ip_title: "Reveal raw IP addresses"
-acc_reveal_ip_hint: "IP addresses are hidden by default. A reveal is logged with your reason and stays open for 30 minutes."
-acc_reveal_log_title: "Open a player's page log"
-acc_reveal_log_hint: "The page log is only shown after a reveal. It is logged with your reason and stays open for 30 minutes."
-acc_log_locked: "Page log hidden. Reveal a tracked player above to see the visits."
-acc_msg_mode: "Message list mode"
-acc_msg_mode_reported: "Case messages"
-acc_msg_mode_full: "Full (admin)"
-acc_msg_reported_hint: "Only messages between the two players of an open review or from owners of an open ticket."
-acc_msg_full_hint: "All messages of one player. Every read is logged."
-acc_reveal_msg_title: "Open all messages of a player"
-acc_reveal_msg_hint: "Private messages are shown only after a reveal with a reason. Admins only; every read is logged; the grant lasts 30 minutes."
-aud_action_reveal_ip: "Raw IP revealed"
-aud_action_read_page_log: "Page log opened"
-aud_action_read_messages: "Messages opened (reveal)"
-aud_action_view_messages: "Messages read (full mode)"
-sit_a_menu: "Sittings"
-sit_a_title: "Account sittings"
-sit_a_info: "Players handed to another account for a limited time (technical sitting). The sitter's actions are restricted and logged; logins during a sitting are legitimate shared access."
-sit_a_status_all: "All"
-sit_a_status_running: "Running"
-sit_a_status_planned: "Planned"
-sit_a_status_ended: "Ended"
-sit_a_status_revoked: "Revoked"
-sit_a_search: "Player, owner or sitter"
-sit_a_filter: "Filter"
-sit_a_player: "Player"
-sit_a_owner: "Owner account"
-sit_a_sitter: "Sitter account"
-sit_a_from: "From"
-sit_a_until: "Until"
-sit_a_status: "Status"
-sit_a_actions: "Actions"
-sit_a_log: "Log"
-sit_a_none: "No sittings match."
-sit_a_missing: "This sitting does not exist in this universe."
-sit_a_detail_title: "Sitting #%d"
-sit_a_note: "Note"
-sit_a_back: "All sittings"
-sit_a_log_title: "Action log"
-sit_a_log_empty: "The sitter has not done anything."
-sit_a_col_time: "Time"
-sit_a_col_action: "Action"
-se_sitting_max_hours: "Sitting: maximum duration (hours)"
-se_sitting_max_hours_info: "Longest technical account sitting an owner may grant. Default 72."
-se_sitting_cooldown_hours: "Sitting: cooldown (hours)"
-se_sitting_cooldown_hours_info: "A player can be sat again only this long after a sitting ended. Default 168."
-se_ret_sitting_days: "Account sittings and their logs (days after the end)"
-se_ret_sitting_days_info: "Sittings and the sitter's action logs that ended longer ago are deleted daily. Default 90."
-ret_data_sitting: "Account sittings with action log"
-ret_purpose_sitting: "Shows which logins were legitimate shared access and what a sitter did; deleted this long after the sitting ended."
-ret_data_expeditions: "Expedition log"
-ret_purpose_expeditions: "Own outcome and yield of every expedition, shown to the player only; deleted after 30 days (fixed)."
+case_ref_sanction: "Parusa"
+case_ref_report: "Ulat"
+case_note_ref_id: "ID ng reference"
+case_note_save: "Magdagdag ng note"
+case_note_help: "Hindi na mababago ang notes pagkatapos: puwedeng ituwid ng may-akda ang note sa loob ng %s minuto, admin lang ang puwedeng magbura (at naka-log ito)."
+case_note_edited: "na-edit"
+case_note_edit: "I-save ang correction"
+case_note_delete_confirm: "Burahin ang note na ito? Naka-log ang pagbura."
+case_note_none: "Wala pang staff notes."
+case_more: "Marami pa"
+case_tickets: "Mga ticket"
+case_tickets_none: "Walang ticket."
+case_last_activity: "Huling activity"
+case_player_reports: "Report ng manlalaro"
+case_report_comment: "Ulat"
+case_report_info: "Detalye"
+case_reports_none: "Walang nai-report."
+case_chat_reports: "Mga ulat sa chat"
+case_chat_role: "Papel"
+case_chat_message: "Mensahe"
+case_chat_reason: "Dahilan"
+case_chat_about: "tungkol sa manlalarong ito"
+case_chat_by: "file ng manlalarong ito, mensahe ni"
+case_economy_info: "Pairs, flows at clusters lang na kasama ang manlalarong ito (abuse report, top rows ng window)."
+case_economy_other: "Mga signal ng fair play"
+case_economy_kind: "Senyales"
+case_economy_push: "Crash fights / pag-push ng debris"
+case_economy_volume: "Mataas na volume"
+case_economy_recall: "Huling recall"
+case_economy_cluster: "Cluster ng trade"
+aud_action_note_delete: "Nabura ang staff note"
+tim_handover: "Pattern ng handover"
+tim_handover_info: "Pairs na nasa abuse report o review queue na: sa nakaraang %s araw (5-minute activity slots lang, walang requests) halos hindi sabay na aktibo ang dalawang account, pero may isang nagiging aktibo sa loob ng %s minuto matapos tumigil ang isa, at least %s beses at sa at least %s ng sessions ng less active na account. Ipinapakita mula sa overlap na hanggang %s. Ebidensya lang, walang awtomatikong nangyayari."
+tim_col_handovers: "Mga handover"
+tim_col_overlap: "Sabay na slot overlap"
+tim_col_sessions: "Mga session (A / B)"
+tim_regularity: "Inhuman na regularity (single players)"
+tim_regularity_info: "Daily aggregates ng intervals sa pagitan ng build, research, shipyard at fleet actions sa nakaraang %s araw (walang single request na naka-store). Nabibilang ang araw mula sa %s intervals kapag ang coefficient of variation ay hanggang %s, o at least %s ng intervals ay mas mababa sa 1.5 s, o tumagal ng at least %s oras ang tuloy-tuloy na activity streak. Nakalista mula sa %s ganoong araw. Ebidensya lang, walang awtomatikong nangyayari."
+tim_col_days: "Araw"
+tim_col_actions: "Mga interval"
+tim_col_cv: "Pinakamababang CV"
+tim_col_fast: "Max na fast share"
+tim_col_streak: "Pinakamahabang streak (h)"
+se_tim_buckets: "Mga slot ng aktibidad (fair play)"
+se_tim_buckets_info: "Iniimbak kung aling 5-minute slot aktibo ang isang manlalaro (walang requests, walang IP) para sa handover signal ng abuse review. Binubura pagkatapos ng retention period. Default on."
+se_tim_timing: "Mga aggregate ng timing ng aksyon (fair play)"
+se_tim_timing_info: "Iniimbak kada manlalaro at araw ang mean, spread at share ng fast intervals sa pagitan ng build, research, shipyard at fleet actions, para sa regularity signal ng abuse review. Binubura pagkatapos ng retention period. Default on."
+ret_data_activity: "Mga slot ng aktibidad (5-minutong bucket)"
+ret_purpose_activity: "Handover signal ng abuse review (dalawang account na nagsasalitan); ang slot na aktibo ang manlalaro lang ang kinikimot, binubura pagkatapos ng period."
+ret_data_timing: "Mga aggregate ng timing ng aksyon"
+ret_purpose_timing: "Regularity signal ng abuse review; isang row ng aggregates kada manlalaro at araw, walang single requests, binubura pagkatapos ng period."
+se_ret_activity_days: "Activity slots (araw)"
+se_ret_activity_days_info: "Binubura araw-araw ang activity slots na mas matanda dito. Default 30."
+se_ret_timing_days: "Action timing aggregates (araw)"
+se_ret_timing_days_info: "Binubura ang daily timing aggregates na mas matanda dito. Default 30."
+acc_error_target: "Hindi kilalang manlalaro o uri ng data."
+acc_error_reason: "Maglagay ng dahilan na at least 10 character o pumili ng review, ticket o parusa ng manlalarong ito."
+acc_error_reference: "Hindi sa manlalarong ito ang review, ticket o parusang iyon (o sarado na)."
+acc_player: "Manlalaro"
+acc_player_id: "ID ng manlalaro"
+acc_reason: "Dahilan"
+acc_reason_placeholder: "Bakit kailangan mo ang data na ito? (min. 10 character)"
+acc_reference: "O reference"
+acc_reference_id: "ID ng reference"
+acc_ref_none: "Walang reference"
+acc_ref_review: "Bukas na review"
+acc_ref_ticket: "Bukas na ticket"
+acc_ref_sanction: "Parusa"
+acc_reveal: "Ilantad"
+acc_refs_available: "Mga reference ng manlalarong ito"
+acc_reveal_ip_title: "Ilantad ang raw IP addresses"
+acc_reveal_ip_hint: "Nakatago bilang default ang IP addresses. Naka-log ang paglantad kasama ang dahilan mo at bukas ito ng 30 minuto."
+acc_reveal_log_title: "Buksan ang page log ng manlalaro"
+acc_reveal_log_hint: "Ipinapakita ang page log pagkatapos lang ng paglantad na may dahilan. Naka-log kasama ang dahilan at bukas ng 30 minuto."
+acc_log_locked: "Nakatago ang page log. Ilantad ang sinusubaybayang manlalaro sa itaas para makita ang visits."
+acc_msg_mode: "Mode ng listahan ng mensahe"
+acc_msg_mode_reported: "Mga mensahe ng kaso"
+acc_msg_mode_full: "Buong (admin)"
+acc_msg_reported_hint: "Mensahe lang sa pagitan ng dalawang manlalaro ng bukas na review o mula sa may-ari ng bukas na ticket."
+acc_msg_full_hint: "Lahat ng mensahe ng isang manlalaro. Naka-log ang bawat pagbasa."
+acc_reveal_msg_title: "Buksan lahat ng mensahe ng manlalaro"
+acc_reveal_msg_hint: "Ipinapakita ang private messages pagkatapos lang ng paglantad na may dahilan. Admin lang; naka-log ang bawat pagbasa; 30 minuto ang bisa."
+aud_action_reveal_ip: "Inilantad ang raw IP"
+aud_action_read_page_log: "Binuksan ang page log"
+aud_action_read_messages: "Binuksan ang mensahe (reveal)"
+aud_action_view_messages: "Binasa ang mensahe (full mode)"
+sit_a_menu: "Mga sitting"
+sit_a_title: "Mga account sitting"
+sit_a_info: "Mga manlalarong ipinagkatiwala sa ibang account nang pansamantala (technical sitting). Restricted at naka-log ang mga aksyon ng sitter; legit na shared access ang mga login habang naka-sit."
+sit_a_status_all: "Lahat"
+sit_a_status_running: "Tumatakbo"
+sit_a_status_planned: "Nakaplano"
+sit_a_status_ended: "Tapos na"
+sit_a_status_revoked: "Na-revoke"
+sit_a_search: "Manlalaro, may-ari o sitter"
+sit_a_filter: "I-filter"
+sit_a_player: "Manlalaro"
+sit_a_owner: "Account ng may-ari"
+sit_a_sitter: "Account ng sitter"
+sit_a_from: "Mula"
+sit_a_until: "Hanggang"
+sit_a_status: "Katayuan"
+sit_a_actions: "Mga aksyon"
+sit_a_log: "Talaan"
+sit_a_none: "Walang tugmang sitting."
+sit_a_missing: "Wala ang sitting na ito sa universe na ito."
+sit_a_detail_title: "Pag-sit #%d"
+sit_a_note: "Tala"
+sit_a_back: "Lahat ng sitting"
+sit_a_log_title: "Log ng aksyon"
+sit_a_log_empty: "Wala pang nagawa ang sitter."
+sit_a_col_time: "Oras"
+sit_a_col_action: "Aksyon"
+se_sitting_max_hours: "Sitting: pinakamahabang duration (oras)"
+se_sitting_max_hours_info: "Pinakamahabang technical account sitting na puwedeng ibigay ng may-ari. Default 72."
+se_sitting_cooldown_hours: "Sitting: cooldown (oras)"
+se_sitting_cooldown_hours_info: "Mapapasit ulit ang manlalaro pagkalipas lang ng ganitong tagal mula nang matapos ang sitting. Default 168."
+se_ret_sitting_days: "Account sittings at logs nito (araw pagkatapos matapos)"
+se_ret_sitting_days_info: "Binubura araw-araw ang sitting at action log ng sitter na natapos nang mas matagal. Default 90."
+ret_data_sitting: "Account sittings na may action log"
+ret_purpose_sitting: "Ipinapakita kung aling login ang legit na shared access at ano ang ginawa ng sitter; binubura pagkalampas ng period mula nang matapos ang sitting."
+ret_data_expeditions: "Log ng expedition"
+ret_purpose_expeditions: "Sariling outcome at ani ng bawat expedition, ipinapakita sa manlalaro lang; binubura pagkatapos ng 30 araw (fixed)."

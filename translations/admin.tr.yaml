@@ -1,6 +1,6 @@
 ac_account_data: Hesap Bilgileri
 ac_act_time: Son aktivite
-ac_ali_idid: 'ID:'
+ac_ali_idid: "ID:"
 ac_alliance: ittifak
 ac_ally_ranking: Ittifak istatistikkleri
 ac_ally_web: Anlasma
@@ -54,7 +54,7 @@ ac_swap_success: Hesaplar başarıyla değiştirildi.
 ac_swap_title: Hesapları değiştir
 ac_swap_user_a: Kullanıcı A
 ac_swap_user_b: Kullanıcı B
-ac_tag: TAG
+ac_tag: "Etiket"
 ac_temperature: Sicaklik
 ac_time_destruyed: Yokedilen toplam
 ac_total_members: Uye Sayisi
@@ -88,7 +88,7 @@ ad_ally_user_id: (ID Giriniz)
 ad_authlevel_aa: '[Adminleri listele]'
 ad_authlevel_auth: Yetki
 ad_authlevel_error_3: Oyunun sahibini buradan degistirebilirsiniz!
-ad_authlevel_insert_id: Enter ID manually (optional)
+ad_authlevel_insert_id: "Manuel olarak ID gir (opsiyonel)"
 ad_authlevel_jj: '[Oyunculari listele]'
 ad_authlevel_mm: '[Moderatorleri listele]'
 ad_authlevel_oo: '[Operatorleri listele]'
@@ -118,8 +118,8 @@ ad_levels: Kademe
 ad_number: ID
 ad_personal_name: Isim
 ad_personal_succes: Ayarlar Kaydedildi
-ad_name_invalid: 'The name %s contains invalid characters (allowed: letters, digits, space, _ . -).'
-ad_name_exists: 'The name %s is already taken.'
+ad_name_invalid: "%s adı geçersiz karakterler içeriyor (izin verilenler: harfler, rakamlar, boşluk, _ . -)."
+ad_name_exists: "%s adı zaten kullanımda."
 ad_personal_title: Uye Duzenle
 ad_personal_vacat: Tatil Modu
 ad_pla_change_p: Koordinatlar
@@ -147,7 +147,7 @@ ad_ships: Gemi Adi
 ad_ships_title: Gemiler
 adm_absenden: Enter
 adm_cp_index: Admin Ana Sayfa
-adm_cp_title: Administration Panel
+adm_cp_title: "Yönetim Paneli"
 adm_email: E-mail
 adm_login: Giris
 adm_password: Sifre
@@ -161,7 +161,7 @@ an_user_list: Oyuncu listesi
 ap_aktivieren: Aktif Et
 ap_datum: Tarih
 ap_del: Sil
-ap_email: Email
+ap_email: "E-posta"
 ap_entfernen: Silinecek!
 ap_id: ID
 ap_ip: IP
@@ -209,11 +209,11 @@ button_deselect: Secileni Sil
 button_filter: Filtrele
 button_reset: Temizle
 button_submit: Gonder
-button_test: Test
-button_test_negative: Test failed
-button_test_positive: Test successful
+button_test: "Test"
+button_test_negative: "Test başarısız"
+button_test_positive: "Test başarılı"
 cc_cache_clear: Bellek temizlendi!
-cronjob_class: class
+cronjob_class: "sınıf"
 cronjob_delete: Sil
 cronjob_desc: Burada gorev icin gerekli ayar ve zamanlamalar var. Ancak butun sartlar yerine getirilirse zamanlanmis gorev calisir.
 cronjob_desc_class: Goreci calistiracak class dosyasi.  mesela Includes/classes/cronjobs/foo.class.php "foo" mutlaka eklenmelli.
@@ -229,7 +229,7 @@ cronjob_error_hours: Saat girilmedi!
 cronjob_error_min: Dakika Girilmedi!
 cronjob_error_month: Ay girilmedi!
 cronjob_error_name: Isim girilmedi!
-cronjob_headline: Cronjob ID
+cronjob_headline: "Cronjob kimliği"
 cronjob_hours: Saat
 cronjob_lastTime: Son koşu
 cronjob_min: Dakika
@@ -244,7 +244,7 @@ cronName_bots: Botlar
 cronName_disposable_email_domains: Tek kullanımlık e-posta alan adlarını güncelle
 cronName_fleets: Filo olayları
 cronName_daily: Gunluk Gorevler
-cronName_databasedump: Database backup
+cronName_databasedump: "Veritabani Yedekle"
 cronName_inactive: Inaktifleri Sil
 cronName_pirates: Korsan üsleri oluşturun
 cronName_referral: Referans Bonusu
@@ -258,7 +258,7 @@ du_not_tables_selected: Lutfen yedeklemek istediginiz tabloyu seciniz!
 du_select_all_tables: Butun Tablolar
 du_submit: Tamam
 du_success: 'Basariyla yedeklendi! Dosya Adi: %s'
-email_reg: Email
+email_reg: "E-posta"
 email2_reg: Email (tekrar)
 empty_account_field: Hesap ID girilmedi
 et_encript: Kod olustur
@@ -267,7 +267,7 @@ et_pass: Sifre (eger girmek isterseniz)
 et_result: Kodlama sonucu
 exp_deck_cards: Kartlar
 exp_deck_count_desc: Destedeki bu türdeki kartların sayısı
-exp_deck_count_label: count
+exp_deck_count_label: "adet"
 exp_deck_edit: Kart Destesi Yapılandırmasını Düzenle
 exp_deck_event_type: Etkinlik Türü
 exp_deck_example: 'Örnek:'
@@ -276,11 +276,11 @@ exp_deck_format_instructions: Talimatları Biçimlendir
 exp_deck_percentage: Yüzde
 exp_deck_save_success: Kart destesi yapılandırması başarıyla kaydedildi!
 exp_deck_size_desc: Etkinlik boyutu (Small, Medium, Big, None)
-exp_deck_size_label: size
+exp_deck_size_label: "boyut"
 exp_deck_statistics: Güncel Kart Destesi İstatistikleri
 exp_deck_total: Toplam
 exp_deck_type_desc: Etkinlik türü (Res, Ships, Pirates, Aliens, BlackHole, Fast, Slow, Nothing)
-exp_deck_type_label: type
+exp_deck_type_label: "tür"
 exp_deck_warning: 'Uyarı: Geçersiz JSON reddedilecek'
 exp_ships_description: Her aktif gemi için, keşif seferlerinin onu bulup bulamayacağını ve hangi gemilerin bulabileceğini seç.
 exp_ships_findable: Bulunabilir
@@ -312,17 +312,17 @@ ga_selectplanettype: Gezegen Seciniz!
 ga_success: Basariyla hesaplara eklendi!
 info_information: Buglari foruma  <a href="%s" target="tracker">GitHub</a><br>yada destek sayfasindan bildirebilirsiniz!
 input_id: ID
-input_id_account: Account ID
+input_id_account: "Hesap ID"
 input_id_ally: Ittifak ID
 input_id_p_m: Gezegen yada Ay ID
 input_id_planet: Gezegen ID
 input_id_user: Oyuncu ID
 lang_reg: Dil
-log_admin: Administrator
+log_admin: "Yönetici"
 log_alliance: Düzenlenmiş ittifaklar
 log_cat: 'Kategori seciniz:'
 log_disclamersettings: Iletisim
-log_element: Element
+log_element: "Öğe"
 log_id: ID
 log_info: Bilgi
 log_log: Kayit
@@ -347,7 +347,7 @@ log_view: Bak
 ma_all: Hepsi
 ma_characters: karakter
 ma_message: Mesaj
-ma_message_sended: Your message has been sent!
+ma_message_sended: "Mesajınız gönderildi!"
 ma_mode: Iletisim Metodu
 ma_modes:
 - Game
@@ -439,7 +439,7 @@ modul_55: Onur puanları
 modul_56: Korsan üsleri
 mu_active_planets: Aktif Gezegenler
 mu_clear_cache: Bellegi Temizle
-mu_connected: Online
+mu_connected: "Çevrimiçi"
 mu_cronjob: Zamanlanmis Gorevler
 mu_dump: Veritabani Yedekle
 mu_flying_fleets: Filo Hareketleri
@@ -490,7 +490,7 @@ nws_news: Duyurular
 nws_title: Baslik
 one_is_yes_0: Hayir
 one_is_yes_1: Evet
-online_users: Online
+online_users: "Çevrimiçi"
 ow_default_uri_missing: 'E-posta bağlantıları için DEFAULT_URI (.env.local) gerekir: ayarlanana kadar kayıt ve şifre sıfırlama e-postaları gönderilmez.'
 ow_app_secret_weak: 'APP_SECRET herkese açık bir varsayılan değer ya da çok kısa: herkes oturum çerezlerini taklit edebilir. .env.local içinde yeni rastgele bir değer belirle (örn. php -r ''echo bin2hex(random_bytes(32));'') ve var/cache klasörünü temizle.'
 ow_app_env_dev: 'Sunucu geliştirme modunda çalışıyor (APP_ENV prod değil ya da APP_DEBUG açık): hata ayrıntıları görünüyor ve oyun daha yavaş. .env.local içinde APP_ENV=prod ve APP_DEBUG=0 ayarla.'
@@ -586,7 +586,7 @@ sb_sql_counts: 'SQL Querys: %d'
 sb_start_memory: 'Memory consumed at the beginning: %i KB / max. %m KB<br>'
 sb_stats_update: 'Stats updated in: %s segundos<br>'
 sb_stats_updated: Updated stats. <br>Resuming:<br>
-sb_top_memory: 'Peak memory: %p KB / max. %m KB <br>'
+sb_top_memory: "Tepe bellek: %p KB / maks. %m KB <br>"
 se__before: Onceki
 se__next: Sonraki
 se_activity: Son aktivite
@@ -664,15 +664,15 @@ se_disclamer_mail: Email
 se_disclamer_notice: Daha fazla bilgi
 se_disclamer_phone: Telefon
 se_discord_exceptions_hook: İstisnalar ve uyarılar
-se_discord_hooks: Discord Webhooks
-se_discord_logs_hook: Logs
-se_discord_tickets_hook: Tickets
+se_discord_hooks: "Discord Webhook'ları"
+se_discord_logs_hook: "Günlükler"
+se_discord_tickets_hook: "Talepler"
 se_dst: Yaz/Kis saati uygulamasi
 se_dst_sel:
 - Evet
 - Hayir
 - Otomatik
-se_email: E-mail
+se_email: "E-posta"
 se_end: Bitiş tarihi
 se_end_time: Bitiş saati
 se_energy_basic_income: Temel Enerji Üretimi
@@ -719,7 +719,7 @@ se_initial_fields: 'Baslangic Alani:'
 se_initial_temp: 'Başlangıç sıcaklığı:'
 se_input_a: A
 se_input_act_pla: gezegen/ler Actif
-se_input_activity: Activity
+se_input_activity: "Etkinlik"
 se_input_admm: admin/en
 se_input_allyy: Ittifak/lar
 se_input_asc: Artan
@@ -727,7 +727,7 @@ se_input_authlevel: Yetki
 se_input_connect: oyuncu/lar online
 se_input_d: D
 se_input_desc: Azalan
-se_input_email: E-mail
+se_input_email: "E-posta"
 se_input_g: Galaksi
 se_input_have_moon: Ay varmi?
 se_input_hay: 'Su anda '
@@ -741,7 +741,7 @@ se_input_moonn: Ay/lar
 se_input_name: Isim
 se_input_p: Gezegen
 se_input_planett: Gezegen/ler
-se_input_prop: Owner
+se_input_prop: "Sahip"
 se_input_register: Kayit
 se_input_s: Sistem
 se_input_submit: Sirala
@@ -754,7 +754,7 @@ se_iter_planet_creation: Sıralı (varsayılan)
 se_jumpgate_factor: Sicrama Gecidi
 se_jumpgate_factor_info: Bekleme süresinin bölüneceği faktör
 se_lang: Dil
-se_limit: Limit
+se_limit: "Sınır"
 se_line_galaxy: Doğrusal galaksiler (varsayılan)
 se_line_uni: Doğrusal evren (varsayılan)
 se_mail_active: Emaili aktif et?
@@ -822,7 +822,7 @@ se_overview_news_frame_info: Eger secili olmazsa, duyurular genel gorunum ekrani
 se_overview_news_text: Duyurular
 se_overview_news_text_info: color, p align=left or right , b, i, u, del gibi HTML kodlari kuulanilabilir
 se_pagees: Sayfa
-se_per_hour: per hour
+se_per_hour: "saat başına"
 se_phalanx_range_factor: Falanks menzil faktörü
 se_piratebase: Korsan üsleri
 se_piratebase_fleet_percentage_max: 'Filo: Oyuncu filosunun maksimum yüzdesi'
@@ -894,7 +894,7 @@ se_se_fleet_debris_percentage_info: Buradan saldirida kaybedilen gemilerden cika
 se_search: Ara
 se_search_alliance_0: ID
 se_search_alliance_1: Isim
-se_search_alliance_2: TAG
+se_search_alliance_2: "Etiket"
 se_search_alliance_3: Administrator
 se_search_alliance_4: Olusturma Tarihi
 se_search_alliance_5: Uye Sayisi
@@ -919,7 +919,7 @@ se_search_planets_7: Ay?
 se_search_title: Gelismis Arama
 se_search_users_0: ID
 se_search_users_1: Isim
-se_search_users_2: E-mail
+se_search_users_2: "E-posta"
 se_search_users_3: Son Aktivite
 se_search_users_4: Kayit Tarihi
 se_search_users_5: Ultimate IP
@@ -938,7 +938,7 @@ se_smail_path: Dosya dizini
 se_smtp: <font color="yellow"> SMTP Ayarlari</font>
 se_smtp_host: 'SMTP Host:'
 se_smtp_host_info: SMTP server adresiniz.
-se_smtp_info: SMTP server ayarlarini girerek AuGame server ile oyuncular arasinda haberlesme SMTP Mail sunucusu tarafindan saglanir.
+se_smtp_info: "Burada {game_name} sunucusundan oyunculara e-posta gönderimi için SMTP ayarlarını girebilirsin."
 se_smtp_pass: 'SMTP Sifresi:'
 se_smtp_port: 'SMTP Portu:'
 se_smtp_port_info: SMTP port numarasi. Genelde SMTP port numarasi 25 tir
@@ -971,7 +971,7 @@ se_system_distance: Minimum Sistem mesafesi
 se_system_distance_factor: Sistem mesafe faktörü
 se_system_distance_factor_info: 'Varsayılan: 95, Hesaplama: Sistem farkı * sistem mesafe faktörü + 2700'
 se_system_distance_info: 'Varsayılan: 2700, Hesaplama: Sistem farkı * sistem mesafe faktörü + min sistem mesafesi'
-se_tag: TAG
+se_tag: "Etiket"
 se_temp: Derece
 se_time_of_page: Page created in
 se_timezone: Zaman Dilimi
@@ -1016,7 +1016,7 @@ test_data_stage:
 - Oyun Ortası (Savaş Gemisi, 1 Ay)
 - Geç Oyun (Battlecruiser, Phalanx)
 - Oyunu Sonlandır (Ölüm Yıldızı, Jumpgate)
-test_data_stage_label: Stage
+test_data_stage_label: "Aşama"
 test_data_success: Test verileri başarıyla oluşturuldu
 test_data_title: Test kullanıcısı verileri oluşturun
 text: Ayrıntılar
@@ -1127,7 +1127,7 @@ adm_ma_recipients: Alıcılar
 adm_ml_from: kimden
 adm_ml_to: kime
 ac_detailed_planet_moon_info: Gezegen ve Ay detaylari
-ad_max: (max. %d)
+ad_max: "(maks. %d)"
 adm_password_info: Admin menusu icin sifreni gir
 button_des_se: Hepsi/Hicbiri
 er_dlte_all: Hepsini Sil
@@ -1138,7 +1138,7 @@ adm_cfg_crystal_pct: Kristal %
 adm_cfg_deuterium_pct: Doteryum %
 adm_cfg_fields_max: Maks. alan
 adm_cfg_fields_min: Min. alan
-adm_cfg_metal_pct: Metal %
+adm_cfg_metal_pct: "Metal %"
 adm_cfg_planet_props: Konuma göre gezegen özellikleri
 adm_cfg_planet_props_hint: Sıcaklık °C cinsinden, alanlar, üretim bonusu %
 adm_cfg_temp_max: Maks. sıcaklık
@@ -1147,7 +1147,7 @@ adm_comment_col: Yorum
 adm_date_dd: gg
 adm_date_format: (gg.aa.yyyy)
 adm_date_mm: aa
-adm_date_yyyy: yyyy
+adm_date_yyyy: "yyyy"
 adm_exp_deck_err_card: 'Geçersiz kart biçimi: tür, boyut veya adet eksik'
 adm_exp_deck_err_count: 'Geçersiz kart adedi: negatif olamaz'
 adm_exp_deck_err_empty: Deste en az bir kart içermelidir
@@ -1352,7 +1352,7 @@ bot_llm_advice: LLM'e izin ver (isimler ve sohbet)
 bot_log: Son işlemler
 bot_mistake_chance: Hata şansı
 bot_mode: Bot modu
-bot_model: Model
+bot_model: "Model"
 bot_name: İsim
 bot_name_required: Lütfen bir isim gir.
 bot_new_profile: Yeni profil
@@ -1684,9 +1684,9 @@ vt_image_url_help: Oyuncu sayfasında siteyin yanında gösterilen afiş veya lo
 vt_cooldown: Bekleme süresi (saat)
 vt_cooldown_help: Bu süre aralığında oyuncu ve site başına bir ödül, son ödülden itibaren sayılır.
 vt_reward: Ödül
-vt_res_901: Metal
+vt_res_901: "Metal"
 vt_res_902: Kristal
-vt_res_903: Deuterium
+vt_res_903: "Deuterium"
 vt_verification: Doğrulama
 vt_verify_none: Yok (tıklamada ödül)
 vt_verify_postback: Postback (sitenin geri çağrısında ödül)
@@ -1700,7 +1700,7 @@ vt_disable: Devre dışı bırak
 vt_delete: Siteyi sil
 vt_renew_secret: Yeni gizli anahtar oluştur
 vt_renew_secret_help: 'Eski postback URL''sini geçersiz kılar: oy sitesinde güncelle.'
-vt_postback: Postback
+vt_postback: "Postback"
 vt_postback_url: Geri çağrı URL'si
 vt_secret: Gizli anahtar
 vt_postback_help: Bu URL'yi oy sitesinde callback/postback olarak gir. {token} yerine, sitenin oy URL'sinde aldığı değer için kullandığı makroyu yaz. GET ve POST kabul edilir; gizli anahtar ayrıca X-Vote-Secret başlığıyla da gönderilebilir.
@@ -1744,104 +1744,104 @@ se_social_facebook_help: "Meta for Developers: Facebook Login kullanım senaryos
 se_social_github_help: "GitHub Settings, Developer settings, OAuth Apps: New OAuth App, callback URL'sini Authorization callback URL olarak gir."
 se_social_google_help: "Google Cloud Console, API'ler ve hizmetler, Kimlik bilgileri: Web uygulaması türünde bir OAuth istemci kimliği oluştur ve callback URL'sini yetkili yönlendirme URI'lerine ekle."
 se_social_scopes: "İstenen kapsamlar: %s"
-se_del_user_automatic_on: "Auto-delete inactive players"
-se_del_user_automatic_on_info: "Switch for the automatic deletion of normal inactive players (not in vacation mode, not banned) after the number of days set above. Off: inactive players are never deleted automatically."
-se_del_user_vacation_on: "Auto-delete players in vacation mode"
-se_del_user_vacation_on_info: "Switch for the automatic deletion of players who are in vacation mode and have not logged in for the number of days below. Off: players in vacation mode are never deleted automatically."
-se_del_user_vacation: "Delete players in vacation mode after"
-se_del_user_vacation_info: "Days without a login after which a player in vacation mode is deleted. 0 = same number of days as for inactive players."
-se_del_user_banned_on: "Auto-delete banned players"
-se_del_user_banned_on_info: "Switch for the automatic deletion of banned players who have not logged in for the number of days below. Off: banned players are never deleted automatically (their ban stays)."
-se_del_user_banned: "Delete banned players after"
-se_del_user_banned_info: "Days without a login after which a banned player is deleted. 0 = same number of days as for inactive players."
-se_vmode_allow_incoming: "Vacation mode with hostile fleets inbound"
-se_vmode_allow_incoming_info: "On: players may enter vacation mode while foreign fleets are on their way to them (the attack bounces). Off: vacation mode is refused while foreign fleets with an attack, ACS attack, missile, destroy or spy mission are heading to one of the player's planets or moons."
-rp_fleets_error: "There are still fleets of or to players in flight!"
-abuse_reviews_menu: "Review queue"
-abuse_reviews_title: "Anti-multi / push-trade review queue"
-abuse_reviews_info: "Pairs are scored 0-100 from shared IP (30), shared device (30), multi group not marked known (20), same subnet (10), one-sided transfers (10-30), repeated skewed trades (10-20) and trade-graph cluster membership (15), refreshed hourly. Pairs from %s points are queued; a dismissed pair re-opens only when its score rises by 20 or more."
-abuse_review_all: "All"
-abuse_review_status_open: "Open"
-abuse_review_status_dismissed: "Dismissed"
-abuse_review_status_confirmed: "Confirmed"
-abuse_review_status_actioned: "Actioned"
-abuse_review_score: "Score"
-abuse_review_pair: "Pair"
-abuse_review_signals: "Signals"
-abuse_review_status: "Status"
-abuse_review_updated: "Updated"
-abuse_review_reviewer: "Reviewed by"
-abuse_review_open: "Review"
-abuse_review_none: "No pairs in the queue."
-abuse_review_missing: "This review does not exist."
-abuse_review_sig_ip: "Same IP"
-abuse_review_sig_subnet: "Same subnet"
-abuse_review_sig_device: "Same device"
-abuse_review_sig_multi: "Multi group"
-abuse_review_sig_transfer: "One-sided transfers"
-abuse_review_sig_trades: "Skewed trades"
-abuse_review_sig_cluster: "Trade cluster"
-abuse_review_actions: "Review"
-abuse_review_note: "Note"
-abuse_review_save_note: "Save note"
-abuse_review_dismiss: "Dismiss"
-abuse_review_confirm: "Confirm"
-abuse_review_mark_actioned: "Mark as actioned"
-abuse_review_reopen: "Reopen"
-abuse_review_to_ban: "Ban page"
-abuse_review_to_multi: "Multi groups"
-abuse_review_back: "Back to the queue"
-abuse_review_cluster: "Value-flow cluster"
-abuse_review_window: "Evidence of the abuse report, last %s days."
-se_abuse_review_threshold: "Abuse review queue: score threshold"
-se_abuse_review_threshold_info: "Player pairs whose suspicion score (0-100) reaches this value are put into the abuse review queue (Moderation > Review queue). Default 50."
+se_del_user_automatic_on: "Etkin olmayan oyuncuları otomatik sil"
+se_del_user_automatic_on_info: "Yukarıda belirtilen gün sayısından sonra normal etkin olmayan oyuncuların (tatil modunda olmayan, banlı olmayan) otomatik olarak silinmesi için anahtar. Kapalı: etkin olmayan oyuncular hiçbir zaman otomatik silinmez."
+se_del_user_vacation_on: "Tatil modundaki oyuncuları otomatik sil"
+se_del_user_vacation_on_info: "Tatil modunda olup aşağıdaki gün sayısı boyunca giriş yapmamış oyuncuların otomatik silinmesi için anahtar. Kapalı: tatil modundaki oyuncular hiçbir zaman otomatik silinmez."
+se_del_user_vacation: "Tatil modundaki oyuncuları şu süreden sonra sil"
+se_del_user_vacation_info: "Tatil modundaki bir oyuncunun silinmesi için girişsiz geçen gün sayısı. 0 = etkin olmayan oyuncularla aynı gün sayısı."
+se_del_user_banned_on: "Banlı oyuncuları otomatik sil"
+se_del_user_banned_on_info: "Aşağıdaki gün sayısı boyunca giriş yapmamış banlı oyuncuların otomatik silinmesi için anahtar. Kapalı: banlı oyuncular hiçbir zaman otomatik silinmez (banları kalır)."
+se_del_user_banned: "Banlı oyuncuları şu süreden sonra sil"
+se_del_user_banned_info: "Banlı bir oyuncunun silinmesi için girişsiz geçen gün sayısı. 0 = etkin olmayan oyuncularla aynı gün sayısı."
+se_vmode_allow_incoming: "Düşman filoları yoldayken tatil modu"
+se_vmode_allow_incoming_info: "Açık: oyuncular kendilerine yabancı filolar yoldayken tatil moduna girebilir (saldırı geri döner). Kapalı: oyuncunun gezegenlerinden birine veya ayına saldırı, ACS saldırısı, füze, yıkım veya casusluk görevli yabancı filolar yoldayken tatil modu reddedilir."
+rp_fleets_error: "Oyunculara ait veya oyunculardan gelen filolar hâlâ uçuşta!"
+abuse_reviews_menu: "İnceleme kuyruğu"
+abuse_reviews_title: "Anti-multi / push-ticaret inceleme kuyruğu"
+abuse_reviews_info: "Çiftler paylaşılan IP (30), paylaşılan cihaz (30), bilinen olarak işaretlenmemiş multi grubu (20), aynı alt ağ (10), tek yönlü transferler (10-30), tekrarlanan dengesiz takaslar (10-20) ve ticaret grafiği küme üyeliğinden (15) 0-100 arası puanlanır, saatlik yenilenir. %s puan ve üzerindeki çiftler kuyruğa alınır; kapatılan bir çift yalnızca puanı 20 veya daha fazla artarsa yeniden açılır."
+abuse_review_all: "Tümü"
+abuse_review_status_open: "Açık"
+abuse_review_status_dismissed: "Kapatıldı"
+abuse_review_status_confirmed: "Onaylandı"
+abuse_review_status_actioned: "İşlem yapıldı"
+abuse_review_score: "Puan"
+abuse_review_pair: "Çift"
+abuse_review_signals: "Sinyaller"
+abuse_review_status: "Durum"
+abuse_review_updated: "Son güncelleme"
+abuse_review_reviewer: "İnceleyen"
+abuse_review_open: "İncele"
+abuse_review_none: "Kuyrukta çift yok."
+abuse_review_missing: "Bu inceleme mevcut değil."
+abuse_review_sig_ip: "Aynı IP"
+abuse_review_sig_subnet: "Aynı alt ağ"
+abuse_review_sig_device: "Aynı cihaz"
+abuse_review_sig_multi: "Multi grubu"
+abuse_review_sig_transfer: "Tek yönlü transferler"
+abuse_review_sig_trades: "Dengesiz takaslar"
+abuse_review_sig_cluster: "Ticaret kümesi"
+abuse_review_actions: "İnceleme"
+abuse_review_note: "Not"
+abuse_review_save_note: "Notu kaydet"
+abuse_review_dismiss: "Kapat"
+abuse_review_confirm: "Onayla"
+abuse_review_mark_actioned: "İşlem yapıldı olarak işaretle"
+abuse_review_reopen: "Yeniden aç"
+abuse_review_to_ban: "Ban sayfası"
+abuse_review_to_multi: "Multi grupları"
+abuse_review_back: "Kuyruğa dön"
+abuse_review_cluster: "Değer akışı kümesi"
+abuse_review_window: "Kötüye kullanım raporu kanıtları, son %s gün."
+se_abuse_review_threshold: "Kötüye kullanım inceleme kuyruğu: puan eşiği"
+se_abuse_review_threshold_info: "Şüphe puanı (0-100) bu değere ulaşan oyuncu çiftleri kötüye kullanım inceleme kuyruğuna alınır (Moderasyon > İnceleme kuyruğu). Varsayılan 50."
 chat_admin_menu: "Chat"
-chat_admin_history: "History"
-chat_admin_reports: "Open reports"
-chat_admin_info: "Chat history of the universe. Messages are kept for %s days, messages with an open report until they are handled."
-chat_admin_deleted: "deleted"
-chat_admin_reporter: "Reporter"
-chat_admin_reason: "Reason"
-chat_admin_comment: "Comment"
-chat_admin_context: "Context (5 messages before and after)"
-chat_admin_delete: "Delete"
-chat_admin_dismiss: "Dismiss"
-chat_admin_player: "Player"
-chat_admin_ban: "Ban page"
-chat_admin_no_reports: "No open reports."
-chat_admin_text: "Text"
-chat_admin_from: "From"
-chat_admin_to: "To"
+chat_admin_history: "Geçmiş"
+chat_admin_reports: "Açık bildirimler"
+chat_admin_info: "Evrenin sohbet geçmişi. Mesajlar %s gün saklanır, açık bildirimi olan mesajlar ise ele alınana kadar."
+chat_admin_deleted: "silindi"
+chat_admin_reporter: "Bildiren"
+chat_admin_reason: "Neden"
+chat_admin_comment: "Yorum"
+chat_admin_context: "Bağlam (öncesi ve sonrası 5 mesaj)"
+chat_admin_delete: "Sil"
+chat_admin_dismiss: "Kapat"
+chat_admin_player: "Oyuncu"
+chat_admin_ban: "Ban sayfası"
+chat_admin_no_reports: "Açık bildirim yok."
+chat_admin_text: "Metin"
+chat_admin_from: "Gönderen"
+chat_admin_to: "Alıcı"
 chat_admin_alliance_id: "Alliance ID (empty = global)"
-chat_admin_deleted_only: "Deleted only"
-chat_admin_filter: "Filter"
-chat_admin_time: "Time"
-chat_admin_message: "Message"
-chat_admin_original: "Original text"
-chat_admin_restore: "Restore"
-chat_admin_older: "Older messages"
-chat_admin_none: "No messages found."
-chat_global: "Global"
-chat_alliance: "Alliance"
+chat_admin_deleted_only: "Yalnızca silinmiş"
+chat_admin_filter: "Filtrele"
+chat_admin_time: "Zaman"
+chat_admin_message: "Mesaj"
+chat_admin_original: "Orijinal metin"
+chat_admin_restore: "Geri yükle"
+chat_admin_older: "Daha eski mesajlar"
+chat_admin_none: "Mesaj bulunamadı."
+chat_global: "Genel"
+chat_alliance: "İttifak"
 chat_reason_spam: "Spam"
-chat_reason_insult: "Insult or harassment"
-chat_reason_cheating: "Cheating or advertising"
-chat_reason_other: "Other"
+chat_reason_insult: "Hakaret ya da taciz"
+chat_reason_cheating: "Hile ya da reklam"
+chat_reason_other: "Diğer"
 se_chat: "Chat"
-se_chat_global_enabled: "Global channel enabled"
-se_chat_global_enabled_info: "Off: only the alliance chat works; players without an alliance get no chat button."
-se_chat_block_links: "Block links in the global chat"
+se_chat_global_enabled: "Genel kanal etkin"
+se_chat_global_enabled_info: "Kapalı: yalnızca ittifak sohbeti çalışır; ittifakı olmayan oyuncular sohbet düğmesi görmez."
+se_chat_block_links: "Genel sohbette bağlantıları engelle"
 se_chat_block_links_info: "Messages with web addresses (http, www, domains) are rejected."
-se_chat_filter_words: "Blocked words of the global chat"
-se_chat_filter_words_info: "One word or pattern per line (* = any letters). Whole words, case-insensitive; matches are replaced by ***."
-se_chat_min_account_age_hours: "Global chat: minimum account age"
-se_chat_min_account_age_hours_info: "Hours since registration before a player may write in the global chat (default 24, 0 = off)."
-se_chat_min_points: "Global chat: minimum points"
-se_chat_min_points_info: "Points a player needs to write in the global chat (0 = off)."
+se_chat_filter_words: "Genel sohbette engelli kelimeler"
+se_chat_filter_words_info: "Satır başına bir kelime veya desen (* = herhangi bir harf dizisi). Tam kelime eşleşmesi, büyük/küçük harf duyarsız; eşleşmeler *** ile değiştirilir."
+se_chat_min_account_age_hours: "Genel sohbet: minimum hesap yaşı"
+se_chat_min_account_age_hours_info: "Bir oyuncunun genel sohbette yazabilmesi için kayıttan bu yana geçmesi gereken saat (varsayılan 24, 0 = kapalı)."
+se_chat_min_points: "Genel sohbet: minimum puan"
+se_chat_min_points_info: "Bir oyuncunun genel sohbette yazabilmesi için gereken puan (0 = kapalı)."
 se_chat_global_slowmode: "Genel sohbet: yavaş mod"
 se_chat_global_slowmode_info: "Aynı oyuncunun iki genel mesajı arasındaki saniye (0 = kapalı, en fazla 3600). Moderatörler muaftır."
-se_chat_allowed_domains: "Global chat: allowed domains"
-se_chat_allowed_domains_info: "One domain per line that may be written out although links are blocked (the host of this game is always allowed)."
+se_chat_allowed_domains: "Genel sohbet: izin verilen alan adları"
+se_chat_allowed_domains_info: "Bağlantılar engelliyken yazılmasına izin verilen alan adları, satır başına bir tane (bu oyunun sunucusuna her zaman izin verilir)."
 ad_editor_achievements: "Başarımlar"
 ad_ach_title: "Başarım ver veya geri al"
 ad_ach_hint: "Oyunun kendi başına algılayamadığı başarımlar için (örn. müdavimler masası, mobil, özel başarım). Her değişiklik yönetici günlüğüne yazılır. Oyuncu kimliğini gir, başarımı seç ve Ver ya da Geri al düğmesine bas; aşağıdaki liste oyuncunun sahip olduklarını gösterir."
@@ -2233,7 +2233,7 @@ rl_adm_reforge_base: "Yeniden dövme temel fiyatı"
 rl_adm_reforge_base_help: "Metal, kristal, deuterium. Yeniden dövmenin kaynak fiyatı, bu değerin nadirlik çarpanı ve ekonomi hızıyla (kaynak çarpanı / 2500) çarpımıdır."
 rl_adm_sets: "Setler"
 rl_adm_sets_help: "4 parçalık bonus, 2 parçalık bonusa eklenir. Ad anahtarı: set adının çeviri anahtarı. Bonus başına en fazla 6 satır; özellik boş veya değer 0 ise satır kullanılmaz. Yeni setler aşağıdaki JSON'a eklenebilir."
-rl_adm_set: "Set"
+rl_adm_set: "Ayarla"
 rl_adm_enabled: "Etkin"
 rl_adm_name_key: "Ad anahtarı"
 rl_adm_bonus2: "2 parça"
@@ -2289,15 +2289,15 @@ adm_group_content: "İçerik ve etkinlikler"
 adm_group_setup: "Oyun kurulumu"
 adm_settings_search: "Ayar ara …"
 adm_settings_none: "Ayar bulunamadı."
-adm_c_filter_reset: "Reset filter"
-adm_c_no_results: "No entries found."
-adm_c_tickets_open: "Open tickets"
-adm_c_tickets_none: "No open tickets. New requests from players will show up here."
-adm_c_none_inactive: "All players are activated."
-adm_dash_reviews: "Open reviews"
-adm_dash_new_24h: "new in 24 h"
-adm_rank_save: "Save rank"
-rp_confirm: "Reshuffle all planets of this universe? This cannot be undone."
+adm_c_filter_reset: "Filtreyi sıfırla"
+adm_c_no_results: "Kayıt bulunamadı."
+adm_c_tickets_open: "Açık talepler"
+adm_c_tickets_none: "Açık talep yok. Oyunculardan gelen yeni başvurular burada görünecek."
+adm_c_none_inactive: "Tüm oyuncular etkinleştirildi."
+adm_dash_reviews: "Açık incelemeler"
+adm_dash_new_24h: "24 saatte yeni"
+adm_rank_save: "Rütbeyi kaydet"
+rp_confirm: "Bu evrenin tüm gezegenleri yeniden karıştırılsın mı? Bu işlem geri alınamaz."
 se_battlehall_delay: "Savaş salonu gecikmesi"
 se_battlehall_delay_info: "Bir savaşın bitişinden sonra Savaş Salonu'nda görünmeden önce gizli kaldığı saat sayısı (varsayılan 6)"
 # lyra
@@ -2348,460 +2348,460 @@ se_bots_ai_disclosure_info: "Oyuncuların bir bot metnini yapay zekanın yazdı�
 se_bots_ai_disclosure_marked: "İşaretli (robot simgesi, önerilen)"
 se_bots_ai_disclosure_honest: "Dürüst (simge yok, sorulunca kabul eder)"
 se_bots_ai_disclosure_human: "İnsan (rolünde kalır, yalnızca AB dışında)"
-vt_verify_hmac: "Signed callback (HMAC)"
-vt_hm_secret: "HMAC secret"
-vt_hm_secret_help: "The secret the vote site gave you. Leave empty to keep the stored one."
-vt_hm_payload: "Payload template"
-vt_hm_payload_help: "{name} is replaced by the request parameter name. It must contain the player id parameter. Default: {player_id}|{game}|{event}|{timestamp}"
-vt_hm_algo: "Hash algorithm"
-vt_hm_sig_param: "Signature parameter"
-vt_hm_player_param: "Player id parameter"
-vt_hm_time_param: "Timestamp parameter"
-vt_hm_time_param_help: "Unix timestamp of the call; empty = no time check."
-vt_hm_skew: "Max clock skew (seconds)"
-vt_hm_required: "Required parameters"
-vt_hm_required_help: "One rule per line, name=value1|value2 (e.g. game=v0game, event=vote|checkin). All rules must match exactly."
-vt_hmac: "Signed callback"
-vt_hmac_help: "Enter this URL at the vote site as callback. The site appends its parameters (player id, game, event, timestamp, signature); players vote via the vote URL with {userId} in it."
-vt_error_hmac_secret: "The HMAC secret is required (max. 200 characters)."
-vt_error_hmac_param: "Parameter names may only contain letters, digits, underscore, dot and hyphen (max. 64)."
-vt_error_hmac_payload: "The payload template must contain the player id parameter, e.g. {player_id} (max. 255 characters)."
-vt_error_hmac_skew: "The clock skew must be between 0 and 86400 seconds."
-vt_error_hmac_rule: "Invalid required parameter rule: use name=value1|value2, one per line (max. 20, values up to 100 characters)."
-rgt_player_reports: "Player reports"
-rgt_login: "Admin login"
-rgt_logout: "Admin logout"
-rgt_quick_editor: "Quick editor (player and planet)"
-rgt_clear_cache: "Clear cache, clear log, migrations"
-rgt_stat_update: "Statistics update"
-rgt_autocomplete: "Name autocompletion"
-tkt_tab_tickets: "Tickets"
-tkt_tab_canned: "Canned replies"
-tkt_status_open: "Open"
-tkt_status_closed: "Closed"
-tkt_status_all: "All"
-tkt_assignee: "Assigned to"
-tkt_assignee_any: "Anyone"
-tkt_assignee_me: "Me"
-tkt_assignee_none: "Unassigned"
-tkt_unassigned: "unassigned"
-tkt_filter_apply: "Filter"
-tkt_age: "Waiting"
-tkt_claim: "Claim"
-tkt_release: "Release"
-tkt_assign_to: "Assign to"
-tkt_assign_submit: "Assign"
-tkt_internal_note: "Internal note"
-tkt_internal_badge: "Internal note (staff only)"
-tkt_internal_hint: "Only visible to staff, the player is not notified."
-tkt_canned_pick: "Canned reply"
-tkt_canned_title: "Title"
-tkt_canned_body: "Text"
-tkt_canned_lang: "Language"
-tkt_canned_lang_any: "any"
-tkt_canned_scope: "Universe"
-tkt_scope_global: "all"
-tkt_canned_global: "Available in every universe"
-tkt_canned_new: "New canned reply"
-tkt_canned_edit: "Edit canned reply"
-tkt_canned_save: "Save"
-tkt_canned_delete: "Delete canned reply"
-tkt_canned_confirm: "Delete this canned reply?"
-tkt_canned_none: "No canned replies yet."
-aud_title: "Audit log"
-aud_filter_admin: "Acting admin"
-aud_filter_target: "Target player"
-aud_filter_action: "Action"
-aud_filter_hint: "ID or name"
-aud_filter_all: "All actions"
-aud_filter_submit: "Filter"
-aud_col_action: "Action"
-aud_col_target: "Player"
-aud_col_reason: "Reason"
-aud_col_details: "Details"
-aud_action_ban: "Player banned"
-aud_action_unban: "Player unbanned"
-aud_action_ban_account: "Account banned"
-aud_action_unban_account: "Account unbanned"
-aud_action_create_account: "Account created"
-aud_action_create_user: "Player created"
-aud_action_create_planet: "Planet created"
-aud_action_create_moon: "Moon created"
-aud_action_create_testdata: "Test data created"
-aud_action_delete_user: "Player deleted"
-aud_action_delete_planet: "Planet deleted"
-aud_action_mass_message: "Mass message sent"
-aud_action_fleet_recall: "Fleet recalled"
-aud_action_fleet_recall_all: "Fleet recalled (all attacks)"
-aud_action_fleet_lock: "Fleet event locked/unlocked"
-aud_action_fleet_unlock_all: "All fleet events unlocked"
-aud_action_universe_create: "Universe created"
-aud_action_universe_delete: "Universe deleted"
-aud_action_universe_reset: "Universe reset"
-aud_action_ticket_reply: "Ticket answered"
-aud_action_ticket_close: "Ticket closed"
-aud_action_account_swap: "Accounts swapped"
-ret_menu: "Data retention"
-ret_title: "Data retention"
-ret_intro: "How long personal data is kept. The daily cronjob removes or anonymises what is older than the period. 0 days switches the automatic purge of a class off. Periods are set in the server settings, category Data retention."
-ret_edit_settings: "Edit periods"
-ret_col_data: "Data"
-ret_col_purpose: "Purpose"
-ret_col_action: "Action"
-ret_col_period: "Period"
-ret_col_setting: "Setting / job"
-ret_col_stored: "Rows stored"
-ret_col_due: "Due at next run"
-ret_action_delete: "Delete"
-ret_action_anonymise: "Anonymise"
-ret_off: "off"
-ret_days: "days"
-ret_fixed: "fixed in code"
-ret_cron_daily: "daily job"
-ret_cron_cleaner: "weekly cleaner"
-ret_days_left: "%d days left"
-ret_data_multi: "Multi-IP groups (IP, linked players)"
-ret_purpose_multi: "Detection of several accounts on one connection; deleted this long after the last activity (the IP itself is already cleared after one month)."
-ret_data_analytics: "Page log of tracked players"
-ret_purpose_analytics: "Investigation of a single account; the tracking switches itself off and the log is deleted after this period."
-ret_data_reviews_dismissed: "Abuse reviews, dismissed"
-ret_purpose_reviews_dismissed: "Human review queue of suspicious player pairs; dismissed cases are deleted this long after the decision."
-ret_data_reviews_confirmed: "Abuse reviews, confirmed or actioned"
-ret_purpose_reviews_confirmed: "Evidence of confirmed cases for appeals and repeat offences; deleted this long after the decision."
-ret_data_ip: "IP addresses on accounts and players"
-ret_purpose_ip: "Registration and last IP for security and multi-account checks; cleared once registration or last activity is older than the period."
-ret_data_log: "Admin action log"
-ret_purpose_log: "Accountability of staff actions; entries are deleted after the period."
-ret_data_bans: "Ban records"
-ret_purpose_bans: "History of sanctions for appeals and repeat offenders; deleted this long after the ban ended (permanent bans stay)."
-ret_data_devices: "Device links"
-ret_purpose_devices: "Hashed device ids to link accounts; deleted when not seen for 90 days (fixed)."
-ret_data_chat: "Chat messages"
-ret_purpose_chat: "In-game chat; older messages are deleted daily (fixed)."
-ret_data_votes: "Vote log"
-ret_purpose_votes: "Vote rewards and fraud checks including the voter IP; deleted after 90 days (fixed)."
-ret_data_fleets: "Fleet and phalanx logs"
-ret_purpose_fleets: "Abuse reports and support; deleted by the weekly cleaner after the setting del_oldstuff."
-ret_data_honor: "Honor fights"
-ret_purpose_honor: "Honor point limits per pair; deleted after 24 hours (fixed)."
-ret_data_msgs: "Player messages"
-ret_purpose_msgs: "In-game mail; deleted by the weekly cleaner after the setting message_delete_days (favorites stay)."
-se_retention: "Data retention"
-se_retention_info: "How long the fair-play tools keep personal data. 0 switches the automatic purge of that class off. The overview is under System, Data retention."
-se_ret_multi_days: "Multi-IP groups (days after last activity)"
-se_ret_multi_days_info: "Rows of the multi-IP tables whose last activity is older are deleted daily. Default 90."
-se_ret_analytics_days: "Page log of tracked players (days)"
-se_ret_analytics_days_info: "Tracking switches itself off this many days after it was enabled and the recorded visits are deleted. Default 30."
-se_ret_reviews_dismissed_days: "Abuse reviews, dismissed (days)"
-se_ret_reviews_dismissed_days_info: "Dismissed reviews are deleted this many days after the decision. Default 90."
-se_ret_reviews_confirmed_days: "Abuse reviews, confirmed or actioned (days)"
-se_ret_reviews_confirmed_days_info: "Confirmed and actioned reviews are deleted this many days after the decision. Default 365."
-se_ret_ip_days: "IP addresses of accounts and players (days)"
-se_ret_ip_days_info: "The registration IP and the last IP are cleared when the registration or the last activity is older. Default 90."
-se_ret_log_days: "Admin action log (days)"
-se_ret_log_days_info: "Log entries older than this are deleted. Default 730."
-se_ret_bans_days: "Ban records (days after the ban ended)"
-se_ret_bans_days_info: "Records of ended bans are deleted this many days after they ended. Permanent bans stay. Default 365."
-unv_account_overview: "Account overview (all universes)"
-unv_account_search_intro: "Find an account by account name, e-mail address, player name or #account id and see its players in every universe."
-unv_account_search: "Account name, e-mail, player or #id"
-unv_account_results: "Matching accounts"
-unv_account_email: "E-mail"
-unv_account_open: "Open"
-unv_account_none: "No account found."
-unv_account_last_login: "Last login"
-unv_account_players: "Players of this account"
-unv_account_open_player: "Account data"
-unv_account_no_players: "This account has no players you may see."
-unv_account_all_universes: "All universes"
-unv_account_unknown: "Account not found."
-unv_health_title: "Universe health"
-unv_health_hint: "Highlighted: strongly off the 7-day median of the daily snapshots"
-unv_health_online: "Online now"
-unv_health_active24: "Active 24 h"
-unv_health_active7: "Active 7 d"
-unv_health_reg24: "Registrations 24 h"
-unv_health_reg7: "Registrations 7 d"
-unv_health_tickets: "Open tickets"
-unv_health_reviews: "Open reviews"
-unv_health_fleets: "Fleets in flight"
-unv_health_cron_lag: "Cron lag"
-unv_health_closed: "closed"
-unv_health_deviates: "Deviates strongly from the 7-day median"
-unv_sched_menu: "Scheduled announcements"
-unv_sched_title: "Scheduled announcements and maintenance"
-unv_sched_now: "Server time"
-unv_sched_type: "Type"
-unv_sched_text: "Subject / title"
-unv_sched_universes: "Universes"
-unv_sched_universes_hint: "None selected means all universes."
-unv_sched_start: "Start"
-unv_sched_end: "End"
-unv_sched_status: "Status"
-unv_sched_by: "Created by"
-unv_sched_cancel: "Cancel"
-unv_sched_confirm_cancel: "Cancel this entry? An active maintenance window ends now and the universe status is restored."
-unv_sched_empty: "Nothing scheduled."
-unv_sched_created: "Scheduled."
-unv_sched_cancelled: "Cancelled."
-unv_sched_invalid: "Not saved: check that the start lies in the future, the maintenance end lies after its start and the texts are filled in."
-unv_sched_all_universes: "All universes"
-unv_sched_type_message: "Message"
-unv_sched_type_news: "News"
-unv_sched_type_maintenance: "Maintenance"
-unv_sched_status_pending: "Pending"
-unv_sched_status_active: "Active"
-unv_sched_status_done: "Done"
-unv_sched_status_cancelled: "Cancelled"
-unv_sched_new_message: "Schedule an in-game message"
-unv_sched_new_news: "Schedule a news item"
-unv_sched_new_maintenance: "Schedule a maintenance window"
-unv_sched_create: "Schedule"
-unv_sched_publish_at: "Publish at"
-unv_sched_news_title: "Title"
-unv_sched_news_summary: "Summary"
-unv_sched_news_global: "News are global: the universe selection does not apply."
-unv_sched_lead: "Banner lead time (minutes)"
-unv_sched_reason: "Reason shown to players"
-unv_sched_maintenance_hint: "From the start the universe is closed for players; at the end its previous status is restored. Players see a countdown banner during the lead time. The cronjob checks every 5 minutes."
-unv_cfg_global: "global"
-unv_cfg_global_hint: "Applies to all universes"
-unv_cfg_universe: "per universe"
-unv_cfg_universe_hint: "Applies to the selected universe only"
-unv_cfg_others: "Other universes with non-default values in this section:"
-unv_cfg_changed: "changed"
-unv_cfg_default: "Default: %s"
-aud_action_schedule_create: "Announcement scheduled"
-aud_action_schedule_cancel: "Announcement cancelled"
-aud_action_schedule_execute: "Announcement executed"
-sig_push: "Crash fleet / debris push"
-sig_push_info: "Fights of the last %s days (fixed window) between the same attacker and victim, from the fight log. Crash fleet: the victim lost at least %s metal+crystal and the attacker at most %s of that, at least %s times. Moon shot: a fleet of at most %s ships made at least %s debris, at least that often (a moon chance for the victim). Recycled = fights whose debris field was harvested within 48 hours by the attacker or a linked account. Only fights since this feature was installed are known. Evidence only, nothing happens automatically."
-sig_victim: "Victim"
-sig_attacker: "Attacker"
-sig_fights: "Fights"
-sig_crash: "Crash fleets"
-sig_moonshots: "Moon shots"
-sig_victim_lost: "Victim lost"
-sig_attacker_lost: "Attacker lost"
-sig_recycled: "Recycled"
-sig_young: "Young account feeds old"
-sig_young_info: "Voluntary outflow (transports, holds, transfers, market) of the last %s days from an account registered at most %s days ago to one account that registered at least %s days earlier. Listed from %s metal units and %s of what the young account produced (outflow plus what it spent, 1000 per statistics point)."
-sig_giver_age: "Giver age (days)"
-sig_receiver_age: "Receiver age (days)"
-sig_share: "Share"
-sig_chains: "Relay chains (two hops)"
-sig_chains_info: "Chains A to B to C of the last %s days: both legs are one-sided voluntary flows (transports, holds, transfers, market) of at least %s metal units and B passes on at least %s of what it got. ACS and depot show how often the three flew in the same ACS group or had a fleet supplied by an alliance depot (a hold longer than a plain hold allows)."
-sig_chain: "Chain"
-sig_leg_ab: "A to B"
-sig_leg_bc: "B to C"
-sig_acs: "Joint ACS"
-sig_depot: "Depot supplies"
-sig_volume: "Market volume per pair"
-sig_volume_info: "Value traded between the same two players over all market offer types (resource and fleet offers) in the last %s days, from %s metal units. Catches many fair-looking trades that add up to a push."
-sig_hosting: "Shared VPN/hosting IP"
-sig_link_hosting: "VPN/hosting range (weak)"
-sig_link_hosting_info: "The shared address lies in a configured VPN / hosting range, so it only counts as weak evidence."
-se_sig_hosting_ranges: "VPN / hosting IP ranges (abuse review)"
-se_sig_hosting_ranges_info: "Optional offline list of VPN, hosting or CGNAT address ranges, one CIDR per line (IPv4 or IPv6, # starts a comment). A shared IP inside these ranges counts much less in the abuse review score. No external lookups are made."
-san_form_title: "Sanction"
-san_strikes: "Strikes"
-san_running_ban: "Running ban"
-san_type: "Type"
-san_category: "Category"
-san_category_help: "Choosing a category inserts its default text into the public reason (only while the field is empty or still holds the previous default text)."
-san_public_reason: "Public reason"
-san_public_reason_help: "The player sees this text in the notice, on the ban screen and in the ban list."
-san_internal_note: "Internal note"
-san_internal_note_help: "Only visible to staff, never shown to the player or exported."
-san_duration: "End"
-san_duration_help: "Permanent, or the duration below. Warnings have no end. A new ban is added to a still running ban (extension)."
-san_all_universes: "Universes"
-san_all_universes_label: "Ban the account and its players in all universes"
-san_all_universes_help: "Unchecked: only the account's players in the current universe are banned."
-san_issue: "Issue sanction"
-san_history: "Sanction history"
-san_history_empty: "No sanctions yet."
-san_col_note: "Internal note"
-san_col_author: "By"
-san_col_state: "State"
+vt_verify_hmac: "İmzalı geri çağırma (HMAC)"
+vt_hm_secret: "HMAC gizli anahtarı"
+vt_hm_secret_help: "Oy verme sitesinin size verdiği gizli anahtar. Kayıtlı olanı korumak için boş bırakın."
+vt_hm_payload: "Veri şablonu"
+vt_hm_payload_help: "{name} istek parametresinin adıyla değiştirilir. Oyuncu kimliği parametresini içermelidir. Varsayılan: {player_id}|{game}|{event}|{timestamp}"
+vt_hm_algo: "Karma algoritması"
+vt_hm_sig_param: "İmza parametresi"
+vt_hm_player_param: "Oyuncu kimliği parametresi"
+vt_hm_time_param: "Zaman damgası parametresi"
+vt_hm_time_param_help: "Çağrının Unix zaman damgası; boş = zaman kontrolü yok."
+vt_hm_skew: "Maks. saat kayması (saniye)"
+vt_hm_required: "Zorunlu parametreler"
+vt_hm_required_help: "Satır başına bir kural, name=value1|value2 (örn. game=v0game, event=vote|checkin). Tüm kurallar tam olarak eşleşmelidir."
+vt_hmac: "İmzalı geri çağırma"
+vt_hmac_help: "Bu URL'yi oy verme sitesine geri çağırma adresi olarak girin. Site kendi parametrelerini (oyuncu kimliği, oyun, etkinlik, zaman damgası, imza) ekler; oyuncular {userId} içeren oy verme URL'si üzerinden oy verir."
+vt_error_hmac_secret: "HMAC gizli anahtarı zorunludur (maks. 200 karakter)."
+vt_error_hmac_param: "Parametre adları yalnızca harf, rakam, alt çizgi, nokta ve tire içerebilir (maks. 64)."
+vt_error_hmac_payload: "Veri şablonu oyuncu kimliği parametresini içermelidir, örn. {player_id} (maks. 255 karakter)."
+vt_error_hmac_skew: "Saat kayması 0 ile 86400 saniye arasında olmalıdır."
+vt_error_hmac_rule: "Geçersiz zorunlu parametre kuralı: satır başına bir tane olacak şekilde name=value1|value2 kullanın (maks. 20, değerler en fazla 100 karakter)."
+rgt_player_reports: "Oyuncu bildirimleri"
+rgt_login: "Giris"
+rgt_logout: "Yönetici çıkışı"
+rgt_quick_editor: "Hızlı düzenleyici (oyuncu ve gezegen)"
+rgt_clear_cache: "Önbelleği temizle, günlüğü temizle, geçişler"
+rgt_stat_update: "İstatistik güncellemesi"
+rgt_autocomplete: "Ad otomatik tamamlama"
+tkt_tab_tickets: "Talepler"
+tkt_tab_canned: "Hazır yanıtlar"
+tkt_status_open: "Açık"
+tkt_status_closed: "Kapatıldı"
+tkt_status_all: "Tümü"
+tkt_assignee: "Atanan"
+tkt_assignee_any: "Herkes"
+tkt_assignee_me: "Ben"
+tkt_assignee_none: "Atanmamış"
+tkt_unassigned: "atanmamış"
+tkt_filter_apply: "Filtrele"
+tkt_age: "Bekliyor"
+tkt_claim: "Üstlen"
+tkt_release: "Bırak"
+tkt_assign_to: "Şuna ata"
+tkt_assign_submit: "Ata"
+tkt_internal_note: "Dahili not"
+tkt_internal_badge: "Dahili not (yalnızca ekip)"
+tkt_internal_hint: "Yalnızca ekibe görünür, oyuncuya bildirilmez."
+tkt_canned_pick: "Hazır yanıt"
+tkt_canned_title: "Başlık"
+tkt_canned_body: "Metin"
+tkt_canned_lang: "Dil"
+tkt_canned_lang_any: "herhangi"
+tkt_canned_scope: "Evren"
+tkt_scope_global: "tümü"
+tkt_canned_global: "Tüm evrenlerde kullanılabilir"
+tkt_canned_new: "Yeni hazır yanıt"
+tkt_canned_edit: "Hazır yanıtı düzenle"
+tkt_canned_save: "Kaydet"
+tkt_canned_delete: "Hazır yanıtı sil"
+tkt_canned_confirm: "Bu hazır yanıt silinsin mi?"
+tkt_canned_none: "Henüz hazır yanıt yok."
+aud_title: "Denetim kaydı"
+aud_filter_admin: "İşlemi yapan yönetici"
+aud_filter_target: "Hedef oyuncu"
+aud_filter_action: "İşlem"
+aud_filter_hint: "ID veya ad"
+aud_filter_all: "Tüm eylemler"
+aud_filter_submit: "Filtrele"
+aud_col_action: "İşlem"
+aud_col_target: "Oyuncu"
+aud_col_reason: "Neden"
+aud_col_details: "Ayrıntılar"
+aud_action_ban: "Oyuncu banlandı"
+aud_action_unban: "Oyuncunun banı kaldırıldı"
+aud_action_ban_account: "Hesap banlandı"
+aud_action_unban_account: "Hesabın banı kaldırıldı"
+aud_action_create_account: "Hesap oluşturuldu"
+aud_action_create_user: "Oyuncu oluşturuldu"
+aud_action_create_planet: "Gezegen oluşturuldu"
+aud_action_create_moon: "Ay oluşturuldu"
+aud_action_create_testdata: "Test verisi oluşturuldu"
+aud_action_delete_user: "Oyuncu silindi"
+aud_action_delete_planet: "Gezegen silindi"
+aud_action_mass_message: "Toplu mesaj gönderildi"
+aud_action_fleet_recall: "Filo geri çağrıldı"
+aud_action_fleet_recall_all: "Filo geri çağrıldı (tüm saldırılar)"
+aud_action_fleet_lock: "Filo olayı kilitlendi/kilit açıldı"
+aud_action_fleet_unlock_all: "Tüm filo olaylarının kilidi açıldı"
+aud_action_universe_create: "Evren oluşturuldu"
+aud_action_universe_delete: "Evren silindi"
+aud_action_universe_reset: "Evren sıfırlandı"
+aud_action_ticket_reply: "Talep yanıtlandı"
+aud_action_ticket_close: "Bilet kapatıldı"
+aud_action_account_swap: "Hesaplar takas edildi"
+ret_menu: "Veri saklama"
+ret_title: "Veri saklama"
+ret_intro: "Kişisel verilerin ne kadar süre saklandığı. Günlük cronjob, bu süreden eski olanları siler veya anonimleştirir. 0 gün, o sınıf için otomatik temizlemeyi kapatır. Süreler sunucu ayarlarında, Veri saklama kategorisinde belirlenir."
+ret_edit_settings: "Süreleri düzenle"
+ret_col_data: "Veri"
+ret_col_purpose: "Amaç"
+ret_col_action: "İşlem"
+ret_col_period: "Periyot"
+ret_col_setting: "Ayar / görev"
+ret_col_stored: "Saklanan satır"
+ret_col_due: "Sonraki çalışmada silinecek"
+ret_action_delete: "Sil"
+ret_action_anonymise: "Anonimleştir"
+ret_off: "kapalı"
+ret_days: "gün"
+ret_fixed: "kodda sabit"
+ret_cron_daily: "günlük görev"
+ret_cron_cleaner: "haftalık temizleyici"
+ret_days_left: "%d gün kaldı"
+ret_data_multi: "Multi-IP grupları (IP, bağlantılı oyuncular)"
+ret_purpose_multi: "Tek bağlantıdan birden fazla hesabın tespiti; son etkinlikten bu kadar süre sonra silinir (IP'nin kendisi bir ay sonra zaten temizlenir)."
+ret_data_analytics: "İzlenen oyuncuların sayfa günlüğü"
+ret_purpose_analytics: "Tek bir hesabın soruşturulması; bu süreden sonra izleme kendiliğinden kapanır ve günlük silinir."
+ret_data_reviews_dismissed: "Kötüye kullanım incelemeleri, kapatılanlar"
+ret_purpose_reviews_dismissed: "Şüpheli oyuncu çiftlerinin insan inceleme kuyruğu; kapatılan vakalar karardan bu kadar süre sonra silinir."
+ret_data_reviews_confirmed: "Kötüye kullanım incelemeleri, onaylanan veya işlem yapılanlar"
+ret_purpose_reviews_confirmed: "Onaylanan vakaların itirazlar ve tekrarlanan ihlaller için kanıtları; karardan bu kadar süre sonra silinir."
+ret_data_ip: "Hesap ve oyunculardaki IP adresleri"
+ret_purpose_ip: "Güvenlik ve çoklu hesap kontrolleri için kayıt ve son IP; kayıt veya son etkinlik bu süreden eski olduğunda temizlenir."
+ret_data_log: "Yönetici eylem günlüğü"
+ret_purpose_log: "Ekip eylemlerinin hesap verebilirliği; kayıtlar bu süreden sonra silinir."
+ret_data_bans: "Ban kayıtları"
+ret_purpose_bans: "İtirazlar ve tekrarlayan ihlaller için ceza geçmişi; ban bittikten bu kadar süre sonra silinir (kalıcı banlar kalır)."
+ret_data_devices: "Cihaz bağlantıları"
+ret_purpose_devices: "Hesapları bağlamak için karma cihaz kimlikleri; 90 gün görülmezse silinir (sabit)."
+ret_data_chat: "Sohbet mesajları"
+ret_purpose_chat: "Oyun içi sohbet; eski mesajlar günlük olarak silinir (sabit)."
+ret_data_votes: "Oy verme günlüğü"
+ret_purpose_votes: "Oy ödülleri ve oy verenin IP'si dahil hile kontrolleri; 90 gün sonra silinir (sabit)."
+ret_data_fleets: "Filo ve falanks günlükleri"
+ret_purpose_fleets: "Kötüye kullanım raporları ve destek; haftalık temizleyici tarafından del_oldstuff ayarına göre silinir."
+ret_data_honor: "Onur savaşları"
+ret_purpose_honor: "Çift başına onur puanı sınırları; 24 saat sonra silinir (sabit)."
+ret_data_msgs: "Oyuncu mesajları"
+ret_purpose_msgs: "Oyun içi posta; haftalık temizleyici tarafından message_delete_days ayarına göre silinir (favoriler kalır)."
+se_retention: "Veri saklama"
+se_retention_info: "Adil oyun araçlarının kişisel verileri ne kadar süre sakladığı. 0, o sınıfın otomatik temizlenmesini kapatır. Genel bakış Sistem > Veri saklama altında."
+se_ret_multi_days: "Multi-IP grupları (son etkinlikten sonraki gün)"
+se_ret_multi_days_info: "Son etkinliği bu süreden eski olan multi-IP tablo satırları günlük olarak silinir. Varsayılan 90."
+se_ret_analytics_days: "İzlenen oyuncuların sayfa günlüğü (gün)"
+se_ret_analytics_days_info: "İzleme etkinleştirildikten bu kadar gün sonra kendiliğinden kapanır ve kaydedilen ziyaretler silinir. Varsayılan 30."
+se_ret_reviews_dismissed_days: "Kötüye kullanım incelemeleri, kapatılanlar (gün)"
+se_ret_reviews_dismissed_days_info: "Kapatılan incelemeler karardan bu kadar gün sonra silinir. Varsayılan 90."
+se_ret_reviews_confirmed_days: "Kötüye kullanım incelemeleri, onaylanan veya işlem yapılanlar (gün)"
+se_ret_reviews_confirmed_days_info: "Onaylanan ve işlem yapılan incelemeler karardan bu kadar gün sonra silinir. Varsayılan 365."
+se_ret_ip_days: "Hesap ve oyuncuların IP adresleri (gün)"
+se_ret_ip_days_info: "Kayıt IP'si ve son IP, kayıt veya son etkinlik bu süreden eski olduğunda temizlenir. Varsayılan 90."
+se_ret_log_days: "Yönetici eylem günlüğü (gün)"
+se_ret_log_days_info: "Bu süreden eski günlük kayıtları silinir. Varsayılan 730."
+se_ret_bans_days: "Ban kayıtları (ban bittikten sonraki gün)"
+se_ret_bans_days_info: "Biten banların kayıtları bittikten bu kadar gün sonra silinir. Kalıcı banlar kalır. Varsayılan 365."
+unv_account_overview: "Hesap genel bakışı (tüm evrenler)"
+unv_account_search_intro: "Hesap adı, e-posta adresi, oyuncu adı veya #hesap kimliği ile bir hesap bulun ve oyuncularını tüm evrenlerde görün."
+unv_account_search: "Hesap adı, e-posta, oyuncu veya #id"
+unv_account_results: "Eşleşen hesaplar"
+unv_account_email: "E-posta"
+unv_account_open: "Aç"
+unv_account_none: "Hesap bulunamadı."
+unv_account_last_login: "Son giriş"
+unv_account_players: "Bu hesabın oyuncuları"
+unv_account_open_player: "Hesap verileri"
+unv_account_no_players: "Bu hesapta görebileceğiniz oyuncu yok."
+unv_account_all_universes: "Tüm evrenler"
+unv_account_unknown: "Hesap bulunamadı."
+unv_health_title: "Evren sağlığı"
+unv_health_hint: "Vurgulanan: günlük anlık görüntülerin 7 günlük ortancasından güçlü şekilde sapıyor"
+unv_health_online: "Şu anda çevrimiçi"
+unv_health_active24: "24 saatte etkin"
+unv_health_active7: "7 günde etkin"
+unv_health_reg24: "24 saatte kayıt"
+unv_health_reg7: "7 günde kayıt"
+unv_health_tickets: "Açık talepler"
+unv_health_reviews: "Açık incelemeler"
+unv_health_fleets: "Uçuştaki filolar"
+unv_health_cron_lag: "Cron gecikmesi"
+unv_health_closed: "kapalı"
+unv_health_deviates: "7 günlük ortancadan güçlü şekilde sapıyor"
+unv_sched_menu: "Zamanlanmış duyurular"
+unv_sched_title: "Zamanlanmış duyurular ve bakım"
+unv_sched_now: "Sunucu saati"
+unv_sched_type: "Tür"
+unv_sched_text: "Konu / başlık"
+unv_sched_universes: "Evrenler"
+unv_sched_universes_hint: "Hiçbiri seçilmezse tüm evrenler anlamına gelir."
+unv_sched_start: "Başlangıç"
+unv_sched_end: "Bitiş"
+unv_sched_status: "Durum"
+unv_sched_by: "Oluşturan"
+unv_sched_cancel: "İptal"
+unv_sched_confirm_cancel: "Bu kayıt iptal edilsin mi? Etkin bir bakım penceresi şimdi sona erer ve evren durumu geri yüklenir."
+unv_sched_empty: "Zamanlanmış bir şey yok."
+unv_sched_created: "Zamanlandı."
+unv_sched_cancelled: "İptal edildi."
+unv_sched_invalid: "Kaydedilmedi: başlangıcın gelecekte olduğunu, bakım bitişinin başlangıçtan sonra geldiğini ve metinlerin doldurulduğunu kontrol edin."
+unv_sched_all_universes: "Tüm evrenler"
+unv_sched_type_message: "Mesaj"
+unv_sched_type_news: "Duyuru"
+unv_sched_type_maintenance: "Bakım"
+unv_sched_status_pending: "Beklemede"
+unv_sched_status_active: "Etkin"
+unv_sched_status_done: "Tamamlandı"
+unv_sched_status_cancelled: "İptal edildi"
+unv_sched_new_message: "Oyun içi mesaj zamanla"
+unv_sched_new_news: "Duyuru öğesi zamanla"
+unv_sched_new_maintenance: "Bakım penceresi zamanla"
+unv_sched_create: "Zamanla"
+unv_sched_publish_at: "Yayınlama zamanı"
+unv_sched_news_title: "Başlık"
+unv_sched_news_summary: "Özet"
+unv_sched_news_global: "Duyurular geneldir: evren seçimi uygulanmaz."
+unv_sched_lead: "Banner ön süresi (dakika)"
+unv_sched_reason: "Oyunculara gösterilecek neden"
+unv_sched_maintenance_hint: "Başlangıçtan itibaren evren oyunculara kapatılır; sonunda önceki durumu geri yüklenir. Oyuncular ön süre boyunca geri sayım banner'ı görür. Cronjob her 5 dakikada kontrol eder."
+unv_cfg_global: "genel"
+unv_cfg_global_hint: "Tüm evrenler için geçerli"
+unv_cfg_universe: "evren başına"
+unv_cfg_universe_hint: "Yalnızca seçili evren için geçerli"
+unv_cfg_others: "Bu bölümde varsayılan dışı değere sahip diğer evrenler:"
+unv_cfg_changed: "değiştirildi"
+unv_cfg_default: "Varsayılan: %s"
+aud_action_schedule_create: "Duyuru zamanlandı"
+aud_action_schedule_cancel: "Duyuru iptal edildi"
+aud_action_schedule_execute: "Duyuru yayınlandı"
+sig_push: "Çarpışan filo / enkaz push'u"
+sig_push_info: "Aynı saldırgan ve kurban arasındaki son %s günün (sabit aralık) savaşları, savaş günlüğünden. Çarpışan filo: kurban en az %s metal+kristal kaybetmiş ve saldırgan bunun en fazla %s'ini kaybetmiş, en az %s kez. Ay vuruşu: en fazla %s gemilik bir filo en az %s enkaz oluşturmuş, en az bu kadar sıklıkla (kurban için ay şansı). Geri dönüştürülmüş = enkaz alanı 48 saat içinde saldırgan veya bağlantılı bir hesap tarafından toplanan savaşlar. Yalnızca bu özellik kurulduğundan beri olan savaşlar bilinir. Yalnızca kanıttır, hiçbir şey otomatik olarak yapılmaz."
+sig_victim: "Kurban"
+sig_attacker: "Saldıran"
+sig_fights: "Savaşlar"
+sig_crash: "Çarpışan filolar"
+sig_moonshots: "Ay vuruşları"
+sig_victim_lost: "Kurbanın kaybı"
+sig_attacker_lost: "Saldırganın kaybı"
+sig_recycled: "Geri dönüştürüldü"
+sig_young: "Genç hesap yaşlıyı besliyor"
+sig_young_info: "Son %s gün içinde, en fazla %s gün önce kaydolmuş bir hesaptan en az %s gün daha önce kaydolmuş tek bir hesaba gönüllü çıkış (nakliyeler, bekletmeler, transferler, pazar). En az %s metal biriminden ve genç hesabın ürettiğinin %s'inden listelenir (çıkış artı harcadığı, istatistik puanı başına 1000)."
+sig_giver_age: "Verenin yaşı (gün)"
+sig_receiver_age: "Alanın yaşı (gün)"
+sig_share: "Paylaş"
+sig_chains: "Aktarım zincirleri (iki atlama)"
+sig_chains_info: "Son %s günün A'dan B'ye ve B'den C'ye zincirleri: her iki bacak da en az %s metal birimlik tek yönlü gönüllü akış (nakliyeler, bekletmeler, transferler, pazar) ve B aldığının en az %s'ini aktarıyor. ACS ve depo, üçünün ne sıklıkla aynı ACS grubunda uçtuğunu veya bir ittifak deposundan filo ikmali aldığını gösterir (normal bekletmenin izin verdiğinden daha uzun bir bekletme)."
+sig_chain: "Zincir"
+sig_leg_ab: "A'dan B'ye"
+sig_leg_bc: "B'den C'ye"
+sig_acs: "Ortak ACS"
+sig_depot: "Depo ikmalleri"
+sig_volume: "Çift başına pazar hacmi"
+sig_volume_info: "Aynı iki oyuncu arasında son %s gün içinde tüm pazar teklif türlerinde (kaynak ve filo teklifleri) takas edilen değer, en az %s metal biriminden itibaren. Toplamda push'a dönüşen birçok adil görünen takası yakalar."
+sig_hosting: "Paylaşılan VPN/barındırma IP'si"
+sig_link_hosting: "VPN/barındırma aralığı (zayıf)"
+sig_link_hosting_info: "Paylaşılan adres yapılandırılmış bir VPN / barındırma aralığında yer aldığından yalnızca zayıf kanıt sayılır."
+se_sig_hosting_ranges: "VPN / barındırma IP aralıkları (kötüye kullanım incelemesi)"
+se_sig_hosting_ranges_info: "İsteğe bağlı çevrimdışı VPN, barındırma veya CGNAT adres aralıkları listesi, satır başına bir CIDR (IPv4 veya IPv6, # yorum başlatır). Bu aralıkların içindeki paylaşılan bir IP, kötüye kullanım inceleme puanında çok daha az sayılır. Harici sorgulama yapılmaz."
+san_form_title: "Yaptırım"
+san_strikes: "İhlaller"
+san_running_ban: "Devam eden ban"
+san_type: "Tür"
+san_category: "Kategori"
+san_category_help: "Bir kategori seçmek varsayılan metnini herkese açık nedene ekler (yalnızca alan boşken veya hâlâ önceki varsayılan metni içeriyorken)."
+san_public_reason: "Herkese açık neden"
+san_public_reason_help: "Oyuncu bu metni bildirimde, ban ekranında ve ban listesinde görür."
+san_internal_note: "Dahili not"
+san_internal_note_help: "Yalnızca ekibe görünür, oyuncuya hiç gösterilmez ve dışa aktarılmaz."
+san_duration: "Bitiş"
+san_duration_help: "Kalıcı veya aşağıdaki süre. Uyarıların sonu yoktur. Devam eden bir bana yeni bir ban eklenir (uzatma)."
+san_all_universes: "Evrenler"
+san_all_universes_label: "Hesabı ve oyuncularını tüm evrenlerde banla"
+san_all_universes_help: "İşaretli değil: yalnızca hesabın bulunduğumuz evrendeki oyuncuları banlanır."
+san_issue: "Yaptırım uygula"
+san_history: "Yaptırım geçmişi"
+san_history_empty: "Henüz yaptırım yok."
+san_col_note: "Dahili not"
+san_col_author: "Banlayan"
+san_col_state: "Durum"
 san_col_id: "ID"
-san_col_name: "Name"
-san_state_running: "Running"
-san_state_ended: "Ended"
-san_state_lifted: "Lifted"
-san_appeal_ticket: "Appeal"
-san_search_title: "Search"
-san_search_player: "Player name or ID"
-san_search_account: "Account name or ID"
-san_search_button: "Search"
-san_search_none: "Nobody found."
-san_open_form: "Sanction"
-san_none_banned: "Nobody is banned."
-san_issued: "%s issued: %s"
-san_error_duration: "Enter a duration or choose permanent."
-san_tpl_pushing: "You transferred resources or fleets to other accounts in a way that gives an unfair advantage (pushing)."
-san_tpl_multi: "Playing several accounts that interact with each other is not allowed (multi-accounting)."
-san_tpl_bashing: "You attacked the same player too often within a short time (bashing)."
-san_tpl_bug_abuse: "You exploited a bug in the game. Bugs must be reported, not used."
-san_tpl_insult: "Insulting other players is not tolerated."
-san_tpl_cheating: "You used unauthorized tools or methods to gain an advantage."
-san_tpl_other: "You violated the game rules."
-aud_action_sanction_warn: "Warning issued"
-aud_action_sanction_restrict: "Restriction issued"
-aud_action_sanction_lift: "Sanction lifted"
-pip_same_connection: "Same connection"
-pip_same_network: "Same network"
-pip_other: "Other connection"
-pip_hosting: "VPN/hosting"
-case_menu: "Player case file"
-case_open: "Case file"
-case_search_title: "Find a player"
-case_search_hint: "Player name or #id"
-case_search_results: "Players"
-case_search_none: "No player found."
-case_search_capped: "Only the first %s players are listed, narrow the search."
-case_last_active: "Last active"
-case_tabs: "Case file sections"
-case_tab_overview: "Overview"
-case_tab_sanctions: "Sanctions"
-case_tab_notes: "Staff notes"
-case_tab_tickets: "Tickets and reports"
-case_tab_economy: "Economy"
-case_tab_audit: "Audit trail"
-case_open_reviews: "Open reviews"
-case_universe: "Universe"
-case_registered: "Registered"
-case_linked: "Linked accounts"
-case_linked_none: "No linked accounts found."
-case_link_reason: "Reason"
-case_link_connection: "same connection"
-case_link_network: "same network (weaker)"
-case_note_add: "Add a staff note"
-case_note_text: "Note (internal, never shown to the player)"
-case_note_ref: "Refers to"
-case_ref_none: "Nothing"
-case_ref_review: "Abuse review"
-case_ref_ticket: "Ticket"
-case_ref_sanction: "Sanction"
-case_ref_report: "Report"
-case_note_ref_id: "Reference id"
-case_note_save: "Add note"
-case_note_help: "Notes cannot be changed after the fact: the author may correct a note for %s minutes, only admins can delete one (and that is logged)."
-case_note_edited: "edited"
-case_note_edit: "Save correction"
-case_note_delete_confirm: "Delete this note? The deletion is logged."
-case_note_none: "No staff notes yet."
-case_more: "More"
-case_tickets: "Tickets"
-case_tickets_none: "No tickets."
-case_last_activity: "Last activity"
-case_player_reports: "Player reports"
-case_report_comment: "Report"
-case_report_info: "Details"
-case_reports_none: "Nothing reported."
-case_chat_reports: "Chat reports"
-case_chat_role: "Role"
-case_chat_message: "Message"
-case_chat_reason: "Reason"
-case_chat_about: "about this player"
-case_chat_by: "filed by this player, message by"
-case_economy_info: "Only pairs, flows and clusters that involve this player (abuse report, top rows of the window)."
-case_economy_other: "Fair-play signals"
-case_economy_kind: "Signal"
-case_economy_push: "Crash fights / debris push"
-case_economy_volume: "High volume"
-case_economy_recall: "Late recall"
-case_economy_cluster: "Trade cluster"
-aud_action_note_delete: "Staff note deleted"
-tim_handover: "Handover pattern"
-tim_handover_info: "Pairs already in the abuse report or the review queue: over the last %s days (5-minute activity slots only, no requests) the two accounts are almost never active in the same slot, but one becomes active within %s minutes after the other stopped, at least %s times and in at least %s of the sessions of the less active account. Shown from an overlap of at most %s. Evidence only, nothing happens automatically."
-tim_col_handovers: "Handovers"
-tim_col_overlap: "Same-slot overlap"
-tim_col_sessions: "Sessions (A / B)"
-tim_regularity: "Inhuman regularity (single players)"
-tim_regularity_info: "Daily aggregates of the intervals between build, research, shipyard and fleet actions of the last %s days (no single requests are stored). A day counts from %s intervals when the coefficient of variation is at most %s, or at least %s of the intervals are below 1.5 s, or the continuous activity streak lasts at least %s hours. Listed from %s such days. Evidence only, nothing happens automatically."
-tim_col_days: "Days"
-tim_col_actions: "Intervals"
-tim_col_cv: "Lowest CV"
-tim_col_fast: "Max. fast share"
-tim_col_streak: "Longest streak (h)"
-se_tim_buckets: "Activity slots (fair play)"
-se_tim_buckets_info: "Stores which 5-minute slots a player was active in (no requests, no IP) for the handover signal of the abuse review. Deleted after the retention period. Default on."
-se_tim_timing: "Action timing aggregates (fair play)"
-se_tim_timing_info: "Stores per player and day only the mean, spread and share of fast intervals between build, research, shipyard and fleet actions, for the regularity signal of the abuse review. Deleted after the retention period. Default on."
-ret_data_activity: "Activity slots (5-minute buckets)"
-ret_purpose_activity: "Handover signal of the abuse review (two accounts that take turns); only the slot a player was active in is kept, deleted after the period."
-ret_data_timing: "Action timing aggregates"
-ret_purpose_timing: "Regularity signal of the abuse review; one row of aggregates per player and day, no single requests, deleted after the period."
-se_ret_activity_days: "Activity slots (days)"
-se_ret_activity_days_info: "Activity slots older than this are deleted daily. Default 30."
-se_ret_timing_days: "Action timing aggregates (days)"
-se_ret_timing_days_info: "Daily timing aggregates older than this are deleted. Default 30."
-acc_error_target: "Unknown player or data type."
-acc_error_reason: "Enter a reason of at least 10 characters or pick a review, ticket or sanction of this player."
-acc_error_reference: "That review, ticket or sanction does not belong to this player (or is closed)."
-acc_player: "Player"
-acc_player_id: "Player ID"
-acc_reason: "Reason"
-acc_reason_placeholder: "Why do you need this data? (min. 10 characters)"
-acc_reference: "Or reference"
-acc_reference_id: "Reference ID"
-acc_ref_none: "No reference"
-acc_ref_review: "Open review"
-acc_ref_ticket: "Open ticket"
-acc_ref_sanction: "Sanction"
-acc_reveal: "Reveal"
-acc_refs_available: "References of this player"
-acc_reveal_ip_title: "Reveal raw IP addresses"
-acc_reveal_ip_hint: "IP addresses are hidden by default. A reveal is logged with your reason and stays open for 30 minutes."
-acc_reveal_log_title: "Open a player's page log"
-acc_reveal_log_hint: "The page log is only shown after a reveal. It is logged with your reason and stays open for 30 minutes."
-acc_log_locked: "Page log hidden. Reveal a tracked player above to see the visits."
-acc_msg_mode: "Message list mode"
-acc_msg_mode_reported: "Case messages"
-acc_msg_mode_full: "Full (admin)"
-acc_msg_reported_hint: "Only messages between the two players of an open review or from owners of an open ticket."
-acc_msg_full_hint: "All messages of one player. Every read is logged."
-acc_reveal_msg_title: "Open all messages of a player"
-acc_reveal_msg_hint: "Private messages are shown only after a reveal with a reason. Admins only; every read is logged; the grant lasts 30 minutes."
-aud_action_reveal_ip: "Raw IP revealed"
-aud_action_read_page_log: "Page log opened"
-aud_action_read_messages: "Messages opened (reveal)"
-aud_action_view_messages: "Messages read (full mode)"
-sit_a_menu: "Sittings"
-sit_a_title: "Account sittings"
-sit_a_info: "Players handed to another account for a limited time (technical sitting). The sitter's actions are restricted and logged; logins during a sitting are legitimate shared access."
-sit_a_status_all: "All"
-sit_a_status_running: "Running"
-sit_a_status_planned: "Planned"
-sit_a_status_ended: "Ended"
-sit_a_status_revoked: "Revoked"
-sit_a_search: "Player, owner or sitter"
-sit_a_filter: "Filter"
-sit_a_player: "Player"
-sit_a_owner: "Owner account"
-sit_a_sitter: "Sitter account"
-sit_a_from: "From"
-sit_a_until: "Until"
-sit_a_status: "Status"
-sit_a_actions: "Actions"
-sit_a_log: "Log"
-sit_a_none: "No sittings match."
-sit_a_missing: "This sitting does not exist in this universe."
-sit_a_detail_title: "Sitting #%d"
-sit_a_note: "Note"
-sit_a_back: "All sittings"
-sit_a_log_title: "Action log"
-sit_a_log_empty: "The sitter has not done anything."
-sit_a_col_time: "Time"
-sit_a_col_action: "Action"
-se_sitting_max_hours: "Sitting: maximum duration (hours)"
-se_sitting_max_hours_info: "Longest technical account sitting an owner may grant. Default 72."
-se_sitting_cooldown_hours: "Sitting: cooldown (hours)"
-se_sitting_cooldown_hours_info: "A player can be sat again only this long after a sitting ended. Default 168."
-se_ret_sitting_days: "Account sittings and their logs (days after the end)"
-se_ret_sitting_days_info: "Sittings and the sitter's action logs that ended longer ago are deleted daily. Default 90."
-ret_data_sitting: "Account sittings with action log"
-ret_purpose_sitting: "Shows which logins were legitimate shared access and what a sitter did; deleted this long after the sitting ended."
-ret_data_expeditions: "Expedition log"
-ret_purpose_expeditions: "Own outcome and yield of every expedition, shown to the player only; deleted after 30 days (fixed)."
+san_col_name: "Ad"
+san_state_running: "Devam eden"
+san_state_ended: "Sona erdi"
+san_state_lifted: "Kaldırıldı"
+san_appeal_ticket: "İtiraz"
+san_search_title: "Ara"
+san_search_player: "Oyuncu adı veya ID"
+san_search_account: "Hesap adı veya ID"
+san_search_button: "Ara"
+san_search_none: "Kimse bulunamadı."
+san_open_form: "Yaptırım"
+san_none_banned: "Kimse banlı değil."
+san_issued: "%s uygulandı: %s"
+san_error_duration: "Bir süre girin veya kalıcıyı seçin."
+san_tpl_pushing: "Diğer hesaplara haksız avantaj sağlayacak şekilde kaynak veya filo aktardınız (push)."
+san_tpl_multi: "Birbiriyle etkileşen birden fazla hesap oynamak yasaktır (çoklu hesap)."
+san_tpl_bashing: "Kısa süre içinde aynı oyuncuya çok sık saldırdınız (bashing)."
+san_tpl_bug_abuse: "Oyundaki bir hatadan yararlandınız. Hatalar kullanılmamalı, bildirilmelidir."
+san_tpl_insult: "Diğer oyunculara hakaret hoş görülmez."
+san_tpl_cheating: "Avantaj elde etmek için izinsiz araç veya yöntemler kullandınız."
+san_tpl_other: "Oyun kurallarını ihlal ettiniz."
+aud_action_sanction_warn: "Uyarı verildi"
+aud_action_sanction_restrict: "Kısıtlama verildi"
+aud_action_sanction_lift: "Yaptırım kaldırıldı"
+pip_same_connection: "Aynı bağlantı"
+pip_same_network: "Aynı ağ"
+pip_other: "Başka bağlantı"
+pip_hosting: "VPN/barındırma"
+case_menu: "Oyuncu dosyası"
+case_open: "Dosya"
+case_search_title: "Oyuncu bul"
+case_search_hint: "Oyuncu adı veya #id"
+case_search_results: "Oyuncular"
+case_search_none: "Oyuncu bulunamadı."
+case_search_capped: "Yalnızca ilk %s oyuncu listelendi, aramayı daraltın."
+case_last_active: "Son etkinlik"
+case_tabs: "Dosya bölümleri"
+case_tab_overview: "Genel bakış"
+case_tab_sanctions: "Yaptırımlar"
+case_tab_notes: "Ekip notları"
+case_tab_tickets: "Talepler ve bildirimler"
+case_tab_economy: "Ekonomi"
+case_tab_audit: "Denetim izi"
+case_open_reviews: "Açık incelemeler"
+case_universe: "Evren"
+case_registered: "Kayıt"
+case_linked: "Bağlantılı hesaplar"
+case_linked_none: "Bağlantılı hesap bulunamadı."
+case_link_reason: "Neden"
+case_link_connection: "aynı bağlantı"
+case_link_network: "aynı ağ (daha zayıf)"
+case_note_add: "Ekip notu ekle"
+case_note_text: "Not (dahili, oyuncuya asla gösterilmez)"
+case_note_ref: "İlgili"
+case_ref_none: "Yok"
+case_ref_review: "Kötüye kullanım incelemesi"
+case_ref_ticket: "Talep"
+case_ref_sanction: "Yaptırım"
+case_ref_report: "Bildirim"
+case_note_ref_id: "Referans kimliği"
+case_note_save: "Not ekle"
+case_note_help: "Notlar sonradan değiştirilemez: yazar bir notu %s dakika boyunca düzeltebilir, yalnızca yöneticiler silebilir (ve bu kaydedilir)."
+case_note_edited: "düzenlendi"
+case_note_edit: "Düzeltmeyi kaydet"
+case_note_delete_confirm: "Bu not silinsin mi? Silme işlemi kaydedilir."
+case_note_none: "Henüz ekip notu yok."
+case_more: "Daha fazla"
+case_tickets: "Talepler"
+case_tickets_none: "Talep yok."
+case_last_activity: "Son etkinlik"
+case_player_reports: "Oyuncu bildirimleri"
+case_report_comment: "Bildirim"
+case_report_info: "Ayrıntılar"
+case_reports_none: "Bildirilen bir şey yok."
+case_chat_reports: "Sohbet bildirimleri"
+case_chat_role: "Rol"
+case_chat_message: "Mesaj"
+case_chat_reason: "Neden"
+case_chat_about: "bu oyuncu hakkında"
+case_chat_by: "bu oyuncu tarafından şikâyet edildi, mesaj sahibi"
+case_economy_info: "Yalnızca bu oyuncunun dahil olduğu çiftler, akışlar ve kümeler (kötüye kullanım raporu, pencerenin üst satırları)."
+case_economy_other: "Adil oyun sinyalleri"
+case_economy_kind: "Sinyal"
+case_economy_push: "Çarpışma savaşları / enkaz push'u"
+case_economy_volume: "Yüksek hacim"
+case_economy_recall: "Geç geri çağırma"
+case_economy_cluster: "Ticaret kümesi"
+aud_action_note_delete: "Ekip notu silindi"
+tim_handover: "Devir teslim örüntüsü"
+tim_handover_info: "Zaten kötüye kullanım raporunda veya inceleme kuyruğunda olan çiftler: son %s gün boyunca (yalnızca 5 dakikalık etkinlik dilimleri, istek yok) iki hesap neredeyse hiç aynı dilimde etkin olmaz, ancak biri diğeri durduktan sonra en fazla %s dakika içinde etkin hale gelir, en az %s kez ve daha az etkin hesabın oturumlarının en az %s'inde. En fazla %s örtüşmeden itibaren gösterilir. Yalnızca kanıttır, hiçbir şey otomatik olarak yapılmaz."
+tim_col_handovers: "Devir teslimler"
+tim_col_overlap: "Aynı dilim örtüşmesi"
+tim_col_sessions: "Oturumlar (A / B)"
+tim_regularity: "İnsan dışı düzenlilik (tek oyuncular)"
+tim_regularity_info: "Son %s günün inşaat, araştırma, tersane ve filo eylemleri arasındaki aralıkların günlük özetleri (tekil istekler saklanmaz). Bir gün, %s aralıktan itibaren ve varyasyon katsayısı en fazla %s olduğunda, veya aralıkların en az %s'i 1,5 sn'nin altında olduğunda, veya kesintisiz etkinlik serisi en az %s saat sürdüğünde sayılır. Bu tür %s günden itibaren listelenir. Yalnızca kanıttır, hiçbir şey otomatik olarak yapılmaz."
+tim_col_days: "Gün"
+tim_col_actions: "Aralıklar"
+tim_col_cv: "En düşük varyasyon katsayısı"
+tim_col_fast: "Maks. hızlı oran"
+tim_col_streak: "En uzun seri (saat)"
+se_tim_buckets: "Etkinlik dilimleri (adil oyun)"
+se_tim_buckets_info: "Kötüye kullanım incelemesinin devir teslim sinyali için bir oyuncunun hangi 5 dakikalık dilimlerde etkin olduğunu saklar (istek yok, IP yok). Saklama süresinden sonra silinir. Varsayılan açık."
+se_tim_timing: "Eylem zamanlama özetleri (adil oyun)"
+se_tim_timing_info: "Kötüye kullanım incelemesinin düzenlilik sinyali için oyuncu ve gün başına yalnızca inşaat, araştırma, tersane ve filo eylemleri arasındaki hızlı aralıkların ortalamasını, yayılımını ve oranını saklar. Saklama süresinden sonra silinir. Varsayılan açık."
+ret_data_activity: "Etkinlik dilimleri (5 dakikalık kovalar)"
+ret_purpose_activity: "Kötüye kullanım incelemesinin devir teslim sinyali (sırayla hareket eden iki hesap); yalnızca oyuncunun etkin olduğu dilim tutulur, süreden sonra silinir."
+ret_data_timing: "Eylem zamanlama özetleri"
+ret_purpose_timing: "Kötüye kullanım incelemesinin düzenlilik sinyali; oyuncu ve gün başına bir özet satırı, tekil istek yok, süreden sonra silinir."
+se_ret_activity_days: "Etkinlik dilimleri (gün)"
+se_ret_activity_days_info: "Bu süreden eski etkinlik dilimleri günlük olarak silinir. Varsayılan 30."
+se_ret_timing_days: "Eylem zamanlama özetleri (gün)"
+se_ret_timing_days_info: "Bu süreden eski günlük zamanlama özetleri silinir. Varsayılan 30."
+acc_error_target: "Bilinmeyen oyuncu veya veri türü."
+acc_error_reason: "En az 10 karakterlik bir neden girin veya bu oyuncunun bir incelemesini, talebini ya da yaptırımını seçin."
+acc_error_reference: "O inceleme, talep veya yaptırım bu oyuncuya ait değil (veya kapatılmış)."
+acc_player: "Oyuncu"
+acc_player_id: "Oyuncu ID"
+acc_reason: "Neden"
+acc_reason_placeholder: "Bu veriye neden ihtiyacınız var? (en az 10 karakter)"
+acc_reference: "Ya da referans"
+acc_reference_id: "Referans ID"
+acc_ref_none: "Referans yok"
+acc_ref_review: "Açık inceleme"
+acc_ref_ticket: "Açık talep"
+acc_ref_sanction: "Yaptırım"
+acc_reveal: "Göster"
+acc_refs_available: "Bu oyuncunun referansları"
+acc_reveal_ip_title: "Ham IP adreslerini göster"
+acc_reveal_ip_hint: "IP adresleri varsayılan olarak gizlidir. Gösterme işlemi nedeninizle birlikte kaydedilir ve 30 dakika açık kalır."
+acc_reveal_log_title: "Bir oyuncunun sayfa günlüğünü aç"
+acc_reveal_log_hint: "Sayfa günlüğü yalnızca bir gösterimden sonra görünür. Nedeninizle birlikte kaydedilir ve 30 dakika açık kalır."
+acc_log_locked: "Sayfa günlüğü gizli. Ziyaretleri görmek için yukarıdan izlenen bir oyuncuyu gösterin."
+acc_msg_mode: "Mesaj listesi modu"
+acc_msg_mode_reported: "Dosya mesajları"
+acc_msg_mode_full: "Tam (yönetici)"
+acc_msg_reported_hint: "Yalnızca açık bir incelemedeki iki oyuncu arasındaki veya açık bir talebin sahiplerinden gelen mesajlar."
+acc_msg_full_hint: "Bir oyuncunun tüm mesajları. Her okuma kaydedilir."
+acc_reveal_msg_title: "Bir oyuncunun tüm mesajlarını aç"
+acc_reveal_msg_hint: "Özel mesajlar yalnızca neden belirterek bir gösterimden sonra görünür. Yalnızca yöneticiler; her okuma kaydedilir; izin 30 dakika sürer."
+aud_action_reveal_ip: "Ham IP gösterildi"
+aud_action_read_page_log: "Sayfa günlüğü açıldı"
+aud_action_read_messages: "Mesajlar açıldı (gösterim)"
+aud_action_view_messages: "Mesajlar okundu (tam mod)"
+sit_a_menu: "Bakıcılık"
+sit_a_title: "Hesap bakıcılığı"
+sit_a_info: "Sınırlı bir süre için başka bir hesaba devredilen oyuncular (teknik bakıcılık). Bakıcının eylemleri kısıtlıdır ve kaydedilir; bakıcılık sırasındaki girişler meşru paylaşımlı erişimdir."
+sit_a_status_all: "Tümü"
+sit_a_status_running: "Devam eden"
+sit_a_status_planned: "Planlandı"
+sit_a_status_ended: "Sona erdi"
+sit_a_status_revoked: "Geri alındı"
+sit_a_search: "Oyuncu, sahip veya bakıcı"
+sit_a_filter: "Filtrele"
+sit_a_player: "Oyuncu"
+sit_a_owner: "Sahip hesabı"
+sit_a_sitter: "Bakıcı hesabı"
+sit_a_from: "Başlangıç"
+sit_a_until: "Bitiş"
+sit_a_status: "Durum"
+sit_a_actions: "Eylemler"
+sit_a_log: "Kayit"
+sit_a_none: "Eşleşen bakıcılık yok."
+sit_a_missing: "Bu bakıcılık bu evrende mevcut değil."
+sit_a_detail_title: "Bakıcılık #%d"
+sit_a_note: "Not"
+sit_a_back: "Tüm bakıcılıklar"
+sit_a_log_title: "Eylem günlüğü"
+sit_a_log_empty: "Bakıcı hiçbir şey yapmadı."
+sit_a_col_time: "Zaman"
+sit_a_col_action: "İşlem"
+se_sitting_max_hours: "Bakıcılık: maksimum süre (saat)"
+se_sitting_max_hours_info: "Bir sahibin verebileceği en uzun teknik hesap bakıcılığı. Varsayılan 72."
+se_sitting_cooldown_hours: "Bakıcılık: bekleme süresi (saat)"
+se_sitting_cooldown_hours_info: "Bir oyuncu, bakıcılık bittikten ancak bu kadar süre sonra tekrar bakıcıya verilebilir. Varsayılan 168."
+se_ret_sitting_days: "Hesap bakıcılıkları ve günlükleri (bitişten sonraki gün)"
+se_ret_sitting_days_info: "Daha uzun süre önce bitmiş bakıcılıklar ve bakıcının eylem günlükleri günlük olarak silinir. Varsayılan 90."
+ret_data_sitting: "Eylem günlüğüyle hesap bakıcılıkları"
+ret_purpose_sitting: "Hangi girişlerin meşru paylaşımlı erişim olduğunu ve bakıcının ne yaptığını gösterir; bakıcılık bittikten bu kadar süre sonra silinir."
+ret_data_expeditions: "Keşif günlüğü"
+ret_purpose_expeditions: "Her keşfin kendi sonucu ve getirisi, yalnızca oyuncuya gösterilir; 30 gün sonra silinir (sabit)."

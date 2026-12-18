@@ -1068,7 +1068,7 @@ se_smail_path: Pfad zu Sendmail / Qmail
 se_smtp: E-Mail-Versand
 se_smtp_host: SMTP-Host
 se_smtp_host_info: Trage hier die Adresse deines SMTP-Servers ein.
-se_smtp_info: Hier stellst du den Versand von E-Mails ein.
+se_smtp_info: "Hier stellst du den Versand von E-Mails vom {game_name}-Server an die Spieler ein."
 se_smtp_pass: SMTP-Passwort
 se_smtp_port: SMTP-Port
 se_smtp_port_info: 'Trage hier den Port deines SMTP-Servers ein.<br>Standard: 25'

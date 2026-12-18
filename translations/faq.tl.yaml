@@ -23,31 +23,31 @@ faq_start_reading: "Mga inirerekomendang basahin"
 faq_check_title: "Checklist ng unang linggo"
 faq_check_intro: "Dadalhin ka ng mga hakbang na ito sa stable na ekonomiya, unang fleet at isang kolonya. Kusa silang nate-tick habang naglalaro ka. Binibilang ang mga gusali, barko at depensa sa home planet mo."
 faq_check_done: "%1$s sa %2$s ang tapos"
-faq_check_solar_4: "Itayo ang Solar Power Plant hanggang level 4"
+faq_check_solar_4: "Itayo ang Plantang Solar hanggang level 4"
 faq_check_solar_4_why: "Kapag kulang ang energy, bumabagal ang lahat ng mine."
-faq_check_metal_6: "Itayo ang Metal Mine hanggang level 6"
+faq_check_metal_6: "Itayo ang Minahan ng Metal hanggang level 6"
 faq_check_metal_6_why: "Kailangan ang metal sa halos lahat ng gusali at barko."
-faq_check_crystal_4: "Itayo ang Crystal Mine hanggang level 4"
-faq_check_crystal_4_why: "Kailangan ang crystal sa research, barko at Research Lab."
-faq_check_deut_2: "Itayo ang Deuterium Refinery hanggang level 2"
+faq_check_crystal_4: "Itayo ang Minahan ng Kristal hanggang level 4"
+faq_check_crystal_4_why: "Kailangan ang crystal sa research, barko at Lab ng Pananaliksik."
+faq_check_deut_2: "Itayo ang Paggawaan ng Deuterium hanggang level 2"
 faq_check_deut_2_why: "Ang deuterium ang gasolina ng fleet mo at pambayad sa ilang research."
-faq_check_robot_2: "Itayo ang Robot Factory hanggang level 2"
-faq_check_robot_2_why: "Binubuksan nito ang Shipyard at pinabibilis ang lahat ng susunod na pagtatayo."
-faq_check_lab_1: "Itayo ang Research Lab"
-faq_check_lab_1_why: "Ina-unlock ng research ang mga engine, espiya at Astrophysics Research."
-faq_check_shipyard_2: "Itayo ang Shipyard hanggang level 2"
+faq_check_robot_2: "Itayo ang Pabrika ng Robot hanggang level 2"
+faq_check_robot_2_why: "Binubuksan nito ang Pandayan ng Barko at pinabibilis ang lahat ng susunod na pagtatayo."
+faq_check_lab_1: "Itayo ang Lab ng Pananaliksik"
+faq_check_lab_1_why: "Ina-unlock ng research ang mga engine, espiya at Pananaliksik sa Astropisika."
+faq_check_shipyard_2: "Itayo ang Pandayan ng Barko hanggang level 2"
 faq_check_shipyard_2_why: "Kailangan mo ito para sa unang mga barko at depensa."
-faq_check_combustion_2: "I-research ang Combustion Engine hanggang level 2"
+faq_check_combustion_2: "I-research ang Makinaryang Kombustyon hanggang level 2"
 faq_check_combustion_2_why: "Pinabibilis nito ang mga cargo ship at probe, at ina-unlock ang Magaan na Cargo."
-faq_check_espionage_2: "I-research ang Spy Technology hanggang level 2"
-faq_check_espionage_2_why: "Kailangan ito para sa Spy Probe at nagbibigay ng mas malinaw na spy report."
+faq_check_espionage_2: "I-research ang Teknolohiya ng Espiya hanggang level 2"
+faq_check_espionage_2_why: "Kailangan ito para sa Probe ng Espiya at nagbibigay ng mas malinaw na spy report."
 faq_check_cargo_2: "Magtayo ng 2 cargo ship (Magaan na Cargo o Mabigat na Cargo)"
 faq_check_cargo_2_why: "Naglilipat sila ng resources at kalaunan ay nagbubuhat ng loot mula sa mga raid mo."
-faq_check_probe_1: "Magtayo ng Spy Probe"
+faq_check_probe_1: "Magtayo ng Probe ng Espiya"
 faq_check_probe_1_why: "Silipin muna ang target bago umatake."
-faq_check_defense_5: "Magtayo ng 5 Missile Launcher o Magaang Laser Turret"
-faq_check_defense_5_why: "Kapag mura at marami ang depensa gaya ng Missile Launcher, hindi na sulit i-raid ka."
-faq_check_astro_1: "I-research ang Astrophysics Research hanggang level 1"
+faq_check_defense_5: "Magtayo ng 5 Lansungan ng Missile o Magaang Laser Turret"
+faq_check_defense_5_why: "Kapag mura at marami ang depensa gaya ng Lansungan ng Missile, hindi na sulit i-raid ka."
+faq_check_astro_1: "I-research ang Pananaliksik sa Astropisika hanggang level 1"
 faq_check_astro_1_why: "Puwede ka nang mag-colonize ng pangalawang planeta at magpadala ng expedition."
 faq_check_colony_1: "Magtayo ng unang kolonya"
 faq_check_colony_1_why: "Mas maraming planeta, mas malaking produksyon at mas maraming building field."
@@ -62,11 +62,11 @@ questions:
         <p>Nagsisimula ka sa isang planeta at ilang resources: {v:start_metal} metal at {v:start_crystal} crystal. Lahat ay itinatayo gamit ang tatlong resource (metal, crystal at deuterium) at ang energy na nagpapatakbo sa mga mine mo.</p>
         <h2 id="order">Magandang opening</h2>
         <ol>
-        <li><b>Solar Power Plant</b> muna. Bumabagal ang mga mine kapag walang energy.</li>
-        <li><b>Metal Mine</b> ang sunod, tapos <b>Crystal Mine</b>. Kailangan ang metal sa halos lahat. Sa simula, panatilihin itong ilang level na mas mataas sa ibang mine.</li>
-        <li><b>Deuterium Refinery</b>. Ang deuterium ang gasolina ng fleet, at kailangan din ito ng ilang mahahalagang gusali at research.</li>
-        <li><b>Robot Factory</b> at <b>Research Lab</b> kapag bumagal na ang pagtatayo o na-unlock na ang unang mga research.</li>
-        <li><b>Shipyard</b> para sa ilang Magaan na Cargo at kaunting depensa.</li>
+        <li><b>Plantang Solar</b> muna. Bumabagal ang mga mine kapag walang energy.</li>
+        <li><b>Minahan ng Metal</b> ang sunod, tapos <b>Minahan ng Kristal</b>. Kailangan ang metal sa halos lahat. Sa simula, panatilihin itong ilang level na mas mataas sa ibang mine.</li>
+        <li><b>Paggawaan ng Deuterium</b>. Ang deuterium ang gasolina ng fleet, at kailangan din ito ng ilang mahahalagang gusali at research.</li>
+        <li><b>Pabrika ng Robot</b> at <b>Lab ng Pananaliksik</b> kapag bumagal na ang pagtatayo o na-unlock na ang unang mga research.</li>
+        <li><b>Pandayan ng Barko</b> para sa ilang Magaan na Cargo at kaunting depensa.</li>
         </ol>
         <h2 id="queues">Mga queue</h2>
         <p>May sariling queue ang mga gusali, research at shipyard, kaya puwede kang magtayo, mag-research at gumawa ng barko nang sabay. Kasya sa queue ang {v:queue_build} gusali, {v:queue_research} research at {v:queue_shipyard} shipyard order kada planeta.</p>
@@ -110,22 +110,22 @@ questions:
         <p>Dadalhin ka ng planong ito mula sa wala hanggang sa stable na ekonomiya, maliit na fleet at unang kolonya. Kusang nate-tick ang <b>Checklist ng unang linggo</b> sa start page ng FAQ para sa parehong mga hakbang, kaya makikita mo kung ano pa ang kulang. May dahilan ang bawat hakbang; nasa bawat linya ng checklist ang maikling bersyon.</p>
         <h2 id="day1">Araw 1: ekonomiya muna</h2>
         <ol>
-        <li><b>Solar Power Plant</b> hanggang level 4, tapos <b>Metal Mine</b> hanggang level 6 at <b>Crystal Mine</b> hanggang level 4. Energy muna, kung hindi ay babagal ang mga mine, tingnan ang <a href="game/faq/2/2">Energy</a>.</li>
-        <li><b>Deuterium Refinery</b> hanggang level 2. Gasolina ang deuterium at kailangan ito sa ilang research.</li>
-        <li><b>Robot Factory</b> hanggang level 2. Kailangan ito para sa Shipyard at pinabibilis nito ang lahat ng susunod na pagtatayo. Pagkatapos, magtayo ng <b>Research Lab</b> (level 1).</li>
+        <li><b>Plantang Solar</b> hanggang level 4, tapos <b>Minahan ng Metal</b> hanggang level 6 at <b>Minahan ng Kristal</b> hanggang level 4. Enerhiya muna, kung hindi ay babagal ang mga mine, tingnan ang <a href="game/faq/2/2">Enerhiya</a>.</li>
+        <li><b>Paggawaan ng Deuterium</b> hanggang level 2. Gasolina ang deuterium at kailangan ito sa ilang research.</li>
+        <li><b>Pabrika ng Robot</b> hanggang level 2. Kailangan ito para sa Pandayan ng Barko at pinabibilis nito ang lahat ng susunod na pagtatayo. Pagkatapos, magtayo ng <b>Lab ng Pananaliksik</b> (level 1).</li>
         <li>Bago mag-log off, punuin ang mga queue ng mahahabang trabaho. Hindi na maaaring i-raid ang resources na nagastos mo na, tingnan ang <a href="game/faq/2/3">Storage at proteksyon ng resources</a>.</li>
         </ol>
         <h2 id="days">Araw 2 hanggang 4: unang fleet at research</h2>
         <ol>
-        <li><b>Shipyard</b> hanggang level 2, at i-research ang <b>Combustion Engine</b> hanggang level 2 (kailangan nito ang Energy Technology 1) at <b>Spy Technology</b> hanggang level 2 (kailangan nito ang Research Lab level 3).</li>
+        <li><b>Pandayan ng Barko</b> hanggang level 2, at i-research ang <b>Makinaryang Kombustyon</b> hanggang level 2 (kailangan nito ang Teknolohiya ng Enerhiya 1) at <b>Teknolohiya ng Espiya</b> hanggang level 2 (kailangan nito ang Lab ng Pananaliksik level 3).</li>
         <li>Magtayo ng 2 <b>Magaan na Cargo</b>: dala nila ang resources mo sa pagitan ng mga planeta at kalaunan ay nagnanakaw sila ng loot sa mga inactive na manlalaro, tingnan ang <a href="game/faq/4/1">Pagpapadala ng fleet</a>.</li>
-        <li>Magtayo ng <b>Spy Probe</b> (Shipyard 3, Combustion Engine 3, Spy Technology 2). Silipin ang mga planetang malapit sa iyo sa Galaxy view, tingnan ang <a href="game/faq/6/1">Pag-espiya gamit ang probe</a>.</li>
-        <li>Magtayo ng ilang depensa, halimbawa Missile Launcher (Shipyard 1). Mura sila at hindi na sulit ang raid para sa umaatake.</li>
+        <li>Magtayo ng <b>Probe ng Espiya</b> (Pandayan ng Barko 3, Makinaryang Kombustyon 3, Teknolohiya ng Espiya 2). Silipin ang mga planetang malapit sa iyo sa Galaxy view, tingnan ang <a href="game/faq/6/1">Pag-espiya gamit ang probe</a>.</li>
+        <li>Magtayo ng ilang depensa, halimbawa Lansungan ng Missile (Pandayan ng Barko 1). Mura sila at hindi na sulit ang raid para sa umaatake.</li>
         <li>Patuloy na palakihin ang mga mine at magdagdag ng imbakan bago mapuno ang isang resource, tingnan ang <a href="game/faq/2/1">Resources at produksyon</a>.</li>
         </ol>
         <h2 id="days-5-7">Araw 5 hanggang 7: palawakin</h2>
         <ol>
-        <li>I-research ang <b>Astrophysics Research</b> level 1 (kailangan nito ang Spy Technology 3, Impulse Engine 3 at Research Lab level 3) at magpadala ng <b>Colony Ship</b>. Gamitin ang <a href="game/faq/colony-positions">Posisyon ng kolonya</a> para piliin ang pwesto.</li>
+        <li>I-research ang <b>Pananaliksik sa Astropisika</b> level 1 (kailangan nito ang Teknolohiya ng Espiya 3, Makinaryang Impulse 3 at Lab ng Pananaliksik level 3) at magpadala ng <b>Barkong Kolonya</b>. Gamitin ang <a href="game/faq/colony-positions">Posisyon ng kolonya</a> para piliin ang pwesto.</li>
         <li>Sumali sa <b>alliance</b>. Sinasagot ng mga beterano ang mga tanong, at puwede kang protektahan ng alliance, tingnan ang <a href="game/faq/9/1">Pagtatatag at pamamahala ng alliance</a>.</li>
         <li>Bantayan ang <a href="game/faq/10/1">noob protection</a> mo: matatapos ito kapag lumampas ang puntos mo sa {v:noob_points}, kaya asahan ang mga bisita.</li>
         </ol>
@@ -136,12 +136,12 @@ questions:
         <p>Halos lahat ay nagkakamali sa ilan dito. Makakatipid ka ng ilang araw kapag naiwasan mo sila.</p>
         <h2 id="economy">Ekonomiya</h2>
         <ul>
-        <li><b>Walang energy.</b> Kapag mas marami ang mine kaysa energy, bumabagal ang bawat producer, kaya nagbabayad ka sa mga mine na hindi naman gumagana nang buo. Tingnan ang energy balance sa Mga Resource page, tingnan ang <a href="game/faq/2/2">Energy</a>.</li>
-        <li><b>Pagpapabaya sa metal.</b> Kailangan ang metal sa halos lahat. Panatilihing ilang level na mas mataas ang Metal Mine kaysa sa Crystal Mine.</li>
+        <li><b>Walang energy.</b> Kapag mas marami ang mine kaysa energy, bumabagal ang bawat producer, kaya nagbabayad ka sa mga mine na hindi naman gumagana nang buo. Tingnan ang energy balance sa Mga Resource page, tingnan ang <a href="game/faq/2/2">Enerhiya</a>.</li>
+        <li><b>Pagpapabaya sa metal.</b> Kailangan ang metal sa halos lahat. Panatilihing ilang level na mas mataas ang Minahan ng Metal kaysa sa Minahan ng Kristal.</li>
         <li><b>Puno ang imbakan.</b> Humihinto ang produksyon kapag puno na ang imbakan. Magtayo ng imbakan o gastusin ang resources, tingnan ang <a href="game/faq/2/3">Storage</a>.</li>
         <li><b>Walang laman na queue sa gabi.</b> Ninanakaw ang resources na nakatambak. Ligtas ang mahabang pagtatayo o research, at tuloy ito kahit tulog ka.</li>
         <li><b>Masyadong maagang fleet.</b> Walang kita ang mga barko. Mine muna, saka maliit na fleet para sa transport, espiya at recycling.</li>
-        <li><b>Pag-aaksaya ng field.</b> Bawat level ng gusali ay gumagamit ng isa sa limitadong field ng planeta, tingnan ang <a href="game/faq/2/5">Mga field ng planeta at Terraformer</a>.</li>
+        <li><b>Pag-aaksaya ng field.</b> Bawat level ng gusali ay gumagamit ng isa sa limitadong field ng planeta, tingnan ang <a href="game/faq/2/5">Mga field ng planeta at Tagapag-anyo ng Lupa</a>.</li>
         </ul>
         <h2 id="fleet">Fleet</h2>
         <ul>
@@ -153,7 +153,7 @@ questions:
         </ul>
         <h2 id="research">Research at pagpaplano</h2>
         <ul>
-        <li><b>Pa-konti-konting research sa lahat.</b> Pumili ng direksyon: ekonomiya at Combustion Engine muna, tapos Astrophysics Research.</li>
+        <li><b>Pa-konti-konting research sa lahat.</b> Pumili ng direksyon: ekonomiya at Makinaryang Kombustyon muna, tapos Pananaliksik sa Astropisika.</li>
         <li><b>Hindi ginagamit ang mga queue.</b> Magkakahiwalay ang queue ng mga gusali, research at barko. Gamitin ang tatlo, tingnan ang <a href="game/faq/1/1">Mga unang hakbang</a>.</li>
         <li><b>Binabalewala ang mga patakaran.</b> Awtomatikong sinusuri ang maraming account, push at abuso sa trade, tingnan ang <a href="game/faq/10/5">Push at limitasyon sa trade</a>.</li>
         <li><b>Mag-isa lang.</b> May tulong, shared na spy report at proteksyon sa alliance, tingnan ang <a href="game/faq/9/1">Alliance</a>.</li>
@@ -165,16 +165,16 @@ questions:
         <p>Maraming pinaikling salita ang ginagamit ng mga manlalaro sa chat, mensahe ng alliance at forum. Ito ang mga karaniwan.</p>
         <table class="faq-table">
         <tr><th>Termino</th><th>Ibig sabihin</th></tr>
-        <tr><td>ABM</td><td>Anti-ballistic missile, dito ang Interceptor Missile, tingnan ang <a href="game/faq/5/5">Mga Missile</a>.</td></tr>
+        <tr><td>ABM</td><td>Anti-ballistic missile, dito ang Tagaharang Missile, tingnan ang <a href="game/faq/5/5">Mga Missile</a>.</td></tr>
         <tr><td>ACS</td><td>Alliance Combat System: sabay na umaatake o nagdedepensa ang ilang manlalaro, tingnan ang <a href="game/faq/9/3">ACS</a>.</td></tr>
-        <tr><td>Astro</td><td>Astrophysics Research: mga kolonya at expedition.</td></tr>
+        <tr><td>Astro</td><td>Pananaliksik sa Astropisika: mga kolonya at expedition.</td></tr>
         <tr><td>Bash</td><td>Paulit-ulit na pag-atake sa iisang target; may limitasyon ito, ang <a href="game/faq/10/2">bash limit</a>.</td></tr>
-        <tr><td>BC</td><td>Battle Cruiser.</td></tr>
-        <tr><td>BS</td><td>Battleship.</td></tr>
-        <tr><td>Bunker</td><td>Planetang maraming depensa at kaunti ang resources.</td></tr>
-        <tr><td>CS</td><td>Colony Ship.</td></tr>
+        <tr><td>BC</td><td>Krusero Pandigma.</td></tr>
+        <tr><td>BS</td><td>Barkong Pandigma.</td></tr>
+        <tr><td>Kuta</td><td>Planetang maraming depensa at kaunti ang resources.</td></tr>
+        <tr><td>CS</td><td>Barkong Kolonya.</td></tr>
         <tr><td>DF</td><td>Debris field, tingnan ang <a href="game/faq/4/4">Debris field at recycling</a>.</td></tr>
-        <tr><td>Deathstar, RIP</td><td>Death Star, ang klasikong moon destroyer. RIP = "Rest In Pieces".</td></tr>
+        <tr><td>Deathstar, RIP</td><td>Bituin ng Kamatayan, ang klasikong moon destroyer. RIP = "Rest In Pieces".</td></tr>
         <tr><td>Deut, deuti</td><td>Deuterium.</td></tr>
         <tr><td>Expo</td><td>Expedition, tingnan ang <a href="game/faq/8/1">Pagpapadala ng expedition</a>.</td></tr>
         <tr><td>Farm, farming</td><td>Regular na pag-raid sa parehong mga inactive na manlalaro, tingnan ang <a href="game/faq/farming-and-raids">Farming at raid</a>.</td></tr>
@@ -184,18 +184,18 @@ questions:
         <tr><td>HF, LF</td><td>Mabigat na Fighter (Heavy Fighter) at Magaan na Fighter (Light Fighter). Huwag ipagkamali sa "lf" sa ibaba.</td></tr>
         <tr><td>(i), (I)</td><td>{v:inactive_days} araw / {v:inactive_long_days} araw nang inactive, tingnan ang <a href="game/faq/11/2">Inactivity</a>. Karaniwang target ng farming ang mga inactive na manlalaro.</td></tr>
         <tr><td>IPM</td><td>Interplanetary Missile.</td></tr>
-        <tr><td>Lab</td><td>Research Lab.</td></tr>
+        <tr><td>Lab</td><td>Lab ng Pananaliksik.</td></tr>
         <tr><td>MSE</td><td>Metal Standard Exchange: presyo ng crystal at deuterium na naka-metal, para maikumpara ang resources at trade.</td></tr>
         <tr><td>Moonshot</td><td>Malaking laban na sinadya para makabuo ng buwan, tingnan ang <a href="game/faq/7/1">Paano nabubuo ang mga buwan</a>.</td></tr>
         <tr><td>Ninja</td><td>Pag-agaw ng debris o loot na kukunin na sana ng ibang manlalaro.</td></tr>
         <tr><td>Noob protection</td><td>Proteksyon batay sa puntos para sa maliliit na manlalaro, tingnan ang <a href="game/faq/10/1">Noob protection</a>. May markang N sa galaxy view.</td></tr>
         <tr><td>Outlaw</td><td>Mahinang manlalaro na umatake sa mas malakas at nawalan ng proteksyon nang ilang araw.</td></tr>
-        <tr><td>Phalanx</td><td>Sensor Phalanx sa buwan, nagpapakita ng galaw ng fleet, tingnan ang <a href="game/faq/7/3">Sensor Phalanx</a>.</td></tr>
+        <tr><td>Phalanx</td><td>Phalanx ng Sensor sa buwan, nagpapakita ng galaw ng fleet, tingnan ang <a href="game/faq/7/3">Phalanx ng Sensor</a>.</td></tr>
         <tr><td>Push</td><td>Pagpapakain ng resources o barko sa ibang manlalaro; bawal ito, tingnan ang <a href="game/faq/10/5">Pushing</a>.</td></tr>
-        <tr><td>Rec, recs</td><td>Recycler, tingnan ang <a href="game/faq/4/4">Recycling</a>.</td></tr>
+        <tr><td>Rec, recs</td><td>Tagapag-recycle, tingnan ang <a href="game/faq/4/4">Recycling</a>.</td></tr>
         <tr><td>Saven</td><td>German slang para sa fleet save.</td></tr>
-        <tr><td>Sat</td><td>Solar Satellite.</td></tr>
-        <tr><td>Spio, probe</td><td>Spy Probe, o ang mission na Espiya, tingnan ang <a href="game/faq/6/1">Espiya</a>.</td></tr>
+        <tr><td>Sat</td><td>Satelayt na Solar.</td></tr>
+        <tr><td>Spio, probe</td><td>Probe ng Espiya, o ang mission na Espiya, tingnan ang <a href="game/faq/6/1">Espiya</a>.</td></tr>
         <tr><td>VM</td><td>Vacation mode, tingnan ang <a href="game/faq/10/4">Vacation mode</a>.</td></tr>
         </table>
         <p>Lumalabas din ang "lf" bilang "looking for", halimbawa "lf alliance". Depende sa konteksto ang ibig sabihin.</p>
@@ -206,60 +206,60 @@ questions:
       body: |-
         <p>Ang metal, crystal at deuterium ay gawa ng mga mine sa bawat planeta, dagdag ang maliit na <b>basic income</b> kada oras ({v:income_metal} metal at {v:income_crystal} crystal). Kailangan ng energy ang bawat mine.</p>
         <h2 id="percent">Porsyento ng produksyon</h2>
-        <p>Sa Mga Resource page, puwede mong itakda ang bawat producer sa 0-100&nbsp;%. Mas kaunting energy at deuterium ang gamit ng mas mababang setting (sumusunog ng deuterium ang Fusion Power Plant) at mas kaunti rin ang nagagawa. Gamitin ito para i-balance ang energy.</p>
+        <p>Sa Mga Resource page, puwede mong itakda ang bawat producer sa 0-100&nbsp;%. Mas kaunting energy at deuterium ang gamit ng mas mababang setting (sumusunog ng deuterium ang Plantang Fusion) at mas kaunti rin ang nagagawa. Gamitin ito para i-balance ang energy.</p>
         <h2 id="factors">Ano ang nakakaapekto sa produksyon</h2>
         <ul>
         <li>Level ng mine (mas mabilis tumaas ang produksyon kaysa sa linear, ganoon din ang gastos).</li>
-        <li>Temperatura ng planeta: mas mataas ang output ng Deuterium Refinery sa mas malamig na planeta; mas marami ang naibibigay ng Solar Satellite sa mas mainit.</li>
-        <li>Mga research sa produksyon (Produksyon ng Metal, Crystal at Deuterium): +2&nbsp;% kada level ang bawat isa.</li>
+        <li>Temperatura ng planeta: mas mataas ang output ng Paggawaan ng Deuterium sa mas malamig na planeta; mas marami ang naibibigay ng Satelayt na Solar sa mas mainit.</li>
+        <li>Mga research sa produksyon (Produksyon ng Metal, Kristal at Deuterium): +2&nbsp;% kada level ang bawat isa.</li>
         <li>Ang resource multiplier ng universe.</li>
         </ul>
         <h2 id="full">Puno ang imbakan</h2>
         <p>Humihinto ang produksyon ng isang resource sa planeta kapag puno na ang imbakan nito (default: eksakto sa kapasidad). Puwedeng lumampas dito ang resources na nakuha mo sa raid o expedition.</p>
     '2':
-      title: "Energy"
+      title: "Enerhiya"
       body: |-
         <p>Kumakain ng energy ang mga mine; ipinapakita ng Mga Resource page ang nagawa at nagamit na energy. Kapag mas malaki ang konsumo kaysa produksyon, <b>bumabagal ang bawat producer</b> sa produced / needed ng normal na output nito, kaya ang kulang na energy ay nakakabawas ng metal, crystal at deuterium nang sabay-sabay.</p>
         <h2 id="sources">Pinagmumulan</h2>
         <ul>
-        <li><b>Solar Power Plant</b>: mura, walang running cost. Itayo ito muna.</li>
-        <li><b>Fusion Power Plant</b>: sumusunog ng deuterium. Energy = 30 x level x (1.05 + 0.01 x level ng Energy Technology)^level, kaya pinapalakas ito ng Energy Technology.</li>
-        <li><b>Solar Satellite</b>: ginagawa sa Hangar, hindi kailangan ng field; depende sa temperatura ng planeta ang energy. Puwede silang mabaril, kaya binibilang silang barko sa laban.</li>
+        <li><b>Plantang Solar</b>: mura, walang running cost. Itayo ito muna.</li>
+        <li><b>Plantang Fusion</b>: sumusunog ng deuterium. Enerhiya = 30 x level x (1.05 + 0.01 x level ng Teknolohiya ng Enerhiya)^level, kaya pinapalakas ito ng Teknolohiya ng Enerhiya.</li>
+        <li><b>Satelayt na Solar</b>: ginagawa sa Hangar, hindi kailangan ng field; depende sa temperatura ng planeta ang energy. Puwede silang mabaril, kaya binibilang silang barko sa laban.</li>
         </ul>
     '3':
       title: "Imbakan at proteksyon ng resources"
       body: |-
-        <p>May storage capacity ang bawat resource (10,000 unit kung walang imbakan) na mabilis lumalaki habang tumataas ang level ng Imbakan ng Metal, Imbakan ng Crystal at Imbakan ng Deuterium.</p>
+        <p>May storage capacity ang bawat resource (10,000 unit kung walang imbakan) na mabilis lumalaki habang tumataas ang level ng Imbakan ng Metal, Imbakan ng Kristal at Imbakan ng Deuterium.</p>
         <h2 id="stash">Proteksyon laban sa raid</h2>
         <p>Kung gumagamit ng resource stash ang universe, pinoprotektahan ng bawat level ng imbakan ang 1&nbsp;% ng araw-araw na produksyon ng resource na iyon sa planeta laban sa pagnanakaw, hanggang 10&nbsp;% (storage level 10). Bukod doon, hindi kailanman kukuha ang raid ng higit sa kalahati ng isang resource sa planeta; tingnan ang <a href="game/faq/5/2">Loot</a>.</p>
         <p>Pero ang pinakamagandang proteksyon pa rin ay gastusin ang resources bago mag-log off, o itago sila sa queue.</p>
     '4':
       title: "Pagtatayo ng mga gusali"
       body: |-
-        <p>Bawat level ay mas mahal ng fixed na factor kaysa sa nauna (halimbawa 1.5 x sa Metal Mine, 1.6 x sa Crystal Mine, 2 x sa karamihan ng ibang gusali), kaya sa Mga Gusali page mo makikita ang tunay na presyo.</p>
+        <p>Bawat level ay mas mahal ng fixed na factor kaysa sa nauna (halimbawa 1.5 x sa Minahan ng Metal, 1.6 x sa Minahan ng Kristal, 2 x sa karamihan ng ibang gusali), kaya sa Mga Gusali page mo makikita ang tunay na presyo.</p>
         <h2 id="time">Oras ng pagtatayo</h2>
-        <p>Sa normal na bilis ng universe: (gastos sa metal + crystal) / (2500 x (1 + level ng Robot Factory)) na oras, hinahati sa kalahati kada level ng Nanite Factory. Nakakatulong din ang Robot Factory sa mga buwan. Ang mga barko ay natatapos sa (metal + crystal) / (2500 x (1 + level ng Shipyard)) na oras, hinahati ulit sa kalahati kada Nanite level; ang research ay nasa <a href="game/faq/3/1">Research</a>. Nagsa-scale ang lahat ng ito ayon sa speed settings ng universe.</p>
+        <p>Sa normal na bilis ng universe: (gastos sa metal + crystal) / (2500 x (1 + level ng Pabrika ng Robot)) na oras, hinahati sa kalahati kada level ng Pabrika ng Nanite. Nakakatulong din ang Pabrika ng Robot sa mga buwan. Ang mga barko ay natatapos sa (metal + crystal) / (2500 x (1 + level ng Pandayan ng Barko)) na oras, hinahati ulit sa kalahati kada Nanite level; ang research ay nasa <a href="game/faq/3/1">Research</a>. Nagsa-scale ang lahat ng ito ayon sa speed settings ng universe.</p>
         <h2 id="cancel">Pagkansela at paggiba</h2>
         <p>Kapag kinansela mo ang gusali o research, buo ang refund. Kapag kinansela ang shipyard order, 60&nbsp;% ang refund. Mas mabilis ang paggiba ng gusali kaysa sa pagtatayo nito (mga 36&nbsp;% ng oras).</p>
         <h2 id="catchup">Catch-up</h2>
         <p>Puwedeng buksan ng mga universe ang catch-up mechanic: mas mura at mas mabilis magtayo at mag-research ang mga manlalarong malayo ang agwat sa lider, hanggang sa naka-set na maximum (ngayon {v:catchup_percent}&nbsp;%).</p>
     '5':
-      title: "Mga field ng planeta at Terraformer"
+      title: "Mga field ng planeta at Tagapag-anyo ng Lupa"
       body: |-
         <p>May limitadong bilang ng field ang bawat planeta at buwan; gumagamit ng isang field ang bawat level ng gusali sa planeta (hindi ang research at mga barko).</p>
         <ul>
-        <li><b>Terraformer</b> (planeta lang): +5 field kada level, at +1 pa sa bawat even na level; gumagamit din ng isang field ang bawat level nito. Kailangan nito ng energy (hindi nauubos) at hindi ito puwedeng gibain.</li>
-        <li><b>Moon Base</b> (buwan lang): +3 field kada level, at gumagamit din ito ng isang field. Tingnan ang <a href="game/faq/7/2">Mga gusali sa buwan</a>.</li>
+        <li><b>Tagapag-anyo ng Lupa</b> (planeta lang): +5 field kada level, at +1 pa sa bawat even na level; gumagamit din ng isang field ang bawat level nito. Kailangan nito ng energy (hindi nauubos) at hindi ito puwedeng gibain.</li>
+        <li><b>Base sa Buwan</b> (buwan lang): +3 field kada level, at gumagamit din ito ng isang field. Tingnan ang <a href="game/faq/7/2">Mga gusali sa buwan</a>.</li>
         </ul>
     '6':
       title: "Mga kolonya"
       body: |-
-        <p>Mag-colonize ng mga bakanteng planeta gamit ang <b>Colony Ship</b> (mission na Mag-colonize). Nauubos ang barko at nagiging bagong kolonya. Kailangan mo ng Astrophysics Research.</p>
+        <p>Mag-colonize ng mga bakanteng planeta gamit ang <b>Barkong Kolonya</b> (mission na Mag-colonize). Nauubos ang barko at nagiging bagong kolonya. Kailangan mo ng Pananaliksik sa Astropisika.</p>
         <h2 id="limit">Ilang planeta</h2>
-        <p>Ang kabuuang bilang ng planeta (kasama ang home planet) ay {v:planets_start} + level ng Astrophysics Research / {v:astro_per_planet}, naka-round up, hanggang {v:planets_max} planeta. Sa standard na settings, ganito ang lalabas:</p>
+        <p>Ang kabuuang bilang ng planeta (kasama ang home planet) ay {v:planets_start} + level ng Pananaliksik sa Astropisika / {v:astro_per_planet}, naka-round up, hanggang {v:planets_max} planeta. Sa standard na settings, ganito ang lalabas:</p>
         <p>Level 1-2 = 2 planeta, 3-4 = 3, 5-6 = 4, 7-8 = 5, 9-10 = 6, 11-12 = 7, 13-14 = 8, 15-16 = 9, 17-18 = 10, 19-20 = 11, 21+ = 12.</p>
         <h2 id="positions">Aling mga posisyon</h2>
-        <p>Mas maraming Astrophysics Research ang kailangan sa mga posisyon sa dulo at sa unahan: posisyon 4-12 mula level 1, posisyon 3 at 13 mula level 4, posisyon 2 at 14 mula level 6, posisyon 1 at 15 mula level 8 (sa system na may 15 posisyon).</p>
+        <p>Mas maraming Pananaliksik sa Astropisika ang kailangan sa mga posisyon sa dulo at sa unahan: posisyon 4-12 mula level 1, posisyon 3 at 13 mula level 4, posisyon 2 at 14 mula level 6, posisyon 1 at 15 mula level 8 (sa system na may 15 posisyon).</p>
     '7':
       title: "Posisyon ng kolonya: laki, temperatura at produksyon"
       body: |-
@@ -286,29 +286,29 @@ questions:
         <p>Ang <b>unang kolonya</b> mo ay nakukuha ang average ng posisyon nito; random na halaga sa range naman ang bawat susunod na kolonya. Ina-scale ng size factor ng universe ang mga field. Nasa gitna ng system ang home planet mo at may {v:start_fields} field at 50 &deg;C bilang default.</p>
         <h2 id="effects">Ano ang epekto ng temperatura</h2>
         <ul>
-        <li><b>Deuterium Refinery</b>: mas maganda ang malamig. Minumultiply ang output ng (1.44 - 0.004 x temperatura), kaya ang planetang nasa -100 &deg;C ay nagbibigay ng mga 1.84, ang nasa 200 &deg;C ay mga 0.64 lang.</li>
-        <li><b>Solar Satellite</b>: mas maganda ang mainit. Bawat satellite ay nagbibigay ng (temperatura + 160) / 6 na energy, mga 27 sa 0 &deg;C at mga 60 sa 200 &deg;C.</li>
-        <li><b>Metal Mine at Crystal Mine</b> ay hindi nakadepende sa temperatura o posisyon. May ilang universe na nagdaragdag ng resource bonus kada posisyon (naka-off bilang default).</li>
+        <li><b>Paggawaan ng Deuterium</b>: mas maganda ang malamig. Minumultiply ang output ng (1.44 - 0.004 x temperatura), kaya ang planetang nasa -100 &deg;C ay nagbibigay ng mga 1.84, ang nasa 200 &deg;C ay mga 0.64 lang.</li>
+        <li><b>Satelayt na Solar</b>: mas maganda ang mainit. Bawat satellite ay nagbibigay ng (temperatura + 160) / 6 na energy, mga 27 sa 0 &deg;C at mga 60 sa 200 &deg;C.</li>
+        <li><b>Minahan ng Metal at Minahan ng Kristal</b> ay hindi nakadepende sa temperatura o posisyon. May ilang universe na nagdaragdag ng resource bonus kada posisyon (naka-off bilang default).</li>
         </ul>
-        <p>Hindi binabago ng mga field ang produksyon, pero gumagamit ng isang field ang bawat level ng gusali, kaya mas maraming mine, imbakan at Terraformer ang kasya sa mas malaking planeta, tingnan ang <a href="game/faq/2/5">Mga field ng planeta at Terraformer</a>.</p>
+        <p>Hindi binabago ng mga field ang produksyon, pero gumagamit ng isang field ang bawat level ng gusali, kaya mas maraming mine, imbakan at Tagapag-anyo ng Lupa ang kasya sa mas malaking planeta, tingnan ang <a href="game/faq/2/5">Mga field ng planeta at Tagapag-anyo ng Lupa</a>.</p>
         <h2 id="where">Saan mag-colonize</h2>
         <ul>
-        <li><b>Posisyon 4 hanggang 12</b> ay bukas mula Astrophysics Research level 1 at pinakamarami ang field; ang 7 hanggang 9 ang pinakamalaki. Maganda para sa mga mine at bilang main colony.</li>
-        <li><b>Posisyon 13 hanggang 15</b> ay malamig: pinakamagandang Deuterium Refinery, pero maliit. Mainit ang posisyon 1 hanggang 3, maganda para sa mga satellite, at mas mataas na Astrophysics Research ang kailangan. Tingnan ang <a href="game/faq/2/6">Mga kolonya</a> para sa mga level.</li>
+        <li><b>Posisyon 4 hanggang 12</b> ay bukas mula Pananaliksik sa Astropisika level 1 at pinakamarami ang field; ang 7 hanggang 9 ang pinakamalaki. Maganda para sa mga mine at bilang main colony.</li>
+        <li><b>Posisyon 13 hanggang 15</b> ay malamig: pinakamagandang Paggawaan ng Deuterium, pero maliit. Mainit ang posisyon 1 hanggang 3, maganda para sa mga satellite, at mas mataas na Pananaliksik sa Astropisika ang kailangan. Tingnan ang <a href="game/faq/2/6">Mga kolonya</a> para sa mga level.</li>
         <li>Pumili ng system na malapit sa home planet mo: mas maikli ang lipad, mas tipid sa fuel.</li>
-        <li>Random ang mga susunod na kolonya at puwedeng mas mababa sa average. Dinadagdagan ng Terraformer ang mga field.</li>
+        <li>Random ang mga susunod na kolonya at puwedeng mas mababa sa average. Dinadagdagan ng Tagapag-anyo ng Lupa ang mga field.</li>
         </ul>
-        <p>Nakadepende sa Astrophysics Research ang dami ng planetang puwede mong angkinin ({v:planets_start} + level / {v:astro_per_planet}, naka-round up, hanggang {v:planets_max}), kaya mahalaga ang bawat slot: huwag mong sayangin sa maliit na planeta. Planuhin ang unang kolonya kasabay ng <a href="game/faq/first-week">unang linggo</a>.</p>
+        <p>Nakadepende sa Pananaliksik sa Astropisika ang dami ng planetang puwede mong angkinin ({v:planets_start} + level / {v:astro_per_planet}, naka-round up, hanggang {v:planets_max}), kaya mahalaga ang bawat slot: huwag mong sayangin sa maliit na planeta. Planuhin ang unang kolonya kasabay ng <a href="game/faq/first-week">unang linggo</a>.</p>
   '3':
     category: "Research"
     '1':
-      title: "Research at ang Research Lab"
+      title: "Research at ang Lab ng Pananaliksik"
       body: |-
-        <p>Ginagawa ang research sa <b>Research Lab</b> at umiiral ito para sa lahat ng planeta mo. Ang level ng lab at listahan ng requirements ang nagpapasya kung ano ang puwede mong i-research; makikita ang mga ito sa Mga Teknolohiya page.</p>
+        <p>Ginagawa ang research sa <b>Lab ng Pananaliksik</b> at umiiral ito para sa lahat ng planeta mo. Ang level ng lab at listahan ng requirements ang nagpapasya kung ano ang puwede mong i-research; makikita ang mga ito sa Mga Teknolohiya page.</p>
         <ul>
-        <li>Isa lang ang research na tumatakbo sa isang pagkakataon (kasya sa queue ang {v:queue_research}). Habang may tumatakbong research, walang Research Lab na puwedeng i-upgrade.</li>
-        <li>Oras ng research = (gastos sa metal + crystal) / (1000 x (1 + level ng lab)) na oras sa normal na bilis. Pinaiikli ito ng <b>University</b>, 8&nbsp;% kada level bilang default.</li>
-        <li>Tinutulungan ka ng <b>Intergalactic Research Network</b> gamit ang mga lab ng ibang planeta mo: bawat level ay nagdadagdag ng isa pang lab (yung pinakamataas na pasok sa sariling lab requirement ng research), at pinagsasama ang mga level nila sa kalkulasyon.</li>
+        <li>Isa lang ang research na tumatakbo sa isang pagkakataon (kasya sa queue ang {v:queue_research}). Habang may tumatakbong research, walang Lab ng Pananaliksik na puwedeng i-upgrade.</li>
+        <li>Oras ng research = (gastos sa metal + crystal) / (1000 x (1 + level ng lab)) na oras sa normal na bilis. Pinaiikli ito ng <b>Unibersidad</b>, 8&nbsp;% kada level bilang default.</li>
+        <li>Tinutulungan ka ng <b>Ugnayan ng Pananaliksik sa Intergalactiko</b> gamit ang mga lab ng ibang planeta mo: bawat level ay nagdadagdag ng isa pang lab (yung pinakamataas na pasok sa sariling lab requirement ng research), at pinagsasama ang mga level nila sa kalkulasyon.</li>
         <li>Kapag kinansela ang tumatakbong research, buo ang refund.</li>
         </ul>
     '2':
@@ -316,21 +316,21 @@ questions:
       body: |-
         <h2 id="fleet">Fleet</h2>
         <ul>
-        <li><b>Computer Technology</b>: +1 fleet slot kada level (1 slot ang simula mo).</li>
-        <li><b>Combustion Engine / Impulse Engine / Hyperspace Engine</b>: lumilipad ang mga barkong gumagamit ng drive na iyon nang +10 / +20 / +30&nbsp;% ng base speed kada level. May mga barkong nagpapalit ng drive sa tiyak na level (halimbawa ang Magaan na Cargo sa Impulse Engine). Ang level ng Impulse Engine ang nagtatakda rin ng range ng missile.</li>
-        <li><b>Fuel Efficiency</b>: -2&nbsp;% konsumo ng fuel kada level.</li>
-        <li><b>Astrophysics Research</b>: mga kolonya, expedition at mga puwedeng i-colonize na posisyon, tingnan ang <a href="game/faq/2/6">Mga kolonya</a> at <a href="game/faq/8/1">Mga expedition</a>.</li>
-        <li><b>Spy Technology</b>: mas magandang spy report; ito rin ang nagpapasya kung ano ang makikita mo sa mga papasok na fleet.</li>
+        <li><b>Teknolohiya ng Kompyuter</b>: +1 fleet slot kada level (1 slot ang simula mo).</li>
+        <li><b>Makinaryang Kombustyon / Makinaryang Impulse / Makinaryang Hyperespasyo</b>: lumilipad ang mga barkong gumagamit ng drive na iyon nang +10 / +20 / +30&nbsp;% ng base speed kada level. May mga barkong nagpapalit ng drive sa tiyak na level (halimbawa ang Magaan na Cargo sa Makinaryang Impulse). Ang level ng Makinaryang Impulse ang nagtatakda rin ng range ng missile.</li>
+        <li><b>Tipid sa Gasolina</b>: -2&nbsp;% konsumo ng fuel kada level.</li>
+        <li><b>Pananaliksik sa Astropisika</b>: mga kolonya, expedition at mga puwedeng i-colonize na posisyon, tingnan ang <a href="game/faq/2/6">Mga kolonya</a> at <a href="game/faq/8/1">Mga expedition</a>.</li>
+        <li><b>Teknolohiya ng Espiya</b>: mas magandang spy report; ito rin ang nagpapasya kung ano ang makikita mo sa mga papasok na fleet.</li>
         </ul>
         <h2 id="combat">Laban</h2>
         <ul>
-        <li><b>Weapons Technology, Shield Technology at Armour Technology</b>: +10&nbsp;% atake, shield at armor kada level para sa lahat ng unit mo.</li>
-        <li>Ina-unlock ng Laser Technology, Ion Technology at Plasma Technology ang mga sandata; kailangan ang Graviton Research sa pagwasak ng buwan.</li>
+        <li><b>Teknolohiya ng Armas, Teknolohiya ng Kalasag at Teknolohiya ng Baluti</b>: +10&nbsp;% atake, shield at armor kada level para sa lahat ng unit mo.</li>
+        <li>Ina-unlock ng Teknolohiya ng Laser, Teknolohiya ng Ion at Teknolohiya ng Plasma ang mga sandata; kailangan ang Pananaliksik sa Graviton sa pagwasak ng buwan.</li>
         </ul>
         <h2 id="economy">Ekonomiya</h2>
         <ul>
-        <li><b>Energy Technology</b>: pinalalakas ang output ng Fusion Power Plant at nagbubukas ng maraming teknolohiya.</li>
-        <li><b>Produksyon ng Metal / Crystal / Deuterium</b>: +2&nbsp;% produksyon kada level.</li>
+        <li><b>Teknolohiya ng Enerhiya</b>: pinalalakas ang output ng Plantang Fusion at nagbubukas ng maraming teknolohiya.</li>
+        <li><b>Produksyon ng Metal / Kristal / Deuterium</b>: +2&nbsp;% produksyon kada level.</li>
         </ul>
   '4':
     category: "Fleet at mga mission"
@@ -343,7 +343,7 @@ questions:
         <li><b>Mission at cargo</b>: pumili ng mission na available para sa target na iyon, magkarga ng resources kung kailangan at mag-confirm. Sa Hold, Expedition at Trade, pipiliin mo rin kung gaano katagal mananatili.</li>
         </ol>
         <p>Ipinapakita ng page ang oras ng lipad, oras ng dating at fuel bago ka mag-confirm. Kailangang may sapat na deuterium sa planeta ang fleet para mabayaran ang lipad.</p>
-        <p>Makakapagpalipad ka ng ilang fleet nang sabay hangga't ang bilang ng <b>fleet slot</b> mo: 1 + level ng Computer Technology. May sariling limit ang mga expedition, tingnan ang <a href="game/faq/8/1">Mga expedition</a>.</p>
+        <p>Makakapagpalipad ka ng ilang fleet nang sabay hangga't ang bilang ng <b>fleet slot</b> mo: 1 + level ng Teknolohiya ng Kompyuter. May sariling limit ang mga expedition, tingnan ang <a href="game/faq/8/1">Mga expedition</a>.</p>
     '2':
       title: "Bilis, oras ng lipad at fuel"
       body: |-
@@ -352,7 +352,7 @@ questions:
         <li>Bilis ng barko = base speed x (1 + 0.1 / 0.2 / 0.3 x level ng drive), para sa pinakamagandang drive na kayang gamitin ng barko; tingnan ang <a href="game/faq/3/2">mga teknolohiya</a>.</li>
         <li>Oras ng lipad = (3500 / (bilis&nbsp;% x 0.1) x square root ng (distansya x 10 / bilis ng fleet) + 10) / fleet speed ng universe. 5 segundo ang minimum.</li>
         <li>Lumalaki ang distansya habang dumarami ang nadadaanang galaxy at system; mas maikli nang malayo ang lipad sa loob ng iisang system kaysa sa ibang system.</li>
-        <li>Mas mabilis tumaas ang konsumo ng fuel kaysa sa pagbaba ng oras ng lipad: nakakatipid ng deuterium ang mas mabagal na lipad. Binabawasan ng bawat level ng Fuel Efficiency ang konsumo ng 2&nbsp;%.</li>
+        <li>Mas mabilis tumaas ang konsumo ng fuel kaysa sa pagbaba ng oras ng lipad: nakakatipid ng deuterium ang mas mabagal na lipad. Binabawasan ng bawat level ng Tipid sa Gasolina ang konsumo ng 2&nbsp;%.</li>
         </ul>
         <p>May mga universe na paikot (nagbabalik ang mga system o galaxy). Kasama na iyon sa kalkulasyon ng Fleet page.</p>
     '3':
@@ -367,9 +367,9 @@ questions:
         <tr><td>Hold</td><td>planeta ng miyembro ng alliance o kaibigan</td><td>Naghihintay ang fleet at dinedepensahan ang planeta, tingnan ang <a href="game/faq/9/4">Hold</a>.</td></tr>
         <tr><td>Transfer</td><td>planeta ng miyembro ng alliance o kaibigan</td><td>Ibinibigay ang mga barko at cargo; hindi na sila bumabalik.</td></tr>
         <tr><td>Espiya</td><td>planeta o buwan ng ibang manlalaro</td><td>Probe lang ang puwedeng mag-espiya; tingnan ang <a href="game/faq/6/1">Espiya</a>.</td></tr>
-        <tr><td>Mag-colonize</td><td>bakanteng posisyon ng planeta</td><td>Kailangan ng Colony Ship, tingnan ang <a href="game/faq/2/6">Mga kolonya</a>.</td></tr>
-        <tr><td>Mag-recycle</td><td>debris field</td><td>Kailangan ng Recycler, tingnan ang <a href="game/faq/4/4">Recycling</a>.</td></tr>
-        <tr><td>Wasakin</td><td>isang buwan</td><td>Kailangan ng Death Star, tingnan ang <a href="game/faq/7/5">Pagwasak ng buwan</a>.</td></tr>
+        <tr><td>Mag-colonize</td><td>bakanteng posisyon ng planeta</td><td>Kailangan ng Barkong Kolonya, tingnan ang <a href="game/faq/2/6">Mga kolonya</a>.</td></tr>
+        <tr><td>Mag-recycle</td><td>debris field</td><td>Kailangan ng Tagapag-recycle, tingnan ang <a href="game/faq/4/4">Recycling</a>.</td></tr>
+        <tr><td>Wasakin</td><td>isang buwan</td><td>Kailangan ng Bituin ng Kamatayan, tingnan ang <a href="game/faq/7/5">Pagwasak ng buwan</a>.</td></tr>
         <tr><td>Expedition</td><td>expedition position (16) ng isang system</td><td>Event draw, tingnan ang <a href="game/faq/8/1">Mga expedition</a>.</td></tr>
         <tr><td>Trade</td><td>trade position (17) ng isang system</td><td>Naghahatid ng mga paninda ng isang trade sa <a href="game/faq/4/6">marketplace</a>.</td></tr>
         <tr><td>Atake ng missile</td><td>planetang nasa range ng missile</td><td>Tinatamaan ng mga missile ang depensa, tingnan ang <a href="game/faq/5/5">Mga Missile</a>.</td></tr>
@@ -380,10 +380,10 @@ questions:
       body: |-
         <p>Ang mga barkong nawasak sa laban ay nag-iiwan ng <b>debris field</b> sa posisyon ng target. May laman itong {v:debris_fleet}&nbsp;% ng gastos na metal at crystal ng lahat ng nawasak na barko ng magkabilang panig, at {v:debris_defense}&nbsp;% para sa depensa; hindi kailanman nagiging debris ang deuterium.</p>
         <ul>
-        <li>Magpadala ng <b>Recycler</b> (mission na Mag-recycle, target type na debris field) para kunin ito. Kukunin ng fleet ang kaya nitong buhatin; proporsyonal ang kuha sa metal at crystal, at naiiwan sa field ang sobra.</li>
+        <li>Magpadala ng <b>Tagapag-recycle</b> (mission na Mag-recycle, target type na debris field) para kunin ito. Kukunin ng fleet ang kaya nitong buhatin; proporsyonal ang kuha sa metal at crystal, at naiiwan sa field ang sobra.</li>
         <li>Kahit sino ay puwedeng kumuha ng debris field. Ang unang makarating ang makakakuha.</li>
         <li>Nag-iiwan din ng debris ang mga probe na nabaril habang nag-e-espiya.</li>
-        <li>Sinasabi ng recycle page at report kung ilan pang Recycler ang kailangan mo.</li>
+        <li>Sinasabi ng recycle page at report kung ilan pang Tagapag-recycle ang kailangan mo.</li>
         </ul>
     '5':
       title: "Pagbawi ng fleet"
@@ -398,7 +398,7 @@ questions:
       title: "Fleet Trader, Marketplace at transfer"
       body: |-
         <h2 id="dealer">Fleet Trader</h2>
-        <p>Binibili ng Fleet Trader ang mga barko mo sa halagang resource cost nila bawas ang fee ({v:trade_fee}&nbsp;%). Isang naka-configure na listahan lang ng mga barko ang puwedeng ibenta (default: Magaan na Cargo hanggang Battle Cruiser, hindi kasama ang pinakamalalaking barko). Hindi ito available sa vacation mode.</p>
+        <p>Binibili ng Fleet Trader ang mga barko mo sa halagang resource cost nila bawas ang fee ({v:trade_fee}&nbsp;%). Isang naka-configure na listahan lang ng mga barko ang puwedeng ibenta (default: Magaan na Cargo hanggang Krusero Pandigma, hindi kasama ang pinakamalalaking barko). Hindi ito available sa vacation mode.</p>
         <h2 id="market">Marketplace</h2>
         <p>Nag-aalok ang mga manlalaro ng resources o barko at itinatakda nila ang presyo sa ibang resources. Inihahatid ang mga trade ng mga fleet na lumilipad sa trade position ng system ng offer (posisyon 17 sa mga system na may 15 planeta, mission na Trade). Hinango ang mga reference price sa mga natapos na trade sa nakaraang 7 araw (nasa pagitan ng 0.5 at 5).</p>
         <h2 id="transfer">Transfer</h2>
@@ -419,10 +419,10 @@ questions:
         <p>Gumagastos ng deuterium ang lipad, at mas kaunti ang gastos ng mabagal na lipad. Mas mabilis tumaas ang konsumo ng fuel kaysa sa bilis: sa parehong ruta, ang 50&nbsp;% ay nangangailangan ng medyo mahigit kalahati ng fuel ng 100&nbsp;%, at ang 10&nbsp;% ay mga 30&nbsp;% (tingnan ang <a href="game/faq/4/2">Bilis, oras ng lipad at fuel</a>). Mas matagal ding malayo ang fleet sa mabagal na lipad, iyon ang punto ng FS. Mag-iwan ng kaunting deuterium sa planeta, kung hindi ay hindi ka makakapagpadala.</p>
         <h2 id="caveats">Phalanx, ACS at pagbawi</h2>
         <ul>
-        <li>Ipinapakita ng <b>Sensor Phalanx</b> ang mga fleet na galing o papunta sa isang planeta, tingnan ang <a href="game/faq/7/3">Sensor Phalanx</a>. Puwedeng makita ng umaatake ang fleet mo at hintayin ang pagbalik nito. Hindi ipinapakita ang mga deployment; ipinapakita ang palabas at pabalik na lipad.</li>
+        <li>Ipinapakita ng <b>Phalanx ng Sensor</b> ang mga fleet na galing o papunta sa isang planeta, tingnan ang <a href="game/faq/7/3">Phalanx ng Sensor</a>. Puwedeng makita ng umaatake ang fleet mo at hintayin ang pagbalik nito. Hindi ipinapakita ang mga deployment; ipinapakita ang palabas at pabalik na lipad.</li>
         <li>Dumarating ang <b>ACS attack</b> kasabay ng pinakamabagal na fleet at puwedeng mas matagal kaysa sa iisang lipad, tingnan ang <a href="game/faq/9/3">ACS</a>.</li>
         <li>Puwede mong <b>bawiin</b> ang fleet habang lumilipad, hindi pagkatapos makarating, tingnan ang <a href="game/faq/4/5">Pagbawi ng fleet</a>. Kasing-tagal ng nilipad na ang kailangan ng binawi mong fleet pauwi.</li>
-        <li>Agad na inililipat ng Jumpgate ang mga barko sa pagitan ng dalawa mong buwan, tingnan ang <a href="game/faq/7/4">Jumpgate</a>.</li>
+        <li>Agad na inililipat ng Tarangkahan ng Laktaw ang mga barko sa pagitan ng dalawa mong buwan, tingnan ang <a href="game/faq/7/4">Tarangkahan ng Laktaw</a>.</li>
         </ul>
         <h2 id="tips">Tips</h2>
         <ul>
@@ -440,7 +440,7 @@ questions:
         <li>Unang sumasalo ang shield sa tama; tumatalbog ang tamang mas mahina sa 1&nbsp;% ng shield ng target. Nare-restore ang mga shield pagkatapos ng bawat round, ang pinsala sa armor ay hindi.</li>
         <li>Armor ng barko = (gastos sa metal + crystal) / 10. Puwedeng sumabog sa susunod na tama ang mga barkong wala nang 70&nbsp;% ng armor; mas madaling sumabog kapag mas sira.</li>
         <li><b>Rapid fire</b>: kung nasa rapid-fire list ng bumabaril ang uri ng target na may halagang N, bumabaril ulit ang bumabaril na may probability na (N-1)/N. Makikita ito sa Mga Teknolohiya page.</li>
-        <li>Nagdadagdag ang Weapons Technology, Shield Technology at Armour Technology ng 10&nbsp;% kada level sa atake, shield at armor.</li>
+        <li>Nagdadagdag ang Teknolohiya ng Armas, Teknolohiya ng Kalasag at Teknolohiya ng Baluti ng 10&nbsp;% kada level sa atake, shield at armor.</li>
         <li>Sabay-sabay ang lahat ng putok sa isang round; inaalis pagkatapos ng round ang mga barkong umabot sa 0 armor.</li>
         </ul>
         <h2 id="result">Resulta</h2>
@@ -458,14 +458,14 @@ questions:
         <p>Sa bawat resource, hanggang <b>kalahati ng stock ng planeta</b> lang ang puwedeng kunin. May isa pang limit: ang bahaging protektado ng <a href="game/faq/2/3">imbakan</a> (kung naka-on). Ang mga manlalarong napakasama ng honor record ay puwedeng pagnakawan nang higit sa kalahati, tingnan ang <a href="game/faq/5/7">Honor points</a>.</p>
         <p>Exception ang mga pirate base: kukunin ng pag-raid sa isa ang lahat ng kayang buhatin ng capacity.</p>
     '3':
-      title: "Debris, wreck field at Repair Dock"
+      title: "Debris, wreck field at Dok ng Pag-aayos"
       body: |-
         <h2 id="debris">Debris field</h2>
         <p>Tingnan ang <a href="game/faq/4/4">Debris field at recycling</a>: {v:debris_fleet}&nbsp;% ng metal at crystal ng mga nawalang barko.</p>
         <h2 id="wreck">Wreck field</h2>
-        <p>Kung may Repair Dock module ang universe, ang mga barkong nawala ng <b>may-ari ng planeta</b> (hindi depensa) ay puwedeng mag-iwan ng <b>wreck field</b>, pero kung marami lang ang nawala nang sabay: hindi bababa sa {v:wreck_min_units} unit na halaga at {v:wreck_percent}&nbsp;% ng fleet. Hawak ng wreck ang bahagi ng mga barko na hindi naging debris.</p>
-        <h2 id="dock">Repair Dock</h2>
-        <p>Kayang ayusin ng Repair Dock (planeta lang) ang mga barkong nasa wreck field: ang repair rate ay 24&nbsp;% + level^1.5&nbsp;% ng mga wreck, hanggang 100&nbsp;% lang. Kasing-tagal ng build time ng mga barko ang repair order, pero hindi bababa sa 30 minuto pagkatapos lumitaw ang wreck at hindi hihigit sa 12 oras. Simulan ito sa loob ng 3 araw, tapos ibalik sa serbisyo ang mga naayos na barko sa Repair dock page; kapag nakalimutan mo, kusa silang babalik sa serbisyo pagkalipas ng 3 araw. Nawawala ang mga wreck pagkalipas ng 72 oras.</p>
+        <p>Kung may Dok ng Pag-aayos module ang universe, ang mga barkong nawala ng <b>may-ari ng planeta</b> (hindi depensa) ay puwedeng mag-iwan ng <b>wreck field</b>, pero kung marami lang ang nawala nang sabay: hindi bababa sa {v:wreck_min_units} unit na halaga at {v:wreck_percent}&nbsp;% ng fleet. Hawak ng wreck ang bahagi ng mga barko na hindi naging debris.</p>
+        <h2 id="dock">Dok ng Pag-aayos</h2>
+        <p>Kayang ayusin ng Dok ng Pag-aayos (planeta lang) ang mga barkong nasa wreck field: ang repair rate ay 24&nbsp;% + level^1.5&nbsp;% ng mga wreck, hanggang 100&nbsp;% lang. Kasing-tagal ng build time ng mga barko ang repair order, pero hindi bababa sa 30 minuto pagkatapos lumitaw ang wreck at hindi hihigit sa 12 oras. Simulan ito sa loob ng 3 araw, tapos ibalik sa serbisyo ang mga naayos na barko sa Repair dock page; kapag nakalimutan mo, kusa silang babalik sa serbisyo pagkalipas ng 3 araw. Nawawala ang mga wreck pagkalipas ng 72 oras.</p>
     '4':
       title: "Depensa"
       body: |-
@@ -474,18 +474,18 @@ questions:
         <li>Pagkatapos ng laban, <b>bahagyang nare-rebuild nang libre ang nawasak na depensa</b>: kung higit 10 unit ng isang uri ang nawala, 60-80&nbsp;% nito ang bumabalik (random); kung 10 o mas kaunti, may 70&nbsp;% na tsansa ang bawat unit.</li>
         <li>Walang iniiwang debris ang depensang hindi na-rebuild bilang default.</li>
         <li>Winawasak ng mga missile ang depensang <b>hindi</b> nare-rebuild, tingnan ang <a href="game/faq/5/5">Mga Missile</a>.</li>
-        <li>Isang beses lang kada planeta puwedeng itayo ang Maliit na Shield Dome, Malaking Shield Dome, Atmospheric Shield at Orbital Defence Platform.</li>
-        <li>Lumalaban bilang barko ang mga Solar Satellite sa planeta at binibilang silang fleet, hindi depensa.</li>
+        <li>Isang beses lang kada planeta puwedeng itayo ang Maliit na Shield Dome, Malaking Shield Dome, Kalasag na Pang-atmospera at Plataporma ng Depensa sa Orbit.</li>
+        <li>Lumalaban bilang barko ang mga Satelayt na Solar sa planeta at binibilang silang fleet, hindi depensa.</li>
         </ul>
     '5':
       title: "Mga Missile"
       body: |-
-        <p>Kailangan mo ng <b>Missile Silo</b>. Bilang default, 10 slot ang kasya sa bawat level; 1 slot ang kinukuha ng Interceptor Missile at 2 naman ang Interplanetary Missile.</p>
+        <p>Kailangan mo ng <b>Silo ng Missile</b>. Bilang default, 10 slot ang kasya sa bawat level; 1 slot ang kinukuha ng Tagaharang Missile at 2 naman ang Interplanetary Missile.</p>
         <ul>
-        <li>Inaatake ng <b>Interplanetary Missile</b> ang depensa ng planeta sa parehong galaxy na nasa range. Nauubos ito, hindi mababawi, at depende sa Weapons Technology mo ang pinsala.</li>
-        <li>Range = 5 x level ng Impulse Engine - 1 system (puwedeng baguhin ng universe factor). Oras ng lipad = (30 + 60 x distansya ng system) / fleet speed ng universe sa segundo.</li>
-        <li>Pumili ng <b>primary target</b>: ang uri ng depensang iyon ang unang tatamaan. Kung wala, mauuna ang mga Missile Launcher.</li>
-        <li>Binabaril ng <b>Interceptor Missile</b> ang mga papasok na missile isa-isa; nawawalan ang nagdedepensa ng isang Interceptor kada naharang na missile.</li>
+        <li>Inaatake ng <b>Interplanetary Missile</b> ang depensa ng planeta sa parehong galaxy na nasa range. Nauubos ito, hindi mababawi, at depende sa Teknolohiya ng Armas mo ang pinsala.</li>
+        <li>Range = 5 x level ng Makinaryang Impulse - 1 system (puwedeng baguhin ng universe factor). Oras ng lipad = (30 + 60 x distansya ng system) / fleet speed ng universe sa segundo.</li>
+        <li>Pumili ng <b>primary target</b>: ang uri ng depensang iyon ang unang tatamaan. Kung wala, mauuna ang mga Lansungan ng Missile.</li>
+        <li>Binabaril ng <b>Tagaharang Missile</b> ang mga papasok na missile isa-isa; nawawalan ang nagdedepensa ng isang Tagaharang kada naharang na missile.</li>
         <li>Hindi nare-rebuild ang nawasak na depensa.</li>
         <li>Binibilang sa bash limit ang mga atake ng missile maliban kung pinatay iyon ng universe.</li>
         </ul>
@@ -519,10 +519,10 @@ questions:
         <li>Hindi maaaring atakihin ang mga protektadong (N o S) manlalaro o ang nasa vacation mode, tingnan ang <a href="game/faq/10/1">Noob protection</a>. Puwedeng ipagtanggol ang mga planeta ng mga aktibong manlalaro, kaya suriin ulit ang report bago ang bawat atake.</li>
         </ul>
         <h2 id="cargo">Kalkulasyon ng cargo</h2>
-        <p>Ang nananalong umaatake ay makakakuha ng hanggang <b>kalahati</b> ng bawat resource sa planeta, limitado ng libreng capacity ng mga nakaligtas na barko, tingnan ang <a href="game/faq/5/2">Loot</a>. Default na capacity: Magaan na Cargo 5,000, Mabigat na Cargo 25,000, Recycler 20,000, Cruiser 800, Battleship 1,500; walang dala ang Spy Probe.</p>
+        <p>Ang nananalong umaatake ay makakakuha ng hanggang <b>kalahati</b> ng bawat resource sa planeta, limitado ng libreng capacity ng mga nakaligtas na barko, tingnan ang <a href="game/faq/5/2">Loot</a>. Default na capacity: Magaan na Cargo 5,000, Mabigat na Cargo 25,000, Tagapag-recycle 20,000, Krusero 800, Barkong Pandigma 1,500; walang dala ang Probe ng Espiya.</p>
         <p>Halimbawa: may 200,000 metal, 100,000 crystal at 50,000 deuterium ang isang planeta. Hanggang 100,000 + 50,000 + 25,000 = 175,000 ang makukuha mo, kaya kailangan nito ng 35 Magaan na Cargo o 7 Mabigat na Cargo. Metal muna ang kinakarga (hanggang isang-katlo ng capacity) at pinupuno ng metal at crystal ang natitirang espasyo, kaya hindi masama ang medyo mas malaking fleet. Magpadala ng halos kung ano lang ang kailangan: sayang na fuel ang walang laman na espasyo. Ipinapakita ng spy report at farm list ang kailangang barko.</p>
         <h2 id="profit">Kita at fuel</h2>
-        <p>Ibawas sa loot ang deuterium ng biyahe. Pinakamura ang mga malalapit na target sa mabagal na bilis, tingnan ang <a href="game/faq/4/2">Bilis, oras ng lipad at fuel</a>. Kapag planetang walang fleet at depensa ang inatake mo, wala kang mawawala. Kung may mga barkong masira sa alinmang panig, may lilitaw na debris field na puwedeng kunin ng mga Recycler, tingnan ang <a href="game/faq/4/4">Debris field at recycling</a>.</p>
+        <p>Ibawas sa loot ang deuterium ng biyahe. Pinakamura ang mga malalapit na target sa mabagal na bilis, tingnan ang <a href="game/faq/4/2">Bilis, oras ng lipad at fuel</a>. Kapag planetang walang fleet at depensa ang inatake mo, wala kang mawawala. Kung may mga barkong masira sa alinmang panig, may lilitaw na debris field na puwedeng kunin ng mga Tagapag-recycle, tingnan ang <a href="game/faq/4/4">Debris field at recycling</a>.</p>
         <h2 id="bash">Bash limit</h2>
         <p>Hanggang <b>{v:bash_planet} beses sa loob ng 24 oras</b> mo lang puwedeng atakihin ang parehong planeta; hindi sakop ang mga inactive na target, tingnan ang <a href="game/faq/10/2">Bash limit</a>. Madalas bumabalik online ang mga inactive pagkaraan ng ilang panahon: tingnan ang status bago ang bawat raid. Mag-espiya ulit bago mismo ang raid.</p>
         <p>Itinatabi ng <a href="game/faq/farm-list">farm list</a> ang pinakabagong spy report ng bawat target kasama ang loot, depensa at kailangang barko, kaya makakapagpadala ka ng raid sa isang click. Mas marami pang slang sa <a href="game/faq/glossary">Glossary</a>; kung gusto mong ligtas ang sarili mong fleet, basahin ang <a href="game/faq/fleet-saving">Pagliligtas ng fleet</a>.</p>
@@ -531,23 +531,23 @@ questions:
     '1':
       title: "Pag-espiya gamit ang probe"
       body: |-
-        <p>Fleet na binubuo lang ng mga <b>Spy Probe</b> ang puwedeng gumamit ng mission na Espiya. May report ka sa mga mensahe mo at sasabihan ang target na may nakitang dayuhang fleet.</p>
+        <p>Fleet na binubuo lang ng mga <b>Probe ng Espiya</b> ang puwedeng gumamit ng mission na Espiya. May report ka sa mga mensahe mo at sasabihan ang target na may nakitang dayuhang fleet.</p>
         <h2 id="level">Ano ang ipinapakita ng report</h2>
-        <p>Laging kita ang resources. Depende sa dami ng probe at sa Spy Technology level ng dalawang manlalaro (sa iyo <i>s</i>, sa target <i>t</i>) ang iba pang makikita: ang kailangang probe para sa mga fleet ay n0 = (s - t)^2 kung mas mataas ang level ng target, at n0 = -(s - t)^2 kung mas mataas ang sa iyo, kaya may makikita ka na agad kahit kaunting probe. Depensa: n0 + 1 probe, mga gusali: n0 + 3 at research: n0 + 5. Magpadala ng mas maraming probe kaysa sa akala mong kailangan.</p>
+        <p>Laging kita ang resources. Depende sa dami ng probe at sa Teknolohiya ng Espiya level ng dalawang manlalaro (sa iyo <i>s</i>, sa target <i>t</i>) ang iba pang makikita: ang kailangang probe para sa mga fleet ay n0 = (s - t)^2 kung mas mataas ang level ng target, at n0 = -(s - t)^2 kung mas mataas ang sa iyo, kaya may makikita ka na agad kahit kaunting probe. Depensa: n0 + 1 probe, mga gusali: n0 + 3 at research: n0 + 5. Magpadala ng mas maraming probe kaysa sa akala mong kailangan.</p>
         <h2 id="risk">Counter-espionage</h2>
         <p>Puwedeng barilin ng target na planeta ang mga probe. Tsansa sa&nbsp;% = 2^(t - s) x probe x (mga barko at depensa sa planeta) x 0.0025, hanggang 100 lang. Hindi bumabaril ang mga planetang walang barko o depensa. Nag-iiwan ng debris ang mga nawalang probe. Natatanggap pa rin ang report sa anumang kaso.</p>
         <p>May link ang spy report papunta sa Simulator na naka-prefill ang data ng target.</p>
     '2':
       title: "Ano ang nakikita mo sa mga papasok na fleet"
       body: |-
-        <p>Ang sarili mong Spy Technology level din ang nagpapasya kung ano ang ipapakita ng Overview tungkol sa mga dayuhang fleet na papunta sa iyo:</p>
+        <p>Ang sarili mong Teknolohiya ng Espiya level din ang nagpapasya kung ano ang ipapakita ng Overview tungkol sa mga dayuhang fleet na papunta sa iyo:</p>
         <ul>
         <li>Level 0-1: na may papalapit lang na fleet.</li>
         <li>Level 2-3: ilang barko.</li>
         <li>Level 4-7: anong mga uri ng barko.</li>
         <li>Level 8 pataas: ilan sa bawat uri.</li>
         </ul>
-        <p>Puwede ring depende sa Spy Technology mo ang statistics ng ibang manlalaro kung naka-on ang module na iyon sa universe.</p>
+        <p>Puwede ring depende sa Teknolohiya ng Espiya mo ang statistics ng ibang manlalaro kung naka-on ang module na iyon sa universe.</p>
   '7':
     category: "Mga buwan at Phalanx"
     '1':
@@ -565,18 +565,18 @@ questions:
     '2':
       title: "Mga gusali sa buwan"
       body: |-
-        <p>Sa buwan, puwede mong itayo ang Robot Factory, ang Shipyard at ang tatlong imbakan. Ang mga gusaling para sa buwan lang ay:</p>
-        <h2 id="base">Moon Base</h2>
+        <p>Sa buwan, puwede mong itayo ang Pabrika ng Robot, ang Pandayan ng Barko at ang tatlong imbakan. Ang mga gusaling para sa buwan lang ay:</p>
+        <h2 id="base">Base sa Buwan</h2>
         <p>3 field ang binibigay ng bawat level at isang field ang ginagamit nito. Hindi ito puwedeng gibain. Itayo ito muna.</p>
-        <h2 id="phalanx">Sensor Phalanx</h2>
-        <p>Tingnan ang <a href="game/faq/7/3">Sensor Phalanx</a>.</p>
-        <h2 id="gate">Jumpgate</h2>
-        <p>Tingnan ang <a href="game/faq/7/4">Jumpgate</a>.</p>
+        <h2 id="phalanx">Phalanx ng Sensor</h2>
+        <p>Tingnan ang <a href="game/faq/7/3">Phalanx ng Sensor</a>.</p>
+        <h2 id="gate">Tarangkahan ng Laktaw</h2>
+        <p>Tingnan ang <a href="game/faq/7/4">Tarangkahan ng Laktaw</a>.</p>
         <p>Walang nagagawang resources ang mga buwan at kaunti ang field, kaya planuhin ang mga field bago magtayo.</p>
     '3':
-      title: "Sensor Phalanx"
+      title: "Phalanx ng Sensor"
       body: |-
-        <p>Ipinapakita ng Sensor Phalanx sa buwan ang galaw ng fleet ng isang planeta sa <b>parehong galaxy</b> na nasa range. Hindi puwedeng i-scan ang mga buwan.</p>
+        <p>Ipinapakita ng Phalanx ng Sensor sa buwan ang galaw ng fleet ng isang planeta sa <b>parehong galaxy</b> na nasa range. Hindi puwedeng i-scan ang mga buwan.</p>
         <ul>
         <li><b>Range</b> = level^2 - 1 system (sariling system lang ang sakop ng level 1), ikinukuwenta sa universe factor.</li>
         <li><b>Gastos</b>: 5,000 deuterium kada scan, kinukuha sa buwan.</li>
@@ -585,19 +585,19 @@ questions:
         </ul>
         <p>Buksan ang Galaxy view mula sa buwan at i-click ang planetang nasa range.</p>
     '4':
-      title: "Jumpgate"
+      title: "Tarangkahan ng Laktaw"
       body: |-
-        <p>Agad at walang fuel na inililipat ng mga Jumpgate ang mga barko sa pagitan ng dalawa mong buwan. Hindi malilipat ang resources.</p>
+        <p>Agad at walang fuel na inililipat ng mga Tarangkahan ng Laktaw ang mga barko sa pagitan ng dalawa mong buwan. Hindi malilipat ang resources.</p>
         <ul>
         <li>Kailangang handa ang dalawang gate. Pagkatapos ng talon, may cooldown ang bawat gate: 60 minuto sa level 1, bumababa kada level hanggang 10 minuto mula level 15 (puwedeng baguhin ng universe factor).</li>
-        <li>Hindi makakatalon ang mga Solar Satellite.</li>
+        <li>Hindi makakatalon ang mga Satelayt na Solar.</li>
         </ul>
     '5':
       title: "Pagwasak ng buwan"
       body: |-
-        <p>Available ang mission na <b>Wasakin</b> laban sa mga buwan kung may <b>Death Star</b> ang fleet. Mangyayari lang ang pagwasak pagkatapos manalo ng umaatake sa laban.</p>
+        <p>Available ang mission na <b>Wasakin</b> laban sa mga buwan kung may <b>Bituin ng Kamatayan</b> ang fleet. Mangyayari lang ang pagwasak pagkatapos manalo ng umaatake sa laban.</p>
         <ul>
-        <li><b>Tsansa ng pagwasak sa buwan</b> sa&nbsp;% = (100 - square root ng diameter ng buwan) x square root ng bilang ng Death Star, hanggang 100 lang. Mas mahirap wasakin ang malalaking buwan.</li>
+        <li><b>Tsansa ng pagwasak sa buwan</b> sa&nbsp;% = (100 - square root ng diameter ng buwan) x square root ng bilang ng Bituin ng Kamatayan, hanggang 100 lang. Mas mahirap wasakin ang malalaking buwan.</li>
         <li><b>Panganib sa fleet</b>: mawawala ang umaatakeng fleet sa tsansang (square root ng diameter) / 2&nbsp;%, nawasak man o hindi ang buwan.</li>
         <li>Inililipat sa planeta ang mga fleet na nakadestino sa buwan kapag nawasak ito. Walang iniiwang debris ang nawasak na buwan.</li>
         </ul>
@@ -606,10 +606,10 @@ questions:
     '1':
       title: "Pagpapadala ng expedition"
       body: |-
-        <p>Pumupunta ang mga expedition sa <b>posisyon 16</b> (ang nasa likod ng huling planeta, sa mga system na may 15 planeta) ng kahit anong system. Kailangan nila ang <b>Astrophysics Research</b>.</p>
+        <p>Pumupunta ang mga expedition sa <b>posisyon 16</b> (ang nasa likod ng huling planeta, sa mga system na may 15 planeta) ng kahit anong system. Kailangan nila ang <b>Pananaliksik sa Astropisika</b>.</p>
         <ul>
-        <li><b>Mga slot</b>: square root ng level ng Astrophysics Research na naka-round down (level 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Hiwalay sila sa normal na fleet slot mo.</li>
-        <li><b>Tagal ng pananatili</b>: hanggang 1 oras kada level ng Astrophysics Research (puwedeng baguhin ng universe factor).</li>
+        <li><b>Mga slot</b>: square root ng level ng Pananaliksik sa Astropisika na naka-round down (level 1-3 = 1, 4-8 = 2, 9-15 = 3, 16-24 = 4, ...). Hiwalay sila sa normal na fleet slot mo.</li>
+        <li><b>Tagal ng pananatili</b>: hanggang 1 oras kada level ng Pananaliksik sa Astropisika (puwedeng baguhin ng universe factor).</li>
         <li>Hindi puwedeng mag-expedition ang fleet na puro probe lang.</li>
         <li>Pagkarating, <b>hindi na mababawi</b> ang expedition. Nareresolba ang event pagkatapos ng pananatili, saka uuwi ang fleet.</li>
         <li>Iniuulat sa mga mensahe mo ang resulta ng expedition at binibilang ito sa Statistics mo.</li>
@@ -668,7 +668,7 @@ questions:
         </ul>
         <p><b>Ingat:</b> kapag binawi ng nagsimula ang fleet niya, babawiin ang buong grupo.</p>
     '4':
-      title: "Pagdedepensa: Hold at Alliance Depot"
+      title: "Pagdedepensa: Hold at Depot ng Alyansa"
       body: |-
         <p>Magpadala ng fleet gamit ang mission na <b>Hold</b> sa planeta ng miyembro ng alliance o kaibigan. Maghihintay ito nang 1, 2, 4, 8, 12, 16 o 32 oras at kung atakihin ang planeta habang naroon ito, lalaban ito bilang tagapagtanggol. Lumalabas ito sa mga spy report na parang bahagi ng planeta.</p>
         <ul>
@@ -676,8 +676,8 @@ questions:
         <li>Limitado ng mga ACS setting ng universe ang dami ng nagho-hold na fleet at manlalaro kada planeta.</li>
         <li>Puwede mong bawiin anumang oras ang nagho-hold na fleet.</li>
         </ul>
-        <h2 id="depot">Alliance Depot</h2>
-        <p>Puwedeng bigyan ng may-ari ng planeta ang mga nagho-hold na fleet ng deuterium mula sa Alliance Depot para mas tumagal sila: 1 hanggang (level ng depot) na oras kada supply. Isang-ikasampu ng pinagsamang base fuel consumption ng fleet ang oras-oras na gastos, naka-round up. Hindi kailanman lalampas sa 32 oras ang natitirang pananatili ng isang fleet.</p>
+        <h2 id="depot">Depot ng Alyansa</h2>
+        <p>Puwedeng bigyan ng may-ari ng planeta ang mga nagho-hold na fleet ng deuterium mula sa Depot ng Alyansa para mas tumagal sila: 1 hanggang (level ng depot) na oras kada supply. Isang-ikasampu ng pinagsamang base fuel consumption ng fleet ang oras-oras na gastos, naka-round up. Hindi kailanman lalampas sa 32 oras ang natitirang pananatili ng isang fleet.</p>
     '5':
       title: "Mga kaibigan"
       body: |-
@@ -690,7 +690,7 @@ questions:
       body: |-
         <p>Nakabatay sa <b>puntos</b> ang proteksyon. Protektado ang isang manlalaro kapag {v:noob_points} puntos o mas mababa ang meron siya <b>at</b> mahigit {v:noob_multi} beses ng puntos niya ang meron ang kabilang manlalaro. Puwedeng patayin ang buong proteksyon kada universe.</p>
         <ul>
-        <li>Sakop nito ang mga atake, Alliance Attack, pagwasak ng buwan, hold, espiya, atake ng missile at scan ng Sensor Phalanx.</li>
+        <li>Sakop nito ang mga atake, Alliance Attack, pagwasak ng buwan, hold, espiya, atake ng missile at scan ng Phalanx ng Sensor.</li>
         <li>Dalawang direksyon ito: kung <i>ikaw</i> ay nasa ilalim ng limit ng puntos at mahigit {v:noob_multi} beses ng puntos mo ang meron ang kabilang manlalaro, hindi mo rin siya puwedeng atakihin (maliban kung outlaw system ang gamit ng universe, tingnan sa ibaba).</li>
         <li>Hindi nalalapat ang proteksyon sa mga na-ban na manlalaro, at depende sa universe, sa mga manlalarong {v:inactive_days} araw nang offline.</li>
         <li>Minamarkahan ng galaxy view ang mga protektadong manlalaro (N = mahina, S = malakas).</li>
@@ -767,7 +767,7 @@ questions:
         <li>Puntos = resources na ininvest na hinati sa {v:points_per}.</li>
         <li>Ang mga miyembrong naging online sa loob ng {v:inactive_days} araw lang ang binibilang sa puntos ng alliance.</li>
         <li>Ipinapakita ng Mga Record page ang pinakamataas na level ng gusali at research sa universe.</li>
-        <li>Kung naka-on ito sa universe, makikita lang ang ilang statistics kapag sapat ang Spy Technology.</li>
+        <li>Kung naka-on ito sa universe, makikita lang ang ilang statistics kapag sapat ang Teknolohiya ng Espiya.</li>
         </ul>
     '4':
       title: "Iba pang tulong"
@@ -972,7 +972,7 @@ questions:
       body: |-
         <p>Ang mga derelict field ay salvage field na may metal at crystal na lumilitaw sa limitadong oras sa random na bakanteng slot sa galaxy map. Ipinapakita sila roon na may tooltip na nagsasabi ng dami at natitirang oras.</p>
         <h2 id="collect">Pagkuha</h2>
-        <p>Recycler lang ang puwedeng kumuha sa derelict field. Magpadala ng fleet ng mga Recycler sa slot gamit ang mission na Mag-recycle. Kung hindi kayang buhatin ng fleet ang lahat, mananatili ang sobra para sa susunod na fleet. Nawawala ang field kapag naubos ito o kapag tapos na ang oras nito, kasama ang anumang natira.</p>
+        <p>Tagapag-recycle lang ang puwedeng kumuha sa derelict field. Magpadala ng fleet ng mga Tagapag-recycle sa slot gamit ang mission na Mag-recycle. Kung hindi kayang buhatin ng fleet ang lahat, mananatili ang sobra para sa susunod na fleet. Nawawala ang field kapag naubos ito o kapag tapos na ang oras nito, kasama ang anumang natira.</p>
         <h2 id="defaults">Mga default</h2>
         <table class="faq-table">
         <tr><th>Setting</th><th>Default</th></tr>

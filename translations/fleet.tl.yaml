@@ -84,12 +84,12 @@ sys_destruc_echec: >-
   Niyanig ng mga lindol ang planeta, pero may nagkamali: sumabog ang mga Death
   Star at nagkapira-piraso, at tinangay ng mga shockwave ang buong fleet.
 sys_destruc_lune: 'Tsansa na mawasak ang buwan: %d%%'
-sys_destruc_mess1: 'Pinaputok ng mga Death Star ang napakalaki nilang energy sa buwan.'
+sys_destruc_mess1: 'Pinaputok ng mga Bituin ng Kamatayan ang napakalaki nilang energy sa buwan.'
 sys_destruc_null: >-
-  Hindi lubusang nakapag-charge ang mga Death Star bago magpaputok.<br> Hindi
+  Hindi lubusang nakapag-charge ang mga Bituin ng Kamatayan bago magpaputok.<br> Hindi
   nawasak ang buwan.
 sys_destruc_reussi: >-
-  Umabot sa buwan ang mga sinag ng mga Death Star at pinagpira-piraso ito.
+  Umabot sa buwan ang mga sinag ng mga Bituin ng Kamatayan at pinagpira-piraso ito.
   <br>Nawasak ang buong buwan!
 sys_destruc_rip: 'Tsansa na masira ng fleet ang sarili nito: %d%%'
 sys_destruc_stop: 'Matagumpay na hinarang ng depensor ang pagwasak sa buwan.'
