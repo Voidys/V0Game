@@ -9,8 +9,10 @@ in alliances.
 [![Latest release](https://img.shields.io/github/v/release/Voidys/V0Game?label=release&color=blue)](https://github.com/Voidys/V0Game/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Voidys/V0Game/total?color=blue)](https://github.com/Voidys/V0Game/releases)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
-[![PHP 8.5](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP 8.5+](https://img.shields.io/badge/PHP-8.5%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Symfony 8.2](https://img.shields.io/badge/Symfony-8.2-000000?logo=symfony&logoColor=white)](https://symfony.com/)
+[![Twig 3](https://img.shields.io/badge/Twig-3-bacf29)](https://twig.symfony.com/)
+[![MySQL 8.4 | MariaDB 10.11](https://img.shields.io/badge/database-MySQL%208.4%20%7C%20MariaDB%2010.11-4479A1?logo=mysql&logoColor=white)](#quick-start)
 [![PHPStan level 6](https://img.shields.io/badge/PHPStan-level%206-2a5ea7)](phpstan.dist.neon)
 [![Languages: 20](https://img.shields.io/badge/languages-20-blue)](translations/)
 [![Last commit](https://img.shields.io/github/last-commit/Voidys/V0Game)](https://github.com/Voidys/V0Game/commits/main)
@@ -136,10 +138,11 @@ cd /var/www/v0game && while true; do php bin/console app:fleets:run --quiet; sle
 
 ### Updating
 
-**Coming from 1.26.20 or older:** the game now needs **PHP 8.5**. Switch the PHP version of the site and of the cron
-job (e.g. `/usr/bin/php8.5`) in the hosting panel first, then update. With an older PHP the site shows an upgrade
-notice instead of the game, and the cron command stops with a hint. The admin home page warns before a future update
-that needs a newer PHP.
+**Coming from 1.26.20 or older:** since 1.26.21 the game needs **PHP 8.5** (and ships Symfony 8.2). Switch the PHP
+version of the site and of the cron job (e.g. `/usr/bin/php8.5`) in the hosting panel first, then update. With an older
+PHP the site shows an upgrade notice instead of the game, and the cron command stops with a hint. The old cache is
+cleared by itself on the first request, no database migration is needed. The admin home page warns before a future
+update that needs a newer PHP.
 
 Back up first. **ZIP:** replace everything **except `config/`, `.env.local`, `var/`, `public/uploads/` and
 `public/stats/`** (delete the old `src`, `templates`, `translations`, `vendor`, `public`, `install`, `bin` first), then
@@ -241,33 +244,35 @@ provider on.
 An existing account with the same e-mail is only linked after its password was entered once; Facebook e-mails never
 count as verified.
 
-## PHP 8.5 + Symfony 8.2 vs. PHP 8.4 + Symfony 8.1
+## Performance: 1.26.21 (PHP 8.5 + Symfony 8.2) vs. 1.26.20 (PHP 8.4 + Symfony 8.1)
 
-V0Game before (`3b7a4f87`, PHP 8.4.28, Symfony 8.1) and after the upgrade (PHP 8.5.13, Symfony 8.2), same machine, same
-database (dev data), production mode with OPcache, authoritative class map, both servers side by side. Median of 31
-alternating requests per page, mean of two passes, application time.
+Both releases side by side on the same machine and database: production mode, OPcache, authoritative class map.
+Median of 31 alternating requests per page, mean of two passes.
 
-| Page | 8.4 + 8.1 | 8.5 + 8.2 | Change |
-| --- | ---: | ---: | ---: |
-| Start page | 12.4 ms | 12.3 ms | -1 % |
+| Page | 1.26.20 | 1.26.21 | Change |
+| :--- | ---: | ---: | ---: |
+| Start page | 12.4 ms | 12.3 ms | −1 % |
 | News | 11.7 ms | 11.8 ms | +1 % |
-| Account lobby | 13.3 ms | 12.8 ms | -3 % |
-| Overview | 23.2 ms | 22.5 ms | -3 % |
-| Buildings | 23.9 ms | 23.7 ms | -1 % |
+| Account lobby | 13.3 ms | 12.8 ms | −4 % |
+| Overview | 23.2 ms | 22.5 ms | −3 % |
+| Buildings | 23.9 ms | 23.7 ms | −1 % |
 | Research | 23.1 ms | 23.3 ms | +1 % |
-| Shipyard | 22.0 ms | 22.1 ms | 0 % |
-| Galaxy | 25.0 ms | 24.2 ms | -3 % |
-| Messages | 24.0 ms | 23.8 ms | -1 % |
-| Statistics | 29.2 ms | 28.9 ms | -1 % |
+| Shipyard | 22.0 ms | 22.1 ms | ±0 % |
+| Galaxy | 25.0 ms | 24.2 ms | −3 % |
+| Messages | 24.0 ms | 23.8 ms | −1 % |
+| Statistics | 29.2 ms | 28.9 ms | −1 % |
 | Empire | 28.7 ms | 29.4 ms | +2 % |
-| Alliance | 27.8 ms | 27.2 ms | -2 % |
-| Fleet driver boot (CLI, `app:fleets:run`, no OPcache) | 140 ms | 139 ms | -1 % |
-| Outbound HTTPS call (Discord, web push, …), 2nd+ in a worker | 47 ms | 13 ms | **-72 %** |
+| Alliance | 27.8 ms | 27.2 ms | −2 % |
+| **All pages** (geometric mean) | | | **−1 %** |
 
-Page times are on par: the differences are within the noise of about ±3 %. Symfony 8.2 already compiles the event
-dispatcher and makes service-backed Twig extensions lazy by itself. The clear win is outbound HTTP: PHP 8.5's persistent cURL
-share handles (`use_persistent_connections`) let a PHP-FPM worker reuse DNS, TLS session and connection instead of a new
-handshake per request.
+| Background | 1.26.20 | 1.26.21 | Change |
+| :--- | ---: | ---: | ---: |
+| Fleet driver start (CLI, no OPcache) | 140 ms | 139 ms | −1 % |
+| Outbound HTTPS call (Discord, web push, …), repeated | 47 ms | 13 ms | **−72 %** |
+
+Page times are on par: every difference is within the measuring noise of about ±3 %. The clear win is outbound HTTP:
+PHP 8.5 keeps DNS, TLS session and connection of a PHP-FPM worker alive between requests, so repeated calls skip the
+handshake.
 
 ## Performance vs. pr0game
 
