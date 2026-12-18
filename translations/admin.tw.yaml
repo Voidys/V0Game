@@ -1100,6 +1100,7 @@ adm_dash_fleets: 飛行中的艦隊
 adm_dash_quick: 快速存取
 adm_dash_system: 系統
 adm_update_available: "有可用的更新"
+adm_update_needs_php: "此版本需要 PHP %s 或更新版本，伺服器目前執行 PHP %s：請先切換 PHP 版本（網頁與 cron），再進行更新。"
 adm_update_released: "發佈於"
 adm_update_you_run: "你目前使用"
 adm_update_notes: "版本說明"

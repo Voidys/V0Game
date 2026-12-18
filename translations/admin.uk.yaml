@@ -1063,6 +1063,7 @@ adm_dash_fleets: Флоти в польоті
 adm_dash_quick: Швидкий доступ
 adm_dash_system: Система
 adm_update_available: "Доступне оновлення"
+adm_update_needs_php: "Цій версії потрібен PHP %s або новіший, на сервері PHP %s: спершу перемкніть версію PHP (веб і cron), потім оновлюйтеся."
 adm_update_released: "випущено"
 adm_update_you_run: "у вас встановлено"
 adm_update_notes: "Примітки до випуску"

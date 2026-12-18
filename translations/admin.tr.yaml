@@ -1063,6 +1063,7 @@ adm_dash_fleets: Uçuştaki filolar
 adm_dash_quick: Hızlı erişim
 adm_dash_system: Sistem
 adm_update_available: "Güncelleme mevcut"
+adm_update_needs_php: "Bu sürüm PHP %s veya daha yenisini gerektirir, sunucu PHP %s çalıştırıyor: önce PHP sürümünü değiştirin (web ve cron), sonra güncelleyin."
 adm_update_released: "yayınlandı"
 adm_update_you_run: "çalışan sürüm"
 adm_update_notes: "Sürüm notları"

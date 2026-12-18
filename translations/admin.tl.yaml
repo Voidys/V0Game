@@ -1063,6 +1063,7 @@ adm_dash_fleets: Mga fleet sa biyahe
 adm_dash_quick: Mabilis na access
 adm_dash_system: "Sistema"
 adm_update_available: "May available na update"
+adm_update_needs_php: "Kailangan ng bersyong ito ang PHP %s o mas bago, PHP %s ang tumatakbo sa server: palitan muna ang bersyon ng PHP (web at cron), saka mag-update."
 adm_update_released: "inilabas noong"
 adm_update_you_run: "gamit mo ang"
 adm_update_notes: "Mga tala sa release"

@@ -19,6 +19,7 @@
       {{ icon('rocket') }}
       <div>
         <strong>{{ LNG.adm_update_available }}: {{ update.latest }}{% if update.publishedText %} ({{ LNG.adm_update_released }} {{ update.publishedText }}){% endif %}</strong> — {{ LNG.adm_update_you_run }} {{ update.current }}{% if gitVersion %} <span class="muted">(git {{ gitVersion }})</span>{% endif %}
+        {% if update.phpTooOld %}<p><strong>{{ icon('triangle-alert') }} {{ LNG.adm_update_needs_php|format(update.phpRequired, update.phpRunning) }}</strong></p>{% endif %}
         {% if update.notes %}<p class="muted small">{{ update.notes }}</p>{% endif %}
         <p>
           <a href="{{ update.url|e('html_attr') }}" target="_blank" rel="noopener">{{ LNG.adm_update_notes }}</a> ·

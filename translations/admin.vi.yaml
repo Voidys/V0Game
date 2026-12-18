@@ -1063,6 +1063,7 @@ adm_dash_fleets: Hạm đội đang bay
 adm_dash_quick: Truy cập nhanh
 adm_dash_system: Hệ thống
 adm_update_available: "Có bản cập nhật"
+adm_update_needs_php: "Phiên bản này cần PHP %s trở lên, máy chủ đang chạy PHP %s: hãy đổi phiên bản PHP trước (web và cron), rồi mới cập nhật."
 adm_update_released: "phát hành"
 adm_update_you_run: "bạn đang chạy"
 adm_update_notes: "Ghi chú phát hành"

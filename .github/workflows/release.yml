@@ -31,6 +31,12 @@ jobs:
         working-directory: dist
         run: sha256sum -c ./*.zip.sha256
 
+      # minimum PHP from composer.json ("php": ">=8.5" -> 8.5): first line of the release notes, which the admin update
+      # notice of running games shows (and UpdateCheck parses as "Requires PHP x.y")
+      - name: PHP requirement
+        id: req
+        run: echo "php=$(php -r 'echo preg_replace("/[^0-9.]/", "", json_decode(file_get_contents("composer.json"))->require->php);')" >> "$GITHUB_OUTPUT"
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -39,6 +45,9 @@ jobs:
             dist/v0game-*.zip.sha256
           generate_release_notes: true
           body: |
+            **Requires PHP ${{ steps.req.outputs.php }}** or newer, for the web server and the cron job. Switch the PHP version
+            in the hosting panel before replacing the files; on an older PHP the site shows an upgrade notice instead of the game.
+
             ## Installing
 
             Download `v0game-<version>.zip` below, check it against the `.sha256` file and follow

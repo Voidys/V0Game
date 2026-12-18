@@ -1063,6 +1063,7 @@ adm_dash_fleets: 飞行中的舰队
 adm_dash_quick: 快捷入口
 adm_dash_system: 系统
 adm_update_available: "有可用更新"
+adm_update_needs_php: "此版本需要 PHP %s 或更高版本，服务器当前运行 PHP %s：请先切换 PHP 版本（网页和 cron），再进行更新。"
 adm_update_released: "发布于"
 adm_update_you_run: "当前运行"
 adm_update_notes: "发行说明"

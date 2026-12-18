@@ -1168,6 +1168,7 @@ adm_dash_fleets: Repülő flották
 adm_dash_quick: Gyors elérés
 adm_dash_system: Rendszer
 adm_update_available: "Frissítés érhető el"
+adm_update_needs_php: "Ehhez a verzióhoz PHP %s vagy újabb kell, a szerver PHP %s-t futtat: előbb váltsd át a PHP-verziót (web és cron), utána frissíts."
 adm_update_released: "megjelent"
 adm_update_you_run: "te ezt futtatod:"
 adm_update_notes: "Kiadási jegyzetek"

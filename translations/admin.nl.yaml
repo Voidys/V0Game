@@ -1063,6 +1063,7 @@ adm_dash_fleets: Vloten onderweg
 adm_dash_quick: Snelle toegang
 adm_dash_system: Systeem
 adm_update_available: "Update beschikbaar"
+adm_update_needs_php: "Deze versie heeft PHP %s of nieuwer nodig, deze server draait PHP %s: zet eerst de PHP-versie om (web en cronjob) en werk dan bij."
 adm_update_released: "uitgebracht op"
 adm_update_you_run: "je draait"
 adm_update_notes: "Release-notities"

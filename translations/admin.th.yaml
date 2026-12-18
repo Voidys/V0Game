@@ -1063,6 +1063,7 @@ adm_dash_fleets: กองเรือที่กำลังเดินทา
 adm_dash_quick: ทางลัด
 adm_dash_system: ระบบ
 adm_update_available: "มีอัปเดตใหม่"
+adm_update_needs_php: "เวอร์ชันนี้ต้องใช้ PHP %s ขึ้นไป เซิร์ฟเวอร์นี้ใช้ PHP %s: เปลี่ยนเวอร์ชัน PHP ก่อน (เว็บและ cron) แล้วจึงอัปเดต"
 adm_update_released: "เผยแพร่เมื่อ"
 adm_update_you_run: "คุณใช้เวอร์ชัน"
 adm_update_notes: "บันทึกการออกรุ่น"

@@ -1164,6 +1164,7 @@ adm_dash_fleets: Flotily na cestě
 adm_dash_quick: Rychlý přístup
 adm_dash_system: Systém
 adm_update_available: "K dispozici je aktualizace"
+adm_update_needs_php: "Tato verze potřebuje PHP %s nebo novější, server běží na PHP %s: nejdřív přepněte verzi PHP (web i cron), pak aktualizujte."
 adm_update_released: "vydáno"
 adm_update_you_run: "používáš"
 adm_update_notes: "Poznámky k vydání"

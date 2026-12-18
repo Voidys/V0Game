@@ -41,9 +41,10 @@ final class UpdateCheck
     }
 
     /**
-     * Returns the latest-release check result (cached), including whether a newer version exists.
+     * Returns the latest-release check result (cached), including whether a newer version exists and whether it needs a
+     * newer PHP than this server runs (phpRequired from the "Requires PHP x.y" line of the release notes).
      *
-     * @return array{ok: bool, checkedAt: int, current: string, latest?: string, name?: string, url?: string, published?: int, notes?: string, newer?: bool}
+     * @return array{ok: bool, checkedAt: int, current: string, latest?: string, name?: string, url?: string, published?: int, notes?: string, phpRequired?: string, newer?: bool, phpTooOld?: bool, phpRunning?: string}
      */
     public function status(bool $refresh = false, ?string $currentOverride = null): array
     {
@@ -70,6 +71,9 @@ final class UpdateCheck
         } else {
             $data['newer'] = false;
         }
+        $required = (string) ($data['phpRequired'] ?? '');
+        $data['phpRunning'] = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+        $data['phpTooOld'] = $data['newer'] && $required !== '' && version_compare(PHP_VERSION, $required, '<');
 
         return $data;
     }
@@ -77,7 +81,7 @@ final class UpdateCheck
     /**
      * Asks the GitHub releases API for the latest release; returns a failed result on any error.
      *
-     * @return array{ok: bool, checkedAt: int, latest?: string, name?: string, url?: string, published?: int, notes?: string}
+     * @return array{ok: bool, checkedAt: int, latest?: string, name?: string, url?: string, published?: int, notes?: string, phpRequired?: string}
      */
     private function fetch(): array
     {
@@ -97,16 +101,19 @@ final class UpdateCheck
                 return $failed;
             }
             $url = (string) ($json['html_url'] ?? '');
+            // release notes state the minimum PHP as "Requires PHP 8.5" (release.yml writes it from composer.json)
+            $phpRequired = preg_match('/Requires PHP\s*(?:>=|≥)?\s*(\d+\.\d+)/iu', (string) ($json['body'] ?? ''), $m) === 1 ? $m[1] : '';
             $notes = trim((string) preg_replace(['/^\s*(#+|[-*])\s*/m', '/\s+/'], ['', ' '], strip_tags((string) ($json['body'] ?? ''))));
 
             return [
-                'ok'        => true,
-                'checkedAt' => time(),
-                'latest'    => ltrim($tag, 'vV'),
-                'name'      => (string) ($json['name'] ?? $tag),
-                'url'       => str_starts_with($url, 'https://') ? $url : 'https://github.com/Voidys/V0Game/releases',
-                'published' => (int) strtotime((string) ($json['published_at'] ?? '')),
-                'notes'     => mb_strimwidth($notes, 0, 300, '…'),
+                'ok'          => true,
+                'checkedAt'   => time(),
+                'latest'      => ltrim($tag, 'vV'),
+                'name'        => (string) ($json['name'] ?? $tag),
+                'url'         => str_starts_with($url, 'https://') ? $url : 'https://github.com/Voidys/V0Game/releases',
+                'published'   => (int) strtotime((string) ($json['published_at'] ?? '')),
+                'notes'       => mb_strimwidth($notes, 0, 300, '…'),
+                'phpRequired' => $phpRequired,
             ];
         } catch (\Throwable $e) {
             $this->logger->warning('update check failed: ' . $e->getMessage());
