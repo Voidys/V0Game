@@ -236,6 +236,34 @@ provider on.
 An existing account with the same e-mail is only linked after its password was entered once; Facebook e-mails never
 count as verified.
 
+## PHP 8.5 + Symfony 8.2 vs. PHP 8.4 + Symfony 8.1
+
+V0Game before (`3b7a4f87`, PHP 8.4.28, Symfony 8.1) and after the upgrade (PHP 8.5.13, Symfony 8.2), same machine, same
+database (dev data), production mode with OPcache, authoritative class map, both servers side by side. Median of 31
+alternating requests per page, mean of two passes, application time.
+
+| Page | 8.4 + 8.1 | 8.5 + 8.2 | Change |
+| --- | ---: | ---: | ---: |
+| Start page | 12.4 ms | 12.3 ms | -1 % |
+| News | 11.7 ms | 11.8 ms | +1 % |
+| Account lobby | 13.3 ms | 12.8 ms | -3 % |
+| Overview | 23.2 ms | 22.5 ms | -3 % |
+| Buildings | 23.9 ms | 23.7 ms | -1 % |
+| Research | 23.1 ms | 23.3 ms | +1 % |
+| Shipyard | 22.0 ms | 22.1 ms | 0 % |
+| Galaxy | 25.0 ms | 24.2 ms | -3 % |
+| Messages | 24.0 ms | 23.8 ms | -1 % |
+| Statistics | 29.2 ms | 28.9 ms | -1 % |
+| Empire | 28.7 ms | 29.4 ms | +2 % |
+| Alliance | 27.8 ms | 27.2 ms | -2 % |
+| Fleet driver boot (CLI, `app:fleets:run`, no OPcache) | 140 ms | 139 ms | -1 % |
+| Outbound HTTPS call (Discord, web push, …), 2nd+ in a worker | 47 ms | 13 ms | **-72 %** |
+
+Page times are on par: the differences are within the noise of about ±3 %. Symfony 8.2 already compiles the event
+dispatcher and makes service-backed Twig extensions lazy by itself. The clear win is outbound HTTP: PHP 8.5's persistent cURL
+share handles (`use_persistent_connections`) let a PHP-FPM worker reuse DNS, TLS session and connection instead of a new
+handshake per request.
+
 ## Performance vs. pr0game
 
 V0Game 1.26.16 against pr0game ([a67b6dc](https://codeberg.org/pr0game/pr0game/commit/a67b6dc9)), same machine,
