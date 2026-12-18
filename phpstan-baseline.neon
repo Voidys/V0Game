@@ -1854,11 +1854,6 @@ parameters:
 			count: 1
 			path: src/Game/Core/FleetMath.php
 
-		-
-			message: '#^Method App\\Game\\Core\\FleetMath\:\:getShipSpeed\(\) should return int but returns float\.$#'
-			identifier: return.type
-			count: 1
-			path: src/Game/Core/FleetMath.php
 
 		-
 			message: '#^Method App\\Game\\Core\\FleetMath\:\:missionDurationFor\(\) should return int but returns float\.$#'
