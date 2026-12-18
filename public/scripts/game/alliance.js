@@ -73,6 +73,10 @@ registerActions({
       return;
     }
     const data = await post(button.dataset.url, serialize(form), 'json');
+    if (!data.error) {
+      form.dataset.dirty = '0';
+      form.dataset.submitting = '1';
+    }
     Dialog.alert(data.message, () => {
       if (data.error) return;
       if (button.dataset.after === 'reload') reload();

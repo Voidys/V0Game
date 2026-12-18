@@ -30,8 +30,8 @@ class ShipyardController extends AbstractGameController
     private const QUEUE_AMMOUNT = 1;
 
     /**
-     * Cancels hangar queue entries (request: auftr[] queue positions; the running entry at position 0 can not be cancelled) and refunds their
-     * cost. False when nothing was cancelled.
+     * Cancels hangar queue entries (request: auftr[] queue positions, including the running entry at position 0) and
+     * refunds their cost. False when nothing was cancelled.
      */
     private function cancelAuftr(): bool
     {

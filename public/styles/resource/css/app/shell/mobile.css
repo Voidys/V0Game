@@ -525,3 +525,5 @@ input.fleet-amount::placeholder { opacity: 1; }
   .scroll-top { transition: none; }
   .scroll-top:hover, .scroll-top:focus-visible { translate: none; }
 }
+
+.copy-coords.icon-btn { min-inline-size: 2.75rem; min-block-size: 2.75rem; }

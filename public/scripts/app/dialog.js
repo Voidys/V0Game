@@ -44,6 +44,31 @@ function sizeFor(dialog, width) {
   dialog.style.setProperty('--modal-width', width ? `${width}px` : '');
 }
 
+/** Forms inside a modal that carry an unsaved guard (see behaviors.js) and are dirty. */
+function dirtyGuardForms(dialog) {
+  return Array.from(dialog.querySelectorAll('form[data-unsaved-guard]')).filter((form) => form.dataset.dirty === '1' && form.dataset.submitting !== '1');
+}
+
+/** Closes a modal after asking when it contains a dirty guarded form. */
+async function requestClose(dialog) {
+  if (!dialog?.open) return;
+  if (dirtyGuardForms(dialog).length > 0) {
+    const message = document.documentElement.dataset.dialogUnsaved || 'Discard unsaved changes?';
+    if (!(await Dialog.confirm(message, { danger: true }))) return;
+  }
+  dialog.close();
+}
+
+/** Prevents the native Esc/close request on a modal with a dirty guarded form until confirmed. */
+function guardCancel(dialog) {
+  dialog.addEventListener('cancel', (event) => {
+    if (dirtyGuardForms(dialog).length > 0) {
+      event.preventDefault();
+      requestClose(dialog);
+    }
+  });
+}
+
 /** Clicking the backdrop (the <dialog> itself, outside its content) closes the modal; ignores drags starting inside. */
 function closeOnBackdrop(dialog) {
   let downOnBackdrop = false;
@@ -51,7 +76,7 @@ function closeOnBackdrop(dialog) {
     downOnBackdrop = event.target === dialog;
   });
   dialog.addEventListener('click', (event) => {
-    if (downOnBackdrop && event.target === dialog) dialog.close();
+    if (downOnBackdrop && event.target === dialog) requestClose(dialog);
     downOnBackdrop = false;
   });
 }
@@ -76,6 +101,7 @@ function buildContentDialog() {
   dialog.className = 'modal modal--content';
   dialog.innerHTML = `${CLOSE_BUTTON}<div class="modal__body" aria-live="polite"></div>`;
   closeOnBackdrop(dialog);
+  guardCancel(dialog);
   dialog.addEventListener('close', () => {
     if (dialog.open) return; // the close event is async: reopened meanwhile
     loadToken++;
@@ -275,6 +301,7 @@ export const Dialog = {
     dialog.innerHTML = `${CLOSE_BUTTON}<div class="modal__body"></div>`;
     const body = dialog.querySelector('.modal__body');
     closeOnBackdrop(dialog);
+    guardCancel(dialog);
 
     if (element instanceof HTMLTemplateElement) {
       body.append(element.content.cloneNode(true));
@@ -299,10 +326,12 @@ export const Dialog = {
     return false;
   },
 
-  /** closes the topmost dialog */
+  /** closes the topmost dialog (asks first when it contains a dirty guarded form) */
   close() {
     const open = Array.from(document.querySelectorAll('dialog[open]')).pop();
-    open?.close();
+    if (!open) return false;
+    if (dirtyGuardForms(open).length > 0) requestClose(open);
+    else open.close();
     return false;
   },
 
@@ -359,7 +388,10 @@ document.addEventListener('turbo:before-render', () => {
 
 on(document, 'click', '[data-dialog-close]', (event) => {
   event.preventDefault();
-  event.target.closest('dialog')?.close();
+  const dialog = event.target.closest('dialog');
+  if (!dialog) return;
+  if (dirtyGuardForms(dialog).length > 0) requestClose(dialog);
+  else dialog.close();
 });
 
 /** links with data-dialog="url" [data-dialog-width] open as modal */

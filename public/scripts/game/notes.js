@@ -33,6 +33,17 @@ const write = (key, value) => {
 /** the rows in server order, taken once per page so "default" can restore it */
 let originalOrder = [];
 
+/** Updates the master checkbox from the visible rows (indeterminate when some, not all, visible notes are marked). */
+const updateSelectAll = () => {
+  const master = qs('#notes-select-all');
+  if (!master) return;
+  const boxes = qsa('.notes-table tbody tr[data-note]:not([hidden]) input[name^="delmes"]');
+  const checked = boxes.filter((box) => box.checked).length;
+  master.disabled = boxes.length === 0;
+  master.checked = boxes.length > 0 && checked === boxes.length;
+  master.indeterminate = checked > 0 && checked < boxes.length;
+};
+
 /** Applies the filter text and the sort order to the notes table. */
 const apply = () => {
   const filter = qs('#notes-filter');
@@ -51,6 +62,7 @@ const apply = () => {
   }
   body.append(...rows);
   qs('#notes-nomatch').hidden = visible > 0;
+  updateSelectAll();
 };
 
 on(document, 'input', '#notes-filter', (event, input) => {
@@ -65,6 +77,12 @@ on(document, 'change', '#notes-sort', (event, select) => {
 on(document, 'keydown', '#notes-filter', (event) => {
   if (event.key === 'Enter') event.preventDefault();
 });
+on(document, 'change', '#notes-select-all', (event, master) => {
+  const boxes = qsa('.notes-table tbody tr[data-note]:not([hidden]) input[name^="delmes"]');
+  boxes.forEach((box) => { box.checked = master.checked; });
+  updateSelectAll();
+});
+on(document, 'change', 'input[name^="delmes"]', updateSelectAll);
 
 onPage(import.meta.url, () => {
   const filter = qs('#notes-filter');

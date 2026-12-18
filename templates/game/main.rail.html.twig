@@ -32,6 +32,7 @@
         {% if p.moon %}
           <a class="pl-moon{% if p.moon.current %} is-current{% endif %}{% if moonHostile %} is-hostile{% endif %}" href="{{ railBase }}?{{ railQuery|merge({cp: p.moon.id})|url_encode }}" data-planet-goto="{{ p.moon.id }}" aria-label="{{ LNG.shell_moon_of|replace({'%s': p.name}) }}" data-tip="{{ LNG.shell_moon_of|replace({'%s': p.name}) }}">{{ shell.planet_img(p.moon.image, p.moon.style, 22) }}</a>
         {% endif %}
+        {{ shell.copy(p.galaxy ~ ':' ~ p.system ~ ':' ~ p.planet) }}
       </li>
     {% endfor %}
   </ol>

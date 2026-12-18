@@ -168,6 +168,95 @@ function automationReport(signal) {
   }, { capture: true, signal });
 }
 
+/**
+ * Forms marked `data-unsaved-guard` (long text forms such as notes, circular messages and diplomacy requests):
+ * snapshots their initial values, marks `data-dirty="1"` on edits and asks before leaving the page or closing a
+ * modal. The modal close check lives in dialog.js and reads the same data attribute; submitting the form (or a
+ * sending action that sets `data-dirty="0"`) suppresses the question.
+ */
+function unsavedGuards(signal) {
+  const selector = 'form[data-unsaved-guard]';
+  const initial = new WeakMap();
+
+  const signature = (form) => {
+    const parts = [];
+    for (const field of form.elements) {
+      if (!field.name || ['submit', 'button', 'image', 'reset', 'hidden'].includes(field.type)) continue;
+      if (field.type === 'checkbox' || field.type === 'radio') {
+        parts.push(`${field.name}:${field.type}:${field.checked ? '1' : '0'}`);
+      } else {
+        parts.push(`${field.name}:${field.value}`);
+      }
+    }
+    return parts.join('|');
+  };
+
+  const captureForm = (form) => {
+    if (initial.has(form)) return;
+    initial.set(form, signature(form));
+    form.dataset.dirty = '0';
+  };
+
+  const capture = (root = document) => {
+    qsa(selector, root).forEach(captureForm);
+  };
+
+  const refresh = (form) => {
+    if (!initial.has(form)) captureForm(form);
+    const dirty = initial.has(form) && signature(form) !== initial.get(form);
+    form.dataset.dirty = dirty && form.dataset.submitting !== '1' ? '1' : '0';
+  };
+
+  const anyDirty = () => qsa(selector).some((form) => form.dataset.dirty === '1' && form.dataset.submitting !== '1');
+
+  document.addEventListener('focusin', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const form = event.target.closest(selector);
+    if (form) captureForm(form);
+  }, { signal });
+  const refreshTarget = (event) => {
+    if (!(event.target instanceof Element)) return;
+    const form = event.target.closest(selector);
+    if (form) refresh(form);
+  };
+  document.addEventListener('input', refreshTarget, { signal });
+  document.addEventListener('change', refreshTarget, { signal });
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (form instanceof HTMLFormElement && form.matches(selector)) {
+      form.dataset.submitting = '1';
+      form.dataset.dirty = '0';
+    }
+  }, { signal, capture: true });
+  document.addEventListener('click', (event) => {
+    const button = event.target instanceof Element ? event.target.closest('button[type="reset"], input[type="reset"]') : null;
+    if (button instanceof HTMLButtonElement || button instanceof HTMLInputElement) {
+      const form = button.form;
+      if (form?.matches(selector)) {
+        window.setTimeout(() => {
+          form.dataset.submitting = '0';
+          refresh(form);
+        }, 0);
+      }
+    }
+  }, { signal });
+  document.addEventListener('modal:load', (event) => capture(event.detail?.root ?? document), { signal });
+  capture(document);
+
+  window.addEventListener('beforeunload', (event) => {
+    if (anyDirty()) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+  }, { signal });
+  document.addEventListener('turbo:before-visit', (event) => {
+    if (anyDirty()) {
+      event.preventDefault();
+      window.location.assign(event.detail.url);
+    }
+  }, { signal });
+}
+
 /** Starts all page-wide behaviours and returns a cleanup function removing their listeners. */
 export function initPageBehaviors() {
   const controller = new AbortController();
@@ -177,6 +266,7 @@ export function initPageBehaviors() {
   listFilters(signal);
   selectNumberInputs(signal);
   keepScroll(signal);
+  unsavedGuards(signal);
   automationReport(signal);
   return () => controller.abort();
 }

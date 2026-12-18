@@ -89,6 +89,13 @@
             <span class="queue-label muted">{{ icon('rocket') }}{{ LNG.lm_shipshard }}</span>
             {% if r.hasShipyard or r.shipyard %}
               {{ _self.entry(r.shipyard, path('game_shipyard_show', {kind: 'shipyard', cp: r.id}), r.shipyard ? pretty_number(r.shipyard.amount) : 0, umode) }}
+              {% if r.shipyard and umode == 0 %}
+                <form action="{{ path('game_shipyard_order', {kind: 'shipyard', cp: r.id}) }}" method="post" class="inline-form">
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="auftr[]" value="0">
+                  <button type="submit" class="btn--danger btn--small" title="{{ LNG.bd_cancel }}" aria-label="{{ LNG.bd_cancel }}" data-confirm="{{ LNG.queues_cancel_shipyard_confirm|e('html_attr') }}" data-confirm-danger>{{ icon('x') }}</button>
+                </form>
+              {% endif %}
             {% else %}
               <span class="muted queue-idle">-</span>
             {% endif %}

@@ -98,6 +98,7 @@ const setReferenceRatioInputs = (ratios) => {
 let workingReferenceRatios = null;
 
 const RATIO_STORAGE_KEY = 'market:ratios';
+const FILTER_STORAGE_KEY = 'market:filters';
 
 /** Remembers the reference ratios (and the chosen baseline) of this browser. */
 const saveReferenceRatios = () => {
@@ -325,6 +326,49 @@ const applyMarketFilters = () => {
   filterRows('table#tradeFleetList', false);
 };
 
+/** Chosen offer filters and market tab, remembered per browser in localStorage. */
+const saveMarketFilters = () => {
+  const fleetBtn = document.getElementById('fleetMBtn');
+  const resBtn = document.getElementById('resourceMBtn');
+  const marketTab = fleetBtn?.classList.contains('selected') ? 'fleet' : (resBtn ? 'resource' : 'fleet');
+  try {
+    localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+      offered: document.getElementById('marketFilterOffered')?.value ?? '',
+      wanted: document.getElementById('marketFilterWanted')?.value ?? '',
+      affordable: Boolean(document.getElementById('marketFilterAffordable')?.checked),
+      allies: Boolean(document.getElementById('marketFilterAllies')?.checked),
+      marketTab,
+    }));
+  } catch (e) { /* storage unavailable */ }
+};
+
+const restoreMarketFilters = () => {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY));
+  } catch (e) { /* ignore */ }
+  if (!saved || typeof saved !== 'object') return;
+  const setValue = (id, value) => {
+    const control = document.getElementById(id);
+    if (control) control.value = typeof value === 'string' ? value : '';
+  };
+  setValue('marketFilterOffered', saved.offered);
+  setValue('marketFilterWanted', saved.wanted);
+  const affordable = document.getElementById('marketFilterAffordable');
+  if (affordable) affordable.checked = Boolean(saved.affordable);
+  const allies = document.getElementById('marketFilterAllies');
+  if (allies) allies.checked = Boolean(saved.allies);
+  const resBtn = document.getElementById('resourceMBtn');
+  const fleetBtn = document.getElementById('fleetMBtn');
+  if (saved.marketTab === 'fleet' && fleetBtn && resBtn) {
+    resBtn.classList.remove('selected');
+    fleetBtn.classList.add('selected');
+  } else if (saved.marketTab === 'resource' && fleetBtn && resBtn) {
+    fleetBtn.classList.remove('selected');
+    resBtn.classList.add('selected');
+  }
+};
+
 /** fleet market: the light / heavy cargo selector decides which flight column is shown */
 const toggleFlightColumns = () => {
   const valueSelected = document.getElementById('shipT').value;
@@ -378,6 +422,7 @@ onPage(import.meta.url, () => {
   }
   calculateRatios();
   markUnaffordable();
+  restoreMarketFilters();
   applyMarketFilters();
   prepareSorting();
   initMarketBoxes();
@@ -389,10 +434,26 @@ on(document, 'click', '#resourceMBtn, #fleetMBtn', (event, button) => {
   qsa('.marketOption').forEach((el) => el.classList.remove('selected'));
   button.classList.add('selected');
   reloadMarketBox();
+  saveMarketFilters();
 });
 
 on(document, 'change', '#shipT', toggleFlightColumns);
-on(document, 'change', '#marketFilterOffered, #marketFilterWanted, #marketFilterAffordable, #marketFilterAllies', applyMarketFilters);
+on(document, 'change', '#marketFilterOffered, #marketFilterWanted, #marketFilterAffordable, #marketFilterAllies', () => {
+  saveMarketFilters();
+  applyMarketFilters();
+});
+on(document, 'click', '#marketFilterReset', () => {
+  const offered = document.getElementById('marketFilterOffered');
+  const wanted = document.getElementById('marketFilterWanted');
+  const affordable = document.getElementById('marketFilterAffordable');
+  const allies = document.getElementById('marketFilterAllies');
+  if (offered) offered.value = '';
+  if (wanted) wanted.value = '';
+  if (affordable) affordable.checked = false;
+  if (allies) allies.checked = false;
+  saveMarketFilters();
+  applyMarketFilters();
+});
 
 /** buy button: asks, then submits its form with the chosen ship type (#shipT) as hidden field */
 on(document, 'click', '.market_buy_button', async (event, button) => {

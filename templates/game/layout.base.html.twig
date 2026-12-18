@@ -1,6 +1,6 @@
 {# Document shell of the game area: head (styles, globals, modules) and the body block the layouts fill. #}
 <!DOCTYPE html>
-<html lang="{{ html_lang(lang) }}" data-dialog-ok="{{ LNG.dialog_ok }}" data-dialog-cancel="{{ LNG.dialog_cancel }}">
+<html lang="{{ html_lang(lang) }}" data-dialog-ok="{{ LNG.dialog_ok }}" data-dialog-cancel="{{ LNG.dialog_cancel }}" data-dialog-unsaved="{{ LNG.ui_unsaved_discard|e('html_attr') }}">
 <head>
   <meta charset="utf-8">
   {% include 'shared/page_transition.html.twig' %}
@@ -123,7 +123,11 @@
     shortcuts_go_galaxy: LNG.ui_shortcuts_go_galaxy,
     shortcuts_go_fleet: LNG.ui_shortcuts_go_fleet,
     shortcuts_go_messages: LNG.ui_shortcuts_go_messages,
+    shortcuts_go_defense: LNG.ui_shortcuts_go_defense,
+    shortcuts_go_alliance: LNG.ui_shortcuts_go_alliance,
+    shortcuts_go_settings: LNG.ui_shortcuts_go_settings,
     shortcuts_planets: LNG.ui_shortcuts_planets,
+    shortcuts_planet_moon: LNG.ui_shortcuts_planet_moon,
     shortcuts_help: LNG.ui_shortcuts_help
   }
 }) }}

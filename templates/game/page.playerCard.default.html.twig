@@ -1,5 +1,6 @@
 {% import '_macros/ui.html.twig' as ui -%}
 {% import 'game/macros.charts.html.twig' as charts -%}
+{% import 'game/_shell.macros.html.twig' as shell -%}
 {% macro row(label, value, pct, lockText) %}
 <tr>
 	<td>{% if lockText %}<div class="tooltip1"><img src="./styles/resource/images/icons/lock.webp" height="10" width="10" alt=""><span class="tooltiptext">{{ lockText }}</span></div> {% endif %}{{ label }}</td>
@@ -30,7 +31,7 @@
 {% include 'game/engagement/_cosmetics_card.html.twig' %}
 
 <div class="stats">
-	<div class="stat"><span class="stat__label">{{ LNG.pl_homeplanet }}</span><span class="stat__value">{{ homeplanet }} <a href="{{ path('game_galaxy_show', {galaxy: galaxy, system: system}) }}">[{{ galaxy }}:{{ system }}:{{ planet }}]</a></span></div>
+	<div class="stat"><span class="stat__label">{{ LNG.pl_homeplanet }}</span><span class="stat__value">{{ homeplanet }} <a href="{{ path('game_galaxy_show', {galaxy: galaxy, system: system}) }}">[{{ galaxy }}:{{ system }}:{{ planet }}]</a> {{ shell.copy(galaxy ~ ':' ~ system ~ ':' ~ planet) }}</span></div>
 	<div class="stat"><span class="stat__label">{{ LNG.pl_ally }}</span><span class="stat__value">{% if allyname %}<a href="{{ path('game_alliance_info', {id: allyid}) }}">{{ allyname }}</a>{% else %}-{% endif %}</span></div>
 	<div class="stat"><span class="stat__label">{{ LNG.pl_points }}</span><span class="stat__value">{{ total_points }}</span></div>
 	<div class="stat"><span class="stat__label">{{ LNG.pl_range }}</span><span class="stat__value">{{ total_rank }}</span></div>

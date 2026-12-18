@@ -12,6 +12,10 @@
   {%- set variants = theme_srcset(src) -%}
   <img src="{{ src }}"{% if variants %} srcset="{{ variants }}" sizes="{{ size }}px"{% endif %} width="{{ size }}" height="{{ size }}" alt="">
 {%- endmacro %}
+{# Copy-to-clipboard button for a coordinate string (public/scripts/app/actions.js action copy-text). #}
+{% macro copy(text) -%}
+  <button type="button" class="icon-btn copy-coords" data-action="copy-text" data-copy-text="{{ text }}" data-copied="{{ LNG.ui_copied|e('html_attr') }}" title="{{ LNG.ui_copy_coords|e('html_attr') }}" aria-label="{{ LNG.ui_copy_coords|e('html_attr') }}">{{ icon('copy') }}</button>
+{%- endmacro %}
 {# Status markers of a planet/moon in the planet lists: idle building queue, idle shipyard, full storage, energy deficit, wreckfield, next building finish (planetList status). #}
 {% macro status(p) -%}
   {%- set s = p.status -%}

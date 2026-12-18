@@ -1,5 +1,6 @@
 {% extends layout_template %}
 {% import '_macros/ui.html.twig' as ui %}
+{% import 'game/_shell.macros.html.twig' as shell %}
 {% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
 {% block pagehead %}
 {% set actions %}{% include 'game/shared.alliance.toolsNav.html.twig' %}{% endset %}
@@ -48,7 +49,7 @@
 	</header>
 	<div class="panel__body stack">
 		<dl class="kv">
-			<dt>{{ LNG.alt_targets }}</dt><dd class="mono"><a href="{{ path('game_galaxy_show', {galaxy: op.galaxy, system: op.system}) }}">[{{ op.galaxy }}:{{ op.system }}:{{ op.planet }}]</a> {{ op.planet_type == 3 ? LNG.al_op_moon : LNG.al_op_planet }}</dd>
+			<dt>{{ LNG.alt_targets }}</dt><dd class="mono"><a href="{{ path('game_galaxy_show', {galaxy: op.galaxy, system: op.system}) }}">[{{ op.galaxy }}:{{ op.system }}:{{ op.planet }}]</a> {{ shell.copy(op.galaxy ~ ':' ~ op.system ~ ':' ~ op.planet) }} {{ op.planet_type == 3 ? LNG.al_op_moon : LNG.al_op_planet }}</dd>
 			<dt>{{ LNG.al_op_time }}</dt><dd><span class="registerTime" data-time="{{ op.target_time }}">{{ op.target_time }}</span> <span class="countdown mono" data-time="{{ op.remaining }}"></span></dd>
 			{% if op.note %}<dt>{{ LNG.al_op_note }}</dt><dd>{{ op.note }}</dd>{% endif %}
 		</dl>
@@ -111,7 +112,7 @@
 		<tr>
 			<td>{{ op.title }} <span class="hint">{{ op.creator|default('?') }}</span></td>
 			<td>{{ attribute(LNG, 'al_op_type_' ~ op.type) }}</td>
-			<td class="mono">[{{ op.galaxy }}:{{ op.system }}:{{ op.planet }}]</td>
+			<td class="mono">[{{ op.galaxy }}:{{ op.system }}:{{ op.planet }}] {{ shell.copy(op.galaxy ~ ':' ~ op.system ~ ':' ~ op.planet) }}</td>
 			<td class="mono"><span class="registerTime" data-time="{{ op.target_time }}">{{ op.target_time }}</span></td>
 			<td>{{ op.debrief }}</td>
 			<td>{% if op.status == 1 %}<span class="tag tag--pos">{{ LNG.al_op_status_done }}</span>{% else %}<span class="tag tag--muted">{{ LNG.al_op_status_cancelled }}</span>{% endif %}</td>

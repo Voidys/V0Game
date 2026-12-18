@@ -1,5 +1,6 @@
 {% extends layout_template %}
 {% import '_macros/ui.html.twig' as ui %}
+{% import 'game/_shell.macros.html.twig' as shell %}
 {% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
 {% block pagehead %}
 {% set actions %}{% include 'game/shared.alliance.toolsNav.html.twig' %}{% endset %}
@@ -36,7 +37,7 @@
 				<td>{{ r.requester }}</td>
 				<td>{{ attribute(LNG, 'al_resource_' ~ r.resource) }}</td>
 				<td class="num mono">{{ pretty_number(r.amount) }}</td>
-				<td class="mono"><a href="{{ path('game_galaxy_show', {galaxy: r.galaxy, system: r.system}) }}">[{{ r.galaxy }}:{{ r.system }}:{{ r.planet }}]</a></td>
+				<td class="mono"><a href="{{ path('game_galaxy_show', {galaxy: r.galaxy, system: r.system}) }}">[{{ r.galaxy }}:{{ r.system }}:{{ r.planet }}]</a> {{ shell.copy(r.galaxy ~ ':' ~ r.system ~ ':' ~ r.planet) }}</td>
 				<td>{{ r.note }}{% if r.helper %}<br><span class="hint">{{ LNG.al_aid_helper }}: {{ r.helper }}</span>{% endif %}</td>
 				<td>{% if r.status == 0 %}<span class="tag tag--pos">{{ LNG.al_aid_open }}</span>{% else %}<span class="tag tag--warn">{{ LNG.al_aid_pledged }}</span>{% endif %}</td>
 				<td class="act">

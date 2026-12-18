@@ -4,7 +4,7 @@
 {% block title %}{{ LNG.lm_notes }}{{ parent() }}{% endblock %}
 {% block pagehead %}{{ ui.page_head(noteDetail.id == 0 ? LNG.nt_create_note : LNG.nt_edit_note, 'sticky-note') }}{% endblock %}
 {% block content %}
-<form class="panel" action="{{ path('game_notes_insert') }}" method="post">
+<form data-unsaved-guard class="panel" action="{{ path('game_notes_insert') }}" method="post">
 	<input type="hidden" name="id" value="{{ noteDetail.id }}">
 	<table class="form-table">
 		<tr>

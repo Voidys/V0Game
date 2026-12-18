@@ -33,7 +33,7 @@
  * Built-in actions (below) cover what many pages need: the dialogs, popups, auto-submitting selects,
  * collapsible table sections, character counters.
  */
-import { qsa, store, OpenPopup } from './core.js';
+import { qsa, store, OpenPopup, NotifyBox } from './core.js';
 import { onRender, reload } from './page.js';
 import { Dialog } from './dialog.js';
 import { DestroyMissiles } from './ui.js';
@@ -53,6 +53,33 @@ export function registerActions(actions) {
 
 /** the element the event concerns that carries the attribute, or null */
 const carrier = (event, attribute) => (event.target instanceof Element ? event.target.closest(`[${attribute}]`) : null);
+
+/** Copies text with the Clipboard API, falling back to a temporary textarea (older browsers / insecure contexts). */
+async function copyToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      /* fall through to the textarea fallback */
+    }
+  }
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.insetBlockStart = '-1000px';
+  document.body.append(field);
+  field.select();
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch {
+    copied = false;
+  }
+  field.remove();
+  return copied;
+}
 
 /** Finds the carrier of `attribute` for the event and calls its registered handler; null when there is none or the name is not registered (other areas reuse data-action for their own purposes). Returns {element, result}. */
 function run(event, attribute) {
@@ -159,6 +186,13 @@ registerActions({
   },
   /** data-target: id of an input, data-value: what to put into it (the "max" buttons) */
   'fill-input': (element) => { document.getElementById(element.dataset.target).value = element.dataset.value; },
+  /** data-copy-text: copies the given text and shows a short toast from data-copied */
+  'copy-text': async (element) => {
+    const text = element.dataset.copyText ?? '';
+    if (!text) return;
+    const copied = await copyToClipboard(text);
+    if (copied && element.dataset.copied) NotifyBox(element.dataset.copied, { kind: 'success', top: true, ms: 1600 });
+  },
   /**
    * Segmented filter buttons of the buildings, research and fleet lists. data-hide: rows the filter
    * covers; data-show: the rows to keep (the attribute missing = show everything); data-filter-group

@@ -2,7 +2,7 @@
 {% extends layout_template %}
 {% block title %}{{ LNG.lm_alliance }}{{ parent() }}{% endblock %}
 {% block content %}
-<form name="message" id="message">
+<form data-unsaved-guard name="message" id="message">
 	<table class="form-table">
 	<tr>
 		<th colspan="2">{{ LNG.al_diplo_create }}</th>

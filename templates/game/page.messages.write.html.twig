@@ -2,6 +2,9 @@
 {% block title %}{{ LNG.write_message }}{{ parent() }}{% endblock %}
 {% block content %}
   <form name="message" id="message" action="">
+    {% if action == 'write' %}
+    <p id="message-draft-note" class="hint" role="status" hidden><span id="message-draft-text"></span> <button type="button" class="link" id="message-draft-discard"></button></p>
+    {% endif %}
     <table class="form-table">
       <tr>
         <th colspan="2">{{ LNG.mg_send_new }}</th>
@@ -49,6 +52,7 @@
 {% block script %}{{ parent() }}
   {{ data_island('message-write-data', {
     action: action,
+    userId: userId|default(0),
     sendUrl: path('game_messages_send'),
     forwardUrl: path('game_messages_send_forward'),
     usersUrl: path('game_messages_load_user'),
@@ -59,6 +63,8 @@
     removeReceiver: LNG.mg_remove_receiver,
     messageGroup: messageGroup|default(''),
     messageID: messageID|default(0),
-    receiverList: receiverList|default({})
+    receiverList: receiverList|default({}),
+    draftRestored: LNG.msg_draft_restored,
+    draftDiscard: LNG.msg_draft_discard
   }) }}
 {% endblock %}

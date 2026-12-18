@@ -1794,3 +1794,14 @@ egistration\ lock and activation also checks \email_2\ (\AccountLoginMethodReaut
 
 ## 226. L0RA
 - The text adjutant is now L0RA, the twin of LYRA (LYRA remains a character of voidverse.net). Renamed every identifier, route, template, JS/CSS asset, translation domain and FAQ slug (`l0ra`), universe setting (`l0ra_enabled`) and users_settings columns (`l0ra_categories`, `l0ra_gap`, `l0ra_state`). Migration `1798000100` renames the columns and the universe setting on existing installations (keeping the configured value when the new key was seeded before); fresh installs get the new names from `install.sql`. Verified with a fresh CLI install and the web upgrader from 1.26.22.
+
+
+## 227. UI quick wins
+- Message compose drafts (subject/body per user and initial receivers, autosaved in localStorage, restored with discard button, cleared on send).
+- Generic `data-unsaved-guard` for long text forms (notes, circular messages, diplomacy requests, buddy requests): dirty checking with page/Turbo leave confirmation and modal close guard; successful alliance-message sends mark the form clean.
+- Marketplace offer filters and resource/fleet tab remembered in localStorage, with a reset-filters button; fleet table remembers its ship column sort.
+- Running shipyard queue entry can be cancelled inline on `/game/queues` (existing shipyard delete action, confirmation); stale `cancelAuftr()` doc comment fixed.
+- Notes list gets a select-all checkbox for the visible/filtered rows with indeterminate state.
+- Shared copy-to-clipboard action (`copy-text`) and coordinate copy buttons on the topbar planet popover, rail, Overview, player card, alliance operations and aid board.
+- Relic filter and sort selections remembered in localStorage.
+- Shortcut sheet labels for defense, alliance, settings and planet/moon added to the game-env island and all 22 ingame locales.

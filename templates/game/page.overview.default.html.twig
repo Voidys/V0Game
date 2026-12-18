@@ -1,6 +1,7 @@
 {% extends layout_template %}
 {% block title %}{{ LNG.lm_overview }}{{ parent() }}{% endblock %}
 {% import '_macros/ui.html.twig' as ui %}
+{% import 'game/_shell.macros.html.twig' as shell %}
 {# srcset/sizes attributes of a planet picture shown at `size` px (width variants next to the file, see app:images:variants) #}
 {% macro srcset(src, size) -%}
 {%- set variants = theme_srcset(src|trim) -%}
@@ -203,7 +204,7 @@
                 <div class="stat"><dt class="stat__label">{{ LNG.ov_diameter }}</dt><dd class="stat__value">{{ planet_diameter }} {{ LNG.ov_distance_unit }}</dd></div>
                 <div class="stat"><dt class="stat__label">{{ LNG.ov_temperature }}</dt><dd class="stat__value"><a class="tooltip_sticky" data-tooltip-content="{{ LNG.ov_aprox }} {{ planet_temp_min }}{{ LNG.ov_temp_unit }} {{ LNG.ov_to }} {{ planet_temp_max }}{{ LNG.ov_temp_unit }}">{{ planet_temp_max }}{{ LNG.ov_temp_unit }}</a></dd></div>
                 <div class="stat"><dt class="stat__label">{{ LNG.ov_fields }}</dt><dd class="stat__value"><a title="{{ LNG.ov_developed_fields }}">{{ planet_field_current }}</a> / <a title="{{ LNG.ov_max_developed_fields }}">{{ planet_field_max }}</a></dd></div>
-                <div class="stat"><dt class="stat__label">{{ LNG.ov_position }}</dt><dd class="stat__value"><a href="{{ path('game_galaxy_show', {galaxy: galaxy, system: system}) }}">[{{ galaxy }}:{{ system }}:{{ planet }}]</a></dd></div>
+                <div class="stat"><dt class="stat__label">{{ LNG.ov_position }}</dt><dd class="stat__value"><a href="{{ path('game_galaxy_show', {galaxy: galaxy, system: system}) }}">[{{ galaxy }}:{{ system }}:{{ planet }}]</a> {{ shell.copy(galaxy ~ ':' ~ system ~ ':' ~ planet) }}</dd></div>
                 <div class="stat stat--wide"><dt class="stat__label">{{ LNG.ov_points }}</dt><dd class="stat__value stat__value--text">{% if rankInfo %}{{ LNG.format('ov_userrank_info', rankInfo.points, LNG.ov_place, rankInfo.rank, rankInfo.rank, LNG.ov_of, rankInfo.usersCount) }}{% else %}-{% endif %}</dd></div>
             </dl>
             <div class="meter{% if planet_field_current > planet_field_max %} meter--danger{% elseif fieldFill > 0.9 %} meter--warn{% endif %}" style="--fill: {{ fieldFill|number_format(3, '.', '') }}" title="{{ planet_field_current }} / {{ planet_field_max }} {{ LNG.ov_fields }}"></div>
@@ -249,7 +250,7 @@
                     <div class="overview-planet">
                         <a href="{{ path('game_overview_show', {cp: PlanetRow.id}) }}" title="{{ PlanetRow.name }}"><img class="planet-thumb" src="{{ _self.art(PlanetRow.image, PlanetRow.planet_style, enablePlanetStyles != 0) }}"{{ _self.srcset(_self.art(PlanetRow.image, PlanetRow.planet_style, enablePlanetStyles != 0), 48) }} width="48" height="48" alt="{{ PlanetRow.name }}"></a>
                         <div>
-                            <strong>{{ PlanetRow.name }}</strong> <span class="mono muted">[{{ PlanetRow.galaxy }}:{{ PlanetRow.system }}:{{ PlanetRow.planet }}]</span><br>
+                            <strong>{{ PlanetRow.name }}</strong> <span class="mono muted">[{{ PlanetRow.galaxy }}:{{ PlanetRow.system }}:{{ PlanetRow.planet }}]</span> {{ shell.copy(PlanetRow.galaxy ~ ':' ~ PlanetRow.system ~ ':' ~ PlanetRow.planet) }}<br>
                             {% if PlanetRow.build %}{{ LNG.tech[PlanetRow.build['id']] }}{% if PlanetRow.build['mode'] == 'destroy' %} {{ LNG.bd_dismantle }}{% endif %}<span class="lvl">{{ PlanetRow.build['level'] }}</span> <span class="timershort mono" data-umode="{{ umode }}" data-time="{{ PlanetRow.build['timeleft'] }}">{{ PlanetRow.build['starttime'] }}</span>{% else %}<span class="muted">{{ LNG.ov_free }}</span>{% endif %}
                         </div>
                     </div>

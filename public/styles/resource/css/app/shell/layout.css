@@ -321,3 +321,13 @@
 .l0ra-cat { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
 .l0ra-cat input { flex: none; margin-block-start: 0.2rem; }
 .l0ra-cat small { display: block; }
+
+
+/* copy-to-clipboard button next to coordinates (actions.js: copy-text) */
+.copy-coords.icon-btn { inline-size: 1.65rem; block-size: 1.65rem; vertical-align: middle; }
+.copy-coords.icon-btn .icon { inline-size: 0.9rem; block-size: 0.9rem; }
+.planet-list li > .copy-coords.icon-btn { flex: none; margin-inline-end: var(--space-1); }
+.planet-menu li { display: flex; align-items: center; }
+.planet-menu li > button[role="option"] { flex: 1; min-inline-size: 0; }
+.planet-menu .copy-coords.icon-btn { flex: none; inline-size: 2rem; block-size: 2rem; margin-inline-end: var(--space-1); display: inline-grid; place-items: center; padding: 0; grid-template-columns: none; }
+.overview-planet .copy-coords.icon-btn { position: relative; z-index: 2; }

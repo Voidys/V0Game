@@ -264,6 +264,7 @@ class MessagesController extends AbstractGameController
 
         return $this->render('game/page.messages.write.html.twig', [
             'messageID' => $messageID,
+            'userId'    => (int) ($this->state->USER['id'] ?? 0),
             'action'    => 'forward',
         ]);
     }
@@ -307,6 +308,7 @@ class MessagesController extends AbstractGameController
             'receiverList' => $receiverList,
             'message'      => $Message,
             'messageGroup' => $messageGroup,
+            'userId'       => (int) ($USER['id'] ?? 0),
             'action'       => 'write',
         ]);
     }

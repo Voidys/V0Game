@@ -285,12 +285,15 @@ const validateFleet = () => {
   return false;
 };
 
-/** Sorts the ship rows by name, speed, cargo capacity or available amount (a second click on the same column reverses). */
-const sortShips = (button) => {
-  const key = button.dataset.key;
+const SORT_STORAGE_KEY = 'fleet.ships.sort';
+
+/** Applies a ship-row sort by `key` (`name`, `speed`, `cap` or `count`) and remembers it when `persist` is true. */
+const applyShipSort = (key, descending, persist = true) => {
+  if (!['name', 'speed', 'cap', 'count'].includes(key)) return;
+  const button = qs(`[data-action="sort-ships"][data-key="${key}"]`);
   const body = byId('ship-rows');
+  if (!button || !body) return;
   const head = button.closest('td');
-  const descending = head.getAttribute('aria-sort') === 'ascending';
   const value = (row) => (key === 'name' ? row.dataset.name : Number(row.dataset[key]));
   const rows = Array.from(body.querySelectorAll('.ship-row')).sort((a, b) => {
     const result = key === 'name' ? value(a).localeCompare(value(b)) : value(a) - value(b);
@@ -299,6 +302,32 @@ const sortShips = (button) => {
   body.append(...rows);
   body.querySelectorAll('.fleet-select__head > td').forEach((cell) => cell.setAttribute('aria-sort', 'none'));
   head.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+  if (persist) {
+    try {
+      localStorage.setItem(SORT_STORAGE_KEY, JSON.stringify({ key, descending }));
+    } catch (error) {
+      /* storage unavailable: the sort only lasts for this visit */
+    }
+  }
+};
+
+/** Sorts the ship rows by name, speed, cargo capacity or available amount (a second click on the same column reverses). */
+const sortShips = (button) => {
+  const head = button.closest('td');
+  const descending = head.getAttribute('aria-sort') === 'ascending';
+  applyShipSort(button.dataset.key, descending);
+};
+
+/** Restores the ship-row sort chosen in an earlier visit. */
+const restoreShipSort = () => {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(SORT_STORAGE_KEY) ?? 'null');
+  } catch (error) {
+    return;
+  }
+  if (!saved || typeof saved !== 'object' || typeof saved.key !== 'string') return;
+  applyShipSort(saved.key, Boolean(saved.descending), false);
 };
 
 /** Empties the three "resources to take along" fields. */
@@ -339,6 +368,7 @@ onPage(import.meta.url, () => {
   updateButtons();
   showFleetLinks();
   fillShips();
+  restoreShipSort();
   return () => clearVisibleInterval(timer);
 });
 

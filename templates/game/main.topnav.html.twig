@@ -81,7 +81,7 @@
         {% if entry %}{{ shell.planet_img(entry.image, entry.style, 28) }}{% else %}<span></span>{% endif %}
         <span class="pm-text"><strong>{{ entry ? entry.name : pname }}{% if entry and entry.isMoon %} <span class="muted">({{ LNG.fcm_moon }})</span>{% endif %}</strong>{% if entry %}{{ shell.status(entry) }}{% endif %}</span>
         {% if entry %}<span class="mono muted">{{ entry.galaxy }}:{{ entry.system }}:{{ entry.planet }}</span>{% endif %}
-      </button></li>
+      </button>{% if entry %}{{ shell.copy(entry.galaxy ~ ':' ~ entry.system ~ ':' ~ entry.planet) }}{% endif %}</li>
     {% endfor %}
   </ul>
 </div>

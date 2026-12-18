@@ -84,6 +84,35 @@ function init() {
 	const nomatch = root.querySelector('[data-rl-nomatch]');
 	let selected = null;
 
+	const FILTER_STORAGE_KEY = 'relics.filters';
+	const readStoredFilters = () => {
+		try {
+			const saved = JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY) ?? 'null');
+			return saved && typeof saved === 'object' ? saved : null;
+		} catch (error) {
+			return null;
+		}
+	};
+	const saveFilters = () => {
+		const saved = {};
+		root.querySelectorAll('[data-rl-filter]').forEach((s) => { saved[s.dataset.rlFilter] = s.value; });
+		if (sortBox) saved.sort = sortBox.value;
+		try {
+			localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(saved));
+		} catch (error) {
+			/* storage unavailable: the filter only lasts for this visit */
+		}
+	};
+	const restoreFilters = () => {
+		const saved = readStoredFilters();
+		if (!saved) return;
+		root.querySelectorAll('[data-rl-filter]').forEach((s) => {
+			const value = saved[s.dataset.rlFilter];
+			s.value = typeof value === 'string' ? value : '';
+		});
+		if (sortBox) sortBox.value = saved.sort === 'newest' ? 'newest' : 'rarity';
+	};
+
 	const applyFilter = () => {
 		const want = {};
 		root.querySelectorAll('[data-rl-filter]').forEach((s) => { want[s.dataset.rlFilter] = s.value; });
@@ -125,7 +154,11 @@ function init() {
 
 	if (grid) {
 		filters.hidden = false;
-		root.querySelectorAll('[data-rl-filter], [data-rl-sort]').forEach((s) => s.addEventListener('change', applyFilter));
+		restoreFilters();
+		root.querySelectorAll('[data-rl-filter], [data-rl-sort]').forEach((s) => s.addEventListener('change', () => {
+			applyFilter();
+			saveFilters();
+		}));
 		tiles.forEach((tile) => {
 			const pick = tile.querySelector('.rl-tile__pick');
 			pick.hidden = false;
