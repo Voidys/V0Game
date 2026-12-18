@@ -60,8 +60,10 @@ for entry in "$STAGE"/* "$STAGE"/.[!.]*; do
     [ -e "$entry" ] || continue
     case "$KEEP" in *" $(basename "$entry") "*) ;; *) rm -rf "$entry" ;; esac
 done
-# vendor: tests, docs and VCS metadata of packages (not needed at runtime)
-find "$STAGE/vendor" -type d \( -iname tests -o -iname test -o -iname .git -o -iname .github \) -prune -exec rm -rf {} + 2>/dev/null || true
+# vendor: test suites and VCS metadata of packages (not needed at runtime). Test folders only at the package root
+# (vendor/<vendor>/<package>/tests): deeper "Test" folders can be runtime code (twig/twig src/Node/Expression/Test).
+find "$STAGE/vendor" -mindepth 3 -maxdepth 3 -type d \( -iname tests -o -iname test \) -prune -exec rm -rf {} + 2>/dev/null || true
+find "$STAGE/vendor" -type d \( -name .git -o -name .github \) -prune -exec rm -rf {} + 2>/dev/null || true
 rm -f "$STAGE/config/game.php"
 
 echo "==> runtime directories and environment"
