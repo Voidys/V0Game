@@ -1731,3 +1731,6 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 
 ## 218. Release 1.26.19
 - `install/VERSION` 1.26.19 (tag `v1.26.19`): steps 210–217, migrations 1797542720–1797600000. Supersedes the misplaced `v1.26.18` tag, which still carried `install/VERSION` 1.26.17.
+
+## 219. Release 1.26.20 (hotfix)
+- `install/VERSION` 1.26.20: release ZIP fix only. `tools/release/build.sh` removed every `test`/`tests` folder in `vendor/`, including Twig's runtime classes in `twig/twig/src/Node/Expression/Test/` (`NullTest`, `DefinedTest`, …), so ZIP installs since 1.26.0 failed with 503 on the first template using `is null`/`is defined` (the published 1.26.19 ZIP lacks the folder). Test folders are now removed only at package roots (`vendor/<vendor>/<package>/tests`). Git/`install.sh` installs were not affected.
