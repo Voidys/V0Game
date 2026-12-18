@@ -4,6 +4,13 @@
 use App\Kernel;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 
+// keep in step with "php" in composer.json (cron jobs often still call an older PHP binary after an update)
+if (PHP_VERSION_ID < 80500) {
+    fwrite(STDERR, 'V0Game needs PHP 8.5 or newer, this command runs with PHP ' . PHP_VERSION . '. Use the PHP 8.5 binary '
+        . '(e.g. /usr/bin/php8.5 bin/console ...) for the cron job and the console.' . PHP_EOL);
+    exit(1);
+}
+
 if (!is_dir(dirname(__DIR__) . '/vendor')) {
     throw new LogicException('Dependencies are missing. Try running "composer install".');
 }

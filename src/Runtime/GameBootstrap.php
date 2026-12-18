@@ -81,6 +81,13 @@ final class GameBootstrap
             return;
         }
 
+        // first request after an update (marker of App\Kernel::dropCacheOfOtherBuild()): game caches and compiled
+        // templates of the previous release go, the version from install/VERSION is stored
+        $releaseMarker = $this->state->runtime->cachePath . '.release-changed';
+        if (is_file($releaseMarker) && @unlink($releaseMarker)) {
+            $this->maintenance()->clearCache();
+        }
+
         // the admin migration page stays reachable while migrations are pending
         $migrationPage = $this->state->runtime->mode === 'ADMIN' && in_array($this->state->request?->attributes->get('_page'), ['migrations', 'maintenance'], true);
         if (!$migrationPage && $this->maintenance()->checkDBUpgrade()) {
