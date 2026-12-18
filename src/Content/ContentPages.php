@@ -57,7 +57,7 @@ final class ContentPages
         $this->assertSlug($slug);
 
         $rows = $this->rows($slug);
-        $row = $rows[$lang] ?? $rows['en'] ?? ($rows !== [] ? reset($rows) : null);
+        $row = $rows[$lang] ?? $rows['en'] ?? array_first($rows);
         if ($row === null) {
             return $this->default($slug, $lang);
         }

@@ -26,7 +26,8 @@ class Discord
         protected \App\Game\Core\Singleton      $state,
         ?HttpClientInterface                    $httpClient = null,
     ) {
-        $this->httpClient = $httpClient ?? HttpClient::create();
+        // persistent curl share (PHP 8.5): DNS, TLS session and connection survive the request in a PHP-FPM worker
+        $this->httpClient = $httpClient ?? HttpClient::create(['extra' => ['use_persistent_connections' => true]]);
     }
 
     /** Only https://discord.com|discordapp.com (also ptb./canary.) /api/webhooks/{id}/{token} URLs, no query/fragment/port/userinfo (no SSRF via hooks). */

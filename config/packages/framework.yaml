@@ -180,6 +180,14 @@ rate_limiter:
         limit: '%app.board_reports_per_day%'
         interval: '1 day'
 
+# Outbound HTTP (Discord, web push, social login, LLM bots, update check): on PHP 8.5 curl keeps the DNS cache, TLS
+# sessions and open connections of a PHP-FPM worker across requests (persistent share handle) instead of a new handshake
+# per request. Clients built with HttpClient::create() outside the container pass the same option.
+http_client:
+    default_options:
+        extra:
+            use_persistent_connections: true
+
 when@test:
     framework:
         test: true

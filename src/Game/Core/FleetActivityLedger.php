@@ -114,7 +114,10 @@ final class FleetActivityLedger
         }
         arsort($targets);
 
-        return ['label' => (string) array_key_first($targets), 'count' => (int) reset($targets)];
+        return [
+            'label' => (string) array_key_first($targets),
+            'count' => (int) array_first($targets),
+        ];
     }
 
     /**

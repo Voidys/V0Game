@@ -17,6 +17,9 @@ use Throwable;
  */
 class HttpNotificationTransport implements NotificationTransport
 {
+    /** persistent curl share (PHP 8.5): DNS, TLS session and connection survive the request in a PHP-FPM worker */
+    private const PERSISTENT = ['extra' => ['use_persistent_connections' => true]];
+
     private ?WebPush $webPush = null;
     private ?HttpClientInterface $httpClient;
 
@@ -110,7 +113,7 @@ class HttpNotificationTransport implements NotificationTransport
     /** Starts all POSTs (the client runs them concurrently), then reads the status codes. */
     public function sendDiscordBatch(array $messages): array
     {
-        $client = $this->httpClient ??= HttpClient::create();
+        $client = $this->httpClient ??= HttpClient::create(self::PERSISTENT);
         $responses = [];
         $results = array_fill_keys(array_keys($messages), false);
         foreach ($messages as $key => $message) {
@@ -144,7 +147,7 @@ class HttpNotificationTransport implements NotificationTransport
     public function sendDiscord(string $webhookUrl, string $content): bool
     {
         try {
-            $status = ($this->httpClient ??= HttpClient::create())->request('POST', $webhookUrl, [
+            $status = ($this->httpClient ??= HttpClient::create(self::PERSISTENT))->request('POST', $webhookUrl, [
                 'max_redirects' => 0,
                 'timeout'       => 5,
                 'headers'       => ['Content-type' => 'application/json'],
@@ -172,7 +175,7 @@ class HttpNotificationTransport implements NotificationTransport
             'timeout'       => 5,
             'max_duration'  => 10,
             'max_redirects' => 0,
-        ])));
+        ] + self::PERSISTENT)));
     }
 
     /** One line in var/log/game.log per failure (sending itself never throws). */

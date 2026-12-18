@@ -44,8 +44,7 @@ trait BattleFleetHandling
 
         $currentTotalFleetState = [];
         $fleetAttack = $this->battleFleetsOf($incomingFleets, $userAttack, $currentTotalFleetState);
-        $firstFleet = reset($incomingFleets);
-        $mainAttacker = $firstFleet === false ? null : $firstFleet['owner'];
+        $mainAttacker = array_first($incomingFleets)['owner'] ?? null;
 
         $fleetDefend = $this->battleFleetsOf($this->loadHoldingFleets($attacker_id), $userDefend, $currentTotalFleetState);
 

@@ -421,7 +421,7 @@ class PlayerCharts
         if ($count < 2 || $dataSets === []) {
             return $empty;
         }
-        usort($dataSets, static fn(array $a, array $b): int => (int) (end($b['data']) ?: 0) <=> (int) (end($a['data']) ?: 0));
+        usort($dataSets, static fn(array $a, array $b): int => (int) (array_last($b['data']) ?: 0) <=> (int) (array_last($a['data']) ?: 0));
         $top = array_slice($dataSets, 0, 5);
         $indexes = $this->sampleIndexes($count, 40);
         $values = $this->previewValues($top, $indexes);

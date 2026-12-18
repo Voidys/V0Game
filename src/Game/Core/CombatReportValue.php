@@ -29,7 +29,7 @@ final class CombatReportValue
     {
         $rounds = $report['rounds'] ?? [];
         $first = $rounds[0] ?? [];
-        $last = $rounds ? $rounds[array_key_last($rounds)] : [];
+        $last = array_last($rounds) ?? [];
         $result = [
             'attacker' => [],
             'defender' => [],
@@ -57,7 +57,7 @@ final class CombatReportValue
     {
         $rounds = $report['rounds'] ?? [];
         $first = $rounds[0] ?? [];
-        $last = $rounds ? $rounds[array_key_last($rounds)] : [];
+        $last = array_last($rounds) ?? [];
         $result = [
             'attacker' => [],
             'defender' => [],

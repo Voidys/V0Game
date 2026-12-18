@@ -542,7 +542,7 @@ abstract class AbstractGameController implements GameControllerInterface, \App\C
         if (!$rows) {
             return $this->planetListCache = [];
         }
-        $first = reset($rows);
+        $first = array_first($rows);
         if (is_array($first) && array_key_exists('field_max', $first) && array_key_exists('terraformer', $first)) {
             $extra = $rows;
         } else {

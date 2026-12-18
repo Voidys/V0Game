@@ -239,7 +239,7 @@ final class Installer
             );
         }
 
-        $revision = end($migrationFileList);
+        $revision = array_last($migrationFileList);
 
         $this->assign([
             'file_revision' => $revision['fileRevision'],
@@ -288,7 +288,7 @@ final class Installer
             }
         }
         $fileList = $results;
-        $revision = end($fileList);
+        $revision = array_last($fileList);
 
         $this->assign([
             'update'   => !empty($fileList),

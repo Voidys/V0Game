@@ -71,7 +71,7 @@ final class BattleFeed extends EngagementFeature
     private function label(array $names): string
     {
         // names are stored HTML-encoded: decode before cutting (the chat client shows text with textContent)
-        $first = html_entity_decode((string) reset($names), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $first = html_entity_decode((string) array_first($names), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
         return mb_substr($first, 0, 32) . (count($names) > 1 ? ' +' . (count($names) - 1) : '');
     }

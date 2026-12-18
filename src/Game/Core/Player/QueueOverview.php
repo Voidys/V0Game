@@ -88,7 +88,7 @@ class QueueOverview
             return false;
         }
         $left = $USER['urlaubs_modus'] ? $Planet['b_building'] - $USER['urlaubs_start'] : $Planet['b_building'] - $this->state->runtime->timestamp;
-        $last = end($queue);
+        $last = array_last($queue);
 
         return [
             'id'    => $queue[0][0],

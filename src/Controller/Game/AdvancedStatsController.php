@@ -214,7 +214,7 @@ class AdvancedStatsController extends AbstractGameController
             }
         }
         arsort($expo);
-        $max = $expo === [] ? 1.0 : max(1.0, (float) reset($expo));
+        $max = $expo === [] ? 1.0 : max(1.0, (float) array_first($expo));
         $top = [];
         foreach (array_slice($expo, 0, 5, true) as $key => $value) {
             $top[] = [

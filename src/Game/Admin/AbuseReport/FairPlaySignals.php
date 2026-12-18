@@ -209,7 +209,7 @@ final class FairPlaySignals
         $best = [];
         foreach (array_keys($registered) as $giver) {
             arsort($out[$giver]);
-            $best[$giver] = [(int) array_key_first($out[$giver]), (float) reset($out[$giver])];
+            $best[$giver] = [(int) array_key_first($out[$giver]), (float) array_first($out[$giver])];
         }
         if ($best === []) {
             return [];

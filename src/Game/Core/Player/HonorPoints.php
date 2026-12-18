@@ -443,9 +443,9 @@ class HonorPoints
         $honorDataTop30 = $statsHandler->getHonorList($this->universe()->current(), $limTop30, $kind);
 
         return [
-            "top10" => end($honorDataTop10),
-            "top20" => end($honorDataTop20),
-            "top30" => end($honorDataTop30),
+            "top10" => array_last($honorDataTop10),
+            "top20" => array_last($honorDataTop20),
+            "top30" => array_last($honorDataTop30),
         ];
     }
 

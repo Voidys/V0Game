@@ -125,7 +125,7 @@ class SensitiveAccess
         }
         $parts = explode(':', $ip);
 
-        return '••••:••••:…:' . end($parts);
+        return '••••:••••:…:' . array_last($parts);
     }
 
     /** The IP of a player as shown to the viewer: raw with a live grant, masked otherwise. */

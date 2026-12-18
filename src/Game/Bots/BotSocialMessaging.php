@@ -132,7 +132,7 @@ class BotSocialMessaging
             return false;
         }
         $msgs = $bySender[$senderId];
-        $lastId = (int) end($msgs)['message_id'];
+        $lastId = (int) array_last($msgs)['message_id'];
         $ids = array_map(static fn(array $m): int => (int) $m['message_id'], $msgs);
 
         foreach ($msgs as $unused) {
