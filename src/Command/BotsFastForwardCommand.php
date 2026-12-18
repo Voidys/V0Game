@@ -102,6 +102,7 @@ final class BotsFastForwardCommand extends Command
         ];
         for ($i = 1; $i <= $steps; $i++) {
             $this->shift($universe, $step);
+            $this->engine->clockOffset = $i * $step;
             $queries = $this->db->getQueryCounter();
             $start = microtime(true);
             $bots = $this->engine->tick($universe, $limit);

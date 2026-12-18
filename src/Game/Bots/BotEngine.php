@@ -27,6 +27,12 @@ class BotEngine
     /** Seconds of one tick run after which no further bot is started. */
     private const TICK_BUDGET = 45;
 
+    /**
+     * Seconds of game time a dev simulation has already run (app:bots:fast-forward): the daily activity rhythm reads the clock this much
+     * later, so simulated days pass through every hour instead of repeating the real one. Always 0 in production.
+     */
+    public int $clockOffset = 0;
+
     public function __construct(
         private readonly Database           $db,
         private readonly ConfigRegistry     $configs,
@@ -407,7 +413,7 @@ class BotEngine
             $personality['_s']['left'] = 0;
             $offline = $this->roll($s['check_interval']) * 60;
             // the fleet is saved for the time the bot really expects to stay away (checks fail at night), not for one check interval
-            $this->fleetSaveAtLogout($bot, $s, $personality, BotSchedule::expectedOffline($s, $now, (int) $bot['created_at'], $offline, $tz));
+            $this->fleetSaveAtLogout($bot, $s, $personality, BotSchedule::expectedOffline($s, $now + $this->clockOffset, (int) $bot['created_at'], $offline, $tz));
             $this->save($bot, $skill, $personality, $this->scheduleNext($personality, $now + $offline, $now), $now);
             $this->log($userId, $universe, 'logout', 'session finished');
         } else {
@@ -733,7 +739,7 @@ class BotEngine
      */
     private function rollActive(array $s, int $now, int $createdAt, int $tzOffset = 0): bool
     {
-        return mt_rand(1, 10000) <= BotSchedule::probability($s, $now, $createdAt, $tzOffset) * 10000;
+        return mt_rand(1, 10000) <= BotSchedule::probability($s, $now + $this->clockOffset, $createdAt, $tzOffset) * 10000;
     }
 
     /**
