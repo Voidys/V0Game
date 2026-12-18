@@ -23,6 +23,7 @@ use Exception;
 use PDO;
 use PDOException;
 use PDOStatement;
+use Pdo\Mysql;
 
 /**
  * PDO wrapper of the game: table placeholders %%TABLE%% (names from Support/tables.php with the configured prefix)
@@ -103,11 +104,11 @@ class Database
             "mysql:host=" . $database['host'] . ";port=" . $database['port'] . ";dbname=" . $database['databasename'],
             $database['user'],
             $database['userpw'],
-            [PDO::MYSQL_ATTR_INIT_COMMAND => self::INIT_COMMAND],
+            [Mysql::ATTR_INIT_COMMAND => self::INIT_COMMAND],
         );
         //error behaviour
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        $db->setAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY, true);
+        $db->setAttribute(Mysql::ATTR_USE_BUFFERED_QUERY, true);
         // $db->query("set character set utf8");
         // $db->query("set names utf8");
         // $db->query("SET sql_mode = 'STRICT_ALL_TABLES'");

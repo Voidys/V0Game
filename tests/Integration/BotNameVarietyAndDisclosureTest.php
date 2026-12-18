@@ -75,7 +75,6 @@ final class BotNameVarietyAndDisclosureTest extends GameTestCase
         $prompts = [];
         $persona = $this->persona(['nope'], $prompts);
         $reflect = new \ReflectionMethod(BotPersona::class, 'freeLocalPlanetName');
-        $reflect->setAccessible(true);
         $seen = [];
         for ($i = 0; $i < 6; ++$i) {
             $name = $reflect->invoke($persona, 1, false);

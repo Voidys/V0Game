@@ -99,7 +99,7 @@ class ServerInfo
      */
     private function addPhpChecks(callable $add): void
     {
-        $add('php', version_compare(PHP_VERSION, '8.4.0', '>=') ? self::OK : self::FAIL, PHP_VERSION);
+        $add('php', version_compare(PHP_VERSION, '8.5.0', '>=') ? self::OK : self::FAIL, PHP_VERSION);
 
         $missing = array_values(array_filter(ServerInfoSystem::REQUIRED_EXTENSIONS, static fn(string $e): bool => !extension_loaded($e)));
         $add('ext_required', $missing === [] ? self::OK : self::FAIL, $missing === [] ? (string) count(ServerInfoSystem::REQUIRED_EXTENSIONS) . ' / ' . count(ServerInfoSystem::REQUIRED_EXTENSIONS) : implode(', ', $missing));

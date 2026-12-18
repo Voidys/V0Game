@@ -270,14 +270,12 @@ final class ImageProcessor
         if ($maxWidth > 0 && imagesx($image) > $maxWidth) {
             $scaled = imagescale($image, $maxWidth, -1, IMG_BICUBIC);
             if ($scaled !== false) {
-                imagedestroy($image);
                 $image = $scaled;
                 imagesavealpha($image, true);
             }
         }
 
         $ok = imagewebp($image, $target, self::QUALITY);
-        imagedestroy($image);
 
         return $ok && is_file($target) && filesize($target) > 0;
     }

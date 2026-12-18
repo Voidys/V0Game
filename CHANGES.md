@@ -1731,3 +1731,9 @@ Technical changes per step, newest last (started with the migration to PHP 8.4, 
 
 ## 218. Release 1.26.19
 - `install/VERSION` 1.26.19 (tag `v1.26.19`): steps 210–217, migrations 1797542720–1797600000. Supersedes the misplaced `v1.26.18` tag, which still carried `install/VERSION` 1.26.17.
+
+## 219. PHP 8.5 + Symfony 8.2
+- Platform: `composer.json` requires PHP ≥ 8.5 and Symfony `8.2.*` (all components 8.2.x, lock refreshed with `-W`); DDEV `php_version` 8.5 (OPcache is built into 8.5, `php8.x-opcache`/unused `imap` packages dropped, `php8.5-ds` stays); CI/release workflows on PHP 8.5; `install.sh`, installer check (`PHP ≥ 8.5`), ServerInfo and README raised to 8.5.
+- PHP 8.5 deprecations: `PDO::MYSQL_ATTR_*` → `Pdo\Mysql::ATTR_*` (`Database`), no-op `imagedestroy()` dropped (`ImageProcessor`), `ReflectionMethod::setAccessible()` dropped in a test. A deprecation crawl (all game, account, login and admin GET pages, cron, full test suite with `E_ALL` logging) found nothing else on 8.5.
+- Symfony 8.2: security routes load via `security.route_loader` (the logout-only `security.route_loader.logout` is deprecated); `config/reference.php` regenerated; the stateless-CSRF recipe file of security-csrf 8.2 was not kept (the game keeps its session token `game`). PHPStan baseline refreshed for the newer analyser.
+- Twig 3.29+ deprecation: the `link` macro of `game/main.navigation` declares defaults for its optional arguments.

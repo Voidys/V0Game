@@ -9,7 +9,7 @@ in alliances.
 [![Latest release](https://img.shields.io/github/v/release/Voidys/V0Game?label=release&color=blue)](https://github.com/Voidys/V0Game/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Voidys/V0Game/total?color=blue)](https://github.com/Voidys/V0Game/releases)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
-[![PHP 8.4](https://img.shields.io/badge/PHP-8.4-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHP 8.5](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![Symfony 8.1](https://img.shields.io/badge/Symfony-8.1-000000?logo=symfony&logoColor=white)](https://symfony.com/)
 [![PHPStan level 6](https://img.shields.io/badge/PHPStan-level%206-2a5ea7)](phpstan.dist.neon)
 [![Languages: 20](https://img.shields.io/badge/languages-20-blue)](translations/)
@@ -71,7 +71,7 @@ More in [`public/styles/resource/images/login/screens/`](public/styles/resource/
 
 ## Quick start
 
-You need **PHP 8.4** (`curl`, `ctype`, `gd`, `intl`, `mbstring`, `pdo_mysql`, `xml`, `zip`, ideally `opcache`),
+You need **PHP 8.5** (`curl`, `ctype`, `gd`, `intl`, `mbstring`, `pdo_mysql`, `xml`, `zip`; OPcache is built in, keep it enabled),
 **MySQL 8.4 or MariaDB 10.11**, a **cron job every minute** and about 1 GB of space. Cheap plans that allow cron only
 every 15 minutes are not enough.
 
@@ -103,7 +103,7 @@ then open https://v0game.ddev.site/install/. DDEV runs the cron by itself.
 | Symptom | Cause |
 | --- | --- |
 | 403 on `/install/` or every page | The domain points to the project folder instead of `public/` |
-| White page / error 500 | A missing PHP extension (`php -m`) or PHP < 8.4 for the web; see `var/log/game.log` |
+| White page / error 500 | A missing PHP extension (`php -m`) or PHP < 8.5 for the web; see `var/log/game.log` |
 | Every URL except the start page 404s | Rewriting is off: Apache `AllowOverride All` + `mod_rewrite`, nginx `try_files` |
 | Fleets never arrive, statistics stale | The cron job does not run: run it by hand and read the output; **Admin → Information** |
 | Odd pages after an update | `php bin/console cache:clear` and empty `var/game/` |
@@ -119,11 +119,11 @@ takes over with the same results.
 ### Cron job
 
 Add a job **every minute** (`* * * * *`) in the hosting panel ("Cron jobs", "Scheduled tasks") or with `crontab -e` as
-the web server user, using the PHP 8.4 binary:
+the web server user, using the PHP 8.5 binary:
 
 ```
 cd /var/www/v0game && php bin/console app:cron:run --quiet
-# panels that only take a program: /usr/bin/php8.4 /var/www/v0game/bin/console app:cron:run --quiet
+# panels that only take a program: /usr/bin/php8.5 /var/www/v0game/bin/console app:cron:run --quiet
 ```
 
 The admin home page warns while the cron has never run or is more than 5 minutes late. The cron also moves due fleets;
@@ -171,7 +171,7 @@ server {
     location / { try_files $uri /index.php$is_args$args; }
 
     location ~ ^/index\.php(/|$) {
-        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
         fastcgi_split_path_info ^(.+\.php)(/.*)$;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
@@ -264,13 +264,13 @@ The heavy pages and jobs are much faster. On small pages both games spend about 
 with about 40 % fewer queries); V0Game's extra few milliseconds there are the fixed boot of Symfony and its larger pages
 (the player card is measured as a full page; in the game it is a popup).
 
-That boot buys a current, maintained base: PHP 8.4, Symfony 8.1 and Twig with autoescaping, CSRF checks on every
+That boot buys a current, maintained base: PHP 8.5, Symfony 8.2 and Twig with autoescaping, CSRF checks on every
 state-changing request, a strict Content Security Policy, rate limits, prepared statements, static analysis (PHPStan)
 and about 1500 tests that run in CI.
 
 ## Development
 
-PHP 8.4 + Symfony 8.1, Twig templates, plain CSS and native ES modules on Turbo Drive (no build step), game core in
+PHP 8.5 + Symfony 8.2, Twig templates, plain CSS and native ES modules on Turbo Drive (no build step), game core in
 `src/Game/`. Battles run in a
 bundled Rust engine (40–110× faster, identical results) with an automatic PHP fallback. Local setup with
 [DDEV](https://ddev.readthedocs.io/):

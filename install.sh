@@ -17,7 +17,7 @@ set -euo pipefail
 
 REPO_URL="https://github.com/Voidys/V0Game.git"
 API_LATEST="https://api.github.com/repos/Voidys/V0Game/releases/latest"
-MIN_PHP="8.4.1"
+MIN_PHP="8.5.0"
 MIN_DISK_MB=900
 
 DIR="./v0game"
@@ -137,11 +137,11 @@ hint() {
         apt:git)      say "      sudo apt install git" ;;
         dnf:git)      say "      sudo dnf install git" ;;
         pacman:git)   say "      sudo pacman -S git" ;;
-        apt:php)      say "      sudo apt install php8.4-cli php8.4-mysql php8.4-intl php8.4-mbstring php8.4-gd php8.4-curl php8.4-xml php8.4-zip"
-                      say "      (PHP 8.4 is not in older Debian/Ubuntu releases; see https://deb.sury.org or https://launchpad.net/~ondrej/+archive/ubuntu/php)" ;;
-        dnf:php)      say "      sudo dnf install php-cli php-mysqlnd php-intl php-mbstring php-gd php-xml php-pdo   (PHP 8.4 via Remi: https://rpms.remirepo.net)" ;;
+        apt:php)      say "      sudo apt install php8.5-cli php8.5-mysql php8.5-intl php8.5-mbstring php8.5-gd php8.5-curl php8.5-xml php8.5-zip"
+                      say "      (PHP 8.5 is not in older Debian/Ubuntu releases; see https://deb.sury.org or https://launchpad.net/~ondrej/+archive/ubuntu/php)" ;;
+        dnf:php)      say "      sudo dnf install php-cli php-mysqlnd php-intl php-mbstring php-gd php-xml php-pdo   (PHP 8.5 via Remi: https://rpms.remirepo.net)" ;;
         pacman:php)   say "      sudo pacman -S php php-gd php-intl" ;;
-        apt:ext)      say "      sudo apt install php8.4-$2" ;;
+        apt:ext)      say "      sudo apt install php8.5-$2" ;;
         dnf:ext)      say "      sudo dnf install php-$2" ;;
         pacman:ext)   say "      enable extension=$2 in /etc/php/php.ini (pacman -S php-$2 where it is a separate package)" ;;
         *:docker)     say "      https://docs.docker.com/engine/install/" ;;

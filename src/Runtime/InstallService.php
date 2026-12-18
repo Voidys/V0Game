@@ -187,7 +187,7 @@ final class InstallService
             ];
         };
 
-        $add('PHP ≥ 8.2', version_compare(PHP_VERSION, '8.2.0', '>='), 'v' . PHP_VERSION);
+        $add('PHP ≥ 8.5', version_compare(PHP_VERSION, '8.5.0', '>='), 'v' . PHP_VERSION);
         $add('PDO MySQL', class_exists('PDO') && in_array('mysql', PDO::getAvailableDrivers(), true));
         $add('JSON', function_exists('json_encode'));
         $add('ini_set()', function_exists('ini_set'));

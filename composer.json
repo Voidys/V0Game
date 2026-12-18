@@ -23,7 +23,7 @@
         "source": "https://github.com/Voidys/V0Game"
     },
     "require": {
-        "php": ">=8.4.1",
+        "php": ">=8.5",
         "ext-filter": "*",
         "ext-gd": "*",
         "ext-mbstring": "*",
@@ -38,22 +38,22 @@
         "minishlink/web-push": "^11.0",
         "nyholm/psr7": "^1.8",
         "phpmailer/phpmailer": "^7.0",
-        "symfony/console": "8.1.*",
-        "symfony/dotenv": "8.1.*",
-        "symfony/expression-language": "8.1.*",
-        "symfony/filesystem": "8.1.*",
+        "symfony/console": "8.2.*",
+        "symfony/dotenv": "8.2.*",
+        "symfony/expression-language": "8.2.*",
+        "symfony/filesystem": "8.2.*",
         "symfony/flex": "^2",
-        "symfony/framework-bundle": "8.1.*",
-        "symfony/html-sanitizer": "8.1.*",
-        "symfony/http-client": "8.1.*",
-        "symfony/process": "8.1.*",
-        "symfony/rate-limiter": "8.1.*",
-        "symfony/runtime": "8.1.*",
-        "symfony/security-bundle": "8.1.*",
-        "symfony/security-csrf": "8.1.*",
-        "symfony/translation": "8.1.*",
-        "symfony/twig-bundle": "8.1.*",
-        "symfony/yaml": "8.1.*"
+        "symfony/framework-bundle": "8.2.*",
+        "symfony/html-sanitizer": "8.2.*",
+        "symfony/http-client": "8.2.*",
+        "symfony/process": "8.2.*",
+        "symfony/rate-limiter": "8.2.*",
+        "symfony/runtime": "8.2.*",
+        "symfony/security-bundle": "8.2.*",
+        "symfony/security-csrf": "8.2.*",
+        "symfony/translation": "8.2.*",
+        "symfony/twig-bundle": "8.2.*",
+        "symfony/yaml": "8.2.*"
     },
     "suggest": {
         "ext-openssl": "Needed to send mail through an SMTP server with TLS/SSL (PHPMailer)"
@@ -65,8 +65,8 @@
         "phpstan/phpstan-phpunit": "^2.1",
         "phpstan/phpstan-symfony": "^2.1",
         "phpunit/phpunit": "^13.4",
-        "symfony/var-dumper": "8.1.*",
-        "symfony/web-profiler-bundle": "8.1.*"
+        "symfony/var-dumper": "8.2.*",
+        "symfony/web-profiler-bundle": "8.2.*"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
@@ -95,7 +95,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "8.1.*"
+            "require": "8.2.*"
         }
     },
     "conflict": {

@@ -1,6 +1,6 @@
 {% set currentPage = (app.request.attributes.get('_page') ?: app.request.query.get('page')|default('overview'))|lower %}
 {% set currentMode = (app.request.query.get('mode')|default(''))|lower %}
-{% macro link(href, iconName, label, active, count, extra, countClass) %}
+{% macro link(href, iconName, label, active = false, count = null, extra = '', countClass = '') %}
   <a href="{{ href }}"{% if active %} aria-current="page"{% endif %}{# raw: extra is a fixed attribute string from this template #}{{ extra|default('')|raw }}>{{ icon(iconName) }}<span>{{ label }}</span>{% if count %}<span class="count{{ countClass ? ' ' ~ countClass : '' }}">{{ count }}</span>{% endif %}</a>
 {% endmacro %}
 {% macro grouplink(members, curKey, label, iconName, alert) %}
