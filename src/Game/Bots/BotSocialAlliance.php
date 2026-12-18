@@ -147,7 +147,7 @@ class BotSocialAlliance
                     (SELECT AVG(s.total_points) FROM %%USERS%% u INNER JOIN %%STATPOINTS%% s ON s.id_owner = u.id AND s.stat_type = 1 WHERE u.ally_id = a.id) AS avg_points,
                     (SELECT COUNT(*) FROM %%USERS%% u WHERE u.ally_id = a.id AND u.galaxy = :gal) AS same_gal
              FROM %%ALLIANCE%% a
-             WHERE a.ally_universe = :uni AND a.ally_request_notallow = 0 AND a.ally_members < a.ally_max_members
+             WHERE a.ally_universe = :uni AND a.ally_recruiting = 1 AND a.ally_request_notallow = 0 AND a.ally_members < a.ally_max_members
                AND a.ally_request_min_points <= :points
                AND (:humans = 1 OR a.ally_owner IN (SELECT b.user_id FROM %%BOT_PLAYERS%% b WHERE b.universe = :uni2));',
             [
@@ -354,6 +354,7 @@ class BotSocialAlliance
                 ':id' => $applyId,
                 ':a'  => $alliance['id'],
             ]);
+            $db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE user_id = :u;', [':u' => $userId]);
             $db->update('UPDATE %%USERS%% SET ally_id = :a, ally_register_time = :time, ally_rank_id = 0 WHERE id = :u;', [
                 ':a'    => $alliance['id'],
                 ':time' => time(),

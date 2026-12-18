@@ -236,7 +236,9 @@ class AllianceQuartermasterController extends AbstractGameController
     private function members(): array
     {
         return $this->db->select(
-            'SELECT `id`, `username` FROM %%USERS%% WHERE `ally_id` = :a ORDER BY `username` ASC;',
+            'SELECT u.`id`, u.`username` FROM %%USERS%% u
+             LEFT JOIN %%BOT_PLAYERS%% b ON b.`user_id` = u.`id`
+             WHERE u.`ally_id` = :a AND b.`user_id` IS NULL ORDER BY u.`username` ASC;',
             [':a' => $this->allianceData['id']],
         );
     }

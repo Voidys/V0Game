@@ -107,8 +107,8 @@ class AllianceGrowthService
         if ($this->checklist($userId, $allianceId)['complete']) {
             $already = (int) $this->db->selectSingle(
                 'SELECT COUNT(*) AS c FROM %%ALLIANCE_CONTRIBUTIONS%%
-                 WHERE `alliance_id` = :alliance AND `user_id` = :user AND `kind` = \'onboarding\';',
-                [':alliance' => $allianceId, ':user' => $userId],
+                 WHERE `user_id` = :user AND `kind` = \'onboarding\';',
+                [':user' => $userId],
                 'c',
             );
             if ($already === 0) {

@@ -536,6 +536,7 @@ class PlayerDeletion
         $db->update('UPDATE %%ALLIANCE_INVITATIONS%% SET `invited_by` = 0 WHERE `invited_by` = :userId;', $params);
         $db->update('UPDATE %%ALLIANCE_OPERATIONS%% SET `created_by` = 0 WHERE `created_by` = :userId;', $params);
         $db->update('UPDATE %%ALLIANCE_OPERATIONS%% SET `closed_by` = 0 WHERE `closed_by` = :userId;', $params);
+        $db->update('UPDATE %%ALLIANCE_AID%% SET `status` = 0, `helper_id` = 0, `helped_at` = 0 WHERE `helper_id` = :userId AND `status` = 1;', $params);
         $db->update('UPDATE %%ALLIANCE_AID%% SET `helper_id` = 0 WHERE `helper_id` = :userId;', $params);
         $db->update('UPDATE %%ALLIANCE_TREASURY_LOG%% SET `user_id` = 0 WHERE `user_id` = :userId;', $params);
         $db->update('UPDATE %%ALLIANCE_TREASURY_LOG%% SET `target_user_id` = 0 WHERE `target_user_id` = :userId;', $params);

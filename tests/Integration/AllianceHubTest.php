@@ -201,13 +201,25 @@ final class AllianceHubTest extends GameTestCase
         self::assertCount(0, $invitations->pendingFor((int) $target['id']));
         self::assertSame(AllianceInvitationService::MEMBER, $invitations->invite($alliance, (int) $owner['id'], (string) $target['username'], ''));
 
-        // decline and manager cancel
+        // decline, cooldown and manager cancel
         $alliance = $this->allianceNow((int) $alliance['id']);
         self::assertSame(AllianceInvitationService::OK, $invitations->invite($alliance, (int) $owner['id'], (string) $other['username'], ''));
         $invite = $invitations->pendingFor((int) $other['id'])[0];
         $invitations->decline((string) $invite['id'], (int) $other['id']);
         self::assertCount(0, $invitations->pendingFor((int) $other['id']));
+        self::assertSame(AllianceInvitationService::COOLDOWN, $invitations->invite($alliance, (int) $owner['id'], (string) $other['username'], ''));
         self::assertSame(AllianceInvitationService::MISSING, $invitations->accept((string) $invite['id'], (int) $other['id']));
+
+        // rights are enforced in the service and bots cannot be invited
+        $plain = $this->member($alliance);
+        self::assertSame(AllianceInvitationService::DENIED, $this->services($plain)->invitations()->invite($alliance, (int) $plain['id'], (string) $other['username'], ''));
+        $bot = $this->player();
+        $this->db->insert(
+            'INSERT INTO %%BOT_PLAYERS%% (`user_id`, `universe`, `profile_id`, `personality`, `created_at`) VALUES (:u, 1, 1, \'{}\', 1);',
+            [':u' => $bot['id']],
+        );
+        self::assertSame(AllianceInvitationService::BOT, $invitations->invite($alliance, (int) $owner['id'], (string) $bot['username'], ''));
+        $this->db->delete('DELETE FROM %%BOT_PLAYERS%% WHERE `user_id` = :u;', [':u' => $bot['id']]);
     }
 
     public function testOperationsSignupsCloseAndRenameContributions(): void
@@ -238,7 +250,28 @@ final class AllianceHubTest extends GameTestCase
 
         $other = $this->member($alliance);
         self::assertSame(AllianceOperationsService::DENIED, $ops->close($alliance, (int) $op['id'], (int) $other['id'], false, ''));
-        self::assertSame(AllianceOperationsService::OK, $ops->close($alliance, (int) $op['id'], (int) $owner['id'], false, 'Target cleared'));
+        // closing before the target time records the debrief but pays no contribution points
+        $this->db->update('UPDATE %%ALLIANCE_OPERATIONS%% SET `target_time` = :t WHERE `id` = :id;', [
+            ':t' => $now + 100, ':id' => $op['id'],
+        ]);
+        self::assertSame(AllianceOperationsService::OK, $ops->close($alliance, (int) $op['id'], (int) $owner['id'], false, 'Too early'));
+        self::assertSame(0, (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%ALLIANCE_CONTRIBUTIONS%% WHERE `alliance_id` = :a AND `kind` = \'operations\';',
+            [':a' => $alliance['id']],
+            'c',
+        ));
+        // a second operation that really took place pays the creator and participants
+        self::assertSame(AllianceOperationsService::OK, $ops->create($alliance, (int) $owner['id'], [
+            'type'        => 'strike', 'title' => 'Got through', 'note' => '', 'galaxy' => 1, 'system' => 2, 'planet' => 4,
+            'planet_type' => 1, 'target_time' => $now + 3600,
+        ]));
+        $op2 = $ops->listFor((int) $alliance['id'], (int) $owner['id'])['open'][0];
+        self::assertSame(AllianceOperationsService::OK, $ops->signup((int) $alliance['id'], (int) $op2['id'], (int) $member['id'], 'attacker', true, ''));
+        $this->db->update('UPDATE %%ALLIANCE_OPERATIONS%% SET `target_time` = :t WHERE `id` = :id;', [
+            ':t' => $now - 10, ':id' => $op2['id'],
+        ]);
+        self::assertSame(AllianceOperationsService::OK, $ops->close($alliance, (int) $op2['id'], (int) $owner['id'], false, 'Target cleared'));
+        $op = $op2;
         $closed = $ops->find((int) $alliance['id'], (int) $op['id']);
         self::assertSame(AllianceOperationsService::DONE, (int) $closed['status']);
         self::assertSame('Target cleared', $closed['debrief']);

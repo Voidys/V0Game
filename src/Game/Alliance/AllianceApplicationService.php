@@ -49,7 +49,7 @@ class AllianceApplicationService
         $order = 'a.ally_name ASC';
         if ($searchText !== '') {
             $where[] = '(a.ally_name LIKE :searchTextLike OR a.ally_tag LIKE :searchTextLike)';
-            $params[':searchTextLike'] = '%' . $searchText . '%';
+            $params[':searchTextLike'] = '%' . addcslashes($searchText, '%_\\') . '%';
             $order = '(a.ally_name = :searchTextEqual) DESC, (a.ally_tag = :searchTextEqual2) DESC, a.ally_name ASC';
             $params[':searchTextEqual'] = $searchText;
             $params[':searchTextEqual2'] = $searchText;
@@ -364,6 +364,7 @@ class AllianceApplicationService
             $this->deleteRequest($alliance, $applyID);
         } else {
             $this->deleteRequest($alliance, $applyID);
+            $db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE user_id = :user;', [':user' => $userId]);
 
             $this->addMember($alliance, $userId);
 

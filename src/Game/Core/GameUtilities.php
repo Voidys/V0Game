@@ -247,8 +247,15 @@ trait GameUtilities
     /** player notifications (Web Push, Discord): NotificationDispatcher takes database + state, not a config registry */
     protected function notifications(): \App\Game\Notifications\NotificationDispatcher
     {
-        return $this->gameUtilityInstances[\App\Game\Notifications\NotificationDispatcher::class]
-            ??= new \App\Game\Notifications\NotificationDispatcher($this->db, $this->state);
+        if (!isset($this->gameUtilityInstances[\App\Game\Notifications\NotificationDispatcher::class])) {
+            $base = $this->state->runtime->httpPath !== ''
+                ? ''
+                : (string) ($_SERVER['DEFAULT_URI'] ?? $_ENV['DEFAULT_URI'] ?? '');
+            $this->gameUtilityInstances[\App\Game\Notifications\NotificationDispatcher::class]
+                = new \App\Game\Notifications\NotificationDispatcher($this->db, $this->state, null, $base);
+        }
+
+        return $this->gameUtilityInstances[\App\Game\Notifications\NotificationDispatcher::class];
     }
 
     protected function viewHelpers(): ViewHelpers

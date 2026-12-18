@@ -63,7 +63,8 @@ class AllianceAidService
 
     /**
      * Picks a planet of the member for the delivery and creates an open request. One open (or pledged) request per
-     * member; the amount is capped relative to the member's points.
+     * member: the user row is locked inside the transaction so two parallel requests cannot both pass the check.
+     * The amount is capped relative to the member's points.
      */
     public function create(int $allianceId, int $userId, int $planetId, string $resource, int $amount, string $note): string
     {
@@ -82,30 +83,49 @@ class AllianceAidService
         }
         $now = $this->state->runtime->timestamp;
         $this->expireOld($allianceId, $now);
-        $open = (int) $this->db->selectSingle(
-            'SELECT COUNT(*) AS c FROM %%ALLIANCE_AID%% WHERE alliance_id = :a AND user_id = :u AND status IN (0, 1);',
-            [':a' => $allianceId, ':u' => $userId],
-            'c',
-        );
-        if ($open > 0) {
-            return self::EXISTS;
+        $db = $this->db;
+        $db->startTransaction();
+        try {
+            $member = $db->selectSingle(
+                'SELECT `id` FROM %%USERS%% WHERE `id` = :u AND `ally_id` = :a FOR UPDATE;',
+                [':u' => $userId, ':a' => $allianceId],
+            );
+            if (empty($member)) {
+                $db->rollback();
+
+                return self::DENIED;
+            }
+            $open = (int) $db->selectSingle(
+                'SELECT COUNT(*) AS c FROM %%ALLIANCE_AID%% WHERE alliance_id = :a AND user_id = :u AND status IN (0, 1);',
+                [':a' => $allianceId, ':u' => $userId],
+                'c',
+            );
+            if ($open > 0) {
+                $db->rollback();
+
+                return self::EXISTS;
+            }
+            $db->insert(
+                'INSERT INTO %%ALLIANCE_AID%% (`universe`, `alliance_id`, `user_id`, `planet_id`, `resource`, `amount`, `note`,
+                    `created_at`, `expires_at`)
+                 VALUES (:uni, :a, :user, :planet, :resource, :amount, :note, :now, :expires);',
+                [
+                    ':uni'      => $this->universe()->current(),
+                    ':a'        => $allianceId,
+                    ':user'     => $userId,
+                    ':planet'   => $planetId,
+                    ':resource' => $resource,
+                    ':amount'   => $amount,
+                    ':note'     => mb_substr($note, 0, 200),
+                    ':now'      => $now,
+                    ':expires'  => $now + self::EXPIRY,
+                ],
+            );
+            $db->commit();
+        } catch (\Throwable $e) {
+            $db->rollback();
+            throw $e;
         }
-        $this->db->insert(
-            'INSERT INTO %%ALLIANCE_AID%% (`universe`, `alliance_id`, `user_id`, `planet_id`, `resource`, `amount`, `note`,
-                `created_at`, `expires_at`)
-             VALUES (:uni, :a, :user, :planet, :resource, :amount, :note, :now, :expires);',
-            [
-                ':uni'      => $this->universe()->current(),
-                ':a'        => $allianceId,
-                ':user'     => $userId,
-                ':planet'   => $planetId,
-                ':resource' => $resource,
-                ':amount'   => $amount,
-                ':note'     => mb_substr($note, 0, 200),
-                ':now'      => $now,
-                ':expires'  => $now + self::EXPIRY,
-            ],
-        );
 
         return self::OK;
     }
@@ -245,7 +265,7 @@ class AllianceAidService
         );
         $helperId = (int) $row['helper_id'];
         if ($helperId > 0) {
-            (new AllianceRenownService($this->db, $this->configs, $this->state))->award($allianceId, $helperId, 'aid', 10, $now);
+            (new AllianceRenownService($this->db, $this->configs, $this->state))->awardCapped($allianceId, $helperId, 'aid', 10, 20, $now);
             (new AllianceNotifier($this->db, $this->configs, $this->state))->user(
                 $helperId,
                 NotificationDispatcher::TYPE_ALLIANCE_TEAM,
@@ -306,7 +326,7 @@ class AllianceAidService
             ],
         );
 
-        return self::OK;
+        return $this->db->rowCount() === 1 ? self::OK : self::CLOSED;
     }
 
     /** Marks expired open/pledged requests as expired. */

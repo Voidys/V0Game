@@ -68,6 +68,34 @@ class AllianceRenownService
     }
 
     /**
+     * Awards contribution points up to a rolling 24-hour cap for this member and kind (anti-farming for repeatable
+     * social actions).
+     */
+    public function awardCapped(int $allianceId, int $userId, string $kind, int $points, int $dailyCap, ?int $time = null): void
+    {
+        $points = max(0, $points);
+        if ($allianceId <= 0 || $userId <= 0 || $points === 0 || $dailyCap <= 0) {
+            return;
+        }
+        $now = $time ?? $this->state->runtime->timestamp;
+        $earned = (int) $this->db->selectSingle(
+            'SELECT COALESCE(SUM(`points`), 0) AS p FROM %%ALLIANCE_CONTRIBUTIONS%%
+             WHERE `alliance_id` = :a AND `user_id` = :u AND `kind` = :kind AND `created_at` > :since;',
+            [
+                ':a'     => $allianceId,
+                ':u'     => $userId,
+                ':kind'  => mb_substr($kind, 0, 24),
+                ':since' => $now - 86400,
+            ],
+            'p',
+        );
+        $allow = min($points, max(0, $dailyCap - $earned));
+        if ($allow > 0) {
+            $this->award($allianceId, $userId, $kind, $allow, $now);
+        }
+    }
+
+    /**
      * Renown level view of a renown amount: current level, neighborhood, progress to the next level and the next threshold.
      *
      * @return array{renown: int, level: int, next: int|null, progress: int, percent: int, maxLevel: int}

@@ -77,6 +77,7 @@ class AlliancePages
             'ally_request'       => !$hasAlliance
                 && !$hasApply
                 && $data['ally_request_notallow'] == 0
+                && (int) ($data['ally_recruiting'] ?? 1) === 1
                 && $data['ally_max_members'] > $data['ally_members'],
             'ally_request_min_points'      => $userPoints >= $data['ally_request_min_points'],
             'ally_request_min_points_info' => $LNG->format(

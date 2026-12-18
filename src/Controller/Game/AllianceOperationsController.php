@@ -181,7 +181,7 @@ class AllianceOperationsController extends AbstractGameController
     private function parseTargetTime(string $value): int
     {
         $value = trim($value);
-        if ($value === '') {
+        if ($value === '' || strlen($value) > 32) {
             return 0;
         }
         $zone = new \DateTimeZone((string) $this->state->USER['timezone']);

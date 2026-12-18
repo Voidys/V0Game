@@ -385,6 +385,10 @@ class AllianceMembershipService
             'UPDATE %%ALLIANCE_AID%% SET `status` = 3 WHERE `alliance_id` = :a AND `user_id` = :u AND `status` IN (0, 1);',
             $params,
         );
+        $db->update(
+            'UPDATE %%ALLIANCE_AID%% SET `status` = 0, `helper_id` = 0, `helped_at` = 0 WHERE `alliance_id` = :a AND `helper_id` = :u AND `status` = 1;',
+            $params,
+        );
         $db->delete(
             'DELETE r FROM %%ALLIANCE_SOS_RESPONSES%% r INNER JOIN %%ALLIANCE_SOS%% s ON s.id = r.sos_id
              WHERE r.user_id = :u AND s.alliance_id = :a;',

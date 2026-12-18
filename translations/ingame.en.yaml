@@ -3016,3 +3016,7 @@ al_planet: 'Planet'
 al_invite_note: 'Message (optional)'
 
 al_apply_planets: 'Planets'
+
+al_invite_err_bot: 'Bots cannot be invited.'
+al_invite_err_cooldown: 'That player was invited or declined shortly ago. Try again later.'
+al_invite_err_denied: 'You are not allowed to invite players.'

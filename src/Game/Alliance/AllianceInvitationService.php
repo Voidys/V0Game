@@ -34,8 +34,12 @@ class AllianceInvitationService
     public const FULL = 'full';
     public const MISSING = 'missing';
     public const SELF = 'self';
+    public const BOT = 'bot';
+    public const DENIED = 'denied';
+    public const COOLDOWN = 'cooldown';
 
     public const EXPIRES = 3 * 86400;
+    public const COOLDOWN_SECONDS = 86400;
     public const MAX_OPEN_PER_ALLIANCE = 20;
     public const MAX_PENDING_PER_USER = 3;
 
@@ -96,8 +100,9 @@ class AllianceInvitationService
     }
 
     /**
-     * Invites a player by username. The target must exist in this universe, not be in an alliance and have no open
-     * application; the alliance must be recruiting and have a free seat. Sends an in-game message + notification.
+     * Invites a player by username. The target must exist in this universe, not be a bot, not be in an alliance and
+     * have no open application; the alliance must be recruiting and have a free seat; the inviter needs the
+     * SEEAPPLY + MANAGEAPPLY rights (or be the leader). Sends an in-game message + notification.
      *
      * @param array<string, mixed> $alliance
      */
@@ -105,20 +110,35 @@ class AllianceInvitationService
     {
         $username = trim(html_entity_decode($username, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $message = trim($message);
-        if ($username === '') {
+        if ($username === '' || strlen($username) > 64) {
             return self::NOT_FOUND;
         }
-        if ((int) $alliance['ally_recruiting'] !== 1 || (int) $alliance['ally_members'] >= (int) $alliance['ally_max_members']) {
+        $inviter = $this->db->selectSingle(
+            'SELECT a.`ally_owner`, r.`SEEAPPLY`, r.`MANAGEAPPLY` FROM %%USERS%% u
+             INNER JOIN %%ALLIANCE%% a ON a.`id` = u.`ally_id`
+             LEFT JOIN %%ALLIANCE_RANK%% r ON r.`rankID` = u.`ally_rank_id` AND r.`allianceID` = u.`ally_id`
+             WHERE u.`id` = :id AND u.`ally_id` = :a;',
+            [':id' => $inviterId, ':a' => $alliance['id']],
+        );
+        if (empty($inviter) || ((int) $inviter['ally_owner'] !== $inviterId
+            && ((int) ($inviter['SEEAPPLY'] ?? 0) !== 1 || (int) ($inviter['MANAGEAPPLY'] ?? 0) !== 1))) {
+            return self::DENIED;
+        }
+        if ((int) ($alliance['ally_recruiting'] ?? 1) !== 1 || (int) $alliance['ally_members'] >= (int) $alliance['ally_max_members']) {
             return (int) $alliance['ally_members'] >= (int) $alliance['ally_max_members'] ? self::FULL : self::CLOSED;
         }
         $target = $this->db->selectSingle(
-            'SELECT u.id, u.username, u.ally_id, us.lang FROM %%USERS%% u
+            'SELECT u.id, u.username, u.ally_id, us.lang, b.user_id AS bot FROM %%USERS%% u
              LEFT JOIN %%USERS_SETTINGS%% us ON us.user_id = u.id
+             LEFT JOIN %%BOT_PLAYERS%% b ON b.user_id = u.id
              WHERE u.username = :name AND u.universe = :universe;',
             [':name' => $username, ':universe' => $this->universe()->current()],
         );
         if (empty($target)) {
             return self::NOT_FOUND;
+        }
+        if (!empty($target['bot'])) {
+            return self::BOT;
         }
         $targetId = (int) $target['id'];
         if ($targetId === $inviterId) {
@@ -135,11 +155,18 @@ class AllianceInvitationService
             'SELECT id, expires_at FROM %%ALLIANCE_INVITATIONS%% WHERE alliance_id = :alliance AND user_id = :user;',
             [':alliance' => $alliance['id'], ':user' => $targetId],
         );
-        if ($existing && (int) $existing['expires_at'] > $now) {
-            return self::ALREADY;
-        }
         if ($existing) {
-            $this->db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE id = :id;', [':id' => $existing['id']]);
+            $existingExpires = (int) $existing['expires_at'];
+            if ($existingExpires > $now) {
+                return self::ALREADY;
+            }
+            if ($existingExpires > $now - self::COOLDOWN_SECONDS) {
+                return self::COOLDOWN;
+            }
+            $this->db->delete(
+                'DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE id = :id AND expires_at = :expires;',
+                [':id' => $existing['id'], ':expires' => $existingExpires],
+            );
         }
         $openAlliance = (int) $this->db->selectSingle(
             'SELECT COUNT(*) AS c FROM %%ALLIANCE_INVITATIONS%% WHERE alliance_id = :alliance AND expires_at > :now;',
@@ -158,7 +185,7 @@ class AllianceInvitationService
             return self::LIMIT;
         }
         $this->db->insert(
-            'INSERT INTO %%ALLIANCE_INVITATIONS%% (`universe`, `alliance_id`, `user_id`, `invited_by`, `message`, `created_at`, `expires_at`)
+            'INSERT IGNORE INTO %%ALLIANCE_INVITATIONS%% (`universe`, `alliance_id`, `user_id`, `invited_by`, `message`, `created_at`, `expires_at`)
              VALUES (:universe, :alliance, :user, :inviter, :message, :now, :expires);',
             [
                 ':universe' => $this->universe()->current(),
@@ -170,78 +197,106 @@ class AllianceInvitationService
                 ':expires'  => $now + self::EXPIRES,
             ],
         );
+        if ($this->db->rowCount() !== 1) {
+            return self::ALREADY;
+        }
         $this->notifyInvitee($target, $alliance, $inviterId, $message, $now);
 
         return self::OK;
     }
 
     /**
-     * Accepts an invitation: inside a transaction the invitee must still be alliance-less, the alliance must still
-     * have room; the player joins as rank-less member and all other open invitations/applications of him are dropped.
-     *
-     * @return string result code; on OK, the alliance label is in label()
+     * Accepts an invitation: inside a transaction the invitation, invitee, alliance and member count are locked; the
+     * invitee must still be alliance-less and the alliance must still have room; the player joins as rank-less
+     * member and all other open invitations/applications of him (and his other invitations) are dropped.
      */
     public function accept(string $invitationId, int $userId): string
     {
-        $invitation = $this->find($invitationId, $userId);
-        if ($invitation === null) {
-            return self::MISSING;
-        }
-        $alliance = $this->repository->find((int) $invitation['alliance_id']);
-        if ($alliance === null) {
-            return self::MISSING;
-        }
         $db = $this->db;
-        $db->startTransaction();
-        $current = $db->selectSingle('SELECT ally_id FROM %%USERS%% WHERE id = :u FOR UPDATE;', [':u' => $userId], 'ally_id');
-        if ((int) $current !== 0) {
-            $db->rollback();
-
-            return self::MEMBER;
-        }
-        $members = (int) $db->selectSingle('SELECT COUNT(*) AS c FROM %%USERS%% WHERE ally_id = :a FOR UPDATE;', [':a' => $alliance['id']], 'c');
-        if ($members >= (int) $alliance['ally_max_members']) {
-            $db->rollback();
-
-            return self::FULL;
-        }
         $now = $this->state->runtime->timestamp;
-        $db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE user_id = :u;', [':u' => $userId]);
-        $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE userID = :u;', [':u' => $userId]);
-        $db->update(
-            'UPDATE %%USERS%% SET ally_id = :a, ally_register_time = :now, ally_rank_id = 0 WHERE id = :u;',
-            [':a' => $alliance['id'], ':now' => $now, ':u' => $userId],
-        );
-        $db->update(
-            'UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :u AND stat_type = 1;',
-            [':a' => $alliance['id'], ':u' => $userId],
-        );
-        $db->update(
-            'UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :a;',
-            [':a' => $alliance['id']],
-        );
-        $db->commit();
-        $this->state->USER['ally_id'] = $alliance['id'];
+        $db->startTransaction();
+        try {
+            $invitation = $db->selectSingle(
+                'SELECT * FROM %%ALLIANCE_INVITATIONS%% WHERE id = :id AND user_id = :user AND expires_at > :now FOR UPDATE;',
+                [':id' => $invitationId, ':user' => $userId, ':now' => $now],
+            );
+            if (empty($invitation)) {
+                $db->rollback();
+
+                return self::MISSING;
+            }
+            $current = (int) $db->selectSingle('SELECT ally_id FROM %%USERS%% WHERE id = :u FOR UPDATE;', [':u' => $userId], 'ally_id');
+            if ($current !== 0) {
+                $db->rollback();
+
+                return self::MEMBER;
+            }
+            $alliance = $db->selectSingle('SELECT * FROM %%ALLIANCE%% WHERE id = :a FOR UPDATE;', [':a' => $invitation['alliance_id']]);
+            if (empty($alliance)) {
+                $db->rollback();
+
+                return self::MISSING;
+            }
+            $members = (int) $db->selectSingle(
+                'SELECT COUNT(*) AS c FROM %%USERS%% WHERE ally_id = :a FOR UPDATE;',
+                [':a' => $alliance['id']],
+                'c',
+            );
+            if ($members >= (int) $alliance['ally_max_members']) {
+                $db->rollback();
+
+                return self::FULL;
+            }
+            $db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE user_id = :u;', [':u' => $userId]);
+            $db->delete('DELETE FROM %%ALLIANCE_REQUEST%% WHERE userID = :u;', [':u' => $userId]);
+            $db->update(
+                'UPDATE %%USERS%% SET ally_id = :a, ally_register_time = :now, ally_rank_id = 0 WHERE id = :u;',
+                [':a' => $alliance['id'], ':now' => $now, ':u' => $userId],
+            );
+            $db->update(
+                'UPDATE %%STATPOINTS%% SET id_ally = :a WHERE id_owner = :u AND stat_type = 1;',
+                [':a' => $alliance['id'], ':u' => $userId],
+            );
+            $db->update(
+                'UPDATE %%ALLIANCE%% SET ally_members = ally_members + 1 WHERE id = :a;',
+                [':a' => $alliance['id']],
+            );
+            $db->commit();
+        } catch (\Throwable $e) {
+            $db->rollback();
+            throw $e;
+        }
+        $this->state->USER['ally_id'] = (int) $alliance['id'];
         $this->state->USER['ally_register_time'] = $now;
 
         return self::OK;
     }
 
-    /** Declines (deletes) an invitation of the acting player. */
+    /** Declines an invitation of the acting player: closes the row for the sender cooldown instead of deleting it. */
     public function decline(string $invitationId, int $userId): void
     {
-        $this->db->delete(
-            'DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE id = :id AND user_id = :user;',
-            [':id' => $invitationId, ':user' => $userId],
+        $this->db->update(
+            'UPDATE %%ALLIANCE_INVITATIONS%% SET `expires_at` = :now WHERE id = :id AND user_id = :user AND expires_at > :now2;',
+            [
+                ':now'  => $this->state->runtime->timestamp,
+                ':now2' => $this->state->runtime->timestamp,
+                ':id'   => $invitationId,
+                ':user' => $userId,
+            ],
         );
     }
 
-    /** A manager cancels an open invitation of his alliance. */
+    /** A manager cancels an open invitation of his alliance (also starts the target's cooldown). */
     public function cancel(int $allianceId, string $invitationId): void
     {
-        $this->db->delete(
-            'DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE id = :id AND alliance_id = :alliance;',
-            [':id' => $invitationId, ':alliance' => $allianceId],
+        $this->db->update(
+            'UPDATE %%ALLIANCE_INVITATIONS%% SET `expires_at` = :now WHERE id = :id AND alliance_id = :alliance AND expires_at > :now2;',
+            [
+                ':now'      => $this->state->runtime->timestamp,
+                ':now2'     => $this->state->runtime->timestamp,
+                ':id'       => $invitationId,
+                ':alliance' => $allianceId,
+            ],
         );
     }
 
@@ -253,17 +308,6 @@ class AllianceInvitationService
     public static function label(array $alliance): string
     {
         return (string) $alliance['ally_name'] . ' [' . (string) $alliance['ally_tag'] . ']';
-    }
-
-    /** @return array<string, mixed>|null an unexpired invitation of this user */
-    private function find(string $invitationId, int $userId): ?array
-    {
-        $row = $this->db->selectSingle(
-            'SELECT * FROM %%ALLIANCE_INVITATIONS%% WHERE id = :id AND user_id = :user AND expires_at > :now;',
-            [':id' => $invitationId, ':user' => $userId, ':now' => $this->state->runtime->timestamp],
-        );
-
-        return $row ?: null;
     }
 
     /**
@@ -301,24 +345,28 @@ class AllianceInvitationService
         );
     }
 
-    /** Removes expired invitations of the player and the whole table when the cron calls cleanup(). */
+    /**
+     * Removes rows whose cooldown has passed (at least one day after expiry or decline/cancel). Called with a user id
+     * for the entry page and without one by the cron job.
+     */
     public function cleanup(?int $userId = null): void
     {
-        $now = $this->state->runtime->timestamp;
+        $cutoff = $this->state->runtime->timestamp - self::COOLDOWN_SECONDS;
         if ($userId !== null) {
-            $this->db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE user_id = :user AND expires_at <= :now;', [
-                ':user' => $userId, ':now' => $now,
+            $this->db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE user_id = :user AND expires_at <= :cutoff;', [
+                ':user' => $userId, ':cutoff' => $cutoff,
             ]);
 
             return;
         }
-        $this->db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE expires_at <= :now;', [':now' => $now]);
+        $this->db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE expires_at <= :cutoff;', [':cutoff' => $cutoff]);
     }
 
+    /** Removes old invitation rows of an alliance after their cooldown has passed. */
     private function cleanupForAlliance(int $allianceId): void
     {
-        $this->db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE alliance_id = :alliance AND expires_at <= :now;', [
-            ':alliance' => $allianceId, ':now' => $this->state->runtime->timestamp,
+        $this->db->delete('DELETE FROM %%ALLIANCE_INVITATIONS%% WHERE alliance_id = :alliance AND expires_at <= :cutoff;', [
+            ':alliance' => $allianceId, ':cutoff' => $this->state->runtime->timestamp - self::COOLDOWN_SECONDS,
         ]);
     }
 }

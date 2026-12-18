@@ -79,8 +79,9 @@ class AllianceTreasuryService
     }
 
     /**
-     * Donates resources from one of the member's planets into the treasury: brings the planet up to date, checks the
-     * stock, moves the resources and writes the ledger + contribution points (1 per 100k value, capped at 50).
+     * Donates resources from one of the member's planets into the treasury: locks the alliance and the planet row,
+     * brings the planet up to date, checks the stock, moves the resources and writes the ledger + contribution
+     * points (1 per 100k value, capped at 50). Tiny transfers below 1,000 value are refused (ledger spam).
      *
      * @param array<string, mixed> $amounts metal, crystal, deuterium amounts (floats from the form are clamped)
      */
@@ -90,21 +91,30 @@ class AllianceTreasuryService
             return self::DISABLED;
         }
         $amounts = $this->cleanAmounts($amounts);
-        if ($amounts['metal'] + $amounts['crystal'] + $amounts['deuterium'] <= 0) {
+        $value = $amounts['metal'] + $amounts['crystal'] + $amounts['deuterium'] * 2;
+        if ($value < 1000) {
             return self::INVALID;
-        }
-        $planet = $this->db->selectSingle(
-            'SELECT * FROM %%PLANETS%% WHERE id = :p AND id_owner = :u AND universe = :uni AND destruyed = 0;',
-            [':p' => $planetId, ':u' => $userId, ':uni' => $this->universe()->current()],
-        );
-        if (empty($planet)) {
-            return self::NO_PLANET;
         }
         $db = $this->db;
         $db->startTransaction();
         try {
-            [$user, $planet] = $this->resourceUpdate()->CalcResource($this->state->USER, $planet, true);
-            if ((float) $planet['metal'] < $amounts['metal'] || (float) $planet['crystal'] < $amounts['crystal'] || (float) $planet['deuterium'] < $amounts['deuterium']) {
+            if (empty($db->selectSingle('SELECT `id` FROM %%ALLIANCE%% WHERE `id` = :a FOR UPDATE;', [':a' => $allianceId]))) {
+                $db->rollback();
+
+                return self::MISSING;
+            }
+            $planet = $db->selectSingle(
+                'SELECT * FROM %%PLANETS%% WHERE id = :p AND id_owner = :u AND universe = :uni AND destruyed = 0 FOR UPDATE;',
+                [':p' => $planetId, ':u' => $userId, ':uni' => $this->universe()->current()],
+            );
+            if (empty($planet)) {
+                $db->rollback();
+
+                return self::NO_PLANET;
+            }
+            [, $planet] = $this->resourceUpdate()->CalcResource($this->state->USER, $planet, true);
+            if ((float) $planet['metal'] < $amounts['metal'] || (float) $planet['crystal'] < $amounts['crystal']
+                || (float) $planet['deuterium'] < $amounts['deuterium']) {
                 $db->rollback();
 
                 return self::INSUFFICIENT;
@@ -123,7 +133,7 @@ class AllianceTreasuryService
             $this->changeWallet($allianceId, $amounts['metal'], $amounts['crystal'], $amounts['deuterium']);
             $now = $this->state->runtime->timestamp;
             $this->log($allianceId, $userId, 'donation', 0, $amounts['metal'], $amounts['crystal'], $amounts['deuterium'], '', $now);
-            $points = min(50, (int) floor(($amounts['metal'] + $amounts['crystal'] + $amounts['deuterium'] * 2) / 100000));
+            $points = min(50, (int) floor($value / 100000));
             if ($points > 0) {
                 (new AllianceRenownService($this->db, $this->configs, $this->state))->award($allianceId, $userId, 'donation', $points, $now);
             }
@@ -235,7 +245,9 @@ class AllianceTreasuryService
 
     /**
      * Emergency relief: a leader sends a capped resource package from the treasury to a member's home planet (once per
-     * member per 24 h; the package cap is doubled by the quartermaster project). Returns result codes.
+     * member per 24 h; the package cap is doubled by the quartermaster project). The alliance, member and target
+     * planet rows are locked, the daily limit is re-checked inside the transaction and the resources are credited
+     * before the commit. Returns result codes.
      *
      * @param array<string, mixed> $amounts metal, crystal, deuterium amounts
      */
@@ -245,43 +257,60 @@ class AllianceTreasuryService
             return self::DISABLED;
         }
         $amounts = $this->cleanAmounts($amounts);
-        $total = $amounts['metal'] + $amounts['crystal'] + $amounts['deuterium'];
-        if ($total <= 0) {
+        if ($amounts['metal'] + $amounts['crystal'] + $amounts['deuterium'] <= 0) {
             return self::INVALID;
         }
         $cap = $this->hasProject($allianceId, 'quartermaster') ? self::RELIEF_QUARTERMASTER : self::RELIEF_BASE;
         if ($amounts['metal'] > $cap || $amounts['crystal'] > $cap || $amounts['deuterium'] > $cap) {
             return self::LIMIT;
         }
-        $member = $this->db->selectSingle(
-            'SELECT u.id, u.username, u.universe FROM %%USERS%% u WHERE u.id = :u AND u.ally_id = :a;',
-            [':u' => $memberUserId, ':a' => $allianceId],
-        );
-        if (empty($member)) {
-            return self::MISSING;
-        }
-        $now = $this->state->runtime->timestamp;
-        $recent = (int) $this->db->selectSingle(
-            'SELECT COUNT(*) AS c FROM %%ALLIANCE_TREASURY_LOG%%
-             WHERE alliance_id = :a AND kind = \'relief\' AND target_user_id = :u AND created_at > :since;',
-            [':a' => $allianceId, ':u' => $memberUserId, ':since' => $now - self::RELIEF_COOLDOWN],
-            'c',
-        );
-        if ($recent > 0) {
-            return self::LIMIT;
-        }
-        $planet = $this->db->selectSingle(
-            'SELECT id FROM %%PLANETS%% WHERE id_owner = :u AND planet_type = 1 AND universe = :uni AND destruyed = 0 ORDER BY id ASC LIMIT 1;',
-            [':u' => $memberUserId, ':uni' => (int) $member['universe']],
-        );
-        if (empty($planet)) {
-            return self::NO_PLANET;
-        }
         $db = $this->db;
+        $now = $this->state->runtime->timestamp;
         $db->startTransaction();
         try {
-            $row = $db->selectSingle('SELECT `ally_treasury_metal`, `ally_treasury_crystal`, `ally_treasury_deuterium` FROM %%ALLIANCE%% WHERE id = :a FOR UPDATE;', [':a' => $allianceId]);
-            if (empty($row) || (int) $row['ally_treasury_metal'] < $amounts['metal']
+            $row = $db->selectSingle('SELECT * FROM %%ALLIANCE%% WHERE id = :a FOR UPDATE;', [':a' => $allianceId]);
+            if (empty($row)) {
+                $db->rollback();
+
+                return self::MISSING;
+            }
+            $member = $db->selectSingle(
+                'SELECT u.`id`, u.`universe` FROM %%USERS%% u
+                 LEFT JOIN %%BOT_PLAYERS%% b ON b.`user_id` = u.`id`
+                 WHERE u.`id` = :u AND u.`ally_id` = :a AND b.`user_id` IS NULL FOR UPDATE;',
+                [':u' => $memberUserId, ':a' => $allianceId],
+            );
+            if (empty($member)) {
+                $db->rollback();
+
+                return self::MISSING;
+            }
+            $recent = (int) $db->selectSingle(
+                'SELECT COUNT(*) AS c FROM %%ALLIANCE_TREASURY_LOG%%
+                 WHERE alliance_id = :a AND kind = \'relief\' AND target_user_id = :u AND created_at > :since;',
+                [
+                    ':a'     => $allianceId,
+                    ':u'     => $memberUserId,
+                    ':since' => $now - self::RELIEF_COOLDOWN,
+                ],
+                'c',
+            );
+            if ($recent > 0) {
+                $db->rollback();
+
+                return self::LIMIT;
+            }
+            $planet = $db->selectSingle(
+                'SELECT `id` FROM %%PLANETS%% WHERE `id_owner` = :u AND `planet_type` = 1 AND `universe` = :uni AND `destruyed` = 0
+                 ORDER BY `id` ASC LIMIT 1 FOR UPDATE;',
+                [':u' => $memberUserId, ':uni' => (int) $member['universe']],
+            );
+            if (empty($planet)) {
+                $db->rollback();
+
+                return self::NO_PLANET;
+            }
+            if ((int) $row['ally_treasury_metal'] < $amounts['metal']
                 || (int) $row['ally_treasury_crystal'] < $amounts['crystal']
                 || (int) $row['ally_treasury_deuterium'] < $amounts['deuterium']) {
                 $db->rollback();
@@ -290,16 +319,16 @@ class AllianceTreasuryService
             }
             $this->changeWallet($allianceId, -$amounts['metal'], -$amounts['crystal'], -$amounts['deuterium']);
             $this->log($allianceId, $staffUserId, 'relief', $memberUserId, -$amounts['metal'], -$amounts['crystal'], -$amounts['deuterium'], '', $now);
+            $this->resourceUpdate()->addResources((int) $planet['id'], [
+                RESOURCE_METAL   => $amounts['metal'],
+                RESOURCE_CRYSTAL => $amounts['crystal'],
+                RESOURCE_DEUT    => $amounts['deuterium'],
+            ]);
             $db->commit();
         } catch (\Throwable $e) {
             $db->rollback();
             throw $e;
         }
-        $this->resourceUpdate()->addResources((int) $planet['id'], [
-            RESOURCE_METAL   => $amounts['metal'],
-            RESOURCE_CRYSTAL => $amounts['crystal'],
-            RESOURCE_DEUT    => $amounts['deuterium'],
-        ]);
         (new AllianceNotifier($this->db, $this->configs, $this->state))->user(
             $memberUserId,
             NotificationDispatcher::TYPE_ALLIANCE_TEAM,
@@ -385,9 +414,23 @@ class AllianceTreasuryService
     private function cleanAmounts(array $amounts): array
     {
         return [
-            'metal'     => max(0, (int) floor((float) ($amounts['metal'] ?? 0))),
-            'crystal'   => max(0, (int) floor((float) ($amounts['crystal'] ?? 0))),
-            'deuterium' => max(0, (int) floor((float) ($amounts['deuterium'] ?? 0))),
+            'metal'     => self::clampAmount($amounts['metal'] ?? 0),
+            'crystal'   => self::clampAmount($amounts['crystal'] ?? 0),
+            'deuterium' => self::clampAmount($amounts['deuterium'] ?? 0),
         ];
+    }
+
+    /** Clamps one posted resource amount to a finite, non-negative integer (bounded to 1e15 to avoid overflow). */
+    private static function clampAmount(mixed $value): int
+    {
+        if (!is_numeric($value)) {
+            return 0;
+        }
+        $amount = (float) $value;
+        if (!is_finite($amount) || $amount <= 0) {
+            return 0;
+        }
+
+        return $amount >= 1.0e15 ? 1_000_000_000_000_000 : (int) floor($amount);
     }
 }

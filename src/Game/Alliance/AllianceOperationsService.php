@@ -92,29 +92,40 @@ class AllianceOperationsService
         if ($targetTime < $now + 30 || $targetTime > $now + self::MAX_FUTURE) {
             return self::INVALID;
         }
-        if ($this->activeCount((int) $alliance['id']) >= $this->maxActive((int) $alliance['id'])) {
-            return self::FULL;
+        $db = $this->db;
+        $db->startTransaction();
+        try {
+            $db->selectSingle('SELECT `id` FROM %%ALLIANCE%% WHERE `id` = :a FOR UPDATE;', [':a' => (int) $alliance['id']]);
+            if ($this->activeCount((int) $alliance['id']) >= $this->maxActive((int) $alliance['id'])) {
+                $db->rollback();
+
+                return self::FULL;
+            }
+            $db->insert(
+                'INSERT INTO %%ALLIANCE_OPERATIONS%% (`universe`, `alliance_id`, `created_by`, `type`, `title`, `note`, `galaxy`,
+                    `system`, `planet`, `planet_type`, `target_time`, `created_at`, `updated_at`)
+                 VALUES (:universe, :alliance, :user, :type, :title, :note, :g, :s, :p, :pt, :time, :now, :now2);',
+                [
+                    ':universe' => (int) ($alliance['ally_universe'] ?? $this->universe()->current()),
+                    ':alliance' => (int) $alliance['id'],
+                    ':user'     => $userId,
+                    ':type'     => $type,
+                    ':title'    => (string) $data['title'],
+                    ':note'     => (string) $data['note'],
+                    ':g'        => $galaxy,
+                    ':s'        => $system,
+                    ':p'        => $planet,
+                    ':pt'       => $planetType,
+                    ':time'     => $targetTime,
+                    ':now'      => $now,
+                    ':now2'     => $now,
+                ],
+            );
+            $db->commit();
+        } catch (\Throwable $e) {
+            $db->rollback();
+            throw $e;
         }
-        $this->db->insert(
-            'INSERT INTO %%ALLIANCE_OPERATIONS%% (`universe`, `alliance_id`, `created_by`, `type`, `title`, `note`, `galaxy`,
-                `system`, `planet`, `planet_type`, `target_time`, `created_at`, `updated_at`)
-             VALUES (:universe, :alliance, :user, :type, :title, :note, :g, :s, :p, :pt, :time, :now, :now2);',
-            [
-                ':universe' => (int) ($alliance['ally_universe'] ?? $this->universe()->current()),
-                ':alliance' => (int) $alliance['id'],
-                ':user'     => $userId,
-                ':type'     => $type,
-                ':title'    => (string) $data['title'],
-                ':note'     => (string) $data['note'],
-                ':g'        => $galaxy,
-                ':s'        => $system,
-                ':p'        => $planet,
-                ':pt'       => $planetType,
-                ':time'     => $targetTime,
-                ':now'      => $now,
-                ':now2'     => $now,
-            ],
-        );
         $label = '[' . $alliance['ally_tag'] . '] ' . $alliance['ally_name'];
         $this->notifier()->alliance(
             (int) $alliance['id'],
@@ -247,8 +258,58 @@ class AllianceOperationsService
     }
 
     /**
-     * Closes an operation (creator or a member with the ADMIN right): records the debrief and awards contribution
-     * points to the creator and every participant (10 / 5 points).
+     * Awards contribution points for a completed operation: only when its target time has passed and at least one
+     * other current member signed up (prevents farming by creating and closing empty operations immediately).
+     *
+     * @param array<string, mixed> $alliance
+     * @param array<string, mixed> $operation
+     */
+    private function rewardParticipants(array $alliance, array $operation, int $operationId, int $now): void
+    {
+        if ((int) $operation['target_time'] > $now) {
+            return;
+        }
+        $participants = $this->db->select(
+            'SELECT s.`user_id` FROM %%ALLIANCE_OPERATION_SIGNUPS%% s
+             INNER JOIN %%USERS%% u ON u.`id` = s.`user_id` AND u.`ally_id` = :ally
+             WHERE s.`operation_id` = :op AND s.`user_id` != :creator;',
+            [
+                ':ally'    => (int) $alliance['id'],
+                ':op'      => $operationId,
+                ':creator' => (int) $operation['created_by'],
+            ],
+        );
+        if ($participants === []) {
+            return;
+        }
+        $renown = $this->renown();
+        $notified = [];
+        $creatorIsMember = (int) $this->db->selectSingle(
+            'SELECT COUNT(*) AS c FROM %%USERS%% WHERE `id` = :u AND `ally_id` = :a;',
+            [':u' => (int) $operation['created_by'], ':a' => (int) $alliance['id']],
+            'c',
+        ) > 0;
+        if ($creatorIsMember) {
+            $renown->awardCapped((int) $alliance['id'], (int) $operation['created_by'], 'operations', 10, 30, $now);
+        }
+        foreach ($participants as $participant) {
+            $uid = (int) $participant['user_id'];
+            $renown->awardCapped((int) $alliance['id'], $uid, 'operations', 5, 20, $now);
+            $notified[] = $uid;
+        }
+        $this->notifier()->users(
+            $notified,
+            NotificationDispatcher::TYPE_ALLIANCE_OPS,
+            'al_op_done_subject',
+            'al_op_done_body',
+            [(string) $operation['title']],
+            'game/alliance/operations',
+        );
+    }
+
+    /**
+     * Closes an operation (creator or a member with the ADMIN right): records the debrief and, when the target time has
+     * passed with at least one other participant, awards contribution points (creator 10, participants 5).
      *
      * @param array<string, mixed> $alliance
      */
@@ -278,31 +339,10 @@ class AllianceOperationsService
                 ':a'      => (int) $alliance['id'],
             ],
         );
-        $participants = $this->db->select(
-            'SELECT `user_id` FROM %%ALLIANCE_OPERATION_SIGNUPS%% WHERE `operation_id` = :op;',
-            [':op' => $operationId],
-        );
-        $renown = $this->renown();
-        $notified = [];
-        $renown->award((int) $alliance['id'], (int) $operation['created_by'], 'operations', 10, $now);
-        foreach ($participants as $participant) {
-            $uid = (int) $participant['user_id'];
-            if ($uid === (int) $operation['created_by']) {
-                continue;
-            }
-            $renown->award((int) $alliance['id'], $uid, 'operations', 5, $now);
-            $notified[] = $uid;
+        if ($this->db->rowCount() !== 1) {
+            return self::CLOSED;
         }
-        if ($notified !== []) {
-            $this->notifier()->users(
-                $notified,
-                NotificationDispatcher::TYPE_ALLIANCE_OPS,
-                'al_op_done_subject',
-                'al_op_done_body',
-                [(string) $operation['title']],
-                'game/alliance/operations',
-            );
-        }
+        $this->rewardParticipants($alliance, $operation, $operationId, $now);
 
         return self::OK;
     }

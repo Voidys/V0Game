@@ -230,6 +230,8 @@ class AllianceSettingsService
     /** encoded request text cut to what fits into $length characters once encoded again, cut on the decoded text */
     private static function fitEncoded(string $encoded, int $length): string
     {
+        // bound the work for a huge posted text before decoding (entities need at most 6 characters)
+        $encoded = mb_substr($encoded, 0, $length * 6);
         $text = html_entity_decode($encoded, ENT_QUOTES | ENT_HTML5, 'UTF-8');
         do {
             $result = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');

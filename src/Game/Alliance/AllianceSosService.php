@@ -45,6 +45,10 @@ class AllianceSosService
      */
     public function raise(int $allianceId, int $userId, int $planetId = 0): string
     {
+        $allyId = (int) $this->db->selectSingle('SELECT `ally_id` FROM %%USERS%% WHERE `id` = :u;', [':u' => $userId], 'ally_id');
+        if ($allyId !== $allianceId) {
+            return self::MISSING;
+        }
         $now = $this->state->runtime->timestamp;
         $attack = $this->incomingAttack($userId, $planetId, $now);
         if ($attack === null) {
@@ -132,7 +136,7 @@ class AllianceSosService
             ]);
         } else {
             $this->db->insert(
-                'INSERT INTO %%ALLIANCE_SOS_RESPONSES%% (`sos_id`, `user_id`, `created_at`) VALUES (:s, :u, :now);',
+                'INSERT IGNORE INTO %%ALLIANCE_SOS_RESPONSES%% (`sos_id`, `user_id`, `created_at`) VALUES (:s, :u, :now);',
                 [':s' => $sosId, ':u' => $userId, ':now' => $now],
             );
         }
