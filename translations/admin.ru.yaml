@@ -1362,6 +1362,8 @@ bot_none: Нет.
 bot_offline: не в сети
 bot_online: в сети
 bot_open_config: Настройки вселенной
+bot_modules_off: "Отключённые модули (боты их тоже пропускают)"
+bot_modules_open: "Модули"
 bot_pattern_shift: Сдвиг шаблона
 bot_player: Игрок
 bot_points: Очки

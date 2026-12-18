@@ -1362,6 +1362,8 @@ bot_none: Yok.
 bot_offline: çevrimdışı
 bot_online: çevrimiçi
 bot_open_config: Evren ayarları
+bot_modules_off: "Kapalı modüller (botlar da atlar)"
+bot_modules_open: "Modüller"
 bot_pattern_shift: Desen kaydırma
 bot_player: Oyuncu
 bot_points: Puan

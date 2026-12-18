@@ -1362,6 +1362,8 @@ bot_none: ไม่มี
 bot_offline: ออฟไลน์
 bot_online: ออนไลน์
 bot_open_config: การตั้งค่าจักรวาล
+bot_modules_off: "โมดูลที่ปิดอยู่ (บอตก็ข้ามด้วย)"
+bot_modules_open: "โมดูล"
 bot_pattern_shift: การเลื่อนรูปแบบ
 bot_player: ผู้เล่น
 bot_points: คะแนน

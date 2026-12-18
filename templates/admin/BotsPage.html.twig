@@ -216,6 +216,9 @@
       <dl class="kv">
         <dt>{{ LNG.bot_universe }}</dt><dd>{{ universe }}</dd>
         <dt>{{ LNG.bot_mode }}</dt><dd><span class="badge badge--{{ botsEnabled ? 'ok' : 'warn' }}">{{ botsEnabled ? LNG.bot_enabled : LNG.bot_disabled }}</span> <a href="{{ path('admin_config_uni_show') }}">{{ LNG.bot_open_config }}</a></dd>
+        {% if modulesOff %}
+        <dt>{{ LNG.bot_modules_off }}</dt><dd>{% for name in modulesOff %}<span class="badge badge--warn">{{ name }}</span> {% endfor %}<a href="{{ path('admin_module_show') }}">{{ LNG.bot_modules_open }}</a></dd>
+        {% endif %}
       </dl>
     </div>
   </section>

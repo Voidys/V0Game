@@ -1362,6 +1362,8 @@ bot_none: Wala.
 bot_offline: "offline"
 bot_online: "online"
 bot_open_config: Mga setting ng universe
+bot_modules_off: "Mga module na naka-off (nilalaktawan din ng mga bot)"
+bot_modules_open: "Mga module"
 bot_pattern_shift: Pattern ng shift
 bot_player: Manlalaro
 bot_points: "Puntos"

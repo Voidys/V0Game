@@ -1362,6 +1362,8 @@ bot_none: Không có.
 bot_offline: ngoại tuyến
 bot_online: trực tuyến
 bot_open_config: Cài đặt vũ trụ
+bot_modules_off: "Mô-đun đã tắt (bot cũng bỏ qua)"
+bot_modules_open: "Mô-đun"
 bot_pattern_shift: Dịch chuyển mẫu
 bot_player: Người chơi
 bot_points: Điểm

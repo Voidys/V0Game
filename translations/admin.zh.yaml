@@ -1362,6 +1362,8 @@ bot_none: 无。
 bot_offline: 离线
 bot_online: 在线
 bot_open_config: 宇宙设置
+bot_modules_off: "已关闭的模块（机器人也会跳过）"
+bot_modules_open: "模块"
 bot_pattern_shift: 时段模式
 bot_player: 玩家
 bot_points: 积分

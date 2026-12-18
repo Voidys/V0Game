@@ -1362,6 +1362,8 @@ bot_none: Geen.
 bot_offline: "offline"
 bot_online: "online"
 bot_open_config: Universuminstellingen
+bot_modules_off: "Modules uit (bots slaan ze ook over)"
+bot_modules_open: "Modules"
 bot_pattern_shift: Patroonverschuiving
 bot_player: Speler
 bot_points: Punten

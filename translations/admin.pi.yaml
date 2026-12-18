@@ -1362,6 +1362,8 @@ bot_none: Keine.
 bot_offline: "ashore"
 bot_online: "on deck"
 bot_open_config: Universumseinstellungen
+bot_modules_off: "Modules struck (the bots steer clear too)"
+bot_modules_open: "Modules"
 bot_pattern_shift: Schichtmuster
 bot_player: Spieler
 bot_points: Punkte

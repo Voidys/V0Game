@@ -1362,6 +1362,8 @@ bot_none: Keine.
 bot_offline: "offlein"
 bot_online: "onlein"
 bot_open_config: Universumseinstellungen
+bot_modules_off: "Modul aus (die Bots lassn des a aus)"
+bot_modules_open: "Modul"
 bot_pattern_shift: Schichtmuster
 bot_player: Spieler
 bot_points: Punkte

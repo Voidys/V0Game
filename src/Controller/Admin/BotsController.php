@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Game\Bots\BotModules;
 use App\Game\Bots\BotPresets;
 use App\Game\Bots\BotProfiles;
 use App\Game\Bots\BotRegistry;
@@ -612,8 +613,13 @@ class BotsController extends AbstractAdminController
         }
         $bots = $this->registry->listBots($universe);
         $log = $this->registry->recentLog($universe, 50);
+        $config = $this->configs->get($universe);
+        // the switched-off modules that change what the bots do (raids, shipyard, alliances, ...), by their module names
+        $off = array_unique(array_merge([], ...array_values(BotModules::fromConfig($config)->disabledBehaviours())));
+        $LNG = $this->state->LNG;
         $vars += [
-            'botsEnabled' => (bool) $this->configs->get($universe)->bots_enabled,
+            'modulesOff'  => array_map(static fn(int $id): string => (string) $LNG['modul_' . $id], $off),
+            'botsEnabled' => (bool) $config->bots_enabled,
             'botPresets'  => array_values(array_filter(BotPresets::NAMES, static fn(string $n): bool => BotPresets::isPreset($n))),
             'profiles'    => $profiles,
             'bots'        => $bots,

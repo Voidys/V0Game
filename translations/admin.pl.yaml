@@ -1362,6 +1362,8 @@ bot_none: Brak.
 bot_offline: "offline"
 bot_online: "online"
 bot_open_config: Ustawienia uniwersum
+bot_modules_off: "Moduły wyłączone (boty też je pomijają)"
+bot_modules_open: "Moduły"
 bot_pattern_shift: Przesunięcie wzorca
 bot_player: Gracz
 bot_points: Punkty

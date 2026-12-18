@@ -1362,6 +1362,8 @@ bot_none: Ninguno.
 bot_offline: desconectado
 bot_online: conectado
 bot_open_config: Ajustes del universo
+bot_modules_off: "Módulos desactivados (los bots también los omiten)"
+bot_modules_open: "Módulos"
 bot_pattern_shift: Patrón de desplazamiento
 bot_player: Jugador
 bot_points: Puntos
